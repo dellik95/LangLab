@@ -16,13 +16,13 @@ public sealed class GetRewardsSummaryQueryHandler(StudentRewards studentRewards)
         var timezone = NormalizeTimezone(preferences.Timezone);
         var localDate = StreakCalculator.ToLocalDate(nowUtc, timezone);
         var targetLanguage = LanguageCode.FromTrusted(NormalizeLanguage(preferences.ActiveTargetLanguage));
-        var dailyGoalMinutes = NormalizeDailyGoal(preferences.DailyMinutes);
+        var dailyGoalPoints = preferences.DailyGoalPoints;
 
         return await studentRewards.BuildRewardsSummaryAsync(
             userId,
             targetLanguage,
             localDate,
-            dailyGoalMinutes,
+            dailyGoalPoints,
             cancellationToken);
     }
 }

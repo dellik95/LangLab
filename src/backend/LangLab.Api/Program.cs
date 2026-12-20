@@ -46,6 +46,9 @@ builder.Services.AddAiModule(builder.Configuration);
 builder.Services.AddBillingModule(builder.Configuration);
 builder.Services.AddHostedService<ReminderDispatchHostedService>();
 
+builder.Services.AddOptions<ApiDocumentationOptions>()
+    .BindConfiguration(ApiDocumentationOptions.SectionName)
+    .ValidateOnStart();
 builder.Services.AddOpenApi();
 builder.Services.AddSignalR();
 builder.Services.AddProblemDetails();

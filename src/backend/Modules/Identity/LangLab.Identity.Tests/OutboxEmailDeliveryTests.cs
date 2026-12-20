@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Application.Configuration;
 using System.Net;
 using System.Net.Sockets;
 using LangLab.Identity.Domain.Entities;

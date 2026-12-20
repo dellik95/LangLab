@@ -1,5 +1,5 @@
 using LangLab.Api.Constants;
-using LangLab.Identity.Infrastructure.Email;
+using LangLab.BuildingBlocks.Application.Configuration;
 using Microsoft.Extensions.Options;
 
 namespace LangLab.Api.Http;

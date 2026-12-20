@@ -181,6 +181,18 @@ public sealed class ContentImportPlanner(IContentImportRepository repository, Da
             plan.Decide(key, ImportAction.SkipLesson);
             return;
         }
+        else if (lesson.ModuleId == moduleId && lesson.Position == candidate.Position &&
+            lesson.Title == candidate.Title && lesson.Summary == candidate.Summary &&
+            lesson.TheoryText == candidate.TheoryText && lesson.ExamplesText == candidate.ExamplesText &&
+            lesson.ContentJson == candidate.ContentJson && lesson.IsDemoPreview == input.IsDemoPreview &&
+            (!publish || lesson.Status == PublicationStatus.Published))
+        {
+            // A new fingerprint alone must not invalidate an offline learner's expected version.
+            plan.Decide(key, ImportAction.RefreshLessonMetadata);
+            plan.Add(_ => { map.RecordReimport(sourceHash, now); return Task.CompletedTask; });
+            plan.Localize("Lesson", lesson.Id, input.Localizations);
+            return;
+        }
         else
         {
             plan.Decide(key, ImportAction.UpdateLesson);
@@ -209,15 +221,21 @@ public sealed class ContentImportPlanner(IContentImportRepository repository, Da
         IReadOnlyList<Lesson> lessons, ModulePositions positions, LessonPositions lessonPositions, CancellationToken ct)
     {
         if (input.ArchiveSourceKeys.Count == 0) return;
-        var maps = await repository.FindImportMapsByTargetIdsAsync(
-            [.. modules.Select(m => m.Id), .. lessons.Select(l => l.Id)], ct);
-        var retiring = new HashSet<Guid>();
         foreach (var key in input.ArchiveSourceKeys)
         {
-            var map = maps.Values.SingleOrDefault(m => m.SourceKey == key);
-            if (map == null || map.HasManualEdits || !keys.Add(key)) throw InvalidMap(key);
-            retiring.Add(map.TargetId);
+            if (string.IsNullOrWhiteSpace(key) || key.Length > ContentLimits.SourceKeyMaxLength || !keys.Add(key))
+                throw InvalidMap(key);
         }
+
+        // A fresh database has no rows for retired keys. Never retire content from a different course.
+        var maps = new Dictionary<Guid, ImportMap>();
+        var owned = modules.Select(m => m.Id).Concat(lessons.Select(l => l.Id)).ToHashSet();
+        foreach (var map in await repository.FindImportMapsBySourceKeysAsync(input.ArchiveSourceKeys, ct))
+        {
+            if (map.HasManualEdits || !owned.Contains(map.TargetId) || !maps.TryAdd(map.TargetId, map))
+                throw InvalidMap(map.SourceKey);
+        }
+        var retiring = maps.Keys;
 
         foreach (var lesson in lessons.Where(l => retiring.Contains(l.Id)))
         {

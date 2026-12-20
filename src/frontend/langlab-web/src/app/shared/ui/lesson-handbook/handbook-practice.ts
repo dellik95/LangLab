@@ -1,4 +1,4 @@
-import { Component, computed, inject, linkedSignal } from '@angular/core';
+import { Component, computed, inject, linkedSignal, untracked } from '@angular/core';
 import { HandbookPart } from './handbook-part';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { UiTabs, UiTabItem } from '../tabs/ui-tabs';
@@ -27,10 +27,16 @@ export class HandbookPractice extends HandbookPart {
     return tabs;
   });
 
-  protected readonly activePracticeTab = linkedSignal(() => {
+  protected readonly activePracticeTab = linkedSignal<string>(() => {
     const practice = this.handbook().practice;
-    return practice?.words.length ? 'reading' : practice?.gaps.length ? 'gaps' : 'translations';
+    if (!practice) return 'reading';
+    // Restore the saved tab once per lesson. Typing updates the resume anchor, not the current tab.
+    const anchor = untracked(() => this.state().lastAnchorId);
+    if (anchor?.startsWith('handbook-gap-') && practice.gaps.length) return 'gaps';
+    if (anchor?.startsWith('handbook-translation-') && practice.translations.length) return 'translations';
+    return practice.words.length ? 'reading' : practice.gaps.length ? 'gaps' : 'translations';
   });
+
   protected readonly hasPractice = computed(() => {
     const p = this.handbook().practice;
     return Boolean(p && (p.words.length > 0 || p.gaps.length > 0 || p.translations.length > 0));

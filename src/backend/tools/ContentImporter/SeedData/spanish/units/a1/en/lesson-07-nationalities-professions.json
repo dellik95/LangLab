@@ -1,0 +1,1110 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 40,
+  "xpReward": 75,
+  "objectives": [
+    "Form and agree 18 core nationalities in gender and number (<code>-o/-a</code>, consonant + <code>-a</code> with accent drop, and gender-invariable -e/<code>-a/-í</code>), always writing them in lowercase.",
+    "State professions accurately with <code>ser + profession </code>(zero article) and distinguish the exception <code>ser + un/una + profession + evaluative ad</code>jective.",
+    "Conjugate the pronominal verb dedicarse a across all 6 persons (including Spain's vosotros) and apply the contraction al (<code>a + el</code>).",
+    "Ask <code>¿A qué te dedicas?</code> / <code>¿A qué se dedica (usted)?</code> / <code>¿A qué os dedicáis?</code> and deliver a short professional self-introduction in Spain."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Nationalities: Gender, Number & Lowercase Spelling",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "At an international coworking space in Barcelona: introductions, nationalities, and professions",
+        "altText": "An international group of students and professionals introducing themselves in a modern space"
+      },
+      "notes": [
+        "In Spanish, nationalities (nacionalidades or gentilicios) function grammatically as adjectives, so they always agree in gender (masculine or feminine) and number (singular or plural) with the person or group described. Unlike country names (España, Ucrania) and unlike English, all Spanish nationalities are always written with a lowercase initial letter (<code>español</code>, ucraniana) and follow ser directly with no article.",
+        "All 18 core nationalities fall into three clear patterns. Group 1 (ending in <code>-o</code>, 4 forms): change <code>-o</code> to <code>-a</code> for feminine and add <code>-s</code> for plural (ucraniano → ucraniana → ucranianos → ucranianas). Group 2 (ending in a consonant -l, -n, <code>-s</code>, 4 forms): add <code>-a</code> for feminine (<code>español</code> → <code>española</code>), <code>-es</code> for masculine plural, and <code>-as</code> for feminine plural. Crucial stress rule: whenever the masculine singular ends in accented -és or -án (<code>inglés</code>, <code>francés</code>, <code>alemán</code>, <code>portugués</code>, <code>japonés</code>), the written accent DROPS in the feminine and both plurals (inglesa, ingleses, inglesas; alemana, alemanes, alemanas) because the word becomes a regular llana.",
+        "Group 3 (gender-invariable endings -e, <code>-a</code>, -í, 2 forms): masculine and feminine singular are identical (estadounidense, canadiense, belga, <code>marroquí</code>). In the plural, words ending in -e or <code>-a</code> add <code>-s</code> (estadounidenses, belgas), while words ending in stressed -í add <code>-es</code> in standard European Spanish (<code>marroquíes</code>). For mixed-gender groups, Spanish uses the masculine plural: <code>Carlos y Marta son españoles</code>.",
+        "Watch key edge cases: there is no feminine form *estadounidensa (<code>Ella es estadounidense</code>) and no masculine form *belgo (<code>Él es belga</code>). For people from the United States, 'estadounidense' is the clearest, most accurate term in Spain since 'americano/a' often refers to anyone from the Americas. Both <code>ser de + country</code> and <code>ser + nationality</code> are equally natural and interchangeable."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Group",
+            "Country",
+            "Masc. sg.",
+            "Fem. sg.",
+            "Masc. pl.",
+            "Fem. pl.",
+            "English"
+          ],
+          "rows": [
+            [
+              "1 (-o/-a)",
+              "Ucrania",
+              "ucraniano",
+              "ucraniana",
+              "ucranianos",
+              "ucranianas",
+              "Ukrainian"
+            ],
+            [
+              "1 (-o/-a)",
+              "Italia",
+              "italiano",
+              "italiana",
+              "italianos",
+              "italianas",
+              "Italian"
+            ],
+            [
+              "1 (-o/-a)",
+              "Polonia",
+              "polaco",
+              "polaca",
+              "polacos",
+              "polacas",
+              "Polish"
+            ],
+            [
+              "1 (-o/-a)",
+              "México",
+              "mexicano",
+              "mexicana",
+              "mexicanos",
+              "mexicanas",
+              "Mexican"
+            ],
+            [
+              "1 (-o/-a)",
+              "Argentina",
+              "argentino",
+              "argentina",
+              "argentinos",
+              "argentinas",
+              "Argentine"
+            ],
+            [
+              "1 (-o/-a)",
+              "Colombia",
+              "colombiano",
+              "colombiana",
+              "colombianos",
+              "colombianas",
+              "Colombian"
+            ],
+            [
+              "1 (-o/-a)",
+              "Brasil",
+              "brasileño",
+              "brasileña",
+              "brasileños",
+              "brasileñas",
+              "Brazilian"
+            ],
+            [
+              "1 (-o/-a)",
+              "Suiza",
+              "suizo",
+              "suiza",
+              "suizos",
+              "suizas",
+              "Swiss"
+            ],
+            [
+              "2 (cons. + -a)",
+              "España",
+              "español",
+              "española",
+              "españoles",
+              "españolas",
+              "Spanish"
+            ],
+            [
+              "2 (cons. + -a)",
+              "Inglaterra / Reino Unido",
+              "inglés",
+              "inglesa",
+              "ingleses",
+              "inglesas",
+              "English"
+            ],
+            [
+              "2 (cons. + -a)",
+              "Francia",
+              "francés",
+              "francesa",
+              "franceses",
+              "francesas",
+              "French"
+            ],
+            [
+              "2 (cons. + -a)",
+              "Alemania",
+              "alemán",
+              "alemana",
+              "alemanes",
+              "alemanas",
+              "German"
+            ],
+            [
+              "2 (cons. + -a)",
+              "Portugal",
+              "portugués",
+              "portuguesa",
+              "portugueses",
+              "portuguesas",
+              "Portuguese"
+            ],
+            [
+              "2 (cons. + -a)",
+              "Japón",
+              "japonés",
+              "japonesa",
+              "japoneses",
+              "japonesas",
+              "Japanese"
+            ],
+            [
+              "3 (-e)",
+              "Estados Unidos",
+              "estadounidense",
+              "estadounidense",
+              "estadounidenses",
+              "estadounidenses",
+              "US American"
+            ],
+            [
+              "3 (-e)",
+              "Canadá",
+              "canadiense",
+              "canadiense",
+              "canadienses",
+              "canadienses",
+              "Canadian"
+            ],
+            [
+              "3 (-a)",
+              "Bélgica",
+              "belga",
+              "belga",
+              "belgas",
+              "belgas",
+              "Belgian"
+            ],
+            [
+              "3 (-í)",
+              "Marruecos",
+              "marroquí",
+              "marroquí",
+              "marroquíes",
+              "marroquíes",
+              "Moroccan"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Soy ucraniano y Marta es española.",
+          "I am Ukrainian and Marta is Spanish.",
+          "",
+          ""
+        ],
+        [
+          "Hans es alemán y Clara es alemana.",
+          "Hans is German and Clara is German.",
+          "",
+          ""
+        ],
+        [
+          "¿Sois franceses? — No, somos belgas.",
+          "Are you (pl.) French? — No, we are Belgian.",
+          "",
+          ""
+        ],
+        [
+          "Tomás y Sofía son estadounidenses.",
+          "Tomás and Sofía are American.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Watch Lowercase Spelling & Accent Drop!",
+        "body": "Never capitalize Spanish nationalities (<code>Soy español</code>, not *Soy Español), and always drop the accent mark when adding <code>-a</code> or <code>-es</code>: <code>inglés</code> → inglesa, ingleses; <code>alemán</code> → alemana, alemanes; <code>francés</code> → francesa, franceses."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Professions with SER: Zero Article vs un/una",
+      "notes": [
+        "When stating someone's profession, status, or occupation after the verb ser, Spanish OMITS the indefinite article un / una: <code>Soy programador</code>, <code>Sofía es médica</code>, <code>Somos profesores</code>. For English speakers, dropping the article ('I am a doctor' → <code>Soy médico / Soy médica</code>) is one of the highest-priority habits in A1 Spanish.",
+        "There is one essential exception where un / una (or unos / unas) DOES appear: when the profession is modified by an evaluative adjective describing quality. Compare <code>Sofía es médica</code> (plain profession — zero article) with <code>Sofía es una médica excelente</code> (qualified by 'excelente' — requires <code>una</code>).",
+        "Spanish professions follow three main gender patterns. First, <code>-o</code> / <code>-a</code> pairs: <code>médico</code>/médica, cocinero/cocinera, camarero/camarera, abogado/abogada, ingeniero/ingeniera, arquitecto/arquitecta, enfermero/enfermera, <code>informático</code>/informática, secretario/secretaria. Second, -or / -ora pairs (plural -ores / -oras): profesor/profesora, programador/programadora, <code>diseñador</code>/diseñadora, traductor/traductora, director/directora. Third, invariable <code>-ista</code> or -e nouns: periodista, dentista, recepcionista, artista, taxista, estudiante, cantante (never *periodisto!).",
+        "Keep three special cases in mind for contemporary Spain: 'actor' becomes 'actriz' in the feminine; <code>policía</code> ends in <code>-a</code> for both men and women (<code>Él es policía</code>, <code>Ella es policía</code>); and 'dependiente' (shop assistant) commonly uses the feminine form 'dependienta'. Feminine job titles like <code>médica</code>, 'abogada', 'ingeniera', and 'programadora' are completely standard in Spain."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Structure",
+            "Example (ES)",
+            "English (EN)",
+            "Rule Note"
+          ],
+          "rows": [
+            [
+              "ser + profession (sg.)",
+              "Soy programador.",
+              "I am a programmer.",
+              "Zero article (no un)"
+            ],
+            [
+              "ser + profession (fem.)",
+              "Sofía es médica.",
+              "Sofía is a doctor.",
+              "Zero article (no una)"
+            ],
+            [
+              "ser + profession (pl.)",
+              "Somos profesores.",
+              "We are teachers.",
+              "Zero article (no unos)"
+            ],
+            [
+              "ser + un/una + profession + adjective",
+              "Sofía es una médica excelente.",
+              "Sofía is an excellent doctor.",
+              "Evaluative adjective excelente triggers una"
+            ],
+            [
+              "ser + un/una + profession + adjective",
+              "Javier es un cocinero fantástico.",
+              "Javier is a fantastic chef.",
+              "Evaluative adjective fantástico triggers un"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Soy arquitecta y Antonio es ingeniero.",
+          "I am an architect and Antonio is an engineer.",
+          "",
+          ""
+        ],
+        [
+          "¿Eres periodista? — Sí, soy periodista.",
+          "Are you a journalist? — Yes, I am a journalist.",
+          "",
+          ""
+        ],
+        [
+          "Elena es una profesora excelente.",
+          "Elena is an excellent teacher.",
+          "",
+          ""
+        ],
+        [
+          "Luis y Diego son camareros en Madrid.",
+          "Luis and Diego are waiters in Madrid.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "The Golden Rule of Professions",
+        "body": "No evaluative adjective → no article (<code>Soy abogada</code>). Add an evaluative adjective → add un/una (<code>Soy una abogada excelente</code>). Professions ending in <code>-ista</code> never take -isto (<code>Él es periodista</code>)."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "The Verb DEDICARSE A: Asking About Work & Naming a Field",
+      "notes": [
+        "'dedicarse a' ('to work in / do for a living') is a pronominal (reflexive-form) verb conjugated with the exact same pronouns (<code>me</code>, <code>te</code>, <code>se</code>, <code>nos</code>, <code>os</code>, <code>se</code>) and endings (<code>-o</code>, <code>-as</code>, <code>-a</code>, <code>-amos</code>, <code>-áis</code>, <code>-an</code>) as <code>llamarse</code> and <code>apellidarse</code>, except it always requires the preposition 'a'.",
+        "In Spain, the most idiomatic everyday way to ask 'What do you do for a living?' is <code>¿A qué te dedicas?</code> (informal <code>tú</code>), <code>¿A qué se dedica usted?</code> (formal usted), <code>¿A qué os dedicáis?</code> (Spain informal plural vosotros), or <code>¿A qué se dedican ustedes?</code>. Notice that the preposition 'a' <mark>MUST</mark> come at the very start before <code>qué</code>, and the vosotros form carries a mandatory tilde on <code>á</code> (<code>os dedicáis</code>).",
+        "You can answer <code>¿A qué te dedicas?</code> in two equally natural ways: directly with <code>ser + profession</code> (<code>Soy programadora</code>), or by naming your industry with <code>dedicarse a + definite article (el/la) + field</code>. Apply the contraction rule <code>a + el = al </code>(<code>Me dedico al diseño</code>, <code>Se dedican al turismo</code>), while feminine fields stay <code>a la</code> (<code>Me dedico a la informática</code>, <code>Nos dedicamos a la educación</code>).",
+        "Never place a job title directly after 'dedicarse a': *Me dedico a profesor is ungrammatical! Use <code>ser</code> for job titles (<code>Soy profesor</code>) and 'dedicarse a' for fields or industries (<code>Me dedico a la educación</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "Subject",
+            "dedicarse a Form",
+            "Example",
+            "English"
+          ],
+          "rows": [
+            [
+              "1st sg.",
+              "(yo)",
+              "me dedico a",
+              "Me dedico a la informática.",
+              "I work in IT."
+            ],
+            [
+              "2nd sg.",
+              "(tú)",
+              "te dedicas a",
+              "¿A qué te dedicas?",
+              "What do you do for a living?"
+            ],
+            [
+              "3rd sg.",
+              "(él / ella / usted)",
+              "se dedica a",
+              "Ella se dedica al diseño.",
+              "She works in design."
+            ],
+            [
+              "1st pl.",
+              "(nosotros / nosotras)",
+              "nos dedicamos a",
+              "Nos dedicamos a la educación.",
+              "We work in education."
+            ],
+            [
+              "2nd pl. (Spain)",
+              "(vosotros / vosotras)",
+              "os dedicáis a",
+              "¿A qué os dedicáis?",
+              "What do you all do? (informal pl.)"
+            ],
+            [
+              "3rd pl.",
+              "(ellos / ellas / ustedes)",
+              "se dedican a",
+              "Ellos se dedican al turismo.",
+              "They work in tourism."
+            ]
+          ],
+          "readingColumns": [
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "—¿A qué te dedicas? —Soy ingeniera. Me dedico a la arquitectura y al diseño.",
+          "—What do you do for a living? —I'm an engineer. I work in architecture and design.",
+          "",
+          ""
+        ],
+        [
+          "—¿A qué se dedica usted, señor Ruiz? —Soy abogado.",
+          "—What do you do, Mr. Ruiz? —I'm a lawyer.",
+          "",
+          ""
+        ],
+        [
+          "—¿A qué os dedicáis, chicos? —Nos dedicamos a la música.",
+          "—What do you guys do? —We work in music.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Two Must-Check Details with dedicarse a",
+        "body": "Always start the question with A (<code>¿A qué te dedicas?</code>, never *<code>¿Qué te dedicas?</code>), and always contract <code>a + el to al before masculine fields </code>(<code>Me dedico al diseño</code>, <code>al turismo</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Core Vocabulary & Usage Examples",
+      "notes": [
+        "Learn the essential nationalities, professions, and work fields together with European Spanish pronunciation (notice <code>/θ/</code> in <code>francés</code> <code>/fɾanˈθes/</code> and 'cocinero' <code>/ko.θiˈne.ɾo/</code>, and <code>/x/</code> in 'ingeniero' <code>/iŋ.xeˈnje.ɾo/</code>).",
+        "Additional transparent words you will recognize easily in context include <code>el arquitecto / la arquitecta</code> (architect), <code>el/la recepcionista</code> (receptionist), <code>la medicina</code> (medicine), <code>la educación</code> (education), 'excelente' (excellent), and <code>fantástico/a</code> (fantastic)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish",
+            "English",
+            "POS",
+            "Pronunciation (IPA es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "español / española",
+              "Spanish",
+              "adj.",
+              "/es.paˈɲol / es.paˈɲo.la/",
+              "Marta es española."
+            ],
+            [
+              "ucraniano / ucraniana",
+              "Ukrainian",
+              "adj.",
+              "/u.kɾaˈnja.no / u.kɾaˈnja.na/",
+              "Somos ucranianos."
+            ],
+            [
+              "inglés / inglesa",
+              "English",
+              "adj.",
+              "/iŋˈɡles / iŋˈɡle.sa/",
+              "Emily es inglesa."
+            ],
+            [
+              "francés / francesa",
+              "French",
+              "adj.",
+              "/fɾanˈθes / fɾanˈθe.sa/",
+              "Ellos son franceses."
+            ],
+            [
+              "alemán / alemana",
+              "German",
+              "adj.",
+              "/a.leˈman / a.leˈma.na/",
+              "¿Eres alemán?"
+            ],
+            [
+              "italiano / italiana",
+              "Italian",
+              "adj.",
+              "/i.taˈlja.no / i.taˈlja.na/",
+              "Marco es italiano."
+            ],
+            [
+              "polaco / polaca",
+              "Polish",
+              "adj.",
+              "/poˈla.ko / poˈla.ka/",
+              "Anna es polaca."
+            ],
+            [
+              "estadounidense",
+              "US American",
+              "adj. (inv.)",
+              "/es.ta.ðow.niˈðen.se/",
+              "Ella es estadounidense."
+            ],
+            [
+              "belga",
+              "Belgian",
+              "adj. (inv.)",
+              "/ˈbel.ɣa/",
+              "Tom es belga."
+            ],
+            [
+              "marroquí (pl. marroquíes)",
+              "Moroccan",
+              "adj. (inv.)",
+              "/ma.roˈki/",
+              "Son marroquíes."
+            ],
+            [
+              "el profesor / la profesora",
+              "teacher, professor",
+              "n. (m./f.)",
+              "/pɾo.feˈsoɾ / pɾo.feˈso.ɾa/",
+              "Soy profesora de español."
+            ],
+            [
+              "el médico / la médica",
+              "doctor",
+              "n. (m./f.)",
+              "/ˈme.ði.ko / ˈme.ði.ka/",
+              "Es un médico excelente."
+            ],
+            [
+              "el programador / la programadora",
+              "programmer, developer",
+              "n. (m./f.)",
+              "/pɾo.ɣɾa.maˈðoɾ / -ˈðo.ɾa/",
+              "Soy programador."
+            ],
+            [
+              "el ingeniero / la ingeniera",
+              "engineer",
+              "n. (m./f.)",
+              "/iŋ.xeˈnje.ɾo / iŋ.xeˈnje.ɾa/",
+              "Laura es ingeniera."
+            ],
+            [
+              "el abogado / la abogada",
+              "lawyer",
+              "n. (m./f.)",
+              "/a.βoˈɣa.ðo / a.βoˈɣa.ða/",
+              "¿Sois abogados?"
+            ],
+            [
+              "el cocinero / la cocinera",
+              "chef, cook",
+              "n. (m./f.)",
+              "/ko.θiˈne.ɾo / ko.θiˈne.ɾa/",
+              "Es un cocinero fantástico."
+            ],
+            [
+              "el camarero / la camarera",
+              "waiter / waitress",
+              "n. (m./f.)",
+              "/ka.maˈɾe.ɾo / ka.maˈɾe.ɾa/",
+              "Diego es camarero."
+            ],
+            [
+              "el diseñador / la diseñadora",
+              "designer",
+              "n. (m./f.)",
+              "/di.se.ɲaˈðoɾ / -ˈðo.ɾa/",
+              "Nosotras somos diseñadoras."
+            ],
+            [
+              "el / la periodista",
+              "journalist",
+              "n. (m./f.)",
+              "/pe.ɾjoˈðis.ta/",
+              "Él es periodista."
+            ],
+            [
+              "el / la estudiante",
+              "student",
+              "n. (m./f.)",
+              "/es.tuˈðjan.te/",
+              "Soy estudiante."
+            ],
+            [
+              "el enfermero / la enfermera",
+              "nurse",
+              "n. (m./f.)",
+              "/eɱ.feɾˈme.ɾo / -ˈme.ɾa/",
+              "Sofía es enfermera."
+            ],
+            [
+              "dedicarse a",
+              "to work in / do for a living",
+              "v. (pron.)",
+              "/de.ðiˈkaɾ.se a/",
+              "¿A qué te dedicas?"
+            ],
+            [
+              "la informática",
+              "IT, computer science",
+              "n. (f.)",
+              "/iɱ.foɾˈma.ti.ka/",
+              "Me dedico a la informática."
+            ],
+            [
+              "el diseño",
+              "design",
+              "n. (m.)",
+              "/diˈse.ɲo/",
+              "Se dedica al diseño."
+            ],
+            [
+              "el turismo",
+              "tourism",
+              "n. (m.)",
+              "/tuˈɾiz.mo/",
+              "Nos dedicamos al turismo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Soy ucraniana y soy programadora.",
+          "I am Ukrainian and I am a programmer.",
+          "",
+          ""
+        ],
+        [
+          "Carlos es español y es cocinero en Valencia.",
+          "Carlos is Spanish and he is a chef in Valencia.",
+          "",
+          ""
+        ],
+        [
+          "Claire es francesa y Paul es inglés.",
+          "Claire is French and Paul is English.",
+          "",
+          ""
+        ],
+        [
+          "Lukas y Hannah son alemanes.",
+          "Lukas and Hannah are German.",
+          "",
+          ""
+        ],
+        [
+          "Nadia es marroquí y es periodista.",
+          "Nadia is Moroccan and she is a journalist.",
+          "",
+          ""
+        ],
+        [
+          "No soy médico; soy enfermero.",
+          "I am not a doctor; I am a nurse.",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 1: At a Coworking Space in Barcelona (Informal tú)",
+      "notes": [
+        "Follow how a casual chat in Barcelona's Eixample district combines lowercase nationalities (<code>Soy ucraniana</code>, <code>soy español</code>, <code>Soy alemana</code>), article-free professions (<code>Soy programadora</code>, <code>Soy diseñador</code>, <code>soy arquitecta</code>), and work fields after dedicarse a (<code>a la informática</code> vs contracted <code>al diseño</code>).",
+        "Notice the closing line: <code>Somos un grupo internacional</code> takes the indefinite article <code>un</code> because 'grupo' is a regular noun modified by 'internacional'."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Olena",
+          "target": "¡Hola! ¿Qué tal? Soy Olena.",
+          "translation": "Hi! How's it going? I'm Olena.",
+          "note": "Informal coworking greeting"
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Hola, Olena! Muy bien, gracias. Me llamo Javier. Encantado.",
+          "translation": "Hi, Olena! Very well, thanks. My name is Javier. Nice to meet you.",
+          "note": "Masculine form encantado"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Igualmente. ¿Eres de Barcelona?",
+          "translation": "Likewise. Are you from Barcelona?",
+          "note": "Origin with ser de"
+        },
+        {
+          "speaker": "Javier",
+          "target": "No, soy de Valencia, soy español. ¿Y tú? ¿De dónde eres?",
+          "translation": "No, I'm from Valencia, I'm Spanish. And you? Where are you from?",
+          "note": "Lowercase nationality <code>español</code>"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Soy ucraniana, de Kyiv.",
+          "translation": "I'm Ukrainian, from Kyiv.",
+          "note": "Feminine form ucraniana"
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Qué bien! ¿A qué te dedicas?",
+          "translation": "Great! What do you do for a living?",
+          "note": "Informal <code>tú</code> question starting with preposition A"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Soy programadora. Me dedico a la informática. ¿Y tú? ¿A qué te dedicas?",
+          "translation": "I'm a programmer. I work in IT. And you? What do you do?",
+          "note": "Article-free profession + field with a la"
+        },
+        {
+          "speaker": "Javier",
+          "target": "Soy diseñador. Me dedico al diseño. ¡Y ella es Clara!",
+          "translation": "I'm a designer. I work in design. And she is Clara!",
+          "note": "Mandatory contraction <code>a + el = al</code>"
+        },
+        {
+          "speaker": "Clara",
+          "target": "¡Hola! Soy Clara. Soy alemana y soy arquitecta.",
+          "translation": "Hi! I'm Clara. I'm German and I'm an architect.",
+          "note": "<code>alemán</code> → alemana (tilde drops!)"
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Encantada, Clara! Eres alemana, Javier es español y yo soy ucraniana. ¡Somos un grupo internacional!",
+          "translation": "Nice to meet you, Clara! You're German, Javier is Spanish, and I'm Ukrainian. We're an international group!",
+          "note": "Feminine form encantada"
+        }
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 2: At a Conference in Madrid (Formal usted & Plural vosotros)",
+      "notes": [
+        "In this exchange, the receptionist addresses Mr. Martín in polite usted register (<code>¿Cómo se llama usted?</code>, <code>¿A qué se dedica usted?</code>), then switches to Spain's authentic plural vosotros (<code>¿A qué os dedicáis?</code>) with young colleagues Sophie and Marc.",
+        "Spot the side-by-side contrast in Sophie's turn: <code>Somos profesores</code> (plain profession → zero article) vs <code>Marc es un profesor excelente</code> (profession + evaluative adjective excelente → requires <code>un</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Buenos días! ¿Cómo se llama usted?",
+          "translation": "Good morning! What is your name? (formal)",
+          "note": "Polite usted register"
+        },
+        {
+          "speaker": "Señor Martín",
+          "target": "¡Buenos días! Me llamo Antonio y me apellido Martín Ruiz.",
+          "translation": "Good morning! My name is Antonio and my surnames are Martín Ruiz.",
+          "note": "Spain's two-surname convention"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Mucho gusto, señor Martín. ¿De dónde es usted?",
+          "translation": "Pleased to meet you, Mr. Martín. Where are you from? (formal)",
+          "note": "3rd-person singular es for usted"
+        },
+        {
+          "speaker": "Señor Martín",
+          "target": "Soy de Madrid, soy español.",
+          "translation": "I am from Madrid, I am Spanish.",
+          "note": "Combining ser <code>de + city and ser + nationality</code>"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿A qué se dedica usted?",
+          "translation": "What do you do for a living? (formal)",
+          "note": "Formal version of the occupation question"
+        },
+        {
+          "speaker": "Señor Martín",
+          "target": "Soy abogado. Y ellos son Sophie y Marc. Son belgas.",
+          "translation": "I am a lawyer. And they are Sophie and Marc. They are Belgian.",
+          "note": "belga → belgas (gender-invariable)"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Buenos días! ¿A qué os dedicáis?",
+          "translation": "Good morning! What do you (both) do? (informal plural)",
+          "note": "Vosotros form with written accent on <code>á</code>"
+        },
+        {
+          "speaker": "Sophie",
+          "target": "¡Buenos días! Nos dedicamos a la educación. Somos profesores. Marc es un profesor excelente.",
+          "translation": "Good morning! We work in education. We are teachers. Marc is an excellent teacher.",
+          "note": "Contrast: Somos profesores (no article) vs un profesor excelente (with un)"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Professional Networking in Spain",
+        "body": "At conferences and formal receptions in Spain, staff often start with usted (<code>¿A qué se dedica usted?</code>) for older or senior guests, whereas peers and coworking colleagues quickly use <code>tú</code> and vosotros (<code>¿A qué os dedicáis?</code>)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "ucraniano",
+      "española",
+      "inglesa",
+      "alemanes",
+      "estadounidense",
+      "belga",
+      "marroquíes",
+      "programadora",
+      "periodista",
+      "dedicarse a",
+      "la informática",
+      "el diseño"
+    ],
+    "gaps": [
+      {
+        "prompt": "Yo ___ ingeniero. (ser — decide whether an article is needed)",
+        "solution": "soy",
+        "accepted": [
+          "soy"
+        ],
+        "hint": "Is there an evaluative adjective modifying 'ingeniero'?",
+        "explanation": "There is no evaluative adjective, so use <code>soy</code> with zero article (never *soy un ingeniero)."
+      },
+      {
+        "prompt": "Marta ___ médica excelente. (ser + appropriate article)",
+        "solution": "es una",
+        "accepted": [
+          "es una"
+        ],
+        "hint": "Notice the evaluative adjective 'excelente' modifying feminine <code>médica</code>.",
+        "explanation": "Because the profession is modified by 'excelente', the feminine indefinite article <code>una</code> is required: <code>Marta es una médica excelente</code>."
+      },
+      {
+        "prompt": "¿A qué ___? (dedicarse, tú)",
+        "solution": "te dedicas",
+        "accepted": [
+          "te dedicas"
+        ],
+        "hint": "The subject is <code>tú</code> (2nd-person singular of the pronominal verb).",
+        "explanation": "For <code>tú</code>, combine pronoun <code>te</code> with the <code>-as</code> ending: <code>¿A qué te dedicas?</code>."
+      },
+      {
+        "prompt": "Nosotras ___ turismo. (dedicarse + a + el)",
+        "solution": "nos dedicamos al",
+        "accepted": [
+          "nos dedicamos al"
+        ],
+        "hint": "The subject is nosotras, and <code>a + el always contracts!</code>",
+        "explanation": "Use <code>nos dedicamos</code> for nosotros/nosotras, and contract <code>a + el turismo into <code>al turismo</code></code>."
+      },
+      {
+        "prompt": "¿A qué ___? (dedicarse, vosotros)",
+        "solution": "os dedicáis",
+        "accepted": [
+          "os dedicáis"
+        ],
+        "hint": "The subject is vosotros (Spain); do not forget the accent mark on <code>-áis</code>!",
+        "explanation": "In 2nd-person plural (vosotros), the form is <code>os dedicáis</code> with a mandatory accent on <code>á</code>."
+      },
+      {
+        "prompt": "Carlos y Luis ___ camareros en Barcelona. (ser, zero article)",
+        "solution": "son",
+        "accepted": [
+          "son"
+        ],
+        "hint": "Carlos y Luis = ellos; the profession has no evaluative adjective.",
+        "explanation": "3rd-person plural of ser is <code>son</code>, and unmodified plural professions take no article."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I am Ukrainian (f.) and I am a programmer (f.).",
+        "solution": "Soy ucraniana y soy programadora.",
+        "accepted": [
+          "Soy ucraniana y soy programadora",
+          "Soy ucraniana y programadora.",
+          "Soy ucraniana y programadora",
+          "Yo soy ucraniana y soy programadora."
+        ],
+        "hint": "Keep the nationality lowercase and omit <code>una</code> before the profession after ser.",
+        "explanation": "'ucraniana' is lowercase, and 'programadora' (-or/-ora pattern) follows ser with zero article."
+      },
+      {
+        "prompt": "Claire is French and Paul is English.",
+        "solution": "Claire es francesa y Paul es inglés.",
+        "accepted": [
+          "Claire es francesa y Paul es inglés"
+        ],
+        "hint": "Watch accent marks: feminine 'francesa' drops the tilde, while masculine singular <code>inglés</code> keeps it.",
+        "explanation": "The accent drops when <code>-a</code> is added ('francesa'), whereas masculine singular <code>inglés</code> retains its accent."
+      },
+      {
+        "prompt": "Elena is an excellent teacher.",
+        "solution": "Elena es una profesora excelente.",
+        "accepted": [
+          "Elena es una profesora excelente"
+        ],
+        "hint": "Because 'excelente' qualifies the profession, an indefinite article is needed.",
+        "explanation": "An evaluative adjective ('excelente') triggers the indefinite article <code>una</code>: <code>Elena es una profesora excelente</code>."
+      },
+      {
+        "prompt": "I work in design. (using dedicarse a)",
+        "solution": "Me dedico al diseño.",
+        "accepted": [
+          "Me dedico al diseño",
+          "Yo me dedico al diseño.",
+          "Yo me dedico al diseño"
+        ],
+        "hint": "Use 'dedicarse a' and contract <code>a + el before masculine <code>diseño</code></code>.",
+        "explanation": "Since <code>el diseño</code> is masculine, <code>a + el must contract to <code>al</code></code>: <code>Me dedico al diseño</code>."
+      },
+      {
+        "prompt": "What do you all do for a living? (informal plural, vosotros)",
+        "solution": "¿A qué os dedicáis?",
+        "accepted": [
+          "¿A qué os dedicáis?"
+        ],
+        "hint": "Start with preposition A, include opening/closing ¿ ?, and mark both accents on <code>qué</code> and <code>dedicáis</code>.",
+        "explanation": "The Spain vosotros question is <code>¿A qué os dedicáis?</code> with initial A and two written accents."
+      },
+      {
+        "prompt": "Lukas and Hannah are German.",
+        "solution": "Lukas y Hannah son alemanes.",
+        "accepted": [
+          "Lukas y Hannah son alemanes"
+        ],
+        "hint": "Mixed-gender groups take masculine plural, and <code>alemán</code> drops its accent in the plural.",
+        "explanation": "Use lowercase masculine plural 'alemanes' with no accent mark."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Nationalities by Agreement Group",
+      "items": [
+        {
+          "term": "ucraniano / ucraniana",
+          "meaning": "Ukrainian (-o/-a)"
+        },
+        {
+          "term": "italiano / italiana",
+          "meaning": "Italian (-o/-a)"
+        },
+        {
+          "term": "polaco / polaca",
+          "meaning": "Polish (-o/-a)"
+        },
+        {
+          "term": "español / española",
+          "meaning": "Spanish (consonant + -a)"
+        },
+        {
+          "term": "inglés / inglesa / ingleses",
+          "meaning": "English (tilde drops!)"
+        },
+        {
+          "term": "francés / francesa / franceses",
+          "meaning": "French (tilde drops!)"
+        },
+        {
+          "term": "alemán / alemana / alemanes",
+          "meaning": "German (tilde drops!)"
+        },
+        {
+          "term": "estadounidense (-s)",
+          "meaning": "US American (invariable)"
+        },
+        {
+          "term": "belga (-s)",
+          "meaning": "Belgian (invariable)"
+        },
+        {
+          "term": "marroquí (pl. marroquíes)",
+          "meaning": "Moroccan (invariable)"
+        }
+      ]
+    },
+    {
+      "title": "Professions, dedicarse a & Fields",
+      "items": [
+        {
+          "term": "el programador / la programadora",
+          "meaning": "programmer, developer"
+        },
+        {
+          "term": "el médico / la médica",
+          "meaning": "doctor"
+        },
+        {
+          "term": "el profesor / la profesora",
+          "meaning": "teacher, professor"
+        },
+        {
+          "term": "el ingeniero / la ingeniera",
+          "meaning": "engineer"
+        },
+        {
+          "term": "el abogado / la abogada",
+          "meaning": "lawyer"
+        },
+        {
+          "term": "el / la periodista",
+          "meaning": "journalist (invariable)"
+        },
+        {
+          "term": "¿A qué te dedicas?",
+          "meaning": "What do you do? (tú)"
+        },
+        {
+          "term": "¿A qué os dedicáis?",
+          "meaning": "What do you all do? (vosotros)"
+        },
+        {
+          "term": "Me dedico a la informática / medicina",
+          "meaning": "I work in IT / medicine"
+        },
+        {
+          "term": "Me dedico al diseño / turismo",
+          "meaning": "I work in design / tourism"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Marie es de Francia. Ella es ___.",
+      "options": [
+        "francés",
+        "francesa",
+        "francésa",
+        "Francesa"
+      ],
+      "answer": 1,
+      "why": "'francés' ends in a consonant: add -a for feminine, drop the accent mark, and keep it lowercase — 'francesa'."
+    },
+    {
+      "prompt": "Lukas y Greta son de Alemania. Ellos son ___.",
+      "options": [
+        "alemánes",
+        "alemanas",
+        "alemanes",
+        "alemanos"
+      ],
+      "answer": 2,
+      "why": "A mixed group takes masculine plural (-es) and drops the accent mark from 'alemán': 'alemanes'."
+    },
+    {
+      "prompt": "Tom es de Bélgica. Él es ___.",
+      "options": [
+        "belgo",
+        "belga",
+        "belgas",
+        "bélgico"
+      ],
+      "answer": 1,
+      "why": "'belga' is a gender-invariable nationality ending in -a: identical for both men and women."
+    },
+    {
+      "prompt": "Sofía y Paula son de España. Ellas son ___.",
+      "options": [
+        "españoles",
+        "española",
+        "Españolas",
+        "españolas"
+      ],
+      "answer": 3,
+      "why": "Two women require feminine plural in lowercase: 'españolas'."
+    },
+    {
+      "prompt": "Sarah es de Estados Unidos. Ella es ___.",
+      "options": [
+        "estadounidense",
+        "estadounidensa",
+        "Estadounidense",
+        "estadounidenses"
+      ],
+      "answer": 0,
+      "why": "Nationalities ending in -e are gender-invariable and lowercase: 'estadounidense' (*estadounidensa does not exist)."
+    },
+    {
+      "prompt": "Which sentence is grammatically correct in Spanish?",
+      "options": [
+        "Soy un abogado.",
+        "Soy abogado.",
+        "Me dedico a abogado.",
+        "Él es un periodisto fantástico."
+      ],
+      "answer": 1,
+      "why": "Unmodified professions after ser take zero article ('Soy abogado'). 'dedicarse a' takes a field rather than a job title, and 'periodista' never becomes *periodisto."
+    },
+    {
+      "prompt": "Which option correctly fixes the error in 'Me dedico a el turismo'?",
+      "options": [
+        "Me dedico la turismo.",
+        "Me dedico a turismo.",
+        "Me dedico al turismo.",
+        "Me dedico del turismo."
+      ],
+      "answer": 2,
+      "why": "'dedicarse a' requires a definite article before the field, and a + el always contracts to 'al': 'Me dedico al turismo'."
+    }
+  ],
+  "mission": {
+    "title": "Coworking Professional Self-Introduction in Barcelona",
+    "prompt": "Imagine you are at an international networking meetup at a coworking space in Barcelona. Write a 5-sentence self-introduction in Spanish, then say it aloud without looking at your notes, using ONLY taught verbs (<code>llamarse</code>, <code>apellidarse</code>, <code>ser</code>, <code>dedicarse a</code>). Include a greeting, your full name, your city/country and nationality, your profession, your field of work (or a colleague description with an evaluative adjective), and a polite question back to your partner.",
+    "criteria": [
+      "Contains 5 coherent sentences with paired ¡ ! and ¿ ? punctuation and zero untaught verbs (no tener, estar, trabajar, vivir).",
+      "Nationality is lowercase, agrees with your gender, and drops any masculine-singular accent mark when needed.",
+      "Profession after Soy has no article un/una (or uses un/una only when modified by an evaluative adjective).",
+      "'Me dedico...' uses a la or al (never *a el), and '¿A qué te dedicas?' includes initial A and the tilde on qué."
+    ]
+  }
+}

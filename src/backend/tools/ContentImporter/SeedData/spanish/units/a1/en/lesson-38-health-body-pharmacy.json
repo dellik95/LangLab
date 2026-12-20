@@ -1,0 +1,787 @@
+{
+  "place": "Sevilla, España",
+  "heroImage": "/images/cities/sevilla.webp",
+  "estimatedMinutes": 45,
+  "xpReward": 90,
+  "objectives": [
+    "Name 12+ essential body parts with accurate gender and definite articles (including feminine exception la mano, el <code>oído</code>, el pie) without possessive determiners.",
+    "Accurately use doler (o → ue) on the gustar pattern (me, te, le, nos, os, les + duele / duelen) to describe pain for yourself and others.",
+    "Correctly assign symptoms across tener (fiebre, tos, gripe, alergia, dolor de…), estar (resfriado/a, mareado/a, enfermo/a, mal), and doler.",
+    "Independently describe symptoms to a pharmacist in Spain, understand dosage instructions with tener que / hay que / deber, and know core phrases for Spain's 112 emergency line."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Body Parts with Definite Articles & DOLER (o → ue) on the GUSTAR Model",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-doctor-pharmacy.webp",
+        "caption": "At a neighborhood pharmacy in Triana (Seville): describing aches and symptoms with doler, tener, and estar.",
+        "altText": "Customer talking to a pharmacist inside a Spanish pharmacy"
+      },
+      "notes": [
+        "To say that something hurts in Spanish, you use the verb 'doler' ('to hurt / ache'), which has an o → ue stem change and follows the exact <code>gustar</code> pattern from Lessons 23–24! The grammatical subject is the body part that hurts, while the person feeling pain is marked by an indirect object pronoun (<code>me</code>, <code>te</code>, <code>le</code>, <code>nos</code>, <code>os</code>, <code>les</code>). Unlike English 'My head hurts', Spanish <mark>ALWAYS</mark> uses a definite article (<code>el</code>, <code>la</code>, <code>los</code>, <code>las</code>) before the body part—<mark>NEVER</mark> a possessive (<code>mi</code>, <code>tu</code>, <code>su</code>): <code>Me duele la cabeza</code> (never *Me duele mi cabeza!).",
+        "Match the verb to the hurting body part(s): use singular <code>duele</code> for one body part (<code>Me duele la cabeza</code>, <code>¿Te duele el estómago?</code>, <code>A Carlos le duele la espalda</code>), and plural <code>duelen</code> for plural body parts OR two or more singular body parts together (<code>Me duelen los pies</code>, <code>Nos duelen las piernas</code>, <code>Me duelen la cabeza y la garganta</code>). Add intensity right after <code>duele/duelen</code> with <code>mucho, un poco, bastante</code> (<code>Me duele mucho la garganta</code>).",
+        "<p>Remember three essential vocabulary details:</p><ol><li><code>la mano / las manos</code> ('hand') is a feminine exception from Lesson 06 despite ending in <code>-o</code> (<code>Me duele la mano derecha</code>)</li><li>for earaches and hearing (inner ear), always use <code>el oído</code> (<code>Me duele el oído</code>), while <code>la oreja</code> is the outer ear</li><li><code>el diente</code> is a front tooth, while <code>la muela</code> is a molar—in Spain, a toothache is idiomatically <code>dolor de muelas</code> or <code>me duele una muela</code>.</li></ol><p>When just one of a pair hurts, you can also use <code>un/una</code> (<code>Me duele un pie / una muela</code>) or specify <code>el pie izquierdo</code>.</p>",
+        "Alongside 'doler', Spanish offers an equally natural noun-based way to report an ache: <code>tener dolor de + body part WITH NO ARTICLE</code>! Compare: <code>Me duele la cabeza</code> (with definite article <code>la</code>) and <code>Tengo dolor de cabeza</code> (no article!). Both are heard constantly in Spanish pharmacies and clinics."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Clarifier (optional)",
+            "Pronoun",
+            "+ 1 body part (sg.)",
+            "+ 2+ / plural body parts"
+          ],
+          "rows": [
+            [
+              "(A mí)",
+              "me",
+              "duele la cabeza / el estómago",
+              "duelen los pies / los ojos"
+            ],
+            [
+              "(A ti)",
+              "te",
+              "duele la garganta / el oído",
+              "duelen las piernas / las muelas"
+            ],
+            [
+              "(A él / ella / usted / Ana)",
+              "le",
+              "duele la espalda / el brazo",
+              "duelen los dientes / las manos"
+            ],
+            [
+              "(A nosotros / nosotras)",
+              "nos",
+              "duele la cabeza",
+              "duelen los pies"
+            ],
+            [
+              "(A vosotros / vosotras — Spain)",
+              "os",
+              "duele el estómago",
+              "duelen las piernas"
+            ],
+            [
+              "(A ellos / ellas / ustedes)",
+              "les",
+              "duele la espalda",
+              "duelen los brazos"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hoy me duele mucho la cabeza y también me duele la garganta.",
+          "Today my head hurts a lot and my throat hurts too.",
+          "",
+          "/oj me ˈðwele ˈmutʃo la kaˈβeθa i tamˈbjem me ˈðwele la ɣaɾˈɣanta/"
+        ],
+        [
+          "Después de caminar todo el día por Sevilla, nos duelen mucho los pies.",
+          "After walking all day around Seville, our feet hurt a lot.",
+          "",
+          "/desˈpwez ðe kamiˈnaɾ ˈtoðo el ˈdia poɾ seˈβiʎa noz ˈðwelen ˈmutʃo los pjes/"
+        ],
+        [
+          "A mi padre le duele la espalda cuando trabaja muchas horas con el ordenador.",
+          "My father's back hurts when he works many hours at the computer.",
+          "",
+          "/a mi ˈpaðɾe le ˈðwele la esˈpalda ˈkwando tɾaˈβaxa ˈmutʃas ˈoɾas kon el oɾðenaˈðoɾ/"
+        ],
+        [
+          "Me duelen la garganta y el oído izquierdo.",
+          "My throat and my left ear hurt.",
+          "",
+          "/me ˈðwelen la ɣaɾˈɣanta i el oˈiðo iθˈkjeɾðo/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Common Mistakes with doler & Body Parts",
+        "body": "Never transfer English 'my head' (<em>*Me duele mi cabeza → <code>Me duele la cabeza</code></em>), always match plural body parts (<code>Me duelen los pies</code>, never *Me duele los pies), never invent *Me dolo, and remember feminine <code>la mano</code>!"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Health States (TENER vs. ESTAR), At the Spanish Pharmacy & Emergency 112",
+      "notes": [
+        "<p>Alongside 'doler', Spanish describes symptoms and physical conditions with two clear partner verbs:</p><ol><li><code>TENER + symptom noun</code> (usually <mark>WITHOUT</mark> an indefinite article, unlike English 'a fever / a cough'!): <code>Tengo fiebre, tos, gripe, alergia, dolor de cabeza</code> (with a quantifier: <code>Tengo un poco de fiebre</code>)</li><li><code>ESTAR + adjective or adverb of state</code>: 'Estoy resfriado/a, mareado/a, enfermo/a, mal, regular, mejor'.</li></ol><p><strong>Quick check:</strong> symptom noun → tener; state adjective/adverb → estar!</p>",
+        "Remember one golden rule: health conditions are temporary physical states, so <mark>ALWAYS</mark> use <code>estar</code>, <mark>NEVER</mark> <code>ser</code> (<code>Estoy enfermo / Estoy resfriado</code>, never *Soy enfermo!). Note also <code>estar malo/a</code> vs. <code>estar mal</code>: in Spain, both describe being unwell (<code>Hoy estoy mal</code> = 'Today I feel unwell'; <code>Mi hijo está malo</code> = 'My son is sick'), whereas <code>ser malo</code> means 'to be bad/wicked'!",
+        "In Spain, the neighborhood pharmacy (<code>la farmacia</code>—marked by a glowing green cross) is the first stop for colds, coughs, headaches, or minor cuts. Spanish pharmacists (<code>el/la farmacéutico/a</code>) are highly trained and recommend over-the-counter remedies (<code>sin receta</code>) with dosage instructions. At night and on Sundays, a rotating 24-hour <code>farmacia de guardia</code> is always open in every district (closed pharmacies post the nearest open address on their door). Address pharmacists politely with <code>usted</code>: <code>Necesito algo para la tos</code>, <code>¿Tiene algo para el dolor de cabeza?</code>, <code>¿Necesito receta médica?</code>, <code>¿Cómo tengo que tomar estas pastillas?</code>.",
+        "For urgent medical emergencies (<code>urgencias / la ambulancia</code>), police, or fire anywhere in Spain, call the free 24/7 pan-European number 112. Also learn Spain's specific word <code>la tirita / las tiritas</code> ('Band-Aid / plaster' in es-ES)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Pattern",
+            "Structure",
+            "Key Examples (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "1. DOLER (gustar model)",
+              "me/te/le… + duele(n) + el/la/los/las",
+              "Me duele la cabeza. / Me duelen los pies.",
+              "My head hurts. / My feet hurt."
+            ],
+            [
+              "2. TENER (+ noun)",
+              "tengo/tienes… + noun (no article)",
+              "Tengo fiebre / tos / gripe / alergia / dolor de garganta.",
+              "I have a fever / cough / flu / allergy / sore throat."
+            ],
+            [
+              "3. ESTAR (+ adj./adv.)",
+              "estoy/estás… + adj. (gender/number) / adv.",
+              "Estoy resfriado/a. / Estoy mareado/a. / Estoy mal.",
+              "I have a cold. / I feel dizzy. / I feel unwell."
+            ]
+          ],
+          "readingColumns": [
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, estoy resfriada, tengo mucha tos y un poco de fiebre. ¿Tiene algo para la tos?",
+          "Good morning, I have a cold, a bad cough, and a slight fever. Do you have something for a cough?",
+          "",
+          "/ˈbwenoz ˈðias esˈtoj resˈfɾjaða ˈteŋɡo ˈmutʃa tos i um ˈpoko ðe ˈfjeβɾe ˈtjene ˈalɣo ˈpaɾa la tos/"
+        ],
+        [
+          "Tiene que tomar una pastilla cada ocho horas después de comer y debe beber mucha agua.",
+          "You have to take one pill every eight hours after eating and you should drink plenty of water.",
+          "",
+          "/ˈtjene ke toˈmaɾ ˈuna pasˈtiʎa ˈkaða ˈotʃo ˈoɾaz ðesˈpwez ðe koˈmeɾ i ˈdeβe βeˈβeɾ ˈmutʃa ˈaɣwa/"
+        ],
+        [
+          "¡Es una urgencia! Llamo al 112: necesito una ambulancia en la calle Betis, número 14.",
+          "It's an emergency! I'm calling 112: I need an ambulance at Calle Betis, number 14.",
+          "",
+          "/es ˈuna uɾˈxenθja ˈʎamo al ˈθjento ˈðoθe neθeˈsito ˈuna ambuˈlanθja en la ˈkaʎe ˈβetis ˈnumeɾo kaˈtoɾθe/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Omit 'una' Before fiebre/tos & Never Use ser for Illness!",
+        "body": "Say <code>Tengo fiebre y tos</code> (unlike English 'a fever / a cough', Spanish drops <code>una</code>) and <code>Estoy enfermo / Estoy resfriada</code> (always <code>estar</code> for health states, agreeing the adjective for gender)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: Body Parts, Symptoms & Pharmacy",
+      "notes": [
+        "Learn 22 essential words for body parts, symptoms, and Spanish pharmacies with European Spanish (es-ES) IPA. Listen for <code>/θ/</code> in <code>la cabeza</code>, <code>el brazo</code>, <code>la farmacia</code>, <code>la receta</code>, 'urgencias', and <code>la ambulancia</code>, and <code>/x/</code> in <code>el ojo</code>, <code>la alergia</code>, and <code>el jarabe</code>.",
+        "While <code>el resfriado</code> can be used as a noun (<code>Tengo un resfriado</code>), Spaniards most naturally describe a cold with the adjective phrase <code>Estoy resfriado / resfriada</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la cabeza",
+              "head",
+              "noun (f)",
+              "/la kaˈβeθa/",
+              "Me duele la cabeza desde esta mañana."
+            ],
+            [
+              "la garganta",
+              "throat",
+              "noun (f)",
+              "/la ɣarˈɣanta/",
+              "Tengo dolor de garganta."
+            ],
+            [
+              "el estómago",
+              "stomach",
+              "noun (m)",
+              "/el esˈtomaɣo/",
+              "Me duele el estómago hoy."
+            ],
+            [
+              "la espalda",
+              "back",
+              "noun (f)",
+              "/la esˈpalda/",
+              "A mi padre le duele la espalda."
+            ],
+            [
+              "el oído",
+              "ear (inner / earache)",
+              "noun (m)",
+              "/el oˈiðo/",
+              "Me duele mucho el oído izquierdo."
+            ],
+            [
+              "el ojo (pl. los ojos)",
+              "eye",
+              "noun (m)",
+              "/el ˈoxo/",
+              "Me duelen los ojos de mirar el ordenador."
+            ],
+            [
+              "el diente / la muela",
+              "tooth / molar",
+              "noun (m / f)",
+              "/el ˈdjente / la ˈmwela/",
+              "Me duele una muela; tengo que ir al dentista."
+            ],
+            [
+              "el brazo",
+              "arm",
+              "noun (m)",
+              "/el ˈβraθo/",
+              "Me duele el brazo derecho."
+            ],
+            [
+              "la mano (feminine!)",
+              "hand",
+              "noun (f)",
+              "/la ˈmano/",
+              "Me lavo las manos antes de comer."
+            ],
+            [
+              "la pierna",
+              "leg",
+              "noun (f)",
+              "/la ˈpjerna/",
+              "Nos duelen las piernas después del paseo."
+            ],
+            [
+              "el pie (pl. los pies)",
+              "foot (pl. feet)",
+              "noun (m)",
+              "/el pje/",
+              "Me duelen los pies con estos zapatos."
+            ],
+            [
+              "doler (o → ue)",
+              "to hurt, to ache (gustar model)",
+              "verb (-er)",
+              "/doˈler/",
+              "¿Dónde te duele exactamente?"
+            ],
+            [
+              "la fiebre",
+              "fever",
+              "noun (f)",
+              "/la ˈfjeβre/",
+              "Hoy tengo fiebre y estoy en la cama."
+            ],
+            [
+              "la tos",
+              "cough",
+              "noun (f)",
+              "/la tos/",
+              "Necesito un jarabe para la tos."
+            ],
+            [
+              "estar resfriado/a",
+              "to have a cold",
+              "phrase",
+              "/esˈtar resˈfɾjaðo/",
+              "Estoy muy resfriada esta semana."
+            ],
+            [
+              "la gripe / la alergia",
+              "flu / allergy",
+              "nouns (f)",
+              "/la ˈɣripe / la aˈlerxja/",
+              "En primavera tengo alergia al polen."
+            ],
+            [
+              "estar mareado/a",
+              "to feel dizzy / nauseous",
+              "phrase",
+              "/esˈtar mareˈaðo/",
+              "Estoy un poco mareada; necesito sentarme."
+            ],
+            [
+              "la farmacia",
+              "pharmacy",
+              "noun (f)",
+              "/la farˈmaθja/",
+              "Hay una farmacia de guardia en esta calle."
+            ],
+            [
+              "la receta (médica)",
+              "(medical) prescription",
+              "noun (f)",
+              "/la reˈθeta/",
+              "¿Necesito receta para estas pastillas?"
+            ],
+            [
+              "la pastilla / el jarabe",
+              "pill / (cough) syrup",
+              "nouns (f / m)",
+              "/la pasˈtiʎa / el xaˈraβe/",
+              "Este jarabe es muy bueno para la tos."
+            ],
+            [
+              "la crema / la tirita",
+              "cream / Band-Aid, plaster (Spain)",
+              "nouns (f)",
+              "/la ˈkrema / la tiˈrita/",
+              "Quiero una caja de tiritas, por favor."
+            ],
+            [
+              "urgencias / la ambulancia",
+              "ER, emergencies / ambulance",
+              "nouns (f, pl / f)",
+              "/urˈxenθjas / ambuˈlanθja/",
+              "Para urgencias en España hay que llamar al 112."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spain Essentials: 'la tirita' & 'farmacia de guardia'",
+        "body": "European Spanish uses <code>la tirita / las tiritas</code> for Band-Aids/plasters. If you ever need medicine overnight or on a Sunday, look for the <code>farmacia de guardia</code> (24-hour duty pharmacy) posted on the door of any closed pharmacy."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 1: At a Pharmacy in Triana (Seville)",
+      "notes": [
+        "Andrii visits a neighborhood pharmacy in Seville's Triana district. This realistic exchange weaves together all three health frameworks (estoy resfriado, tengo mucha tos, me duelen la cabeza y la garganta) plus Module 12's obligation structures (tiene que tomar, hay que tomar, no debe hacer deporte).",
+        "Notice plural <code>me duelen mucho la cabeza y la garganta</code>: two singular nouns joined together form a plural subject, requiring <code>duelen</code>!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Farmacéutica",
+          "target": "¡Buenos días! Dígame, ¿en qué puedo ayudar?",
+          "translation": "Good morning! Tell me, how can I help?",
+          "note": "Polite formal greeting with usted (<code>Dígame</code>)."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Buenos días. Hoy estoy bastante mal. Creo que estoy resfriado: tengo mucha tos, un poco de fiebre y me duelen mucho la cabeza y la garganta.",
+          "translation": "Good morning. Today I feel pretty unwell. I think I have a cold: I have a bad cough, a slight fever, and my head and throat hurt a lot.",
+          "note": "All 3 patterns together: estar (resfriado), tener (tos, fiebre), doler (duelen for 2 body parts!)."
+        },
+        {
+          "speaker": "Farmacéutica",
+          "target": "Vaya, lo siento. ¿Tiene alergia a algún medicamento?",
+          "translation": "Oh dear, I'm sorry. Do you have an allergy to any medication?",
+          "note": "Standard pharmacist safety check in usted."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "No, no tengo ninguna alergia. ¿Tiene algo para el dolor de garganta y la fiebre? ¿Necesito receta médica?",
+          "translation": "No, I don't have any allergies. Do you have something for a sore throat and fever? Do I need a medical prescription?",
+          "note": "Key pharmacy formulas: <code>¿Tiene algo para…?</code>, <code>¿Necesito receta médica?</code>."
+        },
+        {
+          "speaker": "Farmacéutica",
+          "target": "Para estos síntomas no necesita receta. Le recomiendo estas pastillas para la fiebre y el dolor de cabeza, y este jarabe para la tos.",
+          "translation": "For these symptoms you don't need a prescription. I recommend these pills for the fever and headache, and this syrup for the cough.",
+          "note": "Pharmacy nouns: 'receta', 'pastillas', 'jarabe'."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Muchas gracias. ¿Cómo tengo que tomar estas pastillas?",
+          "translation": "Thank you very much. How do I have to take these pills?",
+          "note": "Asking for dosage with <code>tener que</code> (L36)."
+        },
+        {
+          "speaker": "Farmacéutica",
+          "target": "Tiene que tomar una pastilla cada ocho horas, siempre después de comer. Y con el jarabe, hay que tomar una cucharada por la mañana y otra por la noche.",
+          "translation": "You have to take one pill every eight hours, always after eating. And with the syrup, one must take one spoonful in the morning and another at night.",
+          "note": "Recycles L36: <code>Tiene que tomar</code> (personal usted) + <code>hay que tomar</code> (general instruction)."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "¡Perfecto! ¿Puedo hacer deporte mañana o debo descansar?",
+          "translation": "Perfect! Can I do sports tomorrow or should I rest?",
+          "note": "Asking permission and advice: <code>¿Puedo… o debo…?</code>."
+        },
+        {
+          "speaker": "Farmacéutica",
+          "target": "Con fiebre no debe hacer deporte ni salir con el aire frío. Debe beber mucha agua, descansar en casa y quedarse tranquilo dos o tres días. Si la fiebre sube mucho o si está muy mareado, tiene que ir al médico.",
+          "translation": "With a fever you shouldn't exercise or go out in the cold air. You should drink lots of water, rest at home, and take it easy for two or three days. If the fever gets very high or you feel very dizzy, you have to see a doctor.",
+          "note": "Advice with 'no debe / debe' (no que!) + <code>estar mareado</code>."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Entendido, muchas gracias. También necesito una caja de tiritas, por favor. ¿Cuánto es todo?",
+          "translation": "Understood, thank you very much. I also need a box of Band-Aids, please. How much is everything?",
+          "note": "Spain's word 'tiritas' (Band-Aids) + <code>¿Cuánto es todo?</code>."
+        },
+        {
+          "speaker": "Farmacéutica",
+          "target": "Son doce euros con cuarenta céntimos. ¿Paga con tarjeta o en efectivo?",
+          "translation": "That's twelve euros and forty cents. Are you paying by card or in cash?",
+          "note": "Recycles euro prices and payment from Modules 9–10."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Con tarjeta, por favor.",
+          "translation": "By card, please.",
+          "note": "Paying by card."
+        },
+        {
+          "speaker": "Farmacéutica",
+          "target": "Muy bien, aquí tiene su recibo. ¡Mucho ánimo y a descansar!",
+          "translation": "Very good, here is your receipt. Hang in there and get some rest!",
+          "note": "Warm Spanish sign-off: <code>¡Mucho ánimo y a descansar!</code>."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "All of Module 12 Working Together",
+        "body": "Notice how seamlessly the recent lessons connect: health frameworks (L38) + dosage guidance with <code>tiene que / hay que / debe</code> (L36) + 'quedarse tranquilo' (L35)."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Traveler's Guide in Spain: Emergency Number 112",
+      "notes": [
+        "Across all of Spain, the single free emergency number is 112 (ciento doce). It operates 24 hours a day, every day of the year from any phone to request an ambulance (<code>una ambulancia</code>), the police (<code>la policía</code>), or the fire department (<code>los bomberos</code>).",
+        "If someone has an accident, feels very dizzy, or is in severe pain, you must call 112 immediately, speak slowly (<code>hablar despacio</code>), and give three essential pieces of information. For minor issues (headache, cough, a cold, or a small cut), there is no need to call 112 (<code>no hace falta llamar al 112</code>—a natural conversational equivalent of <code>no hay que</code>): go to a pharmacy (<code>la farmacia</code>) or local health clinic (<code>centro de salud</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Step When Calling 112",
+            "Phrase in Spanish (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "1. Where you are (address)",
+              "Estoy en Sevilla, en la calle San Jacinto, número 20.",
+              "I am in Seville, at Calle San Jacinto, number 20."
+            ],
+            [
+              "2. What is happening (emergency)",
+              "Es una urgencia médica. Una persona está muy mal y necesita una ambulancia.",
+              "It is a medical emergency. Someone is very unwell and needs an ambulance."
+            ],
+            [
+              "3. Your name & phone number",
+              "Me llamo… y mi número de móvil es…",
+              "My name is… and my mobile number is…"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Where to Go: 112 vs. farmacia / centro de salud",
+        "body": "Reserve 112 strictly for genuine emergencies ('urgencias'). For everyday colds, coughs, or headaches, Spain's local 'farmacia' or neighborhood <code>centro de salud</code> is the right first stop."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "me duele",
+      "me duelen",
+      "la cabeza",
+      "la garganta",
+      "el estómago",
+      "la espalda",
+      "la mano",
+      "tener fiebre",
+      "tener tos",
+      "estar resfriado/a",
+      "estar mareado/a",
+      "la farmacia"
+    ],
+    "gaps": [
+      {
+        "prompt": "Hoy no ___ bien y creo que estoy resfriado. (estar, yo)",
+        "solution": "estoy",
+        "accepted": [
+          "estoy"
+        ],
+        "hint": "Overall physical wellbeing (bien/mal) always uses estar.",
+        "explanation": "Physical state and feeling well/unwell take <code>estar</code>: <code>Hoy no estoy bien</code>."
+      },
+      {
+        "prompt": "___ gripe y mucha tos desde esta mañana. (tener, yo)",
+        "solution": "Tengo",
+        "accepted": [
+          "Tengo",
+          "tengo"
+        ],
+        "hint": "Symptom nouns (gripe, tos, fiebre) take the verb tener.",
+        "explanation": "Use <code>tener</code> without an indefinite article for symptom nouns: <code>Tengo gripe y mucha tos</code>."
+      },
+      {
+        "prompt": "Me ___ mucho la cabeza y la garganta. (doler)",
+        "solution": "duelen",
+        "accepted": [
+          "duelen"
+        ],
+        "hint": "Count the body parts: la cabeza + la garganta = two parts (plural!).",
+        "explanation": "Two singular nouns together form a plural compound subject, requiring <code>duelen</code>."
+      },
+      {
+        "prompt": "A mi padre le ___ la espalda cuando trabaja con el ordenador. (doler)",
+        "solution": "duele",
+        "accepted": [
+          "duele"
+        ],
+        "hint": "la espalda is one singular body part; remember the o → ue stem change.",
+        "explanation": "A single body part takes singular <code>duele</code>: <code>le duele la espalda</code>."
+      },
+      {
+        "prompt": "Para la fiebre, usted ___ tomar una pastilla cada ocho horas. (tener que)",
+        "solution": "tiene que",
+        "accepted": [
+          "tiene que"
+        ],
+        "hint": "Formal usted form for a personal dosage instruction (<code>tener + que</code>).",
+        "explanation": "For <code>usted</code>, <code>tener que</code> conjugates as <code>tiene que tomar</code>."
+      },
+      {
+        "prompt": "Y también usted ___ beber mucha agua y descansar en la cama. (deber)",
+        "solution": "debe",
+        "accepted": [
+          "debe"
+        ],
+        "hint": "Pharmacist's recommendation in usted using deber (NO que!).",
+        "explanation": "For advice in <code>usted</code>, use 'debe' directly before the infinitive (no <code>que</code>)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "My back hurts and my feet hurt.",
+        "solution": "Me duele la espalda y me duelen los pies.",
+        "accepted": [
+          "Me duele la espalda y me duelen los pies.",
+          "A mí me duele la espalda y me duelen los pies."
+        ],
+        "hint": "Singular duele la espalda + plural duelen los pies (with definite articles!).",
+        "explanation": "Match the verb to each body part and use definite articles <code>la</code> and <code>los</code>, never <code>mi/mis</code>."
+      },
+      {
+        "prompt": "Today Elena feels dizzy and has a slight fever.",
+        "solution": "Hoy Elena está mareada y tiene un poco de fiebre.",
+        "accepted": [
+          "Hoy Elena está mareada y tiene un poco de fiebre."
+        ],
+        "hint": "State (mareada, feminine!) → estar; symptom noun (un poco de fiebre) → tener.",
+        "explanation": "Combine <code>estar mareada</code> (agreeing with Elena) and <code>tiene un poco de fiebre</code>."
+      },
+      {
+        "prompt": "My throat and my hand hurt a lot. (start with A mí me…)",
+        "solution": "A mí me duelen mucho la garganta y la mano.",
+        "accepted": [
+          "A mí me duelen mucho la garganta y la mano.",
+          "Me duelen mucho la garganta y la mano."
+        ],
+        "hint": "Two body parts → duelen; definite articles (no mi!); feminine exception la mano!",
+        "explanation": "Applies all three rules: plural <code>duelen</code> (2 parts), definite articles <code>la</code>, and feminine <code>la mano</code>."
+      },
+      {
+        "prompt": "Do you (formal) have something for a cough? Do I need a medical prescription?",
+        "solution": "¿Tiene algo para la tos? ¿Necesito receta médica?",
+        "accepted": [
+          "¿Tiene algo para la tos? ¿Necesito receta médica?",
+          "¿Tiene algo para la tos? ¿Necesito receta?"
+        ],
+        "hint": "Address the pharmacist with usted: <code>¿Tiene algo para la tos?</code> <code>¿Necesito receta médica?</code>",
+        "explanation": "Standard polite questions at a Spanish pharmacy."
+      },
+      {
+        "prompt": "In an emergency in Spain, you must call 112. (general rule)",
+        "solution": "En una urgencia en España hay que llamar al 112.",
+        "accepted": [
+          "En una urgencia en España hay que llamar al 112.",
+          "Para urgencias en España hay que llamar al 112."
+        ],
+        "hint": "Impersonal general rule = hay que llamar al 112.",
+        "explanation": "Express a universal rule across Spain with impersonal <code>hay que llamar al 112</code>."
+      },
+      {
+        "prompt": "My son has a cold and has a stomachache.",
+        "solution": "Mi hijo está resfriado y tiene dolor de estómago.",
+        "accepted": [
+          "Mi hijo está resfriado y tiene dolor de estómago.",
+          "Mi hijo está resfriado y le duele el estómago."
+        ],
+        "hint": "Has a cold = estar resfriado; stomachache = tener dolor de <code>estómago</code> (no article!).",
+        "explanation": "Clear contrast: <code>está resfriado</code> (state adjective) and <code>tiene dolor de estómago</code> (symptom noun)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Body Parts & the DOLER Structure",
+      "items": [
+        {
+          "term": "me / te / le / nos / os / les + duele / duelen",
+          "meaning": "my / your / his… hurts (sg.) / hurt (pl. or 2+ body parts)"
+        },
+        {
+          "term": "la cabeza · la garganta · el estómago · la espalda",
+          "meaning": "head · throat · stomach · back (always with definite article!)"
+        },
+        {
+          "term": "el oído · el ojo (los ojos) · el diente / la muela",
+          "meaning": "inner ear · eye · tooth / molar"
+        },
+        {
+          "term": "el brazo · la mano · la pierna · el pie (los pies)",
+          "meaning": "arm · hand (feminine!) · leg · foot"
+        },
+        {
+          "term": "tener dolor de + body part (no article)",
+          "meaning": "to have a(n) …-ache (Tengo dolor de cabeza / de garganta.)"
+        },
+        {
+          "term": "Me duele la cabeza (NOT mi cabeza!)",
+          "meaning": "use definite articles el/la/los/las with doler, never mi/tu/su"
+        }
+      ]
+    },
+    {
+      "title": "Symptoms (TENER / ESTAR), Pharmacy & 112",
+      "items": [
+        {
+          "term": "tener fiebre / tos / gripe / alergia",
+          "meaning": "to have a fever / cough / flu / allergy (no indefinite article!)"
+        },
+        {
+          "term": "estar resfriado/a · mareado/a · enfermo/a · mal / mejor",
+          "meaning": "to have a cold · feel dizzy · be sick · feel unwell / better (always estar!)"
+        },
+        {
+          "term": "la farmacia · la farmacia de guardia · la receta médica",
+          "meaning": "pharmacy · 24-hour duty pharmacy · medical prescription"
+        },
+        {
+          "term": "la pastilla · el jarabe · la crema · la tirita",
+          "meaning": "pill · syrup · cream · Band-Aid / plaster (Spain)"
+        },
+        {
+          "term": "¿Tiene algo para…? · ¿Necesito receta?",
+          "meaning": "Do you have something for…? · Do I need a prescription?"
+        },
+        {
+          "term": "¿Cómo tengo que tomar…?",
+          "meaning": "How do I have to take…?"
+        },
+        {
+          "term": "el 112 · urgencias · la ambulancia",
+          "meaning": "Spain's universal emergency number · ER / emergencies · ambulance"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Fill in the blank: 'Hoy a mí ___ mucho la cabeza.'",
+      "options": [
+        "me duelen",
+        "me duele",
+        "me dolo",
+        "estoy doliendo"
+      ],
+      "answer": 1,
+      "why": "'la cabeza' is singular and 'doler (o → ue)' follows the 'gustar' pattern, so 'me duele' is correct."
+    },
+    {
+      "prompt": "Fill in the blank: 'Después de caminar por el centro, ___ los pies.'",
+      "options": [
+        "nos duele",
+        "nos duelen",
+        "nosotros duelen",
+        "nos dolen"
+      ],
+      "answer": 1,
+      "why": "'los pies' is plural, requiring plural 'duelen' with the indirect pronoun 'nos'."
+    },
+    {
+      "prompt": "Choose the correct option: 'A Sofía le duele ___ porque estudia con el ordenador todo el día.'",
+      "options": [
+        "su espalda",
+        "el espalda",
+        "la espalda",
+        "espalda"
+      ],
+      "answer": 2,
+      "why": "Body parts with 'doler' always take a definite article (never possessive 'su'), and 'espalda' is feminine ('la espalda')."
+    },
+    {
+      "prompt": "Fill in the blank: 'Me ___ la garganta y el oído izquierdo.'",
+      "options": [
+        "duelen",
+        "duele",
+        "dole",
+        "tengo"
+      ],
+      "answer": 0,
+      "why": "Two singular body parts joined together ('la garganta y el oído izquierdo') form a plural subject → 'duelen'."
+    },
+    {
+      "prompt": "Which sentence is completely error-free?",
+      "options": [
+        "Mi hermana soy resfriada y tiene una fiebre.",
+        "Mi hermana es resfriada y está fiebre.",
+        "Mi hermana tiene resfriada y está fiebre.",
+        "Mi hermana está resfriada y tiene fiebre."
+      ],
+      "answer": 3,
+      "why": "Health states always take 'estar' ('está resfriada'), while symptom nouns take 'tener' without 'una' ('tiene fiebre')."
+    },
+    {
+      "prompt": "Choose the grammatically correct sentence for 'My right hand hurts':",
+      "options": [
+        "Me duele el mano derecha.",
+        "Me duele la mano derecha.",
+        "Me duele mi mano derecha.",
+        "Me duelen la mano derecha."
+      ],
+      "answer": 1,
+      "why": "'la mano' is a classic feminine exception, and 'doler' requires the definite article 'la' plus singular 'duele'."
+    },
+    {
+      "prompt": "What is the single free 24/7 emergency number across all of Spain?",
+      "options": [
+        "911",
+        "103",
+        "112",
+        "999"
+      ],
+      "answer": 2,
+      "why": "Across Spain (and the EU), 112 is the universal free 24/7 number for ambulance, police, and fire services."
+    }
+  ],
+  "mission": {
+    "title": "Module 12 Capstone: At a Pharmacy in Seville + Message to a Friend",
+    "prompt": "Complete this 2-part capstone task (8–10 sentences total) and read both parts aloud. Part A (Pharmacy dialogue—4–5 lines): walk into a pharmacy in Seville, describe at least 3 symptoms using all three frameworks (doler, tener, and estar), ask if you need a prescription and how to take the medicine, and write the pharmacist's reply using tener que or deber. Part B (Message to a friend—4–5 sentences): tell a friend what you are doing right now (<code>estar + gerundio</code>), cancel tonight's plan (no voy a poder…), and propose a new plan for next week (<code>ir a + infinitivo or ¿Quedamos…?</code>).",
+    "criteria": [
+      "Part A uses all 3 health frameworks—doler (with definite articles, never mi/tu/su!), tener, and estar—plus questions about prescription/dosage and the pharmacist's guidance with tener que or deber.",
+      "Part B includes a right-now action (estar + gerundio), a canceled evening plan (no voy a poder…), and a new plan for next week (ir a + infinitivo or ¿Quedamos…?).",
+      "Stays strictly within A1 grammar: zero past tenses, zero subjunctive forms, and no possessive determiners before body parts."
+    ]
+  }
+}

@@ -66,7 +66,7 @@ public sealed class ViewAndAuditAdminUserCommandHandler(
                 lp.LevelScale,
                 lp.LevelCode,
                 lp.OnboardingStep.ToString(),
-                lp.DailyMinutes,
+                lp.DailyGoalPoints,
                 lp.CompletedAtUtc))
             .ToArray();
 

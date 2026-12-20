@@ -44,7 +44,7 @@ public static partial class AiEndpoints
             var outcome = await handler.HandleAsync(
                 userId,
                 req,
-                ctx.DailyMinutes,
+                ctx.DailyGoalPoints,
                 ctx.ActiveTargetLanguage,
                 traceId,
                 ct,

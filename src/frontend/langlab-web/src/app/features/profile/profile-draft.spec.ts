@@ -27,7 +27,7 @@ it('preserves local fields without re-enabling a concurrent unsubscribe or trunc
 });
 
 it('keeps absent optional profile fields absent and rebases only edited fields', () => {
-  const base = { ...toProfileDraft(), displayName: 'Student', uiLocale: 'uk', timezone: 'UTC', levelCode: 'legacy', dailyMinutes: '22' };
+  const base = { ...toProfileDraft(), displayName: 'Student', uiLocale: 'uk', timezone: 'UTC', levelCode: 'legacy', dailyGoalPoints: '50' };
   const draft = rebaseDraft(base, { ...base, displayName: ' Learner ' }, { ...base, uiLocale: 'en' });
   expect(JSON.parse(JSON.stringify(toProfileRequest(draft, { ...base, uiLocale: 'en' }, 8)))).toEqual({
     expectedVersion: 8, displayName: 'Learner', timezone: 'UTC', theme: 'System',

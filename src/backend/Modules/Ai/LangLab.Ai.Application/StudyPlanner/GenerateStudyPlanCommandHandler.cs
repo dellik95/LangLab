@@ -29,7 +29,7 @@ public sealed class GenerateStudyPlanCommandHandler(
     public async Task<Outcome<StudyPlansOverviewDto>> HandleAsync(
         Guid userId,
         GenerateStudyPlanRequest request,
-        int profileDailyMinutes,
+        int dailyGoalPoints,
         string? defaultTargetLanguage,
         string traceId,
         CancellationToken cancellationToken = default,
@@ -47,7 +47,7 @@ public sealed class GenerateStudyPlanCommandHandler(
 
         var locale = string.Equals(request.InstructionLocale?.Trim(), "en", StringComparison.OrdinalIgnoreCase) ? "en" : "uk";
         var levelCode = NormalizeLevel(request.LevelCode);
-        var dailyMinutes = Math.Clamp(request.DailyMinutesOverride ?? profileDailyMinutes, 5, 120);
+        var dailyMinutes = ResolveDailyMinutes(request.DailyMinutesOverride, dailyGoalPoints);
         var focusGoal = (request.FocusGoal ?? string.Empty).Trim();
         var effectiveGoals = LearningGoalCatalog.ResolveEffectiveGoals(profileGoals, profileInterests);
         if (string.IsNullOrWhiteSpace(focusGoal) && effectiveGoals.Count > 0)

@@ -116,18 +116,19 @@
               />
             }
           </div>
-          <div class="grid gap-2 sm:grid-cols-2">
+          <div class="space-y-2">
             <ll-select
               size="sm"
               [options]="quizAnswerOptions(q.options)"
               [value]="'' + q.answer"
               (valueChange)="updateQuizAnswer(qIdx, $event)"
             />
-            <ll-input
-              size="sm"
+            <ll-rich-text-editor
+              [compact]="true"
               [value]="q.why"
-              (valueChange)="updateQuizQuestion(qIdx, 'why', $event)"
               [placeholder]="'editor.explanation' | t"
+              [ariaLabel]="'editor.explanation' | t"
+              (valueChange)="updateQuizQuestion(qIdx, 'why', $event)"
             />
           </div>
         </div>
@@ -148,11 +149,11 @@
         (valueChange)="updateMission('title', $event)"
         [placeholder]="'editor.missionTitle' | t"
       />
-      <ll-textarea
-        [rows]="2"
+      <ll-rich-text-editor
         [value]="store.doc().mission.prompt"
-        (valueChange)="updateMission('prompt', $event)"
         [placeholder]="'editor.missionBody' | t"
+        [ariaLabel]="'editor.missionBody' | t"
+        (valueChange)="updateMission('prompt', $event)"
       />
       <ll-textarea
         [rows]="2"

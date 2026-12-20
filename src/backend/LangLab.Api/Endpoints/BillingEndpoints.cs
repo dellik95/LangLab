@@ -1,3 +1,6 @@
+using LangLab.BuildingBlocks.Domain.ValueObjects;
+using LangLab.BuildingBlocks.Application.Configuration;
+using Microsoft.Extensions.Options;
 using LangLab.Billing.Application.Checkout;
 using LangLab.Billing.Application.Webhooks;
 using LangLab.Billing.Application.Subscriptions;
@@ -51,16 +54,15 @@ public static class BillingEndpoints
             ICurrentUser currentUser,
             ClaimsPrincipal principal,
             CreateCheckoutSessionCommandHandler handler,
-            IConfiguration configuration,
+            IOptions<PublicAppOptions> publicApp,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
             var email = principal.FindFirstValue(ClaimTypes.Email) ?? "learner@langlab.local";
             var name = principal.FindFirstValue(ClaimTypes.Name) ?? email;
-            var baseUrl = configuration["PublicApp:BaseUrl"] ?? "http://localhost:4200";
-            var rawIp = httpContext.Connection.RemoteIpAddress?.ToString();
-            var maskedIp = rawIp is not null && rawIp.Contains('.') ? string.Join('.', rawIp.Split('.').Take(3)) + ".0" : rawIp;
+            var baseUrl = publicApp.Value.BaseUrl.TrimEnd('/');
+            var maskedIp = IpAddressMask.Mask(httpContext.Connection.RemoteIpAddress?.ToString());
 
             httpContext.Response.Headers.CacheControl = "no-store";
             var outcome = await handler.HandleAsync(userId, email, name, request, maskedIp, baseUrl, idempotencyKey, ct);
@@ -75,11 +77,11 @@ public static class BillingEndpoints
             ICurrentUser currentUser,
             CreatePortalSessionCommandHandler handler,
             HttpContext httpContext,
-            IConfiguration configuration,
+            IOptions<PublicAppOptions> publicApp,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var baseUrl = configuration["PublicApp:BaseUrl"] ?? "http://localhost:4200";
+            var baseUrl = publicApp.Value.BaseUrl.TrimEnd('/');
             var portal = await handler.HandleAsync(userId, baseUrl, ct);
             return portal.ToHttpResult(httpContext, Results.Ok);
         })

@@ -101,21 +101,12 @@ public sealed class EfContentImportRepository(ContentDbContext dbContext,
             where m.CourseId == courseId
             select l).ToListAsync(cancellationToken);
 
-    public async Task<IReadOnlyDictionary<Guid, ImportMap>> FindImportMapsByTargetIdsAsync(
-        IReadOnlyCollection<Guid> targetIds,
-        CancellationToken cancellationToken = default)
-    {
-        if (targetIds.Count == 0)
-        {
-            return new Dictionary<Guid, ImportMap>();
-        }
-
-        var maps = await dbContext.ImportMaps
-            .Where(m => targetIds.Contains(m.TargetId))
+    public async Task<IReadOnlyList<ImportMap>> FindImportMapsBySourceKeysAsync(
+        IReadOnlyCollection<string> sourceKeys,
+        CancellationToken cancellationToken = default) =>
+        await dbContext.ImportMaps
+            .Where(m => sourceKeys.Contains(m.SourceKey))
             .ToListAsync(cancellationToken);
-
-        return maps.GroupBy(m => m.TargetId).ToDictionary(g => g.Key, g => g.First());
-    }
 
     public async Task<IReadOnlyList<ImportImage>> FindImagesAsync(string language, CancellationToken ct) =>
         await dbContext.MediaAssets.AsNoTracking()

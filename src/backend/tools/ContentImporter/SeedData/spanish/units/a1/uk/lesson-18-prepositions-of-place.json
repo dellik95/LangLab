@@ -1,0 +1,837 @@
+{
+  "place": "Cuenca, España",
+  "heroImage": "/images/cities/cuenca.webp",
+  "estimatedMinutes": 40,
+  "xpReward": 80,
+  "objectives": [
+    "Уживати 15 просторових прийменників і фраз (en, sobre, encima de, debajo de, delante de, <code>detrás</code> de, al lado de, a la derecha/izquierda de, entre ... y ..., enfrente de, cerca/lejos de, dentro/fuera de) для точного опису розташування.",
+    "Автоматично застосовувати обов’язкове злиття <code>de + el = del перед іменниками чоловічог</code>о роду однини (delante del <code>sofá</code>, debajo del escritorio) та ніколи не додавати de після entre.",
+    "Розрізняти й правильно вимовляти три просторові прислівники <code>aquí</code>, <code>ahí</code> та <code>allí</code> з обов’язковими тильдами (і не плутати <code>ahí</code> з дієсловом hay).",
+    "Використовувати 18 нових слів інтер’єру й повсякденних речей (suelo, pared, techo, esquina, alfombra, espejo, cuadro, planta, <code>cojín</code>, llave, <code>móvil</code>, mochila, ordenador, mesilla, <code>sillón</code>).",
+    "Описати розташування меблів у кімнаті та допомогти співрозмовнику знайти загублену річ у квартирі."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "15 просторових прийменників і обов’язкове злиття de + el = del",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-spanish-apartment.webp",
+        "caption": "Точне планування кімнати в іспанській квартирі: пояснюємо, де стоять меблі й де лежать ключі та телефон.",
+        "altText": "Інтер’єр вітальні іспанської квартири з диваном, столом, картиною й кімнатними рослинами"
+      },
+      "notes": [
+        "В Уроках 12 і 17 ви вже використовували загальний прийменник <code>en</code> (<code>La lámpara está en el salón</code>). Щоб уточнити позицію предмета відносно інших меблів, іспанська використовує 3 прості прийменники без de (<code>en</code>, <code>sobre</code>, <code>entre ... y ...</code>) та 12 складених фраз із <code>de</code> (<code>encima de</code>, <code>debajo de</code>, <code>delante de</code>, <code>detrás de</code>, <code>al lado de</code>, <code>a la derecha de</code>, <code>a la izquierda de</code>, <code>enfrente de</code>, <code>cerca de</code>, <code>lejos de</code>, <code>dentro de</code>, <code>fuera de</code>). Вони однаково добре працюють і з <code>estar</code> (конкретний предмет: <code>Las llaves están encima de la mesa</code>), і з <code>hay</code> (наявність: <code>Debajo de la cama hay una mochila</code>).",
+        "Обов’язкове злиття <code>de + el = del</code>: щоразу, коли після локативної фрази на <code>de</code> стоїть артикль чоловічого роду однини <code>el</code>, вони <mark>ЗАВЖДИ</mark> зливаються в <code>del</code>: <code>delante del sofá</code>, <code>debajo del escritorio</code>, <code>al lado del armario</code> (тут навіть два злиття: <code>a+el=al і de+el=del!</code>), <code>a la izquierda del espejo</code>. Перед <code>la</code>, <code>los</code>, <code>las</code> та присвійними (<code>mi, tu, su...</code>) злиття НЕМАЄ: <code>encima de la cama</code>, <code>debajo de los cojines</code>, <code>dentro de mi mochila</code>. А після <code>entre ... y ...</code> прийменник <code>de</code> ЗАБОРОНЕНИЙ: <code>La mesilla está entre la cama y el armario</code>.",
+        "Три важливі нюанси вживання: (1) Без наступного іменника <code>de</code> зникає! <code>¿Está el libro encima de la mesa? — Sí, está encima.</code> (Ніколи <code>está encima de</code>! Те саме з debajo, delante, <code>detrás</code>, dentro, fuera, cerca, lejos.) (2) <code>en</code> проти <code>sobre</code> та <code>encima de</code>: для вертикальних і площинних поверхонь кімнати іспанська <mark>ЗАВЖДИ</mark> бере <code>en</code> (<code>en la pared</code> — на стіні, <code>en el suelo</code> — на підлозі, <code>en el techo</code> — на стелі), тоді як <code>encima de</code> підкреслює «зверху / над», а <code>sobre</code> — «на поверхні». (3) <code>delante de</code> = «попереду» (ближче до глядача), а <code>enfrente de</code> = «навпроти» (обличчям один до одного: <code>La televisión está enfrente del sofá</code>).",
+        "Порівняння з українською та типові помилки: українські прийменники змінюють відмінок іменника («під столом», «біля вікна»), тоді як в іспанській іменник не змінюється — усю роботу виконує зв’язка <code>прийменник + de + артикль</code> (<code>debajo de la mesa</code>). Уникайте 4 типових помилок: <code>debajo de el sofá</code> (завжди <code>del</code>), <code>entre de la cama y la mesa</code> (без <code>de</code>!), <code>cerca la ventana</code> (обов’язково <code>cerca de la ventana</code>) та <code>encima de la pared</code> (правильно <code>en la pared</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Зразок із el / la (ES)"
+          ],
+          "rows": [
+            [
+              "en",
+              "у, в, на (загальне місце; стіна/підлога/стеля)",
+              "El ordenador está en la mochila."
+            ],
+            [
+              "sobre",
+              "на (поверхні), над",
+              "El libro está sobre la mesa."
+            ],
+            [
+              "encima de",
+              "на (зверху), поверх, над",
+              "El móvil está encima del sofá."
+            ],
+            [
+              "debajo de",
+              "під",
+              "La alfombra está debajo de la mesa."
+            ],
+            [
+              "delante de",
+              "перед (попереду)",
+              "La mesa está delante del sofá."
+            ],
+            [
+              "detrás de",
+              "за, позаду",
+              "La lámpara está detrás del sillón."
+            ],
+            [
+              "al lado de",
+              "поруч із, біля",
+              "La planta está al lado de la ventana."
+            ],
+            [
+              "a la derecha de",
+              "праворуч від",
+              "El espejo está a la derecha de la puerta."
+            ],
+            [
+              "a la izquierda de",
+              "ліворуч від",
+              "La estantería está a la izquierda del escritorio."
+            ],
+            [
+              "entre ... y ...",
+              "між ... і ... (БЕЗ de!)",
+              "La cama está entre la ventana y el armario."
+            ],
+            [
+              "enfrente de",
+              "навпроти (обличчям до)",
+              "La televisión está enfrente del sofá."
+            ],
+            [
+              "cerca de",
+              "близько від, неподалік",
+              "El baño está cerca del dormitorio."
+            ],
+            [
+              "lejos de",
+              "далеко від",
+              "La cocina está lejos de la terraza."
+            ],
+            [
+              "dentro de",
+              "всередині",
+              "Las llaves están dentro de la mochila."
+            ],
+            [
+              "fuera de",
+              "зовні, за межами",
+              "Las sillas están fuera del salón."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El cuadro está en la pared, encima del sofá.",
+          "Картина висить на стіні, над диваном.",
+          "",
+          ""
+        ],
+        [
+          "El móvil no está dentro de la mochila; está debajo del cojín.",
+          "Мобільний не в рюкзаку; він під подушкою.",
+          "",
+          ""
+        ],
+        [
+          "El escritorio está entre el armario y la ventana.",
+          "Письмовий стіл стоїть між шафою й вікном.",
+          "",
+          ""
+        ],
+        [
+          "Hay una alfombra grande delante del sofá.",
+          "Перед диваном лежить великий килим.",
+          "",
+          ""
+        ],
+        [
+          "¿Está tu libro encima de la mesa? — Sí, está encima.",
+          "Твоя книжка на столі? — Так, зверху. (без de!)",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Три залізні правила прийменників місця",
+        "body": "1) <code>de + el ЗАВЖДИ стає del </code>(<code>debajo del sofá</code>, ніколи <code>de el</code>). 2) Після <code>entre</code> <mark>НІКОЛИ</mark> не ставимо <code>de</code> (<code>entre la cama y el armario</code>). 3) Для стіни, підлоги та стелі завжди вживайте <code>en</code> (<code>en la pared</code>, <code>en el suelo</code>, <code>en el techo</code>)."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Трирівнева система прислівників місця: aquí / ahí / allí",
+      "notes": [
+        "На відміну від української («тут / там») та англійської (here / there), які ділять простір на дві зони, іспанська мова чітко розрізняє ТРИ просторові дистанції: <code>aquí</code> — тут, біля мене (мовця); <code>ahí</code> — там, біля тебе (співрозмовника) або на середній відстані; <code>allí</code> — он там, далеко і від мене, і від тебе.",
+        "Вимова й обов’язкові тильди: усі три слова закінчуються на наголошену голосну <code>i</code>, тому тильда ОБОВ’ЯЗКОВА в кожному з них — <code>aquí</code> <code>/aˈki/</code>, <code>ahí</code> <code>/aˈi/</code> (два склади a-í, німа h!), <code>allí</code> <code>/aˈʎi/</code> (або <code>/aˈʝi/</code>). У багатьох країнах Латинської Америки часто кажуть <code>acá</code> й <code>allá</code>, проте в Іспанії базовим стандартом є саме трійка <code>aquí — ahí — allí</code>.",
+        "Головна пастка на слух і письмі: не плутайте дієслово <code>hay</code> (/ai̯/, один склад, «є») та прислівник місця <code>ahí</code> (<code>/aˈi/</code>, два склади, «там, біля тебе»). У реченні вони часто стоять прямо поруч: <code>Ahí hay una lámpara.</code> («Там біля тебе є лампа.») — і це абсолютно правильно!",
+        "Місток до наступного уроку (Урок 19): запам’ятайте ці три зони простору зараз, адже в Уроці 19 вони точно відповідатимуть трьом рядам іспанських вказівних слів (<code>aquí</code> → este, <code>ahí</code> → ese, <code>allí</code> → aquel)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Прислівник",
+            "Вимова (IPA)",
+            "Дистанція",
+            "Переклад (UK)",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "aquí",
+              "/aˈki/",
+              "Зона 1: біля мовця (біля мене)",
+              "тут",
+              "Mi ordenador está aquí, encima del escritorio."
+            ],
+            [
+              "ahí",
+              "/aˈi/",
+              "Зона 2: біля співрозмовника (біля тебе) / середня відстань",
+              "там (біля тебе)",
+              "Tus llaves están ahí, al lado de tu mochila."
+            ],
+            [
+              "allí",
+              "/aˈʎi/",
+              "Зона 3: далеко від обох",
+              "он там (далеко)",
+              "La planta está allí, en la esquina del salón."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Aquí hay dos sillas libres.",
+          "Тут (біля мене) є два вільних стільці.",
+          "",
+          ""
+        ],
+        [
+          "¿No ves tu móvil? Está ahí, detrás de tu libro.",
+          "Ти не бачиш свій мобільний? Він там (біля тебе), за твоєю книжкою.",
+          "",
+          ""
+        ],
+        [
+          "Allí, enfrente de la ventana, hay un sillón muy bonito.",
+          "Он там (далеко), навпроти вікна, стоїть дуже гарне крісло.",
+          "",
+          ""
+        ],
+        [
+          "Ahí, encima de la mesa, hay dos llaves.",
+          "Там (біля тебе), на столі, лежать два ключі.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Не плутайте AHÍ та HAY!",
+        "body": "<code>ahí</code> (<code>/aˈi/</code>, два склади, з тильдою) = прислівник місця «там, біля тебе». <code>hay</code> (/ai̯/, один склад, без тильди) = дієслово «є». Перевірте себе на фразі <code>Ahí hay una lámpara</code> («Там є лампа»)!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник: поверхні кімнати, декор і повсякденні речі (18 слів)",
+      "notes": [
+        "Ці 18 слів розширюють словник житла з Уроку 17: ви зможете називати орієнтири кімнати (<code>el suelo, la pared, el techo, la esquina</code>), елементи декору (<code>la alfombra, el espejo, el cuadro, la planta, el cojín, la mesilla, el sillón</code>) і щоденні речі, які найчастіше шукають удома (<code>la llave, el móvil, la mochila, el ordenador</code>).",
+        "Зверніть увагу на утворення множини зі зникненням тильди: <code>el cojín → los cojines</code>, <code>el sillón → los sillones</code>. Слово <code>la llave</code> у реальному житті дуже часто вживається у множині — <code>las llaves</code> (зв’язка ключів).",
+        "Запам’ятайте рід важливих слів: <code>la pared</code> (жіночий рід, кінцеве d вимовляється м’яко [ð]), <code>el suelo</code> (чол.), <code>el techo</code> (чол.), <code>la mesilla</code> (жін., приліжкова тумбочка)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Español (з артиклем)",
+            "Українська",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el suelo",
+              "підлога",
+              "іменник чол.",
+              "/el ˈswelo/",
+              "La mochila está en el suelo."
+            ],
+            [
+              "la pared",
+              "стіна",
+              "іменник жін.",
+              "/la paˈɾeð/",
+              "Hay un cuadro bonito en la pared."
+            ],
+            [
+              "el techo",
+              "стеля",
+              "іменник чол.",
+              "/el ˈtetʃo/",
+              "Hay una lámpara grande en el techo."
+            ],
+            [
+              "la esquina",
+              "куток (кімнати)",
+              "іменник жін.",
+              "/la esˈkina/",
+              "La planta está en la esquina."
+            ],
+            [
+              "la alfombra",
+              "килим",
+              "іменник жін.",
+              "/la alˈfombɾa/",
+              "Hay una alfombra debajo de la mesa."
+            ],
+            [
+              "el espejo",
+              "дзеркало",
+              "іменник чол.",
+              "/el esˈpexo/",
+              "El espejo está en el baño, encima de la mesa."
+            ],
+            [
+              "el cuadro",
+              "картина",
+              "іменник чол.",
+              "/el ˈkwaðɾo/",
+              "Hay dos cuadros encima del sofá."
+            ],
+            [
+              "la planta",
+              "рослина (кімнатна)",
+              "іменник жін.",
+              "/la ˈplanta/",
+              "Hay una planta al lado de la ventana."
+            ],
+            [
+              "el cojín (pl. los cojines)",
+              "диванна подушка",
+              "іменник чол.",
+              "/el koˈxin/",
+              "Hay tres cojines sobre el sofá."
+            ],
+            [
+              "la llave (часто las llaves)",
+              "ключ / ключі",
+              "іменник жін.",
+              "/la ˈʎaβe/",
+              "No encuentro las llaves de casa."
+            ],
+            [
+              "el móvil",
+              "мобільний телефон (Іспанія)",
+              "іменник чол.",
+              "/el ˈmoβil/",
+              "¿Dónde está mi móvil?"
+            ],
+            [
+              "la mochila",
+              "рюкзак",
+              "іменник жін.",
+              "/la moˈtʃila/",
+              "Mis libros están dentro de la mochila."
+            ],
+            [
+              "el ordenador",
+              "комп’ютер (Іспанія)",
+              "іменник чол.",
+              "/el oɾðenaˈðoɾ/",
+              "El ordenador está encima del escritorio."
+            ],
+            [
+              "la mesilla",
+              "приліжкова тумбочка",
+              "іменник жін.",
+              "/la meˈsiʎa/",
+              "La lámpara está sobre la mesilla."
+            ],
+            [
+              "el sillón (pl. los sillones)",
+              "крісло (м’яке)",
+              "іменник чол.",
+              "/el siˈʎon/",
+              "Leo normalmente en el sillón."
+            ],
+            [
+              "aquí",
+              "тут (біля мене)",
+              "прислівник",
+              "/aˈki/",
+              "El escritorio está aquí, cerca de la puerta."
+            ],
+            [
+              "ahí",
+              "там (біля тебе / недалеко)",
+              "прислівник",
+              "/aˈi/",
+              "Tu móvil está ahí, al lado del ordenador."
+            ],
+            [
+              "allí",
+              "он там (далеко від обох)",
+              "прислівник",
+              "/aˈʎi/",
+              "El armario está allí, detrás de la puerta."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Іспанська лексика Іспанії: el móvil та el ordenador",
+        "body": "В Іспанії (es-ES) мобільний телефон називають <code>el móvil</code>, а комп’ютер — <code>el ordenador</code> (у Латинській Америці зазвичай кажуть el celular і la computadora). Обидва іспанські слова чоловічого роду, тому після прийменників із de вони зливаються: <code>al lado del móvil</code>, <code>encima del ordenador</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Де мої ключі й мобільний?",
+      "notes": [
+        "Даніель та Ірина ділять квартиру в районі Маласанья в Мадриді. Вранці Даніель поспішає на роботу й не може знайти свої речі. (Розмовні вирази: <code>A ver...</code> = Подивимося..., <code>¡Un momento!</code> = Хвилинку!, <code>¡Por fin!</code> = Нарешті!)",
+        "Простежте за чотирма обов’язковими злиттями del (<code>encima del sofá</code>, <code>debajo del cojín</code>, <code>cerca del sofá</code>, <code>a la derecha del espejo</code>), відсутністю злиття перед la/mi (<code>encima de la mesilla</code>, <code>al lado de la puerta</code>, <code>dentro de mi mochila</code>), поверхнею <code>en el suelo</code> та природним перемиканням дистанцій <code>aquí</code> / <code>ahí</code> / <code>allí</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Daniel",
+          "target": "¡Iryna, tengo mucha prisa y no encuentro mis llaves ni mi móvil!",
+          "translation": "Ірино, я дуже поспішаю і не знаходжу ані своїх ключів, ані мобільного!",
+          "note": "tengo mucha prisa (L08); no encuentro (L15, o→ue)"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Tranquilo, Daniel. ¿No están en tu dormitorio, encima de la mesilla?",
+          "translation": "Спокійно, Даніелю. Вони не у твоїй спальні, на приліжковій тумбочці?",
+          "note": "encima <code>de + la </code>(без злиття)"
+        },
+        {
+          "speaker": "Daniel",
+          "target": "No, sobre la mesilla solo hay una lámpara y un libro. Y dentro de mi mochila tampoco están.",
+          "translation": "Ні, на тумбочці є лише лампа й книжка. І всередині мого рюкзака їх також немає.",
+          "note": "sobre без de; dentro de mi (без злиття); tampoco (L09/L14)"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "A ver... yo estoy aquí, en el salón. ¿Qué hay encima del sofá? ¡Ajá! Veo tu móvil debajo del cojín grande.",
+          "translation": "Зараз подивимося... Я тут, у вітальні. Що є на дивані? Ага! Я бачу твій мобільний під великою подушкою.",
+          "note": "обов’язкові злиття: encima del <code>sofá</code>, debajo del <code>cojín</code>"
+        },
+        {
+          "speaker": "Daniel",
+          "target": "¡Qué bien! Muchas gracias. ¿Y las llaves? ¿Están cerca del sofá o sobre la mesa?",
+          "translation": "Як добре! Дуже дякую. А ключі? Вони біля дивана чи на столі?",
+          "note": "cerca <code>de + el sofá = cerca del sofá</code>"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Encima de la mesa no hay llaves, solo está tu ordenador. ¡Un momento! ¿No están ahí, en el suelo, al lado de la puerta?",
+          "translation": "На столі ключів немає, там лише твій комп’ютер. Хвилинку! Хіба вони не там (біля тебе), на підлозі, біля дверей?",
+          "note": "<code>ahí</code> (біля Даніеля); en el suelo (підлога завжди з en!)"
+        },
+        {
+          "speaker": "Daniel",
+          "target": "No, aquí al lado de la puerta solo está mi mochila.",
+          "translation": "Ні, тут біля дверей стоїть лише мій рюкзак.",
+          "note": "<code>aquí</code> (біля самого Даніеля); al lado de la puerta"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Ah, sí! Están allí, a la derecha del espejo, encima de la estantería pequeña del pasillo.",
+          "translation": "О, так! Вони он там (далеко), праворуч від дзеркала, на маленькій полиці в коридорі.",
+          "note": "<code>allí</code> (далеко від Ірини); a la derecha del espejo (del!)"
+        },
+        {
+          "speaker": "Daniel",
+          "target": "¡Por fin! ¡Sí, están ahí! Muchas gracias, Iryna. ¡Hasta luego!",
+          "translation": "Нарешті! Так, вони там! Дуже дякую, Ірино. До зустрічі!",
+          "note": "Даніель уже бачить ключі на середній відстані → <code>ahí</code>"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡De nada! ¡Hasta luego!",
+          "translation": "Нема за що! Бувай!",
+          "note": "природна відповідь на подяку"
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Жива зміна дистанцій aquí → ahí → allí",
+        "body": "Ірина каже про своє місце <code>aquí</code>, про двері поруч із Даніелем <code>ahí</code>, а про полицю в глибині коридору <code>allí</code>. Щойно Даніель дивиться ближче на ключі в коридорі, він відповідає <code>¡Sí, están ahí!</code> — простір описується завжди очима мовця."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Текст для читання: Мій куточок для роботи в Мадриді",
+      "notes": [
+        "Прочитайте зв’язний опис спальні й робочого куточка речення за реченням. Уявіть план кімнати й простежте, як поєднуються <code>hay</code> (нові предмети) та <code>está / están</code> (конкретні меблі) з просторовими прийменниками.",
+        "Зверніть увагу на <code>entre la pared y la ventana</code> (без de!), <code>enfrente de la cama</code> (навпроти ліжка), <code>debajo del escritorio</code> (злиття del), <code>a la izquierda del escritorio</code> (злиття del) та <code>a la derecha</code> (без іменника de зникає!)."
+      ],
+      "examples": [
+        [
+          "En mi dormitorio de Madrid hay un espacio muy práctico donde trabajo por la mañana.",
+          "У моїй спальні в Мадриді є дуже практичний простір, де я працюю вранці.",
+          "",
+          ""
+        ],
+        [
+          "Mi cama está entre la pared y la ventana.",
+          "Моє ліжко стоїть між стіною і вікном.",
+          "",
+          ""
+        ],
+        [
+          "Al lado de la cama hay una mesilla pequeña, y encima de la mesilla hay una lámpara.",
+          "Поруч із ліжком є маленька тумбочка, а на тумбочці — лампа.",
+          "",
+          ""
+        ],
+        [
+          "Enfrente de la cama está mi escritorio.",
+          "Навпроти ліжка стоїть мій письмовий стіл.",
+          "",
+          ""
+        ],
+        [
+          "Sobre el escritorio están mi ordenador y mis libros de español.",
+          "На письмовому столі лежать мій комп’ютер і мої підручники з іспанської.",
+          "",
+          ""
+        ],
+        [
+          "Debajo del escritorio hay una alfombra pequeña y mi mochila.",
+          "Під письмовим столом є маленький килим і мій рюкзак.",
+          "",
+          ""
+        ],
+        [
+          "A la izquierda del escritorio está el armario, y a la derecha hay una planta grande en la esquina.",
+          "Ліворуч від письмового столу стоїть шафа, а праворуч у кутку є велика рослина.",
+          "",
+          ""
+        ],
+        [
+          "En la pared, encima del escritorio, hay dos cuadros muy bonitos.",
+          "На стіні над письмовим столом висять дві дуже гарні картини.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Помітьте зникнення de без іменника",
+        "body": "У передостанньому реченні порівняйте: <code>A la izquierda del escritorio</code> (є іменник escritorio → <code>de + el = del</code>) і <code>y a la derecha hay una planta</code> (іменник не повторюється → просто <code>a la derecha</code> без de!)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "encima de / debajo de",
+      "delante de / detrás de",
+      "al lado de / enfrente de",
+      "a la derecha de / a la izquierda de",
+      "entre ... y ...",
+      "cerca de / lejos de",
+      "dentro de / fuera de",
+      "en la pared / en el suelo / en el techo",
+      "de + el = del",
+      "aquí / ahí / allí",
+      "el móvil / el ordenador / las llaves",
+      "la alfombra / el espejo / el sillón"
+    ],
+    "gaps": [
+      {
+        "prompt": "La televisión está ___ sofá, en el salón. (навпроти дивана)",
+        "solution": "enfrente del",
+        "accepted": [
+          "enfrente del"
+        ],
+        "hint": "«навпроти» = <code>enfrente de</code>, а <code>sofá</code> — чоловічого роду (<code>el sofá</code>). Не забудьте злиття!",
+        "explanation": "<code>enfrente de + el sofá</code> обов’язково зливається в <code>enfrente del sofá</code>."
+      },
+      {
+        "prompt": "Hay un cuadro grande ___ pared, detrás del sofá. (на стіні)",
+        "solution": "en la",
+        "accepted": [
+          "en la"
+        ],
+        "hint": "Який прийменник завжди вживається для стіни, підлоги та стелі? <code>pared</code> — жіночого роду.",
+        "explanation": "Для стін, підлоги та стелі іспанська завжди вживає <code>en</code> → <code>en la pared</code> (ніколи <code>encima de la pared</code>)."
+      },
+      {
+        "prompt": "La mesa pequeña está ___ la ventana y el sillón. (між вікном і кріслом)",
+        "solution": "entre",
+        "accepted": [
+          "entre"
+        ],
+        "hint": "Як сказати «між ... і ...»? Пам’ятайте: чи потрібне тут <code>de</code>?",
+        "explanation": "<code>entre ... y ...</code> НІКОЛИ не бере <code>de</code> → <code>entre la ventana y el sillón</code>."
+      },
+      {
+        "prompt": "Hay una alfombra bonita ___ la mesa pequeña. (під столиком)",
+        "solution": "debajo de",
+        "accepted": [
+          "debajo de"
+        ],
+        "hint": "«під» = <code>debajo de</code>; перед <code>la mesa</code> злиття не відбувається.",
+        "explanation": "<code>debajo de + la mesa</code> пишеться роздільно, адже <code>de</code> зливається лише з <code>el</code>."
+      },
+      {
+        "prompt": "El ordenador está ___ la mesa, al lado de una lámpara. (на столі)",
+        "solution": "encima de",
+        "accepted": [
+          "encima de",
+          "sobre"
+        ],
+        "hint": "«на (зверху на)» перед <code>la mesa</code> — складена фраза з <code>de</code>.",
+        "explanation": "<code>encima de la mesa</code> (або <code>sobre la mesa</code>) точно вказує на розташування зверху на поверхні стола."
+      },
+      {
+        "prompt": "Hay una planta grande ___ sillón, en la esquina. (праворуч від крісла)",
+        "solution": "a la derecha del",
+        "accepted": [
+          "a la derecha del"
+        ],
+        "hint": "«праворуч від» = <code>a la derecha de</code>, а <code>el sillón</code> — чоловічого роду однини.",
+        "explanation": "<code>a la derecha de + el sillón</code> обов’язково дає злиття <code>a la derecha del sillón</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Ліворуч від дверей стоїть рослина.",
+        "solution": "A la izquierda de la puerta hay una planta.",
+        "accepted": [
+          "A la izquierda de la puerta hay una planta.",
+          "Hay una planta a la izquierda de la puerta."
+        ],
+        "hint": "«ліворуч від дверей» = <code>a la izquierda de la puerta</code> (без злиття) + наявність неозначеного предмета (<code>hay una planta</code>).",
+        "explanation": "<code>a la izquierda de + la puerta</code> не зливається, а для «стоїть (є) рослина» вживаємо <code>hay una planta</code>."
+      },
+      {
+        "prompt": "Мій рюкзак під письмовим столом.",
+        "solution": "Mi mochila está debajo del escritorio.",
+        "accepted": [
+          "Mi mochila está debajo del escritorio."
+        ],
+        "hint": "Конкретний предмет із присвійним (<code>Mi mochila</code>) → <code>está</code>; «під письмовим столом» → злиття <code>debajo del escritorio</code>.",
+        "explanation": "<code>Mi mochila está debajo del escritorio.</code> — обов’язкове злиття <code>de + el = del</code> перед <code>escritorio</code>."
+      },
+      {
+        "prompt": "Приліжкова тумбочка стоїть між ліжком і шафою.",
+        "solution": "La mesilla está entre la cama y el armario.",
+        "accepted": [
+          "La mesilla está entre la cama y el armario."
+        ],
+        "hint": "«приліжкова тумбочка» = <code>la mesilla</code>; «між ... і ...» = <code>entre ... y ...</code> БЕЗ <code>de</code>!",
+        "explanation": "Після <code>entre</code> прийменник <code>de</code> ніколи не ставиться: <code>La mesilla está entre la cama y el armario.</code>"
+      },
+      {
+        "prompt": "Картина висить на стіні, над диваном.",
+        "solution": "El cuadro está en la pared, encima del sofá.",
+        "accepted": [
+          "El cuadro está en la pared, encima del sofá.",
+          "El cuadro está en la pared encima del sofá."
+        ],
+        "hint": "«на стіні» = <code>en la pared</code>; «над диваном» = <code>encima del sofá</code> (злиття <code>del</code>!).",
+        "explanation": "Для стіни вживаємо <code>en la pared</code>, а <code>encima de + el sofá</code> зливається в <code>encima del sofá</code>."
+      },
+      {
+        "prompt": "Твої ключі там (біля тебе), усередині твого рюкзака.",
+        "solution": "Tus llaves están ahí, dentro de tu mochila.",
+        "accepted": [
+          "Tus llaves están ahí, dentro de tu mochila.",
+          "Tus llaves están ahí dentro de tu mochila."
+        ],
+        "hint": "«ключі» у множині → <code>están</code>; «там (біля тебе)» = <code>ahí</code> (з тильдою!); «усередині» = <code>dentro de</code>.",
+        "explanation": "<code>Tus llaves están ahí, dentro de tu mochila.</code> — <code>ahí</code> (зона 2, біля співрозмовника) і <code>dentro de tu</code> без злиття."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Просторові прийменники та прислівники місця",
+      "items": [
+        {
+          "term": "encima de ↔ debajo de",
+          "meaning": "на (зверху), над ↔ під"
+        },
+        {
+          "term": "delante de ↔ detrás de",
+          "meaning": "перед (попереду) ↔ за, позаду"
+        },
+        {
+          "term": "al lado de · enfrente de",
+          "meaning": "поруч із, біля · навпроти (обличчям до)"
+        },
+        {
+          "term": "a la derecha de ↔ a la izquierda de",
+          "meaning": "праворуч від ↔ ліворуч від"
+        },
+        {
+          "term": "entre ... y ... (БЕЗ de!)",
+          "meaning": "між ... і ... (ніколи не додаємо de!)"
+        },
+        {
+          "term": "cerca de ↔ lejos de",
+          "meaning": "близько від ↔ далеко від"
+        },
+        {
+          "term": "dentro de ↔ fuera de",
+          "meaning": "всередині ↔ зовні"
+        },
+        {
+          "term": "en · sobre",
+          "meaning": "у / на (стіна, підлога, стеля) · на поверхні"
+        },
+        {
+          "term": "de + el = del (але de la, de los, de las, de mi)",
+          "meaning": "обов’язкове злиття перед чоловічим родом однини (debajo del sofá)"
+        },
+        {
+          "term": "aquí · ahí · allí (проти hay)",
+          "meaning": "тут (біля мене) · там (біля тебе) · он там (далеко) — усі з тильдою!"
+        }
+      ]
+    },
+    {
+      "title": "Поверхні кімнати, декор і повсякденні речі",
+      "items": [
+        {
+          "term": "el suelo · la pared · el techo",
+          "meaning": "підлога · стіна · стеля (всі з en: en la pared)"
+        },
+        {
+          "term": "la esquina",
+          "meaning": "куток кімнати (en la esquina)"
+        },
+        {
+          "term": "la alfombra · el espejo",
+          "meaning": "килим · дзеркало"
+        },
+        {
+          "term": "el cuadro · la planta",
+          "meaning": "картина · кімнатна рослина"
+        },
+        {
+          "term": "el cojín (los cojines)",
+          "meaning": "диванна подушка (тильда зникає в множині)"
+        },
+        {
+          "term": "la mesilla · el sillón (los sillones)",
+          "meaning": "приліжкова тумбочка · м’яке крісло"
+        },
+        {
+          "term": "la llave / las llaves",
+          "meaning": "ключ / ключі"
+        },
+        {
+          "term": "el móvil · el ordenador",
+          "meaning": "мобільний телефон · комп’ютер (Іспанія)"
+        },
+        {
+          "term": "la mochila",
+          "meaning": "рюкзак"
+        },
+        {
+          "term": "Está dentro / encima / cerca.",
+          "meaning": "без іменника-орієнтира прийменник de опускається"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильний варіант: La alfombra está debajo ___ sofá.",
+      "options": [
+        "de el",
+        "del",
+        "de la",
+        "el"
+      ],
+      "answer": 1,
+      "why": "«el sofá» — чоловічого роду однини, тому «de + el» обов’язково зливається в «del» («debajo del sofá»)."
+    },
+    {
+      "prompt": "Оберіть правильний варіант: El sillón está entre ___ cama y ___ armario.",
+      "options": [
+        "de la / del",
+        "la / el",
+        "la / del",
+        "de la / el"
+      ],
+      "answer": 1,
+      "why": "Прийменник «entre ... y ...» НІКОЛИ не бере «de» → «entre la cama y el armario»."
+    },
+    {
+      "prompt": "Оберіть правильну коротку відповідь: ¿Está el móvil dentro de la mochila? — Sí, está ___.",
+      "options": [
+        "dentro de",
+        "dentro del",
+        "dentro",
+        "de dentro"
+      ],
+      "answer": 2,
+      "why": "Коли після «dentro» немає іменника-орієнтира, прийменник «de» опускається → «Sí, está dentro.»"
+    },
+    {
+      "prompt": "Оберіть правильний прийменник для «Картина висить на стіні»: El cuadro está ___ la pared.",
+      "options": [
+        "encima de",
+        "en",
+        "debajo de",
+        "dentro de"
+      ],
+      "answer": 1,
+      "why": "Для вертикальних і площинних поверхонь кімнати («la pared, el suelo, el techo») іспанська завжди вживає «en»."
+    },
+    {
+      "prompt": "Оберіть правильну пару слів (ahí vs hay): ___, encima de la mesa, ___ dos llaves.",
+      "options": [
+        "Hay / ahí",
+        "Ahí / hay",
+        "Ahi / hay",
+        "Hay / hay"
+      ],
+      "answer": 1,
+      "why": "«Ahí» (з тильдою!) — прислівник місця «там, біля тебе»; «hay» — безособове дієслово «є» («Ahí, encima de la mesa, hay dos llaves»)."
+    },
+    {
+      "prompt": "Оберіть граматично правильне речення:",
+      "options": [
+        "El baño está cerca la cocina.",
+        "La lámpara está delante de el sillón.",
+        "Las llaves están detrás de los libros.",
+        "La mesilla está entre de la cama y la pared."
+      ],
+      "answer": 2,
+      "why": "«detrás de + los libros» — правильне вживання «de» без злиття перед множиною «los». У решті варіантів бракує «de» («cerca de»), злиття («del») або є зайве «de» після «entre»."
+    },
+    {
+      "prompt": "Яка пара є точними антонімами в просторі?",
+      "options": [
+        "delante de ↔ encima de",
+        "cerca de ↔ dentro de",
+        "delante de ↔ detrás de",
+        "al lado de ↔ fuera de"
+      ],
+      "answer": 2,
+      "why": "«delante de» («перед») і «detrás de» («за, позаду») — точні просторові антоніми."
+    }
+  ],
+  "mission": {
+    "title": "План моєї кімнати для друга в Іспанії",
+    "prompt": "Ви розповідаєте другу в Іспанії, як розставлені меблі у вашій спальні або вітальні, щоб він міг її точно уявити. Напишіть 6–8 зв’язних речень і прочитайте їх уголос. Увага: ще НЕ використовуйте вказівні слова (este/ese/aquel) — вони чекають у наступному уроці!",
+    "criteria": [
+      "Використано щонайменше 5 різних просторових прийменників/фраз (наприклад, entre... y..., enfrente de, al lado de, debajo de, encima de, a la izquierda/derecha de, en la pared).",
+      "Правильно виконано злиття de + el = del щонайменше двічі (наприклад, delante del sofá, debajo del escritorio), і немає зайвого de після entre.",
+      "Поєднано і конструкцію hay + місце (для неозначених предметів), і está / están + місце (для конкретних меблів).",
+      "Додано щонайменше 1 прислівник місця з трійки aquí / ahí / allí з правильною тильдою."
+    ]
+  }
+}

@@ -1,0 +1,862 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 45,
+  "xpReward": 90,
+  "objectives": [
+    "Inflect all three demonstrative sets (este/a/os/as, ese/a/os/as, aquel/lla/llos/llas) for gender and number according to <code>aquí</code> / <code>ahí</code> / <code>allí</code> — both before a noun and standing alone as pronouns.",
+    "Use the invariable neuter demonstrative pronouns esto, eso, and aquello accurately for unidentified items and whole ideas — and never place them before a noun.",
+    "Evaluate housing precisely using invariable degree quantifiers (poco / bastante / muy / demasiado + adjective) and 15 housing adjectives.",
+    "Read and compare realistic Spanish piso en alquiler listings (floor area, storey, exterior/interior light, furnishings, gastos incluidos).",
+    "Complete the Module 06 Final Scenario: describe a rental flat or your own home by combining hay (L17), estar with spatial prepositions (L18), ser with housing adjectives, and demonstratives (L19)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "3-Distance Demonstratives (este / ese / aquel) & Neuter Pronouns (esto / eso / aquello)",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-spanish-apartment.webp",
+        "caption": "Touring a rental flat in Barcelona: pointing to rooms and furniture across three distances and evaluating the home.",
+        "altText": "Bright spacious Spanish apartment with balcony and modern furniture"
+      },
+      "notes": [
+        "Spanish demonstratives mirror the exact three distance zones from Lesson 18: Zone 1 (<code>aquí</code> — near me) → <code>este / esta / estos / estas</code>; Zone 2 (<code>ahí</code> — near you / medium range) → <code>ese / esa / esos / esas</code>; Zone 3 (<code>allí</code> — far from both of us) → <code>aquel / aquella / aquellos / aquellas</code>. They serve two roles: (1) determiner before a noun — completely replacing the article (<code>este salón</code>, <code>esta cocina</code>, <mark>NEVER</mark> <code>el este salón</code>!); (2) standalone pronoun replacing an already-named noun — under modern RAE (2010) rules, demonstrative pronouns take <strong>NO</strong> tilde (<code>¿Qué dormitorio prefieres, este o aquel? — Prefiero este.</code>).",
+        "Watch the masculine endings closely: singular masculine ends in -e or -l (<code>este</code>, <code>ese</code>, <code>aquel</code> — <mark>NEVER</mark> <code>esto piso</code> or <code>eso sofá</code>!), whereas plural masculine switches to <code>-os</code> (<code>estos</code>, <code>esos</code>, 'aquellos' — 'estes' and 'eses' do <strong>NOT</strong> exist in Spanish!). Also remember the Lesson 17 rule: demonstratives specify a definite item, so they can <mark>NEVER</mark> follow <code>hay</code> (<code>Este sillón está aquí</code>, never <code>Aquí hay este sillón</code>!).",
+        "The three invariable neuter pronouns — <code>esto</code>, <code>eso</code>, 'aquello' — <mark>ONLY</mark> stand alone (never before a noun, and with no plural!) in three cases: (1) asking about an unknown object whose noun/gender you don't know yet (<code>¿Qué es esto?</code> — What is this?, <code>¿Qué es eso?</code> — What is that by you?); (2) referring to a whole idea, news, or situation (<code>El piso tiene gastos incluidos. — ¡Eso es fantástico!</code>); (3) pointing to an unnamed thing (<code>Aquello de allí es muy antiguo.</code>).",
+        "English vs Spanish pitfalls: English has only two distances (this/these vs that/those) and no gender agreement, whereas Spanish requires both three distances and full gender/number agreement. Avoid the four classic beginner errors: <code>esto piso</code> (use <code>este piso</code>), 'estes cuadros' (use <code>estos cuadros</code>), <code>el este sofá</code> (drop the article!), and <code>¿Qué es este?</code> for an unfamiliar object (use neuter <code>¿Qué es esto?</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Zone (L18)",
+            "Masc. sg.",
+            "Fem. sg.",
+            "Masc. pl.",
+            "Fem. pl.",
+            "Invariable Neuter (NEVER before a noun!)"
+          ],
+          "rows": [
+            [
+              "aquí (near me)",
+              "este",
+              "esta",
+              "estos (NOT estes!)",
+              "estas",
+              "esto"
+            ],
+            [
+              "ahí (near you)",
+              "ese",
+              "esa",
+              "esos (NOT eses!)",
+              "esas",
+              "eso"
+            ],
+            [
+              "allí (far)",
+              "aquel",
+              "aquella",
+              "aquellos",
+              "aquellas",
+              "aquello"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Este piso es muy luminoso, pero ese piso es un poco oscuro.",
+          "This flat is very bright, whereas that flat (near you) is a bit dark.",
+          "",
+          ""
+        ],
+        [
+          "Aquellas habitaciones son tranquilas y amplias.",
+          "Those rooms over there are quiet and spacious.",
+          "",
+          ""
+        ],
+        [
+          "Estos sillones son cómodos, pero aquellos son antiguos.",
+          "These armchairs are comfortable, but those over there are old.",
+          "",
+          ""
+        ],
+        [
+          "¿Qué es esto? — Es un armario antiguo.",
+          "What is this? — It's an antique wardrobe.",
+          "",
+          ""
+        ],
+        [
+          "El edificio tiene ascensor. — ¡Eso es muy práctico!",
+          "The building has a lift. — That's very practical!",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Three Big Demonstrative Traps",
+        "body": "1) <code>esto / eso / aquello</code> <mark>NEVER</mark> appear before a noun (<code>este piso</code>, not <code>esto piso</code>!). 2) Masculine plural is <code>estos / esos</code> ('estes / eses' do not exist!). 3) Never combine with an article or with <code>hay</code> (<code>Este sofá está aquí</code>, not <code>El este sofá</code> or <code>Hay este sofá</code>!)."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Degree Quantifiers (poco / bastante / muy / demasiado + Adjective) & Evaluating Housing",
+      "notes": [
+        "To express nuanced opinions when viewing a flat or furniture, place one of four invariable degree adverbs directly before an adjective: <code>poco</code> (not very) &lt; 'bastante' (quite / fairly) &lt; <code>muy</code> (very) &lt; 'demasiado' (too — signaling excess or a problem!).",
+        "Strict invariability rule before adjectives: <mark>ONLY</mark> the adjective agrees with the noun in gender and number — the degree quantifier stays 100% frozen in its base form! Always say <code>Esta cocina es demasiado pequeña</code> (<mark>NEVER</mark> <code>demasiada pequeña</code>!), <code>Estas habitaciones son poco luminosas</code> (<strong>NEVER</strong> 'pocas luminosas'!), and <code>Esas habitaciones son bastante tranquilas</code> (<strong>NEVER</strong> 'bastantes tranquilas'!).",
+        "Nuance of <code>muy</code> vs 'demasiado': <code>Este sofá es muy grande</code> means 'This sofa is very big' (neutral or positive), whereas <code>Este sofá es demasiado grande</code> means 'This sofa is too big' (excessive — it won't fit!). Meanwhile, <code>poco + adjective</code> translates naturally as <code>not very + adjective</code> (<code>Este pasillo es poco luminoso</code> = 'This hallway isn't very bright').",
+        "<code>ser</code> vs <code>estar</code> in housing descriptions: permanent properties of a flat or neighborhood take <code>ser</code> (<code>es céntrico, es luminoso, es exterior, es tranquilo, es cómodo</code>), while resulting states like furnished/clean and the floor location take <code>estar</code> (<code>está amueblado</code>, <code>está muy limpio</code>, <code>está en la planta 3</code>). In brief rental ads, verbs are often omitted: 'Piso exterior, amueblado, 78 m²'."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Quantifier (Invariable!)",
+            "Meaning (EN)",
+            "Nuance",
+            "Example (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "poco + adj.",
+              "not very, lacking",
+              "mild lack of a quality",
+              "Este pasillo es poco luminoso.",
+              "This hallway isn't very bright."
+            ],
+            [
+              "bastante + adj.",
+              "quite, fairly",
+              "moderate / solid degree",
+              "El salón es bastante amplio.",
+              "The living room is quite spacious."
+            ],
+            [
+              "muy + adj.",
+              "very",
+              "high degree (neutral or positive)",
+              "Ese barrio es muy tranquilo.",
+              "That neighborhood is very quiet."
+            ],
+            [
+              "demasiado + adj.",
+              "too",
+              "excessive (negative nuance!)",
+              "Aquella cocina es demasiado pequeña.",
+              "That kitchen over there is too small."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Este piso es muy céntrico y bastante moderno.",
+          "This flat is very central and quite modern.",
+          "",
+          ""
+        ],
+        [
+          "Aquel dormitorio es interior y demasiado oscuro.",
+          "That bedroom over there faces the interior courtyard and is too dark.",
+          "",
+          ""
+        ],
+        [
+          "Estas habitaciones interiores son poco luminosas.",
+          "These interior rooms aren't very bright.",
+          "",
+          ""
+        ],
+        [
+          "Este barrio es bastante céntrico, pero la calle es un poco ruidosa.",
+          "This neighborhood is quite central, but the street is a bit noisy.",
+          "",
+          ""
+        ],
+        [
+          "El apartamento está amueblado y los gastos están incluidos.",
+          "The apartment is furnished and utilities are included.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Quantifiers Never Inflect Before Adjectives!",
+        "body": "Before an adjective, 'demasiado', <code>poco</code>, and 'bastante' act as adverbs and <mark>NEVER</mark> change for gender or number: <code>demasiado pequeña</code>, <code>poco luminosas</code>, 'bastante tranquilas'!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Vocabulary: Housing Adjectives & Rental Listing Terms (22 Words)",
+      "notes": [
+        "Learn 15 core adjectives for evaluating flats and neighborhoods — memorizing them in opposite pairs makes recall effortless: grande ↔ <code>pequeño</code>, luminoso ↔ oscuro, moderno ↔ antiguo, tranquilo ↔ ruidoso, exterior ↔ interior.",
+        "Notice the gender-invariable adjectives: 'grande' (pl. grandes), 'exterior' (pl. exteriores), 'interior' (pl. interiores). Also keep the mandatory tildes on <code>cómodo/a</code> and <code>céntrico/a</code> across all forms.",
+        "7 essential Spanish real-estate nouns and phrases for rental listings: <code>el alquiler</code> (<code>piso en alquiler</code>), <code>la planta</code>, <code>la planta baja</code>, <code>el metro cuadrado (m²)</code>, <code>los gastos incluidos</code>, <code>el barrio</code>, and <code>el anuncio</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Español",
+            "English",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "grande",
+              "big, large",
+              "adj.",
+              "/ˈɡɾande/",
+              "Este salón es muy grande."
+            ],
+            [
+              "pequeño / pequeña",
+              "small, little",
+              "adj.",
+              "/peˈkeɲo/",
+              "Aquella cocina es demasiado pequeña."
+            ],
+            [
+              "luminoso / luminosa",
+              "bright, well-lit",
+              "adj.",
+              "/lumiˈnoso/",
+              "Este piso exterior es muy luminoso."
+            ],
+            [
+              "oscuro / oscura",
+              "dark",
+              "adj.",
+              "/osˈkuɾo/",
+              "Ese pasillo es un poco oscuro."
+            ],
+            [
+              "moderno / moderna",
+              "modern",
+              "adj.",
+              "/moˈðeɾno/",
+              "El baño es bastante moderno."
+            ],
+            [
+              "antiguo / antigua",
+              "old, antique",
+              "adj.",
+              "/anˈtiɣwo/",
+              "Ese edificio es antiguo, pero bonito."
+            ],
+            [
+              "cómodo / cómoda",
+              "comfortable, convenient",
+              "adj.",
+              "/ˈkomoðo/",
+              "Este sofá es muy cómodo."
+            ],
+            [
+              "tranquilo / tranquila",
+              "quiet, peaceful",
+              "adj.",
+              "/tɾaŋˈkilo/",
+              "Mi barrio es muy tranquilo."
+            ],
+            [
+              "ruidoso / ruidosa",
+              "noisy",
+              "adj.",
+              "/rwiˈðoso/",
+              "Aquella avenida es demasiado ruidosa."
+            ],
+            [
+              "céntrico / céntrica",
+              "central, centrally located",
+              "adj.",
+              "/ˈθentɾiko/",
+              "Quiero un piso céntrico."
+            ],
+            [
+              "exterior",
+              "exterior, street-facing",
+              "adj.",
+              "/eksteˈɾjoɾ/",
+              "Estos dos dormitorios son exteriores."
+            ],
+            [
+              "interior",
+              "interior, courtyard-facing",
+              "adj.",
+              "/inteˈɾjoɾ/",
+              "Ese dormitorio interior es muy tranquilo."
+            ],
+            [
+              "amueblado / amueblada",
+              "furnished (with estar)",
+              "adj.",
+              "/amweˈβlaðo/",
+              "El piso está amueblado."
+            ],
+            [
+              "amplio / amplia",
+              "spacious, roomy",
+              "adj.",
+              "/ˈampljo/",
+              "Este salón es bastante amplio."
+            ],
+            [
+              "limpio / limpia",
+              "clean (with estar)",
+              "adj.",
+              "/ˈlimpjo/",
+              "La cocina está muy limpia."
+            ],
+            [
+              "el alquiler (en alquiler)",
+              "rent, rental (for rent)",
+              "noun m.",
+              "/el alkiˈleɾ/",
+              "Leo un anuncio de piso en alquiler."
+            ],
+            [
+              "la planta",
+              "floor, storey (Spain)",
+              "noun f.",
+              "/la ˈplanta/",
+              "El piso está en la planta 3."
+            ],
+            [
+              "la planta baja",
+              "ground floor",
+              "noun f.",
+              "/la ˈplanta ˈbaxa/",
+              "Aquel apartamento está en la planta baja."
+            ],
+            [
+              "el metro cuadrado (m²)",
+              "square meter (m²)",
+              "noun m.",
+              "/el ˈmetɾo kwaˈðɾaðo/",
+              "Este piso tiene 65 metros cuadrados."
+            ],
+            [
+              "los gastos incluidos",
+              "utilities / bills included",
+              "phrase m. pl.",
+              "/los ˈɡastos iŋkluˈiðos/",
+              "Este alquiler tiene los gastos incluidos."
+            ],
+            [
+              "el barrio",
+              "neighborhood, district",
+              "noun m.",
+              "/el ˈbarjo/",
+              "El Eixample es un barrio muy céntrico."
+            ],
+            [
+              "el anuncio",
+              "listing, advertisement",
+              "noun m.",
+              "/el aˈnunθjo/",
+              "Este anuncio es muy claro."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Spanish Rental Culture: exterior, planta baja, gastos",
+        "body": "In Spanish rental ads, 'exterior' means street-facing windows (bright and prized, though possibly noisier), while 'interior' faces an inner courtyard (quieter, but darker). And 'planta baja' is the ground floor (0), so 'planta 1' equals the UK 1st / US 2nd floor!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Viewing a Rental Flat in Barcelona (Eixample)",
+      "notes": [
+        "Taras has arrived in Barcelona and is touring a flat for rent in the Eixample neighborhood with a real estate agent, Marta.",
+        "Spot every demonstrative role in natural conversation: pronoun <code>Este es el piso...</code> (no tilde!), Zone 1 determiners (<code>este salón, este sofá, este barrio, este alquiler</code>), unknown object (<code>¿Qué es eso?</code>), Zone 3 (<code>aquella puerta, aquel dormitorio, Prefiero aquel dormitorio</code>), reacting to a whole fact (<code>¡Eso es fantástico!</code>), and invariable <code>poco luminoso</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Marta",
+          "target": "Bienvenido, Taras. Este es el piso en alquiler del anuncio. Está en la planta 3 y tiene 78 metros cuadrados.",
+          "translation": "Welcome, Taras. This is the rental flat from the listing. It's on floor 3 and it's 78 square meters.",
+          "note": "pronoun Este (no tilde) agrees with masculine piso"
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡Buenos días, Marta! ¡Qué amplio es este salón! Y además es muy luminoso.",
+          "translation": "Good morning, Marta! How spacious this living room is! And it's very bright as well.",
+          "note": "este <code>salón</code> — Zone 1 (replaces article)"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sí, porque este salón es exterior y tiene dos ventanas grandes y un balcón. El piso está totalmente amueblado y muy limpio.",
+          "translation": "Yes, because this living room is street-facing and has two big windows and a balcony. The flat is completely furnished and very clean.",
+          "note": "es exterior (ser) vs <code>está</code> amueblado y limpio (estar)"
+        },
+        {
+          "speaker": "Taras",
+          "target": "Este sofá es bastante cómodo. Y, perdón, ¿qué es eso, allí al lado de la puerta?",
+          "translation": "This sofa is quite comfortable. Excuse me, what is that over there next to the door?",
+          "note": "<code>¿qué es eso?</code> — neuter pronoun for an unidentified item"
+        },
+        {
+          "speaker": "Marta",
+          "target": "¿Eso? Es un armario antiguo, pero muy práctico. Y aquella puerta del fondo es la cocina.",
+          "translation": "That? It's an antique wardrobe, yet very practical. And that door over there at the back is the kitchen.",
+          "note": "aquella puerta — Zone 3 (far at the back)"
+        },
+        {
+          "speaker": "Taras",
+          "target": "Aquí está la cocina... Es moderna, aunque un poco pequeña. ¿La nevera es nueva?",
+          "translation": "Here is the kitchen... It's modern, although a bit small. Is the fridge new?",
+          "note": "combines <code>aquí</code> <code>está</code> + description with ser"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sí, es nueva. Y en el pasillo están los dos dormitorios y el baño. Este dormitorio de aquí es exterior, y aquel dormitorio de allí es interior.",
+          "translation": "Yes, it's new. And in the hallway are the two bedrooms and the bathroom. This bedroom here is exterior, and that bedroom over there is interior.",
+          "note": "crisp distance contrast: Este... de <code>aquí</code> vs aquel... de <code>allí</code>"
+        },
+        {
+          "speaker": "Taras",
+          "target": "Este dormitorio exterior es muy luminoso, pero la calle es un poco ruidosa. Aquel dormitorio interior es poco luminoso, pero muy tranquilo. Prefiero aquel dormitorio.",
+          "translation": "This exterior bedroom is very bright, but the street is a bit noisy. That interior bedroom isn't very bright, yet very quiet. I prefer that bedroom over there.",
+          "note": "poco luminoso (invariable poco); prefiero (L15, e→ie)"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Claro, es muy buena idea. Además, este barrio es muy céntrico y en este alquiler los gastos están incluidos.",
+          "translation": "Of course, that's a very good idea. Moreover, this neighborhood is very central and utilities are included in this rental.",
+          "note": "este barrio, este alquiler; los gastos <code>están</code> incluidos"
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡Eso es fantástico! Este piso es perfecto.",
+          "translation": "That's fantastic! This flat is perfect.",
+          "note": "Eso refers to the whole piece of news about utilities"
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Two Core Uses of Neuter ESO",
+        "body": "Notice <code>eso</code> appearing in both of its signature roles in this dialogue: first for an unknown object (<code>¿qué es eso?</code>), and at the end as a reaction to an entire fact (<code>¡Eso es fantástico!</code>). In neither case is it followed by a noun!"
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Reading Real Spanish Rental Listings (Anuncio A vs Anuncio B)",
+      "notes": [
+        "Compare two realistic Barcelona rental listings: a spacious flat in central Eixample (Anuncio A) and a compact apartment in quiet Gràcia (Anuncio B). Notice how concisely Spanish listings communicate floor area (m²), floor (planta), natural light (exterior / interior), lift access (con / sin ascensor), and furnishings (amueblado).",
+        "Key comparison takeaways: Flat A is street-facing, very bright, 78 m², on floor 3 with a lift, has 2 bedrooms, a balcony, furniture, and utilities included (but no garage). Flat B is interior, 52 m², on the ground floor (planta baja) in an older building without a lift, has 1 bedroom and a small terrace, is unfurnished with utilities excluded, yet sits very close to the metro."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Feature",
+            "Anuncio A — Eixample (Barcelona)",
+            "Anuncio B — Gràcia (Barcelona)"
+          ],
+          "rows": [
+            [
+              "Type & light",
+              "Piso exterior muy luminoso y céntrico",
+              "Apartamento interior, un poco oscuro, barrio muy tranquilo"
+            ],
+            [
+              "Area & floor",
+              "78 m², planta 3, edificio con ascensor",
+              "52 m², planta baja, edificio antiguo sin ascensor"
+            ],
+            [
+              "Rooms",
+              "2 dormitorios, 1 salón amplio con balcón, cocina moderna, 1 baño",
+              "1 dormitorio pequeño, 1 salón, 1 cocina, 1 baño, terraza pequeña"
+            ],
+            [
+              "Furnishings & bills",
+              "Está amueblado y muy limpio. Gastos incluidos.",
+              "No está amueblado. Gastos no incluidos."
+            ],
+            [
+              "Other details",
+              "No hay garaje. Consultar por teléfono.",
+              "Muy cerca del metro. Consultar por correo electrónico."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El piso del Eixample es exterior, tiene 78 metros cuadrados y está en la planta 3 con ascensor.",
+          "The Eixample flat is street-facing, 78 square meters, and on floor 3 with a lift.",
+          "",
+          ""
+        ],
+        [
+          "El apartamento de Gràcia tiene 52 metros cuadrados y está en la planta baja, sin ascensor.",
+          "The Gràcia apartment is 52 square meters and on the ground floor, without a lift.",
+          "",
+          ""
+        ],
+        [
+          "El piso del Eixample tiene balcón, pero el apartamento de Gràcia tiene una terraza pequeña.",
+          "The Eixample flat has a balcony, whereas the Gràcia apartment has a small terrace.",
+          "",
+          ""
+        ],
+        [
+          "En ninguno de los dos anuncios hay garaje.",
+          "Neither of the two listings has a garage.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Floor Numbering in Spain",
+        "body": "In Spain, the street-level floor is 'planta baja' (0), so 'planta 1' corresponds to the UK 1st floor (US 2nd floor) and 'planta 3' is three flights up. Always check <code>con ascensor / sin ascensor</code> before booking a viewing!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "este / esta / estos / estas",
+      "ese / esa / esos / esas",
+      "aquel / aquella / aquellos / aquellas",
+      "esto / eso / aquello",
+      "poco / bastante / muy / demasiado + adj.",
+      "luminoso ↔ oscuro",
+      "moderno ↔ antiguo",
+      "tranquilo ↔ ruidoso",
+      "exterior ↔ interior",
+      "céntrico / cómodo / amplio",
+      "amueblado / limpio",
+      "piso en alquiler / planta baja / gastos incluidos"
+    ],
+    "gaps": [
+      {
+        "prompt": "___ (aquí) piso es muy luminoso y céntrico.",
+        "solution": "Este",
+        "accepted": [
+          "Este",
+          "este"
+        ],
+        "hint": "<code>el piso</code> is masculine singular, zone <code>aquí</code>. Remember: <code>esto</code> never precedes a noun!",
+        "explanation": "Masculine singular in Zone 1 (<code>aquí</code>) is always <code>Este</code> (<code>Este piso</code>)."
+      },
+      {
+        "prompt": "___ (allí) ventanas son grandes y exteriores.",
+        "solution": "Aquellas",
+        "accepted": [
+          "Aquellas",
+          "aquellas"
+        ],
+        "hint": "<code>las ventanas</code> is feminine plural, zone <code>allí</code> (far from both of us).",
+        "explanation": "Zone 3 (<code>allí</code>) + feminine plural gives 'Aquellas' ('Aquellas ventanas')."
+      },
+      {
+        "prompt": "Esta cocina es ___ (too) pequeña.",
+        "solution": "demasiado",
+        "accepted": [
+          "demasiado"
+        ],
+        "hint": "'too' before the adjective <code>pequeña</code>. Does this quantifier change for gender?",
+        "explanation": "Before an adjective, 'demasiado' is an adverb and stays strictly invariable → <code>demasiado pequeña</code>."
+      },
+      {
+        "prompt": "Esas habitaciones interiores son ___ (not very) luminosas.",
+        "solution": "poco",
+        "accepted": [
+          "poco"
+        ],
+        "hint": "'not very' before the adjective 'luminosas' — invariable quantifier!",
+        "explanation": "Before an adjective, <code>poco</code> never changes to 'pocas' → <code>poco luminosas</code>."
+      },
+      {
+        "prompt": "¿Qué es ___ (ahí, unknown object), detrás de tu silla?",
+        "solution": "eso",
+        "accepted": [
+          "eso"
+        ],
+        "hint": "The object near the listener (<code>ahí</code>) is still unidentified — use the invariable neuter pronoun.",
+        "explanation": "An unknown object in Zone 2 (<code>ahí</code>) takes the invariable neuter pronoun <code>eso</code>."
+      },
+      {
+        "prompt": "¿Qué sofá prefieres, este o ___ (allí, pronoun)?",
+        "solution": "aquel",
+        "accepted": [
+          "aquel"
+        ],
+        "hint": "Pronoun replacing <code>el sofá</code> (masc. sg.) in Zone 3 (<code>allí</code>) — with no tilde!",
+        "explanation": "Masculine singular for Zone 3 (<code>allí</code>) is <code>aquel</code> (no tilde under modern RAE rules)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "This flat is 65 square meters and very bright.",
+        "solution": "Este piso tiene 65 metros cuadrados y es muy luminoso.",
+        "accepted": [
+          "Este piso tiene 65 metros cuadrados y es muy luminoso.",
+          "Este piso tiene sesenta y cinco metros cuadrados y es muy luminoso."
+        ],
+        "hint": "'This flat' = <code>Este piso</code> (no article!); 'is 65 m²' = <code>tiene 65 metros cuadrados</code>; 'very bright' = <code>es muy luminoso</code>.",
+        "explanation": "<code>Este piso tiene 65 metros cuadrados y es muy luminoso.</code> uses masculine singular agreement with 'piso'."
+      },
+      {
+        "prompt": "That kitchen (by you) is too small, but it is very clean.",
+        "solution": "Esa cocina es demasiado pequeña, pero está muy limpia.",
+        "accepted": [
+          "Esa cocina es demasiado pequeña, pero está muy limpia."
+        ],
+        "hint": "Zone <code>ahí</code> + <code>la cocina</code> → <code>Esa cocina</code>; 'demasiado' stays invariable before <code>pequeña</code>; clean condition → <code>está muy limpia</code>.",
+        "explanation": "Pairs <code>ser</code> for size (<code>es demasiado pequeña</code>) with <code>estar</code> for cleanliness (<code>está muy limpia</code>)."
+      },
+      {
+        "prompt": "Those rooms over there aren't very bright, but they are very quiet.",
+        "solution": "Aquellas habitaciones son poco luminosas, pero muy tranquilas.",
+        "accepted": [
+          "Aquellas habitaciones son poco luminosas, pero muy tranquilas.",
+          "Aquellas habitaciones son poco luminosas, pero son muy tranquilas."
+        ],
+        "hint": "Zone <code>allí</code> + <code>las habitaciones</code> → 'Aquellas habitaciones'; keep <code>poco</code> invariable before 'luminosas'!",
+        "explanation": "<code>Aquellas habitaciones son poco luminosas, pero muy tranquilas.</code> keeps <code>poco</code> completely invariable."
+      },
+      {
+        "prompt": "What is this? — It's an antique wardrobe.",
+        "solution": "¿Qué es esto? — Es un armario antiguo.",
+        "accepted": [
+          "¿Qué es esto? — Es un armario antiguo.",
+          "¿Qué es esto? Es un armario antiguo."
+        ],
+        "hint": "For an unknown object near you, use the neuter pronoun <code>esto</code>; 'wardrobe' = <code>el armario</code>.",
+        "explanation": "Asking about an unidentified item always takes neuter <code>esto</code>: <code>¿Qué es esto? — Es un armario antiguo.</code>"
+      },
+      {
+        "prompt": "The flat is furnished and utilities are included. — That's fantastic!",
+        "solution": "El piso está amueblado y los gastos están incluidos. — ¡Eso es fantástico!",
+        "accepted": [
+          "El piso está amueblado y los gastos están incluidos. — ¡Eso es fantástico!",
+          "El piso está amueblado y los gastos están incluidos. ¡Eso es fantástico!",
+          "El piso está amueblado y los gastos están incluidos. — ¡Eso es genial!"
+        ],
+        "hint": "Furnished state and included bills take <code>estar</code>; reacting to the whole fact uses neuter <code>Eso</code>.",
+        "explanation": "<code>está amueblado</code> and <code>están incluidos</code> use <code>estar</code>, while neuter <code>¡Eso es fantástico!</code> reacts to the entire statement."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Demonstratives & Degree Quantifiers",
+      "items": [
+        {
+          "term": "aquí → este / esta / estos / estas",
+          "meaning": "this / these (near me; NOT estes, and never with an article!)"
+        },
+        {
+          "term": "ahí → ese / esa / esos / esas",
+          "meaning": "that / those (near you; NOT eses!)"
+        },
+        {
+          "term": "allí → aquel / aquella / aquellos / aquellas",
+          "meaning": "that / those over there (far from both)"
+        },
+        {
+          "term": "esto · eso · aquello",
+          "meaning": "invariable neuter pronouns (unknown item or whole idea — NEVER before a noun!)"
+        },
+        {
+          "term": "¿Qué es esto? / ¡Eso es fantástico!",
+          "meaning": "What is this? / That's fantastic! (reacting to a fact)"
+        },
+        {
+          "term": "Prefiero este / ese / aquel.",
+          "meaning": "demonstrative pronoun replacing a noun (no tilde per RAE)"
+        },
+        {
+          "term": "poco + adjective (invariable!)",
+          "meaning": "not very (poco luminosas, NOT pocas!)"
+        },
+        {
+          "term": "bastante + adjective (invariable!)",
+          "meaning": "quite, fairly (bastante tranquilas)"
+        },
+        {
+          "term": "muy + adjective",
+          "meaning": "very (muy céntrico, muy amplio)"
+        },
+        {
+          "term": "demasiado + adjective (invariable!)",
+          "meaning": "too — excess (demasiado pequeña, NOT demasiada!)"
+        }
+      ]
+    },
+    {
+      "title": "Housing Adjectives & Rental Listing Vocabulary",
+      "items": [
+        {
+          "term": "luminoso/a ↔ oscuro/a",
+          "meaning": "bright, well-lit ↔ dark"
+        },
+        {
+          "term": "moderno/a ↔ antiguo/a",
+          "meaning": "modern ↔ old, antique"
+        },
+        {
+          "term": "tranquilo/a ↔ ruidoso/a",
+          "meaning": "quiet, peaceful ↔ noisy"
+        },
+        {
+          "term": "exterior ↔ interior",
+          "meaning": "street-facing ↔ courtyard-facing"
+        },
+        {
+          "term": "grande ↔ pequeño/a · amplio/a",
+          "meaning": "big ↔ small · spacious"
+        },
+        {
+          "term": "céntrico/a · cómodo/a",
+          "meaning": "central · comfortable"
+        },
+        {
+          "term": "estar amueblado/a · estar limpio/a",
+          "meaning": "to be furnished · to be clean (states with estar)"
+        },
+        {
+          "term": "piso en alquiler · el anuncio · el barrio",
+          "meaning": "flat for rent · listing · neighborhood"
+        },
+        {
+          "term": "la planta · la planta baja",
+          "meaning": "floor, storey · ground floor (0)"
+        },
+        {
+          "term": "el metro cuadrado (m²) · los gastos incluidos",
+          "meaning": "square meter · utilities included"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the right demonstrative for zone aquí: ___ dormitorios son bastante amplios.",
+      "options": [
+        "Estes",
+        "Estos",
+        "Esto",
+        "Esta"
+      ],
+      "answer": 1,
+      "why": "The masculine plural of 'este' is 'Estos' ('Estos dormitorios'). 'Estes' does not exist, and 'Esto' never precedes a noun."
+    },
+    {
+      "prompt": "How do you ask 'What is this?' while pointing at an unfamiliar object near you?",
+      "options": [
+        "¿Qué es este?",
+        "¿Qué es esta?",
+        "¿Qué es esto?",
+        "¿Qué es el esto?"
+      ],
+      "answer": 2,
+      "why": "When an object's name and gender are unknown, Spanish always uses the invariable neuter pronoun 'esto' → '¿Qué es esto?'."
+    },
+    {
+      "prompt": "Choose the grammatically correct sentence with a degree quantifier:",
+      "options": [
+        "Esta cocina es demasiada pequeña.",
+        "Esas habitaciones son pocas luminosas.",
+        "Esta habitación es demasiado oscura.",
+        "Estos salones son bastantes amplios."
+      ],
+      "answer": 2,
+      "why": "Before an adjective, 'demasiado', 'poco', and 'bastante' stay strictly invariable → 'demasiado oscura'."
+    },
+    {
+      "prompt": "Choose the right demonstrative for zone allí (far away): ¿Prefieres este piso o ___?",
+      "options": [
+        "aquello",
+        "aquel",
+        "aquella",
+        "ese"
+      ],
+      "answer": 1,
+      "why": "The pronoun replaces 'el piso' (masc. sg.) in zone 'allí' → 'aquel' (no tilde!). 'aquello' is neuter and 'ese' is zone 'ahí'."
+    },
+    {
+      "prompt": "Choose the grammatically correct sentence (remember L17's hay & article rules!):",
+      "options": [
+        "Esto apartamento está en la planta baja.",
+        "El este barrio es muy céntrico.",
+        "En el salón hay aquel sillón cómodo.",
+        "Aquel sillón cómodo está en el salón."
+      ],
+      "answer": 3,
+      "why": "Demonstratives make items specific, so they pair with 'estar' (never 'hay'!), replace articles (not 'El este'), and never use neuter forms before a noun (not 'Esto apartamento')."
+    },
+    {
+      "prompt": "Choose the natural reaction to the news 'El piso tiene los gastos incluidos':",
+      "options": [
+        "¡Este es fantástico!",
+        "¡Eso es fantástico!",
+        "¡Ese es fantástico!",
+        "¡Esos es fantástico!"
+      ],
+      "answer": 1,
+      "why": "To react to an entire fact or piece of news just stated, Spanish uses invariable neuter 'Eso' → '¡Eso es fantástico!'."
+    },
+    {
+      "prompt": "What does 'piso exterior, planta baja, gastos incluidos' mean in a Spanish rental listing?",
+      "options": [
+        "Courtyard-facing flat, 2nd floor, utilities excluded",
+        "Street-facing flat, ground floor, utilities included",
+        "Unfurnished flat, top floor, garage included",
+        "Flat near the metro, floor 3, no lift"
+      ],
+      "answer": 1,
+      "why": "'exterior' = street-facing windows, 'planta baja' = ground floor (0), 'gastos incluidos' = utilities/bills included in the rent."
+    },
+    {
+      "prompt": "Based on the two Barcelona rental listings (Anuncio A — Eixample vs Anuncio B — Gràcia), which flat is furnished and has a lift?",
+      "options": [
+        "Anuncio A (el piso del Eixample)",
+        "Anuncio B (el apartamento de Gràcia)",
+        "Both flats (los dos)",
+        "Neither flat (ninguno)"
+      ],
+      "answer": 0,
+      "why": "Anuncio A (Eixample) states 'planta 3, edificio con ascensor, está amueblado y gastos incluidos', whereas Anuncio B (Gràcia) is 'planta baja, sin ascensor, no está amueblado'."
+    }
+  ],
+  "mission": {
+    "title": "Module 06 Final Scenario: Describing My Home or Ideal Flat in Barcelona",
+    "prompt": "You have just toured a rental flat in Barcelona (or want to show a friend your real home). Write an 8–10 sentence message to a friend and speak it aloud like a voice note. Integrate all three lessons of Module 06 (L17, L18, L19) while respecting A1 boundaries: do NOT use numbers over 100 (prices &gt;100 €), gustar, clock times, or past tenses!",
+    "criteria": [
+      "L17 (hay / estar / ser / tener): stated the city/neighborhood (estar), area (<100 m²) and floor (tener / estar), listed rooms (hay with indefinite determiners), and included 1 missing feature (no hay with zero article).",
+      "L18 (spatial prepositions + del): described furniture placement using at least 3 spatial prepositions (including at least 1 del contraction) and 1 place adverb from aquí / ahí / allí.",
+      "L19 (demonstratives + quantifiers + adjectives): used at least 2 demonstrative distances (este/esta... and ese/aquel... with no article next to them), 1 neuter pronoun eso, at least 4 housing adjectives, and 2 invariable quantifiers (poco / bastante / muy / demasiado + adjective).",
+      "Speaking & A1 boundary check: read aloud with crisp stress on tildes (está, están, salón, balcón, sofá, cómodo, céntrico, aquí, ahí, allí) and stayed strictly within taught A1 grammar."
+    ]
+  }
+}

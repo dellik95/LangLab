@@ -1,0 +1,1095 @@
+{
+  "place": "Santiago de Compostela, España",
+  "heroImage": "/images/cities/santiago.webp",
+  "estimatedMinutes": 45,
+  "xpReward": 90,
+  "objectives": [
+    "Accurately distinguish ser, estar, hay, and tener (plus weather hacer) using one unified decision matrix across all A1 contexts.",
+    "Conjugate any A1 verb smoothly in the Presente de Indicativo using a 3-step algorithm (regular, boot stem-changers, irregular yo, ir, reflexives, and gustar/quedar/doler).",
+    "Maintain accurate agreement across nouns, articles, adjectives, possessives, and demonstratives, and properly apply core prepositions (por/para, personal a, al/del), questions (<code>¿Qué?</code> vs. <code>¿Cuál?</code>), and double negation.",
+    "Confidently combine all A1 verbal periphrases (<code>ir a + infinitivo</code>, tener que / hay que / deber + infinitivo, <code>estar + gerundio</code>), impersonal se, and basic affirmative <code>tú</code>/usted imperatives for directions.",
+    "Spot and immediately fix the Top 15 classic A1 grammar pitfalls made by English and Ukrainian speakers before taking the final exam."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Unified 4-Verb Decision Matrix: SER · ESTAR · HAY · TENER",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Comprehensive A1 grammar synthesis: every rule from Modules 01–12 unified into one clear system with zero A2 grammar.",
+        "altText": "Spanish plaza architecture representing comprehensive A1 grammar review"
+      },
+      "notes": [
+        "In 80% of everyday Spanish sentences, choosing the core verb comes down to four A1 pillars: <code>ser</code> (identity, origin, profession, inherent traits, clock time, and dates), <code>estar</code> (mood, temporary states, and the exact location of a specific person or object), <code>hay</code> (existence of a non-specific person or object in a place), and <code>tener</code> (possession, family, age, hair/eye descriptions, bodily sensations like hambre/frío/calor, and symptoms like fiebre/tos).",
+        "<code>Ser</code>, <code>estar</code>, and <code>tener</code> are irregular across all 6 persons—never drop the mandatory written accents in <code>estás, está, estáis, están</code> and <code>tenéis</code> (conversely, <strong>NO</strong> form of <code>ser</code>, including one-syllable <code>sois</code>, carries an accent!). Impersonal <code>hay</code> (from <code>haber</code>) <mark>NEVER</mark> changes: the exact same form works for singular and plural (<code>Hay un banco</code> / <code>Hay dos bancos</code>), and it <mark>NEVER</mark> takes definite articles (el/la/los/las) or possessives (mi/tu).",
+        "Keep key meaning-changing adjective pairs sharp: <code>ser listo</code> (smart) vs. <code>estar listo</code> (ready); <code>ser aburrido</code> (boring) vs. <code>estar aburrido</code> (bored); <code>ser bueno</code> (good/kind) vs. <code>estar bueno</code> (delicious — for food!); <code>ser malo</code> (bad) vs. <code>estar malo</code> (ill/spoiled). For hot and cold, lock in the 3-way split: person → <code>tener calor/frío</code>, weather → <code>hacer calor/frío</code>, food or object → <code>estar caliente/frío</code>.",
+        "English overloads a single verb ('be') across identity, age, hunger, weather, and location, while Ukrainian often omits 'be' altogether in the present tense. Spanish never omits the verb and cleanly separates these functions across <code>ser</code>, <code>estar</code>, <code>hay</code>, <code>tener</code>, and weather <code>hacer</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "SER (essence)",
+            "ESTAR (state / location)",
+            "TENER (have / age / sensations)",
+            "HAY (existence)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "soy",
+              "estoy",
+              "tengo",
+              "—"
+            ],
+            [
+              "tú",
+              "eres",
+              "estás",
+              "tienes",
+              "—"
+            ],
+            [
+              "él / ella / usted",
+              "es",
+              "está",
+              "tiene",
+              "hay (singular & plural)"
+            ],
+            [
+              "nosotros / nosotras",
+              "somos",
+              "estamos",
+              "tenemos",
+              "—"
+            ],
+            [
+              "vosotros / vosotras",
+              "sois",
+              "estáis",
+              "tenéis",
+              "—"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "son",
+              "están",
+              "tienen",
+              "hay (invariable)"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "headers": [
+            "Category",
+            "SER",
+            "ESTAR",
+            "HAY",
+            "TENER (+ HACER)"
+          ],
+          "rows": [
+            [
+              "Identity & Job",
+              "Soy Ana. Soy médica. Somos de Ucrania.",
+              "—",
+              "—",
+              "—"
+            ],
+            [
+              "Traits & Appearance",
+              "Es alto, simpático y rubio.",
+              "—",
+              "—",
+              "Tiene el pelo corto y los ojos azules."
+            ],
+            [
+              "State, Mood & Symptoms",
+              "—",
+              "Estoy cansado / contento / resfriado.",
+              "—",
+              "Tengo hambre / sed / frío / calor / prisa / fiebre."
+            ],
+            [
+              "Location vs. Existence",
+              "—",
+              "Specific item: El banco está aquí.",
+              "Non-specific item: Hay un banco. No hay ascensor.",
+              "—"
+            ],
+            [
+              "Time, Date & Age",
+              "Son las tres. Hoy es lunes, 10 de mayo.",
+              "¿A cuántos estamos?",
+              "—",
+              "Tengo 28 años."
+            ],
+            [
+              "Weather & Temperature",
+              "—",
+              "Está nublado. El té está caliente.",
+              "Hay nubes / niebla / tormenta.",
+              "Weather: Hace calor / frío / sol; llueve."
+            ],
+            [
+              "Possession, Price & Material",
+              "La camisa es de algodón. Son 15 euros.",
+              "—",
+              "—",
+              "Tengo dos hermanos y una reserva."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Mi piso es pequeño pero luminoso; está cerca del metro, tiene dos dormitorios y en la calle hay una farmacia.",
+          "My flat is small but bright; it is located near the metro, has two bedrooms, and there is a pharmacy on the street.",
+          ""
+        ],
+        [
+          "Hoy hace mucho frío, pero yo no tengo frío porque estoy en casa y el té está caliente.",
+          "Today it is very cold, but I am not cold because I am at home and the tea is hot.",
+          ""
+        ],
+        [
+          "Carlos es muy listo, pero hoy no está listo para el examen porque tiene dolor de cabeza.",
+          "Carlos is very smart, but today he is not ready for the exam because he has a headache.",
+          ""
+        ],
+        [
+          "Soy ucraniana, tengo veintinueve años y vivo en Valencia desde septiembre.",
+          "I am Ukrainian, I am twenty-nine years old, and I have been living (live) in Valencia since September.",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Top Three 4-Verb Matrix Pitfalls",
+        "body": "Never put el/la/mi after <code>hay</code> (<code>En mi barrio está el metro</code> or <code>Hay una parada de metro</code>). Age and bodily sensations strictly take <code>tener</code> (<code>Tengo 25 años y tengo hambre</code>). And ALL geographic locations—even permanent cities—take <code>estar</code> (<code>Madrid está en España</code>)."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "The 3-Step Presente de Indicativo Algorithm",
+      "notes": [
+        "Presente de Indicativo is the central and only conjugated tense of A1, covering routines, habits, facts, and schedules. Step 1: check the infinitive ending (<code>-ar</code>, <code>-er</code>, <code>-ir</code>) and attach the standard person ending. Remember the golden <code>vosotros</code> rule: <mark>ALWAYS</mark> write an accent (<code>-áis</code>, <code>-éis</code>, <code>-ís</code>), except on one-syllable forms (<code>sois, vais, veis, dais</code>).",
+        "Step 2: check if the verb is a boot stem-changer, an irregular-yo verb, or <code>ir</code>. In boot verbs, the stem vowel changes in every person EXCEPT <code>nosotros</code> and <code>vosotros</code>: e→ie (querer, empezar, entender, preferir, cerrar, despertarse), o→ue (poder, dormir, volver, encontrar, costar, acostarse, probarse, doler), e→i (pedir, servir, repetir, vestirse), u→ue (jugar). In irregular-yo verbs, only <code>yo</code> is special: hago, salgo, pongo, traigo, <code>sé</code>, conozco, veo, doy; <code>ir</code> is completely irregular: voy, vas, va, vamos, vais, van.",
+        "Step 3: check the syntactic frame. Reflexive verbs place <code>me, te, se, nos, os, se</code> BEFORE the conjugated verb (<code>me levanto, os probáis</code>) and take definite articles—not possessives—with body parts and clothes (<code>Me lavo las manos</code>, <code>Me pongo el abrigo</code>). In the <code>gustar / encantar / quedar / doler</code> pattern, the verb agrees in the 3rd person singular or plural with the THING liked, fitting, or hurting (<code>Me gusta el café / Me gustan los viajes</code>; <code>Me quedan grandes estos zapatos</code>; <code>Me duele la cabeza / Me duelen los pies</code>).",
+        "Keep agreement replies sharp: regular verbs take <code>Yo también / Yo tampoco / Yo sí / Yo no</code>, whereas <code>gustar</code>-type verbs strictly take <code>A mí también / A mí tampoco / A mí sí / A mí no</code>. Also remember: with infinitives, <code>gustar</code> is <mark>ALWAYS</mark> singular even when listing two activities (<code>Me gusta leer y viajar</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "-AR (hablar)",
+            "-ER (comer)",
+            "-IR (vivir)",
+            "Boot (querer / poder / pedir)",
+            "Reflexive (levantarse)",
+            "gustar / quedar / doler Pattern"
+          ],
+          "rows": [
+            [
+              "yo",
+              "hablo",
+              "como",
+              "vivo",
+              "quiero / puedo / pido",
+              "me levanto",
+              "(a mí) me gusta(n) / queda(n) / duele(n)"
+            ],
+            [
+              "tú",
+              "hablas",
+              "comes",
+              "vives",
+              "quieres / puedes / pides",
+              "te levantas",
+              "(a ti) te gusta(n) / queda(n) / duele(n)"
+            ],
+            [
+              "él / ella / usted",
+              "habla",
+              "come",
+              "vive",
+              "quiere / puede / pide",
+              "se levanta",
+              "(a él/ella/Vd.) le gusta(n) / queda(n) / duele(n)"
+            ],
+            [
+              "nosotros / as",
+              "hablamos",
+              "comemos",
+              "vivimos",
+              "queremos / podemos / pedimos",
+              "nos levantamos",
+              "(a nosotros/as) nos gusta(n) / queda(n) / duele(n)"
+            ],
+            [
+              "vosotros / as",
+              "habláis",
+              "coméis",
+              "vivís",
+              "queréis / podéis / pedís",
+              "os levantáis",
+              "(a vosotros/as) os gusta(n) / queda(n) / duele(n)"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "hablan",
+              "comen",
+              "viven",
+              "quieren / pueden / piden",
+              "se levantan",
+              "(a ellos/as/Vds.) les gusta(n) / queda(n) / duele(n)"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Nosotros empezamos a trabajar a las nueve, pero vosotros empezáis a las diez.",
+          "We start working at nine, whereas you (plural, Spain) start at ten.",
+          ""
+        ],
+        [
+          "Yo salgo de casa temprano, hago deporte y después me ducho y me visto rápido.",
+          "I leave home early, work out, and then take a shower and get dressed quickly.",
+          ""
+        ],
+        [
+          "A mis padres les encantan las tapas; a mí también, pero no me gustan nada las bebidas dulces.",
+          "My parents love tapas; me too, but I don't like sweet drinks at all.",
+          ""
+        ],
+        [
+          "Conozco bien el centro de Madrid, pero no sé exactamente dónde está esa librería.",
+          "I know central Madrid well, but I don't know exactly where that bookshop is.",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Quick Check: saber vs. conocer",
+        "body": "Use 'saber' (yo <code>sé</code>) for facts and information (<code>No sé la hora</code>) or learned skills + infinitive (<code>Sé conducir y cocinar</code>). Use 'conocer' (yo conozco) for being acquainted with people (+ personal 'a': 'Conozco a Marta') or places (<code>Conozco bien Valencia</code>)."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Nouns, Articles, Pronouns, Prepositions & Questions",
+      "notes": [
+        "Small structural words and agreement endings are the number-one focus of Part 1 of the A1 Final Exam. Lock in core A1 gender exceptions: masculine nouns in <code>-a</code> (<code>el día, el mapa, el problema, el sofá</code>) and feminine nouns in <code>-o</code> (<code>la mano, la foto, la radio, la moto</code>). Plurals add <code>-s</code> after vowels, <code>-es</code> after consonants, and change -z to -ces (<code>lápiz → lápices</code>). Before masculine singular nouns, shorten <code>uno, primero, tercero, ninguno</code> to <code>un, veintiún, primer, tercer, ningún</code> (<code>el primer piso</code>, <code>ningún problema</code>).",
+        "Check article rules carefully: use <code>el/la/los/las</code> for specific items, generalizations with <code>gustar</code>, days of the week without <code>en</code> (<code>el lunes / los lunes</code>), body parts with reflexives, and avoiding noun repetition (<code>el azul / la pequeña</code>). Use zero article for unmodified professions after <code>ser</code> (<code>Soy ingeniero</code>), uncountable foods (<code>Bebo agua</code>), and negative/plural <code>hay</code> (<code>No hay café</code>). Mandatory contractions: <code>a + el = al</code> and <code>de + el = del</code>. Possessives (<code>mi</code>, <code>tu</code>, <code>su</code>, <code>nuestro</code>, <code>vuestro</code>) REPLACE the article (<code>nuestra casa</code>, never <code>la nuestra casa</code>).",
+        "Keep prepositions and prepositional pronouns clean: after <code>con</code>, always fuse 'conmigo' and 'contigo'; place personal 'a' before specific people as direct objects (<code>Visito a mi abuela</code>, 'No conozco a nadie'), but <mark>NEVER</mark> after <code>tener</code> (<code>Tengo dos hermanos</code>). Modes of transport take <code>en</code> (<code>en metro, en tren, en coche</code>), with one key exception: 'a pie' (on foot). Use <code>de… a…</code> without articles (<code>de lunes a viernes</code>) vs. 'desde… hasta…' with articles or concrete endpoints (<code>desde las nueve hasta las dos</code>).",
+        "Separate the 4+4 A1 uses of <code>para</code> vs. <code>por</code>: <code>para</code> marks recipient (<code>para mi madre</code>), purpose + infinitive (<code>para viajar</code>), intended use (<code>una bolsa para el portátil</code>), and deadline (<code>para mañana</code>); <code>por</code> marks thanks/reason (<code>gracias por tu ayuda</code>), price/exchange (<code>por 20 euros</code>), channel (<code>por teléfono</code>), and part of day (<code>por la mañana</code>). For questions, use <code>¿Qué + noun?</code> (<code>¿Qué talla usas?</code>) vs. <code>¿Cuál / Cuáles + verb?</code> (<code>¿Cuál prefieres?</code>). And remember mandatory double negation when negative words follow the verb: <code>No como nada</code>, 'No conozco a nadie', <code>No voy nunca al cine</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Category",
+            "Forms",
+            "Key Rule",
+            "Example (ES)"
+          ],
+          "rows": [
+            [
+              "Possessives",
+              "mi(s), tu(s), su(s), nuestro/a/os/as, vuestro/a/os/as",
+              "Agree with the possessed noun, NO article",
+              "Nuestra casa es grande; tus llaves están aquí."
+            ],
+            [
+              "Demonstratives (3 distances)",
+              "este/a/os/as · ese/a/os/as · aquel/lla/llos/llas · esto/eso/aquello",
+              "Near me / near you / far from both; neuters have no plural",
+              "Prefiero esta chaqueta, no aquella. ¿Qué es eso?"
+            ],
+            [
+              "Prepositional Pronouns",
+              "mí, ti, él/ella/Vd., nosotros/as, vosotros/as, ellos/as/Vds. + conmigo, contigo",
+              "'mí' has an accent (vs. 'mi'), 'ti' has no accent; fuse with 'con'",
+              "Este regalo es para ti. ¿Vienes conmigo?"
+            ],
+            [
+              "PARA vs. POR (A1)",
+              "PARA: recipient, purpose, use, deadline | POR: thanks/reason, price, channel, time of day",
+              "Forward destination/goal (para) vs. cause/exchange (por)",
+              "Compro un libro para mi padre por 18 euros."
+            ],
+            [
+              "MUY vs. MUCHO",
+              "muy + adj./adv. | mucho (verb) | mucho/a/os/as + noun",
+              "Never 'muy mucho'!",
+              "Hace mucho calor y la playa está muy lejos."
+            ],
+            [
+              "Double Negation",
+              "no + verb + nada / nadie / nunca / tampoco / ningún(a)",
+              "No extra 'no' when placed before the verb (Nunca bebo café)",
+              "No tengo ningún problema y no compro nada."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Los sábados voy al centro en metro, pero hoy voy a pie contigo.",
+          "On Saturdays I go downtown by metro, but today I am walking with you.",
+          ""
+        ],
+        [
+          "¿Cuál es tu camisa favorita, la blanca o la azul? — Prefiero la azul para la cena.",
+          "Which is your favorite shirt, the white one or the blue one? — I prefer the blue one for dinner.",
+          ""
+        ],
+        [
+          "Visito a mis abuelos los domingos, pero no conozco a nadie en este barrio todavía.",
+          "I visit my grandparents on Sundays, but I don't know anyone in this neighborhood yet.",
+          ""
+        ],
+        [
+          "Los lunes me despierto a las siete, me ducho rápido y voy al trabajo en metro.",
+          "On Mondays I wake up at seven, take a quick shower, and go to work by metro.",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Meaning-Changing Written Accents",
+        "body": "Always double-check diacritical accent pairs: <code>tú</code> (you) vs. <code>tu</code> (your), <code>él</code> (he) vs. <code>el</code> (the), <code>mí</code> (me) vs. <code>mi</code> (my), <code>sí</code> (yes) vs. <code>si</code> (if), <code>sé</code> (I know) vs. <code>se</code> (reflexive/impersonal), and <code>¿por qué?</code> (why?) vs. <code>porque</code> (because)."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "A1 Periphrases, Direction Imperatives & Top 15 Beginner Pitfalls",
+      "notes": [
+        "Even with only Presente de Indicativo, A1 gives you rich communicative power through verbal periphrases: near-future plans (<code>ir a + infinitivo</code>), personal/impersonal obligations and advice (<code>tener que / hay que / deber + infinitivo</code>), actions happening right now (<code>estar + gerundio</code>), skills and wishes (<code>saber / poder / querer / preferir / necesitar + infinitivo</code>), general customs and signs (<code>se + 3rd person</code>, <code>no se puede + infinitivo</code>), and basic affirmative <code>tú/usted</code> direction imperatives.",
+        "For <code>estar + gerundio</code>, attach <code>-ando</code> (<code>-ar</code>) or <code>-iendo</code> (<code>-er/-ir</code>), and memorize the 6 irregular A1 gerunds: 'leyendo, oyendo, durmiendo, pidiendo, vistiendo, yendo'. Reflexive pronouns in periphrases work equally well before the conjugated verb or attached to the infinitive/gerund (<code>Me voy a levantar</code> = <code>Voy a levantarme</code>; <code>Me estoy duchando</code> = <code>Estoy duchándome</code> — with an accent!). For direction imperatives, <code>tú</code> matches 3rd-person singular Presente ('sigue, gira, cruza, coge'), while <code>usted</code> swaps the vowel ('siga, gire, cruce, coja').",
+        "<p>Avoid three critical periphrasis mistakes:</p><ol><li><mark>NEVER</mark> add <code>que</code> after 'deber' or <code>poder</code> (<code>Debo trabajar</code>, not <code>Debo que trabajar</code>), and <mark>NEVER</mark> drop 'a' in <code>ir a</code> or <code>que</code> in <code>tener que / hay que</code></li><li><mark>NEVER</mark> use <code>estar + gerundio</code> for future plans like English present continuous—always say <code>Mañana voy a viajar</code>, never <code>Mañana estoy viajando</code></li><li>at A1, express prohibitions with <code>No se puede fumar</code> or <code>No debes girar aquí</code> instead of unlearned negative imperatives.</li></ol>",
+        "The second table below compiles the Top 15 real beginner pitfalls from English and Ukrainian learners. Eliminating these 15 recurring errors immediately lifts your Final Exam score by 15–20%."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "A1 Structure",
+            "Formula",
+            "Meaning (EN)",
+            "Example (ES)"
+          ],
+          "rows": [
+            [
+              "Near-future plans",
+              "ir (voy..van) + a + inf.",
+              "to be going to do",
+              "Mañana vamos a visitar el Museo del Prado."
+            ],
+            [
+              "Personal obligation",
+              "tener (tengo..tienen) + que + inf.",
+              "to have to (specific person)",
+              "Tengo que estudiar para el examen."
+            ],
+            [
+              "General rule",
+              "hay + que + inf. (invariable)",
+              "one must, it is necessary",
+              "Hay que reservar mesa los sábados."
+            ],
+            [
+              "Advice / duty",
+              "deber (debo..deben) + inf.",
+              "should, ought to",
+              "Debes beber mucha agua y descansar."
+            ],
+            [
+              "Action right now",
+              "estar (estoy..están) + gerundio",
+              "to be doing right now",
+              "Ahora mismo estoy leyendo tu mensaje."
+            ],
+            [
+              "Modal verbs",
+              "saber / poder / querer / preferir / necesitar + inf.",
+              "know how / can / want / prefer / need",
+              "Sé cocinar, pero hoy prefiero cenar fuera."
+            ],
+            [
+              "Permission / prohibition",
+              "(No) se puede + inf.",
+              "(not) allowed to",
+              "Aquí no se puede hacer fotos."
+            ],
+            [
+              "Direction imperatives",
+              "tú: sigue, gira, cruza, coge | usted: siga, gire, cruce, coja",
+              "go straight, turn, cross, take",
+              "Perdone, siga todo recto y gire a la izquierda."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "#",
+            "Pitfall (Incorrect)",
+            "Correct Spanish (ES)",
+            "Reason & Rule"
+          ],
+          "rows": [
+            [
+              "1",
+              "Soy 26 años.",
+              "Tengo 26 años.",
+              "Age always uses tener, never ser (L08)."
+            ],
+            [
+              "2",
+              "Soy un profesor.",
+              "Soy profesor. (or: Soy un buen profesor.)",
+              "Unmodified professions after ser drop the article (L07)."
+            ],
+            [
+              "3",
+              "El hotel es cerca del centro.",
+              "El hotel está cerca del centro.",
+              "All geographic locations—even permanent—use estar (L12, L18)."
+            ],
+            [
+              "4",
+              "En mi calle hay el banco.",
+              "En mi calle hay un banco. / El banco está en mi calle.",
+              "hay never pairs with el/la/los/las or possessives (L17)."
+            ],
+            [
+              "5",
+              "Estoy calor / estoy frío.",
+              "Tengo calor / tengo frío.",
+              "Person = tener; weather = hacer; object/food = estar (L08, L22)."
+            ],
+            [
+              "6",
+              "La problema / La día / El mano / El foto",
+              "El problema / El día / La mano / La foto",
+              "Core A1 noun gender exceptions (L06)."
+            ],
+            [
+              "7",
+              "En el lunes trabajo.",
+              "El lunes trabajo. (every Monday: Los lunes)",
+              "Never put 'en' before days of the week (L20)."
+            ],
+            [
+              "8",
+              "Me gusta los perros / Yo gusto el café.",
+              "Me gustan los perros / Me gusta el café.",
+              "Verb agrees with plural subject; use indirect 'me', not 'yo' (L23)."
+            ],
+            [
+              "9",
+              "Me gusta muy / Es mucho caro / Muy mucho.",
+              "Me gusta mucho / Es muy caro / Muchísimo.",
+              "muy + adj./adv.; mucho + verb/noun; never 'muy mucho' (L23)."
+            ],
+            [
+              "10",
+              "Con mí / Con ti",
+              "Conmigo / Contigo",
+              "Mandatory fused forms after 'con' (L24)."
+            ],
+            [
+              "11",
+              "Sé a Carlos / Conozco nadar.",
+              "Conozco a Carlos / Sé nadar.",
+              "conocer = people/places; saber = facts & skills + inf. (L15, L25)."
+            ],
+            [
+              "12",
+              "Gracias para tu ayuda / Un regalo por ti.",
+              "Gracias por tu ayuda / Un regalo para ti.",
+              "Thanks, reason, price = por; recipient, purpose = para (L31)."
+            ],
+            [
+              "13",
+              "Visito mi madre / Tengo a un hermano.",
+              "Visito a mi madre / Tengo un hermano.",
+              "Personal 'a' before specific people, NEVER after tener (L32)."
+            ],
+            [
+              "14",
+              "Voy a el trabajo en pie.",
+              "Voy al trabajo a pie.",
+              "Mandatory contraction a + el = al; 'on foot' is 'a pie' (L06, L34)."
+            ],
+            [
+              "15",
+              "Voy estudiar / Tengo estudiar / Mañana estoy viajando.",
+              "Voy a estudiar / Tengo que estudiar / Mañana voy a viajar.",
+              "Keep 'a' and 'que'; never use estar + gerundio for future plans (L35–L37)."
+            ]
+          ],
+          "readingColumns": [
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Ahora estoy esperando el tren, pero esta noche voy a cenar con mis amigos.",
+          "Right now I am waiting for the train, and tonight I am going to have dinner with my friends.",
+          ""
+        ],
+        [
+          "Para aprobar el examen hay que practicar todos los días y vosotros tenéis que repasar los verbos.",
+          "To pass the exam, one must practice every day, and you (plural) have to review the verbs.",
+          ""
+        ],
+        [
+          "Perdone, siga todo recto hasta la plaza y gire a la derecha en la primera calle.",
+          "Excuse me, go straight ahead to the square and turn right on the first street.",
+          ""
+        ],
+        [
+          "Ahora mismo estoy leyendo tu correo, pero luego tengo que llamar a mi jefe.",
+          "Right now I am reading your email, but later I have to call my boss.",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Pure A1 Accuracy Beats Guessing A2 Tenses",
+        "body": "At A1 you never need past tenses or conditionals. Clean Presente + <code>ir a + inf.</code> + <code>estar + gerundio</code> + <code>tener que / hay que / deber</code> + affirmative direction imperatives handle every A1 exam prompt with full accuracy."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Core A1 Grammar Markers, Connectors & Structural Anchors",
+      "notes": [
+        "These 24 anchor words and expressions act as instant grammar triggers on the exam: frequency adverbs signal Presente, <code>ahora mismo</code> triggers <code>estar + gerundio</code>, and <code>este fin de semana / la semana que viene</code> cue <code>ir a + infinitivo</code>.",
+        "Pay close attention to European Spanish (es-ES) pronunciation: <code>/θ/</code> in 'a veces' (<code>/a ˈbe.θes/</code>), stress contrast between <code>¿por qué?</code> and <code>porque</code>, and exact negative pairs 'algo / nada' and 'alguien / nadie'."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Pronunciation (IPA)",
+            "Example (ES)"
+          ],
+          "rows": [
+            [
+              "siempre / normalmente",
+              "always / usually, normally",
+              "/ˈsjem.pɾe/ · /noɾ.malˈmen.te/",
+              "Normalmente ceno a las nueve."
+            ],
+            [
+              "a menudo / a veces",
+              "often / sometimes",
+              "/a meˈnu.ðo/ · /a ˈbe.θes/",
+              "A veces trabajo desde casa."
+            ],
+            [
+              "nunca",
+              "never",
+              "/ˈnuŋ.ka/",
+              "No como nunca carne."
+            ],
+            [
+              "primero / luego / después",
+              "first / then / afterward",
+              "/pɾiˈme.ɾo/ · /ˈlwe.ɣo/ · /desˈpwes/",
+              "Primero estudio, luego salgo a pasear."
+            ],
+            [
+              "por último",
+              "finally, lastly",
+              "/poɾ ˈul.ti.mo/",
+              "Por último, preparo la mochila."
+            ],
+            [
+              "ahora mismo",
+              "right now",
+              "/aˈo.ɾa ˈmiz.mo/",
+              "Ahora mismo estoy esperando el autobús."
+            ],
+            [
+              "este fin de semana / la semana que viene",
+              "this weekend / next week",
+              "/ˈes.te fin de seˈma.na/ · /la seˈma.na ke ˈbje.ne/",
+              "La semana que viene tengo un examen."
+            ],
+            [
+              "pero / porque / ¿por qué?",
+              "but / because / why?",
+              "/ˈpe.ɾo/ · /ˈpoɾ.ke/ · /poɾ ˈke/",
+              "¿Por qué estudias español? — Porque vivo aquí."
+            ],
+            [
+              "también / tampoco",
+              "also, too / neither",
+              "/tamˈbjen/ · /tamˈpo.ko/",
+              "A mí también me gusta; a él tampoco."
+            ],
+            [
+              "algo / nada",
+              "something / nothing",
+              "/ˈal.ɣo/ · /ˈna.ða/",
+              "¿Quieres algo? — No, no quiero nada."
+            ],
+            [
+              "alguien / nadie",
+              "someone / no one",
+              "/ˈal.ɣjen/ · /ˈna.ðje/",
+              "No hay nadie en la oficina."
+            ],
+            [
+              "muy / mucho",
+              "very / a lot, much",
+              "/mwi/ · /ˈmu.tʃo/",
+              "Es muy caro y trabajo mucho."
+            ],
+            [
+              "bastante / demasiado",
+              "quite, enough / too (much)",
+              "/basˈtan.te/ · /de.maˈsja.ðo/",
+              "Esta chaqueta me queda demasiado grande."
+            ],
+            [
+              "desde … hasta …",
+              "from … to / until …",
+              "/ˈdez.ðe ... ˈas.ta/",
+              "La tienda abre desde las diez hasta las ocho."
+            ],
+            [
+              "conmigo / contigo",
+              "with me / with you",
+              "/konˈmi.ɣo/ · /konˈti.ɣo/",
+              "¿Quieres venir conmigo al concierto?"
+            ],
+            [
+              "ir a / tener que / hay que / no se puede + inf.",
+              "going to / have to / one must / not allowed",
+              "/ˈiɾ a/ · /teˈneɾ ke/ · /ˈaj ke/ · /no se ˈpwe.ðe/",
+              "Vamos a estudiar; no se puede entrar con perro."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spot the Trigger Word First",
+        "body": "Before picking a verb form, scan the sentence for its clue: <code>los lunes / siempre</code> → Presente; <code>ahora mismo</code> → <code>estar + gerundio</code>; <code>mañana / este sábado</code> → <code>ir a + infinitivo</code>; 'no' + post-verb slot → double negation (nada, nadie, nunca, <code>ningún</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue at a Madrid Café: All A1 Grammar in Action",
+      "notes": [
+        "Read this natural conversation between Andriy and Lucía in a Malasaña <code>café</code> in Madrid. Every A1 grammar pillar appears together with zero A2 verbs: the 4-verb matrix (<code>estoy cansado</code>, <code>tengo trabajo</code>, <code>hace calor</code>, <code>está Marta</code>, <code>hay un problema</code>), reflexives and prepositions (<code>me levanto</code>, 'contigo', <code>visitar a mis padres</code>, <code>para el cumpleaños</code>, <code>por cuarenta euros</code>), and all A1 periphrases side by side.",
+        "Notice authentic European Spanish <code>vosotros</code> (<code>¿qué vais a hacer vosotros?</code>), apocopated double negation (<code>no tengo ningún plan todavía</code>), and all three obligation structures contrasted naturally: <code>tengo que comprar</code> (personal obligation), 'debo repasar' (duty/advice), and <code>hay que practicar</code> (general rule)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Lucía",
+          "target": "¡Hola, Andriy! ¿Qué tal estás hoy? Pareces un poco cansado.",
+          "translation": "Hi, Andriy! How are you doing today? You look a little tired.",
+          "note": "Mood and current state → <code>estar</code> (<code>¿Qué tal estás?</code>)."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¡Hola, Lucía! Sí, estoy bastante cansado porque esta semana tengo mucho trabajo y me levanto siempre a las seis y media. Además, hoy hace un calor terrible.",
+          "translation": "Hi, Lucía! Yes, I'm quite tired because I have a lot of work this week and I always get up at six-thirty. Besides, it's terribly hot today.",
+          "note": "Matrix in action: <code>estoy cansado</code> + <code>tengo trabajo</code> + reflexive <code>me levanto</code> + weather <code>hace calor</code>."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Qué razón tienes! ¿Qué vas a tomar? Yo quiero un zumo de naranja bien frío.",
+          "translation": "You're so right! What are you going to have? I want a nice cold orange juice.",
+          "note": "<code>¿Qué vas a tomar?</code> (<code>ir a + inf.</code>) + Spain's 'zumo' (es-ES)."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Para mí un café con hielo y una botella de agua, por favor. Oye, ¿dónde está Marta? ¿No viene contigo?",
+          "translation": "An iced coffee and a bottle of water for me, please. Hey, where is Marta? Isn't she coming with you?",
+          "note": "Ordering <code>Para mí</code>, specific person → <code>está</code>, contraction <code>con + ti = contigo</code>."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Ahora mismo está esperando el metro en Sol. Me manda un mensaje: hay un problema con la línea 1, pero llega en diez minutos.",
+          "translation": "Right now she is waiting for the metro at Sol. She is sending me a message: there is a problem with line 1, but she arrives in ten minutes.",
+          "note": "<code>Ahora mismo + está esperando</code> (gerund) + <code>hay un problema</code> (masculine <code>el problema</code>!)."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¡Vale, perfecto! Oye, ¿qué vais a hacer vosotros este fin de semana?",
+          "translation": "Great, okay! Hey, what are you guys going to do this weekend?",
+          "note": "Spain's informal plural: <code>vais a hacer vosotros</code> (no accent on one-syllable <code>vais</code>!)."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "El sábado por la mañana vamos a visitar a mis padres en Toledo. Por la tarde tengo que comprar un regalo para el cumpleaños de mi hermano; busco unos auriculares por unos cuarenta euros.",
+          "translation": "On Saturday morning we're going to visit my parents in Toledo. In the afternoon I have to buy a gift for my brother's birthday; I'm looking for headphones for around forty euros.",
+          "note": "<code>El sábado</code> without <code>en</code>, personal 'a' (<code>visitar a mis padres</code>), <code>para</code> (purpose) vs. <code>por</code> (price)."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¡Qué buena idea! Yo el sábado no tengo ningún plan todavía, pero el domingo debo repasar toda la gramática porque la semana que viene tengo el examen de A1.",
+          "translation": "What a great idea! On Saturday I don't have any plans yet, but on Sunday I should review all the grammar because next week I have my A1 exam.",
+          "note": "Double negation + apocopation <code>no tengo ningún plan</code> + 'debo repasar' (no <code>que</code>!)."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Mucho ánimo! Conoces ya un montón de palabras y hablas muy bien. Solo hay que practicar un poco más y vas a aprobar seguro.",
+          "translation": "Keep it up / good luck! You already know tons of words and you speak very well. You just need to practice a bit more and you're sure to pass!",
+          "note": "Impersonal <code>hay que practicar</code> + near-future assurance <code>vas a aprobar</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Everyday Madrid Phrases: '¡Vale!' & '¡Mucho ánimo!'",
+        "body": "In Spain, <code>¡Vale!</code> ('Okay / Deal!') appears in nearly every conversation, and <code>¡Mucho ánimo!</code> is the warmest way to cheer someone on before an exam. In summer <code>cafés</code> across Madrid, try <code>un café con hielo</code>—hot espresso served alongside a glass of ice to pour over yourself."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "hay / está",
+      "hace frío / tengo frío",
+      "empezamos / empiezan",
+      "conocer / saber",
+      "me gustan / a mí también",
+      "conmigo / contigo",
+      "para / por",
+      "al / del",
+      "ir a + infinitivo",
+      "tener que / hay que",
+      "estar leyendo / durmiendo",
+      "no se puede"
+    ],
+    "gaps": [
+      {
+        "prompt": "Este regalo es ___ mi madre y cuesta veinticinco euros. (for — recipient: para / por)",
+        "solution": "para",
+        "accepted": [
+          "para"
+        ],
+        "hint": "Identify the recipient of the gift.",
+        "explanation": "Gift recipients always take <code>para</code>: <code>para mi madre</code>."
+      },
+      {
+        "prompt": "Gracias ___ tu ayuda; eres muy amable. (for — thanks: para / por)",
+        "solution": "por",
+        "accepted": [
+          "por"
+        ],
+        "hint": "Gratitude and reason strictly use one specific Spanish preposition.",
+        "explanation": "Thanks and reason always take <code>por</code>: <code>Gracias por tu ayuda</code>."
+      },
+      {
+        "prompt": "Los domingos visito ___ mis abuelos y luego voy al cine en metro. (personal a or zero?)",
+        "solution": "a",
+        "accepted": [
+          "a"
+        ],
+        "hint": "<code>mis abuelos</code> are specific people acting as the direct object of 'visitar'.",
+        "explanation": "Specific people as direct objects (except after <code>tener</code>) require personal 'a': <code>visito a mis abuelos</code>."
+      },
+      {
+        "prompt": "Ahora mismo Marta ___ un libro en el salón. (leer — estar + gerundio)",
+        "solution": "está leyendo",
+        "accepted": [
+          "está leyendo"
+        ],
+        "hint": "Include the accent on <code>está</code> and use the irregular gerund of 'leer'!",
+        "explanation": "<code>Ahora mismo</code> triggers <code>estar + gerundio</code>; in 'leer', unaccented i between vowels becomes y → <code>está leyendo</code>."
+      },
+      {
+        "prompt": "Mañana nosotros ___ a Córdoba en tren AVE. (ir a + viajar)",
+        "solution": "vamos a viajar",
+        "accepted": [
+          "vamos a viajar"
+        ],
+        "hint": "Near-future periphrasis for <code>nosotros</code>—do not drop the preposition 'a'!",
+        "explanation": "Plans for tomorrow take <code>ir a + infinitivo</code> (<code>vamos a viajar</code>), never <code>estar + gerundio</code>."
+      },
+      {
+        "prompt": "En el museo no ___ hacer fotos y hay que apagar el móvil. (not allowed — impersonal se + poder)",
+        "solution": "se puede",
+        "accepted": [
+          "se puede"
+        ],
+        "hint": "Impersonal A1 prohibition formula used on public signs.",
+        "explanation": "For rules and prohibitions at A1 without negative imperatives, use <code>no se puede + infinitivo</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "My brother is a programmer, he is 31 years old, and he lives in a small but very bright flat near the metro.",
+        "solution": "Mi hermano es programador, tiene 31 años y vive en un piso pequeño, pero muy luminoso, cerca del metro.",
+        "accepted": [
+          "Mi hermano es programador, tiene 31 años y vive en un piso pequeño, pero muy luminoso, cerca del metro.",
+          "Mi hermano es programador, tiene treinta y un años y vive en un piso pequeño, pero muy luminoso, cerca del metro."
+        ],
+        "hint": "No article before profession (<code>es programador</code>), age with <code>tener</code>, Spain's 'piso', and contraction <code>cerca del metro</code>.",
+        "explanation": "Combines four A1 pillars: <code>es programador</code> (no <code>un</code>), <code>tiene 31 años / treinta y un años</code>, post-noun adjectives <code>un piso pequeño, pero muy luminoso</code>, and <code>de + el = del</code>."
+      },
+      {
+        "prompt": "On Saturdays I wake up late, but today I have to get up early because we are going to travel to Madrid by train.",
+        "solution": "Los sábados me despierto tarde, pero hoy tengo que levantarme temprano porque vamos a viajar a Madrid en tren.",
+        "accepted": [
+          "Los sábados me despierto tarde, pero hoy tengo que levantarme temprano porque vamos a viajar a Madrid en tren.",
+          "Los sábados me despierto tarde, pero hoy me tengo que levantar temprano porque vamos a viajar a Madrid en tren.",
+          "Los sábados me despierto tarde, pero hoy tengo que levantarme temprano porque vamos a ir a Madrid en tren."
+        ],
+        "hint": "<code>Los sábados</code> without <code>en</code>, 'despertarse' (e→ie), <code>tener que + levantarme</code>, <code>ir a + inf.</code>, and <code>en tren</code>.",
+        "explanation": "Days of the week never take <code>en</code>; <code>me despierto</code> has e→ie stem change; <code>tengo que levantarme</code> (or <code>me tengo que levantar</code>) expresses personal obligation; transport takes <code>en</code>."
+      },
+      {
+        "prompt": "I really like these black sneakers, but they fit too big on me; I prefer the blue ones.",
+        "solution": "Me gustan mucho estas zapatillas negras, pero me quedan demasiado grandes; prefiero las azules.",
+        "accepted": [
+          "Me gustan mucho estas zapatillas negras, pero me quedan demasiado grandes; prefiero las azules.",
+          "Me gustan mucho estas zapatillas negras, pero me quedan demasiado grandes, prefiero las azules."
+        ],
+        "hint": "<code>gustan mucho</code> (not <code>muy</code>!), feminine plural 'zapatillas', 'quedan', 'preferir' (e→ie), and <code>las azules</code>.",
+        "explanation": "Plural agreement on both <code>me gustan</code> and <code>me quedan</code>, <code>mucho</code> after a verb, and <code>las azules</code> to avoid repeating 'zapatillas'."
+      },
+      {
+        "prompt": "Right now I am waiting in front of the pharmacy because my head hurts and I have to buy pills.",
+        "solution": "Ahora mismo estoy esperando delante de la farmacia porque me duele la cabeza y tengo que comprar pastillas.",
+        "accepted": [
+          "Ahora mismo estoy esperando delante de la farmacia porque me duele la cabeza y tengo que comprar pastillas.",
+          "Ahora mismo estoy esperando delante de la farmacia porque me duele la cabeza y tengo que comprar unas pastillas."
+        ],
+        "hint": "<code>Ahora mismo + estar + gerundio</code>, <code>delante de</code>, 'doler' like <code>gustar</code>, and <code>tener que + inf.</code>.",
+        "explanation": "Ongoing action takes <code>estoy esperando</code>, body pain takes <code>me duele la cabeza</code> (with definite article <code>la</code>), and personal obligation takes <code>tener que comprar</code>."
+      },
+      {
+        "prompt": "Excuse me, how do I get to the museum? — Go straight ahead to the second street, turn right, and cross the square.",
+        "solution": "Perdone, ¿cómo se va al museo? — Siga todo recto hasta la segunda calle, gire a la derecha y cruce la plaza.",
+        "accepted": [
+          "Perdone, ¿cómo se va al museo? — Siga todo recto hasta la segunda calle, gire a la derecha y cruce la plaza.",
+          "Perdone, ¿cómo se va al museo? Siga todo recto hasta la segunda calle, gire a la derecha y cruce la plaza."
+        ],
+        "hint": "Formal <code>usted</code> register: 'Perdone', <code>¿cómo se va al…?</code>, and imperatives 'Siga, gire, cruce'.",
+        "explanation": "Impersonal <code>¿cómo se va al museo?</code> (<code>a + el = al</code>) paired with consistent polite <code>usted</code> imperatives: 'siga', 'gire', 'cruce' (z→c before e)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Core A1 Grammar Engines & Matrix",
+      "items": [
+        {
+          "term": "SER vs. ESTAR vs. HAY vs. TENER",
+          "meaning": "essence & time / state & specific location / existence (no el/la/mi) / possession, age & sensations"
+        },
+        {
+          "term": "hace frío / tengo frío / está frío",
+          "meaning": "weather (it's cold) / person feeling cold / temperature of food or an object"
+        },
+        {
+          "term": "ser listo / estar listo",
+          "meaning": "to be smart / to be ready (also: ser/estar aburrido, bueno, malo)"
+        },
+        {
+          "term": "Boot verbs exclude nosotros & vosotros",
+          "meaning": "quiero/quieren, but queremos/queréis; puedo/pueden, but podemos/podéis"
+        },
+        {
+          "term": "saber (sé) vs. conocer (conozco)",
+          "meaning": "know a fact or skill + infinitive / be acquainted with a person (+ a) or place"
+        },
+        {
+          "term": "gustar / quedar / doler",
+          "meaning": "me/te/le/nos/os/les + 3rd person sg./pl.; reply: A mí también/tampoco"
+        },
+        {
+          "term": "ir a + inf. vs. estar + gerundio",
+          "meaning": "near-future plans (mañana voy a viajar) / right-now action (ahora estoy leyendo)"
+        },
+        {
+          "term": "tener que / hay que / deber + inf.",
+          "meaning": "personal obligation / general impersonal rule / advice or moral duty"
+        },
+        {
+          "term": "Direction imperatives (tú / usted)",
+          "meaning": "sigue/siga, gira/gire, cruza/cruce, coge/coja"
+        }
+      ]
+    },
+    {
+      "title": "Prepositions, Markers & Top 15 Pitfall Fixes",
+      "items": [
+        {
+          "term": "el día · el mapa · el problema · el sofá",
+          "meaning": "masculine nouns ending in -a (A1 exceptions)"
+        },
+        {
+          "term": "la mano · la foto · la radio · la moto",
+          "meaning": "feminine nouns ending in -o (A1 exceptions)"
+        },
+        {
+          "term": "el lunes / los lunes (NO en!)",
+          "meaning": "on Monday / on Mondays"
+        },
+        {
+          "term": "al (a + el) · del (de + el)",
+          "meaning": "mandatory contractions with definite article 'el'"
+        },
+        {
+          "term": "en metro / en tren · a pie",
+          "meaning": "transport takes 'en', except 'on foot' which is always 'a pie'"
+        },
+        {
+          "term": "conmigo / contigo",
+          "meaning": "with me / with you (replacing wrong 'con mí / con ti')"
+        },
+        {
+          "term": "para vs. por (A1)",
+          "meaning": "para = recipient, purpose, use, deadline; por = thanks, reason, price, channel"
+        },
+        {
+          "term": "muy vs. mucho",
+          "meaning": "muy + adjective/adverb; mucho + verb or noun (never 'muy mucho')"
+        },
+        {
+          "term": "no … nada / nadie / nunca / ningún",
+          "meaning": "mandatory double negation when negative words follow the verb"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Fill in both blanks: 'Mi hermana ___ arquitecta y ___ treinta y dos años.'",
+      "options": [
+        "está / es",
+        "es / tiene",
+        "es / está",
+        "hay / tiene"
+      ],
+      "answer": 1,
+      "why": "Unmodified professions take 'ser' with no article ('es arquitecta'), and age strictly takes 'tener' ('tiene treinta y dos años')."
+    },
+    {
+      "prompt": "Choose the accurate verb pair: 'En mi barrio ___ una biblioteca muy moderna y ___ al lado del parque.'",
+      "options": [
+        "está / hay",
+        "es / está",
+        "hay / está",
+        "tiene / es"
+      ],
+      "answer": 2,
+      "why": "Existence of a non-specific place ('una biblioteca') takes 'hay', while the exact location of that specific library takes 'está'."
+    },
+    {
+      "prompt": "Choose the right weather vs. person pair: 'Hoy ___ mucho frío en Madrid y yo ___ frío porque no llevo abrigo.'",
+      "options": [
+        "está / estoy",
+        "hace / tengo",
+        "hay / soy",
+        "hace / estoy"
+      ],
+      "answer": 1,
+      "why": "Weather ('it is cold') uses 'hace frío', while a person feeling cold strictly uses 'tengo frío' (never 'estoy frío'!)."
+    },
+    {
+      "prompt": "Conjugate 'empezar (e→ie)' accurately: 'Nosotros siempre ___ las clases a las nueve, pero ellos ___ a las diez.'",
+      "options": [
+        "empezamos / empiezan",
+        "empiezamos / empiezan",
+        "empezamos / empezan",
+        "empiezamos / empezan"
+      ],
+      "answer": 0,
+      "why": "By the boot rule, 'nosotros' never stem-changes ('empezamos'), while 'ellos' takes the e→ie change ('empiezan')."
+    },
+    {
+      "prompt": "Fill in both slots: 'A mis amigos ___ mucho los deportes de montaña, y a mí ___.'",
+      "options": [
+        "le gusta / yo también",
+        "les gusta / a mí tampoco",
+        "les gustan / a mí también",
+        "les gustan / yo también"
+      ],
+      "answer": 2,
+      "why": "'A mis amigos' requires 'les', plural subject 'los deportes' requires 'gustan', and positive agreement with 'gustar' is 'a mí también'."
+    },
+    {
+      "prompt": "Choose the correct pair: '¿Quieres venir ___ al concierto? — No puedo, hoy no tengo ___ libre.'",
+      "options": [
+        "con mí / algo",
+        "conmigo / nada",
+        "con ti / nadie",
+        "conmigo / algo"
+      ],
+      "answer": 1,
+      "why": "'con + mí' obligatorily contracts to 'conmigo', and negative 'no tengo' requires the negative word 'nada'."
+    },
+    {
+      "prompt": "Choose the accurate future plan + ongoing action pair: 'Mañana ___ a Barcelona en tren y ahora mismo ___ leyendo el horario.'",
+      "options": [
+        "estoy viajando / voy",
+        "voy viajar / estoy",
+        "voy a viajar / soy",
+        "voy a viajar / estoy"
+      ],
+      "answer": 3,
+      "why": "Tomorrow's plans require 'ir a + infinitivo' ('voy a viajar' with mandatory 'a'), while right-now actions take 'estar + gerundio' ('estoy leyendo')."
+    },
+    {
+      "prompt": "Which sentence fixes ALL four A1 errors in 'En el lunes voy a el hospital en pie porque soy un médico'?",
+      "options": [
+        "El lunes voy al hospital a pie porque soy médico.",
+        "En lunes voy al hospital a pie porque soy médico.",
+        "El lunes voy al hospital en pie porque soy un médico.",
+        "El lunes voy a el hospital a pie porque estoy médico."
+      ],
+      "answer": 0,
+      "why": "It removes 'en' before the day ('El lunes'), contracts 'a + el' to 'al', fixes 'en pie' to 'a pie', and drops the article before the profession ('soy médico')."
+    }
+  ],
+  "mission": {
+    "title": "Capstone Email from a Spanish City & Top 15 Self-Audit",
+    "prompt": "<p>Write a 70–90 word email to a friend or family member from a Spanish city (such as Valencia or Santiago de Compostela) modeled on Olena's email, using ONLY A1 grammar. Include:</p><ol><li>how you feel and what your flat or hotel is like (<code>ser</code>, <code>estar</code>, <code>hay</code>, <code>tener</code>)</li><li>your weekly schedule and the local weather (de… a… / desde… hasta…, gustar, hacer)</li><li>what you are doing right now (<code>estar + gerundio</code>) or how you feel (doler/tener)</li><li>your weekend plans plus one obligation (<code>ir a + infinitivo</code>, tener que / deber).</li></ol><p>Then proofread every sentence against the Top 15 Pitfalls checklist.</p>",
+    "criteria": [
+      "All four verbs from the matrix (ser, estar, hay, tener) plus weather hacer are used accurately without mixing functions.",
+      "At least two preposition/contraction rules appear cleanly (al/del, para/por, el + weekday without en, en + transport or a pie).",
+      "At least two A1 periphrases (ir a + infinitivo, estar + gerundio, tener que / hay que / deber) are accurately formed with zero A2 guesses.",
+      "Written accents, ¿? / ¡! punctuation, gender exceptions, and double negation have been verified against the Top 15 list."
+    ]
+  }
+}

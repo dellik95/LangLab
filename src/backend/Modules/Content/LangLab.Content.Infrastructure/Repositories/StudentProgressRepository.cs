@@ -135,20 +135,6 @@ public sealed class StudentProgressRepository(ContentDbContext dbContext) : IStu
             .Take(limit)
             .ToListAsync(cancellationToken);
 
-    public async Task<int> GetStudySecondsOnLocalDateAsync(
-        Guid userId,
-        LanguageCode targetLanguage,
-        DateOnly localDate,
-        CancellationToken cancellationToken = default) =>
-        await dbContext.LearningActivities
-            .AsNoTracking()
-            .Where(a =>
-                a.UserId == userId &&
-                a.TargetLanguage == targetLanguage &&
-                a.LocalDate == localDate)
-            .Select(a => (int?)a.DurationSec)
-            .SumAsync(cancellationToken) ?? 0;
-
     public async Task<IReadOnlyList<DateOnly>> GetDistinctActivityLocalDatesInRangeAsync(
         Guid userId,
         LanguageCode targetLanguage,
@@ -174,6 +160,38 @@ public sealed class StudentProgressRepository(ContentDbContext dbContext) : IStu
             .AsNoTracking()
             .Where(t => t.UserId == userId && t.EventKey == eventKey)
             .Select(t => (int?)t.Delta).SingleOrDefaultAsync(cancellationToken);
+
+    public async Task<IReadOnlySet<string>> GetExistingXpEventKeysAsync(
+        Guid userId,
+        IReadOnlyCollection<string> eventKeys,
+        CancellationToken cancellationToken = default)
+    {
+        if (eventKeys.Count == 0)
+        {
+            return new HashSet<string>(StringComparer.Ordinal);
+        }
+
+        var existing = await dbContext.XpTransactions
+            .AsNoTracking()
+            .Where(t => t.UserId == userId && eventKeys.Contains(t.EventKey))
+            .Select(t => t.EventKey)
+            .ToListAsync(cancellationToken);
+
+        return new HashSet<string>(existing, StringComparer.Ordinal);
+    }
+
+    public async Task<DailyXp> GetDailyXpAsync(
+        Guid userId,
+        LanguageCode targetLanguage,
+        DateOnly localDate,
+        CancellationToken cancellationToken = default) =>
+        await dbContext.XpTransactions.AsNoTracking()
+            .Where(t => t.UserId == userId && t.TargetLanguage == targetLanguage && t.LocalDate == localDate)
+            .GroupBy(t => t.LocalDate)
+            .Select(day => new DailyXp(
+                day.Sum(t => t.EventType != XpEventType.DailyGoalMet ? t.Delta : 0),
+                day.Sum(t => t.EventType == XpEventType.DailyGoalMet ? t.Delta : 0)))
+            .SingleOrDefaultAsync(cancellationToken) ?? new DailyXp(0, 0);
 
     public Task AddXpTransactionAsync(
         XpTransaction transaction,

@@ -1,0 +1,1000 @@
+{
+  "place": "Zaragoza, España",
+  "heroImage": "/images/cities/zaragoza.webp",
+  "estimatedMinutes": 45,
+  "xpReward": 85,
+  "objectives": [
+    "Form yes/no intonation questions without auxiliary verbs (no do/does) and give natural affirmative and negative replies.",
+    "Choose and spell all 9 core accented question words accurately (<code>¿Qué?</code>, <code>¿Quién/es?</code>, <code>¿Cómo?</code>, <code>¿Dónde?</code>, <code>¿De dónde?</code>, <code>¿Cuándo?</code>, <code>¿Cuánto/a/os/as?</code>, <code>¿Cuál/es?</code>, <code>¿Por qué?</code>) and answer with porque (one word, no tilde).",
+    "Place simple negation no accurately before the conjugated verb or before pronominal pronouns (No me llamo..., No se dedica...).",
+    "Use core connectors y/e, o/u, pero, <code>también</code>, and tampoco accurately in an authentic registration and get-to-know-you conversation in Spain."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Yes/No Questions & All 9 Accented Question Words",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Module 03 consolidation: questions, negation, and connectors in everyday Spanish conversation",
+        "altText": "A Spanish plaza symbolizing lively conversation, questions, and connected speech"
+      },
+      "notes": [
+        "Spanish has two core question types. Yes/no questions (preguntas totales) are formed simply with rising intonation and opening/closing <code>¿ ... ?</code>, with <strong>NO</strong> auxiliary verb like English do/does (<code>¿Eres ucraniano?</code>, <code>¿Tienes pasaporte?</code>). When an explicit subject is mentioned, it often follows the verb (<code>¿Es español Carlos?</code>, <code>¿Tiene usted pasaporte?</code>).",
+        "Information questions (preguntas parciales) begin with a question word that <mark>ALWAYS</mark> carries a written accent mark (tilde): <code>¿Qué?</code>, <code>¿Quién/es?</code>, <code>¿Cómo?</code>, <code>¿Dónde?</code>, <code>¿De dónde?</code>, <code>¿Cuándo?</code>, <code>¿Cuánto/a/os/as?</code>, <code>¿Cuál/es?</code>, <code>¿Por qué?</code>. Any preposition (de, a) <mark>MUST</mark> stand at the very beginning before the question word (<code>¿De dónde eres?</code>, <code>¿A qué te dedicas?</code> — never stranded at the end!).",
+        "Three question words inflect for number or gender: <code>¿Quién?</code> (sg.) → <code>¿Quiénes?</code> (pl.: <code>¿Quiénes son los profesores?</code>); <code>¿Cuál?</code> (sg.) → <code>¿Cuáles?</code> (pl.: <code>¿Cuáles son tus apellidos?</code>); <code>¿Cuánto / Cuánta / Cuántos / Cuántas?</code> agrees with its noun (<code>¿Cuántos años tienes?</code>, <code>¿Cuántas clases tenéis?</code>). In fixed form-filling questions (<code>¿Cuál es tu número de teléfono?</code>, <code>¿Cuál es su correo electrónico?</code>), you will see <code>tu/tus</code> (informal 'your') and <code>su/sus</code> (formal usted 'your'), whose complete system we cover in Lesson 10.",
+        "<p>Master two crucial contrasts:</p><ol><li>asking 'Why?' is <code>¿Por qué?</code> (TWO words + tilde), whereas answering 'Because...' is <code>porque</code> (ONE word, <strong>NO</strong> tilde!)</li><li>before ser when asking for specific personal data (phone number, email, address, surname), Spanish uses <code>¿Cuál es...?</code>, <strong>NOT</strong> *<code>¿Qué es...?</code> (<code>¿Qué es el DNI?</code> asks for a definition, while <code>¿Cuál es tu número de DNI?</code> asks for a specific number).</li></ol>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Question Word (ES)",
+            "English (EN)",
+            "Example (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "¿Qué?",
+              "What? Which (+ noun)?",
+              "¿Qué es el DNI? / ¿Qué idioma es?",
+              "What is a DNI? / What language is it?"
+            ],
+            [
+              "¿Quién? / ¿Quiénes?",
+              "Who? (sg. / pl.)",
+              "¿Quién es la profesora? / ¿Quiénes son ellos?",
+              "Who is the teacher? / Who are they?"
+            ],
+            [
+              "¿Cómo?",
+              "How? (also for names)",
+              "¿Cómo te llamas? / ¿Cómo se apellida usted?",
+              "What's your name? / What's your surname?"
+            ],
+            [
+              "¿Dónde?",
+              "Where? (events with ser!)",
+              "¿Dónde es la clase? — En Academia Sol.",
+              "Where is the class held? — At Academia Sol."
+            ],
+            [
+              "¿De dónde?",
+              "Where ... from?",
+              "¿De dónde sois?",
+              "Where are you all from?"
+            ],
+            [
+              "¿Cuándo?",
+              "When?",
+              "¿Cuándo es el curso? — Mañana.",
+              "When is the course? — Tomorrow."
+            ],
+            [
+              "¿Cuánto/a/os/as?",
+              "How much / How many?",
+              "¿Cuántos años tienes? / ¿Cuántas personas son?",
+              "How old are you? / How many people are they?"
+            ],
+            [
+              "¿Cuál? / ¿Cuáles?",
+              "Which? What (data before ser)",
+              "¿Cuál es tu número de móvil? / ¿Cuáles son tus apellidos?",
+              "What is your mobile number? / What are your surnames?"
+            ],
+            [
+              "¿Por qué?",
+              "Why? (2 words + tilde)",
+              "¿Por qué tienes prisa?",
+              "Why are you in a hurry?"
+            ],
+            [
+              "porque (answer)",
+              "because (1 word, no tilde)",
+              "Porque tengo clase.",
+              "Because I have class."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Cuál es tu correo electrónico? — Es olga.k@correo.es.",
+          "What is your email address? — It is olga.k@correo.es.",
+          "",
+          ""
+        ],
+        [
+          "¿Quiénes son los estudiantes de Ucrania? — Son Maksym y Olena.",
+          "Who are the students from Ukraine? — They are Maksym and Olena.",
+          "",
+          ""
+        ],
+        [
+          "¿Por qué tienes un diccionario de español? — Porque soy estudiante de español.",
+          "Why do you have a Spanish dictionary? — Because I am a Spanish student.",
+          "",
+          ""
+        ],
+        [
+          "¿Cuántas clases tenéis? — Tenemos cuatro clases.",
+          "How many classes do you all have? — We have four classes.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Notes on ¿Cuál es...? and ¿Dónde es...?",
+        "body": "Before ser for specific personal data, always use <code>¿Cuál es tu dirección / correo / número?</code> (not *<code>¿Qué es...?</code>). Also note that <code>¿Dónde es...?</code> with ser asks where an event (class, course) takes place; physical location of people and objects uses estar (Lesson 12)."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Simple Negation with NO: Exact Sentence Placement",
+      "notes": [
+        "Spanish negation is wonderfully direct: one word 'no' replaces English 'not', 'don't', 'doesn't', and 'am not / isn't / aren't', and it <mark>ALWAYS</mark> goes directly BEFORE the conjugated verb: <code>No soy francés</code>, <code>Carlos no tiene coche</code>, <code>No tenemos prisa</code>. Never put 'no' after the verb (<em>*Soy no español is an English word-order error</em>).",
+        "Watch the #1 beginner trap with pronominal verbs (<code>llamarse</code>, <code>apellidarse</code>, 'dedicarse'): 'no' <mark>MUST</mark> stand BEFORE the pronoun (<code>me</code>, <code>te</code>, <code>se</code>, <code>nos</code>, <code>os</code>), and nothing can come between the pronoun and the verb! Correct: <code>No me llamo Pedro</code>, <code>Ella no se apellida Ruiz</code>, <code>No nos dedicamos al turismo</code> (never *Me no llamo!).",
+        "In a full negative answer to a yes/no question, Spanish uses two 'no's: the first 'No,' answers 'No,' followed by a comma, and the second 'no' negates the verb ('not'): <code>—¿Tienes frío? —No, no tengo frío</code>. Dropping the second 'no' turns the second clause into an affirmative!",
+        "In Module 03, we focus strictly on simple negation with 'no' using our five taught verbs; Spanish double negation with words like <code>nada / nadie / nunca</code> is introduced in Lesson 14."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Sentence Type",
+            "Affirmative",
+            "Negative",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "ser",
+              "Soy inglés.",
+              "No soy inglés.",
+              "I am not English."
+            ],
+            [
+              "tener",
+              "Tenemos pasaporte.",
+              "No tenemos pasaporte.",
+              "We don't have a passport."
+            ],
+            [
+              "llamarse",
+              "Me llamo Luis.",
+              "No me llamo Luis.",
+              "My name isn't Luis."
+            ],
+            [
+              "dedicarse a",
+              "Se dedica al diseño.",
+              "No se dedica al diseño.",
+              "He/She doesn't work in design."
+            ],
+            [
+              "Negative reply",
+              "¿Eres médico?",
+              "No, no soy médico.",
+              "No, I'm not a doctor."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "No me apellido Gómez; me apellido García.",
+          "My surname isn't Gómez; my surname is García.",
+          "",
+          ""
+        ],
+        [
+          "¿Tenéis coche? — No, no tenemos coche.",
+          "Do you all have a car? — No, we don't have a car.",
+          "",
+          ""
+        ],
+        [
+          "Elena no se dedica a la medicina; es arquitecta.",
+          "Elena doesn't work in medicine; she is an architect.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Never Separate Pronoun and Verb!",
+        "body": "Never insert 'no' between a pronominal pronoun and its verb (<em>*Me no llamo, *Se no dedica are wrong!</em>). Always follow: <code>no + me/te/se/nos/os + verb </code>(<code>No me llamo Carlos</code>, 'No me dedico al turismo')."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Core Connectors: y/e, o/u, pero, también, tampoco",
+      "notes": [
+        "Five everyday connectors link short statements into smooth, natural Spanish: addition (y / e — 'and'), choice (o / u — 'or'), contrast (pero — 'but', usually after a comma), affirmative agreement (<code>también</code> — 'also/too'), and negative agreement (tampoco — 'neither/not either').",
+        "<p>Two sound-driven shifts work much like English <code>a → an</code>:</p><ol><li><code>y</code> changes to <code>e</code> before words starting with the <code>/i/</code> sound (spelled i- or hi-): <code>español e inglés</code>, <code>polaco e italiano</code>, <code>Marta e Inés</code>, <code>profesores e ingenieros</code> (exceptions: before the diphthong hie- as in <code>agua y hielo</code>, and at the start of a question like <code>¿Y Inés?</code>, y stays unchanged)</li><li><code>o</code> changes to <code>u</code> before words starting with the <code>/o/</code> sound (spelled o- or ho-): <code>siete u ocho</code>, <code>setenta u ochenta</code>, <code>hotel u hostal</code>.</li></ol>",
+        "The pair <code>también</code> vs <code>tampoco</code> mirrors English 'Me too' vs <code>Me neither</code>: use <code>también</code> <mark>ONLY</mark> with affirmative statements (<code>—Tengo frío. —Yo también</code>), and <code>tampoco</code> <mark>ONLY</mark> with negative statements (<code>—No tengo coche. —Yo tampoco</code>). Never say *Yo no <code>también</code> — it is ungrammatical in Spanish!",
+        "Watch two extra details: when <code>tampoco</code> stands BEFORE a verb, do <strong>NOT</strong> add 'no' (<code>Tampoco soy italiano</code>, never *Tampoco no soy italiano!). And keep the pronunciation contrast clear between <code>pero</code> ('but', single tap <code>/ɾ/</code>) and 'perro' ('dog', rolled <code>/r/</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Connector",
+            "Function",
+            "Rule",
+            "Example (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "y / e",
+              "Addition",
+              "e before i- / hi-",
+              "Sofía e Isabel son profesoras.",
+              "Sofía and Isabel are teachers."
+            ],
+            [
+              "o / u",
+              "Choice",
+              "u before o- / ho-",
+              "¿Tienes siete u ocho clases?",
+              "Do you have seven or eight classes?"
+            ],
+            [
+              "pero",
+              "Contrast",
+              "Links contrasting ideas",
+              "Soy ucraniano, pero tengo DNI.",
+              "I'm Ukrainian, but I have a DNI."
+            ],
+            [
+              "también",
+              "Affirmative agreement",
+              "Affirmative only (+)",
+              "—Tengo frío. —Yo también.",
+              "—I'm cold. —Me too."
+            ],
+            [
+              "tampoco",
+              "Negative agreement",
+              "Negative only (-)",
+              "—No tengo prisa. —Yo tampoco.",
+              "—I'm not in a hurry. —Me neither."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Carlos es abogado e ingeniero.",
+          "Carlos is a lawyer and an engineer.",
+          "",
+          ""
+        ],
+        [
+          "¿El profesor tiene setenta u ochenta estudiantes?",
+          "Does the teacher have seventy or eighty students?",
+          "",
+          ""
+        ],
+        [
+          "No soy profesora, pero me dedico a la educación.",
+          "I'm not a teacher, but I work in education.",
+          "",
+          ""
+        ],
+        [
+          "—No tengo pasaporte español. —Yo tampoco.",
+          "—I don't have a Spanish passport. —Me neither.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Quick Formula for Core Connectors",
+        "body": "Before i-/hi- → e (<code>francés e inglés</code>); before o-/ho- → u (<code>siete u ocho</code>); agreeing with '+' → <code>Yo también</code>; agreeing with '-' → <code>Yo tampoco</code> (never *Yo no <code>también</code>, and before a verb omit no: <code>Tampoco soy médico</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Core Vocabulary & Module 03 Usage Examples",
+      "notes": [
+        "Review the pronunciation of all 9 question words, core connectors, and four high-frequency study nouns: notice that <code>el idioma</code> (language) is masculine despite ending in <code>-a</code> (just like el <code>día</code>, el mapa, el problema from Lesson 06!), and double cc in 'diccionario' is pronounced <code>/kθ/</code> in Spain (<code>/dik.θjoˈna.ɾjo/</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish",
+            "English",
+            "POS",
+            "Pronunciation (IPA es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "¿qué?",
+              "what? which (+ noun)?",
+              "interrog.",
+              "/ˈke/",
+              "¿Qué idioma es?"
+            ],
+            [
+              "¿quién? / ¿quiénes?",
+              "who? (sg. / pl.)",
+              "interrog.",
+              "/ˈkjen / ˈkje.nes/",
+              "¿Quiénes son ellos?"
+            ],
+            [
+              "¿cómo?",
+              "how?",
+              "interrog.",
+              "/ˈko.mo/",
+              "¿Cómo te llamas?"
+            ],
+            [
+              "¿dónde?",
+              "where?",
+              "interrog.",
+              "/ˈdon.de/",
+              "¿Dónde es la clase?"
+            ],
+            [
+              "¿de dónde?",
+              "where ... from?",
+              "interrog.",
+              "/de ˈdon.de/",
+              "¿De dónde eres?"
+            ],
+            [
+              "¿cuándo?",
+              "when?",
+              "interrog.",
+              "/ˈkwan.do/",
+              "¿Cuándo es el curso?"
+            ],
+            [
+              "¿cuánto / a / os / as?",
+              "how much / how many?",
+              "interrog.",
+              "/ˈkwan.to/",
+              "¿Cuántos años tienes?"
+            ],
+            [
+              "¿cuál? / ¿cuáles?",
+              "which / what? (sg. / pl.)",
+              "interrog.",
+              "/ˈkwal / ˈkwa.les/",
+              "¿Cuál es tu correo?"
+            ],
+            [
+              "¿por qué?",
+              "why?",
+              "interrog.",
+              "/poɾ ˈke/",
+              "¿Por qué tienes prisa?"
+            ],
+            [
+              "porque",
+              "because",
+              "conj.",
+              "/ˈpoɾ.ke/",
+              "Porque tengo clase."
+            ],
+            [
+              "no",
+              "no; not",
+              "adv.",
+              "/ˈno/",
+              "No, no soy francés."
+            ],
+            [
+              "y / e",
+              "and (e before i-/hi-)",
+              "conj.",
+              "/i / e/",
+              "polaco e inglés"
+            ],
+            [
+              "o / u",
+              "or (u before o-/ho-)",
+              "conj.",
+              "/o / u/",
+              "siete u ocho"
+            ],
+            [
+              "pero",
+              "but",
+              "conj.",
+              "/ˈpe.ɾo/",
+              "Tengo sueño, pero no tengo frío."
+            ],
+            [
+              "también",
+              "also, too (+)",
+              "adv.",
+              "/tamˈbjen/",
+              "Yo también soy estudiante."
+            ],
+            [
+              "tampoco",
+              "neither, not either (-)",
+              "adv.",
+              "/tamˈpo.ko/",
+              "—No tengo coche. —Yo tampoco."
+            ],
+            [
+              "el idioma",
+              "language (masc.!)",
+              "n. (m.)",
+              "/iˈðjo.ma/",
+              "¿Qué idioma es?"
+            ],
+            [
+              "la clase",
+              "class, lesson",
+              "n. (f.)",
+              "/ˈkla.se/",
+              "¿Cuántas clases tenéis?"
+            ],
+            [
+              "el curso",
+              "course",
+              "n. (m.)",
+              "/ˈkuɾ.so/",
+              "¿Cuándo es el curso?"
+            ],
+            [
+              "el diccionario",
+              "dictionary",
+              "n. (m.)",
+              "/dik.θjoˈna.ɾjo/",
+              "Tengo un diccionario español."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Cuál es tu número de teléfono? — Es 612 45 78 90.",
+          "What is your phone number? — It's 612 45 78 90.",
+          "",
+          ""
+        ],
+        [
+          "¿Quiénes son Marta e Inés? — Son las profesoras.",
+          "Who are Marta and Inés? — They are the teachers.",
+          "",
+          ""
+        ],
+        [
+          "¿Tienes veintisiete u ochenta euros?",
+          "Do you have twenty-seven or eighty euros?",
+          "",
+          ""
+        ],
+        [
+          "¿Por qué tienes sueño? — Porque tengo seis clases.",
+          "Why are you sleepy? — Because I have six classes.",
+          "",
+          ""
+        ],
+        [
+          "No me llamo Javier; me llamo Jorge.",
+          "My name isn't Javier; my name is Jorge.",
+          "",
+          ""
+        ],
+        [
+          "No tenemos coche y tampoco tenemos ordenador.",
+          "We don't have a car and we don't have a computer either.",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 1: Checking Form Details at Reception (usted)",
+      "notes": [
+        "This exchange brings together all Module 03 tools in formal usted register: fixed personal-data questions (<code>¿cuál es su nombre / número de móvil / correo electrónico?</code>), double 'no' polite correction (<code>No, no soy polaco</code>), the o → u shift (<code>setenta u ochenta</code>), and event location/time with ser (<code>¿Dónde es la clase y cuándo es el curso?</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Buenas tardes, señor! Perdón, ¿cuál es su nombre completo?",
+          "translation": "Good afternoon, sir! Excuse me, what is your full name?",
+          "note": "<code>¿cuál es...?</code> with formal su"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Me llamo Andrii y me apellido Savchenko.",
+          "translation": "My name is Andrii and my surname is Savchenko.",
+          "note": "First name and surname"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿Es usted polaco o ucraniano?",
+          "translation": "Are you Polish or Ukrainian?",
+          "note": "Alternative question with o"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "No, no soy polaco; soy ucraniano.",
+          "translation": "No, I am not Polish; I am Ukrainian.",
+          "note": "Full negative reply with two 'no's"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Perdón. ¿Tiene usted treinta y ocho años?",
+          "translation": "Sorry. Are you thirty-eight years old?",
+          "note": "Yes/no intonation question (usted)"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Sí, tengo treinta y ocho años.",
+          "translation": "Yes, I am thirty-eight years old.",
+          "note": "Affirmative answer"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿Y la dirección es Calle de Alcalá, número setenta u ochenta?",
+          "translation": "And is the address Calle de Alcalá, number seventy or eighty?",
+          "note": "Euphonic shift o → u before ochenta"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Número ochenta, piso dos, puerta B.",
+          "translation": "Number eighty, floor two, door B.",
+          "note": "Clarifying exact address"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿Y cuál es su número de móvil?",
+          "translation": "And what is your mobile number?",
+          "note": "<code>¿cuál?</code> for a specific number"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Es seis, cinco, uno — cuarenta y nueve — dieciséis — cero cuatro.",
+          "translation": "It is 651 49 16 04.",
+          "note": "Spain dictation: 3 digits + 3 pairs"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿Y cuál es su correo electrónico?",
+          "translation": "And what is your email address?",
+          "note": "Asking for email with <code>¿cuál?</code>"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Es andrii.s@correo.es. ¿Dónde es la clase y cuándo es el curso?",
+          "translation": "It is andrii.s@correo.es. Where is the class held and when is the course?",
+          "note": "Event with <code>ser + accents on both question words</code>"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "El curso es en Academia Sol, piso 2, y la clase es mañana. ¡Gracias!",
+          "translation": "The course is at Academia Sol, floor 2, and the class is tomorrow. Thank you!",
+          "note": "Connecting two clauses with y"
+        }
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 2: Students Meeting in the Hallway (tú)",
+      "notes": [
+        "This lively chat weaves together every Module 03 skill: pre-verbal <code>tampoco</code> with no extra 'no' (<code>y tampoco soy polaco</code>), two examples of mandatory y → e before i- (<code>diseñadora e ingeniera</code>, <code>Marta e Ignacio</code>), the <code>¿por qué?</code> vs <code>Porque</code> contrast, plural <code>¿Quiénes?</code>, and the contraction <code>del curso</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Andrii",
+          "target": "¡Hola! ¿Eres estudiante de español?",
+          "translation": "Hi! Are you a Spanish student?",
+          "note": "Yes/no question without auxiliary verb"
+        },
+        {
+          "speaker": "Inés",
+          "target": "¡Hola! Sí, soy estudiante de español. Me llamo Inés. ¿Y tú? ¿Cómo te llamas?",
+          "translation": "Hi! Yes, I'm a Spanish student. My name is Inés. And you? What's your name?",
+          "note": "Accented <code>¿Cómo?</code>"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Me llamo Andrii. Encantado. ¿De dónde eres, Inés?",
+          "translation": "My name is Andrii. Nice to meet you. Where are you from, Inés?",
+          "note": "Preposition De at the start of the question"
+        },
+        {
+          "speaker": "Inés",
+          "target": "Soy de Italia, soy italiana. ¿Eres alemán o polaco?",
+          "translation": "I'm from Italy, I'm Italian. Are you German or Polish?",
+          "note": "Choice with o"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "No, no soy alemán y tampoco soy polaco; soy ucraniano.",
+          "translation": "No, I'm not German and I'm not Polish either; I'm Ukrainian.",
+          "note": "Pre-verbal tampoco with no extra no"
+        },
+        {
+          "speaker": "Inés",
+          "target": "¡Qué bien! ¿A qué te dedicas?",
+          "translation": "Nice! What do you do for a living?",
+          "note": "Spiral review of dedicarse a"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Soy programador, pero también soy estudiante de español. ¿Y tú?",
+          "translation": "I'm a programmer, but I'm also a Spanish student. And you?",
+          "note": "pero + <code>también</code> in an affirmative clause"
+        },
+        {
+          "speaker": "Inés",
+          "target": "Soy diseñadora e ingeniera. No tengo coche en Madrid, pero tengo un piso en el centro.",
+          "translation": "I'm a designer and an engineer. I don't have a car in Madrid, but I have a flat in the center.",
+          "note": "Shift y → e before ingeniera"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "¡Yo tampoco tengo coche! Perdón, ¿por qué tienes mucha prisa?",
+          "translation": "I don't have a car either! Sorry, why are you in such a big hurry?",
+          "note": "Yo tampoco reaction + <code>¿por qué?</code> question"
+        },
+        {
+          "speaker": "Inés",
+          "target": "Porque tengo clase con la profesora Marta. ¿Quiénes son los profesores del curso?",
+          "translation": "Because I have class with Professor Marta. Who are the teachers of the course?",
+          "note": "Porque (1 word, no tilde) + plural <code>¿Quiénes?</code>"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Son Marta e Ignacio. ¡Son unos profesores excelentes!",
+          "translation": "They are Marta and Ignacio. They are excellent teachers!",
+          "note": "y → e before Ignacio + unos with evaluative adjective"
+        },
+        {
+          "speaker": "Inés",
+          "target": "¡Genial! ¿Cuál es tu número de teléfono?",
+          "translation": "Great! What's your phone number?",
+          "note": "<code>¿Cuál es tu...?</code> for personal data"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Es seis, cinco, uno — cuarenta y nueve — dieciséis — cero cuatro. ¡Hasta mañana, Inés!",
+          "translation": "It's 651 49 16 04. See you tomorrow, Inés!",
+          "note": "Farewell <code>¡Hasta mañana!</code>"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Your Complete First-Conversation Toolkit in Spain",
+        "body": "With just five verbs (<code>ser</code>, <code>tener</code>, <code>llamarse</code>, <code>apellidarse</code>, <code>dedicarse</code>), numbers 0–100, questions, and connectors, you can already register at an academy and hold a genuine, smooth first conversation in Spain!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "¿Cuál?",
+      "¿Quiénes?",
+      "¿Por qué?",
+      "porque",
+      "¿Cuántos?",
+      "¿Dónde?",
+      "¿Cuándo?",
+      "pero",
+      "también",
+      "tampoco",
+      "el idioma",
+      "el diccionario"
+    ],
+    "gaps": [
+      {
+        "prompt": "___ me llamo Roberto; me llamo Raúl. (negation)",
+        "solution": "No",
+        "accepted": [
+          "No",
+          "no"
+        ],
+        "hint": "Where does negation go with a pronominal verb like llamarse?",
+        "explanation": "'No' always precedes the pronominal pronoun <code>me</code>: <code>No me llamo Roberto</code>."
+      },
+      {
+        "prompt": "En el curso somos estudiantes de Italia, Polonia ___ Inglaterra. (connector 'and')",
+        "solution": "e",
+        "accepted": [
+          "e"
+        ],
+        "hint": "Look at the opening letter of <code>Inglaterra</code>.",
+        "explanation": "Before a word starting with the <code>/i/</code> sound (<code>Inglaterra</code>), y shifts to <code>e</code> for smooth pronunciation."
+      },
+      {
+        "prompt": "Soy arquitecta, ___ no tengo ordenador nuevo. (contrast)",
+        "solution": "pero",
+        "accepted": [
+          "pero"
+        ],
+        "hint": "Which connector links two contrasting ideas ('but')?",
+        "explanation": "Use <code>pero</code> after a comma to express contrast: <code>Soy arquitecta, pero no tengo ordenador nuevo</code>."
+      },
+      {
+        "prompt": "—No tengo coche en Barcelona. —Yo ___. (agreeing with negation)",
+        "solution": "tampoco",
+        "accepted": [
+          "tampoco"
+        ],
+        "hint": "The previous statement is negative (<code>No tengo...</code>). Which word means 'neither'?",
+        "explanation": "Negative agreement always uses <code>tampoco</code>: <code>Yo tampoco</code> (never *Yo no <code>también</code>)."
+      },
+      {
+        "prompt": "—Tengo mucha hambre. —Yo ___. (agreeing with an affirmative)",
+        "solution": "también",
+        "accepted": [
+          "también"
+        ],
+        "hint": "The previous statement is affirmative (<code>Tengo...</code>). Remember the accent on <code>é</code>!",
+        "explanation": "Affirmative agreement uses <code>también</code>: <code>Yo también</code>."
+      },
+      {
+        "prompt": "¿La academia tiene setenta ___ ochenta estudiantes? (connector 'or')",
+        "solution": "u",
+        "accepted": [
+          "u"
+        ],
+        "hint": "Look at the opening letter of 'ochenta'.",
+        "explanation": "Before a word starting with o- ('ochenta'), o shifts to <code>u</code>: <code>setenta u ochenta</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "What is your email address? (informal, tú)",
+        "solution": "¿Cuál es tu correo electrónico?",
+        "accepted": [
+          "¿Cuál es tu correo electrónico?",
+          "¿Cuál es tu correo?"
+        ],
+        "hint": "Before ser for specific personal data, Spanish uses <code>¿Cuál?</code>, not <code>¿Qué?</code>.",
+        "explanation": "Ask for specific contact details using accented <code>¿Cuál es tu correo electrónico?</code>."
+      },
+      {
+        "prompt": "Why are you in a hurry? — Because I have class.",
+        "solution": "¿Por qué tienes prisa? — Porque tengo clase.",
+        "accepted": [
+          "¿Por qué tienes prisa? — Porque tengo clase.",
+          "¿Por qué tienes prisa? Porque tengo clase.",
+          "¿Por qué tienes prisa? - Porque tengo clase."
+        ],
+        "hint": "Question = two words with a tilde (<code>¿Por qué?</code>); answer = one word with no tilde (Porque).",
+        "explanation": "Clear contrast: <code>¿Por qué tienes prisa?</code> (2 words + tilde) → <code>Porque tengo clase.</code> (1 word, no tilde)."
+      },
+      {
+        "prompt": "My name isn't Carlos and my surname isn't Ruiz.",
+        "solution": "No me llamo Carlos y no me apellido Ruiz.",
+        "accepted": [
+          "No me llamo Carlos y no me apellido Ruiz.",
+          "No me llamo Carlos y no me apellido Ruiz",
+          "No me llamo Carlos, y no me apellido Ruiz."
+        ],
+        "hint": "'no' always stands before <code>me</code> (never *me no).",
+        "explanation": "In both pronominal verbs, 'no' precedes <code>me</code>: <code>No me llamo Carlos y no me apellido Ruiz</code>."
+      },
+      {
+        "prompt": "Sofía and Isabel are Spanish.",
+        "solution": "Sofía e Isabel son españolas.",
+        "accepted": [
+          "Sofía e Isabel son españolas"
+        ],
+        "hint": "Check the first letter of 'Isabel' and keep the feminine plural nationality lowercase.",
+        "explanation": "Before 'Isabel', y shifts to <code>e</code>, and <code>españolas</code> is lowercase."
+      },
+      {
+        "prompt": "Who are the teachers of the course?",
+        "solution": "¿Quiénes son los profesores del curso?",
+        "accepted": [
+          "¿Quiénes son los profesores del curso?"
+        ],
+        "hint": "Plural people require <code>¿Quiénes?</code>, and <code>de + el contracts to <code>del</code></code>.",
+        "explanation": "Use accented plural <code>¿Quiénes?</code> + <code>son los profesores</code> + contraction <code>del curso</code>."
+      },
+      {
+        "prompt": "We don't have a car and we don't have a computer either.",
+        "solution": "No tenemos coche y tampoco tenemos ordenador.",
+        "accepted": [
+          "No tenemos coche y tampoco tenemos ordenador.",
+          "No tenemos coche y tampoco tenemos ordenador"
+        ],
+        "hint": "When <code>tampoco</code> stands before a verb, do NOT add a second 'no'.",
+        "explanation": "Pre-verbal <code>tampoco</code> already carries negation, so say <code>y tampoco tenemos ordenador</code> (no extra no)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "All 9 Accented Question Words & porque",
+      "items": [
+        {
+          "term": "¿Qué?",
+          "meaning": "What? / Which (+ noun)?"
+        },
+        {
+          "term": "¿Quién? / ¿Quiénes?",
+          "meaning": "Who? (singular / plural)"
+        },
+        {
+          "term": "¿Cómo?",
+          "meaning": "How? (also in name/surname questions)"
+        },
+        {
+          "term": "¿Dónde? / ¿De dónde?",
+          "meaning": "Where? (event with ser) / Where from?"
+        },
+        {
+          "term": "¿Cuándo?",
+          "meaning": "When?"
+        },
+        {
+          "term": "¿Cuánto / Cuánta / Cuántos / Cuántas?",
+          "meaning": "How much / How many? (agrees with noun)"
+        },
+        {
+          "term": "¿Cuál? / ¿Cuáles?",
+          "meaning": "Which? / What (before ser for personal data)"
+        },
+        {
+          "term": "¿Por qué?",
+          "meaning": "Why? (2 words + tilde)"
+        },
+        {
+          "term": "porque",
+          "meaning": "because (1 word, no tilde)"
+        }
+      ]
+    },
+    {
+      "title": "Negation, Connectors & Core Nouns",
+      "items": [
+        {
+          "term": "No me llamo... / No se dedica...",
+          "meaning": "no always precedes the pronominal pronoun"
+        },
+        {
+          "term": "No, no soy...",
+          "meaning": "full negative reply using two 'no's"
+        },
+        {
+          "term": "y → e (before i- / hi-)",
+          "meaning": "and (español e inglés, Marta e Inés)"
+        },
+        {
+          "term": "o → u (before o- / ho-)",
+          "meaning": "or (siete u ocho, setenta u ochenta)"
+        },
+        {
+          "term": "pero",
+          "meaning": "but (contrast)"
+        },
+        {
+          "term": "también / Yo también",
+          "meaning": "also, too (affirmative only +)"
+        },
+        {
+          "term": "tampoco / Yo tampoco",
+          "meaning": "neither, not either (negative only -)"
+        },
+        {
+          "term": "el idioma",
+          "meaning": "language (masculine!)"
+        },
+        {
+          "term": "la clase / el curso / el diccionario",
+          "meaning": "class / course / dictionary"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "¿___ es tu correo electrónico?",
+      "options": [
+        "Qué",
+        "Cuál",
+        "Quién",
+        "Dónde"
+      ],
+      "answer": 1,
+      "why": "Before ser when asking for specific personal data (email, phone, address), Spanish uses '¿Cuál?'."
+    },
+    {
+      "prompt": "¿___ son los profesores de español?",
+      "options": [
+        "Quién",
+        "Cuál",
+        "Quiénes",
+        "Qué"
+      ],
+      "answer": 2,
+      "why": "Because 'son' and 'los profesores' are plural, the plural form '¿Quiénes?' is required."
+    },
+    {
+      "prompt": "—¿___ tienes mucha prisa? —___ tengo clase. (Choose the correct pair)",
+      "options": [
+        "Porque / Por qué",
+        "Por qué / Porque",
+        "Por qué / Por qué",
+        "Porque / Porque"
+      ],
+      "answer": 1,
+      "why": "Use two accented words ('Por qué') for 'Why?' and one unaccented word ('Porque') for 'Because'."
+    },
+    {
+      "prompt": "Carlos es profesor ___ ingeniero.",
+      "options": [
+        "y",
+        "e",
+        "u",
+        "o"
+      ],
+      "answer": 1,
+      "why": "Before a word starting with i- ('ingeniero'), y shifts to 'e' for euphony."
+    },
+    {
+      "prompt": "¿Tienes siete ___ ocho clases?",
+      "options": [
+        "o",
+        "y",
+        "e",
+        "u"
+      ],
+      "answer": 3,
+      "why": "Before a word starting with o- ('ocho'), o shifts to 'u'."
+    },
+    {
+      "prompt": "Which reply accurately means 'Me neither' in response to 'No tengo pasaporte español'?",
+      "options": [
+        "Yo no también.",
+        "Yo también no.",
+        "Yo tampoco.",
+        "Yo tampoco no."
+      ],
+      "answer": 2,
+      "why": "*no también does not exist in Spanish; negative agreement always uses 'Yo tampoco'."
+    },
+    {
+      "prompt": "Which option correctly negates 'Me dedico al turismo'?",
+      "options": [
+        "Me no dedico al turismo.",
+        "No me dedico al turismo.",
+        "Me dedico no al turismo.",
+        "Tampoco no me dedico al turismo."
+      ],
+      "answer": 1,
+      "why": "'no' always precedes the pronominal pronoun 'me', never sitting between 'me' and the verb: 'No me dedico al turismo'."
+    }
+  ],
+  "mission": {
+    "title": "Module 03 Culminating Mission: Chatting at Academia Sol",
+    "prompt": "You have just registered for your course in Madrid and are chatting in the hallway with a new classmate named Laura (<code>tú</code>). Write a natural 8-line dialogue (4 turns from you + 4 turns from Laura), then read it aloud playing both roles. Use strictly the 5 taught verbs (<code>ser</code>, <code>tener</code>, <code>llamarse</code>, <code>apellidarse</code>, <code>dedicarse</code>), include at least 4 distinct accented question words, one <code>porque</code> answer, one polite correction with 'no' + <code>pero</code>, one <code>Yo también</code> or <code>Yo tampoco</code> reaction, and at least one number 0–100 written in words.",
+    "criteria": [
+      "Dialogue has 8 natural turns using ONLY the 5 taught verbs (ser, tener, llamarse, apellidarse, dedicarse).",
+      "Includes at least 4 distinct question words (all with written accents and paired ¿ ?), plus a clear '¿Por qué?' vs 'Porque' pair.",
+      "Includes a polite correction with accurate 'no' placement and contrast using 'pero'.",
+      "Uses 'también' (+) or 'tampoco' (-) accurately, includes a number 0–100 in words, and respects y → e / o → u where applicable."
+    ]
+  }
+}

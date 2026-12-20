@@ -41,8 +41,15 @@ internal static class RewardProjections
                     .OrderByDescending(dt => dt!.Value)
                     .FirstOrDefault();
 
-                var nextLesson = ordered.FirstOrDefault(l =>
-                    !progressByLessonId.TryGetValue(l.LessonId, out var p) || !p.IsCompleted)
+                var inProgressLesson = ordered
+                    .Where(l => progressByLessonId.TryGetValue(l.LessonId, out var p) && !p.IsCompleted &&
+                        (p.ProgressPercent > 0 || !string.IsNullOrWhiteSpace(p.LastSectionId)))
+                    .OrderByDescending(l => progressByLessonId[l.LessonId].UpdatedAtUtc)
+                    .FirstOrDefault();
+
+                var nextLesson = inProgressLesson
+                    ?? ordered.FirstOrDefault(l =>
+                        !progressByLessonId.TryGetValue(l.LessonId, out var p) || !p.IsCompleted)
                     ?? ordered[^1];
 
                 return new
@@ -100,7 +107,7 @@ internal static class RewardProjections
         int periodDays,
         IReadOnlyList<LearningActivity> activities,
         IReadOnlyList<XpTransaction> xpTransactions,
-        int dailyGoalMinutes)
+        int dailyGoalPoints)
     {
         var activityByDate = activities
             .GroupBy(a => a.LocalDate)
@@ -123,7 +130,7 @@ internal static class RewardProjections
             xpByDate.TryGetValue(date, out var xp);
 
             var studyMinutes = dayStats.StudySeconds / SecondsPerMinute;
-            var goalMet = dayStats.HasGoalMetEvent || dayStats.StudySeconds >= dailyGoalMinutes * SecondsPerMinute;
+            var goalMet = dayStats.HasGoalMetEvent || xp >= dailyGoalPoints;
 
             series.Add(new WeeklyActivityDayDto(
                 date,
@@ -198,9 +205,6 @@ internal static class RewardProjections
 
     internal static string NormalizeLanguage(string? language) =>
         string.IsNullOrWhiteSpace(language) ? DefaultLocales.Spanish : language.Trim().ToLowerInvariant();
-
-    internal static int NormalizeDailyGoal(int minutes) =>
-        minutes > 0 ? minutes : ContentLimits.DefaultDailyGoalMinutes;
 
     internal static string? NormalizeEventId(string? eventId)
     {

@@ -1,0 +1,871 @@
+{
+  "place": "Pamplona, España",
+  "heroImage": "/images/cities/pamplona.webp",
+  "estimatedMinutes": 40,
+  "xpReward": 75,
+  "objectives": [
+    "Name and spell all 7 days of the week, 12 months, and 4 seasons accurately in lowercase.",
+    "Distinguish a one-time event (el lunes — on Monday) from a recurring routine (los lunes — on Mondays / every Monday) without mistakenly adding en.",
+    "Ask and state the current day and date (<code>¿Qué día es hoy?</code>, <code>¿A cuántos estamos?</code>, Hoy es martes, 15 de mayo, el uno / primero de enero).",
+    "Use calendar expressions such as de lunes a viernes, el fin de semana, del … al …, and <code>en + month / season to talk about weekly</code> schedules, holidays, and birthdays in Spain."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "Days of the Week (Los días de la semana): Gender, Articles & Plurals",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-time-weather-spain.webp",
+        "caption": "The Spanish calendar and weekly rhythm: from Monday (lunes) to the weekend (el fin de semana)",
+        "altText": "Illustration of a Spanish calendar, sunny weather, and seasons in Spain"
+      },
+      "notes": [
+        "In Spanish, all 7 days of the week are masculine (<code>género</code> masculino) and are written in lowercase unless they begin a sentence. Spanish calendars always start on Monday (lunes), not Sunday. Two days require a written accent mark under the <code>esdrújula</code> stress rule: <code>miércoles</code> and <code>sábado</code> (<code>sábados</code>).",
+        "<strong>The biggest contrast with English:</strong> Spanish <mark>NEVER</mark> uses the preposition en before a day of the week! Instead, the definite article el expresses 'on [day]' for a single occasion (<code>El lunes empiezo el curso</code> — On Monday I start the course), while the plural article los expresses 'on [days] / every [day]' for a recurring habit (<code>Los lunes trabajo en la oficina</code> — On Mondays I work at the office). However, right after Hoy es to simply state what day it is, omit the article completely: <code>Hoy es lunes</code> (never <code>*Hoy es el lunes</code>).",
+        "Forming plurals of days is very straightforward: five days end in unstressed <code>-s</code> (lunes, martes, <code>miércoles</code>, jueves, viernes), so the noun itself does not change in the plural — only the article changes (el lunes → los lunes, el viernes → los viernes). Two days end in <code>-o</code> (<code>sábado</code>, domingo), so they add <code>-s</code> (los <code>sábados</code>, los domingos). The phrase el fin de semana (the weekend, singular) becomes los fines de semana (on weekends, plural).",
+        "For a day span ('from … to …'), use the clean article-free pattern de lunes a viernes (<code>Trabajo de lunes a viernes</code>). When using desde … hasta …, keep the articles: desde el lunes hasta el viernes. Watch out for common English-speaker traps: translating 'on Monday' as <code>*En lunes</code> (correct: <code>El lunes</code>), capitalizing days (<code>*El Lunes</code> → <code>El lunes</code>), or adding an extra plural ending (<code>*los marteses</code> → <code>los martes</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Singular (ES)",
+            "Plural (ES)",
+            "English",
+            "IPA"
+          ],
+          "rows": [
+            [
+              "el lunes",
+              "los lunes",
+              "Monday / on Mondays",
+              "/el ˈlunes/"
+            ],
+            [
+              "el martes",
+              "los martes",
+              "Tuesday / on Tuesdays",
+              "/el ˈmaɾtes/"
+            ],
+            [
+              "el miércoles",
+              "los miércoles",
+              "Wednesday / on Wednesdays",
+              "/el ˈmjeɾkoles/"
+            ],
+            [
+              "el jueves",
+              "los jueves",
+              "Thursday / on Thursdays",
+              "/el ˈxweβes/"
+            ],
+            [
+              "el viernes",
+              "los viernes",
+              "Friday / on Fridays",
+              "/el ˈbjeɾnes/"
+            ],
+            [
+              "el sábado",
+              "los sábados",
+              "Saturday / on Saturdays",
+              "/el ˈsaβaðo/"
+            ],
+            [
+              "el domingo",
+              "los domingos",
+              "Sunday / on Sundays",
+              "/el doˈmiŋɡo/"
+            ],
+            [
+              "el fin de semana",
+              "los fines de semana",
+              "the weekend / on weekends",
+              "/el fin de seˈmana/"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hoy es miércoles y mañana es jueves.",
+          "Today is Wednesday and tomorrow is Thursday. (No article after Hoy es.)",
+          "",
+          ""
+        ],
+        [
+          "El sábado como con mi familia.",
+          "On Saturday I have lunch with my family. (One-time event: el + day.)",
+          "",
+          ""
+        ],
+        [
+          "Los martes y los jueves estudio español por la tarde.",
+          "On Tuesdays and Thursdays I study Spanish in the afternoon. (Recurring habit: los + day.)",
+          "",
+          ""
+        ],
+        [
+          "¿Trabajáis los sábados? — No, trabajamos de lunes a viernes.",
+          "Do you (pl., Spain) work on Saturdays? — No, we work from Monday to Friday.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Never put en before a day of the week!",
+        "body": "Direct transfer from English 'on Monday' leads beginners to say <code>*En lunes</code>. Memorize the Spanish rule: el lunes = on Monday, los lunes = on Mondays / every Monday. And right after Hoy es, drop the article altogether: <code>Hoy es lunes</code>."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Months & Seasons (Los meses y las estaciones)",
+      "notes": [
+        "All 12 months and 4 seasons are also written in lowercase in Spanish, and none of these 16 words take a written accent mark. Unlike days of the week, saying 'in [month]' or 'in [season]' requires the preposition en without an article: <code>Mi cumpleaños es en abril</code> (My birthday is in April), <code>En verano viajamos a Valencia</code> (In summer we travel to Valencia).",
+        "All 12 months are masculine (though articles appear only when modified by an adjective, e.g., <code>un julio muy largo</code>). Among the four seasons, three are masculine (el verano, el <code>otoño</code>, el invierno), and <mark>ONLY</mark> ONE is feminine (la primavera). Use the definite article when the season is the subject of the sentence or discussed as a general concept: <code>La primavera es muy bonita</code>, <code>El otoño es mi estación favorita</code>.",
+        "Watch out for English-to-Spanish spelling traps: enero (not *janero), febrero (two r's), abril (with b, not p), mayo (with y), agosto (starts with a-, not au-), septiembre (spelled with p in standard Spain Spanish), octubre (with u), and diciembre (with c, pronounced <code>/θ/</code> in Spain). Keep junio (June — letter n) and julio (July — letter l) clearly separate. Note that la <code>estación</code> is feminine and means both 'season' and 'station'.",
+        "This lesson's core contrast pair is easy to remember: days of the week take <strong>NO</strong> en (el lunes, los viernes), whereas months and seasons REQUIRE en without an article (en enero, en invierno). Never write <code>*en Enero</code> (capital letter) or <code>*en el enero</code> (extra article)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Month (ES)",
+            "English",
+            "IPA",
+            "Spelling / Usage Note"
+          ],
+          "rows": [
+            [
+              "enero",
+              "January",
+              "/eˈneɾo/",
+              "en enero (no article)"
+            ],
+            [
+              "febrero",
+              "February",
+              "/feˈβɾeɾo/",
+              "fe-bre-ro (lowercase)"
+            ],
+            [
+              "marzo",
+              "March",
+              "/ˈmaɾθo/",
+              "z pronounced /θ/ in Spain"
+            ],
+            [
+              "abril",
+              "April",
+              "/aˈβɾil/",
+              "spelled with b, not p"
+            ],
+            [
+              "mayo",
+              "May",
+              "/ˈmaʝo/",
+              "spelled with y"
+            ],
+            [
+              "junio",
+              "June",
+              "/ˈxunjo/",
+              "6th month (letter n)"
+            ],
+            [
+              "julio",
+              "July",
+              "/ˈxuljo/",
+              "7th month (letter l)"
+            ],
+            [
+              "agosto",
+              "August",
+              "/aˈɣosto/",
+              "peak holiday month in Spain"
+            ],
+            [
+              "septiembre",
+              "September",
+              "/sepˈtjembɾe/",
+              "start of the academic year"
+            ],
+            [
+              "octubre",
+              "October",
+              "/okˈtuβɾe/",
+              "spelled with u, not o"
+            ],
+            [
+              "noviembre",
+              "November",
+              "/noˈβjembɾe/",
+              "no written accent"
+            ],
+            [
+              "diciembre",
+              "December",
+              "/diˈθjembɾe/",
+              "ci pronounced /θi/ in Spain"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        },
+        {
+          "headers": [
+            "Season (ES)",
+            "Gender",
+            "English",
+            "IPA"
+          ],
+          "rows": [
+            [
+              "la primavera",
+              "feminine (only one!)",
+              "spring",
+              "/la pɾimaˈβeɾa/"
+            ],
+            [
+              "el verano",
+              "masculine",
+              "summer",
+              "/el beˈɾano/"
+            ],
+            [
+              "el otoño",
+              "masculine",
+              "autumn / fall",
+              "/el oˈtoɲo/"
+            ],
+            [
+              "el invierno",
+              "masculine",
+              "winter",
+              "/el imˈbjeɾno/"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En agosto casi todos mis amigos tienen vacaciones.",
+          "In August almost all my friends are on vacation.",
+          "",
+          ""
+        ],
+        [
+          "Las clases empiezan en septiembre y terminan en junio.",
+          "Classes start in September and end in June.",
+          "",
+          ""
+        ],
+        [
+          "En primavera vivo en Madrid, pero en verano vivo un mes en Valencia.",
+          "In spring I live in Madrid, but in summer I live a month in Valencia.",
+          "",
+          ""
+        ],
+        [
+          "El otoño es mi estación favorita.",
+          "Autumn is my favorite season.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Golden Contrast: el lunes vs en enero / en verano",
+        "body": "Days of the week use an article and <strong>NO</strong> en (el martes, los martes). Months and seasons use en and <strong>NO</strong> article (en mayo, en invierno). Never say <code>*en el agosto</code>, and remember only la primavera is feminine!"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Dates & Calendar Questions (Las fechas y el calendario)",
+      "notes": [
+        "Spanish dates follow a strict order: number + <code>de + month </code>(day first, then month; numeric dates in Spain are written DD/MM, so 15/05 = 15 de mayo). Unlike English ('July 3rd'), Spanish uses <mark>ONLY</mark> cardinal numbers for days 2 through 31: el dos de mayo, el tres de julio, el treinta y uno de octubre.",
+        "Only the 1st of the month allows two forms: in everyday Spain Spanish, speakers most often say el uno de enero (cardinal), though el primero de enero (ordinal) is also fully correct and common in formal speech. In 'from … to …' date ranges, <code>de + el contracts to del and a + el cont</code>racts to al: del 24 de diciembre al 1 de enero.",
+        "To ask the day or date naturally in Spain, use <code>¿Qué día es hoy?</code> (answered with ser and no article: <code>Hoy es martes, 15 de mayo</code>) or the super-idiomatic <code>¿A cuántos estamos?</code> / <code>¿A qué día estamos?</code> (answered with <code>estar + mandatory preposition a</code>: <code>Estamos a 15 de mayo</code>). When stating the date of a specific event (birthday, holiday, exam), always include el before the number: <code>Mi cumpleaños es el 8 de octubre</code>. Compare en octubre (in October — month only) vs el 8 de octubre (on October 8 — exact date).",
+        "Calendar anchor words line up cleanly: ayer (yesterday — taught here strictly as a calendar vocabulary word without past-tense verbs!) ← hoy (today) → <code>mañana</code> (tomorrow) → pasado <code>mañana</code> (the day after tomorrow). At A1, build present-tense sentences with hoy, <code>mañana</code>, and pasado <code>mañana</code>: <code>Hoy es lunes, mañana es martes y pasado mañana es miércoles</code>. Also watch <code>mañana</code> (without article = 'tomorrow') vs la <code>mañana</code> (with article = 'morning', as in por la <code>mañana</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Question (ES)",
+            "Model Answer (ES)",
+            "English",
+            "Grammar Note"
+          ],
+          "rows": [
+            [
+              "¿Qué día es hoy?",
+              "Hoy es jueves.",
+              "What day is it today? — Today is Thursday.",
+              "No article after Hoy es"
+            ],
+            [
+              "¿Qué día es hoy?",
+              "Hoy es 20 de marzo.",
+              "What is today's date? — Today is March 20.",
+              "Cardinal number + de + month"
+            ],
+            [
+              "¿A cuántos estamos?",
+              "Estamos a 20 de marzo.",
+              "What's the date today? — It's March 20.",
+              "Preposition a is mandatory with estar"
+            ],
+            [
+              "¿Cuándo es tu cumpleaños?",
+              "Es el 12 de noviembre.",
+              "When is your birthday? — It's on November 12.",
+              "Event dates require el"
+            ],
+            [
+              "¿Cuándo es el festivo?",
+              "Es el uno (primero) de mayo.",
+              "When is the public holiday? — It's on May 1st.",
+              "Only the 1st allows uno or primero"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿A cuántos estamos hoy? — Estamos a 14 de febrero.",
+          "What's the date today? — It's February 14.",
+          "",
+          ""
+        ],
+        [
+          "Mi cumpleaños es en noviembre, el 27 de noviembre.",
+          "My birthday is in November, on November 27. (Contrast: en + month vs el + date.)",
+          "",
+          ""
+        ],
+        [
+          "El uno de enero es festivo en España y en Ucrania.",
+          "January 1st is a public holiday in Spain and in Ukraine.",
+          "",
+          ""
+        ],
+        [
+          "En mi oficina cerramos del 24 de diciembre al 1 de enero.",
+          "At my office we close from December 24 to January 1. (Contractions del and al.)",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Use cardinal numbers for days 2–31!",
+        "body": "Avoid direct English transfer like <code>*Es mayo 15</code> or <code>*el tercero de julio</code>. Always place the cardinal number first and link with de: el tres de julio, el dos de diciembre. Only the 1st allows primero (el primero / el uno de mayo)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "At a Language Academy Reception in Madrid",
+      "notes": [
+        "See how days of the week, months, seasons, and dates work together in an everyday Spain interaction. Andriy visits a language school in Madrid to ask about an upcoming Spanish course. Notice the receptionist politely uses usted (<code>¿Quiere…?</code>) since they are meeting formally at a reception desk.",
+        "Pay close attention to the calendar patterns: <code>hoy es martes, 28 de enero</code> (no article el before the number), <code>el lunes 3 de febrero</code> (single-event start date with el and no en!), <code>de lunes a viernes</code> (weekday range without articles), <code>los martes y los jueves</code> and <code>los sábados y los domingos</code> (recurring weekly days with los), plus a real cultural touch — May 2 (el 2 de mayo, Día de la Comunidad de Madrid) is Madrid's regional public holiday."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Buenos días! ¿Quiere información sobre los cursos?",
+          "translation": "Good morning! Would you (formal) like information about the courses?",
+          "note": "Polite formal address with usted (quiere) at reception."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¡Hola, buenos días! Sí, quiero estudiar español aquí. ¿Cuándo empieza el curso nuevo?",
+          "translation": "Hi, good morning! Yes, I want to study Spanish here. When does the new course start?",
+          "note": "empezar (e→ie) → empieza."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "A ver… hoy es martes, 28 de enero. El curso nuevo empieza el lunes 3 de febrero.",
+          "translation": "Let's see… today is Tuesday, January 28. The new course starts on Monday, February 3.",
+          "note": "Hoy es martes, 28 de enero (no el) vs el lunes 3 de febrero (event date with el)."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¡Perfecto! ¿Qué días hay clase?",
+          "translation": "Perfect! Which days are there classes?",
+          "note": "hay clase — impersonal existence of classes."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "El curso intensivo es de lunes a viernes, por la mañana. También tenemos un curso los martes y los jueves por la tarde.",
+          "translation": "The intensive course is from Monday to Friday, in the morning. We also have a course on Tuesdays and Thursdays in the afternoon.",
+          "note": "de lunes a viernes (no articles) and los martes y los jueves (recurring)."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Trabajo de lunes a viernes por la mañana, así que prefiero el curso de los martes y los jueves. ¿Hay clase los fines de semana?",
+          "translation": "I work from Monday to Friday in the morning, so I prefer the Tuesday and Thursday course. Are there classes on weekends?",
+          "note": "los fines de semana — plural of el fin de semana."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "No, los sábados y los domingos la academia no abre. Y atención: el 2 de mayo es festivo en Madrid, entonces ese día tampoco hay clase.",
+          "translation": "No, on Saturdays and Sundays the academy does not open. And please note: May 2 is a public holiday in Madrid, so there is no class on that day either.",
+          "note": "el 2 de mayo es festivo — Madrid's regional holiday."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Vale, perfecto. ¿Y cuándo termina este trimestre?",
+          "translation": "Okay, perfect. And when does this term end?",
+          "note": "este trimestre — demonstrative determiner without en."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Termina el 29 de mayo. En verano tenemos cursos especiales en julio y en agosto.",
+          "translation": "It ends on May 29. In summer we have special courses in July and in August.",
+          "note": "en verano, en julio y en agosto — preposition en with no article."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Public Holidays (los festivos) & Long Weekends in Spain",
+        "body": "Alongside Spain's national public holidays (January 1, May 1, October 12, November 1, December 6), every autonomous community and city celebrates its own local festivos — such as May 2 (Día de la Comunidad de Madrid) and May 15 (San Isidro) in Madrid. When a holiday falls on a Friday or Monday, Spaniards enjoy <code>un fin de semana largo</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Core Calendar Vocabulary",
+      "notes": [
+        "Every noun below is listed with its definite article so you learn gender right from the start, along with European Spanish IPA. Watch two plural quirks: el <code>cumpleaños</code> stays invariable in the plural (los <code>cumpleaños</code>), while las vacaciones is almost always used in the feminine plural."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish",
+            "English",
+            "IPA",
+            "Example Sentence"
+          ],
+          "rows": [
+            [
+              "la semana",
+              "week",
+              "/la seˈmana/",
+              "Estudio español tres días a la semana."
+            ],
+            [
+              "el fin de semana",
+              "weekend",
+              "/el fin de seˈmana/",
+              "El fin de semana descanso en casa."
+            ],
+            [
+              "el mes",
+              "month",
+              "/el mes/",
+              "Un año tiene doce meses."
+            ],
+            [
+              "el año",
+              "year",
+              "/el ˈaɲo/",
+              "Este año estudio en Madrid."
+            ],
+            [
+              "la fecha",
+              "date",
+              "/la ˈfetʃa/",
+              "¿Cuál es la fecha del examen?"
+            ],
+            [
+              "la estación",
+              "season",
+              "/la estaˈθjon/",
+              "El verano es una estación muy larga."
+            ],
+            [
+              "hoy",
+              "today",
+              "/oj/",
+              "Hoy es 10 de mayo."
+            ],
+            [
+              "mañana",
+              "tomorrow",
+              "/maˈɲana/",
+              "Mañana es jueves."
+            ],
+            [
+              "pasado mañana",
+              "the day after tomorrow",
+              "/paˈsaðo maˈɲana/",
+              "Pasado mañana es mi cumpleaños."
+            ],
+            [
+              "ayer",
+              "yesterday (calendar word)",
+              "/aˈʝeɾ/",
+              "En el calendario: ayer ← hoy → mañana."
+            ],
+            [
+              "el cumpleaños",
+              "birthday (invariable pl.)",
+              "/el kumpleˈaɲos/",
+              "Mi cumpleaños es el 5 de marzo."
+            ],
+            [
+              "el festivo",
+              "public holiday",
+              "/el fesˈtiβo/",
+              "El 12 de octubre es festivo en España."
+            ],
+            [
+              "las vacaciones",
+              "vacation, holidays (always pl.)",
+              "/las bakaˈθjones/",
+              "En agosto tengo vacaciones."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Watch Out: mañana vs la mañana",
+        "body": "Without an article, <code>mañana</code> is the adverb 'tomorrow' (Mañana es <code>sábado</code>). With the article la, la <code>mañana</code> is the noun 'morning' (por la <code>mañana</code>). The article and sentence context always make the meaning unmistakable."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el lunes",
+      "el miércoles",
+      "el sábado",
+      "el fin de semana",
+      "enero",
+      "septiembre",
+      "la primavera",
+      "el otoño",
+      "el cumpleaños",
+      "el festivo",
+      "las vacaciones",
+      "pasado mañana"
+    ],
+    "gaps": [
+      {
+        "prompt": "___ domingos siempre desayuno tarde con mi familia.",
+        "solution": "Los",
+        "accepted": [
+          "los"
+        ],
+        "hint": "Look at siempre and plural domingos — which article expresses 'on Sundays' without en?",
+        "explanation": "A recurring Sunday habit takes the plural definite article Los with no preposition en: <code>Los domingos</code>."
+      },
+      {
+        "prompt": "Las clases en la universidad empiezan ___ septiembre.",
+        "solution": "en",
+        "accepted": [
+          "En"
+        ],
+        "hint": "Which preposition always goes before a month (with no article)?",
+        "explanation": "Months always take the preposition en without an article: <code>en septiembre</code>."
+      },
+      {
+        "prompt": "El cumpleaños de mi madre es ___ 11 de abril.",
+        "solution": "el",
+        "accepted": [
+          "El"
+        ],
+        "hint": "Which article precedes the number in a specific event date?",
+        "explanation": "Specific event dates follow the formula <code>el + cardinal number + de + month</code>: <code>el 11 de abril</code>."
+      },
+      {
+        "prompt": "La biblioteca abre de lunes ___ sábado.",
+        "solution": "a",
+        "accepted": [
+          "A"
+        ],
+        "hint": "Recall the fixed preposition pair for a day span 'from … to …' without articles.",
+        "explanation": "Article-free day spans use the fixed pair <code>de … a …</code>: <code>de lunes a sábado</code>."
+      },
+      {
+        "prompt": "¿A cuántos ___ hoy? — Estamos a 12 de octubre.",
+        "solution": "estamos",
+        "accepted": [
+          "Estamos"
+        ],
+        "hint": "Check the verb used in the reply <code>Estamos a 12 de octubre</code>.",
+        "explanation": "The natural Spain question for today's calendar date is <code>¿A cuántos estamos hoy?</code> (estar in nosotros form)."
+      },
+      {
+        "prompt": "Tenemos vacaciones ___ 1 de agosto al 15 de agosto.",
+        "solution": "del",
+        "accepted": [
+          "Del"
+        ],
+        "hint": "Dates take el (el 1 de agosto). How does <code>de + el contract?</code>",
+        "explanation": "Because specific dates take el, <code>de + el must contract into del</code>: <code>del 1 de agosto al 15 de agosto</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "On Thursdays I work at home.",
+        "solution": "Los jueves trabajo en casa.",
+        "accepted": [
+          "Los jueves trabajo desde casa.",
+          "Los jueves trabajo en casa",
+          "Los jueves trabajo desde casa"
+        ],
+        "hint": "Use plural article los (never en) for a recurring day; jueves does not change in the plural.",
+        "explanation": "A recurring Thursday habit uses <code>Los jueves</code> with no preposition en and an invariable noun: <code>Los jueves trabajo en casa.</code>"
+      },
+      {
+        "prompt": "On Monday I have Spanish class in the morning.",
+        "solution": "El lunes tengo clase de español por la mañana.",
+        "accepted": [
+          "El lunes tengo clase de español por la mañana"
+        ],
+        "hint": "For a one-time event on a specific day, use el (never en!) + tener clase de <code>español</code>.",
+        "explanation": "A single occurrence on Monday uses el lunes with no preposition en: <code>El lunes tengo clase de español por la mañana.</code>"
+      },
+      {
+        "prompt": "My birthday is on July 4th.",
+        "solution": "Mi cumpleaños es el 4 de julio.",
+        "accepted": [
+          "Mi cumpleaños es el cuatro de julio.",
+          "Mi cumpleaños es el 4 de julio",
+          "Mi cumpleaños es el cuatro de julio"
+        ],
+        "hint": "Event date formula: el + cardinal number + <code>de + lowercase month </code>(July = julio with l).",
+        "explanation": "For days 2–31, Spanish uses cardinal numbers (cuatro / 4) and the article el: <code>Mi cumpleaños es el 4 de julio.</code>"
+      },
+      {
+        "prompt": "I work from Monday to Friday.",
+        "solution": "Trabajo de lunes a viernes.",
+        "accepted": [
+          "Yo trabajo de lunes a viernes.",
+          "Trabajo de lunes a viernes"
+        ],
+        "hint": "Use the article-free day range pattern de … a ….",
+        "explanation": "The standard weekday range drops articles: <code>Trabajo de lunes a viernes.</code>"
+      },
+      {
+        "prompt": "Today is May 15. (using the estar date formula)",
+        "solution": "Estamos a 15 de mayo.",
+        "accepted": [
+          "Estamos a quince de mayo.",
+          "Hoy estamos a 15 de mayo.",
+          "Estamos a 15 de mayo"
+        ],
+        "hint": "The reply to <code>¿A cuántos estamos?</code> requires <code>estar + preposition a</code>.",
+        "explanation": "With estar, the date formula always requires the preposition a: <code>Estamos a 15 de mayo.</code>"
+      },
+      {
+        "prompt": "Spring is a very pretty season.",
+        "solution": "La primavera es una estación muy bonita.",
+        "accepted": [
+          "La primavera es una estación muy bonita"
+        ],
+        "hint": "Recall the only feminine season and match the adjective with feminine la <code>estación</code>.",
+        "explanation": "La primavera is the only feminine season and takes the article La as the subject of the sentence: <code>La primavera es una estación muy bonita.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Days of the Week & Calendar Formulas",
+      "items": [
+        {
+          "term": "el lunes / los lunes (/el ˈlunes/)",
+          "meaning": "Monday / on Mondays (never en!)"
+        },
+        {
+          "term": "el miércoles (/el ˈmjeɾkoles/)",
+          "meaning": "Wednesday (masculine, mandatory tilde)"
+        },
+        {
+          "term": "el sábado / los sábados (/el ˈsaβaðo/)",
+          "meaning": "Saturday / on Saturdays (adds -s, tilde)"
+        },
+        {
+          "term": "el fin de semana / los fines de semana",
+          "meaning": "the weekend / on weekends"
+        },
+        {
+          "term": "de lunes a viernes",
+          "meaning": "from Monday to Friday (no articles)"
+        },
+        {
+          "term": "¿Qué día es hoy? — Hoy es martes.",
+          "meaning": "What day is it today? — Today is Tuesday (no el)"
+        },
+        {
+          "term": "¿A cuántos estamos? — Estamos a 15 de mayo.",
+          "meaning": "What's the date today? — It's May 15"
+        },
+        {
+          "term": "el uno (primero) de enero",
+          "meaning": "January 1st (only the 1st allows primero)"
+        },
+        {
+          "term": "del 1 de agosto al 15 de agosto",
+          "meaning": "from August 1 to August 15 (del / al contractions)"
+        }
+      ]
+    },
+    {
+      "title": "Months, Seasons & Key Calendar Words",
+      "items": [
+        {
+          "term": "en enero / en febrero / en marzo",
+          "meaning": "in January / in February / in March (en, no el)"
+        },
+        {
+          "term": "en junio / en julio (/ˈxunjo/ · /ˈxuljo/)",
+          "meaning": "in June (n) / in July (l)"
+        },
+        {
+          "term": "en septiembre / en diciembre",
+          "meaning": "in September / in December"
+        },
+        {
+          "term": "la primavera (/la pɾimaˈβeɾa/)",
+          "meaning": "spring (the only feminine season!)"
+        },
+        {
+          "term": "el verano / el otoño / el invierno",
+          "meaning": "summer / autumn / winter (all three masculine)"
+        },
+        {
+          "term": "hoy / mañana / pasado mañana",
+          "meaning": "today / tomorrow / the day after tomorrow"
+        },
+        {
+          "term": "el cumpleaños (/el kumpleˈaɲos/)",
+          "meaning": "birthday (masculine, invariable plural)"
+        },
+        {
+          "term": "el festivo (/el fesˈtiβo/)",
+          "meaning": "public holiday"
+        },
+        {
+          "term": "las vacaciones (/las bakaˈθjones/)",
+          "meaning": "vacation, holidays (always plural)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the grammatically correct option: '___ tengo clase de español por la mañana.' (On Monday I have Spanish class in the morning.)",
+      "options": [
+        "En lunes",
+        "El lunes",
+        "La lunes",
+        "En el lunes"
+      ],
+      "answer": 1,
+      "why": "For a single occurrence ('on Monday'), Spanish uses the masculine article el with no preposition en: 'El lunes'. All 7 days of the week are masculine."
+    },
+    {
+      "prompt": "How do you correctly say 'On Wednesdays I work in the office'?",
+      "options": [
+        "Los miércoles trabajo en la oficina.",
+        "Los miércoless trabajo en la oficina.",
+        "En los miércoles trabajo en la oficina.",
+        "Las miércoles trabajo en la oficina."
+      ],
+      "answer": 0,
+      "why": "A recurring weekly habit uses los + day without en. Because miércoles ends in unstressed -s, the noun stays invariable in the plural."
+    },
+    {
+      "prompt": "Complete the sentence: 'Mi familia siempre viaja a la playa ___.' (My family always travels to the beach in August.)",
+      "options": [
+        "el agosto",
+        "en el agosto",
+        "en agosto",
+        "a agosto"
+      ],
+      "answer": 2,
+      "why": "Months always take the preposition en without a definite article: 'en agosto'."
+    },
+    {
+      "prompt": "Complete the mini-dialogue: '¿A cuántos estamos hoy? — ___ 22 de junio.'",
+      "options": [
+        "Estamos a",
+        "Estamos en",
+        "Somos a",
+        "Hoy estamos el"
+      ],
+      "answer": 0,
+      "why": "The idiomatic date question '¿A cuántos estamos?' pairs with estar + preposition a: 'Estamos a 22 de junio.'"
+    },
+    {
+      "prompt": "Which is the only feminine season in Spanish? Choose the correct start for '___ es una estación muy bonita en España.'",
+      "options": [
+        "El primavera",
+        "La primavera",
+        "En primavera",
+        "La otoño"
+      ],
+      "answer": 1,
+      "why": "La primavera (spring) is the only feminine season, and as the subject of the sentence it requires the definite article La. El verano, el otoño, and el invierno are all masculine."
+    },
+    {
+      "prompt": "Choose the correct Spanish date: 'El cumpleaños de Carlos es ___.' (Carlos's birthday is on May 3rd.)",
+      "options": [
+        "el tercero de mayo",
+        "mayo tres",
+        "el tres de mayo",
+        "en tres de mayo"
+      ],
+      "answer": 2,
+      "why": "For days 2–31, Spanish dates strictly use cardinal numbers in the order 'el + number + de + month': 'el tres de mayo'."
+    },
+    {
+      "prompt": "Which sentence has NO grammatical error?",
+      "options": [
+        "Hoy es el domingo y descanso en casa.",
+        "En el invierno duermo mucho.",
+        "Los sábados y los domingos cocino en casa.",
+        "La otoño es una estación tranquila."
+      ],
+      "answer": 2,
+      "why": "'Los sábados y los domingos' forms regular -s plurals accurately. Omit el after Hoy es ('Hoy es domingo'), drop el in 'en invierno', and use masculine 'el otoño'."
+    },
+    {
+      "prompt": "Which sentence accurately translates 'On Saturday I go to the market'?",
+      "options": [
+        "En sábado voy al mercado.",
+        "El Sábado voy al mercado.",
+        "El sábado voy al mercado.",
+        "A sábado voy al mercado."
+      ],
+      "answer": 2,
+      "why": "Days of the week are lowercase (except at the start of a sentence) and take el with no preposition en: 'El sábado voy al mercado.'"
+    }
+  ],
+  "mission": {
+    "title": "My Week & Important Dates of the Year",
+    "prompt": "Write a short, cohesive text (6–8 sentences) in Spanish about your typical week and important dates of the year, then read it aloud twice. Be sure to include today's day and date (Hoy es… or Estamos a…), when you work or study (de … a …), what you do regularly on one or two specific days (los lunes / los jueves…), what you do on weekends (el fin de semana / los fines de semana), your birthday date (el … de …), and which season you prefer or when you take holidays (en verano / en agosto, prefiero…). Stick strictly to A1 present tense — no clock times and no me gusta yet.",
+    "criteria": [
+      "Today's day and date are stated accurately without an extra el after Hoy es (or using Estamos a…).",
+      "All days of the week, months, and seasons are lowercase (unless starting a sentence), and days use el / los with zero occurrences of *en lunes / *en sábados.",
+      "Months and seasons use en without an article (e.g., en agosto, en primavera), and the birthday follows 'el + cardinal number + de + month'.",
+      "The text is read aloud twice with accurate pronunciation of miércoles, sábado, and junio/julio."
+    ]
+  }
+}

@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Application.Configuration;
 using LangLab.BuildingBlocks.Infrastructure.Caching;
 using Microsoft.Extensions.Options;
 using LangLab.Identity.Application.Security.ExternalLogins;

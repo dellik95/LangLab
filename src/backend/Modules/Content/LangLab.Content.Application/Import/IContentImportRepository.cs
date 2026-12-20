@@ -20,17 +20,16 @@ public interface IContentImportRepository
         string locale,
         string value,
         DateTimeOffset nowUtc,
-        CancellationToken cancellationToken = default) => Task.CompletedTask;
+        CancellationToken cancellationToken = default);
     Task<IReadOnlyList<CourseModule>> FindModulesByCourseIdAsync(
         Guid courseId,
-        CancellationToken cancellationToken = default) => Task.FromResult<IReadOnlyList<CourseModule>>([]);
+        CancellationToken cancellationToken = default);
     Task<IReadOnlyList<Lesson>> FindLessonsByCourseIdAsync(
         Guid courseId,
-        CancellationToken cancellationToken = default) => Task.FromResult<IReadOnlyList<Lesson>>([]);
-    Task<IReadOnlyDictionary<Guid, ImportMap>> FindImportMapsByTargetIdsAsync(
-        IReadOnlyCollection<Guid> targetIds,
-        CancellationToken cancellationToken = default) =>
-        Task.FromResult<IReadOnlyDictionary<Guid, ImportMap>>(new Dictionary<Guid, ImportMap>());
+        CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<ImportMap>> FindImportMapsBySourceKeysAsync(
+        IReadOnlyCollection<string> sourceKeys,
+        CancellationToken cancellationToken = default);
     Task<IReadOnlyList<ImportImage>> FindImagesAsync(string language, CancellationToken ct);
     Task<LessonEnrichmentReport> StageAssetsAsync(string language, IReadOnlyList<ImportLesson> lessons,
         IReadOnlyList<MediaAsset> images, bool preview, CancellationToken ct);

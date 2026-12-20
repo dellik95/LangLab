@@ -1,0 +1,783 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 40,
+  "xpReward": 75,
+  "objectives": [
+    "Безпомилково відмінювати неправильне дієслово ser в усіх 6 граматичних особах (<code>soy</code>, <code>eres</code>, <code>es</code>, <code>somos</code>, <code>sois</code>, <code>son</code>).",
+    "Називати власну ідентичність та ідентичність інших людей і правильно ставити запитання <code>¿Quién eres / es?</code> та <code>¿Quiénes sois / son?</code>.",
+    "Повідомляти й запитувати місце походження за моделлю ser <code>de + країна / місто та ¿De dónde eres / </code>es / sois / son?.",
+    "Будувати прості заперечні речення за схемою <code>no + дієслово </code>(із ser, llamarse та apellidarse) і реагувати словами <code>sí</code>, no, <code>también</code>.",
+    "Упевнено вживати 18+ назв країн і міст із правильною орфографією, тильдами та правилом y → e (España e Italia)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Повне відмінювання дієслова SER та ідентичність",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Вечір знайомств у Валенсії: ідентифікація та походження з дієсловом ser.",
+        "altText": "Інтернаціональна група студентів знайомиться у мовній школі"
+      },
+      "notes": [
+        "Дієслово <code>ser</code> («бути») — одне з найважливіших в іспанській мові й повністю неправильне: його 6 форм (<code>soy</code>, <code>eres</code>, <code>es</code>, <code>somos</code>, <code>sois</code>, <code>son</code>) потрібно вивчити напам’ять. На відміну від української, де ми кажемо «Я — Олена» без слова «є», в іспанській дієслово-зв’язка <code>ser</code> у теперішньому часі <mark>НІКОЛИ</mark> не опускається: кажемо <code>Soy Olena</code>, а не <code>Yo Olena</code>.",
+        "<p>На цьому етапі ми використовуємо <code>ser</code> для двох головних функцій:</p><ol><li>ідентифікація людини (<code>Soy Marta</code>, <code>Él es Carlos</code>, <code>Somos Ana y Luis</code>) — коротка, жива альтернатива до <code>Me llamo…</code> з Уроку 04</li><li>походження (<code>Soy de Ucrania</code>, <code>Son de Madrid</code>).</li></ol><p>У наступних уроках ви розширите вживання <code>ser</code> на національності й професії (Урок 07) та опис людей (Урок 11).</p>",
+        "Особовий займенник у нейтральних фразах зазвичай опускаємо (<code>Soy de Kyiv</code>, <code>¿Eres Carlos?</code>), залишаючи його для контрасту, ввічливості (<code>usted</code>) або уточнення 3-ї особи (<code>Él es…</code>, <code>Ella es…</code>). Прості питання «так/ні» утворюються лише інтонацією та знаками ¿ ? без жодних допоміжних слів: <code>¿Eres Ana?</code>, <code>¿Sois de Valencia?</code>. Запитання «Хто?» має дві форми за числом: для 1 особи — <code>¿Quién…?</code> (<code>¿Quién eres?</code>, <code>¿Quién es usted?</code>), а для 2+ осіб — <code>¿Quiénes…?</code> (<code>¿Quiénes sois?</code>, <code>¿Quiénes son ellos?</code>).",
+        "<strong>Орфографічне правило без винятків:</strong> <mark>ЖОДНА</mark> з 6 форм <code>ser</code> (<code>soy</code>, <code>eres</code>, <code>es</code>, <code>somos</code>, <code>sois</code>, <code>son</code>) не має тильди! Увага на <code>sois</code>: це односкладове слово, тому тильда <strong>НЕ</strong> ставиться (на відміну від <code>llamáis</code>). Натомість питальні слова <code>¿Quién?</code> і <code>¿Quiénes?</code> <mark>ЗАВЖДИ</mark> пишуться з тильдою над <code>é</code>. Не забувайте, що <code>usted</code> бере 3-тю особу однини (<code>¿Es usted Carlos?</code>), а не <code>eres</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "Займенник (можна опустити)",
+            "Форма ser",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "1-ша одн.",
+              "(yo)",
+              "soy",
+              "Soy Olena.",
+              "Я — Олена."
+            ],
+            [
+              "2-га одн.",
+              "(tú)",
+              "eres",
+              "¿Eres Pablo?",
+              "Ти Пабло?"
+            ],
+            [
+              "3-тя одн.",
+              "(él / ella / usted)",
+              "es",
+              "Ella es Marta. / ¿Es usted Sr. Ruiz?",
+              "Вона — Марта. / Ви пан Руїс?"
+            ],
+            [
+              "1-ша мн.",
+              "(nosotros / nosotras)",
+              "somos",
+              "Somos Ana e Iván.",
+              "Ми — Ана та Іван."
+            ],
+            [
+              "2-га мн.",
+              "(vosotros / vosotras)",
+              "sois",
+              "¿Sois Carlos y Lucía?",
+              "Ви Карлос і Лусія?"
+            ],
+            [
+              "3-тя мн.",
+              "(ellos / ellas / ustedes)",
+              "son",
+              "Ellos son Diego y Sofía.",
+              "Вони — Дієго й Софія."
+            ]
+          ],
+          "readingColumns": [
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡Hola! Soy Javier. ¿Quién eres tú?",
+          "Привіт! Я Хав’єр. А хто ти?",
+          "",
+          "/ˈo.la soj xaˈβjeɾ ˈkjen ˈe.ɾes tu/"
+        ],
+        [
+          "¿Quién es ella? — Es Carmen.",
+          "Хто вона? — Це Кармен.",
+          "",
+          "/ˈkjen es ˈe.ʝa es ˈkaɾ.men/"
+        ],
+        [
+          "¿Quiénes son ellos? — Son Raúl e Isabel.",
+          "Хто вони? — Це Рауль та Ісабель.",
+          "",
+          "/ˈkje.nes son ˈe.ʝos son raˈul e i.saˈβel/"
+        ],
+        [
+          "¿Es usted Elena Morales? — Sí, soy Elena Morales.",
+          "Ви Елена Моралес? — Так, я Елена Моралес.",
+          "",
+          "/es usˈteð eˈle.na moˈɾa.les si soj eˈle.na moˈɾa.les/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Увага: «sois» без тильди та «¿Quiénes?» у множині!",
+        "body": "Часто студенти ставлять тильду в <code>sois</code> за аналогією з <code>llamáis</code> — це помилка, бо <code>sois</code> має лише один склад. Також для 2+ людей обов’язково вживайте множину питального слова: <code>¿Quiénes son ellos?</code> (не <code>¿Quién son?</code>)."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Походження (ser de), просте заперечення (no + дієслово) та sí / no / también",
+      "notes": [
+        "Щоб повідомити, з якої країни чи міста людина, іспанська використовує чітку конструкцію <code>ser + de + країна / місто</code>: <code>Soy de Ucrania</code>, <code>Soy de Kyiv</code>, <code>Somos de España, de Valencia</code>. Без прийменника <code>de</code> речення втрачає зміст (<code>Soy España</code> означало б «Я є Іспанія»). Назви країн і міст пишуться з великої літери; у сучасній мові <code>Estados Unidos</code> після <code>de</code> природно вживається без артикля (<code>Soy de Estados Unidos</code>).",
+        "Запитання про походження завжди починається з прийменника <code>de</code> перед питальним словом <code>dónde</code> (з обов’язковою тильдою!): <code>¿De dónde eres?</code>, <code>¿De dónde es usted?</code>, <code>¿De dónde sois?</code>, <code>¿De dónde son?</code>. Ніколи не ставте <code>de</code> в кінці питання за англійською моделлю (<em>*¿Dónde eres de?</em>) — в іспанській <code>de</code> стоїть лише на початку!",
+        "Просте заперечення будується максимально прозоро: слово <code>no</code> ставиться <mark>БЕЗПОСЕРЕДНЬО ПЕРЕД</mark> дієсловом (<code>No soy de Francia</code>, <code>Ella no es de Madrid</code>). Якщо у дієслова є частка me/te/se/nos/os (як у <code>llamarse</code> та <code>apellidarse</code>), <code>no</code> ставиться перед усією зв’язкою: <code>No me llamo Carlos</code>, <code>No nos apellidamos Ruiz</code> — ніколи <code>Me no llamo</code>! Коли на питання «так/ні» ви відповідаєте «Ні» й далі даєте заперечне речення, <code>no</code> звучить двічі через кому: <code>¿Eres de Madrid? — No, no soy de Madrid. Soy de Sevilla.</code>",
+        "Для підтвердження вживайте <code>Sí</code> (обов’язково з тильдою над <code>í</code>, бо без тильди <code>si</code> означає «якщо»), а для збігу — <code>también</code> («також / теж», тильда на <code>é</code>): <code>Soy de Ucrania. — ¡Yo también soy de Ucrania!</code> або коротко <code>¡Yo también!</code>. І не забувайте правило <code>y → e</code> з Уроку 04 перед країнами на звук <code>/i/</code> (<code>Italia</code>, <code>Inglaterra</code>): <code>España e Italia</code>, <code>Francia e Inglaterra</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Функція",
+            "Формула (ES)",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Питання (1 ос., неформ.)",
+              "¿De dónde eres?",
+              "¿De dónde eres tú?",
+              "Звідки ти?"
+            ],
+            [
+              "Питання (1 ос., ввічл.)",
+              "¿De dónde es usted?",
+              "¿De dónde es usted?",
+              "Звідки Ви?"
+            ],
+            [
+              "Питання (група, Іспанія)",
+              "¿De dónde sois?",
+              "¿De dónde sois vosotros?",
+              "Звідки ви?"
+            ],
+            [
+              "Питання (група, ввічл. / вони)",
+              "¿De dónde son?",
+              "¿De dónde son ustedes / ellos?",
+              "Звідки Ви / вони?"
+            ],
+            [
+              "Походження",
+              "ser de + країна / місто",
+              "Somos de Polonia.",
+              "Ми з Польщі."
+            ],
+            [
+              "Заперечення з ser",
+              "no + ser",
+              "No somos de Italia.",
+              "Ми не з Італії."
+            ],
+            [
+              "Заперечення з llamarse",
+              "no + me/te/se/nos/os + дієслово",
+              "No me llamo Pepe.",
+              "Мене не звати Пепе."
+            ],
+            [
+              "Підтвердження / збіг",
+              "Sí, … / … también …",
+              "Sí, yo también soy de Kyiv.",
+              "Так, я теж із Києва."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿De dónde eres? — Soy de Ucrania, de Kyiv.",
+          "Звідки ти? — Я з України, з Києва.",
+          "",
+          "/de ˈðon.de ˈe.ɾes soj de uˈkɾa.nja de kif/"
+        ],
+        [
+          "¿De dónde sois? — Somos de España e Italia.",
+          "Звідки ви? — Ми з Іспанії та Італії. (Правило y → e!)",
+          "",
+          "/de ˈðon.de sojs ˈso.mos de esˈpa.ɲa e iˈta.lja/"
+        ],
+        [
+          "¿Eres de Barcelona? — No, no soy de Barcelona. Soy de Valencia.",
+          "Ти з Барселони? — Ні, я не з Барселони. Я з Валенсії.",
+          "",
+          "/ˈe.ɾes de βaɾ.θeˈlo.na no no soj de βaɾ.θeˈlo.na soj de βaˈlen.θja/"
+        ],
+        [
+          "No me llamo Carlos. Me llamo Javier.",
+          "Мене не звати Карлос. Мене звати Хав’єр.",
+          "",
+          "/no me ˈʝa.mo ˈkaɾ.los me ˈʝa.mo xaˈβjeɾ/"
+        ],
+        [
+          "Soy de Colombia. — ¡Qué bien! Yo también soy de Colombia.",
+          "Я з Колумбії. — Як чудово! Я теж із Колумбії.",
+          "",
+          "/soj de koˈlom.bja ke βjen ʝo tamˈbjen soj de koˈlom.bja/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Перевірте чотири обов’язкові тильди уроку",
+        "body": "Завжди ставте тильди в <code>¿Quién? / ¿Quiénes?</code>, <code>¿De dónde?</code>, <code>sí</code> («так») та <code>también</code> («також»). І пам’ятайте: на цьому етапі походження завжди виражаємо через <code>ser de + країна / місто</code> — національності детально вивчимо в Уроці 07."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: ser, питання, країни та міста",
+      "notes": [
+        "Вивчіть основні слова уроку, назви країн і міст із вимовою Іспанії (es-ES). Зверніть увагу на звук <code>/θ/</code> у <code>Francia</code>, <code>Barcelona</code>, <code>Valencia</code> та звук <code>/x/</code> у <code>México</code> (літера x у назві México історично читається як іспанське j!), <code>Argentina</code>, <code>Japón</code>.",
+        "Додаткові впізнавані столиці та міста, що зустрічаються в контексті: Londres (Лондон), París (Париж), Roma (Рим), Berlín (Берлін), Lviv (Львів), Buenos Aires (Буенос-Айрес)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "ser",
+              "бути",
+              "дієслово",
+              "/seɾ/",
+              "Soy de Valencia."
+            ],
+            [
+              "de",
+              "з, із (походження)",
+              "прийменник",
+              "/de/",
+              "Somos de Ucrania."
+            ],
+            [
+              "¿Quién? / ¿Quiénes?",
+              "Хто? (одн. / мн.)",
+              "питальне слово",
+              "/kjen/ · /ˈkje.nes/",
+              "¿Quiénes son ellos?"
+            ],
+            [
+              "¿De dónde?",
+              "Звідки?",
+              "питальна фраза",
+              "/de ˈðon.de/",
+              "¿De dónde sois?"
+            ],
+            [
+              "sí / no / también",
+              "так / ні, не / також, теж",
+              "прислівники",
+              "/si/ · /no/ · /tamˈbjen/",
+              "Sí, yo también soy de Kyiv."
+            ],
+            [
+              "España / Ucrania",
+              "Іспанія / Україна",
+              "власні назви",
+              "/esˈpa.ɲa/ · /uˈkɾa.nja/",
+              "Somos de España y Ucrania."
+            ],
+            [
+              "Italia / Francia",
+              "Італія / Франція",
+              "власні назви",
+              "/iˈta.lja/ · /ˈfɾan.θja/",
+              "No somos de Francia e Italia."
+            ],
+            [
+              "Alemania / Polonia",
+              "Німеччина / Польща",
+              "власні назви",
+              "/a.leˈma.nja/ · /poˈlo.nja/",
+              "¿Sois de Polonia?"
+            ],
+            [
+              "Inglaterra / Portugal",
+              "Англія / Португалія",
+              "власні назви",
+              "/iŋ.ɡlaˈte.ra/ · /poɾ.tuˈɣal/",
+              "Ellos son de Portugal."
+            ],
+            [
+              "México / Argentina",
+              "Мексика / Аргентина",
+              "власні назви",
+              "/ˈme.xi.ko/ · /aɾ.xenˈti.na/",
+              "¿Usted es de México?"
+            ],
+            [
+              "Colombia / Estados Unidos / Japón",
+              "Колумбія / США / Японія",
+              "власні назви",
+              "/koˈlom.bja/ · /esˈta.ðos uˈni.ðos/ · /xaˈpon/",
+              "Son de Estados Unidos."
+            ],
+            [
+              "Madrid / Barcelona / Valencia",
+              "Мадрид / Барселона / Валенсія",
+              "міста Іспанії",
+              "/maˈðɾið/ · /baɾ.θeˈlo.na/ · /baˈlen.θja/",
+              "Somos de Valencia."
+            ],
+            [
+              "Kyiv / Sevilla",
+              "Київ / Севілья",
+              "міста",
+              "/kif/ · /seˈβi.ʝa/",
+              "Soy de Kyiv. Él es de Sevilla."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Чому «México» читається /ˈme.xi.ko/?",
+        "body": "В іспанській орфографії назва <code>México</code> зберігає історичну літеру <code>x</code>, але вимовляється зі звуком <code>/x/</code> (як іспанська <code>j</code> у слові <code>Japón</code>). Також не забувайте тильди в <code>México</code>, <code>Japón</code>, <code>París</code> і <code>Berlín</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 1: Вечір знайомств у Валенсії (неформально: tú і vosotros)",
+      "notes": [
+        "У цьому діалозі зібрано всі 6 форм дієслова <code>ser</code> у живій розмові однолітків: <code>soy</code>, <code>eres</code>, <code>es</code>, <code>somos</code>, <code>sois</code>, <code>son</code>.",
+        "Зверніть увагу на незмінний розмовний вигук <code>¡Mira!</code> («Дивись!»), подвійне заперечення <code>No, no soy de Madrid</code>, а також правило <code>y → e</code> навіть між частинами речення (<code>e Iván es de Polonia</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Olena",
+          "target": "¡Hola! Soy Olena. ¿Quién eres tú?",
+          "translation": "Привіт! Я Олена. А хто ти?",
+          "note": "Коротке представлення через <code>soy</code> + запитання <code>¿Quién eres tú?</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Hola, Olena! Soy Pablo. Encantado. ¿De dónde eres?",
+          "translation": "Привіт, Олено! Я Пабло. Дуже приємно. Звідки ти?",
+          "note": "<code>de</code> стоїть на початку запитання перед <code>dónde</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Soy de Ucrania, de Kyiv. ¿Y tú? ¿Eres de Madrid?",
+          "translation": "Я з України, з Києва. А ти? Ти з Мадрида?",
+          "note": "Походження: <code>de + країна, de + місто</code>; питання так/ні інтонацією."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "No, no soy de Madrid. Soy de Sevilla. ¡Mira! Ellos son Marta e Iván.",
+          "translation": "Ні, я не з Мадрида. Я з Севільї. Дивись! Це Марта та Іван.",
+          "note": "Подвійне <code>No, no…</code> + <code>y → e</code> в <code>Marta e Iván</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Hola! Encantada. ¿Vosotros también sois de Sevilla?",
+          "translation": "Привіт! Дуже приємно. Ви теж із Севільї?",
+          "note": "Неформальна множина в Іспанії: <code>sois</code> без тильди!"
+        },
+        {
+          "speaker": "Marta",
+          "target": "No, nosotros no somos de Sevilla. Yo soy de España, de Valencia, e Iván es de Polonia.",
+          "translation": "Ні, ми не з Севільї. Я з Іспанії, з Валенсії, а Іван із Польщі.",
+          "note": "Контрастні займенники <code>nosotros</code>, <code>yo</code> + <code>e</code> перед <code>Iván</code>."
+        },
+        {
+          "speaker": "Iván",
+          "target": "¡Hola, Olena! Soy de Polonia. Mucho gusto.",
+          "translation": "Привіт, Олено! Я з Польщі. Дуже приємно.",
+          "note": "<code>Mucho gusto</code> підходить будь-кому."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Igualmente. ¡Qué bien!",
+          "translation": "Навзаєм. Як чудово!",
+          "note": "Тепле завершення знайомства."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Правило y → e працює всюди!",
+        "body": "У репліці Марти <code>Yo soy de España, de Valencia, e Iván es de Polonia</code> сполучник <code>y</code> змінився на <code>e</code>, бо наступне слово — ім’я <code>Iván</code> — починається на звук <code>/i/</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 2: Знайомство з новими гостями (формально: usted і ustedes)",
+      "notes": [
+        "Адміністраторка спілкується з гостями у ввічливому регістрі: до одного гостя на <code>usted</code> (<code>¿Usted es…?</code>, <code>¿De dónde es usted?</code>), а до подружжя — на <code>ustedes</code> (<code>¿Quiénes son?</code>, <code>¿De dónde son?</code>).",
+        "Зверніть увагу на заперечення з обома типами дієслів у репліці пана Лопеса: <code>No soy Carlos Navarro. No me apellido Navarro.</code> (<code>no</code> стоїть перед усією зв’язкою <code>me apellido</code>). Слова <code>señor</code> («пан») і <code>Bienvenidos</code> («Ласкаво просимо!») подано як сталі ввічливі формули."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Buenas tardes! ¿Usted es Carlos Navarro?",
+          "translation": "Доброго дня! Ви Карлос Наварро?",
+          "note": "Ввічливе <code>usted</code> + 3-тя ос. одн. <code>es</code>."
+        },
+        {
+          "speaker": "Sr. López",
+          "target": "No, no soy Carlos Navarro. No me apellido Navarro. Me llamo Carlos López.",
+          "translation": "Ні, я не Карлос Наварро. Моє прізвище не Наварро. Мене звати Карлос Лопес.",
+          "note": "Заперечення <code>no</code> стоїть перед <code>soy</code> і перед <code>me apellido</code>."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Perdón, señor López. ¿De dónde es usted?",
+          "translation": "Перепрошую, пане Лопес. Звідки Ви?",
+          "note": "Ввічливе вибачення <code>Perdón</code> + <code>¿De dónde es usted?</code>."
+        },
+        {
+          "speaker": "Sr. López",
+          "target": "Soy de México.",
+          "translation": "Я з Мексики.",
+          "note": "Вимова: <code>/ˈme.xi.ko/</code>."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Muchas gracias. ¿Y ustedes? ¿Quiénes son? ¿De dónde son?",
+          "translation": "Дуже дякую. А Ви? Хто Ви? Звідки Ви?",
+          "note": "Для 2+ осіб: множина <code>¿Quiénes son?</code> і <code>¿De dónde son?</code>."
+        },
+        {
+          "speaker": "Sra. Rossi",
+          "target": "Buenas tardes. Somos Elena y Marco. No somos de España, somos de Italia, de Roma.",
+          "translation": "Доброго дня. Ми Елена й Марко. Ми не з Іспанії, ми з Італії, з Рима.",
+          "note": "Відповідь групи у 1-й ос. мн. (<code>somos</code>)."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Ah! Encantada. Bienvenidos.",
+          "translation": "А! Дуже приємно. Ласкаво просимо.",
+          "note": "Стала вітальна формула <code>Bienvenidos</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Ввічливі формули на рецепції в Іспанії",
+        "body": "У готелях і школах Іспанії персонал спершу звертається до дорослих гостей на <code>usted / ustedes</code> зі словами <code>señor / señora</code> та <code>Bienvenidos</code>, підкреслюючи гостинність і повагу."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "soy",
+      "eres",
+      "es",
+      "somos",
+      "sois",
+      "son",
+      "¿Quién? / ¿Quiénes?",
+      "¿De dónde?",
+      "ser de",
+      "no + дієслово",
+      "sí",
+      "también"
+    ],
+    "gaps": [
+      {
+        "prompt": "¡Hola! (yo) ___ de Ucrania, de Kyiv.",
+        "solution": "soy",
+        "accepted": [
+          "soy",
+          "Soy"
+        ],
+        "hint": "1-ша особа однини дієслова ser (yo).",
+        "explanation": "Для yo форма дієслова ser — <code>soy</code> (без тильди)."
+      },
+      {
+        "prompt": "¿De dónde ___ vosotros? — Nosotros somos de Valencia.",
+        "solution": "sois",
+        "accepted": [
+          "sois"
+        ],
+        "hint": "2-га особа множини дієслова ser в Іспанії (без тильди!).",
+        "explanation": "Для vosotros/vosotras форма дієслова ser — <code>sois</code> (один склад, без тильди)."
+      },
+      {
+        "prompt": "Ella ___ de Barcelona. Es de Madrid. (заперечення + ser)",
+        "solution": "no es",
+        "accepted": [
+          "no es"
+        ],
+        "hint": "Поставте no безпосередньо перед 3-ю ос. одн. дієслова ser.",
+        "explanation": "Заперечення завжди стоїть перед дієсловом: <code>Ella no es de Barcelona.</code>"
+      },
+      {
+        "prompt": "¿De dónde ___ ustedes?",
+        "solution": "son",
+        "accepted": [
+          "son"
+        ],
+        "hint": "Ustedes завжди узгоджується з 3-ю особою множини.",
+        "explanation": "Для ellos, ellas та ustedes дієслово ser має форму <code>son</code>."
+      },
+      {
+        "prompt": "¿___ son ellos? — Son Ana y Luis. (Quién або Quiénes)",
+        "solution": "Quiénes",
+        "accepted": [
+          "Quiénes",
+          "quiénes"
+        ],
+        "hint": "Йдеться про двох людей (множина) — не забудьте тильду на <code>é</code>!",
+        "explanation": "Для 2+ людей питальне слово <code>quién</code> набуває форми множини <code>Quiénes</code>."
+      },
+      {
+        "prompt": "Somos de Francia ___ Inglaterra. (оберіть y або e)",
+        "solution": "e",
+        "accepted": [
+          "e"
+        ],
+        "hint": "Перевірте початковий звук слова Inglaterra.",
+        "explanation": "Перед <code>Inglaterra</code> (початковий звук <code>/i/</code>) сполучник <code>y</code> змінюється на <code>e</code>: <code>Francia e Inglaterra</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Привіт! Я Софія. Я з України.",
+        "solution": "¡Hola! Soy Sofía. Soy de Ucrania.",
+        "accepted": [
+          "¡Hola! Soy Sofía. Soy de Ucrania.",
+          "¡Hola! Me llamo Sofía. Soy de Ucrania.",
+          "Hola, soy Sofía. Soy de Ucrania."
+        ],
+        "hint": "Опустіть yo і не забудьте прийменник de перед країною.",
+        "explanation": "В іспанській ser ніколи не опускається, а походження вимагає <code>de</code>: <code>¡Hola! Soy Sofía. Soy de Ucrania.</code>"
+      },
+      {
+        "prompt": "Звідки ти? Ти з Мадрида?",
+        "solution": "¿De dónde eres? ¿Eres de Madrid?",
+        "accepted": [
+          "¿De dónde eres? ¿Eres de Madrid?",
+          "¿De dónde eres tú? ¿Eres de Madrid?"
+        ],
+        "hint": "Поставте de перед <code>dónde</code> (з тильдою!) і використайте знаки ¿ ?.",
+        "explanation": "У питанні про походження <code>de</code> завжди стоїть на початку: <code>¿De dónde eres? ¿Eres de Madrid?</code>"
+      },
+      {
+        "prompt": "Ні, я не з Мадрида. Я з Валенсії.",
+        "solution": "No, no soy de Madrid. Soy de Valencia.",
+        "accepted": [
+          "No, no soy de Madrid. Soy de Valencia."
+        ],
+        "hint": "Подвійне <code>No, no…</code> у повній заперечній відповіді.",
+        "explanation": "Повна заперечна відповідь в іспанській має два <code>no</code> через кому: <code>No, no soy de Madrid. Soy de Valencia.</code>"
+      },
+      {
+        "prompt": "Звідки ви? (до двох друзів в Іспанії)",
+        "solution": "¿De dónde sois?",
+        "accepted": [
+          "¿De dónde sois?",
+          "¿De dónde sois vosotros?",
+          "¿De dónde sois vosotras?"
+        ],
+        "hint": "Неформальна множина vosotros в Іспанії: sois без тильди.",
+        "explanation": "Для друзів у множині в Іспанії вживаємо <code>sois</code> без тильди: <code>¿De dónde sois?</code>"
+      },
+      {
+        "prompt": "Мене не звати Пепе. Мене звати Пако.",
+        "solution": "No me llamo Pepe. Me llamo Paco.",
+        "accepted": [
+          "No me llamo Pepe. Me llamo Paco."
+        ],
+        "hint": "Заперечення no ставиться перед усією формою me llamo!",
+        "explanation": "У зворотних формах <code>no</code> завжди йде перед часткою me/te/se: <code>No me llamo Pepe. Me llamo Paco.</code>"
+      },
+      {
+        "prompt": "Ми теж із Польщі.",
+        "solution": "Nosotros también somos de Polonia.",
+        "accepted": [
+          "Nosotros también somos de Polonia.",
+          "Nosotras también somos de Polonia.",
+          "También somos de Polonia."
+        ],
+        "hint": "Не забудьте тильду в <code>también</code> і форму 1-ї ос. мн. somos.",
+        "explanation": "Для «ми» використовуємо <code>somos</code>, а «також / теж» — <code>también</code> із тильдою на <code>é</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Дієслово SER, запитання та просте заперечення",
+      "items": [
+        {
+          "term": "soy / eres / es",
+          "meaning": "я є / ти є / він, вона, Ви (ввічл.) є — без тильд!"
+        },
+        {
+          "term": "somos / sois / son",
+          "meaning": "ми є / ви (Іспанія) є / вони, Ви (група) є — sois без тильди!"
+        },
+        {
+          "term": "¿Quién eres / es?",
+          "meaning": "Хто ти? / Хто він, вона, Ви? (однина)"
+        },
+        {
+          "term": "¿Quiénes sois / son?",
+          "meaning": "Хто ви? / Хто вони, Ви (група)? (множина)"
+        },
+        {
+          "term": "¿De dónde eres / es / sois / son?",
+          "meaning": "Звідки ти / Ви / ви / вони? (de завжди на початку!)"
+        },
+        {
+          "term": "ser de + країна / місто",
+          "meaning": "бути з країни / міста (Soy de Ucrania, de Kyiv.)"
+        },
+        {
+          "term": "no + дієслово",
+          "meaning": "просте заперечення: No soy de Italia. / No me llamo Luis."
+        },
+        {
+          "term": "No, no soy de…",
+          "meaning": "подвійне «no» у повній заперечній відповіді"
+        },
+        {
+          "term": "sí / también",
+          "meaning": "так (тильда на í!) / також, теж (тильда на é!)"
+        }
+      ]
+    },
+    {
+      "title": "Країни та міста (правопис і вимова)",
+      "items": [
+        {
+          "term": "España · Ucrania · Polonia",
+          "meaning": "Іспанія · Україна · Польща"
+        },
+        {
+          "term": "Italia · Francia · Alemania",
+          "meaning": "Італія · Франція · Німеччина"
+        },
+        {
+          "term": "Inglaterra · Portugal",
+          "meaning": "Англія · Португалія (Francia e Inglaterra!)"
+        },
+        {
+          "term": "México · Argentina · Colombia",
+          "meaning": "Мексика (/ˈme.xi.ko/) · Аргентина · Колумбія"
+        },
+        {
+          "term": "Estados Unidos · Japón",
+          "meaning": "США (без артикля після de) · Японія"
+        },
+        {
+          "term": "Madrid · Barcelona · Valencia · Sevilla",
+          "meaning": "Мадрид · Барселона · Валенсія · Севілья"
+        },
+        {
+          "term": "Kyiv · Lviv",
+          "meaning": "Київ · Львів"
+        },
+        {
+          "term": "Londres · París · Roma · Berlín",
+          "meaning": "Лондон · Париж · Рим · Берлін"
+        },
+        {
+          "term": "España e Italia",
+          "meaning": "Іспанія та Італія (правило y → e перед I-)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Заповніть пропуск: «Nosotros ___ de Ucrania, de Lviv.»",
+      "options": [
+        "sois",
+        "son",
+        "somos",
+        "es"
+      ],
+      "answer": 2,
+      "why": "Для 1-ї особи множини (nosotros/nosotras) дієслово ser має форму «somos»."
+    },
+    {
+      "prompt": "Як правильно запитати двох друзів у Мадриді «Звідки ви?»",
+      "options": [
+        "¿Dónde sois de?",
+        "¿De dónde soís?",
+        "¿De dónde sois?",
+        "¿De dónde eres?"
+      ],
+      "answer": 2,
+      "why": "Прийменник «de» стоїть перед «dónde» (з тильдою), а форма vosotros — «sois» (один склад, БЕЗ тильди!)."
+    },
+    {
+      "prompt": "Ви бачите на фото двох людей і запитуєте «Хто вони?»:",
+      "options": [
+        "¿Quién es ellos?",
+        "¿Quién son ellos?",
+        "¿Quiénes sois ellos?",
+        "¿Quiénes son ellos?"
+      ],
+      "answer": 3,
+      "why": "Для 2+ людей питальне слово «quién» набуває форми множини «Quiénes», а «ellos» бере «son»."
+    },
+    {
+      "prompt": "Оберіть граматично правильне заперечення:",
+      "options": [
+        "Soy no de Francia.",
+        "No soy de Francia.",
+        "No soy Francia.",
+        "Me no soy de Francia."
+      ],
+      "answer": 1,
+      "why": "Слово «no» завжди стоїть перед дієсловом, а для походження обов’язковий прийменник «de»: «No soy de Francia.»"
+    },
+    {
+      "prompt": "Заповніть пропуск: «¿De dónde ___ usted?»",
+      "options": [
+        "eres",
+        "soy",
+        "es",
+        "son"
+      ],
+      "answer": 2,
+      "why": "Ввічливе «usted» (1 особа) завжди узгоджується з 3-ю особою однини: «es»."
+    },
+    {
+      "prompt": "Оберіть правильне речення з урахуванням правила y → e:",
+      "options": [
+        "Ellos son de España y Italia.",
+        "Ellos son de Francia e Inglaterra.",
+        "Ellos son de Polonia e Alemania.",
+        "Ellos son de México e Argentina."
+      ],
+      "answer": 1,
+      "why": "Перед «Inglaterra» (звук /i/) сполучник «y» змінюється на «e». Перед «Alemania» і «Argentina» (звук /a/) має бути «y», а перед «Italia» помилково залишено «y»."
+    },
+    {
+      "prompt": "Як правильно зробити заперечним речення «Me llamo Luis.»?",
+      "options": [
+        "Me no llamo Luis.",
+        "No llamo Luis.",
+        "Me llamo no Luis.",
+        "No me llamo Luis."
+      ],
+      "answer": 3,
+      "why": "У запереченні слово «no» завжди ставиться перед усією дієслівною зв’язкою, включно з часткою «me»: «No me llamo Luis.»"
+    }
+  ],
+  "mission": {
+    "title": "Діалог на вечорі знайомств у Валенсії",
+    "prompt": "Напишіть і проговоріть вголос короткий діалог (6–8 реплік) на вечорі знайомств у Валенсії між вами та двома новими знайомими (або вами й гостем на usted), використовуючи лише матеріал Уроків 01–05. Обов’язково включіть: привітання й представлення (Me llamo… або Soy…), запитання про походження (<code>¿De dónde eres / sois / es usted?</code>), повне заперечення з виправленням (No, no soy de… Soy de…), погодження зі словом <code>también</code> та представлення ще однієї людини в 3-й особі (Él/Ella es… або Ellos son…).",
+    "criteria": [
+      "Усі вжиті форми дієслова ser (soy, eres, es, somos, sois, son) узгоджені з особами, а «sois» написано без тильди.",
+      "У запитанні про походження «de» стоїть перед «dónde» («¿De dónde…?»), а у відповіді використано «ser de + країна / місто».",
+      "У запереченні «no» стоїть безпосередньо перед дієсловом («No, no soy de…»), а в «sí», «dónde», «quién» і «también» проставлено тильди.",
+      "У діалозі дотримано меж курсу Уроків 01–05: без невивчених національностей, артиклів, estar чи tener."
+    ]
+  }
+}

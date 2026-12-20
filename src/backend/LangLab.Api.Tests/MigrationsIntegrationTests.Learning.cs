@@ -25,10 +25,10 @@ public sealed partial class MigrationsIntegrationTests
         new DbContextOptionsBuilder<ContentDbContext>().UseSqlServer(_sqlContainer.GetConnectionString(),
             sql => sql.MigrationsHistoryTable(ContentSchema.MigrationsHistoryTable, ContentSchema.Name)).Options;
 
-    private sealed class LearningContext(int dailyMinutes = 15) : IUserLearningContextReader
+    private sealed class LearningContext(int dailyGoalPoints = 50) : IUserLearningContextReader
     {
         public Task<UserLearningContext> GetAsync(Guid userId, string? targetLanguageOverride = null,
-            CancellationToken cancellationToken = default) => Task.FromResult(new UserLearningContext("UTC", targetLanguageOverride ?? "en", targetLanguageOverride == "es" ? dailyMinutes : 30));
+            CancellationToken cancellationToken = default) => Task.FromResult(new UserLearningContext("UTC", targetLanguageOverride ?? "en", targetLanguageOverride == "es" ? dailyGoalPoints : 100));
     }
 
     private sealed class OfflineReadCounter : DbCommandInterceptor
@@ -77,6 +77,44 @@ public sealed partial class MigrationsIntegrationTests
             Assert.Equal(first.Results.ToArray(), replay.Results.ToArray());
             Assert.Equal(1, counter.Reads);
         }
+    }
+
+    [Fact]
+    public async Task Lesson_exercises_reach_the_daily_goal_once_without_completing_the_lesson()
+    {
+        await using var db = new ContentDbContext(LearningOptions());
+        await db.Database.MigrateAsync();
+        var user = Guid.NewGuid();
+        var language = LanguageCode.FromTrusted("es");
+        var course = Assert.IsType<Course>(Course.Create(Slug.FromTrusted("xp-test"), language,
+            "en", Level.FromTrusted("CEFR", "A1"), "Course", "Test").Value);
+        course.Publish(true, course.Version);
+        var module = Assert.IsType<CourseModule>(CourseModule.Create(course.Id, "Module", "", 1).Value);
+        module.Update("Module", "", PublicationStatus.Published, module.Version);
+        const string handbook = """{"sections":[{"id":"intro"}],"practice":{"gaps":[{},{},{},{},{},{}]}}""";
+        var lesson = Assert.IsType<Lesson>(Lesson.Create(module.Id, Slug.FromTrusted("points"), "Lesson",
+            "", "Theory", "Example", 1, contentJson: handbook).Value);
+        lesson.Update("Lesson", "", "Theory", "Example", 1, PublicationStatus.Published, lesson.Version);
+        db.AddRange(course, module, lesson);
+        await db.SaveChangesAsync();
+
+        const int goal = 30;
+        var repo = new StudentProgressRepository(db);
+        var writer = new LessonProgressWriter(repo, new StudentRewards(repo), new LearningContext(goal));
+        var change = new LessonChange(lesson.Id, 50, false, 0, "practice",
+            """{"gapSolved":[0,1,2,3,4,5,5,99]}""", "first");
+        var first = Assert.IsType<LessonWriteResult>((await writer.SaveAsync(user, change, default)).Value);
+        Assert.False(first.Completion.NewlyCompleted);
+        Assert.Equal(goal, first.Completion.XpAwarded);
+        Assert.Equal(XpRulesV1.DailyGoalMetXp, first.Completion.DailyGoalBonusXp);
+
+        db.ChangeTracker.Clear();
+        var repeat = Assert.IsType<LessonWriteResult>((await writer.SaveAsync(user, change with { EventId = "repeat" }, default)).Value);
+        Assert.Equal(0, repeat.Completion.XpAwarded);
+        Assert.Equal(0, repeat.Completion.DailyGoalBonusXp);
+        Assert.True(repeat.Position.DailyGoalMetToday);
+        Assert.Equal(goal + XpRulesV1.DailyGoalMetXp, repeat.Position.TodayPoints);
+        Assert.Single(await db.XpTransactions.Where(t => t.UserId == user && t.EventType == XpEventType.DailyGoalMet).ToListAsync());
     }
 
     [Fact]
@@ -155,7 +193,7 @@ public sealed partial class MigrationsIntegrationTests
         await using var db = new ContentDbContext(options);
         await db.Database.MigrateAsync();
         var user = Guid.NewGuid();
-        var preferences = new StudentLearningPreferences("UTC", "es", 15);
+        var preferences = new StudentLearningPreferences("UTC", "es", 50);
         var request = new CompleteSrsSessionRequest("review-session", 2, 45);
 
         async Task<Outcome<CompleteSrsSessionResponse>> Complete(CompleteSrsSessionRequest item)
@@ -198,7 +236,7 @@ public sealed partial class MigrationsIntegrationTests
         {
             var progress = new StudentProgressRepository(context);
             var handler = new CompleteSessionCommandHandler(new ExerciseRepository(context), new StudentRewards(progress), progress);
-            var outcome = await handler.HandleAsync(user, session.Id, new StudentLearningPreferences("UTC", "es", 15));
+            var outcome = await handler.HandleAsync(user, session.Id, new StudentLearningPreferences("UTC", "es", 50));
             return Assert.IsType<CompleteSessionResponse>(outcome.Value);
         }
 

@@ -29,7 +29,7 @@ public static class ProgressEndpoints
             }
 
             var context = await contextReader.GetAsync(userId, language, ct);
-            var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyMinutes);
+            var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyGoalPoints);
             var dashboard = await handler.HandleAsync(userId, prefs, ct);
             return Results.Ok(dashboard);
         })
@@ -53,7 +53,7 @@ public static class ProgressEndpoints
             }
 
             var context = await contextReader.GetAsync(userId, language, ct);
-            var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyMinutes);
+            var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyGoalPoints);
             var overview = await handler.HandleAsync(userId, period, prefs, ct);
             return Results.Ok(overview);
         })
@@ -76,7 +76,7 @@ public static class ProgressEndpoints
             }
 
             var context = await contextReader.GetAsync(userId, language, ct);
-            var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyMinutes);
+            var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyGoalPoints);
             var summary = await handler.HandleAsync(userId, prefs, ct);
             return Results.Ok(summary);
         })

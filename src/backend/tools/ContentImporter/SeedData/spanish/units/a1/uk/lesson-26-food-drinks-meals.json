@@ -1,0 +1,948 @@
+{
+  "place": "Alicante, España",
+  "heroImage": "/images/cities/alicante.webp",
+  "estimatedMinutes": 40,
+  "xpReward": 80,
+  "objectives": [
+    "Називати 30 основних продуктів харчування й напоїв Іспанії з правильним граматичним родом (зокрема особливий іменник жіночого роду el agua).",
+    "Правильно обирати нульовий артикль (bebo leche, como tomates), неозначений артикль (como una manzana) або означений артикль після gustar/encantar (me encanta el queso).",
+    "Узгоджувати й точно вживати неозначені квантифікатори mucho/a/os/as, poco/a/os/as, un poco de, algo de та no… nada de з продуктами харчування.",
+    "Описувати свій щоденний раціон і 5 традиційних прийомів їжі в Іспанії, правильно відмінюючи desayunar, comer, merendar (e→ie), cenar і tomar."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "Злічувані та незлічувані продукти без артикля й особливість el agua",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-paella-kitchen.webp",
+        "caption": "Традиційна середземноморська кухня Іспанії: оливкова олія, овочі, рис та свіжі продукти",
+        "altText": "Іспанська кухня зі свіжими овочами, рисом і продуктами для приготування страв"
+      },
+      "notes": [
+        "У темі їжі й напоїв іспанська мова чітко розрізняє незлічувані речовини (agua, leche, pan, queso, carne, arroz, <code>café</code>, <code>azúcar</code>, sal, fruta) та злічувані предмети (manzana, naranja, <code>plátano</code>, huevo, tomate, patata). Коли ви говорите про невизначену кількість речовини або предметів у множині після звичайних дієслів (<code>comer</code>, <code>beber</code>, <code>tomar</code>, <code>comprar</code>, <code>necesitar</code>, <code>querer</code>, <code>hay</code>), артикль не ставиться: <code>Bebo agua</code>, <code>Como pan con queso</code>, <code>En la nevera hay leche, huevos y tomates</code>. В українській мові цю невизначену кількість часто передає родовий відмінок («п’ю води, їм хліба»), а в іспанській — саме нульовий артикль.",
+        "Один конкретний злічуваний плід чи предмет обов’язково вимагає неозначеного артикля un або una (або числа): <code>Como una manzana</code>, <code>Desayuno un plátano y dos huevos</code>. Напої також стають злічуваними, коли означають одну порцію (чашку, склянку чи келих): <code>Tomo café</code> (п’ю каву загалом) проти <code>Tomo un café solo</code> (п’ю одну чорну каву), <code>Quiero una cerveza</code> (хочу одне пиво). Збірне слово la fruta працює як незлічувана однина: <code>Como fruta</code> («Я їм фрукти»).",
+        "<strong>Головний контраст для запам’ятовування:</strong> після дієслів уподобання gustar, encantar та odiar (Урок 23) означений артикль el / la / los / las обов’язковий <mark>ЗАВЖДИ</mark>, навіть із незлічуваними продуктами: <code>Me gusta el café</code>, <code>Me encanta el queso</code>, <code>Me encantan las patatas</code>. Так само означений артикль ставимо, коли йдеться про конкретний відомий продукт тут і зараз: <code>La leche está en la nevera</code>, <code>El pan está en la mesa</code>.",
+        "Особливий виняток — слово el agua (вода). Іменник agua належить до ЖІНОЧОГО роду, але в однині перед ним ставиться el замість la, щоб уникнути збігу двох наголошених звуків <code>/a/</code>. Проте всі прикметники, квантифікатори та множина залишаються жіночого роду: <code>el agua fría</code>, <code>mucha agua</code>, <code>poca agua</code>, <code>las aguas</code>. Слово el <code>azúcar</code> на рівні A1 запам’ятовуйте як чоловічий рід (mucho <code>azúcar</code>). І пам’ятайте лексичний стандарт Іспанії: сік — el zumo (<code>/ˈθumo/</code>), картопля — las patatas."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація",
+            "Незлічувані (однина)",
+            "Злічувані (однина / множина)"
+          ],
+          "rows": [
+            [
+              "Невизначена кількість (comer, beber, tomar, comprar, hay)",
+              "Без артикля (Ø): Como pan. / Bebo agua. / Hay arroz.",
+              "Однина з un/una: Como una manzana. · Множина без артикля (Ø): Como manzanas. / Hay huevos."
+            ],
+            [
+              "Уподобання (gustar, encantar, odiar)",
+              "Завжди el / la: Me gusta el pan. / Me encanta el agua fría.",
+              "Завжди los / las: Me gustan las manzanas. / Odio los tomates."
+            ],
+            [
+              "Конкретний предмет тут і зараз (estar)",
+              "Означений el / la: La leche está en la nevera.",
+              "Означений el / la / los / las: Los huevos están en la cocina."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Por la mañana tomo café con leche y pan con aceite de oliva.",
+          "Зранку я п’ю каву з молоком і їм хліб з оливковою олією.",
+          "",
+          ""
+        ],
+        [
+          "Normalmente como una naranja después de comer.",
+          "Зазвичай я з’їдаю апельсин після обіду.",
+          "",
+          ""
+        ],
+        [
+          "¿Coméis pescado los viernes? — Sí, y también comemos verduras y patatas.",
+          "Ви їсте рибу по п’ятницях? — Так, і ще ми їмо овочі та картоплю.",
+          "",
+          ""
+        ],
+        [
+          "Me gusta mucho el queso, pero hoy no como queso.",
+          "Я дуже люблю сир, але сьогодні я не їм сиру.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Обережно: el agua — жіночого роду, а після gustar артикль обов’язковий!",
+        "body": "Кажіть <code>Bebo mucha agua fría</code> (<mark>НІКОЛИ</mark> <code>mucho agua frío</code>) і <code>Me gustan el café y el queso</code> (<mark>НІКОЛИ</mark> <code>Me gusta café</code>). А перед одним злічуваним плодом не опускайте un/una: <code>Como una manzana todos los días</code>."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Неозначені квантифікатори: mucho/a/os/as, poco/a/os/as, un poco de, algo de, nada de",
+      "notes": [
+        "Щоб приблизно назвати кількість їжі чи напою (багато, мало, трохи, зовсім нічого), іспанська використовує дві чіткі групи квантифікаторів. Перша група — змінні квантифікатори mucho/a/os/as («багато») і poco/a/os/as («мало»): вони узгоджуються за родом і числом з іменником і вживаються <mark>БЕЗ</mark> прийменника de: <code>mucho arroz</code>, <code>mucha leche</code>, <code>mucha agua</code>, <code>muchos huevos</code>, <code>muchas naranjas</code>, <code>poco azúcar</code>, <code>poca sal</code>, <code>pocos tomates</code>, <code>pocas patatas</code>.",
+        "Друга група — незмінні конструкції з обов’язковим прийменником de: <code>un poco de</code> («трохи, трішки»), <code>algo de</code> («трохи, щось із» — у ствердженнях і питаннях) та <code>nada de</code> («зовсім нічого / жодного грама» — у запереченнях). Вони поєднуються з незлічуваними іменниками в однині без артикля й <mark>НІКОЛИ</mark> не змінюються за родом: <code>un poco de leche</code>, <code>un poco de sal</code>, <code>¿Hay algo de queso?</code>, <code>No como nada de carne</code>.",
+        "Зверніть увагу на три критичні деталі. По-перше, для nada de обов’язкове подвійне заперечення (Урок 14): перед дієсловом завжди стоїть no (<code>No tomo nada de azúcar</code>, а не <code>Tomo nada de azúcar</code>). По-друге, un poco de не вживається зі злічуваними в множині (не кажіть <code>un poco de patatas</code> — скажіть <code>patatas</code> або <code>pocas patatas</code>) і ніколи не перетворюється на <code>una poca de</code>. По-третє, розрізняйте <code>un poco + прикметник</code> (без de: <code>El café está un poco frío</code>) та <code>un poco de + іменник</code> (з de: <code>Quiero un poco de café</code>).",
+        "Відчуйте тонку різницю у значенні між poco/poca і un poco de: <code>Hay poca leche</code> означає, що молока замало й воно майже закінчилося (негативний відтінок), тоді як <code>Hay un poco de leche</code> означає, що молока трохи є й на чашку кави вистачить (позитивний відтінок). І не забувайте контраст з Уроку 23: muy іде з прикметниками (muy rico), незмінне mucho — після дієслів (como mucho), а змінне mucho/a/os/as — перед іменниками (como mucha pasta)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Квантифікатор",
+            "Переклад",
+            "Правило вживання",
+            "Приклади (ES)"
+          ],
+          "rows": [
+            [
+              "mucho / mucha",
+              "багато",
+              "Змінний, без de · незлічувані (одн.)",
+              "mucho arroz, mucha leche, mucha agua"
+            ],
+            [
+              "muchos / muchas",
+              "багато",
+              "Змінний, без de · злічувані (мн.)",
+              "muchos huevos, muchas naranjas"
+            ],
+            [
+              "poco / poca",
+              "мало",
+              "Змінний, без de · незлічувані (одн.)",
+              "poco azúcar, poca sal, poca carne"
+            ],
+            [
+              "pocos / pocas",
+              "мало",
+              "Змінний, без de · злічувані (мн.)",
+              "pocos plátanos, pocas patatas"
+            ],
+            [
+              "un poco de",
+              "трохи, трішки",
+              "Незмінний, з de · незлічувані (одн.)",
+              "un poco de queso, un poco de leche, un poco de sal"
+            ],
+            [
+              "algo de",
+              "трохи, дещо з",
+              "Незмінний, з de · питання й ствердження",
+              "¿Hay algo de pan? · Quiero algo de fruta."
+            ],
+            [
+              "no … nada de",
+              "зовсім не / жодного",
+              "Незмінний, з de + обов’язкове no перед дієсловом",
+              "No bebo nada de vino. · No como nada de carne."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Tomo el café con un poco de leche y nada de azúcar.",
+          "Я п’ю каву з невеликою кількістю молока і зовсім без цукру.",
+          "",
+          ""
+        ],
+        [
+          "En nuestra casa comemos mucha fruta y muchas verduras.",
+          "У нашому домі ми їмо багато фруктів і багато овочів.",
+          "",
+          ""
+        ],
+        [
+          "Hay poca leche y pocos huevos en la nevera.",
+          "У холодильнику мало молока й мало яєць.",
+          "",
+          ""
+        ],
+        [
+          "¿Tienes algo de pan? Tengo mucha hambre.",
+          "У тебе є трохи хліба? Я дуже голодний / голодна.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "un poco de завжди незмінне!",
+        "body": "Навіть перед іменниками жіночого роду (leche, sal, agua) кажіть <code>un poco de leche</code>, <code>un poco de sal</code>, <code>un poco de agua</code> — <mark>НІКОЛИ</mark> <code>una poca de</code>. А після mucho/poco прийменник de не ставиться: <code>mucha agua</code>, <code>poca sal</code>."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "5 прийомів їжі в Іспанії та дієслова desayunar, comer, merendar, cenar",
+      "notes": [
+        "Іспанія живе за характерним 5-разовим ритмом харчування, значно зміщеним у бік вечора порівняно з Україною. Кожен основний прийом їжі має власне однослівне дієслово: desayunar (снідати), comer (обідати — і водночас «їсти взагалі»), merendar (підвечіркувати) та cenar (вечеряти). Кожне з них може вживатися самостійно (<code>Desayuno a las ocho</code>) або прямо з продуктами (<code>Desayuno pan con aceite de oliva y café con leche</code>). Універсальне дієслово tomar (правильне <code>-ar</code>) в Іспанії надзвичайно часто замінює «їсти / пити / брати»: <code>Tomo té</code>, <code>Tomo una manzana</code>.",
+        "<p>П’ять прийомів їжі в Іспанії:</p><ol><li>el desayuno (~7:30–9:00) — легкий сніданок (<code>café</code> con leche, zumo de naranja, pan con aceite de oliva y tomate)</li><li>el almuerzo / la media <code>mañana</code> (~11:00–11:30) — другий сніданок або перекус на перерві</li><li>la comida (~14:00–15:30) — головний і найситніший прийом їжі дня</li><li>la merienda (~17:30–19:00) — підвечірок (фрукт, йогурт, хліб із сиром, кава чи чай)</li><li>la cena (~21:00–22:00) — пізня, зазвичай легша вечеря (ensalada, pescado, pollo, huevos).</li></ol>",
+        "У відмінюванні Presente дієслова desayunar і cenar — правильні на <code>-ar</code>, comer — правильне на <code>-er</code>, а ось merendar має зміну кореня e→ie за правилом «чобітка» (Урок 15): meriendo, meriendas, merienda, meriendan, але nosotros merendamos і vosotros <code>merendáis</code> <mark>БЕЗ</mark> зміни кореня! Не забудьте тильду у формах vosotros: <code>desayunáis</code>, <code>coméis</code>, <code>merendáis</code>, <code>cenáis</code>.",
+        "Важливий регіональний нюанс: у більшості регіонів Іспанії (Мадрид, Севілья, Барселона, Аліканте) головний обід о 14:00–15:30 називають la comida (дієслово comer), а el almuerzo — це перекус об 11:00 (особливо відомий у Валенсії). Також не перекладайте «снідати» як <code>comer el desayuno</code> — достатньо одного дієслова desayunar (або <code>tomar el desayuno</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Прийом їжі (ES)",
+            "Орієнтовний час",
+            "Дієслово",
+            "Типова їжа в Іспанії"
+          ],
+          "rows": [
+            [
+              "el desayuno",
+              "~7:30 – 9:00",
+              "desayunar",
+              "café con leche, zumo de naranja, pan con tomate y aceite"
+            ],
+            [
+              "el almuerzo / la media mañana",
+              "~11:00 – 11:30",
+              "tomar algo",
+              "невелика кава, бутерброд або фрукт на перерві"
+            ],
+            [
+              "la comida",
+              "~14:00 – 15:30",
+              "comer",
+              "головний обід дня: arroz, pasta, pollo, pescado, ensalada"
+            ],
+            [
+              "la merienda",
+              "~17:30 – 19:00",
+              "merendar (e→ie)",
+              "легкий підвечірок: una manzana, un plátano, té, pan con queso"
+            ],
+            [
+              "la cena",
+              "~21:00 – 22:00",
+              "cenar",
+              "легша пізня вечеря: ensalada, pescado, huevos, fruta"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        },
+        {
+          "headers": [
+            "Особа",
+            "desayunar (-ar)",
+            "comer (-er)",
+            "merendar (e→ie)",
+            "cenar (-ar)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "desayuno",
+              "como",
+              "meriendo",
+              "ceno"
+            ],
+            [
+              "tú",
+              "desayunas",
+              "comes",
+              "meriendas",
+              "cenas"
+            ],
+            [
+              "él / ella / usted",
+              "desayuna",
+              "come",
+              "merienda",
+              "cena"
+            ],
+            [
+              "nosotros / nosotras",
+              "desayunamos",
+              "comemos",
+              "merendamos",
+              "cenamos"
+            ],
+            [
+              "vosotros / vosotras",
+              "desayunáis",
+              "coméis",
+              "merendáis",
+              "cenáis"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "desayunan",
+              "comen",
+              "meriendan",
+              "cenan"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En España muchas familias comen a las dos y media de la tarde.",
+          "В Іспанії багато сімей обідають о пів на третю дня.",
+          "",
+          ""
+        ],
+        [
+          "¿A qué hora merendáis vosotros? — Merendamos a las seis, normalmente fruta.",
+          "О котрій годині ви підвечіркуєте? — Ми підвечіркуємо о шостій, зазвичай їмо фрукти.",
+          "",
+          ""
+        ],
+        [
+          "Los fines de semana cenamos tarde, a las diez de la noche.",
+          "По вихідних ми вечеряємо пізно, о десятій вечора.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Чому la merienda так потрібна в Іспанії?",
+        "body": "Між обідом о 14:30 і вечерею о 21:30 минає сім годин, тому близько 18:00 іспанці залюбки влаштовують підвечірок (la merienda). Пам’ятайте: у «чобітку» merendar дає meriendo, але vosotros <code>merendáis</code> — без зміни кореня!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "30 базових продуктів харчування й напоїв Іспанії",
+      "notes": [
+        "Вивчайте кожен продукт одразу з його артиклем, щоб автоматично знати граматичний рід (це критично для mucho/mucha, un/una та gustar). Зверніть увагу на «підступні» роди порівняно з українською: el pan (хліб — ч. р.), la leche (молоко — ж. р.!), el queso (сир — ч. р.), la carne (м’ясо — ж. р.!), el pescado (риба як їжа — ч. р.!), las patatas (картопля — ж. р. мн.), la sal (сіль — ж. р.), el aceite de oliva (оливкова олія — ч. р.!), el agua (вода — ж. р.!).",
+        "У вимові Іспанії тримайте чіткий міжзубний звук <code>/θ/</code> у словах el zumo (<code>/el ˈθumo/</code>), el arroz (<code>/el aˈroθ/</code>), el <code>azúcar</code> (<code>/el aˈθukaɾ/</code>), el aceite (<code>/el aˈθejte/</code>), la manzana (<code>/la manˈθana/</code>), la cerveza (<code>/la θeɾˈβeθa/</code>) та la cena (<code>/la ˈθena/</code>), а також твердий гортанний <code>/x/</code> у el <code>jamón</code> (<code>/el xaˈmon/</code>) і la naranja (<code>/la naˈɾaŋxa/</code>). У el huevo (<code>/el ˈweβo/</code>) літера h повністю німа!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Продукт (ES)",
+            "IPA",
+            "Переклад (UK)",
+            "Рід і злічуваність"
+          ],
+          "rows": [
+            [
+              "el pan",
+              "/el pan/",
+              "хліб",
+              "ч. р., незлічуваний"
+            ],
+            [
+              "la leche",
+              "/la ˈletʃe/",
+              "молоко",
+              "ж. р., незлічуваний"
+            ],
+            [
+              "el queso",
+              "/el ˈkeso/",
+              "сир",
+              "ч. р., незлічуваний"
+            ],
+            [
+              "el huevo",
+              "/el ˈweβo/",
+              "яйце",
+              "ч. р., злічуваний (німа h)"
+            ],
+            [
+              "la carne",
+              "/la ˈkaɾne/",
+              "м’ясо",
+              "ж. р., незлічуваний"
+            ],
+            [
+              "el pollo",
+              "/el ˈpoʎo/",
+              "курка (м’ясо)",
+              "ч. р., незлічуваний"
+            ],
+            [
+              "el pescado",
+              "/el pesˈkaðo/",
+              "риба (як страва)",
+              "ч. р., незлічуваний"
+            ],
+            [
+              "el jamón",
+              "/el xaˈmon/",
+              "хамон / шинка",
+              "ч. р., незлічуваний"
+            ],
+            [
+              "el arroz",
+              "/el aˈroθ/",
+              "рис",
+              "ч. р., незлічуваний"
+            ],
+            [
+              "la pasta",
+              "/la ˈpasta/",
+              "паста / макарони",
+              "ж. р., незлічуваний"
+            ],
+            [
+              "las patatas (la patata)",
+              "/las paˈtatas/",
+              "картопля",
+              "ж. р., злічуваний (es-ES)"
+            ],
+            [
+              "el tomate",
+              "/el toˈmate/",
+              "помідор",
+              "ч. р., злічуваний"
+            ],
+            [
+              "la ensalada",
+              "/la ensaˈlaða/",
+              "салат",
+              "ж. р., злічуваний / незліч."
+            ],
+            [
+              "la fruta",
+              "/la ˈfɾuta/",
+              "фрукти (збірне)",
+              "ж. р., незлічуваний"
+            ],
+            [
+              "la manzana / la naranja",
+              "/la manˈθana/ · /la naˈɾaŋxa/",
+              "яблуко / апельсин",
+              "ж. р., злічувані"
+            ],
+            [
+              "el plátano",
+              "/el ˈplatano/",
+              "банан",
+              "ч. р., злічуваний"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        },
+        {
+          "headers": [
+            "Напій або базовий інгредієнт (ES)",
+            "IPA",
+            "Переклад (UK)",
+            "Нюанс"
+          ],
+          "rows": [
+            [
+              "el aceite de oliva",
+              "/el aˈθejte ðe oˈliβa/",
+              "оливкова олія",
+              "ч. р. (poco aceite)"
+            ],
+            [
+              "la sal",
+              "/la sal/",
+              "сіль",
+              "ж. р. (poca sal, un poco de sal)"
+            ],
+            [
+              "el azúcar",
+              "/el aˈθukaɾ/",
+              "цукор",
+              "ч. р. на A1 (mucho azúcar)"
+            ],
+            [
+              "el agua",
+              "/el ˈaɣwa/",
+              "вода",
+              "ж. р.! (el agua fría, mucha agua)"
+            ],
+            [
+              "el café con leche / el café solo",
+              "/el kaˈfe kon ˈletʃe/",
+              "кава з молоком / чорна кава",
+              "ч. р. (un café solo = 1 порція)"
+            ],
+            [
+              "el zumo (de naranja)",
+              "/el ˈθumo/",
+              "сік (апельсиновий)",
+              "ч. р., стандарт Іспанії (es-ES)"
+            ],
+            [
+              "el té",
+              "/el te/",
+              "чай",
+              "ч. р. (тильда відрізняє від te!)"
+            ],
+            [
+              "el vino / la cerveza / el refresco",
+              "/el ˈbino/ · /la θeɾˈβeθa/ · /el reˈfɾesko/",
+              "вино / пиво / газований напій",
+              "ч. р. / ж. р. / ч. р."
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Todos los días bebo mucha agua y tomo poca sal.",
+          "Щодня я п’ю багато води і вживаю мало солі.",
+          "",
+          ""
+        ],
+        [
+          "Mi hermana no come nada de carne ni pollo, pero come mucho pescado.",
+          "Моя сестра зовсім не їсть м’яса й курки, але їсть багато риби.",
+          "",
+          ""
+        ],
+        [
+          "En la nevera hay huevos, tomates y algo de jamón, pero hay poca fruta.",
+          "У холодильнику є яйця, помідори й трохи хамону, але мало фруктів.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанська Іспанії: zumo та patatas",
+        "body": "В Іспанії ви всюди побачите <code>zumo de naranja natural</code> (свіжий апельсиновий сік) та <code>patatas</code> (картопля), на відміну від латиноамериканських <code>jugo</code> і <code>papas</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 1: Сніданок у спільній квартирі (8:15 ранку)",
+      "notes": [
+        "Софія (іспанка) і Максим (студент з України) снідають на кухні о 8:15 ранку. Простежте за контрастом: <code>un café solo y dos huevos</code> (порція й число), <code>¿Hay algo de pan?</code> і <code>un poco de sal / leche</code> (незмінне de з незлічуваними), подвійне заперечення <code>No tomo nada de leche ni azúcar</code>, жіночий рід <code>mucha agua fría</code> та зміна кореня в <code>merendamos / meriendas</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sofía",
+          "target": "¡Buenos días, Maksym! ¿Qué desayunas hoy?",
+          "translation": "Доброго ранку, Максиме! Що ти сьогодні снідаєш?",
+          "note": "desayunar може одразу приймати прямий додаток."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡Buenos días, Sofía! Tomo un café solo y dos huevos. ¿Hay algo de pan?",
+          "translation": "Доброго ранку, Софіє! Я п’ю чорну каву й їм два яйця. Є трохи хліба?",
+          "note": "un <code>café</code> solo (1 порція) + algo de pan (питання з незлічуваним)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Sí, hay pan en la mesa, y en la nevera hay tomates y queso. Yo desayuno pan con aceite de oliva, un poco de sal y un zumo de naranja. ¿Quieres un poco de leche en el café?",
+          "translation": "Так, на столі є хліб, а в холодильнику є помідори й сир. Я снідаю хлібом з оливковою олією, дрібкою солі та апельсиновим соком. Хочеш трохи молока до кави?",
+          "note": "Голі pan, tomates, queso після hay; un poco de незмінне перед sal і leche."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "No, gracias. No tomo nada de leche ni azúcar en el café. Pero bebo mucha agua fría por la mañana.",
+          "translation": "Ні, дякую. Я зовсім не вживаю молока й цукру в каві. Але зранку п’ю багато холодної води.",
+          "note": "Подвійне заперечення no… nada <code>de + жіночий рід mucha agua fría!</code>"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Muy bien! Aquí hace mucho calor en verano y necesitamos mucha agua. Oye, ¿a qué hora comes tú normalmente?",
+          "translation": "Дуже добре! Тут влітку дуже спекотно, і нам потрібно багато води. Слухай, о котрій годині ти зазвичай обідаєш?",
+          "note": "comer тут означає саме «обідати»."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "En Ucrania como a la una, pero aquí tengo clase hasta las dos.",
+          "translation": "В Україні я обідаю о першій, але тут у мене заняття до другої.",
+          "note": "Повторення годин (Урок 21): a la una (одн.) vs hasta las dos (мн.)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Claro, en España la comida es a las dos o a las dos y media, y después, a las seis, merendamos algo: una manzana, un plátano o un café con leche. ¿Tú meriendas?",
+          "translation": "Звичайно, в Іспанії обід о другій або о пів на третю, а потім, о шостій, ми щось підвечіркуємо: яблуко, банан або каву з молоком. Ти підвечіркуєш?",
+          "note": "Контраст merendamos (nosotros, без зміни) vs meriendas (<code>tú</code>, e→ie)."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡Ahora sí! Porque aquí cenáis muy tarde, a las nueve y media o a las diez, ¿verdad?",
+          "translation": "Тепер так! Бо тут ви вечеряєте дуже пізно, о пів на десяту або о десятій, правда?",
+          "note": "Форма vosotros <code>cenáis</code> (Іспанія)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Sí! Aquí tenemos cinco comidas al día: desayuno, almuerzo a media mañana, comida, merienda y cena.",
+          "translation": "Так! Тут у нас п’ять прийомів їжі на день: сніданок, другий сніданок об 11-й, обід, підвечірок і вечеря.",
+          "note": "Усі 5 прийомів їжі іспанського дня в одному реченні."
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Жива граматика в діалозі",
+        "body": "Зверніть увагу, як легко поєднуються теми курсу: mucha agua <code>fría</code> (жіночий рід), un poco de sal / leche (незмінний квантифікатор), no tomo nada de leche (подвійне заперечення) і merendamos / meriendas (правило «чобітка»)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Міні-текст: Блог Кармен «Що їсть наша сім’я в Іспанії»",
+      "notes": [
+        "Прочитайте розповідь Кармен про середземноморський раціон її родини протягом дня. Зверніть увагу на природне поєднання нульового артикля, неозначених артиклів, квантифікаторів (un poco de, mucha, poco, nada de) та всіх п’яти прийомів їжі."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Carmen (8:00 — Desayuno)",
+          "target": "¡Hola! Soy Carmen y vivo con mi marido y mis dos hijos. En nuestra casa comemos comida mediterránea muy sana. Por la mañana desayunamos a las ocho: yo tomo café con leche y una naranja, mi marido desayuna pan con tomate y jamón, y los niños beben leche y comen fruta.",
+          "translation": "Привіт! Я Кармен і живу зі своїм чоловіком і двома дітьми. У нашому домі ми їмо дуже здорову середземноморську їжу. Вранці ми снідаємо о восьмій: я п’ю каву з молоком і їм апельсин, мій чоловік снідає хлібом із помідором і хамоном, а діти п’ють молоко і їдять фрукти.",
+          "note": "una naranja (злічуване одн.) vs <code>café</code> con leche, pan, leche, fruta (незлічувані без артикля)."
+        },
+        {
+          "speaker": "Carmen (11:00 — Media mañana)",
+          "target": "A las once, en el trabajo, tomo un poco de fruta o un té.",
+          "translation": "Об одинадцятій, на роботі, я з’їдаю трохи фруктів або п’ю чай.",
+          "note": "un poco de fruta (незмінне) + un <code>té</code> (одна чашка чаю)."
+        },
+        {
+          "speaker": "Carmen (14:30 — Comida)",
+          "target": "La comida es a las dos y media y es la comida más importante del día: normalmente comemos arroz, pasta, pollo o pescado, siempre con ensalada y un poco de aceite de oliva.",
+          "translation": "Обід о пів на третю, і це найголовніший прийом їжі дня: зазвичай ми їмо рис, пасту, курку або рибу, завжди із салатом і невеликою кількістю оливкової олії.",
+          "note": "arroz, pasta, pollo, pescado без артикля + un poco de aceite de oliva."
+        },
+        {
+          "speaker": "Carmen (18:00 — Merienda)",
+          "target": "A las seis de la tarde los niños meriendan un plátano o pan con queso.",
+          "translation": "О шостій вечора діти підвечіркують бананом або хлібом із сиром.",
+          "note": "meriendan (3-тя ос. мн., зміна кореня e→ie)."
+        },
+        {
+          "speaker": "Carmen (21:30 — Cena)",
+          "target": "A las nueve y media cenamos algo ligero: huevos, ensalada o pescado. En casa bebemos mucha agua, poco vino y nada de refrescos. ¡Nos encanta comer bien!",
+          "translation": "О пів на десяту ми вечеряємо чимось легким: яйцями, салатом або рибою. Вдома ми п’ємо багато води, мало вина і зовсім не п’ємо газованих напоїв. Ми обожнюємо смачно їсти!",
+          "note": "Тріада квантифікаторів: mucha agua, poco vino, nada de refrescos."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Середземноморська дієта в Іспанії",
+        "body": "Оливкова олія (el aceite de oliva), свіжі фрукти, овочі, риба й багато води — основа щоденного столу в Іспанії. Спробуйте переказати раціон Кармен уголос, звертаючи увагу на звуки <code>/θ/</code> (zumo, arroz, <code>azúcar</code>) та <code>/x/</code> (<code>jamón</code>, naranja)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el desayuno",
+      "la comida",
+      "la merienda",
+      "la cena",
+      "el agua fría",
+      "el zumo de naranja",
+      "las patatas",
+      "el jamón",
+      "el aceite de oliva",
+      "el café con leche",
+      "un poco de",
+      "merendar"
+    ],
+    "gaps": [
+      {
+        "prompt": "Yo no como ___ carne porque prefiero el pescado y las verduras. (зовсім не)",
+        "solution": "nada de",
+        "hint": "Подвійне заперечення з незмінним квантифікатором і прийменником de.",
+        "explanation": "Конструкція <code>no + дієслово + nada de + незлічуваний іменник</code> означає «зовсім не / жодного грама»."
+      },
+      {
+        "prompt": "¿Quieres ___ leche en tu café solo? (трохи)",
+        "solution": "un poco de",
+        "accepted": [
+          "algo de"
+        ],
+        "hint": "Потрібна незмінна конструкція з de (навіть перед жіночим родом leche!).",
+        "explanation": "<code>un poco de</code> ніколи не змінюється на <code>una poca de</code> і завжди вимагає de перед іменником: un poco de leche."
+      },
+      {
+        "prompt": "En verano en Sevilla bebemos ___ agua fría. (багато)",
+        "solution": "mucha",
+        "hint": "Згадай граматичний рід слова el agua та відсутність de після mucho.",
+        "explanation": "Іменник agua — жіночого роду, тому квантифікатор узгоджується в жіночому роді: mucha agua <code>fría</code> (без de!)."
+      },
+      {
+        "prompt": "¿Hay ___ queso en la nevera? Tengo hambre. (трохи / щось із)",
+        "solution": "algo de",
+        "accepted": [
+          "un poco de"
+        ],
+        "hint": "Незмінний квантифікатор із de, який природно звучить у запитаннях «Чи є трохи…?».",
+        "explanation": "У запитаннях про невелику кількість незлічуваного продукту вживають algo de (також допустимо un poco de)."
+      },
+      {
+        "prompt": "Yo siempre ___ una manzana a las seis de la tarde. (merendar)",
+        "solution": "meriendo",
+        "hint": "Дієслово merendar має зміну кореня e→ie у «чобітку».",
+        "explanation": "У 1-й особі однини (yo) основа merend- змінюється на meriend-: yo meriendo."
+      },
+      {
+        "prompt": "¿A qué hora ___ vosotros normalmente? (merendar)",
+        "solution": "merendáis",
+        "hint": "Пам’ятай правило «чобітка»: чи змінюється корінь у vosotros? Не забудь тильду!",
+        "explanation": "У формі vosotros корінь не змінюється, додається закінчення <code>-áis</code> із тильдою: vosotros <code>merendáis</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Щодня я п’ю багато холодної води.",
+        "solution": "Todos los días bebo mucha agua fría.",
+        "accepted": [
+          "Bebo mucha agua fría todos los días.",
+          "Todos los días bebo mucha agua fría"
+        ],
+        "hint": "Узгодь і квантифікатор, і прикметник у жіночому роді зі словом agua (без de!).",
+        "explanation": "Слово agua жіночого роду: mucha agua <code>fría</code>; після beber перед невизначеною кількістю артикль не ставиться."
+      },
+      {
+        "prompt": "Я обожнюю сир, але сьогодні не їм сиру.",
+        "solution": "Me encanta el queso, pero hoy no como queso.",
+        "accepted": [
+          "Me encanta el queso pero hoy no como queso."
+        ],
+        "hint": "Після encantar обов’язковий означений артикль, а після comer — нульовий артикль!",
+        "explanation": "Класичний контраст Уроку 26: <code>Me encanta el queso</code> (з el) проти <code>no como queso</code> (без артикля)."
+      },
+      {
+        "prompt": "Я хочу трохи молока й зовсім без цукру (нічого цукру).",
+        "solution": "Quiero un poco de leche y nada de azúcar.",
+        "accepted": [
+          "Quiero un poco de leche y nada de azúcar"
+        ],
+        "hint": "Обидва квантифікатори незмінні й вимагають прийменника de.",
+        "explanation": "Незмінні <code>un poco de leche</code> та <code>nada de azúcar</code> (увага на тильду в <code>azúcar</code>)."
+      },
+      {
+        "prompt": "У холодильнику є молоко, яйця й помідори.",
+        "solution": "En la nevera hay leche, huevos y tomates.",
+        "accepted": [
+          "Hay leche, huevos y tomates en la nevera."
+        ],
+        "hint": "Після hay незлічувана однина й злічувана множина йдуть без артикля.",
+        "explanation": "Після hay ніколи не ставлять означений артикль: hay leche, huevos y tomates."
+      },
+      {
+        "prompt": "Увечері (після обіду) я підвечіркую яблуком або бананом.",
+        "solution": "Por la tarde meriendo una manzana o un plátano.",
+        "accepted": [
+          "Por la tarde meriendo una manzana o un plátano"
+        ],
+        "hint": "Використай merendar (e→ie) та неозначені артиклі una / un для злічуваних плодів.",
+        "explanation": "meriendo (yo, e→ie) + злічувані іменники в однині з неозначеними артиклями: una manzana, un <code>plátano</code>."
+      },
+      {
+        "prompt": "В Іспанії ми обідаємо о пів на третю й вечеряємо о пів на десяту.",
+        "solution": "En España comemos a las dos y media y cenamos a las nueve y media.",
+        "accepted": [
+          "En España comemos a las dos y media y cenamos a las nueve y media"
+        ],
+        "hint": "Для «обідати» в Іспанії вживаємо comer (comemos), для «вечеряти» — cenar (cenamos).",
+        "explanation": "<code>comemos a las dos y media</code> (14:30) і <code>cenamos a las nueve y media</code> (21:30) — автентичний розклад Іспанії."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Прийоми їжі та квантифікатори",
+      "items": [
+        {
+          "term": "el desayuno / desayunar",
+          "meaning": "сніданок (~7:30–9:00) / снідати"
+        },
+        {
+          "term": "el almuerzo / la media mañana",
+          "meaning": "другий сніданок, перекус (~11:00–11:30)"
+        },
+        {
+          "term": "la comida / comer",
+          "meaning": "головний обід (~14:00–15:30) / обідати, їсти"
+        },
+        {
+          "term": "la merienda / merendar (e→ie)",
+          "meaning": "підвечірок (~17:30–19:00) / підвечіркувати (meriendo, merendáis)"
+        },
+        {
+          "term": "la cena / cenar",
+          "meaning": "вечеря (~21:00–22:00) / вечеряти"
+        },
+        {
+          "term": "tomar",
+          "meaning": "вживати, брати (універсально для їжі й напоїв)"
+        },
+        {
+          "term": "mucho/a/os/as · poco/a/os/as",
+          "meaning": "багато · мало (узгоджуються за родом і числом, БЕЗ de!)"
+        },
+        {
+          "term": "un poco de · algo de",
+          "meaning": "трохи, трішки · щось із (незмінні, з de, незлічувані одн.)"
+        },
+        {
+          "term": "no … nada de",
+          "meaning": "зовсім не / жодного (подвійне заперечення з no!)"
+        }
+      ]
+    },
+    {
+      "title": "Продукти харчування та напої Іспанії",
+      "items": [
+        {
+          "term": "el agua (/el ˈaɣwa/)",
+          "meaning": "вода (жіночого роду: el agua fría, mucha agua!)"
+        },
+        {
+          "term": "el pan · la leche · el queso · el huevo",
+          "meaning": "хліб · молоко (ж. р.) · сир · яйце"
+        },
+        {
+          "term": "la carne · el pollo · el pescado · el jamón",
+          "meaning": "м’ясо (ж. р.) · курка · риба (ч. р.) · хамон"
+        },
+        {
+          "term": "el arroz · la pasta · las patatas",
+          "meaning": "рис · паста · картопля (es-ES)"
+        },
+        {
+          "term": "el tomate · la ensalada · la fruta",
+          "meaning": "помідор · салат · фрукти (незлічувана одн.)"
+        },
+        {
+          "term": "la manzana · la naranja · el plátano",
+          "meaning": "яблуко · апельсин · банан"
+        },
+        {
+          "term": "el aceite de oliva · la sal · el azúcar",
+          "meaning": "оливкова олія (ч. р.) · сіль (ж. р.) · цукор (ч. р.)"
+        },
+        {
+          "term": "el zumo (/el ˈθumo/) · el café con leche · el café solo",
+          "meaning": "сік (es-ES) · кава з молоком · чорна кава"
+        },
+        {
+          "term": "el té · el vino · la cerveza · el refresco",
+          "meaning": "чай · вино · пиво · газований напій"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильний варіант для речення: «Todos los días bebo ___ agua y ___ té.»",
+      "options": [
+        "el / el",
+        "Ø / Ø (без артикля)",
+        "un / una",
+        "la / el"
+      ],
+      "answer": 1,
+      "why": "Після beber для невизначеної кількості незлічуваних напоїв артикль не ставиться: bebo agua y té."
+    },
+    {
+      "prompt": "Доповніть речення: «Por la tarde normalmente como ___ manzana o ___ plátano.»",
+      "options": [
+        "Ø / Ø",
+        "la / el",
+        "una / un",
+        "unas / unos"
+      ],
+      "answer": 2,
+      "why": "Злічувані іменники в однині вимагають неозначеного артикля відповідно до роду: una manzana (ж. р.) і un plátano (ч. р.)."
+    },
+    {
+      "prompt": "Який варіант правильний після дієслів уподобання: «A mí me encanta ___ queso y me gustan mucho ___ patatas.»?",
+      "options": [
+        "Ø / Ø",
+        "un / unas",
+        "el / las",
+        "la / los"
+      ],
+      "answer": 2,
+      "why": "Після gustar та encantar означений артикль обов’язковий завжди: el queso (ч. р. одн.) та las patatas (ж. р. мн.)."
+    },
+    {
+      "prompt": "Як правильно сказати іспанською «Улітку ми завжди п’ємо багато дуже холодної води»?",
+      "options": [
+        "En verano siempre bebemos mucho agua muy frío.",
+        "En verano siempre bebemos mucha agua muy fría.",
+        "En verano siempre bebemos el agua muy frío.",
+        "En verano siempre bebemos un agua muy fría."
+      ],
+      "answer": 1,
+      "why": "agua — іменник жіночого роду (el стоїть лише фонетично в однині), тому і квантифікатор, і прикметник мають жіночий рід: mucha agua muy fría."
+    },
+    {
+      "prompt": "Оберіть правильний варіант для «трохи солі»:",
+      "options": [
+        "una poca de sal",
+        "un poco sal",
+        "un poco de sal",
+        "poca de sal"
+      ],
+      "answer": 2,
+      "why": "Конструкція un poco de незмінна (навіть перед жіночим родом sal!) і завжди вимагає прийменника de перед іменником."
+    },
+    {
+      "prompt": "Яка пара форм дієслова merendar правильна для yo та vosotros?",
+      "options": [
+        "merendo / merendáis",
+        "meriendo / merendáis",
+        "meriendo / meriendáis",
+        "merendo / meriendáis"
+      ],
+      "answer": 1,
+      "why": "merendar має зміну кореня e→ie за правилом «чобітка»: yo meriendo (зі зміною), але vosotros merendáis (без зміни кореня, з тильдою)."
+    },
+    {
+      "prompt": "Коли в Іспанії зазвичай їдять la comida (головний і найситніший прийом їжі дня)?",
+      "options": [
+        "Близько 8:00–9:00",
+        "Близько 11:00–11:30",
+        "Близько 14:00–15:30",
+        "Близько 21:00–22:00"
+      ],
+      "answer": 2,
+      "why": "В Іспанії la comida — це головний обід приблизно о 14:00–15:30; близько 11:00 — el almuerzo / la media mañana, а о 21:00–22:00 — la cena."
+    },
+    {
+      "prompt": "Доповніть речення з правильними артиклями: «Mi hermano odia ___ pescado, pero le gusta mucho ___ carne.»",
+      "options": [
+        "Ø / Ø",
+        "un / una",
+        "el / el",
+        "el / la"
+      ],
+      "answer": 3,
+      "why": "Після odiar і gustar потрібні означені артиклі: el pescado (чоловічого роду!) і la carne (жіночого роду!)."
+    }
+  ],
+  "mission": {
+    "title": "Мій щоденний раціон для сусіда по квартирі в Іспанії",
+    "prompt": "Напиши короткий текст (7–8 речень) і прочитай його вголос для свого нового іспанського сусіда по квартирі: розкажи, о котрій годині і що саме ти їси й п’єш протягом дня, що любиш або зовсім не вживаєш, та порівняй свій графік із 5-разовим режимом харчування в Іспанії.",
+    "criteria": [
+      "Названо принаймні 3 прийоми їжі з точним часом і правильними формами дієслів (desayuno, como, meriendo, ceno).",
+      "Вжито мінімум 8 продуктів і напоїв із цього уроку з правильним граматичним родом (зокрема el agua, la leche, el zumo або las patatas).",
+      "Продемонстровано контраст артиклів: без артикля після comer/beber/tomar, un/una перед одним злічуваним плодом та el/la/los/las після gustar/encantar.",
+      "Використано мінімум 3 різні квантифікатори (наприклад, un poco de, mucho/a/os/as, poco/a, no… nada de) та одне речення-порівняння з графіком їжі в Іспанії."
+    ]
+  }
+}

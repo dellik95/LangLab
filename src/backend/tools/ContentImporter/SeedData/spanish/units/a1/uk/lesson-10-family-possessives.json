@@ -1,0 +1,854 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 45,
+  "xpReward": 75,
+  "objectives": [
+    "Називати 22 членів родини, близьких людей і базовий сімейний стан іспанською.",
+    "Правильно узгоджувати ненаголошені присвійні детермінативи (mi/mis, tu/tus, su/sus, nuestro/a/os/as, vuestro/a/os/as) за числом і родом іменника-власності без артикля перед ними.",
+    "Розрізняти на письмі й у контексті особовий займенник <code>tú</code> (ти) та присвійне слово tu (твій/твоя).",
+    "Виражати належність і родинні зв’язки через прийменник de (la hermana de mi amigo, el coche del vecino).",
+    "Представити 3–4 членів своєї родини (родинний зв’язок, ім’я, вік, професію) усно й письмово."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Ненаголошені присвійні детермінативи (mi, tu, su, nuestro, vuestro)",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-family-dinner.webp",
+        "caption": "Сімейна зустріч в Іспанії: представляємо батьків, братів, сестер і близьких друзів.",
+        "altText": "Іспанська родина за святковим столом під час теплої зустрічі"
+      },
+      "notes": [
+        "Ненаголошені присвійні детермінативи (posesivos <code>átonos</code>) ставляться безпосередньо перед іменником на місці артикля й показують, кому належить предмет або до кого має стосунок людина (мій, твій, його/її, наш, ваш, їхній). Золотий принцип узгодження: в іспанській мові присвійне слово узгоджується <strong>НЕ</strong> з власником, а з іменником-власністю — тим, хто стоїть після нього.",
+        "Для yo, <code>tú</code>, <code>él</code>/ella/usted та ellos/ellas/ustedes присвійні змінюються лише за числом (однина чи множина) і не мають роду: mi padre / mi madre, mis padres / mis hermanas; tu hijo / tus hijos; su abuelo / sus abuelos. Лише nuestro (nosotros/nosotras) та vuestro (vosotros/vosotras) змінюються і за родом, і за числом (4 форми: nuestro/a/os/as, vuestro/a/os/as). Перед присвійним словом <mark>НІКОЛИ</mark> не ставиться артикль: правильно <code>mi casa</code>, неправильно <code>la mi casa</code>.",
+        "Важливі нюанси: чоловічий рід у множині для родичів позначає змішану пару чи групу — mis padres (тато й мама), tus hermanos (брати й сестри), nuestros hijos (діти), sus abuelos (дідусь і бабуся), vuestros <code>tíos</code> (дядько й тітка). Оскільки su/sus має одразу кілька значень (його, її, їхній, Ваш), за можливої двозначності власника уточнюють через <code>el/la + іменник + de él / de ella / de usted / de ellos</code>: la hermana de <code>él</code>, el <code>móvil</code> de ella. В Іспанії до групи друзів завжди вживають vuestro/a/os/as (у Латинській Америці — su/sus).",
+        "Порівняння з українською та типові помилки: в українській «мій/моя» змінюється за родом, а «його/її» не змінюється за числом. В іспанській навпаки — mi/tu/su не мають роду, але обов’язково додають <code>-s</code> перед множиною (mis padres, sus hijos). Стежте за формою nuestro: навіть якщо говорять дві жінки (nosotras), вони кажуть <code>nuestro padre</code> (бо padre — чоловічий рід однини), а не <code>nuestra padre</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Власник",
+            "Чол. однина",
+            "Жін. однина",
+            "Чол. множина",
+            "Жін. множина",
+            "Значення (UK)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "mi padre",
+              "mi madre",
+              "mis padres",
+              "mis hermanas",
+              "мій, моя, мої"
+            ],
+            [
+              "tú",
+              "tu hijo",
+              "tu hija",
+              "tus hijos",
+              "tus hijas",
+              "твій, твоя, твої"
+            ],
+            [
+              "él / ella / usted",
+              "su abuelo",
+              "su abuela",
+              "sus abuelos",
+              "sus primas",
+              "його, її, Ваш/Ваша/Ваші (ввічл. одн.)"
+            ],
+            [
+              "nosotros / nosotras",
+              "nuestro tío",
+              "nuestra tía",
+              "nuestros tíos",
+              "nuestras tías",
+              "наш, наша, наші"
+            ],
+            [
+              "vosotros / vosotras",
+              "vuestro primo",
+              "vuestra prima",
+              "vuestros primos",
+              "vuestras primas",
+              "ваш, ваша, ваші (до друзів в Іспанії)"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "su vecino",
+              "su vecina",
+              "sus vecinos",
+              "sus vecinas",
+              "їхній, їхня, їхні; Ваш/Ваші (ввічл. мн.)"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Mi madre es profesora y mi padre es ingeniero.",
+          "Моя мама — викладачка, а мій тато — інженер.",
+          "",
+          ""
+        ],
+        [
+          "Nuestros abuelos son de Sevilla, pero nuestra prima es de Madrid.",
+          "Наші дідусь і бабуся із Севільї, а наша двоюрідна сестра — з Мадрида.",
+          "",
+          ""
+        ],
+        [
+          "¿Cómo se llaman vuestros compañeros?",
+          "Як звати ваших колег / одногрупників? (до друзів в Іспанії)",
+          "",
+          ""
+        ],
+        [
+          "Ella es Laura; su marido es italiano y sus hijos son estudiantes.",
+          "Це Лаура; її чоловік — італієць, а її діти — студенти.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Дві головні пастки присвійних слів",
+        "body": "Ніколи не ставте артикль перед присвійним (<code>mi hermana</code>, не <code>la mi hermana</code>), і завжди узгоджуйте слово з іменником попереду: <code>mis padres</code> (множина!), <code>nuestro padre</code> (навіть якщо говорять дві сестри!)."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Контраст tú проти tu та належність через прийменник de",
+      "notes": [
+        "Два пов’язані правила допомагають уникнути плутанини в письмі та будувати складніші родинні зв’язки. Перше — диакритична тильда на <code>tú</code>: особовий займенник-підмет <code>tú</code> (ти) завжди пишеться з тильдою (<code>¿Tú eres de Madrid?</code>), а ненаголошене присвійне слово <code>tu</code> (твій/твоя) перед іменником пишеться без тильди (<code>¿Tu hermano es de Madrid?</code>). Обидва слова звучать однаково, тому тильда розрізняє їхній зміст на письмі, так само як у парі <code>él</code> (він) проти <code>el</code> (артикль).",
+        "Друге правило — вираження належності через прийменник de. В іспанській мові немає родового відмінка іменників (як в українській «мама Ани») і немає англійського апострофа з <code>-s</code>. Формула завжди однакова: [артикль або присвійне] + родич/предмет + <code>de + власник</code>. Наприклад: <code>la madre de Carlos</code> (мати Карлоса), <code>el primo de mi mujer</code> (двоюрідний брат моєї дружини).",
+        "Не забувайте про обов’язкове злиття з Уроку 06: <code>de + el = del! Перед власними іменами ар</code>тикль не ставиться (la prima de Sofía), а перед загальними іменниками чоловічого роду однини з артиклем el злиття обов’язкове: <code>la casa del vecino</code> (дім сусіда), <code>el hijo del profesor</code> (син викладача).",
+        "Виняток і типові помилки: злиття <strong>НЕ</strong> відбувається перед займенником <code>él</code> із тильдою (<code>el padre de él</code>, ніколи не <code>del</code>) і перед артиклями la, los, las (de la vecina, de los padres). Слідкуйте, щоб не пропустити тильду в підметі <code>Tú tienes...</code> і не поставити зайву тильду в <code>tu abuela</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Пара / Конструкція",
+            "Правильний приклад (ES)",
+            "Переклад (UK)",
+            "Граматична роль"
+          ],
+          "rows": [
+            [
+              "tú (із тильдою)",
+              "Tú tienes dos hermanas.",
+              "Ти маєш двох сестер.",
+              "Особовий займенник (підмет)"
+            ],
+            [
+              "tu (без тильди)",
+              "Tu hermana tiene veinte años.",
+              "Твоя сестра має 20 років.",
+              "Присвійний детермінатив (перед іменником)"
+            ],
+            [
+              "él проти el (з L06)",
+              "Él es el marido de Marta.",
+              "Він — чоловік Марти.",
+              "Займенник (él) проти артикля (el)"
+            ],
+            [
+              "de + ім’я",
+              "la prima de Sofía",
+              "двоюрідна сестра Софії",
+              "Належність без артикля перед ім’ям"
+            ],
+            [
+              "del (de + el)",
+              "el padre del amigo",
+              "батько друга",
+              "Обов’язкове злиття de + el"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Tú tienes hermanos? — Sí, mi hermano es el marido de Laura.",
+          "У тебе є брати чи сестри? — Так, мій брат — чоловік Лаури.",
+          "",
+          ""
+        ],
+        [
+          "¿Cuál es el número de teléfono de tu abuelo?",
+          "Який номер телефону твого дідуся?",
+          "",
+          ""
+        ],
+        [
+          "¿Quién es el primo de tu novia?",
+          "Хто двоюрідний брат твоєї дівчини?",
+          "",
+          ""
+        ],
+        [
+          "La compañera del profesor es ucraniana y se llama Oksana.",
+          "Колега викладача — українка, і її звати Оксана.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Швидка формула перевірки",
+        "body": "Перед дієсловом («ти») пишіть <code>tú</code> з тильдою; перед іменником («твій/твоя») — <code>tu</code> без тильди. Для належності завжди будуйте ланцюжок <code>[артикль/присвійне] + іменник + de + власник</code> і зливайте <code>de + el</code> у <code>del</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник: родина, близьке коло та базовий сімейний стан (22 одиниці)",
+      "notes": [
+        "Вивчіть 22 базові слова для розповіді про родину, партнерів, друзів, сусідів і колег. Одразу запам’ятовуйте іменники з артиклями та парами роду (el hijo / la hija, el primo / la prima, el sobrino / la sobrina).",
+        "Зверніть увагу на іспанську збірну чоловічу множину: <code>los padres</code> означає «батьки» (тато й мама), <code>los hermanos</code> — «брати й сестри», <code>los hijos</code> — «діти», <code>los abuelos</code> — «дідусь і бабуся», <code>los tíos</code> — «дядько й тітка». У розмовній мові для «тато/мама» часто вживають <code>el papá / la mamá</code> (із наголосом на останній склад!).",
+        "Примітка про сімейний стан: в Іспанії дуже часто кажуть <code>está casada / está soltero</code> з дієсловом estar, яке ми детально опануємо в Уроці 12. На етапі Уроку 10 цілком граматично правильно вживати <code>ser soltero/a</code> або <code>ser un hombre casado / una mujer casada</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Español (з артиклем)",
+            "Українська",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la familia",
+              "сім’я, родина",
+              "іменник жін.",
+              "[la faˈmilja]",
+              "Mi familia es de Valencia."
+            ],
+            [
+              "el padre",
+              "батько",
+              "іменник чол.",
+              "[el ˈpaðɾe]",
+              "Mi padre se llama Antonio."
+            ],
+            [
+              "la madre",
+              "мати",
+              "іменник жін.",
+              "[la ˈmaðɾe]",
+              "Tu madre es abogada."
+            ],
+            [
+              "los padres",
+              "батьки (тато й мама)",
+              "іменник мн.",
+              "[los ˈpaðɾes]",
+              "Mis padres tienen cincuenta años."
+            ],
+            [
+              "el papá / la mamá",
+              "тато / мама (розм.)",
+              "іменник",
+              "[el paˈpa / la maˈma]",
+              "Mi papá es cocinero y mi mamá es periodista."
+            ],
+            [
+              "el hijo / la hija",
+              "син / донька (los hijos — діти)",
+              "іменник",
+              "[el ˈixo / la ˈixa]",
+              "Sus hijos tienen seis y diez años."
+            ],
+            [
+              "el hermano / la hermana",
+              "брат / сестра (los hermanos — брати й сестри)",
+              "іменник",
+              "[el eɾˈmano / la eɾˈmana]",
+              "¿Tienes hermanos? — Sí, una hermana."
+            ],
+            [
+              "el abuelo / la abuela",
+              "дідусь / бабуся (los abuelos — дідусь і бабуся)",
+              "іменник",
+              "[el aˈβwelo / la aˈβwela]",
+              "Nuestros abuelos son de Córdoba."
+            ],
+            [
+              "el nieto / la nieta",
+              "онук / онука",
+              "іменник",
+              "[el ˈnjeto / la ˈnjeta]",
+              "Él es el nieto de mi vecina."
+            ],
+            [
+              "el tío / la tía",
+              "дядько / тітка",
+              "іменник",
+              "[el ˈtio / la ˈtia]",
+              "Mi tía es francesa."
+            ],
+            [
+              "el primo / la prima",
+              "двоюрідний брат / двоюрідна сестра",
+              "іменник",
+              "[el ˈpɾimo / la ˈpɾima]",
+              "Mis primos se llaman Diego y Paula."
+            ],
+            [
+              "el sobrino / la sobrina",
+              "племінник / племінниця",
+              "іменник",
+              "[el soˈβɾino / la soˈβɾina]",
+              "Mi sobrina tiene cuatro años."
+            ],
+            [
+              "el marido",
+              "чоловік (у шлюбі; також el esposo)",
+              "іменник чол.",
+              "[el maˈɾiðo]",
+              "El marido de mi hermana es polaco."
+            ],
+            [
+              "la mujer",
+              "дружина; жінка (також la esposa)",
+              "іменник жін.",
+              "[la muˈxeɾ]",
+              "La mujer de Carlos es profesora."
+            ],
+            [
+              "la pareja",
+              "партнер / партнерка, пара",
+              "іменник жін.",
+              "[la paˈɾexa]",
+              "Mi pareja se llama David."
+            ],
+            [
+              "el novio / la novia",
+              "хлопець / дівчина (романтична пара)",
+              "іменник",
+              "[el ˈnoβjo / la ˈnoβja]",
+              "La novia de mi hermano es de Málaga."
+            ],
+            [
+              "el amigo / la amiga",
+              "друг / подруга",
+              "іменник",
+              "[el aˈmiɣo / la aˈmiɣa]",
+              "Vuestros amigos son de Alemania."
+            ],
+            [
+              "el vecino / la vecina",
+              "сусід / сусідка",
+              "іменник",
+              "[el βeˈθino / la βeˈθina]",
+              "El padre del vecino es médico."
+            ],
+            [
+              "el compañero / la compañera",
+              "колега, одногрупник, сусід по квартирі",
+              "іменник",
+              "[el kompaˈɲeɾo / -ɾa]",
+              "Mi compañera de piso es española."
+            ],
+            [
+              "el hijo único / la hija única",
+              "єдиний син / єдина донька",
+              "словосполучення",
+              "[el ˈixo ˈuniko / la ˈixa ˈunika]",
+              "No tengo hermanos; soy hija única."
+            ],
+            [
+              "soltero / soltera",
+              "неодружений / незаміжня",
+              "прикметник",
+              "[solˈteɾo / solˈteɾa]",
+              "Mi primo Marcos es soltero."
+            ],
+            [
+              "casado / casada",
+              "одружений / заміжня",
+              "прикметник",
+              "[kaˈsaðo / kaˈsaða]",
+              "Mi hermana es una mujer casada."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанія: el marido / la mujer та la pareja",
+        "body": "У повсякденній мові Іспанії про подружжя найчастіше кажуть <code>mi marido</code> і <code>mi mujer</code> (рідше офіційне <code>esposo/esposa</code>). Універсальне нейтральне слово для партнера чи партнерки (у шлюбі або без нього) — <code>mi pareja</code> (завжди жіночого роду: la pareja)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Una foto de familia en Chamberí (Сімейне фото в Чамбері)",
+      "notes": [
+        "Софія (іспанка з Мадрида) й Олена (українка) п’ють каву в районі Чамбері в Мадриді. Олена показує фотографію своєї родини на телефоні.",
+        "Зверніть увагу на граматику в дії: <code>tu familia / mi familia</code> без артикля, збірна множина <code>mis padres / nuestros abuelos</code>, контраст <code>¿Y tú tienes hermanos?</code> (тильда!) проти <code>tu sobrina</code> (без тильди!), належність <code>la mujer de mi hermano</code> та повторення L07 — професії після ser без артикля (<code>es médica / es ingeniero / es programador</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sofía",
+          "target": "¡Hola, Olena! ¿Qué tal? ¿Es una foto de tu familia?",
+          "translation": "Привіт, Олено! Як справи? Це фото твоєї сім’ї?",
+          "note": "tu без тильди перед іменником familia"
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Hola, Sofía! Muy bien, gracias. Sí, es la foto de mi familia.",
+          "translation": "Привіт, Софіє! Дуже добре, дякую. Так, це фото моєї родини.",
+          "note": "la foto de mi familia — належність через de"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Qué bien! ¿Quiénes son ellos?",
+          "translation": "Як чудово! Хто вони?",
+          "note": "<code>¿Quiénes?</code> — множина питального слова (L09)"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Son mis padres. Mi madre se llama Iryna y es médica. Mi padre se llama Andrii y es ingeniero.",
+          "translation": "Це мої батьки. Мою маму звати Ірина, і вона лікарка. Мого тата звати Андрій, і він інженер.",
+          "note": "mis padres (збірна множина); професії після ser без артикля"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¿Y tú tienes hermanos?",
+          "translation": "А в тебе є брати чи сестри?",
+          "note": "<code>tú</code> із тильдою (підмет); hermanos = брати й сестри"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Sí, tengo un hermano. Se llama Maksym y tiene veintiséis años. Él es programador.",
+          "translation": "Так, у мене є один брат. Його звати Максим, і йому двадцять шість років. Він програміст.",
+          "note": "вік через tener ... <code>años</code> (L08)"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¿Y quién es la chica de la foto? ¿Es tu hermana?",
+          "translation": "А хто ця дівчина на фото? Це твоя сестра?",
+          "note": "la chica de la foto — означення через de"
+        },
+        {
+          "speaker": "Olena",
+          "target": "No, no es mi hermana. Es la mujer de mi hermano. Se llama Kateryna y es profesora de inglés. Su hija es mi sobrina Sofia; tiene tres años.",
+          "translation": "Ні, це не моя сестра. Це дружина мого брата. Її звати Катерина, і вона викладачка англійської. Її донька — моя племінниця Софія; їй три роки.",
+          "note": "la mujer de mi hermano; su hija (її донька)"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Oh, tu sobrina se llama Sofía también! Y vosotros, ¿de dónde sois?",
+          "translation": "О, твою племінницю теж звати Софія! А ви звідки?",
+          "note": "vosotros sois — неформальна множина в Іспанії"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Mis padres y mi hermano son de Kyiv, pero nuestros abuelos son de Lviv. ¿Y tu familia, Sofía? ¿Tienes hermanos?",
+          "translation": "Мої батьки й мій брат із Києва, але наші дідусь і бабуся зі Львова. А твоя сім’я, Софіє? У тебе є брати чи сестри?",
+          "note": "nuestros abuelos — узгодження в чол. мн."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "No, yo soy hija única, pero tengo cinco primos. Mi prima Elena es también mi compañera de piso en Madrid.",
+          "translation": "Ні, я єдина дитина, але в мене є п’ятеро двоюрідних братів і сестер. Моя двоюрідна сестра Елена — також моя сусідка по квартирі в Мадриді.",
+          "note": "hija <code>única</code>; <code>compañera</code> de piso (сусідка по квартирі)"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Кав’ярні Мадрида та знайомство з родиною",
+        "body": "В Іспанії родинні зв’язки — одна з найулюбленіших тем для теплої розмови за кавою. Не дивуйтеся, якщо нові іспанські знайомі вже на першій зустрічі щиро поцікавляться вашими батьками, братами й сестрами та із задоволенням покажуть сімейні фото."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Читання й культура: Un mensaje para nuestros amigos (nuestro і vuestro в Іспанії)",
+      "notes": [
+        "Брат і сестра з Іспанії (Карлос і Лусія) пишуть коротке повідомлення своїм друзям по мовному обміну. Прочитайте текст нижче речення за реченням.",
+        "Зверніть увагу на всі 4 форми nuestro (nuestra familia, nuestros <code>tíos</code>, nuestro abuelo, nuestra abuela, nuestros primos) та 2 форми vuestro (vuestros <code>compañeros</code>, vuestra familia). У кожному випадку рід і число визначаються виключно наступним іменником, а не статтю чи кількістю авторів повідомлення.",
+        "У сучасній Іспанії вживання vosotros та присвійного vuestro/a/os/as у дружньому листуванні чи спілкуванні з групою знайомих є абсолютною нормою. Саме ця форма одразу вирізняє природне іспанське мовлення Іспанії (Castellano) від латиноамериканського варіанта."
+      ],
+      "examples": [
+        [
+          "¡Hola, amigos! ¿Qué tal? Somos Carlos y Lucía, vuestros compañeros de español.",
+          "Привіт, друзі! Як справи? Ми Карлос і Лусія, ваші партнери з вивчення іспанської.",
+          "",
+          ""
+        ],
+        [
+          "Nuestra familia es de Zaragoza, pero nuestros tíos son de Barcelona.",
+          "Наша сім’я із Сарагоси, але наші дядько й тітка з Барселони.",
+          "",
+          ""
+        ],
+        [
+          "Nuestro abuelo se llama Manuel y tiene setenta y ocho años; nuestra abuela se llama Carmen y tiene setenta y cinco años.",
+          "Нашого дідуся звати Мануель, і йому сімдесят вісім років; нашу бабусю звати Кармен, і їй сімдесят п’ять років.",
+          "",
+          ""
+        ],
+        [
+          "Ellos tienen cuatro nietos: nosotros dos y nuestros primos Javier y Marta.",
+          "У них четверо онуків: ми двоє та наші двоюрідні брат і сестра Хав’єр і Марта.",
+          "",
+          ""
+        ],
+        [
+          "Javier es soltero y se dedica a la música; su novia es de Francia.",
+          "Хав’єр неодружений і займається музикою; його дівчина з Франції.",
+          "",
+          ""
+        ],
+        [
+          "¿Y vuestra familia? ¿Cuántas personas sois en vuestra familia? ¡Hasta pronto!",
+          "А ваша сім’я? Скільки людей у вашій родині? До скорої зустрічі!",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "vuestro в Іспанії проти su в Латинській Америці",
+        "body": "Коли ви звертаєтеся на «ти» до кількох друзів в Іспанії, використовуйте vuestro / vuestra / vuestros / vuestras (<code>¿Cómo se llaman vuestros padres?</code>). Якщо звертаєтеся формально до групи на «Ви» (ustedes), використовуйте su / sus."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la familia",
+      "los padres",
+      "el hermano / la hermana",
+      "los abuelos",
+      "el tío / la tía",
+      "el primo / la prima",
+      "el sobrino / la sobrina",
+      "el marido / la mujer",
+      "la pareja",
+      "el vecino / la vecina",
+      "el hijo único / la hija única",
+      "mi / mis · nuestro / vuestro"
+    ],
+    "gaps": [
+      {
+        "prompt": "(yo) ___ hermanas se llaman Sofía y Claudia.",
+        "solution": "Mis",
+        "accepted": [
+          "Mis",
+          "mis"
+        ],
+        "hint": "Подивіться на число іменника <code>hermanas</code> (однина чи множина).",
+        "explanation": "Іменник <code>hermanas</code> стоїть у множині, тому для <code>yo</code> потрібна форма <code>Mis</code> (ніколи не <code>Mi hermanas</code>)."
+      },
+      {
+        "prompt": "(nosotros) ___ abuelos son de Odesa.",
+        "solution": "Nuestros",
+        "accepted": [
+          "Nuestros",
+          "nuestros"
+        ],
+        "hint": "Для <code>nosotros</code> присвійне змінюється і за родом, і за числом іменника <code>abuelos</code>.",
+        "explanation": "<code>abuelos</code> — чоловічий рід множини (збірна форма «дідусь і бабуся»), тому обираємо <code>Nuestros</code>."
+      },
+      {
+        "prompt": "(vosotros) Chicas, ¿cuántos años tiene ___ sobrina?",
+        "solution": "vuestra",
+        "accepted": [
+          "vuestra"
+        ],
+        "hint": "Визначте рід і число іменника <code>sobrina</code>, не зважаючи на множину звертання <code>Chicas</code>.",
+        "explanation": "Присвійне узгоджується з іменником-власністю <code>sobrina</code> (жіночий рід, однина) → <code>vuestra</code>."
+      },
+      {
+        "prompt": "(él) Él es Diego; ___ hijos tienen cinco y nueve años.",
+        "solution": "sus",
+        "accepted": [
+          "sus"
+        ],
+        "hint": "Власник один (<code>él</code>), але перевірте число іменника <code>hijos</code>.",
+        "explanation": "Для <code>él</code> присвійне має форми <code>su/sus</code>. Оскільки <code>hijos</code> у множині, потрібна форма <code>sus</code>."
+      },
+      {
+        "prompt": "(tú) ¿Cuál es el número de teléfono ___ padre? (твого батька)",
+        "solution": "de tu",
+        "accepted": [
+          "de tu"
+        ],
+        "hint": "Поєднайте прийменник належності <code>de</code> і присвійне <code>tu</code> (чи потрібна тут тильда?).",
+        "explanation": "«номер телефону твого батька» = <code>el número de teléfono de tu padre</code>. Перед іменником <code>tu</code> пишеться без тильди."
+      },
+      {
+        "prompt": "(el vecino) La hija ___ vecino se llama Lucía.",
+        "solution": "del",
+        "accepted": [
+          "del"
+        ],
+        "hint": "Згадайте обов’язкове злиття прийменника <code>de</code> з артиклем <code>el</code>.",
+        "explanation": "<code>de + el</code> завжди зливаються в <code>del</code> → <code>La hija del vecino</code> (донька сусіда)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Моя двоюрідна сестра з Мадрида, і їй двадцять п’ять років.",
+        "solution": "Mi prima es de Madrid y tiene veinticinco años.",
+        "accepted": [
+          "Mi prima es de Madrid y tiene veinticinco años.",
+          "Mi prima es de Madrid y ella tiene veinticinco años."
+        ],
+        "hint": "Використайте <code>mi prima</code>, <code>ser de + місто</code> та <code>tener veinticinco años</code>.",
+        "explanation": "<code>prima</code> — жіночий рід однини (<code>mi</code> без артикля), походження передаємо через <code>es de Madrid</code>, вік — через <code>tiene veinticinco años</code>."
+      },
+      {
+        "prompt": "Наші дідусь і бабуся з України, але наша сім’я — іспанська.",
+        "solution": "Nuestros abuelos son de Ucrania, pero nuestra familia es española.",
+        "accepted": [
+          "Nuestros abuelos son de Ucrania, pero nuestra familia es española."
+        ],
+        "hint": "Перевірте узгодження <code>nuestros abuelos</code>, <code>nuestra familia</code> та жіночий рід національності <code>española</code>.",
+        "explanation": "<code>abuelos</code> — чоловіча множина (<code>nuestros</code>), <code>familia</code> — жіноча однина (<code>nuestra</code>), тому національність також у жіночому роді: <code>española</code>."
+      },
+      {
+        "prompt": "Хто хлопець твоєї подруги? — Його звати Пабло, і він інженер.",
+        "solution": "¿Quién es el novio de tu amiga? — Se llama Pablo y es ingeniero.",
+        "accepted": [
+          "¿Quién es el novio de tu amiga? — Se llama Pablo y es ingeniero.",
+          "¿Quién es el novio de tu amiga? Se llama Pablo y es ingeniero.",
+          "¿Quién es el novio de tu amiga? — Él se llama Pablo y es ingeniero."
+        ],
+        "hint": "Належність будуємо через <code>de</code> (<code>el novio de tu amiga</code>), а перед професією після <code>ser</code> артикль не ставимо.",
+        "explanation": "<code>el novio de tu amiga</code> передає належність без апострофа, <code>tu</code> без тильди перед іменником, а <code>es ingeniero</code> вживається без артикля (правило L07)."
+      },
+      {
+        "prompt": "Друзі, як звати ваших сусідів? (використайте форму vosotros Іспанії)",
+        "solution": "Amigos, ¿cómo se llaman vuestros vecinos?",
+        "accepted": [
+          "Amigos, ¿cómo se llaman vuestros vecinos?"
+        ],
+        "hint": "Звертання до друзів в Іспанії вимагає <code>vuestros</code> + іменник чоловічого роду множини <code>vecinos</code>.",
+        "explanation": "Для звертання до групи друзів в Іспанії використовуємо <code>vuestros</code> (узгоджено з <code>vecinos</code>) та дієслово <code>se llaman</code> у 3-й особі множини."
+      },
+      {
+        "prompt": "У мене немає братів і сестер; я єдина дитина. (чоловічий або жіночий варіант)",
+        "solution": "No tengo hermanos; soy hijo único.",
+        "accepted": [
+          "No tengo hermanos; soy hijo único.",
+          "No tengo hermanos; soy hija única.",
+          "No tengo hermanos, soy hijo único.",
+          "No tengo hermanos, soy hija única."
+        ],
+        "hint": "Збірна множина <code>hermanos</code> означає «брати і сестри»; не забудьте тильду в <code>único / única</code>.",
+        "explanation": "<code>No tengo hermanos</code> охоплює і братів, і сестер. У <code>hijo único / hija única</code> обов’язково ставимо тильду на <code>ú</code> (слово <code>esdrújula</code>)."
+      },
+      {
+        "prompt": "син моєї подруги",
+        "solution": "el hijo de mi amiga",
+        "accepted": [
+          "el hijo de mi amiga"
+        ],
+        "hint": "Спочатку «син» з означеним артиклем, потім <code>de</code>, потім «моя подруга».",
+        "explanation": "Іспанська формула належності: означений артикль + іменник + <code>de</code> + власник → <code>el hijo de mi amiga</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Родина та близькі люди",
+      "items": [
+        {
+          "term": "el padre / la madre / los padres",
+          "meaning": "батько / мати / батьки (тато й мама)"
+        },
+        {
+          "term": "el hijo / la hija / los hijos",
+          "meaning": "син / донька / діти"
+        },
+        {
+          "term": "el hermano / la hermana / los hermanos",
+          "meaning": "брат / сестра / брати й сестри"
+        },
+        {
+          "term": "el abuelo / la abuela / los abuelos",
+          "meaning": "дідусь / бабуся / дідусь і бабуся"
+        },
+        {
+          "term": "el nieto / la nieta",
+          "meaning": "онук / онука"
+        },
+        {
+          "term": "el tío / la tía / el primo / la prima",
+          "meaning": "дядько / тітка / двоюрідний брат / двоюрідна сестра"
+        },
+        {
+          "term": "el sobrino / la sobrina",
+          "meaning": "племінник / племінниця"
+        },
+        {
+          "term": "el marido / la mujer / la pareja",
+          "meaning": "чоловік / дружина / партнер чи партнерка"
+        },
+        {
+          "term": "el novio / la novia",
+          "meaning": "хлопець / дівчина (пара)"
+        },
+        {
+          "term": "el vecino / la vecina · el compañero / la compañera",
+          "meaning": "сусід(ка) · колега, одногрупник, сусід(ка) по квартирі"
+        }
+      ]
+    },
+    {
+      "title": "Присвійні слова, tú/tu та формули з de",
+      "items": [
+        {
+          "term": "mi / mis · tu / tus · su / sus",
+          "meaning": "мій/мої · твій/твої · його/її/їхній/Ваш (змінюються лише за числом)"
+        },
+        {
+          "term": "nuestro / nuestra / nuestros / nuestras",
+          "meaning": "наш / наша / наші (узгоджуються за родом і числом іменника-власності)"
+        },
+        {
+          "term": "vuestro / vuestra / vuestros / vuestras",
+          "meaning": "ваш / ваша / ваші (неформальна множина в Іспанії)"
+        },
+        {
+          "term": "tú (із тильдою) проти tu (без тильди)",
+          "meaning": "ти (підмет) проти твій/твоя (перед іменником)"
+        },
+        {
+          "term": "la madre de Ana · el hijo del profesor",
+          "meaning": "належність через de (і обов’язкове злиття de + el = del)"
+        },
+        {
+          "term": "el hijo único / la hija única",
+          "meaning": "єдиний син / єдина донька в родині"
+        },
+        {
+          "term": "soltero / soltera · casado / casada",
+          "meaning": "неодружений / незаміжня · одружений / заміжня"
+        },
+        {
+          "term": "el padre de él / el móvil de ella",
+          "meaning": "уточнення власника, коли su/sus може бути двозначним (без злиття de + él!)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильний варіант: ___ padres son de Valencia. (мої)",
+      "options": [
+        "Mi",
+        "Mis",
+        "Los mis",
+        "Míos"
+      ],
+      "answer": 1,
+      "why": "«padres» — іменник у множині, тому «mi» набуває форми «Mis». Артикль перед присвійним («Los mis») заборонений, а «Míos» не ставиться перед іменником."
+    },
+    {
+      "prompt": "Оберіть правильний варіант: Ella es Paula y ___ madre es médica. (її)",
+      "options": [
+        "su",
+        "sus",
+        "tu",
+        "nuestra"
+      ],
+      "answer": 0,
+      "why": "Для власниці «ella» вживаємо «su/sus». Оскільки іменник «madre» стоїть в однині, правильна форма — «su»."
+    },
+    {
+      "prompt": "Оберіть правильний варіант: Nosotros somos Ana y Luis. ___ abuelo tiene ochenta años. (наш)",
+      "options": [
+        "Nuestra",
+        "Nuestros",
+        "Nuestro",
+        "Vuestro"
+      ],
+      "answer": 2,
+      "why": "Для «nosotros» присвійне узгоджується з іменником-власністю: «abuelo» — чоловічий рід однини → «Nuestro»."
+    },
+    {
+      "prompt": "Оберіть правильний варіант: ¿Cómo se llaman ___ primos, chicos? (ваші — до друзів в Іспанії)",
+      "options": [
+        "vuestro",
+        "vuestra",
+        "vuestras",
+        "vuestros"
+      ],
+      "answer": 3,
+      "why": "Звертання до друзів в Іспанії («chicos» → vosotros) перед чоловічою множиною «primos» вимагає форми «vuestros»."
+    },
+    {
+      "prompt": "Оберіть правильний варіант: ¿___ tienes hermanos o eres hijo único? (ти)",
+      "options": [
+        "Tu",
+        "Tú",
+        "Su",
+        "Te"
+      ],
+      "answer": 1,
+      "why": "Перед дієсловом «tienes» потрібен особовий займенник-підмет «Tú» з обов’язковою тильдою (без тильди «tu» означає «твій/твоя»)."
+    },
+    {
+      "prompt": "Оберіть правильний варіант: Él es el hijo ___ profesor de español. (викладача)",
+      "options": [
+        "de",
+        "de el",
+        "del",
+        "al"
+      ],
+      "answer": 2,
+      "why": "Прийменник «de» та означений артикль «el» обов’язково зливаються у «del» → «el hijo del profesor»."
+    },
+    {
+      "prompt": "Оберіть правильне речення без помилки (до «La su vecina es médica»):",
+      "options": [
+        "La su vecina es médica.",
+        "Su vecina es médica.",
+        "Sus vecina es médica.",
+        "Tu vecina es el médica."
+      ],
+      "answer": 1,
+      "why": "Перед присвійним словом артикль «la» ніколи не ставиться, а з одниною «vecina» вживаємо «Su» → «Su vecina es médica.»"
+    },
+    {
+      "prompt": "Хто такий «el hijo de mi hermana»?",
+      "options": [
+        "el abuelo",
+        "el primo",
+        "el sobrino",
+        "el nieto"
+      ],
+      "answer": 2,
+      "why": "Син моєї сестри («el hijo de mi hermana») — це племінник («el sobrino»)."
+    }
+  ],
+  "mission": {
+    "title": "Місія в Мадриді: сімейне фото в кафе Чамбері",
+    "prompt": "Уявіть, що ви познайомилися з іспанським другом у кафе в Мадриді й показуєте йому фото своєї родини (реальної або вигаданої). Напишіть 6–8 зв’язних речень і проговоріть їх уголос, використовуючи лише вивчені дієслова (<code>ser</code>, <code>tener</code>, <code>llamarse</code>, <code>apellidarse</code>, <code>dedicarse</code>).",
+    "criteria": [
+      "Представлено щонайменше 3–4 членів родини або близьких людей із зазначенням імені (llamarse), віку (tener ... años), професії чи походження (ser).",
+      "Використано щонайменше 3 різні присвійні форми (наприклад, mi, mis, nuestro/a/os/as, su/sus) — усі узгоджені з іменником-власністю і без артикля перед ними.",
+      "Включено принаймні одну конструкцію належності через de або del (наприклад, la mujer de mi hermano, el padre de mi madre).",
+      "Перед професіями після ser немає зайвого артикля, і не використано жодного невивченого дієслова (estar, vivir, trabajar)."
+    ]
+  }
+}

@@ -71,7 +71,7 @@ public sealed class LiveKnowledgeTests(ITestOutputHelper output)
         foreach (var (level, slug, query) in new[]
         {
             ("A1", "lesson-01-alphabet-vowels", "Іспанський алфавіт і голосні"),
-            ("A1", "lesson-29-hotel-stay", "Як попросити номер у готелі при заселенні?"),
+            ("A1", "lesson-34-transport-tickets-hotel", "Як купити квиток на поїзд і забронювати номер у готелі?"),
             ("A2", "lesson-17", "Pretérito perfecto compuesto"),
             ("B1", "lesson-b1-turista-pluscuamperfecto", "Pretérito Pluscuamperfecto"),
             ("B1", "lesson-b1-mensajes-telefono", "телефонний етикет")

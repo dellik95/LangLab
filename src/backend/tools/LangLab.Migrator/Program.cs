@@ -60,6 +60,26 @@ static async Task RunStageAsync(string name, Func<Task> apply)
     }
 }
 
+// Keep the upgrade receipt in the owning SQL Server schema. Data and receipt commit together.
+static async Task ApplyDataUpgradeOnceAsync(DbContext db, string schema, Func<Task> apply)
+{
+    const string upgrade = "LangLab.DataUpgrade.20261220";
+    await using var tx = await db.Database.BeginTransactionAsync();
+    var applied = await db.Database.SqlQuery<int>($"""
+        SELECT COUNT(*) AS [Value] FROM sys.extended_properties
+        WHERE class_desc = 'SCHEMA' AND major_id = SCHEMA_ID({schema}) AND name = {upgrade}
+        """).SingleAsync();
+    if (applied == 0)
+    {
+        await apply();
+        await db.Database.ExecuteSqlAsync($"""
+            EXEC sys.sp_addextendedproperty @name = {upgrade}, @value = 1,
+                @level0type = N'SCHEMA', @level0name = {schema}
+            """);
+    }
+    await tx.CommitAsync();
+}
+
 async Task ApplyIdentityAsync()
 {
     var identityOptions = new DbContextOptionsBuilder<IdentityDbContext>()
@@ -70,7 +90,7 @@ async Task ApplyIdentityAsync()
     await using (var identityDb = new IdentityDbContext(identityOptions))
     {
         await identityDb.Database.MigrateAsync();
-        await IdentityDataUpgrade.ApplyAsync(identityDb);
+        await ApplyDataUpgradeOnceAsync(identityDb, IdentitySchema.Name, () => IdentityDataUpgrade.ApplyAsync(identityDb));
 
         var adminEmail = Environment.GetEnvironmentVariable(BootstrapEmailEnvVar);
         var adminPassword = Environment.GetEnvironmentVariable(BootstrapPasswordEnvVar);
@@ -112,7 +132,7 @@ async Task ApplyContentAsync()
     await using (var contentDb = new ContentDbContext(contentOptions))
     {
         await contentDb.Database.MigrateAsync();
-        await ContentDataUpgrade.ApplyAsync(contentDb);
+        await ApplyDataUpgradeOnceAsync(contentDb, ContentSchema.Name, () => ContentDataUpgrade.ApplyAsync(contentDb));
         var seededExercises = await SpanishExerciseBankSeeder.SeedAsync(contentDb);
         if (seededExercises > 0)
         {
@@ -143,7 +163,7 @@ async Task ApplyAiAsync()
     await using (var aiDb = new AiDbContext(aiOptions))
     {
         await aiDb.Database.MigrateAsync();
-        await AiDataUpgrade.ApplyAsync(aiDb);
+        await ApplyDataUpgradeOnceAsync(aiDb, AiSchema.Name, () => AiDataUpgrade.ApplyAsync(aiDb));
         var seededAgents = await AiAgentSeeder.SeedAsync(aiDb);
         if (seededAgents > 0)
         {
@@ -162,6 +182,6 @@ async Task ApplyBillingAsync()
     await using (var billingDb = new BillingDbContext(billingOptions))
     {
         await billingDb.Database.MigrateAsync();
-        await BillingDataUpgrade.ApplyAsync(billingDb);
+        await ApplyDataUpgradeOnceAsync(billingDb, BillingSchema.Name, () => BillingDataUpgrade.ApplyAsync(billingDb));
     }
 }

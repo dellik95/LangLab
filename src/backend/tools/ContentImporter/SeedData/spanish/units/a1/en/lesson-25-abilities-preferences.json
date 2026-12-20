@@ -1,0 +1,841 @@
+{
+  "place": "Málaga, España",
+  "heroImage": "/images/cities/malaga.webp",
+  "estimatedMinutes": 45,
+  "xpReward": 85,
+  "objectives": [
+    "Accurately build modal structures <code>saber / poder / querer / preferir + infinitive</code> across all 6 persons (including vosotros/as), conjugating only the first verb.",
+    "Cleanly distinguish <code>saber + infinitive</code> (learned skill) from <code>poder + infinitive</code> (physical possibility, availability, or permission right now).",
+    "Evaluate proficiency levels using the invariable quality adverb scale (muy bien, bastante bien, bien, un poco, mal, no… nada bien).",
+    "Confidently contrast 'saber' (skills and facts) with 'conocer' (cities, places, cultural works) and integrate all Module 08 skills (Lessons 23–25) in a real-life Málaga language exchange."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Modal Verb + Infinitive Structures (saber, poder, querer, preferir) & saber vs. poder",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-fiesta-plaza.webp",
+        "caption": "Language exchange evening in central Málaga: sharing skills, hobbies, and weekend plans.",
+        "altText": "People chatting warmly at an outdoor social gathering in Spain"
+      },
+      "notes": [
+        "When two verbs appear together in Spanish to express learned skill (saber), possibility or permission (poder), desire (querer), or preference (preferir), they obey the golden two-verb rule: conjugate <mark>ONLY</mark> the first verb, and leave the second verb in the infinitive (<code>-ar</code> / <code>-er</code> / <code>-ir</code>) with <strong>NO</strong> preposition in between! Never conjugate both verbs (<em>*Puedo hablo</em>) and never insert 'a' to translate English 'to' (<em>*Quiero a viajar</em>)—always say <code>Puedo hablar</code>, <code>Quiero viajar</code>, <code>Prefiero nadar</code>.",
+        "English uses 'can' for both skills and situations, whereas Spanish splits them strictly: use <code>saber + infinitive</code> for a learned skill you know how to do (<code>Sé nadar</code>, <code>¿Sabes conducir?</code>, <code>Mi hermano sabe programar</code>), and <code>poder + infinitive</code> for physical possibility, time availability, or permission right now (<code>Hoy no puedo nadar porque llueve</code>, <code>¿Puedes quedar el sábado?</code>, <code>Aquí podemos practicar español</code>). <code>Querer</code> expresses a wish (<code>Quiero practicar español</code>), while 'preferir' expresses preference and works with both infinitives (<code>Prefiero esquiar</code>) and nouns (<code>¿Prefieres el cine o el teatro?</code>).",
+        "Remember the boot-verb rule from Lesson 15: <code>poder</code> (o → ue), <code>querer</code> (e → ie), and 'preferir' (e → ie) change their stem in every form EXCEPT <code>nosotros</code> and <code>vosotros</code> (podemos / <code>podéis</code>, queremos / <code>queréis</code>, preferimos / <code>preferís</code>). Every <code>vosotros</code> form carries a tilde (<code>sabéis</code>, <code>podéis</code>, <code>queréis</code>, <code>preferís</code>), and the <code>yo</code> form of 'saber'—<code>sé</code>—<mark>ALWAYS</mark> takes a tilde to distinguish it from reflexive <code>se</code>.",
+        "Place 'no' directly before the first verb (<code>No sé esquiar</code>, <code>Hoy no podemos quedar</code>). If the infinitive is reflexive, match its pronoun to the subject (<code>Quiero levantarme tarde</code>, <code>No puedo quedarme</code>). Watch two nearby details: 1) 'aprender' (to learn) DOES require 'a' before an infinitive ('Quiero aprender a nadar / a conducir'), though not before a noun (<code>Quiero aprender español</code>); 2) 'conducir' (to drive) has the irregular <code>yo</code> form 'conduzco' (just like <code>conocer → conozco</code>). Obligation modals (tener que / hay que / deber) come later in Module 12 (Lesson 36)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "SABER (irreg. yo — know how)",
+            "PODER (o→ue — can)",
+            "QUERER (e→ie — want)",
+            "PREFERIR (e→ie — prefer)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "sé (tilde!)",
+              "puedo",
+              "quiero",
+              "prefiero"
+            ],
+            [
+              "tú",
+              "sabes",
+              "puedes",
+              "quieres",
+              "prefieres"
+            ],
+            [
+              "él / ella / usted",
+              "sabe",
+              "puede",
+              "quiere",
+              "prefiere"
+            ],
+            [
+              "nosotros / nosotras",
+              "sabemos",
+              "podemos",
+              "queremos",
+              "preferimos"
+            ],
+            [
+              "vosotros / vosotras",
+              "sabéis (tilde!)",
+              "podéis (tilde!)",
+              "queréis (tilde!)",
+              "preferís (tilde!)"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "saben",
+              "pueden",
+              "quieren",
+              "prefieren"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Sé conducir, pero hoy no puedo conducir porque no tengo coche.",
+          "I know how to drive, but today I can't drive because I don't have a car.",
+          "",
+          "/ˈse konduˈθiɾ ˈpeɾo oj no ˈpweðo konduˈθiɾ ˈpoɾke no ˈteŋɡo ˈkotʃe/"
+        ],
+        [
+          "¿Sabéis tocar la guitarra o el piano?",
+          "Do you (all, Spain) know how to play the guitar or the piano?",
+          "",
+          "/saˈβejs toˈkaɾ la ɣiˈtara o el ˈpjano/"
+        ],
+        [
+          "Queremos practicar español y preferimos hablar con gente local.",
+          "We want to practice Spanish and we prefer speaking with local people.",
+          "",
+          "/keˈɾemos pɾaktiˈkaɾ espaˈɲol i pɾefeˈɾimos aˈβlaɾ koŋ ˈxente loˈkal/"
+        ],
+        [
+          "Quiero aprender a tocar la guitarra y practicar todos los días.",
+          "I want to learn to play the guitar and practice every day.",
+          "",
+          "/ˈkjeɾo apɾenˈdeɾ a toˈkaɾ la ɣiˈtara i pɾaktiˈkaɾ ˈtoðos los ˈðias/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "The 1-Second Test: SABER vs. PODER & the 'aprender a' Rule",
+        "body": "Learned skill → <code>saber + infinitive</code> (<code>Sé nadar</code>). Opportunity, time, or permission right now → <code>poder + infinitive</code> (<code>Hoy no puedo nadar</code>). Never add 'a' after <code>saber, poder, querer, preferir</code>, but <mark>ALWAYS</mark> add 'a' between 'aprender' and an infinitive: 'aprender a conducir'."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Proficiency Adverbs & Spiral Contrast: SABER vs. CONOCER",
+      "notes": [
+        "To state realistically how well you perform a skill (languages, sports, cooking, music), Spanish uses an invariable proficiency adverb scale: <code>muy bien</code> (very well) → <code>bastante bien</code> (quite well) → <code>bien</code> (well) → <code>un poco</code> (a little) → <code>mal</code> (badly) → <code>no… nada bien</code> (not well at all). These adverbs normally come after the verb or at the end of the phrase: <code>Cocino muy bien</code>, <code>Sé dibujar bastante bien</code>, <code>Toco un poco la guitarra</code>.",
+        "<p>Keep three accuracy rules in mind:</p><ol><li>Before the adverb <code>bien</code>, <mark>ALWAYS</mark> use <code>muy</code>, <mark>NEVER</mark> <code>mucho</code> (<code>Bailas muy bien</code>, never *mucho bien)</li><li><code>nada bien</code> <mark>ALWAYS</mark> requires Spanish double negation with 'no' before the verb (<code>No canto nada bien</code>, never *Canto nada bien)</li><li>Before a language noun after <code>un poco</code>, add <code>de</code> (<code>Hablo un poco de español</code>), and never confuse adverbs <code>bien / mal</code> (with verbs: <code>Cocina bien</code>) with adjectives 'bueno / malo' (with nouns: <code>Es un buen cocinero</code>).</li></ol>",
+        "We also consolidate the 'saber' vs. 'conocer' contrast (Lesson 15) for hobbies, skills, and places. Both verbs are irregular <mark>ONLY</mark> in the <code>yo</code> form (<code>sé</code> with tilde; 'conozco'), with a sharp functional split: use 'saber' with infinitives (skills: <code>Sé esquiar</code>), facts, information, and question words (<code>Sé el horario</code>, <code>No sé dónde está el museo</code>), as well as languages (<code>Sé inglés</code> / <code>Sé hablar inglés</code>).",
+        "By contrast, 'conocer' <mark>NEVER</mark> takes an infinitive—it expresses personal familiarity with cities, places, venues, and cultural works: <code>Conozco muy bien Málaga</code>, <code>¿Conocéis las playas cerca de Málaga?</code>, <code>¿Conoces esta canción española?</code>. Whenever English uses 'to know', run the 1-second check: 'Skill or fact (saber), or familiarity with a place/thing (conocer)?'"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Level",
+            "Spanish (ES)",
+            "English (EN)",
+            "Example (ES)"
+          ],
+          "rows": [
+            [
+              "5/5",
+              "muy bien",
+              "very well",
+              "Sé nadar muy bien."
+            ],
+            [
+              "4/5",
+              "bastante bien",
+              "quite well",
+              "Programo bastante bien."
+            ],
+            [
+              "3/5",
+              "bien",
+              "well",
+              "Cocina bien."
+            ],
+            [
+              "2/5",
+              "un poco",
+              "a little",
+              "Toco un poco la guitarra."
+            ],
+            [
+              "1/5",
+              "mal",
+              "badly / poorly",
+              "Dibujo mal."
+            ],
+            [
+              "0/5",
+              "no … nada bien",
+              "not well at all",
+              "No canto nada bien."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Context",
+            "Verb",
+            "Example (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Skill (+ infinitive)",
+              "SABER (sé)",
+              "Sé cocinar paella muy bien.",
+              "I know how to cook paella very well."
+            ],
+            [
+              "Fact, info, question word",
+              "SABER (sé)",
+              "¿Sabes a qué hora empieza el concierto?",
+              "Do you know what time the concert starts?"
+            ],
+            [
+              "City, place, venue",
+              "CONOCER (conozco)",
+              "Conozco un café muy tranquilo en Málaga.",
+              "I know a very quiet café in Málaga."
+            ],
+            [
+              "Film, song, book, culture",
+              "CONOCER (conozco)",
+              "¿Conocéis esta serie española?",
+              "Do you (all) know this Spanish series?"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hablo ucraniano e inglés muy bien, y hablo un poco de español.",
+          "I speak Ukrainian and English very well, and I speak a little Spanish.",
+          "",
+          "/ˈaβlo ukɾaˈnjano e iŋˈɡles muj ˈβjen i ˈaβlo um ˈpoko ðe espaˈɲol/"
+        ],
+        [
+          "No sé dibujar nada bien, pero me encanta la fotografía.",
+          "I can't draw well at all, but I love photography.",
+          "",
+          "/no ˈse ðiβuˈxaɾ ˈnaða ˈβjen ˈpeɾo me eŋˈkanta la fotoɣɾaˈfia/"
+        ],
+        [
+          "Conozco muy bien el centro de Málaga, pero no sé dónde está ese teatro nuevo.",
+          "I know central Málaga very well, but I don't know where that new theater is.",
+          "",
+          "/koˈnoθko muj ˈβjen el ˈθentɾo ðe ˈmalaɣa ˈpeɾo no ˈse ˈðonde esˈta ˈese teˈatɾo ˈnweβo/"
+        ],
+        [
+          "¿Sabes hablar francés? — No, pero conozco bastante bien París.",
+          "Do you know how to speak French? — No, but I know Paris quite well.",
+          "",
+          "/ˈsaβes aˈβlaɾ fɾanˈθes no ˈpeɾo koˈnoθko βasˈtante ˈβjem paˈɾis/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Three Quick Checks Before You Speak",
+        "body": "1) Always <code>muy bien</code> (never <code>mucho bien</code> or <code>muy bueno</code> after an action verb!). 2) Always double negation <code>no … nada bien</code> (<code>No canto nada bien</code>). 3) Cities &amp; places → 'conocer' (<code>Conozco muy bien Barcelona</code>); skills &amp; question words → 'saber' (<code>Sé programar</code>, <code>No sé dónde está</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: Skills, Abilities & Proficiency",
+      "notes": [
+        "Learn all 18 core verbs, phrases, and proficiency adverbs with European Spanish (es-ES) pronunciation. Notice the <code>/θ/</code> sound in 'conducir' and 'cocinar', and the <code>/x/</code> sound in 'dibujar'.",
+        "Also pick up the vivid Spain colloquial word 'fatal' ('terribly / awful', a lively synonym of <code>muy mal</code>): <code>¡Canto fatal!</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example (ES)"
+          ],
+          "rows": [
+            [
+              "conducir (yo conduzco)",
+              "to drive",
+              "verb (-ir)",
+              "/konduˈθiɾ/",
+              "¿Sabes conducir?"
+            ],
+            [
+              "nadar",
+              "to swim",
+              "verb (-ar)",
+              "/naˈðaɾ/",
+              "Nado muy bien en la playa."
+            ],
+            [
+              "cocinar",
+              "to cook",
+              "verb (-ar)",
+              "/koθiˈnaɾ/",
+              "Mi padre cocina bastante bien."
+            ],
+            [
+              "hablar idiomas",
+              "to speak languages",
+              "phrase",
+              "/aˈβlaɾ iˈðjomas/",
+              "Quiero hablar varios idiomas."
+            ],
+            [
+              "tocar la guitarra",
+              "to play the guitar",
+              "phrase",
+              "/toˈkaɾ la ɣiˈtara/",
+              "Sabe tocar la guitarra un poco."
+            ],
+            [
+              "esquiar",
+              "to ski",
+              "verb (-ar)",
+              "/eskiˈaɾ/",
+              "En invierno podemos esquiar."
+            ],
+            [
+              "dibujar",
+              "to draw",
+              "verb (-ar)",
+              "/diβuˈxaɾ/",
+              "No sé dibujar nada bien."
+            ],
+            [
+              "programar",
+              "to program / to code",
+              "verb (-ar)",
+              "/pɾoɣɾaˈmaɾ/",
+              "Taras programa muy bien."
+            ],
+            [
+              "cantar",
+              "to sing",
+              "verb (-ar)",
+              "/kanˈtaɾ/",
+              "Prefiero bailar, canto mal."
+            ],
+            [
+              "bailar",
+              "to dance",
+              "verb (-ar)",
+              "/bajˈlaɾ/",
+              "¿Sabéis bailar salsa?"
+            ],
+            [
+              "preferir (e→ie)",
+              "to prefer",
+              "verb (-ir)",
+              "/pɾefeˈɾiɾ/",
+              "Prefiero el cine español."
+            ],
+            [
+              "aprender (a + inf)",
+              "to learn (to do sth.)",
+              "verb (-er)",
+              "/apɾenˈdeɾ/",
+              "Quiero aprender a esquiar."
+            ],
+            [
+              "practicar",
+              "to practice",
+              "verb (-ar)",
+              "/pɾaktiˈkaɾ/",
+              "Practicamos español los martes."
+            ],
+            [
+              "muy bien",
+              "very well",
+              "adverb",
+              "/muj ˈbjen/",
+              "Cocinas muy bien."
+            ],
+            [
+              "bastante bien",
+              "quite well",
+              "adverb",
+              "/basˈtante ˈbjen/",
+              "Habla español bastante bien."
+            ],
+            [
+              "un poco",
+              "a little",
+              "adverb",
+              "/um ˈpoko/",
+              "Toco el piano un poco."
+            ],
+            [
+              "mal",
+              "badly / poorly",
+              "adverb",
+              "/mal/",
+              "No puedo cantar, canto mal."
+            ],
+            [
+              "no … nada bien",
+              "not well at all",
+              "phrase",
+              "/no ˈnaða ˈbjen/",
+              "No sé dibujar nada bien."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Watch the Accent Mark When Conjugating 'esquiar'",
+        "body": "In the present tense boot forms, 'esquiar' adds a tilde on <code>í</code> to break the diphthong: <code>esquío, esquías, esquía, esquiamos, esquiáis, esquían</code> (<code>En invierno esquío mal</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Language Exchange Evening in Central Málaga (Module 08 Synthesis)",
+      "notes": [
+        "Taras from Ukraine meets Carmen and Javi at a language exchange (<code>intercambio de idiomas</code>) near Calle Larios in Málaga. This dialogue weaves together all of Module 08: Lesson 23 (gustar/encantar/aburrir, muy/mucho), Lesson 24 (A <code>mí</code> me…, <code>¡Yo también!</code>, <code>¡A mí tampoco!</code>, hacer ciclismo, quedar con), and Lesson 25 (saber/poder/querer/preferir + inf, aprender a, proficiency adverbs, saber vs. conocer).",
+        "Notice <code>Vivo en Málaga desde enero</code> ('I've lived in Málaga since January'): Spanish naturally uses the Present Tense + 'desde' for ongoing situations—no past tense needed!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Carmen",
+          "target": "¡Hola! Bienvenido al intercambio de idiomas de Málaga. Yo soy Carmen y él es Javi.",
+          "translation": "Hi! Welcome to the Málaga language exchange. I'm Carmen and this is Javi.",
+          "note": "Warm welcome at a language exchange meetup."
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡Hola! Mucho gusto, soy Taras, de Ucrania. Vivo en Málaga desde enero y quiero practicar español.",
+          "translation": "Hi! Nice to meet you, I'm Taras, from Ukraine. I've lived in Málaga since January and I want to practice Spanish.",
+          "note": "Present tense + <code>desde enero</code>; <code>quiero practicar</code> with no preposition."
+        },
+        {
+          "speaker": "Javi",
+          "target": "¡Qué bien! Hablas español bastante bien, Taras. ¿Sabes hablar otros idiomas también?",
+          "translation": "Awesome! You speak Spanish quite well, Taras. Do you know how to speak other languages too?",
+          "note": "Adverb <code>bastante bien</code> + <code>¿Sabes hablar…?</code> (learned skill)."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Gracias. Hablo ucraniano e inglés muy bien, y un poco de polaco. A mí me encantan los idiomas y la tecnología: soy programador y sé programar bastante bien.",
+          "translation": "Thanks. I speak Ukrainian and English very well, and a little Polish. I love languages and technology: I'm a programmer and I know how to code quite well.",
+          "note": "<code>un poco de</code> + language; <code>A mí me encantan…</code>; <code>sé programar</code> (tilde on <code>sé</code>!)."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "¡Qué interesante! A mí me aburre un poco la informática, prefiero el arte y la música. Yo sé tocar la guitarra y canto un poco en un grupo con amigos.",
+          "translation": "How interesting! IT bores me a little; I prefer art and music. I know how to play the guitar and I sing a little in a band with friends.",
+          "note": "'preferir' + nouns; <code>sé tocar la guitarra</code>."
+        },
+        {
+          "speaker": "Javi",
+          "target": "Pues yo no canto nada bien, ¡canto fatal! Pero sé cocinar muy bien y me encanta el deporte: sé nadar, hago ciclismo y en invierno sé esquiar también.",
+          "translation": "Well, I don't sing well at all—I sing terribly! But I know how to cook very well and I love sport: I know how to swim, I do cycling, and in winter I know how to ski too.",
+          "note": "<code>no canto nada bien</code>, colloquial 'fatal', <code>sé cocinar / nadar / esquiar</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡Yo también sé nadar muy bien! En cambio, no sé esquiar… quiero aprender a esquiar algún día. Oye, ¿vosotros conocéis bien las playas cerca de Málaga?",
+          "translation": "I know how to swim very well too! On the other hand, I don't know how to ski… I want to learn to ski someday. Hey, do you two know the beaches near Málaga well?",
+          "note": "<code>¡Yo también!</code> (matching regular verb <code>sé</code>); 'aprender a esquiar'; <code>conocéis</code> (places!)."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "¡Sí, claro! Conocemos muchas playas muy bonitas. ¿Puedes quedar este sábado por la mañana con nosotros? Queremos ir a la playa y después comer juntos.",
+          "translation": "Yes, of course! We know many very beautiful beaches. Can you meet up with us this Saturday morning? We want to go to the beach and have lunch together afterward.",
+          "note": "<code>Conocemos muchas playas</code>; <code>¿Puedes quedar…?</code> (schedule availability!)."
+        },
+        {
+          "speaker": "Taras",
+          "target": "El sábado por la mañana sí puedo quedar, ¡me encanta la idea! Pero el domingo no puedo porque trabajo en un proyecto.",
+          "translation": "On Saturday morning yes, I can meet up—I love the idea! But on Sunday I can't because I'm working on a project.",
+          "note": "Emphatic <code>sí puedo quedar</code> + reason with <code>porque</code>."
+        },
+        {
+          "speaker": "Javi",
+          "target": "¡Perfecto! ¿Prefieres ir a las diez o a las once?",
+          "translation": "Perfect! Do you prefer going at ten or at eleven?",
+          "note": "<code>¿Prefieres ir…?</code> + clock time (Lesson 21)."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Prefiero a las once, porque no me gusta nada madrugar los fines de semana.",
+          "translation": "I prefer eleven, because I don't like getting up early on weekends at all.",
+          "note": "'no me gusta nada madrugar' (Lesson 23)."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "¡A mí tampoco! Pues quedamos a las once cerca de la calle Larios.",
+          "translation": "Me neither! Then we'll meet at eleven near Calle Larios.",
+          "note": "Reaction to negative <code>no me gusta</code> → <code>¡A mí tampoco!</code> (Lesson 24)."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Module 08 Working Together Seamlessly",
+        "body": "Notice the smooth reaction switch: Taras replies <code>¡Yo también sé nadar!</code> to the regular verb <code>sé</code>, while Carmen replies <code>¡A mí tampoco!</code> to the negative <code>no me gusta nada</code>."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "'Sol de Málaga' Club Profiles & Language Exchanges in Spain",
+      "notes": [
+        "Language exchange evenings (<code>intercambios de idiomas</code>) are a staple of social life in Málaga, Madrid, Valencia, Barcelona, and Granada. Members gather in lively downtown <code>cafés</code>, post a short club profile in the group chat, and mingle naturally while talking about hobbies, abilities, and weekend plans.",
+        "Read these three authentic member profiles from the <code>Sol de Málaga</code> club and notice how seamlessly they blend 'conocer' (places), <code>saber + inf</code> (skills), <code>poder + inf</code> (free time), <code>querer aprender a + inf</code> (goals), and the proficiency scale."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Club Member",
+            "Spanish Profile (ES)",
+            "English Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Lucía (28 años, profesora)",
+              "Me encanta la lectura y conozco casi todas las librerías del centro. Sé cocinar muy bien y hablo francés bastante bien, pero no sé conducir. Los domingos prefiero descansar o pasear por la playa.",
+              "I love reading and I know almost all the bookshops in the center. I know how to cook very well and I speak French quite well, but I don't know how to drive. On Sundays I prefer resting or strolling along the beach."
+            ],
+            [
+              "Diego (31 años, diseñador)",
+              "A mí me interesan el arte y la fotografía. Sé dibujar muy bien y también sé tocar un poco el piano. De lunes a viernes trabajo mucho y no puedo salir, pero los sábados sí puedo quedar con amigos.",
+              "Art and photography interest me. I know how to draw very well and I also know how to play the piano a little. From Monday to Friday I work a lot and can't go out, but on Saturdays I can meet up with friends."
+            ],
+            [
+              "Marta y Dani (25 y 26 años, estudiantes)",
+              "Nos encanta el deporte y la naturaleza. Sabemos nadar y esquiar bastante bien, y jugamos al tenis los jueves. Queremos aprender a bailar salsa este año porque bailamos bastante mal.",
+              "We love sport and nature. We know how to swim and ski quite well, and we play tennis on Thursdays. We want to learn to dance salsa this year because we dance pretty badly."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Málaga & Calle Larios",
+        "body": "Calle Marqués de Larios is the iconic pedestrian avenue of central Málaga and everyone's favorite meeting landmark (<code>quedamos cerca de la calle Larios</code>) before heading to the beach or a language exchange <code>café</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "saber + infinitivo",
+      "poder + infinitivo",
+      "querer + infinitivo",
+      "preferir + inf / nombre",
+      "aprender a + infinitivo",
+      "sé / conozco",
+      "muy bien / bastante bien",
+      "un poco / mal",
+      "no … nada bien",
+      "conducir / nadar / esquiar",
+      "cocinar / dibujar / programar",
+      "practicar"
+    ],
+    "gaps": [
+      {
+        "prompt": "Los martes nosotros ___ español en el club. (poder + practicar)",
+        "solution": "podemos practicar",
+        "accepted": [
+          "podemos practicar"
+        ],
+        "hint": "<code>Nosotros</code> of <code>poder</code> has no stem change, and the second verb stays in the infinitive!",
+        "explanation": "<code>Nosotros</code> of <code>poder</code> is 'podemos' (no stem change!) + infinitive 'practicar' with no preposition."
+      },
+      {
+        "prompt": "¿Vosotros ___ salsa o escuchar música en un café? (preferir + bailar)",
+        "solution": "preferís bailar",
+        "accepted": [
+          "preferís bailar"
+        ],
+        "hint": "<code>Vosotros</code> of 'preferir' has no stem change, with a tilde on <code>í</code>!",
+        "explanation": "For <code>vosotros</code>, 'preferir' conjugates as <code>preferís</code> (no e→ie change, tilde on <code>í</code>) + infinitive 'bailar'."
+      },
+      {
+        "prompt": "Mi hermano ___ a conducir este año. (querer + aprender)",
+        "solution": "quiere aprender",
+        "accepted": [
+          "quiere aprender"
+        ],
+        "hint": "3rd person singular of <code>querer</code> (e→ie) + infinitive 'aprender' ('a' already precedes conducir!).",
+        "explanation": "<code>Él quiere</code> + infinitive 'aprender', followed by mandatory 'a conducir': <code>Mi hermano quiere aprender a conducir este año.</code>"
+      },
+      {
+        "prompt": "Yo ___ muy bien el centro de Málaga. (saber or conocer)",
+        "solution": "conozco",
+        "accepted": [
+          "conozco"
+        ],
+        "hint": "Personal familiarity with a city or district—which verb in the <code>yo</code> form?",
+        "explanation": "Familiarity with cities and places always requires 'conocer' (irregular <code>yo</code> → 'conozco')."
+      },
+      {
+        "prompt": "No ___ dónde está el Museo de Arte. (yo — saber or conocer)",
+        "solution": "sé",
+        "accepted": [
+          "sé"
+        ],
+        "hint": "Information with a question word (<code>dónde</code>) → 1st person singular with tilde!",
+        "explanation": "Facts and question words (<code>dónde</code>) always take 'saber' → <code>sé</code> (mandatory tilde!)."
+      },
+      {
+        "prompt": "Yo no canto ___. (not well at all)",
+        "solution": "nada bien",
+        "accepted": [
+          "nada bien"
+        ],
+        "hint": "'No' is already before the verb—complete the 0/5 double-negation proficiency phrase!",
+        "explanation": "The bottom of the proficiency scale uses double negation <code>no … nada bien</code>: <code>Yo no canto nada bien.</code>"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I know how to swim very well, but today I can't swim.",
+        "solution": "Sé nadar muy bien, pero hoy no puedo nadar.",
+        "accepted": [
+          "Sé nadar muy bien, pero hoy no puedo nadar."
+        ],
+        "hint": "Learned skill → <code>sé</code> (tilde!) + infinitive; possibility today → <code>no puedo</code> + infinitive.",
+        "explanation": "Classic contrast of 'saber' (permanent skill) vs. <code>poder</code> (ability right now): <code>Sé nadar muy bien, pero hoy no puedo nadar.</code>"
+      },
+      {
+        "prompt": "I want to learn to drive.",
+        "solution": "Quiero aprender a conducir.",
+        "accepted": [
+          "Quiero aprender a conducir."
+        ],
+        "hint": "No preposition after <code>querer</code>, but 'aprender' requires 'a' before an infinitive!",
+        "explanation": "<code>Querer + aprender</code> (no 'a'), then <code>aprender + a + conducir</code> (with 'a'!): <code>Quiero aprender a conducir.</code>"
+      },
+      {
+        "prompt": "My sister cooks quite well, but she doesn't sing well at all.",
+        "solution": "Mi hermana cocina bastante bien, pero no canta nada bien.",
+        "accepted": [
+          "Mi hermana cocina bastante bien, pero no canta nada bien."
+        ],
+        "hint": "'Quite well' = <code>bastante bien</code>; remember double negation <code>no … nada bien</code>!",
+        "explanation": "Combines <code>bastante bien</code> with mandatory double negation <code>no canta nada bien</code>."
+      },
+      {
+        "prompt": "I know Málaga very well, but I don't know where this cinema is.",
+        "solution": "Conozco muy bien Málaga, pero no sé dónde está este cine.",
+        "accepted": [
+          "Conozco muy bien Málaga, pero no sé dónde está este cine.",
+          "Conozco Málaga muy bien, pero no sé dónde está este cine."
+        ],
+        "hint": "City → 'conozco'; question word <code>dónde</code> → <code>no sé</code> (include tildes on <code>sé</code> and <code>dónde</code>!).",
+        "explanation": "Familiarity with a city takes 'conocer' (<code>Conozco muy bien Málaga</code>), while facts/question words take 'saber' (<code>no sé dónde está</code>)."
+      },
+      {
+        "prompt": "Do you (all, Spain) prefer skiing or swimming?",
+        "solution": "¿Preferís esquiar o nadar?",
+        "accepted": [
+          "¿Preferís esquiar o nadar?",
+          "¿Vosotros preferís esquiar o nadar?"
+        ],
+        "hint": "<code>Vosotros</code> of 'preferir' has no stem change (tilde on <code>í</code>) + two infinitives.",
+        "explanation": "<code>Vosotros</code> of 'preferir' is <code>preferís</code>, followed directly by infinitives <code>esquiar o nadar</code>."
+      },
+      {
+        "prompt": "I speak Ukrainian, English, and a little Spanish.",
+        "solution": "Hablo ucraniano, inglés y un poco de español.",
+        "accepted": [
+          "Hablo ucraniano, inglés y un poco de español."
+        ],
+        "hint": "Languages are lowercase in Spanish; add <code>de</code> between <code>un poco</code> and a language noun.",
+        "explanation": "<code>Un poco de español</code> takes <code>de</code> before the language noun (plus the tilde on <code>inglés</code>)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Modal Structures & SABER vs. CONOCER",
+      "items": [
+        {
+          "term": "saber + infinitive (sé, sabes, sabe, sabemos, sabéis, saben)",
+          "meaning": "to know how to (learned skill): Sé nadar y programar."
+        },
+        {
+          "term": "poder + infinitive (puedo… podemos, podéis, pueden)",
+          "meaning": "can / to be able to (opportunity, time, permission): ¿Puedes quedar hoy?"
+        },
+        {
+          "term": "querer + infinitive (quiero… queremos, queréis, quieren)",
+          "meaning": "to want to (no preposition!): Quiero practicar español."
+        },
+        {
+          "term": "preferir + infinitive / noun (prefiero… preferimos, preferís)",
+          "meaning": "to prefer: Prefiero esquiar. / ¿Prefieres el cine o el teatro?"
+        },
+        {
+          "term": "aprender a + infinitive",
+          "meaning": "to learn to do sth. (mandatory 'a'!): Quiero aprender a conducir."
+        },
+        {
+          "term": "saber + fact / question word / language",
+          "meaning": "to know information or a language: No sé dónde está el cine. / Sé inglés."
+        },
+        {
+          "term": "conocer (conozco…) + city / place / culture",
+          "meaning": "to be familiar with a place or work: Conozco muy bien Málaga."
+        },
+        {
+          "term": "conducir (yo conduzco)",
+          "meaning": "to drive (irregular -zco in yo, like conozco)"
+        },
+        {
+          "term": "Vivo en Málaga desde enero.",
+          "meaning": "Present Tense + 'desde' for ongoing situations since a point in time"
+        }
+      ]
+    },
+    {
+      "title": "Skills Vocabulary & Proficiency Scale",
+      "items": [
+        {
+          "term": "muy bien · bastante bien · bien",
+          "meaning": "very well (NOT mucho bien!) · quite well · well"
+        },
+        {
+          "term": "un poco (+ de + language)",
+          "meaning": "a little (Toco un poco la guitarra. / Hablo un poco de español.)"
+        },
+        {
+          "term": "mal · fatal (colloq.)",
+          "meaning": "badly · terribly / awful (Canto fatal!)"
+        },
+        {
+          "term": "no … nada bien",
+          "meaning": "not well at all (mandatory double negation with 'no'!)"
+        },
+        {
+          "term": "nadar · esquiar",
+          "meaning": "to swim · to ski (esquío, esquías…)"
+        },
+        {
+          "term": "cocinar · dibujar · programar",
+          "meaning": "to cook · to draw · to program / code"
+        },
+        {
+          "term": "hablar idiomas · practicar",
+          "meaning": "to speak languages · to practice"
+        },
+        {
+          "term": "tocar la guitarra · cantar · bailar",
+          "meaning": "to play the guitar · to sing · to dance"
+        },
+        {
+          "term": "bien / mal vs. bueno / malo",
+          "meaning": "adverbs with verbs (Cocina bien) vs. adjectives with nouns (Es un buen cocinero)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the right pair: 'Mi hermana ___ nadar muy bien, pero hoy no ___ nadar porque está enferma.'",
+      "options": [
+        "puede / sabe",
+        "sabe / puede",
+        "quiere / sabe",
+        "conoce / puede"
+      ],
+      "answer": 1,
+      "why": "Permanent swimming skill → 'sabe'; physical inability today due to illness → 'no puede'."
+    },
+    {
+      "prompt": "Fill in the blank (you, sg.): '¿___ conducir? Tenemos un coche nuevo.'",
+      "options": [
+        "Sabes",
+        "Conoces",
+        "Quieres",
+        "Prefieres"
+      ],
+      "answer": 0,
+      "why": "Knowing how to drive is a learned skill → '¿Sabes conducir?'. 'Conoces' never pairs with an infinitive."
+    },
+    {
+      "prompt": "Fill in the blank (vosotros): 'Chicos, ¿___ quedar conmigo el sábado a las seis?'",
+      "options": [
+        "sabéis",
+        "podéis",
+        "conocéis",
+        "puedéis"
+      ],
+      "answer": 1,
+      "why": "Availability to meet on Saturday → 'podéis' ('vosotros' of 'poder' has no stem change and requires a tilde!)."
+    },
+    {
+      "prompt": "Fill in the blank (you, sg.): '¿___ el cine o el teatro?'",
+      "options": [
+        "Sabes",
+        "Puedes",
+        "Prefieres",
+        "Conoces"
+      ],
+      "answer": 2,
+      "why": "Choosing between two options uses 'preferir' (which works smoothly with nouns too!): '¿Prefieres el cine o el teatro?'."
+    },
+    {
+      "prompt": "Choose the right pair: '___ tocar la guitarra muy bien, pero hoy no ___ tocar porque estoy en la oficina.'",
+      "options": [
+        "Puedo / sé",
+        "Sé / puedo",
+        "Conozco / puedo",
+        "Se / puedo"
+      ],
+      "answer": 1,
+      "why": "Learned skill → 'Sé' (mandatory tilde!); inability right now at the office → 'no puedo'."
+    },
+    {
+      "prompt": "Choose the right pair: 'Yo ___ muy bien Madrid, pero no ___ dónde está este cine.'",
+      "options": [
+        "sé / conozco",
+        "conozco / conozco",
+        "sé / sé",
+        "conozco / sé"
+      ],
+      "answer": 3,
+      "why": "Familiarity with a city (Madrid) → 'conozco'; fact with a question word (dónde) → 'sé'."
+    },
+    {
+      "prompt": "Which sentence has NO grammatical mistakes?",
+      "options": [
+        "Hablo inglés muy bien, pero no dibujo nada bien.",
+        "Hablo inglés mucho bien, pero dibujo nada bien.",
+        "Puedo hablo tres idiomas bastante bien.",
+        "Quiero a viajar a Granada en primavera."
+      ],
+      "answer": 0,
+      "why": "'Bien' takes 'muy' (never 'mucho'), 'nada bien' requires double negation with 'no', and the second verb stays an infinitive without 'a'."
+    }
+  ],
+  "mission": {
+    "title": "Module 08 Capstone: Language Exchange at the 'Sol de Málaga' Club",
+    "prompt": "Part 1: Write your full profile for the <code>Sol de Málaga</code> club (8–10 sentences), integrating all of Module 08 (Lessons 23–25)—your likes and dislikes with <code>gustar / encantar / no gustar nada</code> and <code>muy / mucho</code>, your sports or instruments (<code>jugar al / hacer / tocar</code>), what you know how and don't know how to do (<code>saber + inf</code>) with proficiency adverbs, what you want to learn (<code>querer aprender a + inf</code>), what you prefer ('preferir'), a city or place you know well ('conocer'), and when you can meet up (<code>poder + inf</code>). Part 2: Speak aloud and write natural replies to 3 prompts: 1) Carmen: <code>A mí me encanta pasear por la playa los sábados. ¿Y a ti?</code> (react using <code>A mí…</code>); 2) Javi: <code>Yo no sé tocar ningún instrumento, pero cocino muy bien. ¿Y tú?</code> (react using <code>Yo…</code>); 3) Carmen: <code>¿Puedes quedar conmigo el sábado a las seis? ¿Prefieres un café tranquilo o un parque?</code> (use 'contigo' and <code>prefiero…</code>).",
+    "criteria": [
+      "Lesson 23: Included at least 2 'gustar'-type verbs with accurate singular/plural agreement, mandatory definite articles before common nouns, and exact 'muy' vs. 'mucho / mucha / muchos / muchas'.",
+      "Lesson 24: Used hobby collocations accurately ('jugar al / hacer / tocar'), 'contigo' in Part 2, and exact compass reactions ('A mí…' for prompt 1 and 'Yo…' for prompt 2).",
+      "Lesson 25: Included 'saber + inf', 'poder + inf', 'querer (aprender a) + inf', 'preferir', at least 2 proficiency adverbs ('muy bien / bastante bien / un poco / mal / no… nada bien'), and 'conocer' with a city or place.",
+      "A1 grammar accuracy: Avoided conjugating both verbs (*puedo hablo), 'mucho bien', 'yo gusto', or using 'saber' with a city."
+    ]
+  }
+}

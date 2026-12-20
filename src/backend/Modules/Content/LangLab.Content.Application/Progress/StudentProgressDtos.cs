@@ -3,7 +3,7 @@ namespace LangLab.Content.Application.Progress;
 public sealed record StudentLearningPreferences(
     string Timezone,
     string ActiveTargetLanguage,
-    int DailyMinutes);
+    int DailyGoalPoints);
 
 public sealed record RecordLessonPositionRequest(
     string? LastSectionId,
@@ -29,7 +29,8 @@ public sealed record LessonPositionResultDto(
     bool IsCompleted,
     string? LastSectionId,
     int ActiveDurationSec,
-    int TodayStudyMinutes,
+    int TodayPoints,
+    int DailyGoalPoints,
     bool DailyGoalMetToday,
     int DailyGoalBonusXp,
     DateTimeOffset UpdatedAtUtc);
@@ -57,8 +58,8 @@ public sealed record RewardsSummaryDto(
     int MaxStreakFreezes,
     int WeeklyActiveDays,
     int WeeklyDaysForFreeze,
-    int TodayStudyMinutes,
-    int DailyGoalMinutes,
+    int TodayPoints,
+    int DailyGoalPoints,
     bool DailyGoalMetToday,
     int CompletedLessonsCount,
     int TotalStudyMinutes);

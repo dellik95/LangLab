@@ -84,7 +84,7 @@ public static partial class VocabularyEndpoints
             }
 
             var context = await contextReader.GetAsync(userId, targetLanguageOverride: null, ct);
-            var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyMinutes);
+            var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyGoalPoints);
             var result = await handler.HandleAsync(userId, request, prefs, ct);
             return result.ToHttpResult(httpContext, Results.Ok);
         })

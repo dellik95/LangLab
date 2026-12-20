@@ -44,8 +44,9 @@ public sealed class StudyPlanTests
             clock, NullLogger<AgentRunner>.Instance, new TestEntitlements());
         var service = new GenerateStudyPlanCommandHandler(runner, new EfStudyPlanRepository(db), new StubCatalogReader(lessons), clock);
         var generated = await service.HandleAsync(Guid.NewGuid(), new GenerateStudyPlanRequest("es", "uk", "B1"),
-            15, "es", "planning");
+            50, "es", "planning");
         var plan = Assert.IsType<StudyPlansOverviewDto>(generated.Value).DraftPlan!;
+        Assert.Equal(17, plan.DailyMinutesBudget);
         Assert.Equal(lessons[^1].LessonId, plan.Items.First(item => item.ContentId.HasValue).ContentId);
     }
 
@@ -83,7 +84,7 @@ public sealed class StudyPlanTests
         var gen1Outcome = await generateStudyPlanCommand.HandleAsync(
             userId,
             new GenerateStudyPlanRequest("es", "uk", "A1", DailyMinutesOverride: 10),
-            profileDailyMinutes: 10,
+            dailyGoalPoints: 50,
             defaultTargetLanguage: "es",
             traceId: "trace-plan-1");
 
@@ -116,7 +117,7 @@ public sealed class StudyPlanTests
         var gen2Outcome = await generateStudyPlanCommand.HandleAsync(
             userId,
             new GenerateStudyPlanRequest("es", "uk", "A2", DailyMinutesOverride: 15),
-            profileDailyMinutes: 15,
+            dailyGoalPoints: 100,
             defaultTargetLanguage: "es",
             traceId: "trace-plan-2");
         var gen2 = Assert.IsType<StudyPlansOverviewDto>(gen2Outcome.Value);
