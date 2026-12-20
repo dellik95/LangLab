@@ -88,7 +88,7 @@ public sealed class AiRetryPolicy
 
         if (retryAfterSeconds is > 0)
         {
-            var headerMs = Math.Min((long)retryAfterSeconds.Value * 1000L, maxDelayMs);
+            var headerMs = Math.Min((long)retryAfterSeconds.Value * TimeSpan.MillisecondsPerSecond, maxDelayMs);
             return TimeSpan.FromMilliseconds(headerMs);
         }
 
@@ -99,7 +99,7 @@ public sealed class AiRetryPolicy
 
         // Symmetric jitter in [1 - jitterFactor, 1 + jitterFactor]
         var multiplier = 1d + ((_randomNextDouble() * 2d) - 1d) * jitterFactor;
-        var finalMs = Math.Clamp(clampedMs * multiplier, 50d, maxDelayMs);
+        var finalMs = Math.Clamp(clampedMs * multiplier, AiRetryOptions.MinimumDelayMs, maxDelayMs);
         return TimeSpan.FromMilliseconds(finalMs);
     }
 }
