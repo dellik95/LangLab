@@ -40,10 +40,10 @@ public sealed class LiveKnowledgeTests(ITestOutputHelper output)
         {
             ["ConnectionStrings:DefaultConnection"] = connection,
             ["Knowledge:Provider"] = "InMemory",
-            ["Ai:Embeddings:Provider"] = "OpenAiCompatible",
-            ["Ai:Embeddings:Endpoint"] = "http://localhost:11434/v1",
-            ["Ai:Embeddings:Dimensions"] = "768",
-            ["Ai:Embeddings:Model"] = "langlab-embed"
+            ["AI:EmbeddingProvider"] = "Ollama",
+            ["AI:Ollama:Endpoint"] = "http://localhost:11434/v1",
+            ["AI:Ollama:EmbeddingDimensions"] = "768",
+            ["AI:Ollama:EmbeddingModel"] = "langlab-embed"
         };
         await using var services = new ServiceCollection().AddLogging().AddAiModule(config).BuildServiceProvider();
         await using var ai = new AiDbContext(new DbContextOptionsBuilder<AiDbContext>().UseSqlServer(connection).Options);

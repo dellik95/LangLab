@@ -148,7 +148,7 @@ public sealed class AgentRunner(
 
         // 7. Execute provider with explicit timeout & native structured typed output (no blind retries on ambiguous outcomes!)
         using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        var effectiveTimeoutSeconds = Math.Max(agent.TimeoutSeconds, options.MinTimeoutSeconds);
+        var effectiveTimeoutSeconds = options.Timeout > 0 ? options.Timeout : agent.TimeoutSeconds;
         timeoutCts.CancelAfter(TimeSpan.FromSeconds(effectiveTimeoutSeconds));
 
         AiProviderResponse<TOutput> providerResponse;

@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
+using LangLab.Ai.Application.Translation;
 using LangLab.Ai.Contracts;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Infrastructure.Options;
@@ -63,11 +64,12 @@ public sealed class TranslationResolutionTests : IAsyncLifetime
             builder.UseSetting("Translation:CacheSeconds", "1");
             if (!live)
             {
-                builder.UseSetting("Translation:AllowTestProvider", "true");
+                builder.UseSetting("AI:Provider", "Mock");
                 builder.UseSetting("Translation:Azure:Key", "offline-test-key");
                 builder.UseSetting("Translation:Google:Project", "offline-project");
                 builder.ConfigureServices(services =>
                 {
+                    services.AddScoped<ITranslationProvider, AiTranslationProvider>();
                     services.AddSingleton<Google.Apis.Auth.OAuth2.ITokenAccess>(Google.Apis.Auth.OAuth2.GoogleCredential.FromAccessToken("offline"));
                     services.AddHttpClient("translation").ConfigurePrimaryHttpMessageHandler(() => cloud);
                 });

@@ -26,7 +26,7 @@ public sealed class AiRetryPolicy
         Func<TimeSpan, CancellationToken, Task>? delayAsync = null,
         Func<double>? randomNextDouble = null)
     {
-        _options = options ?? new AiRetryOptions();
+        _options = options;
         _delayAsync = delayAsync ?? Task.Delay;
         _randomNextDouble = randomNextDouble ?? (static () => Random.Shared.NextDouble());
     }
@@ -40,8 +40,6 @@ public sealed class AiRetryPolicy
         ILogger logger,
         CancellationToken cancellationToken)
     {
-        var maxRetries = Math.Clamp(_options.MaxRetries, 0, 5);
-
         for (var attempt = 0; ; attempt++)
         {
             try
@@ -54,7 +52,7 @@ public sealed class AiRetryPolicy
 
                 if (classified is not AiProviderException aiEx
                     || !AiProviderExceptionClassifier.IsTransient(aiEx)
-                    || attempt >= maxRetries
+                    || attempt >= _options.MaxRetries
                     || cancellationToken.IsCancellationRequested)
                 {
                     if (!ReferenceEquals(classified, rawEx))
@@ -76,7 +74,7 @@ public sealed class AiRetryPolicy
                 var delay = ComputeDelay(attempt, aiEx.RetryAfterSeconds);
                 logger.LogWarning(
                     "Transient AI provider failure ({Kind}, category={Category}); retrying attempt {NextAttempt}/{MaxRetries} after {DelayMs}ms: provider={Provider} model={Model} traceId={TraceId}",
-                    aiEx.Kind, aiEx.DetailCategory ?? "transient", attempt + 1, maxRetries, (int)delay.TotalMilliseconds,
+                    aiEx.Kind, aiEx.DetailCategory ?? "transient", attempt + 1, _options.MaxRetries, (int)delay.TotalMilliseconds,
                     providerName, modelName, correlationId);
 
                 await _delayAsync(delay, cancellationToken);
@@ -86,7 +84,7 @@ public sealed class AiRetryPolicy
 
     internal TimeSpan ComputeDelay(int attempt, int? retryAfterSeconds)
     {
-        var maxDelayMs = Math.Max(100, _options.MaxDelayMs);
+        var maxDelayMs = _options.MaxDelayMs;
 
         if (retryAfterSeconds is > 0)
         {
@@ -94,10 +92,10 @@ public sealed class AiRetryPolicy
             return TimeSpan.FromMilliseconds(headerMs);
         }
 
-        var baseDelayMs = Math.Max(50, _options.BaseDelayMs);
+        var baseDelayMs = _options.BaseDelayMs;
         var expMs = baseDelayMs * Math.Pow(2, attempt);
         var clampedMs = Math.Min(expMs, maxDelayMs);
-        var jitterFactor = Math.Clamp(_options.JitterFactor, 0d, 0.5d);
+        var jitterFactor = _options.JitterFactor;
 
         // Symmetric jitter in [1 - jitterFactor, 1 + jitterFactor]
         var multiplier = 1d + ((_randomNextDouble() * 2d) - 1d) * jitterFactor;

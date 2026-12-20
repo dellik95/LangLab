@@ -235,6 +235,9 @@ services:
     secrets:
       - Oidc__Google__ClientId
       - Oidc__Google__ClientSecret
+      - AI__AzureAI__ApiKey
+      - AI__OpenAI__ApiKey
+      - AI__Ollama__ApiKey
       - Translation__Google__Project
       - Translation__Google__ServiceAccountJson
       - Billing__Stripe__PublishableKey
@@ -265,18 +268,29 @@ services:
       Speech__DefaultSpanishVoice: "${Speech__DefaultSpanishVoice:-es_ES-davefx-medium}"
       Speech__PublicBlobBaseUrl: "http://127.0.0.1:${LANGLAB_AZURITE_PORT:-10000}"
       # Local AI Chat LLM + Decoupled Embedding Provider + VectorStore (Microsoft.Extensions.VectorData)
-      Ai__Provider: "${LANGLAB_AI_PROVIDER:-OpenAiCompatible}"
-      Ai__MinTimeoutSeconds: "${LANGLAB_AI_MIN_TIMEOUT_SECONDS:-120}"
-      Ai__OpenAiCompatible__Endpoint: "http://ollama:11434/v1"
-      Ai__OpenAiCompatible__Model: "langlab-chat"
-      Ai__OpenAiCompatible__ApiKey: "ollama"
-      Ai__Embeddings__Provider: "${LANGLAB_EMBEDDINGS_PROVIDER:-OpenAiCompatible}"
-      Ai__Embeddings__Endpoint: "http://ollama:11434/v1"
-      Ai__Embeddings__Model: "langlab-embed"
-      Ai__Embeddings__ApiKey: "ollama"
-      Ai__Embeddings__Dimensions: "${LANGLAB_EMBEDDING_DIMENSIONS:-768}"
-      Knowledge__Provider: "${LANGLAB_VECTOR_STORE_PROVIDER:-InMemory}"
-      Knowledge__CollectionName: "knowledge"
+      AI__Provider: "${AI__Provider:-Ollama}"
+      AI__EmbeddingProvider: "${AI__EmbeddingProvider:-Ollama}"
+      AI__Timeout:
+      AI__Retry__MaxRetries:
+      AI__Retry__BaseDelayMs:
+      AI__Retry__MaxDelayMs:
+      AI__Retry__JitterFactor:
+      AI__Ollama__Endpoint: "${AI__Ollama__Endpoint:-http://ollama:11434/v1}"
+      AI__Ollama__Model:
+      AI__Ollama__EmbeddingModel:
+      AI__Ollama__EmbeddingDimensions:
+      AI__AzureAI__Endpoint:
+      AI__AzureAI__Model:
+      AI__AzureAI__Region:
+      AI__AzureAI__EmbeddingModel:
+      AI__AzureAI__EmbeddingDimensions:
+      AI__OpenAI__Endpoint:
+      AI__OpenAI__Model:
+      AI__OpenAI__Region:
+      AI__OpenAI__EmbeddingModel:
+      AI__OpenAI__EmbeddingDimensions:
+      Knowledge__Provider: "${Knowledge__Provider:-InMemory}"
+      Knowledge__CollectionName:
       # External Billing provider (auto-activates Stripe when /run/secrets/Billing__Stripe__SecretKey is non-empty; otherwise safely disabled)
       Billing__Provider: "${Billing__Provider:-Stripe}"
     networks:
@@ -298,6 +312,12 @@ secrets:
     file: ./secrets/Oidc__Google__ClientId
   Oidc__Google__ClientSecret:
     file: ./secrets/Oidc__Google__ClientSecret
+  AI__AzureAI__ApiKey:
+    file: ./secrets/AI__AzureAI__ApiKey
+  AI__OpenAI__ApiKey:
+    file: ./secrets/AI__OpenAI__ApiKey
+  AI__Ollama__ApiKey:
+    file: ./secrets/AI__Ollama__ApiKey
   Translation__Google__Project:
     file: ./secrets/Translation__Google__Project
   Translation__Google__ServiceAccountJson:

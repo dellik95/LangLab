@@ -11,6 +11,6 @@ public interface IAiGatewayOptions : IPlanTokenLimits
     int DefaultMonthlyTokenLimit { get; }
     decimal DefaultMonthlySpendCapUsd { get; }
     string DefaultModel { get; }
-    int MinTimeoutSeconds => 0;
+    int Timeout { get; }
     AgentRuntimeOverride? GetAgentOverride(string agentKey);
 }

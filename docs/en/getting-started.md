@@ -65,7 +65,7 @@ Key environment variables:
 | `Speech__Provider` | `OpenAiCompatible` | `OpenAiCompatible` (local Piper) or `AzureSpeech` / `Disabled` |
 | `Smtp__Host` / `Smtp__Port` | `localhost` / `1025` | Local Mailpit SMTP catcher (Web UI: `http://localhost:8025`) |
 
-> **AI Provider Note:** By default, when `AiGateway:Provider` is not set to `AzureOpenAI` with an endpoint, the backend uses `MockLlmProvider` — all 8 AI Studio workspaces work out of the box locally without Azure OpenAI keys.
+> Docker Compose uses Ollama for chat and embeddings. The standalone API defaults to `AI:Provider=Mock` and `AI:EmbeddingProvider=None`. See the [local stack settings](../integrations-and-local-stack.md) for provider configuration.
 
 ### Step 2. Start Docker Infrastructure
 

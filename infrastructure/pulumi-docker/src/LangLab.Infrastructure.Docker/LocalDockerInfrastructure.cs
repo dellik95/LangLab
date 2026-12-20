@@ -460,16 +460,9 @@ public static class LocalDockerInfrastructure
 
             if (cfg.EnableOllama)
             {
-                appEnvs.Add("Ai__Provider=OpenAiCompatible");
-                appEnvs.Add("Ai__MinTimeoutSeconds=120");
-                appEnvs.Add("Ai__OpenAiCompatible__Endpoint=http://ollama:11434/v1");
-                appEnvs.Add("Ai__OpenAiCompatible__Model=langlab-chat");
-                appEnvs.Add("Ai__OpenAiCompatible__ApiKey=ollama");
-                appEnvs.Add("Ai__Embeddings__Provider=OpenAiCompatible");
-                appEnvs.Add("Ai__Embeddings__Endpoint=http://ollama:11434/v1");
-                appEnvs.Add("Ai__Embeddings__Model=langlab-embed");
-                appEnvs.Add("Ai__Embeddings__ApiKey=ollama");
-                appEnvs.Add("Ai__Embeddings__Dimensions=768");
+                appEnvs.Add("AI__Provider=Ollama");
+                appEnvs.Add("AI__EmbeddingProvider=Ollama");
+                appEnvs.Add("AI__Ollama__Endpoint=http://ollama:11434/v1");
                 appEnvs.Add("Knowledge__Provider=InMemory");
                 appEnvs.Add("Knowledge__CollectionName=knowledge");
             }

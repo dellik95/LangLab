@@ -14,7 +14,7 @@ using LangLab.Ai.Domain.Entities;
 using LangLab.Ai.Infrastructure.Persistence;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Options;
 
 namespace LangLab.Ai.Infrastructure.Translation;
 
@@ -106,16 +106,16 @@ public abstract class CloudTranslationProvider(IHttpClientFactory clients, AiDbC
 
 }
 
-public sealed class AzureTranslationProvider(IHttpClientFactory clients, AiDbContext db, IClock clock, IConfiguration config)
+public sealed class AzureTranslationProvider(IHttpClientFactory clients, AiDbContext db, IClock clock, IOptions<TranslationOptions> config)
     : CloudTranslationProvider(clients, db, clock)
 {
     public override string Name => TranslationProviderNames.Azure;
 
     protected override Task<HttpRequestMessage?> RequestAsync(IReadOnlyList<TranslateTextRequest> inputs, TranslationProviderSettings settings, CancellationToken ct)
     {
-        var key = config[AiProviderRegistration.AzureTranslationKey];
+        var key = config.Value.Azure.Key;
         if (string.IsNullOrWhiteSpace(key)) return Task.FromResult<HttpRequestMessage?>(null);
-        var region = string.IsNullOrEmpty(settings.Region) ? config["Translation:Azure:Region"] : settings.Region;
+        var region = string.IsNullOrEmpty(settings.Region) ? config.Value.Azure.Region : settings.Region;
         var endpoint = TranslationEndpoints.Resolve(Name, settings.Endpoint);
         var message = new HttpRequestMessage(HttpMethod.Post,
             $"{endpoint}/translate?api-version=3.0&from={Uri.EscapeDataString(inputs[0].SourceLanguage)}&to={Uri.EscapeDataString(inputs[0].TargetLanguage)}")
@@ -131,7 +131,7 @@ public sealed class AzureTranslationProvider(IHttpClientFactory clients, AiDbCon
         values[0].TryGetProperty("text", out var text) && text.ValueKind == JsonValueKind.String ? text.GetString() : null;
 }
 
-public sealed class GoogleTranslationToken(IConfiguration config) : ITokenAccess
+public sealed class GoogleTranslationToken(IOptions<TranslationOptions> config) : ITokenAccess
 {
     private ITokenAccess? credential;
 
@@ -139,7 +139,7 @@ public sealed class GoogleTranslationToken(IConfiguration config) : ITokenAccess
     {
         if (credential is null)
         {
-            var secret = config["Translation:Google:ServiceAccountJson"];
+            var secret = config.Value.Google.ServiceAccountJson;
             var loaded = string.IsNullOrWhiteSpace(secret) ? await GoogleCredential.GetApplicationDefaultAsync(cancellationToken)
                 : CredentialFactory.FromJson<ServiceAccountCredential>(secret).ToGoogleCredential();
             Interlocked.CompareExchange(ref credential, loaded.CreateScoped("https://www.googleapis.com/auth/cloud-translation"), null);
@@ -148,15 +148,15 @@ public sealed class GoogleTranslationToken(IConfiguration config) : ITokenAccess
     }
 }
 
-public sealed class GoogleTranslationProvider(IHttpClientFactory clients, AiDbContext db, IClock clock, IConfiguration config, ITokenAccess credential)
+public sealed class GoogleTranslationProvider(IHttpClientFactory clients, AiDbContext db, IClock clock, IOptions<TranslationOptions> config, ITokenAccess credential)
     : CloudTranslationProvider(clients, db, clock)
 {
     public override string Name => TranslationProviderNames.Google;
     protected override async Task<HttpRequestMessage?> RequestAsync(IReadOnlyList<TranslateTextRequest> inputs, TranslationProviderSettings settings, CancellationToken ct)
     {
-        var project = config[AiProviderRegistration.GoogleProjectKey];
+        var project = config.Value.Google.Project;
         if (string.IsNullOrWhiteSpace(project)) return null;
-        var location = string.IsNullOrEmpty(settings.Region) ? "europe-west1" : settings.Region;
+        var location = string.IsNullOrEmpty(settings.Region) ? config.Value.Google.Location : settings.Region;
         var token = await credential.GetAccessTokenForRequestAsync(cancellationToken: ct);
         var message = new HttpRequestMessage(HttpMethod.Post,
             $"{TranslationEndpoints.Resolve(Name, settings.Endpoint)}/v3/projects/{Uri.EscapeDataString(project)}/locations/{Uri.EscapeDataString(location)}:translateText")

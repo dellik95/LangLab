@@ -509,7 +509,12 @@ Value = "365",
             });
             apiEnv.Add(new App.Inputs.EnvironmentVarArgs
             {
-                Name = "Knowledge__EmbeddingDeployment",
+                Name = "AI__EmbeddingProvider",
+                Value = "AzureAI",
+            });
+            apiEnv.Add(new App.Inputs.EnvironmentVarArgs
+            {
+                Name = "AI__AzureAI__EmbeddingModel",
                 Value = embeddingName,
             });
         }
@@ -674,22 +679,22 @@ Value = "365",
         {
             apiEnv.Add(new App.Inputs.EnvironmentVarArgs
             {
-                Name = "Ai__Provider",
-                Value = "AzureOpenAI",
+                Name = "AI__Provider",
+                Value = "AzureAI",
             });
             apiEnv.Add(new App.Inputs.EnvironmentVarArgs
             {
-                Name = "Ai__AzureOpenAI__Endpoint",
+                Name = "AI__AzureAI__Endpoint",
                 Value = azureOpenAiEndpoint,
             });
             apiEnv.Add(new App.Inputs.EnvironmentVarArgs
             {
-                Name = "Ai__AzureOpenAI__DeploymentName",
+                Name = "AI__AzureAI__Model",
                 Value = azureOpenAiDeployment,
             });
             apiEnv.Add(new App.Inputs.EnvironmentVarArgs
             {
-                Name = "Ai__AzureOpenAI__Region",
+                Name = "AI__AzureAI__Region",
                 Value = azureOpenAiRegion,
             });
         }
@@ -713,7 +718,7 @@ Value = "365",
             });
             apiEnv.Add(new App.Inputs.EnvironmentVarArgs
             {
-                Name = "Ai__AzureOpenAI__ApiKey",
+                Name = "AI__AzureAI__ApiKey",
                 SecretRef = "azure-openai-key",
             });
         }

@@ -22,7 +22,7 @@ public sealed class OnboardingPlacementTests
         await using var app = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
         {
             builder.UseSetting("ConnectionStrings:DefaultConnection", sql.GetConnectionString());
-            builder.UseSetting("Ai:Provider", Environment.GetEnvironmentVariable("LANGLAB_LIVE_PLACEMENT") == "1" ? "AzureOpenAI" : "Mock");
+            builder.UseSetting("AI:Provider", Environment.GetEnvironmentVariable("LANGLAB_LIVE_PLACEMENT") == "1" ? "AzureAI" : "Mock");
         });
         var user = Guid.NewGuid();
         PlacementAttemptDto attempt;
