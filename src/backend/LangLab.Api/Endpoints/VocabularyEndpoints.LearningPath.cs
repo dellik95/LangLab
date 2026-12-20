@@ -46,7 +46,7 @@ public static partial class VocabularyEndpoints
             string? courseSlug,
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
-            GetLearningPathQueryHandler handler,
+            LearningPathReader reader,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId)
@@ -55,7 +55,7 @@ public static partial class VocabularyEndpoints
             }
 
             var context = await contextReader.GetAsync(userId, language, ct);
-            var dto = await handler.HandleAsync(userId, context.ActiveTargetLanguage, courseSlug, ct);
+            var dto = await reader.ReadAsync(userId, context.ActiveTargetLanguage, courseSlug, ct);
             return Results.Ok(dto);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
@@ -66,7 +66,7 @@ public static partial class VocabularyEndpoints
         app.MapGet(CoursePathRoute, async (
             Guid id,
             ICurrentUser currentUser,
-            GetCoursePathQueryHandler handler,
+            LearningPathReader reader,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -75,7 +75,7 @@ public static partial class VocabularyEndpoints
                 return Results.Unauthorized();
             }
 
-            var outcome = await handler.HandleAsync(userId, id, ct);
+            var outcome = await reader.ReadCourseAsync(userId, id, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)

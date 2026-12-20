@@ -1,3 +1,4 @@
+using LangLab.Content.Application.Import;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.Content.Application.Languages;
 
@@ -9,7 +10,7 @@ public sealed class ContentImportEngine(
     TimeProvider timeProvider)
 {
     public async Task<ImportSummaryReport> RunAsync(
-        IContentSourceAdapter adapter,
+        IContentPackageReader reader,
         string sourcePath,
         string targetLanguage,
         bool dryRun,
@@ -18,7 +19,7 @@ public sealed class ContentImportEngine(
         CancellationToken cancellationToken = default)
     {
         ImportSummaryReport Invalid(string message) =>
-            new(adapter.AdapterName, targetLanguage, dryRun, 0, 0, 0, 0, 0, 0, [], [message]);
+            new(reader.SourceName, targetLanguage, dryRun, 0, 0, 0, 0, 0, 0, [], [message]);
 
         var language = await languageValidator.ValidateActiveLanguageAsync(targetLanguage, cancellationToken);
         if (language.Value is DomainFailure failure)
@@ -26,19 +27,35 @@ public sealed class ContentImportEngine(
 
         try
         {
-            var courses = await adapter.ReadAsync(sourcePath, targetLanguage, cancellationToken);
+            var courses = await reader.ReadAsync(sourcePath, targetLanguage, cancellationToken);
             var filtered = !string.IsNullOrWhiteSpace(levelFilter) &&
                 !string.Equals(levelFilter.Trim(), "all", StringComparison.OrdinalIgnoreCase);
             if (filtered)
                 courses = courses.Where(c => c.LevelCode.Equals(levelFilter!.Trim(), StringComparison.OrdinalIgnoreCase))
                     .Select(c => c with { ArchiveSourceKeys = [] }).ToArray();
 
-            var planner = new ContentImportPlanner(repository, timeProvider.GetUtcNow(), publishImported);
-            var plan = await planner.BuildAsync(courses, targetLanguage, cancellationToken);
-            if (!dryRun)
-                await repository.ExecuteAtomicallyAsync(plan.ApplyAsync, cancellationToken);
+            var now = timeProvider.GetUtcNow();
+            var images = new PackageImages();
+            courses = await images.BindAsync(repository, courses, sourcePath, targetLanguage, now, cancellationToken);
+            var plan = await new ContentImportPlanner(repository, now, publishImported)
+                .BuildAsync(courses, targetLanguage, cancellationToken);
+            images.Additions.RemoveAll(asset => !plan.ImageIds.Contains(asset.Id));
+            LessonEnrichmentReport? enrichment = null;
+            async Task StageAssets(CancellationToken ct)
+            {
+                enrichment = await repository.StageAssetsAsync(targetLanguage, plan.Lessons, images.Additions, dryRun, ct);
+            }
 
-            return plan.Report(adapter.AdapterName, targetLanguage, dryRun);
+            if (dryRun) await StageAssets(cancellationToken);
+            else
+            {
+                plan.Add(StageAssets);
+                await repository.ExecuteAtomicallyAsync(plan.ApplyAsync, cancellationToken);
+            }
+            return plan.Report(reader.SourceName, targetLanguage, dryRun) with
+            {
+                Enrichment = enrichment, CreatedImages = images.Additions.Count
+            };
         }
         catch (Exception ex) when (ex is InvalidDataException or FileNotFoundException or System.Text.Json.JsonException)
         {

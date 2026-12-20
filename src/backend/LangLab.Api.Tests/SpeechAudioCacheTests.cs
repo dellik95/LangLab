@@ -102,16 +102,16 @@ public sealed class SpeechAudioCacheTests
         {
             ["ConnectionStrings:SpeechBlobs"] = $"DefaultEndpointsProtocol=http;AccountName=speechtests;AccountKey={key};BlobEndpoint={endpoint}"
         }).Build();
-        var blobs = new AzureSpeechBlobStore(config);
+        var blobs = new AzureSpeechBlobStore(Options.Create(new SpeechOptions { BlobConnectionString = config.GetConnectionString("SpeechBlobs") }));
         using var player = new HttpClient();
         var dbOptions = new DbContextOptionsBuilder<ContentDbContext>().UseSqlServer(sql.GetConnectionString()).Options;
         await using var seed = new ContentDbContext(dbOptions);
         await seed.Database.MigrateAsync();
         var provider = SpeechProviderKind.OpenAiCompatible;
         var voice = SpeechOptions.DefaultPiperSpanishVoice;
-        var legacyHash = SpeechSynthesisService.ComputeContentHash("es-ES", voice, "Hola");
-        byte[] legacyAudio = [1, 2, 3];
-        seed.SpeechAudioAssets.Add(SpeechAudioAsset.Create(legacyHash, "es-ES", voice, "Hola", "audio/mpeg", legacyAudio, provider.ToString(), DateTimeOffset.UtcNow));
+        var contentHash = SpeechSynthesisService.ComputeContentHash(provider.ToString(), "es-ES", voice, "Hola");
+        byte[] cachedAudio = [1, 2, 3];
+        seed.SpeechAudioAssets.Add(SpeechAudioAsset.Create(contentHash, "es-ES", voice, "Hola", "audio/mpeg", cachedAudio, provider.ToString(), DateTimeOffset.UtcNow));
         await seed.SaveChangesAsync();
 
         var handler = new CountingTtsHttpHandler();
@@ -133,13 +133,13 @@ public sealed class SpeechAudioCacheTests
             return await response.Content.ReadAsByteArrayAsync();
         }
 
-        Assert.Equal(legacyAudio, await ReadAsync("Hola", provider));
+        Assert.Equal(cachedAudio, await ReadAsync("Hola", provider));
         Assert.Equal(0, handler.CallCount);
         var results = await Task.WhenAll(Enumerable.Range(0, 6).Select(_ => ReadAsync("Nueva frase", provider)));
         Assert.All(results, result => Assert.Equal(results[0], result));
         Assert.Equal(1, handler.CallCount);
         var differentProvider = await ReadAsync("Hola", SpeechProviderKind.AzureSpeech);
-        Assert.NotEqual(legacyAudio, differentProvider);
+        Assert.NotEqual(cachedAudio, differentProvider);
         Assert.Equal(differentProvider, await ReadAsync("Hola", SpeechProviderKind.AzureSpeech));
         Assert.Equal(2, handler.CallCount);
         Assert.Equal(3, await seed.SpeechAudioAssets.CountAsync());

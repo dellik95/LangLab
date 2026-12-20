@@ -1,3 +1,4 @@
+using LangLab.Billing.Contracts;
 using LangLab.Ai.Application.Roleplay.Sessions;
 using LangLab.Ai.Application.Roleplay.Summary;
 using LangLab.Ai.Application.Roleplay.Turns;
@@ -47,7 +48,6 @@ public sealed class RoleplayAndWritingReviewTests
             Provider = "Mock",
             Region = "swedencentral",
             EnforceEuResidency = true,
-            DefaultMonthlyTokenLimit = 100_000,
             DefaultMonthlySpendCapUsd = 5.00m
         };
         var mock = new MockLlmProvider();
@@ -56,7 +56,7 @@ public sealed class RoleplayAndWritingReviewTests
         var roleplayRepo = new EfRoleplayRepository(db);
         var writingRepo = new EfWritingReviewRepository(db);
 
-        var runner = new AgentRunner(
+        var runner = new AgentRunner(new PlanTokenLimits { Pro = 100_000, Ultra = 300_000, Team = 500_000 },
             aiRepo,
             mock,
             new RuleBasedAiContentModerator(),

@@ -60,7 +60,10 @@ public interface IStudentProgressRepository
         DateOnly toLocalDateInclusive,
         CancellationToken cancellationToken = default);
 
-    Task<bool> HasXpTransactionAsync(
+    async Task<bool> HasXpTransactionAsync(Guid userId, string eventKey, CancellationToken cancellationToken = default) =>
+        await GetAwardedXpAsync(userId, eventKey, cancellationToken) is not null;
+
+    Task<int?> GetAwardedXpAsync(
         Guid userId,
         string eventKey,
         CancellationToken cancellationToken = default);

@@ -20,6 +20,7 @@ public static class PlacementEndpoints
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
             StartOrResumePlacementAttemptCommandHandler handler,
+            HttpContext http,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId)
@@ -35,8 +36,8 @@ public static class PlacementEndpoints
                 Goals = req.Goals is { Count: > 0 } ? req.Goals : ctx.Goals
             };
 
-            var dto = await handler.HandleAsync(userId, req, ct);
-            return Results.Ok(dto);
+            var result = await handler.HandleAsync(userId, req, ct);
+            return result.ToHttpResult(http, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)
         .WithName("StartAdaptivePlacement")

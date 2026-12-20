@@ -28,10 +28,10 @@ public static class TranslationAdministration
         group.MapGet("/providers", (GetTranslationProvidersQueryHandler handler, CancellationToken ct) => handler.HandleAsync(ct));
         group.MapPut("/providers/{name}", async (string name, TranslationProviderUpdate input, SetTranslationProviderCommandHandler handler,
             HttpContext http, CancellationToken ct) => (await handler.HandleAsync(name, input, http.GetRequiredUserId(), ApiOutcomeMapper.ResolveTraceId(http), ct)).ToHttpResult(http, Results.NoContent));
-        group.MapPost("/providers/{name}/test", async (string name, HttpContext http, GenerateTranslationCommandHandler handler, CancellationToken ct) =>
+        group.MapPost("/providers/{name}/test", async (string name, HttpContext http, TranslationGeneration generator, CancellationToken ct) =>
         {
             var request = new TranslateTextRequest("en", "es", "Good morning", "A1", "", "en", Guid.NewGuid().ToString("N"));
-            var result = await handler.HandleAsync(http.GetRequiredUserId(), request, ApiOutcomeMapper.ResolveTraceId(http), name, ct);
+            var result = await generator.GenerateAsync(http.GetRequiredUserId(), request, ApiOutcomeMapper.ResolveTraceId(http), name, ct);
             return result.ToHttpResult(http, _ => Results.Ok(new { connected = true }));
         });
         group.MapGet("/usage", (GetTranslationUsageQueryHandler handler, CancellationToken ct) => handler.HandleAsync(ct));

@@ -291,8 +291,8 @@ services:
       AI__OpenAI__EmbeddingDimensions:
       Knowledge__Provider: "${Knowledge__Provider:-InMemory}"
       Knowledge__CollectionName:
-      # External Billing provider (auto-activates Stripe when /run/secrets/Billing__Stripe__SecretKey is non-empty; otherwise safely disabled)
-      Billing__Provider: "${Billing__Provider:-Stripe}"
+      # Select Stripe explicitly after configuring credentials.
+      Billing__Provider: "${Billing__Provider:-Disabled}"
     networks:
       - langlab-net
     healthcheck:

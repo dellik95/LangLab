@@ -15,7 +15,17 @@ public sealed class StudentRewards(
     internal const int SecondsPerMinute = (int)TimeSpan.SecondsPerMinute;
     internal readonly TimeProvider _timeProvider = timeProvider ?? TimeProvider.System;
 
-    internal async Task<(int XpAwarded, int DailyGoalBonusXp, int TotalXp, int CurrentStreak)> StageRewardedActivityAsync(
+    internal async Task<(int Xp, int Streak)> ReadTotalsAsync(Guid userId, LanguageCode language,
+        StudentLearningPreferences preferences, CancellationToken ct)
+    {
+        var stats = await repository.FindUserLanguageStatsAsync(userId, language, ct);
+        if (stats is null) return (0, 0);
+        var today = StreakCalculator.ToLocalDate(_timeProvider.GetUtcNow(), NormalizeTimezone(preferences.Timezone));
+        return (stats.TotalXp, StreakCalculator.ComputeEffectiveStreak(stats.LastActivityLocalDate,
+            stats.CurrentStreak, stats.StreakFreezes, today));
+    }
+
+    internal async Task<(int XpAwarded, int DailyGoalBonusXp, int TotalXp, int CurrentStreak, bool Replayed)> StageRewardedActivityAsync(
         Guid userId,
         Guid? lessonId,
         string targetLanguageCode,
@@ -35,13 +45,14 @@ public sealed class StudentRewards(
         var dailyGoalMinutes = NormalizeDailyGoal(preferences.DailyMinutes);
         var clampedDuration = Math.Clamp(durationSeconds, 0, ContentLimits.MaxActiveIntervalSeconds);
 
-        var alreadyRewarded = await repository.HasXpTransactionAsync(userId, xpEventKey, cancellationToken);
+        var priorAward = await repository.GetAwardedXpAsync(userId, xpEventKey, cancellationToken);
+        var alreadyRewarded = priorAward.HasValue;
         var stats = alreadyRewarded
             ? await repository.FindUserLanguageStatsAsync(userId, targetLanguage, cancellationToken)
             : await GetOrCreateStatsAsync(userId, targetLanguage, nowUtc, cancellationToken);
-        if (stats is null) return (0, 0, 0, 0);
+        if (stats is null) return (priorAward ?? 0, 0, 0, 0, alreadyRewarded);
 
-        var xpAwarded = 0;
+        var xpAwarded = priorAward ?? 0;
         var dailyGoalBonusXp = 0;
 
         if (!alreadyRewarded)
@@ -109,7 +120,7 @@ public sealed class StudentRewards(
             stats.StreakFreezes,
             localDate);
 
-        return (xpAwarded, dailyGoalBonusXp, stats.TotalXp, effectiveStreak);
+        return (xpAwarded, dailyGoalBonusXp, stats.TotalXp, effectiveStreak, alreadyRewarded);
     }
 
     internal async Task<RewardsSummaryDto> BuildRewardsSummaryAsync(

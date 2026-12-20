@@ -35,7 +35,7 @@ describe('Subscription Plan Entitlements & UI Feature Hiding', () => {
     });
 
     expect(store.planCode()).toBe(PLAN_CODES.free);
-    expect(store.isPremiumOrHigher()).toBe(false);
+    expect(store.hasPaidPlan()).toBe(false);
     expect(store.hasAnyAiEntitlement()).toBe(false);
     expect(store.hasSrsFlashcards()).toBe(false);
     expect(store.hasPracticeUnlimited()).toBe(false);
@@ -48,7 +48,7 @@ describe('Subscription Plan Entitlements & UI Feature Hiding', () => {
       .toEqual(['/app/ai-tutor', '/app/ai/translator']);
   });
 
-  it.each(['premium', 'pro', 'ultra'])('allows paid tools without team management for %s', (planCode) => {
+  it.each(['pro', 'ultra'])('allows paid tools without team management for %s', (planCode) => {
     TestBed.configureTestingModule({
       imports: [AiToolsNav],
       providers: [provideRouter([])],
@@ -56,22 +56,24 @@ describe('Subscription Plan Entitlements & UI Feature Hiding', () => {
 
     const store = TestBed.inject(SessionStore);
     store.setSession({
-      accessToken: 'token-premium',
+      accessToken: 'test-token',
       expiresAtUtc: '2026-12-03T00:00:00Z',
       user: {
-        id: 'u-premium',
-        email: 'premium@langlab.local',
-        displayName: 'Premium Learner',
+        id: 'u-paid',
+        email: 'test@example.com',
+        displayName: 'Paid Learner',
         roles: [IDENTITY_ROLES.student],
         uiLocale: 'uk',
         activeTargetLanguage: 'es',
         onboardingCompleted: true,
         planCode,
+        entitlements: Object.fromEntries(Object.values(ENTITLEMENT_KEYS)
+          .filter(key => key !== ENTITLEMENT_KEYS.teamManage).map(key => [key, true])),
       },
     });
 
-    expect(store.planCode()).toBe(planCode === 'premium' ? PLAN_CODES.pro : planCode);
-    expect(store.isPremiumOrHigher()).toBe(true);
+    expect(store.planCode()).toBe(planCode);
+    expect(store.hasPaidPlan()).toBe(true);
     expect(store.hasAnyAiEntitlement()).toBe(true);
     expect(store.hasSrsFlashcards()).toBe(true);
     expect(store.hasPracticeUnlimited()).toBe(true);
@@ -84,7 +86,23 @@ describe('Subscription Plan Entitlements & UI Feature Hiding', () => {
     expect(links.length).toBe(7);
   });
 
-  it('grants all entitlements to Administrators regardless of planCode', () => {
+  it('denies omitted grants even on the Team plan', () => {
+    const store = TestBed.inject(SessionStore);
+    store.setSession({
+      accessToken: 'test-token', expiresAtUtc: '2099-01-01T00:00:00Z',
+      user: {
+        id: 'owner', email: 'test@example.com', displayName: 'Owner', roles: [IDENTITY_ROLES.student],
+        uiLocale: 'uk', activeTargetLanguage: 'es', onboardingCompleted: true, planCode: PLAN_CODES.team,
+        entitlements: { [ENTITLEMENT_KEYS.aiTutor]: true },
+      },
+    });
+
+    expect(store.hasEntitlement(ENTITLEMENT_KEYS.aiTutor)).toBe(true);
+    expect(store.hasEntitlement(ENTITLEMENT_KEYS.teamManage)).toBe(false);
+    expect(store.hasEntitlement(ENTITLEMENT_KEYS.mobileOffline)).toBe(false);
+  });
+
+  it('uses effective Administrator grants independently of the subscription', () => {
     TestBed.configureTestingModule({});
     const store = TestBed.inject(SessionStore);
     store.setSession({
@@ -99,11 +117,13 @@ describe('Subscription Plan Entitlements & UI Feature Hiding', () => {
         activeTargetLanguage: 'es',
         onboardingCompleted: true,
         planCode: PLAN_CODES.free,
+        entitlements: { 'ai.tutor': true, 'team.manage': true },
       },
     });
 
-    expect(store.isPremiumOrHigher()).toBe(true);
+    expect(store.hasPaidPlan()).toBe(false);
     expect(store.hasAnyAiEntitlement()).toBe(true);
     expect(store.hasEntitlement(ENTITLEMENT_KEYS.teamManage)).toBe(true);
+    expect(store.hasOfflineAccess()).toBe(false);
   });
 });

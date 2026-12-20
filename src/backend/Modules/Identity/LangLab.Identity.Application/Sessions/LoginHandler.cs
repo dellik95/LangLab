@@ -1,3 +1,4 @@
+using LangLab.Billing.Contracts;
 using FluentValidation;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Application.Validation;

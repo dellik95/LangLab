@@ -1,22 +1,11 @@
 import { inject, Service, signal } from '@angular/core';
 import { Subject } from 'rxjs';
-import { AuthenticatedUserDto, ENTITLEMENT_KEYS, IDENTITY_ROLES, normalizePlan, PLAN_CODES, SessionStore } from '../session/session.store';
+import { AuthenticatedUserDto, ENTITLEMENT_KEYS, resolveEntitlement, SessionStore } from '../session/session.store';
 import { OfflineDatabase, STORE_CABINET_CACHE } from './offline-database';
 import type { OfflineSessionSnapshot } from './offline.models';
 
 const SESSION_SNAPSHOT_KEY = 'offline-session';
 const SESSION_TTL_MS = 14 * 24 * 60 * 60 * 1000;
-
-function hasUserOfflineEntitlement(user: AuthenticatedUserDto): boolean {
-  const isAdmin = user.roles.some(
-    (r) => r.toLowerCase() === IDENTITY_ROLES.administrator.toLowerCase(),
-  );
-  if (isAdmin) return true;
-  if (user.entitlements && Object.prototype.hasOwnProperty.call(user.entitlements, ENTITLEMENT_KEYS.mobileOffline)) {
-    return Boolean(user.entitlements[ENTITLEMENT_KEYS.mobileOffline]);
-  }
-  return normalizePlan(user.planCode) !== PLAN_CODES.free;
-}
 
 @Service()
 export class OfflineSessionCache {
@@ -31,7 +20,7 @@ export class OfflineSessionCache {
   }
 
   async saveOfflineSessionSnapshot(user: AuthenticatedUserDto): Promise<void> {
-    if (!hasUserOfflineEntitlement(user)) {
+    if (!resolveEntitlement(user, ENTITLEMENT_KEYS.mobileOffline)) {
       await this.clearAllPrivateData();
       return;
     }
@@ -49,7 +38,7 @@ export class OfflineSessionCache {
     const snapshot = await this.getCacheRecord<OfflineSessionSnapshot>(SESSION_SNAPSHOT_KEY);
     if (!snapshot) return null;
 
-    if (Date.now() > Date.parse(snapshot.expiresAtUtc) || !hasUserOfflineEntitlement(snapshot.user)) {
+    if (Date.now() > Date.parse(snapshot.expiresAtUtc) || !resolveEntitlement(snapshot.user, ENTITLEMENT_KEYS.mobileOffline)) {
       await this.clearAllPrivateData();
       return null;
     }

@@ -47,7 +47,6 @@ public static class DependencyInjection
 
         var ai = configuration.GetSection(AiGatewayOptions.SectionName);
         services.AddOptionsWithValidateOnStart<AiGatewayOptions, ValidateAiGatewayOptions>().Bind(ai);
-        services.AddSingleton<IPlanTokenLimits>(sp => sp.GetRequiredService<IAiGatewayOptions>());
         services.AddSingleton<IAiGatewayOptions>(sp => sp.GetRequiredService<IOptions<AiGatewayOptions>>().Value);
 
         var connectionString = LangLabDbContextExtensions.ResolveConnectionString(configuration);

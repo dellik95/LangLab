@@ -15,7 +15,7 @@ public sealed class IdentityDbContextFactory : IDesignTimeDbContextFactory<Ident
     public IdentityDbContext CreateDbContext(string[] args)
     {
         var optionsBuilder = new DbContextOptionsBuilder<IdentityDbContext>();
-        var connectionString = Environment.GetEnvironmentVariable("LANGLAB_CONNECTION_STRING")
+        var connectionString = Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection")
             ?? DatabaseConfiguration.DesignTimeConnectionString;
 
         optionsBuilder.UseSqlServer(connectionString, sql =>

@@ -17,13 +17,6 @@ internal sealed class ValidateAiGatewayOptions : IValidateOptions<AiGatewayOptio
 
         if (options.DefaultMonthlySpendCapUsd < 0)
             errors.AddError("AI:DefaultMonthlySpendCapUsd cannot be negative.");
-        if (options.DefaultMonthlyTokenLimit <= 0)
-            errors.AddError("AI:DefaultMonthlyTokenLimit must be positive.");
-        if (options.UltraMonthlyTokenLimit <= options.DefaultMonthlyTokenLimit)
-            errors.AddError("AI:UltraMonthlyTokenLimit must exceed AI:DefaultMonthlyTokenLimit.");
-        if (options.TeamMonthlyTokenLimit <= options.UltraMonthlyTokenLimit)
-            errors.AddError("AI:TeamMonthlyTokenLimit must exceed AI:UltraMonthlyTokenLimit.");
-
         ValidateRetry(options.Retry, errors);
         ValidateProviders(options, errors);
         return errors.Build();

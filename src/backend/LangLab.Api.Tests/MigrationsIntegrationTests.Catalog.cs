@@ -16,6 +16,7 @@ using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
 using Xunit;
 
 namespace LangLab.Api.Tests;
@@ -33,7 +34,7 @@ public sealed partial class MigrationsIntegrationTests
         var dependencies = new ServiceCollection().AddLogging();
         dependencies.AddHybridCache();
         await using var services = dependencies.BuildServiceProvider();
-        await using var cache = new CatalogCache(new ConfigurationBuilder().Build(), services.GetRequiredService<HybridCache>(),
+        await using var cache = new CatalogCache(Options.Create(new CatalogCacheOptions()), services.GetRequiredService<HybridCache>(),
             NullLogger<CatalogCache>.Instance);
 
         var course = Assert.IsType<Course>(Course.Create(Slug.FromTrusted("coffee"), LanguageCode.FromTrusted("es"),
@@ -100,8 +101,12 @@ public sealed partial class MigrationsIntegrationTests
         }
         await using var first = Host();
         await using var second = Host();
-        await using var writes = new CatalogCache(config, first.GetRequiredService<HybridCache>(), NullLogger<CatalogCache>.Instance);
-        await using var reads = new CatalogCache(config, second.GetRequiredService<HybridCache>(), NullLogger<CatalogCache>.Instance);
+        await using var writes = new CatalogCache(
+            Options.Create(new CatalogCacheOptions { ConnectionString = config.GetConnectionString("Redis") }),
+            first.GetRequiredService<HybridCache>(), NullLogger<CatalogCache>.Instance);
+        await using var reads = new CatalogCache(
+            Options.Create(new CatalogCacheOptions { ConnectionString = config.GetConnectionString("Redis") }),
+            second.GetRequiredService<HybridCache>(), NullLogger<CatalogCache>.Instance);
         Assert.True(await reads.PingAsync(default));
         var options = new DbContextOptionsBuilder<ContentDbContext>().UseSqlServer(_sqlContainer.GetConnectionString(),
             sql => sql.MigrationsHistoryTable(ContentSchema.MigrationsHistoryTable, ContentSchema.Name)).Options;

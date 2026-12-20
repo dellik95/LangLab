@@ -17,5 +17,7 @@ public interface IPaymentGateway
         string returnUrl,
         CancellationToken cancellationToken = default);
 
+    Task<bool> ConfirmDeletionCancellationAsync(string subscriptionId, string customerId, CancellationToken ct);
+
     bool VerifyWebhookSignature(string rawPayload, string? signatureHeader);
 }

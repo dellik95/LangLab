@@ -10,7 +10,7 @@ namespace LangLab.Content.Application.Mistakes;
 public sealed class StartMicroSessionCommandHandler(
     IMistakeRepository mistakeRepository,
     IExerciseRepository exerciseRepository,
-    CreateCustomSessionFromExercisesCommandHandler practiceSessionHandler,
+    PracticeSessionCreator sessions,
     TimeProvider? timeProvider = null)
 {
     private readonly TimeProvider _timeProvider = timeProvider ?? TimeProvider.System;
@@ -62,7 +62,7 @@ public sealed class StartMicroSessionCommandHandler(
         }
 
         var nowUtc = _timeProvider.GetUtcNow();
-        return await practiceSessionHandler.HandleAsync(
+        return await sessions.CreateAsync(
             userId,
             lang,
             orderedExercises,

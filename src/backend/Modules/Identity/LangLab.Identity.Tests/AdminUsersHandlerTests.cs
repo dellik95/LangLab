@@ -39,11 +39,11 @@ public sealed class AdminUsersHandlerTests
     public void Temporary_plan_preserves_billing_and_expires_at_the_exact_deadline()
     {
         var now = DateTimeOffset.UtcNow;
-        Assert.Equal("team", User.ResolvePlan("premium", "team", now.AddSeconds(1), now));
-        Assert.Equal("pro", User.ResolvePlan("premium", "team", now, now));
-        Assert.Equal("team", User.ResolvePlan("team", "premium", now.AddDays(1), now));
-        Assert.Equal("pro", User.ResolvePlan("free", "premium", null, now));
-        Assert.Equal("ultra", User.ResolvePlan("ultra", "premium", null, now));
+        Assert.Equal("team", User.ResolvePlan("pro", "team", now.AddSeconds(1), now));
+        Assert.Equal("pro", User.ResolvePlan("pro", "team", now, now));
+        Assert.Equal("team", User.ResolvePlan("team", "pro", now.AddDays(1), now));
+        Assert.Equal("pro", User.ResolvePlan("free", "pro", null, now));
+        Assert.Equal("ultra", User.ResolvePlan("ultra", "pro", null, now));
         Assert.Equal("ultra", User.ResolvePlan("pro", "ultra", now.AddMinutes(1), now));
         Assert.Equal("pro", User.ResolvePlan("pro", "ultra", now, now));
     }

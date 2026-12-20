@@ -1,10 +1,7 @@
-using LangLab.Billing.Domain.Constants;
 using LangLab.Billing.Domain.Enums;
-using LangLab.Billing.Infrastructure.Gateways;
 using System.Diagnostics;
 using LangLab.Billing.Application;
 using LangLab.Billing.Application.Payments;
-using LangLab.Billing.Domain.Entities;
 using LangLab.Billing.Infrastructure.Persistence;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using Microsoft.EntityFrameworkCore;
@@ -45,7 +42,6 @@ public sealed class BillingPlanWorker(IServiceScopeFactory scopes, ILogger<Billi
         ct.ThrowIfCancellationRequested();
         var started = Stopwatch.GetTimestamp();
         List<Guid> pending;
-        List<Guid> legacy;
         List<Guid> cancellations;
         await using (var scope = scopes.CreateAsyncScope())
         {
@@ -67,22 +63,15 @@ public sealed class BillingPlanWorker(IServiceScopeFactory scopes, ILogger<Billi
                 .OrderBy(m => m.OccurredAtUtc).ThenBy(m => m.Id)
                 .Select(m => m.Id).Take(BatchSize).ToListAsync(ct);
 
-            // Recover receipts written before the transactional outbox was deployed.
-            legacy = await db.WebhookEvents.AsNoTracking()
-                .Where(e => e.Status == BillingWebhookEvent.PendingPlanSync && e.PendingPlanSubscriptionId != null
-                    && !db.OutboxMessages.Any(m => m.Id == e.Id))
-                .OrderBy(e => e.ProcessedAtUtc).ThenBy(e => e.Id)
-                .Select(e => e.Id).Take(BatchSize).ToListAsync(ct);
         }
 
         var delivered = 0;
-        foreach (var id in pending.Concat(legacy))
+        foreach (var id in pending)
         {
             ct.ThrowIfCancellationRequested();
             await using var scope = scopes.CreateAsyncScope();
             try
             {
-                if (legacy.Contains(id) && !await RecoverAsync(scope.ServiceProvider, id, ct)) continue;
                 var dispatcher = scope.ServiceProvider.GetRequiredService<IBillingPlanDispatcher>();
                 if (await dispatcher.TryDeliverAsync(id, ct)) delivered++;
             }
@@ -92,14 +81,15 @@ public sealed class BillingPlanWorker(IServiceScopeFactory scopes, ILogger<Billi
             }
         }
 
-        if (pending.Count + legacy.Count > 0)
+        if (pending.Count > 0)
             logger.LogInformation("Confirmed {Count} of {Total} billing messages in {Duration} ms",
-                delivered, pending.Count + legacy.Count, Stopwatch.GetElapsedTime(started).TotalMilliseconds);
+                delivered, pending.Count, Stopwatch.GetElapsedTime(started).TotalMilliseconds);
         foreach (var id in cancellations)
         {
             try
             {
-                await ConfirmCancellationAsync(id, ct);
+                await using var scope = scopes.CreateAsyncScope();
+                await scope.ServiceProvider.GetRequiredService<ConfirmCancellationCommandHandler>().HandleAsync(id, ct);
             }
             catch (Exception ex) when (!ct.IsCancellationRequested)
             {
@@ -117,51 +107,5 @@ public sealed class BillingPlanWorker(IServiceScopeFactory scopes, ILogger<Billi
         if (sub is null || !sub.ExpireGrace(now)) return;
         await repository.StagePlanChangeAsync(id, Guid.CreateVersion7(), now, ct);
         await repository.TrySaveSettlementAsync(ct);
-    }
-
-    private async Task ConfirmCancellationAsync(Guid id, CancellationToken ct)
-    {
-        await using var scope = scopes.CreateAsyncScope();
-        var services = scope.ServiceProvider;
-        var repository = services.GetRequiredService<IPaymentStore>();
-        var sub = await repository.FindSubscriptionByIdAsync(id, ct);
-        var now = services.GetRequiredService<IClock>().UtcNow;
-        if (sub?.CancellationRequestId is null || sub.NextCancellationAttemptUtc is not { } due || due > now) return;
-
-        // Advance the due date before I/O. Only the optimistic winner contacts the gateway.
-        sub.ScheduleCancellationRetry(now);
-        if (!await repository.TrySaveSettlementAsync(ct)) return;
-        var customer = await repository.FindCustomerByUserIdAsync(sub.UserId, ct);
-        if (sub.Provider == BillingProviders.Stripe && customer?.LinkedCustomerId(sub.Provider) is { } customerId &&
-            services.GetRequiredService<IPaymentGateway>() is StripePaymentGateway stripe &&
-            await stripe.ConfirmDeletionCancellationAsync(sub.ExternalSubscriptionId, customerId, ct))
-        {
-            sub.CancelImmediately(now);
-            await repository.TrySaveSettlementAsync(ct);
-        }
-        else
-        {
-            logger.LogWarning("Provider has not confirmed cancellation of subscription {Id} on attempt {Attempt}",
-                id, sub.CancellationAttempts);
-        }
-    }
-
-    private static async Task<bool> RecoverAsync(IServiceProvider services, Guid id, CancellationToken ct)
-    {
-        var db = services.GetRequiredService<BillingDbContext>();
-        var receipt = await db.WebhookEvents.FindAsync([id], ct);
-        if (receipt?.PendingPlanSubscriptionId is not { } subId) return false;
-        var repository = services.GetRequiredService<IPaymentStore>();
-        var subscription = await repository.FindSubscriptionByIdAsync(subId, ct);
-        if (subscription is null || subscription.Provider != receipt.Provider)
-        {
-            // No safe plan can be inferred from this legacy receipt.
-            receipt.RequireReconciliation();
-        }
-        else
-        {
-            await repository.StagePlanChangeAsync(subId, id, services.GetRequiredService<IClock>().UtcNow, ct);
-        }
-        return await repository.TrySaveSettlementAsync(ct) && subscription?.Provider == receipt.Provider;
     }
 }

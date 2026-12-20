@@ -31,7 +31,7 @@ public sealed class CompleteSrsSessionCommandHandler(StudentRewards rewards, ISt
                 userId, null, language, XpEventType.SrsSessionCompleted, XpRulesV1.SrsSessionCompletedXp,
                 $"srs-session:{key}", activityId, request.DurationSeconds, preferences, cancellationToken, hash);
 
-            if (result.XpAwarded == 0)
+            if (result.Replayed)
             {
                 var previous = await repository.FindActivityAsync(userId, activityId, cancellationToken);
                 if (previous?.PayloadHash is { } existing && existing != hash)
@@ -40,7 +40,7 @@ public sealed class CompleteSrsSessionCommandHandler(StudentRewards rewards, ISt
             }
             else if (!await repository.TrySaveProgressAsync(cancellationToken)) continue;
 
-            return new CompleteSrsSessionResponse(request.ReviewedCount, result.XpAwarded, result.DailyGoalBonusXp,
+            return new CompleteSrsSessionResponse(request.ReviewedCount, result.Replayed ? 0 : result.XpAwarded, result.DailyGoalBonusXp,
                 result.TotalXp, result.CurrentStreak);
         }
 

@@ -1,3 +1,4 @@
+using LangLab.Content.Application.Import;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Domain.Constants;
@@ -14,7 +15,8 @@ namespace LangLab.Content.Infrastructure.Persistence;
 /// </summary>
 public static class SpanishLexemeBankSeeder
 {
-    public static async Task<int> SeedAsync(ContentDbContext dbContext, CancellationToken cancellationToken = default)
+    public static async Task<int> SeedAsync(ContentDbContext dbContext, CancellationToken cancellationToken = default,
+        IReadOnlyList<ImportLesson>? package = null)
     {
         var normalizer = new SpanishTextNormalizer();
         var lang = LanguageCode.FromTrusted(SpanishLanguageSeed.Code);
@@ -33,7 +35,7 @@ public static class SpanishLexemeBankSeeder
             .Select(ll => ll.LexemeId)
             .ToHashSetAsync(cancellationToken);
 
-        var lessonsByLevel = await (
+        var lessonsByLevel = package is null ? await (
             from l in dbContext.Lessons.AsNoTracking()
             join m in dbContext.Modules.AsNoTracking() on l.ModuleId equals m.Id
             join c in dbContext.Courses.AsNoTracking() on m.CourseId equals c.Id
@@ -42,7 +44,8 @@ public static class SpanishLexemeBankSeeder
                   m.Status == PublicationStatus.Published &&
                   l.Status == PublicationStatus.Published
             orderby c.LevelCode, m.Position, l.Position
-            select new { c.LevelCode, l.Id }).ToListAsync(cancellationToken);
+            select new { c.LevelCode, l.Id }).ToListAsync(cancellationToken)
+            : package.Where(l => l.Published).Select(l => new { l.LevelCode, l.Id }).ToList();
 
         var a1Lessons = lessonsByLevel.Where(x => x.LevelCode == "A1").Select(x => x.Id).ToArray();
         var a2Lessons = lessonsByLevel.Where(x => x.LevelCode == "A2").Select(x => x.Id).ToArray();
@@ -56,8 +59,9 @@ public static class SpanishLexemeBankSeeder
             var d = defs[i];
             var norm = normalizer.Normalize(d.Lemma);
             var key = $"{norm}|{d.PartOfSpeech}";
-            var pool = d.LevelCode == "A2" && a2Lessons.Length > 0 ? a2Lessons : a1Lessons;
+            var pool = d.LevelCode == "A2" ? a2Lessons : a1Lessons;
 
+            if (package is not null && pool.Length == 0) continue;
             if (existingByKey.TryGetValue(key, out var existingLexemeId))
             {
                 if (pool.Length > 0 && !linkedLexemeIds.Contains(existingLexemeId))
@@ -91,7 +95,7 @@ public static class SpanishLexemeBankSeeder
             added++;
         }
 
-        if (added > 0 || linked > 0)
+        if (package is null && (added > 0 || linked > 0))
         {
             await dbContext.SaveChangesAsync(cancellationToken);
         }

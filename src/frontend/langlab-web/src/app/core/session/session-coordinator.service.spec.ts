@@ -15,13 +15,13 @@ import { AuthSessionDto, SessionStore } from './session.store';
 function login(id = 'alice', uiLocale = 'uk'): AuthSessionDto {
   return { accessToken: 'token-' + id, expiresAtUtc: '', user: {
     id, uiLocale, email: 'test@example.com', displayName: id, roles: ['Student'], activeTargetLanguage: 'es',
-    onboardingCompleted: true, planCode: 'premium',
+    onboardingCompleted: true, planCode: 'pro', entitlements: { 'mobile.offline': true },
   } };
 }
 
 function setup() {
   const writes: Subject<{ uiLocale: string; profileVersion: number }>[] = [];
-  const auth = { refresh: vi.fn(() => refresh), getMe: vi.fn(() => of({ ...login().user, planCode: 'free' })) };
+  const auth = { refresh: vi.fn(() => refresh), getMe: vi.fn(() => of({ ...login().user, planCode: 'free', entitlements: {} })) };
   const refresh = new Subject<AuthSessionDto>();
   const response = new Subject<UserProfileDto>();
   const patch = new Subject<UserProfileDto>();

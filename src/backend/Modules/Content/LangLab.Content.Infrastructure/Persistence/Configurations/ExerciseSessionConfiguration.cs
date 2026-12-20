@@ -17,6 +17,7 @@ internal sealed class ExerciseSessionConfiguration : IEntityTypeConfiguration<Ex
         entity.HasIndex(x => new { x.Status, x.CompletedAtUtc }).IncludeProperties(x => new { x.TargetLanguage, x.ScorePercent });
         entity.ToTable(TableName);
         entity.HasKey(x => x.Id);
+        entity.Property<byte[]>("RowVersion").IsRowVersion();
         entity.Property(x => x.TargetLanguage)
             .HasConversion(v => v.Value, v => LanguageCode.FromTrusted(v))
             .HasMaxLength(ContentLimits.LanguageCodeMaxLength)

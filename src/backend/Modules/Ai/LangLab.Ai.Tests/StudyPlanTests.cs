@@ -1,3 +1,4 @@
+using LangLab.Billing.Contracts;
 using LangLab.Ai.Application.Gateway;
 using LangLab.Ai.Application.Prompts;
 using LangLab.Ai.Application.Safety;
@@ -38,7 +39,7 @@ public sealed class StudyPlanTests
         var lessons = Enumerable.Range(1, 101).Select(index => new PublishedLessonRefDto(
             Guid.NewGuid(), Guid.NewGuid(), "course", "Course", $"Lección {index}", index == 101 ? "B1" : "A1", 8)).ToArray();
         var clock = new FixedClock(new DateTimeOffset(2026, 12, 2, 11, 0, 0, TimeSpan.Zero));
-        var runner = new AgentRunner(new EfAiRepository(db), new MockLlmProvider(), new RuleBasedAiContentModerator(),
+        var runner = new AgentRunner(new PlanTokenLimits { Pro = 100_000, Ultra = 300_000, Team = 500_000 }, new EfAiRepository(db), new MockLlmProvider(), new RuleBasedAiContentModerator(),
             new PromptTemplateRenderer(), new AiGatewayOptions { Provider = "Mock", Region = "swedencentral" },
             clock, NullLogger<AgentRunner>.Instance, new TestEntitlements());
         var service = new GenerateStudyPlanCommandHandler(runner, new EfStudyPlanRepository(db), new StubCatalogReader(lessons), clock);
@@ -63,7 +64,7 @@ public sealed class StudyPlanTests
 
         var clock = new FixedClock(new DateTimeOffset(2026, 12, 2, 11, 0, 0, TimeSpan.Zero));
         var options = new AiGatewayOptions { Provider = "Mock", Region = "swedencentral", EnforceEuResidency = true };
-        var runner = new AgentRunner(
+        var runner = new AgentRunner(new PlanTokenLimits { Pro = 100_000, Ultra = 300_000, Team = 500_000 },
             new EfAiRepository(db),
             new MockLlmProvider(),
             new RuleBasedAiContentModerator(),

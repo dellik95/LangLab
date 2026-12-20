@@ -16,21 +16,21 @@ describe('CheckoutAttempt', () => {
   });
 
   it('survives reloads and isolates accounts, plans and billing cycles', () => {
-    const first = new CheckoutAttempt().begin('buyer', 'premium', 'monthly');
+    const first = new CheckoutAttempt().begin('buyer', 'pro', 'monthly');
     const page = new CheckoutAttempt();
-    const retry = page.begin('buyer', 'premium', 'monthly');
+    const retry = page.begin('buyer', 'pro', 'monthly');
     expect(retry.key).toBe(first.key);
     const others = [
-      page.begin('other', 'premium', 'monthly'),
+      page.begin('other', 'pro', 'monthly'),
       page.begin('buyer', 'team', 'monthly'),
-      page.begin('buyer', 'premium', 'annual'),
+      page.begin('buyer', 'pro', 'annual'),
     ];
     expect(new Set([first.key, ...others.map(x => x.key)]).size).toBe(4);
     retry.finish();
-    const next = page.begin('buyer', 'premium', 'monthly');
+    const next = page.begin('buyer', 'pro', 'monthly');
     expect(next.key).not.toBe(retry.key);
     first.finish();
-    expect(new CheckoutAttempt().begin('buyer', 'premium', 'monthly').key).toBe(next.key);
+    expect(new CheckoutAttempt().begin('buyer', 'pro', 'monthly').key).toBe(next.key);
     for (const attempt of [...others, next]) attempt.finish();
   });
 });

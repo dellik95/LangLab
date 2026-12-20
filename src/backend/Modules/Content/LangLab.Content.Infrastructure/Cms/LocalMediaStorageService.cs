@@ -1,5 +1,5 @@
 using LangLab.Content.Application.Cms;
-using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Options;
 
 namespace LangLab.Content.Infrastructure.Cms;
 
@@ -8,17 +8,9 @@ public sealed class LocalMediaStorageService : IMediaStorageService
     private const int StreamBufferBytes = 81920;
     private readonly string _rootPath;
 
-    public static string ResolveRootPath(IConfiguration configuration)
+    public LocalMediaStorageService(IOptions<MediaOptions> options)
     {
-        var configured = configuration["Media:LocalStoragePath"];
-        return string.IsNullOrWhiteSpace(configured)
-            ? Path.Combine(AppContext.BaseDirectory, "App_Data", "media")
-            : configured;
-    }
-
-    public LocalMediaStorageService(IConfiguration configuration)
-    {
-        _rootPath = ResolveRootPath(configuration);
+        _rootPath = options.Value.LocalStoragePath;
         Directory.CreateDirectory(_rootPath);
     }
 

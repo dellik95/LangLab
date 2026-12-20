@@ -79,8 +79,8 @@ public sealed partial class BillingWebhookSqlTests : IClassFixture<BillingWebhoo
         var migrator = db.GetService<IMigrator>();
         await migrator.MigrateAsync(previous);
         var user = Guid.NewGuid();
-        var original = Subscription.CreatePending(user, "premium", BillingCycle.Monthly, StripeFixture.Provider, "cs_shared", clock.UtcNow);
-        var duplicate = Subscription.CreatePending(user, "premium", BillingCycle.Monthly, StripeFixture.Provider, "cs_shared", clock.UtcNow);
+        var original = Subscription.CreatePending(user, "pro", BillingCycle.Monthly, StripeFixture.Provider, "cs_shared", clock.UtcNow);
+        var duplicate = Subscription.CreatePending(user, "pro", BillingCycle.Monthly, StripeFixture.Provider, "cs_shared", clock.UtcNow);
         // The current EF model has columns that do not exist at this historical migration.
         foreach (var row in new[] { original, duplicate })
         {
@@ -200,7 +200,7 @@ public sealed partial class BillingWebhookSqlTests : IClassFixture<BillingWebhoo
     private async Task SeedCheckoutAsync(Guid user, string key)
     {
         await using var db = database.Open();
-        db.Subscriptions.Add(Subscription.CreatePending(user, "premium", BillingCycle.Monthly, StripeFixture.Provider, $"cs_{key}", clock.UtcNow));
+        db.Subscriptions.Add(Subscription.CreatePending(user, "pro", BillingCycle.Monthly, StripeFixture.Provider, $"cs_{key}", clock.UtcNow));
         await db.SaveChangesAsync();
     }
 

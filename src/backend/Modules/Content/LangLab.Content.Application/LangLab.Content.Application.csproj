@@ -10,6 +10,7 @@
     <ProjectReference Include="..\LangLab.Content.Domain\LangLab.Content.Domain.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="Placement/Banks/*.json" />
     <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
   </ItemGroup>
 </Project>

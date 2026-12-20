@@ -1,9 +1,10 @@
+using LangLab.Billing.Contracts;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using static LangLab.Billing.Application.BillingProjections;
 
 namespace LangLab.Billing.Application.Reporting;
 
-public sealed class GetPlansQueryHandler(IPlanTokenLimits limits, IBillingReports repository)
+public sealed class GetPlansQueryHandler(PlanTokenLimits limits, IBillingReports repository)
 {
     public async Task<IReadOnlyList<BillingPlanDto>> HandleAsync(CancellationToken cancellationToken = default)
     {

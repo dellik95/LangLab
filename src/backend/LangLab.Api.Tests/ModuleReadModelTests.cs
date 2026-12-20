@@ -26,9 +26,9 @@ public sealed class ModuleReadModelTests
         await sql.StartAsync();
         await using var app = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
             builder.UseSetting("ConnectionStrings:DefaultConnection", sql.GetConnectionString())
-                .UseSetting("Speech:Provider", "OpenAiCompatible")
-                .UseSetting("Speech:Endpoint", "invalid")
-                .UseSetting("Smtp:Port", "0")
+                .UseSetting("Speech:Provider", "Disabled")
+                .UseSetting("Smtp:Host", "127.0.0.1")
+                .UseSetting("Smtp:Port", "1")
                 .UseSetting("ConnectionStrings:Redis", ""));
         using var scope = app.Services.CreateScope();
         var services = scope.ServiceProvider;
@@ -44,7 +44,7 @@ public sealed class ModuleReadModelTests
         var report = await reader.GetHealthAsync(default);
         Assert.Equal(HealthStatusValues.Degraded, report.OverallStatus);
         Assert.Contains(report.Dependencies, d => d.Name == OptionalDependencyChecks.Speech
-            && d.Status == HealthStatusValues.Unconfigured);
+            && d.Status == HealthStatusValues.Disabled);
         using var client = app.CreateClient();
         using var ready = await client.GetAsync(ApiRoutes.HealthReady);
         Assert.True(ready.IsSuccessStatusCode);

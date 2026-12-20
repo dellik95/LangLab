@@ -362,7 +362,7 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
               THEN 0 ELSE 1 END AS [Value]
             """).SingleAsync());
         var user = User.Register(Email.FromTrusted("audit@example.org"), "hash", "Test", "uk", "es");
-        user.ChangePlan("premium");
+        user.ChangePlan("pro");
         identity.Users.Add(user);
         await identity.SaveChangesAsync();
 

@@ -14,14 +14,12 @@ using Microsoft.EntityFrameworkCore;
 const int ExitSuccess = 0;
 const int ExitFailure = 1;
 const string ConnectionEnvVar = "ConnectionStrings__DefaultConnection";
-const string LegacyConnectionEnvVar = "LANGLAB_CONNECTION_STRING";
 const string BootstrapEmailEnvVar = "BootstrapAdmin__Email";
 const string BootstrapPasswordEnvVar = "BootstrapAdmin__Password";
 const string BootstrapDisplayNameEnvVar = "BootstrapAdmin__DisplayName";
 
 var connectionString = args.FirstOrDefault(a => !a.StartsWith("--", StringComparison.Ordinal))
-    ?? Environment.GetEnvironmentVariable(ConnectionEnvVar)
-    ?? Environment.GetEnvironmentVariable(LegacyConnectionEnvVar);
+    ?? Environment.GetEnvironmentVariable(ConnectionEnvVar);
 
 if (string.IsNullOrWhiteSpace(connectionString))
 {
@@ -72,6 +70,7 @@ async Task ApplyIdentityAsync()
     await using (var identityDb = new IdentityDbContext(identityOptions))
     {
         await identityDb.Database.MigrateAsync();
+        await IdentityDataUpgrade.ApplyAsync(identityDb);
 
         var adminEmail = Environment.GetEnvironmentVariable(BootstrapEmailEnvVar);
         var adminPassword = Environment.GetEnvironmentVariable(BootstrapPasswordEnvVar);
@@ -113,6 +112,7 @@ async Task ApplyContentAsync()
     await using (var contentDb = new ContentDbContext(contentOptions))
     {
         await contentDb.Database.MigrateAsync();
+        await ContentDataUpgrade.ApplyAsync(contentDb);
         var seededExercises = await SpanishExerciseBankSeeder.SeedAsync(contentDb);
         if (seededExercises > 0)
         {
@@ -143,6 +143,7 @@ async Task ApplyAiAsync()
     await using (var aiDb = new AiDbContext(aiOptions))
     {
         await aiDb.Database.MigrateAsync();
+        await AiDataUpgrade.ApplyAsync(aiDb);
         var seededAgents = await AiAgentSeeder.SeedAsync(aiDb);
         if (seededAgents > 0)
         {
@@ -161,5 +162,6 @@ async Task ApplyBillingAsync()
     await using (var billingDb = new BillingDbContext(billingOptions))
     {
         await billingDb.Database.MigrateAsync();
+        await BillingDataUpgrade.ApplyAsync(billingDb);
     }
 }

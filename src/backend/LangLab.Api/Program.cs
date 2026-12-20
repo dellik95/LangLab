@@ -15,24 +15,11 @@ using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Infrastructure;
 using LangLab.Content.Infrastructure;
 using LangLab.Identity.Infrastructure;
-using LangLab.Identity.Infrastructure.Security;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Configuration.AddDockerSecrets();
-
-const int MinimumSigningKeyLength = 32;
-var jwtSigningKey = builder.Configuration[$"{JwtOptions.SectionName}:SigningKey"];
-if (!builder.Environment.IsDevelopment()
-    && !builder.Environment.IsEnvironment(ApiPipeline.TestingEnvironment)
-    && (string.IsNullOrWhiteSpace(jwtSigningKey)
-        || string.Equals(jwtSigningKey, JwtOptions.DefaultDevSigningKey, StringComparison.Ordinal)
-        || jwtSigningKey.Length < MinimumSigningKeyLength))
-{
-    throw new InvalidOperationException(
-        $"Jwt:SigningKey must be configured with a strong secret (>= {MinimumSigningKeyLength} characters) outside Development/Testing environments.");
-}
 
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {

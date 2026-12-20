@@ -3,7 +3,7 @@ import { user } from './catalog-fixture';
 import { learningOptions } from './learning-options';
 
 async function speakingApi(page: Page) {
-  const student = { ...user, planCode: 'premium', entitlements: { 'ai.pronunciation': true } };
+  const student = { ...user, planCode: 'pro', entitlements: { 'ai.pronunciation': true } };
   const path = '/api/ai/speech-attempts';
   const unexpected: string[] = [];
   await page.route('**/api/**', route => {
