@@ -458,11 +458,15 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
         var chunk = await ai.KnowledgeChunks.SingleAsync(c => c.LessonId == lessonId && c.IsActive);
         Assert.Single(await search.ResolveAsync([chunk.Id], chunk.TargetLanguage, false, 1, default));
         var lesson = await content.Lessons.SingleAsync(l => l.Id == lessonId);
-        lesson.Update("Lesson", "", "Updated theory", "Example", lesson.Position, PublicationStatus.Published, lesson.Version);
+        var longTheory = "Railway theory. " + string.Concat(Enumerable.Repeat("Travel vocabulary. ", 120)) + "Hotel reception.";
+        lesson.Update("Lesson", "", longTheory, "Example", lesson.Position, PublicationStatus.Published, lesson.Version);
         await content.SaveChangesAsync();
         Assert.Empty(await search.ResolveAsync([chunk.Id], chunk.TargetLanguage, false, 1, default));
         await reindex.HandleAsync(default);
         Assert.NotEmpty(await search.FullTextAsync("theory", chunk.TargetLanguage, false, 10, default));
+        var acrossChunks = await search.FullTextAsync("railway reception", chunk.TargetLanguage, false, 10, default);
+        var combined = Assert.Single(acrossChunks, hit => hit.LessonId == lessonId);
+        Assert.Equal(2, combined.Score);
         var module = await content.Modules.SingleAsync(m => m.Id == lesson.ModuleId);
         module.Archive();
         await content.SaveChangesAsync();

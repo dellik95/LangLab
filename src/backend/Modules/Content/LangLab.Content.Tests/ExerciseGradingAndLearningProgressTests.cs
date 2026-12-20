@@ -146,6 +146,19 @@ public sealed class ExerciseGradingAndLearningProgressTests
     }
 
     [Fact]
+    public async Task Latest_placement_does_not_infer_a_language_for_an_invalid_request()
+    {
+        var repo = new InMemoryPlacementRepo();
+        var user = Guid.NewGuid();
+        var start = new StartOrResumePlacementAttemptCommandHandler(repo, new TargetLanguageValidator(new PlacementLanguages()));
+        await start.HandleAsync(user, new("es", "uk"));
+        var latest = new GetLatestPlacementAttemptQueryHandler(repo);
+        Assert.NotNull(await latest.HandleAsync(user, "es"));
+        Assert.Null(await latest.HandleAsync(user, null));
+        Assert.Null(await latest.HandleAsync(user, "invalid!"));
+    }
+
+    [Fact]
     public async Task Placement_ProgressesFromCardsToWriting_AndReusesCompletedAssessment()
     {
         var repo = new InMemoryPlacementRepo();
