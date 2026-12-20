@@ -1,5 +1,5 @@
 import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { SessionStore, ENTITLEMENT_KEYS } from '../../../core/session/session.store';
 import { RouterLink } from '@angular/router';
 import { extractApiError } from '../../../core/api/api-error.model';
@@ -130,25 +130,35 @@ export class AiRagWorkflowPanelComponent {
   protected readonly topicQuery = signal('');
   protected readonly running = signal(false);
   protected readonly error = signal<string | null>(null);
-  protected readonly result = signal<ExplainAndPracticeWorkflowResponse | null>(null);
+  private readonly context = computed(() => ({
+    targetLanguage: this.session.learningContext()?.language ?? this.registry.defaultLanguage()?.code,
+    instructionLocale: this.i18n.locale(),
+    levelCode: this.level(),
+    searchOnly: this.searchOnly(),
+  }));
+  protected readonly result = linkedSignal<ExplainAndPracticeWorkflowResponse | null>(() => {
+    this.context();
+    return null;
+  });
 
   protected async runWorkflow(): Promise<void> {
-    const levelCode = this.level();
-    const targetLanguage = this.session.learningContext()?.language ?? this.registry.defaultLanguage()?.code;
+    const context = this.context();
+    const { levelCode, targetLanguage, instructionLocale } = context;
     if (!levelCode || !targetLanguage || this.topicQuery().trim().length < 3) return;
     this.running.set(true);
     this.error.set(null);
+    this.result.set(null);
     try {
       const res = await firstValueFrom(
         this.knowledgeApi.runExplainAndPractice({
           topicQuery: this.topicQuery().trim(),
           targetLanguage,
-          instructionLocale: this.i18n.locale(),
+          instructionLocale,
           levelCode,
           exerciseCount: 3,
         }),
       );
-      this.result.set(res);
+      if (context === this.context()) this.result.set(res);
     } catch (err: unknown) {
       this.error.set(extractApiError(err, 'Workflow error'));
     } finally {

@@ -49,6 +49,7 @@ function extractTokenFromBody(body: string, paramName = 'token'): string {
 
 test.describe('LangLab First MVP End-to-End Acceptance (#83 D04)', () => {
   test('Full Admin + Student lifecycle across SQL Server, Mailpit, API, and Angular SPA', async ({ page, request }) => {
+    test.setTimeout(180_000);
     const suffix = Date.now().toString(36);
     const courseSlug = `es-e2e-${suffix}`;
     const studentEmail = `student-${suffix}@langlab.test`;
@@ -124,7 +125,7 @@ test.describe('LangLab First MVP End-to-End Acceptance (#83 D04)', () => {
           headers: adminHeaders,
           data: {
             title: 'Знайомство іспанською',
-            summary: 'Базові привітання',
+            summary: `Базові привітання primos${suffix}`,
             theoryText: 'В іспанській мові питання починається з перевернутого знака питання ¿.',
             examplesText: '¡Hola! ¿Cómo te llamas?\nMe llamo Sofía y estudio español en España.',
             position: 1,
@@ -221,6 +222,46 @@ test.describe('LangLab First MVP End-to-End Acceptance (#83 D04)', () => {
 
     expect((await request.get(`${API_URL}/api/admin/users`, { headers: studentHeaders })).status()).toBe(403);
     expect((await request.get(`${API_URL}/api/lessons/${draftLesson.id}`, { headers: studentHeaders })).status()).toBe(404);
+
+    await test.step('knowledge follows editor changes and links to the current lesson for Free', async () => {
+      const report = API_URL + '/api/admin/ai/knowledge/report';
+      expect((await request.get(report, { headers: studentHeaders })).status()).toBe(403);
+      expect((await request.get(report, { headers: adminHeaders })).status()).toBe(200);
+      const search = async (query: string) => {
+        const response = await request.get(API_URL + '/api/ai/knowledge/search', {
+          headers: studentHeaders, params: { query, targetLanguage: 'es' },
+        });
+        expect(response.ok()).toBeTruthy();
+        return (await response.json() as { lessonId: string }[]).map(hit => hit.lessonId);
+      };
+      const awaitIndexed = (query: string) =>
+        expect.poll(() => search(query), { timeout: 75_000, intervals: [1000, 3000] }).toEqual([pubLesson.id]);
+      await awaitIndexed(`primos${suffix}`);
+      const endpoint = API_URL + '/api/admin/lessons/' + pubLesson.id;
+      const current = await request.get(endpoint, { headers: adminHeaders });
+      expect(current.ok()).toBeTruthy();
+      const { version } = await current.json();
+      const term = `saludos${suffix}`;
+      const edit = await request.put(endpoint, {
+        headers: adminHeaders,
+        data: {
+          title: 'Знайомство іспанською', summary: term, theoryText: 'Привітання іспанською',
+          examplesText: '¡Hola! ¿Cómo te llamas?', position: 1, status: 'Published', expectedVersion: version,
+        },
+      });
+      expect(edit.status()).toBe(200);
+      expect(await search(`primos${suffix}`)).toEqual([]);
+      await awaitIndexed(term);
+      await page.goto('/app/ai-tutor');
+      const panel = page.locator('ll-ai-rag-workflow-panel');
+      await panel.locator('input').fill(term);
+      await panel.locator('ll-button button').click();
+      const citation = panel.locator(`a[href="/app/lessons/${pubLesson.id}"]`);
+      await expect(citation).toHaveCount(1);
+      await citation.click();
+      await page.waitForURL(`**/app/lessons/${pubLesson.id}`);
+      await expect(page.getByText('¡Hola! ¿Cómo te llamas?', { exact: false }).first()).toBeVisible();
+    });
 
     // Two tabs may finish the same lesson before either has received a response.
     const progressUrl = `${API_URL}/api/lessons/${pubLesson.id}/progress`;

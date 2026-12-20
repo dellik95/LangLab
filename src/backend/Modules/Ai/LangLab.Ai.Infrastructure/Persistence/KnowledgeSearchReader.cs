@@ -25,11 +25,14 @@ public sealed class KnowledgeSearchReader(AiDbContext db, ILessonIndexSource cat
         if (indexed > 0)
         {
             ranked = await db.Database.SqlQuery<RankedChunk>($"""
-                SELECT TOP ({limit}) c.Id, ft.[RANK] AS Score
+                WITH candidates AS (
+                SELECT c.Id, ft.[RANK] AS Score,
+                    ROW_NUMBER() OVER (PARTITION BY c.LessonId ORDER BY ft.[RANK] DESC, c.Id) AS Position
                 FROM FREETEXTTABLE(ai.KnowledgeChunks, (Title, ContentText), {query}) ft
                 JOIN ai.KnowledgeChunks c ON c.Id = ft.[KEY]
                 WHERE c.IsActive = 1 AND c.TargetLanguage = {language} AND ({premium} = 1 OR c.Visibility = {PublicVisibility})
-                ORDER BY ft.[RANK] DESC, c.Id
+                )
+                SELECT TOP ({limit}) Id, Score FROM candidates WHERE Position = 1 ORDER BY Score DESC, Id
                 """).ToListAsync(ct);
         }
         else
@@ -39,11 +42,18 @@ public sealed class KnowledgeSearchReader(AiDbContext db, ILessonIndexSource cat
                 .Select(m => m.Value).Distinct().Take(MaxQueryWords);
             var tokens = JsonSerializer.Serialize(words);
             ranked = await db.Database.SqlQuery<RankedChunk>($"""
-                SELECT TOP ({limit}) c.Id, COUNT(*) AS Score
+                WITH matches AS (
+                SELECT c.Id, c.LessonId, COUNT(DISTINCT q.value) AS Score, COUNT(*) AS Frequency
                 FROM ai.KnowledgeChunks c CROSS APPLY OPENJSON(c.TokensJson) t
                 JOIN OPENJSON({tokens}) q ON t.value = q.value
                 WHERE c.IsActive = 1 AND c.TargetLanguage = {language} AND ({premium} = 1 OR c.Visibility = {PublicVisibility})
-                GROUP BY c.Id ORDER BY COUNT(*) DESC, c.Id
+                GROUP BY c.Id, c.LessonId
+                ), candidates AS (
+                SELECT Id, Score, Frequency,
+                    ROW_NUMBER() OVER (PARTITION BY LessonId ORDER BY Score DESC, Frequency DESC, Id) AS Position
+                FROM matches
+                )
+                SELECT TOP ({limit}) Id, Score FROM candidates WHERE Position = 1 ORDER BY Score DESC, Frequency DESC, Id
                 """).ToListAsync(ct);
         }
         var scores = ranked.ToDictionary(r => r.Id, r => r.Score);
@@ -64,15 +74,11 @@ public sealed class KnowledgeSearchReader(AiDbContext db, ILessonIndexSource cat
         await foreach (var lesson in catalog.ReadCandidateLessonsAsync(candidates.Select(g => g.Key).ToArray(), ct))
         {
             if (!lesson.Published || lesson.Language != language || !premium && lesson.Visibility != PublicVisibility) continue;
-            var hashes = chunker.SplitIntoChunks(lesson.Text)
-                .Select(part => KnowledgeChunker.Fingerprint(lesson.Language, lesson.Title, part))
-                .ToHashSet(StringComparer.Ordinal);
+            var document = KnowledgeDocument.From(lesson);
+            var hashes = document.Hashes(chunker.SplitIntoChunks(lesson.Text));
             foreach (var chunk in candidates[lesson.LessonId])
             {
-                if (chunk.CourseId == lesson.CourseId && chunk.RevisionId == lesson.RevisionId &&
-                    chunk.Title == lesson.Title && chunk.TextHash == KnowledgeChunker.Fingerprint(lesson.Language, chunk.Title, chunk.ContentText) &&
-                    chunk.LevelCode == lesson.Level && chunk.InstructionLocale == lesson.Locale &&
-                    chunk.Visibility == lesson.Visibility && hashes.Contains(chunk.TextHash))
+                if (document.MatchesMetadata(chunk) && document.MatchesText(chunk, hashes))
                     allowed.Add(chunk.Id);
             }
         }

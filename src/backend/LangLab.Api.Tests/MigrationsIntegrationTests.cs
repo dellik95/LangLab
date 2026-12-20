@@ -452,8 +452,7 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
         var catalog = new CatalogOperations(content);
         var search = new KnowledgeSearchReader(ai, catalog);
         var knowledge = new EfKnowledgeRepository(ai);
-        var synchronizer = new KnowledgeRetrievalService(knowledge, new TestClock(), search);
-        var reindex = new KnowledgeReindexHandler(catalog, synchronizer, knowledge);
+        var reindex = new KnowledgeReindexHandler(catalog, knowledge, new TestClock());
         await reindex.HandleAsync(default);
         var chunk = await ai.KnowledgeChunks.SingleAsync(c => c.LessonId == lessonId && c.IsActive);
         Assert.Single(await search.ResolveAsync([chunk.Id], chunk.TargetLanguage, false, 1, default));
