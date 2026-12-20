@@ -12,7 +12,6 @@ internal sealed record LessonActivityRewardItem(string EventKey, int Xp);
 internal static class LessonActivityXpExtractor
 {
     private const int MissionMinLength = 10;
-    private const int MinimumMatchPairs = 3;
     private const int MaxSections = 32;
     private const int MaxPromptExercises = 32;
     private const int MaxQuizQuestions = 40;
@@ -53,19 +52,17 @@ internal static class LessonActivityXpExtractor
                 }
             }
 
-            if (TryGetCompletedAnswers(root, "matchGameDone", "matchAttempt", out var matches) &&
-                matches.EnumerateObject().Count() >= MinimumMatchPairs &&
-                matches.EnumerateObject().All(pair => int.TryParse(pair.Name, out var index) && index > 0 &&
-                    pair.Value.ValueKind == JsonValueKind.Number && pair.Value.TryGetInt32(out var answer) && answer == index))
+            var matchDone = TryGetCompletedAnswers(root, "matchGameDone", "matchAttempt", out var matches);
+            var sentenceDone = TryGetCompletedAnswers(root, "sentenceGameDone", "sentenceAttempt", out var sentences);
+            if (matchDone || sentenceDone)
             {
-                items[$"{prefix}game:match"] = XpRulesV1.LessonGameXp;
-            }
-
-            if (TryGetCompletedAnswers(root, "sentenceGameDone", "sentenceAttempt", out var sentences) &&
-                sentences.EnumerateObject().All(answer => answer.Value.ValueKind == JsonValueKind.Object &&
-                    answer.Value.TryGetProperty("solved", out var solved) && solved.ValueKind == JsonValueKind.True))
-            {
-                items[$"{prefix}game:sentence"] = XpRulesV1.LessonGameXp;
+                foreach (var games in HandbookGames.PublishedVariants(content))
+                {
+                    if (matchDone && games.MatchesCompleted(matches))
+                        items[$"{prefix}game:match"] = XpRulesV1.LessonGameXp;
+                    if (sentenceDone && games.SentencesCompleted(sentences))
+                        items[$"{prefix}game:sentence"] = XpRulesV1.LessonGameXp;
+                }
             }
 
             if (content.TryGetProperty("practice", out var practice))
