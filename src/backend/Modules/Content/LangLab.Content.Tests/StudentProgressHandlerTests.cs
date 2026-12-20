@@ -146,12 +146,47 @@ public sealed class StudentProgressHandlerTests
         Assert.Equal(30, Assert.Single(repo.Progresses).ActiveDurationSec);
     }
 
+    [Theory]
+    [InlineData("""{"sections":[{}]}""", 0)]
+    [InlineData("""
+        {"sections":[{"letters":[{"word":"A","translation":"a"},{"word":"B","translation":"b"},
+            {"word":"C","translation":"c"},{"word":"D","translation":"d"}]}],
+         "practice":{"translations":[{"prompt":"First","solution":"One two three"},{"prompt":"Second","solution":"Four five six"}]}}
+        """, 0)]
+    [InlineData("""
+        {"sections":[{}],"localizations":{"en":{"reviewLists":[{"items":[
+            {"term":"One two three","meaning":"First"},{"term":"Four","meaning":"Next"},{"term":"Five","meaning":"Last"}]}]}}}
+        """, 2)]
+    public async Task Trainer_rewards_require_a_complete_game_in_a_published_variant(string content, int completedGames)
+    {
+        var lesson = BuildLessonMeta(Guid.NewGuid(), "Trainers", 1, 1) with { ContentJson = content };
+        var repo = new InMemoryStudentProgressRepository([lesson]);
+        var writer = new LessonProgressWriter(repo, new StudentRewards(repo), new LessonTestContext());
+        const string state = """
+            {"matchGameDone":true,"matchAttempt":{"answers":{"1":1,"2":2,"3":3}},
+             "sentenceGameDone":true,"sentenceAttempt":{"answers":{"0":{"solved":true}}}}
+            """;
+        var result = await writer.SaveAsync(Guid.NewGuid(),
+            new LessonChange(lesson.LessonId, 50, false, 0, "handbook-games", state, "game"), default);
+
+        Assert.Equal(completedGames * XpRulesV1.LessonGameXp, Assert.IsType<LessonWriteResult>(result.Value).Completion.XpAwarded);
+    }
+
     [Fact]
     public async Task RecordPositionAsync_CapsIdleSpikesDeduplicatesEventIdAndAwardsDailyGoalByPoints()
     {
         var lessonId = Guid.CreateVersion7();
         var userId = Guid.CreateVersion7();
-        var fakeRepo = new InMemoryStudentProgressRepository([BuildLessonMeta(lessonId, "Alfabeto", 1, 1)]);
+        var lesson = BuildLessonMeta(lessonId, "Alfabeto", 1, 1) with
+        {
+            ContentJson = """
+                {"sections":[{"id":"sec-1","blocks":[{"examples":[
+                    {"target":"Buenos días","translation":"Good morning"},{"target":"Hola","translation":"Hello"},
+                    {"target":"Hasta la vista","translation":"See you"}]}]}],
+                 "practice":{"gaps":[{},{}]},"quiz":[{"options":["a","b"]}]}
+                """
+        };
+        var fakeRepo = new InMemoryStudentProgressRepository([lesson]);
         var clock = new FixedTimeProvider(new DateTimeOffset(2026, 5, 10, 14, 0, 0, TimeSpan.Zero));
         var writer = new LessonProgressWriter(fakeRepo, new StudentRewards(fakeRepo, clock), new LessonTestContext(dailyGoalPoints: 30));
         var handler = new RecordPositionCommandHandler(writer);
