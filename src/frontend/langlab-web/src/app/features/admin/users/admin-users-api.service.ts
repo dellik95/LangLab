@@ -46,7 +46,7 @@ export interface AdminUserLanguageProfileDto {
   readonly levelScale: string;
   readonly levelCode: string | null;
   readonly onboardingStep: string;
-  readonly dailyMinutes: number;
+  readonly dailyGoalPoints: number;
   readonly completedAtUtc: string | null;
 }
 

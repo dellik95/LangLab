@@ -100,7 +100,7 @@ export class CourseDetailPage {
   );
 
   constructor() {
-    // Automatically cache & keep this course fresh offline for Pro/Premium users
+    // Refresh the course for users with offline access
     effect(() => {
       const currentCourse = this.course();
       const userId = this.session.user()?.id;

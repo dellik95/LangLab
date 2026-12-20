@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Infrastructure.Recovery;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Entities;
 using LangLab.Ai.Infrastructure.Persistence;
@@ -31,6 +32,73 @@ public sealed partial class MigrationsIntegrationTests
     private AiDbContext RecoveryAi() => new(new DbContextOptionsBuilder<AiDbContext>()
         .UseSqlServer(_sqlContainer.GetConnectionString(), sql =>
             sql.MigrationsHistoryTable(AiSchema.MigrationsHistoryTable, AiSchema.Name)).Options);
+
+    [Fact]
+    public async Task Module_data_upgrades_are_repeatable_and_leave_ambiguous_replies_and_real_customer_ids_intact()
+    {
+        await using var identity = RecoveryIdentity();
+        await using var content = new ContentDbContext(LearningOptions());
+        await using var ai = RecoveryAi();
+        await using var billing = new BillingDbContext(new DbContextOptionsBuilder<BillingDbContext>()
+            .UseSqlServer(_sqlContainer.GetConnectionString(),
+                sql => sql.MigrationsHistoryTable(BillingSchema.MigrationsHistoryTable, BillingSchema.Name)).Options);
+        await identity.Database.MigrateAsync();
+        await content.Database.MigrateAsync();
+        await ai.Database.MigrateAsync();
+        await billing.Database.MigrateAsync();
+        var now = DateTimeOffset.UtcNow;
+        var user = User.Register(Email.FromTrusted("test@example.com"), "hash", "Test", "en", "es");
+        identity.Users.Add(user);
+        identity.Entry(user).Property(x => x.PlanCode).CurrentValue = "premium";
+        identity.Entry(user).Property(x => x.ManualPlanCode).CurrentValue = "premium";
+        await identity.SaveChangesAsync();
+
+        var current = PlacementAttempt.Create(user.Id, LanguageCode.FromTrusted("es"), "uk", 0, "A2", 18, now);
+        var obsolete = PlacementAttempt.Create(Guid.NewGuid(), LanguageCode.FromTrusted("es"), "uk", 0, "A2", 8, now);
+        content.AddRange(current, obsolete);
+        await content.SaveChangesAsync();
+
+        var chat = AiConversation.Create(user.Id, "es", "uk", "A1", "tutor", "Test", now);
+        ai.AiConversations.Add(chat);
+        AiMessage AddPair(int index, string trace)
+        {
+            var question = AiMessage.CreateUser(chat.Id, index, "test", $"turn-{index}", now);
+            question.MarkCompleted(trace);
+            ai.AiMessages.AddRange(question, AiMessage.CreateAssistant(chat.Id, index + 1, "reply", "{}", "v1", "mock", trace, now));
+            return question;
+        }
+        var unique = AddPair(1, "unique");
+        AddPair(3, "shared");
+        AddPair(5, "shared");
+        await ai.SaveChangesAsync();
+
+        var pending = BillingCustomer.Create(user.Id, BillingProviders.Stripe, $"cus_{user.Id:N}"[..20],
+            "ES", null, "Test", "test@example.com", now);
+        var linked = BillingCustomer.Create(Guid.NewGuid(), BillingProviders.Stripe, "cus_0123456789abcdef",
+            "ES", null, "Test", "test@example.com", now);
+        billing.Customers.AddRange(pending, linked);
+        await billing.SaveChangesAsync();
+
+        for (var pass = 0; pass < 2; pass++)
+        {
+            await IdentityDataUpgrade.ApplyAsync(identity);
+            await ContentDataUpgrade.ApplyAsync(content);
+            await AiDataUpgrade.ApplyAsync(ai);
+            await BillingDataUpgrade.ApplyAsync(billing);
+        }
+
+        var account = await identity.Users.AsNoTracking().SingleAsync();
+        Assert.Equal("pro", account.PlanCode);
+        Assert.Equal("pro", account.ManualPlanCode);
+        Assert.Equal(1, (await content.Set<PlacementAttempt>().AsNoTracking().SingleAsync(x => x.Id == current.Id)).BankVersion);
+        Assert.Equal(PlacementAttemptStatus.Abandoned,
+            (await content.Set<PlacementAttempt>().AsNoTracking().SingleAsync(x => x.Id == obsolete.Id)).Status);
+        Assert.Equal(unique.Id, (await ai.AiMessages.AsNoTracking().SingleAsync(x => x.ReplyToMessageId != null)).ReplyToMessageId);
+        Assert.Equal(BillingCustomer.PendingReference(user.Id),
+            (await billing.Customers.AsNoTracking().SingleAsync(x => x.Id == pending.Id)).ExternalCustomerId);
+        Assert.Equal(linked.ExternalCustomerId,
+            (await billing.Customers.AsNoTracking().SingleAsync(x => x.Id == linked.Id)).ExternalCustomerId);
+    }
 
     [Fact]
     public async Task Recovery_tool_rechecks_learning_evidence_and_never_reduces_retained_totals()
@@ -72,6 +140,15 @@ public sealed partial class MigrationsIntegrationTests
         content.LearningActivities.Remove(second);
         await content.SaveChangesAsync();
         Assert.Equal(RecoveryStatus.NeedsReview, (await runner.RunAsync(target)).Status);
+        Assert.Equal(60, (await content.UserLanguageStats.AsNoTracking().SingleAsync()).TotalStudySeconds);
+
+        content.LearningActivities.AddRange(Study("study-3"), Study("study-4"));
+        await content.SaveChangesAsync();
+        var beforeDeletion = await runner.RunAsync(target);
+        Assert.Equal(RecoveryStatus.Preview, beforeDeletion.Status);
+        identity.DataRequests.Add(DataRequest.CreateDeletion(user.Id, now));
+        await identity.SaveChangesAsync();
+        Assert.Equal(RecoveryStatus.NeedsReview, (await runner.RunAsync(target, beforeDeletion.Confirmation)).Status);
         Assert.Equal(60, (await content.UserLanguageStats.AsNoTracking().SingleAsync()).TotalStudySeconds);
     }
 
@@ -141,7 +218,7 @@ public sealed partial class MigrationsIntegrationTests
         identity.Users.Add(user);
         await identity.SaveChangesAsync();
         identity.ChangeTracker.Clear();
-        var subscription = Subscription.CreatePending(user.Id, "premium", BillingCycle.Monthly, BillingProviders.Stripe, "cs_recovery", now);
+        var subscription = Subscription.CreatePending(user.Id, "pro", BillingCycle.Monthly, BillingProviders.Stripe, "cs_recovery", now);
         subscription.Activate("sub_pending_legacy", now, now.AddMonths(1), now);
         billing.Subscriptions.Add(subscription);
         await billing.SaveChangesAsync();

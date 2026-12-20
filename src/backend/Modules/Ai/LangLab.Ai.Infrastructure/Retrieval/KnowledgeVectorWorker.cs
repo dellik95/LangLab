@@ -3,16 +3,18 @@ using LangLab.Ai.Infrastructure.Options;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 
 namespace LangLab.Ai.Infrastructure.Retrieval;
 
-internal sealed class KnowledgeVectorWorker(IServiceScopeFactory scopes, KnowledgeVectorStoreOptions options, ILogger<KnowledgeVectorWorker> logger)
+internal sealed class KnowledgeVectorWorker(IServiceScopeFactory scopes, IOptions<KnowledgeVectorStoreOptions> settings, ILogger<KnowledgeVectorWorker> logger)
     : BackgroundService
 {
     private const int PageSize = KnowledgeVectorDelivery.PageSize;
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
+        var options = settings.Value;
         using var timer = new PeriodicTimer(options.SyncInterval);
         Guid? after = null;
         try

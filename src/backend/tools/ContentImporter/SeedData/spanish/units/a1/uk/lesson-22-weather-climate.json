@@ -1,0 +1,778 @@
+{
+  "place": "San Sebastián, España",
+  "heroImage": "/images/cities/san-sebastian.webp",
+  "estimatedMinutes": 45,
+  "xpReward": 90,
+  "objectives": [
+    "Запитувати про погоду (<code>¿Qué tiempo hace hoy?</code>) і описувати її за всіма трьома моделями: hace + іменник/градуси, <code>está</code> + прикметник, hay + видиме явище.",
+    "Правильно вживати безособові дієслова зі зміною кореня llover → llueve та nevar → nieva у теперішньому часі (Presente).",
+    "Безпомилково розрізняти 3-сторонній температурний контраст: tener <code>frío</code>/calor (людина), hace <code>frío</code>/calor (погода), estar <code>frío</code>/a / caliente (предмет, їжа, напій).",
+    "Читати прогноз погоди для різних міст Іспанії в теперішньому часі та поєднувати дати (L20), години (L21) і погоду (L22) у фінальному сценарії Модуля 07."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "Три моделі опису погоди та дієслова llover / nevar",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-time-weather-spain.webp",
+        "caption": "Різноманітний клімат Іспанії: від дощової півночі (Більбао, Сан-Себастьян) до спекотної Севільї та сніжних гір Гранади",
+        "altText": "Ілюстрація погоди, сонця, хмар і клімату різних регіонів Іспанії"
+      },
+      "notes": [
+        "В іспанській мові не існує одного універсального дієслова «бути» для всіх фраз про погоду. Натомість працюють три чіткі граматичні моделі (<code>hacer</code>, <code>estar</code>, <code>hay</code>) і два безособові дієслова (llover, nevar), які завжди стоять у 3-й особі однини (без особового займенника!). Головне питання про погоду завжди будується з hacer: <code>¿Qué tiempo hace hoy?</code> (Яка сьогодні погода?).",
+        "Модель 1 — HACE + іменник або температура: для загальних відчуттів погоди та градусів («hace sol, hace calor, hace <code>frío</code>, hace viento, hace fresco, hace buen tiempo, hace mal tiempo, hace 25 grados»). Зверніть увагу на усічення прикметників перед чоловічим іменником tiempo: buen tiempo (не <code>*bueno tiempo</code>) і mal tiempo (не <code>*malo tiempo</code>). Модель 2 — ESTÁ + прикметник: для стану неба й дня (<code>está despejado, está nublado, está lluvioso, está soleado</code>). Модель 3 — <strong>HAY</strong> + іменник (без означеного артикля): для наявності видимого явища (<code>hay nubes, hay niebla, hay tormenta, hay nieve</code>).",
+        "Дієслова опадів llover (дощити) і nevar (сніжити) мають зміну кореня, яку ми вже знаємо з Уроку 15: llover (o→ue) → llueve (<code>Llueve mucho en Bilbao</code>), nevar (e→ie) → nieva (<code>En invierno nieva en Granada</code>). На рівні A1 форма теперішнього часу Presente охоплює як регулярне явище («йде дощ восени»), так і дію прямо зараз («зараз іде дощ»), а також прогноз на завтра (<code>Mañana hace calor en Sevilla</code>).",
+        "Стежте за вибором mucho проти muy: перед іменниками після hace / hay вживаємо mucho/mucha/muchos/muchas (<code>hace mucho calor</code>, <code>hace mucho viento</code>, <code>hay mucha niebla</code>), після дієслів llueve / nieva — незмінне mucho / poco (<code>llueve mucho</code>), а перед прикметниками після <code>está</code> — muy (<code>está muy nublado</code>). Уникайте типових помилок: <code>*Es frío hoy</code> → <code>Hace frío hoy</code>, <code>*Hace nublado</code> → <code>Está nublado</code>, <code>*Hace muy calor</code> → <code>Hace mucho calor</code>, <code>*llove / *neva</code> → <code>llueve / nieva</code>. Також розрізняйте el tiempo (погода або час) і el clima (довготривалий клімат регіону; чоловічий рід!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Модель",
+            "Формула",
+            "Основні фрази (ES)",
+            "Українською"
+          ],
+          "rows": [
+            [
+              "1. HACE",
+              "hace + іменник / градуси",
+              "Hace sol / calor / frío / viento / fresco. Hace buen / mal tiempo. Hace 22 grados.",
+              "Сонячно / спекотно / холодно / вітряно / прохолодно. Гарна / погана погода. 22 градуси."
+            ],
+            [
+              "2. ESTÁ",
+              "está + прикметник",
+              "Está despejado / soleado. Está nublado / lluvioso.",
+              "Ясно / сонячно. Хмарно / дощиво."
+            ],
+            [
+              "3. HAY",
+              "hay + видиме явище",
+              "Hay nubes / niebla / tormenta. Hay mucho viento / nieve.",
+              "Є хмари / туман / гроза. Сильний вітер / є сніг."
+            ],
+            [
+              "4. Дієслова",
+              "llover (o→ue) / nevar (e→ie)",
+              "Llueve mucho / poco. En invierno nieva en Granada.",
+              "Іде сильний / слабкий дощ. Узимку в Гранаді йде сніг."
+            ]
+          ],
+          "readingColumns": [
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Qué tiempo hace hoy en Madrid? — Hoy hace sol y hace 20 grados.",
+          "Яка сьогодні погода в Мадриді? — Сьогодні сонячно і 20 градусів.",
+          "",
+          ""
+        ],
+        [
+          "En Bilbao normalmente está nublado y llueve mucho en otoño.",
+          "У Більбао зазвичай хмарно й восени часто йде дощ.",
+          "",
+          ""
+        ],
+        [
+          "Por la mañana hay niebla cerca del río, pero a mediodía está despejado.",
+          "Уранці біля річки туман, але опівдні ясно.",
+          "",
+          ""
+        ],
+        [
+          "Mañana hace mal tiempo y hay tormenta en Barcelona.",
+          "Завтра погана погода й гроза в Барселоні.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Іменник = hace + mucho; прикметник = está + muy",
+        "body": "Слова calor, <code>frío</code> і viento у погодних виразах — це іменники, тому кажемо <code>Hace mucho calor / Hace mucho viento</code> (ніколи не <code>*Está calor</code> і не <code>*Hace muy viento</code>!). Натомість nublado і despejado — прикметники, тому <code>Está muy nublado</code>."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Золотий 3-сторонній контраст: TENER проти HACER проти ESTAR",
+      "notes": [
+        "Ідею «холодно / тепло / спекотно / гаряче» в іспанській мові передають три абсолютно різні дієслова залежно від того, про кого чи про що йдеться: про людину, про погоду чи про предмет / їжу / напій. Чітке розмежування цієї трійки рятує від однієї з найчастіших і найнезручніших помилок початківців.",
+        "1) ЛЮДИНА відчуває холод або спеку → <code>TENER + frío / calor </code>(повторення Уроку 08). Дієслово tener відмінюється за особою (tengo, tienes, tiene, tenemos, <code>tenéis</code>, tienen), а іменники <code>frío</code> / calor залишаються незмінними: <code>Tengo mucho frío</code>, <code>Ana tiene calor</code>, <code>¿Tenéis frío vosotros?</code>. Підсилювач — mucho.",
+        "2) ПОГОДА або повітря → HACE + <code>frío</code> / calor (Урок 22). Дієслово завжди безособове (hace), а іменники <code>frío</code> / calor не змінюються: <code>En enero hace frío</code>, <code>En agosto en Sevilla hace mucho calor</code>. Підсилювач — також mucho.",
+        "3) ПРЕДМЕТ, ЇЖА, НАПІЙ, ВОДА → <code>ESTAR + frío/a/os/as або caliente/s </code>(повторення Уроку 12). Тут і дієслово estar (<code>está</code> / <code>están</code>), і прикметник узгоджуються з іменником за родом і числом: <code>El café está muy caliente</code>, <code>La sopa está fría</code>, <code>El agua está muy fría</code> (увага: el agua — жіночого роду!), <code>Las patatas están frías</code>. Підсилювач перед прикметником — muy. <mark>НІКОЛИ</mark> не кажіть про себе <code>*Estoy caliente</code> (в іспанській це має незручний сексуальний підтекст!) і <code>*Soy frío</code> (це означає «я емоційно черства людина»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Про що йдеться",
+            "Конструкція",
+            "Узгодження та підсилення",
+            "Приклади (ES)"
+          ],
+          "rows": [
+            [
+              "Людина",
+              "tener + frío / calor (іменник)",
+              "tener змінюється; frío/calor незмінні (+ mucho)",
+              "Tengo frío. Marta tiene mucho calor. ¿Tenéis frío?"
+            ],
+            [
+              "Погода / повітря",
+              "hace + frío / calor (іменник)",
+              "Завжди безособове hace; frío/calor незмінні (+ mucho)",
+              "Hoy hace frío en Madrid. En agosto hace mucho calor."
+            ],
+            [
+              "Предмет, їжа, напій",
+              "estar + frío/a/os/as або caliente/s (прикметник)",
+              "estar і прикметник узгоджуються (+ muy)",
+              "El té está muy caliente. El agua está fría. Las patatas están frías."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hoy hace mucho frío en la calle, yo tengo frío, pero mi café está muy caliente.",
+          "Сьогодні на вулиці дуже холодно, мені холодно, але моя кава дуже гаряча. (Усі 3 моделі разом!)",
+          "",
+          ""
+        ],
+        [
+          "En verano hace mucho calor en Sevilla; nosotros tenemos calor y bebemos agua muy fría.",
+          "Влітку в Севільї дуже спекотно; нам спекотно, і ми п’ємо дуже холодну воду.",
+          "",
+          ""
+        ],
+        [
+          "¿Tenéis frío vosotros? — No, aquí dentro estamos bien, pero el agua está fría.",
+          "Вам (мн.) холодно? — Ні, тут усередині нам добре, але вода холодна.",
+          "",
+          ""
+        ],
+        [
+          "Hace frío en la terraza, llevo mi abrigo y bebo un té muy caliente.",
+          "На терасі холодно, я ношу / вдягаю своє пальто й п’ю дуже гарячий чай.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "НІКОЛИ не кажіть про себе «*Estoy caliente»!",
+        "body": "Про людину завжди кажіть <code>Tengo calor</code> / <code>Tengo frío</code> (дієслово tener!). Фраза <code>*Estoy caliente</code> має в іспанській відверто сексуальний підтекст, а <code>*Soy frío</code> описує холодний характер, а не відчуття температури."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Прогноз погоди та клімат регіонів Іспанії (теперішній час)",
+      "notes": [
+        "Іспанія — країна разючих кліматичних контрастів! В один і той самий жовтневий день (<code>Viernes, 17 de octubre</code>) на півночі в Більбао чи Сан-Себастьяні може бути хмарно й дощово (+15 °C), у центрі в Мадриді — прохолодний туманний ранок і сонячні +20 °C опівдні, на півдні в Севільї — спекотні +28 °C без жодної хмаринки, а у високих горах Сьєрра-Невади біля Гранади вже лежить перший сніг!",
+        "Прочитайте у таблиці нижче зведений прогноз погоди на п’ятницю, 17 жовтня, і суботу для п’яти міст Іспанії. Зверніть увагу, як легко поєднуються всі теми Модуля 07: календарні дати й дні тижня (Урок 20), частини доби та години (Урок 21) і всі три моделі погоди + llueve (Урок 22).",
+        "На рівні A1 прогноз погоди на сьогодні та завтра природно формулюється в теперішньому часі Presente: <code>Mañana sábado hace buen tiempo todo el día</code>, <code>Mañana hace 29 grados</code>, <code>Por la noche hay tormenta y llueve fuerte</code>. Це дає змогу вільно обговорювати погоду без невивченого майбутнього часу."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Місто (Регіон)",
+            "Погода сьогодні (Viernes, 17 de octubre)",
+            "Температура",
+            "Завтра (Sábado)"
+          ],
+          "rows": [
+            [
+              "Madrid (Центр)",
+              "Por la mañana hace fresco y hay un poco de niebla. Al mediodía está despejado y hace sol.",
+              "11 °C – 20 °C",
+              "Hace buen tiempo todo el día."
+            ],
+            [
+              "Bilbao (Північ)",
+              "Está muy nublado, hace bastante viento y llueve casi todo el día.",
+              "15 °C",
+              "Por la mañana todavía hay nubes y llueve un poco."
+            ],
+            [
+              "Sevilla (Південь)",
+              "Hace mucho sol y hace calor. No hay nubes.",
+              "28 °C (a las 15:00)",
+              "Mañana hace 29 grados."
+            ],
+            [
+              "Barcelona (Схід)",
+              "Hay nubes y claros, con una temperatura agradable. Por la noche hay tormenta y llueve fuerte.",
+              "22 °C",
+              "Змінна погода після нічної грози."
+            ],
+            [
+              "Granada (Південь / Гори)",
+              "Por la mañana hace frío, pero por la tarde hace sol. En las montañas altas ya hay nieve.",
+              "8 °C – 19 °C",
+              "Холодний ранок і сонячний день."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En enero nieva en Sierra Nevada, cerca de Granada.",
+          "У січні йде сніг у Сьєрра-Неваді, поблизу Гранади.",
+          "",
+          ""
+        ],
+        [
+          "En primavera el clima de Valencia es muy agradable.",
+          "Навесні клімат Валенсії дуже приємний.",
+          "",
+          ""
+        ],
+        [
+          "Hoy hace mucho viento y hay tormenta, así que necesito un paraguas.",
+          "Сьогодні дуже вітряно і гроза, тому мені потрібна парасолька.",
+          "",
+          ""
+        ],
+        [
+          "En agosto en Sevilla hace 40 grados; los turistas tienen mucho calor.",
+          "У серпні в Севільї 40 градусів; туристам дуже спекотно.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "«Зелена Іспанія» (La España Verde) проти спекотного півдня",
+        "body": "Атлантичне узбережжя півночі (Сан-Себастьян, Більбао, Сантандер, Галісія) називають La España Verde — там часто хмарно й дощить, завдяки чому гори залишаються зеленими цілий рік. Натомість Андалусія (Севілья, Кордова) влітку регулярно перевищує +38–40 °C!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Телефонна розмова між Оленою (в Мадриді) та Хав’єром (у Більбао)",
+      "notes": [
+        "Олена збирається на вихідні до Більбао і телефонує другу Хав’єру, щоб дізнатися про погоду й вирішити, що покласти у валізу. Подивіться, як у цьому діалозі органічно працюють усі три моделі погоди, повний 3-сторонній температурний контраст (<code>hace muy mal tiempo / hace 14 grados</code> — погода; <code>tengo frío</code> — Хав’єр; <code>mi té está muy caliente</code> — напій) та практичні поради через дієслово necesitar (<code>necesitas un abrigo y un paraguas</code>).",
+        "Зверніть також увагу на спіральне повторення Модуля 07: <code>llueve desde las ocho de la mañana</code>, <code>mañana sábado… a las once y media de la mañana</code>, <code>¿vosotros cenáis tarde también? — Sí, cenamos a las nueve y media de la noche</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Olena",
+          "target": "¡Hola, Javier! ¿Qué tal por Bilbao? ¿Qué tiempo hace allí hoy?",
+          "translation": "Привіт, Хав’єре! Як справи в Більбао? Яка там сьогодні погода?",
+          "note": "<code>¿Qué tiempo hace…?</code> — стандартне питання про погоду."
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Hola, Olena! Pues aquí hoy hace muy mal tiempo: está muy nublado, hace viento y llueve desde las ocho de la mañana.",
+          "translation": "Привіт, Олено! Та тут сьогодні дуже погана погода: дуже хмарно, вітряно і йде дощ із восьмої ранку.",
+          "note": "Усі моделі разом: hace mal tiempo, <code>está</code> muy nublado, hace viento, llueve desde las ocho de la <code>mañana</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Uf, qué diferencia! Aquí en Madrid hace sol y hace 21 grados. Estoy en una terraza y tomo un café con leche.",
+          "translation": "Ого, яка різниця! Тут у Мадриді сонячно і 21 градус. Я на терасі й п’ю каву з молоком.",
+          "note": "hace sol y hace 21 grados — погода й температура."
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Qué suerte! Yo estoy en casa con mi abrigo cerca porque tengo frío. Pero mi té está muy caliente y eso ayuda.",
+          "translation": "От пощастило! Я вдома, поруч лежить моє пальто, бо мені холодно. Але мій чай дуже гарячий, і це допомагає.",
+          "note": "3-сторонній контраст у дії: tengo <code>frío</code> (людина) vs mi <code>té</code> <code>está</code> muy caliente (напій)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Entonces mañana sábado, cuando llego a Bilbao a las once y media de la mañana, ¿necesito abrigo y paraguas?",
+          "translation": "Тоді завтра, в суботу, коли я прибуваю до Більбао об 11:30 ранку, мені потрібні пальто й парасолька?",
+          "note": "necesitar — практичний спосіб запитати про потрібні речі."
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Sí, claro! Mañana hace 14 grados y llueve por la mañana. Necesitas un abrigo y un paraguas, sin duda.",
+          "translation": "Так, звісно! Завтра 14 градусів і вранці йде дощ. Тобі безперечно потрібні пальто й парасолька.",
+          "note": "Presente для прогнозу на завтра + por la <code>mañana</code> (без години)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Vale, gracias! ¿Y en Bilbao vosotros cenáis tarde también?",
+          "translation": "Гаразд, дякую! А в Більбао ви (мн.) теж вечеряєте пізно?",
+          "note": "vosotros <code>cenáis</code> — звертання до групи в Іспанії."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Sí, cenamos a las nueve y media de la noche. ¡Hasta mañana, Olena!",
+          "translation": "Так, ми вечеряємо о 21:30. До завтра, Олено!",
+          "note": "a las nueve y media de la noche — точна година + de."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Як перекладати llueve та nieva на рівні A1",
+        "body": "У теперішньому часі Presente форми llueve та nieva однаково добре передають і регулярний факт («восени часто дощить»), і поточну дію («зараз іде дощ з восьмої ранку»). Окрему тривалу форму ми вивчимо пізніше в Модулі 12."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник погоди, клімату та речей за погодою",
+      "notes": [
+        "Вивчіть 18 ключових слів теми з артиклями та IPA за нормою Іспанії. Зверніть увагу на два граматичні винятки чоловічого роду: el clima (закінчується на -ma, як el problema) та el paraguas (незмінне в множині: el paraguas → los paraguas)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською",
+            "Українською",
+            "IPA",
+            "Приклад у реченні"
+          ],
+          "rows": [
+            [
+              "el tiempo",
+              "погода (також: час)",
+              "/el ˈtjempo/",
+              "¿Qué tiempo hace en Sevilla?"
+            ],
+            [
+              "el clima",
+              "клімат (виняток -ma, ч. р.!)",
+              "/el ˈklima/",
+              "El clima de España es muy variado."
+            ],
+            [
+              "el sol",
+              "сонце",
+              "/el sol/",
+              "Hoy hace mucho sol."
+            ],
+            [
+              "la lluvia",
+              "дощ",
+              "/la ˈʝuβja/",
+              "En otoño hay mucha lluvia en el norte."
+            ],
+            [
+              "la nieve",
+              "сніг",
+              "/la ˈnjeβe/",
+              "En invierno hay nieve en las montañas."
+            ],
+            [
+              "el viento",
+              "вітер",
+              "/el ˈbjento/",
+              "Hace mucho viento en la playa."
+            ],
+            [
+              "la nube",
+              "хмара",
+              "/la ˈnuβe/",
+              "Hoy no hay nubes en el cielo."
+            ],
+            [
+              "la niebla",
+              "туман",
+              "/la ˈnjeβla/",
+              "A las siete de la mañana hay niebla."
+            ],
+            [
+              "la tormenta",
+              "гроза, буря",
+              "/la toɾˈmenta/",
+              "Por la tarde hay tormenta en Valencia."
+            ],
+            [
+              "la temperatura / el grado",
+              "температура / градус",
+              "/la tempeɾaˈtuɾa/ · /el ˈɣɾaðo/",
+              "Hace 25 grados en Barcelona."
+            ],
+            [
+              "el calor / el frío / el fresco",
+              "спека / холод / прохолода",
+              "/el kaˈloɾ/ · /el ˈfɾio/ · /el ˈfɾesko/",
+              "Por la noche hace un poco de fresco."
+            ],
+            [
+              "agradable",
+              "приємний, комфортний",
+              "/aɣɾaˈðaβle/",
+              "Hace una temperatura muy agradable."
+            ],
+            [
+              "despejado / despejada",
+              "ясний, безхмарний",
+              "/despeˈxaðo/",
+              "El cielo está despejado."
+            ],
+            [
+              "nublado / nublada",
+              "хмарний, похмурий",
+              "/nuˈβlaðo/",
+              "En Bilbao hoy está muy nublado."
+            ],
+            [
+              "lluvioso / lluviosa",
+              "дощовий",
+              "/ʝuˈβjoso/",
+              "Noviembre es un mes lluvioso."
+            ],
+            [
+              "llover (o→ue) / nevar (e→ie)",
+              "дощити (llueve) / сніжити (nieva)",
+              "/ʝoˈβeɾ/ · /neˈβaɾ/",
+              "Hoy llueve desde las nueve."
+            ],
+            [
+              "el paraguas",
+              "парасолька (ч. р., незм. мн.!)",
+              "/el paˈɾaɣwas/",
+              "Llueve mucho; llevo un paraguas."
+            ],
+            [
+              "el abrigo",
+              "пальто, куртка",
+              "/el aˈβɾiɣo/",
+              "Hace frío y necesito mi abrigo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Два іменники-пастки: el clima та el paraguas",
+        "body": "Хоча clima закінчується на <code>-a</code>, це слово чоловічого роду (el clima, як el problema та el mapa). Слово paraguas («для води / від дощу») теж чоловічого роду й не змінюється у множині: un paraguas → dos paraguas."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el tiempo",
+      "el clima",
+      "hace sol",
+      "hace calor",
+      "hace frío",
+      "hace viento",
+      "está nublado",
+      "está despejado",
+      "hay niebla",
+      "hay tormenta",
+      "el paraguas",
+      "el abrigo"
+    ],
+    "gaps": [
+      {
+        "prompt": "En verano ___ mucho calor en Sevilla.",
+        "solution": "hace",
+        "accepted": [
+          "Hace"
+        ],
+        "hint": "Яке дієслово використовується для погоди з іменниками calor, <code>frío</code>, sol, viento?",
+        "explanation": "Для погодних відчуттів з іменниками (calor, <code>frío</code>, sol, viento) завжди вживається безособове hace: <code>hace mucho calor</code>."
+      },
+      {
+        "prompt": "Hoy el cielo no está despejado; ___ muy nublado.",
+        "solution": "está",
+        "accepted": [
+          "Está"
+        ],
+        "hint": "Слово nublado — це прикметник стану неба, і перед ним стоїть muy!",
+        "explanation": "Із прикметниками стану неба (nublado, despejado, lluvioso) завжди використовується модель із дієсловом <code>está</code>: <code>está muy nublado</code>."
+      },
+      {
+        "prompt": "Por la mañana ___ mucha niebla en las montañas.",
+        "solution": "hay",
+        "accepted": [
+          "Hay"
+        ],
+        "hint": "Туман (la niebla) — це видиме атмосферне явище (іменник).",
+        "explanation": "Для наявності видимих атмосферних явищ (niebla, nubes, tormenta) вживається безособове hay: <code>hay mucha niebla</code>."
+      },
+      {
+        "prompt": "En diciembre ___ en las montañas de Granada. (дієслово nevar)",
+        "solution": "nieva",
+        "accepted": [
+          "Nieva"
+        ],
+        "hint": "Згадай зміну кореня e→ie у дієслові nevar.",
+        "explanation": "Дієслово nevar має зміну кореня e→ie у 3-й особі однини: <code>nieva</code>."
+      },
+      {
+        "prompt": "¿Vosotros ___ frío? Aquí dentro hace un poco de fresco. (дієслово tener)",
+        "solution": "tenéis",
+        "accepted": [
+          "Tenéis"
+        ],
+        "hint": "Люди відчувають холод через tener <code>frío</code> — яка форма для vosotros?",
+        "explanation": "Для людей використовуємо дієслово tener; форма vosotros від tener — <code>tenéis</code>: <code>¿Vosotros tenéis frío?</code>"
+      },
+      {
+        "prompt": "Hoy hace ___ viento en la playa. (muy / mucho)",
+        "solution": "mucho",
+        "accepted": [
+          "Mucho"
+        ],
+        "hint": "Слово el viento — це іменник чоловічого роду, а не прикметник!",
+        "explanation": "Перед іменником чоловічого роду viento завжди ставиться mucho (ніколи не muy): <code>hace mucho viento</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Яка сьогодні погода в Мадриді?",
+        "solution": "¿Qué tiempo hace hoy en Madrid?",
+        "accepted": [
+          "¿Qué tiempo hace en Madrid hoy?",
+          "¿Qué tiempo hace hoy en Madrid"
+        ],
+        "hint": "Стандартне питання про погоду будується з el tiempo та дієсловом hacer.",
+        "explanation": "Канонічна формула питання про погоду в Іспанії — <code>¿Qué tiempo hace hoy en Madrid?</code>"
+      },
+      {
+        "prompt": "Надворі холодно. Мені холодно. Кава холодна.",
+        "solution": "Hace frío en la calle. Tengo frío. El café está frío.",
+        "accepted": [
+          "Hace frío. Tengo frío. El café está frío.",
+          "Hace frío en la calle. Yo tengo frío. El café está frío."
+        ],
+        "hint": "Застосуй 3-сторонній контраст: погода (hacer), людина (tener), напій (estar).",
+        "explanation": "Три різні дієслова для трьох значень: погода → <code>Hace frío (en la calle)</code>, людина → <code>Tengo frío</code>, напій → <code>El café está frío</code>."
+      },
+      {
+        "prompt": "Сьогодні в Більбао дуже хмарно і йде сильний дощ.",
+        "solution": "Hoy en Bilbao está muy nublado y llueve mucho.",
+        "accepted": [
+          "En Bilbao hoy está muy nublado y llueve mucho.",
+          "Hoy está muy nublado en Bilbao y llueve mucho.",
+          "Hoy en Bilbao está muy nublado y llueve mucho"
+        ],
+        "hint": "nublado — прикметник з <code>está</code> muy; «йде сильний дощ» — llover (o→ue) + mucho.",
+        "explanation": "Поєднуємо модель <code>está</code> + прикметник (<code>está muy nublado</code>) і безособове дієслово llover (<code>llueve mucho</code>)."
+      },
+      {
+        "prompt": "Суп дуже гарячий, і вода холодна.",
+        "solution": "La sopa está muy caliente y el agua está fría.",
+        "accepted": [
+          "La sopa está muy caliente, y el agua está fría.",
+          "La sopa está muy caliente y el agua está fría"
+        ],
+        "hint": "Обидва предмети — їжа/напій (estar); пам’ятай про жіночий рід el agua → <code>fría</code>!",
+        "explanation": "Для страв і напоїв вживаємо <code>estar + узгоджений прикметник</code>; слово agua бере артикль el, але належить до жіночого роду: <code>el agua está fría</code>."
+      },
+      {
+        "prompt": "Узимку в горах іде сніг і дуже холодно.",
+        "solution": "En invierno nieva en las montañas y hace mucho frío.",
+        "accepted": [
+          "En invierno nieva en las montañas y hace mucho frío"
+        ],
+        "hint": "en invierno (L20) + nevar (e→ie → nieva) + hace mucho <code>frío</code>.",
+        "explanation": "Поєднуємо пору року (en invierno), зміну кореня nevar → nieva та погодну модель hace mucho <code>frío</code>."
+      },
+      {
+        "prompt": "Сьогодні гроза, тому мені потрібна парасолька.",
+        "solution": "Hoy hay tormenta, así que necesito un paraguas.",
+        "accepted": [
+          "Hoy hay tormenta, así que necesito un paraguas",
+          "Hoy hay tormenta, por eso necesito un paraguas."
+        ],
+        "hint": "Гроза — видиме явище (hay tormenta); парасолька чоловічого роду (un paraguas).",
+        "explanation": "Видиме явище бере hay (<code>Hoy hay tormenta</code>), а слово paraguas має чоловічий рід (<code>un paraguas</code>)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Три моделі погоди й 3-сторонній контраст",
+      "items": [
+        {
+          "term": "¿Qué tiempo hace hoy?",
+          "meaning": "Яка сьогодні погода?"
+        },
+        {
+          "term": "hace sol / calor / frío / viento / fresco",
+          "meaning": "сонячно / спекотно / холодно / вітряно / прохолодно"
+        },
+        {
+          "term": "hace buen tiempo / mal tiempo",
+          "meaning": "гарна погода / погана погода (усічені buen/mal)"
+        },
+        {
+          "term": "hace 25 grados",
+          "meaning": "25 градусів (температура повітря)"
+        },
+        {
+          "term": "está despejado / nublado / lluvioso",
+          "meaning": "ясно / хмарно / дощиво (estar + прикметник)"
+        },
+        {
+          "term": "hay nubes / niebla / tormenta / nieve",
+          "meaning": "є хмари / туман / гроза / сніг (hay + явище)"
+        },
+        {
+          "term": "llover → llueve · nevar → nieva",
+          "meaning": "дощить (o→ue) · сніжить (e→ie)"
+        },
+        {
+          "term": "tener frío / calor (людина)",
+          "meaning": "мерзнути / відчувати спеку (Tengo mucho frío)"
+        },
+        {
+          "term": "estar frío/a / caliente (предмет, їжа)",
+          "meaning": "бути холодним / гарячим (El café está muy caliente)"
+        }
+      ]
+    },
+    {
+      "title": "Словник погоди, клімату та одягу",
+      "items": [
+        {
+          "term": "el tiempo (/el ˈtjempo/)",
+          "meaning": "погода (також: час)"
+        },
+        {
+          "term": "el clima (/el ˈklima/)",
+          "meaning": "клімат (виняток -ma, чоловічий рід!)"
+        },
+        {
+          "term": "la lluvia (/la ˈʝuβja/)",
+          "meaning": "дощ"
+        },
+        {
+          "term": "la nieve (/la ˈnjeβe/)",
+          "meaning": "сніг"
+        },
+        {
+          "term": "el viento (/el ˈbjento/)",
+          "meaning": "вітер (hace mucho viento)"
+        },
+        {
+          "term": "la nube / la niebla / la tormenta",
+          "meaning": "хмара / туман / гроза"
+        },
+        {
+          "term": "la temperatura / el grado",
+          "meaning": "температура / градус"
+        },
+        {
+          "term": "el paraguas (/el paˈɾaɣwas/)",
+          "meaning": "парасолька (ч. р., незмінна у множині)"
+        },
+        {
+          "term": "el abrigo (/el aˈβɾiɣo/)",
+          "meaning": "пальто, куртка"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильне дієслово: «En verano ___ mucho calor en Sevilla.»",
+      "options": [
+        "está",
+        "hace",
+        "hay",
+        "es"
+      ],
+      "answer": 1,
+      "why": "Для погодних відчуттів з іменниками calor, frío, sol, viento завжди використовується безособове hace: «hace mucho calor»."
+    },
+    {
+      "prompt": "Оберіть правильне дієслово: «Hoy el cielo no está despejado; ___ muy nublado.»",
+      "options": [
+        "hace",
+        "hay",
+        "está",
+        "tiene"
+      ],
+      "answer": 2,
+      "why": "nublado — це прикметник стану неба, тому він вимагає дієслова estar: «está muy nublado»."
+    },
+    {
+      "prompt": "Доповніть речення: «Por la mañana ___ mucha niebla en las montañas.»",
+      "options": [
+        "hay",
+        "está",
+        "es",
+        "hace"
+      ],
+      "answer": 0,
+      "why": "Туман (la niebla) — видиме атмосферне явище, тому використовується безособове hay: «hay mucha niebla»."
+    },
+    {
+      "prompt": "Оберіть правильну форму дієслова nevar: «En invierno ___ mucho en el norte de Europa.»",
+      "options": [
+        "neva",
+        "nieva",
+        "hace nieva",
+        "está nieva"
+      ],
+      "answer": 1,
+      "why": "nevar — дієслово зі зміною кореня e→ie, тому у 3-й особі однини Presente має форму «nieva»."
+    },
+    {
+      "prompt": "Яке слово правильно заповнює пропуск: «Hoy hace ___ viento en la playa.»?",
+      "options": [
+        "muy",
+        "mucho",
+        "mucha",
+        "muchos"
+      ],
+      "answer": 1,
+      "why": "el viento — іменник чоловічого роду однини, а перед іменниками вживаємо mucho (ніколи не muy!): «hace mucho viento»."
+    },
+    {
+      "prompt": "Як правильно сказати про себе, коли вам холодно в кімнаті?",
+      "options": [
+        "Soy frío en la habitación.",
+        "Estoy frío en la habitación.",
+        "Tengo frío en la habitación.",
+        "Hago frío en la habitación."
+      ],
+      "answer": 2,
+      "why": "Про відчуття холоду чи спеки у людини іспанська завжди вживає конструкцію tener frío / tener calor: «Tengo frío»."
+    },
+    {
+      "prompt": "Знайдіть речення БЕЗ помилки:",
+      "options": [
+        "La sopa está muy frío, no quiero comer.",
+        "En Bilbao llove mucho en otoño.",
+        "El cielo hace muy nublado hoy.",
+        "En verano en Sevilla tengo mucho calor y el agua está caliente."
+      ],
+      "answer": 3,
+      "why": "«tengo mucho calor» (людина) і «el agua está caliente» (напій + артикль el перед наголошеним a-) — обидві частини правильні! В інших варіантах є помилки: fría, llueve, está nublado."
+    },
+    {
+      "prompt": "Заповніть усі три пропуски правильною трійкою: «Hoy ___ despejado, ___ sol y no ___ nubes.»",
+      "options": [
+        "hace / está / hay",
+        "está / hace / hay",
+        "hay / hace / está",
+        "es / está / hay"
+      ],
+      "answer": 1,
+      "why": "Прикметник despejado вимагає está («está despejado»), іменник sol — hace («hace sol»), а видиме явище nubes — hay («no hay nubes»)."
+    }
+  ],
+  "mission": {
+    "title": "Підсумковий сценарій Модуля 07: плануємо візит до друга в Іспанії",
+    "prompt": "Уяви, що ти живеш у Мадриді й пишеш повідомлення (8–10 речень) другу або подрузі в іншому іспанському місті (наприклад, у Севільї чи Більбао) перед поїздкою на вихідні, а потім проговорюєш його вголос. Об’єднай весь Модуль 07 у Presente: вкажи сьогоднішній день і дату (Hoy es…), день поїздки (el <code>sábado</code> … de … — без en!) і пору року (L20); час відправлення й прибуття потяга (sale a las…, llega a las… + de la <code>mañana</code>/tarde), час обіду або вечері за іспанським графіком і одну деталь із por la <code>mañana</code>/tarde/noche (L21); опис погоди у двох містах мінімум 2 різними моделями (hace / <code>está</code> / hay / llueve), один приклад 3-стороннього контрасту (tengo <code>frío</code>/calor або <code>café</code> <code>está</code> caliente) і які речі ти береш (llevo abrigo / necesito un paraguas) (L22).",
+    "criteria": [
+      "Календар (L20): названо сьогоднішній день і дату, день поїздки з артиклем el (без en) та пору року — усі назви з малої літери.",
+      "Час і розклад (L21): використано мінімум 2 точні години з a la / a las, правильно розрізнено de la mañana/tarde/noche (із годиною) проти por la mañana/tarde/noche (без години) та враховано іспанський графік харчування.",
+      "Погода й контраст (L22): задіяно мінімум 2 різні моделі погоди (hace, está, hay або llueve/nieva) та мінімум один чистий приклад 3-стороннього контрасту (tengo frío/calor або está caliente/fría).",
+      "Чистота рівня A1: усі дієслова вжито виключно в теперішньому часі Presente — без конструкцій майбутнього часу, без me gusta й без estar + gerundio."
+    ]
+  }
+}

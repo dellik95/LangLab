@@ -42,6 +42,9 @@ New-Item -ItemType Directory -Force -Path $secretsDir | Out-Null
 $allSecretFiles = @(
     "Oidc__Google__ClientId",
     "Oidc__Google__ClientSecret",
+    "AI__AzureAI__ApiKey",
+    "AI__OpenAI__ApiKey",
+    "AI__Ollama__ApiKey",
     "Translation__Google__Project",
     "Translation__Google__ServiceAccountJson",
     "Billing__Stripe__PublishableKey",

@@ -28,7 +28,11 @@
       </div>
       @for (note of blk.notes; track $index; let nIdx = $index) {
         <div class="flex items-start gap-1.5">
-          <ll-textarea [rows]="2" [value]="note" (valueChange)="updateBlockNote(nIdx, $event)" />
+          <ll-rich-text-editor
+            [value]="note"
+            [ariaLabel]="('studio.notesLabel' | t) + ' ' + (nIdx + 1)"
+            (valueChange)="updateBlockNote(nIdx, $event)"
+          />
           <ll-button size="sm" variant="ghost" (clicked)="removeBlockNote(nIdx)">
             <ll-icon name="x" [size]="13" />
           </ll-button>
@@ -66,11 +70,12 @@
           [placeholder]="'editor.tipTitle' | t"
         />
       </div>
-      <ll-textarea
-        [rows]="2"
+      <ll-rich-text-editor
+        [compact]="true"
         [value]="blk.callout?.body || ''"
-        (valueChange)="updateCallout('body', $event)"
         [placeholder]="'editor.tipBody' | t"
+        [ariaLabel]="'editor.tipBody' | t"
+        (valueChange)="updateCallout('body', $event)"
       />
     </div>
   }

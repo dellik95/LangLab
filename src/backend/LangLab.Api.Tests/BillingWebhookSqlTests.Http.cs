@@ -92,7 +92,7 @@ public sealed partial class BillingWebhookSqlTests
         Assert.Equal([0, 9588, 19188, 0], plans.Select(p => p.AnnualPriceCents));
         Assert.Equal("team", Assert.Single(plans, p => p.RequiresQuote).Code);
         Assert.Equal("team", Assert.Single(plans, p => p.Entitlements["team.manage"]).Code);
-        var checkout = new CreateCheckoutRequest("premium", "monthly", "DE", Embedded: embedded, DarkMode: embedded);
+        var checkout = new CreateCheckoutRequest("pro", "monthly", "DE", Embedded: embedded, DarkMode: embedded);
         using var missing = await client.PostAsJsonAsync(route, checkout);
         Assert.Equal(HttpStatusCode.BadRequest, missing.StatusCode);
         client.DefaultRequestHeaders.Add(header, ["one", "two"]);

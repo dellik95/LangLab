@@ -7,6 +7,7 @@ import { ThemeService } from '../../../core/theme/theme.service';
 import { UiAudioControls } from '../audio-controls/ui-audio-controls';
 import { UiBadge } from '../badge/ui-badge';
 import { UiProgressRing } from '../progress-ring/ui-progress-ring';
+import { UiRichText } from '../rich-text/ui-rich-text';
 
 const HERO_IMAGES = [
   '/images/course-cover-spain.jpg',
@@ -16,7 +17,7 @@ const HERO_IMAGES = [
 
 @Component({
   selector: 'll-handbook-header',
-  imports: [TranslatePipe, NgOptimizedImage, UiAudioControls, UiBadge, UiProgressRing],
+  imports: [TranslatePipe, NgOptimizedImage, UiAudioControls, UiBadge, UiProgressRing, UiRichText],
   host: { class: 'contents' },
   templateUrl: './handbook-header.html',
 })

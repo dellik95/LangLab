@@ -2,7 +2,6 @@ import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { firstValueFrom, of } from 'rxjs';
-import { PlacementEvaluationResultDto } from '../../core/ai/ai.models';
 import { I18nStore } from '../../core/i18n/i18n.store';
 import { PlacementApiService, PlacementAttemptDto } from '../../core/learning/placement-api.service';
 import { ProfileApiService, UserProfileDto } from '../../core/profile/profile-api.service';
@@ -26,7 +25,7 @@ describe('OnboardingPage (stepper lines, AI placement test, /app redirect)', () 
       levelScale: 'CEFR',
       levelCode: 'A1',
       interests: ['food'],
-      dailyMinutes: 15,
+      dailyGoalPoints: 50,
       onboardingStep: 'Goals',
       completedAtUtc: null,
       version: 1,
@@ -135,7 +134,7 @@ describe('OnboardingPage (stepper lines, AI placement test, /app redirect)', () 
       nextPlacementQuestion: () => Promise<void>;
       submitPlacementTest: () => Promise<void>;
       selectedLevel: () => string;
-      placementResult: () => PlacementEvaluationResultDto | null;
+      placementResult: () => PlacementAttemptDto | null;
     };
 
     await cmp.ngOnInit();
@@ -158,7 +157,7 @@ describe('OnboardingPage (stepper lines, AI placement test, /app redirect)', () 
     });
     const started = await firstValueFrom(learningApiMock.startOrResumePlacement());
     learningApiMock.startOrResumePlacement.mockReturnValue(of({
-      ...started, nextQuestion: { id: 'mix-6', levelBand: 'B1', skill: 'writing', kind: 'phrase',
+      ...started, nextQuestion: { id: 'writing-6', levelBand: 'B1', skill: 'writing', kind: 'phrase',
         prompt: 'Завершіть фразу', context: 'Si pudiera viajar mañana, …', options: [] },
     }));
     const cmp = fixture.componentInstance as unknown as {
@@ -174,7 +173,7 @@ describe('OnboardingPage (stepper lines, AI placement test, /app redirect)', () 
     input.value = 'iría a Sevilla.';
     input.dispatchEvent(new Event('input'));
     await cmp.placement.nextPlacementQuestion();
-    expect(learningApiMock.submitPlacementAnswer).toHaveBeenCalledWith('att-1', 'mix-6', null, 'iría a Sevilla.', false);
+    expect(learningApiMock.submitPlacementAnswer).toHaveBeenCalledWith('att-1', 'writing-6', null, 'iría a Sevilla.', false);
   });
 
   it('keeps choices on back, ignores repeated submits and sends only the active step', async () => {

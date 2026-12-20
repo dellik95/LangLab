@@ -1,0 +1,822 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 40,
+  "xpReward": 85,
+  "objectives": [
+    "Accurately distinguish and use <code>tener que + inf </code>(personal obligation), <code>hay que + inf </code>(impersonal general rule), and deber + inf (moral duty or friendly advice).",
+    "Conjugate tener and deber across all 6 persons (including vosotros <code>tenéis</code> que / <code>debéis</code>), remember that hay que is strictly invariable, and never add que after deber.",
+    "Understand and express permissions and prohibitions in Spanish public spaces using Se puede + inf, No se puede + inf, and Prohibido + inf.",
+    "Discuss household chores, study tasks, and house rules using target vocabulary (tarea, deberes, <code>reunión</code>, examen, limpiar, ordenar, apagar el <code>móvil</code>, llegar puntual)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "The 3-Way Contrast for Obligation & Advice: TENER QUE, HAY QUE & DEBER",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-future-train-city.webp",
+        "caption": "Everyday chores, shared-flat rules, and public norms in Madrid.",
+        "altText": "City life in Spain: transport, public rules, and daily obligations"
+      },
+      "notes": [
+        "<p>In Spanish, the concepts of 'must / have to / need to / should' are cleanly divided across three structures followed by an infinitive:</p><ol><li><code>tener que + infinitivo</code> — personal obligation or concrete necessity for a specific person (<code>Hoy tengo que limpiar la cocina</code>)</li><li><code>hay que + infinitivo</code> — impersonal general rule or requirement for everyone with <strong>NO</strong> personal subject (<code>Para aprender español, hay que practicar todos los días</code>)</li><li><code>deber + infinitivo</code> — moral duty, responsibility, or friendly advice (<code>Debes dormir ocho horas</code>).</li></ol>",
+        "Check each formula carefully: <code>tener</code> <mark>ALWAYS</mark> needs <code>que</code> (<code>tengo que, tienes que, tiene que, tenemos que, tenéis que, tienen que</code>); <code>hay que</code> is STRICTLY invariable and never takes a subject (never *yo hay que or *han que!); and 'deber' is a regular <code>-er</code> verb that connects directly to the infinitive <mark>WITHOUT</mark> <code>que</code> (<code>debo, debes, debe, debemos, debéis, deben + infinitive</code>). Don't confuse the verb 'deber' with the plural noun <code>los deberes</code>, which means 'homework' in Spain (<code>hacer los deberes</code>).",
+        "With reflexive verbs, <code>tener que</code> and 'deber' offer both positions you learned in Lesson 35: before the conjugated verb (<code>Mañana me tengo que levantar temprano</code>, <code>Te debes acostar antes</code>) or attached to the end of the infinitive (<code>Mañana tengo que levantarme temprano</code>, 'Debes acostarte antes'). With impersonal <code>hay que</code>, a general reflexive verb always uses <code>se</code> attached to the end of the infinitive: <code>En verano hay que ducharse todos los días</code>.",
+        "Watch the crucial negation contrast: <code>No tienes que + inf</code> means 'You don't have to' (absence of obligation: <code>Mañana es festivo; no tienes que trabajar</code>), whereas <code>No debes + inf</code> means 'You shouldn't / mustn't' (<code>No debes beber tanto café por la noche</code>), and <code>No hay que + inf</code> states a general 'One shouldn't' ('No hay que llegar tarde a clase'). Also resist English's generic 'you' for universal rules—Spanish strongly prefers impersonal <code>Hay que comprar un billete</code> over <code>Tienes que comprar un billete</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "tener que + inf (personal obligation)",
+            "deber + inf (advice / moral duty)",
+            "hay que + inf (impersonal)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "tengo que estudiar",
+              "debo descansar",
+              "— (no person!)"
+            ],
+            [
+              "tú",
+              "tienes que estudiar",
+              "debes descansar",
+              "—"
+            ],
+            [
+              "él / ella / usted",
+              "tiene que estudiar",
+              "debe descansar",
+              "—"
+            ],
+            [
+              "nosotros / nosotras",
+              "tenemos que estudiar",
+              "debemos descansar",
+              "—"
+            ],
+            [
+              "vosotros / vosotras (Spain)",
+              "tenéis que estudiar",
+              "debéis descansar",
+              "—"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "tienen que estudiar",
+              "deben descansar",
+              "—"
+            ],
+            [
+              "Everyone in general (impersonal)",
+              "—",
+              "—",
+              "hay que estudiar / respetar las normas"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Ask yourself",
+            "Structure",
+            "Example (ES)"
+          ],
+          "rows": [
+            [
+              "Is it a specific person's obligation?",
+              "tener que + inf",
+              "Carlos tiene que pagar el alquiler hoy."
+            ],
+            [
+              "Is it a general rule for everyone (no subject)?",
+              "hay que + inf",
+              "En el metro hay que validar el billete."
+            ],
+            [
+              "Is it advice or moral responsibility?",
+              "deber + inf",
+              "Debes comer más fruta y verdura."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hoy no puedo salir porque tengo que terminar mis deberes de español.",
+          "Today I can't go out because I have to finish my Spanish homework.",
+          "",
+          "/oj no ˈpweðo saˈliɾ ˈpoɾke ˈteŋɡo ke teɾmiˈnaɾ miz ðeˈβeɾes de espaˈɲol/"
+        ],
+        [
+          "En esta biblioteca hay que hablar muy bajo y apagar el móvil.",
+          "In this library one must speak very quietly and turn off one's mobile phone.",
+          "",
+          "/en ˈesta βiβljoˈteka ˈaj ke aˈβlaɾ muj ˈβaxo i apaˈɣaɾ el ˈmoβil/"
+        ],
+        [
+          "Estás muy cansado; debes dormir más y trabajar menos.",
+          "You are very tired; you should sleep more and work less.",
+          "",
+          "/esˈtas muj kanˈsaðo ˈdeβez ðoɾˈmiɾ mas i tɾaβaˈxaɾ ˈmenos/"
+        ],
+        [
+          "¿A qué hora tenéis que llegar vosotros a la reunión?",
+          "What time do you all (informal, Spain) have to arrive at the meeting?",
+          "",
+          "/a ke ˈoɾa teˈnejs ke ʎeˈɣaɾ βoˈsotɾos a la rewˈnjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Four Classic Mistakes to Watch Out For",
+        "body": "1) Never attach a subject to <code>hay que</code> (<em>*Yo hay que estudiar → <code>Yo tengo que estudiar</code> or <code>Hay que estudiar</code></em>); 2) never add <code>que</code> after 'deber' (<em>*Debes que descansar → 'Debes descansar'</em>); 3) never omit <code>que</code> after <code>tener</code> (<em>*Tengo estudiar → <code>Tengo que estudiar</code></em>); 4) never use <code>no tienes que</code> ('you don't have to') to mean prohibition (<code>no se puede</code>)."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Permissions & Prohibitions on Public Signs: SE PUEDE, NO SE PUEDE & PROHIBIDO",
+      "notes": [
+        "In Spanish museums, metros, hotels, parks, and schools, permissions and prohibitions are expressed with three ultra-useful impersonal formulas followed by an infinitive: <code>Se puede + infinitivo</code> ('You can / It is allowed to…'), <code>No se puede + infinitivo</code> ('You cannot / It is not allowed to…'), and the official sign wording <code>Prohibido + infinitivo</code> ('No …-ing / Prohibited'). They let you read signs and ask permission politely right at A1 without needing negative imperatives (taught at A2/B1).",
+        "<code>(No) se puede + infinitive</code> combines impersonal <code>se</code> (from Lesson 28) with 3rd-person singular <code>puede</code> (keep it cleanly singular before an infinitive at A1: <code>No se puede hacer fotos</code>). Use <code>Se puede</code> to state or ask what is allowed (<code>Se puede pagar con tarjeta</code>, <code>¿Se puede hacer fotos aquí?</code>). When knocking on an office, classroom, or room door in Spain, simply asking <code>¿Se puede?</code> idiomatically means 'May I come in?'.",
+        "<p>Official public notices use <code>Prohibido + infinitive</code>. Remember two non-negotiable rules:</p><ol><li>before an infinitive, 'prohibido' is <mark>ALWAYS</mark> invariable masculine singular ('Prohibido fumar', <code>Prohibido comer y beber</code>—never *Prohibida comer!)</li><li>unlike English <code>-ing</code> signs ('No smoking'), Spanish <mark>ALWAYS</mark> uses the infinitive after 'Prohibido' (never *Prohibido fumando!).</li></ol><p>In full spoken sentences, add <code>está</code>: <code>Aquí está prohibido fumar</code>.</p>",
+        "Pair <code>Hay que + inf</code> (what is required) with <code>No se puede + inf</code> (what is forbidden) to state rules clearly anywhere: <code>En la biblioteca hay que apagar el móvil y no se puede comer</code> ('In the library you must turn off your phone and you can't eat')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Sign / Formula (ES)",
+            "English (EN)",
+            "Typical Place"
+          ],
+          "rows": [
+            [
+              "Se puede pagar con tarjeta.",
+              "You can pay by card.",
+              "shop, café, bus"
+            ],
+            [
+              "¿Se puede pasar?",
+              "May I come in?",
+              "office, classroom, room"
+            ],
+            [
+              "No se puede hacer fotos con flash.",
+              "You can't take flash photos.",
+              "museum, exhibition"
+            ],
+            [
+              "No se puede aparcar aquí.",
+              "You can't park here.",
+              "street, city center"
+            ],
+            [
+              "Prohibido fumar.",
+              "No smoking.",
+              "all indoor venues in Spain"
+            ],
+            [
+              "Prohibido comer y beber.",
+              "No eating or drinking.",
+              "metro, library, museum"
+            ],
+            [
+              "Prohibido usar el móvil.",
+              "Mobile phones prohibited.",
+              "cinema, hospital, exam"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, ¿se puede hacer fotos en esta sala del museo?",
+          "Excuse me, is it allowed to take photos in this room of the museum?",
+          "",
+          "/peɾˈðone se ˈpweðe aˈθeɾ ˈfotos en ˈesta ˈsala ðel muˈseo/"
+        ],
+        [
+          "No, lo siento; en el Museo del Prado no se puede hacer fotos. Está prohibido.",
+          "No, I'm sorry; you can't take photos in the Prado Museum. It is prohibited.",
+          "",
+          "/no lo ˈsjento en el muˈseo ðel ˈpɾaðo no se ˈpweðe aˈθeɾ ˈfotos esˈta pɾojˈβiðo/"
+        ],
+        [
+          "En el cine hay que apagar el móvil y no se puede hablar.",
+          "At the cinema you must turn off your phone and you can't talk.",
+          "",
+          "/en el ˈθine ˈaj ke apaˈɣaɾ el ˈmoβil i no se ˈpweðe aˈβlaɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Always an Infinitive & Invariable 'Prohibido'",
+        "body": "English public signs use <code>-ing</code> ('No smoking'), but Spanish <mark>ALWAYS</mark> follows <code>Se puede</code>, <code>No se puede</code>, and <code>(Está) prohibido</code> with the infinitive—and 'prohibido' never changes its ending before an infinitive ('Prohibido fumar', <code>Prohibido comer y beber</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: Obligations, Chores & Rules",
+      "notes": [
+        "Learn 18 essential words and phrases for discussing chores, studies, rent, and public rules with European Spanish (es-ES) IPA. Listen for <code>/θ/</code> in <code>la obligación</code>, watch the written accents in <code>la reunión</code> and <code>el móvil</code>, and note the plural <code>el examen → los exámenes</code> (which gains a tilde as an <code>esdrújula</code>!).",
+        "Memorize two idiomatic Spain phrases: <code>sacar la basura</code> ('to take out the trash') and 'llegar puntual' ('to arrive on time'; 'puntual' pluralizes to 'puntuales' with plural subjects)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la obligación",
+              "obligation, duty",
+              "noun (f)",
+              "/la oβliɣaˈθjon/",
+              "Estudiar es mi obligación principal."
+            ],
+            [
+              "la norma",
+              "rule, regulation",
+              "noun (f)",
+              "/la ˈnorma/",
+              "Hay que leer las normas del piso."
+            ],
+            [
+              "la tarea",
+              "task, household chore",
+              "noun (f)",
+              "/la taˈrea/",
+              "Hoy tengo muchas tareas en casa."
+            ],
+            [
+              "los deberes",
+              "homework (pl.)",
+              "noun (m, pl)",
+              "/los deˈβeres/",
+              "Siempre hago los deberes por la tarde."
+            ],
+            [
+              "la reunión",
+              "meeting",
+              "noun (f)",
+              "/la rewˈnjon/",
+              "Mañana tenemos una reunión importante."
+            ],
+            [
+              "el examen",
+              "exam (pl. los exámenes)",
+              "noun (m)",
+              "/el ekˈsamen/",
+              "Tengo que estudiar para el examen."
+            ],
+            [
+              "limpiar",
+              "to clean",
+              "verb (-ar)",
+              "/limˈpjar/",
+              "Los domingos limpiamos la cocina."
+            ],
+            [
+              "ordenar",
+              "to tidy up, to organize",
+              "verb (-ar)",
+              "/orðeˈnar/",
+              "Tienes que ordenar tu habitación."
+            ],
+            [
+              "pagar",
+              "to pay",
+              "verb (-ar)",
+              "/paˈɣar/",
+              "Hay que pagar el alquiler el día uno."
+            ],
+            [
+              "reservar",
+              "to book, to reserve",
+              "verb (-ar)",
+              "/reserˈβar/",
+              "Para este restaurante hay que reservar mesa."
+            ],
+            [
+              "llegar puntual",
+              "to arrive on time",
+              "phrase",
+              "/ʎeˈɣar punˈtwal/",
+              "Siempre debemos llegar puntuales a clase."
+            ],
+            [
+              "apagar el móvil",
+              "to turn off the mobile phone",
+              "phrase",
+              "/apaˈɣar el ˈmoβil/",
+              "En el teatro hay que apagar el móvil."
+            ],
+            [
+              "fumar",
+              "to smoke",
+              "verb (-ar)",
+              "/fuˈmar/",
+              "Prohibido fumar en el interior."
+            ],
+            [
+              "sacar la basura",
+              "to take out the trash",
+              "phrase",
+              "/saˈkar la βaˈsura/",
+              "Hoy tienes que sacar la basura."
+            ],
+            [
+              "prohibido/a",
+              "prohibited, forbidden (Prohibido + inf)",
+              "adjective",
+              "/proiˈβiðo/",
+              "Está prohibido comer en la biblioteca."
+            ],
+            [
+              "el permiso",
+              "permission, permit",
+              "noun (m)",
+              "/el perˈmiso/",
+              "Hay que pedir permiso antes de entrar."
+            ],
+            [
+              "la multa",
+              "fine, penalty",
+              "noun (f)",
+              "/la ˈmulta/",
+              "Si aparcas aquí, hay una multa."
+            ],
+            [
+              "deber",
+              "should, ought to, must",
+              "verb (-er)",
+              "/deˈβer/",
+              "Debes beber más agua todos los días."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Noun 'los deberes' vs. Verb 'deber'",
+        "body": "In Spain, <code>hacer los deberes</code> means 'to do homework' (always plural!), while the verb <code>deber + infinitive</code> expresses advice or moral duty (<code>Debes hacer los deberes</code> = 'You should do your homework')."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 1: Rules of Our Shared Flat in Madrid",
+      "notes": [
+        "Olena moves into a shared flat ('piso compartido') in Madrid and her flatmate Irene explains the house rules. Notice all three obligation structures plus permission/prohibition working side by side in a realistic conversation.",
+        "Spot the clear contrast: <code>tienes que limpiar tú</code> (personal duty), <code>hay que sacar la basura</code> (impersonal general rule), <code>debemos respetar el silencio</code> and 'debes reservar' (moral duty and friendly advice), reflexive <code>se tiene que levantar</code>, and Spain's expression <code>entre semana</code> ('on weekdays')."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Irene",
+          "target": "¡Bienvenida al piso, Olena! Antes de empezar, vamos a hablar un poco de las normas de la casa.",
+          "translation": "Welcome to the flat, Olena! Before we get started, let's talk a little about the house rules.",
+          "note": "Recycles L35 (<code>vamos a hablar</code>) + <code>las normas de la casa</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Claro, perfecto! Así sé qué hay que hacer.",
+          "translation": "Of course, great! That way I know what needs to be done.",
+          "note": "Impersonal <code>qué hay que hacer</code> ('what one has to do')."
+        },
+        {
+          "speaker": "Irene",
+          "target": "Son muy sencillas. Primero, en este piso no se puede fumar en las habitaciones ni en el salón, solo en el balcón.",
+          "translation": "They're very simple. First, in this flat you can't smoke in the bedrooms or the living room, only on the balcony.",
+          "note": "Prohibition via <code>no se puede fumar</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Sin problema, no fumo. ¿Y cómo organizamos las tareas de limpieza?",
+          "translation": "No problem, I don't smoke. And how do we organize the cleaning chores?",
+          "note": "<code>las tareas de limpieza</code> = cleaning chores."
+        },
+        {
+          "speaker": "Irene",
+          "target": "Cada semana una persona tiene que limpiar la cocina y el baño. Esta semana limpio yo, y la semana que viene tienes que limpiar tú. Además, todos los días hay que sacar la basura después de las ocho de la noche, porque es una norma del barrio.",
+          "translation": "Each week one person has to clean the kitchen and the bathroom. This week I'm cleaning, and next week you have to clean. Also, every day one has to take out the trash after 8 p.m., because it's a neighborhood rule.",
+          "note": "Contrast: personal <code>tienes que limpiar tú</code> vs. general <code>hay que sacar la basura</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Vale! ¿Y podemos invitar a amigos a cenar?",
+          "translation": "Got it! And can we invite friends over for dinner?",
+          "note": "'invitar a amigos' with personal 'a'."
+        },
+        {
+          "speaker": "Irene",
+          "target": "Sí, por supuesto, se puede invitar a amigos, pero entre semana debemos respetar el silencio a partir de las once porque nuestro compañero Javier se tiene que levantar muy temprano para ir al hospital.",
+          "translation": "Yes, of course, you can invite friends, but on weekdays we should respect quiet hours starting at eleven because our flatmate Javier has to get up very early to go to the hospital.",
+          "note": "<code>se puede invitar</code> (allowed), 'debemos respetar' (duty, no que), <code>se tiene que levantar</code> (reflexive)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Totalmente lógico! Por cierto, ¿cuándo hay que pagar el alquiler?",
+          "translation": "Totally makes sense! By the way, when do you have to pay the rent?",
+          "note": "<code>¿cuándo hay que pagar…?</code> — general payment rule."
+        },
+        {
+          "speaker": "Irene",
+          "target": "Antes del día cinco de cada mes. Y un consejo: debes reservar ya tu tarjeta de transporte en el metro, porque es mucho más barata.",
+          "translation": "Before the fifth of each month. And a tip: you should book your metro transport card right away, because it's much cheaper.",
+          "note": "Friendly advice using 'debes reservar' (NO que!)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Muchas gracias, Irene! Mañana por la mañana voy a ir a la estación.",
+          "translation": "Thank you so much, Irene! Tomorrow morning I'm going to go to the station.",
+          "note": "Near future from L35: <code>voy a ir a la estación</code>."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Useful Everyday Phrase: 'entre semana'",
+        "body": "In Spain, <code>entre semana</code> means 'on weekdays (Monday through Friday)', contrasting with <code>el fin de semana</code>. Also note the real-world detail about taking out the trash after 8 p.m.—many Spanish cities regulate exact evening hours for garbage bins!"
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Real-World Spain Text: Visitor Rules at the Prado Museum (Madrid)",
+      "notes": [
+        "Madrid's Prado Museum (Museo del Prado) is one of the world's premier art museums. Its visitor guidelines are a textbook example of how real Spanish signs combine <code>hay que</code>, 'prohibido', <code>no se puede</code>, <code>se puede</code>, and 'deben'.",
+        "Notice how clear and polite the register is: universal requirements use <code>hay que</code> and 'deben', strict bans use <code>Prohibido + infinitive</code> and <code>No se puede + infinitive</code>, and permitted services use <code>Se puede + infinitive</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Prado Museum Rule (ES)",
+            "English (EN)",
+            "Grammar Pattern"
+          ],
+          "rows": [
+            [
+              "1. Hay que comprar o reservar la entrada antes de entrar en las salas.",
+              "One must buy or book a ticket before entering the galleries.",
+              "hay que + inf (general requirement)"
+            ],
+            [
+              "2. Prohibido hacer fotos o vídeos en el interior del museo.",
+              "Taking photos or videos inside the museum is prohibited.",
+              "Prohibido + inf (official notice)"
+            ],
+            [
+              "3. No se puede entrar con mochilas grandes, comida ni bebidas.",
+              "You cannot enter with large backpacks, food, or drinks.",
+              "No se puede + inf (prohibition)"
+            ],
+            [
+              "4. Hay que apagar el móvil o poner el teléfono en silencio.",
+              "You must turn off your mobile phone or put it on silent.",
+              "hay que + inf (general requirement)"
+            ],
+            [
+              "5. Se puede usar la audioguía con auriculares y se puede pedir información en la recepción.",
+              "You can use the audio guide with headphones and ask for information at reception.",
+              "Se puede + inf (permission)"
+            ],
+            [
+              "6. Todos los visitantes deben mantener una distancia segura de los cuadros.",
+              "All visitors must keep a safe distance from the paintings.",
+              "deber + inf (responsibility, no que)"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Cultural Tip in Spain: Knocking with '¿Se puede?'",
+        "body": "Whenever you knock on an office, classroom, or room door in Spain, simply say <code>¿Se puede?</code> ('May I come in?'). And in museums, parks, and transit, watch for 'Prohibido…' and <code>No se puede…</code> signs to stay polite and avoid fines (<code>la multa</code>)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "tener que + inf",
+      "hay que + inf",
+      "deber + inf",
+      "no tener que",
+      "se puede + inf",
+      "no se puede + inf",
+      "prohibido + inf",
+      "la norma",
+      "los deberes",
+      "apagar el móvil",
+      "llegar puntual",
+      "sacar la basura"
+    ],
+    "gaps": [
+      {
+        "prompt": "Hoy yo ___ ordenar mi habitación y hacer los deberes. (personal obligation)",
+        "solution": "tengo que",
+        "accepted": [
+          "tengo que"
+        ],
+        "hint": "Personal obligation for subject yo: conjugated <code>tener + que</code>.",
+        "explanation": "For a specific subject (yo), use <code>tengo que</code> + infinitive."
+      },
+      {
+        "prompt": "En España ___ llevar el DNI o el pasaporte para abrir una cuenta en el banco. (general rule)",
+        "solution": "hay que",
+        "accepted": [
+          "hay que"
+        ],
+        "hint": "Impersonal general rule with no specific subject.",
+        "explanation": "A universal rule for everyone uses invariable <code>hay que</code>."
+      },
+      {
+        "prompt": "Tus amigos están enfermos; tú ___ llamar por teléfono para preguntar cómo están. (advice)",
+        "solution": "debes",
+        "accepted": [
+          "debes"
+        ],
+        "hint": "Friendly advice for <code>tú</code> (verb deber, NO que!).",
+        "explanation": "For advice to a friend, use 'debes' directly before the infinitive without <code>que</code>."
+      },
+      {
+        "prompt": "Perdone, ¿___ abrir la ventana? Hace mucho calor aquí. (permission)",
+        "solution": "se puede",
+        "accepted": [
+          "se puede"
+        ],
+        "hint": "Polite impersonal question asking 'Is it allowed to…?'.",
+        "explanation": "Ask politely for permission using <code>¿se puede + infinitive?</code>."
+      },
+      {
+        "prompt": "Mañana es domingo, así que mis padres ___ ir a la oficina. (no obligation)",
+        "solution": "no tienen que",
+        "accepted": [
+          "no tienen que"
+        ],
+        "hint": "Absence of obligation for mis padres (ellos): <code>no + tener que</code>.",
+        "explanation": "<code>No tener que</code> means 'don't have to': for <code>mis padres</code>, use <code>no tienen que</code>."
+      },
+      {
+        "prompt": "En este parque ___ aparcar el coche; hay una multa de 100 euros. (prohibition)",
+        "solution": "no se puede",
+        "accepted": [
+          "no se puede",
+          "está prohibido"
+        ],
+        "hint": "Public prohibition ('you can't' or 'it is prohibited').",
+        "explanation": "Express a public prohibition with <code>no se puede</code> (or <code>está prohibido</code>)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "In the metro you have to buy a ticket. (general rule)",
+        "solution": "En el metro hay que comprar un billete.",
+        "accepted": [
+          "En el metro hay que comprar un billete.",
+          "En el metro hay que comprar billete."
+        ],
+        "hint": "General rule with no specific subject → invariable <code>hay que + infinitive</code>.",
+        "explanation": "Spanish prefers impersonal <code>hay que</code> for universal transit rules: <code>En el metro hay que comprar un billete.</code>"
+      },
+      {
+        "prompt": "You (sg., informal) don't have to come tonight.",
+        "solution": "No tienes que venir esta noche.",
+        "accepted": [
+          "No tienes que venir esta noche.",
+          "Tú no tienes que venir esta noche."
+        ],
+        "hint": "Lack of obligation = no tener que (<code>tú</code>); tonight = esta noche.",
+        "explanation": "<code>No tienes que venir esta noche</code> expresses absence of obligation (unlike prohibition)."
+      },
+      {
+        "prompt": "You all (informal, Spain) must arrive on time. (use deber)",
+        "solution": "Vosotros debéis llegar puntuales.",
+        "accepted": [
+          "Vosotros debéis llegar puntuales.",
+          "Debéis llegar puntuales.",
+          "Vosotras debéis llegar puntuales."
+        ],
+        "hint": "Vosotros form of deber (<code>debéis</code>, accent on <code>é</code> and NO que!) + llegar puntuales.",
+        "explanation": "Never put <code>que</code> after <code>debéis</code>, and agree 'puntual' in the plural ('puntuales')."
+      },
+      {
+        "prompt": "No eating or drinking. (public sign)",
+        "solution": "Prohibido comer y beber.",
+        "accepted": [
+          "Prohibido comer y beber.",
+          "Está prohibido comer y beber."
+        ],
+        "hint": "Official sign: invariable Prohibido + infinitives (never -ing!).",
+        "explanation": "Spanish prohibition signs always use invariable 'Prohibido' + infinitive: <code>Prohibido comer y beber.</code>"
+      },
+      {
+        "prompt": "Excuse me (formal), is it allowed to take photos here?",
+        "solution": "Perdone, ¿se puede hacer fotos aquí?",
+        "accepted": [
+          "Perdone, ¿se puede hacer fotos aquí?",
+          "Perdone, ¿se pueden hacer fotos aquí?",
+          "Disculpe, ¿se puede hacer fotos aquí?"
+        ],
+        "hint": "Formal <code>Excuse me</code> = Perdone; followed by <code>¿se puede + hacer fotos aquí?</code>",
+        "explanation": "Ask politely for permission in a museum or venue with <code>Perdone, ¿se puede hacer fotos aquí?</code>."
+      },
+      {
+        "prompt": "Tomorrow is Saturday, so we don't have to get up early.",
+        "solution": "Mañana es sábado, así que no tenemos que madrugar.",
+        "accepted": [
+          "Mañana es sábado, así que no tenemos que madrugar.",
+          "Mañana es sábado, así que no tenemos que levantarnos temprano.",
+          "Mañana es sábado, así que no nos tenemos que levantar temprano."
+        ],
+        "hint": "So = <code>así</code> que; we don't have to = no tenemos que; get up early = madrugar or levantarse temprano.",
+        "explanation": "<code>No tenemos que</code> expresses lack of obligation for <code>nosotros</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Obligations, Advice, Permissions & Prohibitions",
+      "items": [
+        {
+          "term": "tener que + infinitivo",
+          "meaning": "personal obligation for a specific person (tengo/tienes/tiene/tenemos/tenéis/tienen que)"
+        },
+        {
+          "term": "hay que + infinitivo",
+          "meaning": "impersonal general rule for everyone (always invariable hay!)"
+        },
+        {
+          "term": "deber + infinitivo",
+          "meaning": "moral duty or friendly advice (NO que!)"
+        },
+        {
+          "term": "no tener que vs no deber",
+          "meaning": "don't have to (no obligation) vs shouldn't / mustn't (advice against)"
+        },
+        {
+          "term": "se puede + infinitivo",
+          "meaning": "it is allowed / you can; '¿Se puede?' = 'May I come in?'"
+        },
+        {
+          "term": "no se puede + infinitivo",
+          "meaning": "not allowed / you cannot (public prohibition)"
+        },
+        {
+          "term": "(está) prohibido + infinitivo",
+          "meaning": "prohibited (always invariable prohibido + infinitive)"
+        },
+        {
+          "term": "me tengo que levantar = tengo que levantarme",
+          "meaning": "both valid reflexive positions; with hay que only 'hay que ducharse'"
+        }
+      ]
+    },
+    {
+      "title": "Chores, Studies & Public Rules",
+      "items": [
+        {
+          "term": "la obligación · la norma · la tarea",
+          "meaning": "obligation · rule · task / chore"
+        },
+        {
+          "term": "los deberes · el examen (los exámenes) · la reunión",
+          "meaning": "homework (pl.) · exam · meeting"
+        },
+        {
+          "term": "limpiar · ordenar · sacar la basura",
+          "meaning": "to clean · to tidy up · to take out the trash"
+        },
+        {
+          "term": "pagar · reservar",
+          "meaning": "to pay · to book / reserve"
+        },
+        {
+          "term": "llegar puntual · apagar el móvil",
+          "meaning": "to arrive on time · to turn off the mobile phone"
+        },
+        {
+          "term": "fumar · prohibido/a",
+          "meaning": "to smoke · prohibited / forbidden"
+        },
+        {
+          "term": "el permiso · la multa",
+          "meaning": "permission · fine / penalty"
+        },
+        {
+          "term": "entre semana",
+          "meaning": "on weekdays (Monday to Friday)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Fill in the blank (general rule): 'Para entrar en el avión ___ presentar el pasaporte.'",
+      "options": [
+        "tienes que",
+        "hay que",
+        "debes que",
+        "se puede"
+      ],
+      "answer": 1,
+      "why": "A universal airport rule with no specific subject requires impersonal 'hay que'."
+    },
+    {
+      "prompt": "Fill in the blank: 'Mañana nosotros ___ ir a una reunión muy importante.'",
+      "options": [
+        "tenemos que",
+        "hay que",
+        "tenemos",
+        "debemos que"
+      ],
+      "answer": 0,
+      "why": "A personal obligation with subject 'nosotros' takes 'tenemos que' + infinitive."
+    },
+    {
+      "prompt": "Choose the natural friendly advice: 'Si estás cansado, ___ descansar un poco y beber agua.'",
+      "options": [
+        "debes que",
+        "hay que",
+        "debes",
+        "tienes"
+      ],
+      "answer": 2,
+      "why": "'deber + infinitive' (WITHOUT 'que'!) cleanly expresses friendly advice: 'debes descansar'."
+    },
+    {
+      "prompt": "Choose the Spain vosotros form: '¿A qué hora ___ llegar vosotros al examen de español?'",
+      "options": [
+        "tenéis que",
+        "hay que",
+        "tenéis",
+        "tienen que"
+      ],
+      "answer": 0,
+      "why": "For subject 'vosotros', 'tener que' conjugates as 'tenéis que' (accent on 'é' plus mandatory 'que')."
+    },
+    {
+      "prompt": "Choose the right prohibition phrase: 'En esta sala ___ hacer fotos; mira el cartel de la puerta.'",
+      "options": [
+        "no tienes que",
+        "no se puede",
+        "prohibido no",
+        "no hay"
+      ],
+      "answer": 1,
+      "why": "Public prohibition uses 'no se puede + infinitive'. 'No tienes que' would mean 'you don't have to'."
+    },
+    {
+      "prompt": "Which public prohibition sign is grammatically correct?",
+      "options": [
+        "Prohibida fumar en el restaurante.",
+        "Prohibidos fumar en el restaurante.",
+        "Prohibido fumando en el restaurante.",
+        "Prohibido fumar en el restaurante."
+      ],
+      "answer": 3,
+      "why": "Before an infinitive, 'Prohibido' is always invariable masculine singular and takes the infinitive: 'Prohibido fumar'."
+    },
+    {
+      "prompt": "What is the meaning difference between 'No tienes que trabajar hoy' and 'No debes beber tanto café'?",
+      "options": [
+        "Both express a strict prohibition.",
+        "'No tienes que' gives advice, while 'no debes' means lack of obligation.",
+        "'No tienes que' means lack of obligation ('don't have to'), while 'no debes' gives advice against ('shouldn't').",
+        "'No tienes que' is only used in museums."
+      ],
+      "answer": 2,
+      "why": "Negation distinguishes them clearly: 'no tener que' = no obligation, whereas 'no deber' = advice against / moral 'shouldn't'."
+    }
+  ],
+  "mission": {
+    "title": "My Weekly Chores & House Rules",
+    "prompt": "Write two short lists in Spanish (7–9 sentences total) and read them aloud. Part 1 (4–5 sentences): your personal obligations this week using tener que (at least twice, including 1 negative no tengo que and 1 reflexive verb) plus 1 piece of advice to yourself (debo…). Part 2 (3–4 sentences): the rules of your flat, school, or office using hay que, se puede, no se puede, and (<code>está</code>) prohibido + infinitivo.",
+    "criteria": [
+      "Part 1 uses tener que (at least twice), no tengo que (lack of obligation), 1 reflexive verb (me tengo que… / tengo que …me), and advice with debo (no extra que!).",
+      "Part 2 accurately uses impersonal hay que (with no personal subject!), se puede, no se puede, and invariable (está) prohibido + infinitivo.",
+      "Every verb following these modal and impersonal constructions remains in the infinitive, with zero untaught tenses or negative imperatives."
+    ]
+  }
+}

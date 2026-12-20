@@ -1,3 +1,5 @@
+using LangLab.BuildingBlocks.Application.Configuration;
+using Microsoft.Extensions.Options;
 using LangLab.Identity.Application.Security.ExternalLogins;
 using LangLab.Identity.Application.Security.Mfa;
 using LangLab.Api.Constants;
@@ -41,11 +43,11 @@ public static partial class MfaAndExternalAuthEndpoints
             ICurrentUser currentUser,
             IGoogleOidcClient googleClient,
             StartExternalOidcCommandHandler handler,
-            IConfiguration configuration,
+            IOptions<PublicAppOptions> publicApp,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var baseUrl = (configuration["PublicApp:BaseUrl"] ?? "http://localhost:4200").TrimEnd('/');
+            var baseUrl = publicApp.Value.BaseUrl.TrimEnd('/');
             var isLink = string.Equals(flow, "link", StringComparison.OrdinalIgnoreCase);
 
             if (!googleClient.IsConfigured)
@@ -95,11 +97,11 @@ public static partial class MfaAndExternalAuthEndpoints
             FindOidcStateQueryHandler findOidcStateQuery,
             CompleteExternalLinkCallbackCommandHandler completeExternalLinkCallbackCommand,
             CompleteExternalLoginCommandHandler completeExternalLoginCommand,
-            IConfiguration configuration,
+            IOptions<PublicAppOptions> publicApp,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
-            var baseUrl = (configuration["PublicApp:BaseUrl"] ?? "http://localhost:4200").TrimEnd('/');
+            var baseUrl = publicApp.Value.BaseUrl.TrimEnd('/');
             var returnUrl = httpContext.Request.Cookies[ReturnUrlCookieName];
             httpContext.Response.Cookies.Delete(ReturnUrlCookieName, new CookieOptions { Path = "/api/auth/oidc" });
 

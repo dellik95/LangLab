@@ -1,0 +1,838 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 45,
+  "xpReward": 85,
+  "objectives": [
+    "Read, write, and apply gender agreement accurately to all Spanish numbers from 100 to 1000 (cien / ciento, doscientos/as … novecientos/as, mil).",
+    "Read prices in euros and cents (3,50 € = tres euros con cincuenta) and ask <code>¿Cuánto cuesta / cuestan?</code> and <code>¿Cuánto/a/os/as + noun?</code> accurately.",
+    "Build weight and container phrases without inserting an article after de (un kilo de tomates, medio kilo de carne, una barra de pan, una docena de huevos).",
+    "Navigate traditional Spanish specialty shops (<code>panadería</code>, <code>frutería</code>, <code>carnicería</code>, <code>pescadería</code>) and carry out a complete shopping and checkout dialogue (con tarjeta / en efectivo)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Numbers 100–1000: cien vs. ciento, Gender Agreement & Invariable mil",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-market-spain.webp",
+        "caption": "Fresh fruit, vegetables, and price signs at a traditional covered market in Valencia",
+        "altText": "Colorful stalls with fresh vegetables and oranges at a bustling Spanish market"
+      },
+      "notes": [
+        "Spanish numbers from 100 to 1000 follow four crystal-clear rules that immediately eliminate the classic beginner errors. First, exact 100 is always invariable <code>cien</code> (<code>cien gramos</code>, <code>cien botellas</code>, <code>cien euros</code>), while 101 through 199 always use <code>ciento</code> (<code>ciento uno</code>, <code>ciento veinte</code>, <code>ciento noventa y nueve</code>). Unlike English ('one hundred AND twenty'), Spanish <mark>NEVER</mark> puts y between the hundred and the tens or ones: 105 = <code>ciento cinco</code> (never <code>ciento y cinco</code>); y only links tens 30–90 with ones 1–9 (<code>ciento cuarenta y cinco</code>).",
+        "Second, unlike English numbers, Spanish hundreds from 200 to 900 agree in gender with the noun they count — even when tens or ones appear in between: 'doscientos gramos' (m.) vs. 'doscientas manzanas' (f.), 'quinientos veinte euros' (m.) vs. 'quinientas veinte cajas' (f.). Also recall apocopation from Lesson 08: uno shortens to un before a masculine noun (<code>ciento un euros</code>) and becomes una before a feminine noun (<code>trescientas una botellas</code>).",
+        "Third, memorize the three irregular stems that do <strong>NOT</strong> build mechanically from 5, 7, and 9: 500 = quinientos / quinientas (<mark>NEVER</mark> 'cincocientos'), 700 = setecientos / setecientas (drops the i, <mark>NEVER</mark> 'sietecientos'), and 900 = novecientos / novecientas (stem nove-, <strong>NEVER</strong> 'nuevecientos'). Also keep the -sc- spelling in doscientos, trescientos, seiscientos (pronounced <code>/sθ/</code> in Spain!).",
+        "Fourth, 1000 is simply invariable 'mil' with <strong>NO</strong> <code>un</code> in front (unlike English 'one / a thousand'): 'mil gramos' (= un kilo), 'mil euros', 'mil personas' (<mark>NEVER</mark> <code>un mil gramos</code>). Note that for 100,50 €, the euros are an exact hundred, so you say <code>cien euros con cincuenta</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Number",
+            "Masculine",
+            "Feminine",
+            "Key Note"
+          ],
+          "rows": [
+            [
+              "100",
+              "cien",
+              "cien",
+              "Strictly for exact 100 (cien gramos / cien cajas)"
+            ],
+            [
+              "101–199",
+              "ciento uno / ciento veinte…",
+              "ciento una / ciento veinte…",
+              "Always ciento, NO y after the hundred!"
+            ],
+            [
+              "200",
+              "doscientos",
+              "doscientas",
+              "Keep -sc- (/sθ/)"
+            ],
+            [
+              "300",
+              "trescientos",
+              "trescientas",
+              "Keep -sc- (/sθ/)"
+            ],
+            [
+              "400",
+              "cuatrocientos",
+              "cuatrocientas",
+              "cuatro + cientos/as"
+            ],
+            [
+              "500",
+              "quinientos",
+              "quinientas",
+              "Irregular stem! (NOT cincocientos)"
+            ],
+            [
+              "600",
+              "seiscientos",
+              "seiscientas",
+              "Keep -sc- (/sθ/)"
+            ],
+            [
+              "700",
+              "setecientos",
+              "setecientas",
+              "No i! (NOT sietecientos)"
+            ],
+            [
+              "800",
+              "ochocientos",
+              "ochocientas",
+              "ocho + cientos/as"
+            ],
+            [
+              "900",
+              "novecientos",
+              "novecientas",
+              "Stem nove-! (NOT nuevecientos)"
+            ],
+            [
+              "1000",
+              "mil",
+              "mil",
+              "Invariable, NO un! (mil gramos = un kilo)"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Quiero doscientos cincuenta gramos de jamón y quinientos gramos de queso.",
+          "I want 250 grams of cured ham and 500 grams of cheese.",
+          "",
+          ""
+        ],
+        [
+          "En el mercado venden quinientas botellas de aceite de oliva cada semana.",
+          "At the market they sell five hundred bottles of olive oil every week.",
+          "",
+          ""
+        ],
+        [
+          "Esta compra cuesta ciento quince euros.",
+          "This shopping costs one hundred fifteen euros.",
+          "",
+          ""
+        ],
+        [
+          "Un kilo son mil gramos y medio kilo son quinientos gramos.",
+          "One kilo is one thousand grams and half a kilo is five hundred grams.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Four Classic Traps in Numbers 100–1000",
+        "body": "1) Exact 100 = cien, 101–199 = ciento with <strong>NO</strong> y (ciento cinco). 2) Irregular stems: quinientos (500), setecientos (700), novecientos (900). 3) Feminine <code>-as</code>: quinientas botellas, setecientas cajas. 4) 1000 = bare mil (never <code>un mil</code>!)"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Prices in Euros & Cents, ¿Cuánto cuesta / cuestan? & ¿Cuánto/a/os/as + Noun?",
+      "notes": [
+        "To ask for prices in Spain, use costar (o→ue stem change, Lesson 15) in the singular (cuesta) or plural (cuestan), matching the grammatical subject. Compare carefully: <code>¿Cuánto cuesta el kilo de tomates?</code> (singular verb because the subject is el kilo) vs. <code>¿Cuánto cuestan los tomates?</code> (plural verb because the subject is los tomates). Crucially, inside <code>¿Cuánto cuesta / cuestan?</code>, <code>cuánto</code> is an invariable adverb ('how much') — <mark>NEVER</mark> change it to agree with the noun (never say <code>¿Cuántas cuestan las naranjas?</code>)!",
+        "At checkout, ask for the full total with <code>¿Cuánto es (todo)?</code> ('How much is everything?'). The cashier replies <code>Es un euro</code> (for €1) or <code>Son doce euros con cincuenta</code> (for €2+ or plural cents). By contrast, when asking 'how much / how many' of a product, agree the interrogative adjective <code>¿Cuánto / Cuánta / Cuántos / Cuántas + noun?</code> with <strong>NO</strong> de and always keep the written tilde on <code>á</code>: <code>¿Cuánto pan?</code>, <code>¿Cuánta leche?</code>, <code>¿Cuántos huevos?</code>, <code>¿Cuántas barras de pan?</code>.",
+        "In Spain, prices are written with a decimal comma (,) and the € symbol after the digits: 3,50 €. Do <strong>NOT</strong> translate English 'three point fifty' as <code>tres punto cincuenta</code>! Natural spoken Spanish links euros and cents with <code>con</code>: <code>[euros] euros con [cents]</code> (or shortened <code>[euros] con [cents]</code>): 1,00 € = un euro, 3,50 € = tres euros con cincuenta, 12,95 € = doce euros con noventa y cinco, 0,80 € = ochenta <code>céntimos</code>, 1,05 € = un euro con cinco. Note Spain's word <code>el céntimo</code> (<code>/el ˈθentimo/</code>, euro cent — not Latin American 'centavo')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Question Pattern",
+            "Agreement Rule",
+            "Sample Exchange (ES)"
+          ],
+          "rows": [
+            [
+              "¿Cuánto cuesta + singular?",
+              "cuesta (3rd sg., cuánto invariable)",
+              "¿Cuánto cuesta una barra de pan? — Cuesta un euro con veinte."
+            ],
+            [
+              "¿Cuánto cuestan + plural?",
+              "cuestan (3rd pl., cuánto invariable)",
+              "¿Cuánto cuestan estos plátanos? — Cuestan dos euros con diez."
+            ],
+            [
+              "¿Cuánto es todo?",
+              "Checkout total (Son… / Es…)",
+              "¿Cuánto es todo? — Son catorce euros con ochenta."
+            ],
+            [
+              "¿Cuánto + masc. sg.?",
+              "uncountable masculine (no de)",
+              "¿Cuánto queso quieres? — Doscientos gramos."
+            ],
+            [
+              "¿Cuánta + fem. sg.?",
+              "uncountable feminine (no de)",
+              "¿Cuánta agua bebemos? — Dos litros."
+            ],
+            [
+              "¿Cuántos + masc. pl.?",
+              "countable masculine (no de)",
+              "¿Cuántos tomates necesitas? — Seis tomates."
+            ],
+            [
+              "¿Cuántas + fem. pl.?",
+              "countable feminine (no de)",
+              "¿Cuántas barras de pan compramos? — Dos barras."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, ¿cuánto cuesta el kilo de patatas? — Cuesta un euro con noventa.",
+          "Excuse me, how much is a kilo of potatoes? — It costs one euro ninety.",
+          "",
+          ""
+        ],
+        [
+          "¿Cuánto cuestan dos docenas de huevos? — Cuestan cinco euros con cuarenta.",
+          "How much are two dozen eggs? — They cost five euros forty.",
+          "",
+          ""
+        ],
+        [
+          "¿Cuánta leche y cuántos paquetes de pasta necesitamos hoy?",
+          "How much milk and how many packets of pasta do we need today?",
+          "",
+          ""
+        ],
+        [
+          "Son ciento veinte euros con ochenta. ¿Paga con tarjeta o en efectivo?",
+          "That's one hundred twenty euros eighty. Are you paying by card or in cash?",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "¿Cuánto cuestan las naranjas? — Keep cuánto Invariable!",
+        "body": "Before costar, <code>cuánto</code> never changes for gender or number: <code>¿Cuánto cuestan las manzanas?</code>. Only the verb changes (cuesta / cuestan). And always link euros and cents with con: 3,50 € = <code>tres euros con cincuenta</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Measures, Containers, -ería Shops & Checkout Phrases",
+      "notes": [
+        "To buy an exact weight, volume, or package, Spanish follows one clean formula: <code>number / article + measure or container + de + bare product (NO article!)</code>. Countable products after de are plural (<code>un kilo de tomates</code>, <code>una docena de huevos</code>, <code>una bolsa de naranjas</code>), while uncountable products stay singular (<code>una barra de pan</code>, <code>un litro de leche</code>, <code>un paquete de pasta</code>). Never insert a definite article after de (<code>un kilo de los tomates</code> is incorrect).",
+        "Watch three essential Spanish shopping habits. First, unlike English 'half a kilo' or 'half a dozen', Spanish medio / media <mark>NEVER</mark> takes un or una: say simply <code>medio kilo de carne</code>, <code>media docena de huevos</code>, <code>medio litro de agua</code> — <mark>NEVER</mark> <code>un medio kilo</code> or <code>medio un kilo</code>! Second, eggs are sold by the dozen (una docena = 12, media docena = 6), and everyday bread is usually bought as a Spanish baguette: <code>una barra de pan</code>. Third, <code>la caja</code> has two everyday meanings: 'a box' (una caja de galletas) and 'the checkout register' (pagar en la caja).",
+        "Traditional Spanish specialty shops are easy to recognize because the suffix -ería turns a product into its shop (all feminine!): pan → la <code>panadería</code> (bakery), fruta → la <code>frutería</code> (greengrocer's), carne → la <code>carnicería</code> (butcher's), pescado → la <code>pescadería</code> (fishmonger's). At checkout, remember the exact preposition pair: pay <code>con tarjeta</code> (by card) or <code>en efectivo</code> (in cash), and ask for <code>el ticket</code> (receipt)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Measure or Container (ES)",
+            "IPA",
+            "English",
+            "Typical Shop"
+          ],
+          "rows": [
+            [
+              "un kilo de tomates",
+              "/un ˈkilo ðe toˈmates/",
+              "a kilo of tomatoes",
+              "la frutería / el mercado"
+            ],
+            [
+              "medio kilo de carne",
+              "/ˈmeðjo ˈkilo ðe ˈkaɾne/",
+              "half a kilo of meat (no un!)",
+              "la carnicería"
+            ],
+            [
+              "doscientos gramos de queso",
+              "/dosˈθjentos ˈɡɾamos/",
+              "200 grams of cheese",
+              "el supermercado / el mercado"
+            ],
+            [
+              "un litro de leche",
+              "/un ˈlitɾo ðe ˈletʃe/",
+              "a liter of milk",
+              "el supermercado"
+            ],
+            [
+              "una barra de pan",
+              "/ˈuna ˈbara ðe pan/",
+              "a loaf / baguette of bread",
+              "la panadería"
+            ],
+            [
+              "una botella de agua / de aceite",
+              "/ˈuna βoˈteʎa/",
+              "a bottle of water / oil",
+              "el supermercado"
+            ],
+            [
+              "un paquete de pasta / de arroz",
+              "/um paˈkete/",
+              "a packet of pasta / rice",
+              "el supermercado"
+            ],
+            [
+              "una caja de galletas / de té",
+              "/ˈuna ˈkaxa/",
+              "a box of biscuits / tea",
+              "el supermercado"
+            ],
+            [
+              "una lata de atún / de refresco",
+              "/ˈuna ˈlata/",
+              "a tin/can of tuna / soda",
+              "el supermercado"
+            ],
+            [
+              "una bolsa de patatas",
+              "/ˈuna ˈbolsa/",
+              "a bag of potatoes",
+              "la frutería / el supermercado"
+            ],
+            [
+              "una docena / media docena de huevos",
+              "/ˈuna ðoˈθena/",
+              "a dozen (12) / half a dozen (6) eggs",
+              "el mercado / el supermercado"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        },
+        {
+          "headers": [
+            "Shops & Checkout (ES)",
+            "IPA",
+            "English"
+          ],
+          "rows": [
+            [
+              "el supermercado / el mercado",
+              "/el supeɾmeɾˈkaðo/ · /el meɾˈkaðo/",
+              "supermarket / covered market"
+            ],
+            [
+              "la panadería / la frutería",
+              "/la panaðeˈɾia/ · /la fɾuteˈɾia/",
+              "bakery / greengrocer's"
+            ],
+            [
+              "la carnicería / la pescadería",
+              "/la kaɾniθeˈɾia/ · /la peskaðeˈɾia/",
+              "butcher's / fishmonger's"
+            ],
+            [
+              "el precio / el euro / el céntimo",
+              "/el ˈpɾeθjo/ · /el ˈewɾo/ · /el ˈθentimo/",
+              "price / euro / euro cent (es-ES)"
+            ],
+            [
+              "la caja / el ticket",
+              "/la ˈkaxa/ · /el ˈtiket/",
+              "checkout (also box) / receipt"
+            ],
+            [
+              "pagar con tarjeta / en efectivo",
+              "/paˈɣaɾ kon taɾˈxeta/ · /en efekˈtiβo/",
+              "to pay by card / in cash"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En la panadería compro dos barras de pan fresco todos los días.",
+          "At the bakery I buy two loaves of fresh bread every day.",
+          "",
+          ""
+        ],
+        [
+          "En la frutería compro medio kilo de tomates y una bolsa de patatas.",
+          "At the greengrocer's I buy half a kilo of tomatoes and a bag of potatoes.",
+          "",
+          ""
+        ],
+        [
+          "¿Dónde está la caja? Quiero pagar con tarjeta, por favor.",
+          "Where is the checkout? I'd like to pay by card, please.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Bare medio kilo, Dozens of Eggs & con tarjeta vs. en efectivo",
+        "body": "Drop un/una before medio/media ('medio kilo', 'media docena'), remember eggs are sold by the dozen (12), and lock in the payment preposition pair: <code>con tarjeta</code> (by card) vs. <code>en efectivo</code> (in cash)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 1: At Valencia's Central Market (Mercado Central)",
+      "notes": [
+        "10:30 AM at Valencia's famous Mercado Central. Olena buys fresh produce from vendor Vicente (polite usted address: <code>¿Qué desea?</code>, <code>Aquí tiene</code>, <code>¿Necesita una bolsa?</code>). Notice the live contrast between <code>¿cuánto cuestan las patatas?</code> (pl.) and <code>El kilo cuesta…</code> (sg.), bare nouns after de, and natural spoken euro prices with con."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Vicente",
+          "target": "¡Buenos días! ¿Qué desea?",
+          "translation": "Good morning! What would you like?",
+          "note": "Classic polite usted shopkeeper greeting in Spain."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Buenos días! Quiero un kilo de naranjas de Valencia y medio kilo de tomates, por favor.",
+          "translation": "Good morning! I want a kilo of Valencia oranges and half a kilo of tomatoes, please.",
+          "note": "Bare medio kilo (no un); zero article after de."
+        },
+        {
+          "speaker": "Vicente",
+          "target": "Muy bien. Aquí tiene: un kilo de naranjas y medio kilo de tomates frescos. ¿Algo más?",
+          "translation": "Very good. Here you are: a kilo of oranges and half a kilo of fresh tomatoes. Anything else?",
+          "note": "<code>Aquí tiene</code> ('Here you are') and <code>¿Algo más?</code> ('Anything else?')."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Sí, ¿cuánto cuestan las patatas?",
+          "translation": "Yes, how much are the potatoes?",
+          "note": "las patatas (pl.) → cuestan, while <code>cuánto</code> stays invariable!"
+        },
+        {
+          "speaker": "Vicente",
+          "target": "El kilo cuesta un euro con sesenta. ¿Cuántos kilos quiere?",
+          "translation": "A kilo costs one euro sixty. How many kilos would you like?",
+          "note": "El kilo (sg.) → cuesta; <code>¿Cuántos kilos?</code> agrees with m. pl."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Quiero dos kilos de patatas y también trescientos gramos de fresas. Perdón, ¿cuánto cuesta la caja de fresas?",
+          "translation": "I want two kilos of potatoes and also three hundred grams of strawberries. Excuse me, how much does the box of strawberries cost?",
+          "note": "trescientos gramos (m., keep -sc-)."
+        },
+        {
+          "speaker": "Vicente",
+          "target": "La caja de quinientos gramos cuesta tres euros con veinticinco.",
+          "translation": "The five-hundred-gram box costs three euros twenty-five.",
+          "note": "quinientos (irregular 500) + price with con."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Perfecto! Entonces quiero una caja de fresas, por favor. ¿Cuánto es todo?",
+          "translation": "Perfect! Then I want one box of strawberries, please. How much is everything?",
+          "note": "<code>¿Cuánto es todo?</code> is the go-to checkout total question."
+        },
+        {
+          "speaker": "Vicente",
+          "target": "A ver… las naranjas son dos con cuarenta, los tomates uno con noventa, dos kilos de patatas son tres con veinte y la caja de fresas tres con veinticinco. En total son diez euros con setenta y cinco. ¿Necesita una bolsa?",
+          "translation": "Let's see… the oranges are two forty, the tomatoes one ninety, two kilos of potatoes are three twenty, and the box of strawberries is three twenty-five. In total that's ten euros seventy-five. Do you need a bag?",
+          "note": "Natural shortened spoken prices: <code>dos con cuarenta</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "No, gracias, tengo mi bolsa. ¿Puedo pagar con tarjeta?",
+          "translation": "No, thanks, I have my own bag. Can I pay by card?",
+          "note": "pagar con tarjeta (preposition con!)."
+        },
+        {
+          "speaker": "Vicente",
+          "target": "¡Claro! Aquí tiene su ticket. ¡Muchas gracias y hasta pronto!",
+          "translation": "Of course! Here is your receipt. Thank you very much and see you soon!",
+          "note": "el ticket = supermarket/market receipt in Spain."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Gracias, hasta luego!",
+          "translation": "Thanks, see you later!",
+          "note": "Natural everyday farewell in Spanish shops."
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Live costar Agreement in the Dialogue",
+        "body": "Compare two consecutive lines: Olena asks <code>¿cuánto cuestan las patatas?</code> (plural subject), and Vicente replies <code>El kilo cuesta un euro con sesenta</code> (singular subject el kilo)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 2: Monthly Grocery Budget & Shopping List in Valencia",
+      "notes": [
+        "Flatmates Marta and Jorge make their weekly grocery list and calculate their monthly food budget. Spot numbers 100–1000 in natural speech: cien gramos (exact 100), ciento sesenta and ciento cincuenta (no y!), doscientos cincuenta, seiscientos cuarenta, novecientos, and bare mil (no un!)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Marta",
+          "target": "Jorge, ¿cuánta leche y cuántos huevos hay en la nevera?",
+          "translation": "Jorge, how much milk and how many eggs are in the fridge?",
+          "note": "Agreement: <code>cuánta</code> leche (f. sg.) and <code>cuántos</code> huevos (m. pl.)."
+        },
+        {
+          "speaker": "Jorge",
+          "target": "Hay muy poca leche y solo dos huevos. Necesitamos dos litros de leche y una docena de huevos.",
+          "translation": "There is very little milk and only two eggs. We need two liters of milk and a dozen eggs.",
+          "note": "poca leche (Lesson 26) + dos litros de / una docena de (Lesson 27)."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Vale, apunto: una docena de huevos, dos litros de leche, dos paquetes de pasta, tres latas de atún, una botella de aceite de oliva y doscientos cincuenta gramos de jamón.",
+          "translation": "Okay, I'm writing it down: a dozen eggs, two liters of milk, two packets of pasta, three tins of tuna, a bottle of olive oil, and two hundred fifty grams of cured ham.",
+          "note": "Full set of container phrases with bare nouns after <code>de + doscientos cincuenta gramos</code>."
+        },
+        {
+          "speaker": "Jorge",
+          "target": "Y yo compro dos barras de pan en la panadería de la esquina. Cada barra cuesta noventa y cinco céntimos.",
+          "translation": "And I'll buy two loaves of bread at the bakery on the corner. Each loaf costs ninety-five cents.",
+          "note": "la <code>panadería</code>, dos barras de pan, noventa y cinco <code>céntimos</code>."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Genial. Oye, ¿cuánto gastamos en comida al mes entre los cuatro compañeros de piso?",
+          "translation": "Great. Hey, how much do we spend on food per month among the four flatmates?",
+          "note": "gastar en comida = to spend on food."
+        },
+        {
+          "speaker": "Jorge",
+          "target": "Unos seiscientos cuarenta euros en total: ciento sesenta euros cada persona. No es mucho, porque en el mercado los precios son buenos. En el restaurante un grupo grande gasta fácilmente novecientos o mil euros al mes.",
+          "translation": "Around six hundred forty euros in total: one hundred sixty euros per person. It's not much, because prices at the market are good. At a restaurant a big group easily spends nine hundred or a thousand euros a month.",
+          "note": "seiscientos cuarenta, ciento sesenta, novecientos, bare mil (no un!)."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¡Es verdad! Además, en nuestra frutería cien gramos de aceitunas cuestan solo un euro con diez, y con ciento cincuenta euros a la semana comemos de maravilla.",
+          "translation": "That's true! Besides, at our greengrocer's a hundred grams of olives cost only one euro ten, and with a hundred fifty euros a week we eat wonderfully.",
+          "note": "Side-by-side contrast: exact cien gramos (100) vs. ciento cincuenta euros (150)."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Numbers 100–1000 in Real Context",
+        "body": "Notice Marta's final line putting both forms side by side: exact 100 = <code>cien gramos</code>, while 150 = <code>ciento cincuenta euros</code> (with zero y after ciento!)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el supermercado",
+      "la panadería",
+      "la frutería",
+      "un kilo de",
+      "medio kilo",
+      "una barra de pan",
+      "una docena de huevos",
+      "quinientos",
+      "setecientos",
+      "novecientos",
+      "con tarjeta",
+      "en efectivo"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdone, ¿cuánto ___ el kilo de tomates? (costar)",
+        "solution": "cuesta",
+        "hint": "Check the subject <code>el kilo</code> (singular) and remember the o→ue stem change in costar.",
+        "explanation": "<code>el kilo</code> is singular, so costar (o→ue) takes the 3rd person singular form: cuesta."
+      },
+      {
+        "prompt": "¿Cuánto ___ estas dos botellas de agua? (costar)",
+        "solution": "cuestan",
+        "hint": "The subject <code>estas dos botellas</code> is plural.",
+        "explanation": "Plural <code>estas dos botellas</code> requires 3rd person plural cuestan (while <code>cuánto</code> stays invariable!)."
+      },
+      {
+        "prompt": "¿___ leche necesitamos para el desayuno? (How much)",
+        "solution": "Cuánta",
+        "accepted": [
+          "cuánta"
+        ],
+        "hint": "Check the gender and number of la leche and include the tilde!",
+        "explanation": "la leche is feminine singular, so the interrogative agrees: <code>¿Cuánta leche?</code> (no de!)."
+      },
+      {
+        "prompt": "¿___ barras de pan compras en la panadería? (How many)",
+        "solution": "Cuántas",
+        "accepted": [
+          "cuántas"
+        ],
+        "hint": "las barras is feminine plural (don't forget the tilde!).",
+        "explanation": "las barras is feminine plural, requiring <code>¿Cuántas barras de pan?</code>."
+      },
+      {
+        "prompt": "¿Puedo pagar ___ tarjeta, por favor?",
+        "solution": "con",
+        "hint": "Which preposition goes with tarjeta (card) in Spain?",
+        "explanation": "The fixed Spanish expression for paying by card is pagar con tarjeta."
+      },
+      {
+        "prompt": "Lo siento, en esta panadería solo pagamos ___ efectivo.",
+        "solution": "en",
+        "hint": "Remember the exact pair: con tarjeta, but ___ efectivo!",
+        "explanation": "Paying in cash always uses the preposition en in Spanish: pagar en efectivo."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I want two hundred fifty grams of cured ham.",
+        "solution": "Quiero doscientos cincuenta gramos de jamón.",
+        "accepted": [
+          "Quiero doscientos cincuenta gramos de jamón"
+        ],
+        "hint": "gramos is masculine (keep -sc- in doscientos), no y after the hundred, and <code>de + bare noun</code>.",
+        "explanation": "<code>doscientos cincuenta gramos de jamón</code> combines gender agreement, no extra y, and bare <code>jamón</code> after de."
+      },
+      {
+        "prompt": "At the market they sell five hundred bottles of olive oil.",
+        "solution": "En el mercado venden quinientas botellas de aceite de oliva.",
+        "accepted": [
+          "En el mercado venden quinientas botellas de aceite de oliva"
+        ],
+        "hint": "500 uses the irregular stem quinient- and must agree with feminine botellas!",
+        "explanation": "la botella is feminine, so 500 = quinientas botellas; no article after de."
+      },
+      {
+        "prompt": "I need a kilo of oranges and half a kilo of tomatoes.",
+        "solution": "Necesito un kilo de naranjas y medio kilo de tomates.",
+        "accepted": [
+          "Necesito un kilo de naranjas y medio kilo de tomates"
+        ],
+        "hint": "Remember: bare medio kilo (no un!) and zero article after de.",
+        "explanation": "un kilo de naranjas + medio kilo de tomates (never <code>un medio kilo</code> or <code>de los tomates</code>)."
+      },
+      {
+        "prompt": "How much are the potatoes? — They cost two euros forty.",
+        "solution": "¿Cuánto cuestan las patatas? — Cuestan dos euros con cuarenta.",
+        "accepted": [
+          "¿Cuánto cuestan las patatas? Cuestan dos euros con cuarenta.",
+          "¿Cuánto cuestan las patatas? — Cuestan dos con cuarenta."
+        ],
+        "hint": "las patatas is plural (cuestan), <code>cuánto</code> stays invariable, and prices use con.",
+        "explanation": "Both question and answer match plural las patatas (cuestan), and euros and cents link with con."
+      },
+      {
+        "prompt": "At the bakery I buy two loaves of bread and a dozen eggs.",
+        "solution": "En la panadería compro dos barras de pan y una docena de huevos.",
+        "accepted": [
+          "En la panadería compro dos barras de pan y una docena de huevos"
+        ],
+        "hint": "Bakery = la <code>panadería</code>; loaves = barras de pan; a dozen = una docena de huevos.",
+        "explanation": "Everyday Spain shopping phrasing: dos barras de pan and una docena de huevos (12), no articles after de."
+      },
+      {
+        "prompt": "One kilo is a thousand grams and in total it's one hundred twenty euros.",
+        "solution": "Un kilo son mil gramos y en total son ciento veinte euros.",
+        "accepted": [
+          "Un kilo son mil gramos y el total son ciento veinte euros.",
+          "Un kilo son mil gramos y en total son ciento veinte euros"
+        ],
+        "hint": "1000 = bare mil (no un!), 120 = ciento veinte (no y!).",
+        "explanation": "Invariable mil takes no un, and ciento veinte takes no y between hundreds and tens."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Numbers 100–1000 & Euro Prices",
+      "items": [
+        {
+          "term": "cien (/θjen/)",
+          "meaning": "exact 100 (cien gramos, cien cajas)"
+        },
+        {
+          "term": "ciento uno … ciento noventa y nueve",
+          "meaning": "101–199 (never add y after the hundred!)"
+        },
+        {
+          "term": "doscientos/as · trescientos/as · cuatrocientos/as",
+          "meaning": "200 · 300 · 400 (agree in gender!)"
+        },
+        {
+          "term": "quinientos / quinientas",
+          "meaning": "500 (irregular stem!)"
+        },
+        {
+          "term": "seiscientos/as · setecientos/as · ochocientos/as",
+          "meaning": "600 · 700 (drop the i!) · 800"
+        },
+        {
+          "term": "novecientos / novecientas",
+          "meaning": "900 (nove- stem!)"
+        },
+        {
+          "term": "mil (/mil/)",
+          "meaning": "1000 (invariable, NEVER 'un mil'!)"
+        },
+        {
+          "term": "¿Cuánto cuesta / cuestan…? · ¿Cuánto es todo?",
+          "meaning": "How much is / are…? · How much is everything?"
+        },
+        {
+          "term": "3,50 € = tres euros con cincuenta",
+          "meaning": "Reading euro prices in Spain with con (el céntimo)"
+        },
+        {
+          "term": "¿Cuánto / Cuánta / Cuántos / Cuántas + noun?",
+          "meaning": "How much / How many + product? (agrees, no de)"
+        }
+      ]
+    },
+    {
+      "title": "Measures, Containers, Shops & Checkout",
+      "items": [
+        {
+          "term": "un kilo de… · medio kilo de… · … gramos de…",
+          "meaning": "a kilo · half a kilo (no un!) · … grams (no article after de!)"
+        },
+        {
+          "term": "un litro de… · una botella de…",
+          "meaning": "a liter · a bottle"
+        },
+        {
+          "term": "una barra de pan (/ˈuna ˈbara ðe pan/)",
+          "meaning": "a loaf / Spanish baguette of bread"
+        },
+        {
+          "term": "un paquete de… · una caja de… · una lata de…",
+          "meaning": "a packet · a box · a can / tin"
+        },
+        {
+          "term": "una bolsa de… · una docena / media docena de huevos",
+          "meaning": "a bag · a dozen (12) / half a dozen (6) eggs"
+        },
+        {
+          "term": "el supermercado · el mercado",
+          "meaning": "supermarket · covered market"
+        },
+        {
+          "term": "la panadería · la frutería",
+          "meaning": "bakery · greengrocer's"
+        },
+        {
+          "term": "la carnicería · la pescadería",
+          "meaning": "butcher's · fishmonger's"
+        },
+        {
+          "term": "la caja · el ticket · con tarjeta / en efectivo",
+          "meaning": "checkout · receipt · by card / in cash"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "How do you correctly write '100 grams of cured ham' in Spanish?",
+      "options": [
+        "ciento gramos de jamón",
+        "cien gramos de jamón",
+        "cienes gramos de jamón",
+        "un cien gramos de jamón"
+      ],
+      "answer": 1,
+      "why": "Exact 100 is always invariable cien: cien gramos de jamón (ciento is strictly for 101–199)."
+    },
+    {
+      "prompt": "How do you correctly write '145 euros' in Spanish?",
+      "options": [
+        "cien cuarenta y cinco euros",
+        "ciento y cuarenta y cinco euros",
+        "ciento cuarenta y cinco euros",
+        "ciento cuarenta cinco euros"
+      ],
+      "answer": 2,
+      "why": "101–199 starts with ciento with NO y after the hundred, while y is mandatory between 40 and 5: ciento cuarenta y cinco euros."
+    },
+    {
+      "prompt": "How do you correctly say '500 boxes of biscuits'?",
+      "options": [
+        "cincocientas cajas de galletas",
+        "quinientos cajas de galletas",
+        "quinientas cajas de galletas",
+        "cinco cientos cajas de galletas"
+      ],
+      "answer": 2,
+      "why": "500 uses the irregular stem quinient-, and feminine la caja requires -as: quinientas cajas."
+    },
+    {
+      "prompt": "How do you correctly say '920 oranges'?",
+      "options": [
+        "novecientas veinte naranjas",
+        "nuevecientas veinte naranjas",
+        "novecientos veinte naranjas",
+        "novecientas y veinte naranjas"
+      ],
+      "answer": 0,
+      "why": "900 uses stem nove-, agrees with feminine naranjas (-as), and takes no y before veinte: novecientas veinte naranjas."
+    },
+    {
+      "prompt": "How do you write '1000 grams' in Spanish?",
+      "options": [
+        "un mil gramos",
+        "miles gramos",
+        "mil gramos",
+        "mila gramos"
+      ],
+      "answer": 2,
+      "why": "1000 is always bare invariable mil with NO un before it: mil gramos (= un kilo)."
+    },
+    {
+      "prompt": "Choose the right question asking the price of apples:",
+      "options": [
+        "¿Cuántas cuestan las manzanas?",
+        "¿Cuánto cuesta las manzanas?",
+        "¿Cuánto cuestan las manzanas?",
+        "¿Cuántos cuestan las manzanas?"
+      ],
+      "answer": 2,
+      "why": "Before costar, cuánto stays invariable, while the verb agrees with plural las manzanas: ¿Cuánto cuestan las manzanas?."
+    },
+    {
+      "prompt": "How do you correctly say 'half a kilo of tomatoes'?",
+      "options": [
+        "medio kilo de tomates",
+        "un medio kilo de tomates",
+        "medio kilo de los tomates",
+        "media kilo de tomates"
+      ],
+      "answer": 0,
+      "why": "medio takes NO un, el kilo is masculine, and no article is inserted after de: medio kilo de tomates."
+    },
+    {
+      "prompt": "How do you correctly say 'pay by card or in cash'?",
+      "options": [
+        "pagar en tarjeta o con efectivo",
+        "pagar con tarjeta o en efectivo",
+        "pagar por tarjeta o por efectivo",
+        "pagar de tarjeta o de efectivo"
+      ],
+      "answer": 1,
+      "why": "Lock in the exact Spanish preposition pair: pagar con tarjeta (by card) and pagar en efectivo (in cash)."
+    }
+  ],
+  "mission": {
+    "title": "Grocery List & Market Dialogue in Valencia",
+    "prompt": "Write a 6-item grocery list for dinner with friends in Valencia using different weights and containers (un kilo de…, medio kilo de…, 250 gramos de…, una barra de…, una botella de…, una docena de…), then write and act out aloud a short 6–8 line dialogue at a <code>frutería</code> or <code>panadería</code>: greet the vendor, ask for 3 items, check the price of one item, ask for the total, and choose your payment method.",
+    "criteria": [
+      "The shopping list has 6 items following 'measure/container + de + bare product' (no article after de), and medio/media appears without un/una.",
+      "The dialogue includes a greeting, 3 requested items, a price question (¿Cuánto cuesta / cuestan? with accurate verb agreement), the total (¿Cuánto es todo?), and payment (con tarjeta or en efectivo).",
+      "All euro and cent prices are written and read aloud using con (e.g., dos euros con ochenta).",
+      "Any numbers from 100 to 1000 (e.g., doscientos cincuenta gramos or quinientos gramos) agree in gender and contain no extra y."
+    ]
+  }
+}

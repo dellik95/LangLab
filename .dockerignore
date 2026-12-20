@@ -11,6 +11,8 @@
 .env
 .env.*
 !.env.example
+infrastructure/local/secrets/
+course-materislas/
 
 # Build outputs & dependencies
 **/bin/

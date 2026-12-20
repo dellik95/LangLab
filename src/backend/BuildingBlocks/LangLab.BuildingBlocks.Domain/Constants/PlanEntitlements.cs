@@ -7,20 +7,17 @@ public static class PlanCodes
     public const string Ultra = "ultra";
     public const string Team = "team";
 
-    // Previous checkout requests, subscriptions, grants and signed events keep their original code.
-    public const string LegacyPremium = "premium";
-
     public static string Normalize(string? planCode) =>
         planCode?.Trim().ToLowerInvariant() switch
         {
-            LegacyPremium or Pro => Pro,
+            Pro => Pro,
             Ultra => Ultra,
             Team => Team,
             _ => Free
         };
 
     public static bool IsValid(string? planCode) =>
-        planCode?.Trim().ToLowerInvariant() is Free or LegacyPremium or Pro or Ultra or Team;
+        planCode?.Trim().ToLowerInvariant() is Free or Pro or Ultra or Team;
 
     public static string Highest(string? first, string? second)
     {
@@ -83,36 +80,4 @@ public static class EntitlementKeys
         MobileOffline,
         TeamManage
     ];
-}
-
-public static class PlanEntitlementMatrix
-{
-    public static IReadOnlyDictionary<string, bool> ResolveEntitlements(string? planCode, bool isAdministrator = false)
-    {
-        var normalized = PlanCodes.Normalize(planCode);
-        var isPaid = isAdministrator || normalized != PlanCodes.Free;
-        var isTeam = isAdministrator || normalized == PlanCodes.Team;
-
-        return new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase)
-        {
-            [EntitlementKeys.CoursesAllLevels] = isPaid,
-            [EntitlementKeys.PracticeUnlimited] = isPaid,
-            [EntitlementKeys.VocabTapTranslate] = isPaid,
-            [EntitlementKeys.SrsFlashcards] = isPaid,
-            [EntitlementKeys.AiTranslator] = isPaid,
-            [EntitlementKeys.AiTutor] = isPaid,
-            [EntitlementKeys.AiExerciseGenerator] = isPaid,
-            [EntitlementKeys.AiRoleplay] = isPaid,
-            [EntitlementKeys.AiWritingReview] = isPaid,
-            [EntitlementKeys.AiPronunciation] = isPaid,
-            [EntitlementKeys.AnalyticsAdvanced] = isPaid,
-            [EntitlementKeys.MobileOffline] = isPaid,
-            [EntitlementKeys.TeamManage] = isTeam
-        };
-    }
-
-    public static string GetRequiredPlanDisplayName(string entitlementKey) =>
-        string.Equals(entitlementKey, EntitlementKeys.TeamManage, StringComparison.OrdinalIgnoreCase)
-            ? PlanCodes.GetDisplayName(PlanCodes.Team)
-            : PlanCodes.GetDisplayName(PlanCodes.Pro);
 }

@@ -1,0 +1,879 @@
+{
+  "place": "Granada, España",
+  "heroImage": "/images/cities/granada.webp",
+  "estimatedMinutes": 45,
+  "xpReward": 90,
+  "objectives": [
+    "Order drinks, tapas, and meals naturally and politely in Spain using <code>¿Me pone…?</code>, <code>¿Nos trae…?</code>, Para <code>mí</code>…, Quería…, and the verbs pedir, poner, and traer.",
+    "Understand and accurately agree impersonal se in singular and plural to ask how dishes are made and describe local customs (<code>¿Cómo se prepara?</code>, Se sirve <code>frío</code>, Se comen muchas tapas).",
+    "Read Spanish menus (la carta vs. el <code>menú</code> del <code>día</code>), distinguish tapa, <code>ración</code>, and pincho, and name iconic Spanish dishes and tableware.",
+    "Communicate vegetarian preferences or allergies clearly (soy vegetariano/a, tengo alergia a…), ask for missing cutlery, and pay the bill (<code>¿Nos trae la cuenta, por favor?</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "Authentic Ordering Formulas in Spain & Verbs pedir, poner, traer",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-tapas-bar.webp",
+        "caption": "A traditional Spanish tapas bar counter with drinks and sharing plates",
+        "altText": "Warm Spanish tapas bar counter lined with small dishes and glasses"
+      },
+      "notes": [
+        "In a Spanish <code>café</code>, tapas bar, or restaurant, ordering never relies on literal English 'Can I have…?' (<code>¿Puedo tener…?</code> sounds completely unnatural in Spanish!). Instead, Spaniards use warm, crisp politeness formulas built around three verbs from Lesson 15: pedir (to order — the customer's action), poner (to serve / pour at a bar or <code>café</code> — the server's action), and traer (to bring to the table). When addressing a waiter (el camarero / la camarera) politely with usted, always use the 3rd person singular: pone and trae.",
+        "<p>Six golden formulas in Spain:</p><ol><li><code>¿Me pone… / ¿Nos pone…, por favor?</code> ('Could you get me / us…?') — Spain's #1 most authentic <code>café</code> and bar phrase (<code>¿Me pone un café con leche, por favor?</code>)</li><li><code>¿Me trae… / ¿Nos trae…, por favor?</code> ('Could you bring me / us…?') — ideal for requesting menus, water, cutlery, or the bill (<code>¿Nos trae la cuenta, por favor?</code>)</li><li><code>Para mí…</code> ('For me / I'll have…') — quick table ordering (<code>Para mí, de primero, gazpacho</code>)</li><li><code>Quería…</code> ('I would like…') — a very polite fixed softening formula (<code>Quería una mesa para dos</code>)</li><li><code>¿Qué hay de primer plato / de segundo / de postre?</code> — asking about the daily set lunch</li><li><code>¿Qué lleva…?</code> — asking what is inside a dish.</li></ol>",
+        "Important A1 scope note on <code>Quería…</code>: treat <code>Quería…</code> strictly as a single ready-made politeness phrase (just like <code>Por favor</code>) for politely asking for a table, menu, or drink (<code>Quería una mesa en la terraza, por favor</code>). We are <strong>NOT</strong> learning past-tense conjugation yet — the full Imperfecto paradigm comes at A2.",
+        "Review Presente conjugations carefully: pedir has an e→i boot stem change (yo pido — <mark>NEVER</mark> 'pedo'!, <code>tú</code> pides, <code>él</code> pide, ellos piden, while nosotros pedimos and vosotros <code>pedís</code> do <strong>NOT</strong> change!). Verbs poner and traer are irregular only in yo (pongo, traigo), and regular everywhere else. Also dodge two classic English false friends: the restaurant bill is <code>la cuenta</code> (<strong>NOT</strong> <code>el cheque</code>), and the full menu is <code>la carta</code> (<strong>NOT</strong> <code>el menú</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "pedir (e→i · to order)",
+            "poner (yo→-go · to serve)",
+            "traer (yo→-igo · to bring)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "pido",
+              "pongo",
+              "traigo"
+            ],
+            [
+              "tú",
+              "pides",
+              "pones",
+              "traes"
+            ],
+            [
+              "él / ella / usted",
+              "pide",
+              "pone (¿Me pone…?)",
+              "trae (¿Nos trae…?)"
+            ],
+            [
+              "nosotros / nosotras",
+              "pedimos",
+              "ponemos",
+              "traemos"
+            ],
+            [
+              "vosotros / vosotras",
+              "pedís",
+              "ponéis",
+              "traéis"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "piden",
+              "ponen",
+              "traen"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡Buenas tardes! Quería una mesa en la terraza, por favor.",
+          "Good afternoon! I would like a table on the terrace, please.",
+          "",
+          ""
+        ],
+        [
+          "Perdone, ¿me pone un café solo y un vaso de agua fría, por favor?",
+          "Excuse me, could you get me an espresso and a glass of cold water, please?",
+          "",
+          ""
+        ],
+        [
+          "¿Qué pedís vosotros? — Para mí, tortilla española; para Laura, ensalada mixta.",
+          "What are you (pl., Spain) ordering? — For me, Spanish omelet; for Laura, mixed salad.",
+          "",
+          ""
+        ],
+        [
+          "Disculpe, ¿nos trae la cuenta, por favor?",
+          "Excuse me, could you bring us the bill, please?",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Drop '¿Puedo tener…?' and False Friend 'el cheque'!",
+        "body": "Order like a local in Spain with <code>¿Me pone…?</code>, <code>¿Nos trae…?</code>, <code>Para mí…</code>, or the fixed polite chunk <code>Quería…</code>. Remember: I order = <code>yo pido</code>, the full menu = <code>la carta</code>, and the restaurant bill = <code>la cuenta</code>."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Impersonal se in Culinary Descriptions & Spanish Customs",
+      "notes": [
+        "Whenever English switches between 'people eat…', 'you eat…', and passive 'it is made / they are served' without naming a specific person, Spanish handles all three cleanly with impersonal se: <code>se + 3rd person verb</code>. You have actually been using this pattern since Module 01 in <code>¿Cómo se dice…?</code> and <code>¿Cómo se escribe?</code>!",
+        "<p>The golden number agreement rule for impersonal se is super clear:</p><ol><li><code>se + 3rd person SINGULAR</code> — when there is <strong>NO</strong> noun (just an adverb or phrase: <code>En España se cena tarde</code>, <code>Aquí se come muy bien</code>) OR when referring to a singular noun (<code>¿Cómo se prepara la paella?</code>, <code>El gazpacho se sirve frío</code>)</li><li><code>se + 3rd person PLURAL</code> — when referring to a plural noun (<code>En España se comen muchas tapas</code>, <code>Aquí se sirven pinchos muy ricos</code>, <code>Se necesitan huevos y patatas</code>).</li></ol>",
+        "Top trap for English speakers: because English says 'In Spain people have dinner late' (plural 'people'), learners are tempted to write <code>En España se cenan tarde</code>. Never do that! Whenever there is no plural noun, impersonal se <mark>ALWAYS</mark> takes SINGULAR: <code>En España se cena tarde</code>, <code>Aquí se desayuna temprano</code>! And in negative sentences, no <mark>ALWAYS</mark> goes BEFORE se: <code>Aquí no se come carne</code>, 'No se come con cuchillo'.",
+        "Do not confuse reflexive se (Lesson 16) with impersonal se (Lesson 28): in <code>Carlos se levanta a las ocho</code>, a specific named person (Carlos) acts on himself; in <code>Aquí se come muy bien</code>, there is no specific person — it describes a general custom or fact."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Impersonal se Pattern",
+            "Spanish Example (ES)",
+            "English Translation"
+          ],
+          "rows": [
+            [
+              "se + singular (no noun)",
+              "En España se cena tarde.",
+              "In Spain people have dinner late."
+            ],
+            [
+              "se + singular (no noun)",
+              "Aquí se come muy bien.",
+              "You eat very well here."
+            ],
+            [
+              "se + singular + singular noun",
+              "¿Cómo se prepara la paella?",
+              "How is paella prepared?"
+            ],
+            [
+              "se + singular + singular noun",
+              "El gazpacho se sirve muy frío.",
+              "Gazpacho is served very cold."
+            ],
+            [
+              "se + plural + plural noun",
+              "Aquí se sirven tapas gratis.",
+              "Free tapas are served here."
+            ],
+            [
+              "se + plural + plural noun",
+              "Se necesitan huevos, patatas y sal.",
+              "Eggs, potatoes, and salt are needed."
+            ],
+            [
+              "no + se + verb",
+              "Aquí no se come carne.",
+              "Meat is not eaten here."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, ¿cómo se prepara la tortilla española? — Se prepara con huevos, patatas, aceite de oliva y un poco de sal.",
+          "Excuse me, how is Spanish omelet prepared? — It is made with eggs, potatoes, olive oil, and a little salt.",
+          "",
+          ""
+        ],
+        [
+          "¿Cómo se come este plato? — Se come con cuchara y con un poco de pan.",
+          "How is this dish eaten? — It is eaten with a spoon and a little bread.",
+          "",
+          ""
+        ],
+        [
+          "En este bar de tapas se sirven pinchos buenísimos y se cena muy bien.",
+          "In this tapas bar great pinchos are served and you eat dinner very well.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Singular Without a Plural Noun: 'se cena tarde', but 'se sirven tapas'!",
+        "body": "Even though English translates it with plural 'people', Spanish impersonal se without a plural noun <mark>ALWAYS</mark> uses singular: <code>En España se cena tarde</code>. Switch to plural only when a plural noun follows: <code>se sirven muchas tapas</code>."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Spanish Dining Culture: la carta, el menú del día, tapas & Allergies",
+      "notes": [
+        "To dine smoothly in Spain, distinguish the two menu formats right away. <code>La carta</code> is the full à la carte menu where every dish is priced individually (at dinner, always ask for la carta!). <code>El menú del día</code> (keep both tildes on <code>menú</code> and <code>día</code>!) is Spain's beloved weekday fixed-price lunch combo (~1:30–4:00 PM, usually €12–16): it includes primer plato (first course — salad, gazpacho, pasta, or rice), segundo plato (main course — meat, fish, or omelet), pan (bread), bebida (water or a glass of wine), and postre o <code>café</code> (dessert or coffee).",
+        "In tapas bars, know the exact portion sizes: <code>la tapa</code> is a small individual bite (in Granada and many traditional bars across Spain, a small tapa even arrives free with your drink!); <code>la ración</code> is a generous sharing plate ordered for the middle of the table for 2–4 people (or ask for <code>media ración</code> — half sharing plate); <code>el pincho</code> (pintxo in the Basque Country) is a small bite typically served on bread with a toothpick.",
+        "Tipping (la propina) in Spain is optional because service is already included: locals typically leave loose change at a <code>café</code> or roughly 5–10% at a sit-down restaurant for great service. Also note glassware: <code>un vaso</code> is a drinking glass (water, juice, soda: un vaso de agua), while <code>una copa</code> is a stemmed glass for wine (una copa de vino).",
+        "Communicate dietary needs and allergies cleanly within A1 grammar: <code>Soy vegetariano / vegetariana</code> (match your gender!), <code>Tengo alergia a la leche / a los huevos / al pescado / a los frutos secos</code> (always use preposition <code>a + definite article after alergia</code>, <mark>NEVER</mark> de!), <code>Soy alérgico / alérgica al gluten</code>, <code>¿Hay platos sin carne / sin gluten / sin leche?</code>, and <code>¿Qué lleva este plato?</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Category",
+            "Spanish Terms (ES)",
+            "Explanation (EN)"
+          ],
+          "rows": [
+            [
+              "Menus",
+              "la carta / el menú del día",
+              "full à la carte menu / weekday fixed-price set lunch"
+            ],
+            [
+              "Lunch courses",
+              "primer plato, segundo plato, postre, bebida",
+              "first course, main course, dessert, drink"
+            ],
+            [
+              "Bar portions",
+              "la tapa, media ración, la ración, el pincho",
+              "small individual bite, half plate, sharing plate, bite on bread"
+            ],
+            [
+              "Iconic dishes",
+              "la tortilla española, la paella, el gazpacho",
+              "Spanish potato omelet, Valencian rice dish, cold tomato soup"
+            ],
+            [
+              "Tableware",
+              "el tenedor, el cuchillo, la cuchara, el vaso, la copa, la servilleta",
+              "fork, knife, spoon, glass, wine glass, napkin"
+            ],
+            [
+              "Diet & allergies",
+              "soy vegetariano/a, tengo alergia a…, sin carne / sin gluten",
+              "vegetarian, allergic to + definite article, meat-free / gluten-free"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenas tardes, ¿tienen menú del día hoy? — Sí, cuesta catorce euros con cincuenta.",
+          "Good afternoon, do you have a daily set lunch today? — Yes, it costs €14.50.",
+          "",
+          ""
+        ],
+        [
+          "Perdone, soy vegetariana y tengo alergia a los frutos secos. ¿Qué lleva el gazpacho?",
+          "Excuse me, I'm vegetarian and allergic to nuts. What is in the gazpacho?",
+          "",
+          ""
+        ],
+        [
+          "Disculpe, falta un tenedor y una servilleta en nuestra mesa.",
+          "Excuse me, we're missing a fork and a napkin at our table.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "State Allergies with 'a' + Definite Article!",
+        "body": "Always say <code>Tengo alergia a la leche / al pescado / a los huevos / a los frutos secos</code> (<mark>NEVER</mark> <code>alergia de…</code>). And remember: in Granada, ordering a drink at a bar often brings a complimentary tapa!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Café, Tapas Bar & Restaurant Vocabulary with IPA",
+      "notes": [
+        "Master these 24 core restaurant words for Spain. Pay close attention to Spain's interdental <code>/θ/</code> in <code>la ración</code> (<code>/la raˈθjon/</code>) and <code>el gazpacho</code> (<code>/el ɡaθˈpatʃo/</code>), palatal <code>/ʎ/</code> in <code>la tortilla</code>, <code>la paella</code>, <code>el cuchillo</code>, and <code>la servilleta</code>, and the classic look-alike pair: <code>la cuchara</code> (f. — spoon) vs. <code>el cuchillo</code> (m. — knife).",
+        "Keep the Module 09 receipt/bill pair crystal clear: at a supermarket or market (Lesson 27), your receipt is <code>el ticket</code>, whereas at a <code>café</code> or restaurant (Lesson 28), the bill is always <code>la cuenta</code> (<code>¿Nos trae la cuenta, por favor?</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Venue, Menu & Dish (ES)",
+            "IPA",
+            "English"
+          ],
+          "rows": [
+            [
+              "el restaurante / el bar de tapas / la cafetería",
+              "/el restawˈɾante/ · /el βaɾ ðe ˈtapas/ · /la kafeteˈɾia/",
+              "restaurant / tapas bar / café"
+            ],
+            [
+              "el camarero / la camarera",
+              "/el kamaˈɾeɾo/ · /la kamaˈɾeɾa/",
+              "waiter / waitress"
+            ],
+            [
+              "la mesa / la carta / el menú del día",
+              "/la ˈmesa/ · /la ˈkaɾta/ · /el meˈnu ðel ˈdia/",
+              "table / full menu / daily set lunch"
+            ],
+            [
+              "el primer plato / el segundo plato / el postre / la bebida",
+              "/el pɾiˈmeɾ ˈplato/ · /el ˈpostɾe/ · /la βeˈβiða/",
+              "first course / main course / dessert / drink"
+            ],
+            [
+              "la tapa / la ración / el pincho",
+              "/la ˈtapa/ · /la raˈθjon/ · /el ˈpintʃo/",
+              "tapa / sharing plate / pincho"
+            ],
+            [
+              "la tortilla española",
+              "/la toɾˈtiʎa espaˈɲola/",
+              "Spanish potato omelet"
+            ],
+            [
+              "la paella / el gazpacho",
+              "/la paˈeʎa/ · /el ɡaθˈpatʃo/",
+              "paella / gazpacho (cold tomato soup)"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        },
+        {
+          "headers": [
+            "Tableware, Bill & Diet (ES)",
+            "IPA",
+            "English"
+          ],
+          "rows": [
+            [
+              "el tenedor",
+              "/el teneˈðoɾ/",
+              "fork"
+            ],
+            [
+              "el cuchillo",
+              "/el kuˈtʃiʎo/",
+              "knife"
+            ],
+            [
+              "la cuchara",
+              "/la kuˈtʃaɾa/",
+              "spoon"
+            ],
+            [
+              "el vaso / la copa",
+              "/el ˈbaso/ · /la ˈkopa/",
+              "glass / wine glass"
+            ],
+            [
+              "la servilleta",
+              "/la seɾβiˈʎeta/",
+              "napkin"
+            ],
+            [
+              "la cuenta / la propina",
+              "/la ˈkwenta/ · /la pɾoˈpina/",
+              "restaurant bill / tip"
+            ],
+            [
+              "la alergia / vegetariano, -a",
+              "/la aˈleɾxja/ · /bexetaˈɾjano/",
+              "allergy / vegetarian"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Nos pone una ración de tortilla española y dos tapas de jamón, por favor?",
+          "Could you get us a sharing plate of Spanish omelet and two tapas of cured ham, please?",
+          "",
+          ""
+        ],
+        [
+          "El gazpacho se sirve frío y se come con cuchara o se bebe en vaso.",
+          "Gazpacho is served cold and eaten with a spoon or drunk from a glass.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Quick Memory Trick: cuchara vs. cuchillo",
+        "body": "<code>la cuchara</code> (spoon) ends in a round <code>-a</code> like the bowl of a spoon, while <code>el cuchillo</code> (knife) is masculine with a sharp -illo ending. And the bill is always <code>la cuenta</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 1: Menú del día Lunch at a Spanish Restaurant (2:30 PM)",
+      "notes": [
+        "Friday, 2:30 PM. Anna (a student from Ukraine) and her friend David order a set lunch. Track the full Lesson 28 toolkit: fixed <code>Quería una mesa…</code>, <code>de primero / de segundo</code>, vegetarian &amp; nut allergy statement, impersonal se (<code>¿Cómo se prepara?</code>, <code>Se sirve muy frío</code>), ordering with <code>Para mí…</code> and <code>¿Me pone…?</code>, asking for a missing spoon, and paying the bill."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Camarero",
+          "target": "¡Buenas tardes! ¿Tienen reserva?",
+          "translation": "Good afternoon! Do you have a reservation?",
+          "note": "After 2:00 PM in Spain, greet with <code>¡Buenas tardes!</code>."
+        },
+        {
+          "speaker": "David",
+          "target": "Buenas tardes. No, no tenemos reserva. Quería una mesa dentro, por favor, para dos personas.",
+          "translation": "Good afternoon. No, we don't have a reservation. I would like a table inside, please, for two people.",
+          "note": "Fixed politeness formula Quería…."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Muy bien, aquí tienen una mesa libre. Aquí está la carta, y hoy también tenemos menú del día por catorce euros con cincuenta.",
+          "translation": "Very good, here is a free table. Here is the full menu (la carta), and today we also have the daily set lunch (menú del día) for fourteen euros fifty.",
+          "note": "Contrast la carta vs. <code>menú</code> del <code>día</code> + euro price with con (Lesson 27)."
+        },
+        {
+          "speaker": "Anna",
+          "target": "¡Genial! ¿Qué hay de primer plato y de segundo en el menú del día?",
+          "translation": "Great! What is there for first course and main course on the daily set menu?",
+          "note": "Standard question about daily lunch courses."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "De primero hay gazpacho, ensalada mixta o pasta con tomate. De segundo hay pollo con patatas, pescado o tortilla española.",
+          "translation": "For first course there is gazpacho, mixed salad, or pasta with tomato. For main course there is chicken with potatoes, fish, or Spanish omelet.",
+          "note": "Bare dish names after hay (Lesson 26)."
+        },
+        {
+          "speaker": "Anna",
+          "target": "Perdone, soy vegetariana y tengo alergia a los frutos secos. ¿Qué lleva el gazpacho? ¿Cómo se prepara?",
+          "translation": "Excuse me, I'm vegetarian and allergic to nuts. What is in the gazpacho? How is it prepared?",
+          "note": "alergia <code>a + article + singular impersonal se </code>(se prepara)."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "El gazpacho es totalmente vegetariano y no lleva frutos secos: se prepara con tomate, pepino, pimiento, pan, aceite de oliva y un poco de sal. Se sirve muy frío y está buenísimo.",
+          "translation": "Gazpacho is completely vegetarian and has no nuts: it is made with tomato, cucumber, pepper, bread, olive oil, and a little salt. It is served very cold and is delicious.",
+          "note": "se prepara, se sirve (both singular for el gazpacho) + un poco de sal."
+        },
+        {
+          "speaker": "Anna",
+          "target": "¡Perfecto! Entonces, para mí, de primero, gazpacho, y de segundo, tortilla española.",
+          "translation": "Perfect! Then for me, gazpacho for first course, and Spanish omelet for main course.",
+          "note": "Natural table ordering formula <code>Para mí…</code>."
+        },
+        {
+          "speaker": "David",
+          "target": "Y para mí, ensalada mixta y pescado, por favor.",
+          "translation": "And for me, mixed salad and fish, please.",
+          "note": "Crisp, authentic ordering."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Muy bien. ¿Qué desean beber?",
+          "translation": "Very good. What would you like to drink?",
+          "note": "Polite plural ustedes address."
+        },
+        {
+          "speaker": "Anna",
+          "target": "¿Me pone una botella de agua fría, por favor?",
+          "translation": "Could you get me a bottle of cold water, please?",
+          "note": "<code>¿Me pone…?</code> + feminine agua <code>fría</code>."
+        },
+        {
+          "speaker": "David",
+          "target": "Y para mí, una copa de vino tinto. Perdone, también falta una cuchara en nuestra mesa.",
+          "translation": "And for me, a glass of red wine. Excuse me, we are also missing a spoon at our table.",
+          "note": "una copa (wine glass) + falta una cuchara."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "¡Ahora mismo traigo las bebidas y la cuchara!",
+          "translation": "I'll bring the drinks and the spoon right away!",
+          "note": "Irregular yo form of traer: traigo."
+        },
+        {
+          "speaker": "David",
+          "target": "Disculpe, ¿nos trae la cuenta, por favor?",
+          "translation": "Excuse me, could you bring us the bill, please?",
+          "note": "Standard formula to ask for the bill after dessert."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Enseguida. Son veintinueve euros en total. ¿Pagan con tarjeta o en efectivo?",
+          "translation": "Right away. That's twenty-nine euros in total. Are you paying by card or in cash?",
+          "note": "con tarjeta / en efectivo (Lesson 27)."
+        },
+        {
+          "speaker": "Anna",
+          "target": "Con tarjeta, por favor. ¡Todo está riquísimo, muchas gracias!",
+          "translation": "By card, please. Everything is delicious, thank you very much!",
+          "note": "Warm compliment to the kitchen: <code>¡Todo está riquísimo!</code>."
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "All of Module 09 in One Real Scene",
+        "body": "Notice every Module 09 skill clicking together: zero articles and un poco de sal (L26), euro prices and con tarjeta (L27), plus Quería, <code>¿Me pone…?</code>, Para <code>mí</code>…, impersonal se, and <code>¿Nos trae la cuenta?</code> (L28)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 2: Evening at a Lively Tapas Bar (Saturday, 9:00 PM)",
+      "notes": [
+        "Lucía, Pablo, and their friend Taras are standing at the bar on Saturday night. Notice the bartender's authentic European Spanish vosotros (<code>¿Qué os pongo?</code>, <code>¿Queréis algo de comer?</code>) and the sharp contrast between singular impersonal se (se cena) and plural impersonal se (se preparan pinchos, se comen muchas tapas, se comparten raciones)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Camarera",
+          "target": "¡Hola, buenas noches! ¿Qué os pongo?",
+          "translation": "Hi, good evening! What can I get you (pl.)?",
+          "note": "Spain's vosotros pronoun: os pongo ('serve you all')."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Buenas noches! ¿Nos pone dos cervezas y un refresco de naranja, por favor?",
+          "translation": "Good evening! Could you get us two beers and an orange soda, please?",
+          "note": "Signature bar formula <code>¿Nos pone…?</code>."
+        },
+        {
+          "speaker": "Camarera",
+          "target": "Claro, ahora mismo. ¿Queréis algo de comer?",
+          "translation": "Of course, right away. Do you (pl.) want anything to eat?",
+          "note": "<code>queréis</code> (vosotros, no stem change)."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Perdona, aquí en este bar, ¿qué tapas o pinchos son buenos?",
+          "translation": "Excuse me, here in this bar, which tapas or pinchos are good?",
+          "note": "Asking for local bar recommendations."
+        },
+        {
+          "speaker": "Camarera",
+          "target": "Aquí se preparan pinchos de tortilla, tapas de queso y raciones de patatas bravas y jamón. En esta calle se cena muy bien de tapas.",
+          "translation": "Here Spanish omelet pinchos, cheese tapas, and sharing plates of patatas bravas and cured ham are made. On this street you eat dinner very well on tapas.",
+          "note": "Contrast: se preparan (pl. for pinchos) vs. se cena (sg. with no noun)!"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¿Pedimos una ración de patatas bravas y una media ración de queso?",
+          "translation": "Shall we order a sharing plate of patatas bravas and a half sharing plate of cheese?",
+          "note": "pedimos (nosotros, no stem change) + <code>ración</code> / media <code>ración</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡Vale! Y una tapa de jamón también. Oye, Pablo, en España se comen muchas tapas por la noche, ¿verdad?",
+          "translation": "Sounds great! And a tapa of cured ham too. Hey, Pablo, in Spain people eat a lot of tapas in the evening, right?",
+          "note": "se comen (plural because muchas tapas is plural!)."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Sí! Los sábados aquí se cena tarde y se comparten raciones en el centro de la mesa. ¡Es genial!",
+          "translation": "Yes! On Saturdays people have dinner late here and share plates in the middle of the table. It's great!",
+          "note": "se cena (singular) vs. se comparten raciones (plural)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Dining on Tapas in Spain ('cenar de tapas')",
+        "body": "Instead of ordering separate individual mains, groups in Spain often order several raciones and medias raciones for the center of the table so everyone shares and chats together."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "¿Me pone…?",
+      "¿Nos trae la cuenta?",
+      "Para mí…",
+      "Quería…",
+      "la carta",
+      "el menú del día",
+      "la tapa",
+      "la ración",
+      "el gazpacho",
+      "la tortilla española",
+      "la cuenta",
+      "tengo alergia a"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdone, ¿cómo ___ la paella valenciana? (se + preparar)",
+        "solution": "se prepara",
+        "hint": "la paella valenciana is singular — which verb form goes with impersonal se?",
+        "explanation": "With a singular noun (la paella), impersonal se takes the 3rd person singular verb: se prepara."
+      },
+      {
+        "prompt": "En España normalmente ___ tarde, a las nueve y media o a las diez. (se + cenar)",
+        "solution": "se cena",
+        "hint": "There is NO plural noun in this sentence — watch the classic English-speaker trap!",
+        "explanation": "Without a plural noun, impersonal se ALWAYS uses singular: En España se cena tarde (NEVER <code>se cenan tarde</code>)."
+      },
+      {
+        "prompt": "En este bar ___ unas tapas y unos pinchos muy buenos. (se + servir, e→i)",
+        "solution": "se sirven",
+        "hint": "<code>unas tapas y unos pinchos</code> is plural, and servir has an e→i stem change!",
+        "explanation": "Plural nouns plus the e→i stem change in servir give 3rd person plural: se sirven."
+      },
+      {
+        "prompt": "Para la tortilla española ___ huevos, patatas, aceite de oliva y sal. (se + necesitar)",
+        "solution": "se necesitan",
+        "hint": "Look at the list of plural ingredients (huevos, patatas).",
+        "explanation": "Plural nouns require the 3rd person plural verb with se: se necesitan."
+      },
+      {
+        "prompt": "Yo siempre ___ gazpacho en verano. (pedir, e→i)",
+        "solution": "pido",
+        "hint": "In 1st person singular (yo), pedir undergoes an e→i stem change.",
+        "explanation": "The accurate yo form of pedir is pido (e→i stem change)."
+      },
+      {
+        "prompt": "¿Qué ___ vosotros de segundo plato? (pedir, e→i)",
+        "solution": "pedís",
+        "hint": "Boot rule: vosotros does NOT stem-change, and <code>-ir</code> takes a written tilde!",
+        "explanation": "In vosotros, pedir keeps the base stem ped- and takes <code>-ís</code> with a tilde: vosotros <code>pedís</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Could you get me a coffee with milk, please? (use Spain's #1 café formula)",
+        "solution": "¿Me pone un café con leche, por favor?",
+        "accepted": [
+          "¿Me pone un café con leche, por favor",
+          "Perdone, ¿me pone un café con leche, por favor?"
+        ],
+        "hint": "Use Spain's signature <code>café</code> ordering formula with poner (usted).",
+        "explanation": "<code>¿Me pone un café con leche, por favor?</code> is the most natural, authentic way to order coffee in Spain."
+      },
+      {
+        "prompt": "Good afternoon, I would like a table on the terrace, please.",
+        "solution": "Buenas tardes, quería una mesa en la terraza, por favor.",
+        "accepted": [
+          "¡Buenas tardes! Quería una mesa en la terraza, por favor.",
+          "Buenas tardes, quería una mesa en la terraza, por favor"
+        ],
+        "hint": "Use the fixed politeness formula Quería… and the preposition en.",
+        "explanation": "Fixed formula <code>Quería una mesa en la terraza, por favor</code> sounds warm, polite, and completely natural in Spain."
+      },
+      {
+        "prompt": "For me, gazpacho for first course, and fish for main course.",
+        "solution": "Para mí, de primero, gazpacho, y de segundo, pescado.",
+        "accepted": [
+          "Para mí, de primer plato, gazpacho, y de segundo plato, pescado.",
+          "Para mí de primero gazpacho y de segundo pescado."
+        ],
+        "hint": "Table ordering formula <code>Para mí…</code> (tilde on <code>mí</code>!) + de primero / de segundo.",
+        "explanation": "<code>Para mí, de primero…, y de segundo…</code> is the classic Spain rhythm for ordering the <code>menú</code> del <code>día</code>."
+      },
+      {
+        "prompt": "Excuse me, I'm vegetarian (f.) and I'm allergic to milk.",
+        "solution": "Perdone, soy vegetariana y tengo alergia a la leche.",
+        "accepted": [
+          "Disculpe, soy vegetariana y tengo alergia a la leche.",
+          "Perdone, soy vegetariana y tengo alergia a la leche"
+        ],
+        "hint": "After alergia, always use preposition <code>a + definite article </code>(feminine la leche!).",
+        "explanation": "Always use <code>tengo alergia a + definite article</code> (a la leche, NEVER <code>de leche</code>)."
+      },
+      {
+        "prompt": "In Spain people have dinner late and eat many tapas.",
+        "solution": "En España se cena tarde y se comen muchas tapas.",
+        "accepted": [
+          "En España se cena tarde y se comen muchas tapas"
+        ],
+        "hint": "Combine singular impersonal se (no noun) with plural impersonal se (muchas tapas)!",
+        "explanation": "<code>se cena tarde</code> (singular with no noun) vs. <code>se comen muchas tapas</code> (plural for tapas)."
+      },
+      {
+        "prompt": "Excuse me, could you bring us the bill, please?",
+        "solution": "Disculpe, ¿nos trae la cuenta, por favor?",
+        "accepted": [
+          "Perdone, ¿nos trae la cuenta, por favor?",
+          "Disculpe, ¿nos trae la cuenta, por favor"
+        ],
+        "hint": "Use traer (usted → trae) + restaurant bill la cuenta.",
+        "explanation": "<code>Disculpe / Perdone, ¿nos trae la cuenta, por favor?</code> is Spain's standard polite way to request the bill."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Ordering Formulas, Service Verbs & Impersonal se",
+      "items": [
+        {
+          "term": "¿Me pone…? / ¿Nos pone…, por favor?",
+          "meaning": "Could you get me / us…, please? (cafés & bars)"
+        },
+        {
+          "term": "¿Me trae…? / ¿Nos trae la cuenta, por favor?",
+          "meaning": "Could you bring me / us… / the bill, please?"
+        },
+        {
+          "term": "Para mí, de primero / de segundo / de postre…",
+          "meaning": "For me, for first course / main course / dessert…"
+        },
+        {
+          "term": "Quería una mesa / la carta, por favor.",
+          "meaning": "I would like a table / the menu, please (fixed politeness formula)"
+        },
+        {
+          "term": "¿Qué hay de primero? · ¿Qué lleva este plato?",
+          "meaning": "What is there for first course? · What is in this dish?"
+        },
+        {
+          "term": "pedir (e→i): pido, pides, pide, pedimos, pedís, piden",
+          "meaning": "to order, to ask for"
+        },
+        {
+          "term": "poner (pongo, pone) · traer (traigo, trae)",
+          "meaning": "to serve / put · to bring"
+        },
+        {
+          "term": "¿Cómo se prepara…? · Se sirve frío.",
+          "meaning": "How is … prepared? · It is served cold. (impersonal se + sg.)"
+        },
+        {
+          "term": "En España se cena tarde. · Aquí se come bien.",
+          "meaning": "In Spain people have dinner late. · You eat well here. (singular with no noun!)"
+        },
+        {
+          "term": "Aquí se sirven tapas. · Se necesitan huevos.",
+          "meaning": "Tapas are served here. · Eggs are needed. (se + plural!)"
+        }
+      ]
+    },
+    {
+      "title": "Menus, Tapas, Dishes, Tableware & Allergies",
+      "items": [
+        {
+          "term": "la carta ≠ el menú del día",
+          "meaning": "full à la carte menu ≠ weekday fixed-price set lunch"
+        },
+        {
+          "term": "el primer plato · el segundo plato · el postre · la bebida",
+          "meaning": "first course · main course · dessert · drink"
+        },
+        {
+          "term": "la tapa · media ración · la ración · el pincho",
+          "meaning": "small tapa · half plate · large sharing plate · pincho"
+        },
+        {
+          "term": "la tortilla española · la paella · el gazpacho",
+          "meaning": "Spanish potato omelet · paella · cold tomato soup"
+        },
+        {
+          "term": "el restaurante · el bar de tapas · la cafetería",
+          "meaning": "restaurant · tapas bar · café"
+        },
+        {
+          "term": "el camarero / la camarera · la mesa",
+          "meaning": "waiter / waitress · table"
+        },
+        {
+          "term": "el tenedor · el cuchillo · la cuchara",
+          "meaning": "fork · knife · spoon"
+        },
+        {
+          "term": "el vaso · la copa · la servilleta",
+          "meaning": "drinking glass · wine glass · napkin"
+        },
+        {
+          "term": "la cuenta · la propina",
+          "meaning": "restaurant bill · tip"
+        },
+        {
+          "term": "soy vegetariano/a · tengo alergia a + el/la/los/las",
+          "meaning": "I am vegetarian · I am allergic to… (always with a!)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which phrase is most natural for politely ordering a coffee with milk at a Spanish café?",
+      "options": [
+        "¿Puedo tener un café con leche?",
+        "¿Me pone un café con leche, por favor?",
+        "Pongo un café con leche, por favor.",
+        "¿Me pido un café con leche?"
+      ],
+      "answer": 1,
+      "why": "'¿Me pone…, por favor?' is Spain's #1 polite café and bar ordering phrase (never literal English '¿Puedo tener…?')."
+    },
+    {
+      "prompt": "You arrive for dinner at 9:00 PM and want to see the full restaurant menu. What do you ask for?",
+      "options": [
+        "¿Nos trae el ticket, por favor?",
+        "¿Nos trae la carta, por favor?",
+        "¿Nos trae el menú del día, por favor?",
+        "¿Nos trae la cuenta, por favor?"
+      ],
+      "answer": 1,
+      "why": "The full à la carte menu is la carta. el menú del día is the weekday set lunch, la cuenta is the bill, and el ticket is a shop receipt."
+    },
+    {
+      "prompt": "You are at a tapas bar with 4 friends and want a large sharing plate of patatas bravas for the table. What do you order?",
+      "options": [
+        "una servilleta de patatas bravas",
+        "un postre de patatas bravas",
+        "una ración de patatas bravas",
+        "una cuenta de patatas bravas"
+      ],
+      "answer": 2,
+      "why": "una ración is a large sharing plate ordered for the center of the table for a group."
+    },
+    {
+      "prompt": "You have finished dinner and want to ask for the bill. Choose the right phrase:",
+      "options": [
+        "Perdone, ¿nos trae el cheque, por favor?",
+        "Perdone, ¿nos trae la propina, por favor?",
+        "Perdone, ¿nos trae la cuenta, por favor?",
+        "Perdone, ¿nos pone la carta, por favor?"
+      ],
+      "answer": 2,
+      "why": "The restaurant bill is always la cuenta ('Perdone, ¿nos trae la cuenta, por favor?'). la propina is a tip, and el cheque is a false friend."
+    },
+    {
+      "prompt": "Choose the grammatically accurate sentence with impersonal se:",
+      "options": [
+        "En España se cenan tarde y se sirve muchas tapas.",
+        "En España se cena tarde y se sirven muchas tapas.",
+        "En España se cena tarde y se sirve muchas tapas.",
+        "En España se cenan tarde y se sirven muchas tapas."
+      ],
+      "answer": 1,
+      "why": "Without a plural noun, impersonal se stays singular (se cena tarde); with plural muchas tapas, it switches to plural (se sirven muchas tapas)."
+    },
+    {
+      "prompt": "How do you say 'I order paella, and you (pl., Spain) order fish'?",
+      "options": [
+        "Yo pedo paella y vosotros pidís pescado.",
+        "Yo pido paella y vosotros pedís pescado.",
+        "Yo pido paella y vosotros pidís pescado.",
+        "Yo pedo paella y vosotros pedís pescado."
+      ],
+      "answer": 1,
+      "why": "In pedir (e→i), yo stem-changes (pido), while vosotros follows the boot rule by keeping ped- with a tilde (pedís)."
+    },
+    {
+      "prompt": "How do you correctly tell a waiter you are allergic to milk?",
+      "options": [
+        "Tengo alergia de leche.",
+        "Tengo alergia a la leche.",
+        "Soy alergia a leche.",
+        "Tengo alergia en la leche."
+      ],
+      "answer": 1,
+      "why": "tener alergia always takes the preposition a + definite article: Tengo alergia a la leche."
+    },
+    {
+      "prompt": "Which sentence politely asks for a table on the terrace using our fixed politeness formula?",
+      "options": [
+        "Quiero mesa terraza.",
+        "Quería una mesa en la terraza, por favor.",
+        "Tengo una mesa en la terraza, por favor.",
+        "Pongo una mesa en la terraza, por favor."
+      ],
+      "answer": 1,
+      "why": "'Quería una mesa en la terraza, por favor' pairs the fixed polite chunk Quería… with accurate articles and prepositions."
+    }
+  ],
+  "mission": {
+    "title": "Module 09 Final Capstone Scenario: Menú del día Lunch in Spain",
+    "prompt": "Bring together everything from Module 09 (Lessons 26–28)! Write and perform aloud a realistic 10–12 line dialogue between you and a waiter (Camarero/a) at a Spanish restaurant at 2:30 PM: request a table, ask about the <code>menú</code> del <code>día</code> and its price, mention a vegetarian preference or allergy, ask about a dish with impersonal se, order your full lunch, request a missing cutlery item, and pay the bill.",
+    "criteria": [
+      "Uses the fixed politeness formula Quería… to ask for a table, asks about el menú del día (¿Qué hay de primero / segundo?), and checks its price (¿Cuánto cuesta?).",
+      "States a dietary need or allergy (soy vegetariano/a or tengo alergia a + article) and uses impersonal se with accurate singular/plural agreement (se prepara / se sirve / se comen).",
+      "Orders with Para mí… and ¿Me pone…? (avoiding '¿Puedo tener…?'), incorporating at least 2 Lesson 26 elements (bare food nouns or quantifiers like un poco de sal, mucha agua fría, nada de leche).",
+      "Requests a missing tableware item (¿Me trae…?), asks for the bill (¿Me / Nos trae la cuenta, por favor?), states the price in words with con, and pays con tarjeta or en efectivo."
+    ]
+  }
+}

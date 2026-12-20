@@ -1,3 +1,4 @@
+using LangLab.Billing.Contracts;
 using LangLab.Ai.Application.Gateway;
 using LangLab.Ai.Application.Prompts;
 using LangLab.Ai.Application.Safety;
@@ -68,7 +69,7 @@ public sealed class PromptAndSafetyTests
         await AiAgentSeeder.SeedAsync(db);
 
         var provider = new MockLlmProvider();
-        var runner = new AgentRunner(
+        var runner = new AgentRunner(new PlanTokenLimits { Pro = 100_000, Ultra = 300_000, Team = 500_000 },
             new EfAiRepository(db),
             provider,
             new RuleBasedAiContentModerator(),
@@ -102,7 +103,7 @@ public sealed class PromptAndSafetyTests
         await AiAgentSeeder.SeedAsync(db);
 
         var provider = new MockLlmProvider();
-        var runner = new AgentRunner(
+        var runner = new AgentRunner(new PlanTokenLimits { Pro = 100_000, Ultra = 300_000, Team = 500_000 },
             new EfAiRepository(db),
             provider,
             new RuleBasedAiContentModerator(),
@@ -152,7 +153,7 @@ public sealed class PromptAndSafetyTests
         await AiAgentSeeder.SeedAsync(db);
 
         var provider = new MockLlmProvider();
-        var runner = new AgentRunner(
+        var runner = new AgentRunner(new PlanTokenLimits { Pro = 100_000, Ultra = 300_000, Team = 500_000 },
             new EfAiRepository(db),
             provider,
             new RuleBasedAiContentModerator(),

@@ -33,63 +33,56 @@ public sealed class FinishPlacementAttemptCommandHandler(
             return (DomainFailure)new ForbiddenFailure(ContentErrorCodes.PlacementAttemptForbidden, "You do not have access to this placement attempt.");
         }
 
+        var assessment = ForAttempt(attempt);
+        if (assessment is null)
+            return (DomainFailure)new ConflictFailure(ContentErrorCodes.PlacementAlreadyCompleted, "Restart placement with the current question bank.");
         if (attempt.Status == PlacementAttemptStatus.Completed)
-        {
-            return MapDto(attempt, userGoals);
-        }
+            return assessment.MapDto(attempt, userGoals);
 
-        if (attempt.Status != PlacementAttemptStatus.InProgress || !MapDto(attempt, userGoals).ReadyToFinish)
+        if (attempt.Status != PlacementAttemptStatus.InProgress || !assessment.MapDto(attempt, userGoals).ReadyToFinish)
             return (DomainFailure)new ConflictFailure(ContentErrorCodes.PlacementAlreadyCompleted, "Complete all questions before evaluation.");
 
-        var (recommendedLevel, scorePercent, correct, summary, strengths, focusAreas, breakdown) = PlacementDecision.Evaluate(attempt);
-        if (attempt.UsesMixedTest)
+        var decision = PlacementDecision.Evaluate(attempt, assessment);
+        var responses = PlacementDecision.Evidence(attempt, assessment);
+        if (request is not null && !request.HasValidNote())
+            return (DomainFailure)ValidationFailure.ForField("selfNote", "Maximum length is 500 characters.");
+
+        var evaluation = await assessor.AssessAsync(
+            new PlacementAssessmentContext(
+                attempt.Id,
+                attempt.UserId,
+                attempt.TargetLanguage.Value,
+                attempt.InstructionLocale,
+                attempt.AssessmentRetries,
+                userGoals,
+                userInterests),
+            decision.Level,
+            responses,
+            request?.SelfNote?.Trim(),
+            cancellationToken);
+
+        if (evaluation.Value is DomainFailure failure)
         {
-            var responses = PlacementDecision.Evidence(attempt);
-            if (request is not null && !request.HasValidNote())
-                return (DomainFailure)ValidationFailure.ForField("selfNote", "Maximum length is 500 characters.");
-
-            var evaluation = await assessor.AssessAsync(
-                new PlacementAssessmentContext(
-                    attempt.Id,
-                    attempt.UserId,
-                    attempt.TargetLanguage.Value,
-                    attempt.InstructionLocale,
-                    attempt.AssessmentRetries,
-                    userGoals,
-                    userInterests),
-                recommendedLevel,
-                responses,
-                request?.SelfNote?.Trim(),
-                cancellationToken);
-
-            if (evaluation.Value is DomainFailure failure)
+            if (failure.Value is not ConflictFailure)
             {
-                if (failure.Value is not ConflictFailure)
-                {
-                    attempt.RetryAssessment();
-                    await repository.SaveChangesAsync(cancellationToken);
-                }
-                return failure;
+                attempt.RetryAssessment();
+                await repository.SaveChangesAsync(cancellationToken);
             }
-
-            var feedback = (PlacementFeedback)evaluation.Value;
-            recommendedLevel = feedback.RecommendedLevel;
-            summary = feedback.Summary;
-            strengths = feedback.Strengths;
-            focusAreas = feedback.FocusAreas;
+            return failure;
         }
 
+        var feedback = (PlacementFeedback)evaluation.Value;
         attempt.Complete(
-            recommendedLevel,
-            scorePercent,
-            correct,
-            summary,
-            JsonSerializer.Serialize(strengths, JsonOptions),
-            JsonSerializer.Serialize(focusAreas, JsonOptions),
-            JsonSerializer.Serialize(breakdown, JsonOptions),
+            feedback.RecommendedLevel,
+            decision.Percent,
+            decision.Correct,
+            feedback.Summary,
+            JsonSerializer.Serialize(feedback.Strengths, JsonOptions),
+            JsonSerializer.Serialize(feedback.FocusAreas, JsonOptions),
+            JsonSerializer.Serialize(decision.Breakdown, JsonOptions),
             _timeProvider.GetUtcNow());
 
         await repository.SaveChangesAsync(cancellationToken);
-        return MapDto(attempt, userGoals);
+        return assessment.MapDto(attempt, userGoals);
     }
 }

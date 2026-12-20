@@ -1,3 +1,4 @@
+using LangLab.Billing.Contracts;
 using LangLab.Ai.Application.Gateway;
 using LangLab.Ai.Application.Prompts;
 using LangLab.Ai.Application.Safety;
@@ -38,13 +39,14 @@ public sealed class StudyPlanTests
         var lessons = Enumerable.Range(1, 101).Select(index => new PublishedLessonRefDto(
             Guid.NewGuid(), Guid.NewGuid(), "course", "Course", $"Lección {index}", index == 101 ? "B1" : "A1", 8)).ToArray();
         var clock = new FixedClock(new DateTimeOffset(2026, 12, 2, 11, 0, 0, TimeSpan.Zero));
-        var runner = new AgentRunner(new EfAiRepository(db), new MockLlmProvider(), new RuleBasedAiContentModerator(),
+        var runner = new AgentRunner(new PlanTokenLimits { Pro = 100_000, Ultra = 300_000, Team = 500_000 }, new EfAiRepository(db), new MockLlmProvider(), new RuleBasedAiContentModerator(),
             new PromptTemplateRenderer(), new AiGatewayOptions { Provider = "Mock", Region = "swedencentral" },
             clock, NullLogger<AgentRunner>.Instance, new TestEntitlements());
         var service = new GenerateStudyPlanCommandHandler(runner, new EfStudyPlanRepository(db), new StubCatalogReader(lessons), clock);
         var generated = await service.HandleAsync(Guid.NewGuid(), new GenerateStudyPlanRequest("es", "uk", "B1"),
-            15, "es", "planning");
+            50, "es", "planning");
         var plan = Assert.IsType<StudyPlansOverviewDto>(generated.Value).DraftPlan!;
+        Assert.Equal(17, plan.DailyMinutesBudget);
         Assert.Equal(lessons[^1].LessonId, plan.Items.First(item => item.ContentId.HasValue).ContentId);
     }
 
@@ -63,7 +65,7 @@ public sealed class StudyPlanTests
 
         var clock = new FixedClock(new DateTimeOffset(2026, 12, 2, 11, 0, 0, TimeSpan.Zero));
         var options = new AiGatewayOptions { Provider = "Mock", Region = "swedencentral", EnforceEuResidency = true };
-        var runner = new AgentRunner(
+        var runner = new AgentRunner(new PlanTokenLimits { Pro = 100_000, Ultra = 300_000, Team = 500_000 },
             new EfAiRepository(db),
             new MockLlmProvider(),
             new RuleBasedAiContentModerator(),
@@ -82,7 +84,7 @@ public sealed class StudyPlanTests
         var gen1Outcome = await generateStudyPlanCommand.HandleAsync(
             userId,
             new GenerateStudyPlanRequest("es", "uk", "A1", DailyMinutesOverride: 10),
-            profileDailyMinutes: 10,
+            dailyGoalPoints: 50,
             defaultTargetLanguage: "es",
             traceId: "trace-plan-1");
 
@@ -115,7 +117,7 @@ public sealed class StudyPlanTests
         var gen2Outcome = await generateStudyPlanCommand.HandleAsync(
             userId,
             new GenerateStudyPlanRequest("es", "uk", "A2", DailyMinutesOverride: 15),
-            profileDailyMinutes: 15,
+            dailyGoalPoints: 100,
             defaultTargetLanguage: "es",
             traceId: "trace-plan-2");
         var gen2 = Assert.IsType<StudyPlansOverviewDto>(gen2Outcome.Value);

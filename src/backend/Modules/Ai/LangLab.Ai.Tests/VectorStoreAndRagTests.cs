@@ -35,8 +35,12 @@ public sealed class VectorStoreAndRagTests
         var logger = new CapturingLogger<VectorStoreKnowledgeIndex>();
         var index = new VectorStoreKnowledgeIndex(
             store,
-            new KnowledgeVectorStoreOptions { CollectionName = "knowledge_test_scope" },
-            new EmbeddingOptions { Dimensions = DeterministicKeywordEmbeddingGenerator.Dimensions },
+            Microsoft.Extensions.Options.Options.Create(new KnowledgeVectorStoreOptions { CollectionName = "knowledge_test_scope" }),
+            Microsoft.Extensions.Options.Options.Create(new AiGatewayOptions
+            {
+                EmbeddingProvider = "Ollama",
+                Ollama = new AiProviderOptions { EmbeddingDimensions = DeterministicKeywordEmbeddingGenerator.Dimensions }
+            }),
             logger);
 
         var courseId = Guid.NewGuid();
@@ -101,8 +105,12 @@ public sealed class VectorStoreAndRagTests
         var store = new InMemoryVectorStore(new InMemoryVectorStoreOptions { EmbeddingGenerator = generator });
         var vectorIndex = new VectorStoreKnowledgeIndex(
             store,
-            new KnowledgeVectorStoreOptions { CollectionName = "knowledge_hybrid" },
-            new EmbeddingOptions { Dimensions = DeterministicKeywordEmbeddingGenerator.Dimensions },
+            Microsoft.Extensions.Options.Options.Create(new KnowledgeVectorStoreOptions { CollectionName = "knowledge_hybrid" }),
+            Microsoft.Extensions.Options.Options.Create(new AiGatewayOptions
+            {
+                EmbeddingProvider = "Ollama",
+                Ollama = new AiProviderOptions { EmbeddingDimensions = DeterministicKeywordEmbeddingGenerator.Dimensions }
+            }),
             NullLogger<VectorStoreKnowledgeIndex>.Instance);
 
         var tokenCounter = new TiktokenTokenCounter();
@@ -178,18 +186,17 @@ public sealed class VectorStoreAndRagTests
         Assert.Equal(AiProviderErrorKind.InvalidOutput, badJsonEx.Kind);
     }
 
-    private static AgentFrameworkChatProvider BuildProvider(IChatClient client, ITokenCounter tokenCounter) =>
-        new(
-            client,
-            Microsoft.Extensions.Options.Options.Create(new AiGatewayOptions
-            {
-                Provider = "OpenAiCompatible",
-                OpenAiCompatible = new OpenAiCompatibleOptions { Endpoint = "http://localhost:11434/v1", Model = "langlab-chat" }
-            }),
-            new RuleBasedAiContentModerator(),
-            new LangLabAiToolRegistry(),
-            tokenCounter,
+    private static AgentFrameworkChatProvider BuildProvider(IChatClient client, ITokenCounter tokenCounter)
+    {
+        var options = Microsoft.Extensions.Options.Options.Create(new AiGatewayOptions
+        {
+            Provider = "Ollama",
+            Ollama = new AiProviderOptions { Endpoint = "http://localhost:11434/v1", Model = "langlab-chat" }
+        });
+        return new AgentFrameworkChatProvider(client, options, new RuleBasedAiContentModerator(),
+            new LangLabAiToolRegistry(), tokenCounter, new AiModelResolver(options), new AiRetryPolicy(options),
             NullLogger<AgentFrameworkChatProvider>.Instance);
+    }
 
     private static AiProviderRequest BuildRequest() =>
         new(

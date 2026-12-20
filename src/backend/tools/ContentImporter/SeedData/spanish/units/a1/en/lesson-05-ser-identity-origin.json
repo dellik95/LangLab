@@ -1,0 +1,783 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 40,
+  "xpReward": 75,
+  "objectives": [
+    "Conjugate the irregular verb ser accurately across all 6 grammatical persons (<code>soy</code>, <code>eres</code>, <code>es</code>, <code>somos</code>, <code>sois</code>, <code>son</code>).",
+    "Identify yourself and others, and ask or answer <code>¿Quién eres / es?</code> and <code>¿Quiénes sois / son?</code>.",
+    "Express and ask about origin using ser <code>de + country / city and ¿De dónde eres /</code> es / sois / son?.",
+    "Build simple negative sentences with <code>no + verb </code>(with ser, llamarse, and apellidarse) and reply naturally with <code>sí</code>, no, and <code>también</code>.",
+    "Use 18+ country and city names with accurate Spanish spelling, accent marks, and the y → e rule (España e Italia)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Full Conjugation of SER & Identity",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "International welcome meet-up in Valencia: stating identity and origin with ser.",
+        "altText": "International group of students introducing themselves in a language school"
+      },
+      "notes": [
+        "The verb <code>ser</code> ('to be') is completely irregular—its 6 unique forms (<code>soy</code>, <code>eres</code>, <code>es</code>, <code>somos</code>, <code>sois</code>, <code>son</code>) must be memorized directly. Unlike Ukrainian (which drops 'to be' in the present tense), Spanish <mark>NEVER</mark> omits <code>ser</code>: always say <code>Soy Olena</code>, never <code>Yo Olena</code>. Because Spanish has 6 distinct forms (unlike English am/is/are), subject pronouns are naturally omitted in neutral statements.",
+        "<p>At this stage, <code>ser</code> handles two key communicative jobs:</p><ol><li>identifying people (<code>Soy Marta</code>, <code>Él es Carlos</code>, <code>Somos Ana y Luis</code>)—a brisk, everyday partner to <code>Me llamo…</code> from Lesson 04</li><li>expressing origin (<code>Soy de Ucrania</code>, <code>Son de Madrid</code>).</li></ol><p>You will later expand <code>ser</code> to nationalities and professions in Lesson 07 and descriptions in Lesson 11.</p>",
+        "Yes/no questions need no auxiliary verb like English 'do'—just rising intonation and <code>¿ ?</code> marks: <code>¿Eres Ana?</code>, <code>¿Sois de Valencia?</code>. When asking 'Who?', Spanish changes the question word for number: use <code>¿Quién…?</code> for 1 person (<code>¿Quién eres?</code>, <code>¿Quién es usted?</code>) and <code>¿Quiénes…?</code> for 2+ people (<code>¿Quiénes sois?</code>, <code>¿Quiénes son ellos?</code>).",
+        "Watch two spelling rules: <mark>NONE</mark> of the 6 forms of <code>ser</code> (<code>soy</code>, <code>eres</code>, <code>es</code>, <code>somos</code>, <code>sois</code>, <code>son</code>) takes a written accent mark! In particular, <code>sois</code> is a single syllable, so it takes <strong>NO</strong> tilde (unlike <code>llamáis</code>). Meanwhile, the question words <code>¿Quién?</code> and <code>¿Quiénes?</code> <mark>ALWAYS</mark> carry a tilde on <code>é</code>. Remember also that formal <code>usted</code> takes 3rd-person singular (<code>¿Es usted Carlos?</code>), never <code>eres</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "Pronoun (optional)",
+            "ser form",
+            "Example (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "1st sg.",
+              "(yo)",
+              "soy",
+              "Soy Olena.",
+              "I am Olena."
+            ],
+            [
+              "2nd sg.",
+              "(tú)",
+              "eres",
+              "¿Eres Pablo?",
+              "Are you Pablo?"
+            ],
+            [
+              "3rd sg.",
+              "(él / ella / usted)",
+              "es",
+              "Ella es Marta. / ¿Es usted Sr. Ruiz?",
+              "She is Marta. / Are you Mr. Ruiz?"
+            ],
+            [
+              "1st pl.",
+              "(nosotros / nosotras)",
+              "somos",
+              "Somos Ana e Iván.",
+              "We are Ana and Iván."
+            ],
+            [
+              "2nd pl.",
+              "(vosotros / vosotras)",
+              "sois",
+              "¿Sois Carlos y Lucía?",
+              "Are you (pl.) Carlos and Lucía?"
+            ],
+            [
+              "3rd pl.",
+              "(ellos / ellas / ustedes)",
+              "son",
+              "Ellos son Diego y Sofía.",
+              "They are Diego and Sofía."
+            ]
+          ],
+          "readingColumns": [
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡Hola! Soy Javier. ¿Quién eres tú?",
+          "Hi! I'm Javier. Who are you?",
+          "",
+          "/ˈo.la soj xaˈβjeɾ ˈkjen ˈe.ɾes tu/"
+        ],
+        [
+          "¿Quién es ella? — Es Carmen.",
+          "Who is she? — She is Carmen.",
+          "",
+          "/ˈkjen es ˈe.ʝa es ˈkaɾ.men/"
+        ],
+        [
+          "¿Quiénes son ellos? — Son Raúl e Isabel.",
+          "Who are they? — They are Raúl and Isabel.",
+          "",
+          "/ˈkje.nes son ˈe.ʝos son raˈul e i.saˈβel/"
+        ],
+        [
+          "¿Es usted Elena Morales? — Sí, soy Elena Morales.",
+          "Are you Elena Morales? — Yes, I am Elena Morales.",
+          "",
+          "/es usˈteð eˈle.na moˈɾa.les si soj eˈle.na moˈɾa.les/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Watch Out: No Tilde on 'sois' & Plural '¿Quiénes?'",
+        "body": "Learners often put a tilde on <code>sois</code> by analogy with <code>llamáis</code>—avoid that mistake because <code>sois</code> is one syllable. And unlike invariable English 'who', Spanish pluralizes <code>quién</code> to <code>¿Quiénes?</code> for 2+ people (<code>¿Quiénes son ellos?</code>)."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Origin (ser de), Simple Negation (no + verb) & sí / no / también",
+      "notes": [
+        "To state which country or city someone is from, Spanish uses <code>ser + de + country / city</code>: <code>Soy de Ucrania</code>, <code>Soy de Kyiv</code>, <code>Somos de España, de Valencia</code>. Never omit <code>de</code>—saying <code>Soy España</code> literally means 'I am Spain'! Country and city names are capitalized, and in modern Spain Spanish <code>Estados Unidos</code> is completely natural without an article after <code>de</code> (<code>Soy de Estados Unidos</code>).",
+        "Origin questions <mark>ALWAYS</mark> place the preposition <code>de</code> at the <mark>BEGINNING</mark> before <code>dónde</code> (with a mandatory tilde!): <code>¿De dónde eres?</code>, <code>¿De dónde es usted?</code>, <code>¿De dónde sois?</code>, <code>¿De dónde son?</code>. Unlike English 'Where are you from?', Spanish <strong>NEVER</strong> strands <code>de</code> at the end of the question (<em>*¿Dónde eres de? is incorrect</em>).",
+        "Simple negation follows one universal rule: place 'no' <mark>DIRECTLY BEFORE</mark> the verb (<code>No soy de Francia</code>, <code>Ella no es de Madrid</code>)—the exact opposite of English 'I am <strong>NOT</strong>'. With <code>llamarse</code> and <code>apellidarse</code>, 'no' precedes the entire pronoun + verb unit: <code>No me llamo Carlos</code>, <code>No nos apellidamos Ruiz</code> (never <code>Me no llamo</code>!). In a full negative reply to a yes/no question, Spanish uses 'no' twice separated by a comma: <code>¿Eres de Madrid? — No, no soy de Madrid. Soy de Sevilla.</code>",
+        "Use <code>Sí</code> ('yes'—mandatory tilde on <code>í</code>, because unaccented <code>si</code> means 'if') to confirm, and <code>también</code> ('also / too'—tilde on <code>é</code>) to agree: <code>Soy de Ucrania. — ¡Yo también soy de Ucrania!</code> (or short <code>¡Yo también!</code>). Keep applying the Lesson 04 <code>y → e</code> rule before countries starting with <code>/i/</code> (<code>Italia</code>, <code>Inglaterra</code>): <code>España e Italia</code>, <code>Francia e Inglaterra</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Function",
+            "Formula (ES)",
+            "Example (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "Question (1 person, informal)",
+              "¿De dónde eres?",
+              "¿De dónde eres tú?",
+              "Where are you from?"
+            ],
+            [
+              "Question (1 person, formal)",
+              "¿De dónde es usted?",
+              "¿De dónde es usted?",
+              "Where are you from? (formal)"
+            ],
+            [
+              "Question (group, Spain)",
+              "¿De dónde sois?",
+              "¿De dónde sois vosotros?",
+              "Where are you all from?"
+            ],
+            [
+              "Question (group, formal / they)",
+              "¿De dónde son?",
+              "¿De dónde son ustedes / ellos?",
+              "Where are you all / they from?"
+            ],
+            [
+              "Origin statement",
+              "ser de + country / city",
+              "Somos de Polonia.",
+              "We are from Poland."
+            ],
+            [
+              "Negation with ser",
+              "no + ser",
+              "No somos de Italia.",
+              "We are not from Italy."
+            ],
+            [
+              "Negation with llamarse",
+              "no + me/te/se/nos/os + verb",
+              "No me llamo Pepe.",
+              "My name is not Pepe."
+            ],
+            [
+              "Confirming / agreeing",
+              "Sí, … / … también …",
+              "Sí, yo también soy de Kyiv.",
+              "Yes, I'm from Kyiv too."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿De dónde eres? — Soy de Ucrania, de Kyiv.",
+          "Where are you from? — I'm from Ukraine, from Kyiv.",
+          "",
+          "/de ˈðon.de ˈe.ɾes soj de uˈkɾa.nja de kif/"
+        ],
+        [
+          "¿De dónde sois? — Somos de España e Italia.",
+          "Where are you all from? — We're from Spain and Italy. (y → e rule!)",
+          "",
+          "/de ˈðon.de sojs ˈso.mos de esˈpa.ɲa e iˈta.lja/"
+        ],
+        [
+          "¿Eres de Barcelona? — No, no soy de Barcelona. Soy de Valencia.",
+          "Are you from Barcelona? — No, I'm not from Barcelona. I'm from Valencia.",
+          "",
+          "/ˈe.ɾes de βaɾ.θeˈlo.na no no soj de βaɾ.θeˈlo.na soj de βaˈlen.θja/"
+        ],
+        [
+          "No me llamo Carlos. Me llamo Javier.",
+          "My name isn't Carlos. My name is Javier.",
+          "",
+          "/no me ˈʝa.mo ˈkaɾ.los me ˈʝa.mo xaˈβjeɾ/"
+        ],
+        [
+          "Soy de Colombia. — ¡Qué bien! Yo también soy de Colombia.",
+          "I'm from Colombia. — How nice! I'm from Colombia too.",
+          "",
+          "/soj de koˈlom.bja ke βjen ʝo tamˈbjen soj de koˈlom.bja/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Four Mandatory Tildes in This Lesson",
+        "body": "Always write tildes on <code>¿Quién? / ¿Quiénes?</code>, <code>¿De dónde?</code>, <code>sí</code> ('yes'), and <code>también</code> ('too'). Right now, express origin with <code>ser de + country / city</code>—nationality adjectives are taught systematically in Lesson 07."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: ser, Questions, Countries & Cities",
+      "notes": [
+        "Learn the essential lesson vocabulary, countries, and cities with European Spanish (es-ES) IPA. Notice interdental <code>/θ/</code> in <code>Francia</code>, <code>Barcelona</code>, and <code>Valencia</code>, and the <code>/x/</code> sound in <code>México</code> (historically spelled with x, pronounced like Spanish j!), 'Argentina', and <code>Japón</code>.",
+        "Extra recognizable cities used in context: Londres (London), París (Paris), Roma (Rome), Berlín (Berlin), Lviv (Lviv), Buenos Aires (Buenos Aires)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA",
+            "Example"
+          ],
+          "rows": [
+            [
+              "ser",
+              "to be",
+              "verb",
+              "/seɾ/",
+              "Soy de Valencia."
+            ],
+            [
+              "de",
+              "from (origin)",
+              "preposition",
+              "/de/",
+              "Somos de Ucrania."
+            ],
+            [
+              "¿Quién? / ¿Quiénes?",
+              "Who? (sg. / pl.)",
+              "interrogative",
+              "/kjen/ · /ˈkje.nes/",
+              "¿Quiénes son ellos?"
+            ],
+            [
+              "¿De dónde?",
+              "Where from?",
+              "question phrase",
+              "/de ˈðon.de/",
+              "¿De dónde sois?"
+            ],
+            [
+              "sí / no / también",
+              "yes / no, not / also, too",
+              "adverbs",
+              "/si/ · /no/ · /tamˈbjen/",
+              "Sí, yo también soy de Kyiv."
+            ],
+            [
+              "España / Ucrania",
+              "Spain / Ukraine",
+              "proper nouns",
+              "/esˈpa.ɲa/ · /uˈkɾa.nja/",
+              "Somos de España y Ucrania."
+            ],
+            [
+              "Italia / Francia",
+              "Italy / France",
+              "proper nouns",
+              "/iˈta.lja/ · /ˈfɾan.θja/",
+              "No somos de Francia e Italia."
+            ],
+            [
+              "Alemania / Polonia",
+              "Germany / Poland",
+              "proper nouns",
+              "/a.leˈma.nja/ · /poˈlo.nja/",
+              "¿Sois de Polonia?"
+            ],
+            [
+              "Inglaterra / Portugal",
+              "England / Portugal",
+              "proper nouns",
+              "/iŋ.ɡlaˈte.ra/ · /poɾ.tuˈɣal/",
+              "Ellos son de Portugal."
+            ],
+            [
+              "México / Argentina",
+              "Mexico / Argentina",
+              "proper nouns",
+              "/ˈme.xi.ko/ · /aɾ.xenˈti.na/",
+              "¿Usted es de México?"
+            ],
+            [
+              "Colombia / Estados Unidos / Japón",
+              "Colombia / USA / Japan",
+              "proper nouns",
+              "/koˈlom.bja/ · /esˈta.ðos uˈni.ðos/ · /xaˈpon/",
+              "Son de Estados Unidos."
+            ],
+            [
+              "Madrid / Barcelona / Valencia",
+              "Madrid / Barcelona / Valencia",
+              "Spanish cities",
+              "/maˈðɾið/ · /baɾ.θeˈlo.na/ · /baˈlen.θja/",
+              "Somos de Valencia."
+            ],
+            [
+              "Kyiv / Sevilla",
+              "Kyiv / Seville",
+              "cities",
+              "/kif/ · /seˈβi.ʝa/",
+              "Soy de Kyiv. Él es de Sevilla."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Why Is 'México' Pronounced /ˈme.xi.ko/?",
+        "body": "Spanish spelling preserves the historic letter 'x' in <code>México</code>, but it is pronounced with the Spanish <code>/x/</code> sound (just like 'j' in <code>Japón</code>). Also remember the written accents on <code>México</code>, <code>Japón</code>, <code>París</code>, and <code>Berlín</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 1: Welcome Meet-Up in Valencia (Informal: tú & vosotros)",
+      "notes": [
+        "This lively conversation puts all 6 forms of <code>ser</code> into action among peers: <code>soy</code>, <code>eres</code>, <code>es</code>, <code>somos</code>, <code>sois</code>, and <code>son</code>.",
+        "Notice the fixed conversational exclamation <code>¡Mira!</code> ('Look!'), the double negation <code>No, no soy de Madrid</code>, and the <code>y → e</code> rule working even across clauses (<code>e Iván es de Polonia</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Olena",
+          "target": "¡Hola! Soy Olena. ¿Quién eres tú?",
+          "translation": "Hi! I'm Olena. Who are you?",
+          "note": "Quick self-introduction with <code>soy</code> + <code>¿Quién eres tú?</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Hola, Olena! Soy Pablo. Encantado. ¿De dónde eres?",
+          "translation": "Hi, Olena! I'm Pablo. Pleased to meet you. Where are you from?",
+          "note": "<code>de</code> stands at the start before <code>dónde</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Soy de Ucrania, de Kyiv. ¿Y tú? ¿Eres de Madrid?",
+          "translation": "I'm from Ukraine, from Kyiv. And you? Are you from Madrid?",
+          "note": "Origin pattern <code>de + country, de + city</code>; intonation yes/no question."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "No, no soy de Madrid. Soy de Sevilla. ¡Mira! Ellos son Marta e Iván.",
+          "translation": "No, I'm not from Madrid. I'm from Seville. Look! They are Marta and Iván.",
+          "note": "Double 'No, no…' + <code>y → e</code> in <code>Marta e Iván</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Hola! Encantada. ¿Vosotros también sois de Sevilla?",
+          "translation": "Hi! Pleased to meet you. Are you two from Seville too?",
+          "note": "Informal plural in Spain: <code>sois</code> with no tilde!"
+        },
+        {
+          "speaker": "Marta",
+          "target": "No, nosotros no somos de Sevilla. Yo soy de España, de Valencia, e Iván es de Polonia.",
+          "translation": "No, we're not from Seville. I'm from Spain, from Valencia, and Iván is from Poland.",
+          "note": "Contrastive pronouns <code>nosotros</code>, <code>yo</code> + <code>e</code> before <code>Iván</code>."
+        },
+        {
+          "speaker": "Iván",
+          "target": "¡Hola, Olena! Soy de Polonia. Mucho gusto.",
+          "translation": "Hi, Olena! I'm from Poland. Nice to meet you.",
+          "note": "Invariable <code>Mucho gusto</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Igualmente. ¡Qué bien!",
+          "translation": "Likewise. How nice!",
+          "note": "Warm closing reaction."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "The y → e Rule Applies Everywhere!",
+        "body": "In Marta's line <code>Yo soy de España, de Valencia, e Iván es de Polonia</code>, <code>y</code> changes to <code>e</code> simply because the very next word—<code>Iván</code>—begins with the <code>/i/</code> sound."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 2: Meeting New Guests (Formal: usted & ustedes)",
+      "notes": [
+        "At reception, the staff member uses formal <code>usted</code> with one guest (<code>¿Usted es…?</code>, <code>¿De dónde es usted?</code>) and formal plural <code>ustedes</code> with a couple (<code>¿Quiénes son?</code>, <code>¿De dónde son?</code>).",
+        "Notice negation with both verb types in Mr. López's reply: 'No soy Carlos Navarro. No me apellido Navarro.' ('no' precedes the entire <code>me apellido</code> unit). <code>señor</code> ('Mr.') and 'Bienvenidos' ('Welcome!') appear as fixed polite formulas."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Buenas tardes! ¿Usted es Carlos Navarro?",
+          "translation": "Good afternoon! Are you Carlos Navarro? (formal)",
+          "note": "Formal <code>usted</code> + 3rd-sg. <code>es</code>."
+        },
+        {
+          "speaker": "Sr. López",
+          "target": "No, no soy Carlos Navarro. No me apellido Navarro. Me llamo Carlos López.",
+          "translation": "No, I am not Carlos Navarro. My surname is not Navarro. My name is Carlos López.",
+          "note": "'no' goes right before <code>soy</code> and right before <code>me apellido</code>."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Perdón, señor López. ¿De dónde es usted?",
+          "translation": "Excuse me, Mr. López. Where are you from? (formal)",
+          "note": "Polite apology <code>Perdón</code> + <code>¿De dónde es usted?</code>."
+        },
+        {
+          "speaker": "Sr. López",
+          "target": "Soy de México.",
+          "translation": "I am from Mexico.",
+          "note": "Pronounced <code>/ˈme.xi.ko/</code>."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Muchas gracias. ¿Y ustedes? ¿Quiénes son? ¿De dónde son?",
+          "translation": "Thank you very much. And you two? Who are you? Where are you from? (formal)",
+          "note": "Plural <code>¿Quiénes son?</code> and <code>¿De dónde son?</code> for 2+ people."
+        },
+        {
+          "speaker": "Sra. Rossi",
+          "target": "Buenas tardes. Somos Elena y Marco. No somos de España, somos de Italia, de Roma.",
+          "translation": "Good afternoon. We are Elena and Marco. We are not from Spain, we are from Italy, from Rome.",
+          "note": "Group answers in 1st-person plural (<code>somos</code>)."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Ah! Encantada. Bienvenidos.",
+          "translation": "Ah! Pleased to meet you. Welcome.",
+          "note": "Fixed greeting 'Bienvenidos'."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Polite Hospitality at Reception in Spain",
+        "body": "At Spanish hotels and language schools, staff typically open with <code>usted / ustedes</code>, titles like <code>señor / señora</code>, and a warm 'Bienvenidos' to show respect and hospitality."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "soy",
+      "eres",
+      "es",
+      "somos",
+      "sois",
+      "son",
+      "¿Quién? / ¿Quiénes?",
+      "¿De dónde?",
+      "ser de",
+      "no + verb",
+      "sí",
+      "también"
+    ],
+    "gaps": [
+      {
+        "prompt": "¡Hola! (yo) ___ de Ucrania, de Kyiv.",
+        "solution": "soy",
+        "accepted": [
+          "soy",
+          "Soy"
+        ],
+        "hint": "1st-person singular of ser (yo).",
+        "explanation": "For yo, ser conjugates as <code>soy</code> (no tilde)."
+      },
+      {
+        "prompt": "¿De dónde ___ vosotros? — Nosotros somos de Valencia.",
+        "solution": "sois",
+        "accepted": [
+          "sois"
+        ],
+        "hint": "2nd-person plural of ser in Spain (no tilde!).",
+        "explanation": "For vosotros/vosotras, ser is <code>sois</code> (one syllable, so no accent mark)."
+      },
+      {
+        "prompt": "Ella ___ de Barcelona. Es de Madrid. (negation + ser)",
+        "solution": "no es",
+        "accepted": [
+          "no es"
+        ],
+        "hint": "Place no directly before the 3rd-sg. form of ser.",
+        "explanation": "'no' always comes right before the verb: <code>Ella no es de Barcelona.</code>"
+      },
+      {
+        "prompt": "¿De dónde ___ ustedes?",
+        "solution": "son",
+        "accepted": [
+          "son"
+        ],
+        "hint": "Formal plural ustedes always takes 3rd-person plural.",
+        "explanation": "Ellos, ellas, and ustedes all take <code>son</code>."
+      },
+      {
+        "prompt": "¿___ son ellos? — Son Ana y Luis. (Quién or Quiénes)",
+        "solution": "Quiénes",
+        "accepted": [
+          "Quiénes",
+          "quiénes"
+        ],
+        "hint": "Asking about 2+ people (plural)—don't forget the tilde on <code>é</code>!",
+        "explanation": "Spanish pluralizes <code>quién</code> to <code>Quiénes</code> when referring to two or more people."
+      },
+      {
+        "prompt": "Somos de Francia ___ Inglaterra. (choose y or e)",
+        "solution": "e",
+        "accepted": [
+          "e"
+        ],
+        "hint": "Check the starting sound of Inglaterra.",
+        "explanation": "Before <code>Inglaterra</code> (initial <code>/i/</code> sound), <code>y</code> changes to <code>e</code>: <code>Francia e Inglaterra</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Hi! I am Sofía. I am from Ukraine.",
+        "solution": "¡Hola! Soy Sofía. Soy de Ucrania.",
+        "accepted": [
+          "¡Hola! Soy Sofía. Soy de Ucrania.",
+          "¡Hola! Me llamo Sofía. Soy de Ucrania.",
+          "Hola, soy Sofía. Soy de Ucrania."
+        ],
+        "hint": "Omit yo and include the preposition de before the country.",
+        "explanation": "Spanish never omits ser and always needs <code>de</code> for origin: <code>¡Hola! Soy Sofía. Soy de Ucrania.</code>"
+      },
+      {
+        "prompt": "Where are you (sg., informal) from? Are you from Madrid?",
+        "solution": "¿De dónde eres? ¿Eres de Madrid?",
+        "accepted": [
+          "¿De dónde eres? ¿Eres de Madrid?",
+          "¿De dónde eres tú? ¿Eres de Madrid?"
+        ],
+        "hint": "Put de before <code>dónde</code> (with tilde!) and use ¿ ? marks.",
+        "explanation": "In origin questions, <code>de</code> always comes first: <code>¿De dónde eres? ¿Eres de Madrid?</code>"
+      },
+      {
+        "prompt": "No, I am not from Madrid. I am from Valencia.",
+        "solution": "No, no soy de Madrid. Soy de Valencia.",
+        "accepted": [
+          "No, no soy de Madrid. Soy de Valencia."
+        ],
+        "hint": "Use double 'No, no…' in a full negative reply.",
+        "explanation": "A full negative reply repeats 'no' after the comma: <code>No, no soy de Madrid. Soy de Valencia.</code>"
+      },
+      {
+        "prompt": "Where are you all (informal, Spain) from?",
+        "solution": "¿De dónde sois?",
+        "accepted": [
+          "¿De dónde sois?",
+          "¿De dónde sois vosotros?",
+          "¿De dónde sois vosotras?"
+        ],
+        "hint": "Spain's vosotros form of ser: sois (no tilde!).",
+        "explanation": "Informal plural in Spain uses <code>sois</code> without an accent mark: <code>¿De dónde sois?</code>"
+      },
+      {
+        "prompt": "My name is not Pepe. My name is Paco.",
+        "solution": "No me llamo Pepe. Me llamo Paco.",
+        "accepted": [
+          "No me llamo Pepe. Me llamo Paco."
+        ],
+        "hint": "Place no BEFORE the entire me llamo unit!",
+        "explanation": "Negation always precedes me/te/se: <code>No me llamo Pepe. Me llamo Paco.</code>"
+      },
+      {
+        "prompt": "We are from Poland too.",
+        "solution": "Nosotros también somos de Polonia.",
+        "accepted": [
+          "Nosotros también somos de Polonia.",
+          "Nosotras también somos de Polonia.",
+          "También somos de Polonia."
+        ],
+        "hint": "Keep the tilde on <code>también</code> and use 1st-pl. somos.",
+        "explanation": "'We are' is <code>somos</code>, and 'too/also' is <code>también</code> with a tilde on <code>é</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "The Verb SER, Questions & Simple Negation",
+      "items": [
+        {
+          "term": "soy / eres / es",
+          "meaning": "I am / you (sg.) are / he, she, you (fm.) is — no tildes!"
+        },
+        {
+          "term": "somos / sois / son",
+          "meaning": "we are / you all (Spain) are / they, you all (fm.) are — no tilde on sois!"
+        },
+        {
+          "term": "¿Quién eres / es?",
+          "meaning": "Who are you? / Who is he, she, you (fm.)? (singular)"
+        },
+        {
+          "term": "¿Quiénes sois / son?",
+          "meaning": "Who are you all / they? (plural)"
+        },
+        {
+          "term": "¿De dónde eres / es / sois / son?",
+          "meaning": "Where are you / they from? (de always goes first!)"
+        },
+        {
+          "term": "ser de + country / city",
+          "meaning": "to be from a country / city (Soy de Ucrania, de Kyiv.)"
+        },
+        {
+          "term": "no + verb",
+          "meaning": "simple negation: No soy de Italia. / No me llamo Luis."
+        },
+        {
+          "term": "No, no soy de…",
+          "meaning": "double 'no' in a full negative reply"
+        },
+        {
+          "term": "sí / también",
+          "meaning": "yes (tilde on í!) / also, too (tilde on é!)"
+        }
+      ]
+    },
+    {
+      "title": "Countries & Cities (Spelling & Pronunciation)",
+      "items": [
+        {
+          "term": "España · Ucrania · Polonia",
+          "meaning": "Spain · Ukraine · Poland"
+        },
+        {
+          "term": "Italia · Francia · Alemania",
+          "meaning": "Italy · France · Germany"
+        },
+        {
+          "term": "Inglaterra · Portugal",
+          "meaning": "England · Portugal (Francia e Inglaterra!)"
+        },
+        {
+          "term": "México · Argentina · Colombia",
+          "meaning": "Mexico (/ˈme.xi.ko/) · Argentina · Colombia"
+        },
+        {
+          "term": "Estados Unidos · Japón",
+          "meaning": "USA (no article needed after de) · Japan"
+        },
+        {
+          "term": "Madrid · Barcelona · Valencia · Sevilla",
+          "meaning": "Madrid · Barcelona · Valencia · Seville"
+        },
+        {
+          "term": "Kyiv · Lviv",
+          "meaning": "Kyiv · Lviv"
+        },
+        {
+          "term": "Londres · París · Roma · Berlín",
+          "meaning": "London · Paris · Rome · Berlin"
+        },
+        {
+          "term": "España e Italia",
+          "meaning": "Spain and Italy (y → e rule before I-)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Fill in the blank: 'Nosotros ___ de Ucrania, de Lviv.'",
+      "options": [
+        "sois",
+        "son",
+        "somos",
+        "es"
+      ],
+      "answer": 2,
+      "why": "1st-person plural (nosotros/nosotras) of ser is 'somos'."
+    },
+    {
+      "prompt": "How do you ask two friends in Madrid 'Where are you from?'",
+      "options": [
+        "¿Dónde sois de?",
+        "¿De dónde soís?",
+        "¿De dónde sois?",
+        "¿De dónde eres?"
+      ],
+      "answer": 2,
+      "why": "'de' must precede 'dónde' (accented), and the vosotros form 'sois' is one syllable with NO tilde."
+    },
+    {
+      "prompt": "You see two people in a photo and ask 'Who are they?':",
+      "options": [
+        "¿Quién es ellos?",
+        "¿Quién son ellos?",
+        "¿Quiénes sois ellos?",
+        "¿Quiénes son ellos?"
+      ],
+      "answer": 3,
+      "why": "For 2+ people, 'quién' becomes plural 'Quiénes', paired with 3rd-pl. 'son'."
+    },
+    {
+      "prompt": "Choose the grammatically correct negative sentence:",
+      "options": [
+        "Soy no de Francia.",
+        "No soy de Francia.",
+        "No soy Francia.",
+        "Me no soy de Francia."
+      ],
+      "answer": 1,
+      "why": "'no' always precedes the verb and origin requires 'de': 'No soy de Francia.'"
+    },
+    {
+      "prompt": "Fill in the blank: '¿De dónde ___ usted?'",
+      "options": [
+        "eres",
+        "soy",
+        "es",
+        "son"
+      ],
+      "answer": 2,
+      "why": "Formal singular 'usted' always takes the 3rd-person singular form: 'es'."
+    },
+    {
+      "prompt": "Choose the sentence that correctly applies the y → e rule:",
+      "options": [
+        "Ellos son de España y Italia.",
+        "Ellos son de Francia e Inglaterra.",
+        "Ellos son de Polonia e Alemania.",
+        "Ellos son de México e Argentina."
+      ],
+      "answer": 1,
+      "why": "Before 'Inglaterra' (initial /i/), 'y' changes to 'e'. 'Alemania' and 'Argentina' start with /a/ and keep 'y', while 'Italia' wrongly kept 'y'."
+    },
+    {
+      "prompt": "How do you make 'Me llamo Luis.' negative?",
+      "options": [
+        "Me no llamo Luis.",
+        "No llamo Luis.",
+        "Me llamo no Luis.",
+        "No me llamo Luis."
+      ],
+      "answer": 3,
+      "why": "'no' always goes before the entire verb unit, including the pronoun 'me': 'No me llamo Luis.'"
+    }
+  ],
+  "mission": {
+    "title": "Welcome Meet-Up Dialogue in Valencia",
+    "prompt": "Write and read aloud a short dialogue (6–8 lines) at a welcome meet-up in Valencia between you and two new acquaintances (or you and a formal guest using usted), using only grammar from Lessons 01–05. Include: a greeting + self-introduction (Me llamo… or Soy…), an origin question (<code>¿De dónde eres / sois / es usted?</code>), a full negative answer with correction (No, no soy de… Soy de…), an agreement using <code>también</code>, and introducing at least one other person in the 3rd person (Él/Ella es… or Ellos son…).",
+    "criteria": [
+      "All forms of ser (soy, eres, es, somos, sois, son) match their subjects, and 'sois' has no tilde.",
+      "Origin questions place 'de' before 'dónde' ('¿De dónde…?'), and replies use 'ser de + country / city'.",
+      "Negations put 'no' directly before the verb ('No, no soy de…'), and 'sí', 'dónde', 'quién', and 'también' carry tildes.",
+      "Zero untaught grammar is used (stay within Lessons 01–05: no nationalities, articles, estar, or tener)."
+    ]
+  }
+}

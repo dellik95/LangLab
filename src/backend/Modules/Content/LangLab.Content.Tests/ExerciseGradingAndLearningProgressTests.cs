@@ -1,4 +1,7 @@
+using LangLab.Content.Application.Languages;
 using LangLab.Content.Contracts;
+using LangLab.Content.Domain.Constants;
+using LangLab.BuildingBlocks.Domain.Constants;
 using System.Text.Json;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
@@ -130,18 +133,43 @@ public sealed class ExerciseGradingAndLearningProgressTests
         Assert.Equal(1.0, result.Score);
     }
 
+    [Theory]
+    [InlineData("de")]
+    [InlineData("fr")]
+    public async Task Placement_rejects_disabled_or_unbanked_languages_before_writing(string code)
+    {
+        var repo = new InMemoryPlacementRepo();
+        var user = Guid.NewGuid();
+        var start = new StartOrResumePlacementAttemptCommandHandler(repo, new TargetLanguageValidator(new PlacementLanguages()));
+        Assert.IsType<DomainFailure>((await start.HandleAsync(user, new(code, "uk"))).Value);
+        Assert.Null(await repo.FindLatestAsync(user, LanguageCode.FromTrusted(code)));
+    }
+
+    [Fact]
+    public async Task Latest_placement_does_not_infer_a_language_for_an_invalid_request()
+    {
+        var repo = new InMemoryPlacementRepo();
+        var user = Guid.NewGuid();
+        var start = new StartOrResumePlacementAttemptCommandHandler(repo, new TargetLanguageValidator(new PlacementLanguages()));
+        await start.HandleAsync(user, new("es", "uk"));
+        var latest = new GetLatestPlacementAttemptQueryHandler(repo);
+        Assert.NotNull(await latest.HandleAsync(user, "es"));
+        Assert.Null(await latest.HandleAsync(user, null));
+        Assert.Null(await latest.HandleAsync(user, "invalid!"));
+    }
+
     [Fact]
     public async Task Placement_ProgressesFromCardsToWriting_AndReusesCompletedAssessment()
     {
         var repo = new InMemoryPlacementRepo();
         var assessor = new RecordingAssessor();
-        var startOrResumePlacementAttemptCommand = new StartOrResumePlacementAttemptCommandHandler(repo);
+        var startOrResumePlacementAttemptCommand = new StartOrResumePlacementAttemptCommandHandler(repo, new TargetLanguageValidator(new PlacementLanguages()));
         var finishPlacementAttemptCommand = new FinishPlacementAttemptCommandHandler(repo, assessor);
         var submitPlacementAnswerCommand = new SubmitPlacementAnswerCommandHandler(repo);
         var user = Guid.NewGuid();
         string[] userGoals = ["work", "travel"];
 
-        var attempt = await startOrResumePlacementAttemptCommand.HandleAsync(user, new("es", "uk", Goals: userGoals));
+        var attempt = Assert.IsType<PlacementAttemptDto>((await startOrResumePlacementAttemptCommand.HandleAsync(user, new("es", "uk", Goals: userGoals))).Value);
         Assert.Equal("A2", attempt.CurrentBand);
         Assert.Equal(18, attempt.TotalPlannedQuestions);
         Assert.IsType<DomainFailure>((await finishPlacementAttemptCommand.HandleAsync(user, attempt.AttemptId, null)).Value);
@@ -161,7 +189,7 @@ public sealed class ExerciseGradingAndLearningProgressTests
             };
             var updated = (await submitPlacementAnswerCommand.HandleAsync(user, attempt.AttemptId, input, userGoals: userGoals)).Value;
             Assert.IsType<PlacementAttemptDto>(updated);
-            attempt = await startOrResumePlacementAttemptCommand.HandleAsync(user, new("es", "uk", Goals: userGoals));
+            attempt = Assert.IsType<PlacementAttemptDto>((await startOrResumePlacementAttemptCommand.HandleAsync(user, new("es", "uk", Goals: userGoals))).Value);
         }
 
         Assert.Equal(18, kinds.Count);
@@ -213,5 +241,17 @@ public sealed class ExerciseGradingAndLearningProgressTests
         }
 
         public Task SaveChangesAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
+    }
+
+    private sealed class PlacementLanguages : ILanguageRegistryReader
+    {
+        private static readonly LanguageProfileDto Spanish = new("es", "es-ES", "Español",
+            new Dictionary<string, string>(), true, "CEFR", "ltr", "#fff", [], "voice", "es-ES", "es");
+
+        public Task<IReadOnlyList<LanguageProfileDto>> GetActiveLanguagesAsync(CancellationToken ct = default) =>
+            Task.FromResult<IReadOnlyList<LanguageProfileDto>>([Spanish]);
+
+        public Task<LanguageProfileDto?> FindActiveByCodeAsync(string code, CancellationToken ct = default) =>
+            Task.FromResult(code switch { "es" => Spanish, "fr" => Spanish with { Code = "fr" }, _ => null });
     }
 }

@@ -8,6 +8,13 @@ namespace LangLab.Identity.Tests;
 
 public sealed class RefreshSessionAndScopedRoleTests
 {
+    [Theory]
+    [InlineData("::ffff:192.168.14.32", "192.168.14.x")]
+    [InlineData("2001:db8:3::cafe", "2001:0DB8:0003::xxxx")]
+    [InlineData("not-an-address", null)]
+    public void Mask_discards_host_and_invalid_values(string address, string? expected) =>
+        Assert.Equal(expected, IpAddressMask.Mask(address));
+
     [Fact]
     public void RefreshSession_SummarizesUserAgentAndMasksIp()
     {

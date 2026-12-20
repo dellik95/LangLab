@@ -39,6 +39,46 @@ public sealed partial class ModularMonolithArchitectureTests
         }
     }
 
+    [Fact]
+    public void Endpoints_consume_typed_settings_instead_of_reading_configuration()
+    {
+        var endpoints = Path.Combine(Path.GetDirectoryName(FindModulesDirectory())!, "LangLab.Api", "Endpoints");
+        foreach (var path in Directory.EnumerateFiles(endpoints, "*.cs", SearchOption.AllDirectories))
+        {
+            var source = File.ReadAllText(path);
+            Assert.DoesNotContain("IConfiguration", source);
+            Assert.DoesNotContain("Environment.GetEnvironmentVariable", source);
+        }
+    }
+
+    [Fact]
+    public void Application_handlers_do_not_inject_other_concrete_handlers()
+    {
+        var handlers = ApplicationAssemblies.SelectMany(assembly => assembly.GetTypes())
+            .Where(type => type.IsClass && !type.IsAbstract && type.Name.EndsWith("Handler", StringComparison.Ordinal))
+            .ToHashSet();
+        foreach (var handler in handlers)
+        foreach (var parameter in handler.GetConstructors().SelectMany(ctor => ctor.GetParameters()))
+            Assert.False(handlers.Contains(parameter.ParameterType), $"{handler.FullName} -> {parameter.ParameterType.FullName}");
+    }
+
+    [Fact]
+    public void Command_line_tools_compose_modules_through_their_infrastructure_projects()
+    {
+        var tools = Path.Combine(Path.GetDirectoryName(FindModulesDirectory())!, "tools");
+        foreach (var path in Directory.EnumerateFiles(tools, "*.csproj", SearchOption.AllDirectories))
+        {
+            var project = Path.GetFileNameWithoutExtension(path);
+            foreach (var reference in XDocument.Load(path).Descendants("ProjectReference"))
+            {
+                var target = Path.GetFileNameWithoutExtension(((string)reference.Attribute("Include")!).Replace('\\', '/'));
+                Assert.EndsWith(".Infrastructure", target);
+                if (project == "LangLab.ContentImporter")
+                    Assert.True(target is "LangLab.Content.Infrastructure" or "LangLab.BuildingBlocks.Infrastructure", target);
+            }
+        }
+    }
+
     private static bool AllowedReference(string name, string target)
     {
         var source = name.Split('.');
@@ -60,10 +100,10 @@ public sealed partial class ModularMonolithArchitectureTests
         if (destination != "Contracts" || layer is not ("Application" or "Infrastructure")) return false;
         return (owner, dependency) switch
         {
-            ("Ai", "Content" or "Identity") => true,
+            ("Ai", "Content" or "Identity" or "Billing") => true,
             ("Content", "Ai" or "Identity") => true,
             ("Billing", "Identity") => true,
-            ("Identity", "Content") => true,
+            ("Identity", "Content" or "Billing") => true,
             _ => false
         };
     }

@@ -29,8 +29,8 @@
                 <ll-badge tone="primary">{{ model().levelCode }}</ll-badge>
                 <ll-badge tone="warm">
                   <span class="inline-flex items-center gap-1">
-                    <ll-icon name="clock" [size]="12" />
-                    {{ model().dailyMinutes }} {{ 'onboarding.minutesSuffix' | t }}
+                    <ll-icon name="bolt" [size]="12" />
+                    {{ model().dailyGoalPoints }} {{ 'onboarding.pointsSuffix' | t }}
                   </span>
                 </ll-badge>
                 <ll-badge tone="neutral">
@@ -175,12 +175,12 @@
                         />
                       </ll-field>
 
-                      <ll-field fieldId="prof-minutes" [label]="'profile.dailyMinutes' | t">
+                      <ll-field fieldId="prof-points" [label]="'profile.dailyGoalPoints' | t">
                         <ll-select
-                          inputId="prof-minutes"
-                          [options]="dailyMinutesOptions()"
-                          [formField]="fields.dailyMinutes"
-                          icon="clock"
+                          inputId="prof-points"
+                          [options]="dailyGoalPointsOptions()"
+                          [formField]="fields.dailyGoalPoints"
+                          icon="bolt"
                         />
                       </ll-field>
                     </div>
@@ -225,9 +225,9 @@
               </li>
               <li class="flex items-center gap-2.5">
                 <span class="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]" aria-hidden="true">
-                  <ll-icon name="clock" [size]="12" />
+                  <ll-icon name="bolt" [size]="12" />
                 </span>
-                <span>{{ model().dailyMinutes }} {{ 'onboarding.minutesSuffix' | t }}</span>
+                <span>{{ model().dailyGoalPoints }} {{ 'onboarding.pointsSuffix' | t }}</span>
               </li>
             </ul>
             <div class="pt-2 border-t border-[var(--color-border)]">

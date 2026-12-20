@@ -4,7 +4,7 @@ export const learningOptions = {
   goals: ['travel'], interests: ['daily-life'],
   tutorModes: ['grammar'], writingTypes: ['email'], exerciseTypes: ['Mixed'],
   exerciseMinCount: 1, exerciseMaxCount: 4, defaultExerciseCount: 3,
-  dailyMinutes: [10, 20], defaultDailyMinutes: 10, defaultAiLevel: 'B1',
+  dailyGoalPoints: [30, 50], defaultDailyGoalPoints: 50, defaultAiLevel: 'B1',
   levelScale: 'CEFR', instructionLocales: ['uk', 'en'],
   languages: [
     { code: 'es', nativeName: 'Español', isEnabled: true, displayNames: {}, specialChars: ['ñ', 'á', 'é', 'í', 'ó', 'ú', 'ü', '¿', '¡'], writingDirection: 'ltr' },

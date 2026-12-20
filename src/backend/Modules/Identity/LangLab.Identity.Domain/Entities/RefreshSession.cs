@@ -43,7 +43,7 @@ public sealed class RefreshSession : AuditableEntity<Guid>
             ? deviceInfo[..IdentityLimits.DeviceInfoMaxLength]
             : deviceInfo,
         LastActiveAtUtc = nowUtc,
-        MaskedIp = MaskIpAddress(rawIp),
+        MaskedIp = IpAddressMask.Mask(rawIp),
         DeviceSummary = SummarizeDevice(deviceInfo)
     };
 
@@ -69,26 +69,6 @@ public sealed class RefreshSession : AuditableEntity<Guid>
             : "Desktop";
 
         return $"{browser} on {os}";
-    }
-
-    public static string? MaskIpAddress(string? rawIp)
-    {
-        if (string.IsNullOrWhiteSpace(rawIp)) return null;
-        var trimmed = rawIp.Trim();
-        if (trimmed is "::1" or "127.0.0.1") return "127.0.0.x";
-        var parts = trimmed.Split('.');
-        if (parts.Length == 4)
-        {
-            return $"{parts[0]}.{parts[1]}.{parts[2]}.x";
-        }
-
-        var colonParts = trimmed.Split(':');
-        if (colonParts.Length >= 3)
-        {
-            return $"{colonParts[0]}:{colonParts[1]}:{colonParts[2]}::xxxx";
-        }
-
-        return null;
     }
 
     public void Revoke(DateTimeOffset revokedAtUtc, Guid? replacedBySessionId = null)

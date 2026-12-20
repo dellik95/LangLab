@@ -11,7 +11,7 @@ namespace LangLab.Content.Application.Grammar;
 public sealed class StartTopicPracticeCommandHandler(
     IGrammarRepository grammarRepository,
     IExerciseRepository exerciseRepository,
-    CreateCustomSessionFromExercisesCommandHandler practiceSessionHandler,
+    PracticeSessionCreator sessions,
     TimeProvider? timeProvider = null)
 {
     private readonly TimeProvider _timeProvider = timeProvider ?? TimeProvider.System;
@@ -56,7 +56,7 @@ public sealed class StartTopicPracticeCommandHandler(
                 "No practice exercises are available for this grammar topic yet.");
         }
 
-        return await practiceSessionHandler.HandleAsync(
+        return await sessions.CreateAsync(
             userId,
             lang,
             selected,

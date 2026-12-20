@@ -33,7 +33,8 @@ public enum XpEventType
     LessonCompleted = 0,
     PracticeCompleted = 1,
     SrsSessionCompleted = 2,
-    DailyGoalMet = 3
+    DailyGoalMet = 3,
+    LessonExerciseCompleted = 4
 }
 
 public enum ExerciseType

@@ -99,7 +99,7 @@ public sealed class VocabularyAndLearningPathTests
         Assert.Empty(dueAfter.Cards);
 
         // Complete SRS session -> awards +10 XP idempotently
-        var prefs = new StudentLearningPreferences("Europe/Kyiv", "es", 15);
+        var prefs = new StudentLearningPreferences("Europe/Kyiv", "es", 50);
         var srsDone = await completeSrsSessionCommand.HandleAsync(userA, new CompleteSrsSessionRequest("sess-1", 1, 45), prefs);
         Assert.Equal(XpRulesV1.SrsSessionCompletedXp, Assert.IsType<CompleteSrsSessionResponse>(srsDone.Value).XpAwarded);
     }
@@ -216,9 +216,17 @@ public sealed class VocabularyAndLearningPathTests
         public Task AddActivityAsync(LearningActivity activity, CancellationToken ct = default) { _activities.Add(activity); return Task.CompletedTask; }
         public Task<IReadOnlyList<LearningActivity>> GetActivitiesInRangeAsync(Guid userId, LanguageCode lang, DateOnly from, DateOnly to, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<LearningActivity>>([]);
         public Task<IReadOnlyList<LearningActivity>> GetRecentActivitiesAsync(Guid userId, LanguageCode lang, int limit, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<LearningActivity>>([]);
-        public Task<int> GetStudySecondsOnLocalDateAsync(Guid userId, LanguageCode lang, DateOnly date, CancellationToken ct = default) => Task.FromResult(0);
         public Task<IReadOnlyList<DateOnly>> GetDistinctActivityLocalDatesInRangeAsync(Guid userId, LanguageCode lang, DateOnly from, DateOnly to, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<DateOnly>>([]);
-        public Task<bool> HasXpTransactionAsync(Guid userId, string eventKey, CancellationToken ct = default) => Task.FromResult(_xp.Any(t => t.UserId == userId && t.EventKey == eventKey));
+        public Task<int?> GetAwardedXpAsync(Guid userId, string eventKey, CancellationToken ct = default) => Task.FromResult(_xp.SingleOrDefault(t => t.UserId == userId && t.EventKey == eventKey)?.Delta);
+        public Task<IReadOnlySet<string>> GetExistingXpEventKeysAsync(Guid userId, IReadOnlyCollection<string> eventKeys, CancellationToken ct = default) =>
+            Task.FromResult<IReadOnlySet<string>>(_xp.Where(t => t.UserId == userId && eventKeys.Contains(t.EventKey)).Select(t => t.EventKey).ToHashSet(StringComparer.Ordinal));
+        public Task<DailyXp> GetDailyXpAsync(Guid userId, LanguageCode language, DateOnly date, CancellationToken ct = default)
+        {
+            var day = _xp.Where(t => t.UserId == userId && t.TargetLanguage == language && t.LocalDate == date).ToList();
+            var bonus = day.Where(t => t.EventType == XpEventType.DailyGoalMet).Sum(t => t.Delta);
+            return Task.FromResult(new DailyXp(day.Sum(t => t.Delta) - bonus, bonus));
+        }
+
         public Task AddXpTransactionAsync(XpTransaction tx, CancellationToken ct = default) { _xp.Add(tx); return Task.CompletedTask; }
         public Task<IReadOnlyList<XpTransaction>> GetXpTransactionsInRangeAsync(Guid userId, LanguageCode lang, DateOnly from, DateOnly to, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<XpTransaction>>([]);
         public Task<int> GetCompletedLessonsCountForLanguageAsync(Guid userId, LanguageCode lang, CancellationToken ct = default) => Task.FromResult(0);

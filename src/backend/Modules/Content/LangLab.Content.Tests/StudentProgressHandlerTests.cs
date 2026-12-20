@@ -1,3 +1,4 @@
+using LangLab.Content.Domain.Enums;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Application.Progress;
@@ -8,17 +9,17 @@ using Xunit;
 
 namespace LangLab.Content.Tests;
 
-internal sealed class LessonTestContext(int dailyMinutes = 15) : IUserLearningContextReader
+internal sealed class LessonTestContext(int dailyGoalPoints = 50) : IUserLearningContextReader
 {
     public Task<UserLearningContext> GetAsync(Guid userId, string? targetLanguageOverride = null,
         CancellationToken cancellationToken = default) =>
-        Task.FromResult(new UserLearningContext("Europe/Kyiv", targetLanguageOverride ?? "en", dailyMinutes));
+        Task.FromResult(new UserLearningContext("Europe/Kyiv", targetLanguageOverride ?? "en", dailyGoalPoints));
 }
 
 public sealed class StudentProgressHandlerTests
 {
     private static readonly StudentLearningPreferences DefaultPrefs =
-        new("Europe/Kyiv", "es", DailyMinutes: 15);
+        new("Europe/Kyiv", "es", DailyGoalPoints: 50);
 
     [Theory]
     [InlineData(0, 0)]
@@ -145,16 +146,52 @@ public sealed class StudentProgressHandlerTests
         Assert.Equal(30, Assert.Single(repo.Progresses).ActiveDurationSec);
     }
 
+    [Theory]
+    [InlineData("""{"sections":[{}]}""", 0)]
+    [InlineData("""
+        {"sections":[{"letters":[{"word":"A","translation":"a"},{"word":"B","translation":"b"},
+            {"word":"C","translation":"c"},{"word":"D","translation":"d"}]}],
+         "practice":{"translations":[{"prompt":"First","solution":"One two three"},{"prompt":"Second","solution":"Four five six"}]}}
+        """, 0)]
+    [InlineData("""
+        {"sections":[{}],"localizations":{"en":{"reviewLists":[{"items":[
+            {"term":"One two three","meaning":"First"},{"term":"Four","meaning":"Next"},{"term":"Five","meaning":"Last"}]}]}}}
+        """, 2)]
+    public async Task Trainer_rewards_require_a_complete_game_in_a_published_variant(string content, int completedGames)
+    {
+        var lesson = BuildLessonMeta(Guid.NewGuid(), "Trainers", 1, 1) with { ContentJson = content };
+        var repo = new InMemoryStudentProgressRepository([lesson]);
+        var writer = new LessonProgressWriter(repo, new StudentRewards(repo), new LessonTestContext());
+        const string state = """
+            {"matchGameDone":true,"matchAttempt":{"answers":{"1":1,"2":2,"3":3}},
+             "sentenceGameDone":true,"sentenceAttempt":{"answers":{"0":{"solved":true}}}}
+            """;
+        var result = await writer.SaveAsync(Guid.NewGuid(),
+            new LessonChange(lesson.LessonId, 50, false, 0, "handbook-games", state, "game"), default);
+
+        Assert.Equal(completedGames * XpRulesV1.LessonGameXp, Assert.IsType<LessonWriteResult>(result.Value).Completion.XpAwarded);
+    }
+
     [Fact]
-    public async Task RecordPositionAsync_CapsIdleSpikesDeduplicatesEventIdAndAwardsDailyGoalOnce()
+    public async Task RecordPositionAsync_CapsIdleSpikesDeduplicatesEventIdAndAwardsDailyGoalByPoints()
     {
         var lessonId = Guid.CreateVersion7();
         var userId = Guid.CreateVersion7();
-        var fakeRepo = new InMemoryStudentProgressRepository([BuildLessonMeta(lessonId, "Alfabeto", 1, 1)]);
+        var lesson = BuildLessonMeta(lessonId, "Alfabeto", 1, 1) with
+        {
+            ContentJson = """
+                {"sections":[{"id":"sec-1","blocks":[{"examples":[
+                    {"target":"Buenos días","translation":"Good morning"},{"target":"Hola","translation":"Hello"},
+                    {"target":"Hasta la vista","translation":"See you"}]}]}],
+                 "practice":{"gaps":[{},{}]},"quiz":[{"options":["a","b"]}]}
+                """
+        };
+        var fakeRepo = new InMemoryStudentProgressRepository([lesson]);
         var clock = new FixedTimeProvider(new DateTimeOffset(2026, 5, 10, 14, 0, 0, TimeSpan.Zero));
-        var handler = new RecordPositionCommandHandler(new LessonProgressWriter(fakeRepo, new StudentRewards(fakeRepo, clock), new LessonTestContext(dailyMinutes: 5)));
+        var writer = new LessonProgressWriter(fakeRepo, new StudentRewards(fakeRepo, clock), new LessonTestContext(dailyGoalPoints: 30));
+        var handler = new RecordPositionCommandHandler(writer);
 
-        // Pass 999 seconds (idle spike) -> clamped to MaxActiveIntervalSeconds (300s), meets 5-min goal -> +10 XP
+        // Pass 999 seconds (idle spike) -> clamped to MaxActiveIntervalSeconds (300s), 0 points earned yet -> goal NOT met
         var firstOutcome = await handler.HandleAsync(
             userId,
             lessonId,
@@ -164,8 +201,8 @@ public sealed class StudentProgressHandlerTests
         Assert.Equal(ContentLimits.MaxActiveIntervalSeconds, first.ActiveDurationSec);
         Assert.Equal(60, first.ProgressPercent);
         Assert.Equal("sec-theory", first.LastSectionId);
-        Assert.True(first.DailyGoalMetToday);
-        Assert.Equal(XpRulesV1.DailyGoalMetXp, first.DailyGoalBonusXp);
+        Assert.False(first.DailyGoalMetToday);
+        Assert.Equal(0, first.DailyGoalBonusXp);
 
         // Exact replay must not change progress, seconds or XP.
         var duplicateOutcome = await handler.HandleAsync(
@@ -177,6 +214,38 @@ public sealed class StudentProgressHandlerTests
         Assert.Equal(ContentLimits.MaxActiveIntervalSeconds, duplicate.ActiveDurationSec);
         Assert.Equal(60, duplicate.ProgressPercent);
         Assert.Equal(0, duplicate.DailyGoalBonusXp);
+
+        const string invented = """{"matchGameDone":true,"sentenceGameDone":true,"completedSections":["unknown"],"gapSolved":[7],"quizAnswers":{"0":99,"2":0},"missionText":"not in this lesson"}""";
+        var invalidItems = await writer.SaveAsync(userId,
+            new LessonChange(lessonId, 60, false, 0, "handbook-theory", invented, "evt-invalid"), CancellationToken.None);
+        Assert.Equal(0, Assert.IsType<LessonWriteResult>(invalidItems.Value).Completion.XpAwarded);
+
+        // Completing exercises inside the lesson awards per-exercise XP and triggers the daily points goal once (>= 30 pts)
+        const string stateJson = """
+            {"matchGameDone":true,"matchAttempt":{"answers":{"1":1,"2":2,"3":3}},
+             "sentenceGameDone":true,"sentenceAttempt":{"answers":{"0":{"solved":true}}},
+             "gapSolved":[0,1],"quizAnswers":{"0":0}}
+            """;
+        // 10 + 10 + 5 + 5 + 5 = 35 points >= 30 goal -> +10 daily bonus
+        var exerciseOutcome = await writer.SaveAsync(
+            userId,
+            new LessonChange(lessonId, 75, false, 20, "handbook-quiz-1", stateJson, "evt-ex-1"),
+            CancellationToken.None);
+        var exerciseResult = Assert.IsType<LessonWriteResult>(exerciseOutcome.Value);
+        Assert.False(exerciseResult.Completion.NewlyCompleted);
+        Assert.Equal(35, exerciseResult.Completion.XpAwarded);
+        Assert.Equal(XpRulesV1.DailyGoalMetXp, exerciseResult.Completion.DailyGoalBonusXp);
+        Assert.True(exerciseResult.Position.DailyGoalMetToday);
+        Assert.Equal(45, exerciseResult.Position.TodayPoints);
+
+        // Re-saving same exercises does NOT double-award XP or daily bonus
+        var repeatOutcome = await writer.SaveAsync(
+            userId,
+            new LessonChange(lessonId, 80, false, 5, "handbook-quiz-1", stateJson, "evt-ex-2"),
+            CancellationToken.None);
+        var repeatResult = Assert.IsType<LessonWriteResult>(repeatOutcome.Value);
+        Assert.Equal(0, repeatResult.Completion.XpAwarded);
+        Assert.Equal(0, repeatResult.Completion.DailyGoalBonusXp);
     }
 
     [Fact]
@@ -251,7 +320,10 @@ public sealed class StudentProgressHandlerTests
             "A1",
             null,
             "es",
-            """{"sections":[{"type":"grammar"},{"type":"vocabulary"},{"type":"quiz"}]}""");
+            """
+            {"sections":[{"id":"sec-1","type":"grammar"},{"type":"vocabulary"},{"type":"quiz"}],
+             "practice":{"gaps":[{},{}]},"quiz":[{"options":["a","b"]}]}
+            """);
 
     private sealed class FixedTimeProvider(DateTimeOffset utcNow) : TimeProvider
     {
@@ -320,15 +392,6 @@ public sealed class StudentProgressHandlerTests
                     .Take(limit)
                     .ToList());
 
-        public Task<int> GetStudySecondsOnLocalDateAsync(
-            Guid userId,
-            LanguageCode targetLanguage,
-            DateOnly localDate,
-            CancellationToken cancellationToken = default) =>
-            Task.FromResult(Activities
-                .Where(a => a.UserId == userId && a.TargetLanguage == targetLanguage && a.LocalDate == localDate)
-                .Sum(a => a.DurationSec));
-
         public Task<IReadOnlyList<DateOnly>> GetDistinctActivityLocalDatesInRangeAsync(
             Guid userId,
             LanguageCode targetLanguage,
@@ -346,8 +409,25 @@ public sealed class StudentProgressHandlerTests
                     .Distinct()
                     .ToList());
 
-        public Task<bool> HasXpTransactionAsync(Guid userId, string eventKey, CancellationToken cancellationToken = default) =>
-            Task.FromResult(XpTransactions.Any(t => t.UserId == userId && t.EventKey == eventKey));
+        public Task<int?> GetAwardedXpAsync(Guid userId, string eventKey, CancellationToken cancellationToken = default) =>
+            Task.FromResult(XpTransactions.SingleOrDefault(t => t.UserId == userId && t.EventKey == eventKey)?.Delta);
+
+        public Task<IReadOnlySet<string>> GetExistingXpEventKeysAsync(
+            Guid userId,
+            IReadOnlyCollection<string> eventKeys,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlySet<string>>(
+                XpTransactions
+                    .Where(t => t.UserId == userId && eventKeys.Contains(t.EventKey))
+                    .Select(t => t.EventKey)
+                    .ToHashSet(StringComparer.Ordinal));
+
+        public Task<DailyXp> GetDailyXpAsync(Guid userId, LanguageCode language, DateOnly date, CancellationToken ct = default)
+        {
+            var day = XpTransactions.Where(t => t.UserId == userId && t.TargetLanguage == language && t.LocalDate == date).ToList();
+            var bonus = day.Where(t => t.EventType == XpEventType.DailyGoalMet).Sum(t => t.Delta);
+            return Task.FromResult(new DailyXp(day.Sum(t => t.Delta) - bonus, bonus));
+        }
 
         public Task AddXpTransactionAsync(XpTransaction transaction, CancellationToken cancellationToken = default)
         {

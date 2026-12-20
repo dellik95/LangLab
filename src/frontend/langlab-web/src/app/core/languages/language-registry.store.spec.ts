@@ -10,14 +10,14 @@ const options = {
   programs: ['Business'], goals: ['study'], interests: ['travel'],
   tutorModes: ['grammar'], writingTypes: ['email'], exerciseTypes: ['Mixed'],
   exerciseMinCount: 1, exerciseMaxCount: 4, defaultExerciseCount: 3,
-  dailyMinutes: [6, 12], defaultDailyMinutes: 6, instructionLocales: ['uk'],
+  dailyGoalPoints: [30, 60], defaultDailyGoalPoints: 30, instructionLocales: ['uk'],
   languages: [
     { code: 'it', isEnabled: true, specialChars: ['à'] },
     { code: 'es', isEnabled: false, specialChars: [] },
   ],
 };
 
-afterEach(() => localStorage.removeItem('langlab.learningOptions.v1'));
+afterEach(() => localStorage.removeItem('langlab.learningOptions.v2'));
 
 it('shares a single public resource, preserves choices and keeps the last valid options on failure', async () => {
   TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
@@ -36,12 +36,12 @@ it('shares a single public resource, preserves choices and keeps the last valid 
   expect(tutor()).toBe('Advanced');
   expect(store.defaultLanguage()?.code).toBe('it');
   expect(store.hasMultipleLanguages()).toBe(false);
-  expect(store.dailyMinutes()).toEqual([6, 12]);
+  expect(store.dailyGoalPoints()).toEqual([30, 60]);
   expect(store.programs()).toEqual(['Business']);
   expect(store.tutorModes()).toEqual(['grammar']);
   expect(store.writingTypes()).toEqual(['email']);
   expect(store.exerciseCounts()).toEqual([1, 2, 3, 4]);
-  expect(store.dailyMinutesSelection()()).toBe(6);
+  expect(store.dailyGoalPointsSelection()()).toBe(30);
   learner.set('Advanced');
   store.reload();
   response().flush({ ...options, programs: ['New'] });

@@ -31,7 +31,7 @@
 
     <div class="space-y-4">
       @for (q of handbook().quiz; track q.id ?? q; let qIdx = $index) {
-        <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-2.5 sm:p-5 space-y-3">
+        <div [id]="'handbook-quiz-' + qIdx" class="scroll-mt-28 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-2.5 sm:p-5 space-y-3">
           <p class="font-bold text-sm sm:text-base text-[var(--color-text-primary)]">
             {{ qIdx + 1 }}. {{ q.prompt }}
           </p>
@@ -68,7 +68,7 @@
               [class.text-[var(--color-accent-warm-text)]]="quizChoice(qIdx) !== q.answer"
             >
               <strong>{{ quizChoice(qIdx) === q.answer ? '¡Correcto!' : '💡' }}</strong>
-              {{ q.why }}
+              <ll-rich-text [content]="q.why" [inline]="true" />
             </div>
           }
         </div>
@@ -150,9 +150,9 @@
     </div>
 
     @if (mission.prompt) {
-      <p class="text-sm sm:text-base text-[var(--color-text-primary)] leading-relaxed bg-[var(--color-pastel-lavender)] border border-[var(--color-primary)]/20 rounded-2xl p-4">
-        {{ mission.prompt }}
-      </p>
+      <div class="text-sm sm:text-base text-[var(--color-text-primary)] leading-relaxed bg-[var(--color-pastel-lavender)] border border-[var(--color-primary)]/20 rounded-2xl p-4">
+        <ll-rich-text [content]="mission.prompt" />
+      </div>
     }
 
     @if (mission.criteria.length > 0) {

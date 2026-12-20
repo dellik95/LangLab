@@ -20,8 +20,8 @@ public sealed record LearningOptionsDto(
     int DefaultExerciseCount,
     IReadOnlyList<string> Goals,
     IReadOnlyList<string> Interests,
-    IReadOnlyList<int> DailyMinutes,
-    int DefaultDailyMinutes,
+    IReadOnlyList<int> DailyGoalPoints,
+    int DefaultDailyGoalPoints,
     IReadOnlyList<string> InstructionLocales);
 
 public static class LanguageEndpoints
@@ -56,8 +56,8 @@ public static class LanguageEndpoints
                 AiLearningDefaults.ExerciseCount,
                 OnboardingConstants.SuggestedGoals,
                 OnboardingConstants.SuggestedInterests,
-                OnboardingConstants.AllowedDailyMinutes,
-                IdentityLimits.DefaultDailyMinutes,
+                OnboardingConstants.AllowedDailyGoalPoints,
+                IdentityLimits.DefaultDailyGoalPoints,
                 [DefaultLocales.Ukrainian, DefaultLocales.English])))
             .WithName("GetLearningOptions")
             .WithTags(ApiTags.Languages)

@@ -1,0 +1,855 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 45,
+  "xpReward": 85,
+  "objectives": [
+    "Choose the appropriate greeting according to Spain's real daily timetable (<code>¡Hola!</code>, <code>¡Buenos días!</code>, <code>¡Buenas tardes!</code>, <code>¡Buenas noches!</code>, <code>¡Buenas!</code>).",
+    "Distinguish informal (<code>tú</code>) and formal (usted) registers inside ready-made greeting formulas and respond naturally.",
+    "Say goodbye and react politely in everyday Spain settings (<code>¡Hasta luego!</code>, <code>¡Adiós!</code>, Gracias, De nada, Por favor, Perdón, <code>¡Vale!</code>).",
+    "Use essential communication survival phrases (No entiendo, Más despacio, por favor, <code>¿Puedes/Puede repetir?</code>, <code>¿Cómo se dice…?</code>, <code>¿Cómo se escribe?</code>) together with spelling aloud."
+  ],
+  "blocks": [
+    {
+      "kind": "culture",
+      "title": "Greetings by Spain's Real Daily Timetable",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-cafe-greetings.webp",
+        "caption": "Morning and midday greetings on a sunny café terrace in Madrid",
+        "altText": "Friends greeting each other at a sunlit outdoor café table in Spain"
+      },
+      "notes": [
+        "In Spain, time-of-day greetings follow Spain's traditional meal timetable rather than astronomical noon at 12:00: lunch is around 2:00 PM (14:00), and dinner is around 8:30–9:30 PM (20:30–21:30). That is why Spaniards keep saying <code>¡Buenos días!</code> all the way until about 2:00 PM! Switching to <code>¡Buenas tardes!</code> at 12:15 PM will be understood, but it sounds slightly out of sync because nobody has eaten lunch yet.",
+        "Notice that all three time-based greetings always use plural forms: <code>¡Buenos días!</code> (ends in <code>-os</code>, mandatory tilde on <code>días</code>, <code>/ˈbwenos ˈdias/</code>), <code>¡Buenas tardes!</code> (ends in <code>-as</code>, <code>/ˈbwenas ˈtaɾdes/</code>), and <code>¡Buenas noches!</code> (ends in <code>-as</code>, ch = <code>/tʃ/</code>, <code>/ˈbwenas ˈnotʃes/</code>). Shortened <code>¡Buenas!</code> (<code>/ˈbwenas/</code>) is Spain's favorite friendly, natural greeting at any time of day when stepping into a <code>café</code>, shop, or elevator. All verb-containing expressions in this lesson are learned strictly as whole ready-to-use chunks — full noun gender, plurals, and verb conjugations come in later modules.",
+        "Seasons nudge the evening boundary slightly: in winter sunset arrives earlier, so <code>¡Buenas noches!</code> often begins around 8:00 PM (20:00), while in summer daylight lasts past 9:30 PM and you will hear <code>¡Buenas tardes!</code> as late as 8:45 PM. Unlike English — which separates 'Good evening' (arrival) from 'Good night' (departure) — Spanish uses <code>¡Buenas noches!</code> for BOTH late arrival and saying good night.",
+        "Top mistakes to avoid for English speakers: do not switch to <code>¡Buenas tardes!</code> right at 12:05 PM, and do not default to singular <code>¡Buen día!</code> in Spain (singular <code>¡Buen día!</code> is common in parts of Latin America like Argentina, whereas Spain strongly prefers plural <code>¡Buenos días!</code>). Also never say <code>¡Buenas días!</code> — the fixed ending is always <code>-os</code> in <code>¡Buenos días!</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Time in Spain",
+            "Greeting (ES)",
+            "IPA",
+            "English & Cultural Note"
+          ],
+          "rows": [
+            [
+              "Anytime",
+              "¡Hola!",
+              "/ˈola/",
+              "Hello! / Hi! (silent h; pairs easily: ¡Hola, buenos días!)"
+            ],
+            [
+              "~6:00 AM – ~2:00 PM",
+              "¡Buenos días!",
+              "/ˈbwenos ˈdias/",
+              "Good morning! (used right up to ~2:00 PM lunchtime!)"
+            ],
+            [
+              "~2:00 PM – ~8:30 PM",
+              "¡Buenas tardes!",
+              "/ˈbwenas ˈtaɾdes/",
+              "Good afternoon! / Good evening! (after lunch until dusk)"
+            ],
+            [
+              "After ~8:30 PM",
+              "¡Buenas noches!",
+              "/ˈbwenas ˈnotʃes/",
+              "Good evening! / Good night! (both greeting & farewell)"
+            ],
+            [
+              "Anytime (friendly)",
+              "¡Buenas!",
+              "/ˈbwenas/",
+              "Hi there! (super common entering shops, bars, elevators)"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡Hola! ¡Buenos días! ¿Qué tal?",
+          "Hello! Good morning! How's it going? (until ~2:00 PM)",
+          "",
+          "/ˈola ˈbwenos ˈdias ˈke ˈtal/"
+        ],
+        [
+          "¡Buenas tardes!",
+          "Good afternoon! (after ~2:00 PM until dusk)",
+          "",
+          "/ˈbwenas ˈtaɾdes/"
+        ],
+        [
+          "¡Buenas noches! ¡Hasta mañana!",
+          "Good night! See you tomorrow! (after ~8:30 PM)",
+          "",
+          "/ˈbwenas ˈnotʃes ˈasta maˈɲana/"
+        ],
+        [
+          "¡Buenas! Café con leche, por favor.",
+          "Hi there! Coffee with milk, please.",
+          "",
+          "/ˈbwenas kaˈfe kon ˈletʃe poɾ faˈβoɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Why Is 1:15 PM Still ¡Buenos días! in Madrid?",
+        "body": "In Spain, lunchtime (~2:00 PM / 14:00) is the real divider between morning and afternoon. Walking into a Madrid <code>café</code> at 1:15 PM and saying <code>¡Buenos días!</code> instantly sounds authentic and local."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Register tú vs usted in Ready-Made Greeting Formulas",
+      "notes": [
+        "Unlike English, which uses a single pronoun 'you' for everyone, Spanish distinguishes two registers when addressing one person: informal (<code>tú</code>) and formal (usted). In Lesson 03, you apply this distinction through inseparable formula pairs: <code>¿Cómo estás?</code> + <code>¿Y tú?</code> (informal) vs <code>¿Cómo está usted?</code> + <code>¿Y usted?</code> (formal).",
+        "Real modern Spain norms: Spaniards use informal <code>tú</code> (tutear) very broadly! It is the warm default with friends, classmates, coworkers, language-school teachers, waiters or shop staff of similar age, and most peers you meet for the first time. Formal usted is reserved for noticeably older strangers, banks, government offices, formal business settings, or whenever the other person addresses you with usted first.",
+        "When unsure, <code>¿Qué tal?</code> ('How's it going?') serves as an easy, natural bridge across casual and polite neutral situations. Regional note: several Latin American countries (such as Colombia or Costa Rica) use usted much more widely even among peers, whereas in Spain peers almost immediately use <code>tú</code>.",
+        "Avoid the two classic beginner pitfalls: first, never mix registers inside one formula (never say <code>¿Cómo estás usted?</code> or <code>¿Cómo está tú?</code>). Use the <code>-s</code> cue: informal <code>tú</code> takes <code>-s</code> (<code>¿Cómo estás?</code> · <code>¿Y tú?</code> · <code>¿Puedes repetir?</code>), while formal usted drops <code>-s</code> (<code>¿Cómo está usted?</code> · <code>¿Y usted?</code> · <code>¿Puede repetir?</code>). Second, always keep written tildes on question words and <code>estás</code> / <code>está</code> / <code>tú</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Register",
+            "Question (ES)",
+            "English",
+            "Returning the Question"
+          ],
+          "rows": [
+            [
+              "Neutral / Universal",
+              "¿Qué tal?",
+              "How's it going?",
+              "¿Y tú? (informal) / ¿Y usted? (formal)"
+            ],
+            [
+              "Informal (tú)",
+              "¿Cómo estás?",
+              "How are you? (informal)",
+              "¿Y tú? (And you?)"
+            ],
+            [
+              "Formal (usted)",
+              "¿Cómo está usted?",
+              "How are you? (formal)",
+              "¿Y usted? (And you?)"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Reply (ES)",
+            "IPA",
+            "English Meaning"
+          ],
+          "rows": [
+            [
+              "¡Genial! / ¡Fenomenal!",
+              "/xeˈnjal/ · /fenomeˈnal/",
+              "Great! / Fantastic!"
+            ],
+            [
+              "Muy bien, gracias.",
+              "/ˈmuj ˈbjen ˈɡɾaθjas/",
+              "Very well, thank you."
+            ],
+            [
+              "Bien, gracias.",
+              "/ˈbjen ˈɡɾaθjas/",
+              "Well / Good, thank you."
+            ],
+            [
+              "Todo bien.",
+              "/ˈtoðo ˈbjen/",
+              "All good."
+            ],
+            [
+              "Regular. / Así, así.",
+              "/reɡuˈlaɾ/ · /aˈsi aˈsi/",
+              "So-so / Not great."
+            ],
+            [
+              "Mal.",
+              "/ˈmal/",
+              "Bad / Not well."
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "— ¡Hola! ¿Cómo estás? — ¡Genial, gracias! ¿Y tú?",
+          "— Hi! How are you? — Great, thanks! And you? (informal, tú)",
+          "",
+          "/ˈola ˈkomo esˈtas/"
+        ],
+        [
+          "— ¡Buenas tardes! ¿Cómo está usted? — Muy bien, gracias. ¿Y usted?",
+          "— Good afternoon! How are you? — Very well, thank you. And you? (formal, usted)",
+          "",
+          "/ˈkomo esˈta usˈteð/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Never Mix tú and usted!",
+        "body": "Never say <code>¿Cómo estás usted?</code>. Keep the pairs consistent: <code>tú</code> always keeps <code>-s</code> (<code>¿Cómo estás?</code> · <code>¿Y tú?</code> · <code>¿Puedes repetir?</code>), while usted always drops <code>-s</code> (<code>¿Cómo está usted?</code> · <code>¿Y usted?</code> · <code>¿Puede repetir?</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Farewells, Politeness, Spain's ¡Vale! & Survival Phrases",
+      "notes": [
+        "Spain's #1 everyday farewell is <code>¡Hasta luego!</code> (<code>/ˈasta ˈlweɣo/</code>, silent h!). Spaniards say it everywhere — even when leaving a corner shop or <code>café</code> where they may never see the cashier again. Universal <code>¡Adiós!</code> always carries a tilde on <code>ó</code>, <code>¡Hasta mañana!</code> ('See you tomorrow!') features <code>ñ</code>, and casual friend farewells include <code>¡Nos vemos!</code> and <code>¡Chao!</code>.",
+        "Keep requests and responses to thanks crystal clear: <code>Por favor</code> means 'please' when making a request, while <code>De nada</code> ('you're welcome') is strictly the reply to <code>Gracias / Muchas gracias</code>. Also learn Spain's single most iconic everyday word: <code>¡Vale!</code> (<code>/ˈbale/</code>, with v pronounced like b), meaning 'Okay! / Sure! / Deal!' (in Latin America you will more often hear <code>¡Bueno!</code> or <code>¡Listo!</code>).",
+        "Spaniards speak remarkably fast, so memorize these survival phrases on day one: 'No entiendo' (I don't understand), <code>Más despacio, por favor</code> (Slower, please), <code>¿Puedes repetir, por favor?</code> (<code>tú</code>) / <code>¿Puede repetir, por favor?</code> (usted), <code>¿Cómo se dice \"...\" en español?</code> (How do you say <code>...</code> in Spanish?), <code>¿Qué significa \"...\"?</code> (What does <code>...</code> mean?), and <code>¿Cómo se escribe?</code> (How is it spelled? — your direct bridge back to Lesson 01 spelling!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Farewell (ES)",
+            "IPA",
+            "English",
+            "Usage Note"
+          ],
+          "rows": [
+            [
+              "¡Hasta luego!",
+              "/ˈasta ˈlweɣo/",
+              "See you later!",
+              "#1 in Spain even with strangers (silent h!)"
+            ],
+            [
+              "¡Adiós!",
+              "/aˈðjos/",
+              "Goodbye!",
+              "Universal farewell (tilde on ó!)"
+            ],
+            [
+              "¡Hasta mañana!",
+              "/ˈasta maˈɲana/",
+              "See you tomorrow!",
+              "When meeting again tomorrow (ñ = /ɲ/)"
+            ],
+            [
+              "¡Hasta pronto!",
+              "/ˈasta ˈpɾonto/",
+              "See you soon!",
+              "When meeting again soon"
+            ],
+            [
+              "¡Nos vemos! / ¡Chao!",
+              "/nos ˈbemos/ · /ˈtʃao/",
+              "See you! / Bye!",
+              "Casual with friends"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        },
+        {
+          "headers": [
+            "Politeness & Reactions",
+            "IPA",
+            "English",
+            "Note"
+          ],
+          "rows": [
+            [
+              "Por favor",
+              "/poɾ faˈβoɾ/",
+              "Please",
+              "At the start or end of a request"
+            ],
+            [
+              "(Muchas) gracias",
+              "/ˈmutʃas ˈɡɾaθjas/",
+              "Thank you (very much)",
+              "ci = interdental /θj/ in Spain"
+            ],
+            [
+              "De nada",
+              "/de ˈnaða/",
+              "You're welcome",
+              "Reply strictly to Gracias!"
+            ],
+            [
+              "Perdón",
+              "/peɾˈðon/",
+              "Excuse me / Sorry",
+              "Bumping into someone or interrupting (tilde!)"
+            ],
+            [
+              "Disculpa / Disculpe",
+              "/disˈkulpa/ · /disˈkulpe/",
+              "Excuse me (tú / usted)",
+              "Polite attention-getter"
+            ],
+            [
+              "Lo siento",
+              "/lo ˈsjento/",
+              "I'm sorry",
+              "Genuine apology or empathy"
+            ],
+            [
+              "¡Vale!",
+              "/ˈbale/",
+              "Okay! / Sure! / Deal!",
+              "Quintessential Spain word (v = /b/)"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        },
+        {
+          "headers": [
+            "Survival Phrase (ES)",
+            "IPA",
+            "English Translation"
+          ],
+          "rows": [
+            [
+              "No entiendo.",
+              "/no enˈtjendo/",
+              "I don't understand."
+            ],
+            [
+              "Más despacio, por favor.",
+              "/ˈmas desˈpaθjo poɾ faˈβoɾ/",
+              "Slower, please."
+            ],
+            [
+              "¿Puedes / Puede repetir, por favor?",
+              "/ˈpweðes repeˈtiɾ/",
+              "Can (tú) / Could (usted) you repeat, please?"
+            ],
+            [
+              "¿Cómo se dice «...» en español?",
+              "/ˈkomo se ˈdiθe ... en espaˈɲol/",
+              "How do you say '...' in Spanish?"
+            ],
+            [
+              "¿Qué significa «...»?",
+              "/ˈke siɣniˈfika/",
+              "What does '...' mean?"
+            ],
+            [
+              "¿Cómo se escribe?",
+              "/ˈkomo se esˈkɾiβe/",
+              "How is it spelled?"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "— Muchas gracias. — De nada.",
+          "— Thank you very much. — You're welcome.",
+          "",
+          "/ˈmutʃas ˈɡɾaθjas · de ˈnaða/"
+        ],
+        [
+          "Perdón, no entiendo. Más despacio, por favor.",
+          "Excuse me, I don't understand. Slower, please.",
+          "",
+          "/peɾˈðon no enˈtjendo ˈmas desˈpaθjo poɾ faˈβoɾ/"
+        ],
+        [
+          "Disculpe, ¿puede repetir, por favor?",
+          "Excuse me, could you repeat, please? (formal)",
+          "",
+          "/disˈkulpe ˈpweðe repeˈtiɾ poɾ faˈβoɾ/"
+        ],
+        [
+          "¡Vale! ¡Hasta mañana! ¡Adiós!",
+          "Okay! See you tomorrow! Goodbye!",
+          "",
+          "/ˈbale ˈasta maˈɲana aˈðjos/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Remember Silent h in ¡Hasta luego! & Spain's ¡Vale!",
+        "body": "Keep the h 100% silent in <code>¡Hasta luego!</code> (<code>/ˈasta ˈlweɣo/</code>) and use it freely when leaving shops or <code>cafés</code> in Spain. Pair it with Spain's iconic <code>¡Vale!</code> ('Okay / Deal!') to sound immediately natural."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 1 (Informal, tú) — Café in Madrid at 1:15 PM",
+      "notes": [
+        "Marta and Taras are peers meeting at a Madrid <code>café</code> at 1:15 PM (13:15). Notice why they still say <code>¡Buenos días!</code> (before Spain's ~2:00 PM lunch), how every line stays consistently in friendly <code>tú</code> register (<code>¿Cómo estás?</code>, <code>¿Y tú?</code>, <code>¿Puedes repetir?</code>, <code>¡Nos vemos!</code>), and how the dialogue spirals back to Lesson 01 spelling and Lesson 02 <code>/θ/</code> pronunciation."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Marta",
+          "target": "¡Hola! ¡Buenos días!",
+          "translation": "Hi! Good morning!",
+          "note": "At 1:15 PM in Spain, it is still <code>¡Buenos días!</code> before lunch."
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡Hola, Marta! ¿Qué tal?",
+          "translation": "Hi, Marta! How's it going?",
+          "note": "Versatile friendly greeting."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¡Genial! ¿Y tú? ¿Cómo estás?",
+          "translation": "Great! And you? How are you?",
+          "note": "Informal <code>tú</code> register: <code>¿Y tú?</code> and <code>estás</code> with <code>-s</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Muy bien, gracias. Perdón, ¿cómo se dice «juice» en español?",
+          "translation": "Very well, thanks. Sorry, how do you say 'juice' in Spanish?",
+          "note": "Word-learning survival formula."
+        },
+        {
+          "speaker": "Marta",
+          "target": "«Zumo».",
+          "translation": "'Zumo.'",
+          "note": "Spain standard: z = interdental <code>/θ/</code> (<code>/ˈθumo/</code>)."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Perdón, no entiendo. ¿Puedes repetir, por favor?",
+          "translation": "Sorry, I don't understand. Can you repeat, please?",
+          "note": "Puedes (with <code>-s</code>) matches informal <code>tú</code>."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Zumo: zeta – u – eme – o.",
+          "translation": "Zumo: zeta – u – eme – o.",
+          "note": "Spiral review of Lesson 01 alphabet spelling!"
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡Ah, vale! Muchas gracias.",
+          "translation": "Oh, okay! Thank you very much.",
+          "note": "Spain's signature <code>¡vale!</code> + thanks."
+        },
+        {
+          "speaker": "Marta",
+          "target": "De nada. ¡Hasta mañana!",
+          "translation": "You're welcome. See you tomorrow!",
+          "note": "Always reply De nada to Gracias."
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡Hasta luego! ¡Nos vemos!",
+          "translation": "See you later! See you!",
+          "note": "Classic friendly parting pair in Spain."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Module 01 Spiral Review in Action",
+        "body": "Notice how all three lessons of Module 01 click together here: spelling zeta – u – eme – o (L01), Spain's <code>/θ/</code> in zumo and gracias plus tildes (L02), and natural greetings and survival chunks (L03)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 2 (Formal, usted) — Language School Reception at 3:30 PM",
+      "notes": [
+        "Now compare the formal usted register at 3:30 PM (15:30 — after lunch, so <code>¡Buenas tardes!</code>) as Olena speaks with Mr. Gómez at a Madrid language school reception. Track all four formal clues: <code>¿Cómo está usted?</code>, <code>¿Y usted?</code>, 'Disculpe', and <code>¿Puede repetir?</code> (none take <code>-s</code>!). Also note the polite reply <code>Sí, claro</code> ('Yes, of course')."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Señor Gómez",
+          "target": "¡Buenas tardes! ¿Cómo está usted?",
+          "translation": "Good afternoon! How are you? (formal)",
+          "note": "3:30 PM = <code>¡Buenas tardes!</code>; formal usted register."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Buenas tardes! Muy bien, gracias. ¿Y usted?",
+          "translation": "Good afternoon! Very well, thank you. And you? (formal)",
+          "note": "Consistent formal usted return question."
+        },
+        {
+          "speaker": "Señor Gómez",
+          "target": "Bien, gracias. Correo electrónico, por favor.",
+          "translation": "Well, thank you. Email address, please.",
+          "note": "Registration vocabulary recycled from Lesson 01."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Disculpe, no entiendo. Más despacio, por favor. ¿Puede repetir?",
+          "translation": "Excuse me, I don't understand. Slower, please. Could you repeat? (formal)",
+          "note": "Disculpe + <code>¿Puede repetir?</code> — spotless formal style."
+        },
+        {
+          "speaker": "Señor Gómez",
+          "target": "Sí, claro: co-rre-o e-lec-tró-ni-co, por favor.",
+          "translation": "Yes, of course: co-rre-o e-lec-tró-ni-co, please.",
+          "note": "Sí, claro (<code>/ˈsi ˈklaɾo/</code>) = 'Yes, of course'."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Ah, vale! olena-sol@example.es.",
+          "translation": "Oh, okay! olena-sol@example.es.",
+          "note": "<code>¡Vale!</code> sounds natural even in polite everyday Spain speech."
+        },
+        {
+          "speaker": "Señor Gómez",
+          "target": "¿Cómo se escribe?",
+          "translation": "How is it spelled?",
+          "note": "The essential prompt for letter-by-letter dictation."
+        },
+        {
+          "speaker": "Olena",
+          "target": "O – ele – e – ene – a – guion – ese – o – ele – arroba – e – equis – a – eme – pe – ele – e – punto – e – ese.",
+          "translation": "O – ele – e – ene – a – hyphen – ese – o – ele – at – e – equis – a – eme – pe – ele – e – dot – e – ese.",
+          "note": "Complete email spelling with guion (-), arroba (@), punto (.)."
+        },
+        {
+          "speaker": "Señor Gómez",
+          "target": "¡Perfecto! Muchas gracias.",
+          "translation": "Perfect! Thank you very much.",
+          "note": "Paired ¡ ! and Spain <code>/θ/</code> in gracias."
+        },
+        {
+          "speaker": "Olena",
+          "target": "De nada. ¡Hasta luego!",
+          "translation": "You're welcome. See you later!",
+          "note": "Polite parting with silent h in Hasta."
+        },
+        {
+          "speaker": "Señor Gómez",
+          "target": "¡Adiós! ¡Hasta luego!",
+          "translation": "Goodbye! See you later!",
+          "note": "Written tilde in <code>¡Adiós!</code> is mandatory."
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Four Formal usted Clues in Dialogue 2",
+        "body": "Notice how every turn stays aligned: <code>¿Cómo está usted?</code>, <code>¿Y usted?</code>, Disculpe, and <code>¿Puede repetir?</code>. When someone addresses you with usted, mirror that register throughout the conversation."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "¡Buenos días!",
+      "¡Buenas tardes!",
+      "¡Buenas noches!",
+      "¡Buenas!",
+      "¿Qué tal?",
+      "¿Cómo estás?",
+      "¡Hasta luego!",
+      "¡Adiós!",
+      "Por favor",
+      "Muchas gracias",
+      "De nada",
+      "¡Vale!"
+    ],
+    "gaps": [
+      {
+        "prompt": "(With a classmate friend) ¡Hola, Carlos! ¿Cómo ___? (estás / está usted)",
+        "solution": "estás",
+        "hint": "A classmate uses informal <code>tú</code> (the form ending in <code>-s</code>).",
+        "explanation": "For informal <code>tú</code>, the ready-made formula always ends in <code>-s</code>: <code>¿Cómo estás?</code>."
+      },
+      {
+        "prompt": "(With an elderly gentleman at a bank) ¡Buenos días! ¿Cómo ___? (estás / está usted)",
+        "solution": "está usted",
+        "accepted": [
+          "está"
+        ],
+        "hint": "With an older stranger at a bank, choose formal usted (no <code>-s</code>).",
+        "explanation": "Formal address takes the <code>-s</code>-free formula: <code>¿Cómo está usted?</code>."
+      },
+      {
+        "prompt": "(With a peer at a café) — Muy bien, gracias. ¿Y ___? (tú / usted)",
+        "solution": "tú",
+        "hint": "With a peer at a Spanish <code>café</code>, use informal <code>tú</code> (don't forget the tilde!).",
+        "explanation": "In casual Spain conversation, return the question with <code>¿Y tú?</code> (mandatory tilde on <code>ú</code>)."
+      },
+      {
+        "prompt": "(Formally with the school director) Disculpe, no entiendo. ¿___ repetir, por favor? (Puedes / Puede)",
+        "solution": "Puede",
+        "accepted": [
+          "puede"
+        ],
+        "hint": "Disculpe already sets the formal usted register.",
+        "explanation": "Formal Disculpe pairs with the <code>-s</code>-free form <code>¿Puede repetir, por favor?</code> (Puedes belongs to <code>tú</code>)."
+      },
+      {
+        "prompt": "(In a shop, replying to thanks) — ¡Muchas gracias! — ___. ¡Hasta luego! (Por favor / De nada)",
+        "solution": "De nada",
+        "accepted": [
+          "de nada"
+        ],
+        "hint": "Remember the exact Spanish reply to 'Thank you!'.",
+        "explanation": "Always reply De nada ('You're welcome') to Gracias; Por favor is strictly for requests."
+      },
+      {
+        "prompt": "(At reception, unsure how to spell a surname) Perdón, ¿cómo se ___? (dice / escribe)",
+        "solution": "escribe",
+        "hint": "You need the letter-by-letter spelling, not how to say a translation.",
+        "explanation": "<code>¿Cómo se escribe?</code> asks 'How is it spelled?', whereas <code>¿Cómo se dice?</code> asks 'How do you say…?'."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Good morning! How's it going? (use universal ¿Qué tal?)",
+        "solution": "¡Buenos días! ¿Qué tal?",
+        "accepted": [
+          "¡Buenos días, ¿qué tal?!",
+          "Buenos días, ¿qué tal?"
+        ],
+        "hint": "Check the <code>-os</code> ending in Buenos, paired ¡ ! / ¿ ?, and tildes on <code>días</code> and Qué.",
+        "explanation": "<code>¡Buenos días!</code> <code>¿Qué tal?</code> is the natural morning/midday greeting in Spain until ~2:00 PM."
+      },
+      {
+        "prompt": "Good afternoon! How are you? (after 2:00 PM, formal usted)",
+        "solution": "¡Buenas tardes! ¿Cómo está usted?",
+        "accepted": [
+          "¡Buenas tardes! ¿Cómo está?"
+        ],
+        "hint": "After lunch in Spain, use <code>¡Buenas tardes!</code> and the <code>-s</code>-free usted formula.",
+        "explanation": "<code>¡Buenas tardes!</code> <code>¿Cómo está usted?</code> pairs the right afternoon greeting with consistent formal usted."
+      },
+      {
+        "prompt": "Very well, thank you. And you? (informal)",
+        "solution": "Muy bien, gracias. ¿Y tú?",
+        "hint": "Include the tilde on <code>tú</code> and paired ¿ ?.",
+        "explanation": "Muy bien, gracias. <code>¿Y tú?</code> is the classic informal reply and return question."
+      },
+      {
+        "prompt": "Excuse me, I don't understand. Slower, please.",
+        "solution": "Perdón, no entiendo. Más despacio, por favor.",
+        "accepted": [
+          "Disculpe, no entiendo. Más despacio, por favor.",
+          "Perdón, no entiendo. Más despacio, por favor"
+        ],
+        "hint": "Include the tildes on Perdón and Más.",
+        "explanation": "The survival combo Perdón, no entiendo. Más despacio, por favor. rescues you in fast conversations."
+      },
+      {
+        "prompt": "Okay! See you later! (use Spain's iconic phrases)",
+        "solution": "¡Vale! ¡Hasta luego!",
+        "accepted": [
+          "Vale, ¡hasta luego!",
+          "¡Vale, hasta luego!"
+        ],
+        "hint": "Spain's 'okay' (<code>¡Vale!</code>) + the #1 everyday farewell with silent h.",
+        "explanation": "<code>¡Vale!</code> <code>¡Hasta luego!</code> (<code>/ˈbale ˈasta ˈlweɣo/</code>) is the most natural way to wrap up everyday exchanges in Spain."
+      },
+      {
+        "prompt": "How is it spelled?",
+        "solution": "¿Cómo se escribe?",
+        "hint": "Include paired ¿ ? and the tilde on Cómo.",
+        "explanation": "<code>¿Cómo se escribe?</code> is the essential formula to ask someone to spell a word aloud."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Greetings, Well-Being & Farewells",
+      "items": [
+        {
+          "term": "¡Buenos días! (/ˈbwenos ˈdias/)",
+          "meaning": "Good morning! (in Spain until ~2:00 PM)"
+        },
+        {
+          "term": "¡Buenas tardes! (/ˈbwenas ˈtaɾdes/)",
+          "meaning": "Good afternoon! (~2:00 PM – ~8:30 PM)"
+        },
+        {
+          "term": "¡Buenas noches! (/ˈbwenas ˈnotʃes/)",
+          "meaning": "Good evening! / Good night! (after ~8:30 PM)"
+        },
+        {
+          "term": "¡Buenas! (/ˈbwenas/)",
+          "meaning": "Hi there! (friendly anytime greeting)"
+        },
+        {
+          "term": "¿Qué tal? (/ˈke ˈtal/)",
+          "meaning": "How's it going? (universal formula)"
+        },
+        {
+          "term": "¿Cómo estás? / ¿Cómo está usted?",
+          "meaning": "How are you? (informal tú / formal usted)"
+        },
+        {
+          "term": "(Muy) bien · ¡Genial! · Regular · Mal",
+          "meaning": "(Very) well · Great! · So-so · Bad"
+        },
+        {
+          "term": "¡Hasta luego! (/ˈasta ˈlweɣo/)",
+          "meaning": "See you later! (#1 everyday farewell in Spain)"
+        },
+        {
+          "term": "¡Adiós! (/aˈðjos/)",
+          "meaning": "Goodbye!"
+        },
+        {
+          "term": "¡Hasta mañana! (/ˈasta maˈɲana/)",
+          "meaning": "See you tomorrow!"
+        },
+        {
+          "term": "¡Nos vemos! (/nos ˈbemos/)",
+          "meaning": "See you! (informal)"
+        }
+      ]
+    },
+    {
+      "title": "Politeness & Survival Phrases",
+      "items": [
+        {
+          "term": "Por favor (/poɾ faˈβoɾ/)",
+          "meaning": "Please (strictly for requests)"
+        },
+        {
+          "term": "(Muchas) gracias (/ˈmutʃas ˈɡɾaθjas/)",
+          "meaning": "Thank you (very much)"
+        },
+        {
+          "term": "De nada (/de ˈnaða/)",
+          "meaning": "You're welcome (reply to Gracias)"
+        },
+        {
+          "term": "Perdón · Disculpa / Disculpe",
+          "meaning": "Sorry / Excuse me (tú / usted)"
+        },
+        {
+          "term": "Lo siento (/lo ˈsjento/)",
+          "meaning": "I'm sorry (genuine apology or empathy)"
+        },
+        {
+          "term": "¡Vale! (/ˈbale/)",
+          "meaning": "Okay! / Sure! / Deal! (Spain hallmark)"
+        },
+        {
+          "term": "No entiendo. · Más despacio, por favor.",
+          "meaning": "I don't understand. · Slower, please."
+        },
+        {
+          "term": "¿Puedes / Puede repetir, por favor?",
+          "meaning": "Can (tú) / Could (usted) you repeat, please?"
+        },
+        {
+          "term": "¿Cómo se dice…? · ¿Cómo se escribe?",
+          "meaning": "How do you say…? · How is it spelled?"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "You walk into a Madrid café at 1:15 PM (13:15), before Spanish lunch. Which greeting is most natural?",
+      "options": [
+        "¡Buenas noches!",
+        "¡Buenos días!",
+        "¡Buenas tardes!",
+        "¡Hasta mañana!"
+      ],
+      "answer": 1,
+      "why": "Lunchtime in Spain is around 2:00 PM (14:00), so ¡Buenos días! stays the natural greeting right up until ~2:00 PM."
+    },
+    {
+      "prompt": "You arrive at your Spanish language class at 4:00 PM (16:00). How do you greet everyone?",
+      "options": [
+        "¡Buenos días!",
+        "¡Buenas noches!",
+        "¡Buenas tardes!",
+        "¡De nada!"
+      ],
+      "answer": 2,
+      "why": "The ~2:00 PM to ~8:30 PM window in Spain always calls for ¡Buenas tardes!."
+    },
+    {
+      "prompt": "At 9:30 PM (21:30), you walk into a restaurant in Spain. Which greeting should you choose?",
+      "options": [
+        "¡Buenas tardes!",
+        "¡Buenos días!",
+        "¡Buenas noches!",
+        "¡Hasta pronto!"
+      ],
+      "answer": 2,
+      "why": "After ~8:30–9:00 PM in Spain, use ¡Buenas noches! — it works both as a late greeting and as 'Good night!'."
+    },
+    {
+      "prompt": "You are leaving a small shop in Madrid. Which farewell is the #1 everyday choice in Spain?",
+      "options": [
+        "¡Hasta luego!",
+        "¡Buenos días!",
+        "¡Lo siento!",
+        "¡De nada!"
+      ],
+      "answer": 0,
+      "why": "¡Hasta luego! (silent h: /ˈasta ˈlweɣo/) is Spain's default everyday farewell, even with strangers."
+    },
+    {
+      "prompt": "Someone says '¡Muchas gracias!' to you. What is the right reply?",
+      "options": [
+        "Por favor.",
+        "De nada.",
+        "Perdón.",
+        "No entiendo."
+      ],
+      "answer": 1,
+      "why": "Always reply De nada ('You're welcome') to thanks. Por favor means 'please' for requests only!"
+    },
+    {
+      "prompt": "A friend in Madrid suggests meeting for coffee. How do you say 'Okay! / Deal!' like a local in Spain?",
+      "options": [
+        "¡Regular!",
+        "¡Lo siento!",
+        "¡Vale!",
+        "¡Mal!"
+      ],
+      "answer": 2,
+      "why": "¡Vale! (/ˈbale/) is Spain's quintessential everyday word for 'Okay! / Sure! / Deal!'."
+    },
+    {
+      "prompt": "Which pair stays consistently in formal usted register (without mixing in tú)?",
+      "options": [
+        "¿Cómo está usted? / ¿Puede repetir, por favor?",
+        "¿Cómo estás usted? / ¿Puede repetir, por favor?",
+        "¿Cómo está usted? / ¿Puedes repetir, por favor?",
+        "¿Cómo estás? / ¿Y usted?"
+      ],
+      "answer": 0,
+      "why": "Formal usted drops -s in both formulas: ¿Cómo está usted? and ¿Puede repetir, por favor?."
+    },
+    {
+      "prompt": "Which phrase do you use when you want to ask how a word is spelled letter by letter?",
+      "options": [
+        "¿Qué significa?",
+        "¿Cómo se dice?",
+        "Más despacio, por favor.",
+        "¿Cómo se escribe?"
+      ],
+      "answer": 3,
+      "why": "¿Cómo se escribe? asks for spelling, linking directly back to the Spanish alphabet from Lesson 01."
+    }
+  ],
+  "mission": {
+    "title": "Module 01 Final Scenario: First Visit to a Madrid Language School (3:30 PM)",
+    "prompt": "Combine everything from Lessons 01–03! At 3:30 PM (15:30) at a Madrid language school reception, you speak with Mr. Gómez in formal usted register. Write and read aloud 4 turns: (1) greet appropriately for 3:30 PM, answer <code>¿Cómo está usted?</code>, and politely ask back using usted; (2) say you don't understand and ask him to speak slower and repeat using usted; (3) say <code>¡Vale!</code> and spell aloud your first name plus practice email name-cafe@example.es; (4) thank him and say goodbye naturally.",
+    "criteria": [
+      "3:30 PM uses ¡Buenas tardes! (not ¡Buenos días!).",
+      "Formal usted register stays consistent without slipping into tú: ¿Y usted?, Disculpe or Perdón, and ¿Puede repetir, por favor? (no -s).",
+      "Includes Spain's ¡Vale!, accurate Spanish RAE letter names, and symbols guion (-), arroba (@), and punto (.).",
+      "All paired ¿ ? and ¡ ! marks, written tildes (¡Adiós!, ¿Y usted?), ñ in mañana, silent h in Hasta, and Spain's /θ/ in gracias and despacio are accurate."
+    ]
+  }
+}

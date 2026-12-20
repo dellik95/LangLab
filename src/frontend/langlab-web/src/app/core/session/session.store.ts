@@ -38,7 +38,7 @@ export type PlanCode = (typeof PLAN_CODES)[keyof typeof PLAN_CODES];
 
 export function normalizePlan(value?: string): PlanCode {
   const code = value?.toLowerCase();
-  if (code === 'premium' || code === PLAN_CODES.pro) return PLAN_CODES.pro;
+  if (code === PLAN_CODES.pro) return PLAN_CODES.pro;
   if (code === PLAN_CODES.ultra || code === PLAN_CODES.team) return code;
   return PLAN_CODES.free;
 }
@@ -74,29 +74,8 @@ export interface AuthenticatedUserDto {
   readonly scopedRoles?: readonly ScopedRoleAssignmentDto[];
 }
 
-function resolveEntitlement(
-  user: AuthenticatedUserDto | null,
-  isAdmin: boolean,
-  key: string,
-): boolean {
-  if (!user) {
-    return false;
-  }
-
-  if (isAdmin) {
-    return true;
-  }
-
-  if (user.entitlements && Object.prototype.hasOwnProperty.call(user.entitlements, key)) {
-    return Boolean(user.entitlements[key]);
-  }
-
-  const normalizedPlan = normalizePlan(user.planCode);
-  if (key === ENTITLEMENT_KEYS.teamManage) {
-    return normalizedPlan === PLAN_CODES.team;
-  }
-
-  return normalizedPlan !== PLAN_CODES.free;
+export function resolveEntitlement(user: AuthenticatedUserDto | null, key: string): boolean {
+  return user?.entitlements?.[key] === true;
 }
 
 export interface AuthSessionDto {
@@ -147,7 +126,7 @@ export const SessionStore = signalStore(
       const current = user();
       return current ? {
         userId: current.id, language: current.activeTargetLanguage, generation: sessionGeneration(),
-        plan: current.planCode, offline: resolveEntitlement(current, isAdmin(), ENTITLEMENT_KEYS.mobileOffline),
+        plan: current.planCode, offline: resolveEntitlement(current, ENTITLEMENT_KEYS.mobileOffline),
       } : null;
     }, {
       equal: (a, b) => a?.userId === b?.userId && a?.language === b?.language && a?.generation === b?.generation &&
@@ -181,38 +160,37 @@ export const SessionStore = signalStore(
         Boolean(user()?.roles.some((r) => r.toLowerCase() === IDENTITY_ROLES.student.toLowerCase())),
       ),
       planCode,
-      isPremiumOrHigher: computed(
-        () => isAdmin() || planCode() !== PLAN_CODES.free,
+      hasPaidPlan: computed(
+        () => planCode() !== PLAN_CODES.free,
       ),
       hasOfflineAccess: computed(() =>
-        resolveEntitlement(user(), isAdmin(), ENTITLEMENT_KEYS.mobileOffline),
+        resolveEntitlement(user(), ENTITLEMENT_KEYS.mobileOffline),
       ),
       hasAnyAiEntitlement: computed(() => {
         const currentUser = user();
-        const admin = isAdmin();
         return (
-          resolveEntitlement(currentUser, admin, ENTITLEMENT_KEYS.aiTutor) ||
-          resolveEntitlement(currentUser, admin, ENTITLEMENT_KEYS.aiRoleplay) ||
-          resolveEntitlement(currentUser, admin, ENTITLEMENT_KEYS.aiTranslator) ||
-          resolveEntitlement(currentUser, admin, ENTITLEMENT_KEYS.aiExerciseGenerator) ||
-          resolveEntitlement(currentUser, admin, ENTITLEMENT_KEYS.aiWritingReview) ||
-          resolveEntitlement(currentUser, admin, ENTITLEMENT_KEYS.aiPronunciation)
+          resolveEntitlement(currentUser, ENTITLEMENT_KEYS.aiTutor) ||
+          resolveEntitlement(currentUser, ENTITLEMENT_KEYS.aiRoleplay) ||
+          resolveEntitlement(currentUser, ENTITLEMENT_KEYS.aiTranslator) ||
+          resolveEntitlement(currentUser, ENTITLEMENT_KEYS.aiExerciseGenerator) ||
+          resolveEntitlement(currentUser, ENTITLEMENT_KEYS.aiWritingReview) ||
+          resolveEntitlement(currentUser, ENTITLEMENT_KEYS.aiPronunciation)
         );
       }),
       hasSrsFlashcards: computed(() =>
-        resolveEntitlement(user(), isAdmin(), ENTITLEMENT_KEYS.srsFlashcards),
+        resolveEntitlement(user(), ENTITLEMENT_KEYS.srsFlashcards),
       ),
       hasPracticeUnlimited: computed(() =>
-        resolveEntitlement(user(), isAdmin(), ENTITLEMENT_KEYS.practiceUnlimited),
+        resolveEntitlement(user(), ENTITLEMENT_KEYS.practiceUnlimited),
       ),
       hasTapTranslate: computed(() =>
-        resolveEntitlement(user(), isAdmin(), ENTITLEMENT_KEYS.vocabTapTranslate),
+        resolveEntitlement(user(), ENTITLEMENT_KEYS.vocabTapTranslate),
       ),
     };
   }),
   withMethods((store) => ({
     hasEntitlement(key: string): boolean {
-      return resolveEntitlement(store.user(), store.isAdmin(), key);
+      return resolveEntitlement(store.user(), key);
     },
     setSession(session: AuthSessionDto, newLogin = false): void {
       patchState(store, {

@@ -55,11 +55,7 @@ public sealed class EfAiTutorRepository(AiDbContext dbContext) : IAiTutorReposit
     {
         var replies = dbContext.AiMessages.Where(m => m.ConversationId == user.ConversationId &&
             m.Role == AiMessageRole.Assistant && m.State == AiMessageState.Completed);
-        var linked = await replies.SingleOrDefaultAsync(m => m.ReplyToMessageId == user.Id, ct);
-        if (linked != null || string.IsNullOrEmpty(user.TraceId)) return linked;
-        // A legacy pair is unambiguous only if both sequence and trace match.
-        return await replies.SingleOrDefaultAsync(m => m.ReplyToMessageId == null &&
-            m.Sequence == user.Sequence + 1 && m.TraceId == user.TraceId, ct);
+        return await replies.SingleOrDefaultAsync(m => m.ReplyToMessageId == user.Id, ct);
     }
 
     public async Task<IReadOnlyList<AiMessage>> GetHistoryAsync(Guid conversationId, int before, int limit, CancellationToken ct) =>

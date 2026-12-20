@@ -1,0 +1,823 @@
+{
+  "place": "Sevilla, España",
+  "heroImage": "/images/cities/sevilla.webp",
+  "estimatedMinutes": 40,
+  "xpReward": 80,
+  "objectives": [
+    "Запитувати котра година (<code>¿Qué hora es?</code>) і правильно називати будь-який час, розрізняючи однину Es la una та множину Son las dos….",
+    "Упевнено вживати en punto, y cinco / diez / cuarto / veinte / media (до 30 хв) і menos veinticinco / veinte / cuarto / diez / cinco (після 30 хв).",
+    "Запитувати й повідомляти час подій (<code>¿A qué hora…?</code> → a la una / a las…) та інтервали (de … a … проти desde las … hasta las …).",
+    "Чітко розрізняти de la <code>mañana</code>/tarde/noche (із конкретною годиною) та por la <code>mañana</code>/tarde/noche (без конкретної години).",
+    "Орієнтуватися в реальних іспанських розкладах (обід близько 14:00, вечеря близько 21:00, перерва в магазинах) і поєднувати точний час зі зворотними дієсловами рутини."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "Котра година? (¿Qué hora es?): Es la una, Son las…, y та menos",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-time-weather-spain.webp",
+        "caption": "Іспанський годинник і ритм дня в Севільї та Мадриді: від ранку до пізньої вечері",
+        "altText": "Ілюстрація годинника, сонячного неба й типового розкладу дня в Іспанії"
+      },
+      "notes": [
+        "В іспанській мові поточний час завжди передається за допомогою дієслова ser і жіночого означеного артикля la / las (бо мається на увазі іменник la hora / las horas). Питання в Іспанії завжди ставиться в однині: <code>¿Qué hora es?</code> (ніколи не кажіть <code>*¿Qué horas son?</code>). Для першої години (1:00–1:59) використовується однина й жіноча форма числівника una: <code>Es la una</code> (не <code>*el uno</code> і не <code>*Son la una</code>). Для всіх інших годин (2:00–12:59) обов’язково вживається множина: <code>Son las dos</code>, <code>Son las ocho</code>.",
+        "Хвилини в першій половині години (:00 – :30) додаються до поточної години через сполучник y: точна година має формулу en punto (<code>Son las tres en punto</code>), 15 хвилин — y cuarto (<code>Son las cuatro y cuarto</code>), 30 хвилин — y media (<code>Son las seis y media</code>). Зверніть увагу на українську пастку: «пів на сьому» — це 6:30, тому іспанською кажемо <code>Son las seis y media</code> (поточна година 6 + половина), а не <code>*las siete y media</code>!",
+        "Після 30 хвилин (:31 – :59) іспанська система переходить на НАСТУПНУ годину й віднімає хвилини, що залишилися, за допомогою слова menos: 7:35 = <code>Son las ocho menos veinticinco</code>, 8:40 = <code>Son las nueve menos veinte</code>, 9:45 = <code>Son las diez menos cuarto</code>, 10:50 = <code>Son las once menos diez</code>. Особливий фокус на 12:31–12:59: оскільки наступною годиною є la una, дієслово знову стоїть в однині: 12:50 = <code>Es la una menos diez</code>!",
+        "На письмі (в розкладах потягів, магазинів і кінотеатрів) в Іспанії поширений 24-годинний формат (14:30, 21:15), проте в живому мовленні іспанці майже завжди переводять його у 12-годинний (<code>las dos y media de la tarde</code>, <code>las nueve y cuarto de la noche</code>). Стежте за трьома класичними пастками: не плутайте cuarto (чверть, 15 хв) і cuatro (число 4: <code>Son las cuatro y cuarto</code>), завжди кажіть жіноче media (бо media hora, а не <code>*medio</code>), і не забувайте ставити множину Son для 2–12."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Цифровий час",
+            "Іспанською (ES)",
+            "Українською",
+            "Правило"
+          ],
+          "rows": [
+            [
+              "1:00",
+              "Es la una (en punto).",
+              "Перша година (рівно).",
+              "Однина Es la una"
+            ],
+            [
+              "2:05",
+              "Son las dos y cinco.",
+              "Друга нуль п’ять.",
+              "Множина Son las + y"
+            ],
+            [
+              "3:10",
+              "Son las tres y diez.",
+              "Третя десять.",
+              "Поточна година + y"
+            ],
+            [
+              "4:15",
+              "Son las cuatro y cuarto.",
+              "Четверта п’ятнадцять.",
+              "cuatro (4) + cuarto (15 хв)"
+            ],
+            [
+              "5:20",
+              "Son las cinco y veinte.",
+              "П’ята двадцять.",
+              "До :30 додаємо через y"
+            ],
+            [
+              "6:30",
+              "Son las seis y media.",
+              "Шоста тридцять (пів на сьому).",
+              "Поточна година + жіноче media"
+            ],
+            [
+              "7:35",
+              "Son las ocho menos veinticinco.",
+              "Сьома тридцять п’ять.",
+              "Наступна година 8 − 25 хв"
+            ],
+            [
+              "8:40",
+              "Son las nueve menos veinte.",
+              "Восьма сорок (без 20 дев’ята).",
+              "Наступна година 9 − 20 хв"
+            ],
+            [
+              "9:45",
+              "Son las diez menos cuarto.",
+              "Дев’ята сорок п’ять (без чверті 10).",
+              "Наступна година 10 − cuarto"
+            ],
+            [
+              "10:50",
+              "Son las once menos diez.",
+              "Десята п’ятдесят (без 10 одинадцята).",
+              "Наступна година 11 − 10 хв"
+            ],
+            [
+              "11:55",
+              "Son las doce menos cinco.",
+              "Одинадцята п’ятдесят п’ять.",
+              "Наступна година 12 − 5 хв"
+            ],
+            [
+              "12:50",
+              "Es la una menos diez.",
+              "Дванадцята п’ятдесят (без 10 перша).",
+              "Наступна година la una → Es!"
+            ],
+            [
+              "12:00 / 00:00",
+              "Es mediodía. / Es medianoche.",
+              "Полудень. / Північ.",
+              "Також: Son las doce."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdón, ¿qué hora es? — Son las cinco y cuarto.",
+          "Вибачте, котра година? — П’ята п’ятнадцять.",
+          "",
+          ""
+        ],
+        [
+          "Es la una y media de la tarde.",
+          "Зараз перша тридцять дня.",
+          "",
+          ""
+        ],
+        [
+          "¿Ya es medianoche? — No, son las doce menos diez.",
+          "Вже північ? — Ні, без десяти дванадцята.",
+          "",
+          ""
+        ],
+        [
+          "Son las ocho menos diez de la mañana.",
+          "Зараз 7:50 ранку (без десяти восьма).",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Три головні пастки годинника",
+        "body": "1) Для 2–12 завжди Son las (не <code>*Es las tres</code>); для 1:00–1:59 і 12:31–12:59 — Es la una. 2) Зі словом menos завжди беріть НАСТУПНУ годину: 8:45 = Son las nueve menos cuarto (а не ocho!). 3) Чверть — це cuarto, а число 4 — cuatro."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "О котрій годині? (¿A qué hora…?) та часові інтервали",
+      "notes": [
+        "Щоб запитати й сказати, О КОТРІЙ годині відбувається подія, дієслово ser не потрібне. Запитання завжди починається з прийменника A: <code>¿A qué hora empieza la clase?</code>, <code>¿A qué hora te levantas?</code>. У відповіді перед годиною обов’язково стоять і прийменник a, і жіночий артикль la / las: <code>a la una</code> (о першій) або <code>a las ocho y media</code> (о 8:30). Ніколи не вживайте <code>*en las siete</code> і не опускайте артикль (<code>*a siete</code>).",
+        "Для приблизного часу використовуйте зручну розмовну формулу <code>sobre las + година</code> («близько [години]»): <code>Cenamos sobre las nueve y media</code> (Ми вечеряємо близько 21:30). Із полуднем і північчю вживається a <code>mediodía</code> (або al <code>mediodía</code>) та a medianoche (<code>Los domingos me acuesto a medianoche</code>).",
+        "Для часових інтервалів («з … до …») іспанська має дві чисті, граматично рівноцінні моделі. Короткий варіант <mark>БЕЗ</mark> артиклів перед годинами: <code>de + година + a + година</code> (<code>Trabajo de nueve a cinco</code>, <code>La tienda abre de diez a dos</code>). Повний варіант З артиклями: <code>desde la(s) + година + hasta la(s) + година</code> (<code>Trabajo desde las nueve hasta las cinco</code>, <code>El museo abre desde las nueve y media hasta las siete de la tarde</code>).",
+        "Важливе правило: ніколи не змішуйте дві пари прийменників (не кажіть <code>*desde nueve a cinco</code> чи <code>*de las nueve hasta cinco</code>)! Короткий варіант de … a … працює точно за тим самим принципом без артиклів, що й de lunes a viernes із попереднього уроку."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація",
+            "Запитання (ES)",
+            "Відповідь (ES)",
+            "Українською"
+          ],
+          "rows": [
+            [
+              "Поточний час",
+              "¿Qué hora es?",
+              "Es la una. / Son las ocho.",
+              "Котра година? — Перша. / Восьма."
+            ],
+            [
+              "Час події",
+              "¿A qué hora comes?",
+              "Como a la una. / Como a las dos.",
+              "О котрій ти обідаєш? — О 13:00 / О 14:00."
+            ],
+            [
+              "Приблизний час",
+              "¿A qué hora cenáis?",
+              "Cenamos sobre las nueve y media.",
+              "О котрій ви вечеряєте? — Близько 21:30."
+            ],
+            [
+              "Інтервал (короткий)",
+              "¿Cuál es tu horario?",
+              "Trabajo de ocho a tres.",
+              "Який твій графік? — Працюю з 8 до 15."
+            ],
+            [
+              "Інтервал (повний)",
+              "¿Cuándo está abierto?",
+              "Desde las diez hasta las dos.",
+              "Коли відчинено? — З 10:00 до 14:00."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "De lunes a viernes me despierto a las siete y me levanto a las siete y cuarto.",
+          "З понеділка по п’ятницю я прокидаюся о сьомій і встаю о 7:15.",
+          "",
+          ""
+        ],
+        [
+          "El tren a Sevilla sale a las diez menos veinte.",
+          "Потяг до Севільї відправляється о 9:40.",
+          "",
+          ""
+        ],
+        [
+          "¿A qué hora cenáis vosotros? — Normalmente cenamos a las nueve y media.",
+          "О котрій ви (мн.) вечеряєте? — Зазвичай ми вечеряємо о 21:30.",
+          "",
+          ""
+        ],
+        [
+          "La farmacia está abierta desde las nueve hasta las dos y de cinco a ocho.",
+          "Аптека відчинена з дев’ятої до другої та з п’ятої до восьмої.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Зберігайте чистоту пар: de … a проти desde las … hasta las",
+        "body": "Обирайте одну з двох чистих моделей: без артиклів <code>de nueve a cinco</code> АБО з артиклями <code>desde las nueve hasta las cinco</code>. І ніколи не забувайте відкривати запитання про час події прийменником A: <code>¿A qué hora empieza la película?</code>."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "DE la mañana/tarde/noche проти POR la mañana/tarde/noche та іспанські розклади",
+      "notes": [
+        "Вибір між прийменниками de та por перед частинами доби (la <code>mañana</code>, la tarde, la noche, la madrugada) підпорядковується одному безвідмовному правилу: чи названа КОНКРЕТНА ГОДИНА на годиннику. Якщо точна година є, завжди ставимо DE: <code>a las ocho de la mañana</code> (о 8 ранку), <code>a las dos y media de la tarde</code> (о 14:30), <code>a las diez de la noche</code> (о 22:00), <code>a las tres de la madrugada</code> (о 3-й годині ночі).",
+        "Якщо конкретної години НЕМАЄ і ви говорите про загальну частину доби (як ми вивчали в Уроці 16), завжди ставимо POR: <code>Estudio por la mañana</code> (Я вчуся вранці), <code>Trabajo por la tarde</code> (Я працюю після обіду), <code>Leo un libro por la noche</code> (Я читаю ввечері / вночі). Те саме стосується поєднання дня тижня з частиною доби без години: <code>el lunes por la mañana</code>, <code>los viernes por la noche</code>.",
+        "Іспанські межі частин доби суттєво відрізняються від українських і британських. La madrugada — досвітні години (прибл. 00:00–06:00). La <code>mañana</code> триває приблизно з 06:00 аж до 14:00 — тому о 13:00 в Іспанії ще вітаються <code>¡Buenos días!</code>. La tarde охоплює післяобідній час і ранній вечір (прибл. 14:00–20:30/21:00): 19:00 в Іспанії — це майже завжди <code>las siete de la tarde</code>, а не <code>de la noche</code>! La noche починається приблизно о 21:00 і триває до півночі.",
+        "Справжній іспанський ритм дня (el horario <code>español</code>): головний обід (la comida) триває близько 14:00–15:30, а вечеря (la cena) — о 21:00–22:00. Багато невеликих крамниць і книгарень працюють за роздільним графіком (horario partido): приблизно de 10:00 a 14:00, потім обідня перерва, і знову de 17:00 a 20:30. Типові помилки: казати <code>*a las siete por la mañana</code> (потрібно de!) або <code>*Estudio de la tarde</code> (потрібно por!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Умова",
+            "Формула (ES)",
+            "Приклад (ES)",
+            "Українською"
+          ],
+          "rows": [
+            [
+              "Є конкретна година",
+              "a la(s) … + DE la mañana / tarde / noche",
+              "Mi clase empieza a las seis de la tarde.",
+              "Мій урок починається о шостій вечора (18:00)."
+            ],
+            [
+              "Немає конкретної години",
+              "POR la mañana / tarde / noche",
+              "Tengo clase de español por la tarde.",
+              "У мене урок іспанської після обіду."
+            ],
+            [
+              "День + загальна частина доби",
+              "el/los [день] + POR la mañana / tarde / noche",
+              "Los sábados por la mañana desayuno a las diez.",
+              "По суботах уранці я снідаю о десятій."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En España muchas personas comen a las dos y media de la tarde.",
+          "В Іспанії багато людей обідають о 14:30.",
+          "",
+          ""
+        ],
+        [
+          "Por la noche ceno a las nueve y media y me acuesto a las once y media.",
+          "Увечері я вечеряю о 21:30 і лягаю спати о 23:30.",
+          "",
+          ""
+        ],
+        [
+          "La tienda está abierta de diez a dos y de cinco a ocho y media.",
+          "Магазин відчинений з 10:00 до 14:00 і з 17:00 до 20:30.",
+          "",
+          ""
+        ],
+        [
+          "Por la mañana trabajo, pero por la tarde estudio español a las seis.",
+          "Уранці я працюю, але після обіду вивчаю іспанську о шостій.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Іспанський horario partido та пізні обіди й вечері",
+        "body": "Плануючи візит до невеликої книгарні, аптеки чи крамниці в Іспанії, завжди перевіряйте вивіску: багато закладів зачиняються на обід з 14:00 до 17:00, але відкриті до 20:30. А ресторани в Севільї чи Мадриді часто починають подавати вечерю лише о 20:30–21:00!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Зустріч із другом і поїздка з Мадрида до Севільї",
+      "notes": [
+        "Ірина зустрічає друга Пабло в Мадриді перед потягом до Севільї. У цій живій розмові ви побачите одразу всі конструкції уроку: запитання про поточний час (<code>¿qué hora es ahora?</code>), хвилини через menos (<code>las nueve menos cuarto</code>, <code>a la una menos veinte</code>), короткий інтервал роботи кав’ярні (<code>de ocho a dos</code>), приблизний час (<code>sobre las dos y media</code>), контраст de vs por та форму vosotros (<code>¿a qué hora cenáis?</code>).",
+        "Зверніть увагу на час прибуття потяга: 12:40 — це <code>a la una menos veinte de la tarde</code> (однина a la una, адже опорною годиною є перша!). А Хав’єр із книгарні «Тріана» в Севільї так само поєднує точні години зі зворотними дієсловами рутини: «Me despierto a las ocho de la <code>mañana</code>, me ducho y me visto <code>rápido</code>… y me acuesto a las once y media»."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Iryna",
+          "target": "¡Hola, Pablo! Perdón, ¿qué hora es ahora? Mi móvil no tiene batería.",
+          "translation": "Привіт, Пабло! Вибач, котра зараз година? У моєму телефоні сіла батарея (немає заряду).",
+          "note": "<code>¿qué hora es?</code> — запитання в однині."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Son las nueve menos cuarto de la mañana. ¿A qué hora sale tu tren a Sevilla?",
+          "translation": "Зараз 8:45 ранку (без чверті дев’ята). О котрій відправляється твій потяг до Севільї?",
+          "note": "8:45 = наступна година nueve − cuarto; de la <code>mañana</code> з годиною."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Mi tren sale a las diez y diez. Tengo tiempo, ¿tomamos un café antes?",
+          "translation": "Мій потяг відправляється о 10:10. У мене є час, вип’ємо кави перед цим?",
+          "note": "a las diez y diez — час події з a las."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Claro, vale! La cafetería de la esquina abre de ocho a dos. Y ¿a qué hora llegas a Sevilla?",
+          "translation": "Звісно, гаразд! Кав’ярня на розі працює з восьмої до другої. А о котрій ти прибуваєш до Севільї?",
+          "note": "de ocho a dos — короткий інтервал без артиклів."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "El tren tarda dos horas y media, así que llego a la una menos veinte de la tarde.",
+          "translation": "Потяг іде дві з половиною години, тож я прибуваю о 12:40 (без двадцяти перша дня).",
+          "note": "12:40 = a la una menos veinte (однина la для la una!)."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Qué bien! Justo antes de la hora de la comida. ¿A qué hora comes con tus amigos en Sevilla?",
+          "translation": "Як чудово! Якраз перед часом обіду. О котрій ти обідаєш зі своїми друзями в Севільї?",
+          "note": "la hora de la comida — час іспанського обіду (~14:00)."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Comemos sobre las dos y media de la tarde. Después descansamos un poco y por la tarde visitamos el centro.",
+          "translation": "Ми обідаємо близько 14:30. Потім трохи відпочиваємо, а після обіду оглядаємо центр.",
+          "note": "Контраст в одній репліці: de la tarde (із годиною) vs por la tarde (без години)."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¿Y a qué hora cenáis? En Sevilla la gente cena muy tarde, ¿verdad?",
+          "translation": "А о котрій ви (мн.) вечеряєте? У Севільї люди вечеряють дуже пізно, правда?",
+          "note": "<code>cenáis</code> — форма vosotros (Іспанія)."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Sí, normalmente cenamos a las nueve y media o a las diez de la noche. ¡Un horario muy español!",
+          "translation": "Так, зазвичай ми вечеряємо о 21:30 або о 22:00. Дуже іспанський розклад!",
+          "note": "21:30 і 22:00 в Іспанії вже належать до de la noche."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Міні-лайфхак для 12:31–12:59",
+        "body": "Оскільки наступна година після 12:30 — це la una (однина!), завжди ставте однину і в поточному часі (<code>Es la una menos cuarto</code> = 12:45), і в часі події (<code>Llego a la una menos veinte</code> = о 12:40)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник часу, годинника та розкладів",
+      "notes": [
+        "Вивчіть ці 16 ключових слів і виразів із вимовою IPA. Зверніть увагу на прикметники стану abierto/abierta та cerrado/cerrada — вони вживаються з дієсловом estar і узгоджуються за родом і числом (<code>La tienda está abierta</code>, <code>El banco está cerrado</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською",
+            "Українською",
+            "IPA",
+            "Приклад у реченні"
+          ],
+          "rows": [
+            [
+              "la hora",
+              "година, час",
+              "/la ˈoɾa/",
+              "¿Qué hora es ahora?"
+            ],
+            [
+              "el minuto",
+              "хвилина",
+              "/el miˈnuto/",
+              "Una hora tiene sesenta minutos."
+            ],
+            [
+              "en punto",
+              "рівно (точна година)",
+              "/em ˈpunto/",
+              "La clase empieza a las nueve en punto."
+            ],
+            [
+              "y cuarto",
+              "п’ятнадцять хвилин (:15)",
+              "/i ˈkwaɾto/",
+              "Son las cinco y cuarto."
+            ],
+            [
+              "y media",
+              "тридцять хвилин (:30)",
+              "/i ˈmeðja/",
+              "Comemos a las dos y media."
+            ],
+            [
+              "menos cuarto",
+              "без чверті (:45)",
+              "/ˈmenos ˈkwaɾto/",
+              "Son las ocho menos cuarto."
+            ],
+            [
+              "el mediodía",
+              "полудень (12:00)",
+              "/el meðjoˈðia/",
+              "Al mediodía tomo un café."
+            ],
+            [
+              "la medianoche",
+              "північ (00:00)",
+              "/la meðjaˈnotʃe/",
+              "El restaurante cierra a medianoche."
+            ],
+            [
+              "la madrugada",
+              "глибока ніч, досвітній час (00:00–06:00)",
+              "/la maðɾuˈɣaða/",
+              "El avión sale a las cinco de la madrugada."
+            ],
+            [
+              "el horario",
+              "розклад, графік роботи",
+              "/el oˈɾaɾjo/",
+              "¿Cuál es el horario del museo?"
+            ],
+            [
+              "abierto / abierta",
+              "відчинений / відчинена",
+              "/aˈβjeɾto/",
+              "La tienda está abierta los sábados."
+            ],
+            [
+              "cerrado / cerrada",
+              "зачинений / зачинена",
+              "/θeˈraðo/",
+              "El banco está cerrado por la tarde."
+            ],
+            [
+              "la cita",
+              "зустріч, запис (до лікаря тощо)",
+              "/la ˈθita/",
+              "Tengo una cita a las once y media."
+            ],
+            [
+              "el descanso",
+              "перерва, відпочинок",
+              "/el desˈkanso/",
+              "Tenemos un descanso a las once."
+            ],
+            [
+              "puntual / a tiempo",
+              "пунктуальний / вчасно",
+              "/punˈtwal/ · /a ˈtjempo/",
+              "Llego a tiempo a la oficina."
+            ],
+            [
+              "sobre las…",
+              "близько [години]",
+              "/ˈsoβɾe las/",
+              "Cenamos sobre las nueve y media."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не плутайте cuarto і cuatro та media і medio",
+        "body": "Чверть години — це cuarto (с-u-a-r-t-o), а число 4 — cuatro (c-u-a-t-r-o): <code>Son las cuatro y cuarto</code> (4:15). Половина години завжди в жіночому роді media (від media hora): <code>a las dos y media</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la hora",
+      "en punto",
+      "y cuarto",
+      "y media",
+      "menos cuarto",
+      "el mediodía",
+      "la medianoche",
+      "la madrugada",
+      "el horario",
+      "abierto",
+      "cerrado",
+      "sobre las"
+    ],
+    "gaps": [
+      {
+        "prompt": "___ las cinco y media de la tarde. (17:30)",
+        "solution": "Son",
+        "accepted": [
+          "son"
+        ],
+        "hint": "Для всіх годин від 2 до 12 дієслово ser стоїть у множині.",
+        "explanation": "Для 5:30 потрібна множина дієслова ser: <code>Son las cinco y media de la tarde.</code>"
+      },
+      {
+        "prompt": "___ la una menos cinco de la tarde. (12:55)",
+        "solution": "Es",
+        "accepted": [
+          "es"
+        ],
+        "hint": "Подивися на опорну годину <code>la una</code> — це однина чи множина?",
+        "explanation": "12:55 — це «без п’яти перша»; оскільки опорною годиною є la una, вживаємо однину Es: <code>Es la una menos cinco.</code>"
+      },
+      {
+        "prompt": "El lunes tengo una cita a las once y cuarto ___ la mañana.",
+        "solution": "de",
+        "accepted": [
+          "De"
+        ],
+        "hint": "У реченні вказано точну годину (a las once y cuarto) — обираємо de чи por?",
+        "explanation": "Коли названа конкретна година, перед частиною доби завжди ставиться прийменник de: <code>de la mañana</code>."
+      },
+      {
+        "prompt": "___ la noche normalmente ceno a las nueve y media.",
+        "solution": "Por",
+        "accepted": [
+          "por"
+        ],
+        "hint": "На початку речення немає конкретної години — лише загальна частина доби.",
+        "explanation": "Без конкретної години для загальної частини доби завжди вживаємо por: <code>Por la noche</code>."
+      },
+      {
+        "prompt": "El gimnasio está abierto ___ las siete hasta las diez.",
+        "solution": "desde",
+        "accepted": [
+          "Desde"
+        ],
+        "hint": "Подивися на артикль las та парний прийменник hasta.",
+        "explanation": "Оскільки в реченні є артиклі las і прийменник hasta, парним початком є desde: <code>desde las siete hasta las diez</code>."
+      },
+      {
+        "prompt": "Mi hermano siempre come ___ una y media.",
+        "solution": "a la",
+        "accepted": [
+          "A la"
+        ],
+        "hint": "Час події о 1:30 — прийменник <code>a + артикль однини жіночого роду</code>.",
+        "explanation": "Для події о 1:30 використовуємо прийменник <code>a + однину la</code>: <code>a la una y media</code> (ніколи не <code>*a las una</code>!)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Зараз 12:45 дня (без чверті перша).",
+        "solution": "Es la una menos cuarto de la tarde.",
+        "accepted": [
+          "Es la una menos cuarto de la tarde",
+          "Es la una menos cuarto."
+        ],
+        "hint": "Наступна година — la una (однина Es!) − cuarto + de la tarde.",
+        "explanation": "12:45 — це «без чверті перша дня»: однина Es la una + menos cuarto + de la tarde."
+      },
+      {
+        "prompt": "З понеділка по п’ятницю я прокидаюся о 7:15 ранку.",
+        "solution": "De lunes a viernes me despierto a las siete y cuarto de la mañana.",
+        "accepted": [
+          "De lunes a viernes me despierto a las siete y cuarto de la mañana"
+        ],
+        "hint": "de lunes a viernes + зворотне despertarse (e→ie → me despierto) + a las… de la <code>mañana</code>.",
+        "explanation": "Поєднуємо de lunes a viernes без артиклів, зворотне me despierto, y cuarto та de la <code>mañana</code> (бо є точна година)."
+      },
+      {
+        "prompt": "Потяг до Мадрида відправляється о 10:45 (без чверті одинадцята).",
+        "solution": "El tren a Madrid sale a las once menos cuarto.",
+        "accepted": [
+          "El tren a Madrid sale a las once menos cuarto",
+          "El tren a Madrid sale a las once menos cuarto de la mañana."
+        ],
+        "hint": "salir → sale; для 10:45 беремо наступну годину once − cuarto.",
+        "explanation": "Після :30 переходимо на наступну годину (once) і віднімаємо cuarto: <code>El tren a Madrid sale a las once menos cuarto.</code>"
+      },
+      {
+        "prompt": "В Іспанії ми обідаємо о 14:00 (о другій дня) і вечеряємо о 21:30.",
+        "solution": "En España comemos a las dos de la tarde y cenamos a las nueve y media de la noche.",
+        "accepted": [
+          "En España comemos a las dos en punto de la tarde y cenamos a las nueve y media de la noche.",
+          "En España comemos a las dos de la tarde y cenamos a las nueve y media de la noche"
+        ],
+        "hint": "14:00 = a las dos de la tarde; 21:30 = a las nueve y media de la noche.",
+        "explanation": "У живій іспанській 14:00 і 21:30 передаються в 12-годинному форматі з de la tarde / de la noche."
+      },
+      {
+        "prompt": "О котрій годині ти лягаєш спати в неділю?",
+        "solution": "¿A qué hora te acuestas el domingo?",
+        "accepted": [
+          "¿A qué hora te acuestas los domingos?",
+          "¿A qué hora te acuestas el domingo"
+        ],
+        "hint": "Питання про час події <code>¿A qué hora…?</code> + acostarse (o→ue → te acuestas) + el domingo без en.",
+        "explanation": "Починаємо запитання з A (<code>¿A qué hora…?</code>), відмінюємо acostarse (te acuestas) і ставимо el domingo без en."
+      },
+      {
+        "prompt": "По суботах я снідаю о 9:30 і вранці читаю вдома.",
+        "solution": "Los sábados desayuno a las nueve y media y por la mañana leo en casa.",
+        "accepted": [
+          "Los sábados desayuno a las nueve y media y leo en casa por la mañana.",
+          "Los sábados desayuno a las nueve y media y por la mañana leo en casa"
+        ],
+        "hint": "Регулярна субота — Los <code>sábados</code>; «вранці» без години — por la <code>mañana</code>.",
+        "explanation": "Поєднуємо Los <code>sábados</code> (L20), a las nueve y media та por la <code>mañana</code> (без точної години!)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Формули годинника (¿Qué hora es?)",
+      "items": [
+        {
+          "term": "¿Qué hora es?",
+          "meaning": "Котра година? (в Іспанії завжди однина)"
+        },
+        {
+          "term": "Es la una (en punto).",
+          "meaning": "Перша година (рівно) — єдина година в однині"
+        },
+        {
+          "term": "Son las dos / tres / ocho…",
+          "meaning": "Друга / третя / восьма година (множина)"
+        },
+        {
+          "term": "y cuarto / y media",
+          "meaning": "п’ятнадцять хвилин (:15) / тридцять хвилин (:30)"
+        },
+        {
+          "term": "menos cuarto / menos diez",
+          "meaning": "без чверті (:45) / без десяти (:50) — від НАСТУПНОЇ години"
+        },
+        {
+          "term": "Es la una menos cuarto.",
+          "meaning": "12:45 (без чверті перша — однина Es!)"
+        },
+        {
+          "term": "Es mediodía / Es medianoche.",
+          "meaning": "Полудень (12:00) / Північ (00:00)"
+        },
+        {
+          "term": "cuarto vs cuatro",
+          "meaning": "чверть (15 хв) проти числа 4"
+        }
+      ]
+    },
+    {
+      "title": "Час подій, інтервали й частини доби",
+      "items": [
+        {
+          "term": "¿A qué hora…? → a la una / a las…",
+          "meaning": "О котрій годині…? → о першій / о…"
+        },
+        {
+          "term": "sobre las nueve y media",
+          "meaning": "близько 21:30 / 9:30"
+        },
+        {
+          "term": "de nueve a cinco",
+          "meaning": "з дев’ятої до п’ятої (короткий інтервал без артиклів)"
+        },
+        {
+          "term": "desde las nueve hasta las cinco",
+          "meaning": "з дев’ятої до п’ятої (повний інтервал з артиклями)"
+        },
+        {
+          "term": "a las ocho de la mañana",
+          "meaning": "о 8 ранку (є година → DE)"
+        },
+        {
+          "term": "por la mañana / por la tarde / por la noche",
+          "meaning": "уранці / після обіду / ввечері (немає години → POR)"
+        },
+        {
+          "term": "la madrugada (/la maðɾuˈɣaða/)",
+          "meaning": "глибока ніч, досвітній час (00:00–06:00)"
+        },
+        {
+          "term": "el horario · abierto/a · cerrado/a",
+          "meaning": "розклад · відчинено · зачинено"
+        },
+        {
+          "term": "la cita · el descanso · a tiempo",
+          "meaning": "зустріч/запис · перерва · вчасно"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як правильно відповісти на «Perdón, ¿qué hora es?», якщо на годиннику 1:15?",
+      "options": [
+        "Son la una y cuarto.",
+        "Es la una y cuarto.",
+        "Es el uno y cuatro.",
+        "Es la una y cuatro."
+      ],
+      "answer": 1,
+      "why": "Для 1:00–1:59 завжди використовуємо однину жіночого роду «Es la una», а 15 хвилин передається словом cuarto (не cuatro = 4): «Es la una y cuarto.»"
+    },
+    {
+      "prompt": "На годиннику 7:45. Як правильно сказати це іспанською?",
+      "options": [
+        "Son las siete menos cuarto.",
+        "Es las ocho menos cuarto.",
+        "Son las ocho menos cuarto.",
+        "Son las siete y menos cuarto."
+      ],
+      "answer": 2,
+      "why": "Після :30 беремо НАСТУПНУ годину (ocho) у множині (Son las ocho) і віднімаємо cuarto: «Son las ocho menos cuarto.»"
+    },
+    {
+      "prompt": "Оберіть правильний початок запитання: «¿___ empieza la clase de español?»",
+      "options": [
+        "Qué hora",
+        "A qué hora",
+        "En qué hora",
+        "De qué hora"
+      ],
+      "answer": 1,
+      "why": "Щоб запитати, о котрій годині відбувається подія, обов’язково ставимо прийменник A: «¿A qué hora empieza la clase?»"
+    },
+    {
+      "prompt": "Доповніть речення: «Normalmente me levanto a las siete ___.» (Зазвичай я встаю о 7 ранку.)",
+      "options": [
+        "por la mañana",
+        "de la mañana",
+        "en la mañana",
+        "a la mañana"
+      ],
+      "answer": 1,
+      "why": "У реченні вказана точна година (a las siete), тому перед частиною доби обов’язково ставимо прийменник de: «de la mañana»."
+    },
+    {
+      "prompt": "Доповніть речення: «___ estudio en la biblioteca porque está muy tranquila.» (Після обіду я вчуся в бібліотеці…)",
+      "options": [
+        "Por la tarde",
+        "De la tarde",
+        "A la tarde",
+        "En la tarde"
+      ],
+      "answer": 0,
+      "why": "Конкретної години на годиннику немає, тому для загальної частини доби використовуємо por: «Por la tarde»."
+    },
+    {
+      "prompt": "Оберіть правильну пару прийменників: «La cafetería abre ___ ocho ___ tres.»",
+      "options": [
+        "desde … a",
+        "de las … hasta",
+        "de … a",
+        "desde … hasta"
+      ],
+      "answer": 2,
+      "why": "Перед годинами ocho та tres немає артиклів las, тому потрібна коротка чиста пара «de … a»: «de ocho a tres»."
+    },
+    {
+      "prompt": "Як іспанською звучить час 12:50 дня?",
+      "options": [
+        "Son la una menos diez de la tarde.",
+        "Es la una menos diez de la tarde.",
+        "Son las doce menos diez de la tarde.",
+        "Es las doce y cincuenta de la tarde."
+      ],
+      "answer": 1,
+      "why": "12:50 = «без десяти перша». Оскільки наступна година — la una, дієслово стоїть в однині: «Es la una menos diez de la tarde.»"
+    },
+    {
+      "prompt": "Який типовий час обіду (la comida) та вечері (la cena) в Іспанії?",
+      "options": [
+        "Обід близько 12:00, вечеря близько 18:00.",
+        "Обід близько 14:00–15:00, вечеря близько 21:00–22:00.",
+        "Обід близько 13:00, вечеря близько 19:00.",
+        "Обід близько 16:00, вечеря опівночі."
+      ],
+      "answer": 1,
+      "why": "В Іспанії традиційний обід триває приблизно о 14:00–15:30 (a las dos / dos y media de la tarde), а вечеря — о 21:00–22:00 (a las nueve y media / diez de la noche)."
+    }
+  ],
+  "mission": {
+    "title": "Мій будній день проти вихідного",
+    "prompt": "Напиши зв’язний текст (7–9 речень) іспанською мовою, порівнюючи свій типовий будній день (de lunes a viernes) і вихідні (el fin de semana / los <code>sábados</code> y los domingos), а потім перекажи його вголос без підглядання. Обов’язково включи мінімум 3 зворотні дієслова рутини (despertarse, levantarse, ducharse, vestirse, acostarse), мінімум 4 точні години (серед них хоча б одне y cuarto / y media та одне menos…), контраст de la <code>mañana</code>/tarde/noche проти por la <code>mañana</code>/tarde/noche і один часовий інтервал роботи чи навчання (de … a … або desde las … hasta las …).",
+    "criteria": [
+      "Правильно провідміняно мінімум 3 зворотні дієслова у формі yo (me despierto, me levanto, me ducho, me visto, me acuesto).",
+      "Вжито мінімум 4 точні години з a la / a las, включно з y cuarto або y media та прикладом із menos (перевірено перехід на наступну годину!).",
+      "Чітко дотримано контрасту: de la mañana/tarde/noche (із конкретною годиною) проти por la mañana/tarde/noche (без години).",
+      "Інтервал часу побудовано чисто (de … a … без артиклів АБО desde las … hasta las … з артиклями), без невивченої граматики."
+    ]
+  }
+}

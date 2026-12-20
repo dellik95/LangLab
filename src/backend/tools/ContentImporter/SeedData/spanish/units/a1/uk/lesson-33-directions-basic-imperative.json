@@ -1,0 +1,866 @@
+{
+  "place": "Sevilla, España",
+  "heroImage": "/images/cities/sevilla.webp",
+  "estimatedMinutes": 40,
+  "xpReward": 80,
+  "objectives": [
+    "Уживати ввічливі формули запитання дороги в регістрах <code>tú</code> та usted (Perdona / Perdone, <code>¿dónde está…?</code>, <code>¿cómo se va a…?</code>, <code>¿hay… por aquí?</code>).",
+    "Правильно утворювати й упізнавати стверджувальний імператив 8 ключових дієслів маршруту для <code>tú</code> (sigue, gira, cruza, toma, coge, baja, sube, pasa) та usted (siga, gire, cruce, tome, coja, baje, suba, pase) з орфографічними змінами z → c і g → j.",
+    "Застосовувати практичну розмовну альтернативу в Presente (sigues todo recto, giras a la derecha) разом із порядковими числівниками й орієнтирами (esquina, manzana, rotonda, paso de peatones, a cinco minutos a pie).",
+    "Називати сторони світу (<code>el norte</code>, <code>el sur</code>, <code>el este</code>, <code>el oeste</code>) і пояснювати географічне розташування в місті та в Іспанії (en el sur de España, al norte del centro)."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "Ввічливі формули запитання дороги та сторони світу",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Орієнтація в історичному центрі Севільї: ввічливі формули запитання дороги й міські маршрути.",
+        "altText": "Іспанська вулиця з вказівниками напрямків і пішохідною зоною"
+      },
+      "notes": [
+        "Коли ви звертаєтеся до незнайомця на вулиці в Іспанії, завжди починайте з ввічливого привертання уваги: <code>Perdone</code> (для <code>usted</code> — до дорослої або старшої незнайомої людини) чи <code>Perdona</code> (для <code>tú</code> — до ровесника або молоді). Також в Іспанії часто вживають <code>Disculpe / Disculpa</code> або коротке <code>Perdón</code>.",
+        "Вибір питальної моделі залежить від того, що саме ви шукаєте: для конкретного відомого місця з означеним артиклем (<code>el / la</code>) запитуємо <code>¿Dónde está la Catedral / el museo?</code> або <code>¿Cómo se va a la estación / al parque?</code> (з обов’язковим злиттям <code>a + el = al!</code>). У формулі <code>¿Cómo se va a…?</code> працює безособове <code>se</code> (Урок 28), тому дієслово <code>va</code> <mark>ЗАВЖДИ</mark> стоїть у 3-й особі однини (ніколи <code>se vas</code>!).",
+        "Якщо вам потрібен будь-який заклад поблизу (із неозначеним артиклем <code>un / una</code>), використовуємо <code>hay</code> і природний вираз <code>por aquí</code> («тут поблизу / у цьому районі»): <code>Perdona, ¿hay una farmacia por aquí?</code>, <code>Perdone, ¿hay un banco por aquí cerca?</code>. Не плутайте <code>hay</code> та <code>estar</code>: <code>¿Dónde está la Catedral?</code> (конкретний об’єкт), але <code>¿Hay una farmacia por aquí?</code> (будь-яка аптека). Щоб уточнити відстань, питайте <code>¿Está cerca o lejos?</code> або <code>¿Está lejos a pie?</code>.",
+        "Усі чотири сторони світу в іспанській — чоловічого роду і пишуться з малої літери: <code>el norte</code> (північ), <code>el sur</code> (південь), <code>el este</code> (схід), <code>el oeste</code> (захід). Контраст прийменників: «en el [сторона] de» позначає розташування всередині країни чи міста (<code>Sevilla está en el sur de España</code>), а «al [сторона] de» — напрямок назовні від орієнтира (<code>El parque está al sur del centro</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Мета",
+            "Формула іспанською (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Звернутися формально (usted)",
+              "Perdone,… / Disculpe,…",
+              "Вибачте,… (на Ви)"
+            ],
+            [
+              "Звернутися неформально (tú)",
+              "Perdona,… / Disculpa,…",
+              "Вибач,… (на ти)"
+            ],
+            [
+              "Знайти конкретне місце",
+              "¿Dónde está el museo?",
+              "Де знаходиться музей?"
+            ],
+            [
+              "Запитати маршрут до місця",
+              "¿Cómo se va al parque?",
+              "Як дістатися до парку?"
+            ],
+            [
+              "Знайти будь-який заклад поруч",
+              "¿Hay una farmacia por aquí?",
+              "Тут поблизу є аптека?"
+            ],
+            [
+              "Уточнити відстань пішки",
+              "¿Está muy lejos a pie?",
+              "Це дуже далеко пішки?"
+            ],
+            [
+              "Сторони світу",
+              "el norte / el sur / el este / el oeste",
+              "північ / південь / схід / захід"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, ¿cómo se va a la Plaza de España? ¿Está lejos a pie?",
+          "Вибачте, як дійти до площі Іспанії? Це далеко пішки?",
+          "",
+          "/peɾˈðone ˈkomo se ˈβa a la ˈplaθa ðe esˈpaɲa esˈta ˈlexos a ˈpje/"
+        ],
+        [
+          "Perdona, ¿hay una parada de metro por aquí cerca?",
+          "Вибач, тут десь поблизу є станція метро?",
+          "",
+          "/peɾˈðona aj ˈuna paˈɾaða ðe ˈmetɾo poɾ aˈki ˈθeɾka/"
+        ],
+        [
+          "Sevilla está en el sur de España, y el barrio de Santa Cruz está al este de la Catedral.",
+          "Севілья знаходиться на півдні Іспанії, а квартал Санта-Крус — на схід від собору.",
+          "",
+          "/seˈβiʎa esˈta en el ˈsuɾ ðe esˈpaɲa i el ˈbarjo ðe ˈsanta ˈkɾuθ esˈta al ˈeste ðe la kateˈðɾal/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Перевірте «hay» проти «estar» і формулу «¿Cómo se va a…?»",
+        "body": "Ніколи не кажіть <code>¿Dónde hay la Catedral?</code> або <code>¿Cómo se vas al parque?</code>. Для конкретного місця завжди <code>¿Dónde está la Catedral?</code> і безособове <code>¿Cómo se va al parque?</code> (завжди 3-тя особа однини <code>va</code> + прийменник <code>a</code>), а для будь-якого закладу поруч — <code>¿Hay una farmacia por aquí?</code>."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Базовий стверджувальний імператив для маршрутів (tú та usted)",
+      "notes": [
+        "Стверджувальний наказовий спосіб (Imperativo Afirmativo) дає чіткі вказівки маршруту: «Іди прямо! Поверніть праворуч! Перейдіть площу!». На рівні A1 ми опановуємо виключно стверджувальні форми (без <code>no</code> і без приєднаних займенників!) для базових дієслів маршруту в регістрах <code>tú</code> (другові чи ровеснику) та <code>usted</code> (незнайомцю чи старшій людині).",
+        "Золотий секрет для <code>tú</code>: стверджувальний імператив <code>tú</code> для всіх цих дієслів на 100% збігається з 3-ю особою однини Presente (<code>él / ella</code>)! Просто приберіть <code>-s</code> від форми <code>tú</code> в Presente: girar → <code>¡Gira!</code>, cruzar → <code>¡Cruza!</code>, seguir (e→i) → <code>¡Sigue!</code>, coger → <code>¡Coge!</code>, subir → <code>¡Sube!</code>, bajar → <code>¡Baja!</code>, pasar → <code>¡Pasa!</code>, tomar → <code>¡Toma!</code>.",
+        "Золотий секрет для <code>usted</code> («правило протилежної голосної»): візьміть основу форми <code>yo</code> в Presente (без <code>-o</code>) і додайте протилежну голосну: дієслова на <code>-ar</code> отримують <code>-e</code> (girar/giro → <code>gire</code>, tomar/tomo → <code>tome</code>, bajar/bajo → <code>baje</code>, pasar/paso → <code>pase</code>, perdonar/perdono → <code>perdone</code>), а дієслова на <code>-er / -ir</code> отримують <code>-a</code> (subir/subo → <code>suba</code>, seguir/sigo → <code>siga</code>). Зверніть увагу: у <code>sigue</code> перед <code>e</code> потрібна німа <code>u</code> для твердого <code>/g/</code>, а в <code>siga</code> перед <code>a</code> літера <code>u</code> зникає!",
+        "<p>Дві обов’язкові орфографічні зміни в <code>usted</code> для збереження вимови:</p><ol><li><code>cruzar</code> (z → c перед e): <code>cruce</code> (ніколи <code>cruze</code>!)</li><li><code>coger</code> (g → j перед a, як у yo <code>cojo</code>): <code>coja</code> (ніколи <code>coga</code>!).</li></ol><p>Тримайте один регістр до кінця маршруту (<code>Siga y gire</code> або <code>Sigue y gira</code>). Для впізнавання в Іспанії: до групи друзів (<code>vosotros</code>) фінальне <code>-r</code> інфінітива змінюють на <code>-d</code> (girad, cruzad, seguid, coged).</p>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Інфінітив",
+            "Значення (UK)",
+            "Presente yo (підказка)",
+            "Імператив tú",
+            "Імператив usted",
+            "Примітка"
+          ],
+          "rows": [
+            [
+              "seguir (e→i)",
+              "іти далі, продовжувати",
+              "sigo",
+              "sigue",
+              "siga",
+              "e→i; без «u» в siga"
+            ],
+            [
+              "girar",
+              "повертати",
+              "giro",
+              "gira",
+              "gire",
+              "правильне -ar → -e"
+            ],
+            [
+              "cruzar",
+              "переходити, перетинати",
+              "cruzo",
+              "cruza",
+              "cruce",
+              "орфографія z → c"
+            ],
+            [
+              "tomar",
+              "брати (вулицю / поворот)",
+              "tomo",
+              "toma",
+              "tome",
+              "правильне -ar → -e"
+            ],
+            [
+              "coger",
+              "сідати на трансп., брати (Іспанія)",
+              "cojo",
+              "coge",
+              "coja",
+              "орфографія g → j"
+            ],
+            [
+              "bajar",
+              "спускатися, виходити",
+              "bajo",
+              "baja",
+              "baje",
+              "правильне -ar → -e"
+            ],
+            [
+              "subir",
+              "підніматися, сідати",
+              "subo",
+              "sube",
+              "suba",
+              "правильне -ir → -a"
+            ],
+            [
+              "pasar",
+              "проходити повз",
+              "paso",
+              "pasa",
+              "pase",
+              "правильне -ar → -e"
+            ],
+            [
+              "perdonar",
+              "вибачати",
+              "perdono",
+              "perdona",
+              "perdone",
+              "ввічливе звертання"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Siga todo recto por esta avenida, cruce el paso de peatones y gire a la derecha en el segundo semáforo.",
+          "Ідіть весь час прямо цим проспектом, перейдіть пішохідний перехід і поверніть праворуч на другому світлофорі.",
+          "",
+          "/ˈsiɣa ˈtoðo ˈrekto poɾ ˈesta aβeˈniða ˈkɾuθe el ˈpaso ðe peaˈtones i ˈxiɾe a la ðeˈɾetʃa en el seˈɣundo seˈmafoɾo/"
+        ],
+        [
+          "Pasa el puente, sube por la primera calle y coge el autobús en la rotonda.",
+          "Пройди міст, піднімися першою вулицею і сядь на автобус біля кільцевої розв’язки.",
+          "",
+          "/ˈpasa el ˈpwente ˈsuβe poɾ la pɾiˈmeɾa ˈkaʎe i ˈkoxe el awtoˈβus en la roˈtonda/"
+        ],
+        [
+          "Tome la tercera calle a la izquierda y baje dos manzanas hasta la plaza.",
+          "Зверніть на третю вулицю ліворуч і спустіться на два квартали до площі.",
+          "",
+          "/ˈtome la teɾˈθeɾa ˈkaʎe a la iθˈkjeɾða i ˈβaxe ˈðos manˈθanas ˈasta la ˈplaθa/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Запам’ятайте три орфографічні форми usted: siga, cruce, coja",
+        "body": "Найчастіші помилки на письмі — <code>sigua</code>, <code>cruze</code> і <code>coga</code>. Перевіряйте вимову: <code>siga</code> (без u перед a), <code>cruce</code> (z → c перед e для <code>/θ/</code>) і <code>coja</code> (g → j перед a для <code>/x/</code>). Також не змішуйте регістри в одному реченні: правильно <code>Siga y gire</code>, а не <code>Siga y gira</code>."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Практична альтернатива в Presente та вуличні орієнтири",
+      "notes": [
+        "У живій розмовній мові в Іспанії дуже часто пояснюють дорогу не лише імперативом, а й через звичайний теперішній час (Presente) у 2-й особі <code>tú</code> («Ідеш прямо, переходиш площу, повертаєш праворуч…») або в 3-й особі <code>usted</code> («Ви йдете прямо…»). Це звучить тепло, м’яко й природно, особливо коли маршрут складається з кількох кроків зі словами порядку <code>primero, luego, después, al final</code>.",
+        "Зверніть увагу на корисну особливість: форми <code>sigue / gira / cruza</code> — це ОДНОЧАСНО імператив <code>tú</code> і форма Presente для <code>usted</code>! Контекст завжди знімає двозначність: у звертанні до друга <code>Sigue todo recto</code> — це імператив на «ти», а <code>Usted sigue todo recto, luego gira…</code> — м’який опис маршруту на «Ви».",
+        "Опануйте головні сталі сполучення маршруту в Іспанії: <code>seguir todo recto</code> (завжди незмінне <code>todo recto</code>, ніколи <code>toda recta</code>!), <code>girar a la derecha / a la izquierda</code> (повернути праворуч / ліворуч — без <code>de</code>, на відміну від статичного <code>a la derecha del museo</code>), <code>en la esquina</code> (на розі), <code>al final de la calle</code> (у кінці вулиці) та <code>estar a + [число] + minutos a pie</code> (<code>Está a cinco minutos a pie</code> — прийменник <code>a</code> двічі, ніколи <code>en cinco minutos en pie</code>!).",
+        "Не дивуйтеся подвійному значенню слова <code>la manzana</code>: у темі їжі (Урок 26) це «яблуко», а в міських маршрутах Іспанії — «міський квартал» (<code>dos manzanas</code> = два квартали). І пам’ятайте: в Іспанії «прямо» — завжди <code>todo recto</code>, а «праворуч» — <code>a la derecha</code>, що усуває будь-яку плутанину!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Стиль пояснення маршруту",
+            "Регістр tú (неформальний)",
+            "Регістр usted (формальний)"
+          ],
+          "rows": [
+            [
+              "Імператив (чітка інструкція)",
+              "Sigue todo recto, cruza la plaza y gira a la derecha.",
+              "Siga todo recto, cruce la plaza y gire a la derecha."
+            ],
+            [
+              "Presente (м’яке покрокове пояснення)",
+              "Primero sigues todo recto, luego cruzas la plaza y giras a la derecha.",
+              "Usted sigue todo recto, luego cruza la plaza y gira a la derecha."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Es muy fácil: sigues todo recto tres manzanas, cruzas el paso de peatones y el museo está en la esquina, a cinco minutos a pie.",
+          "Це дуже легко: ідеш прямо три квартали, переходиш пішохідний перехід, і музей — на розі, за п’ять хвилин пішки.",
+          "",
+          "/es muj ˈfaθil ˈsiɣes ˈtoðo ˈrekto ˈtɾez manˈθanas ˈkɾuθas el ˈpaso ðe peaˈtones i el muˈseo esˈta en la esˈkina a ˈθiŋko miˈnutos a ˈpje/"
+        ],
+        [
+          "En la rotonda coges la segunda avenida a la izquierda y bajas hasta el río.",
+          "На кільцевій розв’язці береш другий проспект ліворуч і спускаєшся аж до річки.",
+          "",
+          "/en la roˈtonda ˈkoxes la seˈɣunda aβeˈniða a la iθˈkjeɾða i ˈβaxas ˈasta el ˈrio/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Золота формула відстані пішки: «a cinco minutos a pie»",
+        "body": "В іспанській мові відстань у часі виражається через прийменник <code>a</code>, а спосіб «пішки» — через <code>a pie</code>: <code>La estación está a cinco minutos a pie.</code> Не перекладайте дослівно як <code>en cinco minutos en pie</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: дієслова маршруту, орієнтири й сторони світу",
+      "notes": [
+        "Вивчіть 21 базове слово та вираз для запитання й пояснення дороги з точною вимовою Іспанії (es-ES). Зверніть увагу на <code>/θ/</code> у <code>cruzar</code>, <code>izquierda</code>, <code>manzana</code>, <code>cerca</code>, <code>cinco</code> та на <code>/x/</code> у <code>girar</code>, <code>coger</code>, <code>bajar</code>, <code>lejos</code>.",
+        "Поєднуйте ці слова з порядковими числівниками з Уроку 32: <code>en el primer semáforo</code>, <code>en la segunda esquina</code>, <code>tome la tercera calle a la izquierda</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "todo recto",
+              "весь час прямо",
+              "присл. вираз",
+              "/ˈtoðo ˈrekto/",
+              "Siga todo recto hasta el puente."
+            ],
+            [
+              "a la derecha",
+              "праворуч, направо",
+              "присл. вираз",
+              "/a la ðeˈɾetʃa/",
+              "Gira a la derecha en el semáforo."
+            ],
+            [
+              "a la izquierda",
+              "ліворуч, наліво",
+              "присл. вираз",
+              "/a la iθˈkjeɾða/",
+              "Tome la segunda calle a la izquierda."
+            ],
+            [
+              "girar",
+              "повертати",
+              "дієслово (-ar)",
+              "/xiˈɾaɾ/",
+              "Gire a la derecha en la esquina."
+            ],
+            [
+              "cruzar",
+              "переходити, перетинати",
+              "дієслово (-ar)",
+              "/kɾuˈθaɾ/",
+              "Cruce la avenida por el paso de peatones."
+            ],
+            [
+              "seguir (e→i)",
+              "іти далі, продовжувати",
+              "дієслово (-ir)",
+              "/seˈɣiɾ/",
+              "Sigue todo recto tres manzanas."
+            ],
+            [
+              "pasar",
+              "проходити (повз)",
+              "дієслово (-ar)",
+              "/paˈsaɾ/",
+              "Pasa el banco y el museo está allí."
+            ],
+            [
+              "tomar",
+              "брати (вулицю / поворот / трансп.)",
+              "дієслово (-ar)",
+              "/toˈmaɾ/",
+              "Toma la primera avenida a la izquierda."
+            ],
+            [
+              "coger",
+              "брати (вулицю / транспорт в Іспанії)",
+              "дієслово (-er)",
+              "/koˈxeɾ/",
+              "Coja la tercera calle después del parque."
+            ],
+            [
+              "bajar",
+              "спускатися; виходити (з трансп.)",
+              "дієслово (-ar)",
+              "/baˈxaɾ/",
+              "Baja por esta calle hasta la plaza."
+            ],
+            [
+              "subir",
+              "підніматися; сідати (в трансп.)",
+              "дієслово (-ir)",
+              "/suˈβiɾ/",
+              "Sube por la avenida hasta la rotonda."
+            ],
+            [
+              "la esquina",
+              "ріг (вулиці)",
+              "ім. ж. р.",
+              "/esˈkina/",
+              "La farmacia está en la esquina."
+            ],
+            [
+              "la manzana",
+              "(міський) квартал",
+              "ім. ж. р.",
+              "/manˈθana/",
+              "Camina dos manzanas todo recto."
+            ],
+            [
+              "la rotonda",
+              "кільцева розв’язка",
+              "ім. ж. р.",
+              "/roˈtonda/",
+              "En la rotonda, gira a la izquierda."
+            ],
+            [
+              "el paso de peatones",
+              "пішохідний перехід",
+              "вираз ч. р.",
+              "/ˈpaso ðe peaˈtones/",
+              "Cruza por el paso de peatones."
+            ],
+            [
+              "el norte",
+              "північ",
+              "ім. ч. р.",
+              "/ˈnoɾte/",
+              "Bilbao está en el norte de España."
+            ],
+            [
+              "el sur",
+              "південь",
+              "ім. ч. р.",
+              "/ˈsuɾ/",
+              "Sevilla está en el sur de España."
+            ],
+            [
+              "el este",
+              "схід",
+              "ім. ч. р.",
+              "/ˈeste/",
+              "Valencia está en el este de España."
+            ],
+            [
+              "el oeste",
+              "захід",
+              "ім. ч. р.",
+              "/oˈeste/",
+              "El río está al oeste del centro."
+            ],
+            [
+              "cerca / lejos",
+              "близько / далеко",
+              "прислівники",
+              "/ˈθeɾka/ · /ˈlexos/",
+              "¿Está cerca o lejos del metro?"
+            ],
+            [
+              "a cinco minutos a pie",
+              "за п’ять хвилин пішки",
+              "присл. вираз",
+              "/a ˈθiŋko miˈnutos a ˈpje/",
+              "La estación está a cinco minutos a pie."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Два значення слова «la manzana»",
+        "body": "У супермаркеті <code>una manzana</code> — це яблуко, а коли іспанець каже <code>Siga dos manzanas todo recto</code>, ідеться про два міські квартали!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 1: Формальна розмова на вулиці в Севільї (usted)",
+      "notes": [
+        "Тарас, мандрівник з України, запитує дорогу в літньої мешканки Севільї біля кафедрального собору. Простежте за послідовним регістром <code>usted</code> упродовж усієї розмови: <code>Perdone</code>, <code>Siga</code>, <code>pase</code>, <code>cruce</code> (z → c), <code>Mire</code>, <code>baje</code>, <code>tome</code>, <code>puede coger</code>.",
+        "Зверніть увагу на чудову розмовну стратегію Тараса: він повторює почутий маршрут уголос у формі <code>yo</code> Presente (<code>sigo, bajo, tomo, cruzo</code>), щоб переконатися, що все зрозумів правильно."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Taras",
+          "target": "Buenos días. Perdone, ¿hay una farmacia por aquí cerca?",
+          "translation": "Добрий день. Вибачте, чи є тут поблизу аптека?",
+          "note": "Формальне <code>Perdone</code> + <code>¿hay una… por aquí cerca?</code>."
+        },
+        {
+          "speaker": "Señora",
+          "target": "Sí, claro, muy cerca. Siga todo recto por esta avenida, pase el primer semáforo y cruce el paso de peatones. La farmacia está en la esquina, justo enfrente de un banco. Está a tres minutos a pie.",
+          "translation": "Так, звісно, зовсім близько. Ідіть весь час прямо цим проспектом, пройдіть перший світлофор і перейдіть пішохідний перехід. Аптека на розі, якраз навпроти банку. Це за три хвилини пішки.",
+          "note": "Імператив usted: <code>Siga</code>, <code>pase</code>, <code>cruce</code> (z → c) + <code>a tres minutos a pie</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡Muchas gracias! Y perdone otra pregunta: ¿cómo se va desde aquí a la Plaza de España? ¿Está muy lejos?",
+          "translation": "Дуже дякую! І вибачте за ще одне запитання: як звідси дістатися до площі Іспанії? Це дуже далеко?",
+          "note": "Безособове <code>¿cómo se va…?</code> + <code>desde aquí</code>."
+        },
+        {
+          "speaker": "Señora",
+          "target": "No, está al sur del centro, a unos quince minutos a pie. Es un paseo muy bonito. Mire, desde la farmacia, baje por la avenida de la Constitución hasta la gran rotonda. En la rotonda, tome la segunda salida a la izquierda y cruce el parque. Al final del parque está la Plaza de España.",
+          "translation": "Ні, вона на південь від центру, приблизно за п’ятнадцять хвилин пішки. Це дуже гарна прогулянка. Дивіться, від аптеки спустіться проспектом Конституції до великої кільцевої розв’язки. На кільці поверніть на другий виїзд ліворуч і перейдіть парк. У кінці парку знаходиться площа Іспанії.",
+          "note": "<code>al sur del centro</code> + імператив usted <code>Mire</code>, <code>baje</code>, <code>tome</code>, <code>cruce</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Entonces: sigo todo recto, bajo hasta la rotonda, tomo la segunda salida a la izquierda y cruzo el parque. ¿Verdad?",
+          "translation": "Отже: я йду прямо, спускаюся до кільця, беру другий виїзд ліворуч і переходжу парк. Правильно?",
+          "note": "Перевірка маршруту вголос у 1-й особі Presente (yo)."
+        },
+        {
+          "speaker": "Señora",
+          "target": "¡Exacto! También puede coger el metro en la parada Puerta de Jerez, pero hoy hace muy buen tiempo para caminar.",
+          "translation": "Точно! Ви також можете сісти на метро на зупинці Пуерта-де-Херес, але сьогодні дуже гарна погода, щоб пройтися пішки.",
+          "note": "<code>puede coger</code> (usted) + <code>hace muy buen tiempo</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡Genial! Muchísimas gracias por su ayuda.",
+          "translation": "Чудово! Щиро дякую за Вашу допомогу.",
+          "note": "<code>gracias por su ayuda</code> (присвійне <code>su</code> для usted)."
+        },
+        {
+          "speaker": "Señora",
+          "target": "De nada, ¡buen paseo!",
+          "translation": "Нема за що, гарної прогулянки!",
+          "note": "Тепле прощання в Іспанії."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Перепитуйте маршрут вголос!",
+        "body": "В Іспанії місцеві жителі охоче допомагають туристам і говорять досить швидко. Повторити маршрут від <code>yo</code> (<code>Entonces: sigo recto, bajo… ¿verdad?</code>) — найкращий спосіб упевнитися, що ви точно запам’ятали кожен поворот."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 2: Повідомлення від друга у кварталі Santa Cruz (tú)",
+      "notes": [
+        "Іспанський друг Дієго пише Ірині в месенджері, як дійти від метро до затишної кав’ярні у кварталі Санта-Крус у Севільї.",
+        "Подивіться, як природно Дієго поєднує покроковий Presente <code>tú</code> (<code>subes, pasas, giras, sigues</code>) і фінальний короткий імператив <code>tú</code> (<code>Cruza, coge</code>) разом зі сторонами світу (<code>hacia el este</code>, <code>al norte de la biblioteca</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Iryna",
+          "target": "¡Hola, Diego! Ya estoy en la salida del metro. Perdona, ¿dónde está exactamente la cafetería? No conozco bien este barrio.",
+          "translation": "Привіт, Дієго! Я вже біля виходу з метро. Вибач, де саме знаходиться кав’ярня? Я ще не дуже добре знаю цей район.",
+          "note": "Неформальне <code>Perdona</code> + конкретне <code>¿dónde está la cafetería?</code>."
+        },
+        {
+          "speaker": "Diego",
+          "target": "¡Hola, Iryna! Es superfácil, estás a cinco minutos a pie. Primero subes una manzana hacia el este y pasas la plaza pequeña con los naranjos. Luego giras a la izquierda en la segunda calle y sigues todo recto hasta el final. Cruza el paso de peatones y coge la primera calle estrecha a la derecha: la cafetería está justo allí, al norte de la biblioteca.",
+          "translation": "Привіт, Ірино! Це надзвичайно легко, ти за п’ять хвилин пішки. Спочатку піднімаєшся на один квартал на схід і проходиш маленьку площу з апельсиновими деревами. Потім повертаєш ліворуч на другій вулиці й ідеш весь час прямо до самого кінця. Перейди пішохідний перехід і зверни на першу вузьку вулицю праворуч: кав’ярня якраз там, на північ від бібліотеки.",
+          "note": "Presente <code>tú</code> (<code>subes, pasas, giras, sigues</code>) + імператив <code>tú</code> (<code>Cruza, coge</code>) + <code>hacia el este</code>, <code>al norte de</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Vale, perfecto! Subo una manzana, paso la plaza, giro a la izquierda en la segunda calle y cruzo el paso de peatones. ¡Llego en cinco minutos!",
+          "translation": "Гаразд, чудово! Піднімаюся на квартал, проходжу площу, повертаю ліворуч на другій вулиці й переходжу пішохідний перехід. Я прийду за п’ять хвилин!",
+          "note": "Підтвердження маршруту в Presente (yo) + природне <code>¡Llego en cinco minutos!</code>."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Коли використовувати «en cinco minutos» vs «a cinco minutos»?",
+        "body": "Відстань до місця передаємо через <code>a</code> (<code>La cafetería está a cinco minutos a pie</code> — за 5 хв ходьби звідси), а час, через який ви прийдете — через <code>en</code> (<code>¡Llego en cinco minutos!</code> — буду через 5 хвилин)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "Perdone / Perdona",
+      "¿Cómo se va a…?",
+      "todo recto",
+      "a la derecha",
+      "a la izquierda",
+      "sigue / siga",
+      "gira / gire",
+      "cruza / cruce",
+      "coge / coja",
+      "la esquina",
+      "la rotonda",
+      "a cinco minutos a pie"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdone, ¿___ una parada de metro por aquí?",
+        "solution": "hay",
+        "accepted": [
+          "hay"
+        ],
+        "hint": "Йдеться про будь-яку зупинку поблизу (неозначений артикль una).",
+        "explanation": "Наявність будь-якого об’єкта з неозначеним артиклем <code>un/una</code> завжди питається через <code>¿Hay…?</code>."
+      },
+      {
+        "prompt": "Perdona, ¿cómo se ___ al museo de arte?",
+        "solution": "va",
+        "accepted": [
+          "va"
+        ],
+        "hint": "Безособова формула «як дістатися» завжди має 3-тю особу однини.",
+        "explanation": "У безособовому питанні <code>¿Cómo se va a…?</code> дієслово завжди стоїть у 3-й ос. одн. <code>va</code> (ніколи <code>se vas</code>)."
+      },
+      {
+        "prompt": "(usted) ___ todo recto dos manzanas hasta el semáforo. (seguir)",
+        "solution": "Siga",
+        "accepted": [
+          "Siga",
+          "siga"
+        ],
+        "hint": "Імператив usted від seguir (yo sigo) → протилежна голосна <code>-a</code> (без u!).",
+        "explanation": "Основа <code>yo sigo</code> + протилежна голосна <code>-a</code> дає <code>Siga</code> (перед <code>a</code> літера <code>u</code> не пишеться)."
+      },
+      {
+        "prompt": "(usted) Siga recto y ___ la avenida por el paso de peatones. (cruzar)",
+        "solution": "cruce",
+        "accepted": [
+          "cruce",
+          "Cruce"
+        ],
+        "hint": "Дієслово на <code>-ar</code> в імперативі usted отримує -e, але пам’ятайте орфографію z → c!",
+        "explanation": "У <code>cruzar</code> перед <code>e</code> літера <code>z</code> змінюється на <code>c</code> для збереження звуку <code>/θ/</code>: <code>cruce</code>."
+      },
+      {
+        "prompt": "(usted) En la rotonda, ___ la primera calle a la derecha. (coger)",
+        "solution": "coja",
+        "accepted": [
+          "coja",
+          "Coja"
+        ],
+        "hint": "Імператив usted від coger (yo cojo): орфографічна зміна g → j!",
+        "explanation": "Від основи <code>yo cojo</code> + <code>-a</code> утворюємо <code>coja</code> (з <code>j</code>, щоб зберегти звук <code>/x/</code>)."
+      },
+      {
+        "prompt": "La estación no está lejos: está ___ cinco minutos a pie.",
+        "solution": "a",
+        "accepted": [
+          "a"
+        ],
+        "hint": "Сталий вираз відстані «за п’ять хвилин пішки».",
+        "explanation": "Відстань у часі виражається прийменником <code>a</code>: <code>Está a cinco minutos a pie</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Вибачте, як дістатися до вокзалу? (формально, usted)",
+        "solution": "Perdone, ¿cómo se va a la estación?",
+        "accepted": [
+          "Perdone, ¿cómo se va a la estación?",
+          "Disculpe, ¿cómo se va a la estación?"
+        ],
+        "hint": "Формальне Perdone + безособова формула <code>¿cómo se va a…?</code>.",
+        "explanation": "Ввічливе <code>Perdone</code> + безособове <code>¿cómo se va a la estación?</code>."
+      },
+      {
+        "prompt": "Вибач, тут поблизу є аптека? (неформально, tú)",
+        "solution": "Perdona, ¿hay una farmacia por aquí?",
+        "accepted": [
+          "Perdona, ¿hay una farmacia por aquí?",
+          "Perdona, ¿hay una farmacia por aquí cerca?"
+        ],
+        "hint": "Неформальне Perdona + hay (бо будь-яка аптека з una) + por <code>aquí</code>.",
+        "explanation": "Для будь-якої аптеки поруч уживаємо <code>¿hay una farmacia por aquí?</code>."
+      },
+      {
+        "prompt": "Ідіть весь час прямо і поверніть праворуч. (формально, usted)",
+        "solution": "Siga todo recto y gire a la derecha.",
+        "accepted": [
+          "Siga todo recto y gire a la derecha."
+        ],
+        "hint": "Тримайте регістр usted в обох дієсловах: seguir → siga, girar → gire.",
+        "explanation": "Обидві команди у формі <code>usted</code>: <code>Siga todo recto y gire a la derecha.</code>"
+      },
+      {
+        "prompt": "Іди два квартали і поверни ліворуч на кільцевій розв’язці. (неформально, tú)",
+        "solution": "Sigue dos manzanas y gira a la izquierda en la rotonda.",
+        "accepted": [
+          "Sigue dos manzanas y gira a la izquierda en la rotonda.",
+          "Sigue todo recto dos manzanas y gira a la izquierda en la rotonda."
+        ],
+        "hint": "Імператив <code>tú</code> = форма <code>él</code>/ella Presente (sigue, gira); «квартал» = la manzana.",
+        "explanation": "У <code>tú</code> використовуємо <code>Sigue</code> (e→i) і <code>gira</code>, а «кільцева розв’язка» — <code>la rotonda</code>."
+      },
+      {
+        "prompt": "Перейдіть пішохідний перехід і сядьте на метро. (формально, usted)",
+        "solution": "Cruce el paso de peatones y coja el metro.",
+        "accepted": [
+          "Cruce el paso de peatones y coja el metro.",
+          "Cruce por el paso de peatones y coja el metro.",
+          "Cruce el paso de peatones y tome el metro."
+        ],
+        "hint": "Дві орфографічні зміни в usted: cruzar → cruce (z → c), coger → coja (g → j).",
+        "explanation": "Обов’язкові орфографічні форми імператива <code>usted</code>: <code>Cruce</code> і <code>coja</code>."
+      },
+      {
+        "prompt": "Севілья знаходиться на півдні Іспанії.",
+        "solution": "Sevilla está en el sur de España.",
+        "accepted": [
+          "Sevilla está en el sur de España."
+        ],
+        "hint": "Розташування всередині країни: <code>estar + en el sur de… </code>(з малої літери).",
+        "explanation": "Для розташування в межах країни використовуємо <code>estar en el sur de…</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Запитання дороги та пари імператива tú / usted",
+      "items": [
+        {
+          "term": "Perdona / Perdone",
+          "meaning": "Вибач (tú) / Вибачте (usted)"
+        },
+        {
+          "term": "¿Dónde está el / la…?",
+          "meaning": "Де знаходиться…? (конкретне місце)"
+        },
+        {
+          "term": "¿Cómo se va a / al…?",
+          "meaning": "Як дістатися до…? (завжди 3-тя ос. одн. va!)"
+        },
+        {
+          "term": "¿Hay un / una… por aquí?",
+          "meaning": "Тут поблизу є…? (будь-який заклад)"
+        },
+        {
+          "term": "sigue / siga",
+          "meaning": "іди далі / ідіть далі (seguir: e→i; без u в siga)"
+        },
+        {
+          "term": "gira / gire",
+          "meaning": "поверни / поверніть (girar)"
+        },
+        {
+          "term": "cruza / cruce",
+          "meaning": "перейди / перейдіть (cruzar: z → c перед e)"
+        },
+        {
+          "term": "coge / coja · toma / tome",
+          "meaning": "візьми, сядь / візьміть, сядьте (coger: g → j перед a)"
+        },
+        {
+          "term": "sube / suba · baja / baje · pasa / pase",
+          "meaning": "піднімися / спустися / пройди повз (tú / usted)"
+        }
+      ]
+    },
+    {
+      "title": "Орієнтири маршруту, відстань і сторони світу",
+      "items": [
+        {
+          "term": "todo recto",
+          "meaning": "весь час прямо (незмінне!)"
+        },
+        {
+          "term": "a la derecha / a la izquierda",
+          "meaning": "праворуч / ліворуч"
+        },
+        {
+          "term": "la esquina",
+          "meaning": "ріг вулиці (en la esquina)"
+        },
+        {
+          "term": "la manzana",
+          "meaning": "міський квартал (dos manzanas)"
+        },
+        {
+          "term": "la rotonda",
+          "meaning": "кільцева розв’язка"
+        },
+        {
+          "term": "el paso de peatones",
+          "meaning": "пішохідний перехід"
+        },
+        {
+          "term": "al final de la calle",
+          "meaning": "у кінці вулиці"
+        },
+        {
+          "term": "a cinco minutos a pie",
+          "meaning": "за п’ять хвилин пішки (два рази «a»!)"
+        },
+        {
+          "term": "el norte · el sur · el este · el oeste",
+          "meaning": "північ · південь · схід · захід (усі чол. р., з малої літери)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Заповніть пропуски в регістрі usted: «Perdone, ___ todo recto y ___ el paso de peatones.»",
+      "options": [
+        "sigue / cruza",
+        "siga / cruze",
+        "siga / cruce",
+        "sigua / cruce"
+      ],
+      "answer": 2,
+      "why": "В імперативі usted: «seguir» → «siga» (без u перед a), «cruzar» → «cruce» (орфографічна зміна z → c перед e)."
+    },
+    {
+      "prompt": "Оберіть правильне речення для запитання дороги до незнайомця:",
+      "options": [
+        "Perdone, ¿cómo se vas a la biblioteca?",
+        "Perdone, ¿dónde hay la biblioteca?",
+        "Perdone, ¿cómo se va a la biblioteca?",
+        "Perdone, ¿cómo se va la biblioteca?"
+      ],
+      "answer": 2,
+      "why": "У безособовому запитанні «¿Cómo se va a…?» дієслово завжди у 3-й ос. одн. «va», а перед місцем обов’язковий прийменник «a»."
+    },
+    {
+      "prompt": "Оберіть точну форму імператива usted для дієслів «coger» і «subir»:",
+      "options": [
+        "coga / suba",
+        "coja / sube",
+        "coje / suba",
+        "coja / suba"
+      ],
+      "answer": 3,
+      "why": "Від «yo cojo» утворюємо «coja» (g → j перед a), а від «subir» (-ir → -a) — «suba»."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Sigue ___ por esta calle hasta la rotonda.»",
+      "options": [
+        "toda recta",
+        "todo recto",
+        "a la recto",
+        "todos rectos"
+      ],
+      "answer": 1,
+      "why": "Вираз «todo recto» («весь час прямо») завжди незмінний і ніколи не узгоджується з родом іменника «calle»."
+    },
+    {
+      "prompt": "Яке речення послідовно витримане в регістрі usted БЕЗ помилок?",
+      "options": [
+        "Siga todo recto y gira a la izquierda en la rotonda.",
+        "Sigue todo recto y gire a la izquierda en la rotonda.",
+        "Siga todo recto y gire a la izquierda en la rotonda.",
+        "Sigues todo recto y gire a la izquierda en la rotonda."
+      ],
+      "answer": 2,
+      "why": "Почавши в регістрі usted («Siga»), потрібно зберегти usted і в другому дієслові («gire»)."
+    },
+    {
+      "prompt": "Як правильно сказати: «Станція за п’ять хвилин пішки»?",
+      "options": [
+        "La estación está en cinco minutos en pie.",
+        "La estación está a cinco minutos a pie.",
+        "La estación está de cinco minutos a pie.",
+        "La estación está a cinco minutos en pie."
+      ],
+      "answer": 1,
+      "why": "Стала іспанська формула відстані пішки: «estar a + [число] + minutos a pie»."
+    },
+    {
+      "prompt": "Заповніть пропуск за географією Іспанії: «Sevilla está en ___ de España, y Bilbao está en ___.»",
+      "options": [
+        "el norte / el sur",
+        "el oeste / el este",
+        "el sur / el norte",
+        "el este / el oeste"
+      ],
+      "answer": 2,
+      "why": "Севілья (Андалусія) розташована на півдні («el sur»), а Більбао (Країна Басків) — на півночі («el norte») Іспанії."
+    }
+  ],
+  "mission": {
+    "title": "Два маршрути у вашому місті (usted і tú)",
+    "prompt": "Виконайте два реалістичні завдання письмово, а потім промовте їх уголос. Завдання 1 (Формально — usted, 4–5 речень): турист біля вокзалу запитує: <code>Perdone, ¿cómo se va al centro histórico? ¿Está lejos a pie?</code>. Дайте ввічливий покроковий маршрут у стверджувальному імперативі usted (щонайменше 4 дієслова: siga, gire, cruce, pase, tome, coja, baje, suba; 2 орієнтири та 1 порядковий числівник). Завдання 2 (Неформально — <code>tú</code>, 4–5 речень): друг пише в чат: «Perdona, <code>¿hay una buena cafetería o un parque bonito cerca de tu casa?</code> <code>¿Cómo se va desde la parada?</code>». Поясніть дорогу в регістрі <code>tú</code> (імператив <code>tú</code> або Presente <code>tú</code>), додавши 1 сторону світу й вираз <code>a … minutos a pie</code>. Працюйте суворо в межах A1: без заперечного імператива, приєднаних займенників, tener que та <code>ir a + infinitivo</code>.",
+    "criteria": [
+      "У Завданні 1 використано щонайменше 4 правильні форми імператива usted без змішування з tú і з правильною орфографією (siga, cruce, coja).",
+      "У Завданні 1 включено щонайменше 2 вуличні орієнтири (semáforo, esquina, manzana, rotonda, paso de peatones) та 1 порядковий числівник (primer / segunda / tercer).",
+      "У Завданні 2 витримано послідовний регістр tú (імператив або Presente), додано 1 сторону світу (norte, sur, este, oeste) і відстань пішки (a … minutos a pie).",
+      "Дотримано меж A1: без заперечного імператива, приєднаних займенників, tener que або ir a + infinitivo."
+    ]
+  }
+}

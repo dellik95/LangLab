@@ -23,5 +23,7 @@ public sealed class DisabledPaymentGateway : IPaymentGateway
         CancellationToken cancellationToken = default) =>
         throw new InvalidOperationException("The billing portal is disabled because Stripe is not configured.");
 
+    public Task<bool> ConfirmDeletionCancellationAsync(string subscriptionId, string customerId, CancellationToken ct) => Task.FromResult(false);
+
     public bool VerifyWebhookSignature(string rawPayload, string? signatureHeader) => false;
 }

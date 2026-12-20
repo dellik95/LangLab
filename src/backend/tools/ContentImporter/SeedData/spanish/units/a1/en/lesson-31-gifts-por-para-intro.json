@@ -1,0 +1,781 @@
+{
+  "place": "Toledo, España",
+  "heroImage": "/images/cities/toledo.webp",
+  "estimatedMinutes": 45,
+  "xpReward": 90,
+  "objectives": [
+    "Name 18 everyday objects, tech accessories, travel essentials, and gifts in European Spanish (el <code>móvil</code>, el <code>portátil</code>, el cargador, los auriculares, la cartera, el paraguas, el recuerdo).",
+    "Express needs accurately using necesitar + noun and necesitar + infinitive with zero extra preposition.",
+    "Confidently distinguish the 4 core A1 uses of PARA (recipient, purpose + infinitive, intended use, deadline) from the 4 core A1 uses of POR (reason/thanks, price/exchange, communication channel, part of the day).",
+    "Pair para/por accurately with prepositional pronouns (para <code>mí</code>, para ti — never *para yo / *para <code>tú</code>) and handle tricky nouns (el paraguas → los paraguas, el reloj → los relojes).",
+    "Combine all Module 10 skills (L29–L31) in a final realistic shopping and gift-buying scenario in Spain."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "First Rules of PARA vs POR at Level A1 (The 4 + 4 Matrix)",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-market-spain.webp",
+        "caption": "At a gift, souvenir, and everyday-essentials shop in Spain: mastering when to choose para and when to choose por.",
+        "altText": "Colorful Spanish market and shop stall with souvenirs and goods"
+      },
+      "notes": [
+        "The prepositions <code>para</code> and <code>por</code> both frequently translate into English as 'for', which makes them one of the most famous grammar contrasts in Spanish. At A1, do not overload yourself with upper-level edge cases: master these 8 rock-solid core functions (4 for PARA and 4 for POR) that cover 90% of everyday situations.",
+        "<p>Choose PARA (arrow pointing FORWARD →) when answering 'For whom? In order to do what? Intended for what? By when?':</p><ol><li>Recipient (<code>Este perfume es para mi madre</code>, <code>Tengo un regalo para ti</code>)</li><li>Purpose / Goal — always <code>para + infinitive </code>(<code>Necesito una maleta grande para viajar</code>)</li><li>Intended use of an object (<code>Busco una mochila para el portátil</code>, <code>Un cargador para el móvil</code>)</li><li>Deadline (<code>Necesito este regalo para mañana</code>, <code>El paquete es para el viernes</code>).</li></ol>",
+        "<p>Choose POR when answering 'Because of / Thanks for what? For what price / in exchange for what? By what channel? What part of the day?':</p><ol><li>Reason &amp; Thanks (<code>¡Muchas gracias por tu ayuda!</code>, <code>Gracias por el regalo</code>, <code>Llevo paraguas por la lluvia</code>)</li><li>Price &amp; Exchange (<code>Compro estos auriculares por 25 euros</code>, <code>¿Puedo cambiar este reloj por el modelo negro?</code>)</li><li>Means / Communication channel, usually with zero article (<code>Hablo con mi hermana por teléfono</code>, <code>Envío el recibo por correo electrónico</code>)</li><li>Part of the day (<code>Estudio por la mañana y voy de compras por la tarde</code>).</li></ol><p><strong>Reminder:</strong> familiar <code>por favor</code> and <code>¿por qué? / porque</code> belong to the por family too!</p>",
+        "Grammar checks &amp; English traps: After <code>para</code> and <code>por</code>, personal pronouns take the prepositional forms <code>mí</code> (with tilde!) and 'ti' (no tilde!) — <mark>NEVER</mark> <code>*para yo</code> or <code>*para tú</code>. Compare intended use vs material: <code>una mochila para el portátil</code> (function → para) vs <code>una cartera de piel</code> (material → de). Because English uses 'for' across all of these ('a gift for Mom', 'thanks for the gift', 'buy it for 25 euros', 'need it for tomorrow'), always ask: recipient/purpose/use/deadline (PARA) or thanks/reason/price/channel/time of day (POR)?"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "#",
+            "PARA (arrow forward →)",
+            "PARA Example",
+            "POR (reason, exchange, channel, time)",
+            "POR Example"
+          ],
+          "rows": [
+            [
+              "1",
+              "Recipient",
+              "Un reloj para mi padre.",
+              "Reason / Thanks",
+              "¡Gracias por el reloj!"
+            ],
+            [
+              "2",
+              "Purpose (+ infinitive)",
+              "Necesito auriculares para escuchar música.",
+              "Price / Exchange",
+              "Compro los auriculares por 25 euros."
+            ],
+            [
+              "3",
+              "Intended use of an object",
+              "Una mochila para el portátil.",
+              "Communication channel",
+              "Envío el recibo por correo electrónico."
+            ],
+            [
+              "4",
+              "Deadline",
+              "Necesito el regalo para mañana.",
+              "Part of the day",
+              "Hago compras por la tarde."
+            ]
+          ],
+          "readingColumns": [
+            2,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Compro esta cartera de piel por 45 euros para mi hermano.",
+          "I am buying this leather wallet for 45 euros for my brother.",
+          "",
+          ""
+        ],
+        [
+          "Muchas gracias por la tarjeta postal de Bilbao.",
+          "Thank you very much for the postcard from Bilbao.",
+          "",
+          ""
+        ],
+        [
+          "Necesito un paraguas pequeño para el viaje para mañana.",
+          "I need a small umbrella for the trip by tomorrow.",
+          "",
+          ""
+        ],
+        [
+          "¿Me envías la foto del regalo por correo electrónico por la tarde?",
+          "Will you send me the photo of the gift by email in the afternoon?",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Three Classic PARA / POR Traps",
+        "body": "1) Thanks <mark>ALWAYS</mark> takes POR: <code>Gracias por tu ayuda</code> (never <code>*gracias para</code>). 2) Price <mark>ALWAYS</mark> takes POR: <code>por 25 euros</code> (never <code>*para 25 euros</code>). 3) After prepositions always use <code>para mí / para ti</code> (never <code>*para yo / *para tú</code>)."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "The Verb NECESITAR & Key Everyday Noun Notes in Spain",
+      "notes": [
+        "<p>When shopping or packing for a trip, the core verb for expressing needs is the regular <code>-ar</code> verb 'necesitar' (to need). It works with two effortless structures:</p><ol><li>necesitar + noun (<code>Necesito un cargador nuevo</code>, <code>Necesitamos crema solar para la playa</code>)</li><li>necesitar + infinitive (<code>Necesito comprar un regalo para mi padre</code>, <code>¿Necesitáis cambiar este portátil?</code>).</li></ol>",
+        "Key grammar warning for necesitar: put ZERO preposition between 'necesitar' and the following infinitive — never <code>de</code>, 'a', or <code>que</code>! Also do not confuse it with gustar-type verbs: 'necesitar' is a regular personal verb, so always say <code>Necesito un paraguas</code> (<mark>NEVER</mark> <code>*Me necesito un paraguas</code> or <code>*Necesito de comprar</code>!).",
+        "<p>Four essential Spain noun details:</p><ol><li><code>el paraguas</code> (umbrella) ends in <code>-as</code>, yet it is MASCULINE and stays identical in singular and plural: <code>el paraguas → los paraguas</code> (so <code>un paraguas negro</code>, never <code>*una paraguas negra</code>!)</li><li><code>el portátil</code> (laptop) and <code>el móvil</code> (mobile phone) are the standard everyday Spain words (vs Latin American <code>la laptop</code> and <code>el celular</code>)</li><li><code>el reloj</code> (watch/clock) is masculine with plural <code>los relojes</code> <code>/reˈlo.xes/</code></li><li><code>la cartera</code> in Spain means 'wallet' (for cash and cards), whereas a handbag is <code>el bolso</code> and a backpack is <code>la mochila</code>.</li></ol>",
+        "Also watch the written accent on 'enviar' (to send): in the present tense, stress falls on <code>í</code> in the four boot forms — <code>envío, envías, envía, envían</code> — while <code>enviamos, enviáis</code> have no accent on 'i'!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "necesitar",
+            "+ noun",
+            "+ infinitive (no preposition!)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "necesito",
+              "Necesito una maleta nueva.",
+              "Necesito comprar un regalo."
+            ],
+            [
+              "tú",
+              "necesitas",
+              "¿Necesitas un cargador?",
+              "¿Necesitas enviar una postal?"
+            ],
+            [
+              "él / ella / usted",
+              "necesita",
+              "Ana necesita unos auriculares.",
+              "Ana necesita pagar con tarjeta."
+            ],
+            [
+              "nosotros / nosotras",
+              "necesitamos",
+              "Necesitamos un paraguas.",
+              "Necesitamos buscar recuerdos."
+            ],
+            [
+              "vosotros / vosotras",
+              "necesitáis",
+              "¿Necesitáis crema solar?",
+              "¿Necesitáis cambiar el reloj?"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "necesitan",
+              "Mis padres necesitan las llaves.",
+              "Ellos necesitan viajar mañana."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Necesito comprar un regalo bonito para mi madre.",
+          "I need to buy a nice gift for my mother.",
+          "",
+          ""
+        ],
+        [
+          "En Bilbao llueve a menudo: necesito un paraguas negro por la lluvia.",
+          "In Bilbao it rains often: I need a black umbrella because of the rain.",
+          "",
+          ""
+        ],
+        [
+          "¿Necesitáis crema solar para la playa o ya tenéis en casa?",
+          "Do you all (Spain) need sunscreen for the beach or do you already have some at home?",
+          "",
+          ""
+        ],
+        [
+          "Envío el recibo por correo electrónico.",
+          "I send the receipt by email.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Masculine 'el paraguas' & Bare Infinitive After 'necesitar'",
+        "body": "Remember both rules together: <code>el paraguas → los paraguas</code> is always masculine (<code>un paraguas negro</code>), and 'necesitar' takes a bare infinitive directly with no <code>de</code> or 'a': <code>Necesito comprar un paraguas</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Vocabulary: Everyday Objects, Tech & Gifts (18 Words)",
+      "notes": [
+        "Learn 18 practical words for your daily bag, travel, and gift shopping in Spain with articles, es-ES IPA, and natural examples.",
+        "Practice the Spain interdental [θ] in 'necesitar' <code>/ne.θe.siˈtaɾ/</code> and final [x] in <code>el reloj</code> <code>/reˈlox/</code> (plural <code>los relojes</code> <code>/reˈlo.xes/</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Español (with article)",
+            "English",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la cartera",
+              "wallet (Spain)",
+              "noun f.",
+              "/kaɾˈte.ɾa/",
+              "Esta cartera de piel cuesta 35 euros."
+            ],
+            [
+              "las llaves (sg. la llave)",
+              "keys",
+              "noun f. pl.",
+              "/ˈʝa.βes/",
+              "Siempre llevo las llaves en la mochila."
+            ],
+            [
+              "el móvil",
+              "mobile phone (Spain)",
+              "noun m.",
+              "/ˈmo.βil/",
+              "Necesito una funda para el móvil."
+            ],
+            [
+              "el cargador",
+              "charger",
+              "noun m.",
+              "/kaɾ.ɣaˈðoɾ/",
+              "¿Tienes un cargador para este portátil?"
+            ],
+            [
+              "el portátil",
+              "laptop (Spain)",
+              "noun m.",
+              "/poɾˈta.til/",
+              "Este portátil cuesta 650 euros."
+            ],
+            [
+              "los auriculares",
+              "headphones / earbuds",
+              "noun m. pl.",
+              "/aw.ɾi.kuˈla.ɾes/",
+              "Uso los auriculares para escuchar música."
+            ],
+            [
+              "la mochila",
+              "backpack",
+              "noun f.",
+              "/moˈtʃi.la/",
+              "Llevo el portátil en mi mochila azul."
+            ],
+            [
+              "la maleta",
+              "suitcase",
+              "noun f.",
+              "/maˈle.ta/",
+              "Necesito una maleta grande para viajar."
+            ],
+            [
+              "el paraguas (pl. los paraguas)",
+              "umbrella",
+              "noun m.",
+              "/paˈɾa.ɣwas/",
+              "En Bilbao siempre llevo un paraguas."
+            ],
+            [
+              "el reloj (pl. los relojes)",
+              "watch / clock",
+              "noun m.",
+              "/reˈlox/",
+              "Compro un reloj elegante para mi padre."
+            ],
+            [
+              "el perfume",
+              "perfume",
+              "noun m.",
+              "/peɾˈfu.me/",
+              "Este perfume es para mi hermana."
+            ],
+            [
+              "el libro",
+              "book",
+              "noun m.",
+              "/ˈli.βɾo/",
+              "Un buen libro es un regalo perfecto."
+            ],
+            [
+              "el regalo",
+              "gift / present",
+              "noun m.",
+              "/reˈɣa.lo/",
+              "Busco un regalo especial para mañana."
+            ],
+            [
+              "la tarjeta postal",
+              "postcard",
+              "noun f.",
+              "/taɾˈxe.ta posˈtal/",
+              "Envío una tarjeta postal de Bilbao."
+            ],
+            [
+              "el recuerdo",
+              "souvenir, memory",
+              "noun m.",
+              "/reˈkweɾ.ðo/",
+              "Compro un recuerdo de España para mis amigos."
+            ],
+            [
+              "la crema solar",
+              "sunscreen / sunblock",
+              "noun f.",
+              "/ˈkɾe.ma soˈlaɾ/",
+              "Necesitamos crema solar para el verano."
+            ],
+            [
+              "necesitar",
+              "to need",
+              "verb",
+              "/ne.θe.siˈtaɾ/",
+              "Necesito comprar auriculares nuevos."
+            ],
+            [
+              "enviar (envío, envías…)",
+              "to send",
+              "verb",
+              "/emˈbjaɾ/",
+              "Envío el recibo por correo electrónico."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Tech & Souvenirs in European Spanish (es-ES)",
+        "body": "In Spain, a mobile phone is <code>el móvil</code>, a laptop is <code>el portátil</code>, and a travel souvenir is <code>el recuerdo</code> (literally 'memory', though 'suvenir' is also understood). Modern Spanish shops frequently ask whether you want your receipt <code>por correo electrónico</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 1: At a Gift Shop in Casco Viejo (Bilbao)",
+      "notes": [
+        "Dmytro shops for a birthday present for his mother and souvenirs for his friends from Ukraine in an Old Town gift shop.",
+        "Track the clear contrast between <code>para mi madre / para mis amigos</code> (recipient) and <code>por 55 euros / por 2 euros / por 12 euros</code> (price), <code>por correo electrónico</code> (channel), and <code>gracias por tu ayuda</code> (thanks)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dependienta",
+          "target": "¡Hola, buenos días! ¿Buscas un regalo o un recuerdo de Bilbao?",
+          "translation": "Hi, good morning! Are you looking for a gift or a souvenir from Bilbao?",
+          "note": "el regalo (gift) vs el recuerdo (souvenir)"
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "¡Hola! Busco varias cosas. Primero necesito un regalo para mi madre porque su cumpleaños es mañana.",
+          "translation": "Hi! I'm looking for several things. First, I need a gift for my mother because her birthday is tomorrow.",
+          "note": "necesito + noun; para mi madre (recipient)"
+        },
+        {
+          "speaker": "Dependienta",
+          "target": "¡Qué bien! ¿Qué prefieres? Tenemos carteras de piel, perfumes y relojes muy bonitos.",
+          "translation": "How lovely! What do you prefer? We have leather wallets, perfumes, and very nice watches.",
+          "note": "plural el reloj → los relojes; de piel (leather)"
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "¿Cuánto cuesta esta cartera roja y cuánto cuesta aquel reloj plateado?",
+          "translation": "How much is this red wallet and how much is that silver watch over there?",
+          "note": "demonstratives esta (near) and aquel (far)"
+        },
+        {
+          "speaker": "Dependienta",
+          "target": "La cartera roja cuesta 48 euros y el reloj cuesta 130 euros. También tenemos este perfume por 55 euros.",
+          "translation": "The red wallet costs 48 euros and the watch costs 130 euros. We also have this perfume for 55 euros.",
+          "note": "por 55 euros — por for price!"
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Me gusta mucho la cartera roja para mi madre. Además, necesito unas tarjetas postales y un recuerdo pequeño para mis amigos de Ucrania.",
+          "translation": "I really like the red wallet for my mother. Also, I need some postcards and a small souvenir for my friends from Ukraine.",
+          "note": "para mi madre, para mis amigos (recipients)"
+        },
+        {
+          "speaker": "Dependienta",
+          "target": "Aquí tienes las tarjetas postales por 2 euros cada una y estos recuerdos de Bilbao por 12 euros.",
+          "translation": "Here are the postcards for 2 euros each and these Bilbao souvenirs for 12 euros.",
+          "note": "por 2 euros / por 12 euros (price/exchange)"
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Perfecto. Compro la cartera roja, tres tarjetas postales y dos recuerdos. ¿Se puede pagar con tarjeta?",
+          "translation": "Perfect. I'm buying the red wallet, three postcards, and two souvenirs. Can I pay by card?",
+          "note": "L30 review: <code>¿Se puede pagar con tarjeta?</code>"
+        },
+        {
+          "speaker": "Dependienta",
+          "target": "Sí, claro. En total son 78 euros. ¿Quieres el recibo en papel o por correo electrónico?",
+          "translation": "Yes, of course. The total is 78 euros. Do you want the receipt on paper or by email?",
+          "note": "por correo <code>electrónico</code> — communication channel with zero article"
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Por correo electrónico, por favor. ¡Muchas gracias por tu ayuda!",
+          "translation": "By email, please. Thank you very much for your help!",
+          "note": "gracias por tu ayuda — thanks always takes por"
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "POR and PARA in the Same Sentence",
+        "body": "Both prepositions regularly sit side by side: <code>Compro esta cartera por 48 euros (price → por) para mi madre (recipient → para)</code>. Check each phrase's function independently!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 2: Packing for a Trip with a Friend",
+      "notes": [
+        "Dmytro and his friend Nerea list the items they need to buy for an upcoming trip and plan to go shopping in the afternoon.",
+        "Spot <code>necesito comprar</code> (no preposition!), <code>para el portátil / para la playa</code> (intended use), <code>para escuchar música / para viajar</code> (purpose + infinitive), <code>por 95 euros</code> (price), <code>por la tarde</code> (part of the day), and <code>por teléfono</code> (channel)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Nerea",
+          "target": "Dmytro, ¿qué necesitas comprar esta tarde para el viaje?",
+          "translation": "Dmytro, what do you need to buy this afternoon for the trip?",
+          "note": "necesitas comprar (no preposition!) + para el viaje (intended use)"
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Necesito una mochila nueva para el portátil y unos auriculares para escuchar música en el tren. También necesito un cargador nuevo porque mi cargador no funciona bien.",
+          "translation": "I need a new backpack for my laptop and headphones to listen to music on the train. I also need a new charger because my charger doesn't work well.",
+          "note": "para el <code>portátil</code> (intended use) + para escuchar (purpose + infinitive)"
+        },
+        {
+          "speaker": "Nerea",
+          "target": "¿Y tienes paraguas y crema solar?",
+          "translation": "And do you have an umbrella and sunscreen?",
+          "note": "paraguas (masc.) and crema solar (fem.)"
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Tengo un paraguas negro en casa, pero necesito comprar crema solar para la playa. ¿Y tú necesitas algo?",
+          "translation": "I have a black umbrella at home, but I need to buy sunscreen for the beach. And do you need anything?",
+          "note": "un paraguas negro (masculine!); para la playa (intended use)"
+        },
+        {
+          "speaker": "Nerea",
+          "target": "Sí, necesito una maleta mediana para viajar el viernes. En la tienda del centro venden una maleta azul muy resistente por 95 euros.",
+          "translation": "Yes, I need a medium suitcase to travel on Friday. At the shop downtown they sell a very sturdy blue suitcase for 95 euros.",
+          "note": "para viajar (purpose) + por 95 euros (price)"
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "¡Qué buen precio! ¿Vamos a la tienda por la tarde, después de comer?",
+          "translation": "What a great price! Shall we go to the store in the afternoon, after lunch?",
+          "note": "por la tarde — part of the day"
+        },
+        {
+          "speaker": "Nerea",
+          "target": "¡Vale, genial! Te llamo por teléfono a las cinco.",
+          "translation": "Okay, great! I'll call you on the phone at five.",
+          "note": "por <code>teléfono</code> — communication channel without article"
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "All 8 PARA & POR Functions in Action",
+        "body": "Together, these two dialogues illustrate all 4 PARA uses (para mi madre, para viajar, para el <code>portátil</code>, para <code>mañana</code>) and all 4 POR uses (gracias por tu ayuda, por 55 euros, por <code>teléfono</code> / correo <code>electrónico</code>, por la tarde). Read both aloud and notice each preposition!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la cartera / las llaves",
+      "el móvil / el cargador / el portátil",
+      "los auriculares",
+      "la mochila / la maleta",
+      "el paraguas (los paraguas)",
+      "el reloj (los relojes)",
+      "el perfume / el libro / el regalo",
+      "la tarjeta postal / el recuerdo",
+      "la crema solar",
+      "necesitar + noun / infinitive",
+      "para (recipient, purpose, use, deadline)",
+      "por (thanks, price, channel, part of day)"
+    ],
+    "gaps": [
+      {
+        "prompt": "Este reloj negro es ___ mi padre.",
+        "solution": "para",
+        "accepted": [
+          "para"
+        ],
+        "hint": "<code>mi padre</code> is the recipient of the gift.",
+        "explanation": "A gift recipient always requires the preposition <code>para</code> (<code>para mi padre</code>)."
+      },
+      {
+        "prompt": "¡Muchas gracias ___ el regalo, es precioso!",
+        "solution": "por",
+        "accepted": [
+          "por"
+        ],
+        "hint": "Which preposition always follows <code>gracias</code> in Spanish?",
+        "explanation": "Gratitude and reason always require <code>por</code> (<code>gracias por el regalo</code>)."
+      },
+      {
+        "prompt": "Compro estos auriculares nuevos ___ 30 euros.",
+        "solution": "por",
+        "accepted": [
+          "por"
+        ],
+        "hint": "'30 euros' is the price (money exchanged for an item).",
+        "explanation": "Price and exchange always take <code>por</code> (<code>por 30 euros</code>)."
+      },
+      {
+        "prompt": "Necesito una maleta grande ___ viajar el lunes.",
+        "solution": "para",
+        "accepted": [
+          "para"
+        ],
+        "hint": "The infinitive 'viajar' follows — expressing the purpose of buying the suitcase.",
+        "explanation": "Purpose followed by an infinitive always takes <code>para</code> (<code>para viajar</code>)."
+      },
+      {
+        "prompt": "Envío el recibo ___ correo electrónico.",
+        "solution": "por",
+        "accepted": [
+          "por"
+        ],
+        "hint": "<code>correo electrónico</code> is a means / communication channel.",
+        "explanation": "Communication channels always take <code>por</code> with no article (<code>por correo electrónico</code>, <code>por teléfono</code>)."
+      },
+      {
+        "prompt": "Esta tarjeta postal es para ___, ¿verdad? (me)",
+        "solution": "mí",
+        "accepted": [
+          "mí"
+        ],
+        "hint": "Which pronoun form for <code>I / me</code> goes after a preposition like <code>para</code>? Don't forget the tilde!",
+        "explanation": "After prepositions, <code>yo</code> becomes <code>mí</code> with a mandatory written accent (<code>para mí</code>)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "In the afternoon I need to buy a backpack for the laptop.",
+        "solution": "Por la tarde necesito comprar una mochila para el portátil.",
+        "accepted": [
+          "Por la tarde necesito comprar una mochila para el portátil.",
+          "Por la tarde, necesito comprar una mochila para el portátil.",
+          "Necesito comprar una mochila para el portátil por la tarde."
+        ],
+        "hint": "Part of the day (<code>por la tarde</code>), <code>necesitar + infinitive</code> with no preposition, intended use (<code>para el portátil</code>).",
+        "explanation": "<code>Por la tarde necesito comprar una mochila para el portátil.</code> combines <code>por la tarde</code>, bare infinitive <code>comprar</code>, and <code>para el portátil</code>."
+      },
+      {
+        "prompt": "Thank you very much for the leather wallet and the perfume!",
+        "solution": "¡Muchas gracias por la cartera de piel y el perfume!",
+        "accepted": [
+          "¡Muchas gracias por la cartera de piel y el perfume!",
+          "Muchas gracias por la cartera de piel y el perfume.",
+          "Muchas gracias por la cartera de piel y el perfume!",
+          "¡Muchas gracias por la cartera de cuero y el perfume!",
+          "Muchas gracias por la cartera de cuero y el perfume."
+        ],
+        "hint": "Thanks always takes <code>por</code> (<code>gracias por</code>); in Spain wallet = <code>la cartera</code>, leather = <code>de piel</code>.",
+        "explanation": "<code>Muchas gracias por la cartera de piel y el perfume.</code> — gratitude always requires <code>por</code>."
+      },
+      {
+        "prompt": "I am buying this watch for 120 euros for my father.",
+        "solution": "Compro este reloj por 120 euros para mi padre.",
+        "accepted": [
+          "Compro este reloj por 120 euros para mi padre.",
+          "Compro este reloj por ciento veinte euros para mi padre."
+        ],
+        "hint": "Price → <code>por 120 euros</code>; recipient → <code>para mi padre</code>; <code>el reloj</code> is masculine.",
+        "explanation": "<code>Compro este reloj por 120 euros para mi padre.</code> clearly contrasts price (<code>por</code>) and recipient (<code>para</code>)."
+      },
+      {
+        "prompt": "I need to buy a black umbrella for the trip by tomorrow.",
+        "solution": "Necesito comprar un paraguas negro para el viaje para mañana.",
+        "accepted": [
+          "Necesito comprar un paraguas negro para el viaje para mañana."
+        ],
+        "hint": "<code>necesito comprar</code> with no <code>de</code>; <code>el paraguas</code> is masculine (<code>un paraguas negro</code>); intended use and deadline both take <code>para</code>.",
+        "explanation": "<code>Necesito comprar un paraguas negro para el viaje para mañana.</code> uses masculine <code>un paraguas negro</code> plus two <code>para</code> functions."
+      },
+      {
+        "prompt": "This souvenir is for you, and the headphones are for me.",
+        "solution": "Este recuerdo es para ti y los auriculares son para mí.",
+        "accepted": [
+          "Este recuerdo es para ti y los auriculares son para mí.",
+          "Este recuerdo es para ti, y los auriculares son para mí."
+        ],
+        "hint": "Recipient → <code>para ti</code> (no tilde!) and <code>para mí</code> (with tilde!).",
+        "explanation": "<code>Este recuerdo es para ti y los auriculares son para mí.</code> — 'ti' never has a tilde, while <code>mí</code> requires one."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "A1 Matrix: PARA (4 Uses) vs POR (4 Uses) & NECESITAR",
+      "items": [
+        {
+          "term": "PARA — recipient (para mi madre / para mí / para ti)",
+          "meaning": "who a gift or item is for (accented mí, unaccented ti)"
+        },
+        {
+          "term": "PARA + infinitive (para viajar / para escuchar música)",
+          "meaning": "purpose / goal ('in order to…')"
+        },
+        {
+          "term": "PARA — intended use (una mochila para el portátil)",
+          "meaning": "what an object is designed for (vs material 'de piel')"
+        },
+        {
+          "term": "PARA — deadline (para mañana / para el lunes)",
+          "meaning": "due date / deadline ('by tomorrow / by Monday')"
+        },
+        {
+          "term": "POR — reason & thanks (gracias por… / por la lluvia)",
+          "meaning": "what you thank someone for or the cause/reason"
+        },
+        {
+          "term": "POR — price & exchange (por 25 euros / cambiar por la azul)",
+          "meaning": "price paid or item swapped in exchange"
+        },
+        {
+          "term": "POR — channel & part of day (por teléfono / por correo / por la tarde)",
+          "meaning": "means of communication (no article) and period of the day"
+        },
+        {
+          "term": "necesitar + noun / bare infinitive (no preposition!)",
+          "meaning": "to need something or to do something (Necesito comprar…, never *de comprar)"
+        }
+      ]
+    },
+    {
+      "title": "Everyday Objects, Gadgets & Gifts (Spain)",
+      "items": [
+        {
+          "term": "la cartera · las llaves",
+          "meaning": "wallet (Spain) · keys"
+        },
+        {
+          "term": "el móvil · el portátil · el cargador",
+          "meaning": "mobile phone · laptop · charger"
+        },
+        {
+          "term": "los auriculares",
+          "meaning": "headphones / earbuds"
+        },
+        {
+          "term": "la mochila · la maleta",
+          "meaning": "backpack · suitcase"
+        },
+        {
+          "term": "el paraguas (pl. los paraguas)",
+          "meaning": "umbrella (masculine!)"
+        },
+        {
+          "term": "el reloj (pl. los relojes)",
+          "meaning": "watch / clock"
+        },
+        {
+          "term": "el perfume · el libro · el regalo",
+          "meaning": "perfume · book · gift / present"
+        },
+        {
+          "term": "la tarjeta postal · el recuerdo · la crema solar · enviar",
+          "meaning": "postcard · souvenir · sunscreen · to send (envío)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the right preposition pair: Muchas gracias ___ tu ayuda; compro este reloj ___ mi padre.",
+      "options": [
+        "para / por",
+        "por / para",
+        "por / por",
+        "para / para"
+      ],
+      "answer": 1,
+      "why": "Thanks always requires 'por' ('gracias por tu ayuda'), while a gift recipient requires 'para' ('para mi padre')."
+    },
+    {
+      "prompt": "Choose the right preposition pair: Necesitamos la maleta grande ___ viajar a Italia y la necesitamos ___ mañana.",
+      "options": [
+        "para / para",
+        "por / para",
+        "para / por",
+        "por / por"
+      ],
+      "answer": 0,
+      "why": "Both functions belong to 'para': purpose + infinitive ('para viajar') and deadline ('para mañana')."
+    },
+    {
+      "prompt": "Choose the right preposition pair: Envío el recibo ___ correo electrónico y compro los auriculares ___ 25 euros.",
+      "options": [
+        "para / por",
+        "por / para",
+        "por / por",
+        "para / para"
+      ],
+      "answer": 2,
+      "why": "Both functions take 'por': communication channel ('por correo electrónico') and price/exchange ('por 25 euros')."
+    },
+    {
+      "prompt": "Choose the right preposition for intended use: Necesito una mochila resistente ___ el portátil.",
+      "options": [
+        "por",
+        "a",
+        "en",
+        "para"
+      ],
+      "answer": 3,
+      "why": "The intended use of an object ('a backpack for the laptop') takes 'para' ('para el portátil')."
+    },
+    {
+      "prompt": "Choose the grammatically correct sentence with necesitar and paraguas:",
+      "options": [
+        "Necesito de comprar una paraguas negra para yo.",
+        "Me necesito comprar un paraguas negro para mí.",
+        "Necesito comprar un paraguas negro para mí.",
+        "Necesito comprar una paraguas negro para mí."
+      ],
+      "answer": 2,
+      "why": "'necesitar' takes a bare infinitive with no 'de' and is not reflexive; 'el paraguas' is masculine ('un paraguas negro'); after 'para', use accented 'mí'."
+    },
+    {
+      "prompt": "Identify the preposition function in 'Cambio esta camisa por la azul':",
+      "options": [
+        "exchange (POR)",
+        "recipient (PARA)",
+        "deadline (PARA)",
+        "communication channel (POR)"
+      ],
+      "answer": 0,
+      "why": "Exchanging one item for another ('cambiar … por …') is one of the four core A1 functions of 'por'."
+    },
+    {
+      "prompt": "Choose the correct sentence using vosotros and the right prepositions:",
+      "options": [
+        "¿Vosotros necesitáis de comprar recuerdos por vuestra familia?",
+        "¿Vosotros necesitáis comprar recuerdos para vuestra familia?",
+        "¿Vosotros necesitais comprar recuerdos para vuestra familia?",
+        "¿Vosotros os necesitáis comprar recuerdos para vuestra familia?"
+      ],
+      "answer": 1,
+      "why": "Vosotros of 'necesitar' takes an accent ('necesitáis'), followed directly by an infinitive with no 'de', and the recipient 'vuestra familia' takes 'para'."
+    }
+  ],
+  "mission": {
+    "title": "Module 10 Capstone Scenario: Shopping & Gifts Before a Trip",
+    "prompt": "Imagine you are in Spain preparing for a trip and a loved one's birthday. Write a cohesive paragraph or mini-dialogue (9–11 sentences) and read it aloud, bringing together all three lessons of Module 10 (L29–L31): clothes and fitting, prices and checkout, plus everyday items, gifts, and the POR / PARA contrast.",
+    "criteria": [
+      "From L29: named at least 2 clothing or footwear items with agreed colors, mentioned your size (la talla or el número), and evaluated fit using quedar (+ demasiado or bien/perfecto).",
+      "From L30: used at least one ¿Qué? / ¿Cuál? question, one el/la/los/las + adjective / de phrase (without uno), a price over 100 €, and a payment/receipt detail (con tarjeta / en efectivo + el recibo).",
+      "From L31: named at least 3 everyday items or gifts (portátil, cargador, mochila, cartera, reloj, perfume, paraguas, recuerdo…) and used necesitar + noun / infinitive (without de).",
+      "POR / PARA contrast: included at least 2 distinct PARA functions (recipient, purpose, intended use, or deadline) and 2 distinct POR functions (thanks/reason, price/exchange, channel, or part of the day)."
+    ]
+  }
+}

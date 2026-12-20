@@ -1,7 +1,7 @@
 import { rxResource } from '@angular/core/rxjs-interop';
 import { SessionStore } from '../../../core/session/session.store';
 import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
-import { Component, computed, inject, linkedSignal } from '@angular/core';
+import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { StudyPlanApi } from '../../../core/ai/study-plan-api.service';
@@ -49,10 +49,10 @@ export class AiStudyPlanPage {
   private readonly context = aiContext(this.language);
 
   protected readonly levels = this.languageStore.levels;
-  protected readonly minuteOptions = this.languageStore.dailyMinutes;
+  protected readonly minuteOptions = signal<readonly number[]>([10, 15, 20, 30, 45]).asReadonly();
 
   protected readonly selectedLevel = this.languageStore.levelSelection(true);
-  protected readonly selectedMinutes = this.languageStore.dailyMinutesSelection();
+  protected readonly selectedMinutes = signal<number>(15);
   protected readonly focusGoal = this.context.local('');
 
   private readonly content = rxResource({

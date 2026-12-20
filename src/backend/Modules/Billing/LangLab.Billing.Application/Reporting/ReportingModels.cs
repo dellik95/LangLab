@@ -1,3 +1,4 @@
+using LangLab.Billing.Contracts;
 namespace LangLab.Billing.Application;
 
 public sealed record BillingPlanDto(
@@ -13,7 +14,7 @@ public sealed record BillingPlanDto(
     bool RequiresQuote)
 {
     public IReadOnlyDictionary<string, bool> Entitlements =>
-        LangLab.BuildingBlocks.Domain.Constants.PlanEntitlementMatrix.ResolveEntitlements(Code);
+        LangLab.Billing.Contracts.PlanEntitlementMatrix.ResolveEntitlements(Code);
 }
 
 public sealed record AdminBillingOverviewDto(

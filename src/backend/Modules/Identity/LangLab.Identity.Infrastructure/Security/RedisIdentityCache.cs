@@ -1,14 +1,13 @@
 using LangLab.BuildingBlocks.Infrastructure.Caching;
-using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Logging;
 
 namespace LangLab.Identity.Infrastructure.Security;
 
-public sealed class RedisIdentityCache(IConfiguration configuration, ILogger<RedisIdentityCache> logger)
-    : RedisGenerationStore(configuration, logger, configuration["IdentityCache:Prefix"] ?? "langlab:identity:v1",
-        TimeSpan.FromMinutes(10))
+public sealed class RedisIdentityCache(IOptions<IdentityCacheOptions> settings, ILogger<RedisIdentityCache> logger)
+    : RedisGenerationStore(settings.Value, logger, TimeSpan.FromSeconds(settings.Value.SnapshotSeconds))
 {
-    internal static readonly TimeSpan SnapshotLifetime = TimeSpan.FromSeconds(30);
+    internal readonly TimeSpan SnapshotLifetime = TimeSpan.FromSeconds(settings.Value.SnapshotSeconds);
 
     internal Task<string?> SnapshotKeyAsync(string scope, Guid userId, CancellationToken ct) =>
         ReadGenerationAsync($"{scope}:{userId:N}", ct);

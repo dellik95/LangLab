@@ -1,0 +1,890 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 45,
+  "xpReward": 90,
+  "objectives": [
+    "Упевнено вживати всі шість зворотних займенників (<code>me</code>, <code>te</code>, <code>se</code>, <code>nos</code>, <code>os</code>, <code>se</code>) у правильній позиції перед дієсловом, зокрема у запереченні та питаннях.",
+    "Правильно відмінювати регулярні (levantarse, ducharse, lavarse, peinarse, quedarse) та коренезмінні (despertarse, acostarse, dormirse, vestirse) зворотні дієслова.",
+    "Вживати означений артикль (а не присвійне слово!) із частинами тіла та розрізняти зворотні й незворотні пари (lavar/lavarse, dormir/dormirse).",
+    "Складати зв’язну розповідь про свій повний розпорядок дня з por la <code>mañana</code> / por la tarde / por la noche, temprano / tarde та конекторами послідовності."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Зворотні дієслова (-se) та зворотні займенники",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-daily-routine.webp",
+        "caption": "Зворотні дієслова описують щоденні дії особистої рутини, спрямовані на самого себе",
+        "altText": "Ілюстрація щоденного розпорядку дня в Іспанії зі зворотними дієсловами"
+      },
+      "notes": [
+        "Зворотне дієслово (verbo reflexivo) позначає дію, яку людина виконує над самою собою або яка виражає перехід у новий стан. В інфінітиві воно завжди закінчується на частку -se: levantarse (вставати), ducharse (приймати душ), vestirse (одягатися), despertarse (прокидатися), dormirse (засинати), quedarse (залишатися). Перший приклад ти вже знаєш із Уроку 4 — llamarse (Me llamo...).",
+        "<p>Алгоритм відмінювання складається з трьох кроків:</p><ol><li>зніми -se з кінця інфінітива (levantarse → levantar)</li><li>підбери зворотний займенник для потрібної особи (yo → me, <code>tú</code> → te, <code>él</code>/ella/usted → se, nosotros/as → nos, vosotros/as → os, ellos/ellas/ustedes → se) і постав його ПЕРЕД відміняним дієсловом</li><li>провідміняй саме дієслово за правилами попередніх уроків, зберігаючи правило «чобітка» для despertarse (e→ie), acostarse (o→ue), dormirse (o→ue) та vestirse (e→i).</li></ol>",
+        "У заперечних реченнях частка no (або nunca) завжди стоїть ПЕРЕД зворотним займенником — ніколи не розривай пару «займенник + дієслово»! Правильно: <code>No me levanto temprano</code>, <code>Nunca me acuesto temprano</code>. Зверни увагу на займенник для vosotros — це <code>os</code> (без літери v, ніколи не <code>vos</code>): <code>¿Os levantáis temprano?</code>, <code>¿Os quedáis en casa?</code>. Займенник se обслуговує обидві треті особи (<code>él</code>/ella/usted та ellos/ellas/ustedes).",
+        "Для україномовних сенс зворотних дієслів інтуїтивно зрозумілий («вмиваюся» = me lavo, «одягаюся» = me visto), але потрібно виробити дві нові звички: ставити займенник ПЕРЕД дієсловом (неправильно: Levanto me / Duchose → правильно: Me levanto / Se ducha) і змінювати його за кожною особою, а не ставити se всюди (неправильно: Yo se levanto / Nosotros se duchamos → правильно: Me levanto / Nos duchamos)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "Займенник",
+            "LEVANTARSE (прав. -ar)",
+            "DESPERTARSE (e→ie)",
+            "ACOSTARSE (o→ue)",
+            "VESTIRSE (e→i)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "me",
+              "me levanto",
+              "me despierto",
+              "me acuesto",
+              "me visto"
+            ],
+            [
+              "tú",
+              "te",
+              "te levantas",
+              "te despiertas",
+              "te acuestas",
+              "te vistes"
+            ],
+            [
+              "él / ella / usted",
+              "se",
+              "se levanta",
+              "se despierta",
+              "se acuesta",
+              "se viste"
+            ],
+            [
+              "nosotros / nosotras",
+              "nos",
+              "nos levantamos",
+              "nos despertamos",
+              "nos acostamos",
+              "nos vestimos"
+            ],
+            [
+              "vosotros / vosotras",
+              "os",
+              "os levantáis",
+              "os despertáis",
+              "os acostáis",
+              "os vestís"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "se",
+              "se levantan",
+              "se despiertan",
+              "se acuestan",
+              "se visten"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me despierto temprano, me ducho y me visto.",
+          "Я прокидаюся рано, приймаю душ і одягаюся.",
+          "",
+          ""
+        ],
+        [
+          "¿Vosotros os acostáis tarde normalmente?",
+          "Ви (друзі) зазвичай лягаєте спати пізно?",
+          "",
+          ""
+        ],
+        [
+          "No me maquillo nunca, pero me peino siempre.",
+          "Я ніколи не фарбуюся, але завжди розчісуюся.",
+          "",
+          ""
+        ],
+        [
+          "Por la mañana me despierto temprano, pero no me levanto enseguida.",
+          "Вранці я прокидаюся рано, але не встаю одразу.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Три золоті правила зворотних дієслів",
+        "body": "1) Займенник завжди ПЕРЕД дієсловом (me levanto, os <code>acostáis</code>). 2) Частка <code>no</code> завжди ПЕРЕД займенником (No me acuesto, ніколи не <code>Me no acuesto</code>). 3) Для vosotros займенник — <code>os</code>, а в nosotros і vosotros правило «чобітка» не діє (nos acostamos, os <code>despertáis</code>)."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Частини тіла з означеним артиклем та контраст зворотних і звичайних дієслів",
+      "notes": [
+        "В іспанській мові після зворотного дієслова з частинами тіла та волоссям завжди вживається означений артикль (<code>el</code>, <code>la</code>, <code>los</code>, <code>las</code>), а <strong>НЕ</strong> присвійне слово (<code>mi</code>, <code>tu</code>, <code>su</code>, <code>nuestro</code>)! Кажи: <code>Me lavo la cara</code> (Я вмиваю обличчя), <code>Te lavas las manos</code> (Ти миєш руки), <code>Nos lavamos los dientes</code> (Ми чистимо зуби), <code>Se peina el pelo</code> (Вона розчісує волосся).",
+        "Чому не ставимо mi/tu/su? Тому що зворотний займенник (<code>me</code>, <code>te</code>, <code>se</code>, <code>nos</code>) УЖЕ чітко показує, чиє це обличчя, руки чи зуби. Фраза <code>Me lavo mis dientes</code> звучить для носіїв іспанської надлишково («Я мию собі мої зуби»). Також пам’ятай виняток із Уроку 6: слово <code>la mano / las manos</code> — жіночого роду!",
+        "Багато дієслів існують у парах — незворотній і зворотній. Без займенника дія спрямована на інший предмет чи іншу людину (Lavo el coche — Я мию машину; Despierto a mi hermano — Я буджу брата), а зі зворотним займенником — на самого себе або на зміну власного стану (Me lavo las manos — Я мию руки; Me despierto temprano — Я прокидаюся рано).",
+        "Особливо важлива пара dormir проти dormirse: <code>Duermo muy bien</code> означає стан сну («Я дуже добре сплю»), тоді як <code>Me acuesto y me duermo rápido</code> передає сам момент переходу в сон («Я лягаю і швидко засинаю»). У європейській іспанській автомобіль завжди називається <code>el coche</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Незворотне (дія на когось / щось)",
+            "Приклад",
+            "Зворотне (дія на себе / зміна стану)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "lavar (мити щось)",
+              "Lavo el coche.",
+              "lavarse (митися, вмиватися)",
+              "Me lavo las manos."
+            ],
+            [
+              "levantar (піднімати)",
+              "Levanto la mano en clase.",
+              "levantarse (вставати з ліжка)",
+              "Me levanto temprano."
+            ],
+            [
+              "despertar (будити когось)",
+              "Despierto a mi hermano.",
+              "despertarse (прокидатися)",
+              "Me despierto temprano."
+            ],
+            [
+              "dormir (спати — стан)",
+              "Duermo muy bien.",
+              "dormirse (засинати — момент)",
+              "Me duermo rápido."
+            ],
+            [
+              "llamar (кликати, телефонувати)",
+              "Llamo a mi madre.",
+              "llamarse (зватися)",
+              "Me llamo Pablo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Vosotros os laváis las manos siempre antes de comer?",
+          "Ви (друзі) завжди миєте руки перед їжею?",
+          "",
+          ""
+        ],
+        [
+          "Por la noche cenamos, nos lavamos los dientes y nos acostamos tarde.",
+          "Ввечері (вночі) ми вечеряємо, чистимо зуби й лягаємо спати пізно.",
+          "",
+          ""
+        ],
+        [
+          "Yo lavo el coche a veces, pero siempre me lavo la cara por la mañana.",
+          "Я іноді мию машину, але завжди вмиваюся вранці.",
+          "",
+          ""
+        ],
+        [
+          "Normalmente duermo muy bien, pero a veces no me duermo rápido.",
+          "Зазвичай я сплю дуже добре, але іноді не засинаю швидко.",
+          "",
+          ""
+        ],
+        [
+          "Mi hermano se afeita por la mañana y mi hermana se maquilla.",
+          "Мій брат голиться вранці, а моя сестра фарбується.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Артикль, а НЕ присвійне слово з частинами тіла!",
+        "body": "Завжди кажи <code>me lavo la cara / las manos / los dientes</code> та <code>me peino el pelo</code>. Ніколи не вживай <code>mi/mis</code> чи <code>nuestros</code> після зворотного дієслова з частинами тіла!"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Частини доби, temprano / tarde та конектори послідовності",
+      "notes": [
+        "Точний час на годиннику ми детально вивчимо в Модулі 7 (Урок 21), проте вже зараз ти можеш чітко й природно описати цілий день від ранку до ночі за допомогою трьох груп маркерів: частин доби, прислівників temprano/tarde та п’яти конекторів послідовності.",
+        "Частини доби без точної години завжди вживаються з прийменником <code>por + означений артикль la</code>: <code>por la mañana</code> (вранці), <code>por la tarde</code> (вдень / після обіду — в Іспанії la tarde триває приблизно від обіду до пізнього вечора!) та <code>por la noche</code> (ввечері пізно / вночі). Не плутай іменник <code>la tarde</code> (день/пообіддя) із прислівником <code>tarde</code> без артикля («пізно»): <code>Me despierto temprano, pero me acuesto tarde</code>.",
+        "Щоб твоя розповідь про день звучала зв’язно, з’єднуй події конекторами послідовності: Primero (Спочатку) → Luego (Потім) → Después (Після цього / Далі) → Más tarde (Пізніше) → Por <code>último</code> (Насамкінець). Уникай помилкового <code>en la mañana / en la noche</code> — в іспанській для загальних частин доби вживається виключно <code>por</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Категорія",
+            "Іспанська",
+            "Українська",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "Частина доби",
+              "por la mañana",
+              "вранці",
+              "Trabajo por la mañana."
+            ],
+            [
+              "Частина доби",
+              "por la tarde",
+              "вдень, після обіду",
+              "Por la tarde voy al cine."
+            ],
+            [
+              "Частина доби",
+              "por la noche",
+              "ввечері (пізно), вночі",
+              "Ceno por la noche."
+            ],
+            [
+              "Прислівник часу",
+              "temprano / tarde",
+              "рано / пізно",
+              "Me despierto temprano y me acuesto tarde."
+            ],
+            [
+              "Конектори",
+              "Primero · Luego · Después",
+              "Спочатку · Потім · Після цього",
+              "Primero me ducho, luego me visto, después desayuno."
+            ],
+            [
+              "Конектори",
+              "Más tarde · Por último",
+              "Пізніше · Насамкінець",
+              "Más tarde vuelvo a casa. Por último me acuesto."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Primero, por la mañana me despierto, me levanto y me ducho.",
+          "Спочатку, вранці я прокидаюся, встаю і приймаю душ.",
+          "",
+          ""
+        ],
+        [
+          "Luego, me visto y desayuno un café con pan.",
+          "Потім я одягаюся і снідаю кавою з хлібом.",
+          "",
+          ""
+        ],
+        [
+          "Después, voy al trabajo y escribo correos en la oficina.",
+          "Після цього я йду на роботу й пишу листи в офісі.",
+          "",
+          ""
+        ],
+        [
+          "Más tarde, por la tarde vuelvo a casa, hago deporte y descanso un poco.",
+          "Пізніше, вдень я повертаюся додому, займаюся спортом і трохи відпочиваю.",
+          "",
+          ""
+        ],
+        [
+          "Por último, por la noche ceno, me lavo los dientes y me acuesto tarde.",
+          "Насамкінець, ввечері я вечеряю, чищу зуби й лягаю спати пізно.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Тільки POR la mañana / tarde / noche!",
+        "body": "Ніколи не кажи <code>en la mañana</code> чи <code>en la noche</code> для позначення часу доби. Правильна іспанська норма Іспанії: <code>por la mañana</code>, <code>por la tarde</code>, <code>por la noche</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник розпорядку дня: зворотні дієслова, частини тіла й конектори",
+      "notes": [
+        "У першій таблиці зібрано 11 базових зворотних дієслів щоденної рутини — чотири з них мають зміну кореня за правилом «чобітка» (despertarse, vestirse, acostarse, dormirse), а сім відмінюються цілком регулярно.",
+        "У другій таблиці — чотири найуживаніші частини тіла для гігієни, три частини доби, антоніми temprano/tarde та всі п’ять конекторів послідовності з точною вимовою Іспанії."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Зворотне дієслово",
+            "Українська",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "despertarse (e→ie)",
+              "прокидатися",
+              "/des.peɾ.ˈtaɾ.se/",
+              "Me despierto temprano."
+            ],
+            [
+              "levantarse",
+              "вставати (з ліжка)",
+              "/le.βan.ˈtaɾ.se/",
+              "¿Te levantas tarde?"
+            ],
+            [
+              "ducharse",
+              "приймати душ",
+              "/du.ˈtʃaɾ.se/",
+              "Siempre me ducho por la mañana."
+            ],
+            [
+              "lavarse",
+              "митися, вмиватися",
+              "/la.ˈβaɾ.se/",
+              "Nos lavamos las manos."
+            ],
+            [
+              "peinarse",
+              "розчісуватися",
+              "/pej.ˈnaɾ.se/",
+              "Me peino el pelo."
+            ],
+            [
+              "vestirse (e→i)",
+              "одягатися",
+              "/bes.ˈtiɾ.se/",
+              "Se viste muy rápido."
+            ],
+            [
+              "acostarse (o→ue)",
+              "лягати спати",
+              "/a.kos.ˈtaɾ.se/",
+              "En España se acuestan tarde."
+            ],
+            [
+              "dormirse (o→ue)",
+              "засинати",
+              "/doɾ.ˈmiɾ.se/",
+              "Nunca me duermo temprano."
+            ],
+            [
+              "quedarse",
+              "залишатися",
+              "/ke.ˈðaɾ.se/",
+              "A veces me quedo en casa."
+            ],
+            [
+              "maquillarse",
+              "фарбуватися (макіяж)",
+              "/ma.ki.ˈʎaɾ.se/",
+              "Laura no se maquilla nunca."
+            ],
+            [
+              "afeitarse",
+              "голитися",
+              "/a.fej.ˈtaɾ.se/",
+              "Pablo se afeita a veces."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Слово / вираз",
+            "Українська",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la cara",
+              "обличчя",
+              "/la ˈka.ɾa/",
+              "Me lavo la cara con agua fría."
+            ],
+            [
+              "la mano / las manos",
+              "рука / руки (ж. р.!)",
+              "/las ˈma.nos/",
+              "Te lavas las manos."
+            ],
+            [
+              "el diente / los dientes",
+              "зуб / зуби",
+              "/los ˈdjen.tes/",
+              "Me lavo los dientes."
+            ],
+            [
+              "el pelo",
+              "волосся",
+              "/el ˈpe.lo/",
+              "Se peina el pelo."
+            ],
+            [
+              "por la mañana",
+              "вранці",
+              "/poɾ la ma.ˈɲa.na/",
+              "Trabajo por la mañana."
+            ],
+            [
+              "por la tarde",
+              "вдень, після обіду",
+              "/poɾ la ˈtaɾ.ðe/",
+              "Por la tarde voy al cine."
+            ],
+            [
+              "por la noche",
+              "ввечері (пізно), вночі",
+              "/poɾ la ˈno.tʃe/",
+              "Ceno por la noche."
+            ],
+            [
+              "temprano",
+              "рано",
+              "/tem.ˈpɾa.no/",
+              "Nos despertamos temprano."
+            ],
+            [
+              "tarde",
+              "пізно",
+              "/ˈtaɾ.ðe/",
+              "¿Os acostáis tarde?"
+            ],
+            [
+              "primero",
+              "спочатку",
+              "/pɾi.ˈme.ɾo/",
+              "Primero me ducho."
+            ],
+            [
+              "luego",
+              "потім",
+              "/ˈlwe.ɣo/",
+              "Luego desayuno café y pan."
+            ],
+            [
+              "después",
+              "після цього, далі",
+              "/des.ˈpwes/",
+              "Después voy a la oficina."
+            ],
+            [
+              "más tarde",
+              "пізніше",
+              "/mas ˈtaɾ.ðe/",
+              "Más tarde vuelvo a casa."
+            ],
+            [
+              "por último",
+              "насамкінець, нарешті",
+              "/poɾ ˈul.ti.mo/",
+              "Por último me acuesto."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Нагадування про рід: las manos",
+        "body": "Слово <code>mano</code> закінчується на <code>-o</code>, але належить до жіночого роду: <code>la mano, las manos</code>. Тому кажемо <code>Me lavo las manos</code>, а не <code>los manos</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Підсумковий діалог Модуля 05: Нові сусіди в Чамбері (Мадрид)",
+      "notes": [
+        "Софія з України щойно переїхала до спільної квартири в мадридському районі Чамбері та обговорює розпорядок дня зі своїми іспанськими сусідами — Лаурою й Пабло.",
+        "У цьому підсумковому діалозі поєднано ВЕСЬ Модуль 05: правильні <code>-ar/-er/-ir</code> (<code>desayuno</code>, <code>trabajo</code>, <code>estudio</code>, <code>como</code>, <code>leo</code>, <code>cocinamos</code>), зміна кореня (queremos, vuelvo, duermo), неправильне yo (hago, salgo, pongo), <code>ir a + місце </code>(voy al trabajo, vamos al cine), подвійне заперечення (no me despierto temprano nunca, no tenemos <code>ningún</code> problema), зворотні дієслова, частини тіла з артиклем, частини доби й усі п’ять конекторів послідовності — без жодної години на годиннику!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Laura",
+          "target": "¡Bienvenida al piso, Sofiia! Queremos conocer un poco tu rutina. ¿Te levantas temprano por la mañana?",
+          "translation": "Ласкаво просимо до квартири, Софіє! Ми хочемо трохи дізнатися про твій розпорядок дня. Ти рано встаєш уранці?",
+          "note": "queremos (поза чобітком); te levantas; por la <code>mañana</code>"
+        },
+        {
+          "speaker": "Sofiia",
+          "target": "Sí, normalmente me despierto temprano, pero a veces no me levanto enseguida. Primero me lavo la cara y los dientes, luego me ducho y me visto. Después desayuno un café con pan y voy al trabajo. ¿Vosotros os levantáis temprano también?",
+          "translation": "Так, зазвичай я прокидаюся рано, але іноді не встаю одразу. Спочатку я вмиваюся й чищу зуби, потім приймаю душ і одягаюся. Після цього я снідаю кавою з хлібом і йду на роботу. Ви також рано встаєте?",
+          "note": "no me levanto; la cara y los dientes; me visto (e→i); os <code>levantáis</code>"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Yo sí, porque trabajo en una oficina en el centro. Me levanto temprano, me afeito a veces, me ducho y salgo rápido de casa. Nunca desayuno en casa; siempre tomo un café en un café de la calle.",
+          "translation": "Я — так, бо працюю в офісі в центрі. Я встаю рано, іноді голюся, приймаю душ і швидко виходжу з дому. Я ніколи не снідаю вдома; завжди п’ю каву в кафе на нашій вулиці.",
+          "note": "me afeito; salgo (неправильне yo); Nunca desayuno"
+        },
+        {
+          "speaker": "Laura",
+          "target": "Pues yo no me despierto temprano nunca, porque estudio en la universidad por la tarde. Por la mañana duermo muy bien, luego me levanto tranquila, me peino el pelo, pongo música y estudio un poco. No me maquillo casi nunca.",
+          "translation": "А я ніколи не прокидаюся рано, бо вчуся в університеті по обіді. Вранці я дуже добре сплю, потім спокійно встаю, розчісую волосся, вмикаю музику й трохи вчуся. Я майже ніколи не фарбуюся.",
+          "note": "no me despierto temprano nunca (подвійне заперечення); duermo (сон); el pelo; pongo"
+        },
+        {
+          "speaker": "Sofiia",
+          "target": "¡Qué bien! Así no tenemos ningún problema por la mañana. ¿Y qué hacéis por la tarde y por la noche?",
+          "translation": "Як чудово! Так у нас немає жодної проблеми вранці. А що ви робите вдень і ввечері?",
+          "note": "no tenemos <code>ningún</code> problema; <code>hacéis</code> (vosotros)"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Yo vuelvo a casa por la tarde, como y descanso un poco. Más tarde hago deporte o salgo con amigos. A veces vamos al cine.",
+          "translation": "Я повертаюся додому вдень, обідаю і трохи відпочиваю. Пізніше займаюся спортом або виходжу з друзями. Іноді ми ходимо в кіно.",
+          "note": "vuelvo a casa; Más tarde; hago deporte; vamos al cine"
+        },
+        {
+          "speaker": "Laura",
+          "target": "Yo vuelvo tarde de la universidad. Por la noche cenamos todos en casa a veces, cocinamos comida sencilla y hablamos español. Por último, nos lavamos los dientes y nos acostamos bastante tarde, como casi todo el mundo en España.",
+          "translation": "Я пізно повертаюся з університету. Ввечері ми іноді всі вечеряємо вдома, готуємо просту їжу та говоримо іспанською. Насамкінець ми чистимо зуби й лягаємо спати досить пізно, як майже всі в Іспанії.",
+          "note": "Por <code>último</code>; nos lavamos los dientes; nos acostamos (поза чобітком!)"
+        },
+        {
+          "speaker": "Sofiia",
+          "target": "Yo también me quedo en casa a menudo por la noche, leo un libro y me duermo tranquila. ¡Creo que vivimos muy bien juntos!",
+          "translation": "Я також часто залишаюся вдома ввечері, читаю книжку й спокійно засинаю. Вважаю, що ми дуже добре живемо разом!",
+          "note": "me quedo en casa; me duermo (засинаю, o→ue)"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Іспанський ритм дня: пізня вечеря й пізній сон",
+        "body": "В Іспанії справді заведено вечеряти й лягати спати значно пізніше, ніж у більшості інших країн Європи (cenamos tarde y nos acostamos tarde), а <code>la tarde</code> — це довга й дуже активна друга половина дня."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "despertarse",
+      "levantarse",
+      "ducharse",
+      "lavarse",
+      "peinarse",
+      "vestirse",
+      "acostarse",
+      "dormirse",
+      "quedarse",
+      "por la mañana",
+      "temprano",
+      "por último"
+    ],
+    "gaps": [
+      {
+        "prompt": "Por la mañana (yo, levantarse) ___ temprano.",
+        "solution": "me levanto",
+        "accepted": [
+          "me levanto"
+        ],
+        "hint": "Підмет yo → займенник me перед регулярним дієсловом levantar.",
+        "explanation": "Для yo знімаємо -se, ставимо <code>me</code> наперед і відмінюємо levantar: <code>me levanto</code>."
+      },
+      {
+        "prompt": "Luego (yo, vestirse) ___ rápido y desayuno.",
+        "solution": "me visto",
+        "accepted": [
+          "me visto"
+        ],
+        "hint": "vestirse має зміну кореня e→i (усередині «чобітка» для yo) + займенник me.",
+        "explanation": "Для yo дієслово vestirse змінює e на i та бере займенник me перед собою: <code>me visto</code>."
+      },
+      {
+        "prompt": "¿(Tú, afeitarse) ___ por la mañana o por la noche?",
+        "solution": "Te afeitas",
+        "accepted": [
+          "Te afeitas",
+          "te afeitas"
+        ],
+        "hint": "Підмет <code>tú</code> → зворотний займенник te + регулярне закінчення <code>-as</code>.",
+        "explanation": "Для <code>tú</code> займенник <code>te</code> ставимо перед <code>afeitas</code>: <code>Te afeitas</code>."
+      },
+      {
+        "prompt": "Mis padres (acostarse) ___ temprano y duermen bien.",
+        "solution": "se acuestan",
+        "accepted": [
+          "se acuestan"
+        ],
+        "hint": "Mis padres = ellos → займенник se + зміна кореня o→ue в acostarse.",
+        "explanation": "ellos знаходиться всередині «чобітка», тому o переходить у ue, а займенник se стоїть спереду: <code>se acuestan</code>."
+      },
+      {
+        "prompt": "Nosotros no (quedarse) ___ en casa por la tarde.",
+        "solution": "nos quedamos",
+        "accepted": [
+          "nos quedamos"
+        ],
+        "hint": "Підмет nosotros → займенник nos (після no!) + quedamos.",
+        "explanation": "Для nosotros використовуємо займенник <code>nos</code> після частки no: <code>nos quedamos</code>."
+      },
+      {
+        "prompt": "¿(Vosotros, despertarse) ___ temprano o tarde?",
+        "solution": "Os despertáis",
+        "accepted": [
+          "Os despertáis",
+          "os despertáis"
+        ],
+        "hint": "vosotros → займенник os + поза «чобітком» (без ie!) + обов’язкова тильда <code>-áis</code>.",
+        "explanation": "У vosotros основа despert- не змінюється, займенник — <code>os</code>, закінчення — <code>-áis</code>: <code>Os despertáis</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я мию руки перед їжею.",
+        "solution": "Me lavo las manos antes de comer.",
+        "accepted": [
+          "Me lavo las manos antes de comer.",
+          "Yo me lavo las manos antes de comer."
+        ],
+        "hint": "lavarse (yo) + означений артикль жіночого роду las manos (НЕ mis manos!) + antes de comer.",
+        "explanation": "Із частиною тіла після зворотного дієслова вживаємо означений артикль: <code>Me lavo las manos antes de comer.</code>"
+      },
+      {
+        "prompt": "Вранці я встаю рано.",
+        "solution": "Por la mañana me levanto temprano.",
+        "accepted": [
+          "Por la mañana me levanto temprano.",
+          "Me levanto temprano por la mañana."
+        ],
+        "hint": "«Вранці» = por la <code>mañana</code> (не en!); levantarse (yo) + temprano.",
+        "explanation": "Для загальної частини доби завжди вживається прийменник por: <code>Por la mañana me levanto temprano.</code>"
+      },
+      {
+        "prompt": "В Іспанії ми лягаємо спати пізно.",
+        "solution": "Nos acostamos tarde en España.",
+        "accepted": [
+          "Nos acostamos tarde en España.",
+          "En España nos acostamos tarde.",
+          "Nosotros nos acostamos tarde en España."
+        ],
+        "hint": "acostarse у nosotros (поза «чобітком» — без ue!) + tarde + en España.",
+        "explanation": "nosotros поза «чобітком», тому основа acost- не змінюється: <code>Nos acostamos tarde en España.</code>"
+      },
+      {
+        "prompt": "Я ніколи не фарбуюся (використай подвійне заперечення з no).",
+        "solution": "No me maquillo nunca.",
+        "accepted": [
+          "No me maquillo nunca.",
+          "Yo no me maquillo nunca."
+        ],
+        "hint": "Постав no ПЕРЕД займенником me + maquillarse (yo) + nunca.",
+        "explanation": "Частка no завжди стоїть перед зворотним займенником me, а nunca після дієслова завершує подвійне заперечення."
+      },
+      {
+        "prompt": "Ви (друзі) приймаєте душ вранці чи ввечері?",
+        "solution": "¿Os ducháis por la mañana o por la noche?",
+        "accepted": [
+          "¿Os ducháis por la mañana o por la noche?",
+          "¿Vosotros os ducháis por la mañana o por la noche?"
+        ],
+        "hint": "Для vosotros зворотний займенник — os + <code>ducháis</code> (із тильдою!) + por la <code>mañana</code> o por la noche.",
+        "explanation": "Для vosotros вживаємо <code>os</code> (не se!) і закінчення <code>-áis</code> із тильдою: <code>¿Os ducháis por la mañana o por la noche?</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Зворотні дієслова рутини та частини тіла",
+      "items": [
+        {
+          "term": "me, te, se, nos, os, se",
+          "meaning": "6 зворотних займенників (завжди перед дієсловом)"
+        },
+        {
+          "term": "despertarse (e→ie) / levantarse",
+          "meaning": "прокидатися (me despierto) / вставати (me levanto)"
+        },
+        {
+          "term": "ducharse / lavarse / peinarse",
+          "meaning": "приймати душ / митися / розчісуватися"
+        },
+        {
+          "term": "vestirse (e→i)",
+          "meaning": "одягатися (me visto, але nos vestimos)"
+        },
+        {
+          "term": "acostarse (o→ue) / dormirse (o→ue)",
+          "meaning": "лягати спати (me acuesto) / засинати (me duermo)"
+        },
+        {
+          "term": "quedarse / maquillarse / afeitarse",
+          "meaning": "залишатися / фарбуватися / голитися"
+        },
+        {
+          "term": "me lavo la cara / las manos / los dientes",
+          "meaning": "умиваю обличчя / мию руки / чищу зуби (артикль!)"
+        },
+        {
+          "term": "me peino el pelo",
+          "meaning": "розчісую волосся"
+        },
+        {
+          "term": "No me levanto temprano.",
+          "meaning": "no завжди перед зворотним займенником"
+        }
+      ]
+    },
+    {
+      "title": "Частини доби, конектори та контраст дієслів",
+      "items": [
+        {
+          "term": "por la mañana / por la tarde / por la noche",
+          "meaning": "вранці / вдень (після обіду) / ввечері, вночі (з por!)"
+        },
+        {
+          "term": "temprano ↔ tarde",
+          "meaning": "рано ↔ пізно"
+        },
+        {
+          "term": "Primero / Luego / Después",
+          "meaning": "Спочатку / Потім / Після цього"
+        },
+        {
+          "term": "Más tarde / Por último",
+          "meaning": "Пізніше / Насамкінець"
+        },
+        {
+          "term": "dormir ↔ dormirse",
+          "meaning": "спати (стан) ↔ засинати (момент)"
+        },
+        {
+          "term": "lavar ↔ lavarse",
+          "meaning": "мити щось (el coche) ↔ митися (las manos)"
+        },
+        {
+          "term": "despertar ↔ despertarse",
+          "meaning": "будити когось ↔ прокидатися самому"
+        },
+        {
+          "term": "levantar ↔ levantarse",
+          "meaning": "піднімати щось ↔ вставати з ліжка"
+        },
+        {
+          "term": "el coche (es-ES)",
+          "meaning": "автомобіль, машина"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Обери правильну форму despertarse (e→ie): Por la mañana yo ___ temprano.",
+      "options": [
+        "me desperto",
+        "me despierto",
+        "despierto me",
+        "se despierto"
+      ],
+      "answer": 1,
+      "why": "Займенник me ставиться перед дієсловом, а в yo спрацьовує зміна кореня e→ie: «me despierto»."
+    },
+    {
+      "prompt": "Обери правильну форму acostarse (o→ue) для vosotros: ¿Vosotros ___ tarde normalmente?",
+      "options": [
+        "os acuestáis",
+        "os acostáis",
+        "se acostáis",
+        "nos acostáis"
+      ],
+      "answer": 1,
+      "why": "Для vosotros зворотний займенник — os, а корінь поза «чобітком» не змінюється: «os acostáis»."
+    },
+    {
+      "prompt": "Обери правильну форму vestirse (e→i): Mi hermana ___ muy rápido antes de ir a la universidad.",
+      "options": [
+        "se viste",
+        "se veste",
+        "me viste",
+        "te viste"
+      ],
+      "answer": 0,
+      "why": "Mi hermana = ella → займенник se + зміна e→i в 3-й особі однини: «se viste»."
+    },
+    {
+      "prompt": "Обери правильну форму lavarse: Nosotros siempre ___ los dientes por la noche.",
+      "options": [
+        "se lavamos",
+        "nos lavamos",
+        "os lavamos",
+        "lavamos nos"
+      ],
+      "answer": 1,
+      "why": "Для nosotros зворотний займенник — nos, і він завжди стоїть перед дієсловом: «nos lavamos»."
+    },
+    {
+      "prompt": "Обери правильний порядок слів із запереченням: Yo ___ temprano nunca.",
+      "options": [
+        "no me levanto",
+        "me no levanto",
+        "no levanto me",
+        "no se levanto"
+      ],
+      "answer": 0,
+      "why": "Частка no завжди ставиться перед зворотним займенником: «no me levanto» (ніколи не розривай me + levanto!)."
+    },
+    {
+      "prompt": "Обери правильну форму quedarse: Mis amigos ___ en casa cuando están cansados.",
+      "options": [
+        "nos quedan",
+        "os quedan",
+        "se quedan",
+        "quedan se"
+      ],
+      "answer": 2,
+      "why": "Mis amigos = ellos → зворотний займенник se перед дієсловом: «se quedan»."
+    },
+    {
+      "prompt": "Як правильно виправити помилку в реченні «Me lavo mis dientes»?",
+      "options": [
+        "Lavo mis dientes.",
+        "Me lavo dientes.",
+        "Me lavo los dientes.",
+        "Se lavo los dientes."
+      ],
+      "answer": 2,
+      "why": "Після зворотного дієслова перед частиною тіла завжди вживається означений артикль, а не присвійне слово: «Me lavo los dientes.»"
+    },
+    {
+      "prompt": "У чому різниця між дієсловами «dormir» і «dormirse»?",
+      "options": [
+        "dormir = спати (стан сну), dormirse = засинати (перехід у сон)",
+        "dormir = засинати, dormirse = прокидатися",
+        "dormir вживається лише з yo, а dormirse — з іншими особами",
+        "Між ними немає жодної різниці у значенні"
+      ],
+      "answer": 0,
+      "why": "dormir описує сам процес/стан сну (Duermo bien), а зворотне dormirse — момент засинання (Me duermo rápido)."
+    }
+  ],
+  "mission": {
+    "title": "Підсумковий сценарій Модуля 05: твій день для нових сусідів у Мадриді",
+    "prompt": "Уяви, що ти переїхав/-ла до спільної квартири в мадридському районі Чамбері й розповідаєш Лаурі та Пабло про свій типовий день (8–10 речень), а потім переказуєш його вголос без підглядання. Не використовуй точний час на годиннику!",
+    "criteria": [
+      "Вжито всі три частини доби (por la mañana, por la tarde, por la noche з прийменником por!), слова temprano/tarde та щонайменше 4 конектори послідовності (primero, luego, después, más tarde, por último) без жодної години на годиннику.",
+      "Використано мінімум 5 зворотних дієслів (зокрема принаймні 2 зі зміною кореня: despertarse, vestirse, acostarse, dormirse) та принаймні 1 вираз із частиною тіла й означеним артиклем (la cara / los dientes / las manos / el pelo).",
+      "Поєднано щонайменше 4 незворотні дієслова з Модуля 05 (правильні -ar/-er/-ir, неправильне yo, ir a + місце).",
+      "Є одне коректне речення з подвійним запереченням і одне дружнє запитання до Лаури й Пабло у формі vosotros (¿Vosotros os...?)."
+    ]
+  }
+}

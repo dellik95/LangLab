@@ -5,17 +5,14 @@ using LangLab.Ai.Application.Translation;
 using LangLab.Ai.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
-using Microsoft.Extensions.Configuration;
+using LangLab.Ai.Infrastructure.Options;
+using Microsoft.Extensions.Options;
 
 namespace LangLab.Ai.Infrastructure.Persistence;
 
-public sealed class TranslationStore(AiDbContext db, IMemoryCache cache, IConfiguration config, IClock? clock = null) : ITranslationStore
+public sealed class TranslationStore(AiDbContext db, IMemoryCache cache, IOptions<TranslationOptions> config, IClock? clock = null) : ITranslationStore
 {
     private static readonly TimeSpan GenerationLifetime = TimeSpan.FromMinutes(20);
-    private const int DefaultCacheSeconds = 600;
-    private const int MinCacheSeconds = 1;
-    private const int MaxCacheSeconds = 86400;
-    private const string CacheSetting = "Translation:CacheSeconds";
     private static string CacheKey(Guid owner, string key) => $"translation:{owner:N}:{key}";
 
     // A small revision probe also enforces cross-instance invalidation and account erasure.
@@ -40,8 +37,7 @@ public sealed class TranslationStore(AiDbContext db, IMemoryCache cache, IConfig
     }
 
     public void Remember(Guid owner, string key, TranslationEntry entry) =>
-        cache.Set(CacheKey(owner, key), entry, TimeSpan.FromSeconds(Math.Clamp(
-            config.GetValue(CacheSetting, DefaultCacheSeconds), MinCacheSeconds, MaxCacheSeconds)));
+        cache.Set(CacheKey(owner, key), entry, TimeSpan.FromSeconds(config.Value.CacheSeconds));
 
     public Task<List<TranslationProviderSettings>> GetProvidersAsync(CancellationToken ct) =>
         db.Set<TranslationProviderSettings>().AsNoTracking().ToListAsync(ct);

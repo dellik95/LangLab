@@ -19,9 +19,9 @@
             {{ sec.title }}
           </h2>
           @if (sec.description) {
-            <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
-              {{ sec.description }}
-            </p>
+            <div class="text-sm text-[var(--color-text-secondary)] leading-relaxed">
+              <ll-rich-text [content]="sec.description" />
+            </div>
           }
         </div>
       </div>
@@ -81,7 +81,7 @@
                   <ll-icon name="book-open" [size]="17" class="text-[var(--color-primary)] mt-0.5 shrink-0" />
                   <div class="space-y-2.5 min-w-0 flex-1 text-[var(--color-text-primary)]">
                     @for (note of block.notes; track $index) {
-                      <p>{{ note }}</p>
+                      <ll-rich-text [content]="note" />
                     }
                   </div>
                 </div>
@@ -98,7 +98,9 @@
                   @if (callout.title) {
                     <div class="text-sm font-extrabold text-[var(--color-text-primary)]">{{ callout.title }}</div>
                   }
-                  <p class="text-xs sm:text-sm text-[var(--color-text-secondary)] leading-relaxed">{{ callout.body }}</p>
+                  <div class="text-xs sm:text-sm text-[var(--color-text-secondary)] leading-relaxed">
+                    <ll-rich-text [content]="callout.body" />
+                  </div>
                 </div>
               </div>
             }
@@ -203,7 +205,9 @@
                         <p class="text-xs text-[var(--color-text-secondary)]">{{ line.translation }}</p>
                       }
                       @if (line.note) {
-                        <p class="text-[11px] italic text-[var(--color-primary)] pt-0.5">{{ line.note }}</p>
+                        <div class="text-[11px] italic text-[var(--color-primary)] pt-0.5">
+                          <ll-rich-text [content]="line.note" [inline]="true" />
+                        </div>
                       }
                     </div>
                   </div>

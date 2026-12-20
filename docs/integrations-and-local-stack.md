@@ -204,10 +204,18 @@ docker restart langlab-app
 
 | Компонент | Локально (Docker) | Production (Azure EU) |
 | --- | --- | --- |
-| Chat LLM (`IChatClient`) | `Ai:Provider=OpenAiCompatible` (`http://ollama:11434/v1`, `langlab-chat`) | `Ai:Provider=AzureOpenAI` (`swedencentral`, Managed Identity) |
-| Embeddings (`IEmbeddingGenerator`) | `Ai:Embeddings:Provider=OpenAiCompatible` (`langlab-embed`, 768-dim) | `Ai:Embeddings:Provider=AzureOpenAI` (`text-embedding-3-small`, 1536-dim) |
+| Chat LLM (`IChatClient`) | `AI:Provider=Ollama` (`http://ollama:11434/v1`, `langlab-chat`) | `AI:Provider=AzureAI` (`swedencentral`, Managed Identity) |
+| Embeddings (`IEmbeddingGenerator`) | `AI:EmbeddingProvider=Ollama` (`langlab-embed`, 768-dim) | `AI:EmbeddingProvider=AzureAI` (`text-embedding-3-small`, 1536-dim) |
 | VectorStore (`VectorStore`) | `Knowledge:Provider=InMemory` (`InMemoryVectorStore` + переданий `IEmbeddingGenerator`) | `Knowledge:Provider=CosmosNoSql` (`CosmosVectorStore` — чисте сховище + переданий `IEmbeddingGenerator`) |
 | RAG Search | Hybrid RRF (k=60): VectorStore cosine + SQL full-text, `<untrusted_lesson_source>` | Hybrid RRF (k=60): Cosmos VectorStore + SQL full-text |
+
+### Налаштування AI
+
+[appsettings.json](../src/backend/LangLab.Api/appsettings.json) містить спільні параметри `AI:Timeout` у секундах і `AI:Retry`. Ліміт охоплює один крок агента разом із повторами. Значення 0 залишає час очікування з версії агента й типовий тайм-аут SDK. Клієнт чату не виконує додаткових повторів у SDK.
+
+`AI:Provider` вибирає чат, а `AI:EmbeddingProvider` окремо вибирає генератор векторів. Обидва читають параметри свого провайдера з `AI:Ollama`, `AI:AzureAI` або `AI:OpenAI`. `Model` і `EmbeddingModel` для Azure означають назви розгортань. `EmbeddingDimensions` має відповідати моделі та колекції. Після зміни моделі векторів використайте нову колекцію та переіндексуйте опубліковані уроки. Зміна лише чату не вимагає переіндексації.
+
+Під час оновлення перенесіть старі значення чату й векторів у відповідні секції за зразком [.env.example](../.env.example). Для наявного локального стеку один раз виконайте `./infrastructure/scripts/configure-local-secrets.ps1 -InitOnly`, щоб додати порожні файли для необов’язкових ключів. Заповнюйте лише потрібні [секрети](../infrastructure/local/secrets/README.md). Для Azure доступна керована ідентичність. Для зовнішнього сервісу вкажіть регіон, узгоджений з політикою розміщення даних.
 
 ### Переклад з локальною моделлю
 
@@ -217,7 +225,7 @@ AI-перекладач передає [JSON Schema до Ollama](https://docs.ol
 
 Якщо провайдер повертає некоректну або обрізану відповідь, API повертає HTTP 502. Для недоступного провайдера передбачено HTTP 503, для вичерпаного часу очікування HTTP 504. Для діагностики зіставте `traceId` і `code` з журналом виконань AI.
 
-Щоб перевірити генерацію, запис у тимчасову SQL-базу та повторне читання, запустіть `LiveProvider_PersistsAndReusesTranslation` з `LANGLAB_LIVE_TRANSLATION_PROVIDER=AI`, `Ai__Provider=OpenAiCompatible`, `Ai__OpenAiCompatible__Endpoint=http://localhost:11434/v1` і `Ai__OpenAiCompatible__Model=langlab-chat`. Для запуску з хоста потрібні Docker, завантажена модель та достатній `Ai__MinTimeoutSeconds` (локально 120).
+Щоб перевірити генерацію, запис у тимчасову SQL-базу та повторне читання, запустіть `LiveProvider_PersistsAndReusesTranslation` з `LANGLAB_LIVE_TRANSLATION_PROVIDER=AI`, `AI__Provider=Ollama`, `AI__Ollama__Endpoint=http://localhost:11434/v1` і `AI__Ollama__Model=langlab-chat`. Для запуску з хоста потрібні Docker, завантажена модель та достатній `AI__Timeout` (за замовчуванням 300 секунд).
 
 ### Реіндексація бази знань (RAG)
 ```powershell

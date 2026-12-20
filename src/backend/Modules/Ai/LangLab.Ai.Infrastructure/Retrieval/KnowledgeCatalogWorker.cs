@@ -4,14 +4,16 @@ using LangLab.Ai.Infrastructure.Options;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 
 namespace LangLab.Ai.Infrastructure.Retrieval;
 
-internal sealed class KnowledgeCatalogWorker(IServiceScopeFactory scopes, KnowledgeVectorStoreOptions options,
+internal sealed class KnowledgeCatalogWorker(IServiceScopeFactory scopes, IOptions<KnowledgeVectorStoreOptions> settings,
     ILogger<KnowledgeCatalogWorker> logger) : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
+        var options = settings.Value;
         if (!options.SyncCatalog) return;
         using var timer = new PeriodicTimer(options.SyncInterval);
         try

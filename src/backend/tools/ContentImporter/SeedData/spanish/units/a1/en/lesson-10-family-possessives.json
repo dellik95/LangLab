@@ -1,0 +1,854 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 45,
+  "xpReward": 75,
+  "objectives": [
+    "Name 22 family members, close contacts, and basic marital-status terms in Spanish.",
+    "Correctly agree unstressed possessive determiners (mi/mis, tu/tus, su/sus, nuestro/a/os/as, vuestro/a/os/as) in number and gender with the possessed noun, with no article before them.",
+    "Distinguish in writing and context between the subject pronoun <code>tú</code> (you) and the possessive determiner tu (your).",
+    "Express possession and family relationships using the preposition de (la hermana de mi amigo, el coche del vecino).",
+    "Introduce 3–4 members of your own family (relationship, name, age, profession) both in writing and aloud."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Unstressed Possessive Determiners (mi, tu, su, nuestro, vuestro)",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-family-dinner.webp",
+        "caption": "A family gathering in Spain: introducing parents, siblings, relatives, and close friends.",
+        "altText": "Spanish family gathered warmly around a dinner table"
+      },
+      "notes": [
+        "Unstressed possessive determiners (posesivos <code>átonos</code>) are placed directly before a noun in the exact slot of an article to show ownership or personal relationships (my, your, his, her, its, our, your [pl.], their). The Golden Agreement Principle: in Spanish, a possessive determiner <mark>NEVER</mark> agrees with the owner — it always agrees with the possessed noun that follows it.",
+        "For yo, <code>tú</code>, <code>él</code>/ella/usted, and ellos/ellas/ustedes, possessives change only for number (singular vs. plural) and never for gender: mi padre / mi madre, mis padres / mis hermanas; tu hijo / tus hijos; su abuelo / sus abuelos. Only nuestro (nosotros/nosotras) and vuestro (vosotros/vosotras) change for both gender and number (4 forms each: nuestro/a/os/as, vuestro/a/os/as). Never place an article before a possessive: say <code>mi casa</code>, never <code>la mi casa</code>.",
+        "Key nuances: Spanish uses the inclusive masculine plural for mixed-gender family pairs or groups — mis padres (parents: father + mother), tus hermanos (siblings), nuestros hijos (children), sus abuelos (grandparents), vuestros <code>tíos</code> (uncle + aunt). Because su/sus covers his, her, its, their, and formal your, clarify when needed with <code>el/la/los/las + noun + de él / de ella / de usted / de ellos</code>: la hermana de <code>él</code>, el <code>móvil</code> de ella. In Spain, vuestro/a/os/as is standard with informal groups (Latin America uses su/sus for ustedes).",
+        "Comparison with English &amp; common pitfalls: English possessives reflect the owner's gender (his vs. her) and never pluralize (my brother / my brothers). Spanish does the opposite: su hides the owner's gender, while every possessive must pluralize before plural nouns (mis padres, sus hijos). Also watch nuestro: two female speakers (nosotras) still say <code>nuestro padre</code> because padre is masculine singular!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Owner",
+            "Masc. Sing.",
+            "Fem. Sing.",
+            "Masc. Pl.",
+            "Fem. Pl.",
+            "Meaning (EN)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "mi padre",
+              "mi madre",
+              "mis padres",
+              "mis hermanas",
+              "my"
+            ],
+            [
+              "tú",
+              "tu hijo",
+              "tu hija",
+              "tus hijos",
+              "tus hijas",
+              "your (informal sg.)"
+            ],
+            [
+              "él / ella / usted",
+              "su abuelo",
+              "su abuela",
+              "sus abuelos",
+              "sus primas",
+              "his, her, its, your (formal sg.)"
+            ],
+            [
+              "nosotros / nosotras",
+              "nuestro tío",
+              "nuestra tía",
+              "nuestros tíos",
+              "nuestras tías",
+              "our"
+            ],
+            [
+              "vosotros / vosotras",
+              "vuestro primo",
+              "vuestra prima",
+              "vuestros primos",
+              "vuestras primas",
+              "your (informal pl., Spain)"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "su vecino",
+              "su vecina",
+              "sus vecinos",
+              "sus vecinas",
+              "their, your (formal pl.)"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Mi madre es profesora y mi padre es ingeniero.",
+          "My mother is a teacher and my father is an engineer.",
+          "",
+          ""
+        ],
+        [
+          "Nuestros abuelos son de Sevilla, pero nuestra prima es de Madrid.",
+          "Our grandparents are from Seville, but our female cousin is from Madrid.",
+          "",
+          ""
+        ],
+        [
+          "¿Cómo se llaman vuestros compañeros?",
+          "What are your colleagues' or classmates' names? (to friends in Spain)",
+          "",
+          ""
+        ],
+        [
+          "Ella es Laura; su marido es italiano y sus hijos son estudiantes.",
+          "This is Laura; her husband is Italian and her children are students.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Two Core Possessive Traps",
+        "body": "Never combine an article with a possessive (<code>mi hermana</code>, never <code>la mi hermana</code>), and always look forward to the possessed noun: <code>mis padres</code> (plural!), <code>nuestro padre</code> (even when two sisters are speaking!)."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Contrast tú vs tu & Expressing Possession with de",
+      "notes": [
+        "Two closely linked mini-rules keep your writing accurate and let you build multi-step family relationships. First, the diacritic tilde distinguishes the subject pronoun <code>tú</code> (you) from the unstressed possessive determiner <code>tu</code> (your). Use <code>tú</code> with a tilde when it acts as the subject before a verb (<code>¿Tú eres de Madrid?</code>), and <code>tu</code> without a tilde directly before a noun (<code>¿Tu hermano es de Madrid?</code>). Both sound identical (<code>/tu/</code>), just like the pair <code>él</code> (he) vs <code>el</code> (the).",
+        "Second, Spanish has <strong>NO</strong> apostrophe-s ('s)! Never write 'Ana's madre'. Instead, reverse the English word order and connect the possessed noun and owner with the preposition <code>de</code>: [article / possessive] + possessed noun + <code>de + owner</code>. For example: <code>la madre de Carlos</code> (Carlos's mother), <code>el primo de mi mujer</code> (my wife's cousin).",
+        "Remember the mandatory contraction from Lesson 06: <code>de + el = del! Proper names take no arti</code>cle (la prima de Sofía), whereas masculine singular common nouns with <code>el</code> must contract: <code>la casa del vecino</code> (the neighbor's house), <code>el hijo del profesor</code> (the teacher's son).",
+        "Exceptions and typical errors: <mark>NEVER</mark> contract <code>de + él</code> (the subject pronoun 'he', which carries a tilde!): always write <code>el padre de él</code>, never <code>del</code>. There is also no contraction with la, los, or las (de la vecina, de los padres). Double-check that you don't drop the tilde on subject <code>Tú</code> or add an unwanted tilde to possessive <code>tu</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Pair / Pattern",
+            "Correct Example (ES)",
+            "Translation (EN)",
+            "Grammatical Role"
+          ],
+          "rows": [
+            [
+              "tú (with tilde)",
+              "Tú tienes dos hermanas.",
+              "You have two sisters.",
+              "Subject pronoun"
+            ],
+            [
+              "tu (no tilde)",
+              "Tu hermana tiene veinte años.",
+              "Your sister is twenty years old.",
+              "Possessive determiner (before noun)"
+            ],
+            [
+              "él vs el (from L06)",
+              "Él es el marido de Marta.",
+              "He is Marta's husband.",
+              "Subject pronoun (él) vs article (el)"
+            ],
+            [
+              "de + proper name",
+              "la prima de Sofía",
+              "Sofía's female cousin",
+              "Possession (no article before proper name)"
+            ],
+            [
+              "del (de + el)",
+              "el padre del amigo",
+              "the friend's father",
+              "Mandatory contraction de + el"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Tú tienes hermanos? — Sí, mi hermano es el marido de Laura.",
+          "Do you have siblings? — Yes, my brother is Laura's husband.",
+          "",
+          ""
+        ],
+        [
+          "¿Cuál es el número de teléfono de tu abuelo?",
+          "What is your grandfather's phone number?",
+          "",
+          ""
+        ],
+        [
+          "¿Quién es el primo de tu novia?",
+          "Who is your girlfriend's cousin?",
+          "",
+          ""
+        ],
+        [
+          "La compañera del profesor es ucraniana y se llama Oksana.",
+          "The teacher's colleague is Ukrainian and her name is Oksana.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Quick Rule Formula",
+        "body": "<code>tú</code> (you, subject) takes a tilde; <code>tu</code> (your, before a noun) takes no tilde. Never use 's in Spanish — always build '[article/possessive] + noun + <code>de + owner' and contract <code>de + el</code> to \u0000TAG3</code>\u0000."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Vocabulary: Family, Close Relationships & Marital Status (22 Entries)",
+      "notes": [
+        "Master 22 high-frequency words for family members, partners, friends, neighbors, and colleagues. Always memorize nouns together with their articles and gender pairs (el hijo / la hija, el primo / la prima, el sobrino / la sobrina).",
+        "Remember the inclusive masculine plural rule: <code>los padres</code> = parents (father and mother), <code>los hermanos</code> = siblings, <code>los hijos</code> = children, <code>los abuelos</code> = grandparents, <code>los tíos</code> = uncle and aunt. In informal everyday speech, <code>el papá / la mamá</code> (stressed on the final syllable!) mean dad and mum.",
+        "Note on marital status: in Peninsular Spanish, marital status is very commonly expressed with <code>estar</code> (<code>está casada</code>, <code>está soltero</code>), which we will master in Lesson 12. In Lesson 10, using <code>ser soltero/a</code> or <code>ser un hombre casado / una mujer casada</code> is completely grammatical and natural."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Español (with article)",
+            "English",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la familia",
+              "family",
+              "noun f.",
+              "[la faˈmilja]",
+              "Mi familia es de Valencia."
+            ],
+            [
+              "el padre",
+              "father",
+              "noun m.",
+              "[el ˈpaðɾe]",
+              "Mi padre se llama Antonio."
+            ],
+            [
+              "la madre",
+              "mother",
+              "noun f.",
+              "[la ˈmaðɾe]",
+              "Tu madre es abogada."
+            ],
+            [
+              "los padres",
+              "parents (father and mother)",
+              "noun m. pl.",
+              "[los ˈpaðɾes]",
+              "Mis padres tienen cincuenta años."
+            ],
+            [
+              "el papá / la mamá",
+              "dad / mum (informal)",
+              "noun m./f.",
+              "[el paˈpa / la maˈma]",
+              "Mi papá es cocinero y mi mamá es periodista."
+            ],
+            [
+              "el hijo / la hija",
+              "son / daughter (los hijos — children)",
+              "noun m./f.",
+              "[el ˈixo / la ˈixa]",
+              "Sus hijos tienen seis y diez años."
+            ],
+            [
+              "el hermano / la hermana",
+              "brother / sister (los hermanos — siblings)",
+              "noun m./f.",
+              "[el eɾˈmano / la eɾˈmana]",
+              "¿Tienes hermanos? — Sí, una hermana."
+            ],
+            [
+              "el abuelo / la abuela",
+              "grandfather / grandmother (los abuelos — grandparents)",
+              "noun m./f.",
+              "[el aˈβwelo / la aˈβwela]",
+              "Nuestros abuelos son de Córdoba."
+            ],
+            [
+              "el nieto / la nieta",
+              "grandson / granddaughter",
+              "noun m./f.",
+              "[el ˈnjeto / la ˈnjeta]",
+              "Él es el nieto de mi vecina."
+            ],
+            [
+              "el tío / la tía",
+              "uncle / aunt",
+              "noun m./f.",
+              "[el ˈtio / la ˈtia]",
+              "Mi tía es francesa."
+            ],
+            [
+              "el primo / la prima",
+              "male cousin / female cousin",
+              "noun m./f.",
+              "[el ˈpɾimo / la ˈpɾima]",
+              "Mis primos se llaman Diego y Paula."
+            ],
+            [
+              "el sobrino / la sobrina",
+              "nephew / niece",
+              "noun m./f.",
+              "[el soˈβɾino / la soˈβɾina]",
+              "Mi sobrina tiene cuatro años."
+            ],
+            [
+              "el marido",
+              "husband (also el esposo)",
+              "noun m.",
+              "[el maˈɾiðo]",
+              "El marido de mi hermana es polaco."
+            ],
+            [
+              "la mujer",
+              "wife; woman (also la esposa)",
+              "noun f.",
+              "[la muˈxeɾ]",
+              "La mujer de Carlos es profesora."
+            ],
+            [
+              "la pareja",
+              "partner; couple",
+              "noun f.",
+              "[la paˈɾexa]",
+              "Mi pareja se llama David."
+            ],
+            [
+              "el novio / la novia",
+              "boyfriend / girlfriend",
+              "noun m./f.",
+              "[el ˈnoβjo / la ˈnoβja]",
+              "La novia de mi hermano es de Málaga."
+            ],
+            [
+              "el amigo / la amiga",
+              "friend (m. / f.)",
+              "noun m./f.",
+              "[el aˈmiɣo / la aˈmiɣa]",
+              "Vuestros amigos son de Alemania."
+            ],
+            [
+              "el vecino / la vecina",
+              "neighbor (m. / f.)",
+              "noun m./f.",
+              "[el βeˈθino / la βeˈθina]",
+              "El padre del vecino es médico."
+            ],
+            [
+              "el compañero / la compañera",
+              "colleague, classmate, flatmate",
+              "noun m./f.",
+              "[el kompaˈɲeɾo / -ɾa]",
+              "Mi compañera de piso es española."
+            ],
+            [
+              "el hijo único / la hija única",
+              "only child (m. / f.)",
+              "noun phrase",
+              "[el ˈixo ˈuniko / la ˈixa ˈunika]",
+              "No tengo hermanos; soy hija única."
+            ],
+            [
+              "soltero / soltera",
+              "single (unmarried)",
+              "adjective",
+              "[solˈteɾo / solˈteɾa]",
+              "Mi primo Marcos es soltero."
+            ],
+            [
+              "casado / casada",
+              "married",
+              "adjective",
+              "[kaˈsaðo / kaˈsaða]",
+              "Mi hermana es una mujer casada."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Everyday Spain Usage: marido / mujer & pareja",
+        "body": "In everyday European Spanish, <code>mi marido</code> and <code>mi mujer</code> are far more common than formal 'esposo/esposa'. For any romantic partner (married or unmarried), <code>mi pareja</code> is completely natural and always feminine grammatically (la pareja)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Una foto de familia en Chamberí (A Family Photo in Chamberí)",
+      "notes": [
+        "Sofía (from Madrid) and Olena (from Ukraine) are having coffee in Madrid's Chamberí district. Olena shows a photo of her family on her phone.",
+        "Spot the lesson grammar in action: <code>tu familia / mi familia</code> without articles, inclusive masculine plurals <code>mis padres / nuestros abuelos</code>, subject <code>¿Y tú tienes hermanos?</code> (tilde!) vs possessive <code>tu sobrina</code> (no tilde!), possession <code>la mujer de mi hermano</code>, and L07 spiral review of zero-article professions (<code>es médica / es ingeniero / es programador</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sofía",
+          "target": "¡Hola, Olena! ¿Qué tal? ¿Es una foto de tu familia?",
+          "translation": "Hi, Olena! How's it going? Is that a photo of your family?",
+          "note": "tu without tilde before the noun familia"
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Hola, Sofía! Muy bien, gracias. Sí, es la foto de mi familia.",
+          "translation": "Hi, Sofía! Very well, thanks. Yes, it's a photo of my family.",
+          "note": "la foto de mi familia — possession with de"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Qué bien! ¿Quiénes son ellos?",
+          "translation": "How nice! Who are they?",
+          "note": "<code>¿Quiénes?</code> — plural question word (L09)"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Son mis padres. Mi madre se llama Iryna y es médica. Mi padre se llama Andrii y es ingeniero.",
+          "translation": "They're my parents. My mother's name is Iryna and she's a doctor. My father's name is Andrii and he's an engineer.",
+          "note": "mis padres (inclusive plural); zero article before professions after ser"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¿Y tú tienes hermanos?",
+          "translation": "And do you have siblings?",
+          "note": "<code>tú</code> with tilde (subject); hermanos = siblings"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Sí, tengo un hermano. Se llama Maksym y tiene veintiséis años. Él es programador.",
+          "translation": "Yes, I have one brother. His name is Maksym and he is twenty-six years old. He's a programmer.",
+          "note": "age expressed with tener ... <code>años</code> (L08)"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¿Y quién es la chica de la foto? ¿Es tu hermana?",
+          "translation": "And who is the girl in the photo? Is she your sister?",
+          "note": "la chica de la foto — linking nouns with de"
+        },
+        {
+          "speaker": "Olena",
+          "target": "No, no es mi hermana. Es la mujer de mi hermano. Se llama Kateryna y es profesora de inglés. Su hija es mi sobrina Sofia; tiene tres años.",
+          "translation": "No, she's not my sister. She's my brother's wife. Her name is Kateryna and she's an English teacher. Her daughter is my niece Sofia; she is three years old.",
+          "note": "la mujer de mi hermano (never 's); su hija (her daughter)"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Oh, tu sobrina se llama Sofía también! Y vosotros, ¿de dónde sois?",
+          "translation": "Oh, your niece is called Sofía too! And where are you all from?",
+          "note": "vosotros sois — Spain's informal plural"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Mis padres y mi hermano son de Kyiv, pero nuestros abuelos son de Lviv. ¿Y tu familia, Sofía? ¿Tienes hermanos?",
+          "translation": "My parents and my brother are from Kyiv, but our grandparents are from Lviv. What about your family, Sofía? Do you have siblings?",
+          "note": "nuestros abuelos — masculine plural agreement"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "No, yo soy hija única, pero tengo cinco primos. Mi prima Elena es también mi compañera de piso en Madrid.",
+          "translation": "No, I'm an only child, but I have five cousins. My cousin Elena is also my flatmate in Madrid.",
+          "note": "hija <code>única</code>; <code>compañera</code> de piso (flatmate)"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Madrid Cafés & Talking About Family",
+        "body": "Family is one of the warmest conversation starters over coffee in Spain. Don't be surprised if Spanish friends ask about your parents and siblings on the very first meeting and happily share family photos."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Reading & Culture: Un mensaje para nuestros amigos (nuestro & vuestro in Spain)",
+      "notes": [
+        "A Spanish brother and sister (Carlos and Lucía) write a short message to their language-exchange friends. Read the message sentence by sentence below.",
+        "Notice all 4 forms of nuestro (nuestra familia, nuestros <code>tíos</code>, nuestro abuelo, nuestra abuela, nuestros primos) and 2 forms of vuestro (vuestros <code>compañeros</code>, vuestra familia). Every single time, gender and number are dictated strictly by the following noun, not by the speakers.",
+        "In Spain, using vosotros and the possessive vuestro/a/os/as when messaging or talking to a group of friends is completely standard and instantly makes your Spanish sound authentic to Peninsular Castellano."
+      ],
+      "examples": [
+        [
+          "¡Hola, amigos! ¿Qué tal? Somos Carlos y Lucía, vuestros compañeros de español.",
+          "Hi, friends! How's it going? We're Carlos and Lucía, your Spanish partners.",
+          "",
+          ""
+        ],
+        [
+          "Nuestra familia es de Zaragoza, pero nuestros tíos son de Barcelona.",
+          "Our family is from Zaragoza, but our aunt and uncle are from Barcelona.",
+          "",
+          ""
+        ],
+        [
+          "Nuestro abuelo se llama Manuel y tiene setenta y ocho años; nuestra abuela se llama Carmen y tiene setenta y cinco años.",
+          "Our grandfather's name is Manuel and he's seventy-eight years old; our grandmother's name is Carmen and she's seventy-five years old.",
+          "",
+          ""
+        ],
+        [
+          "Ellos tienen cuatro nietos: nosotros dos y nuestros primos Javier y Marta.",
+          "They have four grandchildren: the two of us and our cousins Javier and Marta.",
+          "",
+          ""
+        ],
+        [
+          "Javier es soltero y se dedica a la música; su novia es de Francia.",
+          "Javier is single and works in music; his girlfriend is from France.",
+          "",
+          ""
+        ],
+        [
+          "¿Y vuestra familia? ¿Cuántas personas sois en vuestra familia? ¡Hasta pronto!",
+          "What about your family? How many people are in your family? See you soon!",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "vuestro in Spain vs su in Latin America",
+        "body": "When speaking informally to two or more friends in Spain, use vuestro / vuestra / vuestros / vuestras (<code>¿Cómo se llaman vuestros padres?</code>). In formal plural address (ustedes) or across Latin America, use su / sus."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la familia",
+      "los padres",
+      "el hermano / la hermana",
+      "los abuelos",
+      "el tío / la tía",
+      "el primo / la prima",
+      "el sobrino / la sobrina",
+      "el marido / la mujer",
+      "la pareja",
+      "el vecino / la vecina",
+      "el hijo único / la hija única",
+      "mi / mis · nuestro / vuestro"
+    ],
+    "gaps": [
+      {
+        "prompt": "(yo) ___ hermanas se llaman Sofía y Claudia.",
+        "solution": "Mis",
+        "accepted": [
+          "Mis",
+          "mis"
+        ],
+        "hint": "Check whether the possessed noun 'hermanas' is singular or plural.",
+        "explanation": "'hermanas' is plural, so <code>mi</code> must become <code>Mis</code> (never <code>Mi hermanas</code>)."
+      },
+      {
+        "prompt": "(nosotros) ___ abuelos son de Odesa.",
+        "solution": "Nuestros",
+        "accepted": [
+          "Nuestros",
+          "nuestros"
+        ],
+        "hint": "For <code>nosotros</code>, the possessive agrees in both gender and number with 'abuelos'.",
+        "explanation": "'abuelos' is masculine plural (inclusive plural for grandparents), so choose 'Nuestros'."
+      },
+      {
+        "prompt": "(vosotros) Chicas, ¿cuántos años tiene ___ sobrina?",
+        "solution": "vuestra",
+        "accepted": [
+          "vuestra"
+        ],
+        "hint": "Check the gender and number of 'sobrina', not the plural audience 'Chicas'.",
+        "explanation": "The possessive agrees with the possessed noun 'sobrina' (feminine singular) → <code>vuestra</code>."
+      },
+      {
+        "prompt": "(él) Él es Diego; ___ hijos tienen cinco y nueve años.",
+        "solution": "sus",
+        "accepted": [
+          "sus"
+        ],
+        "hint": "There is one owner (<code>él</code>), so look at whether 'hijos' is singular or plural.",
+        "explanation": "For <code>él</code>, the possessive is <code>su/sus</code>. Because 'hijos' is plural, use <code>sus</code>."
+      },
+      {
+        "prompt": "(tú) ¿Cuál es el número de teléfono ___ padre? (your father's)",
+        "solution": "de tu",
+        "accepted": [
+          "de tu"
+        ],
+        "hint": "Combine the possession preposition <code>de</code> with possessive <code>tu</code> (should it have a tilde?).",
+        "explanation": "'your father's phone number' is <code>el número de teléfono de tu padre</code>; <code>tu</code> before a noun takes no tilde."
+      },
+      {
+        "prompt": "(el vecino) La hija ___ vecino se llama Lucía.",
+        "solution": "del",
+        "accepted": [
+          "del"
+        ],
+        "hint": "Recall the mandatory contraction when <code>de</code> meets <code>el</code>.",
+        "explanation": "<code>de + el</code> always contracts into <code>del</code> → <code>La hija del vecino</code> (the neighbor's daughter)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "My female cousin is from Madrid, and she is twenty-five years old.",
+        "solution": "Mi prima es de Madrid y tiene veinticinco años.",
+        "accepted": [
+          "Mi prima es de Madrid y tiene veinticinco años.",
+          "Mi prima es de Madrid y ella tiene veinticinco años."
+        ],
+        "hint": "Use <code>mi prima</code>, <code>ser de + city</code>, and <code>tener veinticinco años</code>.",
+        "explanation": "'prima' is feminine singular (<code>mi</code> with no article), origin uses <code>es de Madrid</code>, and age uses <code>tiene veinticinco años</code>."
+      },
+      {
+        "prompt": "Our grandparents are from Ukraine, but our family is Spanish.",
+        "solution": "Nuestros abuelos son de Ucrania, pero nuestra familia es española.",
+        "accepted": [
+          "Nuestros abuelos son de Ucrania, pero nuestra familia es española."
+        ],
+        "hint": "Check agreement on 'nuestros abuelos', <code>nuestra familia</code>, and feminine nationality <code>española</code>.",
+        "explanation": "'abuelos' is masculine plural ('nuestros'), <code>familia</code> is feminine singular (<code>nuestra</code>), so the nationality also takes feminine <code>española</code>."
+      },
+      {
+        "prompt": "Who is your female friend's boyfriend? — His name is Pablo, and he is an engineer.",
+        "solution": "¿Quién es el novio de tu amiga? — Se llama Pablo y es ingeniero.",
+        "accepted": [
+          "¿Quién es el novio de tu amiga? — Se llama Pablo y es ingeniero.",
+          "¿Quién es el novio de tu amiga? Se llama Pablo y es ingeniero.",
+          "¿Quién es el novio de tu amiga? — Él se llama Pablo y es ingeniero."
+        ],
+        "hint": "Build possession with <code>de</code> (<code>el novio de tu amiga</code>), and omit the article before the profession after <code>ser</code>.",
+        "explanation": "<code>el novio de tu amiga</code> avoids English 's, <code>tu</code> takes no tilde before <code>amiga</code>, and <code>es ingeniero</code> drops the article (L07)."
+      },
+      {
+        "prompt": "Friends, what are your neighbors' names? (use Spain's vosotros possessive)",
+        "solution": "Amigos, ¿cómo se llaman vuestros vecinos?",
+        "accepted": [
+          "Amigos, ¿cómo se llaman vuestros vecinos?"
+        ],
+        "hint": "Addressing friends in Spain uses 'vuestros' agreeing with masculine plural 'vecinos'.",
+        "explanation": "With informal plural friends in Spain, use 'vuestros' (matching 'vecinos') and <code>¿cómo se llaman...?</code>."
+      },
+      {
+        "prompt": "I don't have siblings; I am an only child. (male or female)",
+        "solution": "No tengo hermanos; soy hijo único.",
+        "accepted": [
+          "No tengo hermanos; soy hijo único.",
+          "No tengo hermanos; soy hija única.",
+          "No tengo hermanos, soy hijo único.",
+          "No tengo hermanos, soy hija única."
+        ],
+        "hint": "Use inclusive plural 'hermanos' for siblings, and remember the tilde on <code>único / única</code>.",
+        "explanation": "<code>No tengo hermanos</code> means 'I have no siblings'. Choose <code>hijo único</code> or <code>hija única</code> with the mandatory tilde on <code>ú</code>."
+      },
+      {
+        "prompt": "my female friend's son",
+        "solution": "el hijo de mi amiga",
+        "accepted": [
+          "el hijo de mi amiga"
+        ],
+        "hint": "Start with 'the son', then <code>de</code>, then 'my female friend' — never use 's.",
+        "explanation": "Spanish possession places the possessed noun first with an article, then <code>de</code> + owner: <code>el hijo de mi amiga</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Family & Close Relationships",
+      "items": [
+        {
+          "term": "el padre / la madre / los padres",
+          "meaning": "father / mother / parents"
+        },
+        {
+          "term": "el hijo / la hija / los hijos",
+          "meaning": "son / daughter / children"
+        },
+        {
+          "term": "el hermano / la hermana / los hermanos",
+          "meaning": "brother / sister / siblings"
+        },
+        {
+          "term": "el abuelo / la abuela / los abuelos",
+          "meaning": "grandfather / grandmother / grandparents"
+        },
+        {
+          "term": "el nieto / la nieta",
+          "meaning": "grandson / granddaughter"
+        },
+        {
+          "term": "el tío / la tía / el primo / la prima",
+          "meaning": "uncle / aunt / male cousin / female cousin"
+        },
+        {
+          "term": "el sobrino / la sobrina",
+          "meaning": "nephew / niece"
+        },
+        {
+          "term": "el marido / la mujer / la pareja",
+          "meaning": "husband / wife / partner"
+        },
+        {
+          "term": "el novio / la novia",
+          "meaning": "boyfriend / girlfriend"
+        },
+        {
+          "term": "el vecino / la vecina · el compañero / la compañera",
+          "meaning": "neighbor · colleague, classmate, flatmate"
+        }
+      ]
+    },
+    {
+      "title": "Possessives, tú/tu & de Formulas",
+      "items": [
+        {
+          "term": "mi / mis · tu / tus · su / sus",
+          "meaning": "my · your · his/her/their/formal your (number agreement only)"
+        },
+        {
+          "term": "nuestro / nuestra / nuestros / nuestras",
+          "meaning": "our (agrees in gender and number with the possessed noun)"
+        },
+        {
+          "term": "vuestro / vuestra / vuestros / vuestras",
+          "meaning": "your (Spain informal plural, agrees in gender and number)"
+        },
+        {
+          "term": "tú (with tilde) vs tu (no tilde)",
+          "meaning": "you (subject pronoun) vs your (possessive before a noun)"
+        },
+        {
+          "term": "la madre de Ana · el hijo del profesor",
+          "meaning": "possession with de (and mandatory contraction de + el = del)"
+        },
+        {
+          "term": "el hijo único / la hija única",
+          "meaning": "only child (male / female)"
+        },
+        {
+          "term": "soltero / soltera · casado / casada",
+          "meaning": "single · married"
+        },
+        {
+          "term": "el padre de él / el móvil de ella",
+          "meaning": "clarifying an ambiguous su/sus (never contract de + él!)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the correct option: ___ padres son de Valencia. (my)",
+      "options": [
+        "Mi",
+        "Mis",
+        "Los mis",
+        "Míos"
+      ],
+      "answer": 1,
+      "why": "'padres' is plural, so 'mi' must become 'Mis'. Combining an article ('Los mis') is ungrammatical, and 'Míos' is not placed before a noun."
+    },
+    {
+      "prompt": "Choose the correct option: Ella es Paula y ___ madre es médica. (her)",
+      "options": [
+        "su",
+        "sus",
+        "tu",
+        "nuestra"
+      ],
+      "answer": 0,
+      "why": "For 'ella', the possessive is 'su/sus'. Because 'madre' is singular, choose 'su'."
+    },
+    {
+      "prompt": "Choose the correct option: Nosotros somos Ana y Luis. ___ abuelo tiene ochenta años. (our)",
+      "options": [
+        "Nuestra",
+        "Nuestros",
+        "Nuestro",
+        "Vuestro"
+      ],
+      "answer": 2,
+      "why": "For 'nosotros', the possessive agrees in gender and number with the possessed noun: 'abuelo' is masculine singular → 'Nuestro'."
+    },
+    {
+      "prompt": "Choose the correct option: ¿Cómo se llaman ___ primos, chicos? (your — to friends in Spain)",
+      "options": [
+        "vuestro",
+        "vuestra",
+        "vuestras",
+        "vuestros"
+      ],
+      "answer": 3,
+      "why": "Addressing friends informally in Spain ('chicos' → vosotros) before masculine plural 'primos' requires 'vuestros'."
+    },
+    {
+      "prompt": "Choose the correct option: ¿___ tienes hermanos o eres hijo único? (you)",
+      "options": [
+        "Tu",
+        "Tú",
+        "Su",
+        "Te"
+      ],
+      "answer": 1,
+      "why": "Before the verb 'tienes', we need the subject pronoun 'Tú' with a tilde ('tu' without a tilde is the possessive 'your')."
+    },
+    {
+      "prompt": "Choose the correct option: Él es el hijo ___ profesor de español. (the teacher's)",
+      "options": [
+        "de",
+        "de el",
+        "del",
+        "al"
+      ],
+      "answer": 2,
+      "why": "'de + el' must contract into 'del' → 'el hijo del profesor'."
+    },
+    {
+      "prompt": "Which sentence correctly fixes the error in 'La su vecina es médica'?",
+      "options": [
+        "La su vecina es médica.",
+        "Su vecina es médica.",
+        "Sus vecina es médica.",
+        "Tu vecina es el médica."
+      ],
+      "answer": 1,
+      "why": "Never place an article before a possessive determiner, and use singular 'Su' before 'vecina' → 'Su vecina es médica.'"
+    },
+    {
+      "prompt": "Who is 'el hijo de mi hermana'?",
+      "options": [
+        "el abuelo",
+        "el primo",
+        "el sobrino",
+        "el nieto"
+      ],
+      "answer": 2,
+      "why": "My sister's son ('el hijo de mi hermana') is my nephew ('el sobrino')."
+    }
+  ],
+  "mission": {
+    "title": "Madrid Mission: Family Photo at a Chamberí Café",
+    "prompt": "Imagine meeting a Spanish friend at a <code>café</code> in Madrid and showing them a photo of your family (real or invented). Write 6–8 connected sentences and read them aloud using only taught verbs (<code>ser</code>, <code>tener</code>, <code>llamarse</code>, <code>apellidarse</code>, <code>dedicarse</code>).",
+    "criteria": [
+      "Introduced at least 3–4 family members or close contacts with name (llamarse), age (tener ... años), and profession or origin (ser).",
+      "Used at least 3 different possessive forms (e.g., mi, mis, nuestro/a/os/as, su/sus) agreed with the possessed noun and with no article before them.",
+      "Included at least one possession phrase with de or del (e.g., la mujer de mi hermano, el padre de mi madre), never English 's.",
+      "Omitted articles before standalone professions after ser and avoided untaught verbs (estar, vivir, trabajar)."
+    ]
+  }
+}

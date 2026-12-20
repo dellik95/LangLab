@@ -1,0 +1,865 @@
+{
+  "place": "Granada, España",
+  "heroImage": "/images/cities/granada.webp",
+  "estimatedMinutes": 40,
+  "xpReward": 75,
+  "objectives": [
+    "Understand the grammatical logic of <code>gustar</code>, 'encantar', 'interesar', and 'aburrir', combining indirect object pronouns (<code>me</code>, <code>te</code>, <code>le</code>, <code>nos</code>, <code>os</code>, <code>les</code>) with singular or plural verb forms.",
+    "Consistently use the mandatory definite article (<code>el</code>, <code>la</code>, <code>los</code>, <code>las</code>) before common nouns after <code>gustar</code>-type verbs and keep the verb singular with infinitives.",
+    "Express the full range of likes and dislikes on a scale from 'encantar' down to <code>no gustar nada</code> and the regular verb 'odiar'.",
+    "Accurately distinguish invariable <code>muy</code> (+ adjective/adverb), invariable <code>mucho</code> (after a verb), and variable <code>mucho / mucha / muchos / muchas</code> (+ noun)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "GUSTAR-Type Verbs (gustar, encantar, interesar, aburrir) & the Scale of Likes",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-fiesta-plaza.webp",
+        "caption": "An evening plaza in Granada: talking about cinema, music, travel, and free time.",
+        "altText": "People relaxing and chatting on a lively Spanish plaza"
+      },
+      "notes": [
+        "In Spanish, <code>gustar</code> does not literally mean 'to like'—it means 'to be pleasing to' (like English 'to appeal to'). Because of this, the grammatical subject is the thing or activity liked, <strong>NOT</strong> the person! The person experiencing the feeling is expressed by an indirect object pronoun: me (to me), te (to you, sg.), le (to him / her / you formal <code>usted</code>), nos (to us), os (to you all, informal Spain <code>vosotros/as</code>), les (to them / you all <code>ustedes</code>). The exact same pattern governs 'encantar' (to love / delight), 'interesar' (to interest), and 'aburrir' (to bore).",
+        "Choosing between the 3rd person singular (gusta / encanta / interesa / aburre) and plural (gustan / encantan / interesan / aburren) depends solely on what follows the verb. Use the SINGULAR before one singular noun (<code>Me gusta el cine</code>), one infinitive (<code>Me gusta viajar</code>), and—WATCH OUT—even before two or more infinitives (<code>Me gusta leer, cocinar y escuchar música</code>). Use the PLURAL before a plural noun (<code>Me gustan las series españolas</code>) or two or more nouns (<code>Me gustan la playa y la montaña</code>).",
+        "Unlike English ('I like coffee' with no 'the'), Spanish REQUIRES the definite article (el / la / los / las) before any common noun after <code>gustar</code>-type verbs: <code>Me gusta el café</code>, <code>Nos interesa la fotografía</code>. Do <strong>NOT</strong> use an article before infinitives (<code>Me gusta leer</code>) or proper names of cities and countries (<code>Me encanta Granada</code>). Negation 'no' always goes directly before the pronoun: <code>No me gusta el frío</code>, <code>No nos aburre el teatro</code>. In this lesson, context clarifies who <code>le</code> or <code>les</code> refers to; in Lesson 24 you will learn the clarifying <code>a + person</code> structure (<code>A María le gusta…</code>).",
+        "<p>Notice three key details:</p><ol><li>Singular <code>el arte</code> (art) takes the masculine article and masculine adjectives (<code>el arte moderno</code>)</li><li>Never add <code>mucho</code> or <code>muy</code> to 'encantar'—it already means maximum delight (say <code>Me encanta el teatro</code> or <code>Me gusta mucho el teatro</code>)</li><li>'Odiar' (to hate) is a regular <code>-ar</code> verb (odio, odias, odia, odiamos, <code>odiáis</code>, odian), <strong>NOT</strong> a <code>gustar</code>-type verb: say <code>Odio el frío</code>, never <code>Me odia el frío</code>, and never <code>Yo gusto el cine</code> (which means <code>people find me attractive</code>!).</li></ol>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "Pronoun",
+            "+ Singular noun or infinitive(s)",
+            "+ Plural noun or 2+ nouns"
+          ],
+          "rows": [
+            [
+              "I (yo)",
+              "me",
+              "gusta / encanta / interesa / aburre",
+              "gustan / encantan / interesan / aburren"
+            ],
+            [
+              "you, sg. (tú)",
+              "te",
+              "gusta / encanta / interesa / aburre",
+              "gustan / encantan / interesan / aburren"
+            ],
+            [
+              "he / she / you formal (usted)",
+              "le",
+              "gusta / encanta / interesa / aburre",
+              "gustan / encantan / interesan / aburren"
+            ],
+            [
+              "we (nosotros/as)",
+              "nos",
+              "gusta / encanta / interesa / aburre",
+              "gustan / encantan / interesan / aburren"
+            ],
+            [
+              "you all (vosotros/as, Spain)",
+              "os",
+              "gusta / encanta / interesa / aburre",
+              "gustan / encantan / interesan / aburren"
+            ],
+            [
+              "they / you all (ustedes)",
+              "les",
+              "gusta / encanta / interesa / aburre",
+              "gustan / encantan / interesan / aburren"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Intensity",
+            "Structure (ES)",
+            "Meaning (EN)",
+            "Example (ES)"
+          ],
+          "rows": [
+            [
+              "100% (max)",
+              "encantar (no mucho!)",
+              "to love / adore",
+              "Me encanta la música."
+            ],
+            [
+              "80%",
+              "gustar mucho",
+              "to like a lot / very much",
+              "Me gusta mucho el cine."
+            ],
+            [
+              "60%",
+              "gustar bastante",
+              "to like quite a lot",
+              "Me gusta bastante la lectura."
+            ],
+            [
+              "40%",
+              "gustar (un poco)",
+              "to like (a little)",
+              "Me gustan un poco los videojuegos."
+            ],
+            [
+              "20%",
+              "no gustar mucho",
+              "not to like very much",
+              "No me gusta mucho la playa."
+            ],
+            [
+              "0%",
+              "no gustar nada",
+              "not to like at all",
+              "No me gusta nada el frío."
+            ],
+            [
+              "-100% (strong dislike)",
+              "odiar (regular -ar!)",
+              "to hate (odio, odias, odia…)",
+              "Odio los días lluviosos."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me gusta mucho el cine español, pero no me gustan nada las películas de miedo.",
+          "I like Spanish cinema a lot, but I don't like horror movies at all.",
+          "",
+          "/me ˈɣusta ˈmutʃo el ˈθine espaˈɲol ˈpeɾo no me ˈɣustan ˈnaða las peˈlikulas ðe ˈmjeðo/"
+        ],
+        [
+          "¿Os interesa el arte moderno?",
+          "Are you (all, informal Spain) interested in modern art?",
+          "",
+          "/os inteˈɾesa el ˈaɾte moˈðeɾno/"
+        ],
+        [
+          "Nos encanta viajar en verano y caminar por la montaña.",
+          "We love traveling in summer and walking in the mountains.",
+          "",
+          "/nos eŋˈkanta bjaˈxaɾ em beˈɾano i kamiˈnaɾ poɾ la monˈtaɲa/"
+        ],
+        [
+          "Odio el frío del invierno.",
+          "I hate winter cold.",
+          "",
+          "/ˈoðjo el ˈfɾio ðel imˈbjeɾno/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Three Classic GUSTAR Traps to Avoid",
+        "body": "1) Two or more infinitives <mark>ALWAYS</mark> take the singular verb: <code>Me gusta leer y cocinar</code> (never <code>gustan</code>). 2) Common nouns require a definite article: <code>Me gusta la música</code> (never <code>Me gusta música</code>). 3) Never combine 'encantar' with <code>mucho</code>: say <code>Me encanta el teatro</code> or <code>Me gusta mucho el teatro</code>."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "The Golden Rule: MUY vs. MUCHO / MUCHA / MUCHOS / MUCHAS",
+      "notes": [
+        "English learners often mix up <code>muy</code> and <code>mucho</code>, especially when translating 'very much' after <code>gustar</code> (avoid the classic error *Me gusta muy or *Me gusta muy mucho!). Spanish follows an airtight golden rule: always check which part of speech sits next to it—an adjective/adverb, a verb, or a noun.",
+        "Invariable <code>muy</code> is used <mark>ONLY</mark> before adjectives (<code>muy interesante</code>, <code>muy divertida</code>, <code>muy divertidos</code>) and adverbs (<code>muy bien</code>, <code>muy mal</code>, <code>muy tarde</code>, <code>muy cerca</code>). It never changes form and can never stand alone as a short answer: to <code>¿Te gusta Granada?</code>, reply <code>¡Sí, mucho!</code>—<mark>NEVER</mark> <code>¡Sí, muy!</code>.",
+        "Invariable <code>mucho</code> (always ending in <code>-o</code>) comes AFTER a verb to express intensity or frequency: <code>Me gusta mucho el arte</code>, <code>Trabajamos mucho</code>, <code>Viaja mucho</code>. Before a noun—with <strong>NO</strong> article and <strong>NO</strong> <code>de</code> (unlike English 'a lot of')!—it agrees in gender and number across 4 forms: <code>mucho</code> (masc. sg.: mucho deporte, mucho tiempo), <code>mucha</code> (fem. sg.: mucha <code>música</code>, mucha gente), <code>muchos</code> (masc. pl.: muchos libros, muchos viajes), and <code>muchas</code> (fem. pl.: muchas series, muchas fotos).",
+        "Watch out for two essential traps from earlier lessons: <code>tener</code> idioms (Lesson 08) and <code>hacer</code> weather phrases (Lesson 22) use NOUNS, not adjectives! Always say <code>Tengo mucho frío</code>, <code>Tengo mucha hambre / mucha sed</code>, <code>Hoy hace mucho calor / mucho sol / mucho viento</code>—never <code>muy frío</code> or <code>muy calor</code>! Unlike <code>muy</code> and <code>mucho</code>, which are never interchangeable, 'bastante' (Lesson 11) can modify adjectives ('bastante interesante'), verbs (<code>me gusta bastante</code>), and nouns (<code>bastante tiempo / bastantes libros</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Word",
+            "Variable?",
+            "Used with",
+            "Position",
+            "Examples (ES)"
+          ],
+          "rows": [
+            [
+              "muy",
+              "No",
+              "Adjective",
+              "before",
+              "una serie muy interesante, unos libros muy buenos"
+            ],
+            [
+              "muy",
+              "No",
+              "Adverb",
+              "before",
+              "Se levanta muy temprano, vive muy cerca"
+            ],
+            [
+              "mucho",
+              "No",
+              "Verb",
+              "after",
+              "Me gusta mucho el cine, lee mucho"
+            ],
+            [
+              "mucho",
+              "Yes (m. sg.)",
+              "Masc. sg. noun",
+              "before",
+              "Hace mucho deporte, hace mucho sol"
+            ],
+            [
+              "mucha",
+              "Yes (f. sg.)",
+              "Fem. sg. noun",
+              "before",
+              "Escucha mucha música, tiene mucha hambre"
+            ],
+            [
+              "muchos",
+              "Yes (m. pl.)",
+              "Masc. pl. noun",
+              "before",
+              "Hay muchos teatros, hacemos muchos viajes"
+            ],
+            [
+              "muchas",
+              "Yes (f. pl.)",
+              "Fem. pl. noun",
+              "before",
+              "Veo muchas series, toma muchas fotos"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Esta exposición de fotografía es muy interesante y hay mucha gente.",
+          "This photography exhibition is very interesting, and there are a lot of people.",
+          "",
+          "/ˈesta eksposiˈθjon de fotoɣɾaˈfia es muj inteɾeˈsante i aj ˈmutʃa ˈxente/"
+        ],
+        [
+          "Nos gusta mucho la playa, pero en verano hace mucho calor.",
+          "We like the beach a lot, but in summer it is very hot.",
+          "",
+          "/nos ˈɣusta ˈmutʃo la ˈplaʝa ˈpeɾo em beˈɾano ˈaθe ˈmutʃo kaˈloɾ/"
+        ],
+        [
+          "En Granada hay muchos cafés tranquilos y muchas actividades culturales.",
+          "In Granada there are many quiet cafés and many cultural activities.",
+          "",
+          "/eŋ ɡɾaˈnaða aj ˈmutʃos kaˈfes tɾaŋˈkilos i ˈmutʃas aktiβiˈðaðes kultuˈɾales/"
+        ],
+        [
+          "Esta obra de teatro es muy divertida y tiene muchos espectadores.",
+          "This play is very funny and has many spectators.",
+          "",
+          "/ˈesta ˈoβɾa ðe teˈatɾo es muj diβeɾˈtiða i ˈtjene ˈmutʃos espektaˈðoɾes/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Check Weather & Physical States",
+        "body": "Because <code>calor, frío, sol, viento</code> (masc.) and 'hambre, sed, prisa' (fem.) are nouns, <code>hacer</code> and <code>tener</code> expressions <mark>ALWAYS</mark> take <code>mucho / mucha</code>: <code>Hace mucho calor</code>, <code>Tengo mucha hambre</code>. Never use <code>muy</code> or <code>mucho de</code> before nouns!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: Likes, Culture & Leisure",
+      "notes": [
+        "Learn all 21 core words with their definite articles and European Spanish (es-ES) pronunciation. Pay attention to the interdental <code>/θ/</code> in <code>el cine</code>, <code>la cocina</code>, and <code>la naturaleza</code>, and the raspy <code>/x/</code> in <code>el viaje</code> and <code>el videojuego</code>.",
+        "Also note the conversational connectors from the dialogue: 'madrugar' (to wake up early), <code>sobre todo</code> (especially), and <code>en cambio</code> (on the other hand)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example (ES)"
+          ],
+          "rows": [
+            [
+              "gustar",
+              "to be pleasing / to like",
+              "verb",
+              "/ɡusˈtaɾ/",
+              "Me gusta la cocina italiana."
+            ],
+            [
+              "encantar",
+              "to love / to delight",
+              "verb",
+              "/eŋkanˈtaɾ/",
+              "Nos encantan los viajes."
+            ],
+            [
+              "interesar",
+              "to interest",
+              "verb",
+              "/inteɾeˈsaɾ/",
+              "¿Te interesa el arte?"
+            ],
+            [
+              "aburrir",
+              "to bore",
+              "verb",
+              "/abuˈriɾ/",
+              "Me aburren esos videojuegos."
+            ],
+            [
+              "odiar",
+              "to hate",
+              "verb (-ar)",
+              "/oˈðjaɾ/",
+              "Odio los días grises."
+            ],
+            [
+              "el cine",
+              "cinema, movies",
+              "noun (m.)",
+              "/el ˈθine/",
+              "Voy al cine los viernes."
+            ],
+            [
+              "el teatro",
+              "theater",
+              "noun (m.)",
+              "/el teˈatɾo/",
+              "Le encanta el teatro clásico."
+            ],
+            [
+              "la música",
+              "music",
+              "noun (f.)",
+              "/la ˈmusika/",
+              "Escucho mucha música en casa."
+            ],
+            [
+              "la lectura",
+              "reading",
+              "noun (f.)",
+              "/la lekˈtuɾa/",
+              "Me gusta mucho la lectura."
+            ],
+            [
+              "el deporte",
+              "sport",
+              "noun (m.)",
+              "/el deˈpoɾte/",
+              "Hacemos mucho deporte."
+            ],
+            [
+              "el viaje",
+              "trip, journey",
+              "noun (m.)",
+              "/el ˈbjaxe/",
+              "Nos encantan los viajes cortos."
+            ],
+            [
+              "la cocina",
+              "cooking; kitchen",
+              "noun (f.)",
+              "/la koˈθina/",
+              "Le interesa la cocina española."
+            ],
+            [
+              "la fotografía",
+              "photography; photograph",
+              "noun (f.)",
+              "/la fotoɣɾaˈfia/",
+              "La fotografía es muy bonita."
+            ],
+            [
+              "la serie",
+              "TV series",
+              "noun (f.)",
+              "/la ˈseɾje/",
+              "Veo muchas series los domingos."
+            ],
+            [
+              "el videojuego",
+              "video game",
+              "noun (m.)",
+              "/el biðeoˈxweɣo/",
+              "¿Os gustan los videojuegos?"
+            ],
+            [
+              "el arte",
+              "art",
+              "noun (m. sg.)",
+              "/el ˈaɾte/",
+              "En Granada hay mucho arte."
+            ],
+            [
+              "la naturaleza",
+              "nature",
+              "noun (f.)",
+              "/la natuɾaˈleθa/",
+              "Me gusta caminar por la naturaleza."
+            ],
+            [
+              "la playa",
+              "beach",
+              "noun (f.)",
+              "/la ˈplaʝa/",
+              "En verano nos encanta la playa."
+            ],
+            [
+              "la montaña",
+              "mountain, mountains",
+              "noun (f.)",
+              "/la monˈtaɲa/",
+              "El fin de semana vamos a la montaña."
+            ],
+            [
+              "muy",
+              "very (+ adj./adv.)",
+              "adverb",
+              "/muj/",
+              "Granada es muy bonita."
+            ],
+            [
+              "mucho / mucha / muchos / muchas",
+              "a lot / much / many (+ verb / + noun)",
+              "adv. / adj.",
+              "/ˈmutʃo/",
+              "Me gusta mucho. Hay mucha gente."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Stress in 'la fotografía' & Gender of 'el arte'",
+        "body": "In <code>fotografía</code>, the tilde on <code>í</code> breaks the diphthong so the stress lands squarely on <code>/i/</code>: <code>/fotoɣɾaˈfia/</code>. In the singular, 'arte' takes the masculine article and quantifier: <code>el arte</code>, <code>mucho arte</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: On a Terrace in the Realejo Neighborhood (Granada)",
+      "notes": [
+        "Clara and David are chatting on a sunny terrace in Granada's historic Realejo neighborhood. Notice how all four <code>gustar</code>-type verbs, the likes/dislikes scale from 'encantar' to 'odiar', and <code>muy</code> vs. <code>mucho / mucha / muchas</code> work together naturally.",
+        "Spot these everyday Spain expressions: 'Oye' ('Hey / listen', informal <code>tú</code>), <code>sobre todo</code> (especially), <code>en cambio</code> (on the other hand), 'madrugar' (to wake up early), and the reflexive infinitive 'levantarme' after 'odio'."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Clara",
+          "target": "¡Hola, David! ¡Qué buen tiempo hace hoy en Granada!",
+          "translation": "Hi, David! What great weather we're having today in Granada!",
+          "note": "Exclamation with <code>hacer buen tiempo</code> (Lesson 22)."
+        },
+        {
+          "speaker": "David",
+          "target": "Sí, hace mucho sol y esta terraza es muy tranquila. Oye, Clara, ¿te gusta vivir aquí?",
+          "translation": "Yes, it's very sunny and this terrace is very quiet. Hey, Clara, do you like living here?",
+          "note": "Direct contrast in one line: <code>mucho sol</code> (noun) vs. <code>muy tranquila</code> (adjective); <code>te gusta</code> + infinitive."
+        },
+        {
+          "speaker": "Clara",
+          "target": "¡Me encanta Granada! Tiene mucha historia, mucho arte y la gente es muy simpática. Además, la montaña está muy cerca y la playa también.",
+          "translation": "I love Granada! It has a lot of history, a lot of art, and the people are very friendly. Plus, the mountains are very close and the beach is too.",
+          "note": "No article before city name 'Granada'; <code>mucha historia</code>, <code>mucho arte</code>, <code>muy simpática</code>, <code>muy cerca</code>."
+        },
+        {
+          "speaker": "David",
+          "target": "Es verdad. ¿Y qué te gusta hacer los fines de semana?",
+          "translation": "That's true. And what do you like doing on weekends?",
+          "note": "<code>¿Qué te gusta hacer…?</code> — core question for asking about hobbies."
+        },
+        {
+          "speaker": "Clara",
+          "target": "Me gusta mucho caminar por la naturaleza y hacer fotos. Me interesa bastante la fotografía. También me encantan el cine y el teatro. ¿Y tú? ¿Te gusta el cine?",
+          "translation": "I really like walking in nature and taking photos. I'm quite interested in photography. I also love cinema and theater. What about you? Do you like cinema?",
+          "note": "Two infinitives → singular <code>gusta</code>; two singular nouns (<code>el cine y el teatro</code>) → plural <code>encantan</code>!"
+        },
+        {
+          "speaker": "David",
+          "target": "Sí, me gusta mucho, sobre todo las películas divertidas. En casa veo muchas series por la noche. En cambio, no me gusta nada madrugar los sábados… ¡odio levantarme temprano el fin de semana!",
+          "translation": "Yes, I like it a lot, especially funny movies. At home I watch a lot of TV series at night. On the other hand, I don't like getting up early on Saturdays at all… I hate getting up early on the weekend!",
+          "note": "<code>no me gusta nada</code> (0%) and regular verb 'odio' + reflexive infinitive 'levantarme'."
+        },
+        {
+          "speaker": "Clara",
+          "target": "¡Ja, ja! Normal. ¿Y los videojuegos? ¿Te interesan?",
+          "translation": "Ha ha! That's normal. And video games? Do they interest you?",
+          "note": "<code>los videojuegos</code> (plural) → <code>¿Te interesan?</code>."
+        },
+        {
+          "speaker": "David",
+          "target": "Un poco, pero a veces me aburren. Normalmente leo un buen libro o escucho música. Mi hermana Lucía es diferente: le encantan los videojuegos y juega muchas horas.",
+          "translation": "A little, but sometimes they bore me. Normally I read a good book or listen to music. My sister Lucía is different: she loves video games and plays for many hours.",
+          "note": "The context <code>Mi hermana Lucía</code> clarifies who <code>le</code> refers to; <code>muchas horas</code> (fem. pl.)."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Why 'caminar y hacer' Takes 'gusta' While 'el cine y el teatro' Takes 'encantan'",
+        "body": "Check Clara's line carefully: two infinitives count as a singular action (<code>Me gusta mucho caminar y hacer fotos</code>), whereas two nouns form a compound plural subject (<code>Me encantan el cine y el teatro</code>)."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Granada Cultural Center Noticeboard & Using 'os' in Spain",
+      "notes": [
+        "On noticeboards at Spanish cultural centers ('centros culturales') and university clubs, organizers routinely address readers informally as <code>vosotros</code> using the pronoun <code>os</code>: <code>¿Os gusta leer…?</code>, <code>¿Os interesa la cocina?</code>, <code>¿Os encantan el cine español y las series?</code>.",
+        "Granada is one of Spain's liveliest student cities. Neighborhoods like Realejo host weekly reading clubs, film nights, and cooking workshops, and its unique geography puts both the Sierra Nevada mountains (<code>la montaña</code>) and Mediterranean coast (<code>la playa</code>) within an hour's reach."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Club (Centro Cultural Realejo)",
+            "Spanish Notice (ES)",
+            "English Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Club de Lectura",
+              "¿Os gusta leer y hablar de libros? Nos reunimos los martes a las siete de la tarde. ¡El ambiente es muy agradable y hay muchos libros nuevos!",
+              "Do you (all) like reading and talking about books? We meet on Tuesdays at 7:00 p.m. The atmosphere is very pleasant, and there are many new books!"
+            ],
+            [
+              "Taller de Cocina Andaluza",
+              "¿Os interesa la cocina? Los jueves de seis a ocho cocinamos platos muy ricos y sencillos.",
+              "Are you (all) interested in cooking? On Thursdays from 6:00 to 8:00 we cook very tasty and simple dishes."
+            ],
+            [
+              "Grupo de Cine y Series",
+              "¿Os encantan el cine español y las series? Los viernes a las ocho y media vemos una película muy interesante y tomamos un café juntos.",
+              "Do you (all) love Spanish cinema and TV series? On Fridays at 8:30 p.m. we watch a very interesting movie and have a coffee together."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Social Free-Time Culture in Granada",
+        "body": "In Spain, free time is deeply social: even after a film screening or reading club, the group traditionally goes to <code>tomar un café juntos</code> (grab a coffee together) to talk over what they watched or read."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "me / te / le / nos / os / les",
+      "gusta / gustan",
+      "encanta / encantan",
+      "interesa / interesan",
+      "aburre / aburren",
+      "odiar",
+      "no … nada",
+      "muy",
+      "mucho / mucha / muchos / muchas",
+      "el cine / el teatro",
+      "la fotografía / el arte",
+      "la playa / la montaña"
+    ],
+    "gaps": [
+      {
+        "prompt": "¿___ el teatro clásico? (you, sg. / gustar)",
+        "solution": "Te gusta",
+        "accepted": [
+          "Te gusta",
+          "te gusta"
+        ],
+        "hint": "Pronoun for <code>tú</code> + singular verb matching <code>el teatro clásico</code>.",
+        "explanation": "<code>El teatro clásico</code> is singular → <code>gusta</code>, and <code>tú</code> takes <code>te</code>: <code>¿Te gusta el teatro clásico?</code>"
+      },
+      {
+        "prompt": "___ viajar y visitar ciudades nuevas. (we / encantar)",
+        "solution": "Nos encanta",
+        "accepted": [
+          "Nos encanta",
+          "nos encanta"
+        ],
+        "hint": "Remember the rule for two infinitives (viajar y visitar)!",
+        "explanation": "Two infinitives always take the singular verb <code>encanta</code>, with <code>nos</code> for 'we': <code>Nos encanta viajar y visitar ciudades nuevas.</code>"
+      },
+      {
+        "prompt": "Mis padres viven cerca del mar. ___ mucho la playa. (they / gustar)",
+        "solution": "Les gusta",
+        "accepted": [
+          "Les gusta",
+          "les gusta"
+        ],
+        "hint": "Who likes it (they = les), and what is liked (la playa = singular)?",
+        "explanation": "<code>Mis padres</code> (they) → <code>les</code>, and singular subject <code>la playa</code> → <code>gusta</code>: <code>Les gusta mucho la playa.</code>"
+      },
+      {
+        "prompt": "Chicos, ¿___ los videojuegos? (you all, Spain / interesar)",
+        "solution": "os interesan",
+        "accepted": [
+          "os interesan",
+          "Os interesan"
+        ],
+        "hint": "Pronoun for <code>vosotros</code> in Spain + plural verb matching <code>los videojuegos</code>.",
+        "explanation": "<code>Vosotros</code> takes <code>os</code>, and plural <code>los videojuegos</code> requires <code>interesan</code>: <code>¿os interesan los videojuegos?</code>"
+      },
+      {
+        "prompt": "Hoy hace ___ frío en Granada. (muy / mucho / mucha / muchos / muchas)",
+        "solution": "mucho",
+        "accepted": [
+          "mucho"
+        ],
+        "hint": "Remember the weather trap: <code>frío</code> after <code>hace</code> is a masculine noun!",
+        "explanation": "In <code>hacer frío</code>, <code>frío</code> is a masculine singular noun → <code>mucho frío</code> (never <code>muy frío</code>!)"
+      },
+      {
+        "prompt": "Mi amiga Laura escucha ___ música clásica. (muy / mucho / mucha / muchos / muchas)",
+        "solution": "mucha",
+        "accepted": [
+          "mucha"
+        ],
+        "hint": "Identify the gender and number of the noun <code>música</code>.",
+        "explanation": "<code>Música</code> is a feminine singular noun → agreed quantifier <code>mucha</code>: <code>escucha mucha música clásica</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I like Spanish music.",
+        "solution": "Me gusta la música española.",
+        "accepted": [
+          "Me gusta la música española."
+        ],
+        "hint": "Do not drop the mandatory definite article before <code>música</code>!",
+        "explanation": "Common nouns after <code>gustar</code> always require a definite article in Spanish: <code>Me gusta la música española.</code>"
+      },
+      {
+        "prompt": "I like cinema a lot, but I hate long movies.",
+        "solution": "Me gusta mucho el cine, pero odio las películas largas.",
+        "accepted": [
+          "Me gusta mucho el cine, pero odio las películas largas."
+        ],
+        "hint": "Use invariable <code>mucho</code> after <code>gusta</code>; 'odiar' conjugates regularly (odio).",
+        "explanation": "<code>Me gusta mucho el cine</code> (mandatory <code>el</code> and <code>mucho</code> after the verb) + regular verb <code>odio las películas largas</code>."
+      },
+      {
+        "prompt": "We like cooking and traveling in summer.",
+        "solution": "Nos gusta cocinar y viajar en verano.",
+        "accepted": [
+          "Nos gusta cocinar y viajar en verano."
+        ],
+        "hint": "Two infinitives take the SINGULAR verb and no article.",
+        "explanation": "Before two infinitives (<code>cocinar y viajar</code>), keep the verb singular: <code>Nos gusta cocinar y viajar en verano.</code>"
+      },
+      {
+        "prompt": "I love the beach of Málaga.",
+        "solution": "Me encanta la playa de Málaga.",
+        "accepted": [
+          "Me encanta la playa de Málaga."
+        ],
+        "hint": "Use 'encantar' WITHOUT <code>mucho</code>, and include the article <code>la</code>.",
+        "explanation": "'Encantar' already means maximum delight, so never add <code>mucho</code>: <code>Me encanta la playa de Málaga.</code>"
+      },
+      {
+        "prompt": "Do video games interest you (all, Spain)?",
+        "solution": "¿Os interesan los videojuegos?",
+        "accepted": [
+          "¿Os interesan los videojuegos?"
+        ],
+        "hint": "Informal plural in Spain takes <code>os</code>; <code>los videojuegos</code> is plural.",
+        "explanation": "<code>Vosotros</code> → <code>os</code>, plural subject <code>los videojuegos</code> → <code>interesan</code> with the mandatory article <code>los</code>."
+      },
+      {
+        "prompt": "In summer it is very hot, and there are a lot of people at the beach.",
+        "solution": "En verano hace mucho calor y hay mucha gente en la playa.",
+        "accepted": [
+          "En verano hace mucho calor y hay mucha gente en la playa.",
+          "En verano hace mucho calor y en la playa hay mucha gente."
+        ],
+        "hint": "Both <code>calor</code> (masc.) and 'gente' (fem.) are nouns, so use <code>mucho</code> and <code>mucha</code>.",
+        "explanation": "Before nouns, use agreed forms <code>mucho calor</code> and <code>mucha gente</code> (never <code>muy calor</code>!)"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "GUSTAR-Type Verbs & Intensity Scale",
+      "items": [
+        {
+          "term": "me / te / le / nos / os / les",
+          "meaning": "indirect object pronouns: to me / you / him, her, you (formal) / us / you all (Spain) / them, you all"
+        },
+        {
+          "term": "gusta / gustan",
+          "meaning": "is pleasing (+ sg. noun or 1+ infinitives) / are pleasing (+ pl. noun or 2+ nouns)"
+        },
+        {
+          "term": "encanta / encantan",
+          "meaning": "to love / delight (NEVER with 'mucho'!)"
+        },
+        {
+          "term": "interesa / interesan",
+          "meaning": "to interest (¿Te interesa el arte? / ¿Os interesan los videojuegos?)"
+        },
+        {
+          "term": "aburre / aburren",
+          "meaning": "to bore (Me aburren las películas largas.)"
+        },
+        {
+          "term": "gustar mucho / bastante / un poco",
+          "meaning": "to like a lot / quite a lot / a little"
+        },
+        {
+          "term": "no gustar mucho / no gustar nada",
+          "meaning": "not to like very much / not to like at all ('no' always precedes the pronoun!)"
+        },
+        {
+          "term": "odiar (odio, odias, odia…)",
+          "meaning": "to hate — regular -ar verb, NOT a 'gustar'-type verb!"
+        },
+        {
+          "term": "Me gusta el cine (mandatory article)",
+          "meaning": "common nouns after 'gustar' always take el / la / los / las"
+        }
+      ]
+    },
+    {
+      "title": "Leisure Vocabulary & MUY vs. MUCHO",
+      "items": [
+        {
+          "term": "muy + adjective / adverb",
+          "meaning": "invariable 'very' (muy interesante, muy cerca, muy bien)"
+        },
+        {
+          "term": "verb + mucho",
+          "meaning": "invariable 'a lot / very much' after a verb (Me gusta mucho, lee mucho)"
+        },
+        {
+          "term": "mucho / mucha / muchos / muchas + noun",
+          "meaning": "agreed quantifier with no 'de' or article (mucho frío, mucha gente, muchos libros, muchas series)"
+        },
+        {
+          "term": "el cine · el teatro · la serie",
+          "meaning": "cinema · theater · TV series"
+        },
+        {
+          "term": "la música · la lectura · el arte",
+          "meaning": "music · reading · art (masc. in sg.: el arte)"
+        },
+        {
+          "term": "la fotografía · la cocina · el videojuego",
+          "meaning": "photography · cooking / kitchen · video game"
+        },
+        {
+          "term": "el deporte · el viaje",
+          "meaning": "sport · trip / journey"
+        },
+        {
+          "term": "la naturaleza · la playa · la montaña",
+          "meaning": "nature · beach · mountain / mountains"
+        },
+        {
+          "term": "madrugar · sobre todo · en cambio",
+          "meaning": "to wake up early · especially · on the other hand"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Fill in the blank (I): '___ mucho las series de misterio.'",
+      "options": [
+        "Me gustan",
+        "Me gusta",
+        "Yo gusto",
+        "Me gustas"
+      ],
+      "answer": 0,
+      "why": "The subject 'las series de misterio' is plural → 'gustan', with indirect pronoun 'me'."
+    },
+    {
+      "prompt": "Choose the correct option (we): '___ leer y escuchar música.'",
+      "options": [
+        "Nos gustan",
+        "Nos gusta",
+        "Nosotros gustamos",
+        "Nos gustamos"
+      ],
+      "answer": 1,
+      "why": "Two infinitives ('leer y escuchar') ALWAYS require the singular verb 'gusta', paired with 'nos'."
+    },
+    {
+      "prompt": "Fill in the blank (Mi primo Carlos): 'No ___ el deporte y la naturaleza.'",
+      "options": [
+        "él aburre",
+        "le aburre",
+        "le aburren",
+        "les aburren"
+      ],
+      "answer": 2,
+      "why": "'Mi primo Carlos' → 'le', and two nouns ('el deporte y la naturaleza') form a plural subject → 'aburren'."
+    },
+    {
+      "prompt": "Choose the right word: 'Esta película española es ___ divertida.'",
+      "options": [
+        "muy",
+        "mucho",
+        "mucha",
+        "muchas"
+      ],
+      "answer": 0,
+      "why": "'Divertida' is an adjective, and Spanish always uses invariable 'muy' before adjectives."
+    },
+    {
+      "prompt": "Choose the right word: 'En la biblioteca hay ___ libros de arte.'",
+      "options": [
+        "muy",
+        "mucho",
+        "muchas",
+        "muchos"
+      ],
+      "answer": 3,
+      "why": "'Libros' is a masculine plural noun → agreed form 'muchos'."
+    },
+    {
+      "prompt": "Which sentence has NO grammatical mistakes?",
+      "options": [
+        "Me encanta mucho el cine español.",
+        "Me encanta el cine español.",
+        "Me gusta cine español.",
+        "En invierno hace muy frío aquí."
+      ],
+      "answer": 1,
+      "why": "'Encantar' never takes 'mucho', common nouns after 'gustar' require 'el/la/los/las', and 'hacer frío' requires 'mucho frío'."
+    },
+    {
+      "prompt": "Choose the correct option ('I hate winter cold'): '___ el frío del invierno.'",
+      "options": [
+        "Me odia",
+        "Me odio",
+        "Odio",
+        "Me odian"
+      ],
+      "answer": 2,
+      "why": "'Odiar' is a regular -ar verb (odio, odias, odia…), NOT a 'gustar'-type verb."
+    }
+  ],
+  "mission": {
+    "title": "My Free-Time Profile for a Granada Cultural Club",
+    "prompt": "You are signing up for a cultural club in Granada's Realejo neighborhood. Write a short profile about yourself (6–8 sentences) in Spanish, then read it aloud at a natural pace. Describe what you love, what interests you, what you like doing on weekends, and what bores you or you dislike.",
+    "criteria": [
+      "Used at least 3 different 'gustar'-type verbs (gustar, encantar, interesar, aburrir) in both singular and plural forms.",
+      "Included a definite article (el, la, los, las) before every common noun after 'gustar'-type verbs and kept the verb singular before infinitives.",
+      "Included at least 1 dislike statement ('No me gusta nada…' or 'Odio…') while avoiding 'me encanta mucho' and 'yo gusto'.",
+      "Accurately distinguished 'muy' (+ adjective/adverb), 'mucho' (+ verb), and 'mucho / mucha / muchos / muchas' (+ noun)."
+    ]
+  }
+}

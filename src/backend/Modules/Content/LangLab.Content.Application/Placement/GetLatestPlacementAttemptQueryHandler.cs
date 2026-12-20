@@ -10,8 +10,8 @@ public sealed class GetLatestPlacementAttemptQueryHandler(IPlacementRepository r
         string? targetLanguage,
         CancellationToken cancellationToken = default)
     {
-        var lang = LanguageCode.FromTrusted(NormalizeLanguage(targetLanguage));
+        if (LanguageCode.Create(targetLanguage).Value is not LanguageCode lang) return null;
         var attempt = await repository.FindLatestAsync(userId, lang, cancellationToken);
-        return attempt is null ? null : MapDto(attempt);
+        return attempt is null ? null : ForAttempt(attempt)?.MapDto(attempt);
     }
 }

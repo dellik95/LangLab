@@ -3,6 +3,6 @@ export const learningOptionsFixture = {
   goals: ['travel'], interests: ['daily-life'],
   tutorModes: ['grammar'], writingTypes: ['email'], exerciseTypes: ['Mixed'],
   exerciseMinCount: 1, exerciseMaxCount: 8, defaultExerciseCount: 5,
-  dailyMinutes: [10, 15], defaultDailyMinutes: 10, instructionLocales: ['uk', 'en'],
+  dailyGoalPoints: [30, 50], defaultDailyGoalPoints: 50, instructionLocales: ['uk', 'en'],
   languages: [{ code: 'es', nativeName: 'Español', isEnabled: true, displayNames: {}, specialChars: ['ñ'] }],
 };

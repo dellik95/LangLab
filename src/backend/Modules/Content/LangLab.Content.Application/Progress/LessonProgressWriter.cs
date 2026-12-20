@@ -67,7 +67,7 @@ public sealed class LessonProgressWriter(
         var zone = NormalizeTimezone(preferences.Timezone);
         var day = StreakCalculator.ToLocalDate(now, zone);
         var language = LanguageCode.FromTrusted(meta.TargetLanguage);
-        var goal = NormalizeDailyGoal(preferences.DailyMinutes);
+        var goalPoints = preferences.DailyGoalPoints;
         var seconds = Math.Clamp(change.Duration, 0, ContentLimits.MaxActiveIntervalSeconds);
         var complete = change.Complete || change.Percent >= ContentLimits.MaxProgressPercent;
         var eventId = NormalizeEventId(change.EventId);
@@ -125,21 +125,38 @@ public sealed class LessonProgressWriter(
         }
 
         var stats = await repository.FindUserLanguageStatsAsync(userId, language, ct);
-        var today = await repository.GetStudySecondsOnLocalDateAsync(userId, language, day, ct);
+        var today = await repository.GetDailyXpAsync(userId, language, day, ct);
         var xp = 0;
         var bonus = 0;
-        if (apply && (complete || seconds > 0 || eventId is not null))
+        if (apply)
         {
+            var activityRewards = change.Reset
+                ? []
+                : LessonActivityXpExtractor.Extract(meta, change.State);
+            var newActivityRewards = Array.Empty<LessonActivityRewardItem>();
+            if (activityRewards.Count > 0)
+            {
+                var existingKeys = await repository.GetExistingXpEventKeysAsync(
+                    userId,
+                    activityRewards.Select(r => r.EventKey).ToArray(),
+                    ct);
+                newActivityRewards = activityRewards
+                    .Where(r => !existingKeys.Contains(r.EventKey))
+                    .ToArray();
+            }
+
             var xpKey = $"lesson-complete:{lessonId:D}";
             var first = complete && !await repository.HasXpTransactionAsync(userId, xpKey, ct);
-            if (first || seconds > 0 || eventId is not null)
+            var hasExerciseXp = newActivityRewards.Length > 0;
+
+            if (first || hasExerciseXp || seconds > 0 || eventId is not null)
             {
                 var kind = first ? LearningActivityKind.LessonCompleted : LearningActivityKind.LessonStudy;
                 await repository.AddActivityAsync(LearningActivity.Create(userId, lessonId, language, kind,
                     now, day, zone, seconds, eventId ?? $"lesson:{Guid.CreateVersion7():N}", hash), ct);
             }
 
-            if (first || seconds > 0)
+            if (first || hasExerciseXp || seconds > 0)
             {
                 if (stats is null)
                 {
@@ -147,30 +164,44 @@ public sealed class LessonProgressWriter(
                     await repository.AddUserLanguageStatsAsync(stats, ct);
                 }
 
+                foreach (var item in newActivityRewards)
+                {
+                    xp += item.Xp;
+                    await repository.AddXpTransactionAsync(XpTransaction.Create(userId, language,
+                        XpEventType.LessonExerciseCompleted, item.Xp, item.EventKey, day, zone, now), ct);
+                    stats.ApplyXp(item.Xp, now);
+                }
+
                 if (first)
                 {
-                    xp = XpRulesV1.LessonCompletedXp;
+                    xp += XpRulesV1.LessonCompletedXp;
                     await repository.AddXpTransactionAsync(XpTransaction.Create(userId, language,
-                        XpEventType.LessonCompleted, xp, xpKey, day, zone, now), ct);
-                    stats.ApplyXp(xp, now);
+                        XpEventType.LessonCompleted, XpRulesV1.LessonCompletedXp, xpKey, day, zone, now), ct);
+                    stats.ApplyXp(XpRulesV1.LessonCompletedXp, now);
                     stats.IncrementCompletedLessons(now);
                 }
 
-                today += seconds;
-                stats.RecordStudyDuration(seconds, now);
+                if (seconds > 0)
+                {
+                    stats.RecordStudyDuration(seconds, now);
+                }
+
                 var activeDays = await rewards.GetDistinctActiveDaysIncludingAsync(userId, language, day, ct);
                 stats.ApplyStreakUpdate(day, activeDays, now);
+
+                today = today with { Earned = today.Earned + xp };
                 bonus = await rewards.TryAwardDailyGoalAsync(userId, lessonId, language, day, zone,
-                    today, goal, stats, now, ct);
+                    today, goalPoints, stats, now, ct);
+                if (bonus > 0) today = today with { GoalBonus = bonus };
             }
         }
 
         var streak = stats is null ? 0 : StreakCalculator.ComputeEffectiveStreak(
             stats.LastActivityLocalDate, stats.CurrentStreak, stats.StreakFreezes, day);
         var position = new LessonPositionResultDto(lessonId, progress!.ProgressPercent, progress.IsCompleted,
-            progress.LastSectionId, progress.ActiveDurationSec, today / SecondsPerMinute, today >= goal * SecondsPerMinute, bonus, progress.UpdatedAtUtc);
+            progress.LastSectionId, progress.ActiveDurationSec, today.Total, goalPoints, today.GoalMet(goalPoints), bonus, progress.UpdatedAtUtc);
         var completion = new LessonCompletionResultDto(lessonId, progress.ProgressPercent, progress.IsCompleted,
-            newlyCompleted || xp > 0, xp, bonus, stats?.TotalXp ?? 0, streak, stats?.LongestStreak ?? 0,
+            newlyCompleted, xp, bonus, stats?.TotalXp ?? 0, streak, stats?.LongestStreak ?? 0,
             stats?.StreakFreezes ?? 0, progress.UpdatedAtUtc, progress.CompletedAtUtc);
         return new LessonWriteResult(progress, position, completion);
     }

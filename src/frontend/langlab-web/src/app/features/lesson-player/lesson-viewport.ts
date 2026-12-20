@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { DestroyRef, inject, signal } from '@angular/core';
-import { handbookFlashcards, parseHandbookJson, parseProgressState } from '../../shared/ui/lesson-handbook/handbook.models';
+import { parseHandbookJson, parseProgressState } from '../../shared/ui/lesson-handbook/handbook.models';
+import { findNextIncompleteExerciseAnchor, prepareHandbook } from '../../shared/ui/lesson-handbook/handbook-progress';
 import type { LessonAttempt } from './lesson-progress-writer';
 import type { PublishedLessonDto } from '../../core/content/course.models';
 
@@ -53,6 +54,8 @@ export class LessonViewport {
   private sectionObserver: IntersectionObserver | null = null;
   private lastTrackedSectionId: string | null = null;
   private lastSentSectionId: string | null = null;
+  private highlightTimer: ReturnType<typeof setTimeout> | null = null;
+  private highlightedEl: HTMLElement | null = null;
   private suppressObserverUntil = 0;
   private userHasScrolled = false;
 
@@ -91,10 +94,11 @@ export class LessonViewport {
     this.clock = new LessonActivity();
     if (this.document.visibilityState === 'visible') this.clock.interact();
     const target = this.resolveResumeAnchor(lesson, hb, fragment);
+    const isResume = Boolean(target) && (!fragment || fragment.trim() === lesson.progress?.lastSectionId);
     const ready = () => {
       this.rendering?.disconnect();
       this.scheduleSectionObserver(lesson.id);
-      if (target) this.scheduleResumeScroll(target, !fragment);
+      if (target) this.scheduleResumeScroll(target, isResume, RENDER_DELAY_MS, true);
     };
     if (hb && !this.document.querySelector('ll-lesson-handbook')) {
       this.rendering = new MutationObserver(() => {
@@ -113,6 +117,9 @@ export class LessonViewport {
     if (this.sectionObserverTimer !== null) clearTimeout(this.sectionObserverTimer);
     if (this.positionSyncTimer !== null) clearTimeout(this.positionSyncTimer);
     if (this.resumeTimer !== null) clearTimeout(this.resumeTimer);
+    if (this.highlightTimer !== null) clearTimeout(this.highlightTimer);
+    this.highlightedEl?.classList.remove('ll-exercise-highlight');
+    this.highlightedEl = null;
     this.lastSentSectionId = this.lastTrackedSectionId = null;
     this.userHasScrolled = false;
     this.activeOutlineId.set(null);
@@ -199,71 +206,103 @@ export class LessonViewport {
     }
   }
 
+  private clearLocalAnchor(lessonId: string): void {
+    try {
+      this.document.defaultView?.localStorage?.removeItem(
+        `langlab:lesson-pos:${this.attempt?.owner.userId}:${lessonId}`,
+      );
+    } catch {
+      // Ignore storage restrictions
+    }
+  }
+
+  scrollToExercise(anchorId: string, delayMs = 450): void {
+    if (!anchorId) return;
+    this.suppressObserverUntil = Date.now() + SCROLL_GRACE_MS;
+    this.activeOutlineId.set(this.outlineAnchorFor(anchorId));
+    this.recordCurrentAnchor(anchorId);
+    this.scheduleResumeScroll(anchorId, false, delayMs, true);
+  }
+
+  private outlineAnchorFor(anchorId: string): string {
+    if (anchorId.startsWith('handbook-gap-') || anchorId.startsWith('handbook-translation-')) {
+      return 'handbook-practice';
+    }
+    if (anchorId.startsWith('handbook-game-')) {
+      return 'handbook-games';
+    }
+    if (anchorId.startsWith('handbook-quiz-')) {
+      return 'handbook-quiz';
+    }
+    return anchorId;
+  }
+
+  private highlightElement(el: HTMLElement): void {
+    if (this.highlightTimer !== null) clearTimeout(this.highlightTimer);
+    this.highlightedEl?.classList.remove('ll-exercise-highlight');
+    this.highlightedEl = el;
+    el.classList.add('ll-exercise-highlight');
+    this.highlightTimer = setTimeout(() => {
+      this.highlightedEl?.classList.remove('ll-exercise-highlight');
+      this.highlightedEl = null;
+      this.highlightTimer = null;
+    }, 2200);
+  }
+
   private resolveResumeAnchor(
     lesson: { id: string; progress: { progressPercent: number; isCompleted: boolean; stateJson: string; lastSectionId?: string | null } | null },
     hb: ReturnType<typeof parseHandbookJson>,
     fragment: string | null,
   ): string | null {
-    if (fragment && fragment.trim().length > 0) {
+    if (fragment && fragment.trim().length > 0 && fragment.trim() !== lesson.progress?.lastSectionId) {
       return fragment.trim();
     }
 
     const progress = lesson.progress;
     const parsedState = parseProgressState(progress?.stateJson);
-    const localAnchor = this.readLocalAnchor(lesson.id);
+    if (!progress) {
+      this.clearLocalAnchor(lesson.id);
+      return null;
+    }
 
     const hasStarted =
-      Boolean(progress && (progress.progressPercent > 0 || progress.lastSectionId)) ||
+      progress.progressPercent > 0 ||
+      Boolean(progress.lastSectionId) ||
       parsedState.completedSections.length > 0 ||
       parsedState.studiedWords.length > 0 ||
       Object.keys(parsedState.quizAnswers).length > 0 ||
       parsedState.gapSolved.length > 0 ||
       parsedState.translationSolved.length > 0 ||
       parsedState.checklistDone.length > 0 ||
-      Boolean(parsedState.lastAnchorId) ||
-      Boolean(localAnchor);
+      parsedState.missionText.trim().length > 0 ||
+      parsedState.missionCriteria.length > 0 ||
+      parsedState.matchGameDone ||
+      parsedState.sentenceGameDone ||
+      Boolean(parsedState.lastAnchorId);
 
-    if (!hasStarted || progress?.isCompleted) {
+    if (!hasStarted || progress.isCompleted) {
       return null;
     }
 
-    const savedAnchor = this.normalizeAnchorId(
-      progress?.lastSectionId ?? parsedState.lastAnchorId ?? localAnchor,
-      hb,
-    );
-    if (savedAnchor) {
-      return savedAnchor;
-    }
-
-    // Fallback: resume at the first incomplete section/activity in the handbook
+    // Exercise-anchored resume: always jump directly to the first incomplete exercise
     if (hb) {
+      const prepared = prepareHandbook(hb);
+      const nextExercise = findNextIncompleteExerciseAnchor(prepared, parsedState);
+      if (nextExercise) {
+        return nextExercise;
+      }
+
       const completedSet = new Set(parsedState.completedSections);
       const firstIncompleteSection = hb.sections.find((s) => !completedSet.has(s.id));
       if (firstIncompleteSection) {
         return `handbook-${firstIncompleteSection.id}`;
       }
-      if (handbookFlashcards(hb).length && !(parsedState.matchGameDone && parsedState.sentenceGameDone)) {
-        return 'handbook-games';
-      }
-      if (hb.practice) {
-        const gapsTotal = hb.practice?.gaps.length ?? 0;
-        const trTotal = hb.practice?.translations.length ?? 0;
-        if (parsedState.gapSolved.length < gapsTotal || parsedState.translationSolved.length < trTotal) {
-          return 'handbook-practice';
-        }
-      }
-      if (hb.quiz.length > 0 && Object.keys(parsedState.quizAnswers).length < hb.quiz.length) {
-        return 'handbook-quiz';
-      }
-      if (hb.reviewLists.length > 0) {
-        return 'handbook-review';
-      }
-      if (hb.mission) {
-        return 'handbook-mission';
-      }
     }
 
-    return null;
+    return this.normalizeAnchorId(
+      progress.lastSectionId ?? parsedState.lastAnchorId ?? this.readLocalAnchor(lesson.id),
+      hb,
+    );
   }
 
   private normalizeAnchorId(
@@ -293,22 +332,50 @@ export class LessonViewport {
     }, POSITION_DELAY_MS);
   }
 
-  private scheduleResumeScroll(anchorId: string, showBanner: boolean): void {
+  private scheduleResumeScroll(
+    anchorId: string,
+    showBanner: boolean,
+    delayMs = RENDER_DELAY_MS,
+    smooth = false,
+  ): void {
     if (this.resumeTimer !== null) {
       clearTimeout(this.resumeTimer);
     }
     this.suppressObserverUntil = Date.now() + SCROLL_GRACE_MS;
-    this.resumeTimer = setTimeout(() => {
-      const el = this.document.getElementById(anchorId);
-      if (!el) return;
-      this.activeOutlineId.set(anchorId);
+
+    let attempts = 0;
+    const tryScroll = () => {
+      const el =
+        this.document.getElementById(anchorId) ??
+        (attempts >= 4 ? this.document.getElementById(this.outlineAnchorFor(anchorId)) : null);
+      if (!el) {
+        if (attempts < 4) {
+          attempts++;
+          this.resumeTimer = setTimeout(tryScroll, 80);
+        }
+        return;
+      }
+      this.activeOutlineId.set(this.outlineAnchorFor(anchorId));
       this.lastTrackedSectionId = anchorId;
       this.lastSentSectionId = anchorId;
-      el.scrollIntoView({ behavior: 'auto', block: 'start' });
+      const isExerciseCard =
+        anchorId.startsWith('handbook-gap-') ||
+        anchorId.startsWith('handbook-translation-') ||
+        anchorId.startsWith('handbook-quiz-') ||
+        anchorId.startsWith('handbook-game-');
+      el.scrollIntoView({
+        behavior: smooth ? this.scrollBehavior : 'auto',
+        block: isExerciseCard ? 'center' : 'start',
+      });
+      if (isExerciseCard || anchorId === 'handbook-mission') {
+        this.highlightElement(el);
+      }
       if (showBanner) {
         this.resumedFromAnchor.set(anchorId);
       }
-    }, RENDER_DELAY_MS);
+    };
+
+    this.resumeTimer = setTimeout(tryScroll, delayMs);
   }
 
   private sectionObserverTimer: ReturnType<typeof setTimeout> | null = null;
@@ -347,7 +414,6 @@ export class LessonViewport {
           if (visible.length > 0) {
             const topId = visible[0].target.id;
             this.activeOutlineId.set(topId);
-            this.recordCurrentAnchor(topId);
           }
         },
         {

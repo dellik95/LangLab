@@ -13,7 +13,7 @@ public sealed class BillingDbContextFactory : IDesignTimeDbContextFactory<Billin
     public BillingDbContext CreateDbContext(string[] args)
     {
         var optionsBuilder = new DbContextOptionsBuilder<BillingDbContext>();
-        var connectionString = Environment.GetEnvironmentVariable("LANGLAB_CONNECTION_STRING")
+        var connectionString = Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection")
             ?? DatabaseConfiguration.DesignTimeConnectionString;
 
         optionsBuilder.UseSqlServer(connectionString, sql =>

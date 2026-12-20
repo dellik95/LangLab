@@ -18,10 +18,10 @@ export class ProgressGoal {
 
   protected readonly dailyGoalPercent = computed(() => {
     const rewards = this.overview().rewards;
-    if (!rewards || rewards.dailyGoalMinutes <= 0) {
+    if (!rewards || rewards.dailyGoalPoints <= 0) {
       return 0;
     }
-    return Math.min(100, Math.round((rewards.todayStudyMinutes / rewards.dailyGoalMinutes) * 100));
+    return Math.min(100, Math.round((rewards.todayPoints / rewards.dailyGoalPoints) * 100));
   });
 
   protected readonly freezeProgressPercent = computed(() => {

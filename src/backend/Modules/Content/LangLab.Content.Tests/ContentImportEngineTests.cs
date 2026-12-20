@@ -1,3 +1,4 @@
+using LangLab.Content.Application.Import;
 using System.Text;
 using System.Text.Json;
 using LangLab.BuildingBlocks.Domain.Constants;
@@ -39,7 +40,7 @@ public sealed class ContentImportEngineTests : IDisposable
             repo,
             new TargetLanguageValidator(new FakeLanguageRegistry([SpanishProfile])),
             TimeProvider.System);
-        var adapter = new SpanishLessonsAdapter();
+        var adapter = new SpanishLessonsReader();
 
         // 1. Dry-run predicts exact counts without persisting
         var dryReport = await engine.RunAsync(adapter, _tempDir, DefaultLocales.Spanish, dryRun: true);
@@ -68,6 +69,16 @@ public sealed class ContentImportEngineTests : IDisposable
         Assert.Equal(0, rerunReport.CreatedLessons);
         Assert.Equal(0, rerunReport.UpdatedLessons);
         Assert.Equal(1, rerunReport.SkippedLessons);
+
+        var originalVersion = repo.Lessons[0].Version;
+        var mapping = repo.ImportMaps.Single(m => m.TargetId == repo.Lessons[0].Id);
+        var originalHash = mapping.SourceHash;
+        mapping.RecordReimport("obsolete-fingerprint", DateTimeOffset.UtcNow);
+        var refresh = await engine.RunAsync(adapter, _tempDir, DefaultLocales.Spanish, dryRun: false);
+        Assert.Contains(refresh.Decisions, d => d.Action == ImportAction.RefreshLessonMetadata);
+        Assert.Equal(0, refresh.UpdatedLessons);
+        Assert.Equal(originalVersion, repo.Lessons[0].Version);
+        Assert.Equal(originalHash, mapping.SourceHash);
 
         // 4. Source update updates SourceManaged lesson cleanly
         WriteSampleDataset("¡Hola! Soy de España y estudio español.");
@@ -107,22 +118,22 @@ public sealed class ContentImportEngineTests : IDisposable
             repo,
             new TargetLanguageValidator(new FakeLanguageRegistry([SpanishProfile])),
             TimeProvider.System);
-        var adapter = new SpanishLessonsAdapter();
+        var adapter = new SpanishLessonsReader();
 
         var report = await engine.RunAsync(adapter, seedPath, DefaultLocales.Spanish, dryRun: false, publishImported: true);
 
         Assert.Empty(report.Errors);
         Assert.Equal(3, report.CreatedCourses);
-        Assert.Equal(25, report.CreatedModules);
-        Assert.Equal(90, report.CreatedLessons);
+        Assert.Equal(29, report.CreatedModules);
+        Assert.Equal(94, report.CreatedLessons);
 
         var a1 = Assert.Single(repo.Courses, c => c.Slug == ImportConstants.DefaultStarterCourseSlug);
         Assert.Equal("A1", a1.LevelCode);
         Assert.Equal(PublicationStatus.Published, a1.Status);
         var a1Modules = repo.Modules.Where(m => m.CourseId == a1.Id).ToList();
-        Assert.Equal(9, a1Modules.Count);
+        Assert.Equal(13, a1Modules.Count);
         var a1Lessons = repo.Lessons.Where(l => a1Modules.Any(m => m.Id == l.ModuleId)).ToList();
-        Assert.Equal(36, a1Lessons.Count);
+        Assert.Equal(40, a1Lessons.Count);
         Assert.Contains(a1Lessons, l => l.IsDemoPreview);
 
         // Verify complete bilingual (uk + en) A1 localization across metadata and handbook ContentJson
@@ -170,7 +181,7 @@ public sealed class ContentImportEngineTests : IDisposable
         Assert.Equal(0, rerun.CreatedModules);
         Assert.Equal(0, rerun.CreatedLessons);
         Assert.Equal(0, rerun.UpdatedLessons);
-        Assert.Equal(90, rerun.SkippedLessons);
+        Assert.Equal(94, rerun.SkippedLessons);
     }
 
     [Theory]
@@ -191,7 +202,7 @@ public sealed class ContentImportEngineTests : IDisposable
         var engine = new ContentImportEngine(repo, new TargetLanguageValidator(new FakeLanguageRegistry([SpanishProfile])), TimeProvider.System);
         foreach (var preview in new[] { true, false })
         {
-            var report = await engine.RunAsync(new SpanishLessonsAdapter(), _tempDir, DefaultLocales.Spanish, preview);
+            var report = await engine.RunAsync(new SpanishLessonsReader(), _tempDir, DefaultLocales.Spanish, preview);
             Assert.Contains(expected, Assert.Single(report.Errors));
             Assert.Empty(repo.Courses);
         }
@@ -214,7 +225,7 @@ public sealed class ContentImportEngineTests : IDisposable
 
         var repo = new InMemoryImportRepository();
         var engine = new ContentImportEngine(repo, new TargetLanguageValidator(new FakeLanguageRegistry([SpanishProfile])), TimeProvider.System);
-        var report = await engine.RunAsync(new SpanishLessonsAdapter(), _tempDir, DefaultLocales.Spanish, false);
+        var report = await engine.RunAsync(new SpanishLessonsReader(), _tempDir, DefaultLocales.Spanish, false);
         Assert.Contains(expected, Assert.Single(report.Errors));
         Assert.Empty(repo.Courses);
         Assert.Empty(repo.ImportMaps);
@@ -225,10 +236,14 @@ public sealed class ContentImportEngineTests : IDisposable
     {
         var repo = new InMemoryImportRepository();
         var engine = new ContentImportEngine(repo, new TargetLanguageValidator(new FakeLanguageRegistry([SpanishProfile])), TimeProvider.System);
-        var adapter = new SpanishLessonsAdapter();
+        var adapter = new SpanishLessonsReader();
         var root = FindCanonicalSpanishSeedDir();
         Assert.Empty((await engine.RunAsync(adapter, root, DefaultLocales.Spanish, false, true)).Errors);
         var source = (await adapter.ReadAsync(root, DefaultLocales.Spanish)).First();
+        var foreign = repo.Lessons.First(l => source.Modules.All(m => m.Lessons.All(s => s.SourceKey != l.SourceKey)));
+        var crossCourse = new FixedPackage(source with { ArchiveSourceKeys = [foreign.SourceKey!] });
+        Assert.NotEmpty((await engine.RunAsync(crossCourse, "", DefaultLocales.Spanish, false)).Errors);
+        Assert.Equal(PublicationStatus.Published, foreign.Status);
         var firstModule = source.Modules.First(m => m.Lessons.Count > 1);
         var secondLesson = firstModule.Lessons[1];
         var overlap = new FixedPackage(source with
@@ -257,9 +272,9 @@ public sealed class ContentImportEngineTests : IDisposable
         Assert.Equal(PublicationStatus.Archived, module.Status);
     }
 
-    private sealed class FixedPackage(ImportedCourseInput course) : IContentSourceAdapter
+    private sealed class FixedPackage(ImportedCourseInput course) : IContentPackageReader
     {
-        public string AdapterName => "sample";
+        public string SourceName => "sample";
         public Task<IReadOnlyList<ImportedCourseInput>> ReadAsync(string path, string language, CancellationToken ct = default)
             => Task.FromResult<IReadOnlyList<ImportedCourseInput>>([course]);
     }
@@ -336,6 +351,19 @@ public sealed class ContentImportEngineTests : IDisposable
 
     private sealed class InMemoryImportRepository : IContentImportRepository
     {
+        private readonly List<ImportImage> catalog = [];
+
+        public Task<IReadOnlyList<ImportImage>> FindImagesAsync(string language, CancellationToken ct) =>
+            Task.FromResult<IReadOnlyList<ImportImage>>(catalog);
+
+        public Task<LessonEnrichmentReport> StageAssetsAsync(string language, IReadOnlyList<ImportLesson> lessons,
+            IReadOnlyList<MediaAsset> images, bool preview, CancellationToken ct)
+        {
+            if (!preview) catalog.AddRange(images.Select(m => new ImportImage(m.Id, m.Sha256, m.PublicUrl)));
+            return Task.FromResult(new LessonEnrichmentReport(0, 0, 0, 0));
+        }
+
+
         public List<Course> Courses { get; } = [];
         public List<CourseModule> Modules { get; } = [];
         public List<Lesson> Lessons { get; } = [];
@@ -403,11 +431,10 @@ public sealed class ContentImportEngineTests : IDisposable
             return Task.FromResult<IReadOnlyList<Lesson>>(Lessons.Where(l => modIds.Contains(l.ModuleId)).ToList());
         }
 
-        public Task<IReadOnlyDictionary<Guid, ImportMap>> FindImportMapsByTargetIdsAsync(
-            IReadOnlyCollection<Guid> targetIds,
+        public Task<IReadOnlyList<ImportMap>> FindImportMapsBySourceKeysAsync(
+            IReadOnlyCollection<string> sourceKeys,
             CancellationToken cancellationToken = default) =>
-            Task.FromResult<IReadOnlyDictionary<Guid, ImportMap>>(
-                ImportMaps.Where(m => targetIds.Contains(m.TargetId)).GroupBy(m => m.TargetId).ToDictionary(g => g.Key, g => g.First()));
+            Task.FromResult<IReadOnlyList<ImportMap>>(ImportMaps.Where(m => sourceKeys.Contains(m.SourceKey)).ToList());
 
         public Task ExecuteAtomicallyAsync(Func<CancellationToken, Task> apply, CancellationToken cancellationToken) =>
             apply(cancellationToken);

@@ -1,5 +1,5 @@
 import { parseProgressState } from './handbook.models';
-import { checkAnswers, prepareHandbook, transition } from './handbook-progress';
+import { checkAnswers, findNextIncompleteExerciseAnchor, prepareHandbook, transition } from './handbook-progress';
 
 describe('handbook compatibility', () => {
   it('restores legacy, incomplete and malformed snapshots without granting duplicate credit', () => {
@@ -36,5 +36,73 @@ describe('handbook compatibility', () => {
       { prompt: '3', solution: 'Bien' }];
     expect(checkAnswers(items, { 0: '¡BUENAS!', 1: 'bad' })).toEqual({ solved: [0], wrong: [1] });
     expect(checkAnswers(items, { 0: 'hola', 1: 'Tal', 2: 'bien' }).solved).toEqual([0, 1, 2]);
+  });
+
+  it('anchors progress to the first incomplete exercise in exact sequence', () => {
+    const prepared = prepareHandbook({
+      schema: 'v1',
+      location: 'Madrid',
+      estimatedMinutes: 10,
+      xpReward: 50,
+      objectives: [],
+      sections: [
+        {
+          id: 's1',
+          title: 'Theory',
+          label: 'Theory',
+          description: '',
+          blocks: [
+            {
+              title: 'B1',
+              notes: ['Note'],
+              examples: [
+                { target: 'Hola buenos días', translation: 'Hello good morning' },
+                { target: 'Me llamo Ana', translation: 'My name is Ana' },
+                { target: 'Soy de Ucrania', translation: 'I am from Ukraine' },
+                { target: 'Hasta luego amigo', translation: 'See you later friend' },
+              ],
+            },
+          ],
+        },
+      ],
+      practice: {
+        words: [],
+        gaps: [
+          { prompt: '___ de Ucrania.', solution: 'Soy' },
+          { prompt: '___ Carlos.', solution: 'Eres' },
+        ],
+        translations: [{ prompt: 'Hello', solution: 'Hola' }],
+      },
+      quiz: [{ prompt: 'Q1', options: ['a', 'b'], answer: 0, why: 'Because' }],
+      reviewLists: [],
+      mission: { title: 'M1', prompt: 'Write', criteria: ['One'] },
+    });
+
+    const empty = parseProgressState(null);
+    expect(findNextIncompleteExerciseAnchor(prepared, empty)).toBe('handbook-game-match');
+
+    const afterMatch = { ...empty, matchGameDone: true };
+    expect(findNextIncompleteExerciseAnchor(prepared, afterMatch)).toBe('handbook-game-sentence');
+
+    const afterGames = { ...afterMatch, sentenceGameDone: true };
+    expect(findNextIncompleteExerciseAnchor(prepared, afterGames)).toBe('handbook-gap-0');
+
+    const afterGap0 = transition(prepared, { state: afterGames, completed: false }, {
+      kind: 'attempt',
+      update: s => ({ ...s, gapSolved: [0] }),
+    });
+    expect(afterGap0.event.lastSectionId).toBe('handbook-gap-1');
+
+    const afterGaps = { ...afterGap0.session.state, gapSolved: [0, 1] };
+    expect(findNextIncompleteExerciseAnchor(prepared, afterGaps)).toBe('handbook-translation-0');
+
+    const afterPractice = { ...afterGaps, translationSolved: [0] };
+    expect(findNextIncompleteExerciseAnchor(prepared, afterPractice)).toBe('handbook-quiz-0');
+
+    const afterQuiz = { ...afterPractice, quizAnswers: { 0: 0 } };
+    expect(findNextIncompleteExerciseAnchor(prepared, afterQuiz)).toBe('handbook-mission');
+
+    const allDone = { ...afterQuiz, missionText: 'Hola, soy de Ucrania.' };
+    expect(findNextIncompleteExerciseAnchor(prepared, allDone)).toBeNull();
   });
 });

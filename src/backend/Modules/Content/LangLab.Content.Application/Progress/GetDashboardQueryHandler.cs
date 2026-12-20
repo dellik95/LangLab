@@ -21,13 +21,13 @@ public sealed class GetDashboardQueryHandler(
         var timezone = NormalizeTimezone(preferences.Timezone);
         var todayLocalDate = StreakCalculator.ToLocalDate(nowUtc, timezone);
         var targetLanguage = LanguageCode.FromTrusted(NormalizeLanguage(preferences.ActiveTargetLanguage));
-        var dailyGoalMinutes = NormalizeDailyGoal(preferences.DailyMinutes);
+        var dailyGoalPoints = preferences.DailyGoalPoints;
 
         var rewards = await studentRewards.BuildRewardsSummaryAsync(
             userId,
             targetLanguage,
             todayLocalDate,
-            dailyGoalMinutes,
+            dailyGoalPoints,
             cancellationToken);
 
         var publishedLessons = await repository.GetPublishedLessonsByLanguageAsync(targetLanguage, cancellationToken);
@@ -43,7 +43,7 @@ public sealed class GetDashboardQueryHandler(
         var fromDate = todayLocalDate.AddDays(-(ContentLimits.DefaultDashboardPeriodDays - 1));
         var activities = await repository.GetActivitiesInRangeAsync(userId, targetLanguage, fromDate, todayLocalDate, cancellationToken);
         var xpTransactions = await repository.GetXpTransactionsInRangeAsync(userId, targetLanguage, fromDate, todayLocalDate, cancellationToken);
-        var weeklyActivity = BuildActivitySeries(fromDate, ContentLimits.DefaultDashboardPeriodDays, activities, xpTransactions, dailyGoalMinutes);
+        var weeklyActivity = BuildActivitySeries(fromDate, ContentLimits.DefaultDashboardPeriodDays, activities, xpTransactions, dailyGoalPoints);
 
         var recentRaw = await repository.GetRecentActivitiesAsync(userId, targetLanguage, RecentDashboardActivityLimit, cancellationToken);
         var recentActivity = MapRecentActivity(recentRaw, publishedLessons);

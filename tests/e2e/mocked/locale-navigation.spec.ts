@@ -38,7 +38,7 @@ test('onboarding describes the invalid time zone and blocks Enter until it is co
       case '/api/me/profile':
         if (route.request().method() !== 'GET') writes++;
         return respond({ ...user, userId: user.id, version: 1, timezone: 'UTC', activeLanguageProfile: {
-          goals: [], interests: [], dailyMinutes: 10, levelCode: 'A1', onboardingStep: 'Plan',
+          goals: [], interests: [], dailyGoalPoints: 50, levelCode: 'A1', onboardingStep: 'Plan',
         } });
       default: return route.fulfill({ status: 404, json: {} });
     }

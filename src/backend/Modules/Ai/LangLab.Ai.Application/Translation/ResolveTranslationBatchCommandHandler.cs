@@ -8,8 +8,13 @@ namespace LangLab.Ai.Application.Translation;
 
 public sealed class ResolveTranslationBatchCommandHandler(
     ITranslationStore store,
-    TranslationGeneration translationGeneration)
+    TranslationGeneration translationGeneration) : IContextualTranslator
 {
+    async Task<Outcome<TranslationResultDto>> IContextualTranslator.TranslateAsync(
+        Guid userId, TranslateTextRequest request, string correlationId, CancellationToken cancellationToken,
+        bool publishedLessonText) =>
+        (await HandleAsync(userId, [request], correlationId, cancellationToken, publishedLessonText))[0];
+
     public async Task<Outcome<TranslationResultDto>[]> HandleAsync(Guid userId, IReadOnlyList<TranslateTextRequest> inputs,
         string traceId, CancellationToken ct, bool publishedLessonText = false)
     {

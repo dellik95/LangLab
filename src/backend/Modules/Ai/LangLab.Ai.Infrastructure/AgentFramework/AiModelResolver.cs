@@ -11,26 +11,7 @@ public sealed class AiModelResolver(IOptions<AiGatewayOptions> options) : IAiMod
 {
     private readonly AiGatewayOptions _options = options.Value;
 
-    public AiModelResolver(AiGatewayOptions options) : this(Microsoft.Extensions.Options.Options.Create(options))
-    {
-    }
-
-    public string ResolveDefaultModel()
-    {
-        if (string.Equals(_options.Provider, "OpenAiCompatible", StringComparison.OrdinalIgnoreCase) &&
-            !string.IsNullOrWhiteSpace(_options.OpenAiCompatible.Model))
-        {
-            return _options.OpenAiCompatible.Model.Trim();
-        }
-
-        if (string.Equals(_options.Provider, "AzureOpenAI", StringComparison.OrdinalIgnoreCase) &&
-            !string.IsNullOrWhiteSpace(_options.AzureOpenAi.DeploymentName))
-        {
-            return _options.AzureOpenAi.DeploymentName.Trim();
-        }
-
-        return _options.DefaultModel.Trim();
-    }
+    public string ResolveDefaultModel() => _options.DefaultModel;
 
     public string ResolveEffectiveModel(string? requestedModel)
     {

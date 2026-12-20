@@ -1,0 +1,914 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 40,
+  "xpReward": 80,
+  "objectives": [
+    "Name and recognize 23 essential city landmarks and public services (plaza, museo, farmacia, hospital, <code>comisaría</code>, oficina de correos, biblioteca, <code>estación</code>, aeropuerto, parada, puente, <code>semáforo</code>) and describe urban locations with hay and estar.",
+    "Systematically apply the 9 core A1 prepositions (<code>a</code>, <code>de</code>, <code>en</code>, <code>con</code>, <code>sin</code>, <code>desde</code>, <code>hasta</code>, <code>por</code>, <code>para</code>) and accurately contrast <code>de … a …</code> with 'desde … hasta …' for time and space.",
+    "Apply the personal 'a' (a personal) before a specific person as a direct object (Visito a mi abuela, Conozco a Carlos), while omitting it before things/places and after tener and hay.",
+    "Agree ordinal numbers primero/a – quinto/a in gender and number and apply mandatory primer / tercer apocope before masculine singular nouns."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "The 9 Core A1 Prepositions & 'de … a …' vs. 'desde … hasta …'",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Exploring downtown Valencia: urban landmarks and the 9 core A1 prepositions in action.",
+        "altText": "Sunny Spanish city square with street signs and urban services"
+      },
+      "notes": [
+        "Prepositions are short, invariable linking words that express direction, static location, origin, accompaniment, absence, boundaries in time and space, purpose, and cause. In this lesson we bring all 9 core A1 prepositions (<code>a</code>, <code>de</code>, <code>en</code>, <code>con</code>, <code>sin</code>, <code>desde</code>, <code>hasta</code>, <code>por</code>, <code>para</code>) into one clear system for navigating Spanish cities.",
+        "Keep the three main city spatial prepositions cleanly separated: <code>en</code> marks static location (<code>Estoy en el parque</code>, <code>Vivo en el centro</code>); 'a' marks movement toward a destination (<code>Voy al parque</code>, <code>Voy a la biblioteca</code>); and <code>por</code> expresses strolling or moving 'around / through' an area (<code>Paseo por el parque</code>, <code>Hay una farmacia por aquí</code>). Never pair <code>ir</code> with <code>en</code> (<code>Vamos en el centro</code> is wrong—always say <code>Vamos al centro</code>).",
+        "Remember the mandatory contractions and pronoun forms: <code>a + el = al</code> (<code>Voy al hospital</code>) and <code>de + el = del</code> (<code>Cerca del puente</code>); no other prepositions contract (<code>en el parque</code>, <code>desde el centro</code>, <code>hasta el museo</code>, <code>por el barrio</code>). With <code>con</code>, use 'conmigo' and 'contigo'; after <code>sin</code>, Spanish normally drops the indefinite article un/una: <code>una calle sin coches</code>, <code>salgo sin paraguas</code> (never <code>sin un paraguas</code>!).",
+        "The golden pairing rule for time and space ranges: <code>de … a …</code> is normally used <mark>WITHOUT</mark> articles before days, clock hours, or compact ranges (<code>Abierto de lunes a viernes</code>, <code>Trabajo de nueve a cinco</code>, <code>Voy de Valencia a Madrid</code>). By contrast, 'desde … hasta …' is normally used WITH articles (or possessives) to emphasize exact start and end boundaries (<code>Abierto desde las nueve hasta las ocho</code>, <code>Camino desde el parque hasta la estación</code>). Never mix the two pairs (avoid <code>desde lunes a viernes</code> or <code>desde el hotel a la estación</code>!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Preposition",
+            "Core A1 Meanings",
+            "City Example (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "a (+ el = al)",
+              "destination, exact time, personal 'a'",
+              "Voy al museo a las diez.",
+              "I'm going to the museum at ten."
+            ],
+            [
+              "de (+ el = del)",
+              "origin, possession, start of range",
+              "La parada de autobús está cerca del banco.",
+              "The bus stop is near the bank."
+            ],
+            [
+              "en",
+              "static location (where?), month / season",
+              "El hospital está en la avenida principal.",
+              "The hospital is on the main avenue."
+            ],
+            [
+              "con",
+              "with whom / with what (conmigo, contigo)",
+              "Es una ciudad con muchos puentes.",
+              "It is a city with many bridges."
+            ],
+            [
+              "sin",
+              "without (drop un/una)",
+              "Es una calle peatonal sin coches.",
+              "It is a pedestrian street without cars."
+            ],
+            [
+              "desde",
+              "explicit starting point in space or time",
+              "Camino desde la plaza hasta el parque.",
+              "I walk from the square to the park."
+            ],
+            [
+              "hasta",
+              "explicit endpoint ('until / as far as')",
+              "La biblioteca abre hasta las nueve.",
+              "The library is open until nine."
+            ],
+            [
+              "por",
+              "around / through (city) + reason, price, part of day",
+              "Paseamos por el centro por la tarde.",
+              "We stroll around downtown in the afternoon."
+            ],
+            [
+              "para",
+              "recipient, purpose, intended use, deadline",
+              "Compro una guía para mi viaje.",
+              "I'm buying a guidebook for my trip."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La oficina de correos abre de lunes a viernes, desde las ocho y media hasta las dos y media.",
+          "The post office is open from Monday to Friday, from 8:30 to 2:30.",
+          "",
+          "/la ofiˈθina ðe koˈreos ˈaβɾe ðe ˈlunes a ˈβjeɾnes ˈdezðe las ˈotʃo i ˈmeðja ˈasta las ˈdos i ˈmeðja/"
+        ],
+        [
+          "Los domingos paseo por el parque sin móvil y voy al cine con mis amigos.",
+          "On Sundays I walk around the park without my phone and go to the cinema with my friends.",
+          "",
+          "/los doˈmiŋɡos paˈseo poɾ el ˈpaɾke sim ˈmoβil i ˈβoj al ˈθine kom mis aˈmiɣos/"
+        ],
+        [
+          "Desde la estación hasta el puente hay solo diez minutos caminando.",
+          "From the station to the bridge it is only a ten-minute walk.",
+          "",
+          "/ˈdezðe la estaˈθjon ˈasta el ˈpwente aj ˈsolo ˈdjeθ miˈnutos kamiˈnando/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Three Preposition Pitfalls to Avoid",
+        "body": "1) Never use <code>en</code> for movement with <code>ir</code>—always say <code>Voy al banco</code>. 2) Never mix <code>de … a …</code> with 'desde … hasta …': use <code>de lunes a viernes</code> or <code>desde las nueve hasta las ocho</code>. 3) Drop <code>un/una</code> after <code>sin</code>: <code>sin paraguas</code>, <code>sin coches</code>."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "The Personal 'a' (a personal) Before a Specific Person",
+      "notes": [
+        "Spanish has a signature mandatory rule with no direct equivalent in English: whenever the direct object of a verb is a specific person, you <mark>MUST</mark> insert the personal 'a' (a personal) right before that person. It is not translated into English—it simply signals that the direct object is a specific human being: <code>Visito a mi abuela</code>, 'Conozco a Carlos', <code>Veo a mi profesora en la plaza</code>.",
+        "Use the personal 'a' after transitive verbs such as 'visitar', 'conocer', 'ver', 'buscar', 'llamar', 'esperar', 'invitar', 'escuchar', 'ayudar', and <code>querer</code> (to love someone) whenever the object is a named person, relative, friend, or identified person—and also before 'alguien / nadie' and the question <code>¿A quién…?</code>: <code>Busco al médico del hospital</code> (<code>a + el = al!</code>), <code>¿Ves a alguien en la parada? — No veo a nadie.</code>, <code>¿A quién esperas en la estación?</code>.",
+        "<p>DO <strong>NOT</strong> use the personal 'a':</p><ol><li>before places, buildings, and things (<code>Visito el museo</code>, <code>Conozco Valencia</code>, <code>Busco la farmacia</code>)</li><li>after <code>tener</code> (in its normal meaning of having relatives/friends) and impersonal <code>hay</code>—the #1 A1 exception (<code>Tengo dos hermanos</code>, <code>Tengo una amiga en Valencia</code>, <code>Hay mucha gente en la plaza</code>)</li><li>before a non-specific, hypothetical person (<code>Busco un médico</code> = any doctor, vs. <code>Busco al médico García</code> = the specific doctor).</li></ol>",
+        "Do not confuse the personal 'a' with the directional 'a'! Compare: <code>Voy a Valencia</code> (movement destination after <code>ir</code>), <code>Visito Valencia</code> (direct object is a city, so no 'a'), and <code>Visito a Elena en Valencia</code> (direct object is a specific person, so personal 'a' is mandatory). For a beloved family pet, Spaniards typically use personal 'a' (<code>Llevo a mi perro al parque</code>), but omit it for wild or random animals (<code>Veo muchos pájaros</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Verb",
+            "Things or Places (no 'a')",
+            "Specific Person (a / al)",
+            "Exception tener / hay (no 'a')"
+          ],
+          "rows": [
+            [
+              "visitar",
+              "Visito el museo.",
+              "Visito a mi abuela.",
+              "—"
+            ],
+            [
+              "conocer",
+              "Conozco Valencia.",
+              "Conozco a Carlos.",
+              "—"
+            ],
+            [
+              "ver",
+              "Veo el puente.",
+              "Veo al profesor.",
+              "—"
+            ],
+            [
+              "buscar",
+              "Busco la farmacia.",
+              "Busco a mi hermana.",
+              "—"
+            ],
+            [
+              "esperar",
+              "Espero el autobús.",
+              "Espero a mis amigos.",
+              "—"
+            ],
+            [
+              "tener / hay",
+              "Tengo un mapa.",
+              "—",
+              "Tengo dos hermanos. / Hay mucha gente."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Conozco muy bien Valencia y también conozco a mucha gente del barrio.",
+          "I know Valencia very well and I also know many people from the neighborhood.",
+          "",
+          "/koˈnoθko muj ˈβjem baˈlenθja i tamˈbjeŋ koˈnoθko a ˈmutʃa ˈxente ðel ˈbarjo/"
+        ],
+        [
+          "Los sábados visito a mi abuela y luego visito el museo del centro.",
+          "On Saturdays I visit my grandmother and then I visit the downtown museum.",
+          "",
+          "/los ˈsaβaðos biˈsito a mi aˈβwela i ˈlweɣo βiˈsito el muˈseo ðel ˈθentɾo/"
+        ],
+        [
+          "Tengo dos hermanos en Madrid, pero hoy espero a mi primo en la estación.",
+          "I have two brothers in Madrid, but today I'm waiting for my cousin at the station.",
+          "",
+          "/ˈteŋɡo ˈðos eɾˈmanos em maˈðɾið ˈpeɾo oj esˈpeɾo a mi ˈpɾimo en la estaˈθjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "The #1 Exception: NO Personal 'a' with tener or hay!",
+        "body": "Even when talking about relatives or friends, never insert 'a' after <code>tener</code> or <code>hay</code>: say <code>Tengo dos hermanos</code> (never <code>Tengo a dos hermanos</code>) and <code>Hay mucha gente en la plaza</code>. Meanwhile, before masculine singular <code>el + person</code>, always contract <code>a + el</code> to <code>al</code>: <code>Espero al profesor</code>."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Ordinal Numbers 1st–5th & primer / tercer Apocope",
+      "notes": [
+        "Ordinal numbers (<code>números</code> ordinales) indicate order or position in streets, stops, and buildings: first street (<code>la primera calle</code>), third traffic light (<code>el tercer semáforo</code>), second stop (<code>la segunda parada</code>), fourth floor (<code>el cuarto piso</code>). In Spanish they behave like adjectives—agreeing in gender and number (<code>-o</code> / <code>-a</code> / <code>-os</code> / <code>-as</code>)—and normally stand BEFORE the noun.",
+        "The key rule is mandatory apocope (dropping final <code>-o</code>) for 'primero' and 'tercero' before a masculine singular noun: <code>primero → primer</code> (<code>el primer puente</code>, <code>el primer semáforo</code>, <code>el primer piso</code>) and <code>tercero → tercer</code> (<code>el tercer puente</code>, <code>el tercer semáforo</code>, <code>el tercer piso</code>). This mirrors the pattern you already know from <code>uno → un</code> and <code>bueno → buen</code>.",
+        "<p>When apocope does <strong>NOT</strong> happen:</p><ol><li>with feminine nouns, always use the full form—<code>la primera calle</code>, <code>la tercera parada</code> (never <code>la primer calle</code> or <code>la tercer parada</code>!)</li><li>in the plural—<code>los primeros días</code>, <code>los terceros pisos</code></li><li>standalone without a following noun—<code>Vivo en el primero / en el tercero</code> ('I live on the first / third floor').</li></ol><p>Remember also that 'segundo', 'cuarto', and 'quinto' never shorten!</p>",
+        "On Spanish street signs and elevator panels, ordinals are abbreviated with raised superscripts: '1.º / 1º' (masc. primero), '1.ª / 1ª' (fem. primera), '3.º / 3º' (tercero), '3.ª / 3ª' (tercera)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "No.",
+            "Masc. Sg. (before noun)",
+            "Masc. Sg. (standalone)",
+            "Fem. Sg.",
+            "Plural",
+            "Example (ES)"
+          ],
+          "rows": [
+            [
+              "1.º / 1.ª",
+              "primer",
+              "primero",
+              "primera",
+              "primeros / primeras",
+              "el primer puente / la primera calle"
+            ],
+            [
+              "2.º / 2.ª",
+              "segundo",
+              "segundo",
+              "segunda",
+              "segundos / segundas",
+              "el segundo semáforo / la segunda parada"
+            ],
+            [
+              "3.º / 3.ª",
+              "tercer",
+              "tercero",
+              "tercera",
+              "terceros / terceras",
+              "el tercer piso / la tercera plaza"
+            ],
+            [
+              "4.º / 4.ª",
+              "cuarto",
+              "cuarto",
+              "cuarta",
+              "cuartos / cuartas",
+              "el cuarto banco / la cuarta planta"
+            ],
+            [
+              "5.º / 5.ª",
+              "quinto",
+              "quinto",
+              "quinta",
+              "quintos / quintas",
+              "el quinto edificio / la quinta calle"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La farmacia está en la primera calle y el aparcamiento está cerca del tercer semáforo.",
+          "The pharmacy is on the first street and the car park is near the third traffic light.",
+          "",
+          "/la faɾˈmaθja esˈta en la pɾiˈmeɾa ˈkaʎe i el apaɾkaˈmjento esˈta ˈθeɾka ðel teɾˈθeɾ seˈmafoɾo/"
+        ],
+        [
+          "Mi oficina está en la cuarta planta, pero la biblioteca está en el primer piso.",
+          "My office is on the fourth floor, while the library is on the first floor.",
+          "",
+          "/mi ofiˈθina esˈta en la ˈkwaɾta ˈplanta ˈpeɾo la βiβljoˈteka esˈta en el pɾiˈmeɾ ˈpiso/"
+        ],
+        [
+          "¿En qué piso vives? — Vivo en el tercero.",
+          "Which floor do you live on? — I live on the third.",
+          "",
+          "/eŋ ke ˈpiso ˈβiβes ˈbiβo en el teɾˈθeɾo/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Floor Numbering in Spain",
+        "body": "In Spain, the street-level floor is <code>la planta baja</code> (elevator button 0 or PB), so <code>el primer piso / la primera planta</code> is one flight ABOVE street level (US 2nd floor / UK 1st floor)!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 23 City Places & Public Services",
+      "notes": [
+        "Learn all 23 essential urban words with their definite articles and European Spanish (es-ES) IPA. Notice interdental <code>/θ/</code> in <code>ciudad</code>, 'centro', 'plaza', 'farmacia', 'oficina', 'cine', and <code>estación</code>, and <code>/x/</code> in 'gimnasio'.",
+        "Pay close attention to gender: <code>la calle</code>, <code>la avenida</code>, <code>la plaza</code>, <code>la parada</code>, and <code>la estación</code> are feminine, whereas <code>el puente</code> (bridge) and <code>el semáforo</code> (traffic light) are masculine—giving <code>el primer puente</code> and <code>el tercer semáforo</code>, but <code>la primera calle</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la ciudad",
+              "city",
+              "f. noun",
+              "/θjuˈðað/",
+              "Valencia es una ciudad muy luminosa."
+            ],
+            [
+              "el pueblo",
+              "town, village",
+              "m. noun",
+              "/ˈpweβlo/",
+              "Mis abuelos viven en un pueblo tranquilo."
+            ],
+            [
+              "el barrio",
+              "neighborhood, district",
+              "m. noun",
+              "/ˈbarjo/",
+              "En mi barrio hay muchas tiendas."
+            ],
+            [
+              "el centro",
+              "city center, downtown",
+              "m. noun",
+              "/ˈθentɾo/",
+              "El museo está en el centro."
+            ],
+            [
+              "la plaza",
+              "square, plaza",
+              "f. noun",
+              "/ˈplaθa/",
+              "Quedo con Ana en la plaza del Ayuntamiento."
+            ],
+            [
+              "la calle",
+              "street",
+              "f. noun",
+              "/ˈkaʎe/",
+              "La farmacia está en la primera calle."
+            ],
+            [
+              "la avenida",
+              "avenue",
+              "f. noun",
+              "/aβeˈniða/",
+              "Hay un banco grande en esta avenida."
+            ],
+            [
+              "el parque",
+              "park",
+              "m. noun",
+              "/ˈpaɾke/",
+              "Corro todos los días por el parque."
+            ],
+            [
+              "el museo",
+              "museum",
+              "m. noun",
+              "/muˈseo/",
+              "Visitamos el museo el domingo por la mañana."
+            ],
+            [
+              "el banco",
+              "bank (also: bench)",
+              "m. noun",
+              "/ˈbaŋko/",
+              "El banco abre de ocho y media a dos."
+            ],
+            [
+              "la farmacia",
+              "pharmacy, chemist",
+              "f. noun",
+              "/faɾˈmaθja/",
+              "Necesito ir a la farmacia ahora."
+            ],
+            [
+              "el hospital",
+              "hospital",
+              "m. noun",
+              "/ospiˈtal/",
+              "Mi prima trabaja en el hospital."
+            ],
+            [
+              "la comisaría",
+              "police station",
+              "f. noun",
+              "/komisaˈɾia/",
+              "La comisaría está detrás de la plaza."
+            ],
+            [
+              "la oficina de correos",
+              "post office",
+              "f. phrase",
+              "/ofiˈθina ðe koˈreos/",
+              "Envío una postal desde la oficina de correos."
+            ],
+            [
+              "la biblioteca",
+              "library",
+              "f. noun",
+              "/biβljoˈteka/",
+              "Estudio español en la biblioteca."
+            ],
+            [
+              "el gimnasio",
+              "gym",
+              "m. noun",
+              "/ximˈnasjo/",
+              "Voy al gimnasio tres veces por semana."
+            ],
+            [
+              "el cine",
+              "cinema, movie theater",
+              "m. noun",
+              "/ˈθine/",
+              "El cine está enfrente del parque."
+            ],
+            [
+              "la estación (de tren / autobuses)",
+              "station (train / bus)",
+              "f. noun",
+              "/estaˈθjon/",
+              "Espero a mi hermano en la estación."
+            ],
+            [
+              "el aeropuerto",
+              "airport",
+              "m. noun",
+              "/aeɾoˈpweɾto/",
+              "El aeropuerto está lejos del centro."
+            ],
+            [
+              "la parada (de autobús / metro)",
+              "stop (bus / metro)",
+              "f. noun",
+              "/paˈɾaða/",
+              "La parada está cerca del segundo semáforo."
+            ],
+            [
+              "el aparcamiento (el parking)",
+              "car park, parking lot",
+              "m. noun",
+              "/apaɾkaˈmjento/",
+              "Hay un aparcamiento debajo de la plaza."
+            ],
+            [
+              "el puente",
+              "bridge",
+              "m. noun",
+              "/ˈpwente/",
+              "El primer puente del parque es muy antiguo."
+            ],
+            [
+              "el semáforo",
+              "traffic light",
+              "m. noun",
+              "/seˈmafoɾo/",
+              "La biblioteca está al lado del tercer semáforo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Two Meanings of 'el banco'",
+        "body": "In Spanish, <code>el banco</code> means both a financial 'bank' and a park 'bench'. Context always makes it clear: <code>El banco abre de ocho y media a dos</code> (bank) vs. <code>Descanso en un banco del parque</code> (park bench)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 1: A Day in Downtown Valencia",
+      "notes": [
+        "Olena and Pablo are chatting at a <code>café</code> near Valencia's Estación del Norte. Watch the personal 'a' in action before specific people (<code>espero a mi amigo Marcos</code>, <code>¿Conoces a Marcos?</code>, <code>conozco a su hermana Lucía</code>, <code>visitamos a la abuela de Marcos</code>) contrasted with zero 'a' before places and after <code>tener</code> (<code>¿conoces el centro?</code>, <code>visitamos el museo</code>, <code>Ellos tienen dos perros</code>).",
+        "Also notice the range pairs (<code>de nueve a cinco</code> without articles vs. <code>desde las cuatro hasta las ocho</code> and <code>desde el primer puente hasta el cuarto</code> with articles) and apocope (<code>el primer puente</code>, <code>el tercer piso</code> vs. <code>la segunda calle</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Pablo",
+          "target": "Olena, ¿conoces ya bien el centro de Valencia?",
+          "translation": "Olena, do you know downtown Valencia well already?",
+          "note": "<code>el centro</code> is a place, so no personal 'a'."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Bastante bien, sí. Me encanta esta ciudad porque tiene calles bonitas sin coches y un parque enorme con muchos puentes.",
+          "translation": "Pretty well, yes. I love this city because it has lovely car-free streets and a huge park with many bridges.",
+          "note": "<code>sin coches</code> without an article + <code>con muchos puentes</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¿Qué haces hoy por la tarde? ¿Vas al gimnasio?",
+          "translation": "What are you doing this afternoon? Are you going to the gym?",
+          "note": "Destination <code>ir + al gimnasio</code> (<code>a + el = al</code>)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "No, hoy no. Primero voy a la oficina de correos porque necesito enviar una tarjeta postal para mi madre. La oficina abre hasta las dos y media, pero también hay otra cerca de la estación que abre desde las cuatro hasta las ocho.",
+          "translation": "No, not today. First I'm going to the post office because I need to send a postcard for my mom. The office is open until 2:30, though there's another one near the station that is open from 4:00 to 8:00.",
+          "note": "<code>para mi madre</code> (recipient) + <code>desde las cuatro hasta las ocho</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Qué bien! ¿Y después?",
+          "translation": "Great! And after that?",
+          "note": "Natural conversational reaction."
+        },
+        {
+          "speaker": "Olena",
+          "target": "A las cinco espero a mi amigo Marcos delante del cine, en la segunda calle. ¿Conoces a Marcos?",
+          "translation": "At five I'm waiting for my friend Marcos in front of the cinema, on the second street. Do you know Marcos?",
+          "note": "Personal 'a': <code>espero a mi amigo</code>, <code>¿Conoces a Marcos?</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Sí, claro! Conozco a Marcos y también conozco a su hermana Lucía. Ellos tienen dos perros muy simpáticos.",
+          "translation": "Yes, of course! I know Marcos and I also know his sister Lucía. They have two very friendly dogs.",
+          "note": "'conozco a…' (person) vs. <code>tienen dos perros</code> (tener takes no 'a')."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Exacto! Primero visitamos el museo del barrio y luego visitamos a la abuela de Marcos. Ella vive en el tercer piso, enfrente de una farmacia y al lado de un banco.",
+          "translation": "Exactly! First we visit the neighborhood museum and then we visit Marcos's grandmother. She lives on the third floor, opposite a pharmacy and next to a bank.",
+          "note": "Contrast <code>visitamos el museo</code> vs. <code>visitamos a la abuela</code> + apocope 'tercer piso'."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Suena genial. Yo trabajo hoy de nueve a cinco, pero mañana por la mañana podemos pasear por el parque desde el primer puente hasta el cuarto.",
+          "translation": "Sounds great. Today I work from nine to five, but tomorrow morning we can stroll through the park from the first bridge to the fourth.",
+          "note": "<code>de nueve a cinco</code> vs. <code>desde el primer puente hasta el cuarto</code> + <code>pasear por</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Vale, perfecto!",
+          "translation": "Okay, perfect!",
+          "note": "Everyday Spain agreement <code>¡Vale!</code>."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Valencia's Jardín del Turia Park",
+        "body": "Valencia's famous Turia Park runs for nearly 9 kilometers through a diverted riverbed right across the city—which is why it features so many historic and modern bridges (puentes)!"
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "City Guide: Exploring the El Carmen Neighborhood in Valencia",
+      "notes": [
+        "Read this short neighborhood guide to El Carmen—the historic heart of Valencia, filled with quiet squares, pharmacies, museums, and <code>cafés</code> instead of wide avenues. It weaves together all three grammar pillars of the lesson: core prepositions, personal 'a', and ordinals with and without apocope.",
+        "Spot the key forms as you read: <code>sin grandes avenidas</code> (no article after <code>sin</code>), <code>desde las nueve hasta las nueve de la noche</code> (article-based range), <code>al lado del tercer semáforo</code> (<code>del</code> contraction + 'tercer' apocope), <code>en la primera calle / en la quinta calle</code> (feminine without apocope), <code>viven en el segundo o en el tercero</code> (standalone without 'piso'), and <code>visitan a su familia</code> (personal 'a')."
+      ],
+      "examples": [
+        [
+          "El Carmen es uno de los barrios más famosos de Valencia. Está en el centro histórico, cerca del gran parque del Turia. Es un barrio pequeño, sin grandes avenidas, pero con muchas plazas tranquilas.",
+          "El Carmen is one of the most famous neighborhoods in Valencia. It is located in the historic center, near the great Turia park. It is a small neighborhood, without wide avenues, but with many quiet squares.",
+          "",
+          "/el ˈkaɾmen es ˈuno ðe los ˈbarjos mas faˈmosos de βaˈlenθja esˈta en el ˈθentɾo isˈtoɾiko ˈθeɾka ðel ɡɾam ˈpaɾke ðel ˈtuɾja/"
+        ],
+        [
+          "En la primera calle hay una farmacia abierta desde las nueve hasta las nueve de la noche y un banco. Detrás del museo hay una biblioteca municipal y al lado del tercer semáforo está la parada de autobús para ir a la estación o al aeropuerto.",
+          "On the first street there is a pharmacy open from nine in the morning until nine at night and a bank. Behind the museum there is a municipal library, and next to the third traffic light is the bus stop to go to the station or the airport.",
+          "",
+          "/en la pɾiˈmeɾa ˈkaʎe aj ˈuna faɾˈmaθja aˈβjeɾta ˈdezðe las ˈnweβe ˈasta las ˈnweβe ðe la ˈnotʃe i um ˈbaŋko/"
+        ],
+        [
+          "También hay una comisaría cerca de la plaza principal y un aparcamiento público en la quinta calle. Muchos vecinos viven en el segundo o en el tercero, y por la tarde pasean por el barrio con sus amigos o visitan a su familia.",
+          "There is also a police station near the main square and a public car park on the fifth street. Many residents live on the second or third floor, and in the afternoon they stroll around the neighborhood with their friends or visit their family.",
+          "",
+          "/tamˈbjen aj ˈuna komisaˈɾia ˈθeɾka ðe la ˈplaθa pɾinθiˈpal i un apaɾkaˈmjento ˈpuβliko en la ˈkinta ˈkaʎe/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Opening Hours in Spain",
+        "body": "Smaller post offices and banks in Spain often open only in the morning (<code>de lunes a viernes, de ocho y media a dos y media</code>), whereas downtown pharmacies frequently run continuously <code>desde las nueve hasta las nueve</code> or even 24/7 ('farmacia 24 horas')."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la ciudad",
+      "el barrio",
+      "la oficina de correos",
+      "la comisaría",
+      "la farmacia",
+      "la biblioteca",
+      "la estación",
+      "el puente",
+      "el semáforo",
+      "de … a …",
+      "desde … hasta …",
+      "primer / tercer"
+    ],
+    "gaps": [
+      {
+        "prompt": "Los martes voy ___ gimnasio después del trabajo. (a + el)",
+        "solution": "al",
+        "accepted": [
+          "al"
+        ],
+        "hint": "Movement verb ir + masculine singular noun el gimnasio.",
+        "explanation": "Direction after <code>ir</code> requires 'a', which contracts with <code>el</code> to <code>al</code>: <code>Voy al gimnasio</code>."
+      },
+      {
+        "prompt": "La biblioteca está abierta ___ las nueve hasta las ocho de la tarde.",
+        "solution": "desde",
+        "accepted": [
+          "desde"
+        ],
+        "hint": "Notice 'hasta' and the article <code>las</code>—which preposition pairs with 'hasta'?",
+        "explanation": "With articles before hours (<code>las nueve</code>, <code>las ocho</code>), use the matched pair 'desde … hasta …'."
+      },
+      {
+        "prompt": "Todos los domingos visito ___ mi abuela en su pueblo.",
+        "solution": "a",
+        "accepted": [
+          "a"
+        ],
+        "hint": "<code>mi abuela</code> is a specific person after visitar.",
+        "explanation": "Transitive 'visitar' + a specific person requires the personal 'a': <code>visito a mi abuela</code>."
+      },
+      {
+        "prompt": "En la estación espero ___ profesor de español. (a + el)",
+        "solution": "al",
+        "accepted": [
+          "al"
+        ],
+        "hint": "Specific person <code>el profesor</code> after esperar: personal 'a' + <code>el</code>.",
+        "explanation": "'esperar' + specific person <code>el profesor</code> → personal 'a' contracts with <code>el</code> to <code>al</code>."
+      },
+      {
+        "prompt": "La farmacia está después del ___ semáforo. (1st)",
+        "solution": "primer",
+        "accepted": [
+          "primer"
+        ],
+        "hint": "<code>semáforo</code> is masculine singular directly after the ordinal.",
+        "explanation": "Before a masculine singular noun, 'primero' obligatorily shortens to 'primer'."
+      },
+      {
+        "prompt": "La biblioteca está en la ___ calle a la derecha. (3rd)",
+        "solution": "tercera",
+        "accepted": [
+          "tercera"
+        ],
+        "hint": "<code>la calle</code> is feminine! Does apocope apply?",
+        "explanation": "Feminine nouns NEVER take apocope: always 'tercera' (<code>la tercera calle</code>), never <code>tercer calle</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "The post office is open from Monday to Friday.",
+        "solution": "La oficina de correos abre de lunes a viernes.",
+        "accepted": [
+          "La oficina de correos abre de lunes a viernes.",
+          "La oficina de correos está abierta de lunes a viernes."
+        ],
+        "hint": "Bare days of the week (no articles) take the pair <code>de … a …</code>.",
+        "explanation": "With bare days of the week, use <code>de … a …</code>: <code>abre de lunes a viernes</code>."
+      },
+      {
+        "prompt": "I walk around the park without my phone.",
+        "solution": "Paseo por el parque sin móvil.",
+        "accepted": [
+          "Paseo por el parque sin móvil.",
+          "Yo paseo por el parque sin móvil."
+        ],
+        "hint": "Strolling around an area uses pasear por; drop un/una after sin.",
+        "explanation": "Movement around a park uses <code>por</code> (<code>paseo por el parque</code>), and Spanish omits indefinite articles after <code>sin</code> (<code>sin móvil</code>)."
+      },
+      {
+        "prompt": "I know Carlos, but I don't know his neighborhood.",
+        "solution": "Conozco a Carlos, pero no conozco su barrio.",
+        "accepted": [
+          "Conozco a Carlos, pero no conozco su barrio.",
+          "Yo conozco a Carlos, pero no conozco su barrio."
+        ],
+        "hint": "Contrast: a specific person (Carlos) needs personal 'a', while a place (su barrio) does not!",
+        "explanation": "Insert personal 'a' before a specific person ('Conozco a Carlos') and omit it before a place (<code>no conozco su barrio</code>)."
+      },
+      {
+        "prompt": "I have two brothers in Valencia.",
+        "solution": "Tengo dos hermanos en Valencia.",
+        "accepted": [
+          "Tengo dos hermanos en Valencia.",
+          "Yo tengo dos hermanos en Valencia."
+        ],
+        "hint": "Remember the key exception for tener and personal 'a'!",
+        "explanation": "<code>tener</code> never takes the personal 'a' for having relatives or friends: <code>Tengo dos hermanos en Valencia.</code>"
+      },
+      {
+        "prompt": "The car park is near the third bridge.",
+        "solution": "El aparcamiento está cerca del tercer puente.",
+        "accepted": [
+          "El aparcamiento está cerca del tercer puente.",
+          "El parking está cerca del tercer puente."
+        ],
+        "hint": "<code>cerca de + el = del</code>, and <code>el puente</code> is masculine singular (apocope!).",
+        "explanation": "Contract <code>de + el</code> to <code>del</code> and apply mandatory 'tercer' apocope before masculine singular 'puente'."
+      },
+      {
+        "prompt": "I live on the third floor. (short form without the word piso)",
+        "solution": "Vivo en el tercero.",
+        "accepted": [
+          "Vivo en el tercero.",
+          "Yo vivo en el tercero."
+        ],
+        "hint": "When the ordinal stands alone without a following noun, keep the full form!",
+        "explanation": "Without a following noun, apocope does not apply: <code>Vivo en el tercero.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Prepositions, Personal 'a' & Ordinals 1st–5th",
+      "items": [
+        {
+          "term": "ir a (al) · estar en · pasear por",
+          "meaning": "go to (direction) · be in (static) · stroll around / through"
+        },
+        {
+          "term": "de … a …",
+          "meaning": "range usually without articles (de lunes a viernes, de nueve a cinco)"
+        },
+        {
+          "term": "desde … hasta …",
+          "meaning": "explicit range usually with articles (desde las nueve hasta las ocho, desde el parque hasta la estación)"
+        },
+        {
+          "term": "con (conmigo / contigo) · sin (+ Ø)",
+          "meaning": "with · without (drop un/una: sin coches, sin paraguas)"
+        },
+        {
+          "term": "visitar a / conocer a / ver a / esperar a + person",
+          "meaning": "personal 'a' before a specific person (before el → al: espero al profesor)"
+        },
+        {
+          "term": "tener / hay + Ø (no personal 'a')",
+          "meaning": "exception: Tengo dos hermanos. / Hay mucha gente."
+        },
+        {
+          "term": "primer / primero / primera",
+          "meaning": "1st (primer apocope only before masc. sg. noun: el primer puente)"
+        },
+        {
+          "term": "segundo/a · tercer / tercero / tercera",
+          "meaning": "2nd · 3rd (tercer apocope only before masc. sg. noun: el tercer semáforo)"
+        },
+        {
+          "term": "cuarto/a · quinto/a",
+          "meaning": "4th · 5th (never shorten)"
+        }
+      ]
+    },
+    {
+      "title": "City Places, Services & Infrastructure",
+      "items": [
+        {
+          "term": "la ciudad · el pueblo · el barrio · el centro",
+          "meaning": "city · town/village · neighborhood · city center"
+        },
+        {
+          "term": "la plaza · la calle · la avenida",
+          "meaning": "square · street · avenue"
+        },
+        {
+          "term": "el parque · el museo · el cine",
+          "meaning": "park · museum · cinema"
+        },
+        {
+          "term": "el banco · la farmacia · el hospital",
+          "meaning": "bank (also: bench) · pharmacy · hospital"
+        },
+        {
+          "term": "la comisaría · la oficina de correos",
+          "meaning": "police station · post office"
+        },
+        {
+          "term": "la biblioteca · el gimnasio",
+          "meaning": "library · gym"
+        },
+        {
+          "term": "la estación · el aeropuerto · la parada",
+          "meaning": "station · airport · bus/metro stop"
+        },
+        {
+          "term": "el aparcamiento (el parking)",
+          "meaning": "car park, parking lot"
+        },
+        {
+          "term": "el puente · el semáforo",
+          "meaning": "bridge · traffic light (both masculine!)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Fill in the blanks: 'El banco abre ___ lunes ___ viernes.'",
+      "options": [
+        "desde / a",
+        "de / hasta",
+        "de / a",
+        "en / hasta"
+      ],
+      "answer": 2,
+      "why": "With bare days of the week (no articles), use the matched pair 'de … a …' ('de lunes a viernes') without mixing it with 'desde … hasta …'."
+    },
+    {
+      "prompt": "Choose the correct option: 'La farmacia abre ___ las nueve ___ las ocho de la tarde.'",
+      "options": [
+        "de / hasta",
+        "desde / hasta",
+        "desde / a",
+        "a / hasta"
+      ],
+      "answer": 1,
+      "why": "When articles precede clock hours ('las nueve', 'las ocho'), use the matched pair 'desde … hasta …'."
+    },
+    {
+      "prompt": "Choose the sentence that applies the personal 'a' rule accurately:",
+      "options": [
+        "Tengo a dos hermanos y visito mi abuela.",
+        "Tengo dos hermanos y visito a mi abuela.",
+        "Tengo dos hermanos y visito a el museo.",
+        "Tengo a dos hermanos y conozco a Valencia."
+      ],
+      "answer": 1,
+      "why": "'tener' NEVER takes the personal 'a' ('Tengo dos hermanos'), while 'visitar' + a specific person requires it ('visito a mi abuela')."
+    },
+    {
+      "prompt": "Fill in the blanks: 'Es un barrio muy tranquilo, ___ coches y ___ muchos árboles.'",
+      "options": [
+        "sin / con",
+        "con / sin",
+        "sin unos / con",
+        "sin los / por"
+      ],
+      "answer": 0,
+      "why": "A quiet neighborhood is without cars ('sin coches'—no indefinite article!) and with many trees ('con muchos árboles')."
+    },
+    {
+      "prompt": "Fill in the blanks: 'El aparcamiento está cerca del ___ (3rd) puente y la parada está en la ___ (1st) calle.'",
+      "options": [
+        "tercero / primer",
+        "tercer / primer",
+        "tercero / primera",
+        "tercer / primera"
+      ],
+      "answer": 3,
+      "why": "Before masculine singular 'puente', apocope gives 'tercer'; before feminine 'calle', apocope does not apply, giving 'primera'."
+    },
+    {
+      "prompt": "Where should you go in this situation: 'Necesito enviar una carta y una tarjeta postal a Ucrania'?",
+      "options": [
+        "a la comisaría",
+        "a la biblioteca",
+        "a la oficina de correos",
+        "al aparcamiento"
+      ],
+      "answer": 2,
+      "why": "Letters and postcards ('carta, tarjeta postal') are sent at the post office—'la oficina de correos'."
+    },
+    {
+      "prompt": "Choose the grammatically flawless sentence:",
+      "options": [
+        "Los domingos paseo a el parque sin un móvil.",
+        "Los domingos paseo en el parque sin un móvil.",
+        "Los domingos paseo por el parque sin móvil.",
+        "Los domingos voy por el parque sin el móvil."
+      ],
+      "answer": 2,
+      "why": "Strolling around the park is 'pasear por el parque', and Spanish drops indefinite articles after 'sin' ('sin móvil')."
+    }
+  ],
+  "mission": {
+    "title": "My Neighborhood & My Favorite Day in the City",
+    "prompt": "<p>Write a connected description of your neighborhood or favorite city (7–9 sentences), then read it aloud. Be sure to include:</p><ol><li>your city/neighborhood, floor (en el primer/segundo/tercer/cuarto/quinto piso or standalone en el tercero), and at least 5 city places from this lesson using hay and estar</li><li>at least 1 range with <code>de … a …</code> or 'desde … hasta …'</li><li>at least 1 sentence with <code>sin</code> (no indefinite article!) and 1 with spatial <code>por</code> (strolling around the city)</li><li>2 sentences contrasting personal 'a' (one with a specific person and one with tener or a place without 'a')</li><li>at least 1 primer or tercer apocope before a masculine singular noun.</li></ol><p>Stay strictly in the Present Tense (no imperative and no <code>ir a + infinitive</code>).</p>",
+    "criteria": [
+      "Included at least 5 L32 city places with accurate gender/articles and used 'de … a …' or 'desde … hasta …' without mixing pairs.",
+      "Used 'sin' without an indefinite article (e.g. sin coches) and spatial 'por' (pasear por…).",
+      "Applied personal 'a' / 'al' before a specific person and omitted it after 'tener' / 'hay' and before places.",
+      "Applied primer or tercer apocope before a masculine singular noun (keeping primera / tercera for feminine), using strictly Present Tense."
+    ]
+  }
+}

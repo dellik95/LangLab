@@ -1,10 +1,11 @@
+using LangLab.Billing.Contracts;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using static LangLab.Billing.Application.BillingProjections;
 
 namespace LangLab.Billing.Application.Reporting;
 
 public sealed class GetAdminOverviewQueryHandler(
-    IPlanTokenLimits limits,
+    PlanTokenLimits limits,
     IBillingReports repository,
     IPaymentGateway paymentGateway)
 {

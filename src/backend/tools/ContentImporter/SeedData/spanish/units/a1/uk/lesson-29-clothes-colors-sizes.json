@@ -1,0 +1,996 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 40,
+  "xpReward": 80,
+  "objectives": [
+    "Називати 20+ предметів одягу, взуття й аксесуарів у варіанті Іспанії (vaqueros, zapatillas, jersey) та правильно узгоджувати всі три групи прикметників кольору.",
+    "Чітко розрізняти за значенням і відмінювати у всіх 6 особах (включно з vosotros) дієслова llevar, ponerse (неправильна форма yo) і probarse (o→ue).",
+    "Безпомилково розрізняти в іспанському магазині la talla (розмір одягу) та el <code>número</code> (розмір взуття).",
+    "Оцінювати посадку речей за допомогою quedar за моделлю gustar (me queda / me quedan) разом із незмінним прислівником demasiado та узгодженими прикметниками.",
+    "Описати свій сьогоднішній образ і ситуацію примірки в магазині Барселони у зв’язній розповіді."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Три групи кольорів і правила їх узгодження",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-clothes-shopping.webp",
+        "caption": "Шопінг у бутіку одягу та взуття в Барселоні: описуємо кольори, розміри та посадку речей іспанською.",
+        "altText": "Вішаки з різнокольоровим одягом у сучасному іспанському магазині"
+      },
+      "notes": [
+        "Кольори в іспанській мові — це прикметники, які ставляться ПІСЛЯ іменника (<code>una camiseta roja</code>, <code>unos zapatos negros</code>) або після дієслова ser (<code>Esta falda es verde</code>). За типом закінчення всі базові кольори чітко поділяються на три групи.",
+        "Група 1 — чотириформи (закінчуються на <code>-o</code>): змінюються і за родом (<code>-o/-a</code>), і за числом (<code>-os/-as</code>): rojo/roja/rojos/rojas, negro/negra/negros/negras, blanco/blanca/blancos/blancas, amarillo/amarilla/amarillos/amarillas. Група 2 — двоформи (закінчуються на -e або приголосний): мають однакову форму для чоловічого й жіночого роду та змінюються лише в множині (+ <code>-s</code> після -e, + <code>-es</code> після приголосного): verde → verdes, azul → azules, gris → grises, <code>marrón</code> → marrones (зверніть увагу: у множині marrones тильда зникає, бо наголос природно переходить на передостанній склад ma-RRO-nes!).",
+        "Група 3 — незмінні кольори (походять від назв плодів і квітів): naranja (помаранчевий), rosa (рожевий), violeta (фіолетовий). Вони <mark>НІКОЛИ</mark> не змінюються за родом (<code>un bolso rosa</code>, <code>una camiseta rosa</code>, <code>un jersey naranja</code>, <code>una bufanda naranja</code>) і в стандартній шкільній нормі A1 залишаються незмінними й у множині (<code>unos zapatos rosa</code>, <code>unas camisetas naranja</code>). У живій мові Іспанії інколи трапляється множина з <code>-s</code> (<code>unas zapatillas rosas</code>), але форми на <code>-o</code> (<code>*roso</code>, <code>*naranjo</code>) абсолютно помилкові — слово <code>un naranjo</code> взагалі означає «апельсинове дерево»! Також складні відтінки з двох слів лишаються незмінними в чоловічому роді однини: <code>una camisa azul claro</code>, <code>unos vaqueros azul oscuro</code>.",
+        "Порівняння з українською та типові помилки: в українській усі кольори змінюються за родом і числом і стоять перед іменником. Не переносьте це в іспанську! Уникайте <code>una roja camiseta</code> (правильно: <code>una camiseta roja</code>), <code>una camisa azula</code> (правильно: <code>una camisa azul</code>), <code>un jersey roso</code> (правильно: <code>un jersey rosa</code>) і <code>unos zapatos marrónes</code> (правильно: <code>unos zapatos marrones</code> без тильди)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Група",
+            "Колір (UK)",
+            "Чол. одн.",
+            "Жін. одн.",
+            "Чол. мн.",
+            "Жін. мн.",
+            "Вимова (IPA)"
+          ],
+          "rows": [
+            [
+              "1 (4 форми)",
+              "червоний",
+              "rojo",
+              "roja",
+              "rojos",
+              "rojas",
+              "/ˈro.xo/"
+            ],
+            [
+              "1 (4 форми)",
+              "чорний",
+              "negro",
+              "negra",
+              "negros",
+              "negras",
+              "/ˈne.ɣɾo/"
+            ],
+            [
+              "1 (4 форми)",
+              "білий",
+              "blanco",
+              "blanca",
+              "blancos",
+              "blancas",
+              "/ˈblaŋ.ko/"
+            ],
+            [
+              "1 (4 форми)",
+              "жовтий",
+              "amarillo",
+              "amarilla",
+              "amarillos",
+              "amarillas",
+              "/a.maˈɾi.ʝo/"
+            ],
+            [
+              "2 (2 форми)",
+              "синій, блакитний",
+              "azul",
+              "azul",
+              "azules",
+              "azules",
+              "/aˈθul/"
+            ],
+            [
+              "2 (2 форми)",
+              "зелений",
+              "verde",
+              "verde",
+              "verdes",
+              "verdes",
+              "/ˈbeɾ.ðe/"
+            ],
+            [
+              "2 (2 форми)",
+              "сірий",
+              "gris",
+              "gris",
+              "grises",
+              "grises",
+              "/ɡɾis/"
+            ],
+            [
+              "2 (2 форми)",
+              "коричневий",
+              "marrón",
+              "marrón",
+              "marrones",
+              "marrones",
+              "/maˈron/"
+            ],
+            [
+              "3 (незмінні)",
+              "помаранчевий",
+              "naranja",
+              "naranja",
+              "naranja",
+              "naranja",
+              "/naˈɾaŋ.xa/"
+            ],
+            [
+              "3 (незмінні)",
+              "рожевий",
+              "rosa",
+              "rosa",
+              "rosa",
+              "rosa",
+              "/ˈro.sa/"
+            ],
+            [
+              "3 (незмінні)",
+              "фіолетовий",
+              "violeta",
+              "violeta",
+              "violeta",
+              "violeta",
+              "/bjoˈle.ta/"
+            ]
+          ],
+          "readingColumns": [
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Busco una chaqueta negra y unos pantalones grises.",
+          "Я шукаю чорну куртку й сірі штани.",
+          "",
+          ""
+        ],
+        [
+          "Estas botas marrones son muy cómodas.",
+          "Ці коричневі черевики дуже зручні.",
+          "",
+          ""
+        ],
+        [
+          "Mi hermana tiene un vestido rosa y unas zapatillas naranja.",
+          "У моєї сестри є рожева сукня та помаранчеві кросівки.",
+          "",
+          ""
+        ],
+        [
+          "Hoy llevo una camisa azul claro y unos vaqueros azul oscuro.",
+          "Сьогодні на мені світло-синя сорочка й темно-сині джинси.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Три пастки кольорів, які трапляються найчастіше",
+        "body": "1) Прикметники на приголосний <strong>НЕ</strong> додають <code>-a</code>: тільки <code>una camisa azul</code> (не <code>azula</code>). 2) У множині <code>marrón</code> втрачає тильду: <code>marrones</code> (не <code>marrónes</code>). 3) Кольори <code>rosa, naranja, violeta</code> ніколи не стають <code>*roso / *naranjo</code> — тільки <code>un jersey naranja</code>, <code>un bolso rosa</code>."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Дієслова LLEVAR, PONERSE, PROBARSE та розміри TALLA проти NÚMERO",
+      "notes": [
+        "Іспанська чітко розрізняє три дії з одягом: llevar — носити або бути одягненим у щось просто зараз (це звичайне правильне дієслово на <code>-ar</code>, <strong>НЕ</strong> зворотне: <code>Hoy llevo vaqueros y una camisa blanca</code>); ponerse — одягати річ на себе (зворотне дієслово з неправильною формою yo <code>me pongo</code>: <code>Cuando hace frío, me pongo el abrigo</code>); probarse — приміряти річ у магазині (зворотне дієслово зі зміною кореня o→ue за правилом «чобітка», тому nosotros і vosotros зберігають o: <code>me pruebo</code>, але <code>nos probamos</code>, <code>os probáis</code>!).",
+        "Позиція зворотного займенника з модальним дієсловом (<code>poder</code>, <code>querer</code>, <code>necesitar</code>): займенник може стояти перед відмінюваним дієсловом або приєднуватися в кінець інфінітива — обидва варіанти абсолютно рівнозначні: <code>¿Me puedo probar esta falda?</code> = <code>¿Puedo probarme esta falda?</code>, <code>¿Queréis probaros algún modelo?</code>.",
+        "В Іспанії два різні слова позначають розмір: <code>la talla</code> — виключно розмір ОДЯГУ (<code>talla XS, S, M, L, XL</code> або <code>talla 38, 40, 42</code>), а <code>el número</code> — виключно розмір ВЗУТТЯ (<code>número 37, 39, 42</code>). У магазині з ними вживають дієслова usar, llevar або tener: <code>Uso la talla M en camisas, pero tengo el número 42 en zapatos</code>.",
+        "Важливі граматичні деталі одягу в Іспанії: слово <code>el jersey</code> (светр/джемпер) у множині змінює -y на -is із тильдою — <code>los jerséis</code>. Штани вживають і в однині (<code>un pantalón</code>), і в множині (<code>unos pantalones</code>), а от джинси <code>los vaqueros</code> та парні речі (<code>los zapatos, las zapatillas, las botas, los calcetines, las gafas de sol</code>) майже завжди вживають у множині. Матеріал називають через <code>de</code> без артикля: <code>de algodón</code> (бавовняний), <code>de lana</code> (вовняний)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "llevar (носити)",
+            "ponerse (одягати на себе)",
+            "probarse (o→ue, приміряти)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "llevo",
+              "me pongo (неправ.)",
+              "me pruebo"
+            ],
+            [
+              "tú",
+              "llevas",
+              "te pones",
+              "te pruebas"
+            ],
+            [
+              "él / ella / usted",
+              "lleva",
+              "se pone",
+              "se prueba"
+            ],
+            [
+              "nosotros / nosotras",
+              "llevamos",
+              "nos ponemos",
+              "nos probamos (без зміни!)"
+            ],
+            [
+              "vosotros / vosotras",
+              "lleváis",
+              "os ponéis",
+              "os probáis (без зміни!)"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "llevan",
+              "se ponen",
+              "se prueban"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En verano siempre llevo gafas de sol y una camiseta de algodón.",
+          "Улітку я завжди ношу сонцезахисні окуляри й бавовняну футболку.",
+          "",
+          ""
+        ],
+        [
+          "Hace viento hoy: nos ponemos la chaqueta y la bufanda.",
+          "Сьогодні вітряно: ми одягаємо куртку й шарф.",
+          "",
+          ""
+        ],
+        [
+          "Perdón, ¿puedo probarme estas zapatillas? Uso el número 40.",
+          "Перепрошую, я можу приміряти ці кросівки? Я ношу 40-й розмір взуття.",
+          "",
+          ""
+        ],
+        [
+          "¿Os probáis estas botas negras en la tienda?",
+          "Ви (друзі) приміряєте ці чорні черевики в магазині?",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "La talla (одяг) проти El número (взуття)",
+        "body": "В Іспанії ніколи не просіть взуття зі словом talla: для футболок, курток, суконь і джинсів — завжди <code>la talla</code> (<code>en la talla M / 38</code>), а для туфель, кросівок і черевиків — завжди <code>el número</code> (<code>en el número 41</code>)."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Дієслово QUEDAR за моделлю GUSTAR та незмінне DEMASIADO",
+      "notes": [
+        "Щоб сказати, як на людині сидить або пасує одяг чи взуття, іспанська використовує дієслово <code>quedar</code> за абсолютно тією самою граматичною моделлю, що й <code>gustar</code>: підметом речення є сам предмет одягу (<code>esta chaqueta</code>, <code>estos zapatos</code>), а людина передається непрямим займенником (<code>me</code>, <code>te</code>, <code>le</code>, <code>nos</code>, <code>os</code>, <code>les</code>). Формула: (<code>A + особа</code>) + (No) + me/te/le/nos/os/les + queda/quedan + оцінка + одяг (або одяг стоїть на початку: <code>Esta chaqueta me queda muy bien</code>).",
+        "Дві обов’язкові перевірки узгодження: по-перше, дієслово узгоджується з числом одягу — для однієї речі ставимо <code>queda</code> (<code>Esta falda me queda perfecta</code>), для множини — <code>quedan</code> (<code>Estos vaqueros me quedan grandes</code>). По-друге, розрізняйте прислівники та прикметники після quedar: прислівники <code>bien</code> (добре), <code>mal</code> (погано), <code>fatal</code> (жахливо) та розмовне <code>genial</code> (чудово) <strong>НЕ</strong> змінюються (<code>Estos zapatos me quedan bien</code>), тоді як прикметники <code>grande, pequeño, largo, corto, ancho, estrecho, perfecto</code> <mark>ОБОВ’ЯЗКОВО</mark> узгоджуються за родом і числом із предметом одягу (<code>Este vestido me queda pequeño</code>, <code>Esta camisa me queda pequeña</code>, <code>Estos pantalones me quedan largos</code>, <code>Estas botas me quedan estrechas</code>).",
+        "Золоте правило для <code>demasiado</code> (занадто): перед прикметником або прислівником слово <code>demasiado</code> є прислівником і <mark>НІКОЛИ</mark> не змінюється — воно <mark>ЗАВЖДИ</mark> закінчується на <code>-o</code>! Кажемо <code>Esta falda me queda demasiado corta</code> (<strong>НЕ</strong> <code>*demasiada corta</code>!) і <code>Estos zapatos me quedan demasiado grandes</code> (<strong>НЕ</strong> <code>*demasiados grandes</code>!). Лише безпосередньо перед іменником воно змінюється за родом і числом (<code>demasiada ropa</code>, <code>demasiados zapatos</code>).",
+        "Не плутайте три значення дієслова quedar у курсі A1: <code>Me queda bien esta camisa</code> (пасує/сидить — модель gustar), <code>Me quedo en casa</code> (залишаюся вдома — зворотне quedarse) і <code>Quedo con Marta a las cinco</code> (зустрічаюся з Мартою). Українська модель «Ця сукня мені пасує» дуже близька до іспанської — головне, не забувайте про множину <code>quedan</code> і незмінність <code>demasiado</code> перед прикметником."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "Займенник",
+            "+ Однина одягу (la camisa, el abrigo)",
+            "+ Множина одягу (los zapatos, las botas)"
+          ],
+          "rows": [
+            [
+              "(A mí)",
+              "me",
+              "queda bien / mal / grande / pequeño(-a)",
+              "quedan bien / mal / grandes / pequeños(-as)"
+            ],
+            [
+              "(A ti)",
+              "te",
+              "queda bien / mal / largo(-a) / corto(-a)",
+              "quedan bien / mal / largos(-as) / cortos(-as)"
+            ],
+            [
+              "(A él / ella / usted / Ana)",
+              "le",
+              "queda bien / mal / ancho(-a) / estrecho(-a)",
+              "quedan bien / mal / anchos(-as) / estrechos(-as)"
+            ],
+            [
+              "(A nosotros / nosotras)",
+              "nos",
+              "queda genial / perfecto(-a)",
+              "quedan genial / perfectos(-as)"
+            ],
+            [
+              "(A vosotros / vosotras)",
+              "os",
+              "queda demasiado grande / pequeño(-a)",
+              "quedan demasiado grandes / pequeños(-as)"
+            ],
+            [
+              "(A ellos / ellas / ustedes)",
+              "les",
+              "queda un poco largo(-a)",
+              "quedan un poco largos(-as)"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Este abrigo verde te queda muy bien, Elena.",
+          "Це зелене пальто тобі дуже пасує, Елено.",
+          "",
+          ""
+        ],
+        [
+          "A mí estos vaqueros me quedan demasiado estrechos.",
+          "На мене ці джинси занадто вузькі.",
+          "",
+          ""
+        ],
+        [
+          "Esta chaqueta amarilla me queda demasiado pequeña.",
+          "Ця жовта куртка на мене занадто мала.",
+          "",
+          ""
+        ],
+        [
+          "¿Cómo os quedan las camisetas de la talla L?",
+          "Як на вас (друзі) сидять футболки розміру L?",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Перевірка «demasiado» перед прикметником",
+        "body": "Перед прикметником <code>demasiado</code> <mark>ЗАВЖДИ</mark> закінчується на <code>-o</code>, а узгоджується лише сам прикметник: <code>Esta falda me queda demasiado pequeña</code> (жін. одн.) і <code>Estos calcetines me quedan demasiado cortos</code> (чол. мн.)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник: одяг, взуття, аксесуари, розміри й матеріали (25 слів)",
+      "notes": [
+        "Вивчіть 25 найпотрібніших слів для шопінгу в Іспанії разом з означеним артиклем, родом, транскрипцією норми es-ES і прикладом вживання.",
+        "Звертайте увагу на вимову міжзубного [θ] у словах <code>los zapatos</code> <code>/θaˈpa.tos/</code>, <code>las zapatillas</code> <code>/θa.paˈti.ʝas/</code>, <code>los calcetines</code> <code>/kal.θeˈti.nes/</code> та м’якого [x] у <code>el jersey</code> <code>/xeɾˈsej/</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Español (з артиклем)",
+            "Українська",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la camiseta",
+              "футболка",
+              "імен. ж. р.",
+              "/ka.miˈse.ta/",
+              "Llevo una camiseta blanca de algodón."
+            ],
+            [
+              "la camisa",
+              "сорочка",
+              "імен. ж. р.",
+              "/kaˈmi.sa/",
+              "Esta camisa azul es muy elegante."
+            ],
+            [
+              "el pantalón / los pantalones",
+              "штани",
+              "імен. ч. р.",
+              "/pan.taˈlon/",
+              "Estos pantalones grises me quedan largos."
+            ],
+            [
+              "los vaqueros",
+              "джинси (Іспанія)",
+              "імен. ч. мн.",
+              "/baˈke.ɾos/",
+              "Siempre llevo vaqueros los fines de semana."
+            ],
+            [
+              "el vestido",
+              "сукня",
+              "імен. ч. р.",
+              "/besˈti.ðo/",
+              "Ana lleva un vestido rojo precioso."
+            ],
+            [
+              "la falda",
+              "спідниця",
+              "імен. ж. р.",
+              "/ˈfal.da/",
+              "Esta falda negra me queda un poco corta."
+            ],
+            [
+              "el jersey (мн. los jerséis)",
+              "светр, джемпер",
+              "імен. ч. р.",
+              "/xeɾˈsej/",
+              "En invierno me pongo un jersey de lana."
+            ],
+            [
+              "la chaqueta",
+              "куртка, піджак",
+              "імен. ж. р.",
+              "/tʃaˈke.ta/",
+              "Busco una chaqueta verde de la talla L."
+            ],
+            [
+              "el abrigo",
+              "пальто",
+              "імен. ч. р.",
+              "/aˈβɾi.ɣo/",
+              "Hace mucho frío; necesito un abrigo marrón."
+            ],
+            [
+              "los zapatos",
+              "туфлі, взуття",
+              "імен. ч. мн.",
+              "/θaˈpa.tos/",
+              "Estos zapatos negros son del número 41."
+            ],
+            [
+              "las zapatillas",
+              "кросівки, кеди (Іспанія)",
+              "імен. ж. мн.",
+              "/θa.paˈti.ʝas/",
+              "Me encantan estas zapatillas blancas."
+            ],
+            [
+              "las botas",
+              "черевики, чоботи",
+              "імен. ж. мн.",
+              "/ˈbo.tas/",
+              "Las botas marrones me quedan perfectas."
+            ],
+            [
+              "los calcetines",
+              "шкарпетки",
+              "імен. ч. мн.",
+              "/kal.θeˈti.nes/",
+              "Compro unos calcetines grises de algodón."
+            ],
+            [
+              "el bolso",
+              "сумка (жіноча / на плече)",
+              "імен. ч. р.",
+              "/ˈbol.so/",
+              "Mi madre tiene un bolso marrón muy bonito."
+            ],
+            [
+              "las gafas de sol",
+              "сонцезахисні окуляри",
+              "імен. ж. мн.",
+              "/ˈɡa.fas ðe sol/",
+              "Cuando hace sol, me pongo las gafas de sol."
+            ],
+            [
+              "la bufanda",
+              "шарф",
+              "імен. ж. р.",
+              "/buˈfan.da/",
+              "Esta bufanda amarilla es de lana."
+            ],
+            [
+              "la talla",
+              "розмір одягу",
+              "імен. ж. р.",
+              "/ˈta.ʝa/",
+              "¿Tienes esta camiseta en la talla M?"
+            ],
+            [
+              "el número",
+              "розмір взуття (Іспанія)",
+              "імен. ч. р.",
+              "/ˈnu.me.ɾo/",
+              "Uso el número 39 en zapatillas."
+            ],
+            [
+              "el probador",
+              "примірочна",
+              "імен. ч. р.",
+              "/pɾo.βaˈðoɾ/",
+              "Los probadores están al fondo, a la derecha."
+            ],
+            [
+              "el algodón",
+              "бавовна",
+              "імен. ч. р.",
+              "/al.ɣoˈðon/",
+              "Prefiero las camisas de algodón."
+            ],
+            [
+              "la lana",
+              "вовна",
+              "імен. ж. р.",
+              "/ˈla.na/",
+              "Este jersey es cien por cien de lana."
+            ],
+            [
+              "llevar",
+              "носити, бути одягненим у",
+              "дієсл.",
+              "/ʝeˈβaɾ/",
+              "Carlos lleva una camisa gris hoy."
+            ],
+            [
+              "ponerse",
+              "одягати (на себе)",
+              "дієсл. звор.",
+              "/poˈneɾ.se/",
+              "Por la mañana me pongo los vaqueros."
+            ],
+            [
+              "probarse (o→ue)",
+              "приміряти",
+              "дієсл. звор.",
+              "/pɾoˈβaɾ.se/",
+              "Me pruebo esta chaqueta en el probador."
+            ],
+            [
+              "quedar (як gustar)",
+              "сидіти, пасувати (про одяг)",
+              "дієсл.",
+              "/keˈðaɾ/",
+              "Este vestido azul te queda genial."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Іспанський словник одягу (es-ES)",
+        "body": "В Іспанії для джинсів кажуть <code>los vaqueros</code> (у Латинській Америці частіше <code>los jeans</code>), для кросівок — <code>las zapatillas</code> (в інших країнах <code>tenis / deportivas</code>), а для светра — <code>el jersey</code> (множина <code>los jerséis</code>, на відміну від латиноамериканського <code>suéter</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 1: У бутіку одягу в районі Ешампле (Барселона)",
+      "notes": [
+        "Ірина заходить до бутіка одягу в Барселоні, щоб обрати вовняний светр і чорну осінню спідницю, запитує про примірочну та оцінює посадку речей.",
+        "Зверніть увагу на множину <code>estos jerséis de lana</code>, незмінний колір <code>naranja</code>, вираз <code>uso la talla M</code>, а також на контраст <code>el jersey verde me queda demasiado grande</code> проти <code>la falda negra me queda perfecta</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dependienta",
+          "target": "¡Hola, buenas tardes! ¿Buscas algo especial?",
+          "translation": "Привіт, доброго дня! Ти шукаєш щось особливе?",
+          "note": "привітне звертання на <code>tú</code> у молодіжному бутіку Барселони"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Hola! Sí, busco un jersey de lana y una falda negra de otoño.",
+          "translation": "Привіт! Так, я шукаю вовняний светр і чорну осінню спідницю.",
+          "note": "матеріал через de без артикля: de lana"
+        },
+        {
+          "speaker": "Dependienta",
+          "target": "Muy bien. Aquí tenemos estos jerséis de lana en gris, verde y naranja. ¿Tienes una talla preferida?",
+          "translation": "Дуже добре. Ось тут у нас є ці вовняні светри в сірому, зеленому та помаранчевому кольорах. У тебе є звичний розмір?",
+          "note": "множина el jersey → los <code>jerséis</code> із тильдою; la talla для одягу"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Normalmente uso la talla M. Me gusta mucho este jersey verde y esta falda negra. ¿Dónde está el probador?",
+          "translation": "Зазвичай я ношу розмір M. Мені дуже подобається цей зелений светр і ця чорна спідниця. Де примірочна?",
+          "note": "usar la talla M; estar для розташування примірочної"
+        },
+        {
+          "speaker": "Dependienta",
+          "target": "Los probadores están allí, al lado de la ventana.",
+          "translation": "Примірочні там, поруч із вікном.",
+          "note": "повторення прийменника місця al lado de"
+        },
+        {
+          "speaker": "Dependienta",
+          "target": "¿Cómo te quedan?",
+          "translation": "Як вони на тобі сидять? (Через п’ять хвилин)",
+          "note": "quedan у множині, бо йдеться про дві речі (светр і спідницю)"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Pues el jersey verde me queda demasiado grande. ¿Tienes este jersey en la talla S?",
+          "translation": "Ну, зелений светр на мене занадто великий. У тебе є цей светр у розмірі S?",
+          "note": "queda (однина) + незмінне demasiado + grande"
+        },
+        {
+          "speaker": "Dependienta",
+          "target": "Sí, claro, aquí está la talla S. ¿Y la falda negra?",
+          "translation": "Так, звісно, ось розмір S. А чорна спідниця?",
+          "note": "пропозиція іншого розміру одягу (la talla S)"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "La falda negra me queda perfecta, ni larga ni corta. ¡Me encanta!",
+          "translation": "Чорна спідниця на мене ідеально сидить — ані довга, ані коротка. Я в захваті!",
+          "note": "прикметники perfecta, larga, corta узгоджені в жіночому роді з la falda"
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Жива формула в примірочній",
+        "body": "Запитання продавця <code>¿Cómo te queda?</code> (однина) або <code>¿Cómo te quedan?</code> (множина) — стандартне в усіх магазинах Іспанії. Відповідайте: <code>Me queda perfecto/a</code>, <code>Me queda un poco largo/a</code> або <code>Me queda demasiado grande / pequeño/a</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 2: У магазині взуття з другом (el número та vosotros)",
+      "notes": [
+        "Тарас і його іспанський друг Марк обирають взуття в магазині, розмовляючи з продавцем, який звертається до них автентичною формою vosotros.",
+        "Простежте за формами <code>¿Queréis probaros…?</code>, <code>¿Cómo os quedan?</code>, за виразом <code>en el número 43 / 42</code> (взуття!) та узгодженням <code>las botas marrones me quedan un poco estrechas</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Marc",
+          "target": "¿Te gustan estas zapatillas blancas o prefieres estas botas marrones?",
+          "translation": "Тобі подобаються ці білі кросівки чи ти надаєш перевагу цим коричневим черевикам?",
+          "note": "las zapatillas (ж. мн.) → blancas; las botas → marrones (без тильди!)"
+        },
+        {
+          "speaker": "Taras",
+          "target": "Me gustan mucho las botas marrones. Son muy bonitas y muy cómodas.",
+          "translation": "Мені дуже подобаються коричневі черевики. Вони дуже гарні й дуже зручні.",
+          "note": "усі прикметники узгоджені у жіночому роді множини з las botas"
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "Buenas tardes, chicos. ¿Queréis probaros algún modelo?",
+          "translation": "Доброго дня, хлопці. Хочете приміряти якусь модель?",
+          "note": "звертання на vosotros: <code>queréis</code> + зворотний інфінітив probaros"
+        },
+        {
+          "speaker": "Taras",
+          "target": "Sí, por favor. Quiero probarme estas botas marrones en el número 43.",
+          "translation": "Так, будь ласка. Я хочу приміряти ці коричневі черевики 43-го розміру.",
+          "note": "для взуття завжди el <code>número</code> (en el <code>número</code> 43)"
+        },
+        {
+          "speaker": "Marc",
+          "target": "Y yo quiero probarme estas zapatillas blancas en el número 42.",
+          "translation": "А я хочу приміряти ці білі кросівки 42-го розміру.",
+          "note": "probarme приєднано до інфінітива після quiero"
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "¿Cómo os quedan?",
+          "translation": "Як вони на вас сидять?",
+          "note": "непрямий займенник os (вам, vosotros) + множина quedan"
+        },
+        {
+          "speaker": "Taras",
+          "target": "Las botas marrones me quedan un poco estrechas. ¿Tienes el número 44?",
+          "translation": "Коричневі черевики на мене трохи вузькі. У тебе є 44-й розмір?",
+          "note": "quedan (мн.) + жіноча множина estrechas (від las botas)"
+        },
+        {
+          "speaker": "Marc",
+          "target": "Pues a mí estas zapatillas blancas me quedan genial. ¡Son supercómodas!",
+          "translation": "А на мені ці білі кросівки сидять чудово. Вони суперзручні!",
+          "note": "a <code>mí</code> ... me quedan + незмінне прислівникове genial"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Звертання vosotros у магазинах Іспанії",
+        "body": "Коли ви заходите до магазину вдвох або компанією, продавці в Іспанії майже завжди звертаються через vosotros: <code>¿Queréis probaros algo?</code>, <code>¿Cómo os quedan?</code>. Зверніть увагу: в інфінітиві <code>probaros</code> кінцеве <code>-s</code> не додається, а в теперішньому часі <code>os probáis</code> корінь o→ue не змінюється."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la camiseta / la camisa",
+      "los vaqueros / los pantalones",
+      "el vestido / la falda",
+      "el jersey (los jerséis)",
+      "la chaqueta / el abrigo",
+      "los zapatos / las zapatillas / las botas",
+      "el bolso / la bufanda / las gafas de sol",
+      "la talla / el número / el probador",
+      "el algodón / la lana",
+      "llevar / ponerse / probarse",
+      "me queda / me quedan",
+      "demasiado + прикметник"
+    ],
+    "gaps": [
+      {
+        "prompt": "Hoy hace mucho sol y yo ___ las gafas de sol cuando salgo de casa. (ponerse)",
+        "solution": "me pongo",
+        "accepted": [
+          "me pongo"
+        ],
+        "hint": "Дія надягання окулярів на себе (<code>ponerse</code>) має неправильну форму для особи yo.",
+        "explanation": "Дієслово <code>ponerse</code> зворотне й має неправильну форму yo → <code>me pongo</code>."
+      },
+      {
+        "prompt": "En el probador, mi hermana ___ un vestido rojo y una falda negra. (probarse)",
+        "solution": "se prueba",
+        "accepted": [
+          "se prueba"
+        ],
+        "hint": "У примірочній речі приміряють (<code>probarse</code>, зміна кореня o→ue для 3-ї ос. одн.).",
+        "explanation": "<code>mi hermana</code> (ella) + зворотне <code>probarse</code> (o→ue) → <code>se prueba</code>."
+      },
+      {
+        "prompt": "¿Vosotros ___ siempre los zapatos en la tienda? (probarse)",
+        "solution": "os probáis",
+        "accepted": [
+          "os probáis"
+        ],
+        "hint": "Пригадайте правило «чобітка» для vosotros: чи змінюється корінь o→ue? Не забудьте тильду!",
+        "explanation": "У формі vosotros дієслово <code>probarse</code> зберігає корінь <code>o</code> і має тильду в закінченні <code>-áis</code> → <code>os probáis</code>."
+      },
+      {
+        "prompt": "Esta chaqueta verde ___ demasiado estrecha. (a mí / quedar)",
+        "solution": "me queda",
+        "accepted": [
+          "me queda"
+        ],
+        "hint": "Підмет <code>esta chaqueta verde</code> — однина, а людина <code>a mí</code> → займенник me.",
+        "explanation": "Для <code>a mí</code> беремо <code>me</code>, а для одного предмета одягу <code>esta chaqueta</code> — форму однини <code>queda</code>."
+      },
+      {
+        "prompt": "Estas botas marrones le quedan ___ grandes a Sofía. (занадто)",
+        "solution": "demasiado",
+        "accepted": [
+          "demasiado"
+        ],
+        "hint": "Чи змінюється слово «занадто» перед прикметником (<code>grandes</code>)?",
+        "explanation": "Перед прикметником слово <code>demasiado</code> є прислівником і завжди залишається незмінним (на <code>-o</code>)."
+      },
+      {
+        "prompt": "Los jerséis de la talla M nos ___ perfectos. (quedar)",
+        "solution": "quedan",
+        "accepted": [
+          "quedan"
+        ],
+        "hint": "Подивіться на число підмета <code>los jerséis</code> (множина).",
+        "explanation": "Множина одягу <code>los jerséis</code> вимагає форми множини дієслова quedar → <code>quedan</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Сьогодні на мені біла футболка й рожева куртка.",
+        "solution": "Hoy llevo una camiseta blanca y una chaqueta rosa.",
+        "accepted": [
+          "Hoy llevo una camiseta blanca y una chaqueta rosa."
+        ],
+        "hint": "Для опису того, що зараз одягнено, вживайте незворотне <code>llevar</code>; кольори ставте після іменника (<code>blanca</code>, незмінне <code>rosa</code>).",
+        "explanation": "<code>Hoy llevo una camiseta blanca y una chaqueta rosa.</code> — <code>llevar</code> не зворотне, <code>blanca</code> узгоджується з <code>camiseta</code>, а <code>rosa</code> незмінний."
+      },
+      {
+        "prompt": "Я шукаю коричневі черевики 40-го розміру.",
+        "solution": "Busco unas botas marrones del número 40.",
+        "accepted": [
+          "Busco unas botas marrones del número 40.",
+          "Busco unas botas marrones en el número 40.",
+          "Busco unas botas marrones del número cuarenta."
+        ],
+        "hint": "Множина від <code>marrón</code> втрачає тильду (<code>marrones</code>), а для розміру взуття в Іспанії вживається <code>el número</code> (<code>de + el = del</code>).",
+        "explanation": "<code>Busco unas botas marrones del número 40.</code> — <code>marrones</code> без тильди й обов’язково <code>el número</code> для взуття."
+      },
+      {
+        "prompt": "Ця чорна спідниця на мене занадто коротка.",
+        "solution": "Esta falda negra me queda demasiado corta.",
+        "accepted": [
+          "Esta falda negra me queda demasiado corta."
+        ],
+        "hint": "<code>la falda</code> — жіночого роду однини → <code>queda</code>, незмінне <code>demasiado</code> та узгоджене <code>corta</code>.",
+        "explanation": "<code>Esta falda negra me queda demasiado corta.</code> — <code>queda</code> в однині, незмінне <code>demasiado</code> і жіноча форма <code>corta</code>."
+      },
+      {
+        "prompt": "Ці сині джинси тобі дуже пасують!",
+        "solution": "¡Estos vaqueros azules te quedan muy bien!",
+        "accepted": [
+          "¡Estos vaqueros azules te quedan muy bien!",
+          "Estos vaqueros azules te quedan muy bien.",
+          "Estos vaqueros azules te quedan muy bien!"
+        ],
+        "hint": "<code>los vaqueros</code> — чоловічого роду множини → <code>estos vaqueros azules</code> + <code>te quedan</code> + незмінне <code>muy bien</code>.",
+        "explanation": "<code>Estos vaqueros azules te quedan muy bien.</code> — множина <code>azules</code> і <code>quedan</code> для <code>vaqueros</code>."
+      },
+      {
+        "prompt": "Коли холодно, я одягаю вовняний светр і своє сіре пальто.",
+        "solution": "Cuando hace frío, me pongo un jersey de lana y mi abrigo gris.",
+        "accepted": [
+          "Cuando hace frío, me pongo un jersey de lana y mi abrigo gris.",
+          "Cuando hace frío me pongo un jersey de lana y mi abrigo gris."
+        ],
+        "hint": "«одягати на себе» = <code>ponerse</code> (<code>me pongo</code>); матеріал через <code>de</code> (<code>de lana</code>); <code>gris</code> — 2-формний колір.",
+        "explanation": "<code>Cuando hace frío, me pongo un jersey de lana y mi abrigo gris.</code> — <code>me pongo</code> (неправ. yo) + <code>de lana</code> без артикля."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Формули кольорів, дієслів і посадки (quedar)",
+      "items": [
+        {
+          "term": "rojo/a/os/as · negro/a · blanco/a · amarillo/a",
+          "meaning": "група 1 (4 форми): змінюються за родом і числом, стоять після іменника"
+        },
+        {
+          "term": "azul/es · verde/s · gris/es · marrón/marrones",
+          "meaning": "група 2 (2 форми): спільний рід, лише множина; у marrones тильда зникає"
+        },
+        {
+          "term": "naranja · rosa · violeta",
+          "meaning": "група 3 (незмінні за родом: un jersey naranja, un bolso rosa)"
+        },
+        {
+          "term": "llevar / ponerse (me pongo) / probarse (me pruebo)",
+          "meaning": "носити (не звор.) / одягати на себе / приміряти (nos probamos, os probáis)"
+        },
+        {
+          "term": "la talla (M, 38) vs el número (40, 42)",
+          "meaning": "розмір одягу проти розміру взуття в Іспанії"
+        },
+        {
+          "term": "me/te/le/nos/os/les + queda / quedan",
+          "meaning": "сидіти, пасувати (однина → queda, множина → quedan)"
+        },
+        {
+          "term": "demasiado + прикметник",
+          "meaning": "занадто (завжди незмінне на -o: demasiado pequeña, demasiado largos)"
+        },
+        {
+          "term": "el jersey → los jerséis · de algodón · de lana",
+          "meaning": "множина светра з тильдою; матеріали через de без артикля"
+        }
+      ]
+    },
+    {
+      "title": "Одяг, взуття та аксесуари (Іспанія)",
+      "items": [
+        {
+          "term": "la camiseta · la camisa",
+          "meaning": "футболка · сорочка"
+        },
+        {
+          "term": "los pantalones · los vaqueros",
+          "meaning": "штани · джинси (Іспанія)"
+        },
+        {
+          "term": "el vestido · la falda",
+          "meaning": "сукня · спідниця"
+        },
+        {
+          "term": "el jersey · la chaqueta · el abrigo",
+          "meaning": "светр · куртка / піджак · пальто"
+        },
+        {
+          "term": "los zapatos · las zapatillas · las botas",
+          "meaning": "туфлі · кросівки (Іспанія) · черевики / чоботи"
+        },
+        {
+          "term": "los calcetines · la bufanda",
+          "meaning": "шкарпетки · шарф"
+        },
+        {
+          "term": "el bolso · las gafas de sol",
+          "meaning": "сумка · сонцезахисні окуляри"
+        },
+        {
+          "term": "el probador · grande / pequeño · largo / corto · ancho / estrecho",
+          "meaning": "примірочна · великий / малий · довгий / короткий · широкий / вузький"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть єдиний правильний варіант: Elena lleva una camisa ___ y unos vaqueros ___.",
+      "options": [
+        "azula / negros",
+        "azul / negros",
+        "azules / negro",
+        "azula / negro"
+      ],
+      "answer": 1,
+      "why": "«azul» — 2-формний колір на приголосний, тому в жіночому роді однини залишається «azul» («una camisa azul»); «vaqueros» — чол. мн. → «negros»."
+    },
+    {
+      "prompt": "Оберіть правильну форму кольору для множини: Me gustan mucho estas botas ___.",
+      "options": [
+        "marrón",
+        "marrónes",
+        "marrones",
+        "marronas"
+      ],
+      "answer": 2,
+      "why": "«estas botas» — множина; після приголосного додаємо -es, а тильда зникає, бо наголос природно падає на передостанній склад: «marrones»."
+    },
+    {
+      "prompt": "Оберіть правильний варіант із незмінним кольором: Mi padre tiene un jersey ___ muy bonito.",
+      "options": [
+        "naranja",
+        "naranjo",
+        "naranjos",
+        "naranjas"
+      ],
+      "answer": 0,
+      "why": "«naranja» належить до незмінних кольорів: він ніколи не змінює -a на -o («un jersey naranja»); «un naranjo» означає «апельсинове дерево»."
+    },
+    {
+      "prompt": "Оберіть правильне слово для взуття в Іспанії: Perdón, ¿tienes estas zapatillas en el ___ 39?",
+      "options": [
+        "talla",
+        "probador",
+        "tamaño",
+        "número"
+      ],
+      "answer": 3,
+      "why": "В Іспанії для взуття (zapatillas, zapatos, botas) завжди використовують «el número», тоді як «la talla» вживається лише для одягу."
+    },
+    {
+      "prompt": "Оберіть граматично правильне речення з дієсловами ponerse та probarse:",
+      "options": [
+        "Cuando hace frío me pono el abrigo y nosotros nos pruebamos estos jerséis.",
+        "Cuando hace frío me pongo el abrigo y vosotros os pruebáis estos jerséis.",
+        "Cuando hace frío me pongo el abrigo y vosotros os probáis estos jerséis.",
+        "Cuando hace frío pongo el abrigo y vosotros probáis estos jerséis."
+      ],
+      "answer": 2,
+      "why": "«ponerse» має неправильну форму yo «me pongo», а «probarse» у vosotros зберігає корінь без зміни o→ue: «os probáis»."
+    },
+    {
+      "prompt": "Оберіть правильний варіант оцінки посадки: Esta falda negra me queda ___.",
+      "options": [
+        "demasiada corta",
+        "demasiado corto",
+        "demasiada corto",
+        "demasiado corta"
+      ],
+      "answer": 3,
+      "why": "Перед прикметником «demasiado» завжди незмінне (на -o), а сам прикметник узгоджується з жіночим родом «la falda» → «demasiado corta»."
+    },
+    {
+      "prompt": "Оберіть граматично правильне речення про джинси:",
+      "options": [
+        "Estos vaqueros azules me quedan muy bien.",
+        "Estos vaqueros azules me queda muy bien.",
+        "Estos azules vaqueros me quedan muy bien.",
+        "Estos vaqueros azul me quedan muy bien."
+      ],
+      "answer": 0,
+      "why": "Підмет «estos vaqueros azules» стоїть у множині, колір іде після іменника у множині («azules»), а дієслово quedar також має форму множини «quedan»."
+    }
+  ],
+  "mission": {
+    "title": "Мій гардероб і примірка в бутіку Барселони",
+    "prompt": "Напиши зв’язний абзац (7–9 речень) іспанською про свій одяг і примірку в магазині Барселони, а потім прочитай його вголос. Опиши, що зараз на тобі одягнено, що ти одягаєш залежно від погоди, назви свій розмір одягу та взуття і розкажи про примірку двох речей — однієї, що не підходить, та однієї, що сидить ідеально.",
+    "criteria": [
+      "Описано мінімум 3 предмети одягу з дієсловом llevar і кольорами з різних груп (-o, -e/приголосний і незмінний naranja/rosa/violeta), усі кольори стоять після іменника.",
+      "Правильно використано ponerse (me pongo) для погоди та probarse (me pruebo) для примірки в магазині.",
+      "Чітко розрізнено la talla (розмір одягу) та el número (розмір взуття).",
+      "Оцінено посадку двох речей через quedar (queda/quedan) із незмінним demasiado + узгоджений прикметник (наприклад, me queda demasiado grande) та позитивною оцінкою (me queda perfecto/a або me quedan muy bien)."
+    ]
+  }
+}

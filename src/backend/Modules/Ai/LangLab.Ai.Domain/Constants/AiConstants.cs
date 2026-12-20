@@ -154,7 +154,6 @@ public static class AiLimits
     public const int SpeechRetentionDays = 30;
     public const int ReportReasonMaxLength = 500;
     public const int ReportSnippetMaxLength = 500;
-    public const int DefaultMonthlyTokenLimit = 100_000;
     public const decimal DefaultMonthlySpendCapUsd = 5.00m;
     public const int DefaultTimeoutSeconds = 30;
 }

@@ -24,7 +24,7 @@ public sealed class GetProgressOverviewQueryHandler(
         var timezone = NormalizeTimezone(preferences.Timezone);
         var todayLocalDate = StreakCalculator.ToLocalDate(nowUtc, timezone);
         var targetLanguage = LanguageCode.FromTrusted(NormalizeLanguage(preferences.ActiveTargetLanguage));
-        var dailyGoalMinutes = NormalizeDailyGoal(preferences.DailyMinutes);
+        var dailyGoalPoints = preferences.DailyGoalPoints;
         var periodDays = Math.Clamp(
             requestedPeriodDays ?? ContentLimits.DefaultDashboardPeriodDays,
             1,
@@ -34,7 +34,7 @@ public sealed class GetProgressOverviewQueryHandler(
             userId,
             targetLanguage,
             todayLocalDate,
-            dailyGoalMinutes,
+            dailyGoalPoints,
             cancellationToken);
 
         var publishedLessons = await repository.GetPublishedLessonsByLanguageAsync(targetLanguage, cancellationToken);
@@ -54,7 +54,7 @@ public sealed class GetProgressOverviewQueryHandler(
         var fromDate = todayLocalDate.AddDays(-(periodDays - 1));
         var activities = await repository.GetActivitiesInRangeAsync(userId, targetLanguage, fromDate, todayLocalDate, cancellationToken);
         var xpTransactions = await repository.GetXpTransactionsInRangeAsync(userId, targetLanguage, fromDate, todayLocalDate, cancellationToken);
-        var series = BuildActivitySeries(fromDate, periodDays, activities, xpTransactions, dailyGoalMinutes);
+        var series = BuildActivitySeries(fromDate, periodDays, activities, xpTransactions, dailyGoalPoints);
 
         var completedLessonsInPeriod = activities.Count(a => a.Kind == LearningActivityKind.LessonCompleted);
         var studyMinutesInPeriod = activities.Sum(a => a.DurationSec) / 60;

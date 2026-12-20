@@ -14,8 +14,7 @@ public sealed class OptionalDependencyChecks(
     RedisIdentityCache redis,
     IOptions<SmtpOptions> smtp,
     IOptions<SpeechOptions> speech,
-    AiProviderRegistration ai,
-    IConfiguration config)
+    AiProviderRegistration ai)
 {
     public const string Redis = "Redis Cache";
     public const string Mail = "SMTP";
@@ -29,7 +28,7 @@ public sealed class OptionalDependencyChecks(
         var cache = redis.IsConfigured
             ? ProbeAsync(Redis, redis.PingAsync, "Redis PING succeeded", ct)
             : Inactive(Redis);
-        var mail = config.GetSection(SmtpOptions.SectionName).Exists()
+        var mail = smtp.Value.Configured
             ? CheckTcpAsync(Mail, smtp.Value.Host, smtp.Value.Port, ct)
             : Inactive(Mail);
         var voice = speech.Value;

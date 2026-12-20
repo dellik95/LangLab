@@ -17,7 +17,7 @@ import {
 describe('HTTP Interceptors & ApiError extraction', () => {
   const user = {
     id: 'student', email: 'test@example.com', displayName: 'Student', roles: ['Student'],
-    activeTargetLanguage: 'es', uiLocale: 'uk', onboardingCompleted: true, planCode: 'premium',
+    activeTargetLanguage: 'es', uiLocale: 'uk', onboardingCompleted: true, planCode: 'pro', entitlements: { 'mobile.offline': true },
   };
   const unauthorized = { status: 401, statusText: 'Unauthorized' };
   const unavailable = { status: 503, statusText: 'Service Unavailable' };

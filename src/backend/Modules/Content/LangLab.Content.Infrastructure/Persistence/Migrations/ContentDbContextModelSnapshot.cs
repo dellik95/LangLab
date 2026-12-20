@@ -16,14 +16,14 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214195841_VersionTrainerAttemptsAndReviewCards";
+    public override string LastMigrationId => "20261220161342_VersionPlacementAndPractice";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
         modelBuilder
             .HasDefaultSchema("content")
-            .HasAnnotation("ProductVersion", "11.0.0")
+            .HasAnnotation("ProductVersion", "11.0.1")
             .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -785,6 +785,11 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasMaxLength(64)
                     .HasColumnType("nvarchar(64)");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion");
 
                 b.Property<int>("ScorePercent")
                     .HasColumnType("int");
@@ -1757,6 +1762,9 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                 b.Property<int>("AssessmentRetries")
                     .HasColumnType("int");
 
+                b.Property<int>("BankVersion")
+                    .HasColumnType("int");
+
                 b.Property<string>("BreakdownJson")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
@@ -1812,11 +1820,11 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                 b.Property<int>("TotalPlannedQuestions")
                     .HasColumnType("int");
 
+                b.Property<bool>("UsedAiEvaluation")
+                    .HasColumnType("bit");
+
                 b.Property<Guid>("UserId")
                     .HasColumnType("uniqueidentifier");
-
-                b.Property<bool>("UsesMixedTest")
-                    .HasColumnType("bit");
 
                 b.HasKey("Id");
 
@@ -2689,6 +2697,7 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("datetimeoffset");
 
                 b.Property<DateTimeOffset?>("DueAtUtc")
+                    .IsConcurrencyToken()
                     .HasColumnType("datetimeoffset");
 
                 b.Property<Guid>("TeamId")

@@ -24,11 +24,11 @@ public sealed record SubmitPlacementAnswerRequest(
     string QuestionId,
     int? SelectedOptionIndex = null, string? ResponseText = null, bool Skipped = false)
 {
-    public bool IsValidFor(int options, bool allowSkip)
+    public bool IsValidFor(int options)
     {
         var index = SelectedOptionIndex ?? -1;
         var text = ResponseText?.Trim();
-        if (Skipped) return allowSkip && index == -1 && string.IsNullOrEmpty(text);
+        if (Skipped) return index == -1 && string.IsNullOrEmpty(text);
         if (options > 0) return index >= 0 && index < options && string.IsNullOrEmpty(text);
         return index == -1 && text is { Length: > 0 and <= 1200 };
     }

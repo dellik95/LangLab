@@ -1,0 +1,1125 @@
+{
+  "place": "Málaga, España",
+  "heroImage": "/images/cities/malaga.webp",
+  "estimatedMinutes": 45,
+  "xpReward": 80,
+  "objectives": [
+    "Conjugate the irregular verb tener accurately across all 6 persons (tengo, tienes, tiene, tenemos, <code>tenéis</code>, tienen).",
+    "Express possession, age (tener ... <code>años</code>), and 8 core physical/mental tener idioms, intensifying them with mucho/mucha (never muy).",
+    "Read, write, and pronounce numbers 0–100 with accurate accents (<code>dieciséis</code>, <code>veintidós</code>, <code>veintitrés</code>, <code>veintiséis</code>, <code>veintiún</code>) and the uno → un / una rule before nouns.",
+    "Dictate and understand 9-digit Spanish phone numbers (in pairs within 0–99), postal codes, street addresses, and complete a Ficha de <code>inscripción</code> registration form."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "The Verb TENER: Conjugation, Age & 8 Core Idioms",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-cafe-greetings.webp",
+        "caption": "Meeting people and registering in Spain: age, contact details, and everyday states with tener",
+        "altText": "People chatting at a Spanish café and exchanging personal information"
+      },
+      "notes": [
+        "<code>tener</code> ('to have') is the second foundational verb of Spanish. It is irregular in two ways: the yo form inserts -g- (tengo), and the <code>tú</code>, <code>él</code>/ella/usted, and ellos/ellas/ustedes forms change the stem vowel e to ie (<code>tienes</code>, <code>tiene</code>, <code>tienen</code>). The nosotros and vosotros forms keep the regular stem ten- (tenemos, <code>tenéis</code> — with a mandatory accent mark on <code>é</code>!).",
+        "Beyond possession of objects and documents (<code>Tengo un móvil español</code>, <code>¿Tienes DNI?</code>), Spanish uses tener in two huge everyday areas where English uses 'to be': age (<code>Tengo veinticinco años</code>, <code>¿Cuántos años tienes?</code>, never ser!) and 8 core idiomatic states with zero article: tener hambre (to be hungry), tener sed (to be thirsty), tener <code>frío</code> (to be cold), tener calor (to be hot), tener <code>sueño</code> (to be sleepy), tener prisa (to be in a hurry), tener miedo (to be afraid), and tener <code>razón</code> (to be right).",
+        "How do you say 'very hungry / very cold / in a big hurry'? Because hambre, sed, <code>frío</code>, calor, <code>sueño</code>, prisa, miedo, and <code>razón</code> are NOUNS rather than adjectives, you must intensify them with <code>mucho</code> (masculine: mucho <code>frío</code>, mucho calor, mucho <code>sueño</code>, mucho miedo) or <code>mucha</code> (feminine: mucha hambre, mucha sed, mucha prisa, mucha <code>razón</code>) — <mark>NEVER</mark> <code>muy</code>!",
+        "<p>Remember three high-value nuances:</p><ol><li>'hambre' is feminine, so always say <code>mucha hambre</code> (never *mucho hambre)</li><li>in negative possession statements, Spanish normally omits un/una (<code>No tengo coche</code> = 'I don't have a car')</li><li>never drop the tilde on <code>ñ</code> in <code>años</code>, as 'ano' is a completely different (and embarrassing) word!</li></ol><p>For age 1, use singular <code>un año</code> (<code>Tiene un año</code>).</p>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "Subject",
+            "tener Form",
+            "Example",
+            "English"
+          ],
+          "rows": [
+            [
+              "1st sg.",
+              "(yo)",
+              "tengo",
+              "Tengo veintiocho años.",
+              "I am 28 years old."
+            ],
+            [
+              "2nd sg.",
+              "(tú)",
+              "tienes",
+              "¿Tienes mucha prisa?",
+              "Are you in a big hurry?"
+            ],
+            [
+              "3rd sg.",
+              "(él / ella / usted)",
+              "tiene",
+              "Marta tiene un coche.",
+              "Marta has a car."
+            ],
+            [
+              "1st pl.",
+              "(nosotros / nosotras)",
+              "tenemos",
+              "Tenemos hambre y sed.",
+              "We are hungry and thirsty."
+            ],
+            [
+              "2nd pl. (Spain)",
+              "(vosotros / vosotras)",
+              "tenéis",
+              "¿Cuántos años tenéis?",
+              "How old are you all? (informal pl.)"
+            ],
+            [
+              "3rd pl.",
+              "(ellos / ellas / ustedes)",
+              "tienen",
+              "Ellos tienen razón.",
+              "They are right."
+            ]
+          ],
+          "readingColumns": [
+            2,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "tener Idiom",
+            "Gender & Intensifier",
+            "English Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "tener hambre",
+              "fem. → mucha hambre",
+              "to be hungry",
+              "Laura tiene mucha hambre."
+            ],
+            [
+              "tener sed",
+              "fem. → mucha sed",
+              "to be thirsty",
+              "Tenemos mucha sed."
+            ],
+            [
+              "tener frío",
+              "masc. → mucho frío",
+              "to be cold",
+              "Tengo mucho frío."
+            ],
+            [
+              "tener calor",
+              "masc. → mucho calor",
+              "to be hot",
+              "Carlos tiene calor."
+            ],
+            [
+              "tener sueño",
+              "masc. → mucho sueño",
+              "to be sleepy",
+              "Yo tengo mucho sueño."
+            ],
+            [
+              "tener prisa",
+              "fem. → mucha prisa",
+              "to be in a hurry",
+              "Perdón, tengo mucha prisa."
+            ],
+            [
+              "tener miedo",
+              "masc. → mucho miedo",
+              "to be afraid / scared",
+              "No tengo miedo."
+            ],
+            [
+              "tener razón",
+              "fem. → mucha razón",
+              "to be right",
+              "Sí, tienes mucha razón."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Tengo treinta y dos años y tengo un piso en Madrid.",
+          "I am 32 years old and I have a flat in Madrid.",
+          "",
+          ""
+        ],
+        [
+          "¿Tienes pasaporte? — Sí, tengo pasaporte ucraniano.",
+          "Do you have a passport? — Yes, I have a Ukrainian passport.",
+          "",
+          ""
+        ],
+        [
+          "Carlos tiene mucho sueño y Laura tiene mucha hambre.",
+          "Carlos is very sleepy and Laura is very hungry.",
+          "",
+          ""
+        ],
+        [
+          "No tenemos coche; tenemos un ordenador y un móvil.",
+          "We don't have a car; we have a computer and a mobile phone.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Never *Soy 25 años and Never *Tengo muy hambre!",
+        "body": "Age always uses tener (<code>Tengo veinticinco años</code>), and the 8 core physical/mental states are nouns intensified only with <code>mucho</code> (<code>frío</code>, calor, <code>sueño</code>, miedo) or <code>mucha</code> (hambre, sed, prisa, <code>razón</code>) — zero article and never muy."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Numbers 0–100 & the uno → un / una Apócope Rule",
+      "notes": [
+        "Spanish cardinal numbers 0–100 fall into four transparent blocks: 0–15 are unique base words (cero … quince), 16–29 are written as ONE single word (<code>dieciséis</code> … veintinueve), 30–99 are written as THREE separate words joined by y (treinta y uno … noventa y nueve), and 100 is <code>cien</code>.",
+        "Memorize four mandatory accent marks in 16–29: <code>dieciséis</code> (16), <code>veintidós</code> (22), <code>veintitrés</code> (23), and <code>veintiséis</code> (26) — all four are agudas ending in <code>-s</code>! Also watch tricky spellings: 'catorce' (14, with c), 'cuarenta' (40, cu-), 'cincuenta' (50, c-), 'veinte' (20, ei), and never mix up 'sesenta' (60, think seis) with 'setenta' (70, think siete).",
+        "The <code>apócope</code> (shortening) rule applies to numbers ending in 1 (1, 21, 31 … 91) directly before a noun: before a masculine noun, <code>uno</code> shortens to <code>un</code> (un <code>año</code>, <code>veintiún años</code> — which gains an accent on <code>ú</code>!, treinta y un <code>días</code>, cincuenta y un euros); before a feminine noun, it becomes <code>una</code> (una calle, veintiuna personas, treinta y una <code>páginas</code>). Standing alone with no noun after it, keep <code>uno, veintiuno, treinta y uno</code> (no accent on veintiuno or veintiuna!).",
+        "For simple arithmetic, Spanish uses <code>más</code> (+), 'menos' (-), and <code>son</code> (=): <code>Diez más catorce son veinticuatro</code>, <code>Cien menos veintidós son setenta y ocho</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "0–10",
+            "11–20",
+            "21–29 (one word)",
+            "Tens 30–100 (three words)"
+          ],
+          "rows": [
+            [
+              "0 — cero",
+              "11 — once",
+              "21 — veintiuno (veintiún / veintiuna)",
+              "30 — treinta (31: treinta y uno)"
+            ],
+            [
+              "1 — uno (un / una)",
+              "12 — doce",
+              "22 — veintidós",
+              "40 — cuarenta (42: cuarenta y dos)"
+            ],
+            [
+              "2 — dos",
+              "13 — trece",
+              "23 — veintitrés",
+              "50 — cincuenta (53: cincuenta y tres)"
+            ],
+            [
+              "3 — tres",
+              "14 — catorce",
+              "24 — veinticuatro",
+              "60 — sesenta (64: sesenta y cuatro)"
+            ],
+            [
+              "4 — cuatro",
+              "15 — quince",
+              "25 — veinticinco",
+              "70 — setenta (75: setenta y cinco)"
+            ],
+            [
+              "5 — cinco",
+              "16 — dieciséis",
+              "26 — veintiséis",
+              "80 — ochenta (86: ochenta y seis)"
+            ],
+            [
+              "6 — seis",
+              "17 — diecisiete",
+              "27 — veintisiete",
+              "90 — noventa (99: noventa y nueve)"
+            ],
+            [
+              "7 — siete",
+              "18 — dieciocho",
+              "28 — veintiocho",
+              "100 — cien"
+            ],
+            [
+              "8 — ocho",
+              "19 — diecinueve",
+              "29 — veintinueve",
+              "más (+) · menos (-) · son (=)"
+            ],
+            [
+              "9 — nueve",
+              "20 — veinte",
+              "Tildes: 16, 22, 23, 26, 21 (veintiún)",
+              "sesenta (60) vs setenta (70)"
+            ],
+            [
+              "10 — diez",
+              "16–19: dieci- + digit",
+              "21–29: veinti- + digit",
+              "31–99: tens + y + ones"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Tengo veintiún años.",
+          "I am 21 years old.",
+          "",
+          ""
+        ],
+        [
+          "La clase tiene treinta y una personas.",
+          "The class has 31 people.",
+          "",
+          ""
+        ],
+        [
+          "Cincuenta más cuarenta y cinco son noventa y cinco.",
+          "Fifty plus forty-five is ninety-five.",
+          "",
+          ""
+        ],
+        [
+          "Cien menos veintidós son setenta y ocho.",
+          "One hundred minus twenty-two is seventy-eight.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Three Golden Checks for Numbers 0–100",
+        "body": "1) 16–29 are one word ('veinticinco', never *veinte y cinco), while 31–99 are three words (<code>treinta y uno</code>). 2) Mark accents on <code>dieciséis, veintidós, veintitrés, veintiséis, veintiún</code>. 3) Before a noun, uno → un / una (<code>veintiún años</code>, <code>cuarenta y una profesoras</code>)."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Spanish Phone Numbers, Street Addresses & Registration Forms",
+      "notes": [
+        "Spanish phone numbers have 9 digits (country code +34). Mobiles (<code>el móvil</code> — European Spanish never uses *celular) start with 6 or 7, while landlines (<code>teléfono fijo</code>) start with 9 or 8 (Madrid 91, Barcelona 93, Valencia 96). The authentic Spain way to dictate a mobile using only 0–99 is reading the first 3 digits one by one and the remaining 6 in two-digit pairs: 612 34 56 78 → <code>seis, uno, dos — treinta y cuatro — cincuenta y seis — setenta y ocho</code>. When a pair begins with zero (08), say <code>cero ocho</code>.",
+        "In a Spanish street address (<code>la dirección</code>), the street type and name <mark>ALWAYS</mark> come FIRST, followed by the building number, floor, and door: <code>Calle Mayor, 24, piso 3, puerta B</code> (abbreviations: C/ = Calle, Avda. = Avenida, Pl. = Plaza). Never place the number before the street name (<em>*24 Calle Mayor is incorrect!</em>).",
+        "A Spanish postal code (<code>el código postal</code>) has 5 digits, typically read as a pair + zero + pair or digit by digit: 28013 → 'veintiocho, cero, trece'. Common ID documents on forms are DNI (Spanish national ID), NIE (Foreigner Identity Number for residents in Spain), and pasaporte; email addresses use 'arroba' (@), 'punto' (.), and 'guion bajo' (_)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Form Field (ES)",
+            "English (EN)",
+            "Sample Entry"
+          ],
+          "rows": [
+            [
+              "Nombre",
+              "First name",
+              "Olena"
+            ],
+            [
+              "Apellidos",
+              "Surname(s) (two in Spain)",
+              "Petrenko"
+            ],
+            [
+              "Nacionalidad",
+              "Nationality (lowercase)",
+              "ucraniana"
+            ],
+            [
+              "Edad",
+              "Age",
+              "27 años"
+            ],
+            [
+              "Profesión",
+              "Profession (lowercase)",
+              "programadora"
+            ],
+            [
+              "Dirección",
+              "Street address",
+              "Calle de Alcalá, 48, piso 2, puerta A"
+            ],
+            [
+              "Código postal",
+              "Postal code (5 digits)",
+              "28014"
+            ],
+            [
+              "Teléfono / Móvil",
+              "Phone / Mobile (9 digits)",
+              "645 28 19 07"
+            ],
+            [
+              "Correo electrónico",
+              "Email address",
+              "olena.petrenko@correo.es"
+            ],
+            [
+              "DNI / Pasaporte",
+              "National ID / Passport",
+              "FE 45 89 12"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El número de móvil es seis, cuatro, cinco — veintiocho — diecinueve — cero siete.",
+          "The mobile number is 645 28 19 07.",
+          "",
+          ""
+        ],
+        [
+          "La dirección es Calle Mayor, número treinta y seis, piso cuatro, puerta B.",
+          "The address is Calle Mayor, number 36, floor 4, door B.",
+          "",
+          ""
+        ],
+        [
+          "El código postal de Madrid es veintiocho, cero, trece.",
+          "Madrid's postal code is 28013.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Spanish Floors & Pronouncing dirección",
+        "body": "In Spain, street level (0) is 'planta baja' (ground floor), so 'piso 1' is one flight up (the US 2nd floor / UK 1st floor)! Notice the double cc in <code>dirección</code>, pronounced <code>/kθ/</code> in European Spanish: <code>/di.ɾekˈθjon/</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Core Vocabulary & Usage Examples",
+      "notes": [
+        "Learn Spain's everyday vocabulary for possessions and registration forms: <code>el móvil</code> (mobile phone), <code>el piso</code> (flat or floor), <code>el coche</code> (car), and <code>el ordenador</code> (computer). Pay attention to European Spanish <code>/θ/</code> in <code>dirección</code>, <code>razón</code>, <code>cien</code>, and <code>ficha de inscripción</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish",
+            "English",
+            "POS",
+            "Pronunciation (IPA es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "tener",
+              "to have",
+              "v. (irreg.)",
+              "/teˈneɾ/",
+              "Tengo pasaporte."
+            ],
+            [
+              "el año",
+              "year",
+              "n. (m.)",
+              "/ˈa.ɲo/",
+              "Tengo treinta años."
+            ],
+            [
+              "la edad",
+              "age",
+              "n. (f.)",
+              "/eˈðað/",
+              "Edad: 24 años."
+            ],
+            [
+              "el teléfono",
+              "telephone, phone",
+              "n. (m.)",
+              "/teˈle.fo.no/",
+              "¿Tienes teléfono?"
+            ],
+            [
+              "el móvil (es-ES)",
+              "mobile phone",
+              "n. (m.)",
+              "/ˈmo.βil/",
+              "Tengo un móvil español."
+            ],
+            [
+              "la dirección",
+              "address",
+              "n. (f.)",
+              "/di.ɾekˈθjon/",
+              "La dirección es Calle Mayor, 12."
+            ],
+            [
+              "el código postal",
+              "postal code, ZIP code",
+              "n. (m.)",
+              "/ˈko.ði.ɣo posˈtal/",
+              "El código postal es 28013."
+            ],
+            [
+              "el correo electrónico",
+              "email address",
+              "n. (m.)",
+              "/koˈre.o e.lekˈtɾo.ni.ko/",
+              "¿Tienes correo electrónico?"
+            ],
+            [
+              "el pasaporte",
+              "passport",
+              "n. (m.)",
+              "/pa.saˈpoɾ.te/",
+              "Tengo pasaporte ucraniano."
+            ],
+            [
+              "el DNI",
+              "Spanish national ID",
+              "n. (m.)",
+              "/ˌde.e.neˈi/",
+              "No tengo DNI; tengo pasaporte."
+            ],
+            [
+              "el piso (es-ES)",
+              "flat/apartment; floor",
+              "n. (m.)",
+              "/ˈpi.so/",
+              "Tenemos un piso en Madrid."
+            ],
+            [
+              "el coche (es-ES)",
+              "car",
+              "n. (m.)",
+              "/ˈko.tʃe/",
+              "No tengo coche."
+            ],
+            [
+              "el ordenador (es-ES)",
+              "computer",
+              "n. (m.)",
+              "/oɾ.ðe.naˈðoɾ/",
+              "Tengo un ordenador nuevo."
+            ],
+            [
+              "tener hambre",
+              "to be hungry",
+              "expr.",
+              "/teˈneɾ ˈam.bɾe/",
+              "Tengo mucha hambre."
+            ],
+            [
+              "tener sed",
+              "to be thirsty",
+              "expr.",
+              "/teˈneɾ ˈseð/",
+              "¿Tenéis sed?"
+            ],
+            [
+              "tener frío",
+              "to be cold",
+              "expr.",
+              "/teˈneɾ ˈfɾi.o/",
+              "Tengo mucho frío."
+            ],
+            [
+              "tener calor",
+              "to be hot",
+              "expr.",
+              "/teˈneɾ kaˈloɾ/",
+              "Carlos tiene calor."
+            ],
+            [
+              "tener sueño",
+              "to be sleepy",
+              "expr.",
+              "/teˈneɾ ˈswe.ɲo/",
+              "Tenemos mucho sueño."
+            ],
+            [
+              "tener prisa",
+              "to be in a hurry",
+              "expr.",
+              "/teˈneɾ ˈpɾi.sa/",
+              "Perdón, tengo prisa."
+            ],
+            [
+              "tener miedo",
+              "to be afraid / scared",
+              "expr.",
+              "/teˈneɾ ˈmje.ðo/",
+              "No tengo miedo."
+            ],
+            [
+              "tener razón",
+              "to be right",
+              "expr.",
+              "/teˈneɾ raˈθon/",
+              "Tienes mucha razón."
+            ],
+            [
+              "la ficha de inscripción",
+              "registration form",
+              "n. (f.)",
+              "/ˈfi.tʃa ðe ins.kɾipˈθjon/",
+              "Es la ficha de inscripción."
+            ],
+            [
+              "más / menos / son",
+              "plus / minus / equals",
+              "math",
+              "/ˈmas / ˈme.nos / ˈson/",
+              "Veinte más cinco son veinticinco."
+            ],
+            [
+              "cien",
+              "one hundred",
+              "num.",
+              "/ˈθjen/",
+              "Sesenta más cuarenta son cien."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Tengo veintinueve años y soy ingeniero.",
+          "I am 29 years old and I am an engineer.",
+          "",
+          ""
+        ],
+        [
+          "¿Cuántos años tiene usted, señora López?",
+          "How old are you, Ms. López?",
+          "",
+          ""
+        ],
+        [
+          "Elena tiene veintiún años y es estudiante.",
+          "Elena is 21 years old and she is a student.",
+          "",
+          ""
+        ],
+        [
+          "Tenemos mucha hambre y mucha sed.",
+          "We are very hungry and very thirsty.",
+          "",
+          ""
+        ],
+        [
+          "¿Tenéis frío? — No, tenemos calor.",
+          "Are you all cold? — No, we are hot.",
+          "",
+          ""
+        ],
+        [
+          "La escuela tiene treinta y una personas.",
+          "The school has 31 people.",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 1: Registering at Academia Sol Reception in Madrid (usted)",
+      "notes": [
+        "The entire exchange stays in polite usted register (<code>¿Cómo se llama usted?</code>, <code>¿A qué se dedica usted?</code>, <code>¿Cuántos años tiene usted?</code>, <code>¿Tiene usted móvil español?</code>). Pay close attention to the two-digit Spanish phone dictation within 0–99, the street-first address format, and the idiom <code>tengo mucha prisa</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Buenos días! Bienvenido a Academia Sol.",
+          "translation": "Good morning! Welcome to Academia Sol.",
+          "note": "Polite welcome at reception"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡Buenos días! Gracias.",
+          "translation": "Good morning! Thank you.",
+          "note": "Polite response"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "La ficha de inscripción, por favor. ¿Cómo se llama usted?",
+          "translation": "The registration form, please. What is your name?",
+          "note": "Formal usted register"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Me llamo Maksym y me apellido Kovalenko.",
+          "translation": "My name is Maksym and my surname is Kovalenko.",
+          "note": "Combining llamarse and apellidarse"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿De dónde es usted?",
+          "translation": "Where are you from?",
+          "note": "Origin (usted)"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Soy de Ucrania, soy ucraniano.",
+          "translation": "I am from Ukraine, I am Ukrainian.",
+          "note": "Country + lowercase nationality"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿A qué se dedica usted?",
+          "translation": "What do you do for a living?",
+          "note": "Formal work question"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Soy diseñador. Me dedico al diseño.",
+          "translation": "I am a designer. I work in design.",
+          "note": "Zero-article profession + contraction al"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Perfecto. ¿Cuántos años tiene usted?",
+          "translation": "Perfect. How old are you?",
+          "note": "Age question with tener"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Tengo veintiséis años.",
+          "translation": "I am 26 years old.",
+          "note": "<code>veintiséis</code> — one word with accent"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿Tiene usted móvil español?",
+          "translation": "Do you have a Spanish mobile phone?",
+          "note": "<code>móvil</code> — standard Spain term"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Sí, tengo móvil español. Es el seis, cuatro, dos — treinta y ocho — quince — cero nueve.",
+          "translation": "Yes, I have a Spanish mobile. It is 642 38 15 09.",
+          "note": "3 digits + 3 pairs (09 = cero nueve)"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Seis, cuatro, dos — treinta y ocho — quince — cero nueve. ¿Tiene correo electrónico?",
+          "translation": "642 38 15 09. Do you have an email address?",
+          "note": "Repeating back to confirm"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Sí, es maksym.k@correo.es.",
+          "translation": "Yes, it is maksym.k@correo.es.",
+          "note": "Read aloud with punto and arroba"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿Tiene usted dirección en Madrid?",
+          "translation": "Do you have an address in Madrid?",
+          "note": "Asking for address"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Sí, Calle de Alcalá, número setenta y cuatro, piso tres, puerta B. Código postal: veintiocho, cero, cero, nueve.",
+          "translation": "Yes, Calle de Alcalá, number 74, floor 3, door B. Postal code: 28009.",
+          "note": "Building number after street name"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿Tiene pasaporte?",
+          "translation": "Do you have a passport?",
+          "note": "Zero article before ID document"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Sí, por favor. Perdón, tengo mucha prisa.",
+          "translation": "Yes, please. Excuse me, I am in a big hurry.",
+          "note": "Idiom with feminine mucha"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Vale! Todo perfecto, señor Kovalenko. ¡Hasta mañana!",
+          "translation": "Okay! Everything is all set, Mr. Kovalenko. See you tomorrow!",
+          "note": "Authentic Spain <code>¡Vale!</code>"
+        }
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 2: Break Between Classes (tú & vosotros)",
+      "notes": [
+        "Notice three core features of this lesson in action: Spain's vosotros form <code>tenéis</code> with its accent mark, exact gender agreement in <code>mucha hambre / mucha sed</code> vs <code>mucho sueño</code>, and three consecutive accented numbers — <code>veintiún años</code>, <code>veintidós años</code>, and <code>veintitrés años</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Lucía",
+          "target": "¡Hola, chicos! ¿Qué tal? ¿Tenéis hambre?",
+          "translation": "Hi, guys! How's it going? Are you hungry?",
+          "note": "Vosotros form (<code>tenéis</code> with accent)"
+        },
+        {
+          "speaker": "Tomás",
+          "target": "¡Hola, Lucía! Sí, tengo mucha hambre y mucha sed.",
+          "translation": "Hi, Lucía! Yes, I'm very hungry and very thirsty.",
+          "note": "hambre &amp; sed are feminine → mucha"
+        },
+        {
+          "speaker": "Anna",
+          "target": "Yo no tengo hambre; tengo mucho sueño y frío.",
+          "translation": "I'm not hungry; I'm very sleepy and cold.",
+          "note": "<code>sueño</code> &amp; <code>frío</code> are masculine → mucho"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Tienes razón! Sí, tengo frío también. ¿Cuántos años tenéis?",
+          "translation": "You're right! Yes, I'm cold too. How old are you two?",
+          "note": "tener <code>razón</code> = to be right"
+        },
+        {
+          "speaker": "Tomás",
+          "target": "Yo tengo veintiún años y Anna tiene veintitrés años.",
+          "translation": "I'm 21 years old and Anna is 23 years old.",
+          "note": "<code>veintiún</code> (<code>apócope</code> + tilde) and <code>veintitrés</code>"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Genial! Yo tengo veintidós años.",
+          "translation": "Great! I'm 22 years old.",
+          "note": "<code>veintidós</code> — one word with tilde"
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Quick Memory Check: 21, 22, 23, 26",
+        "body": "Before a masculine noun, 21 becomes <code>veintiún</code> (with an accent), while 22, 23, and 26 always carry a tilde: <code>veintidós</code>, <code>veintitrés</code>, <code>veintiséis</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "tengo",
+      "tenéis",
+      "tener hambre",
+      "tener sed",
+      "tener prisa",
+      "tener razón",
+      "dieciséis",
+      "veintiún años",
+      "veintiséis",
+      "sesenta",
+      "setenta",
+      "el móvil"
+    ],
+    "gaps": [
+      {
+        "prompt": "Yo ___ mucho sueño. (tener)",
+        "solution": "tengo",
+        "accepted": [
+          "tengo"
+        ],
+        "hint": "The 1st-person singular of tener inserts an irregular -g-.",
+        "explanation": "For yo, tener conjugates as <code>tengo</code>: <code>Yo tengo mucho sueño</code>."
+      },
+      {
+        "prompt": "Marta y Sofía ___ pasaporte español. (tener)",
+        "solution": "tienen",
+        "accepted": [
+          "tienen"
+        ],
+        "hint": "Marta y Sofía = ellas (3rd-person plural with stem change e → ie).",
+        "explanation": "In 3rd-person plural, tener takes <code>tienen</code>."
+      },
+      {
+        "prompt": "¿___ correo electrónico? (tener, tú)",
+        "solution": "Tienes",
+        "accepted": [
+          "Tienes",
+          "tienes"
+        ],
+        "hint": "2nd-person singular <code>tú</code> with stem change e → ie.",
+        "explanation": "For <code>tú</code>, use <code>Tienes</code>: <code>¿Tienes correo electrónico?</code>."
+      },
+      {
+        "prompt": "El profesor tiene ___ años. (31 — write in words)",
+        "solution": "treinta y un",
+        "accepted": [
+          "treinta y un"
+        ],
+        "hint": "31 is three words, and <code>uno</code> shortens before masculine <code>años</code>.",
+        "explanation": "Before masculine <code>años</code>, 31 becomes <code>treinta y un</code> (never *treinta y uno <code>años</code>)."
+      },
+      {
+        "prompt": "La academia tiene ___ profesoras. (41 — write in words)",
+        "solution": "cuarenta y una",
+        "accepted": [
+          "cuarenta y una"
+        ],
+        "hint": "'profesoras' is feminine, so <code>uno</code> takes its feminine form.",
+        "explanation": "Before feminine 'profesoras', 41 is written <code>cuarenta y una</code>."
+      },
+      {
+        "prompt": "Veinticinco más treinta y ocho son ___. (63 — write in words)",
+        "solution": "sesenta y tres",
+        "accepted": [
+          "sesenta y tres"
+        ],
+        "hint": "25 + 38 = 63; remember sesenta (60) vs setenta (70).",
+        "explanation": "63 is written as three words: <code>sesenta y tres</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I am 21 years old.",
+        "solution": "Tengo veintiún años.",
+        "accepted": [
+          "Tengo veintiún años",
+          "Yo tengo veintiún años.",
+          "Yo tengo veintiún años"
+        ],
+        "hint": "Use tener for age, and remember that 21 shortens and gains an accent before masculine <code>años</code>.",
+        "explanation": "The accurate form is <code>Tengo veintiún años</code> (one word with a tilde on <code>ú</code>)."
+      },
+      {
+        "prompt": "We are very hungry and very thirsty.",
+        "solution": "Tenemos mucha hambre y mucha sed.",
+        "accepted": [
+          "Tenemos mucha hambre y mucha sed",
+          "Nosotros tenemos mucha hambre y mucha sed."
+        ],
+        "hint": "Both hambre and sed are feminine nouns; intensify with mucha, never muy.",
+        "explanation": "Use <code>tener + mucha before both feminine nouns</code>: <code>Tenemos mucha hambre y mucha sed</code>."
+      },
+      {
+        "prompt": "Excuse me, I am in a big hurry.",
+        "solution": "Perdón, tengo mucha prisa.",
+        "accepted": [
+          "Perdón, tengo mucha prisa",
+          "Perdón, yo tengo mucha prisa."
+        ],
+        "hint": "'to be in a hurry' = tener prisa; 'prisa' is feminine.",
+        "explanation": "Because <code>la prisa</code> is feminine, 'in a big hurry' is <code>tengo mucha prisa</code>."
+      },
+      {
+        "prompt": "How old are you all? (Spain informal plural, vosotros)",
+        "solution": "¿Cuántos años tenéis?",
+        "accepted": [
+          "¿Cuántos años tenéis?"
+        ],
+        "hint": "Include both accents: on <code>Cuántos</code> and on the vosotros form <code>tenéis</code>.",
+        "explanation": "The authentic European Spanish vosotros question is <code>¿Cuántos años tenéis?</code>."
+      },
+      {
+        "prompt": "I am very hot.",
+        "solution": "Tengo mucho calor.",
+        "accepted": [
+          "Tengo mucho calor",
+          "Yo tengo mucho calor.",
+          "Yo tengo mucho calor"
+        ],
+        "hint": "<code>calor</code> is a masculine noun, so use mucho rather than muy.",
+        "explanation": "A person's feeling of heat is expressed with <code>tener + mucho calor</code>."
+      },
+      {
+        "prompt": "Yes, you are completely right. (tú)",
+        "solution": "Sí, tienes mucha razón.",
+        "accepted": [
+          "Sí, tienes mucha razón"
+        ],
+        "hint": "'to be right' = tener <code>razón</code> (<code>razón</code> is feminine).",
+        "explanation": "Because <code>la razón</code> is feminine, intensify with <code>mucha razón</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "TENER Conjugation & 8 Core Idioms",
+      "items": [
+        {
+          "term": "tengo / tienes / tiene",
+          "meaning": "I have / you (sg.) have / he, she, you (usted) have"
+        },
+        {
+          "term": "tenemos / tenéis / tienen",
+          "meaning": "we have / you all (vosotros) have / they have"
+        },
+        {
+          "term": "tener ... años",
+          "meaning": "to be ... years old"
+        },
+        {
+          "term": "tener (mucha) hambre",
+          "meaning": "to be (very) hungry"
+        },
+        {
+          "term": "tener (mucha) sed",
+          "meaning": "to be (very) thirsty"
+        },
+        {
+          "term": "tener (mucho) frío / calor",
+          "meaning": "to be (very) cold / hot"
+        },
+        {
+          "term": "tener (mucho) sueño",
+          "meaning": "to be (very) sleepy"
+        },
+        {
+          "term": "tener (mucha) prisa",
+          "meaning": "to be in a (big) hurry"
+        },
+        {
+          "term": "tener (mucho) miedo",
+          "meaning": "to be (very) afraid / scared"
+        },
+        {
+          "term": "tener (mucha) razón",
+          "meaning": "to be (completely) right"
+        }
+      ]
+    },
+    {
+      "title": "Key Numbers 0–100 & Form Fields",
+      "items": [
+        {
+          "term": "dieciséis (16) · veintidós (22)",
+          "meaning": "single word with mandatory tilde"
+        },
+        {
+          "term": "veintitrés (23) · veintiséis (26)",
+          "meaning": "single word with mandatory tilde"
+        },
+        {
+          "term": "veintiún años / treinta y una personas",
+          "meaning": "uno → un / una apócope before a noun"
+        },
+        {
+          "term": "sesenta (60) · setenta (70)",
+          "meaning": "60 (like seis) vs 70 (like siete)"
+        },
+        {
+          "term": "cien (100)",
+          "meaning": "one hundred"
+        },
+        {
+          "term": "el móvil (es-ES)",
+          "meaning": "mobile phone (9 digits, starts with 6/7)"
+        },
+        {
+          "term": "la dirección",
+          "meaning": "street address (Calle + Name, number, piso, puerta)"
+        },
+        {
+          "term": "el código postal",
+          "meaning": "postal code (5 digits)"
+        },
+        {
+          "term": "el correo electrónico",
+          "meaning": "email address"
+        },
+        {
+          "term": "la ficha de inscripción",
+          "meaning": "registration form"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Nosotros ___ un piso en Valencia.",
+      "options": [
+        "tenéis",
+        "tenemos",
+        "tienen",
+        "tienes"
+      ],
+      "answer": 1,
+      "why": "For nosotros, the correct form of tener is 'tenemos' (no stem change)."
+    },
+    {
+      "prompt": "¿Cuántos años ___ vosotros?",
+      "options": [
+        "tenéis",
+        "teneis",
+        "tenemos",
+        "tienen"
+      ],
+      "answer": 0,
+      "why": "The vosotros form of tener always carries a written accent on é: 'tenéis'."
+    },
+    {
+      "prompt": "Carlos tiene ___ años. (21)",
+      "options": [
+        "veintiuno",
+        "veinte y un",
+        "veintiún",
+        "veintiuna"
+      ],
+      "answer": 2,
+      "why": "21 is written as one word, and before masculine 'años' it shortens to 'veintiún' and gains a tilde."
+    },
+    {
+      "prompt": "16 + 10 = 26. How is 26 spelled correctly in Spanish?",
+      "options": [
+        "veinte y seis",
+        "veintiseis",
+        "veintiséis",
+        "ventiséis"
+      ],
+      "answer": 2,
+      "why": "Numbers 21–29 are one word starting with veinti-, and 'veintiséis' requires an accent mark on é."
+    },
+    {
+      "prompt": "Elena tiene ___ prisa.",
+      "options": [
+        "muy",
+        "mucho",
+        "mucha",
+        "una"
+      ],
+      "answer": 2,
+      "why": "'prisa' is a feminine noun, so 'tener prisa' is intensified with 'mucha' (never *muy)."
+    },
+    {
+      "prompt": "Which sentence has NO errors?",
+      "options": [
+        "Soy treinta y cuatro años.",
+        "Tengo muy calor.",
+        "La dirección es Calle Mayor, 45.",
+        "La dirección es 45 Calle Mayor."
+      ],
+      "answer": 2,
+      "why": "In Spanish addresses, the building number always follows the street name ('Calle Mayor, 45'). Age takes tener, and 'calor' requires 'mucho', not *muy."
+    },
+    {
+      "prompt": "How do you write 76 and 67 in Spanish?",
+      "options": [
+        "sesenta y seis / setenta y siete",
+        "setenta y seis / sesenta y siete",
+        "setentaiséis / sesentaisiete",
+        "siete y seis / seis y siete"
+      ],
+      "answer": 1,
+      "why": "70 = 'setenta' (like siete), 60 = 'sesenta' (like seis), and 31–99 take three words: 'setenta y seis' (76) and 'sesenta y siete' (67)."
+    }
+  ],
+  "mission": {
+    "title": "Filling Out a Ficha de inscripción & Spoken Dictation in Valencia",
+    "prompt": "You are registering for a Spanish course in Valencia. First, complete your own (or a realistic fictional) Ficha de <code>inscripción</code> with all 9 fields (Nombre, Apellidos, Nacionalidad, Edad, Profesión, Dirección, Código postal, Móvil, Correo <code>electrónico</code>). Then speak 5 sentences aloud about yourself (Me llamo..., Soy..., Tengo ... <code>años</code>, El <code>móvil</code> es..., El correo <code>electrónico</code> es...), dictating the phone number in pairs within 0–99 and the email using 'arroba' and 'punto'.",
+    "criteria": [
+      "All 9 form fields are completed, with nationality and profession written in lowercase.",
+      "The building number follows the street name in the address (e.g., Calle de Colón, 18, piso 2, puerta C).",
+      "Age uses 'Tengo ... años' with the correct veintiún / treinta y un shortening if ending in 1.",
+      "The 9-digit Spanish mobile number (starting with 6 or 7) is dictated within 0–99 (3 single digits + 3 pairs), and the email uses 'arroba' and 'punto'."
+    ]
+  }
+}

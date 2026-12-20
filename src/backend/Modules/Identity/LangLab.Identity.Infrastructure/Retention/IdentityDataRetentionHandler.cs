@@ -127,7 +127,7 @@ public sealed class IdentityDataRetentionHandler(IdentityDbContext dbContext) : 
                 targetLanguage = lp.TargetLanguage.Value,
                 lp.LevelScale,
                 lp.LevelCode,
-                lp.DailyMinutes,
+                lp.DailyGoalPoints,
                 onboardingStep = lp.OnboardingStep.ToString(),
                 lp.GoalsJson,
                 lp.InterestsJson,
