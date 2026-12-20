@@ -15,13 +15,15 @@ namespace LangLab.Api.Tests;
 
 public sealed class OptionalDependencyChecksTests
 {
-    private static readonly AiProviderRegistration Mock = new(false, true, false);
+    private static readonly AiProviderRegistration Mock = new(false, true);
 
     [Fact]
     public async Task Missing_integrations_are_disabled_and_do_not_probe_default_ports()
     {
         var config = new ConfigurationBuilder().Build();
-        await using var redis = new RedisIdentityCache(config, NullLogger<RedisIdentityCache>.Instance);
+        await using var redis = new RedisIdentityCache(
+            Options.Create(new IdentityCacheOptions { ConnectionString = config.GetConnectionString("Redis") }),
+            NullLogger<RedisIdentityCache>.Instance);
         var checks = Create(config, redis, new SpeechOptions(), Mock);
         var result = await checks.ReadAsync(default);
         Assert.False(redis.IsConfigured);
@@ -44,12 +46,14 @@ public sealed class OptionalDependencyChecksTests
             ["Smtp:Host"] = address.Address.ToString(),
             ["Smtp:Port"] = address.Port.ToString(System.Globalization.CultureInfo.InvariantCulture)
         }).Build();
-        await using var redis = new RedisIdentityCache(config, NullLogger<RedisIdentityCache>.Instance);
+        await using var redis = new RedisIdentityCache(
+            Options.Create(new IdentityCacheOptions { ConnectionString = config.GetConnectionString("Redis") }),
+            NullLogger<RedisIdentityCache>.Instance);
         var checks = Create(config, redis, new SpeechOptions
         {
             Provider = SpeechProviderKind.OpenAiCompatible,
             Endpoint = $"http://{address}/speech?token=sensitive"
-        }, new(true, false, true));
+        }, new(true, false));
         var active = await checks.ReadAsync(default);
         Assert.Equal(HealthStatusValues.Healthy, Find(active, OptionalDependencyChecks.Mail).Status);
         Assert.Equal(HealthStatusValues.Healthy, Find(active, OptionalDependencyChecks.Speech).Status);
@@ -71,7 +75,9 @@ public sealed class OptionalDependencyChecksTests
         {
             ["ConnectionStrings:Redis"] = listener.LocalEndpoint.ToString()
         }).Build();
-        await using var redis = new RedisIdentityCache(config, NullLogger<RedisIdentityCache>.Instance);
+        await using var redis = new RedisIdentityCache(
+            Options.Create(new IdentityCacheOptions { ConnectionString = config.GetConnectionString("Redis") }),
+            NullLogger<RedisIdentityCache>.Instance);
         var checks = Create(config, redis, new SpeechOptions(), Mock);
         using var cancelled = new CancellationTokenSource();
         var probing = checks.ReadAsync(cancelled.Token);
@@ -92,9 +98,11 @@ public sealed class OptionalDependencyChecksTests
         SpeechProviderKind provider, string? url, string? key, string expected)
     {
         var config = new ConfigurationBuilder().Build();
-        await using var redis = new RedisIdentityCache(config, NullLogger<RedisIdentityCache>.Instance);
+        await using var redis = new RedisIdentityCache(
+            Options.Create(new IdentityCacheOptions { ConnectionString = config.GetConnectionString("Redis") }),
+            NullLogger<RedisIdentityCache>.Instance);
         var voice = new SpeechOptions { Provider = provider, Endpoint = url, AzureKey = key, AzureRegion = "region" };
-        var result = await Create(config, redis, voice, new(false, false, false)).ReadAsync(default);
+        var result = await Create(config, redis, voice, new(false, false)).ReadAsync(default);
         Assert.Equal(expected, Find(result, OptionalDependencyChecks.Speech).Status);
         Assert.Equal(expected == HealthStatusValues.Configured, voice.IsConfigured);
         Assert.Equal(HealthStatusValues.Unconfigured, Find(result, OptionalDependencyChecks.Chat).Status);
@@ -104,7 +112,10 @@ public sealed class OptionalDependencyChecksTests
         Assert.Single(items, x => x.Name == name);
 
     private static OptionalDependencyChecks Create(IConfiguration config, RedisIdentityCache redis,
-        SpeechOptions speech, AiProviderRegistration ai) =>
-        new(redis, Options.Create(config.GetSection(SmtpOptions.SectionName).Get<SmtpOptions>() ?? new SmtpOptions()),
-            Options.Create(speech), ai, config);
+        SpeechOptions speech, AiProviderRegistration ai)
+    {
+        var smtp = config.GetSection(SmtpOptions.SectionName).Get<SmtpOptions>();
+        if (smtp is not null) smtp.Configured = true;
+        return new(redis, Options.Create(smtp ?? new SmtpOptions()), Options.Create(speech), ai);
+    }
 }

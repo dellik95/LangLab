@@ -1,3 +1,5 @@
+using LangLab.BuildingBlocks.Application.Configuration;
+using Microsoft.Extensions.Options;
 using LangLab.Api.Constants;
 using LangLab.Api.Http;
 using LangLab.BuildingBlocks.Application.Abstractions;
@@ -45,12 +47,12 @@ public static class NotificationEndpoints
         app.MapPost(MyRemindersTestRoute, async (
             ICurrentUser currentUser,
             SendTestReminderCommandHandler handler,
-            IConfiguration configuration,
+            IOptions<PublicAppOptions> publicApp,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId) return Results.Unauthorized();
-            var baseUrl = configuration["PublicApp:BaseUrl"] ?? "http://localhost:4200";
+            var baseUrl = publicApp.Value.BaseUrl.TrimEnd('/');
             var outcome = await handler.HandleAsync(userId, baseUrl, ct);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })

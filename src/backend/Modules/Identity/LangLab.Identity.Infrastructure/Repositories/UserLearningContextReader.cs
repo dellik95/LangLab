@@ -1,6 +1,7 @@
 using System.Text.Json;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Identity.Contracts;
+using LangLab.Identity.Domain.Constants;
 using LangLab.Identity.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
@@ -8,9 +9,6 @@ namespace LangLab.Identity.Infrastructure.Repositories;
 
 public sealed class UserLearningContextReader(IdentityDbContext dbContext) : IUserLearningContextReader
 {
-    private const int DefaultDailyMinutes = 15;
-    private const string DefaultTimezone = "UTC";
-
     public async Task<UserLearningContext> GetAsync(
         Guid userId,
         string? targetLanguageOverride = null,
@@ -23,7 +21,7 @@ public sealed class UserLearningContextReader(IdentityDbContext dbContext) : IUs
             .SingleOrDefaultAsync(cancellationToken);
 
         var timezone = string.IsNullOrWhiteSpace(profile?.Timezone)
-            ? DefaultTimezone
+            ? OnboardingConstants.DefaultTimezone
             : profile.Timezone.Trim();
 
         var activeLanguage = !string.IsNullOrWhiteSpace(targetLanguageOverride)
@@ -38,7 +36,7 @@ public sealed class UserLearningContextReader(IdentityDbContext dbContext) : IUs
             .Select(lp => new
             {
                 TargetLanguage = lp.TargetLanguage.Value,
-                lp.DailyMinutes,
+                lp.DailyGoalPoints,
                 lp.LevelCode,
                 lp.GoalsJson,
                 lp.InterestsJson
@@ -50,9 +48,9 @@ public sealed class UserLearningContextReader(IdentityDbContext dbContext) : IUs
         // Ambiguous legacy rows need reconciliation. Do not mix goals from an arbitrary record.
         var matched = matches.Length == 1 ? matches[0] : null;
 
-        var goalMinutes = matched is not null && matched.DailyMinutes > 0
-            ? matched.DailyMinutes
-            : DefaultDailyMinutes;
+        var goalPoints = matched is not null && OnboardingConstants.AllowedDailyGoalPoints.Contains(matched.DailyGoalPoints)
+            ? matched.DailyGoalPoints
+            : IdentityLimits.DefaultDailyGoalPoints;
 
         var levelCode = !string.IsNullOrWhiteSpace(matched?.LevelCode)
             ? matched.LevelCode.Trim().ToUpperInvariant()
@@ -61,7 +59,7 @@ public sealed class UserLearningContextReader(IdentityDbContext dbContext) : IUs
         var goals = ParseStringArray(matched?.GoalsJson);
         var interests = ParseStringArray(matched?.InterestsJson);
 
-        return new UserLearningContext(timezone, activeLanguage, goalMinutes, levelCode, goals, interests);
+        return new UserLearningContext(timezone, activeLanguage, goalPoints, levelCode, goals, interests);
     }
 
     private static IReadOnlyList<string> ParseStringArray(string? json)

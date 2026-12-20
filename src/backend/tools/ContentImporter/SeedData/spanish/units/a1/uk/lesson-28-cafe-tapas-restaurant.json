@@ -1,0 +1,879 @@
+{
+  "place": "Granada, España",
+  "heroImage": "/images/cities/granada.webp",
+  "estimatedMinutes": 45,
+  "xpReward": 90,
+  "objectives": [
+    "Природно й ввічливо замовляти напої, тапас і страви в Іспанії за допомогою формул <code>¿Me pone…?</code>, <code>¿Nos trae…?</code>, Para <code>mí</code>…, Quería… та дієслів pedir, poner, traer.",
+    "Розуміти й точно узгоджувати безособове se в однині та множині для запитань про страви й опису традицій (<code>¿Cómo se prepara?</code>, Se sirve <code>frío</code>, Se comen muchas tapas).",
+    "Читати іспанські меню (la carta проти el <code>menú</code> del <code>día</code>), розрізняти tapa, <code>ración</code>, pincho, називати культові страви та столові прибори.",
+    "Повідомляти про вегетаріанство чи алергію (soy vegetariano/a, tengo alergia a…), просити відсутні прибори й розраховуватися (<code>¿Nos trae la cuenta, por favor?</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "Живі формули замовлення в Іспанії та дієслова pedir, poner, traer",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-tapas-bar.webp",
+        "caption": "Традиційний іспанський тапас-бар із барною стійкою, напоями й закусками на компанію",
+        "altText": "Затишний іспанський тапас-бар із тарілками тапас і келихами на стійці"
+      },
+      "notes": [
+        "В іспанському кафе, тапас-барі чи ресторані замовлення будується не на сухому «Я хочу…» і тим більше не на англійській кальці <code>¿Puedo tener…?</code>, а на теплих і природних формулах ввічливості з трьома дієсловами з Уроку 15: pedir (замовляти — дія клієнта), poner (подавати / наливати — дія бармена чи офіціанта) і traer (приносити до столика). У ввічливому звертанні на usted до офіціанта (el camarero / la camarera) завжди використовуємо 3-тю особу однини: pone і trae.",
+        "<p>Шість золотих формул в Іспанії:</p><ol><li><code>¿Me pone… / ¿Nos pone…, por favor?</code> («Подайте/налийте мені / нам, будь ласка…») — фраза №1 у кафе й тапас-барах (<code>¿Me pone un café con leche, por favor?</code>)</li><li><code>¿Me trae… / ¿Nos trae…, por favor?</code> («Принесіть мені / нам, будь ласка…») — для меню, води, приборів і рахунку (<code>¿Nos trae la cuenta, por favor?</code>)</li><li><code>Para mí…</code> («Для мене / Я буду…») — коротка формула вибору за столиком (<code>Para mí, de primero, gazpacho</code>)</li><li><code>Quería…</code> («Я хотів би / хотіла б…») — дуже ввічлива фіксована формула прохання (<code>Quería una mesa para dos</code>)</li><li><code>¿Qué hay de primer plato / de segundo / de postre?</code> — питання про комплексний обід</li><li><code>¿Qué lleva…?</code> — питання про склад страви.</li></ol>",
+        "Важливе застереження щодо <code>Quería…</code>: на рівні A1 запам’ятайте <code>Quería…</code> виключно як готову фразу ввічливості (на кшталт <code>Por favor</code>), для прохання столика, меню чи напою (<code>Quería una mesa en la terraza, por favor</code>). Це не тема минулих часів — повне вивчення Imperfecto чекає на рівні A2.",
+        "Повторіть відмінювання в Presente: pedir має зміну кореня e→i за правилом «чобітка» (yo pido — <mark>НІКОЛИ</mark> <code>pedo</code>! — <code>tú</code> pides, <code>él</code> pide, ellos piden, але nosotros pedimos і vosotros <code>pedís</code> <mark>БЕЗ</mark> зміни!). Дієслова poner і traer неправильні лише у формі yo (pongo, traigo), а в усіх інших особах правильні. І уникайте двох частих пасток: рахунок у ресторані — <code>la cuenta</code> (не <code>el cheque</code>), а повне меню — <code>la carta</code> (не <code>el menú</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "pedir (e→i · замовляти)",
+            "poner (yo→-go · подавати)",
+            "traer (yo→-igo · приносити)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "pido",
+              "pongo",
+              "traigo"
+            ],
+            [
+              "tú",
+              "pides",
+              "pones",
+              "traes"
+            ],
+            [
+              "él / ella / usted",
+              "pide",
+              "pone (¿Me pone…?)",
+              "trae (¿Nos trae…?)"
+            ],
+            [
+              "nosotros / nosotras",
+              "pedimos",
+              "ponemos",
+              "traemos"
+            ],
+            [
+              "vosotros / vosotras",
+              "pedís",
+              "ponéis",
+              "traéis"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "piden",
+              "ponen",
+              "traen"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡Buenas tardes! Quería una mesa en la terraza, por favor.",
+          "Добрий день! Я хотів / хотіла б столик на терасі, будь ласка.",
+          "",
+          ""
+        ],
+        [
+          "Perdone, ¿me pone un café solo y un vaso de agua fría, por favor?",
+          "Перепрошую, подайте мені, будь ласка, чорну каву й склянку холодної води.",
+          "",
+          ""
+        ],
+        [
+          "¿Qué pedís vosotros? — Para mí, tortilla española; para Laura, ensalada mixta.",
+          "Що ви замовляєте? — Для мене іспанську тортилью; для Лаури — салат мікс.",
+          "",
+          ""
+        ],
+        [
+          "Disculpe, ¿nos trae la cuenta, por favor?",
+          "Вибачте, принесіть нам, будь ласка, рахунок.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Забудьте про «¿Puedo tener…?» і «el cheque»!",
+        "body": "В Іспанії замовляйте через <code>¿Me pone…?</code>, <code>¿Nos trae…?</code>, <code>Para mí…</code> або фіксовану ввічливу формулу <code>Quería…</code>. Пам’ятайте: я замовляю = <code>yo pido</code>, повне меню = <code>la carta</code>, а ресторанний рахунок = <code>la cuenta</code>."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Безособове se у поясненнях страв і звичаїв Іспанії",
+      "notes": [
+        "Коли ми описуємо загальні правила, рецепти або культурні звички («як це готується?», «це подають холодним», «в Іспанії вечеряють пізно») без конкретного виконавця дії, іспанська мова використовує конструкцію безособове se: <code>se + дієслово в 3-й особі</code>. Ви вже знайомі з нею з першого модуля — фрази <code>¿Cómo se dice…?</code> і <code>¿Cómo se escribe?</code> побудовані саме за цією моделлю!",
+        "<p>Золоте правило узгодження числа для безособового se надзвичайно логічне:</p><ol><li><code>se + 3-тя особа ОДНИНИ</code> — коли немає іменника (лише прислівник або обставина: <code>En España se cena tarde</code>, <code>Aquí se come muy bien</code>) АБО коли йдеться про іменник в однині (<code>¿Cómo se prepara la paella?</code>, <code>El gazpacho se sirve frío</code>)</li><li><code>se + 3-тя особа МНОЖИНИ</code> — коли йдеться про предмети чи страви у множині (<code>En España se comen muchas tapas</code>, <code>Aquí se sirven pinchos muy ricos</code>, <code>Se necesitan huevos y patatas</code>).</li></ol>",
+        "Головна пастка для україномовних: в українській мові ми кажемо «В Іспанії вечеряють пізно» у множині (3-тя ос. мн.), тому учні помилково пишуть <code>En España se cenan tarde</code>. Запам’ятайте: без іменника у множині іспанське безособове se <mark>ЗАВЖДИ</mark> вимагає ОДНИНИ: <code>En España se cena tarde</code>, <code>Aquí se desayuna temprano</code>! А у запереченні частка no завжди стоїть ПЕРЕД se: <code>Aquí no se come carne</code>, <code>No se come con cuchillo</code>.",
+        "Не плутайте зворотне se (Урок 16) і безособове se (Урок 28): у реченні <code>Carlos se levanta a las ocho</code> є конкретна людина (Carlos), яка виконує дію над собою, а в <code>Aquí se come muy bien</code> конкретного підмета немає — йдеться про людей загалом."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Модель безособового se",
+            "Приклад іспанською (ES)",
+            "Український переклад"
+          ],
+          "rows": [
+            [
+              "se + однина (без іменника)",
+              "En España se cena tarde.",
+              "В Іспанії вечеряють пізно."
+            ],
+            [
+              "se + однина (без іменника)",
+              "Aquí se come muy bien.",
+              "Тут дуже смачно годують / їдять."
+            ],
+            [
+              "se + однина + іменник (одн.)",
+              "¿Cómo se prepara la paella?",
+              "Як готується паелья?"
+            ],
+            [
+              "se + однина + іменник (одн.)",
+              "El gazpacho se sirve muy frío.",
+              "Гаспачо подається дуже холодним."
+            ],
+            [
+              "se + множина + іменник (мн.)",
+              "Aquí se sirven tapas gratis.",
+              "Тут подають безкоштовні тапас."
+            ],
+            [
+              "se + множина + іменник (мн.)",
+              "Se necesitan huevos, patatas y sal.",
+              "Потрібні яйця, картопля і сіль."
+            ],
+            [
+              "no + se + дієслово",
+              "Aquí no se come carne.",
+              "Тут не їдять м’яса."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, ¿cómo se prepara la tortilla española? — Se prepara con huevos, patatas, aceite de oliva y un poco de sal.",
+          "Перепрошую, як готується іспанська тортилья? — Вона готується з яєць, картоплі, оливкової олії та дрібки солі.",
+          "",
+          ""
+        ],
+        [
+          "¿Cómo se come este plato? — Se come con cuchara y con un poco de pan.",
+          "Як їдять цю страву? — Її їдять ложкою і з невеликою кількістю хліба.",
+          "",
+          ""
+        ],
+        [
+          "En este bar de tapas se sirven pinchos buenísimos y se cena muy bien.",
+          "У цьому тапас-барі подають чудові пінчос і дуже смачно вечеряють.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Однина без іменника: «se cena tarde», але «se sirven tapas»!",
+        "body": "Навіть якщо українською звучить множина («вечеряють»), в іспанській без іменника у множині ставте однину: <code>En España se cena tarde</code>. Множина з’являється лише тоді, коли поруч є іменник у множині: <code>se sirven muchas tapas</code>."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Ресторанна культура Іспанії: la carta, el menú del día, tapas та алергії",
+      "notes": [
+        "Щоб упевнено орієнтуватися в іспанських закладах, розрізняйте два типи меню. <code>La carta</code> — це повне меню ресторану, де кожна страва має окрему ціну (увечері завжди просіть саме la carta!). <code>El menú del día</code> (обов’язкові тильди в <code>menú</code> і <code>día</code>!) — культовий іспанський обідній комплекс у будні (~13:30–16:00) за фіксованою ціною (зазвичай 12–16 €): він включає primer plato (перше — салат, гаспачо, паста чи рис), segundo plato (друге — м’ясо, риба або тортилья), pan (хліб), bebida (вода чи келих вина) і postre o <code>café</code> (десерт або кава).",
+        "У тапас-барах орієнтуйтеся в розмірах порцій: <code>la tapa</code> — маленька індивідуальна порція закуски (у Гранаді й багатьох барах Іспанії невелику тапу навіть приносять безкоштовно до напою!); <code>la ración</code> — велика тарілка на центр столу для компанії з 2–4 людей (можна взяти <code>media ración</code> — півпорції); <code>el pincho</code> (у Країні Басків — pintxo) — невелика закуска на скибочці хліба зі шпажкою.",
+        "Чайові (la propina) в Іспанії не є обов’язковими, адже обслуговування вже входить у рахунок: у кафе зазвичай лишають дрібні монети, а в ресторані за чудовий сервіс — близько 5–10%. Також запам’ятайте різницю посуду: <code>un vaso</code> — склянка (для води, соку, газованих напоїв: un vaso de agua), а <code>una copa</code> — келих (для вина: una copa de vino).",
+        "Про дієтичні обмеження й алергії легко повідомити засобами рівня A1: <code>Soy vegetariano / vegetariana</code> (узгоджуйте за родом!), <code>Tengo alergia a la leche / a los huevos / al pescado / a los frutos secos</code> (після alergia завжди йде прийменник <code>a + означений артикль</code>, <mark>НІКОЛИ</mark> de!), <code>Soy alérgico / alérgica al gluten</code>, <code>¿Hay platos sin carne / sin gluten / sin leche?</code> та <code>¿Qué lleva este plato?</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Категорія",
+            "Іспанські слова (ES)",
+            "Пояснення (UK)"
+          ],
+          "rows": [
+            [
+              "Меню",
+              "la carta / el menú del día",
+              "повне меню / буденний комплексний обід за фіксованою ціною"
+            ],
+            [
+              "Курси обіду",
+              "primer plato, segundo plato, postre, bebida",
+              "перша страва, друга страва, десерт, напій"
+            ],
+            [
+              "Порції в барі",
+              "la tapa, media ración, la ración, el pincho",
+              "мала порція, півпорції, велика порція на стіл, пінчо на хлібі"
+            ],
+            [
+              "Культові страви",
+              "la tortilla española, la paella, el gazpacho",
+              "омлет із картоплею, валенсійська паелья з рису, холодний томатний суп"
+            ],
+            [
+              "Прибори й посуд",
+              "el tenedor, el cuchillo, la cuchara, el vaso, la copa, la servilleta",
+              "виделка, ніж, ложка, склянка, келих, серветка"
+            ],
+            [
+              "Дієта й алергії",
+              "soy vegetariano/a, tengo alergia a…, sin carne / sin gluten",
+              "вегетаріанець/-ка, алергія на + артикль, без м’яса / без глютену"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenas tardes, ¿tienen menú del día hoy? — Sí, cuesta catorce euros con cincuenta.",
+          "Добрий день, у вас сьогодні є комплексний обід? — Так, він коштує 14,50 €.",
+          "",
+          ""
+        ],
+        [
+          "Perdone, soy vegetariana y tengo alergia a los frutos secos. ¿Qué lleva el gazpacho?",
+          "Перепрошую, я вегетаріанка і маю алергію на горіхи. Що входить до складу гаспачо?",
+          "",
+          ""
+        ],
+        [
+          "Disculpe, falta un tenedor y una servilleta en nuestra mesa.",
+          "Вибачте, за нашим столиком бракує виделки й серветки.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Алергії тільки через «a» + артикль!",
+        "body": "Завжди кажіть <code>Tengo alergia a la leche / al pescado / a los huevos / a los frutos secos</code> (<mark>НІКОЛИ</mark> <code>alergia de…</code>). І пам’ятайте: у Гранаді до напою в барі часто приносять безкоштовну тапу!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник кафе, тапас-бару та ресторану з вимовою (IPA)",
+      "notes": [
+        "Закріпіть 24 ключові слова для будь-якого закладу Іспанії. Зверніть особливу увагу на вимову <code>/θ/</code> у <code>la ración</code> (<code>/la raˈθjon/</code>) та <code>el gazpacho</code> (<code>/el ɡaθˈpatʃo/</code>), на м’яке <code>/ʎ/</code> у <code>la tortilla</code>, <code>la paella</code>, <code>el cuchillo</code> і <code>la servilleta</code>, а також на пару, яку часто плутають: <code>la cuchara</code> (ж. р. — ложка) проти <code>el cuchillo</code> (ч. р. — ніж).",
+        "Запам’ятайте чіткий поділ між документами оплати в Модулі 09: у супермаркеті чи на ринку (Урок 27) ви отримуєте касовий чек <code>el ticket</code>, а в кафе чи ресторані (Урок 28) просите рахунок <code>la cuenta</code> (<code>¿Nos trae la cuenta, por favor?</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Заклад, меню, страва (ES)",
+            "IPA",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "el restaurante / el bar de tapas / la cafetería",
+              "/el restawˈɾante/ · /el βaɾ ðe ˈtapas/ · /la kafeteˈɾia/",
+              "ресторан / тапас-бар / кав’ярня"
+            ],
+            [
+              "el camarero / la camarera",
+              "/el kamaˈɾeɾo/ · /la kamaˈɾeɾa/",
+              "офіціант / офіціантка"
+            ],
+            [
+              "la mesa / la carta / el menú del día",
+              "/la ˈmesa/ · /la ˈkaɾta/ · /el meˈnu ðel ˈdia/",
+              "столик / повне меню / комплексний обід"
+            ],
+            [
+              "el primer plato / el segundo plato / el postre / la bebida",
+              "/el pɾiˈmeɾ ˈplato/ · /el ˈpostɾe/ · /la βeˈβiða/",
+              "перше / друге / десерт / напій"
+            ],
+            [
+              "la tapa / la ración / el pincho",
+              "/la ˈtapa/ · /la raˈθjon/ · /el ˈpintʃo/",
+              "тапа / велика порція / пінчо"
+            ],
+            [
+              "la tortilla española",
+              "/la toɾˈtiʎa espaˈɲola/",
+              "іспанська тортилья (омлет із картоплею)"
+            ],
+            [
+              "la paella / el gazpacho",
+              "/la paˈeʎa/ · /el ɡaθˈpatʃo/",
+              "паелья / гаспачо (холодний томатний суп)"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        },
+        {
+          "headers": [
+            "Прибори, рахунок і дієта (ES)",
+            "IPA",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "el tenedor",
+              "/el teneˈðoɾ/",
+              "виделка"
+            ],
+            [
+              "el cuchillo",
+              "/el kuˈtʃiʎo/",
+              "ніж"
+            ],
+            [
+              "la cuchara",
+              "/la kuˈtʃaɾa/",
+              "ложка"
+            ],
+            [
+              "el vaso / la copa",
+              "/el ˈbaso/ · /la ˈkopa/",
+              "склянка / келих (для вина)"
+            ],
+            [
+              "la servilleta",
+              "/la seɾβiˈʎeta/",
+              "серветка"
+            ],
+            [
+              "la cuenta / la propina",
+              "/la ˈkwenta/ · /la pɾoˈpina/",
+              "рахунок у ресторані / чайові"
+            ],
+            [
+              "la alergia / vegetariano, -a",
+              "/la aˈleɾxja/ · /bexetaˈɾjano/",
+              "алергія / вегетаріанець, вегетаріанка"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Nos pone una ración de tortilla española y dos tapas de jamón, por favor?",
+          "Подайте нам, будь ласка, велику порцію іспанської тортильї та дві тапи хамону.",
+          "",
+          ""
+        ],
+        [
+          "El gazpacho se sirve frío y se come con cuchara o se bebe en vaso.",
+          "Гаспачо подається холодним, його їдять ложкою або п’ють зі склянки.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Легка підказка: cuchara проти cuchillo",
+        "body": "Слово <code>la cuchara</code> (ложка) має округле закінчення <code>-a</code>, як форма ложки; <code>el cuchillo</code> (ніж) — чоловічого роду із чітким суфіксом -illo. А рахунок у ресторані — завжди <code>la cuenta</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 1: Обід Menú del día в іспанському ресторані (14:30)",
+      "notes": [
+        "П’ятниця, 14:30. Анна (студентка з України) та її друг Давід замовляють комплексний обід. Простежте за всім арсеналом уроку: фіксована формула <code>Quería una mesa…</code>, курси <code>de primero / de segundo</code>, вегетаріанство й алергія на горіхи, безособове se (<code>¿Cómo se prepara?</code>, <code>Se sirve muy frío</code>), замовлення через <code>Para mí…</code> і <code>¿Me pone…?</code>, відсутня ложка й оплата рахунку."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Camarero",
+          "target": "¡Buenas tardes! ¿Tienen reserva?",
+          "translation": "Добрий день! У вас є бронювання?",
+          "note": "Після 14:00 вітаємося <code>¡Buenas tardes!</code>."
+        },
+        {
+          "speaker": "David",
+          "target": "Buenas tardes. No, no tenemos reserva. Quería una mesa dentro, por favor, para dos personas.",
+          "translation": "Добрий день. Ні, у нас немає бронювання. Я хотів би столик усередині, будь ласка, на двох.",
+          "note": "Фіксована формула ввічливості Quería…"
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Muy bien, aquí tienen una mesa libre. Aquí está la carta, y hoy también tenemos menú del día por catorce euros con cincuenta.",
+          "translation": "Дуже добре, ось вільний столик. Ось повне меню (la carta), а сьогодні у нас також є комплексний обід (menú del día) за чотирнадцять євро п’ятдесят.",
+          "note": "Контраст la carta vs <code>menú</code> del <code>día</code> + ціна з con (Урок 27)."
+        },
+        {
+          "speaker": "Anna",
+          "target": "¡Genial! ¿Qué hay de primer plato y de segundo en el menú del día?",
+          "translation": "Чудово! Що є на перше й на друге в комплексному обіді?",
+          "note": "Стандартне запитання про курси обіду."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "De primero hay gazpacho, ensalada mixta o pasta con tomate. De segundo hay pollo con patatas, pescado o tortilla española.",
+          "translation": "На перше є гаспачо, салат мікс або паста з помідором. На друге є курка з картоплею, риба або іспанська тортилья.",
+          "note": "Перелік страв після hay без артикля (Урок 26)."
+        },
+        {
+          "speaker": "Anna",
+          "target": "Perdone, soy vegetariana y tengo alergia a los frutos secos. ¿Qué lleva el gazpacho? ¿Cómo se prepara?",
+          "translation": "Перепрошую, я вегетаріанка і маю алергію на горіхи. Що входить до складу гаспачо? Як воно готується?",
+          "note": "alergia <code>a + артикль + безособове se в однині </code>(se prepara)."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "El gazpacho es totalmente vegetariano y no lleva frutos secos: se prepara con tomate, pepino, pimiento, pan, aceite de oliva y un poco de sal. Se sirve muy frío y está buenísimo.",
+          "translation": "Гаспачо повністю вегетаріанське й не містить горіхів: воно готується з помідора, огірка, перцю, хліба, оливкової олії та дрібки солі. Подається дуже холодним і дуже смачне.",
+          "note": "se prepara, se sirve (обидва в однині для el gazpacho) + un poco de sal."
+        },
+        {
+          "speaker": "Anna",
+          "target": "¡Perfecto! Entonces, para mí, de primero, gazpacho, y de segundo, tortilla española.",
+          "translation": "Ідеально! Тоді для мене на перше гаспачо, а на друге — іспанську тортилью.",
+          "note": "Жива ресторанна формула <code>Para mí…</code>."
+        },
+        {
+          "speaker": "David",
+          "target": "Y para mí, ensalada mixta y pescado, por favor.",
+          "translation": "А для мене салат мікс і рибу, будь ласка.",
+          "note": "Коротке й природне замовлення."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Muy bien. ¿Qué desean beber?",
+          "translation": "Дуже добре. Що бажаєте випити?",
+          "note": "Ввічливе звертання на ustedes."
+        },
+        {
+          "speaker": "Anna",
+          "target": "¿Me pone una botella de agua fría, por favor?",
+          "translation": "Подайте мені, будь ласка, пляшку холодної води.",
+          "note": "<code>¿Me pone…?</code> + жіночий рід agua <code>fría</code>."
+        },
+        {
+          "speaker": "David",
+          "target": "Y para mí, una copa de vino tinto. Perdone, también falta una cuchara en nuestra mesa.",
+          "translation": "А для мене келих червоного вина. Перепрошую, за нашим столиком також бракує ложки.",
+          "note": "una copa (келих для вина) + falta una cuchara."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "¡Ahora mismo traigo las bebidas y la cuchara!",
+          "translation": "Зараз же принесу напої й ложку!",
+          "note": "Неправильна форма yo дієслова traer: traigo."
+        },
+        {
+          "speaker": "David",
+          "target": "Disculpe, ¿nos trae la cuenta, por favor?",
+          "translation": "Вибачте, принесіть нам, будь ласка, рахунок.",
+          "note": "Формула прохання рахунку після десерту."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Enseguida. Son veintinueve euros en total. ¿Pagan con tarjeta o en efectivo?",
+          "translation": "Зараз. Разом двадцять дев’ять євро. Оплачуєте карткою чи готівкою?",
+          "note": "con tarjeta / en efectivo (Урок 27)."
+        },
+        {
+          "speaker": "Anna",
+          "target": "Con tarjeta, por favor. ¡Todo está riquísimo, muchas gracias!",
+          "translation": "Карткою, будь ласка. Усе надзвичайно смачне, щиро дякую!",
+          "note": "Природний комплімент кухні: <code>¡Todo está riquísimo!</code>."
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Повний цикл Модуля 09 в одному діалозі",
+        "body": "У цій сцені працюють одразу всі три уроки Модуля 09: нульовий артикль і un poco de sal (L26), ціни в євро й оплата con tarjeta (L27), а також Quería, <code>¿Me pone…?</code>, Para <code>mí</code>…, безособове se та <code>¿Nos trae la cuenta?</code> (L28)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 2: Вечір у жвавому тапас-барі (субота, 21:00)",
+      "notes": [
+        "Лусія, Пабло та їхній друг Тарас стоять біля барної стійки ввечері у суботу. Зверніть увагу на неформальні форми vosotros від офіціантки (<code>¿Qué os pongo?</code>, <code>¿Queréis algo de comer?</code>) та живий контраст безособового se в однині (se cena) й множині (se preparan pinchos, se comen muchas tapas, se comparten raciones)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Camarera",
+          "target": "¡Hola, buenas noches! ¿Qué os pongo?",
+          "translation": "Привіт, добрий вечір! Що вам подати?",
+          "note": "Іспанське vosotros: os pongo («вам подати»)."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Buenas noches! ¿Nos pone dos cervezas y un refresco de naranja, por favor?",
+          "translation": "Добрий вечір! Подайте нам, будь ласка, два пива й один апельсиновий газований напій.",
+          "note": "Формула бару <code>¿Nos pone…?</code>."
+        },
+        {
+          "speaker": "Camarera",
+          "target": "Claro, ahora mismo. ¿Queréis algo de comer?",
+          "translation": "Звичайно, зараз. Бажаєте щось поїсти?",
+          "note": "<code>queréis</code> (vosotros, без зміни кореня)."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Perdona, aquí en este bar, ¿qué tapas o pinchos son buenos?",
+          "translation": "Перепрошую, тут, у цьому барі, які тапас або пінчос смачні?",
+          "note": "Запитання про рекомендації бару."
+        },
+        {
+          "speaker": "Camarera",
+          "target": "Aquí se preparan pinchos de tortilla, tapas de queso y raciones de patatas bravas y jamón. En esta calle se cena muy bien de tapas.",
+          "translation": "Тут готують пінчос із тортильєю, тапас із сиром і великі порції пататас бравас і хамону. На цій вулиці дуже добре вечеряють тапасами.",
+          "note": "Контраст: se preparan (мн. для pinchos) vs se cena (одн. без іменника)!"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¿Pedimos una ración de patatas bravas y una media ración de queso?",
+          "translation": "Замовимо велику порцію пататас бравас і півпорції сиру?",
+          "note": "pedimos (nosotros, без зміни кореня) + <code>ración</code> / media <code>ración</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡Vale! Y una tapa de jamón también. Oye, Pablo, en España se comen muchas tapas por la noche, ¿verdad?",
+          "translation": "Добре! І ще одну тапу хамону. Слухай, Пабло, в Іспанії ввечері їдять багато тапас, правда?",
+          "note": "se comen (множина, бо muchas tapas — множина!)."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Sí! Los sábados aquí se cena tarde y se comparten raciones en el centro de la mesa. ¡Es genial!",
+          "translation": "Так! По суботах тут вечеряють пізно і ділять великі порції в центрі столу. Це чудово!",
+          "note": "se cena (однина) vs se comparten raciones (множина)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Як вечеряють тапасами в Іспанії («cenar de tapas»)",
+        "body": "Замість окремої тарілки кожному компанії в Іспанії часто замовляють кілька raciones і media <code>ración</code> у центр столу, ділячи страви між усіма за дружньою розмовою."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "¿Me pone…?",
+      "¿Nos trae la cuenta?",
+      "Para mí…",
+      "Quería…",
+      "la carta",
+      "el menú del día",
+      "la tapa",
+      "la ración",
+      "el gazpacho",
+      "la tortilla española",
+      "la cuenta",
+      "tengo alergia a"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdone, ¿cómo ___ la paella valenciana? (se + preparar)",
+        "solution": "se prepara",
+        "hint": "Іменник la paella valenciana в однині — яка особа потрібна з безособовим se?",
+        "explanation": "З іменником в однині (la paella) безособове se бере 3-тю особу однини: se prepara."
+      },
+      {
+        "prompt": "En España normalmente ___ tarde, a las nueve y media o a las diez. (se + cenar)",
+        "solution": "se cena",
+        "hint": "У реченні немає іменника у множині — згадай головну пастку для україномовних!",
+        "explanation": "Без іменника у множині безособове se ЗАВЖДИ стоїть в однині: En España se cena tarde (НІКОЛИ <code>se cenan tarde</code>)."
+      },
+      {
+        "prompt": "En este bar ___ unas tapas y unos pinchos muy buenos. (se + servir, e→i)",
+        "solution": "se sirven",
+        "hint": "Підмет <code>unas tapas y unos pinchos</code> у множині, а servir має зміну кореня e→i!",
+        "explanation": "Множина + зміна кореня e→i в servir дають форму 3-ї особи множини: se sirven."
+      },
+      {
+        "prompt": "Para la tortilla española ___ huevos, patatas, aceite de oliva y sal. (se + necesitar)",
+        "solution": "se necesitan",
+        "hint": "Подивися на перелік інгредієнтів у множині (huevos, patatas).",
+        "explanation": "Іменники у множині вимагають дієслова у 3-й особі множини: se necesitan."
+      },
+      {
+        "prompt": "Yo siempre ___ gazpacho en verano. (pedir, e→i)",
+        "solution": "pido",
+        "hint": "У 1-й особі однини (yo) в дієслові pedir відбувається зміна кореня e→i.",
+        "explanation": "Правильна форма yo від pedir — pido (зміна кореня e→i)."
+      },
+      {
+        "prompt": "¿Qué ___ vosotros de segundo plato? (pedir, e→i)",
+        "solution": "pedís",
+        "hint": "Правило «чобітка»: у vosotros корінь не змінюється, а закінчення <code>-ir</code> має тильду!",
+        "explanation": "У формі vosotros дієслово pedir зберігає основу ped- і отримує закінчення <code>-ís</code>: vosotros <code>pedís</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Подайте мені, будь ласка, каву з молоком.",
+        "solution": "¿Me pone un café con leche, por favor?",
+        "accepted": [
+          "¿Me pone un café con leche, por favor",
+          "Perdone, ¿me pone un café con leche, por favor?"
+        ],
+        "hint": "Використай формулу бару №1 в Іспанії з дієсловом poner (usted).",
+        "explanation": "<code>¿Me pone un café con leche, por favor?</code> — найприродніша ввічлива формула замовлення в Іспанії."
+      },
+      {
+        "prompt": "Добрий день, я хотів би (хотіла б) столик на терасі, будь ласка.",
+        "solution": "Buenas tardes, quería una mesa en la terraza, por favor.",
+        "accepted": [
+          "¡Buenas tardes! Quería una mesa en la terraza, por favor.",
+          "Buenas tardes, quería una mesa en la terraza, por favor"
+        ],
+        "hint": "Використай фіксовану формулу ввічливості Quería… і прийменник en.",
+        "explanation": "Фіксована формула <code>Quería una mesa en la terraza, por favor</code> звучить м’яко й абсолютно природно в Іспанії."
+      },
+      {
+        "prompt": "Для мене на перше — гаспачо, а на друге — рибу.",
+        "solution": "Para mí, de primero, gazpacho, y de segundo, pescado.",
+        "accepted": [
+          "Para mí, de primer plato, gazpacho, y de segundo plato, pescado.",
+          "Para mí de primero gazpacho y de segundo pescado."
+        ],
+        "hint": "Формула замовлення за столиком <code>Para mí…</code> (з тильдою на <code>mí</code>!) + de primero / de segundo.",
+        "explanation": "<code>Para mí, de primero…, y de segundo…</code> — класичний ритм замовлення <code>menú</code> del <code>día</code>."
+      },
+      {
+        "prompt": "Перепрошую, я вегетаріанка і маю алергію на молоко.",
+        "solution": "Perdone, soy vegetariana y tengo alergia a la leche.",
+        "accepted": [
+          "Disculpe, soy vegetariana y tengo alergia a la leche.",
+          "Perdone, soy vegetariana y tengo alergia a la leche"
+        ],
+        "hint": "Після alergia вживається прийменник <code>a + означений артикль </code>(жіночий рід la leche!).",
+        "explanation": "Завжди <code>tengo alergia a + означений артикль</code> (a la leche, НІКОЛИ <code>de leche</code>)."
+      },
+      {
+        "prompt": "В Іспанії вечеряють пізно і їдять багато тапас.",
+        "solution": "En España se cena tarde y se comen muchas tapas.",
+        "accepted": [
+          "En España se cena tarde y se comen muchas tapas"
+        ],
+        "hint": "Поєднай безособове se в однині (без іменника) та в множині (muchas tapas)!",
+        "explanation": "<code>se cena tarde</code> (однина без іменника) проти <code>se comen muchas tapas</code> (множина з tapas)."
+      },
+      {
+        "prompt": "Вибачте, принесіть нам, будь ласка, рахунок.",
+        "solution": "Disculpe, ¿nos trae la cuenta, por favor?",
+        "accepted": [
+          "Perdone, ¿nos trae la cuenta, por favor?",
+          "Disculpe, ¿nos trae la cuenta, por favor"
+        ],
+        "hint": "Дієслово traer (usted → trae) + ресторанний рахунок la cuenta.",
+        "explanation": "<code>Disculpe / Perdone, ¿nos trae la cuenta, por favor?</code> — стандартна формула прохання рахунку в Іспанії."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Формули замовлення, дієслова та безособове se",
+      "items": [
+        {
+          "term": "¿Me pone…? / ¿Nos pone…, por favor?",
+          "meaning": "Подайте / налийте мені / нам, будь ласка… (кафе й бар)"
+        },
+        {
+          "term": "¿Me trae…? / ¿Nos trae la cuenta, por favor?",
+          "meaning": "Принесіть мені / нам… / рахунок, будь ласка"
+        },
+        {
+          "term": "Para mí, de primero / de segundo / de postre…",
+          "meaning": "Для мене на перше / друге / десерт…"
+        },
+        {
+          "term": "Quería una mesa / la carta, por favor.",
+          "meaning": "Я хотів би / хотіла б столик / меню (фіксована формула ввічливості)"
+        },
+        {
+          "term": "¿Qué hay de primero? · ¿Qué lleva este plato?",
+          "meaning": "Що є на перше? · Що входить до складу цієї страви?"
+        },
+        {
+          "term": "pedir (e→i): pido, pides, pide, pedimos, pedís, piden",
+          "meaning": "замовляти, просити"
+        },
+        {
+          "term": "poner (pongo, pone) · traer (traigo, trae)",
+          "meaning": "подавати / ставити · приносити"
+        },
+        {
+          "term": "¿Cómo se prepara…? · Se sirve frío.",
+          "meaning": "Як готується…? · Подається холодним. (безособове se + одн.)"
+        },
+        {
+          "term": "En España se cena tarde. · Aquí se come bien.",
+          "meaning": "В Іспанії вечеряють пізно. · Тут смачно годують. (однина без іменника!)"
+        },
+        {
+          "term": "Aquí se sirven tapas. · Se necesitan huevos.",
+          "meaning": "Тут подають тапас. · Потрібні яйця. (se + множина!)"
+        }
+      ]
+    },
+    {
+      "title": "Меню, тапас, страви, прибори та дієта",
+      "items": [
+        {
+          "term": "la carta ≠ el menú del día",
+          "meaning": "повне меню ресторану ≠ буденний комплексний обід"
+        },
+        {
+          "term": "el primer plato · el segundo plato · el postre · la bebida",
+          "meaning": "перше · друге · десерт · напій"
+        },
+        {
+          "term": "la tapa · media ración · la ración · el pincho",
+          "meaning": "мала порція · півпорції · велика порція на компанію · пінчо"
+        },
+        {
+          "term": "la tortilla española · la paella · el gazpacho",
+          "meaning": "омлет із картоплею · паелья · холодний томатний суп"
+        },
+        {
+          "term": "el restaurante · el bar de tapas · la cafetería",
+          "meaning": "ресторан · тапас-бар · кав’ярня"
+        },
+        {
+          "term": "el camarero / la camarera · la mesa",
+          "meaning": "офіціант / офіціантка · столик"
+        },
+        {
+          "term": "el tenedor · el cuchillo · la cuchara",
+          "meaning": "виделка · ніж · ложка"
+        },
+        {
+          "term": "el vaso · la copa · la servilleta",
+          "meaning": "склянка · келих (для вина) · серветка"
+        },
+        {
+          "term": "la cuenta · la propina",
+          "meaning": "рахунок у ресторані · чайові"
+        },
+        {
+          "term": "soy vegetariano/a · tengo alergia a + el/la/los/las",
+          "meaning": "я вегетаріанець/-ка · у мене алергія на… (через прийменник a!)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яка фраза найбільш природна для ввічливого замовлення кави з молоком в іспанському кафе?",
+      "options": [
+        "¿Puedo tener un café con leche?",
+        "¿Me pone un café con leche, por favor?",
+        "Pongo un café con leche, por favor.",
+        "¿Me pido un café con leche?"
+      ],
+      "answer": 1,
+      "why": "«¿Me pone…, por favor?» — найавтентичніша й найввічливіша формула замовлення в кафе й барах Іспанії (а не калька «¿Puedo tener…?»)."
+    },
+    {
+      "prompt": "Ви прийшли на вечерю о 21:00 і хочете подивитися повне меню ресторану. Що ви попросите?",
+      "options": [
+        "¿Nos trae el ticket, por favor?",
+        "¿Nos trae la carta, por favor?",
+        "¿Nos trae el menú del día, por favor?",
+        "¿Nos trae la cuenta, por favor?"
+      ],
+      "answer": 1,
+      "why": "Повне меню страв за окремими цінами називається la carta. el menú del día — це денний обідній комплекс, la cuenta — рахунок, el ticket — чек у магазині."
+    },
+    {
+      "prompt": "У вас компанія з 4 друзів у тапас-барі, і ви хочете замовити велику порцію пататас бравас на центр столу. Що обрати?",
+      "options": [
+        "una servilleta de patatas bravas",
+        "un postre de patatas bravas",
+        "una ración de patatas bravas",
+        "una cuenta de patatas bravas"
+      ],
+      "answer": 2,
+      "why": "una ración — це велика порція закуски, яку в Іспанії замовляють на центр столу для компанії."
+    },
+    {
+      "prompt": "Ви закінчили вечерю і хочете попросити рахунок. Оберіть правильну фразу:",
+      "options": [
+        "Perdone, ¿nos trae el cheque, por favor?",
+        "Perdone, ¿nos trae la propina, por favor?",
+        "Perdone, ¿nos trae la cuenta, por favor?",
+        "Perdone, ¿nos pone la carta, por favor?"
+      ],
+      "answer": 2,
+      "why": "Рахунок у ресторані чи барі — завжди la cuenta («Perdone, ¿nos trae la cuenta, por favor?»). la propina — це чайові, а el cheque — фальшивий друг."
+    },
+    {
+      "prompt": "Оберіть граматично правильне речення з безособовим se:",
+      "options": [
+        "En España se cenan tarde y se sirve muchas tapas.",
+        "En España se cena tarde y se sirven muchas tapas.",
+        "En España se cena tarde y se sirve muchas tapas.",
+        "En España se cenan tarde y se sirven muchas tapas."
+      ],
+      "answer": 1,
+      "why": "Без іменника у множині безособове se стоїть в однині (se cena tarde), а з іменником у множині muchas tapas — у множині (se sirven muchas tapas)."
+    },
+    {
+      "prompt": "Як правильно сказати «Я замовляю паелью, а ви (усі, друзі в Іспанії) замовляєте рибу»?",
+      "options": [
+        "Yo pedo paella y vosotros pidís pescado.",
+        "Yo pido paella y vosotros pedís pescado.",
+        "Yo pido paella y vosotros pidís pescado.",
+        "Yo pedo paella y vosotros pedís pescado."
+      ],
+      "answer": 1,
+      "why": "У pedir (e→i) форма yo має зміну кореня (pido), тоді як vosotros за правилом «чобітка» зберігає основу ped- із тильдою (pedís)."
+    },
+    {
+      "prompt": "Як правильно повідомити офіціанту про алергію на молоко?",
+      "options": [
+        "Tengo alergia de leche.",
+        "Tengo alergia a la leche.",
+        "Soy alergia a leche.",
+        "Tengo alergia en la leche."
+      ],
+      "answer": 1,
+      "why": "Після tener alergia завжди вживається прийменник a + означений артикль: Tengo alergia a la leche."
+    },
+    {
+      "prompt": "Яка фраза ввічливо просить столик на терасі за допомогою готової формули ввічливості?",
+      "options": [
+        "Quiero mesa terraza.",
+        "Quería una mesa en la terraza, por favor.",
+        "Tengo una mesa en la terraza, por favor.",
+        "Pongo una mesa en la terraza, por favor."
+      ],
+      "answer": 1,
+      "why": "«Quería una mesa en la terraza, por favor» поєднує фіксовану ввічливу формулу Quería… з правильним артиклем і прийменником місця."
+    }
+  ],
+  "mission": {
+    "title": "Фінальний сценарій Модуля 09: обід Menú del día в Іспанії",
+    "prompt": "Об’єднай усі вміння Модуля 09 (Уроки 26–28)! Напиши й проговори вголос реалістичний діалог (10–12 реплік) між тобою та офіціантом (Camarero/a) в іспанському ресторані о 14:30: попроси столик, розпитай про <code>menú</code> del <code>día</code> і ціну, повідом про вегетаріанство або алергію, постав запитання про страву з безособовим se, замов обід, попроси відсутній прибор і розрахуйся.",
+    "criteria": [
+      "Використано фіксовану формулу ввічливості Quería… для прохання про столик, запитання про menú del día (¿Qué hay de primero / segundo?) та його ціну (¿Cuánto cuesta?).",
+      "Повідомлено про дієту чи алергію (soy vegetariano/a або tengo alergia a + артикль) і використано безособове se з правильним узгодженням числа (se prepara / se sirve / se comen).",
+      "У замовленні вжито Para mí… та ¿Me pone…? (без «¿Puedo tener…?»), додано щонайменше 2 елементи з Уроку 26 (нульовий артикль або квантифікатори на кшталт un poco de sal, mucha agua fría, nada de leche).",
+      "Є прохання принести відсутній прибор (¿Me trae…?), прохання рахунку (¿Me / Nos trae la cuenta, por favor?), ціна словами через con та оплата con tarjeta або en efectivo."
+    ]
+  }
+}

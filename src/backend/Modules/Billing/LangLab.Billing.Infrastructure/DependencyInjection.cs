@@ -1,3 +1,5 @@
+using LangLab.Billing.Contracts;
+using Microsoft.Extensions.Options;
 using LangLab.Billing.Application.Webhooks;
 using LangLab.Billing.Application;
 using LangLab.Billing.Application.Payments;
@@ -23,9 +25,13 @@ public static class DependencyInjection
     {
         services.AddScoped<LangLab.Billing.Contracts.IBillingAnalyticsReader, LangLab.Billing.Infrastructure.Persistence.BillingAnalyticsReader>();
         services.AddBillingApplication();
-        services.AddSingleton(new TeamSalesContact(configuration["Billing:TeamContactEmail"] ?? "teams@langlab.eu"));
+        services.AddSingleton(sp => new TeamSalesContact(sp.GetRequiredService<IOptions<BillingOptions>>().Value.TeamContactEmail));
         services.AddSingleton<IInvoicePdfRenderer, InvoicePdfRenderer>();
-        services.Configure<BillingOptions>(configuration.GetSection(BillingOptions.SectionName));
+        services.AddOptionsWithValidateOnStart<BillingOptions, ValidateBillingOptions>()
+            .Bind(configuration.GetSection(BillingOptions.SectionName));
+        services.AddOptionsWithValidateOnStart<PlanTokenLimits, ValidatePlanTokenLimits>()
+            .Bind(configuration.GetSection(PlanTokenLimits.SectionName));
+        services.AddSingleton(sp => sp.GetRequiredService<IOptions<PlanTokenLimits>>().Value);
         services.AddHttpClient(StripePaymentGateway.ClientName).RemoveAllLoggers()
             .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
 
@@ -44,15 +50,12 @@ public static class DependencyInjection
         services.AddScoped<ICheckoutStore>(sp => sp.GetRequiredService<IBillingRepository>());
         services.AddScoped<IPaymentStore>(sp => sp.GetRequiredService<IBillingRepository>());
         services.AddScoped<IBillingPlanDispatcher, BillingPlanDispatcher>();
+        services.AddScoped<ConfirmCancellationCommandHandler>();
         services.AddHostedService<BillingPlanWorker>();
         services.AddScoped<IDataRetentionHandler, BillingDataRetentionHandler>();
 
-        var configured = new BillingOptions();
-        configuration.GetSection(BillingOptions.SectionName).Bind(configured);
-        var useStripe = string.Equals(configured.Provider, BillingProviders.Stripe, StringComparison.OrdinalIgnoreCase)
-            && !string.IsNullOrWhiteSpace(configured.Stripe.SecretKey)
-            && !string.IsNullOrWhiteSpace(configured.Stripe.WebhookSecret);
-
+        var useStripe = string.Equals(configuration[$"{BillingOptions.SectionName}:{nameof(BillingOptions.Provider)}"],
+            BillingProviders.Stripe, StringComparison.OrdinalIgnoreCase);
         if (useStripe)
         {
             services.AddScoped<IPaymentGateway, StripePaymentGateway>();

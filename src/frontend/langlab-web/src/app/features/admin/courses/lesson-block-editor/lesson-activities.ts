@@ -7,6 +7,7 @@ import {
   UiField,
   UiIcon,
   UiInput,
+  UiRichTextEditor,
   UiSelect,
   UiSelectOption,
   UiTextarea,
@@ -15,7 +16,7 @@ import { BlockEditorStore } from './block-editor.store';
 
 @Component({
   selector: 'll-lesson-activities',
-  imports: [UiCard, UiIcon, UiField, UiInput, UiButton, UiSelect, UiTextarea, TranslatePipe],
+  imports: [UiCard, UiIcon, UiField, UiInput, UiButton, UiRichTextEditor, UiSelect, UiTextarea, TranslatePipe],
   templateUrl: './lesson-activities.html',
 })
 export class LessonActivities {

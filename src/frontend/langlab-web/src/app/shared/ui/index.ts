@@ -29,6 +29,8 @@ export type { PillOption } from './pill-filter/ui-pill-filter';
 export { UiProgressBar } from './progress-bar/ui-progress-bar';
 export type { ProgressBarTone } from './progress-bar/ui-progress-bar';
 export { UiProgressRing } from './progress-ring/ui-progress-ring';
+export { UiRichText } from './rich-text/ui-rich-text';
+export { UiRichTextEditor } from './rich-text/ui-rich-text-editor';
 export { UiSelectionCard } from './selection-card/ui-selection-card';
 export { UiStateBox } from './state-box/ui-state-box';
 export type { UiStateKind } from './state-box/ui-state-box';

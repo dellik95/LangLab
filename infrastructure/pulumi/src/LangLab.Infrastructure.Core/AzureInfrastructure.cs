@@ -364,6 +364,14 @@ Value = "365",
         var knowledgeResources = new List<Resource>();
         if (config.GetBoolean("enableKnowledgeVectors") == true)
         {
+            if (string.IsNullOrWhiteSpace(azureOpenAiEndpoint) || !Uri.TryCreate(azureOpenAiEndpoint, UriKind.Absolute, out var endpoint)
+                || endpoint.Scheme != Uri.UriSchemeHttps)
+                throw new InvalidOperationException("An HTTPS azureOpenAiEndpoint is required for Knowledge vectors.");
+            const int defaultEmbeddingDimensions = 1536;
+            var dimensions = config.GetInt32("knowledgeEmbeddingDimensions") ?? defaultEmbeddingDimensions;
+            var existingEmbedding = config.Get("knowledgeEmbeddingDeployment");
+            if (dimensions <= 0 || (string.IsNullOrWhiteSpace(existingEmbedding) && dimensions != defaultEmbeddingDimensions))
+                throw new InvalidOperationException("Use 1536 dimensions for the managed model or supply an existing deployment and its positive dimension count.");
             var serverless = config.GetBoolean("knowledgeServerless") ?? false;
             var capabilities = new List<CosmosDB.Inputs.CapabilityArgs>
             {
@@ -430,7 +438,7 @@ Value = "365",
                             Path = "/embedding",
                             DataType = "float32",
                             DistanceFunction = "cosine",
-                            Dimensions = 1536,
+                            Dimensions = dimensions,
                             },
                         ],
                     },
@@ -471,7 +479,7 @@ Value = "365",
             {
                 DependsOn = [container],
             });
-            Input<string>? embeddingName = config.Get("knowledgeEmbeddingDeployment") is string existingDeployment ? (Input<string>)existingDeployment : (Input<string>?)null;
+            Input<string>? embeddingName = !string.IsNullOrWhiteSpace(existingEmbedding) ? (Input<string>)existingEmbedding : (Input<string>?)null;
             if (embeddingName is null)
             {
                 var parts = System.Text.RegularExpressions.Regex.Match(azureOpenAiResourceId ?? "", @"/resourceGroups/([^/]+)/providers/Microsoft\.CognitiveServices/accounts/([^/]+)$", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
@@ -509,7 +517,17 @@ Value = "365",
             });
             apiEnv.Add(new App.Inputs.EnvironmentVarArgs
             {
-                Name = "Knowledge__EmbeddingDeployment",
+                Name = "AI__EmbeddingProvider",
+                Value = "AzureAI",
+            });
+            apiEnv.Add(new App.Inputs.EnvironmentVarArgs
+            {
+                Name = "AI__AzureAI__EmbeddingDimensions",
+                Value = dimensions.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            });
+            apiEnv.Add(new App.Inputs.EnvironmentVarArgs
+            {
+                Name = "AI__AzureAI__EmbeddingModel",
                 Value = embeddingName,
             });
         }
@@ -674,22 +692,22 @@ Value = "365",
         {
             apiEnv.Add(new App.Inputs.EnvironmentVarArgs
             {
-                Name = "Ai__Provider",
-                Value = "AzureOpenAI",
+                Name = "AI__Provider",
+                Value = "AzureAI",
             });
             apiEnv.Add(new App.Inputs.EnvironmentVarArgs
             {
-                Name = "Ai__AzureOpenAI__Endpoint",
+                Name = "AI__AzureAI__Endpoint",
                 Value = azureOpenAiEndpoint,
             });
             apiEnv.Add(new App.Inputs.EnvironmentVarArgs
             {
-                Name = "Ai__AzureOpenAI__DeploymentName",
+                Name = "AI__AzureAI__Model",
                 Value = azureOpenAiDeployment,
             });
             apiEnv.Add(new App.Inputs.EnvironmentVarArgs
             {
-                Name = "Ai__AzureOpenAI__Region",
+                Name = "AI__AzureAI__Region",
                 Value = azureOpenAiRegion,
             });
         }
@@ -713,7 +731,7 @@ Value = "365",
             });
             apiEnv.Add(new App.Inputs.EnvironmentVarArgs
             {
-                Name = "Ai__AzureOpenAI__ApiKey",
+                Name = "AI__AzureAI__ApiKey",
                 SecretRef = "azure-openai-key",
             });
         }

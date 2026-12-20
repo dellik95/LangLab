@@ -7,6 +7,7 @@ using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
 using StackExchange.Redis;
+using Microsoft.Extensions.Options;
 using Xunit;
 
 namespace LangLab.Api.Tests;
@@ -32,8 +33,12 @@ public sealed partial class BillingWebhookSqlTests
         using var b = new MemoryCache(new MemoryCacheOptions());
         await using var source = database.OpenIdentity();
         await using var replica = database.OpenIdentity();
-        await using var first = new RedisIdentityCache(config, NullLogger<RedisIdentityCache>.Instance);
-        await using var second = new RedisIdentityCache(config, NullLogger<RedisIdentityCache>.Instance);
+        await using var first = new RedisIdentityCache(
+            Options.Create(new IdentityCacheOptions { ConnectionString = config.GetConnectionString("Redis") }),
+            NullLogger<RedisIdentityCache>.Instance);
+        await using var second = new RedisIdentityCache(
+            Options.Create(new IdentityCacheOptions { ConnectionString = config.GetConnectionString("Redis") }),
+            NullLogger<RedisIdentityCache>.Instance);
         Assert.True(first.IsConfigured);
         Assert.True(await first.PingAsync(default));
         await using var observer = await ConnectionMultiplexer.ConnectAsync(address);

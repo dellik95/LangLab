@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, httpResource } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
 import { injectApiUrl } from '../api/api-config';
@@ -19,10 +19,31 @@ export interface OidcStartResponseDto {
   readonly expiresAtUtc: string;
 }
 
+interface OidcProviderAvailabilityDto {
+  readonly provider: string;
+  readonly enabledByFlag: boolean;
+  readonly configured: boolean;
+  readonly ready: boolean;
+}
+
+interface OidcProvidersResponseDto {
+  readonly google: OidcProviderAvailabilityDto;
+}
+
 @Service()
 export class ExternalLoginsApiService {
   private readonly http = inject(HttpClient);
   private readonly url = injectApiUrl();
+
+  providersResource() {
+    return httpResource<OidcProvidersResponseDto>(() => this.url(API_ROUTES.authOidc + '/providers'));
+  }
+
+  googleLoginUrl(returnUrl: string | null): string {
+    const query = new URLSearchParams({ flow: 'login' });
+    if (returnUrl?.startsWith('/') && !returnUrl.startsWith('//')) query.set('returnUrl', returnUrl);
+    return this.url(API_ROUTES.authOidc + '/google/authorize?' + query.toString());
+  }
 
   listExternalLogins(): Observable<readonly ExternalLoginDto[]> {
     return this.http.get<readonly ExternalLoginDto[]>(this.url(API_ROUTES.meExternalLogins));

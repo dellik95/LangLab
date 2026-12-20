@@ -1,0 +1,837 @@
+{
+  "place": "Cuenca, España",
+  "heroImage": "/images/cities/cuenca.webp",
+  "estimatedMinutes": 40,
+  "xpReward": 80,
+  "objectives": [
+    "Use 15 spatial prepositions and locative phrases (en, sobre, encima de, debajo de, delante de, <code>detrás</code> de, al lado de, a la derecha/izquierda de, entre ... y ..., enfrente de, cerca/lejos de, dentro/fuera de) to describe exact furniture placement.",
+    "Automatically apply the mandatory contraction <code>de + el = del before masculine singular </code>nouns (delante del <code>sofá</code>, debajo del escritorio) and never add de after entre.",
+    "Distinguish and accurately pronounce the three place adverbs <code>aquí</code>, <code>ahí</code>, and <code>allí</code> with mandatory tildes (and never confuse <code>ahí</code> with the verb hay).",
+    "Actively use 18 new room-landmark and everyday-object words (suelo, pared, techo, esquina, alfombra, espejo, cuadro, planta, <code>cojín</code>, llave, <code>móvil</code>, mochila, ordenador, mesilla, <code>sillón</code>).",
+    "Clearly describe a room's furniture layout and help someone locate misplaced items in a flat."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "15 Spatial Prepositions & the Mandatory Contraction de + el = del",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-spanish-apartment.webp",
+        "caption": "Mapping out a Spanish flat: explaining exactly where furniture stands and where lost keys or phones are.",
+        "altText": "Spanish apartment living room interior with sofa, table, framed artwork, and houseplants"
+      },
+      "notes": [
+        "In Lessons 12 and 17 you used general <code>en</code> (<code>La lámpara está en el salón</code>). To pinpoint exact positions relative to other objects, Spanish uses 3 simple prepositions without de (<code>en</code>, 'sobre', <code>entre ... y ...</code>) and 12 compound phrases ending in <code>de</code> (<code>encima de</code>, <code>debajo de</code>, <code>delante de</code>, <code>detrás de</code>, <code>al lado de</code>, <code>a la derecha de</code>, <code>a la izquierda de</code>, <code>enfrente de</code>, <code>cerca de</code>, <code>lejos de</code>, <code>dentro de</code>, <code>fuera de</code>). They pair cleanly with both <code>estar</code> (specific item: <code>Las llaves están encima de la mesa</code>) and <code>hay</code> (existence: <code>Debajo de la cama hay una mochila</code>).",
+        "Mandatory contraction <code>de + el = del</code>: whenever a spatial phrase ending in <code>de</code> is immediately followed by the masculine singular article <code>el</code>, they <mark>MUST</mark> contract into <code>del</code>: <code>delante del sofá</code>, <code>debajo del escritorio</code>, <code>al lado del armario</code> (two contractions: <code>a+el=al and de+el=del!</code>), <code>a la izquierda del espejo</code>. Never contract before <code>la</code>, <code>los</code>, <code>las</code>, or possessives (<code>mi, tu, su...</code>): <code>encima de la cama</code>, <code>debajo de los cojines</code>, <code>dentro de mi mochila</code>. And <code>entre ... y ...</code> <mark>NEVER</mark> takes <code>de</code>: <code>La mesilla está entre la cama y el armario</code>.",
+        "Three essential usage nuances: (1) Drop <code>de</code> when no reference noun follows! <code>¿Está el libro encima de la mesa? — Sí, está encima.</code> (Never leave <code>de</code> dangling! Same for debajo, delante, <code>detrás</code>, dentro, fuera, cerca, lejos.) (2) <code>en</code> vs 'sobre' vs <code>encima de</code>: walls, floors, and ceilings <mark>ALWAYS</mark> take <code>en</code> (<code>en la pared</code> — on the wall, <code>en el suelo</code> — on the floor, <code>en el techo</code> — on the ceiling), while <code>encima de</code> highlights 'on top of / above' and 'sobre' means 'on a surface'. (3) <code>delante de</code> means 'in front of', whereas <code>enfrente de</code> means 'opposite / facing' across space (<code>La televisión está enfrente del sofá</code>).",
+        "English vs Spanish pitfalls: English 'near' takes no 'of', tempting learners to drop <code>de</code> — in Spanish, <mark>ALWAYS</mark> say <code>cerca de la ventana</code> (never <code>cerca la ventana</code>!). Avoid the other three classic mistakes too: <code>debajo de el sofá</code> (always <code>del</code>), <code>entre de la cama y la mesa</code> (no <code>de</code> after 'entre'!), and <code>encima de la pared</code> (always <code>en la pared</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Example with el / la (ES)"
+          ],
+          "rows": [
+            [
+              "en",
+              "in, on, at (general; wall/floor/ceiling)",
+              "El ordenador está en la mochila."
+            ],
+            [
+              "sobre",
+              "on (a surface), over",
+              "El libro está sobre la mesa."
+            ],
+            [
+              "encima de",
+              "on top of, above",
+              "El móvil está encima del sofá."
+            ],
+            [
+              "debajo de",
+              "under, underneath",
+              "La alfombra está debajo de la mesa."
+            ],
+            [
+              "delante de",
+              "in front of",
+              "La mesa está delante del sofá."
+            ],
+            [
+              "detrás de",
+              "behind",
+              "La lámpara está detrás del sillón."
+            ],
+            [
+              "al lado de",
+              "next to, beside",
+              "La planta está al lado de la ventana."
+            ],
+            [
+              "a la derecha de",
+              "to the right of",
+              "El espejo está a la derecha de la puerta."
+            ],
+            [
+              "a la izquierda de",
+              "to the left of",
+              "La estantería está a la izquierda del escritorio."
+            ],
+            [
+              "entre ... y ...",
+              "between ... and ... (NO de!)",
+              "La cama está entre la ventana y el armario."
+            ],
+            [
+              "enfrente de",
+              "opposite, facing",
+              "La televisión está enfrente del sofá."
+            ],
+            [
+              "cerca de",
+              "near, close to",
+              "El baño está cerca del dormitorio."
+            ],
+            [
+              "lejos de",
+              "far from",
+              "La cocina está lejos de la terraza."
+            ],
+            [
+              "dentro de",
+              "inside",
+              "Las llaves están dentro de la mochila."
+            ],
+            [
+              "fuera de",
+              "outside",
+              "Las sillas están fuera del salón."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El cuadro está en la pared, encima del sofá.",
+          "The painting is on the wall, above the sofa.",
+          "",
+          ""
+        ],
+        [
+          "El móvil no está dentro de la mochila; está debajo del cojín.",
+          "The mobile phone isn't inside the backpack; it's under the cushion.",
+          "",
+          ""
+        ],
+        [
+          "El escritorio está entre el armario y la ventana.",
+          "The desk is between the wardrobe and the window.",
+          "",
+          ""
+        ],
+        [
+          "Hay una alfombra grande delante del sofá.",
+          "There is a big rug in front of the sofa.",
+          "",
+          ""
+        ],
+        [
+          "¿Está tu libro encima de la mesa? — Sí, está encima.",
+          "Is your book on top of the table? — Yes, it's on top. (no de!)",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Three Ironclad Rules for Place Prepositions",
+        "body": "1) <code>de + el ALWAYS contracts to del </code>(<code>debajo del sofá</code>, never <code>de el</code>). 2) <mark>NEVER</mark> add <code>de</code> after 'entre' (<code>entre la cama y el armario</code>). 3) Walls, floors, and ceilings always take <code>en</code> (<code>en la pared</code>, <code>en el suelo</code>, <code>en el techo</code>)."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "The 3-Zone Place Adverb System: aquí / ahí / allí",
+      "notes": [
+        "Unlike English ('here / there'), which divides space into two zones, Spanish divides space into THREE distinct distance zones: <code>aquí</code> — here, near me (the speaker); <code>ahí</code> — there, near you (the listener) or at medium distance; <code>allí</code> — over there, far from both of us.",
+        "Pronunciation &amp; mandatory tildes: all three adverbs end in a stressed vowel 'i', so every single one carries a MANDATORY tilde — <code>aquí</code> <code>/aˈki/</code>, <code>ahí</code> <code>/aˈi/</code> (two syllables a-í, silent h!), <code>allí</code> <code>/aˈʎi/</code> (or <code>/aˈʝi/</code>). While Latin America often uses <code>acá</code> and <code>allá</code>, Spain's everyday standard is firmly <code>aquí — ahí — allí</code>.",
+        "The #1 listening &amp; spelling trap: never confuse the verb <code>hay</code> (/ai̯/, one syllable, 'there is/are') with the place adverb <code>ahí</code> (<code>/aˈi/</code>, two syllables, 'there by you'). Seeing them right next to each other is completely natural: <code>Ahí hay una lámpara.</code> ('Over there by you there is a lamp.')!",
+        "Bridge to Lesson 19: lock in these three zones now — in Lesson 19, they map one-to-one onto Spain's three demonstrative distances (<code>aquí</code> → este, <code>ahí</code> → ese, <code>allí</code> → aquel)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Adverb",
+            "IPA (es-ES)",
+            "Distance Zone",
+            "Meaning (EN)",
+            "Example (ES)"
+          ],
+          "rows": [
+            [
+              "aquí",
+              "/aˈki/",
+              "Zone 1: near the speaker (me)",
+              "here",
+              "Mi ordenador está aquí, encima del escritorio."
+            ],
+            [
+              "ahí",
+              "/aˈi/",
+              "Zone 2: near the listener (you) / medium",
+              "there (by you)",
+              "Tus llaves están ahí, al lado de tu mochila."
+            ],
+            [
+              "allí",
+              "/aˈʎi/",
+              "Zone 3: far from both of us",
+              "over there (far)",
+              "La planta está allí, en la esquina del salón."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Aquí hay dos sillas libres.",
+          "Here (by me) there are two free chairs.",
+          "",
+          ""
+        ],
+        [
+          "¿No ves tu móvil? Está ahí, detrás de tu libro.",
+          "Don't you see your mobile? It's right there (by you), behind your book.",
+          "",
+          ""
+        ],
+        [
+          "Allí, enfrente de la ventana, hay un sillón muy bonito.",
+          "Over there (far away), opposite the window, there is a very nice armchair.",
+          "",
+          ""
+        ],
+        [
+          "Ahí, encima de la mesa, hay dos llaves.",
+          "There (by you), on top of the table, there are two keys.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Never Mix Up AHÍ and HAY!",
+        "body": "<code>ahí</code> (<code>/aˈi/</code>, two syllables, with a tilde) = place adverb 'there by you'. <code>hay</code> (/ai̯/, one syllable, no tilde) = verb 'there is/are'. Test yourself with <code>Ahí hay una lámpara</code> ('Right there there is a lamp')!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Vocabulary: Room Surfaces, Decor & Everyday Items (18 Words)",
+      "notes": [
+        "These 18 words expand your Lesson 17 home vocabulary with room landmarks (<code>el suelo, la pared, el techo, la esquina</code>), decor and seating (<code>la alfombra, el espejo, el cuadro, la planta, el cojín, la mesilla, el sillón</code>), and everyday personal items people frequently misplace at home (<code>la llave, el móvil, la mochila, el ordenador</code>).",
+        "Watch how the tilde drops in plural nouns ending in -ín / -ón: <code>el cojín → los cojines</code>, <code>el sillón → los sillones</code>. Also note that <code>la llave</code> is very often used in the plural — <code>las llaves</code> (house keys).",
+        "Check key genders: <code>la pared</code> is feminine (final d is pronounced as a soft [ð]), <code>el suelo</code> and <code>el techo</code> are masculine, and <code>la mesilla</code> (nightstand) is feminine."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Español (with article)",
+            "English",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el suelo",
+              "floor",
+              "noun m.",
+              "/el ˈswelo/",
+              "La mochila está en el suelo."
+            ],
+            [
+              "la pared",
+              "wall",
+              "noun f.",
+              "/la paˈɾeð/",
+              "Hay un cuadro bonito en la pared."
+            ],
+            [
+              "el techo",
+              "ceiling",
+              "noun m.",
+              "/el ˈtetʃo/",
+              "Hay una lámpara grande en el techo."
+            ],
+            [
+              "la esquina",
+              "corner (of a room)",
+              "noun f.",
+              "/la esˈkina/",
+              "La planta está en la esquina."
+            ],
+            [
+              "la alfombra",
+              "rug, carpet",
+              "noun f.",
+              "/la alˈfombɾa/",
+              "Hay una alfombra debajo de la mesa."
+            ],
+            [
+              "el espejo",
+              "mirror",
+              "noun m.",
+              "/el esˈpexo/",
+              "El espejo está en el baño, encima de la mesa."
+            ],
+            [
+              "el cuadro",
+              "painting, framed picture",
+              "noun m.",
+              "/el ˈkwaðɾo/",
+              "Hay dos cuadros encima del sofá."
+            ],
+            [
+              "la planta",
+              "houseplant",
+              "noun f.",
+              "/la ˈplanta/",
+              "Hay una planta al lado de la ventana."
+            ],
+            [
+              "el cojín (pl. los cojines)",
+              "cushion",
+              "noun m.",
+              "/el koˈxin/",
+              "Hay tres cojines sobre el sofá."
+            ],
+            [
+              "la llave (often las llaves)",
+              "key / keys",
+              "noun f.",
+              "/la ˈʎaβe/",
+              "No encuentro las llaves de casa."
+            ],
+            [
+              "el móvil",
+              "mobile phone (Spain)",
+              "noun m.",
+              "/el ˈmoβil/",
+              "¿Dónde está mi móvil?"
+            ],
+            [
+              "la mochila",
+              "backpack",
+              "noun f.",
+              "/la moˈtʃila/",
+              "Mis libros están dentro de la mochila."
+            ],
+            [
+              "el ordenador",
+              "computer (Spain)",
+              "noun m.",
+              "/el oɾðenaˈðoɾ/",
+              "El ordenador está encima del escritorio."
+            ],
+            [
+              "la mesilla",
+              "nightstand, bedside table",
+              "noun f.",
+              "/la meˈsiʎa/",
+              "La lámpara está sobre la mesilla."
+            ],
+            [
+              "el sillón (pl. los sillones)",
+              "armchair",
+              "noun m.",
+              "/el siˈʎon/",
+              "Leo normalmente en el sillón."
+            ],
+            [
+              "aquí",
+              "here (near me)",
+              "adverb",
+              "/aˈki/",
+              "El escritorio está aquí, cerca de la puerta."
+            ],
+            [
+              "ahí",
+              "there (near you / medium)",
+              "adverb",
+              "/aˈi/",
+              "Tu móvil está ahí, al lado del ordenador."
+            ],
+            [
+              "allí",
+              "over there (far from both)",
+              "adverb",
+              "/aˈʎi/",
+              "El armario está allí, detrás de la puerta."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Spain Vocabulary: el móvil & el ordenador",
+        "body": "In European Spanish (es-ES), a mobile phone is <code>el móvil</code> and a computer is <code>el ordenador</code> (Latin America typically uses el celular and la computadora). Both are masculine, so they trigger del after de: <code>al lado del móvil</code>, <code>encima del ordenador</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Where Are My Keys and Mobile Phone?",
+      "notes": [
+        "Daniel and Iryna share a flat in the Malasaña neighborhood of Madrid. In the morning, Daniel is in a hurry for work and cannot find his things. (Fixed expressions: 'A ver...' = Let's see..., <code>¡Un momento!</code> = Just a moment!, <code>¡Por fin!</code> = At last!)",
+        "Spot four mandatory del contractions (<code>encima del sofá</code>, <code>debajo del cojín</code>, <code>cerca del sofá</code>, <code>a la derecha del espejo</code>), non-contracted de la/de mi (<code>encima de la mesilla</code>, <code>al lado de la puerta</code>, <code>dentro de mi mochila</code>), floor location <code>en el suelo</code>, and live shifts among <code>aquí</code> / <code>ahí</code> / <code>allí</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Daniel",
+          "target": "¡Iryna, tengo mucha prisa y no encuentro mis llaves ni mi móvil!",
+          "translation": "Iryna, I'm in a huge hurry and I can't find my keys or my mobile phone!",
+          "note": "tengo mucha prisa (L08); no encuentro (L15, o→ue)"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Tranquilo, Daniel. ¿No están en tu dormitorio, encima de la mesilla?",
+          "translation": "Relax, Daniel. Aren't they in your bedroom, on top of the nightstand?",
+          "note": "encima <code>de + la </code>(no contraction)"
+        },
+        {
+          "speaker": "Daniel",
+          "target": "No, sobre la mesilla solo hay una lámpara y un libro. Y dentro de mi mochila tampoco están.",
+          "translation": "No, on the nightstand there is only a lamp and a book. And they aren't inside my backpack either.",
+          "note": "sobre takes no de; dentro de mi (no contraction); tampoco (L09/L14)"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "A ver... yo estoy aquí, en el salón. ¿Qué hay encima del sofá? ¡Ajá! Veo tu móvil debajo del cojín grande.",
+          "translation": "Let's see... I'm here, in the living room. What's on top of the sofa? Aha! I see your mobile phone under the big cushion.",
+          "note": "mandatory contractions: encima del <code>sofá</code>, debajo del <code>cojín</code>"
+        },
+        {
+          "speaker": "Daniel",
+          "target": "¡Qué bien! Muchas gracias. ¿Y las llaves? ¿Están cerca del sofá o sobre la mesa?",
+          "translation": "Great! Thank you so much. And the keys? Are they near the sofa or on the table?",
+          "note": "cerca <code>de + el sofá = cerca del sofá</code>"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Encima de la mesa no hay llaves, solo está tu ordenador. ¡Un momento! ¿No están ahí, en el suelo, al lado de la puerta?",
+          "translation": "On top of the table there are no keys, only your computer is there. Just a moment! Aren't they right there (by you), on the floor, next to the door?",
+          "note": "<code>ahí</code> (by Daniel); en el suelo (floor always takes en!)"
+        },
+        {
+          "speaker": "Daniel",
+          "target": "No, aquí al lado de la puerta solo está mi mochila.",
+          "translation": "No, here next to the door there is only my backpack.",
+          "note": "<code>aquí</code> (right next to Daniel); al lado de la puerta"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Ah, sí! Están allí, a la derecha del espejo, encima de la estantería pequeña del pasillo.",
+          "translation": "Oh, yes! They are over there, to the right of the mirror, on top of the small shelf in the hallway.",
+          "note": "<code>allí</code> (far from Iryna); a la derecha del espejo (del!)"
+        },
+        {
+          "speaker": "Daniel",
+          "target": "¡Por fin! ¡Sí, están ahí! Muchas gracias, Iryna. ¡Hasta luego!",
+          "translation": "At last! Yes, they're right there! Thank you so much, Iryna. See you later!",
+          "note": "Daniel spots the keys at medium range → <code>ahí</code>"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡De nada! ¡Hasta luego!",
+          "translation": "You're welcome! See you later!",
+          "note": "natural reply to thank you"
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Live Distance Shifts: aquí → ahí → allí",
+        "body": "Iryna uses <code>aquí</code> for her own spot, <code>ahí</code> for the door near Daniel, and <code>allí</code> for the distant hallway shelf. As soon as Daniel sees the keys within medium reach, he says <code>¡Sí, están ahí!</code> — spatial distance always follows the speaker's perspective."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Reading Text: My Study Corner in Madrid",
+      "notes": [
+        "Read this connected description of a bedroom study corner sentence by sentence. Picture the floor plan and notice how <code>hay</code> (introducing new items) and <code>está / están</code> (locating specific furniture) team up with spatial prepositions.",
+        "Pay close attention to <code>entre la pared y la ventana</code> (no de!), <code>enfrente de la cama</code> (facing the bed), <code>debajo del escritorio</code> (del contraction), <code>a la izquierda del escritorio</code> (del contraction), and standalone <code>a la derecha</code> (de drops when no noun follows!)."
+      ],
+      "examples": [
+        [
+          "En mi dormitorio de Madrid hay un espacio muy práctico donde trabajo por la mañana.",
+          "In my bedroom in Madrid there is a very practical space where I work in the morning.",
+          "",
+          ""
+        ],
+        [
+          "Mi cama está entre la pared y la ventana.",
+          "My bed is between the wall and the window.",
+          "",
+          ""
+        ],
+        [
+          "Al lado de la cama hay una mesilla pequeña, y encima de la mesilla hay una lámpara.",
+          "Next to the bed there is a small nightstand, and on top of the nightstand there is a lamp.",
+          "",
+          ""
+        ],
+        [
+          "Enfrente de la cama está mi escritorio.",
+          "Opposite the bed is my desk.",
+          "",
+          ""
+        ],
+        [
+          "Sobre el escritorio están mi ordenador y mis libros de español.",
+          "On the desk are my computer and my Spanish books.",
+          "",
+          ""
+        ],
+        [
+          "Debajo del escritorio hay una alfombra pequeña y mi mochila.",
+          "Under the desk there is a small rug and my backpack.",
+          "",
+          ""
+        ],
+        [
+          "A la izquierda del escritorio está el armario, y a la derecha hay una planta grande en la esquina.",
+          "To the left of the desk is the wardrobe, and to the right there is a big plant in the corner.",
+          "",
+          ""
+        ],
+        [
+          "En la pared, encima del escritorio, hay dos cuadros muy bonitos.",
+          "On the wall, above the desk, there are two very nice paintings.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spot How 'de' Drops Without a Noun",
+        "body": "In the second-to-last sentence, compare <code>A la izquierda del escritorio</code> (followed by escritorio → <code>de + el = del</code>) with <code>y a la derecha hay una planta</code> (no noun repeated → simply <code>a la derecha</code> without de!)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "encima de / debajo de",
+      "delante de / detrás de",
+      "al lado de / enfrente de",
+      "a la derecha de / a la izquierda de",
+      "entre ... y ...",
+      "cerca de / lejos de",
+      "dentro de / fuera de",
+      "en la pared / en el suelo / en el techo",
+      "de + el = del",
+      "aquí / ahí / allí",
+      "el móvil / el ordenador / las llaves",
+      "la alfombra / el espejo / el sillón"
+    ],
+    "gaps": [
+      {
+        "prompt": "La televisión está ___ sofá, en el salón. (opposite the sofa)",
+        "solution": "enfrente del",
+        "accepted": [
+          "enfrente del"
+        ],
+        "hint": "'opposite' = <code>enfrente de</code>, and <code>sofá</code> is masculine (<code>el sofá</code>). Remember the contraction!",
+        "explanation": "<code>enfrente de + el sofá</code> must contract into <code>enfrente del sofá</code>."
+      },
+      {
+        "prompt": "Hay un cuadro grande ___ pared, detrás del sofá. (on the wall)",
+        "solution": "en la",
+        "accepted": [
+          "en la"
+        ],
+        "hint": "Which preposition is always used for walls, floors, and ceilings? 'pared' is feminine.",
+        "explanation": "Walls, floors, and ceilings always take <code>en</code> → <code>en la pared</code> (never <code>encima de la pared</code>)."
+      },
+      {
+        "prompt": "La mesa pequeña está ___ la ventana y el sillón. (between the window and the armchair)",
+        "solution": "entre",
+        "accepted": [
+          "entre"
+        ],
+        "hint": "How do you say 'between ... and ...'? Remember: does it ever take <code>de</code>?",
+        "explanation": "<code>entre ... y ...</code> NEVER takes <code>de</code> → <code>entre la ventana y el sillón</code>."
+      },
+      {
+        "prompt": "Hay una alfombra bonita ___ la mesa pequeña. (under the small table)",
+        "solution": "debajo de",
+        "accepted": [
+          "debajo de"
+        ],
+        "hint": "'under' = <code>debajo de</code>; before <code>la mesa</code> there is no contraction.",
+        "explanation": "<code>debajo de + la mesa</code> stays separate because <code>de</code> only contracts with <code>el</code>."
+      },
+      {
+        "prompt": "El ordenador está ___ la mesa, al lado de una lámpara. (on top of the table)",
+        "solution": "encima de",
+        "accepted": [
+          "encima de",
+          "sobre"
+        ],
+        "hint": "'on top of' before <code>la mesa</code> — compound phrase ending in <code>de</code>.",
+        "explanation": "<code>encima de la mesa</code> (or <code>sobre la mesa</code>) clearly places the computer on top of the table."
+      },
+      {
+        "prompt": "Hay una planta grande ___ sillón, en la esquina. (to the right of the armchair)",
+        "solution": "a la derecha del",
+        "accepted": [
+          "a la derecha del"
+        ],
+        "hint": "'to the right of' = <code>a la derecha de</code>, and <code>el sillón</code> is masculine singular.",
+        "explanation": "<code>a la derecha de + el sillón</code> contracts obligatorily into <code>a la derecha del sillón</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "To the left of the door there is a plant.",
+        "solution": "A la izquierda de la puerta hay una planta.",
+        "accepted": [
+          "A la izquierda de la puerta hay una planta.",
+          "Hay una planta a la izquierda de la puerta."
+        ],
+        "hint": "'to the left of the door' = <code>a la izquierda de la puerta</code> (no contraction) + existence (<code>hay una planta</code>).",
+        "explanation": "<code>a la izquierda de + la puerta</code> does not contract, and 'there is a plant' uses <code>hay una planta</code>."
+      },
+      {
+        "prompt": "My backpack is under the desk.",
+        "solution": "Mi mochila está debajo del escritorio.",
+        "accepted": [
+          "Mi mochila está debajo del escritorio."
+        ],
+        "hint": "Specific item with possessive (<code>Mi mochila</code>) → <code>está</code>; 'under the desk' → mandatory contraction <code>debajo del escritorio</code>.",
+        "explanation": "<code>Mi mochila está debajo del escritorio.</code> applies the mandatory contraction <code>de + el = del</code> before 'escritorio'."
+      },
+      {
+        "prompt": "The nightstand is between the bed and the wardrobe.",
+        "solution": "La mesilla está entre la cama y el armario.",
+        "accepted": [
+          "La mesilla está entre la cama y el armario."
+        ],
+        "hint": "'the nightstand' = <code>la mesilla</code>; 'between ... and ...' = <code>entre ... y ...</code> with NO <code>de</code>!",
+        "explanation": "'entre' never takes <code>de</code>: <code>La mesilla está entre la cama y el armario.</code>"
+      },
+      {
+        "prompt": "The painting is on the wall, above the sofa.",
+        "solution": "El cuadro está en la pared, encima del sofá.",
+        "accepted": [
+          "El cuadro está en la pared, encima del sofá.",
+          "El cuadro está en la pared encima del sofá."
+        ],
+        "hint": "'on the wall' = <code>en la pared</code>; 'above the sofa' = <code>encima del sofá</code> (with <code>del</code>!).",
+        "explanation": "Use <code>en la pared</code> for walls, and contract <code>encima de + el sofá</code> into <code>encima del sofá</code>."
+      },
+      {
+        "prompt": "Your keys are right there (by you), inside your backpack.",
+        "solution": "Tus llaves están ahí, dentro de tu mochila.",
+        "accepted": [
+          "Tus llaves están ahí, dentro de tu mochila.",
+          "Tus llaves están ahí dentro de tu mochila."
+        ],
+        "hint": "Plural 'llaves' → <code>están</code>; 'there by you' = <code>ahí</code> (with tilde!); 'inside' = <code>dentro de</code>.",
+        "explanation": "<code>Tus llaves están ahí, dentro de tu mochila.</code> uses Zone 2 <code>ahí</code> and uncontracted <code>dentro de tu</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Spatial Prepositions & Place Adverbs",
+      "items": [
+        {
+          "term": "encima de ↔ debajo de",
+          "meaning": "on top of, above ↔ under, underneath"
+        },
+        {
+          "term": "delante de ↔ detrás de",
+          "meaning": "in front of ↔ behind"
+        },
+        {
+          "term": "al lado de · enfrente de",
+          "meaning": "next to, beside · opposite, facing"
+        },
+        {
+          "term": "a la derecha de ↔ a la izquierda de",
+          "meaning": "to the right of ↔ to the left of"
+        },
+        {
+          "term": "entre ... y ... (NO de!)",
+          "meaning": "between ... and ... (never add de!)"
+        },
+        {
+          "term": "cerca de ↔ lejos de",
+          "meaning": "near, close to ↔ far from"
+        },
+        {
+          "term": "dentro de ↔ fuera de",
+          "meaning": "inside ↔ outside"
+        },
+        {
+          "term": "en · sobre",
+          "meaning": "in/on/at (walls, floor, ceiling) · on a surface"
+        },
+        {
+          "term": "de + el = del (but de la, de los, de las, de mi)",
+          "meaning": "mandatory contraction before masculine singular nouns (debajo del sofá)"
+        },
+        {
+          "term": "aquí · ahí · allí (vs hay)",
+          "meaning": "here (by me) · there (by you) · over there (far) — all carry a tilde!"
+        }
+      ]
+    },
+    {
+      "title": "Room Surfaces, Decor & Everyday Items",
+      "items": [
+        {
+          "term": "el suelo · la pared · el techo",
+          "meaning": "floor · wall · ceiling (all take en: en la pared)"
+        },
+        {
+          "term": "la esquina",
+          "meaning": "corner of a room (en la esquina)"
+        },
+        {
+          "term": "la alfombra · el espejo",
+          "meaning": "rug, carpet · mirror"
+        },
+        {
+          "term": "el cuadro · la planta",
+          "meaning": "painting, framed picture · houseplant"
+        },
+        {
+          "term": "el cojín (los cojines)",
+          "meaning": "cushion (tilde drops in the plural)"
+        },
+        {
+          "term": "la mesilla · el sillón (los sillones)",
+          "meaning": "nightstand · armchair"
+        },
+        {
+          "term": "la llave / las llaves",
+          "meaning": "key / keys"
+        },
+        {
+          "term": "el móvil · el ordenador",
+          "meaning": "mobile phone · computer (Spain)"
+        },
+        {
+          "term": "la mochila",
+          "meaning": "backpack"
+        },
+        {
+          "term": "Está dentro / encima / cerca.",
+          "meaning": "drop 'de' when no reference noun follows"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the right option: La alfombra está debajo ___ sofá.",
+      "options": [
+        "de el",
+        "del",
+        "de la",
+        "el"
+      ],
+      "answer": 1,
+      "why": "'el sofá' is masculine singular, so 'de + el' must contract into 'del' ('debajo del sofá')."
+    },
+    {
+      "prompt": "Choose the right option: El sillón está entre ___ cama y ___ armario.",
+      "options": [
+        "de la / del",
+        "la / el",
+        "la / del",
+        "de la / el"
+      ],
+      "answer": 1,
+      "why": "'entre ... y ...' NEVER takes 'de' → 'entre la cama y el armario'."
+    },
+    {
+      "prompt": "Choose the correct short answer: ¿Está el móvil dentro de la mochila? — Sí, está ___.",
+      "options": [
+        "dentro de",
+        "dentro del",
+        "dentro",
+        "de dentro"
+      ],
+      "answer": 2,
+      "why": "When no reference noun follows 'dentro', 'de' is omitted → 'Sí, está dentro.'"
+    },
+    {
+      "prompt": "Choose the right preposition for 'The painting is on the wall': El cuadro está ___ la pared.",
+      "options": [
+        "encima de",
+        "en",
+        "debajo de",
+        "dentro de"
+      ],
+      "answer": 1,
+      "why": "Walls, floors, and ceilings ('la pared, el suelo, el techo') always take 'en' in Spanish."
+    },
+    {
+      "prompt": "Choose the right pair (ahí vs hay): ___, encima de la mesa, ___ dos llaves.",
+      "options": [
+        "Hay / ahí",
+        "Ahí / hay",
+        "Ahi / hay",
+        "Hay / hay"
+      ],
+      "answer": 1,
+      "why": "'Ahí' (with a tilde!) is the place adverb 'there by you'; 'hay' is the verb 'there are' ('Ahí, encima de la mesa, hay dos llaves')."
+    },
+    {
+      "prompt": "Choose the grammatically correct sentence:",
+      "options": [
+        "El baño está cerca la cocina.",
+        "La lámpara está delante de el sillón.",
+        "Las llaves están detrás de los libros.",
+        "La mesilla está entre de la cama y la pared."
+      ],
+      "answer": 2,
+      "why": "'detrás de + los libros' correctly keeps 'de' without contracting before plural 'los'. The other sentences miss 'de' ('cerca de'), miss 'del', or wrongly add 'de' after 'entre'."
+    },
+    {
+      "prompt": "Which pair consists of exact spatial opposites?",
+      "options": [
+        "delante de ↔ encima de",
+        "cerca de ↔ dentro de",
+        "delante de ↔ detrás de",
+        "al lado de ↔ fuera de"
+      ],
+      "answer": 2,
+      "why": "'delante de' ('in front of') and 'detrás de' ('behind') are exact spatial opposites."
+    }
+  ],
+  "mission": {
+    "title": "My Room Layout for a Friend in Spain",
+    "prompt": "Tell a friend in Spain how the furniture is arranged in your bedroom or living room so they can picture it clearly. Write 6–8 connected sentences and read them aloud. Note: do NOT use demonstratives (este/ese/aquel) yet — they come in Lesson 19!",
+    "criteria": [
+      "Used at least 5 different spatial prepositions/phrases (e.g., entre... y..., enfrente de, al lado de, debajo de, encima de, a la izquierda/derecha de, en la pared).",
+      "Applied the mandatory contraction de + el = del accurately at least twice (e.g., delante del sofá, debajo del escritorio), with no extra de after entre.",
+      "Combined both hay + location (for indefinite items) and está / están + location (for specific furniture).",
+      "Included at least 1 adverb from aquí / ahí / allí with its mandatory tilde."
+    ]
+  }
+}

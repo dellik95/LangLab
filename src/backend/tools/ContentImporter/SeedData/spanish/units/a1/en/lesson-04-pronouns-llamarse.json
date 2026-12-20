@@ -1,0 +1,917 @@
+{
+  "place": "Salamanca, España",
+  "heroImage": "/images/cities/salamanca.webp",
+  "estimatedMinutes": 40,
+  "xpReward": 75,
+  "objectives": [
+    "Accurately select the right subject pronoun across all 6 grammatical persons, accounting for group gender and Spain's formality system (<code>tú</code>/usted, vosotros/ustedes).",
+    "Naturally apply Spanish subject pronoun omission (sujeto omitido) and recognize the three situations where keeping the pronoun is useful.",
+    "Conjugate and use llamarse ('to be called') and apellidarse ('to have the surname') across all 6 persons in statements and questions.",
+    "Apply the conjunction change y → e before words starting with the <code>/i/</code> sound (i-, hi-).",
+    "Understand Spain's two-surname tradition, authentic Spanish nicknames, and polite introduction responses (Encantado/a, Mucho gusto, Igualmente)."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "Subject Pronouns & Pronoun Omission (sujeto omitido)",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-cafe-greetings.webp",
+        "caption": "Meeting people in Spain: choosing between tú/vosotros with peers and usted/ustedes in formal settings.",
+        "altText": "People greeting and introducing themselves at a Spanish café"
+      },
+      "notes": [
+        "Subject pronouns (pronombres personales sujeto) name who performs the action ('I, you, he, she, we, they'). Spanish verbs change their endings across 6 grammatical persons (3 singular and 3 plural). Because each ending already identifies the subject, Spanish normally omits subject pronouns (sujeto omitido) in neutral statements: say <code>Me llamo Marta</code> rather than <code>Yo me llamo Marta</code>.",
+        "<p>Keep the subject pronoun in three specific cases:</p><ol><li>for contrast or emphasis (<code>Yo me llamo Marta, y tú, ¿cómo te llamas?</code>)</li><li>to clarify 3rd-person ambiguity, since <code>se llama</code> is shared by <code>él</code>, ella, and usted, and <code>se llaman</code> by ellos, ellas, and ustedes (<code>Él se llama Diego y ella se llama Clara</code>)</li><li>to highlight formal politeness with usted and ustedes (<code>¿Cómo se llama usted?</code>).</li></ol>",
+        "In mainland Spain (es-ES), addressing people depends on both number and formality. For 1 person, use <code>tú</code> (informal: friends, classmates, peers) or <code>usted</code> (formal: older strangers, official service; grammatically always 3rd-person singular!). For 2+ people, use <code>vosotros</code> (informal all-male or mixed group, even 10 women and 1 man) or <code>vosotras</code> (informal all-female group). For formal plural, use <code>ustedes</code> (always 3rd-person plural). Note: in Latin America and the Canary Islands, vosotros/as is not used and ustedes covers all plural 'you'.",
+        "Watch key spelling details and common pitfalls: unlike English 'I', Spanish <code>yo</code> is never capitalized mid-sentence. Tildes on <code>tú</code> and <code>él</code> are mandatory to separate them from other words you will learn soon. Full <code>usted</code> and <code>ustedes</code> stay lowercase mid-sentence, while written abbreviations ('Ud.' / 'Vd.', 'Uds.' / 'Vds.') are capitalized with a period. Never pair <code>usted</code> with a <code>tú</code> verb form (<code>¿Cómo te llamas usted?</code> is wrong—always say <code>¿Cómo se llama usted?</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "Spanish (ES)",
+            "English (EN)",
+            "Usage Note"
+          ],
+          "rows": [
+            [
+              "1st sg.",
+              "yo",
+              "I",
+              "Lowercase mid-sentence"
+            ],
+            [
+              "2nd sg.",
+              "tú",
+              "you (sg., informal)",
+              "Mandatory tilde on ú"
+            ],
+            [
+              "3rd sg.",
+              "él / ella / usted",
+              "he / she / you (sg., formal)",
+              "él takes a tilde; usted uses 3rd-sg. verb"
+            ],
+            [
+              "1st pl.",
+              "nosotros / nosotras",
+              "we (masc. or mixed / all-fem.)",
+              "Matches group gender"
+            ],
+            [
+              "2nd pl.",
+              "vosotros / vosotras",
+              "you all (pl., informal in Spain)",
+              "Everyday standard across mainland Spain"
+            ],
+            [
+              "3rd pl.",
+              "ellos / ellas / ustedes",
+              "they (masc. or mixed / all-fem.) / you all (pl., formal)",
+              "ustedes uses 3rd-pl. verb"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me llamo Olena.",
+          "My name is Olena. (Pronoun yo omitted.)",
+          "",
+          "/me ˈʝa.mo oˈle.na/"
+        ],
+        [
+          "Yo me llamo Olena y tú te llamas Pablo.",
+          "My name is Olena and your name is Pablo. (Contrast.)",
+          "",
+          "/ʝo me ˈʝa.mo oˈle.na i tu te ˈʝa.mas ˈpa.βlo/"
+        ],
+        [
+          "¿Cómo se llama usted?",
+          "What is your name? (Formal singular.)",
+          "",
+          "/ˈko.mo se ˈʝa.ma usˈteð/"
+        ],
+        [
+          "Nosotras nos llamamos Ana e Irene.",
+          "Our names are Ana and Irene. (All-female group.)",
+          "",
+          "/noˈso.tɾas nos ʝaˈma.mos ˈa.na e iˈɾe.ne/"
+        ],
+        [
+          "Vosotros os llamáis Carlos y Sofía.",
+          "Your names are Carlos and Sofía. (Mixed group, informal Spain.)",
+          "",
+          "/boˈso.tɾos os ʝaˈmajs ˈkaɾ.los i soˈfi.a/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Golden Rule: Drop 'yo' in Neutral Sentences",
+        "body": "English strictly requires a subject in every clause, so learners often say <code>Yo me llamo Ana. Yo me apellido Ruiz.</code> In Spanish, repeating <code>yo</code> sounds overly emphatic. Say <code>Me llamo Ana. Me apellido Ruiz.</code> and keep pronouns only for contrast, 3rd-person clarity, or polite <code>usted</code>."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "The Verbs llamarse & apellidarse Across All 6 Persons",
+      "notes": [
+        "The verbs <code>llamarse</code> ('to be called') and <code>apellidarse</code> ('to have the surname') are the two workhorses of Spanish introductions. Literally, <code>Me llamo Ana</code> means 'I call myself Ana' and <code>Me apellido García</code> means <code>I bear the surname García</code>. Both conjugate 100% regularly with no stem changes.",
+        "Every form has two inseparable parts that change together: 1) a short pronoun before the verb (me, te, se, nos, os, se—you will study the full reflexive system in Lesson 16; for now, memorize them as part of llamarse and apellidarse) and 2) the stem (llam- / apellid-) plus the personal ending (<code>-o</code>, <code>-as</code>, <code>-a</code>, <code>-amos</code>, <code>-áis</code>, <code>-an</code>). Watch the mandatory accent mark on <code>á</code> in vosotros: <code>os llamáis</code> and <code>os apellidáis</code>.",
+        "Unlike English noun phrases ('What is your name?'), Spanish strongly prefers these verb forms and asks literally 'How do you call yourself?' using <code>¿Cómo…?</code>: <code>¿Cómo te llamas?</code>, <code>¿Cómo te apellidas?</code>, <code>¿Cómo se llama usted?</code>, <code>¿Cómo os llamáis?</code>. Never drop the pronoun before the verb—saying <code>Llamo Ana</code> means 'I am calling Ana (on the phone)'!",
+        "Polite responses upon meeting someone include 'Encantado' (spoken by a man) and 'Encantada' (spoken by a woman), meaning 'Pleased to meet you'. Always match the speaker's own gender, <strong>NOT</strong> the listener's! A woman meeting a man still says 'Encantada'. Invariable alternatives suitable for anyone are <code>Mucho gusto</code> ('Nice to meet you') and 'Igualmente' ('Likewise')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "Pronoun (optional)",
+            "llamarse (to be called)",
+            "apellidarse (surname)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "1st sg.",
+              "(yo)",
+              "me llamo",
+              "me apellido",
+              "my name is / my surname is"
+            ],
+            [
+              "2nd sg.",
+              "(tú)",
+              "te llamas",
+              "te apellidas",
+              "your name is / your surname is"
+            ],
+            [
+              "3rd sg.",
+              "(él / ella / usted)",
+              "se llama",
+              "se apellida",
+              "his, her, your (fm.) name / surname is"
+            ],
+            [
+              "1st pl.",
+              "(nosotros / nosotras)",
+              "nos llamamos",
+              "nos apellidamos",
+              "our names are / our surname is"
+            ],
+            [
+              "2nd pl.",
+              "(vosotros / vosotras)",
+              "os llamáis",
+              "os apellidáis",
+              "your (pl. Spain) names / surname are"
+            ],
+            [
+              "3rd pl.",
+              "(ellos / ellas / ustedes)",
+              "se llaman",
+              "se apellidan",
+              "their, your (pl. fm.) names / surname are"
+            ]
+          ],
+          "readingColumns": [
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡Hola! Me llamo Lucía. Me apellido Torres Martín.",
+          "Hi! My name is Lucía. My surnames are Torres Martín.",
+          "",
+          "/ˈo.la me ˈʝa.mo luˈθi.a me a.peˈʝi.ðo ˈto.res maɾˈtin/"
+        ],
+        [
+          "¿Cómo te apellidas?",
+          "What is your surname? (informal sg.)",
+          "",
+          "/ˈko.mo te a.peˈʝi.ðas/"
+        ],
+        [
+          "¿Cómo os llamáis?",
+          "What are your names? (informal pl., Spain)",
+          "",
+          "/ˈko.mo os ʝaˈmajs/"
+        ],
+        [
+          "Nos llamamos Marcos y Elena. Nos apellidamos Ruiz Gómez.",
+          "Our names are Marcos and Elena. Our surname is Ruiz Gómez.",
+          "",
+          "/nos ʝaˈma.mos ˈmaɾ.kos i eˈle.na nos a.pe.ʝiˈða.mos rwiθ ˈɣo.meθ/"
+        ],
+        [
+          "¿Cómo se apellidan ustedes?",
+          "What are your surnames? (formal pl.)",
+          "",
+          "/ˈko.mo se a.peˈʝi.ðan usˈte.ðes/"
+        ],
+        [
+          "Me llamo Javier. Encantado. — Mucho gusto. Igualmente.",
+          "My name is Javier. Pleased to meet you. — Nice to meet you. Likewise.",
+          "",
+          "/me ˈʝa.mo xaˈβjeɾ eŋ.kanˈta.ðo ˈmu.tʃo ˈɣus.to i.ɣwalˈmen.te/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Three Common Pitfalls with llamarse & Encantado/a",
+        "body": "1) Vosotros <mark>ALWAYS</mark> takes <code>os</code> and an accent on <code>á</code> (<code>¿Cómo os llamáis?</code>), never <code>se llamáis</code>. 2) Usted <mark>ALWAYS</mark> takes 3rd-person singular (<code>¿Cómo se llama usted?</code>), never <code>te llamas usted</code>. 3) Match 'Encantado / Encantada' to your OWN gender, not the person you are greeting."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "The y → e Sound Rule & Spain's Name and Surname Culture",
+      "notes": [
+        "The Spanish conjunction <code>y</code> ('and', pronounced [i]) changes to <code>e</code> immediately before words or names starting with the <code>/i/</code> sound—that is, words beginning with 'i-' or 'hi-' (since Spanish 'h' is silent). This avoids two identical [i] sounds colliding: say <code>Raúl e Isabel</code>, <code>Marta e Irene</code>, <code>Carlos e Ignacio</code>, <code>Ana e Hilario</code>.",
+        "This change happens <mark>ONLY</mark> before a pure <code>/i/</code> sound. Keep <code>y</code> before names starting with <code>e-</code> (<code>Pedro y Elena</code>) or consonant <code>y-</code> (<code>Carlos y Yolanda</code>, where Y sounds like <code>/ʝ/</code>). Also keep <code>y</code> before the diphthong 'hie-' (<code>/je/</code>), as in <code>agua y hielo</code>.",
+        "Every Spanish citizen officially has two surnames (dos apellidos): primer apellido (first surname, traditionally paternal) and segundo apellido (second surname, traditionally maternal), e.g., <code>Lucía García López</code>. Since 2017, parents may freely choose the order at birth. Crucially, women in Spain do not change their surnames upon marriage! Classic surnames ending in -ez (González, Sánchez, Pérez, Martínez, Rodríguez, Fernández, López) are medieval patronymics meaning <code>son of</code>.",
+        "Spaniards widely use affectionate nicknames (<code>hipocorísticos</code>), several of which look nothing like the full legal name. Learn the exact pairs: José → Pepe (<strong>NOT</strong> Paco!), Francisco → Paco (also Curro in Andalusia), Antonio → Toni / Toño, María Dolores → Lola, Ignacio → Nacho, Javier → Javi, Isabel → Isa, Alejandro / Alejandra → Álex."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Context",
+            "Conjunction",
+            "Example (ES)",
+            "Explanation"
+          ],
+          "rows": [
+            [
+              "Standard pairing",
+              "y",
+              "Carlos y Marta · Pedro y Elena",
+              "Next word does not start with /i/"
+            ],
+            [
+              "Before i-",
+              "e",
+              "Raúl e Isabel · Sofía e Inés",
+              "Next word starts with the /i/ vowel sound"
+            ],
+            [
+              "Before hi-",
+              "e",
+              "Ana e Hilario",
+              "Silent h leaves an initial /i/ sound"
+            ],
+            [
+              "Before consonant y-",
+              "y",
+              "Carlos y Yolanda",
+              "Initial Y is a consonant /ʝ/, not /i/"
+            ]
+          ],
+          "readingColumns": [
+            2
+          ]
+        },
+        {
+          "headers": [
+            "Full Name (ES)",
+            "Traditional Nickname",
+            "Cultural Note"
+          ],
+          "rows": [
+            [
+              "José",
+              "Pepe",
+              "Classic pair—do not confuse with Paco!"
+            ],
+            [
+              "Francisco",
+              "Paco (also Curro)",
+              "One of Spain's most common nicknames"
+            ],
+            [
+              "Antonio",
+              "Toni / Toño",
+              "Informal everyday form among friends"
+            ],
+            [
+              "María Dolores",
+              "Lola",
+              "Derived from the second name Dolores"
+            ],
+            [
+              "Ignacio",
+              "Nacho",
+              "Very frequent in everyday speech"
+            ],
+            [
+              "Javier / Isabel / Alejandro",
+              "Javi / Isa / Álex",
+              "Direct shortened forms"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Nosotros nos llamamos Raúl e Isabel.",
+          "Our names are Raúl and Isabel.",
+          "",
+          "/noˈso.tɾos nos ʝaˈma.mos raˈul e i.saˈβel/"
+        ],
+        [
+          "Me apellido Martínez González.",
+          "My surnames are Martínez González.",
+          "",
+          "/me a.peˈʝi.ðo maɾˈti.neθ ɣonˈθa.leθ/"
+        ],
+        [
+          "Él se llama José, ¡Pepe!, y ella se llama María Dolores, ¡Lola!",
+          "His name is José—Pepe—and her name is María Dolores—Lola!",
+          "",
+          "/el se ˈʝa.ma xoˈse ˈpe.pe i ˈe.ʝa se ˈʝa.ma maˈɾi.a ðoˈlo.ɾes ˈlo.la/"
+        ],
+        [
+          "Ellas se llaman Sofía e Inés.",
+          "Their names are Sofía and Inés.",
+          "",
+          "/ˈe.ʝas se ˈʝa.man soˈfi.a e iˈnes/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Two Surnames on Spanish Paperwork",
+        "body": "In casual chat Spaniards often mention only their first surname (primer apellido), but on hotel check-ins, school registrations, and official forms both surnames (primer y segundo apellido) are expected. Spanish women keep both birth surnames for life."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: Pronouns & Introductions",
+      "notes": [
+        "Below is all core vocabulary from Lesson 04 with European Spanish (es-ES) IPA transcriptions. Pay close attention to <code>ll / y</code> (/ʝ/), interdental 'c / z' (<code>/θ/</code>), and mandatory tildes on <code>tú</code>, <code>él</code>, <code>¿Cómo…?</code>, <code>llamáis</code>, and <code>apellidáis</code>.",
+        "For the nouns <code>(el) nombre</code> and <code>(el) apellido</code>, articles appear in parentheses for gender awareness only; full article rules are taught systematically in Lesson 06."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA",
+            "Example"
+          ],
+          "rows": [
+            [
+              "yo",
+              "I",
+              "pronoun",
+              "/ʝo/",
+              "Yo me llamo Ana."
+            ],
+            [
+              "tú",
+              "you (sg., informal)",
+              "pronoun",
+              "/tu/",
+              "¿Cómo te llamas tú?"
+            ],
+            [
+              "él / ella",
+              "he / she",
+              "pronoun",
+              "/el/ · /ˈe.ʝa/",
+              "Él se llama Pablo. Ella se llama Lucía."
+            ],
+            [
+              "usted / ustedes",
+              "you (sg. / pl., formal)",
+              "pronoun",
+              "/usˈteð/ · /usˈte.ðes/",
+              "¿Cómo se llama usted?"
+            ],
+            [
+              "nosotros / nosotras",
+              "we (masc., mixed / fem.)",
+              "pronoun",
+              "/noˈso.tɾos/ · /noˈso.tɾas/",
+              "Nosotras nos llamamos Ana e Inés."
+            ],
+            [
+              "vosotros / vosotras",
+              "you all (informal, Spain)",
+              "pronoun",
+              "/boˈso.tɾos/ · /boˈso.tɾas/",
+              "¿Cómo os llamáis vosotros?"
+            ],
+            [
+              "ellos / ellas",
+              "they (masc., mixed / fem.)",
+              "pronoun",
+              "/ˈe.ʝos/ · /ˈe.ʝas/",
+              "Ellos se apellidan Ruiz."
+            ],
+            [
+              "llamarse",
+              "to be called",
+              "verb",
+              "/ʝaˈmaɾ.se/",
+              "Me llamo Marta."
+            ],
+            [
+              "apellidarse",
+              "to have the surname",
+              "verb",
+              "/a.pe.ʝiˈðaɾ.se/",
+              "Me apellido Pérez López."
+            ],
+            [
+              "(el) nombre / (el) apellido",
+              "first name / surname",
+              "noun (m.)",
+              "/ˈnom.bɾe/ · /a.peˈʝi.ðo/",
+              "Nombre: Sofía. Apellido: García Ruiz."
+            ],
+            [
+              "¿Cómo…?",
+              "How…? / What…? (with llamarse)",
+              "interrogative",
+              "/ˈko.mo/",
+              "¿Cómo te apellidas?"
+            ],
+            [
+              "encantado / encantada",
+              "pleased to meet you (m. / f.)",
+              "polite formula",
+              "/eŋ.kanˈta.ðo/ · /eŋ.kanˈta.ða/",
+              "¡Hola! Encantada."
+            ],
+            [
+              "mucho gusto / igualmente",
+              "nice to meet you / likewise",
+              "fixed phrases",
+              "/ˈmu.tʃo ˈɣus.to/ · /i.ɣwalˈmen.te/",
+              "Mucho gusto. — Igualmente."
+            ],
+            [
+              "y / e",
+              "and (e before i-/hi-)",
+              "conjunction",
+              "/i/ · /e/",
+              "Raúl e Isabel; Ana y Luis."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Pronunciation Check",
+        "body": "Say <code>os llamáis</code> <code>/os ʝaˈmajs/</code> and <code>os apellidáis</code> <code>/os a.pe.ʝiˈðajs/</code> aloud: stress lands squarely on <code>á</code>, and <code>-áis</code> glides into a single crisp diphthong [ajs]."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 1: First Day at a Madrid Language School (tú & vosotros)",
+      "notes": [
+        "In Dialogue 1, classmates meet in the morning at a Madrid language school. Sofía uses <code>tú</code> with Javier (<code>¿Cómo te llamas tú?</code>) and switches to <code>vosotros</code> for the mixed pair Raúl and Isabel (<code>¿Cómo os llamáis?</code>).",
+        "Notice gender agreement in 'Encantado' (Javier) vs. 'Encantada' (Sofía, Isabel), the authentic nickname 'Javi', Spain's two surnames (<code>Martínez Ruiz</code>, <code>Gómez Sánchez</code>), and the <code>y → e</code> change in <code>Raúl e Isabel</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sofía",
+          "target": "¡Hola! ¡Buenos días! Me llamo Sofía. ¿Cómo te llamas tú?",
+          "translation": "Hi! Good morning! My name is Sofía. What is your name?",
+          "note": "Final <code>tú</code> adds friendly contrast."
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Hola, Sofía! Me llamo Javier, ¡Javi! Encantado.",
+          "translation": "Hi, Sofía! My name is Javier—Javi! Pleased to meet you.",
+          "note": "Male speaker uses 'Encantado'."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Encantada, Javi. ¿Cómo te apellidas?",
+          "translation": "Pleased to meet you, Javi. What is your surname?",
+          "note": "Female speaker uses 'Encantada', even when speaking to a man."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Me apellido Martínez Ruiz. ¿Y tú?",
+          "translation": "My surnames are Martínez Ruiz. And you?",
+          "note": "Two Spanish surnames."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Me apellido Kovalenko. ¡Hola! ¿Y vosotros? ¿Cómo os llamáis?",
+          "translation": "My surname is Kovalenko. Hi! And you two? What are your names?",
+          "note": "Informal plural for a mixed group in Spain: vosotros + os <code>llamáis</code>."
+        },
+        {
+          "speaker": "Raúl",
+          "target": "¡Buenas! Nosotros nos llamamos Raúl e Isabel. Nos apellidamos Gómez Sánchez.",
+          "translation": "Hi there! Our names are Raúl and Isabel. Our surnames are Gómez Sánchez.",
+          "note": "Conjunction y → e before 'Isabel'."
+        },
+        {
+          "speaker": "Isabel",
+          "target": "¡Hola! Encantada. Mucho gusto.",
+          "translation": "Hi! Pleased to meet you. Nice to meet you.",
+          "note": "Combining 'Encantada' with invariable <code>Mucho gusto</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Igualmente. ¡Qué bien!",
+          "translation": "Likewise. How nice!",
+          "note": "'Igualmente' never changes for gender."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Module 01 Spiral Review",
+        "body": "This dialogue naturally recycles the morning greeting <code>¡Buenos días!</code>, casual <code>¡Buenas!</code>, and warm reaction <code>¡Qué bien!</code> from Lesson 03."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 2: At Reception in Madrid (Formal: usted & ustedes)",
+      "notes": [
+        "In a formal reception setting, the receptionist addresses a single guest with <code>usted</code> (<code>¿Cómo se llama usted?</code>—3rd-person singular) and a couple with <code>ustedes</code> (<code>¿Cómo se llaman?</code>—3rd-person plural).",
+        "Notice also how the dialogue recycles Lesson 01 spelling aloud (<code>Navarro con uve</code> → 'ene-a-uve-a-erre-erre-o') and Lesson 03 politeness formulas (<code>Perdón</code>, <code>Muchas gracias</code>, <code>¡Vale!</code>, 'Hasta luego')."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Buenas tardes! ¿Cómo se llama usted?",
+          "translation": "Good afternoon! What is your name? (formal)",
+          "note": "Formal singular <code>usted</code> takes 3rd-sg. <code>se llama</code>."
+        },
+        {
+          "speaker": "Sra. Navarro",
+          "target": "Buenas tardes. Me llamo Carmen. Me apellido Navarro Díaz.",
+          "translation": "Good afternoon. My name is Carmen. My surnames are Navarro Díaz.",
+          "note": "Subject pronoun <code>yo</code> is naturally omitted."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Perdón, ¿Navarro con uve?",
+          "translation": "Excuse me, Navarro with a 'v' (uve)?",
+          "note": "<code>con</code> = 'with'; since b and v sound identical, Spaniards clarify letters."
+        },
+        {
+          "speaker": "Sra. Navarro",
+          "target": "Sí, ene-a-uve-a-erre-erre-o. Navarro Díaz.",
+          "translation": "Yes, n-a-v-a-r-r-o. Navarro Díaz.",
+          "note": "Recycles Spanish letter names from Lesson 01."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Muchas gracias. ¿Y ustedes? ¿Cómo se llaman?",
+          "translation": "Thank you very much. And you two? What are your names? (formal)",
+          "note": "Formal plural <code>ustedes</code> takes 3rd-pl. <code>se llaman</code>."
+        },
+        {
+          "speaker": "Sr. Pérez",
+          "target": "Nos llamamos Francisco e Irene. Nos apellidamos Pérez Morales.",
+          "translation": "Our names are Francisco and Irene. Our surnames are Pérez Morales.",
+          "note": "The y → e rule triggers again before 'Irene'."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Encantada. ¡Vale! Hasta luego.",
+          "translation": "Pleased to meet you. All right! See you later.",
+          "note": "Female receptionist says 'Encantada'."
+        },
+        {
+          "speaker": "Sr. Pérez",
+          "target": "Gracias. Igualmente. Hasta luego.",
+          "translation": "Thank you. Likewise. See you later.",
+          "note": "Polite sign-off."
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Key Contrast: usted vs. ustedes",
+        "body": "Both express polite 'you', but <code>usted</code> (1 person) <mark>ALWAYS</mark> uses the 3rd-person singular verb (<code>se llama / se apellida</code>), whereas <code>ustedes</code> (2+ people) <mark>ALWAYS</mark> uses the 3rd-person plural verb (<code>se llaman / se apellidan</code>)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "yo",
+      "tú",
+      "usted",
+      "vosotros",
+      "vosotras",
+      "ustedes",
+      "llamarse",
+      "apellidarse",
+      "¿Cómo te llamas?",
+      "¿Cómo os llamáis?",
+      "Encantado / Encantada",
+      "Igualmente"
+    ],
+    "gaps": [
+      {
+        "prompt": "¡Hola! (yo) ___ Olena. (verb: llamarse)",
+        "solution": "me llamo",
+        "accepted": [
+          "me llamo",
+          "Me llamo"
+        ],
+        "hint": "1st-person singular (yo): pronoun me + ending <code>-o</code>.",
+        "explanation": "For yo, llamarse pairs the pronoun <code>me</code> with the <code>-o</code> ending: <code>me llamo</code>. Never omit <code>me</code>!"
+      },
+      {
+        "prompt": "¿Cómo ___ tú? (verb: apellidarse)",
+        "solution": "te apellidas",
+        "accepted": [
+          "te apellidas"
+        ],
+        "hint": "2nd-person singular (<code>tú</code>): te + apellid- + <code>-as</code>.",
+        "explanation": "For <code>tú</code>, apellidarse conjugates as <code>te apellidas</code>."
+      },
+      {
+        "prompt": "Vosotros ___ Marcos e Inés. (verb: llamarse)",
+        "solution": "os llamáis",
+        "accepted": [
+          "os llamáis"
+        ],
+        "hint": "Spain's vosotros takes os and the accented ending <code>-áis</code>.",
+        "explanation": "Vosotros/vosotras always pairs with <code>os</code> and an accent mark on <code>á</code>: <code>os llamáis</code>."
+      },
+      {
+        "prompt": "Nosotros ___ Sánchez López. (verb: apellidarse)",
+        "solution": "nos apellidamos",
+        "accepted": [
+          "nos apellidamos"
+        ],
+        "hint": "1st-person plural (nosotros): nos + ending <code>-amos</code>.",
+        "explanation": "For nosotros/nosotras, combine <code>nos</code> + apellid- + <code>-amos</code> → <code>nos apellidamos</code>."
+      },
+      {
+        "prompt": "Buenas tardes. ¿Cómo ___ ustedes? (verb: llamarse)",
+        "solution": "se llaman",
+        "accepted": [
+          "se llaman"
+        ],
+        "hint": "Formal plural ustedes always takes 3rd-person plural.",
+        "explanation": "Ustedes always uses the 3rd-person plural form: <code>se llaman</code>."
+      },
+      {
+        "prompt": "Nosotras nos llamamos Marta ___ Irene. (choose y or e)",
+        "solution": "e",
+        "accepted": [
+          "e"
+        ],
+        "hint": "Check the initial sound of Irene.",
+        "explanation": "Before words or names starting with the <code>/i/</code> sound (i- or hi-), <code>y</code> changes to <code>e</code>: <code>Marta e Irene</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Hi! My name is Olena. (omit yo)",
+        "solution": "¡Hola! Me llamo Olena.",
+        "accepted": [
+          "¡Hola! Me llamo Olena.",
+          "Hola, me llamo Olena."
+        ],
+        "hint": "Greeting + 1st-sg. llamarse without the subject pronoun yo.",
+        "explanation": "In a neutral introduction, omit <code>yo</code>: <code>¡Hola! Me llamo Olena.</code>"
+      },
+      {
+        "prompt": "What is your name? (formal, to 1 person)",
+        "solution": "¿Cómo se llama usted?",
+        "accepted": [
+          "¿Cómo se llama usted?",
+          "¿Cómo se llama?"
+        ],
+        "hint": "Ask with <code>¿Cómo…?</code> + 3rd-sg. llamarse + usted.",
+        "explanation": "Formal singular <code>usted</code> always takes the 3rd-person singular verb (<code>se llama</code>)."
+      },
+      {
+        "prompt": "What are your names? (to two friends in Spain)",
+        "solution": "¿Cómo os llamáis?",
+        "accepted": [
+          "¿Cómo os llamáis?",
+          "¿Cómo os llamáis vosotros?",
+          "¿Cómo os llamáis vosotras?"
+        ],
+        "hint": "Use Spain's vosotros form with os and a tilde on <code>á</code>.",
+        "explanation": "Informal plural in Spain uses vosotros/as: <code>¿Cómo os llamáis?</code>"
+      },
+      {
+        "prompt": "Our names are Raúl and Isabel.",
+        "solution": "Nos llamamos Raúl e Isabel.",
+        "accepted": [
+          "Nos llamamos Raúl e Isabel.",
+          "Nosotros nos llamamos Raúl e Isabel."
+        ],
+        "hint": "1st-pl. llamarse + the y → e rule before Isabel.",
+        "explanation": "Use <code>Nos llamamos</code> (1st pl.) and switch <code>y</code> to <code>e</code> before 'Isabel'."
+      },
+      {
+        "prompt": "My surnames are García López.",
+        "solution": "Me apellido García López.",
+        "accepted": [
+          "Me apellido García López.",
+          "Yo me apellido García López."
+        ],
+        "hint": "1st-sg. apellidarse without the subject pronoun yo.",
+        "explanation": "Spanish uses the verb <code>apellidarse</code> for surnames: <code>Me apellido García López.</code>"
+      },
+      {
+        "prompt": "His name is José—Pepe!",
+        "solution": "Él se llama José, ¡Pepe!",
+        "accepted": [
+          "Él se llama José, ¡Pepe!",
+          "Él se llama José, Pepe."
+        ],
+        "hint": "Keep the accent marks on Él and José!",
+        "explanation": "The pronoun <code>Él</code> ('he') requires a tilde even when capitalized, and Spain's classic nickname for José is 'Pepe'."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Subject Pronouns & llamarse / apellidarse Forms",
+      "items": [
+        {
+          "term": "yo → me llamo / me apellido",
+          "meaning": "I → my name is / my surname is (yo is usually omitted)"
+        },
+        {
+          "term": "tú → te llamas / te apellidas",
+          "meaning": "you (sg., inf.) → your name / surname is (tilde on ú)"
+        },
+        {
+          "term": "él / ella / usted → se llama / se apellida",
+          "meaning": "he, she, you (sg., formal) → 3rd-person singular"
+        },
+        {
+          "term": "nosotros / nosotras → nos llamamos / nos apellidamos",
+          "meaning": "we (masc. or mixed / all-fem.) → our names / surname"
+        },
+        {
+          "term": "vosotros / vosotras → os llamáis / os apellidáis",
+          "meaning": "you all (informal Spain) → your names / surname (tilde on á!)"
+        },
+        {
+          "term": "ellos / ellas / ustedes → se llaman / se apellidan",
+          "meaning": "they / you all (formal) → 3rd-person plural"
+        },
+        {
+          "term": "¿Cómo te llamas? / ¿Cómo te apellidas?",
+          "meaning": "What is your name? / What is your surname? (informal)"
+        },
+        {
+          "term": "¿Cómo se llama usted? / ¿Cómo se llaman ustedes?",
+          "meaning": "What is your name? (formal sg. / formal pl.)"
+        },
+        {
+          "term": "(el) nombre / (el) apellido",
+          "meaning": "first name / surname (two surnames in Spain)"
+        }
+      ]
+    },
+    {
+      "title": "Polite Responses, y → e Rule & Spanish Nicknames",
+      "items": [
+        {
+          "term": "Encantado / Encantada",
+          "meaning": "Pleased to meet you (male / female—matches the speaker!)"
+        },
+        {
+          "term": "Mucho gusto",
+          "meaning": "Nice to meet you (invariable, for everyone)"
+        },
+        {
+          "term": "Igualmente",
+          "meaning": "Likewise / Same here (invariable)"
+        },
+        {
+          "term": "y → e (before i- / hi-)",
+          "meaning": "Raúl e Isabel, Marta e Irene, Ana e Hilario"
+        },
+        {
+          "term": "y (unchanged before e- / y-)",
+          "meaning": "Pedro y Elena, Carlos y Yolanda"
+        },
+        {
+          "term": "José → Pepe",
+          "meaning": "Classic Spanish nickname for José"
+        },
+        {
+          "term": "Francisco → Paco",
+          "meaning": "Classic Spanish nickname for Francisco"
+        },
+        {
+          "term": "Antonio → Toni / Toño",
+          "meaning": "Common informal forms for Antonio"
+        },
+        {
+          "term": "María Dolores → Lola · Ignacio → Nacho",
+          "meaning": "Authentic everyday Spanish nicknames"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "You address two female friends (Ana and Marta) informally in Madrid. Which pronoun is correct?",
+      "options": [
+        "vosotros",
+        "vosotras",
+        "ustedes",
+        "ellas"
+      ],
+      "answer": 1,
+      "why": "Informal plural 'you' in Spain is vosotros/vosotras. Because both friends are female, the all-female form 'vosotras' is required."
+    },
+    {
+      "prompt": "You politely ask an older male stranger at reception: 'What is your name?'",
+      "options": [
+        "¿Cómo te llamas usted?",
+        "¿Cómo os llamáis usted?",
+        "¿Cómo se llama usted?",
+        "¿Cómo se llaman usted?"
+      ],
+      "answer": 2,
+      "why": "Formal singular 'usted' always requires the 3rd-person singular verb form: '¿Cómo se llama usted?'"
+    },
+    {
+      "prompt": "Complete the sentence: 'Nosotros ___ llamamos Pablo y Elena.'",
+      "options": [
+        "me",
+        "os",
+        "se",
+        "nos"
+      ],
+      "answer": 3,
+      "why": "Nosotros/nosotras always pairs with the pronoun 'nos' and ending '-amos' → 'nos llamamos'."
+    },
+    {
+      "prompt": "María (female) meets Carlos (male). What does María say?",
+      "options": [
+        "Encantado.",
+        "Encantada.",
+        "Encantados.",
+        "Encantadas."
+      ],
+      "answer": 1,
+      "why": "'Encantado/a' always matches the speaker's own gender. Because María is female, she says 'Encantada.'"
+    },
+    {
+      "prompt": "Choose the correct name pairing applying the y → e rule:",
+      "options": [
+        "Carlos y Isabel",
+        "Carlos e Isabel",
+        "Carlos e Elena",
+        "Carlos e Yolanda"
+      ],
+      "answer": 1,
+      "why": "Before a word starting with /i/ ('Isabel'), 'y' switches to 'e': 'Carlos e Isabel'. 'Elena' and 'Yolanda' keep 'y'."
+    },
+    {
+      "prompt": "Which traditional Spanish nickname corresponds to José?",
+      "options": [
+        "Paco",
+        "Toni",
+        "Pepe",
+        "Nacho"
+      ],
+      "answer": 2,
+      "why": "The classic Spanish nickname for José is 'Pepe' (Paco = Francisco, Toni = Antonio, Nacho = Ignacio)."
+    },
+    {
+      "prompt": "Choose the sentence with ZERO grammar or spelling errors:",
+      "options": [
+        "El se llama Francisco, ¡Paco!",
+        "¿Cómo se llamáis vosotros?",
+        "¡Hola! Llamo Pedro y me apellido Ruiz.",
+        "¿Cómo se apellida usted?"
+      ],
+      "answer": 3,
+      "why": "'¿Cómo se apellida usted?' is completely accurate (usted + 3rd sg.). The others miss the tilde on 'Él', use 'se' instead of 'os' for vosotros, or omit 'me' before 'llamo'."
+    }
+  ],
+  "mission": {
+    "title": "Two-Register Introductions in Madrid",
+    "prompt": "Write and read aloud two short mini-scripts (3–4 sentences each) set at a Madrid language school using only material from Lessons 01–04. Scenario A (informal): greet new classmates in the morning, give your first name and surname, add a polite reaction (Encantado/a or Mucho gusto), and ask two classmates for their names (vosotros). Scenario B (formal): greet the school receptionist in the afternoon, politely ask for their name (usted), introduce yourself, and say goodbye.",
+    "criteria": [
+      "Scenario A includes a morning greeting ('¡Buenos días!'), 'Me llamo…', 'Me apellido…', and Spain's vosotros form ('¿Cómo os llamáis?').",
+      "Scenario B includes an afternoon greeting ('¡Buenas tardes!'), formal 'usted' ('¿Cómo se llama usted?'), and a farewell ('Hasta luego' / 'Adiós').",
+      "'Encantado / Encantada' matches your own gender (or invariable 'Mucho gusto' is used).",
+      "'Yo' is omitted in neutral sentences, and all ¿ ?, ¡ ! marks and tildes (cómo, llamáis) are accurate."
+    ]
+  }
+}

@@ -2,11 +2,12 @@ import { Component, computed, input, signal } from '@angular/core';
 import { HandbookPart } from './handbook-part';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { UiInteractiveText } from '../word-popover/ui-interactive-text';
+import { UiRichText } from '../rich-text/ui-rich-text';
 import type { HandbookAlphabetLetter } from './handbook.models';
 
 @Component({
   selector: 'll-handbook-alphabet',
-  imports: [TranslatePipe, UiInteractiveText],
+  imports: [TranslatePipe, UiInteractiveText, UiRichText],
   host: { class: 'contents' },
   templateUrl: './handbook-alphabet.html',
 })

@@ -1,0 +1,822 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 40,
+  "xpReward": 85,
+  "objectives": [
+    "Безпомилково розрізняти й уживати <code>tener que + inf </code>(особистий обов’язок), <code>hay que + inf </code>(загальне безособове правило) та deber + inf (моральний обов’язок або порада).",
+    "Правильно відмінювати tener і deber у всіх 6 особах (включно з vosotros <code>tenéis</code> que / <code>debéis</code>), пам’ятати незмінність hay que та відсутність que після deber.",
+    "Розуміти й формулювати дозволи та заборони в громадських місцях Іспанії через Se puede + inf, No se puede + inf і Prohibido + inf.",
+    "Обговорювати хатні обов’язки, навчання й правила співжиття з лексикою уроку (tarea, deberes, <code>reunión</code>, examen, limpiar, ordenar, apagar el <code>móvil</code>, llegar puntual)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Тристоронній контраст обов’язку й поради: TENER QUE, HAY QUE та DEBER",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-future-train-city.webp",
+        "caption": "Щоденні справи, правила спільної квартири та громадські норми в Мадриді.",
+        "altText": "Міське життя в Іспанії: транспорт, правила та щоденні справи"
+      },
+      "notes": [
+        "<p>В іспанській мові значення «мусити / треба / повинен» поділене між трьома чіткими конструкціями з інфінітивом, кожна з яких виконує свою роль:</p><ol><li><code>tener que + infinitivo</code> — особистий обов’язок або конкретна необхідність конкретної людини (<code>Hoy tengo que limpiar la cocina</code>)</li><li><code>hay que + infinitivo</code> — безособове загальне правило чи рекомендація для всіх без зазначення особи (<code>Para aprender español, hay que practicar todos los días</code>)</li><li><code>deber + infinitivo</code> — моральний обов’язок, відповідальність або дружня порада (<code>Debes dormir ocho horas</code>).</li></ol>",
+        "Запам’ятайте будову кожної формули: після <code>tener</code> сполучник <code>que</code> обов’язковий (<code>tengo que, tienes que, tiene que, tenemos que, tenéis que, tienen que</code>); форма <code>hay que</code> <mark>НІКОЛИ</mark> не змінюється й не поєднується з особовим підметом (жодних *yo hay que чи *han que!); а правильне дієслово на <code>-er</code> <code>deber</code> поєднується з інфінітивом напряму, <mark>БЕЗ</mark> <code>que</code> (<code>debo, debes, debe, debemos, debéis, deben + інфінітив</code>). Не плутайте дієслово <code>deber</code> з іменником у множині <code>los deberes</code>, який в Іспанії означає «домашні завдання» (<code>hacer los deberes</code>).",
+        "Зі зворотними дієсловами конструкції <code>tener que</code> і <code>deber</code> дозволяють обидві знайомі з Уроку 35 позиції займенника: перед дієсловом (<code>Mañana me tengo que levantar temprano</code>, <code>Te debes acostar antes</code>) або приєднаним у кінці інфінітива (<code>Mañana tengo que levantarme temprano</code>, <code>Debes acostarte antes</code>). З безособовим <code>hay que</code> зворотний займенник у загальному правилі завжди має форму <code>se</code> і стоїть лише в кінці інфінітива: <code>En verano hay que ducharse todos los días</code>.",
+        "Критично важливий нюанс заперечення: <code>No tienes que + inf</code> означає «Тобі не обов’язково / немає потреби» (<code>Mañana es festivo; no tienes que trabajar</code>), натомість <code>No debes + inf</code> означає «Тобі не слід / це погана ідея» (<code>No debes beber tanto café por la noche</code>), а <code>No hay que + inf</code> — загальне «Не слід» (<code>No hay que llegar tarde a clase</code>). В українській слово «треба» підходить і для особистого, і для загального правила, але в іспанській особисте «мені треба» — це завжди <code>tengo que</code>, а загальне «треба» — завжди <code>hay que</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "tener que + inf (особистий обов’язок)",
+            "deber + inf (порада / моральний обов’язок)",
+            "hay que + inf (безособово)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "tengo que estudiar",
+              "debo descansar",
+              "— (не має особи!)"
+            ],
+            [
+              "tú",
+              "tienes que estudiar",
+              "debes descansar",
+              "—"
+            ],
+            [
+              "él / ella / usted",
+              "tiene que estudiar",
+              "debe descansar",
+              "—"
+            ],
+            [
+              "nosotros / nosotras",
+              "tenemos que estudiar",
+              "debemos descansar",
+              "—"
+            ],
+            [
+              "vosotros / vosotras (Іспанія)",
+              "tenéis que estudiar",
+              "debéis descansar",
+              "—"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "tienen que estudiar",
+              "deben descansar",
+              "—"
+            ],
+            [
+              "Усі загалом (безособово)",
+              "—",
+              "—",
+              "hay que estudiar / respetar las normas"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Запитання до себе",
+            "Конструкція",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "Це обов’язок конкретної людини?",
+              "tener que + inf",
+              "Carlos tiene que pagar el alquiler hoy."
+            ],
+            [
+              "Це загальне правило для всіх (без особи)?",
+              "hay que + inf",
+              "En el metro hay que validar el billete."
+            ],
+            [
+              "Це порада або моральний обов’язок?",
+              "deber + inf",
+              "Debes comer más fruta y verdura."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hoy no puedo salir porque tengo que terminar mis deberes de español.",
+          "Сьогодні я не можу вийти, бо маю закінчити домашнє завдання з іспанської.",
+          "",
+          "/oj no ˈpweðo saˈliɾ ˈpoɾke ˈteŋɡo ke teɾmiˈnaɾ miz ðeˈβeɾes de espaˈɲol/"
+        ],
+        [
+          "En esta biblioteca hay que hablar muy bajo y apagar el móvil.",
+          "У цій бібліотеці потрібно говорити дуже тихо й вимикати мобільний телефон.",
+          "",
+          "/en ˈesta βiβljoˈteka ˈaj ke aˈβlaɾ muj ˈβaxo i apaˈɣaɾ el ˈmoβil/"
+        ],
+        [
+          "Estás muy cansado; debes dormir más y trabajar menos.",
+          "Ти дуже втомлений; тобі слід більше спати й менше працювати.",
+          "",
+          "/esˈtas muj kanˈsaðo ˈdeβez ðoɾˈmiɾ mas i tɾaβaˈxaɾ ˈmenos/"
+        ],
+        [
+          "¿A qué hora tenéis que llegar vosotros a la reunión?",
+          "О котрій годині ви (колеги/друзі) маєте прийти на зустріч?",
+          "",
+          "/a ke ˈoɾa teˈnejs ke ʎeˈɣaɾ βoˈsotɾos a la rewˈnjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Чотири головні пастки цієї теми",
+        "body": "1) Не додавайте особу до <code>hay que</code> (<em>*Yo hay que estudiar → <code>Yo tengo que estudiar</code> або <code>Hay que estudiar</code></em>); 2) ніколи не ставте <code>que</code> після <code>deber</code> (<em>*Debes que descansar → <code>Debes descansar</code></em>); 3) не пропускайте <code>que</code> після <code>tener</code> (<em>*Tengo estudiar → <code>Tengo que estudiar</code></em>); 4) не плутайте <code>no tienes que</code> («не обов’язково») із забороною (<code>no se puede</code>)."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Дозволи та заборони на громадських вивісках: SE PUEDE, NO SE PUEDE і PROHIBIDO",
+      "notes": [
+        "У музеях, транспорті, готелях, парках та школах Іспанії правила дозволу й заборони виражаються трьома простими безособовими формулами з інфінітивом: <code>Se puede + infinitivo</code> («Можна…»), <code>No se puede + infinitivo</code> («Не можна…») та офіційною вивіскою <code>Prohibido + infinitivo</code> («Заборонено…»). Вони дають змогу читати будь-які таблички й ввічливо питати про дозвіл уже на рівні A1 без заперечного наказового способу (рівень A2/B1).",
+        "Конструкція <code>(No) se puede + інфінітив</code> поєднує знайоме з Уроку 28 безособове <code>se</code> із формою 3-ї особи однини <code>puede</code> (перед інфінітивом на рівні A1 вона завжди залишається в однині: <code>No se puede hacer fotos</code>). Щоб сказати або запитати, що дозволено, вживайте <code>Se puede pagar con tarjeta</code> чи <code>¿Se puede hacer fotos aquí?</code>. Коли стукаєте у двері кабінету чи кімнати в Іспанії, достатньо коротко запитати <code>¿Se puede?</code> («Можна увійти?»).",
+        "На офіційних табличках і попередженнях у музеях, метро, автобусах чи лікарнях домінує формула <code>Prohibido + інфінітив</code>. Запам’ятайте золоте правило: перед інфінітивом слово <code>prohibido</code> <mark>ЗАВЖДИ</mark> незмінне (чоловічий рід однини на <code>-o</code>): <code>Prohibido fumar</code>, <code>Prohibido comer y beber</code>, <code>Prohibido usar el móvil</code> (ніколи *Prohibida comer!). У повному усному реченні часто додають дієслово <code>está</code>: <code>Aquí está prohibido fumar</code>.",
+        "Для формулювання правил будь-якого простору запам’ятайте ідеальну контрастну пару: <code>Hay que + inf</code> (що обов’язково треба робити) проти <code>No se puede + inf</code> (що заборонено робити). Наприклад: <code>En la biblioteca hay que apagar el móvil y no se puede comer</code> («У бібліотеці треба вимикати телефон і не можна їсти»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Вивіска / Формула (ES)",
+            "Українською (UK)",
+            "Типове місце"
+          ],
+          "rows": [
+            [
+              "Se puede pagar con tarjeta.",
+              "Можна платити карткою.",
+              "магазин, кафе, автобус"
+            ],
+            [
+              "¿Se puede pasar?",
+              "Можна увійти?",
+              "офіс, кабінет, кімната"
+            ],
+            [
+              "No se puede hacer fotos con flash.",
+              "Не можна фотографувати зі спалахом.",
+              "музей, виставка"
+            ],
+            [
+              "No se puede aparcar aquí.",
+              "Тут не можна паркуватися.",
+              "вулиця, центр міста"
+            ],
+            [
+              "Prohibido fumar.",
+              "Палити заборонено.",
+              "усі закриті заклади Іспанії"
+            ],
+            [
+              "Prohibido comer y beber.",
+              "Їсти й пити заборонено.",
+              "метро, бібліотека, музей"
+            ],
+            [
+              "Prohibido usar el móvil.",
+              "Користуватися телефоном заборонено.",
+              "кінотеатр, лікарня, іспит"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, ¿se puede hacer fotos en esta sala del museo?",
+          "Вибачте, чи можна фотографувати в цій залі музею?",
+          "",
+          "/peɾˈðone se ˈpweðe aˈθeɾ ˈfotos en ˈesta ˈsala ðel muˈseo/"
+        ],
+        [
+          "No, lo siento; en el Museo del Prado no se puede hacer fotos. Está prohibido.",
+          "Ні, вибачте; у Музеї Прадо не можна фотографувати. Це заборонено.",
+          "",
+          "/no lo ˈsjento en el muˈseo ðel ˈpɾaðo no se ˈpweðe aˈθeɾ ˈfotos esˈta pɾojˈβiðo/"
+        ],
+        [
+          "En el cine hay que apagar el móvil y no se puede hablar.",
+          "У кінотеатрі потрібно вимкнути телефон і не можна розмовляти.",
+          "",
+          "/en el ˈθine ˈaj ke apaˈɣaɾ el ˈmoβil i no se ˈpweðe aˈβlaɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Завжди інфінітив і незмінне «Prohibido»",
+        "body": "Після <code>Se puede</code>, <code>No se puede</code> та <code>(Está) prohibido</code> в іспанській завжди стоїть інфінітив, а слово <code>prohibido</code> перед інфінітивом ніколи не змінює закінчення (<code>Prohibido fumar</code>, <code>Prohibido comer y beber</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: обов’язки, хатні справи та правила",
+      "notes": [
+        "Вивчіть 18 ключових слів і сталих виразів для обговорення справ, навчання, оренди й громадських правил із вимовою Іспанії (es-ES). Зверніть увагу на звук <code>/θ/</code> у <code>la obligación</code>, тильди в <code>la reunión</code>, <code>el móvil</code>, а також на множину <code>el examen → los exámenes</code> (у множині з’являється тильда, бо слово стає <code>esdrújula</code>!).",
+        "Зверніть увагу на два часті іспанські вирази: <code>sacar la basura</code> («виносити сміття») та <code>llegar puntual</code> («приходити вчасно»; прикметник <code>puntual</code> узгоджується за числом — <code>llegar puntuales</code> для множини)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la obligación",
+              "обов’язок",
+              "іменник (f)",
+              "/la oβliɣaˈθjon/",
+              "Estudiar es mi obligación principal."
+            ],
+            [
+              "la norma",
+              "правило, норма",
+              "іменник (f)",
+              "/la ˈnorma/",
+              "Hay que leer las normas del piso."
+            ],
+            [
+              "la tarea",
+              "завдання, хатня справа",
+              "іменник (f)",
+              "/la taˈrea/",
+              "Hoy tengo muchas tareas en casa."
+            ],
+            [
+              "los deberes",
+              "домашнє завдання (мн.)",
+              "іменник (m, pl)",
+              "/los deˈβeres/",
+              "Siempre hago los deberes por la tarde."
+            ],
+            [
+              "la reunión",
+              "зустріч, нарада",
+              "іменник (f)",
+              "/la rewˈnjon/",
+              "Mañana tenemos una reunión importante."
+            ],
+            [
+              "el examen",
+              "іспит (мн. los exámenes)",
+              "іменник (m)",
+              "/el ekˈsamen/",
+              "Tengo que estudiar para el examen."
+            ],
+            [
+              "limpiar",
+              "прибирати, чистити",
+              "дієслово (-ar)",
+              "/limˈpjar/",
+              "Los domingos limpiamos la cocina."
+            ],
+            [
+              "ordenar",
+              "наводити лад, прибирати речі",
+              "дієслово (-ar)",
+              "/orðeˈnar/",
+              "Tienes que ordenar tu habitación."
+            ],
+            [
+              "pagar",
+              "платити",
+              "дієслово (-ar)",
+              "/paˈɣar/",
+              "Hay que pagar el alquiler el día uno."
+            ],
+            [
+              "reservar",
+              "бронювати",
+              "дієслово (-ar)",
+              "/reserˈβar/",
+              "Para este restaurante hay que reservar mesa."
+            ],
+            [
+              "llegar puntual",
+              "приходити вчасно",
+              "вираз",
+              "/ʎeˈɣar punˈtwal/",
+              "Siempre debemos llegar puntuales a clase."
+            ],
+            [
+              "apagar el móvil",
+              "вимкнути телефон",
+              "вираз",
+              "/apaˈɣar el ˈmoβil/",
+              "En el teatro hay que apagar el móvil."
+            ],
+            [
+              "fumar",
+              "палити (курити)",
+              "дієслово (-ar)",
+              "/fuˈmar/",
+              "Prohibido fumar en el interior."
+            ],
+            [
+              "sacar la basura",
+              "виносити сміття",
+              "вираз",
+              "/saˈkar la βaˈsura/",
+              "Hoy tienes que sacar la basura."
+            ],
+            [
+              "prohibido/a",
+              "заборонений (Prohibido + inf)",
+              "прикметник",
+              "/proiˈβiðo/",
+              "Está prohibido comer en la biblioteca."
+            ],
+            [
+              "el permiso",
+              "дозвіл",
+              "іменник (m)",
+              "/el perˈmiso/",
+              "Hay que pedir permiso antes de entrar."
+            ],
+            [
+              "la multa",
+              "штраф",
+              "іменник (f)",
+              "/la ˈmulta/",
+              "Si aparcas aquí, hay una multa."
+            ],
+            [
+              "deber",
+              "бути повинним / слід",
+              "дієслово (-er)",
+              "/deˈβer/",
+              "Debes beber más agua todos los días."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Слово «los deberes» vs дієслово «deber»",
+        "body": "В Іспанії <code>hacer los deberes</code> означає «робити домашнє завдання» (завжди у множині!), а дієслово <code>deber + інфінітив</code> виражає пораду або моральний обов’язок (<code>Debes hacer los deberes</code> = «Тобі слід зробити домашку»)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 1: Правила нашої спільної квартири в Мадриді",
+      "notes": [
+        "Олена заселяється у спільну квартиру (<code>piso compartido</code>) в Мадриді, і сусідка Ірене пояснює правила дому. У цьому діалозі всі три конструкції обов’язку й дозволу працюють поруч у природному контрасті.",
+        "Зверніть увагу на <code>tienes que limpiar tú</code> (особистий обов’язок), <code>hay que sacar la basura</code> (загальне правило), <code>debemos respetar el silencio</code> і <code>debes reservar</code> (моральний обов’язок і порада), зворотну форму <code>se tiene que levantar</code> та корисний вираз <code>entre semana</code> («у будні дні»)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Irene",
+          "target": "¡Bienvenida al piso, Olena! Antes de empezar, vamos a hablar un poco de las normas de la casa.",
+          "translation": "Ласкаво просимо до квартири, Олено! Перш ніж почати, поговоримо трохи про правила дому.",
+          "note": "Повторення L35 (<code>vamos a hablar</code>) + <code>las normas de la casa</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Claro, perfecto! Así sé qué hay que hacer.",
+          "translation": "Звісно, чудово! Так я знатиму, що потрібно робити.",
+          "note": "Безособове <code>qué hay que hacer</code> («що треба робити»)."
+        },
+        {
+          "speaker": "Irene",
+          "target": "Son muy sencillas. Primero, en este piso no se puede fumar en las habitaciones ni en el salón, solo en el balcón.",
+          "translation": "Вони дуже прості. По-перше, у цій квартирі не можна палити ні в кімнатах, ні у вітальні — лише на балконі.",
+          "note": "Заборона через <code>no se puede fumar</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Sin problema, no fumo. ¿Y cómo organizamos las tareas de limpieza?",
+          "translation": "Без проблем, я не палю. А як ми організовуємо хатні обов’язки з прибирання?",
+          "note": "<code>las tareas de limpieza</code> = хатні справи з прибирання."
+        },
+        {
+          "speaker": "Irene",
+          "target": "Cada semana una persona tiene que limpiar la cocina y el baño. Esta semana limpio yo, y la semana que viene tienes que limpiar tú. Además, todos los días hay que sacar la basura después de las ocho de la noche, porque es una norma del barrio.",
+          "translation": "Щотижня одна людина має прибирати кухню й ванну. Цього тижня прибираю я, а наступного тижня маєш прибирати ти. Крім того, щодня потрібно виносити сміття після восьмої вечора, бо це правило району.",
+          "note": "Контраст: особисте <code>tienes que limpiar tú</code> vs загальне <code>hay que sacar la basura</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Vale! ¿Y podemos invitar a amigos a cenar?",
+          "translation": "Гаразд! А чи можемо ми запрошувати друзів на вечерю?",
+          "note": "<code>invitar a amigos</code> з особовим <code>a</code>."
+        },
+        {
+          "speaker": "Irene",
+          "target": "Sí, por supuesto, se puede invitar a amigos, pero entre semana debemos respetar el silencio a partir de las once porque nuestro compañero Javier se tiene que levantar muy temprano para ir al hospital.",
+          "translation": "Так, звісно, можна запрошувати друзів, але в будні ми повинні поважати тишу з одинадцятої, бо наш сусід Хав’єр мусить вставати дуже рано, щоб їхати до лікарні.",
+          "note": "<code>se puede invitar</code> (дозвіл), <code>debemos respetar</code> (обов’язок без que), <code>se tiene que levantar</code> (зворотне)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Totalmente lógico! Por cierto, ¿cuándo hay que pagar el alquiler?",
+          "translation": "Цілком логічно! До речі, коли потрібно платити за оренду?",
+          "note": "<code>¿cuándo hay que pagar…?</code> — загальне правило оплати."
+        },
+        {
+          "speaker": "Irene",
+          "target": "Antes del día cinco de cada mes. Y un consejo: debes reservar ya tu tarjeta de transporte en el metro, porque es mucho más barata.",
+          "translation": "До п’ятого числа кожного місяця. І одна порада: тобі варто вже зараз оформити (забронювати) свою транспортну картку в метро, бо вона набагато дешевша.",
+          "note": "Дружня порада через <code>debes reservar</code> (БЕЗ que!)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Muchas gracias, Irene! Mañana por la mañana voy a ir a la estación.",
+          "translation": "Дуже дякую, Ірене! Завтра вранці я піду на станцію.",
+          "note": "Найближче майбутнє з L35: <code>voy a ir a la estación</code>."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Корисний вираз «entre semana»",
+        "body": "В Іспанії <code>entre semana</code> означає «у будні дні (з понеділка по п’ятницю)» на противагу <code>el fin de semana</code> (вихідним). Зверніть також увагу на правило винесення сміття після 20:00 — у багатьох містах Іспанії це справжня муніципальна норма!"
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Реальний текст Іспанії: правила для відвідувачів у Музеї Прадо (Мадрид)",
+      "notes": [
+        "Музей Прадо (Museo del Prado) в Мадриді — один із найвідоміших художніх музеїв світу. Його правила для відвідувачів є зразковим прикладом того, як в Іспанії поєднують <code>hay que</code>, <code>prohibido</code>, <code>no se puede</code>, <code>se puede</code> та <code>deben</code> на інформаційних стендах.",
+        "Зверніть увагу на ввічливий і водночас чіткий тон правил: обов’язкові дії оформлено через <code>hay que</code> та <code>deben</code>, суворі заборони — через <code>Prohibido + інфінітив</code> і <code>No se puede + інфінітив</code>, а доступні сервіси — через <code>Se puede + інфінітив</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Правило в Музеї Прадо (ES)",
+            "Українською (UK)",
+            "Граматична модель"
+          ],
+          "rows": [
+            [
+              "1. Hay que comprar o reservar la entrada antes de entrar en las salas.",
+              "Потрібно купити або забронювати квиток перед входом до залів.",
+              "hay que + inf (загальна вимога)"
+            ],
+            [
+              "2. Prohibido hacer fotos o vídeos en el interior del museo.",
+              "Заборонено фотографувати або знімати відео всередині музею.",
+              "Prohibido + inf (офіційна табличка)"
+            ],
+            [
+              "3. No se puede entrar con mochilas grandes, comida ni bebidas.",
+              "Не можна заходити з великими рюкзаками, їжею чи напоями.",
+              "No se puede + inf (заборона)"
+            ],
+            [
+              "4. Hay que apagar el móvil o poner el teléfono en silencio.",
+              "Потрібно вимкнути мобільний або перевести телефон у беззвучний режим.",
+              "hay que + inf (загальна вимога)"
+            ],
+            [
+              "5. Se puede usar la audioguía con auriculares y se puede pedir información en la recepción.",
+              "Можна користуватися аудіогідом у навушниках і запитувати інформацію на рецепції.",
+              "Se puede + inf (дозвіл)"
+            ],
+            [
+              "6. Todos los visitantes deben mantener una distancia segura de los cuadros.",
+              "Усі відвідувачі повинні дотримуватися безпечної дистанції від картин.",
+              "deber + inf (відповідальність, без que)"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Корисна культурна підказка в Іспанії: «¿Se puede?»",
+        "body": "В Іспанії формула <code>¿Se puede?</code> універсальна: постукавши у двері кабінету, аудиторії чи кімнати, іспанці кажуть просто <code>¿Se puede?</code> («Можна увійти?»). А в музеях і транспорті шукайте слова-орієнтири <code>Prohibido…</code> та <code>No se puede…</code>, щоб уникнути зауважень чи штрафів (<code>la multa</code>)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "tener que + inf",
+      "hay que + inf",
+      "deber + inf",
+      "no tener que",
+      "se puede + inf",
+      "no se puede + inf",
+      "prohibido + inf",
+      "la norma",
+      "los deberes",
+      "apagar el móvil",
+      "llegar puntual",
+      "sacar la basura"
+    ],
+    "gaps": [
+      {
+        "prompt": "Hoy yo ___ ordenar mi habitación y hacer los deberes. (особистий обов’язок)",
+        "solution": "tengo que",
+        "accepted": [
+          "tengo que"
+        ],
+        "hint": "Особистий обов’язок для підмета yo: форма <code>tener + que</code>.",
+        "explanation": "Для конкретної особи (yo) вживаємо <code>tengo que</code> + інфінітив."
+      },
+      {
+        "prompt": "En España ___ llevar el DNI o el pasaporte para abrir una cuenta en el banco. (загальне правило)",
+        "solution": "hay que",
+        "accepted": [
+          "hay que"
+        ],
+        "hint": "Безособове загальне правило без конкретної особи.",
+        "explanation": "Універсальне правило для всіх виражається незмінною конструкцією <code>hay que</code>."
+      },
+      {
+        "prompt": "Tus amigos están enfermos; tú ___ llamar por teléfono para preguntar cómo están. (порада)",
+        "solution": "debes",
+        "accepted": [
+          "debes"
+        ],
+        "hint": "Дружня порада для <code>tú</code> (дієслово deber, БЕЗ que!).",
+        "explanation": "Для поради другу вживаємо <code>debes</code> напряму з інфінітивом, без сполучника <code>que</code>."
+      },
+      {
+        "prompt": "Perdone, ¿___ abrir la ventana? Hace mucho calor aquí. (дозвіл)",
+        "solution": "se puede",
+        "accepted": [
+          "se puede"
+        ],
+        "hint": "Ввічливе безособове запитання «Чи можна…?».",
+        "explanation": "Щоб ввічливо запитати про дозвіл, вживаємо <code>¿se puede + інфінітив?</code>."
+      },
+      {
+        "prompt": "Mañana es domingo, así que mis padres ___ ir a la oficina. (відсутність обов’язку)",
+        "solution": "no tienen que",
+        "accepted": [
+          "no tienen que"
+        ],
+        "hint": "Відсутність необхідності для mis padres (ellos): <code>no + tener que</code>.",
+        "explanation": "<code>No tener que</code> означає «не обов’язково / немає потреби»: для <code>mis padres</code> — <code>no tienen que</code>."
+      },
+      {
+        "prompt": "En este parque ___ aparcar el coche; hay una multa de 100 euros. (заборона)",
+        "solution": "no se puede",
+        "accepted": [
+          "no se puede",
+          "está prohibido"
+        ],
+        "hint": "Громадська заборона («не можна» або «заборонено»).",
+        "explanation": "Заборону в громадському місці передаємо через <code>no se puede</code> (або <code>está prohibido</code>)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "У метро потрібно купувати квиток. (загальне правило)",
+        "solution": "En el metro hay que comprar un billete.",
+        "accepted": [
+          "En el metro hay que comprar un billete.",
+          "En el metro hay que comprar billete."
+        ],
+        "hint": "Загальне правило без особи → незмінне <code>hay que + інфінітив</code>.",
+        "explanation": "Універсальне правило для всіх пасажирів формулюємо безособово: <code>En el metro hay que comprar un billete.</code>"
+      },
+      {
+        "prompt": "Тобі не обов’язково приходити сьогодні ввечері.",
+        "solution": "No tienes que venir esta noche.",
+        "accepted": [
+          "No tienes que venir esta noche.",
+          "Tú no tienes que venir esta noche."
+        ],
+        "hint": "Відсутність необхідності = no tener que (на <code>tú</code>); сьогодні ввечері = esta noche.",
+        "explanation": "<code>No tienes que venir esta noche</code> точно передає відсутність обов’язку (на відміну від заборони)."
+      },
+      {
+        "prompt": "Ви (друзі в Іспанії) повинні приходити вчасно. (використайте deber)",
+        "solution": "Vosotros debéis llegar puntuales.",
+        "accepted": [
+          "Vosotros debéis llegar puntuales.",
+          "Debéis llegar puntuales.",
+          "Vosotras debéis llegar puntuales."
+        ],
+        "hint": "Форма vosotros від deber (<code>debéis</code>, з тильдою на <code>é</code> і БЕЗ que!) + llegar puntuales.",
+        "explanation": "Після <code>debéis</code> не ставимо <code>que</code>, а прикметник <code>puntual</code> у множині має форму <code>puntuales</code>."
+      },
+      {
+        "prompt": "Їсти й пити заборонено. (табличка)",
+        "solution": "Prohibido comer y beber.",
+        "accepted": [
+          "Prohibido comer y beber.",
+          "Está prohibido comer y beber."
+        ],
+        "hint": "Офіційна вивіска: незмінне Prohibido + інфінітиви.",
+        "explanation": "На табличках в Іспанії завжди використовуємо незмінне <code>Prohibido</code> + інфінітив: <code>Prohibido comer y beber.</code>"
+      },
+      {
+        "prompt": "Вибачте (на Ви), чи можна тут фотографувати?",
+        "solution": "Perdone, ¿se puede hacer fotos aquí?",
+        "accepted": [
+          "Perdone, ¿se puede hacer fotos aquí?",
+          "Perdone, ¿se pueden hacer fotos aquí?",
+          "Disculpe, ¿se puede hacer fotos aquí?"
+        ],
+        "hint": "Ввічливе «Вибачте» на usted = Perdone; далі <code>¿se puede + hacer fotos aquí?</code>",
+        "explanation": "Для ввічливого запитання про дозвіл у музеї чи закладі кажемо <code>Perdone, ¿se puede hacer fotos aquí?</code>."
+      },
+      {
+        "prompt": "Завтра субота, тому нам не обов’язково вставати рано.",
+        "solution": "Mañana es sábado, así que no tenemos que madrugar.",
+        "accepted": [
+          "Mañana es sábado, así que no tenemos que madrugar.",
+          "Mañana es sábado, así que no tenemos que levantarnos temprano.",
+          "Mañana es sábado, así que no nos tenemos que levantar temprano."
+        ],
+        "hint": "Тому = <code>así</code> que; нам не обов’язково = no tenemos que; вставати рано = madrugar або levantarse temprano.",
+        "explanation": "<code>No tenemos que</code> виражає відсутність обов’язку для <code>nosotros</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Обов’язки, поради, дозволи й заборони",
+      "items": [
+        {
+          "term": "tener que + infinitivo",
+          "meaning": "особистий обов’язок конкретної людини (tengo/tienes/tiene/tenemos/tenéis/tienen que)"
+        },
+        {
+          "term": "hay que + infinitivo",
+          "meaning": "загальне безособове правило для всіх (завжди незмінне hay!)"
+        },
+        {
+          "term": "deber + infinitivo",
+          "meaning": "моральний обов’язок або дружня порада (БЕЗ que!)"
+        },
+        {
+          "term": "no tener que vs no deber",
+          "meaning": "не обов’язково (відсутність потреби) vs не слід (порада проти)"
+        },
+        {
+          "term": "se puede + infinitivo",
+          "meaning": "можна (дозвіл); «¿Se puede?» = «Можна увійти?»"
+        },
+        {
+          "term": "no se puede + infinitivo",
+          "meaning": "не можна (заборона в громадському місці)"
+        },
+        {
+          "term": "(está) prohibido + infinitivo",
+          "meaning": "заборонено (завжди незмінне prohibido + інфінітив)"
+        },
+        {
+          "term": "me tengo que levantar = tengo que levantarme",
+          "meaning": "обидві правильні позиції зворотного займенника; з hay que лише «hay que ducharse»"
+        }
+      ]
+    },
+    {
+      "title": "Хатні справи, навчання та правила",
+      "items": [
+        {
+          "term": "la obligación · la norma · la tarea",
+          "meaning": "обов’язок · правило · завдання / хатня справа"
+        },
+        {
+          "term": "los deberes · el examen (los exámenes) · la reunión",
+          "meaning": "домашнє завдання (мн.) · іспит · зустріч / нарада"
+        },
+        {
+          "term": "limpiar · ordenar · sacar la basura",
+          "meaning": "прибирати · наводити лад · виносити сміття"
+        },
+        {
+          "term": "pagar · reservar",
+          "meaning": "платити · бронювати"
+        },
+        {
+          "term": "llegar puntual · apagar el móvil",
+          "meaning": "приходити вчасно · вимкнути телефон"
+        },
+        {
+          "term": "fumar · prohibido/a",
+          "meaning": "палити · заборонений"
+        },
+        {
+          "term": "el permiso · la multa",
+          "meaning": "дозвіл · штраф"
+        },
+        {
+          "term": "entre semana",
+          "meaning": "у будні дні (з понеділка по п’ятницю)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Заповніть пропуск (загальне правило): «Para entrar en el avión ___ presentar el pasaporte.»",
+      "options": [
+        "tienes que",
+        "hay que",
+        "debes que",
+        "se puede"
+      ],
+      "answer": 1,
+      "why": "Для універсального правила в аеропорту без конкретної особи вживаємо безособове «hay que»."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Mañana nosotros ___ ir a una reunión muy importante.»",
+      "options": [
+        "tenemos que",
+        "hay que",
+        "tenemos",
+        "debemos que"
+      ],
+      "answer": 0,
+      "why": "Особиста необхідність із підметом «nosotros» вимагає «tenemos que» + інфінітив."
+    },
+    {
+      "prompt": "Оберіть правильну дружню пораду: «Si estás cansado, ___ descansar un poco y beber agua.»",
+      "options": [
+        "debes que",
+        "hay que",
+        "debes",
+        "tienes"
+      ],
+      "answer": 2,
+      "why": "«deber + інфінітив» (БЕЗ «que»!) природно виражає дружню пораду: «debes descansar»."
+    },
+    {
+      "prompt": "Оберіть форму для групи студентів в Іспанії: «¿A qué hora ___ llegar vosotros al examen de español?»",
+      "options": [
+        "tenéis que",
+        "hay que",
+        "tenéis",
+        "tienen que"
+      ],
+      "answer": 0,
+      "why": "Для підмета «vosotros» форма «tener que» — це «tenéis que» (із тильдою на «é» і обов’язковим «que»)."
+    },
+    {
+      "prompt": "Оберіть правильний варіант заборони: «En esta sala ___ hacer fotos; mira el cartel de la puerta.»",
+      "options": [
+        "no tienes que",
+        "no se puede",
+        "prohibido no",
+        "no hay"
+      ],
+      "answer": 1,
+      "why": "Громадську заборону виражає «no se puede + інфінітив». «No tienes que» означало б «тобі не обов’язково»."
+    },
+    {
+      "prompt": "Яка табличка-заборона написана граматично правильно?",
+      "options": [
+        "Prohibida fumar en el restaurante.",
+        "Prohibidos fumar en el restaurante.",
+        "Prohibido fumando en el restaurante.",
+        "Prohibido fumar en el restaurante."
+      ],
+      "answer": 3,
+      "why": "Перед інфінітивом слово «Prohibido» завжди залишається незмінним у чоловічому роді однини: «Prohibido fumar»."
+    },
+    {
+      "prompt": "У чому змістова різниця між «No tienes que trabajar hoy» та «No debes beber tanto café»?",
+      "options": [
+        "Обидва речення виражають сувору заборону.",
+        "«No tienes que» — порада, а «no debes» — відсутність необхідності.",
+        "«No tienes que» означає відсутність обов’язку («не обов’язково»), а «no debes» — пораду проти («не слід»).",
+        "«No tienes que» вживається лише в музеях."
+      ],
+      "answer": 2,
+      "why": "Заперечення змінює відтінок: «no tener que» = немає потреби/обов’язку, тоді як «no deber» = порада не робити цього."
+    }
+  ],
+  "mission": {
+    "title": "Мої справи на тиждень і правила мого дому",
+    "prompt": "Напишіть два короткі списки іспанською (разом 7–9 речень) і прочитайте їх уголос. Частина 1 (4–5 речень): ваші особисті обов’язки на цей тиждень із tener que (мінімум двічі, включно з 1 запереченням no tengo que і 1 зворотним дієсловом) плюс 1 порада собі (debo…). Частина 2 (3–4 речення): правила вашої квартири, школи або офісу з використанням hay que, se puede, no se puede та (<code>está</code>) prohibido + infinitivo.",
+    "criteria": [
+      "У Частині 1 вжито tener que (мінімум двічі), заперечення відсутності потреби (no tengo que), 1 зворотне дієслово (me tengo que… / tengo que …me) та пораду через debo без зайвого que.",
+      "У Частині 2 правильно використано безособове hay que (без особистого підмета!), se puede, no se puede та незмінне (está) prohibido + infinitivo.",
+      "Усі дієслова після модальних та безособових конструкцій стоять в інфінітиві, а невивчені часи чи заперечний імператив не використовуються."
+    ]
+  }
+}

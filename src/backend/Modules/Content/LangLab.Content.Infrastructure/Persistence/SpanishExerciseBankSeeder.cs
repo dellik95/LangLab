@@ -1,3 +1,4 @@
+using LangLab.Content.Application.Import;
 using System.Text.Json;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
@@ -16,7 +17,8 @@ public static class SpanishExerciseBankSeeder
 {
     private static readonly JsonSerializerOptions JsonOpts = new(JsonSerializerDefaults.Web);
 
-    public static async Task<int> SeedAsync(ContentDbContext dbContext, CancellationToken cancellationToken = default)
+    public static async Task<int> SeedAsync(ContentDbContext dbContext, CancellationToken cancellationToken = default,
+        IReadOnlyList<ImportLesson>? package = null)
     {
         var existingByKey = await dbContext.Exercises
             .AsNoTracking()
@@ -29,7 +31,7 @@ public static class SpanishExerciseBankSeeder
             .Select(le => le.ExerciseId)
             .ToHashSetAsync(cancellationToken);
 
-        var publishedLessonIdsByLevel = await (
+        var publishedLessonIdsByLevel = package is null ? await (
             from l in dbContext.Lessons.AsNoTracking()
             join m in dbContext.Modules.AsNoTracking() on l.ModuleId equals m.Id
             join c in dbContext.Courses.AsNoTracking() on m.CourseId equals c.Id
@@ -38,7 +40,8 @@ public static class SpanishExerciseBankSeeder
                   m.Status == PublicationStatus.Published &&
                   l.Status == PublicationStatus.Published
             orderby c.LevelCode, m.Position, l.Position
-            select new { c.LevelCode, l.Id }).ToListAsync(cancellationToken);
+            select new { c.LevelCode, l.Id }).ToListAsync(cancellationToken)
+            : package.Where(l => l.Published).Select(l => new { l.LevelCode, l.Id }).ToList();
 
         var a1Lessons = publishedLessonIdsByLevel.Where(x => x.LevelCode == "A1").Select(x => x.Id).ToArray();
         var a2Lessons = publishedLessonIdsByLevel.Where(x => x.LevelCode == "A2").Select(x => x.Id).ToArray();
@@ -50,7 +53,8 @@ public static class SpanishExerciseBankSeeder
         for (var i = 0; i < seeds.Count; i++)
         {
             var seed = seeds[i];
-            var targetPool = seed.LevelCode == "A2" && a2Lessons.Length > 0 ? a2Lessons : a1Lessons;
+            var targetPool = seed.LevelCode == "A2" ? a2Lessons : a1Lessons;
+            if (package is not null && targetPool.Length == 0) continue;
             Guid? targetLessonId = targetPool.Length > 0 ? targetPool[i % targetPool.Length] : null;
 
             if (existingByKey.TryGetValue(seed.SourceKey, out var existingId))
@@ -101,7 +105,7 @@ public static class SpanishExerciseBankSeeder
             }
         }
 
-        if (addedCount > 0 || linkedCount > 0)
+        if (package is null && (addedCount > 0 || linkedCount > 0))
         {
             await dbContext.SaveChangesAsync(cancellationToken);
         }

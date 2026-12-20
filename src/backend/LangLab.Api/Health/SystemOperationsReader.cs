@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Options;
 using System.Data.Common;
 using System.Diagnostics;
 using LangLab.Ai.Contracts;
@@ -15,7 +16,7 @@ public sealed class SystemOperationsReader(
     ICatalogStatistics catalog,
     IAiOperations ai,
     OptionalDependencyChecks optional,
-    IConfiguration config,
+    IOptions<MediaOptions> media,
     IClock clock)
 {
     private const string Database = "SQL Server";
@@ -78,7 +79,7 @@ public sealed class SystemOperationsReader(
     public async Task<SystemStorageSnapshotDto> GetStorageAsync(CancellationToken ct)
     {
         ct.ThrowIfCancellationRequested();
-        var mediaDir = LocalMediaStorageService.ResolveRootPath(config);
+        var mediaDir = media.Value.LocalStoragePath;
         var (mediaBytes, mediaFiles) = MediaStorageUsage.Measure(mediaDir, ct);
         var identityCounts = await identity.GetCountsAsync(ct);
         var catalogCounts = await catalog.GetCountsAsync(ct);

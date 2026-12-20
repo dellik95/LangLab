@@ -1,3 +1,5 @@
+using LangLab.Content.Application.Import;
+using LangLab.Content.Infrastructure.Import;
 using System.Text.Json;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Infrastructure;
@@ -67,16 +69,13 @@ if (!string.IsNullOrWhiteSpace(sqlAccessToken))
 
 services.AddScoped<IContentImportRepository, EfContentImportRepository>();
 services.AddScoped<ContentImportEngine>();
-services.AddScoped<LessonAssetsEnricher>();
-services.AddSingleton<IContentSourceAdapter, SpanishLessonsAdapter>();
+services.AddSingleton<IContentPackageReader, SpanishLessonsReader>();
 
 await using var provider = services.BuildServiceProvider();
 await using var scope = provider.CreateAsyncScope();
 
 var engine = scope.ServiceProvider.GetRequiredService<ContentImportEngine>();
-var adapters = scope.ServiceProvider.GetServices<IContentSourceAdapter>();
-var adapter = adapters.FirstOrDefault(a => string.Equals(a.AdapterName, options.Adapter, StringComparison.OrdinalIgnoreCase))
-    ?? throw new InvalidOperationException($"Unknown adapter '{options.Adapter}'.");
+var reader = scope.ServiceProvider.GetRequiredService<IContentPackageReader>();
 
 var normalizedLevel = string.IsNullOrWhiteSpace(options.Level) ||
                       string.Equals(options.Level.Trim(), "all", StringComparison.OrdinalIgnoreCase)
@@ -84,22 +83,15 @@ var normalizedLevel = string.IsNullOrWhiteSpace(options.Level) ||
     : options.Level.Trim().ToUpperInvariant();
 
 var report = await engine.RunAsync(
-    adapter,
+    reader,
     options.SourcePath,
     options.TargetLanguage,
     options.DryRun,
     options.Publish,
     normalizedLevel);
 
-LessonEnrichmentReport? enrichment = null;
-if (!options.DryRun && report.Errors.Count == 0)
-{
-    var enricher = scope.ServiceProvider.GetRequiredService<LessonAssetsEnricher>();
-    enrichment = await enricher.EnrichAsync(options.TargetLanguage, normalizedLevel);
-}
-
 Console.WriteLine(JsonSerializer.Serialize(
-    new { import = report, enrichment },
+    report,
     new JsonSerializerOptions { WriteIndented = true }));
 
 return report.Errors.Count == 0 ? 0 : 2;
@@ -108,7 +100,6 @@ static CliOptions ParseArgs(string[] cliArgs)
 {
     string? source = null;
     var targetLanguage = DefaultLocales.Spanish;
-    var adapter = ImportConstants.SpanishLessonsAdapterName;
     string? level = null;
     var dryRun = false;
     var publish = false;
@@ -123,9 +114,6 @@ static CliOptions ParseArgs(string[] cliArgs)
                 break;
             case "--target-language" when i + 1 < cliArgs.Length:
                 targetLanguage = cliArgs[++i];
-                break;
-            case "--adapter" when i + 1 < cliArgs.Length:
-                adapter = cliArgs[++i];
                 break;
             case "--level" when i + 1 < cliArgs.Length:
                 level = cliArgs[++i];
@@ -142,13 +130,12 @@ static CliOptions ParseArgs(string[] cliArgs)
         }
     }
 
-    return new CliOptions(source, targetLanguage, adapter, level, dryRun, publish, connection);
+    return new CliOptions(source, targetLanguage, level, dryRun, publish, connection);
 }
 
 internal sealed record CliOptions(
     string? SourcePath,
     string TargetLanguage,
-    string Adapter,
     string? Level,
     bool DryRun,
     bool Publish,

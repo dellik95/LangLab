@@ -1,3 +1,5 @@
+using LangLab.BuildingBlocks.Infrastructure.Caching;
+using Microsoft.Extensions.Options;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Content.Application;
 using LangLab.Content.Application.AdminCourses;
@@ -37,10 +39,8 @@ using LangLab.Content.Infrastructure.Taxonomy;
 using LangLab.Content.Infrastructure.Teams;
 using LangLab.Identity.Contracts.Privacy;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
 
 namespace LangLab.Content.Infrastructure;
 
@@ -52,15 +52,26 @@ public static class DependencyInjection
         services.AddScoped<IPublicDemoReader, CatalogOperations>();
         services.AddScoped<ICatalogStatistics, CatalogOperations>();
         services.AddScoped<ILessonIndexSource, CatalogOperations>();
-        services.Configure<SpeechOptions>(configuration.GetSection(SpeechOptions.SectionName));
-        services.AddHttpClient(SpeechAudioProvider.HttpClientName, client => client.Timeout = TimeSpan.FromSeconds(20));
+        services.AddOptionsWithValidateOnStart<MediaOptions, ValidateMediaOptions>()
+            .Bind(configuration.GetSection(MediaOptions.SectionName));
+        services.AddOptionsWithValidateOnStart<SpeechOptions, ValidateSpeechOptions>()
+            .Bind(configuration.GetSection(SpeechOptions.SectionName))
+            .Configure(options =>
+            {
+                options.BlobConnectionString = configuration.GetConnectionString("SpeechBlobs");
+                options.StorageAccountName = configuration["Storage:AccountName"];
+            });
+        services.AddHttpClient(SpeechAudioProvider.HttpClientName, (sp, client) =>
+            client.Timeout = TimeSpan.FromSeconds(sp.GetRequiredService<IOptions<SpeechOptions>>().Value.TimeoutSeconds));
         services.AddSingleton<ISpeechAvailabilityCache, SpeechAvailabilityCache>();
         services.AddScoped<ISpeechAudioProvider, SpeechAudioProvider>();
         services.AddScoped<ISpeechCatalogReader, SpeechCatalogReader>();
         services.AddContentApplication();
         services.AddScoped<ILanguageRegistryReader, LanguageRegistryReader>();
-        services.AddSingleton(sp => new CatalogCache(configuration, sp.GetRequiredService<HybridCache>(),
-            sp.GetRequiredService<ILogger<CatalogCache>>()));
+        services.AddOptionsWithValidateOnStart<CatalogCacheOptions, ValidateRedisGenerationOptions<CatalogCacheOptions>>()
+            .Bind(configuration.GetSection(CatalogCacheOptions.SectionName))
+            .Configure(o => o.ConnectionString = configuration.GetConnectionString("Redis"));
+        services.AddSingleton<CatalogCache>();
         services.AddScoped<IPrivatePracticeSessionLauncher, PrivatePracticeSessionLauncher>();
         services.AddSingleton<ISpeechBlobStore, AzureSpeechBlobStore>();
         services.AddScoped<ISpeechAudioCacheStore, EfSpeechAudioCacheStore>();

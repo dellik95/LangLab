@@ -18,7 +18,7 @@ export function toProfileDraft(profile?: UserProfileDto) {
     theme: profile?.theme ?? 'System',
     timezone: profile?.timezone ?? '',
     levelCode: profile?.activeLanguageProfile.levelCode ?? '',
-    dailyMinutes: profile ? String(profile.activeLanguageProfile.dailyMinutes) : '',
+    dailyGoalPoints: profile ? String(profile.activeLanguageProfile.dailyGoalPoints) : '',
   };
 }
 
@@ -32,7 +32,7 @@ export function toProfileRequest(draft: ProfileDraft, base: ProfileDraft, expect
     theme: draft.theme,
     timezone: draft.timezone.trim(),
     levelCode: draft.levelCode !== base.levelCode ? draft.levelCode || undefined : undefined,
-    dailyMinutes: draft.dailyMinutes && draft.dailyMinutes !== base.dailyMinutes ? Number(draft.dailyMinutes) : undefined,
+    dailyGoalPoints: draft.dailyGoalPoints && draft.dailyGoalPoints !== base.dailyGoalPoints ? Number(draft.dailyGoalPoints) : undefined,
   };
 }
 

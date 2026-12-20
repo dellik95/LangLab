@@ -1,5 +1,7 @@
 extern alias Importer;
 
+using LangLab.Content.Application.Import;
+using LangLab.Content.Infrastructure.Import;
 using DotNet.Testcontainers.Builders;
 using LangLab.Ai.Application.Retrieval;
 using LangLab.Ai.Domain.Constants;
@@ -21,6 +23,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 using Testcontainers.MsSql;
+using Microsoft.Extensions.Options;
 using Xunit;
 
 namespace LangLab.Api.Tests;
@@ -28,6 +31,64 @@ namespace LangLab.Api.Tests;
 [Trait(TestCategories.Category, TestCategories.Integration)]
 public sealed class ContentImportTransactionTests
 {
+    [Fact]
+    public async Task Package_images_are_scoped_to_references_and_commit_with_the_course()
+    {
+        await using var sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
+        await sql.StartAsync();
+        var options = new DbContextOptionsBuilder<ContentDbContext>().UseSqlServer(sql.GetConnectionString(),
+            builder => builder.MigrationsHistoryTable(ContentSchema.MigrationsHistoryTable, ContentSchema.Name)).Options;
+        await using var db = new ContentDbContext(options);
+        await db.Database.MigrateAsync();
+        var services = new ServiceCollection().AddLogging();
+        services.AddHybridCache();
+        await using var provider = services.BuildServiceProvider();
+        var cache = provider.GetRequiredService<HybridCache>();
+        await using var catalog = new CatalogCache(Options.Create(new CatalogCacheOptions()),
+            cache, NullLogger<CatalogCache>.Instance);
+        var directory = Directory.CreateTempSubdirectory("langlab-package-");
+        try
+        {
+            var images = directory.CreateSubdirectory(Path.Combine("public", "images"));
+            var path = Path.Combine(images.FullName, "cover.png");
+            var bytes = Convert.FromBase64String("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAFgQIAK+LOmwAAAABJRU5ErkJggg==");
+            await File.WriteAllBytesAsync(path, bytes);
+            await File.WriteAllTextAsync(Path.Combine(images.FullName, "unrelated.png"), "unrelated");
+
+            Task<ImportSummaryReport> Import(ContentDbContext context, bool preview = false) =>
+                new ContentImportEngine(new EfContentImportRepository(context, catalog),
+                    new TargetLanguageValidator(new LanguageRegistryReader(context, cache)), TimeProvider.System)
+                    .RunAsync(new Package(false, "/images/cover.png"), directory.FullName, SpanishLanguageSeed.Code, preview);
+
+            var preview = await Import(db, true);
+            Assert.Empty(preview.Errors);
+            Assert.Equal(1, preview.CreatedImages);
+            Assert.Empty(await db.MediaAssets.ToListAsync());
+            await using var failed = new ContentDbContext(new DbContextOptionsBuilder<ContentDbContext>(options)
+                .AddInterceptors(new FailAfterSave()).Options);
+            await Assert.ThrowsAsync<IOException>(() => Import(failed));
+            Assert.Empty(await db.Courses.ToListAsync());
+            Assert.Empty(await db.MediaAssets.ToListAsync());
+
+            var applied = await Import(db);
+            Assert.Empty(applied.Errors);
+            Assert.Equal(preview.Decisions, applied.Decisions);
+            Assert.Equal(preview.CreatedImages, applied.CreatedImages);
+            var original = await db.MediaAssets.AsNoTracking().SingleAsync();
+            Assert.Equal(original.Id, (await db.Courses.AsNoTracking().SingleAsync()).CoverAssetId);
+            Assert.Equal(0, (await Import(db)).CreatedImages);
+
+            await File.WriteAllBytesAsync(path, [.. bytes, 1]);
+            Assert.Equal(1, (await Import(db)).CreatedImages);
+            Assert.NotEqual(original.Id, (await db.Courses.AsNoTracking().SingleAsync()).CoverAssetId);
+            Assert.Equal(2, await db.MediaAssets.CountAsync());
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
+    }
+
     [Fact]
     public async Task Reorder_rolls_back_after_first_save_and_rejects_a_stale_plan()
     {
@@ -43,7 +104,7 @@ public sealed class ContentImportTransactionTests
         services.AddLogging().AddHybridCache();
         await using var provider = services.BuildServiceProvider();
         var cache = provider.GetRequiredService<HybridCache>();
-        var catalog = new CatalogCache(new ConfigurationBuilder().Build(), cache, NullLogger<CatalogCache>.Instance);
+        var catalog = new CatalogCache(Options.Create(new CatalogCacheOptions()), cache, NullLogger<CatalogCache>.Instance);
         Task<ImportSummaryReport> Import(ContentDbContext db, bool swap = true) =>
             new ContentImportEngine(new EfContentImportRepository(db, catalog),
                 new TargetLanguageValidator(new LanguageRegistryReader(db, cache)), TimeProvider.System)
@@ -89,7 +150,9 @@ public sealed class ContentImportTransactionTests
         services.AddHybridCache();
         await using var provider = services.BuildServiceProvider();
         var cache = provider.GetRequiredService<HybridCache>();
-        await using var catalog = new CatalogCache(config, cache, NullLogger<CatalogCache>.Instance);
+        await using var catalog = new CatalogCache(
+            Options.Create(new CatalogCacheOptions { ConnectionString = config.GetConnectionString("Redis") }),
+            cache, NullLogger<CatalogCache>.Instance);
         ContentDbContext Content(params IInterceptor[] interceptors) => new(
             new DbContextOptionsBuilder<ContentDbContext>().UseSqlServer(connection,
                 s => s.MigrationsHistoryTable(ContentSchema.MigrationsHistoryTable, ContentSchema.Name))
@@ -226,16 +289,16 @@ public sealed class ContentImportTransactionTests
         }
     }
 
-    private sealed class Package(bool swap) : IContentSourceAdapter
+    private sealed class Package(bool swap, string? cover = null) : IContentPackageReader
     {
-        public string AdapterName => "test";
+        public string SourceName => "test";
         public Task<IReadOnlyList<ImportedCourseInput>> ReadAsync(string path, string language, CancellationToken ct = default)
         {
             ImportedModuleInput Module(string name, int position) =>
                 new(name, name, name, position, [new(name + "-lesson", name.ToLowerInvariant(), name, "", "Published theory for " + name, "", 1)]);
             return Task.FromResult<IReadOnlyList<ImportedCourseInput>>(
                 [new("course", "test-course", language, "uk", "CEFR", "A1", "Test", "Test",
-                    [Module("First", swap ? 2 : 1), Module("Second", swap ? 1 : 2)])]);
+                    [Module("First", swap ? 2 : 1), Module("Second", swap ? 1 : 2)], CoverUrl: cover)]);
         }
     }
 }

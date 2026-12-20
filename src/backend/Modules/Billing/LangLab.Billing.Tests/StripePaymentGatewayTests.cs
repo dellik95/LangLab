@@ -68,7 +68,6 @@ public sealed class StripePaymentGatewayTests
     [Theory]
     [InlineData("absent")]
     [InlineData("pending")]
-    [InlineData("legacy")]
     [InlineData("anonymized")]
     public async Task Portal_never_sends_unlinked_customers_to_Stripe(string scenario)
     {
@@ -80,7 +79,6 @@ public sealed class StripePaymentGatewayTests
             var reference = scenario switch
             {
                 "pending" => BillingCustomer.PendingReference(userId),
-                "legacy" => $"cus_{userId:N}"[..20],
                 _ => "cus_linked"
             };
             var customer = BillingCustomer.Create(userId, BillingProviders.Stripe, reference, "ES", null,
@@ -194,11 +192,12 @@ public sealed class StripePaymentGatewayTests
 
     [Theory]
     [InlineData("Stripe", "sk_test_offline", "whsec_offline", typeof(StripePaymentGateway))]
-    [InlineData("stripe", "sk_test_offline", " ", typeof(DisabledPaymentGateway))]
-    [InlineData("stripe", null, "whsec_offline", typeof(DisabledPaymentGateway))]
-    [InlineData("unsupported", "sk_test_offline", "whsec_offline", typeof(DisabledPaymentGateway))]
+    [InlineData("Disabled", null, "", typeof(DisabledPaymentGateway))]
+    [InlineData("stripe", "sk_test_offline", " ", null)]
+    [InlineData("stripe", null, "whsec_offline", null)]
+    [InlineData("unsupported", "sk_test_offline", "whsec_offline", null)]
     public void Billing_requires_Stripe_credentials_and_a_webhook_secret(
-        string provider, string? secretKey, string webhookSecret, Type expectedGateway)
+        string provider, string? secretKey, string webhookSecret, Type? expectedGateway)
     {
         var config = new ConfigurationBuilder()
             .AddInMemoryCollection(new Dictionary<string, string?>
@@ -212,6 +211,14 @@ public sealed class StripePaymentGatewayTests
 
         var services = new ServiceCollection();
         services.AddBillingModule(config);
+        using var providerServices = services.BuildServiceProvider();
+        var options = providerServices.GetRequiredService<IOptions<BillingOptions>>();
+        if (expectedGateway is null)
+        {
+            Assert.Throws<OptionsValidationException>(() => options.Value);
+            return;
+        }
+        Assert.Equal(provider, options.Value.Provider);
         var registration = Assert.Single(services, d => d.ServiceType == typeof(IPaymentGateway));
         Assert.Equal(expectedGateway, registration.ImplementationType);
         var stripeEnabled = expectedGateway == typeof(StripePaymentGateway);
@@ -235,7 +242,7 @@ public sealed class StripePaymentGatewayTests
 
         var userId = Guid.NewGuid();
         await repo.AddCustomerAsync(BillingCustomer.Create(userId, "stripe", BillingCustomer.PendingReference(userId), "ES", null, "Maria", "maria@langlab.local", now));
-        var pendingSub = Subscription.CreatePending(userId, "premium", BillingCycle.Monthly, "stripe", "cs_test_life_1", now);
+        var pendingSub = Subscription.CreatePending(userId, "pro", BillingCycle.Monthly, "stripe", "cs_test_life_1", now);
         db.Subscriptions.Add(pendingSub);
         await db.SaveChangesAsync();
 
@@ -318,7 +325,7 @@ public sealed class StripePaymentGatewayTests
             }));
 
         await defaultGateway.CreateCheckoutSessionAsync(new PaymentGatewayCheckoutRequest(
-            Guid.CreateVersion7(), Guid.NewGuid(), "buyer@langlab.local", "Buyer", "premium", "Premium",
+            Guid.CreateVersion7(), Guid.NewGuid(), "test@example.com", "Buyer", "pro", "Pro",
             BillingCycle.Monthly, 999, "EUR", "UA", "http://localhost:5080/pricing/success", "http://localhost:5080/pricing/cancel", null));
 
         var defaultBody = handler.LastBody ?? string.Empty;
@@ -327,7 +334,7 @@ public sealed class StripePaymentGatewayTests
         Assert.Contains("billing_address_collection=auto", defaultBody);
         Assert.Contains("locale=auto", defaultBody);
         Assert.Contains("allow_promotion_codes=true", defaultBody);
-        Assert.Contains("customer_email=buyer%40langlab.local", defaultBody);
+        Assert.Contains("customer_email=test%40example.com", defaultBody);
         Assert.DoesNotContain("tax_id_collection", defaultBody);
         Assert.DoesNotContain("phone_number_collection", defaultBody);
         Assert.DoesNotContain("consent_collection", defaultBody);
@@ -350,7 +357,7 @@ public sealed class StripePaymentGatewayTests
             }));
 
         await customGateway.CreateCheckoutSessionAsync(new PaymentGatewayCheckoutRequest(
-            Guid.CreateVersion7(), Guid.NewGuid(), "buyer@langlab.local", "Buyer", "premium", "Premium",
+            Guid.CreateVersion7(), Guid.NewGuid(), "test@example.com", "Buyer", "pro", "Pro",
             BillingCycle.Monthly, 999, "EUR", "ES", "http://localhost:5080/pricing/success", "http://localhost:5080/pricing/cancel",
             null, ExistingExternalCustomerId: "cus_real_existing"));
 

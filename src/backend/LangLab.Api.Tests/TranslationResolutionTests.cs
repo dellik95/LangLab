@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
+using LangLab.Ai.Application.Translation;
 using LangLab.Ai.Contracts;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Infrastructure.Options;
@@ -63,11 +64,12 @@ public sealed class TranslationResolutionTests : IAsyncLifetime
             builder.UseSetting("Translation:CacheSeconds", "1");
             if (!live)
             {
-                builder.UseSetting("Translation:AllowTestProvider", "true");
+                builder.UseSetting("AI:Provider", "Mock");
                 builder.UseSetting("Translation:Azure:Key", "offline-test-key");
                 builder.UseSetting("Translation:Google:Project", "offline-project");
                 builder.ConfigureServices(services =>
                 {
+                    services.AddScoped<ITranslationProvider, AiTranslationProvider>();
                     services.AddSingleton<Google.Apis.Auth.OAuth2.ITokenAccess>(Google.Apis.Auth.OAuth2.GoogleCredential.FromAccessToken("offline"));
                     services.AddHttpClient("translation").ConfigurePrimaryHttpMessageHandler(() => cloud);
                 });
@@ -119,6 +121,46 @@ public sealed class TranslationResolutionTests : IAsyncLifetime
         using var response = await client.PostAsJsonAsync(Route, request);
         response.EnsureSuccessStatusCode();
         return (await response.Content.ReadFromJsonAsync<TranslationResultDto>())!;
+    }
+
+    [Fact]
+    public async Task Guest_moderation_and_deletion_are_isolated_from_other_browsers_and_signed_in_history()
+    {
+        const string route = "/api/public/demo/translate";
+        await using var app = CreateApp();
+        using var first = app.CreateClient();
+        using var second = app.CreateClient();
+        using var signedIn = await LoginAsync(app, "student");
+        using var scope = app.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<AiDbContext>();
+        var request = new PublicDemoTranslateRequest("good afternoon", "en", "es", "uk");
+        using var blocked = await first.PostAsJsonAsync(route, request with { Text = "csam" });
+        Assert.Equal(HttpStatusCode.BadRequest, blocked.StatusCode);
+        Assert.Equal(0, cloud.Calls);
+
+        async Task<Guid> Translate(HttpClient client, string text)
+        {
+            using var response = await client.PostAsJsonAsync(route, request with { Text = text });
+            response.EnsureSuccessStatusCode();
+            Assert.True(response.Headers.CacheControl?.NoStore);
+            return await db.TranslationEntries.AsNoTracking().Where(e => e.SourceText == text)
+                .Select(e => e.UserId).SingleAsync();
+        }
+
+        var guest = await Translate(first, "one");
+        var other = await Translate(second, "two");
+        var student = await Translate(signedIn, "three");
+        var identity = scope.ServiceProvider.GetRequiredService<IdentityDbContext>();
+        Assert.True(await identity.Users.AnyAsync(u => u.Id == student));
+        Assert.NotEqual(guest, other);
+        Assert.NotEqual(guest, student);
+        Assert.Equal(guest, await Translate(first, "four"));
+
+        using var deleted = await first.DeleteAsync(route);
+        Assert.Equal(HttpStatusCode.NoContent, deleted.StatusCode);
+        Assert.False(await db.TranslationEntries.AnyAsync(e => e.UserId == guest));
+        Assert.True(await db.TranslationEntries.AnyAsync(e => e.UserId == other));
+        Assert.True(await db.TranslationEntries.AnyAsync(e => e.UserId == student));
     }
 
     [Fact]

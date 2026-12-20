@@ -1,59 +1,55 @@
 using System.ClientModel;
+using System.ClientModel.Primitives;
 using Azure.AI.OpenAI;
 using Azure.Identity;
 using LangLab.Ai.Infrastructure.Options;
 using Microsoft.Extensions.AI;
-using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using OpenAI;
 
 namespace LangLab.Ai.Infrastructure.AgentFramework;
 
-/// <summary>
-/// Registers the provider-specific <see cref="IChatClient"/> in DI (AzureOpenAI or OpenAiCompatible)
-/// using <see cref="AiModelResolver"/> as the single source of truth for default model/deployment names.
-/// </summary>
 internal static class AiClientRegistration
 {
-    private const string DefaultLocalApiKey = "ollama";
-
-    internal static bool TryAddConfiguredChatClient(IServiceCollection services, AiGatewayOptions options)
+    internal static IChatClient CreateChatClient(IOptions<AiGatewayOptions> settings)
     {
-        var modelResolver = new AiModelResolver(options);
-        var defaultModel = modelResolver.ResolveDefaultModel();
+        var options = settings.Value;
+        return CreateClient(options, options.Chat!, chat: true)
+            .GetChatClient(options.DefaultModel).AsIChatClient();
+    }
 
-        if (string.Equals(options.Provider, "AzureOpenAI", StringComparison.OrdinalIgnoreCase)
-            && !string.IsNullOrWhiteSpace(options.AzureOpenAi.Endpoint))
+    internal static IEmbeddingGenerator<string, Embedding<float>> CreateEmbeddingGenerator(IOptions<AiGatewayOptions> settings)
+    {
+        var options = settings.Value;
+        var provider = options.Embeddings!;
+        return CreateClient(options, provider, chat: false)
+            .GetEmbeddingClient(provider.EmbeddingModel).AsIEmbeddingGenerator();
+    }
+
+    private static OpenAIClient CreateClient(AiGatewayOptions options, AiProviderOptions provider, bool chat)
+    {
+        var endpoint = new Uri(provider.Endpoint);
+        if (provider == options.AzureAI)
         {
-            var endpointUri = new Uri(options.AzureOpenAi.Endpoint);
-
-            services.AddSingleton<IChatClient>(_ =>
-            {
-                var azureClient = !string.IsNullOrWhiteSpace(options.AzureOpenAi.ApiKey)
-                    ? new AzureOpenAIClient(endpointUri, new ApiKeyCredential(options.AzureOpenAi.ApiKey))
-                    : new AzureOpenAIClient(endpointUri, new DefaultAzureCredential());
-                return azureClient.GetChatClient(defaultModel).AsIChatClient();
-            });
-            return true;
+            var azure = new AzureOpenAIClientOptions();
+            ConfigureTransport(azure, options, chat);
+            return string.IsNullOrWhiteSpace(provider.ApiKey)
+                ? new AzureOpenAIClient(endpoint, new DefaultAzureCredential(), azure)
+                : new AzureOpenAIClient(endpoint, new ApiKeyCredential(provider.ApiKey), azure);
         }
 
-        if (string.Equals(options.Provider, "OpenAiCompatible", StringComparison.OrdinalIgnoreCase)
-            && !string.IsNullOrWhiteSpace(options.OpenAiCompatible.Endpoint))
-        {
-            var endpointUri = new Uri(options.OpenAiCompatible.Endpoint);
-            var apiKey = string.IsNullOrWhiteSpace(options.OpenAiCompatible.ApiKey)
-                ? DefaultLocalApiKey
-                : options.OpenAiCompatible.ApiKey;
+        var client = new OpenAIClientOptions { Endpoint = endpoint };
+        ConfigureTransport(client, options, chat);
+        // Ollama allows unauthenticated local requests. The SDK still requires a credential.
+        var key = provider == options.Ollama && string.IsNullOrWhiteSpace(provider.ApiKey)
+            ? nameof(options.Ollama) : provider.ApiKey!;
+        return new OpenAIClient(new ApiKeyCredential(key), client);
+    }
 
-            services.AddSingleton<IChatClient>(_ =>
-            {
-                var openAiClient = new OpenAIClient(
-                    new ApiKeyCredential(apiKey),
-                    new OpenAIClientOptions { Endpoint = endpointUri });
-                return openAiClient.GetChatClient(defaultModel).AsIChatClient();
-            });
-            return true;
-        }
-
-        return false;
+    internal static void ConfigureTransport(ClientPipelineOptions client, AiGatewayOptions options, bool chat)
+    {
+        if (options.Timeout > 0) client.NetworkTimeout = TimeSpan.FromSeconds(options.Timeout);
+        // The chat policy checks tool side effects before retrying. Do not retry below that guard.
+        client.RetryPolicy = new ClientRetryPolicy(chat ? 0 : options.Retry.MaxRetries);
     }
 }

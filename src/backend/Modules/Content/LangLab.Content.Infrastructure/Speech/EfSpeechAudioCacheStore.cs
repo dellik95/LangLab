@@ -20,13 +20,12 @@ public sealed class EfSpeechAudioCacheStore(ContentDbContext dbContext, IClock? 
     public Task AbandonAsync(GenerationTicket ticket) => GenerationWork.AbandonAsync(dbContext, ticket);
 
     public async Task<CachedSpeechAudioDto?> FindByHashAsync(
-        string contentHash, string legacyHash, string provider,
+        string contentHash, string provider,
         CancellationToken cancellationToken = default)
     {
         var item = await dbContext.SpeechAudioAssets
             .AsNoTracking()
-            .Where(a => (a.ContentHash == contentHash || a.ContentHash == legacyHash) && a.Provider == provider && a.ByteSize > 0)
-            .OrderByDescending(a => a.ContentHash == contentHash)
+            .Where(a => a.ContentHash == contentHash && a.Provider == provider && a.ByteSize > 0)
             .Select(a => new CachedSpeechAudioDto(a.ContentHash, a.ContentType, a.AudioData))
             .FirstOrDefaultAsync(cancellationToken);
 

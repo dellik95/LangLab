@@ -13,7 +13,7 @@ describe('student dashboard sections', () => {
   it('keeps the active rewards and course when goals, mistakes and the study plan fail', async () => {
     const failed = () => throwError(() => new Error('offline'));
     const getDashboard = vi.fn((language: string) => of({
-      targetLanguage: language, rewards: { totalXp: 230, dailyGoalMinutes: 0 },
+      targetLanguage: language, rewards: { totalXp: 230, todayPoints: 0, dailyGoalPoints: 0 },
       continueLearning: { courseTitle: 'Course', courseSlug: 'one', lessonId: 'l', lessonTitle: 'Lesson ' + language },
       activeCourses: [], recentActivity: [], weeklyActivity: [],
     }));
@@ -26,7 +26,7 @@ describe('student dashboard sections', () => {
     ] });
     const signIn = (language: string) => TestBed.inject(SessionStore).setSession({
       accessToken: 'test', expiresAtUtc: '', user: {
-        id: 'student', email: 'test@example.com', displayName: 'Student', uiLocale: 'uk', planCode: 'premium',
+        id: 'student', email: 'test@example.com', displayName: 'Student', uiLocale: 'uk', planCode: 'pro',
         activeTargetLanguage: language, roles: ['Student'], onboardingCompleted: true,
       },
     });

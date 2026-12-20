@@ -27,7 +27,7 @@ public static partial class PracticeEndpoints
             }
 
             var context = await contextReader.GetAsync(userId, language, ct);
-            var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyMinutes);
+            var prefs = new StudentLearningPreferences(context.Timezone, context.ActiveTargetLanguage, context.DailyGoalPoints);
             var overview = await handler.HandleAsync(userId, prefs, ct);
             return Results.Ok(overview);
         })

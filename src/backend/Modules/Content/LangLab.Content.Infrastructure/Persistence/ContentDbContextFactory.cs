@@ -20,7 +20,7 @@ public sealed class ContentDbContextFactory : IDesignTimeDbContextFactory<Conten
     public ContentDbContext CreateDbContext(string[] args)
     {
         var optionsBuilder = new DbContextOptionsBuilder<ContentDbContext>();
-        var connectionString = Environment.GetEnvironmentVariable("LANGLAB_CONNECTION_STRING")
+        var connectionString = Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection")
             ?? DatabaseConfiguration.DesignTimeConnectionString;
 
         optionsBuilder.UseSqlServer(connectionString, sql =>

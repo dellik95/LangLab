@@ -1,0 +1,781 @@
+{
+  "place": "Toledo, España",
+  "heroImage": "/images/cities/toledo.webp",
+  "estimatedMinutes": 45,
+  "xpReward": 90,
+  "objectives": [
+    "Називати 18 повсякденних речей, гаджетів, дорожніх речей і подарунків у варіанті Іспанії (el <code>móvil</code>, el <code>portátil</code>, el cargador, los auriculares, la cartera, el paraguas, el recuerdo).",
+    "Правильно формулювати свої потреби за допомогою дієслова necesitar + іменник і necesitar + інфінітив без жодного зайвого прийменника.",
+    "Упевнено розрізняти 4 базові функції PARA рівня A1 (отримувач, мета + інфінітив, призначення предмета, крайній термін) та 4 базові функції POR (причина/подяка, ціна/обмін, канал зв’язку, частина доби).",
+    "Коректно поєднувати para/por із прийменниковими займенниками (para <code>mí</code>, para ti — ніколи *para yo / *para <code>tú</code>) і родом складних іменників (el paraguas → los paraguas, el reloj → los relojes).",
+    "Об’єднати всі навички Модуля 10 (L29–L31) у фінальному реалістичному сценарії покупок і подарунків в Іспанії."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Перші правила PARA проти POR на рівні A1 (матриця 4 + 4)",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-market-spain.webp",
+        "caption": "Крамниця подарунків, сувенірів і повсякденних речей в Іспанії: вчимося точно обирати між para та por.",
+        "altText": "Яскрава іспанська крамниця й ринок із сувенірами та товарами"
+      },
+      "notes": [
+        "Прийменники <code>para</code> і <code>por</code> часто перекладаються українською схожими словами («для», «за», «через»), проте в іспанській мові вони мають різну логіку. На рівні A1 не перевантажуйте себе винятками старших рівнів: зосередьтеся на 8 чітких базових функціях (4 для PARA і 4 для POR), які закривають 90 % повсякденних ситуацій.",
+        "<p>Обирайте PARA (стрілка ВПЕРЕД →), коли відповідаєте на запитання «Кому? Навіщо? Для чого призначено? До коли?»:</p><ol><li>Отримувач (<code>Este perfume es para mi madre</code>, <code>Tengo un regalo para ti</code>)</li><li>Мета дії — завжди <code>para + інфінітив </code>(<code>Necesito una maleta grande para viajar</code>)</li><li>Призначення предмета (<code>Busco una mochila para el portátil</code>, <code>Un cargador para el móvil</code>)</li><li>Крайній термін / дедлайн (<code>Necesito este regalo para mañana</code>, <code>El paquete es para el viernes</code>).</li></ol>",
+        "<p>Обирайте POR, коли йдеться про «Через що / За що? За яку ціну? Яким каналом? У яку частину доби?»:</p><ol><li>Причина й подяка (<code>¡Muchas gracias por tu ayuda!</code>, <code>Gracias por el regalo</code>, <code>Llevo paraguas por la lluvia</code>)</li><li>Ціна та обмін (<code>Compro estos auriculares por 25 euros</code>, <code>¿Puedo cambiar este reloj por el modelo negro?</code>)</li><li>Засіб / канал зв’язку зазвичай без артикля (<code>Hablo con mi hermana por teléfono</code>, <code>Envío el recibo por correo electrónico</code>)</li><li>Частина доби (<code>Estudio por la mañana y voy de compras por la tarde</code>).</li></ol><p><strong>Нагадування:</strong> знайомі <code>por favor</code> і <code>¿por qué? / porque</code> також належать до родини por!</p>",
+        "Граматичні деталі й типові помилки: після <code>para</code> і <code>por</code> завжди ставимо прийменникові займенники <code>mí</code> (з тильдою!) і <code>ti</code> (без тильди!) — <mark>НІКОЛИ</mark> <code>*para yo</code> чи <code>*para tú</code>. Порівняйте призначення й матеріал: <code>una mochila para el portátil</code> (призначення) проти <code>una cartera de piel</code> (матеріал). Українська мова тут чудово підказує: «для / щоб / на (термін)» → PARA; «дякую за / купити за (ціна) / по телефону / через дощ» → POR! Уникайте типових помилок: <code>*Muchas gracias para</code> (тільки <code>por</code>), <code>*Compro el perfume para 60 euros</code> (тільки <code>por</code>), <code>*Este libro es por mi madre</code> (тільки <code>para</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "#",
+            "PARA (стрілка вперед →)",
+            "Приклад із PARA",
+            "POR (причина, обмін, канал, час)",
+            "Приклад із POR"
+          ],
+          "rows": [
+            [
+              "1",
+              "Отримувач",
+              "Un reloj para mi padre.",
+              "Причина / Подяка",
+              "¡Gracias por el reloj!"
+            ],
+            [
+              "2",
+              "Мета (+ інфінітив)",
+              "Necesito auriculares para escuchar música.",
+              "Ціна / Обмін",
+              "Compro los auriculares por 25 euros."
+            ],
+            [
+              "3",
+              "Призначення предмета",
+              "Una mochila para el portátil.",
+              "Канал зв’язку",
+              "Envío el recibo por correo electrónico."
+            ],
+            [
+              "4",
+              "Крайній термін (дедлайн)",
+              "Necesito el regalo para mañana.",
+              "Частина доби",
+              "Hago compras por la tarde."
+            ]
+          ],
+          "readingColumns": [
+            2,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Compro esta cartera de piel por 45 euros para mi hermano.",
+          "Я купую цей шкіряний гаманець за 45 євро для свого брата.",
+          "",
+          ""
+        ],
+        [
+          "Muchas gracias por la tarjeta postal de Bilbao.",
+          "Дуже дякую за поштову листівку з Більбао.",
+          "",
+          ""
+        ],
+        [
+          "Necesito un paraguas pequeño para el viaje para mañana.",
+          "Мені потрібна маленька парасолька для поїздки на завтра (до завтра).",
+          "",
+          ""
+        ],
+        [
+          "¿Me envías la foto del regalo por correo electrónico por la tarde?",
+          "Надішлеш мені фото подарунка електронною поштою пополудні?",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Три найпоширеніші пастки PARA / POR",
+        "body": "1) Подяка завжди вимагає POR: <code>Gracias por tu ayuda</code> (ніколи <code>*gracias para</code>). 2) Ціна завжди вимагає POR: <code>por 25 euros</code> (ніколи <code>*para 25 euros</code>). 3) Після прийменників завжди вживайте <code>para mí / para ti</code> (ніколи <code>*para yo / *para tú</code>)."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Дієслово NECESITAR та особливості повсякденних іменників Іспанії",
+      "notes": [
+        "<p>У ситуаціях покупок і зборів у дорогу головним дієсловом потреби є правильне дієслово на <code>-ar</code> <code>necesitar</code> (потребувати / мені потрібно). Воно працює за двома простими формулами:</p><ol><li>necesitar + іменник (<code>Necesito un cargador nuevo</code>, <code>Necesitamos crema solar para la playa</code>)</li><li>necesitar + інфінітив (<code>Necesito comprar un regalo para mi padre</code>, <code>¿Necesitáis cambiar este portátil?</code>).</li></ol>",
+        "Головна граматична заборона для necesitar: між <code>necesitar</code> і наступним інфінітивом <mark>НІКОЛИ</mark> не ставиться жодного прийменника — ні <code>de</code>, ні <code>a</code>, ні <code>que</code>! Також не плутайте його з моделлю gustar: <code>necesitar</code> — звичайне особове дієслово, тому кажіть <code>Necesito un paraguas</code> (<mark>НІКОЛИ</mark> <code>*Me necesito un paraguas</code> чи <code>*Necesito de comprar</code>!).",
+        "<p>Чотири ключові особливості повсякденних іменників Іспанії:</p><ol><li><code>el paraguas</code> (парасолька) закінчується на <code>-as</code>, але це іменник ЧОЛОВІЧОГО РОДУ, який має однакову форму в однині й множині: <code>el paraguas → los paraguas</code> (тому <code>un paraguas negro</code>, ніколи <code>*una paraguas negra</code>!)</li><li><code>el portátil</code> (ноутбук) та <code>el móvil</code> (мобільний телефон) — стандартні живі слова в Іспанії (на відміну від латиноамериканських <code>la laptop</code> і <code>el celular</code>)</li><li><code>el reloj</code> (годинник) — чоловічого роду, множина <code>los relojes</code> <code>/reˈlo.xes/</code></li><li><code>la cartera</code> в Іспанії означає «гаманець», а велика сумка — <code>el bolso</code> чи рюкзак — <code>la mochila</code>.</li></ol>",
+        "Зверніть також увагу на наголос у дієслові <code>enviar</code> (надсилати): у теперішньому часі наголос падає на <code>í</code> у чотирьох формах «чобітка» — <code>envío, envías, envía, envían</code>, а у формах <code>enviamos, enviáis</code> літера <code>i</code> залишається без тильди!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "necesitar",
+            "+ іменник",
+            "+ інфінітив (без прийменника!)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "necesito",
+              "Necesito una maleta nueva.",
+              "Necesito comprar un regalo."
+            ],
+            [
+              "tú",
+              "necesitas",
+              "¿Necesitas un cargador?",
+              "¿Necesitas enviar una postal?"
+            ],
+            [
+              "él / ella / usted",
+              "necesita",
+              "Ana necesita unos auriculares.",
+              "Ana necesita pagar con tarjeta."
+            ],
+            [
+              "nosotros / nosotras",
+              "necesitamos",
+              "Necesitamos un paraguas.",
+              "Necesitamos buscar recuerdos."
+            ],
+            [
+              "vosotros / vosotras",
+              "necesitáis",
+              "¿Necesitáis crema solar?",
+              "¿Necesitáis cambiar el reloj?"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "necesitan",
+              "Mis padres necesitan las llaves.",
+              "Ellos necesitan viajar mañana."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Necesito comprar un regalo bonito para mi madre.",
+          "Мені потрібно купити гарний подарунок для мами.",
+          "",
+          ""
+        ],
+        [
+          "En Bilbao llueve a menudo: necesito un paraguas negro por la lluvia.",
+          "У Більбао часто йде дощ: мені потрібна чорна парасолька через дощ.",
+          "",
+          ""
+        ],
+        [
+          "¿Necesitáis crema solar para la playa o ya tenéis en casa?",
+          "Вам (друзі) потрібен сонцезахисний крем для пляжу чи у вас уже є вдома?",
+          "",
+          ""
+        ],
+        [
+          "Envío el recibo por correo electrónico.",
+          "Я надсилаю чек електронною поштою.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Чоловічий рід «el paraguas» і чистий інфінітив після «necesitar»",
+        "body": "Запам’ятайте подвійне правило: <code>el paraguas → los paraguas</code> завжди чоловічого роду (<code>un paraguas negro</code>), а після <code>necesitar</code> інфінітив іде напряму без <code>de</code> чи <code>a</code>: <code>Necesito comprar un paraguas</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник: повсякденні речі, електроніка й подарунки (18 слів)",
+      "notes": [
+        "Вивчіть 18 практичних слів для щоденного рюкзака, подорожей і покупок подарунків в Іспанії з артиклями, транскрипцією es-ES і прикладами.",
+        "Звертайте увагу на вимову міжзубного [θ] у <code>necesitar</code> <code>/ne.θe.siˈtaɾ/</code> та кінцевого [x] у <code>el reloj</code> <code>/reˈlox/</code> (множина <code>los relojes</code> <code>/reˈlo.xes/</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Español (з артиклем)",
+            "Українська",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la cartera",
+              "гаманець (Іспанія)",
+              "імен. ж. р.",
+              "/kaɾˈte.ɾa/",
+              "Esta cartera de piel cuesta 35 euros."
+            ],
+            [
+              "las llaves (одн. la llave)",
+              "ключі",
+              "імен. ж. мн.",
+              "/ˈʝa.βes/",
+              "Siempre llevo las llaves en la mochila."
+            ],
+            [
+              "el móvil",
+              "мобільний телефон (Іспанія)",
+              "імен. ч. р.",
+              "/ˈmo.βil/",
+              "Necesito una funda para el móvil."
+            ],
+            [
+              "el cargador",
+              "зарядний пристрій",
+              "імен. ч. р.",
+              "/kaɾ.ɣaˈðoɾ/",
+              "¿Tienes un cargador para este portátil?"
+            ],
+            [
+              "el portátil",
+              "ноутбук (Іспанія)",
+              "імен. ч. р.",
+              "/poɾˈta.til/",
+              "Este portátil cuesta 650 euros."
+            ],
+            [
+              "los auriculares",
+              "навушники",
+              "імен. ч. мн.",
+              "/aw.ɾi.kuˈla.ɾes/",
+              "Uso los auriculares para escuchar música."
+            ],
+            [
+              "la mochila",
+              "рюкзак",
+              "імен. ж. р.",
+              "/moˈtʃi.la/",
+              "Llevo el portátil en mi mochila azul."
+            ],
+            [
+              "la maleta",
+              "валіза",
+              "імен. ж. р.",
+              "/maˈle.ta/",
+              "Necesito una maleta grande para viajar."
+            ],
+            [
+              "el paraguas (мн. los paraguas)",
+              "парасолька",
+              "імен. ч. р.",
+              "/paˈɾa.ɣwas/",
+              "En Bilbao siempre llevo un paraguas."
+            ],
+            [
+              "el reloj (мн. los relojes)",
+              "годинник",
+              "імен. ч. р.",
+              "/reˈlox/",
+              "Compro un reloj elegante para mi padre."
+            ],
+            [
+              "el perfume",
+              "парфуми",
+              "імен. ч. р.",
+              "/peɾˈfu.me/",
+              "Este perfume es para mi hermana."
+            ],
+            [
+              "el libro",
+              "книжка",
+              "імен. ч. р.",
+              "/ˈli.βɾo/",
+              "Un buen libro es un regalo perfecto."
+            ],
+            [
+              "el regalo",
+              "подарунок",
+              "імен. ч. р.",
+              "/reˈɣa.lo/",
+              "Busco un regalo especial para mañana."
+            ],
+            [
+              "la tarjeta postal",
+              "поштова листівка",
+              "імен. ж. р.",
+              "/taɾˈxe.ta posˈtal/",
+              "Envío una tarjeta postal de Bilbao."
+            ],
+            [
+              "el recuerdo",
+              "сувенір, спогад",
+              "імен. ч. р.",
+              "/reˈkweɾ.ðo/",
+              "Compro un recuerdo de España para mis amigos."
+            ],
+            [
+              "la crema solar",
+              "сонцезахисний крем",
+              "імен. ж. р.",
+              "/ˈkɾe.ma soˈlaɾ/",
+              "Necesitamos crema solar para el verano."
+            ],
+            [
+              "necesitar",
+              "потребувати",
+              "дієсл.",
+              "/ne.θe.siˈtaɾ/",
+              "Necesito comprar auriculares nuevos."
+            ],
+            [
+              "enviar (envío, envías…)",
+              "надсилати, відправляти",
+              "дієсл.",
+              "/emˈbjaɾ/",
+              "Envío el recibo por correo electrónico."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Техніка й сувеніри в іспанському варіанті (es-ES)",
+        "body": "В Іспанії для мобільного телефону кажуть <code>el móvil</code>, для ноутбука — <code>el portátil</code>, а для сувеніра з подорожі — <code>el recuerdo</code> (буквально «спогад», хоча слово <code>suvenir</code> теж розуміють). Чек сьогодні часто пропонують надіслати <code>por correo electrónico</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 1: У крамниці подарунків у Старому місті (Casco Viejo, Більбао)",
+      "notes": [
+        "Дмитро обирає подарунок для мами на день народження та сувеніри для друзів з України у крамниці подарунків і сувенірів.",
+        "Простежте за живим контрастом <code>para mi madre / para mis amigos</code> (отримувач) проти <code>por 55 euros / por 2 euros / por 12 euros</code> (ціна), <code>por correo electrónico</code> (канал зв’язку) та <code>gracias por tu ayuda</code> (подяка)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dependienta",
+          "target": "¡Hola, buenos días! ¿Buscas un regalo o un recuerdo de Bilbao?",
+          "translation": "Привіт, доброго ранку! Ти шукаєш подарунок чи сувенір із Більбао?",
+          "note": "el regalo (подарунок) vs el recuerdo (сувенір)"
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "¡Hola! Busco varias cosas. Primero necesito un regalo para mi madre porque su cumpleaños es mañana.",
+          "translation": "Привіт! Я шукаю кілька речей. Спочатку мені потрібен подарунок для мами, бо завтра її день народження.",
+          "note": "necesito + іменник; para mi madre (отримувач)"
+        },
+        {
+          "speaker": "Dependienta",
+          "target": "¡Qué bien! ¿Qué prefieres? Tenemos carteras de piel, perfumes y relojes muy bonitos.",
+          "translation": "Як чудово! Чому ти надаєш перевагу? У нас є шкіряні гаманці, парфуми й дуже гарні годинники.",
+          "note": "множина el reloj → los relojes; de piel (шкіряні)"
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "¿Cuánto cuesta esta cartera roja y cuánto cuesta aquel reloj plateado?",
+          "translation": "Скільки коштує цей червоний гаманець і скільки коштує он той сріблястий годинник?",
+          "note": "вказівні esta (поруч) та aquel (далеко)"
+        },
+        {
+          "speaker": "Dependienta",
+          "target": "La cartera roja cuesta 48 euros y el reloj cuesta 130 euros. También tenemos este perfume por 55 euros.",
+          "translation": "Червоний гаманець коштує 48 євро, а годинник — 130 євро. Також у нас є ці парфуми за 55 євро.",
+          "note": "por 55 euros — прийменник por із ціною!"
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Me gusta mucho la cartera roja para mi madre. Además, necesito unas tarjetas postales y un recuerdo pequeño para mis amigos de Ucrania.",
+          "translation": "Мені дуже подобається червоний гаманець для моєї мами. Крім того, мені потрібні кілька поштових листівок і невеликий сувенір для моїх друзів з України.",
+          "note": "para mi madre, para mis amigos (отримувачі)"
+        },
+        {
+          "speaker": "Dependienta",
+          "target": "Aquí tienes las tarjetas postales por 2 euros cada una y estos recuerdos de Bilbao por 12 euros.",
+          "translation": "Ось поштові листівки по 2 євро кожна й ці сувеніри з Більбао за 12 євро.",
+          "note": "por 2 euros / por 12 euros (ціна/обмін)"
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Perfecto. Compro la cartera roja, tres tarjetas postales y dos recuerdos. ¿Se puede pagar con tarjeta?",
+          "translation": "Чудово. Я купую червоний гаманець, три листівки й два сувеніри. Можна заплатити карткою?",
+          "note": "повторення L30: <code>¿Se puede pagar con tarjeta?</code>"
+        },
+        {
+          "speaker": "Dependienta",
+          "target": "Sí, claro. En total son 78 euros. ¿Quieres el recibo en papel o por correo electrónico?",
+          "translation": "Так, звісно. Разом 78 євро. Тобі чек на папері чи електронною поштою?",
+          "note": "por correo <code>electrónico</code> — канал зв’язку без артикля"
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Por correo electrónico, por favor. ¡Muchas gracias por tu ayuda!",
+          "translation": "Електронною поштою, будь ласка. Дуже дякую за твою допомогу!",
+          "note": "gracias por tu ayuda — подяка завжди з por"
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "POR і PARA в одному реченні",
+        "body": "В іспанській обидва прийменники постійно стоять поруч: <code>Compro esta cartera por 48 euros (ціна → por) para mi madre (отримувач → para)</code>. Просто перевіряйте функцію кожного окремо!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 2: Збори в поїздку з подругою Нереєю",
+      "notes": [
+        "Дмитро та його подруга Нерея складають список потрібних речей для поїздки й домовляються піти за покупками пополудні.",
+        "Зверніть увагу на <code>necesito comprar</code> (без прийменника!), <code>para el portátil / para la playa</code> (призначення), <code>para escuchar música / para viajar</code> (мета + інфінітив), <code>por 95 euros</code> (ціна), <code>por la tarde</code> (частина доби) та <code>por teléfono</code> (канал зв’язку)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Nerea",
+          "target": "Dmytro, ¿qué necesitas comprar esta tarde para el viaje?",
+          "translation": "Дмитре, що тобі потрібно купити сьогодні вдень для поїздки?",
+          "note": "necesitas comprar (без прийменника!) + para el viaje (призначення)"
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Necesito una mochila nueva para el portátil y unos auriculares para escuchar música en el tren. También necesito un cargador nuevo porque mi cargador no funciona bien.",
+          "translation": "Мені потрібен новий рюкзак для ноутбука й навушники, щоб слухати музику в поїзді. Також мені потрібна нова зарядка, бо моя зарядка погано працює.",
+          "note": "para el <code>portátil</code> (призначення) + para escuchar (мета + інфінітив)"
+        },
+        {
+          "speaker": "Nerea",
+          "target": "¿Y tienes paraguas y crema solar?",
+          "translation": "А парасолька й сонцезахисний крем у тебе є?",
+          "note": "paraguas (ч. р.) і crema solar (ж. р.)"
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Tengo un paraguas negro en casa, pero necesito comprar crema solar para la playa. ¿Y tú necesitas algo?",
+          "translation": "У мене вдома є чорна парасолька, але мені потрібно купити сонцезахисний крем для пляжу. А тобі щось потрібно?",
+          "note": "un paraguas negro (чоловічий рід!); para la playa (призначення)"
+        },
+        {
+          "speaker": "Nerea",
+          "target": "Sí, necesito una maleta mediana para viajar el viernes. En la tienda del centro venden una maleta azul muy resistente por 95 euros.",
+          "translation": "Так, мені потрібна середня валіза, щоб подорожувати в п’ятницю. У магазині в центрі продають дуже міцну синю валізу за 95 євро.",
+          "note": "para viajar (мета) + por 95 euros (ціна)"
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "¡Qué buen precio! ¿Vamos a la tienda por la tarde, después de comer?",
+          "translation": "Яка хороша ціна! Підемо до магазину пополудні, після обіду?",
+          "note": "por la tarde — частина доби"
+        },
+        {
+          "speaker": "Nerea",
+          "target": "¡Vale, genial! Te llamo por teléfono a las cinco.",
+          "translation": "Добре, чудово! Я зателефоную тобі по телефону о п’ятій.",
+          "note": "por <code>teléfono</code> — канал зв’язку без артикля"
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Усі 8 функцій PARA і POR в обох діалогах",
+        "body": "Обидва діалоги зібрали всі 4 функції PARA (para mi madre, para viajar, para el <code>portátil</code>, para <code>mañana</code>) та всі 4 функції POR (gracias por tu ayuda, por 55 euros, por <code>teléfono</code> / correo <code>electrónico</code>, por la tarde). Перечитайте їх ще раз вголос, зупиняючись на кожному прийменнику!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la cartera / las llaves",
+      "el móvil / el cargador / el portátil",
+      "los auriculares",
+      "la mochila / la maleta",
+      "el paraguas (los paraguas)",
+      "el reloj (los relojes)",
+      "el perfume / el libro / el regalo",
+      "la tarjeta postal / el recuerdo",
+      "la crema solar",
+      "necesitar + іменник / інфінітив",
+      "para (отримувач, мета, призначення, дедлайн)",
+      "por (подяка, ціна, канал, частина доби)"
+    ],
+    "gaps": [
+      {
+        "prompt": "Este reloj negro es ___ mi padre.",
+        "solution": "para",
+        "accepted": [
+          "para"
+        ],
+        "hint": "<code>mi padre</code> — це отримувач подарунка.",
+        "explanation": "Отримувач подарунка завжди вимагає прийменника <code>para</code> (<code>para mi padre</code>)."
+      },
+      {
+        "prompt": "¡Muchas gracias ___ el regalo, es precioso!",
+        "solution": "por",
+        "accepted": [
+          "por"
+        ],
+        "hint": "Який прийменник завжди стоїть у сталій формулі подяки після <code>gracias</code>?",
+        "explanation": "Подяка й причина завжди вимагають <code>por</code> (<code>gracias por el regalo</code>)."
+      },
+      {
+        "prompt": "Compro estos auriculares nuevos ___ 30 euros.",
+        "solution": "por",
+        "accepted": [
+          "por"
+        ],
+        "hint": "<code>30 euros</code> — це ціна (обмін грошей на товар).",
+        "explanation": "Ціна та обмін завжди передаються через прийменник <code>por</code> (<code>por 30 euros</code>)."
+      },
+      {
+        "prompt": "Necesito una maleta grande ___ viajar el lunes.",
+        "solution": "para",
+        "accepted": [
+          "para"
+        ],
+        "hint": "Після пропуску йде інфінітив <code>viajar</code> — це мета покупки валізи.",
+        "explanation": "Мета дії з інфінітивом завжди вимагає <code>para</code> (<code>para viajar</code>)."
+      },
+      {
+        "prompt": "Envío el recibo ___ correo electrónico.",
+        "solution": "por",
+        "accepted": [
+          "por"
+        ],
+        "hint": "<code>correo electrónico</code> — це засіб / канал зв’язку.",
+        "explanation": "Канал зв’язку завжди вживається з <code>por</code> без артикля (<code>por correo electrónico</code>, <code>por teléfono</code>)."
+      },
+      {
+        "prompt": "Esta tarjeta postal es para ___, ¿verdad? (я)",
+        "solution": "mí",
+        "accepted": [
+          "mí"
+        ],
+        "hint": "Яка форма особового займенника «я» ставиться після прийменника <code>para</code>? Не забудьте тильду!",
+        "explanation": "Після прийменників <code>yo</code> перетворюється на <code>mí</code> з обов’язковою тильдою (<code>para mí</code>)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Пополудні мені потрібно купити рюкзак для ноутбука.",
+        "solution": "Por la tarde necesito comprar una mochila para el portátil.",
+        "accepted": [
+          "Por la tarde necesito comprar una mochila para el portátil.",
+          "Por la tarde, necesito comprar una mochila para el portátil.",
+          "Necesito comprar una mochila para el portátil por la tarde."
+        ],
+        "hint": "Частина доби (<code>por la tarde</code>), <code>necesitar + інфінітив</code> без прийменника, призначення (<code>para el portátil</code>).",
+        "explanation": "<code>Por la tarde necesito comprar una mochila para el portátil.</code> — поєднує <code>por la tarde</code>, <code>necesito comprar</code> і <code>para el portátil</code>."
+      },
+      {
+        "prompt": "Дуже дякую за шкіряний гаманець і парфуми!",
+        "solution": "¡Muchas gracias por la cartera de piel y el perfume!",
+        "accepted": [
+          "¡Muchas gracias por la cartera de piel y el perfume!",
+          "Muchas gracias por la cartera de piel y el perfume.",
+          "Muchas gracias por la cartera de piel y el perfume!",
+          "¡Muchas gracias por la cartera de cuero y el perfume!",
+          "Muchas gracias por la cartera de cuero y el perfume."
+        ],
+        "hint": "Подяка бере <code>por</code> (<code>gracias por</code>); в Іспанії гаманець — <code>la cartera</code>, шкіряний — <code>de piel</code>.",
+        "explanation": "<code>Muchas gracias por la cartera de piel y el perfume.</code> — подяка завжди вимагає <code>por</code>."
+      },
+      {
+        "prompt": "Я купую цей годинник за 120 євро для свого батька.",
+        "solution": "Compro este reloj por 120 euros para mi padre.",
+        "accepted": [
+          "Compro este reloj por 120 euros para mi padre.",
+          "Compro este reloj por ciento veinte euros para mi padre."
+        ],
+        "hint": "Ціна → <code>por 120 euros</code>; отримувач → <code>para mi padre</code>; <code>el reloj</code> — чоловічого роду.",
+        "explanation": "<code>Compro este reloj por 120 euros para mi padre.</code> — чіткий контраст ціни (<code>por</code>) та отримувача (<code>para</code>)."
+      },
+      {
+        "prompt": "Мені потрібно купити чорну парасольку для поїздки до завтра.",
+        "solution": "Necesito comprar un paraguas negro para el viaje para mañana.",
+        "accepted": [
+          "Necesito comprar un paraguas negro para el viaje para mañana."
+        ],
+        "hint": "<code>necesito comprar</code> без <code>de</code>; <code>el paraguas</code> — чоловічого роду (<code>un paraguas negro</code>); призначення і дедлайн → <code>para</code>.",
+        "explanation": "<code>Necesito comprar un paraguas negro para el viaje para mañana.</code> — чоловічий рід <code>un paraguas negro</code> + дві функції <code>para</code>."
+      },
+      {
+        "prompt": "Цей сувенір для тебе, а навушники для мене.",
+        "solution": "Este recuerdo es para ti y los auriculares son para mí.",
+        "accepted": [
+          "Este recuerdo es para ti y los auriculares son para mí.",
+          "Este recuerdo es para ti, y los auriculares son para mí."
+        ],
+        "hint": "Отримувач → <code>para ti</code> (без тильди!) і <code>para mí</code> (з тильдою!).",
+        "explanation": "<code>Este recuerdo es para ti y los auriculares son para mí.</code> — <code>ti</code> без тильди, <code>mí</code> з обов’язковою тильдою."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Матриця A1: PARA (4 функції) проти POR (4 функції) і NECESITAR",
+      "items": [
+        {
+          "term": "PARA — отримувач (para mi madre / para mí / para ti)",
+          "meaning": "для кого призначений подарунок чи річ (із mí з тильдою, ti без тильди)"
+        },
+        {
+          "term": "PARA + інфінітив (para viajar / para escuchar música)",
+          "meaning": "мета дії («щоб…»)"
+        },
+        {
+          "term": "PARA — призначення предмета (una mochila para el portátil)",
+          "meaning": "для чого призначена річ (на відміну від матеріалу «de piel»)"
+        },
+        {
+          "term": "PARA — крайній термін (para mañana / para el lunes)",
+          "meaning": "дедлайн («на завтра / до понеділка»)"
+        },
+        {
+          "term": "POR — причина й подяка (gracias por… / por la lluvia)",
+          "meaning": "за що дякуємо або через яку причину"
+        },
+        {
+          "term": "POR — ціна й обмін (por 25 euros / cambiar por la azul)",
+          "meaning": "за яку суму купуємо або на що обмінюємо"
+        },
+        {
+          "term": "POR — канал зв’язку й частина доби (por teléfono / por correo / por la tarde)",
+          "meaning": "засіб зв’язку (без артикля) і період дня"
+        },
+        {
+          "term": "necesitar + іменник / інфінітив (без прийменника!)",
+          "meaning": "потребувати чогось або щось зробити (Necesito comprar…, ніколи *de comprar)"
+        }
+      ]
+    },
+    {
+      "title": "Повсякденні речі, гаджети й подарунки (Іспанія)",
+      "items": [
+        {
+          "term": "la cartera · las llaves",
+          "meaning": "гаманець (Іспанія) · ключі"
+        },
+        {
+          "term": "el móvil · el portátil · el cargador",
+          "meaning": "мобільний телефон · ноутбук · зарядний пристрій"
+        },
+        {
+          "term": "los auriculares",
+          "meaning": "навушники"
+        },
+        {
+          "term": "la mochila · la maleta",
+          "meaning": "рюкзак · валіза"
+        },
+        {
+          "term": "el paraguas (мн. los paraguas)",
+          "meaning": "парасолька (чоловічий рід!)"
+        },
+        {
+          "term": "el reloj (мн. los relojes)",
+          "meaning": "годинник"
+        },
+        {
+          "term": "el perfume · el libro · el regalo",
+          "meaning": "парфуми · книжка · подарунок"
+        },
+        {
+          "term": "la tarjeta postal · el recuerdo · la crema solar · enviar",
+          "meaning": "поштова листівка · сувенір · сонцезахисний крем · надсилати (envío)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильну пару прийменників: Muchas gracias ___ tu ayuda; compro este reloj ___ mi padre.",
+      "options": [
+        "para / por",
+        "por / para",
+        "por / por",
+        "para / para"
+      ],
+      "answer": 1,
+      "why": "Подяка завжди вимагає «por» («gracias por tu ayuda»), а отримувач подарунка — «para» («para mi padre»)."
+    },
+    {
+      "prompt": "Оберіть правильну пару прийменників: Necesitamos la maleta grande ___ viajar a Italia y la necesitamos ___ mañana.",
+      "options": [
+        "para / para",
+        "por / para",
+        "para / por",
+        "por / por"
+      ],
+      "answer": 0,
+      "why": "Обидві функції належать «para»: мета з інфінітивом («para viajar») та крайній термін («para mañana»)."
+    },
+    {
+      "prompt": "Оберіть правильну пару прийменників: Envío el recibo ___ correo electrónico y compro los auriculares ___ 25 euros.",
+      "options": [
+        "para / por",
+        "por / para",
+        "por / por",
+        "para / para"
+      ],
+      "answer": 2,
+      "why": "Обидві функції вимагають «por»: канал зв’язку («por correo electrónico») та ціна/обмін («por 25 euros»)."
+    },
+    {
+      "prompt": "Оберіть правильний варіант для призначення предмета: Necesito una mochila resistente ___ el portátil.",
+      "options": [
+        "por",
+        "a",
+        "en",
+        "para"
+      ],
+      "answer": 3,
+      "why": "Призначення предмета («рюкзак для ноутбука») передається прийменником «para» («para el portátil»)."
+    },
+    {
+      "prompt": "Оберіть граматично правильне речення з дієсловом necesitar і словом paraguas:",
+      "options": [
+        "Necesito de comprar una paraguas negra para yo.",
+        "Me necesito comprar un paraguas negro para mí.",
+        "Necesito comprar un paraguas negro para mí.",
+        "Necesito comprar una paraguas negro para mí."
+      ],
+      "answer": 2,
+      "why": "«necesitar» іде напряму з інфінітивом без «de» і не є зворотним; «el paraguas» — чоловічого роду («un paraguas negro»); після «para» ставимо «mí» з тильдою."
+    },
+    {
+      "prompt": "Оберіть правильну функцію прийменника в реченні «Cambio esta camisa por la azul»:",
+      "options": [
+        "обмін (POR)",
+        "отримувач (PARA)",
+        "крайній термін (PARA)",
+        "канал зв’язку (POR)"
+      ],
+      "answer": 0,
+      "why": "Обмін одного товару на інший («cambiar … por …») — одна з чотирьох базових A1-функцій прийменника «por»."
+    },
+    {
+      "prompt": "Оберіть правильне речення з vosotros і правильними прийменниками:",
+      "options": [
+        "¿Vosotros necesitáis de comprar recuerdos por vuestra familia?",
+        "¿Vosotros necesitáis comprar recuerdos para vuestra familia?",
+        "¿Vosotros necesitais comprar recuerdos para vuestra familia?",
+        "¿Vosotros os necesitáis comprar recuerdos para vuestra familia?"
+      ],
+      "answer": 1,
+      "why": "Форма vosotros від «necesitar» має тильду «necesitáis», інфінітив іде без «de», а отримувач «vuestra familia» вимагає «para»."
+    }
+  ],
+  "mission": {
+    "title": "Фінальний сценарій Модуля 10: Покупки й подарунки перед поїздкою",
+    "prompt": "Уяви, що ти в Іспанії готуєшся до поїздки й дня народження близької людини. Напиши зв’язний текст або міні-діалог (9–11 речень) і прочитай його вголос, об’єднавши всі три уроки Модуля 10 (L29–L31): одяг і примірку, ціни й оплату, а також повсякденні речі, подарунки й контраст POR / PARA.",
+    "criteria": [
+      "З L29: названо мінімум 2 предмети одягу або взуття з узгодженими кольорами, указано свій розмір (la talla або el número) та оцінено посадку через quedar (+ demasiado або bien/perfecto).",
+      "З L30: використано мінімум одне питання ¿Qué? / ¿Cuál?, одне скорочення el/la/los/las + прикметник / de (без uno), ціну від 100 € та спосіб оплати (con tarjeta / en efectivo + el recibo).",
+      "З L31: названо мінімум 3 повсякденні речі або подарунки (portátil, cargador, mochila, cartera, reloj, perfume, paraguas, recuerdo…) і вжито necesitar + іменник / інфінітив (без de).",
+      "Контраст POR / PARA: включено щонайменше 2 різні функції PARA (отримувач, мета, призначення або дедлайн) та 2 різні функції POR (подяка/причина, ціна/обмін, канал або частина доби)."
+    ]
+  }
+}

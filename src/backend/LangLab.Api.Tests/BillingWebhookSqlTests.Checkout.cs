@@ -144,14 +144,14 @@ public sealed partial class BillingWebhookSqlTests
         await migrator.MigrateAsync();
         var handler = new CreateCheckoutSessionCommandHandler(new EfBillingRepository(db), StripeFixture.Gateway(), clock);
         var result = await handler.HandleAsync(Guid.NewGuid(), "buyer@example.org", "Buyer",
-            new CreateCheckoutRequest("premium", "monthly", "DE"), null, "https://app.example.org", "durable");
+            new CreateCheckoutRequest("pro", "monthly", "DE"), null, "https://app.example.org", "durable");
         Assert.IsType<CheckoutSessionResponseDto>(result.Value);
         Assert.Equal(51007, (await Assert.ThrowsAsync<SqlException>(() => migrator.MigrateAsync(PreviousCheckoutMigration))).Number);
         Assert.True(await db.CheckoutIntents.AnyAsync());
     }
 
     private async Task<Outcome<CheckoutSessionResponseDto>> StartCheckoutAsync(Guid user, string key,
-        IPaymentGateway gateway, BeforeFirstSave? beforeSave = null, string plan = "premium")
+        IPaymentGateway gateway, BeforeFirstSave? beforeSave = null, string plan = "pro")
     {
         await using var db = database.Open(beforeSave);
         var handler = new CreateCheckoutSessionCommandHandler(new EfBillingRepository(db), gateway, clock);

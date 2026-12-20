@@ -60,7 +60,7 @@ describe('offline package refresh', () => {
 
   function signIn(id: string) {
     session.setSession({ accessToken: 'test', expiresAtUtc: '', user: {
-      id, roles: ['Student'], activeTargetLanguage: 'es', uiLocale: 'uk', planCode: 'premium',
+      id, roles: ['Student'], activeTargetLanguage: 'es', uiLocale: 'uk', planCode: 'pro', entitlements: { 'mobile.offline': true },
       displayName: 'Student', email: 'test@example.com', onboardingCompleted: true,
     } });
   }

@@ -47,7 +47,7 @@ public sealed class LocalDockerSettings(Config config)
     public Output<string>? GoogleTranslationServiceAccountJson =>
         config.GetSecret("googleTranslationServiceAccountJson");
 
-    public string BillingProvider => config.Get("billingProvider") ?? (StripeSecretKey is not null ? "Stripe" : "Stub");
+    public string BillingProvider => config.Get("billingProvider") ?? (StripeSecretKey is not null ? "Stripe" : "Disabled");
     public string? StripePublishableKey => config.Get("stripePublishableKey");
     public Output<string>? StripeSecretKey => config.GetSecret("stripeSecretKey");
     public Output<string>? StripeWebhookSecret => config.GetSecret("stripeWebhookSecret");

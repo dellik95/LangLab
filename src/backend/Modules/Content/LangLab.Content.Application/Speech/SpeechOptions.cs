@@ -10,6 +10,10 @@ public sealed class SpeechOptions
     public const string SecondaryAzureSpanishVoice = "es-ES-AlvaroNeural";
 
     public SpeechProviderKind Provider { get; set; } = SpeechProviderKind.Disabled;
+    public int TimeoutSeconds { get; set; } = 20;
+    public string? PublicBlobBaseUrl { get; set; }
+    public string? BlobConnectionString { get; set; }
+    public string? StorageAccountName { get; set; }
     public string? Endpoint { get; set; }
     public string? ApiKey { get; set; }
     public string? AzureRegion { get; set; }

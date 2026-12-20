@@ -1,0 +1,866 @@
+{
+  "place": "Bilbao, España",
+  "heroImage": "/images/cities/bilbao.webp",
+  "estimatedMinutes": 40,
+  "xpReward": 80,
+  "objectives": [
+    "Accurately use prepositional pronouns (<code>mí</code>, ti, <code>él</code>, ella, usted, nosotros/as, vosotros/as, ellos/as, ustedes), including the fused forms 'conmigo' and 'contigo', and distinguish <code>mí</code> from <code>mi</code>.",
+    "Clarify and emphasize the person in <code>gustar</code>-type sentences using <code>A mí me gusta… / A María le encanta…</code>, never dropping 'a' or the indirect pronoun <code>me/te/le/nos/os/les</code>.",
+    "React instantly in conversation with the 4-way compass: <code>A mí también / tampoco / sí / no</code> (for <code>gustar</code>-type verbs) vs. <code>Yo también / tampoco / sí / no</code> (for regular verbs).",
+    "Talk about sports, music, and free time using authentic Spanish collocations: <code>jugar al/a los</code>, <code>hacer</code> (no article), and <code>tocar el/la</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Prepositional Pronouns (mí, ti, conmigo, contigo) & Emphatic 'A + Person'",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-latin-plaza-chat.webp",
+        "caption": "Lively conversation about hobbies, sports, and weekend plans in Bilbao.",
+        "altText": "Friends chatting warmly on a sunny city square"
+      },
+      "notes": [
+        "After prepositions (a, con, de, sin, en…), Spanish cannot use the subject pronouns <code>yo</code> and <code>tú</code>. Instead, it uses prepositional pronouns: <code>mí</code> (for <code>yo</code>, <mark>ALWAYS</mark> with a tilde!) and 'ti' (for <code>tú</code>, <mark>NEVER</mark> with a tilde!). All other persons (<code>él</code>, ella, usted, nosotros/as, vosotros/as, ellos/as, ustedes) stay identical to subject pronouns. When combined with <code>con</code>, <code>mí</code> and 'ti' fuse into single words: 'conmigo' (with me) and 'contigo' (with you); all other persons remain two words (<code>con él, con ella, con nosotros</code>).",
+        "Watch the spelling rule closely: <code>mí</code> (with tilde) means <code>me</code> after a preposition (<code>a mí, sin mí</code>), whereas <code>mi</code> (no tilde) is possessive 'my' (<code>mi guitarra, mi afición</code>). By contrast, 'ti' <mark>NEVER</mark> takes a tilde because there is no other Spanish word 'ti' to distinguish it from. One classic exception among prepositions is 'entre' (between), which takes subject pronouns: <code>entre tú y yo</code> (between you and me).",
+        "<p>Placing <code>A + [prepositional pronoun or name]</code> before a <code>gustar</code>-type verb serves two essential roles:</p><ol><li>emphasis or contrast (<code>A mí me encanta el yoga, pero a ti te aburre</code>)</li><li>clarifying who ambiguous <code>le</code> or <code>les</code> refers to (<code>A María le gusta el tenis, pero a Carlos le gusta el fútbol</code>, <code>A mis padres les encanta el teatro</code>).</li></ol>",
+        "Iron rule of mandatory pronoun doubling: even when <code>A mí</code> or <code>A María</code> opens the sentence, the short pronoun (me / te / le / nos / os / les) can <mark>NEVER</mark> be dropped! Never say *María le gusta (missing 'A') or *A María gusta (missing <code>le</code>)—always keep both: <code>A María le gusta…</code>. And 'no' always sits BETWEEN <code>A + person</code> and the short pronoun: <code>A mí no me gusta el fútbol</code>, <code>A Laura no le interesan los videojuegos</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Subject",
+            "After Preposition",
+            "With 'con'",
+            "Emphatic 'gustar' Model"
+          ],
+          "rows": [
+            [
+              "yo",
+              "mí (with tilde!)",
+              "conmigo",
+              "A mí me gusta(n)…"
+            ],
+            [
+              "tú",
+              "ti (no tilde!)",
+              "contigo",
+              "A ti te gusta(n)…"
+            ],
+            [
+              "él / ella / usted",
+              "él / ella / usted",
+              "con él / ella / usted",
+              "A él / ella / usted / [name] le gusta(n)…"
+            ],
+            [
+              "nosotros / nosotras",
+              "nosotros / nosotras",
+              "con nosotros / nosotras",
+              "A nosotros / nosotras nos gusta(n)…"
+            ],
+            [
+              "vosotros / vosotras",
+              "vosotros / vosotras",
+              "con vosotros / vosotras",
+              "A vosotros / vosotras os gusta(n)…"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "ellos / ellas / ustedes",
+              "con ellos / ellas / ustedes",
+              "A ellos / ellas / ustedes / [names] les gusta(n)…"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Quieres quedar conmigo esta tarde en el centro?",
+          "Do you want to meet up with me this afternoon in the center?",
+          "",
+          "/ˈkjeɾes keˈðaɾ komˈmiɣo ˈesta ˈtaɾðe en el ˈθentɾo/"
+        ],
+        [
+          "Siempre voy de excursión contigo porque eres muy divertido.",
+          "I always go on hikes with you because you are very fun.",
+          "",
+          "/ˈsjempɾe βoj ðe ekskuɾˈsjon konˈtiɣo ˈpoɾke ˈeɾes muj diβeɾˈtiðo/"
+        ],
+        [
+          "A Elena le encanta el yoga, pero a sus hermanos les gusta el baloncesto.",
+          "Elena loves yoga, whereas her brothers like basketball.",
+          "",
+          "/a eˈlena le eŋˈkanta el ˈʝoɣa ˈpeɾo a sus eɾˈmanos les ˈɣusta el balonˈθesto/"
+        ],
+        [
+          "A mí no me gusta el fútbol, pero a mis padres les encanta.",
+          "I don't like football, but my parents love it.",
+          "",
+          "/a ˈmi no me ˈɣusta el ˈfutβol ˈpeɾo a mis ˈpaðɾes les eŋˈkanta/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Check Three Essentials: conmigo, ti, and A + le",
+        "body": "Never say <code>con mí / con ti</code>—always fuse into 'conmigo / contigo'. Always put a tilde on <code>mí</code>, <mark>NEVER</mark> on 'ti' (<code>A ti te gusta</code>). And before any name with <code>gustar</code>, keep both parts together: <code>A Elena le gusta</code> (never <code>Elena le gusta</code> or <code>A Elena gusta</code>)."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "The 4-Way Reaction Compass: A mí también / tampoco / sí / no vs. Yo también / tampoco / sí / no",
+      "notes": [
+        "While English uses 'Me too / Me neither' regardless of the verb, Spanish strictly mirrors your partner's sentence structure in two quick steps. Step 1: check their verb. Is it a <code>gustar</code>-type verb (gustar, encantar, interesar, aburrir) → start with <code>A mí…</code>. Is it any regular verb (jugar, hacer, tocar, bailar, cantar, ir, estudiar, odiar…) → start with <code>Yo…</code>!",
+        "Step 2: check whether their statement is positive (+) or negative (−) and whether you agree or disagree. Agree with (+) → <code>también</code>; disagree with (+) → 'no'; agree with (−) → <code>tampoco</code>; disagree with (−) → <code>sí</code> (always with a tilde on <code>í</code>, because <code>si</code> without a tilde means 'if'!).",
+        "In everyday Spain Spanish, speakers naturally soften disagreement with 'Pues…' ('Well…'): <code>Pues a mí no</code>, <code>¡Pues a mí sí!</code>, <code>Pues yo no</code>, <code>¡Pues yo sí!</code>. The exact same compass works for any other person: <code>A nosotros también</code>, <code>A Carlos tampoco</code> vs. <code>Nosotros también</code>, <code>Carlos tampoco</code>.",
+        "Watch two common traps: 1) Even though 'odiar' (Lesson 23) expresses strong dislike, grammatically it is a REGULAR verb (<code>yo odio</code>), so after 'Odio madrugar' you respond <code>¡Yo también!</code> or <code>Pues yo no</code>, <mark>NEVER</mark> <code>A mí también</code>! 2) Never use <code>también</code> to agree with a negative statement—agreeing with a negative <mark>ALWAYS</mark> requires <code>tampoco</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Partner's Statement",
+            "Agree (Same!)",
+            "Disagree (Opposite!)"
+          ],
+          "rows": [
+            [
+              "gustar (+) Positive: Me gusta mucho el cine.",
+              "¡A mí también! (Me too!)",
+              "(Pues) a mí no. (I don't.)"
+            ],
+            [
+              "gustar (−) Negative: No me gusta nada el fútbol.",
+              "A mí tampoco. (Me neither.)",
+              "¡(Pues) a mí sí! (Well, I do!)"
+            ],
+            [
+              "Regular verb (+): Juego al tenis. / Odio el frío.",
+              "¡Yo también! (Me too! / I do too!)",
+              "(Pues) yo no. (I don't.)"
+            ],
+            [
+              "Regular verb (−): No salgo de fiesta. / No toco el piano.",
+              "Yo tampoco. (Me neither.)",
+              "¡(Pues) yo sí! (Well, I do!)"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "— Me encanta ir de excursión a la montaña. — ¡A mí también!",
+          "— I love going on hikes in the mountains. — Me too!",
+          "",
+          "/me eŋˈkanta iɾ ðe ekskuɾˈsjon a la monˈtaɲa a ˈmi tamˈbjen/"
+        ],
+        [
+          "— No me gusta nada salir de fiesta. — Pues a mí sí, los sábados salgo con mis amigos.",
+          "— I don't like going out partying at all. — Well, I do; on Saturdays I go out with my friends.",
+          "",
+          "/no me ˈɣusta ˈnaða saˈliɾ ðe ˈfjesta pwes a ˈmi si/"
+        ],
+        [
+          "— Toco la guitarra en casa. — ¡Yo también!",
+          "— I play the guitar at home. — Me too!",
+          "",
+          "/ˈtoko la ɣiˈtara eŋ ˈkasa ʝo tamˈbjen/"
+        ],
+        [
+          "— No juego al fútbol. — Yo tampoco, hago natación.",
+          "— I don't play football. — Me neither, I do swimming.",
+          "",
+          "/no ˈxweɣo al ˈfutβol ʝo tamˈpoko ˈaɣo nataˈθjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "The Quick Mirror Test: me → A mí, yo → Yo",
+        "body": "Look at the beginning of your partner's sentence: if you hear <code>me</code> (<code>Me gusta / No me interesa</code>), answer with <code>A mí</code>. If there is no <code>me</code> ('Toco / No salgo / Odio'), answer with <code>Yo</code>!"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Sports, Music & Hobbies: JUGAR A, HACER, TOCAR",
+      "notes": [
+        "English uses one verb—'play'—for both 'play football' and 'play the guitar'. Spanish strictly splits hobbies across three distinct verbs: 'jugar a' (ball/team sports &amp; games), <code>hacer</code> (individual sports &amp; fitness), and 'tocar' (musical instruments).",
+        "1) 'jugar' (stem change u → ue: juego, juegas, juega, jugamos, <code>jugáis</code>, juegan—no stem change in nosotros/vosotros!) takes the preposition 'a' + definite article (remember <code>a + el = al!</code>): <code>jugar al fútbol</code>, <code>jugar al baloncesto</code>, <code>jugar al tenis</code>, <code>jugar a los videojuegos</code>. While some Latin American varieties occasionally drop <code>a/al</code>, <code>jugar al + sport</code> is the standard norm in Spain.",
+        "2) <code>hacer</code> (irregular yo: hago, haces, hace, hacemos, <code>hacéis</code>, hacen) pairs with individual sports and fitness activities normally <mark>WITHOUT</mark> an article: <code>hacer natación</code> (to do swimming), <code>hacer yoga</code>, <code>hacer ciclismo</code>, <code>hacer deporte</code>. 3) 'tocar' (regular <code>-ar</code>: toco, tocas, toca, tocamos, <code>tocáis</code>, tocan) is used EXCLUSIVELY for musical instruments with the definite article: <code>tocar la guitarra</code>, <code>tocar el piano</code>.",
+        "Round out your leisure vocabulary with Spain's highest-frequency social phrases: <code>quedar con amigos</code> (to meet up with friends—do not confuse it with reflexive <code>quedarse en casa</code>, meaning 'to stay home'!), <code>salir de fiesta</code> (to go out partying), <code>ir de excursión</code> (to go on a day trip / hike), and 'pasear' (to go for a leisurely stroll)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Verb",
+            "Pattern",
+            "Examples (ES)",
+            "Meaning (EN)"
+          ],
+          "rows": [
+            [
+              "jugar (u→ue)",
+              "jugar a + el/la/los/las + sport/game",
+              "jugar al fútbol / al baloncesto / al tenis / a los videojuegos",
+              "to play football / basketball / tennis / video games"
+            ],
+            [
+              "hacer (yo hago)",
+              "hacer + individual sport (no article)",
+              "hacer natación / yoga / ciclismo / deporte",
+              "to do swimming / yoga / cycling / sport"
+            ],
+            [
+              "tocar (reg. -ar)",
+              "tocar + el/la + musical instrument",
+              "tocar la guitarra / el piano",
+              "to play the guitar / the piano"
+            ],
+            [
+              "Social expressions",
+              "fixed leisure phrases",
+              "quedar con amigos, salir de fiesta, ir de excursión",
+              "to meet up with friends, to go out partying, to go on a trip/hike"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Los martes hago yoga y los jueves juego al tenis con mi vecino.",
+          "On Tuesdays I do yoga and on Thursdays I play tennis with my neighbor.",
+          "",
+          "/los ˈmaɾtes ˈaɣo ˈʝoɣa i los ˈxweβes ˈxweɣo al ˈtenis kom mi βeˈθino/"
+        ],
+        [
+          "Mi hermana toca la guitarra y canta muy bien.",
+          "My sister plays the guitar and sings very well.",
+          "",
+          "/mi eɾˈmana ˈtoka la ɣiˈtara i ˈkanta muj ˈβjen/"
+        ],
+        [
+          "Los viernes quedo con mis amigos en el centro, pero los domingos me quedo en casa.",
+          "On Fridays I meet up with my friends downtown, but on Sundays I stay at home.",
+          "",
+          "/los ˈbjeɾnes ˈkeðo kom mis aˈmiɣos en el ˈθentɾo ˈpeɾo los doˈmiŋɡos me ˈkeðo eŋ ˈkasa/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Never Say 'Juego la guitarra' or 'Juego a la natación'!",
+        "body": "Musical instruments <mark>ALWAYS</mark> take 'tocar' (<code>Toco la guitarra</code>), individual sports take <code>hacer</code> without an article (<code>Hago natación, hago yoga</code>), and ball sports take <code>jugar al</code> (<code>Juego al tenis</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: Hobbies, Sports, Music & Pronouns",
+      "notes": [
+        "Master all 20 key words and expressions with European Spanish (es-ES) pronunciation. Notice the <code>/θ/</code> sound in <code>la afición</code>, <code>el baloncesto</code>, <code>la natación</code>, and <code>el ciclismo</code>, and the silent <code>u</code> in <code>la guitarra</code> (<code>/la ɣiˈtara/</code>).",
+        "Remember that <code>el yoga</code> is masculine in Spanish, and keep the accent marks in <code>el fútbol</code>, <code>la afición</code>, <code>la natación</code>, and <code>la excursión</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example (ES)"
+          ],
+          "rows": [
+            [
+              "el tiempo libre",
+              "free time",
+              "noun (m.)",
+              "/el ˈtjempo ˈliβɾe/",
+              "En mi tiempo libre paseo mucho."
+            ],
+            [
+              "la afición",
+              "hobby, pastime",
+              "noun (f.)",
+              "/la afiˈθjon/",
+              "Tengo muchas aficiones."
+            ],
+            [
+              "el fútbol",
+              "football / soccer",
+              "noun (m.)",
+              "/el ˈfutβol/",
+              "Jugamos al fútbol los domingos."
+            ],
+            [
+              "el baloncesto",
+              "basketball",
+              "noun (m.)",
+              "/el balonˈθesto/",
+              "A Lucía le gusta el baloncesto."
+            ],
+            [
+              "el tenis",
+              "tennis",
+              "noun (m.)",
+              "/el ˈtenis/",
+              "¿Juegas al tenis conmigo?"
+            ],
+            [
+              "la natación",
+              "swimming",
+              "noun (f.)",
+              "/la nataˈθjon/",
+              "Hago natación los miércoles."
+            ],
+            [
+              "el yoga",
+              "yoga",
+              "noun (m.)",
+              "/el ˈʝoɣa/",
+              "A mí me encanta hacer yoga."
+            ],
+            [
+              "el ciclismo",
+              "cycling",
+              "noun (m.)",
+              "/el θiˈklismo/",
+              "En Bilbao mucha gente hace ciclismo."
+            ],
+            [
+              "la guitarra",
+              "guitar",
+              "noun (f.)",
+              "/la ɣiˈtara/",
+              "Mi primo toca la guitarra."
+            ],
+            [
+              "el piano",
+              "piano",
+              "noun (m.)",
+              "/el ˈpjano/",
+              "A Elena le gusta tocar el piano."
+            ],
+            [
+              "tocar",
+              "to play (an instrument)",
+              "verb (-ar)",
+              "/toˈkaɾ/",
+              "¿Tocas algún instrumento?"
+            ],
+            [
+              "bailar",
+              "to dance",
+              "verb (-ar)",
+              "/bajˈlaɾ/",
+              "Nos encanta bailar salsa."
+            ],
+            [
+              "cantar",
+              "to sing",
+              "verb (-ar)",
+              "/kanˈtaɾ/",
+              "Canto en la ducha por la mañana."
+            ],
+            [
+              "pintar",
+              "to paint",
+              "verb (-ar)",
+              "/pinˈtaɾ/",
+              "A mi hermana le interesa pintar."
+            ],
+            [
+              "pasear",
+              "to go for a walk / stroll",
+              "verb (-ar)",
+              "/paseˈaɾ/",
+              "Paseo por el Casco Viejo."
+            ],
+            [
+              "quedar con amigos",
+              "to meet up with friends",
+              "phrase",
+              "/keˈðaɾ kon aˈmiɣos/",
+              "Los viernes quedo con amigos."
+            ],
+            [
+              "salir de fiesta",
+              "to go out partying",
+              "phrase",
+              "/saˈliɾ ðe ˈfjesta/",
+              "No salgo de fiesta entre semana."
+            ],
+            [
+              "ir de excursión",
+              "to go on a day trip / hike",
+              "phrase",
+              "/iɾ ðe ekskuɾˈsjon/",
+              "En primavera vamos de excursión."
+            ],
+            [
+              "conmigo",
+              "with me",
+              "pronoun",
+              "/komˈmiɣo/",
+              "¿Vas al cine conmigo?"
+            ],
+            [
+              "contigo",
+              "with you (sg., informal)",
+              "pronoun",
+              "/konˈtiɣo/",
+              "Siempre paseo contigo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Note 'el yoga' & 'jugáis'",
+        "body": "In Spanish, <code>el yoga</code> is masculine (like <code>el mapa</code> and <code>el día</code>). And the <code>vosotros</code> form of 'jugar' has no stem change, only a tilde on <code>á</code>: <code>¿Jugáis al tenis?</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 1: At a Café in Bilbao's Old Town (Casco Viejo)",
+      "notes": [
+        "Iker and Nadia chat about their hobbies in Bilbao. Track all four compass reactions in real action: <code>¡A mí también!</code>, <code>A mí tampoco</code>, <code>¡Yo también!</code>, and <code>¡Pues yo sí!</code>.",
+        "Also notice <code>conmigo y con ellos</code> (fused 'conmigo' right beside two-word <code>con ellos</code>) and mandatory doubling in <code>A mi hermana Ane le gusta…</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Iker",
+          "target": "Oye, Nadia, ¿qué haces normalmente en tu tiempo libre aquí en Bilbao?",
+          "translation": "Hey, Nadia, what do you normally do in your free time here in Bilbao?",
+          "note": "Natural opener for asking about hobbies."
+        },
+        {
+          "speaker": "Nadia",
+          "target": "Pues a mí me encanta el deporte. Hago yoga los martes y los jueves, y los sábados voy de excursión a la montaña.",
+          "translation": "Well, I love sport. I do yoga on Tuesdays and Thursdays, and on Saturdays I go on hikes in the mountains.",
+          "note": "Emphatic <code>a mí me encanta</code>, bare <code>hacer yoga</code>, and <code>ir de excursión</code>."
+        },
+        {
+          "speaker": "Iker",
+          "target": "¡A mí también me encanta la montaña! Pero no hago yoga.",
+          "translation": "I love the mountains too! But I don't do yoga.",
+          "note": "Agreeing with positive <code>me encanta</code> → <code>¡A mí también!</code>."
+        },
+        {
+          "speaker": "Nadia",
+          "target": "¿En serio? ¿Y tú qué deportes haces?",
+          "translation": "Really? And what sports do you do?",
+          "note": "Everyday reaction <code>¿En serio?</code> ('Really?')."
+        },
+        {
+          "speaker": "Iker",
+          "target": "Juego al baloncesto con mis amigos del trabajo y hago ciclismo los domingos por la mañana. A mi hermana Ane, en cambio, le gusta mucho la natación.",
+          "translation": "I play basketball with my friends from work and I do cycling on Sunday mornings. My sister Ane, on the other hand, really likes swimming.",
+          "note": "<code>Jugar al baloncesto</code>, <code>hacer ciclismo</code>, and doubling in <code>A mi hermana Ane … le gusta</code>."
+        },
+        {
+          "speaker": "Nadia",
+          "target": "¡Qué activa es tu familia! A mí no me gusta nada el fútbol, la verdad.",
+          "translation": "What an active family you have! Personally, I don't like football at all, to be honest.",
+          "note": "'No' sits between <code>A mí</code> and <code>me</code>: <code>A mí no me gusta nada</code>."
+        },
+        {
+          "speaker": "Iker",
+          "target": "A mí tampoco, me aburre bastante. Oye, ¿y te gusta la música? Yo toco un poco la guitarra y a veces canto en casa.",
+          "translation": "Me neither, it bores me quite a bit. Hey, do you like music? I play the guitar a little and sometimes I sing at home.",
+          "note": "Agreeing with negative <code>no me gusta</code> → <code>A mí tampoco</code>; instrument → <code>toco la guitarra</code>."
+        },
+        {
+          "speaker": "Nadia",
+          "target": "¡Yo también toco la guitarra! Pero no canto bien… ¡odio cantar delante de la gente!",
+          "translation": "I play the guitar too! But I don't sing well… I hate singing in front of people!",
+          "note": "Agreeing with positive regular verb 'toco' → <code>¡Yo también!</code>."
+        },
+        {
+          "speaker": "Iker",
+          "target": "¡Pues yo sí canto con mis amigos! Oye, el viernes por la tarde quedo con Ane y con Pablo: paseamos por el Casco Viejo y tomamos algo. No salimos de fiesta hasta tarde, es un plan tranquilo. ¿Quedas conmigo y con ellos a las siete?",
+          "translation": "Well, I do sing with my friends! Listen, on Friday evening I'm meeting up with Ane and Pablo: we're strolling through the Old Town and grabbing a drink. We don't go out partying late, it's a relaxed plan. Will you meet up with me and them at seven?",
+          "note": "Disagreeing with negative 'no canto' → <code>¡Pues yo sí!</code>; fused 'conmigo' + two-word <code>con ellos</code>."
+        },
+        {
+          "speaker": "Nadia",
+          "target": "¡Vale, genial! Voy contigo a las siete.",
+          "translation": "Okay, great! I'll go with you at seven.",
+          "note": "Fused 'contigo' = con + ti."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spot All Four Compass Reactions in One Conversation",
+        "body": "Me encanta → <code>¡A mí también!</code>; no me gusta → <code>A mí tampoco</code>; toco la guitarra → <code>¡Yo también!</code>; no canto → <code>¡Pues yo sí!</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 2: Group Chat 'Bilbao Weekend Club'",
+      "notes": [
+        "Friends in Bilbao coordinate Saturday plans in their group chat. Notice <code>¿A vosotros os gusta…?</code> (Spain informal plural), compound <code>a Marta y a mí nos encanta…</code>, and the crisp reply <code>¡Yo sí!</code> matching the regular verb <code>salir de fiesta</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Laura (18:15)",
+          "target": "¡Hola, chicos! ¿A vosotros os gusta el tenis o el ciclismo? Este sábado hace buen tiempo.",
+          "translation": "Hi everyone! Do you (all) like tennis or cycling? The weather is nice this Saturday.",
+          "note": "Emphatic informal plural in Spain: <code>¿A vosotros os gusta…?</code>."
+        },
+        {
+          "speaker": "Mateo (18:17)",
+          "target": "¡A mí me encanta el tenis! Juego todos los sábados con mi hermano.",
+          "translation": "I love tennis! I play every Saturday with my brother.",
+          "note": "<code>A mí me encanta</code> + regular verb 'juego'."
+        },
+        {
+          "speaker": "Sofía (18:19)",
+          "target": "A mí el tenis no me gusta mucho, pero a Marta y a mí nos encanta pasear y pintar en el parque.",
+          "translation": "I don't like tennis very much, but Marta and I love strolling and painting in the park.",
+          "note": "<code>a Marta y a mí nos</code> = we; two infinitives (<code>pasear y pintar</code>) → singular <code>encanta</code>!"
+        },
+        {
+          "speaker": "Mateo (18:21)",
+          "target": "¡Qué buena idea! A Marta le interesa mucho el arte, ¿verdad?",
+          "translation": "What a great idea! Marta is very interested in art, right?",
+          "note": "Clarifying 3rd person: <code>A Marta le interesa mucho el arte</code>."
+        },
+        {
+          "speaker": "Sofía (18:22)",
+          "target": "¡Sí! A ella le encanta pintar. Y por la noche quedamos todos y bailamos un poco. ¿Quién sale de fiesta con nosotros?",
+          "translation": "Yes! She loves painting. And at night we all meet up and dance a little. Who's going out partying with us?",
+          "note": "<code>A ella le encanta</code> + two-word <code>con nosotros</code>."
+        },
+        {
+          "speaker": "Laura (18:25)",
+          "target": "¡Yo sí!",
+          "translation": "I am!",
+          "note": "Short reply matching regular verb 'salir' → <code>¡Yo sí!</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "The Culture of 'quedar' & Active Weekends in Bilbao",
+        "body": "Across the Basque Country and all of Spain, 'quedar' (to arrange to meet up) is at the heart of social life: friends use group chats to line up daytime hikes (<code>ir de excursión</code>) or sports and evening strolls through the 'Casco Viejo'."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "mí / ti",
+      "conmigo / contigo",
+      "A mí me / A ti te",
+      "A [nombre] le / les",
+      "A mí también / tampoco",
+      "Pues a mí sí / no",
+      "Yo también / tampoco",
+      "Pues yo sí / no",
+      "jugar al fútbol / tenis",
+      "hacer yoga / natación",
+      "tocar la guitarra / el piano",
+      "quedar con amigos"
+    ],
+    "gaps": [
+      {
+        "prompt": "¿Vas al concierto ___ esta noche? (with me)",
+        "solution": "conmigo",
+        "accepted": [
+          "conmigo"
+        ],
+        "hint": "How do <code>con</code> and <code>mí</code> fuse in Spanish?",
+        "explanation": "<code>Con + mí</code> always fuses into the single word 'conmigo'."
+      },
+      {
+        "prompt": "Siempre paseo por el parque ___. (with you)",
+        "solution": "contigo",
+        "accepted": [
+          "contigo"
+        ],
+        "hint": "How do <code>con</code> and 'ti' fuse in Spanish?",
+        "explanation": "<code>Con + ti</code> always fuses into the single word 'contigo'."
+      },
+      {
+        "prompt": "A mi madre ___ gusta mucho pintar.",
+        "solution": "le",
+        "accepted": [
+          "le"
+        ],
+        "hint": "Even when <code>A mi madre</code> opens the sentence, the indirect pronoun is mandatory!",
+        "explanation": "By the mandatory doubling rule, <code>A mi madre</code> always requires <code>le</code>: <code>A mi madre le gusta mucho pintar.</code>"
+      },
+      {
+        "prompt": "Los sábados (yo) ___ tenis con mi hermano. (jugar + preposition + article)",
+        "solution": "juego al",
+        "accepted": [
+          "juego al"
+        ],
+        "hint": "u → ue stem change in 'jugar' + contraction <code>a + el</code>.",
+        "explanation": "The <code>yo</code> form of 'jugar' is 'juego', and ball sports take <code>a + el = al</code>: <code>juego al tenis</code>."
+      },
+      {
+        "prompt": "Pablo ___ guitarra en un grupo. (tocar + article)",
+        "solution": "toca la",
+        "accepted": [
+          "toca la"
+        ],
+        "hint": "Musical instruments take 'tocar' (3rd sg.) + feminine definite article.",
+        "explanation": "Musical instruments always take 'tocar' + definite article: <code>Pablo toca la guitarra en un grupo.</code>"
+      },
+      {
+        "prompt": "En invierno (nosotros) ___ natación en la piscina. (hacer)",
+        "solution": "hacemos",
+        "accepted": [
+          "hacemos"
+        ],
+        "hint": "1st person plural of <code>hacer</code> (individual sports need no article).",
+        "explanation": "For <code>nosotros</code>, <code>hacer</code> conjugates as <code>hacemos</code>, with bare <code>natación</code>: <code>hacemos natación</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Are you meeting up with me on Saturday at six?",
+        "solution": "¿Quedas conmigo el sábado a las seis?",
+        "accepted": [
+          "¿Quedas conmigo el sábado a las seis?"
+        ],
+        "hint": "Use 'quedar' (<code>tú</code>), fused 'conmigo', <code>el sábado</code> (no <code>en</code>), and <code>a las seis</code>.",
+        "explanation": "<code>Quedar con</code> means 'to meet up with', and <code>con + mí</code> fuses into 'conmigo': <code>¿Quedas conmigo el sábado a las seis?</code>"
+      },
+      {
+        "prompt": "Elena loves playing the piano.",
+        "solution": "A Elena le encanta tocar el piano.",
+        "accepted": [
+          "A Elena le encanta tocar el piano."
+        ],
+        "hint": "Include preposition 'A', pronoun <code>le</code>, and 'tocar' for musical instruments!",
+        "explanation": "Use both 'A' and <code>le</code> before <code>encanta</code>, and <code>tocar el piano</code> for playing the piano: <code>A Elena le encanta tocar el piano.</code>"
+      },
+      {
+        "prompt": "My parents love trips and theater.",
+        "solution": "A mis padres les encantan los viajes y el teatro.",
+        "accepted": [
+          "A mis padres les encantan los viajes y el teatro."
+        ],
+        "hint": "Mandatory doubling <code>A mis padres les</code> + plural <code>encantan</code> + definite articles.",
+        "explanation": "<code>A mis padres</code> takes <code>les</code>, and the compound subject <code>los viajes y el teatro</code> takes plural <code>encantan</code> with <code>los</code> and <code>el</code>."
+      },
+      {
+        "prompt": "— I don't like going out partying at all. — Me neither.",
+        "solution": "— No me gusta nada salir de fiesta. — A mí tampoco.",
+        "accepted": [
+          "— No me gusta nada salir de fiesta. — A mí tampoco.",
+          "No me gusta nada salir de fiesta. — A mí tampoco.",
+          "No me gusta nada salir de fiesta. A mí tampoco."
+        ],
+        "hint": "Negative <code>gustar</code> + agreement → <code>A mí tampoco</code> (tilde on <code>í</code>!).",
+        "explanation": "Agreeing with a negative <code>gustar</code> statement always takes <code>A mí tampoco</code> (never <code>Yo tampoco</code> or <code>A mí también</code>)."
+      },
+      {
+        "prompt": "— I play the guitar at home. — Me too!",
+        "solution": "— Toco la guitarra en casa. — ¡Yo también!",
+        "accepted": [
+          "— Toco la guitarra en casa. — ¡Yo también!",
+          "Toco la guitarra en casa. — ¡Yo también!",
+          "Toco la guitarra en casa. ¡Yo también!"
+        ],
+        "hint": "'Tocar' is a positive regular verb, so agreement starts with <code>Yo</code>!",
+        "explanation": "After a positive regular verb ('toco'), agreement is <code>¡Yo también!</code> (not <code>¡A mí también!</code>)."
+      },
+      {
+        "prompt": "Do you (all, Spain) play football on Sundays?",
+        "solution": "¿Jugáis al fútbol los domingos?",
+        "accepted": [
+          "¿Jugáis al fútbol los domingos?"
+        ],
+        "hint": "<code>Vosotros</code> of 'jugar' has NO stem change, with a tilde on <code>á</code> + <code>al</code>.",
+        "explanation": "<code>Vosotros</code> never stem-changes (<code>jugáis</code>), followed by <code>al fútbol</code> and <code>los domingos</code> (on Sundays)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Prepositional Pronouns & Reaction Compass",
+      "items": [
+        {
+          "term": "mí (tilde!) · ti (no tilde!)",
+          "meaning": "pronouns after prepositions (a mí, a ti, sin mí, sin ti)"
+        },
+        {
+          "term": "conmigo · contigo",
+          "meaning": "with me · with you (mandatory fusion with 'con')"
+        },
+        {
+          "term": "A mí me / A ti te / A [name] le",
+          "meaning": "emphatic & clarifying forms with 'gustar'-type verbs"
+        },
+        {
+          "term": "A nosotros nos / A vosotros os / A [names] les",
+          "meaning": "plural emphatic models with mandatory pronoun doubling"
+        },
+        {
+          "term": "A mí también / A mí tampoco",
+          "meaning": "agreeing with positive (+) / negative (−) 'gustar'-type verb"
+        },
+        {
+          "term": "(Pues) a mí no / ¡(Pues) a mí sí!",
+          "meaning": "disagreeing with positive (+) / negative (−) 'gustar'-type verb"
+        },
+        {
+          "term": "Yo también / Yo tampoco",
+          "meaning": "agreeing with positive (+) / negative (−) regular verb (incl. 'odiar')"
+        },
+        {
+          "term": "(Pues) yo no / ¡(Pues) yo sí!",
+          "meaning": "disagreeing with positive (+) / negative (−) regular verb"
+        },
+        {
+          "term": "entre tú y yo",
+          "meaning": "between you and me (exception after 'entre')"
+        }
+      ]
+    },
+    {
+      "title": "Sports, Music & Free-Time Expressions",
+      "items": [
+        {
+          "term": "jugar al fútbol / al baloncesto / al tenis",
+          "meaning": "to play football / basketball / tennis (u→ue + a + el = al)"
+        },
+        {
+          "term": "hacer natación / yoga / ciclismo / deporte",
+          "meaning": "to do swimming / yoga / cycling / sport (no article)"
+        },
+        {
+          "term": "tocar la guitarra / el piano",
+          "meaning": "to play the guitar / the piano (always 'tocar' + article)"
+        },
+        {
+          "term": "el tiempo libre · la afición",
+          "meaning": "free time · hobby / pastime"
+        },
+        {
+          "term": "bailar · cantar · pintar",
+          "meaning": "to dance · to sing · to paint"
+        },
+        {
+          "term": "pasear",
+          "meaning": "to go for a walk / stroll"
+        },
+        {
+          "term": "quedar con amigos",
+          "meaning": "to meet up with friends (vs. 'quedarse en casa' = to stay home)"
+        },
+        {
+          "term": "salir de fiesta",
+          "meaning": "to go out partying"
+        },
+        {
+          "term": "ir de excursión",
+          "meaning": "to go on a day trip / hike"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the right reaction (agree): '— Me encanta el ciclismo. — ___'",
+      "options": [
+        "¡Yo también!",
+        "¡A mí también!",
+        "A mí tampoco.",
+        "¡Pues a mí sí!"
+      ],
+      "answer": 1,
+      "why": "'Me encanta' is a positive 'gustar'-type verb (+), so agreement is '¡A mí también!'."
+    },
+    {
+      "prompt": "Choose the right reaction (agree): '— No me gusta nada el baloncesto. — ___'",
+      "options": [
+        "A mí tampoco.",
+        "Yo tampoco.",
+        "A mí también.",
+        "Pues a mí no."
+      ],
+      "answer": 0,
+      "why": "Agreeing with a negative 'gustar'-type statement always requires 'A mí tampoco'."
+    },
+    {
+      "prompt": "Choose the right reaction (disagree): '— Toco el piano todos los días. — ___'",
+      "options": [
+        "Pues a mí no.",
+        "Yo tampoco.",
+        "Pues yo no.",
+        "¡Pues yo sí!"
+      ],
+      "answer": 2,
+      "why": "'Toco' is a positive regular verb (+), so disagreement is 'Pues yo no'."
+    },
+    {
+      "prompt": "Choose the right reaction (disagree): '— No salgo de fiesta los viernes. — ___'",
+      "options": [
+        "¡Pues yo sí!",
+        "¡Pues a mí sí!",
+        "Yo también.",
+        "Yo tampoco."
+      ],
+      "answer": 0,
+      "why": "'No salgo' is a negative regular verb (−), so disagreement is '¡Pues yo sí!' (with tilde on 'í'!)."
+    },
+    {
+      "prompt": "Choose the right reaction (disagree): '— No me interesan los videojuegos. — ___'",
+      "options": [
+        "¡Pues yo sí!",
+        "¡Pues a mí sí!",
+        "A mí también.",
+        "A mí tampoco."
+      ],
+      "answer": 1,
+      "why": "'No me interesan' is a negative 'gustar'-type verb (−), so disagreement is '¡Pues a mí sí!'."
+    },
+    {
+      "prompt": "Choose the right reaction (agree): '— Odio el frío del invierno. — ___'",
+      "options": [
+        "¡A mí también!",
+        "Yo tampoco.",
+        "¡Yo también!",
+        "Pues a mí sí."
+      ],
+      "answer": 2,
+      "why": "Watch the 'odiar' trap: even though it expresses dislike, grammatically 'odio' is a positive regular verb (+), so agreement is '¡Yo también!'."
+    },
+    {
+      "prompt": "Which sentence has NO grammatical or spelling mistakes?",
+      "options": [
+        "¿Quedas con mí el domingo a las cinco?",
+        "A tí te gusta mucho el baloncesto.",
+        "A Ana le gusta mucho hacer yoga.",
+        "Juego la guitarra los fines de semana."
+      ],
+      "answer": 2,
+      "why": "Correct forms are 'conmigo' (not 'con mí'), 'A ti' without a tilde, 'Toco la guitarra' (not 'Juego'), while 'A Ana le gusta mucho hacer yoga' accurately uses 'A', 'le', and bare 'hacer yoga'."
+    }
+  ],
+  "mission": {
+    "title": "Comparing Hobbies: My Free Time vs. a Friend or Family Member",
+    "prompt": "Write a cohesive paragraph (7–9 sentences) in Spanish comparing your free time with that of a friend or family member, then speak it aloud. Contrast what you like vs. what they like, describe the sports, music, and hobbies you each do, and mention what you do together on weekends.",
+    "criteria": [
+      "Used clear contrast with 'A mí me…' and 'a [name / mi hermano / mi amiga] le…', keeping both 'a' and 'me / le'.",
+      "Included at least 2 accurate collocations ('jugar al…', 'hacer…', 'tocar…') without saying 'jugar la guitarra', plus at least 2 leisure expressions (quedar con amigos, pasear, bailar, cantar, pintar, salir de fiesta, ir de excursión).",
+      "Included at least 1 accurate form of 'conmigo' or 'contigo' (or 'con él / con ella'), spelling 'mí' with a tilde and 'ti' without one.",
+      "Included at least 1 exact compass reaction ('A mí también / tampoco' or 'Yo también / tampoco') matched to the preceding verb type."
+    ]
+  }
+}

@@ -1,3 +1,6 @@
+using LangLab.BuildingBlocks.Application.Configuration;
+using LangLab.BuildingBlocks.Infrastructure.Caching;
+using Microsoft.Extensions.Options;
 using LangLab.Identity.Application.Security.ExternalLogins;
 using LangLab.Identity.Application.Security.Mfa;
 using System.Security.Claims;
@@ -41,22 +44,29 @@ public static class DependencyInjection
         services.AddScoped<LangLab.Identity.Contracts.ICommunityProfileReader, LangLab.Identity.Infrastructure.Persistence.IdentityOperations>();
         services.AddScoped<LangLab.Identity.Contracts.IIdentityOperations, LangLab.Identity.Infrastructure.Persistence.IdentityOperations>();
         services.AddIdentityApplication();
-        services.Configure<SmtpOptions>(configuration.GetSection(SmtpOptions.SectionName));
-        services.Configure<PublicAppOptions>(configuration.GetSection(PublicAppOptions.SectionName));
-        services.Configure<JwtOptions>(configuration.GetSection(JwtOptions.SectionName));
-        services.Configure<GoogleOidcOptions>(configuration.GetSection(GoogleOidcOptions.SectionName));
+        services.AddOptionsWithValidateOnStart<SmtpOptions, ValidateSmtpOptions>()
+            .Bind(configuration.GetSection(SmtpOptions.SectionName))
+            .Configure(o => o.Configured = configuration.GetSection(SmtpOptions.SectionName).Exists());
+        services.AddOptionsWithValidateOnStart<PublicAppOptions, ValidatePublicAppOptions>()
+            .Bind(configuration.GetSection(PublicAppOptions.SectionName));
+        services.AddOptionsWithValidateOnStart<JwtOptions, ValidateJwtOptions>()
+            .Bind(configuration.GetSection(JwtOptions.SectionName));
+        services.AddOptionsWithValidateOnStart<GoogleOidcOptions, ValidateGoogleOidcOptions>()
+            .Bind(configuration.GetSection(GoogleOidcOptions.SectionName));
         services.AddHttpClient("GoogleOidc");
         services.AddScoped<IGoogleOidcClient, GoogleOidcClient>();
-        services.Configure<DataRetentionPolicyOptions>(configuration.GetSection(DataRetentionPolicyOptions.SectionName));
-        var registrationPolicy = configuration.GetSection(RegistrationPolicy.SectionName).Get<RegistrationPolicy>()
-            ?? new RegistrationPolicy();
-        services.AddSingleton(registrationPolicy);
+        services.AddOptionsWithValidateOnStart<DataRetentionPolicyOptions, ValidateDataRetentionPolicyOptions>()
+            .Bind(configuration.GetSection(DataRetentionPolicyOptions.SectionName));
+        services.AddOptions<EditableSettingsOptions>().Bind(configuration.GetSection(EditableSettingsOptions.SectionName));
+        services.AddSingleton(sp => sp.GetRequiredService<IOptions<EditableSettingsOptions>>().Value);
+        services.AddOptions<RegistrationPolicy>().Bind(configuration.GetSection(RegistrationPolicy.SectionName));
+        services.AddSingleton(sp => sp.GetRequiredService<IOptions<RegistrationPolicy>>().Value);
 
-        var jwtOptions = configuration.GetSection(JwtOptions.SectionName).Get<JwtOptions>() ?? new JwtOptions();
-
-        services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-            .AddJwtBearer(options =>
+        services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer();
+        services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme)
+            .Configure<IOptions<JwtOptions>>((options, settings) =>
             {
+                var jwtOptions = settings.Value;
                 options.TokenValidationParameters = new TokenValidationParameters
                 {
                     ValidateIssuer = true,
@@ -136,6 +146,9 @@ public static class DependencyInjection
         services.AddScoped<IUserLearningContextReader, UserLearningContextReader>();
         services.AddScoped<IScopedAuthorizationService, ScopedAuthorizationService>();
         services.AddScoped<IEntitlementChecker, UserEntitlementChecker>();
+        services.AddOptionsWithValidateOnStart<IdentityCacheOptions, ValidateRedisGenerationOptions<IdentityCacheOptions>>()
+            .Bind(configuration.GetSection(IdentityCacheOptions.SectionName))
+            .Configure(o => o.ConnectionString = configuration.GetConnectionString("Redis"));
         services.AddSingleton<RedisIdentityCache>();
         services.AddScoped<IUserSessionProfileReader, CachedUserSessionProfileReader>();
         services.AddScoped<IIdentityOutboxProcessor, IdentityOutboxProcessor>();

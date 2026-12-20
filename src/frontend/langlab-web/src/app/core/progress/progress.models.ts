@@ -7,8 +7,8 @@ export interface RewardsSummaryDto {
   readonly maxStreakFreezes: number;
   readonly weeklyActiveDays: number;
   readonly weeklyDaysForFreeze: number;
-  readonly todayStudyMinutes: number;
-  readonly dailyGoalMinutes: number;
+  readonly todayPoints: number;
+  readonly dailyGoalPoints: number;
   readonly dailyGoalMetToday: boolean;
   readonly completedLessonsCount: number;
   readonly totalStudyMinutes: number;
@@ -111,7 +111,8 @@ export interface LessonPositionResultDto {
   readonly isCompleted: boolean;
   readonly lastSectionId: string | null;
   readonly activeDurationSec: number;
-  readonly todayStudyMinutes: number;
+  readonly todayPoints: number;
+  readonly dailyGoalPoints: number;
   readonly dailyGoalMetToday: boolean;
   readonly dailyGoalBonusXp: number;
   readonly updatedAtUtc: string;

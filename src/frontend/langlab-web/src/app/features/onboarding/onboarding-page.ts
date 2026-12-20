@@ -54,7 +54,7 @@ export class OnboardingPage implements OnInit {
 
   protected readonly stepNumbers = [1, 2, 3, 4] as const;
   protected readonly cefrLevels = this.languageStore.levels;
-  protected readonly allowedDailyMinutes = this.languageStore.dailyMinutes;
+  protected readonly allowedDailyGoalPoints = this.languageStore.dailyGoalPoints;
 
   protected readonly goalOptions = computed(() =>
     this.suggestions('goal', this.languageStore.goals(), { travel: '✈️', work: '💼', study: '🎓', relocation: '🏡', culture: '🎭' }));
@@ -88,7 +88,7 @@ export class OnboardingPage implements OnInit {
     computation: (levels, previous) => previous?.value && levels.includes(previous.value) ? previous.value : levels[0] ?? '',
   });
   protected readonly selectedInterests = signal<readonly string[]>([]);
-  protected readonly dailyMinutes = this.languageStore.dailyMinutesSelection();
+  protected readonly dailyGoalPoints = this.languageStore.dailyGoalPointsSelection();
   protected readonly uiLocale = signal<UiLocale>(DEFAULT_LOCALES.defaultUi);
   protected readonly timezone = signal<string>('UTC');
 
@@ -187,7 +187,7 @@ export class OnboardingPage implements OnInit {
       const request = onboardingRequest(currentStep, {
         expectedVersion: this.profileVersion(), activeTargetLanguage: this.activeTargetLanguage(),
         goals: this.selectedGoals(), levelCode: this.selectedLevel(), interests: this.selectedInterests(),
-        dailyMinutes: this.dailyMinutes(), uiLocale: this.uiLocale(), timezone: this.timezone().trim(),
+        dailyGoalPoints: this.dailyGoalPoints(), uiLocale: this.uiLocale(), timezone: this.timezone().trim(),
       });
       const updated = await this.profile.save(request);
       if (!updated) return;
@@ -224,7 +224,7 @@ export class OnboardingPage implements OnInit {
       this.selectedLevel.set(lp.levelCode);
     }
     this.selectedInterests.set(lp.interests);
-    this.dailyMinutes.set(lp.dailyMinutes);
+    this.dailyGoalPoints.set(lp.dailyGoalPoints);
     this.step.set(STEP_MAP[lp.onboardingStep] ?? 1);
   }
 }

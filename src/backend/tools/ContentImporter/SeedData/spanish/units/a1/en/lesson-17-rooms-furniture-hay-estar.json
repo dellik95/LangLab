@@ -1,0 +1,799 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 40,
+  "xpReward": 80,
+  "objectives": [
+    "Name 25 core words for housing types, rooms, building features, and furniture with the correct gender/article (including Spain-specific terms like piso, <code>salón</code>, nevera, ascensor).",
+    "Use invariable impersonal hay accurately for both singular and plural nouns, in questions (<code>¿Hay...?</code>, <code>¿Cuántos/as ... hay?</code>) and negations (no hay).",
+    "Apply the strict determiner rule for hay: only indefinite articles, numbers, mucho/poco, or zero article — never el/la/los/las or possessives.",
+    "Clearly distinguish and select among hay (existence), estar (location of a specific item), and ser (description and identity).",
+    "Deliver a short spoken and written overview of the rooms and furniture in your own flat or house in Spanish."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "The Impersonal Verb HAY & the Golden Determiner Rule",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-spanish-apartment.webp",
+        "caption": "A bright Spanish flat (piso) in Valencia: naming rooms and furniture and stating what exists with hay.",
+        "altText": "Bright living room and interior of a furnished Spanish apartment"
+      },
+      "notes": [
+        "<strong>HAY</strong> (pronounced [ai̯], with a silent h!) is the special impersonal present-tense form of the verb haber. It means both 'there is' and 'there are' simultaneously and <mark>NEVER</mark> changes for person or number: <code>En el salón hay un sofá</code> (singular) and <code>En el salón hay dos sofás</code> (plural) use the exact same word hay.",
+        "Core sentence patterns: (1) Affirmative: (Place) + hay + indefinite noun / number / quantifier (<code>En mi piso hay tres habitaciones</code>). (2) Negative: no hay + noun usually with ZERO article (<code>En mi piso no hay terraza</code>, <code>No hay ascensor</code>), or with <code>ningún</code>/ninguna for emphasis (<code>Aquí no hay ninguna silla</code>). (3) Questions: yes/no — <code>¿Hay ascensor en el edificio?</code>; quantity — <code>¿Cuánto/a/os/as + noun + hay?</code> (<code>¿Cuántas habitaciones hay en tu casa?</code>).",
+        "Key gender, plural, and Spain-vocabulary details: <code>el sofá</code> is masculine (plural los <code>sofás</code>); nouns ending in -ón/-ión drop their tilde in the plural: <code>la habitación → las habitaciones</code>, <code>el salón → los salones</code>, <code>el balcón → los balcones</code>. In European Spanish (es-ES), 'piso' is the standard word for flat/apartment, <code>casa</code> means a detached house or 'home' (<code>en casa</code> = at home), and 'apartamento' typically means a small one-bedroom or holiday flat.",
+        "Comparison with English &amp; common mistakes: unlike English ('there is' vs 'there are'), Spanish uses invariable hay for both singular and plural. Never translate 'There is the fridge' literally as <code>En la cocina hay la nevera</code> — hay <mark>NEVER</mark> pairs with el/la/los/las, possessives (mi/tu/su), or proper names! Use <code>La nevera está en la cocina</code> or <code>En la cocina hay una nevera</code>. Also drop <code>un/una</code> in general negations (<code>No hay garaje</code>, not <code>No hay un garaje</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Allowed after HAY",
+            "Example (ES)",
+            "FORBIDDEN after HAY",
+            "Correct Replacement with ESTAR"
+          ],
+          "rows": [
+            [
+              "Indefinite article (un, una, unos, unas)",
+              "Hay una cama y unas sillas.",
+              "Definite article (el, la, los, las)",
+              "La cama está en el dormitorio."
+            ],
+            [
+              "Numbers (dos, tres, cuatro...)",
+              "Hay tres dormitorios.",
+              "Possessives (mi, tu, su, nuestro...)",
+              "Mi escritorio está en la habitación."
+            ],
+            [
+              "Quantifiers (mucho/a/os/as, poco/a/os/as)",
+              "Hay muchos libros. / Hay poca luz.",
+              "Proper names of people (Ana, Carlos...)",
+              "Ana está en el salón."
+            ],
+            [
+              "Zero article (plurals, mass nouns, negations/questions)",
+              "Hay ventanas. / No hay garaje.",
+              "—",
+              "—"
+            ],
+            [
+              "Indefinites (algo, nada, alguien, nadie, ningún/a)",
+              "No hay nadie en casa.",
+              "—",
+              "—"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En el dormitorio hay una cama grande y un armario.",
+          "In the bedroom there is a big bed and a wardrobe.",
+          "",
+          ""
+        ],
+        [
+          "En la cocina hay cuatro sillas y una mesa.",
+          "In the kitchen there are four chairs and a table.",
+          "",
+          ""
+        ],
+        [
+          "En mi piso hay mucha luz, pero no hay balcón.",
+          "In my flat there is a lot of light, but there is no balcony.",
+          "",
+          ""
+        ],
+        [
+          "¿Hay ascensor en tu edificio? — No, no hay ascensor, pero hay garaje.",
+          "Is there a lift in your building? — No, there isn't a lift, but there is a garage.",
+          "",
+          ""
+        ],
+        [
+          "¿Cuántas ventanas hay en el salón?",
+          "How many windows are there in the living room?",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "The Strict Prohibition for HAY",
+        "body": "Never put a definite article (<code>el</code>, <code>la</code>, <code>los</code>, <code>las</code>), a possessive (<code>mi</code>, <code>tu</code>, <code>su</code>), or a person's name after hay! And in general negations with no hay, drop even the indefinite article: <code>No hay ascensor</code>, <code>No hay garaje</code>."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "The 3-Way Decision Matrix: HAY vs ESTAR vs SER (and TENER)",
+      "notes": [
+        "Use this 3-step algorithm to choose the right verb instantly when describing homes and furniture: Step 1 — Am I describing an inherent quality, size, type, or identity? Choose <strong>SER</strong> (<code>es / son</code>: <code>El baño es pequeño</code>). Step 2 — Am I locating a SPECIFIC, already-known object or person (el/la/los/las, mi/tu/su, name)? Choose <strong>ESTAR</strong> (<code>está / están</code>: <code>El baño está en el pasillo</code>). Step 3 — Am I stating the existence or quantity of something unspecified (un/una, number, mucho/poco, zero article)? Choose invariable <strong>HAY</strong> (<code>En la casa hay un baño</code>).",
+        "See all three verbs working smoothly in one connected description: <code>En mi piso hay una cocina.</code> (existence — introducing it for the first time) → <code>La cocina es grande y muy práctica.</code> (permanent qualities → ser) → <code>La nevera y la mesa están en la cocina.</code> (location of specific items → estar).",
+        "How <strong>TENER</strong> works alongside hay for homes: when the flat itself is the grammatical subject (with <strong>NO</strong> preposition en at the start), use tener: <code>Mi piso tiene tres habitaciones</code> ('My flat has three rooms'). When you open with a location phrase (<code>En mi piso</code>), use hay: <code>En mi piso hay tres habitaciones</code> ('In my flat there are three rooms'). Never say <code>Mi piso hay dos dormitorios</code> — hay is impersonal and cannot take <code>mi piso</code> as a subject!",
+        "English vs Spanish pitfalls: English collapses all three ideas into forms of 'to be' ('There is a sofa / The sofa is in the living room / The sofa is big'), whereas Spanish strictly separates hay, estar, and ser. Watch two common traps: (1) Ask <code>¿Dónde está el baño?</code> for the specific bathroom, vs <code>¿Hay un baño aquí?</code> for whether one exists. (2) Unlike invariable hay, estar must agree in number (<code>Las sillas están en la terraza</code>, never <code>está</code>!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Criterion",
+            "HAY (Existence)",
+            "ESTAR (Location)",
+            "SER (Description / Identity)"
+          ],
+          "rows": [
+            [
+              "Core question",
+              "What is there? How many?",
+              "Where is the specific thing?",
+              "What is it like? What is it?"
+            ],
+            [
+              "3rd-person forms",
+              "hay (always invariable!)",
+              "está (sg.) / están (pl.)",
+              "es (sg.) / son (pl.)"
+            ],
+            [
+              "Typical companions",
+              "un/una/unos/unas, numbers, mucho/poco, zero article",
+              "el/la/los/las, mi/tu/su/nuestro, names, aquí/ahí/allí",
+              "adjectives (grande, pequeño, bonito, tranquilo), defining nouns"
+            ],
+            [
+              "Singular model",
+              "En la casa hay un baño.",
+              "El baño está en el pasillo.",
+              "El baño es pequeño."
+            ],
+            [
+              "Plural model",
+              "En el salón hay dos lámparas.",
+              "Las lámparas están en el salón.",
+              "Las lámparas son bonitas."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En mi piso hay tres habitaciones y dos baños.",
+          "There are three rooms and two bathrooms in my flat.",
+          "",
+          ""
+        ],
+        [
+          "La nevera está en la cocina.",
+          "The fridge is in the kitchen.",
+          "",
+          ""
+        ],
+        [
+          "Mis libros están en la estantería del dormitorio.",
+          "My books are on the bookshelf in the bedroom.",
+          "",
+          ""
+        ],
+        [
+          "El dormitorio es tranquilo, pero la cocina es pequeña.",
+          "The bedroom is quiet, but the kitchen is small.",
+          "",
+          ""
+        ],
+        [
+          "Mi apartamento tiene un balcón muy bonito.",
+          "My small apartment has a very nice balcony.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "En mi piso hay... vs Mi piso tiene...",
+        "body": "Start with the location preposition <code>En mi piso...</code> → use <code>hay</code> (<code>En mi piso hay dos dormitorios</code>). Make the flat the subject without <code>en</code> → use <code>tiene</code> (<code>Mi piso tiene dos dormitorios</code>). Both patterns are natural equivalents!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Vocabulary: Housing Types, Rooms & Furniture in Spain (25 Words)",
+      "notes": [
+        "Learn 25 essential nouns with their definite article: 3 housing types (casa, piso, apartamento), 10 rooms and building features (<code>habitación</code>, dormitorio, <code>salón</code>, cocina, <code>baño</code>, terraza, <code>balcón</code>, pasillo, garaje, ascensor), and 12 core pieces of furniture and appliances.",
+        "Pay special attention to gender and accents: <code>el sofá</code> is masculine (not feminine!), <code>el garaje</code> is masculine, <code>la habitación</code> is feminine (plural las habitaciones — tilde drops!), <code>el salón</code> (pl. los salones), <code>el balcón</code> (pl. los balcones), <code>la lámpara</code> (stressed on the first syllable), and <code>la televisión</code> (feminine, pl. las televisiones).",
+        "European Spanish (es-ES) pronunciation check: practice the interdental sound [θ] in <code>la habitación</code> [la aβitaˈθjon], <code>la cocina</code> [la koˈθina], <code>la terraza</code> [la teˈraθa], and <code>el ascensor</code> [el asθenˈsoɾ], plus the guttural [x] in <code>el garaje</code> [el ɡaˈɾaxe]."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Español (with article)",
+            "English",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la casa",
+              "house, home",
+              "noun f.",
+              "/la ˈkasa/",
+              "Vivo en una casa grande."
+            ],
+            [
+              "el piso",
+              "flat, apartment (Spain)",
+              "noun m.",
+              "/el ˈpiso/",
+              "Mi piso está en Valencia."
+            ],
+            [
+              "el apartamento",
+              "small flat, apartment",
+              "noun m.",
+              "/el apaɾtaˈmento/",
+              "El apartamento tiene un dormitorio."
+            ],
+            [
+              "la habitación",
+              "room",
+              "noun f.",
+              "/la aβitaˈθjon/",
+              "En el piso hay cuatro habitaciones."
+            ],
+            [
+              "el dormitorio",
+              "bedroom",
+              "noun m.",
+              "/el doɾmiˈtoɾjo/",
+              "Duermo en el dormitorio pequeño."
+            ],
+            [
+              "el salón",
+              "living room",
+              "noun m.",
+              "/el saˈlon/",
+              "En el salón hay un sofá."
+            ],
+            [
+              "la cocina",
+              "kitchen",
+              "noun f.",
+              "/la koˈθina/",
+              "Normalmente cocino en la cocina."
+            ],
+            [
+              "el baño",
+              "bathroom",
+              "noun m.",
+              "/el ˈbaɲo/",
+              "¿Dónde está el baño, por favor?"
+            ],
+            [
+              "la terraza",
+              "terrace",
+              "noun f.",
+              "/la teˈraθa/",
+              "Por la tarde descansamos en la terraza."
+            ],
+            [
+              "el balcón",
+              "balcony",
+              "noun m.",
+              "/el balˈkon/",
+              "En el salón hay un balcón."
+            ],
+            [
+              "el pasillo",
+              "hallway, corridor",
+              "noun m.",
+              "/el paˈsiʎo/",
+              "El pasillo es grande."
+            ],
+            [
+              "el garaje",
+              "garage",
+              "noun m.",
+              "/el ɡaˈɾaxe/",
+              "En nuestro edificio no hay garaje."
+            ],
+            [
+              "el ascensor",
+              "lift, elevator",
+              "noun m.",
+              "/el asθenˈsoɾ/",
+              "¿Hay ascensor en tu casa?"
+            ],
+            [
+              "la cama",
+              "bed",
+              "noun f.",
+              "/la ˈkama/",
+              "En mi dormitorio hay una cama grande."
+            ],
+            [
+              "la mesa",
+              "table",
+              "noun f.",
+              "/la ˈmesa/",
+              "La mesa está en el salón."
+            ],
+            [
+              "la silla",
+              "chair",
+              "noun f.",
+              "/la ˈsiʎa/",
+              "En la cocina hay cuatro sillas."
+            ],
+            [
+              "el sofá",
+              "sofa, couch",
+              "noun m.",
+              "/el soˈfa/",
+              "El sofá es muy grande."
+            ],
+            [
+              "el armario",
+              "wardrobe, closet",
+              "noun m.",
+              "/el aɾˈmaɾjo/",
+              "Mi armario está en el dormitorio."
+            ],
+            [
+              "la estantería",
+              "bookshelf, shelving unit",
+              "noun f.",
+              "/la estanteˈɾia/",
+              "En la estantería hay muchos libros."
+            ],
+            [
+              "el escritorio",
+              "desk",
+              "noun m.",
+              "/el eskɾiˈtoɾjo/",
+              "Trabajo en el escritorio por la mañana."
+            ],
+            [
+              "la lámpara",
+              "lamp",
+              "noun f.",
+              "/la ˈlampaɾa/",
+              "En el dormitorio hay dos lámparas."
+            ],
+            [
+              "la ventana",
+              "window",
+              "noun f.",
+              "/la benˈtana/",
+              "El salón tiene tres ventanas."
+            ],
+            [
+              "la puerta",
+              "door",
+              "noun f.",
+              "/la ˈpweɾta/",
+              "La puerta está abierta."
+            ],
+            [
+              "la nevera",
+              "fridge (Spain)",
+              "noun f.",
+              "/la neˈβeɾa/",
+              "En la nevera hay agua y leche."
+            ],
+            [
+              "la televisión",
+              "television, TV",
+              "noun f.",
+              "/la teleβiˈsjon/",
+              "En mi habitación no hay televisión."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Spanish Housing Terms (es-ES)",
+        "body": "In Spain, the everyday word for an apartment is <code>el piso</code>, the living room is <code>el salón</code>, and the fridge is <code>la nevera</code> (Latin America more commonly uses departamento/apartamento, sala, refrigerador/heladera). In older Spanish city centers, one of the first questions flat-hunters ask is always: <code>¿Hay ascensor?</code>"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Video Tour of a New Flat in Valencia",
+      "notes": [
+        "Olena lives in Madrid and is on a video call with her friend Pablo, who just moved into a new flat in the Ruzafa neighborhood of Valencia.",
+        "Track how every core verb works in real conversation: <code>El piso está en Ruzafa y es bastante grande</code> (location + description), <code>Hay dos dormitorios...</code> (invariable hay before plurals), <code>no hay terraza ni garaje</code> (zero article in negation), <code>¿Dónde está la televisión?</code> vs <code>En los dormitorios no hay televisión</code>, and possessive <code>Mi escritorio está en el dormitorio</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Olena",
+          "target": "¡Hola, Pablo! ¿Qué tal tu nuevo piso en Valencia?",
+          "translation": "Hi, Pablo! How's your new flat in Valencia?",
+          "note": "el piso — standard Spain word for flat"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Hola, Olena! ¡Muy bien! Estoy muy contento. El piso está en Ruzafa y es bastante grande.",
+          "translation": "Hi, Olena! Great! I'm very happy. The flat is in Ruzafa and it's quite big.",
+          "note": "combines location (<code>está</code>) and description (es) in one sentence"
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Qué bien! ¿Cuántas habitaciones hay en el piso?",
+          "translation": "How nice! How many rooms are there in the flat?",
+          "note": "la <code>habitación</code> (feminine) → <code>¿Cuántas habitaciones hay...?</code>"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Hay dos dormitorios, un salón, una cocina y un baño. También hay un balcón pequeño en el salón, pero no hay terraza ni garaje.",
+          "translation": "There are two bedrooms, a living room, a kitchen, and a bathroom. There is also a small balcony in the living room, but there is neither a terrace nor a garage.",
+          "note": "invariable hay for lists; zero article after no hay"
+        },
+        {
+          "speaker": "Olena",
+          "target": "¿Y hay ascensor en el edificio?",
+          "translation": "And is there a lift in the building?",
+          "note": "asking about a building amenity with zero article"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Sí, claro, hay ascensor. Aquí ves el salón: hay un sofá muy grande, una mesa, cuatro sillas y una estantería con muchos libros.",
+          "translation": "Yes, of course, there is a lift. Here you can see the living room: there is a very big sofa, a table, four chairs, and a bookshelf with many books.",
+          "note": "hay + un/una + number cuatro; el <code>sofá</code> is masculine"
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Tu salón es muy bonito! ¿Y dónde está la televisión?",
+          "translation": "Your living room is very nice! And where is the television?",
+          "note": "specific TV (la <code>televisión</code>) → <code>está</code>"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "La televisión también está aquí, en el salón. En los dormitorios no hay televisión.",
+          "translation": "The television is also here, in the living room. There is no TV in the bedrooms.",
+          "note": "contrast: la <code>televisión</code> <code>está</code> vs no hay <code>televisión</code> (zero article)"
+        },
+        {
+          "speaker": "Olena",
+          "target": "¿Y tu dormitorio? ¿Qué hay en tu dormitorio?",
+          "translation": "And your bedroom? What is there in your bedroom?",
+          "note": "<code>¿Qué hay...?</code> — universal question for existence"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "En mi dormitorio hay una cama, un armario grande, un escritorio y una lámpara. Mi escritorio está en el dormitorio porque trabajo en casa por la mañana.",
+          "translation": "In my bedroom there is a bed, a big wardrobe, a desk, and a lamp. My desk is in the bedroom because I work at home in the morning.",
+          "note": "possessive mi escritorio requires <code>está</code> (never hay!)"
+        },
+        {
+          "speaker": "Olena",
+          "target": "¿Y la cocina? ¿Es grande?",
+          "translation": "And the kitchen? Is it big?",
+          "note": "asking about a permanent trait → ser (es)"
+        },
+        {
+          "speaker": "Pablo",
+          "target": "No, la cocina es pequeña, pero tiene una ventana grande y una nevera nueva. ¡Ah! Y mis padres están aquí, en Valencia, porque quieren ver el piso.",
+          "translation": "No, the kitchen is small, but it has a big window and a new fridge. Oh! And my parents are here, in Valencia, because they want to see the flat.",
+          "note": "tiene with kitchen as subject; mis padres <code>están</code> (location); quieren ver (L15)"
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Contrast: la televisión está vs no hay televisión",
+        "body": "When Pablo refers to the specific TV in his flat (<code>La televisión está aquí</code>), he uses the definite article la plus <code>está</code>. When he states that there isn't any TV in the bedrooms (<code>En los dormitorios no hay televisión</code>), the article disappears after no hay!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el piso / la casa / el apartamento",
+      "la habitación (las habitaciones)",
+      "el dormitorio",
+      "el salón (los salones)",
+      "la cocina / la nevera",
+      "el baño / el pasillo",
+      "la terraza / el balcón",
+      "el garaje / el ascensor",
+      "el sofá / la cama / el armario",
+      "el escritorio / la estantería",
+      "hay / no hay",
+      "¿Cuántos/as ... hay?"
+    ],
+    "gaps": [
+      {
+        "prompt": "En nuestro piso ___ tres habitaciones y un baño.",
+        "solution": "hay",
+        "accepted": [
+          "hay"
+        ],
+        "hint": "After the place <code>En nuestro piso</code> come the number <code>tres</code> and indefinite article <code>un</code> — which verb expresses existence?",
+        "explanation": "Existence and quantity with numbers and indefinite articles always take invariable <code>hay</code>."
+      },
+      {
+        "prompt": "El baño ___ en el pasillo.",
+        "solution": "está",
+        "accepted": [
+          "está"
+        ],
+        "hint": "We are locating a specific singular bathroom (<code>El baño</code>). Don't forget the tilde!",
+        "explanation": "The location of a specific singular noun (<code>El baño</code>) requires <code>estar</code> → <code>está</code>."
+      },
+      {
+        "prompt": "Los dormitorios ___ grandes y tranquilos.",
+        "solution": "son",
+        "accepted": [
+          "son"
+        ],
+        "hint": "Describing permanent qualities of plural rooms (<code>grandes y tranquilos</code>).",
+        "explanation": "Permanent descriptions in the plural (<code>los dormitorios</code>) require <code>ser</code> → <code>son</code>."
+      },
+      {
+        "prompt": "¿Dónde ___ tus sillas? — En la terraza.",
+        "solution": "están",
+        "accepted": [
+          "están"
+        ],
+        "hint": "Possessive <code>tus</code> + plural 'sillas' + location question <code>¿Dónde...?</code>.",
+        "explanation": "Locating specific plural chairs requires <code>están</code> (with a mandatory tilde!)."
+      },
+      {
+        "prompt": "En mi edificio no hay ascensor, pero el edificio ___ muy bonito.",
+        "solution": "es",
+        "accepted": [
+          "es"
+        ],
+        "hint": "The second clause describes a permanent trait of the building (<code>muy bonito</code>).",
+        "explanation": "Describing a singular building's quality (<code>muy bonito</code>) takes <code>ser</code> → <code>es</code>."
+      },
+      {
+        "prompt": "¿___ una lámpara en tu escritorio? — Sí, mi lámpara está aquí.",
+        "solution": "Hay",
+        "accepted": [
+          "Hay",
+          "hay"
+        ],
+        "hint": "A question about existence with the indefinite article <code>una lámpara</code>.",
+        "explanation": "Asking whether something indefinite exists (<code>una lámpara</code>) takes impersonal <code>Hay</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "In our flat there is a big living room and a small balcony.",
+        "solution": "En nuestro piso hay un salón grande y un balcón pequeño.",
+        "accepted": [
+          "En nuestro piso hay un salón grande y un balcón pequeño.",
+          "Nuestro piso tiene un salón grande y un balcón pequeño."
+        ],
+        "hint": "'piso' is masculine (<code>nuestro piso</code>); use <code>hay</code> + indefinite articles <code>un ... y un ...</code>, placing adjectives after the nouns.",
+        "explanation": "<code>En nuestro piso hay un salón grande y un balcón pequeño.</code> (Without <code>en</code>, <code>Nuestro piso tiene...</code> is also natural.)"
+      },
+      {
+        "prompt": "Where is the fridge? — The fridge is in the kitchen.",
+        "solution": "¿Dónde está la nevera? — La nevera está en la cocina.",
+        "accepted": [
+          "¿Dónde está la nevera? — La nevera está en la cocina.",
+          "¿Dónde está la nevera? La nevera está en la cocina."
+        ],
+        "hint": "Specific fridge (<code>la nevera</code> in Spain) + location → <code>estar</code> with tildes on <code>¿Dónde?</code> and <code>está</code>.",
+        "explanation": "A specific object with the definite article <code>la nevera</code> always takes <code>está</code>, never <code>hay</code>."
+      },
+      {
+        "prompt": "In the building there is no garage, but there is a lift.",
+        "solution": "En el edificio no hay garaje, pero hay ascensor.",
+        "accepted": [
+          "En el edificio no hay garaje, pero hay ascensor.",
+          "En el edificio no hay garaje, pero hay un ascensor."
+        ],
+        "hint": "Drop the article after <code>no hay</code> (<code>no hay garaje</code>); building amenities like <code>hay ascensor</code> also naturally drop the article.",
+        "explanation": "<code>En el edificio no hay garaje, pero hay ascensor.</code> uses the natural zero-article pattern for absence and amenities."
+      },
+      {
+        "prompt": "How many chairs are there in the living room? — There are six chairs.",
+        "solution": "¿Cuántas sillas hay en el salón? — Hay seis sillas.",
+        "accepted": [
+          "¿Cuántas sillas hay en el salón? — Hay seis sillas.",
+          "¿Cuántas sillas hay en el salón? Hay seis sillas."
+        ],
+        "hint": "<code>la silla</code> is feminine (<code>¿Cuántas sillas...?</code>); answer with invariable <code>Hay</code> + <code>seis</code>.",
+        "explanation": "<code>¿Cuántas</code> agrees with feminine plural 'sillas', while <code>hay</code> stays invariable before <code>seis</code>."
+      },
+      {
+        "prompt": "My bookshelf is in the bedroom, and on the shelf there are many books.",
+        "solution": "Mi estantería está en el dormitorio, y en la estantería hay muchos libros.",
+        "accepted": [
+          "Mi estantería está en el dormitorio, y en la estantería hay muchos libros.",
+          "Mi estantería está en el dormitorio y en la estantería hay muchos libros."
+        ],
+        "hint": "<code>Mi estantería</code> (possessive → <code>está</code>); 'many books' (<code>muchos libros</code> → <code>hay</code>).",
+        "explanation": "Possessive <code>mi</code> requires <code>está</code> for location, while the quantifier <code>muchos</code> pairs with <code>hay</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "HAY, ESTAR, SER & TENER Formulas",
+      "items": [
+        {
+          "term": "hay + un/una/unos/unas · numbers · mucho/poco",
+          "meaning": "existence and quantity (always one invariable form for singular and plural)"
+        },
+        {
+          "term": "no hay + bare noun (zero article)",
+          "meaning": "general absence (No hay ascensor. No hay garaje.)"
+        },
+        {
+          "term": "¿Hay...? / ¿Cuántos/as ... hay?",
+          "meaning": "Is there / Are there...? / How many ... are there?"
+        },
+        {
+          "term": "el/la/los/las or mi/tu/su + está / están",
+          "meaning": "location of a specific object or person (NEVER with hay!)"
+        },
+        {
+          "term": "¿Dónde está el baño?",
+          "meaning": "Where is the bathroom? (specific → estar)"
+        },
+        {
+          "term": "es / son + adjective",
+          "meaning": "permanent description of homes & furniture (El piso es grande. Las lámparas son bonitas.)"
+        },
+        {
+          "term": "En mi piso hay... = Mi piso tiene...",
+          "meaning": "with place preposition 'en' → hay; with the flat as subject without 'en' → tiene"
+        },
+        {
+          "term": "el sofá · las habitaciones · los salones · los balcones",
+          "meaning": "key masculine noun (el sofá) and plural tilde drop with -es"
+        }
+      ]
+    },
+    {
+      "title": "Housing Types, Rooms & Furniture (Spain)",
+      "items": [
+        {
+          "term": "el piso · la casa · el apartamento",
+          "meaning": "flat (Spain) · house / home · small apartment"
+        },
+        {
+          "term": "la habitación · el dormitorio",
+          "meaning": "room · bedroom"
+        },
+        {
+          "term": "el salón · la cocina · el baño",
+          "meaning": "living room · kitchen · bathroom"
+        },
+        {
+          "term": "la terraza · el balcón · el pasillo",
+          "meaning": "terrace · balcony · hallway"
+        },
+        {
+          "term": "el garaje · el ascensor",
+          "meaning": "garage · lift / elevator"
+        },
+        {
+          "term": "la cama · el armario",
+          "meaning": "bed · wardrobe / closet"
+        },
+        {
+          "term": "la mesa · la silla · el sofá",
+          "meaning": "table · chair · sofa"
+        },
+        {
+          "term": "la estantería · el escritorio",
+          "meaning": "bookshelf · desk"
+        },
+        {
+          "term": "la lámpara · la ventana · la puerta",
+          "meaning": "lamp · window · door"
+        },
+        {
+          "term": "la nevera · la televisión",
+          "meaning": "fridge (Spain) · television / TV"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the only grammatically correct option: En mi salón hay ___.",
+      "options": [
+        "el sofá grande",
+        "un sofá grande",
+        "mi sofá grande",
+        "tu sofá grande"
+      ],
+      "answer": 1,
+      "why": "'hay' only accepts indefinite determiners ('un sofá grande'), numbers, or quantifiers; definite 'el' and possessives 'mi/tu' are forbidden after 'hay'."
+    },
+    {
+      "prompt": "Choose the correct option for general negation: En la cocina no hay ___.",
+      "options": [
+        "televisión",
+        "la televisión",
+        "mi televisión",
+        "su televisión"
+      ],
+      "answer": 0,
+      "why": "General absence after 'no hay' takes zero article ('no hay televisión'). Definite 'la' and possessives 'mi/su' cannot follow 'hay'."
+    },
+    {
+      "prompt": "Choose the right question word: ¿___ dormitorios hay en vuestra casa?",
+      "options": [
+        "Cuánto",
+        "Cuántas",
+        "Cuántos",
+        "Cuánta"
+      ],
+      "answer": 2,
+      "why": "'el dormitorio' is masculine, so plural 'dormitorios' requires '¿Cuántos dormitorios...?'."
+    },
+    {
+      "prompt": "Choose the right verb: ¿Dónde ___ la nevera?",
+      "options": [
+        "hay",
+        "está",
+        "es",
+        "están"
+      ],
+      "answer": 1,
+      "why": "We are asking for the location of a specific singular fridge ('la nevera'), which requires 'está' (from 'estar')."
+    },
+    {
+      "prompt": "Choose the grammatically correct sentence about a home:",
+      "options": [
+        "Mi casa hay dos baños y una terraza.",
+        "En mi casa hay los dos baños.",
+        "En mi casa hay dos baños y una terraza.",
+        "En mi casa están dos baños y una terraza."
+      ],
+      "answer": 2,
+      "why": "'hay' is impersonal and requires 'en' before the location ('En mi casa hay...'), followed by the number 'dos' and indefinite article 'una'."
+    },
+    {
+      "prompt": "Choose the right plural verb pair: En mi piso ___ tres dormitorios, y los dormitorios ___ tranquilos.",
+      "options": [
+        "están / son",
+        "hay / están",
+        "son / son",
+        "hay / son"
+      ],
+      "answer": 3,
+      "why": "Existence with the number 'tres' takes invariable 'hay', while a permanent plural trait ('tranquilos') takes 'son' (from 'ser')."
+    },
+    {
+      "prompt": "Which line shows the correct gender of 'sofá' and the correct plural of 'habitación'?",
+      "options": [
+        "la sofá / las habitaciónes",
+        "el sofá / las habitaciones",
+        "el sofá / las habitaciónes",
+        "la sofá / las habitaciones"
+      ],
+      "answer": 1,
+      "why": "'el sofá' is masculine, and the plural of 'la habitación' drops the tilde: 'las habitaciones'."
+    }
+  ],
+  "mission": {
+    "title": "Tour of Your Home for a Friend in Valencia",
+    "prompt": "Your Spanish friend in Valencia asks you to describe your home (real or imaginary) in a 6–8 sentence message and read it aloud. Combine all four core verbs from this lesson (<code>estar</code>, <code>ser</code>, <code>hay</code>, <code>tener</code>) with room and furniture vocabulary — without using untaught demonstratives (este/ese/aquel) or spatial prepositions other than en.",
+    "criteria": [
+      "Stated where the home is located (estar), what it is like (ser), and how many rooms it has (En mi piso hay... or Mi piso tiene...).",
+      "Described furniture in the living room and bedroom using invariable hay (only with un/una/unos/unas, numbers, or mucho/poco — never el/la or mi/tu after hay!).",
+      "Included at least 1 negation with no hay and zero article (e.g., no hay garaje or no hay televisión).",
+      "Located 2 specific objects with estar (e.g., Mi escritorio está en el dormitorio; la nevera está en la cocina) using accurate genders and tildes."
+    ]
+  }
+}

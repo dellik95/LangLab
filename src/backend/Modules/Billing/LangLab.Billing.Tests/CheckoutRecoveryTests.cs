@@ -68,6 +68,6 @@ public sealed class CheckoutRecoveryTests
     }
 
     private static CheckoutIntent NewIntent() =>
-        CheckoutIntent.Start(Guid.NewGuid(), "key-hash", "body-hash", "premium", BillingCycle.Monthly,
+        CheckoutIntent.Start(Guid.NewGuid(), "key-hash", "body-hash", "pro", BillingCycle.Monthly,
             BillingProviders.Stripe, EuVatCalculator.CalculateFromGrossCents(999, "DE", null), "127.0.0.0", Now);
 }

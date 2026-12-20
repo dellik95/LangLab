@@ -1,3 +1,4 @@
+using LangLab.Billing.Contracts;
 using System.Diagnostics;
 using System.Security.Cryptography;
 using System.Text.Json;
@@ -17,6 +18,7 @@ using static LangLab.Ai.Application.Gateway.ExecutionJournal;
 namespace LangLab.Ai.Application.Gateway;
 
 public sealed class AgentRunner(
+    PlanTokenLimits limits,
     IAiRepository repository,
     IAiChatProvider provider,
     IAiContentModerator moderator,
@@ -134,7 +136,7 @@ public sealed class AgentRunner(
             periodKey,
             request.EstimatedTokens,
             estimatedCost,
-            await AgentTokenLimit.ResolveAsync(options, entitlements, request.UserId, agent.AgentKey, cancellationToken),
+            await AgentTokenLimit.ResolveAsync(limits, entitlements, request.UserId, agent.AgentKey, cancellationToken),
             options.DefaultMonthlySpendCapUsd,
             traceId,
             nowUtc,
@@ -148,7 +150,7 @@ public sealed class AgentRunner(
 
         // 7. Execute provider with explicit timeout & native structured typed output (no blind retries on ambiguous outcomes!)
         using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        var effectiveTimeoutSeconds = Math.Max(agent.TimeoutSeconds, options.MinTimeoutSeconds);
+        var effectiveTimeoutSeconds = options.Timeout > 0 ? options.Timeout : agent.TimeoutSeconds;
         timeoutCts.CancelAfter(TimeSpan.FromSeconds(effectiveTimeoutSeconds));
 
         AiProviderResponse<TOutput> providerResponse;

@@ -1,3 +1,4 @@
+using LangLab.Billing.Contracts;
 using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Contracts;
 using LangLab.Identity.Contracts.Authorization;
@@ -7,6 +8,7 @@ using LangLab.BuildingBlocks.Application.Abstractions;
 namespace LangLab.Ai.Application.Gateway;
 
 public sealed class GetAiQuotaQueryHandler(
+    PlanTokenLimits limits,
     IAiRepository repository,
     IAiGatewayOptions options,
     IClock clock,
@@ -20,7 +22,7 @@ public sealed class GetAiQuotaQueryHandler(
         var nowUtc = clock.UtcNow;
         var periodKey = nowUtc.UtcDateTime.ToString("yyyy-MM", System.Globalization.CultureInfo.InvariantCulture);
         var key = agentKey.Trim().ToLowerInvariant();
-        var limit = await AgentTokenLimit.ResolveAsync(options, entitlements, userId, key, cancellationToken);
+        var limit = await AgentTokenLimit.ResolveAsync(limits, entitlements, userId, key, cancellationToken);
         var quota = await repository.ReadQuotaAsync(userId, key, periodKey, cancellationToken);
         return new AiQuotaSummaryDto(
             key,

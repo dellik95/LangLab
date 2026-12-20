@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Application.Configuration;
 using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Application.Retrieval;
 using LangLab.Ai.Domain.Constants;
@@ -362,7 +363,7 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
               THEN 0 ELSE 1 END AS [Value]
             """).SingleAsync());
         var user = User.Register(Email.FromTrusted("audit@example.org"), "hash", "Test", "uk", "es");
-        user.ChangePlan("premium");
+        user.ChangePlan("pro");
         identity.Users.Add(user);
         await identity.SaveChangesAsync();
 
@@ -427,7 +428,7 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
         {
             await using var db = new ContentDbContext(options);
             var repo = new StudentProgressRepository(db);
-            var writer = new LessonProgressWriter(repo, new StudentRewards(repo), new LearningContext(dailyMinutes: 5));
+            var writer = new LessonProgressWriter(repo, new StudentRewards(repo), new LearningContext(dailyGoalPoints: 50));
             var outcome = await writer.SaveAsync(userId,
                 new LessonChange(id, 100, true, 180, "quiz", "{}", id.ToString()), default);
             Assert.IsType<LessonWriteResult>(outcome.Value);
@@ -457,11 +458,15 @@ public sealed partial class MigrationsIntegrationTests : IAsyncLifetime
         var chunk = await ai.KnowledgeChunks.SingleAsync(c => c.LessonId == lessonId && c.IsActive);
         Assert.Single(await search.ResolveAsync([chunk.Id], chunk.TargetLanguage, false, 1, default));
         var lesson = await content.Lessons.SingleAsync(l => l.Id == lessonId);
-        lesson.Update("Lesson", "", "Updated theory", "Example", lesson.Position, PublicationStatus.Published, lesson.Version);
+        var longTheory = "Railway theory. " + string.Concat(Enumerable.Repeat("Travel vocabulary. ", 120)) + "Hotel reception.";
+        lesson.Update("Lesson", "", longTheory, "Example", lesson.Position, PublicationStatus.Published, lesson.Version);
         await content.SaveChangesAsync();
         Assert.Empty(await search.ResolveAsync([chunk.Id], chunk.TargetLanguage, false, 1, default));
         await reindex.HandleAsync(default);
         Assert.NotEmpty(await search.FullTextAsync("theory", chunk.TargetLanguage, false, 10, default));
+        var acrossChunks = await search.FullTextAsync("railway reception", chunk.TargetLanguage, false, 10, default);
+        var combined = Assert.Single(acrossChunks, hit => hit.LessonId == lessonId);
+        Assert.Equal(2, combined.Score);
         var module = await content.Modules.SingleAsync(m => m.Id == lesson.ModuleId);
         module.Archive();
         await content.SaveChangesAsync();

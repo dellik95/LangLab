@@ -7,10 +7,11 @@ import { UiCheckbox } from '../checkbox/ui-checkbox';
 import { CharPaletteInput } from '../char-palette-input/char-palette-input';
 import { UiIcon } from '../icon/ui-icon';
 import { UiInteractiveText } from '../word-popover/ui-interactive-text';
+import { UiRichText } from '../rich-text/ui-rich-text';
 
 @Component({
   selector: 'll-handbook-assessment',
-  imports: [TranslatePipe, CharPaletteInput, UiCheckbox, UiInteractiveText, UiBadge, UiButton, UiIcon],
+  imports: [TranslatePipe, CharPaletteInput, UiCheckbox, UiInteractiveText, UiRichText, UiBadge, UiButton, UiIcon],
   host: { class: 'contents' },
   templateUrl: './handbook-assessment.html',
 })
@@ -27,7 +28,7 @@ export class HandbookAssessment extends HandbookPart {
         ...prev,
         quizAnswers: { ...prev.quizAnswers, [String(questionIndex)]: optionIndex },
       }),
-      'handbook-quiz',
+      `handbook-quiz-${questionIndex}`,
     );
   }
 

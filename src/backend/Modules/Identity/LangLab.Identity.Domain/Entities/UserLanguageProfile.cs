@@ -15,7 +15,7 @@ public sealed class UserLanguageProfile : AuditableEntity<Guid>, ILanguageScoped
     public LanguageCode TargetLanguage { get; private set; }
     public string LevelScale { get; private set; } = DefaultLocales.CefrScale;
     public string? LevelCode { get; private set; }
-    public int DailyMinutes { get; private set; } = IdentityLimits.DefaultDailyMinutes;
+    public int DailyGoalPoints { get; private set; } = IdentityLimits.DefaultDailyGoalPoints;
     public OnboardingStep OnboardingStep { get; private set; } = OnboardingStep.NotStarted;
     public DateTimeOffset? CompletedAtUtc { get; private set; }
     public string GoalsJson { get; private set; } = "[]";
@@ -28,7 +28,7 @@ public sealed class UserLanguageProfile : AuditableEntity<Guid>, ILanguageScoped
         UserId = userId,
         TargetLanguage = targetLanguage,
         LevelScale = levelScale,
-        DailyMinutes = IdentityLimits.DefaultDailyMinutes,
+        DailyGoalPoints = IdentityLimits.DefaultDailyGoalPoints,
         OnboardingStep = OnboardingStep.NotStarted,
         Version = 1
     };
@@ -36,7 +36,7 @@ public sealed class UserLanguageProfile : AuditableEntity<Guid>, ILanguageScoped
     public void ApplyUpdate(
         string? levelScale,
         string? levelCode,
-        int? dailyMinutes,
+        int? dailyGoalPoints,
         OnboardingStep? step,
         string? goalsJson,
         string? interestsJson,
@@ -53,9 +53,9 @@ public sealed class UserLanguageProfile : AuditableEntity<Guid>, ILanguageScoped
             LevelCode = levelCode;
         }
 
-        if (dailyMinutes.HasValue)
+        if (dailyGoalPoints.HasValue)
         {
-            DailyMinutes = dailyMinutes.Value;
+            DailyGoalPoints = dailyGoalPoints.Value;
         }
 
         if (step.HasValue)

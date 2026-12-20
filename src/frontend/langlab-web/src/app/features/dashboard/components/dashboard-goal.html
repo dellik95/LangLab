@@ -1,10 +1,10 @@
 <div class="space-y-2">
   <ll-stat-card
-    [value]="progressStore.todayStudyMinutes() + ' / ' + progressStore.dailyGoalMinutes() + ' ' + ('progress.minShort' | t)"
+    [value]="progressStore.todayPoints() + ' / ' + progressStore.dailyGoalPoints() + ' ' + ('progress.pointsShort' | t)"
     [label]="'progress.dailyGoalLabel' | t"
     tone="sky"
   >
-    <ll-icon statIcon name="clock" [size]="20" />
+    <ll-icon statIcon name="bolt" [size]="20" />
   </ll-stat-card>
   <ll-progress-bar [percent]="percent()" [label]="'progress.dailyGoalLabel' | t" />
 </div>

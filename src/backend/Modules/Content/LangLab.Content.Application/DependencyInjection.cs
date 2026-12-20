@@ -58,7 +58,6 @@ public static class DependencyInjection
         services.AddScoped<GetCourseProgressQueryHandler>();
         services.AddScoped<RecordPositionCommandHandler>();
         services.AddScoped<CompleteLessonCommandHandler>();
-        services.AddScoped<RecordPracticeCompletionCommandHandler>();
         services.AddScoped<GetRewardsSummaryQueryHandler>();
         services.AddScoped<GetDashboardQueryHandler>();
         services.AddScoped<GetProgressOverviewQueryHandler>();
@@ -67,7 +66,7 @@ public static class DependencyInjection
         services.AddScoped<CheckSingleExerciseCommandHandler>();
         services.AddScoped<StartPracticeSessionCommandHandler>();
         services.AddScoped<CreatePrivateSessionFromSpecsCommandHandler>();
-        services.AddScoped<CreateCustomSessionFromExercisesCommandHandler>();
+        services.AddScoped<PracticeSessionCreator>();
         services.AddScoped<RefreshPracticeSessionCommandHandler>();
         services.AddScoped<SubmitPracticeAnswerCommandHandler>();
         services.AddScoped<SkipItemCommandHandler>();
@@ -79,8 +78,7 @@ public static class DependencyInjection
         services.AddScoped<GetMistakeQueueQueryHandler>();
         services.AddScoped<StartMicroSessionCommandHandler>();
         services.AddScoped<EnrollInCourseCommandHandler>();
-        services.AddScoped<GetLearningPathQueryHandler>();
-        services.AddScoped<GetCoursePathQueryHandler>();
+        services.AddScoped<LearningPathReader>();
         services.AddScoped<GetLessonVocabularyQueryHandler>();
         services.AddScoped<LexemeLookupHandler>();
         services.AddScoped<GetDictionaryQueryHandler>();

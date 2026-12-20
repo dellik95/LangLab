@@ -45,7 +45,6 @@ export const API_ROUTES = {
   aiWritingReviews: '/api/ai/writing-reviews',
   meStudyPlans: '/api/me/study-plans',
   aiSpeechAttempts: '/api/ai/speech-attempts',
-  aiPlacementTest: '/api/ai/placement-test',
   aiQuota: '/api/ai/quota',
   aiReports: '/api/ai/reports',
   authMfaVerify: '/api/auth/mfa/verify',

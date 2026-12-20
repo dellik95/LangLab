@@ -40,7 +40,7 @@ public static class IdentityLimits
     public const int TraceIdMaxLength = 64;
     public const int MaxFailedLoginAttempts = 5;
     public const int LockoutDurationMinutes = 15;
-    public const int DefaultDailyMinutes = 15;
+    public const int DefaultDailyGoalPoints = 50;
 }
 
 public static class LegalDocumentVersions
@@ -52,7 +52,7 @@ public static class LegalDocumentVersions
 
 public static class OnboardingConstants
 {
-    public static readonly int[] AllowedDailyMinutes = [5, 10, 15, 20, 30];
+    public static readonly int[] AllowedDailyGoalPoints = [30, 50, 100, 150, 200];
     public static IReadOnlyList<string> SuggestedGoals { get; } = ["travel", "work", "study", "relocation", "culture"];
     public static IReadOnlyList<string> SuggestedInterests { get; } = ["food", "cinema", "tech", "travel", "daily-life", "business"];
     public const string DefaultTimezone = "UTC";

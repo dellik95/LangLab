@@ -29,7 +29,7 @@ function setup(isReadOnly = false) {
   TestBed.inject(SessionStore).setSession({
     accessToken: 'test', expiresAtUtc: '', user: {
       id: 'u', email: 'test@example.com', displayName: 'Student', uiLocale: 'uk',
-      activeTargetLanguage: 'es', roles: ['Student'], planCode: 'team', onboardingCompleted: true,
+      activeTargetLanguage: 'es', roles: ['Student'], planCode: 'team', entitlements: { 'team.manage': true }, onboardingCompleted: true,
     },
   });
   const fixture = TestBed.createComponent(TeamsPage);

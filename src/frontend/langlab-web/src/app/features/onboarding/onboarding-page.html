@@ -256,7 +256,7 @@
                           ✨ {{ 'onboarding.placementResultBadge' | t : { level: result.recommendedLevel } }}
                         </ll-badge>
                         <ll-badge tone="neutral">
-                          {{ 'onboarding.placementResultScore' | t : { correct: result.correctCount, total: result.totalQuestions, percent: result.scorePercent } }}
+                          {{ 'onboarding.placementResultScore' | t : { correct: result.correctCount, total: placement.scoredQuestions(), percent: result.scorePercent } }}
                         </ll-badge>
                       </div>
                       <ll-button variant="secondary" size="sm" (clicked)="placement.startPlacementTest(true)">
@@ -354,14 +354,14 @@
             <h2 class="text-lg font-bold">{{ 'onboarding.planTitle' | t }}</h2>
 
             <div class="space-y-3">
-              <p class="text-sm font-medium">{{ 'onboarding.dailyMinutesLabel' | t }}</p>
+              <p class="text-sm font-medium">{{ 'onboarding.dailyGoalPointsLabel' | t }}</p>
               <div class="grid gap-2.5 grid-cols-2 sm:grid-cols-5">
-                @for (mins of allowedDailyMinutes(); track mins) {
+                @for (pts of allowedDailyGoalPoints(); track pts) {
                   <ll-selection-card
-                    icon="⏱️"
-                    [label]="mins + ' ' + ('onboarding.minutesSuffix' | t)"
-                    [selected]="dailyMinutes() === mins"
-                    (toggled)="dailyMinutes.set(mins)"
+                    icon="⚡"
+                    [label]="pts + ' ' + ('onboarding.pointsSuffix' | t)"
+                    [selected]="dailyGoalPoints() === pts"
+                    (toggled)="dailyGoalPoints.set(pts)"
                   />
                 }
               </div>

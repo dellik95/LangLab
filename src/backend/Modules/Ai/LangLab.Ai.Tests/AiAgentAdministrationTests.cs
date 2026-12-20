@@ -1,3 +1,4 @@
+using LangLab.Billing.Contracts;
 using LangLab.Ai.Application.Admin;
 using LangLab.Ai.Application.Gateway;
 using LangLab.Ai.Application.Prompts;
@@ -141,7 +142,7 @@ public sealed class AiAgentAdministrationTests
         var summary = Assert.IsType<AdminAiAgentSummaryDto>(toggleOutcome.Value);
         Assert.False(summary.IsEnabled);
 
-        var runner = new AgentRunner(
+        var runner = new AgentRunner(new PlanTokenLimits { Pro = 100_000, Ultra = 300_000, Team = 500_000 },
             new EfAiRepository(db),
             new MockLlmProvider(),
             new RuleBasedAiContentModerator(),

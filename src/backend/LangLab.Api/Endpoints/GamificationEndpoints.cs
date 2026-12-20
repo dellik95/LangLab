@@ -28,7 +28,7 @@ public static class GamificationEndpoints
             }
 
             var ctx = await contextReader.GetAsync(userId, language, ct);
-            var prefs = new StudentLearningPreferences(ctx.Timezone, ctx.ActiveTargetLanguage, ctx.DailyMinutes);
+            var prefs = new StudentLearningPreferences(ctx.Timezone, ctx.ActiveTargetLanguage, ctx.DailyGoalPoints);
             var dto = await handler.HandleAsync(userId, prefs, ct);
             return Results.Ok(dto);
         })
@@ -50,7 +50,7 @@ public static class GamificationEndpoints
             }
 
             var ctx = await contextReader.GetAsync(userId, language, ct);
-            var prefs = new StudentLearningPreferences(ctx.Timezone, ctx.ActiveTargetLanguage, ctx.DailyMinutes);
+            var prefs = new StudentLearningPreferences(ctx.Timezone, ctx.ActiveTargetLanguage, ctx.DailyGoalPoints);
             var dto = await handler.HandleAsync(userId, prefs, ct);
             return Results.Ok(dto);
         })

@@ -1,0 +1,904 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 40,
+  "xpReward": 80,
+  "objectives": [
+    "Безпомилково розрізняти в європейській іспанській <code>¿Qué + іменник?</code> (<code>¿Qué talla usas?</code>, <code>¿Qué color prefieres?</code>) та <code>¿Cuál / Cuáles + дієслово або de?</code> (<code>¿Cuál prefieres?</code>, <code>¿Cuáles son más baratos?</code>).",
+    "Уникати повтору іменника за допомогою конструкції el / la / los / las + прикметник / de (el azul, la <code>pequeña</code>, los de <code>algodón</code>, las de piel) без додавання зайвого uno.",
+    "Вільно поєднувати вказівні слова трьох дистанцій (este / ese / aquel) із цінами 100–1000 € та формулами <code>¿Cuánto cuesta / cuestan?</code> у магазині одягу.",
+    "Використовувати активну торгову лексику розпродажів, оплати й повернення (las rebajas, el descuento, pagar con tarjeta / en efectivo, cambiar, devolver, el recibo).",
+    "Провести повноцінний діалог із продавцем під час сезонних розпродажів у Мадриді від вибору моделі до оплати на касі."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Чітке правило es-ES: ¿QUÉ? проти ¿CUÁL / CUÁLES?",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-clothes-shopping.webp",
+        "caption": "Шопінг на вулиці Фуенкарраль у Мадриді під час літніх розпродажів (las rebajas): запитуємо про розміри, кольори та моделі.",
+        "altText": "Вішаки з одягом у магазині на торговій вулиці Іспанії"
+      },
+      "notes": [
+        "У магазині, де навколо десятки кольорів, розмірів і моделей, вибір між <code>¿Qué?</code> і <code>¿Cuál / Cuáles?</code> стає щохвилинним. У сучасній європейській іспанській (es-ES) діє надзвичайно просте структурне правило: подивіться, ЯКА ЧАСТИНА МОВИ стоїть одразу після питального слова!",
+        "1) <code>¿Qué + ІМЕННИК?</code> — <mark>ЗАВЖДИ</mark>, коли одразу після питального слова йде іменник (в однині чи множині): <code>¿Qué talla usas?</code>, <code>¿Qué color prefieres?</code>, <code>¿Qué zapatos cuestan 120 euros?</code>. Слово <code>¿Qué?</code> незмінне — воно не має форми множини! 2) <code>¿Cuál / Cuáles + ДІЄСЛОВО?</code> — коли іменник не повторюється, а ви обираєте один або кілька варіантів із відомої групи (<code>¿Cuál prefieres?</code>, <code>¿Cuáles son más baratos?</code>), а також перед дієсловом ser для запиту конкретних даних (<code>¿Cuál es tu talla?</code>, <code>¿Cuál es el precio?</code>). 3) ¿Cuál / Cuáles + <code>de + група? — «котрий із / котрі з»</code>: <code>¿Cuál de estos abrigos es de lana?</code>, <code>¿Cuáles de estas faldas son de algodón?</code>. 4) <code>¿Qué + ser?</code> — <mark>ТІЛЬКИ</mark> для запиту визначення, що це за поняття взагалі: <code>¿Qué es un descuento?</code>.",
+        "Зміна за числом і тильди: <code>¿Cuál?</code> (однина) змінюється лише за числом на <code>¿Cuáles?</code> (множина), але <strong>НЕ</strong> за родом (<code>¿Cuál es más barata?</code> про сорочку, <code>¿Cuál cuesta menos?</code> про пальто; <code>¿Cuáles te gustan más?</code> про черевики). Тильда (<code>é</code>, <code>á</code>) у прямих питаннях обов’язкова! Зверніть увагу на два рівнозначні способи запитати про розмір: <code>¿Qué talla usas?</code> (далі іменник → <code>¿Qué?</code>) і <code>¿Cuál es tu talla?</code> (далі дієслово es → <code>¿Cuál?</code>).",
+        "Норма Іспанії та типові помилки: хоча в окремих регіонах Латинської Америки трапляється розмовне <code>¿Cuál camisa…?</code>, в Іспанії конструкція <code>¿Cuál + іменник?</code> вважається помилкою! Також українські слова «який/яка/які» перекладають і <code>¿Qué?</code>, і <code>¿Cuál/Cuáles?</code>, тому ніколи не перекладайте дослівно — перевіряйте слово після питального: іменник → <code>¿Qué?</code> (<code>¿Qué talla usas?</code>), дієслово чи de → <code>¿Cuál / Cuáles?</code> (<code>¿Cuál es tu número de zapato?</code>, <code>¿Cuáles son más baratos?</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Модель",
+            "Правильна форма (ES)",
+            "Українська",
+            "Чому саме ця форма?"
+          ],
+          "rows": [
+            [
+              "+ іменник (одн.)",
+              "¿Qué talla usas?",
+              "Який розмір ти носиш?",
+              "Одразу стоїть іменник talla → тільки ¿Qué?"
+            ],
+            [
+              "+ іменник (одн.)",
+              "¿Qué color prefieres?",
+              "Якому кольору ти надаєш перевагу?",
+              "Одразу стоїть іменник color → тільки ¿Qué?"
+            ],
+            [
+              "+ іменник (множина)",
+              "¿Qué zapatos cuestan 120 euros?",
+              "Які туфлі коштують 120 євро?",
+              "¿Qué? незмінне перед іменником у множині"
+            ],
+            [
+              "+ дієслово (вибір 1)",
+              "¿Cuál prefieres?",
+              "Який/Яку ти обираєш?",
+              "Одразу дієслово (1 предмет) → ¿Cuál?"
+            ],
+            [
+              "+ дієслово (вибір 2+)",
+              "¿Cuáles son más baratos?",
+              "Котрі дешевші?",
+              "Одразу дієслово (множина) → ¿Cuáles?"
+            ],
+            [
+              "+ ser (конкретний факт)",
+              "¿Cuál es tu número de zapato?",
+              "Який твій розмір взуття?",
+              "Запит конкретного факту перед ser → ¿Cuál?"
+            ],
+            [
+              "+ de (вибір із групи)",
+              "¿Cuál de estos abrigos es de lana?",
+              "Котре з цих пальт вовняне?",
+              "Перед de завжди ¿Cuál / Cuáles?"
+            ],
+            [
+              "+ ser (визначення)",
+              "¿Qué es un descuento?",
+              "Що таке знижка?",
+              "Запит визначення поняття → ¿Qué es…?"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Qué talla usas en camisas? — Uso la M.",
+          "Який розмір сорочок ти носиш? — Я ношу M.",
+          "",
+          ""
+        ],
+        [
+          "Aquí tienes dos chaquetas: una verde y una negra. ¿Cuál prefieres?",
+          "Ось дві куртки: зелена й чорна. Якій ти надаєш перевагу?",
+          "",
+          ""
+        ],
+        [
+          "Estos zapatos y aquellas botas están de oferta. ¿Cuáles son más baratos?",
+          "Ці туфлі й ті черевики по акції. Котрі дешевші?",
+          "",
+          ""
+        ],
+        [
+          "¿Cuál es el precio de aquella chaqueta de cuero?",
+          "Яка ціна тієї шкіряної куртки (он там)?",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Головна перевірка es-ES",
+        "body": "В Іспанії <mark>НІКОЛИ</mark> не ставте <code>¿Cuál?</code> безпосередньо перед іменником: кажіть <code>¿Qué talla usas?</code> (не <code>*¿Cuál talla?</code>). А перед <code>es</code> для конкретних даних завжди беріть <code>¿Cuál?</code>: <code>¿Cuál es tu número de zapato?</code> (не <code>*¿Qué es tu número?</code>)."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Без повтору іменника: EL / LA / LOS / LAS + прикметник / DE",
+      "notes": [
+        "У живій розмові в магазині повторювати той самий іменник у кожній репліці звучить неприродно (<code>¿Prefieres el jersey azul o el jersey verde? — Prefiero el jersey azul</code>). Іспанська елегантно прибирає зайве повторення: ви просто залишаєте означений артикль (el / la / los / las) у роді й числі пропущеного іменника та додаєте прикметник або <code>de + іменник</code> (<code>el azul</code>, <code>la pequeña</code>, <code>los de algodón</code>, <code>las de piel</code>).",
+        "<p>Три прості кроки утворення:</p><ol><li>Визначте рід і число опущеного іменника (<code>el abrigo</code> → чол. одн., <code>la camiseta</code> → жін. одн., <code>los pantalones</code> → чол. мн., <code>las botas</code> → жін. мн.)</li><li>Поставте відповідний артикль el / la / los / las</li><li>Додайте ознаку — узгоджений прикметник (<code>el azul</code>, <code>la pequeña</code>, <code>los más baratos</code>, <code>las negras</code>) або прийменник <code>de + матеріал/місце </code>(<code>el de lana</code>, <code>la de algodón</code>, <code>los de cuero</code>, <code>las del escaparate</code>, де <code>de + el = del!</code>).</li></ol><p>Так само працюють розміри: <code>Uso la 38</code> (= la talla 38), <code>Tenemos la M y la L</code>.</p>",
+        "Важлива деталь іспанської лексики матеріалів: для натуральної шкіри (взуття, сумки, куртки) в Іспанії дуже часто кажуть <code>de piel</code> (<code>unos zapatos de piel</code>, <code>los de piel</code>), а також <code>de cuero</code> (<code>una chaqueta de cuero</code>, <code>los de cuero</code>). Після <code>de</code> артикль не ставиться. А якщо перед конструкцією стоять <code>a</code> або <code>de</code> + <code>el</code>, злиття <code>al / del</code> зберігається: <code>el precio del azul</code> (ціна синього).",
+        "Порівняння з українською й англійською та типові помилки: українська залишає просто прикметник («Беру чорні», «Мені подобається маленька»), але в іспанській попереду <mark>ОБОВ’ЯЗКОВО</mark> стоїть «маячок» роду й числа el/la/los/las (<code>Compro los negros</code>, <code>Me gusta la pequeña</code> — не <code>*Me gusta azul</code>!). З іншого боку, ніколи не переносьте англійську модель <code>the blue one</code>: в іспанській слово <code>uno/una</code> сюди КАТЕГОРИЧНО не додається — тільки <code>Prefiero el azul</code> (<strong>НЕ</strong> <code>*Prefiero el azul uno</code>!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Повна фраза (з повтором)",
+            "Природне скорочення (ES)",
+            "Українська"
+          ],
+          "rows": [
+            [
+              "el abrigo azul",
+              "el azul",
+              "синє (пальто)"
+            ],
+            [
+              "la chaqueta pequeña",
+              "la pequeña",
+              "маленька (куртка)"
+            ],
+            [
+              "los pantalones de algodón",
+              "los de algodón",
+              "бавовняні (штани)"
+            ],
+            [
+              "las botas de cuero / de piel",
+              "las de cuero / las de piel",
+              "шкіряні (черевики)"
+            ],
+            [
+              "el vestido del escaparate",
+              "el del escaparate",
+              "та (сукня), що на вітрині"
+            ],
+            [
+              "las zapatillas más baratas",
+              "las más baratas",
+              "дешевші / найдешевші (кросівки)"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Qué camisa prefieres, la blanca o la gris? — Prefiero la gris.",
+          "Якій сорочці ти надаєш перевагу — білій чи сірій? — Я віддаю перевагу сірій.",
+          "",
+          ""
+        ],
+        [
+          "Estos vaqueros son muy caros. ¿Cuánto cuestan los de algodón?",
+          "Ці джинси дуже дорогі. Скільки коштують бавовняні?",
+          "",
+          ""
+        ],
+        [
+          "La chaqueta mediana me queda grande; quiero probarme la pequeña.",
+          "Середня куртка на мене завелика; я хочу приміряти маленьку.",
+          "",
+          ""
+        ],
+        [
+          "Esta camisa es de poliéster, pero la de algodón cuesta 115 euros.",
+          "Ця сорочка з поліестеру, а бавовняна коштує 115 євро.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Жодного «uno / una» після прикметника!",
+        "body": "В іспанській артикль el / la / los / las повністю бере на себе роль пропущеного іменника. Завжди кажіть <code>Prefiero la azul</code>, <code>Quiero los negros</code>, <code>Me gustan las de piel</code> — ніколи не додавайте <code>*la azul una</code> чи <code>*el azul uno</code>."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Вказівні слова, ціни 100–1000 €, знижки та оплата на касі",
+      "notes": [
+        "У реальному магазині ви об’єднуєте три дистанції вказівних слів (este/esta/estos/estas — у мене в руках; ese/esa/esos/esas — біля продавця чи співрозмовника; aquel/aquella/aquellos/aquellas — далеко, наприклад, на вітрині <code>del escaparate</code>) із цінами 100–1000 € та запитаннями <code>¿Cuánto cuesta?</code> (однина) / <code>¿Cuánto cuestan?</code> (множина).",
+        "Перевірка чисел 100–1000 €: рівно 100 — завжди <code>cien</code> (<code>cien euros</code>), а від 101 до 199 — <code>ciento…</code> (<code>125 € = ciento veinticinco euros</code>). Пам’ятайте три особливі сотні: 500 — <code>quinientos</code>, 700 — <code>setecientos</code>, 900 — <code>novecientos</code>. Іменник <code>euros</code> чоловічого роду, тому сотні з ним завжди на <code>-os</code> (<code>doscientos cincuenta euros</code>, <code>trescientos veinte euros</code>).",
+        "Оплата, розпродажі й повернення: запам’ятайте сталу пару прийменників — <code>pagar con tarjeta</code> (платити карткою) проти <code>pagar en efectivo</code> (платити готівкою). Для безособових запитань на касі використовуйте знайоме <code>se</code>: <code>¿Se puede pagar con tarjeta?</code>, <code>¿Se pueden cambiar o devolver?</code>. Дієслово <code>cambiar</code> (обміняти) — правильне на <code>-ar</code>, а <code>devolver</code> (повернути товар/гроші) має зміну кореня o→ue за правилом «чобітка»: devuelvo, devuelves, devuelve, devolvemos, <code>devolvéis</code>, devuelven!",
+        "Типові помилки на касі: не плутайте прийменники (<code>*pagar en tarjeta / *con efectivo</code> → правильно <code>pagar con tarjeta / en efectivo</code>), не забувайте зміну кореня в <code>devuelvo</code> (не <code>*devolvo</code>!), пам’ятайте, що <code>las rebajas</code> (сезонні розпродажі) завжди у жіночому роді множини, а для обміну чи повернення в Іспанії обов’язково зберігайте чек — <code>el recibo</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація",
+            "Формула іспанською (ES)",
+            "Українська"
+          ],
+          "rows": [
+            [
+              "Запитати ціну (одн. / мн.)",
+              "¿Cuánto cuesta ese abrigo? / ¿Cuánto cuestan aquellas botas?",
+              "Скільки коштує те пальто? / Скільки коштують ті черевики?"
+            ],
+            [
+              "Назвати ціну 100–1000 €",
+              "Cuesta cien euros. / Cuestan ciento noventa euros.",
+              "Коштує 100 євро. / Коштують 190 євро."
+            ],
+            [
+              "Назвати знижку",
+              "Tiene un 30 % (treinta por ciento) de descuento.",
+              "На це є знижка 30 %."
+            ],
+            [
+              "Запитати про оплату",
+              "¿Se puede pagar con tarjeta o solo en efectivo?",
+              "Можна заплатити карткою чи тільки готівкою?"
+            ],
+            [
+              "Запитати про обмін / повернення",
+              "¿Se puede cambiar o devolver con el recibo?",
+              "Це можна обміняти або повернути з чеком?"
+            ],
+            [
+              "Відмінювання devolver (o→ue)",
+              "devuelvo, devuelves, devuelve, devolvemos, devolvéis, devuelven",
+              "я повертаю, ти повертаєш, він повертає…"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Aquel abrigo de lana cuesta 240 euros, pero en las rebajas cuesta 168 euros.",
+          "Те вовняне пальто коштує 240 євро, але на розпродажі — 168 євро.",
+          "",
+          ""
+        ],
+        [
+          "Pago con tarjeta, por favor. ¿Me da el recibo?",
+          "Я плачу карткою, будь ласка. Дасте мені чек?",
+          "",
+          ""
+        ],
+        [
+          "Si el jersey no queda bien, puedes cambiar o devolver la prenda con el recibo.",
+          "Якщо светр не підходить, ти можеш обміняти або повернути річ із чеком.",
+          "",
+          ""
+        ],
+        [
+          "¿Cuánto cuestan aquellos abrigos grises del escaparate? — Cuestan 320 euros.",
+          "Скільки коштують ті сірі пальта з вітрини? — Вони коштують 320 євро.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Парна підказка оплати",
+        "body": "Запам’ятайте контраст раз і назавжди: <code>con tarjeta</code> (карткою — як інструментом) проти <code>en efectivo</code> (готівкою). І пам’ятайте: рівно 100 € — <code>cien euros</code>, а 105 € — <code>ciento cinco euros</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник: магазин, розпродажі, оплата й повернення (20 слів)",
+      "notes": [
+        "Вивчіть 20 ключових слів і виразів для впевнених покупок у магазинах та торгових центрах Іспанії.",
+        "Звертайте увагу на вимову міжзубного [θ] у <code>el centro comercial</code> <code>/ˈθen.tɾo ko.meɾˈθjal/</code>, <code>el recibo</code> <code>/reˈθi.βo/</code>, <code>cerrado</code> <code>/θeˈra.ðo/</code> та звук [x] у <code>las rebajas</code> <code>/reˈβa.xas/</code> і <code>tarjeta</code> <code>/taɾˈxe.ta/</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Español (з артиклем)",
+            "Українська",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la tienda de ropa",
+              "магазин одягу",
+              "імен. ж. р.",
+              "/ˈtjen.da ðe ˈro.pa/",
+              "Esta tienda de ropa está en el centro."
+            ],
+            [
+              "el centro comercial",
+              "торговий центр",
+              "імен. ч. р.",
+              "/ˈθen.tɾo ko.meɾˈθjal/",
+              "Los sábados hay mucha gente en el centro comercial."
+            ],
+            [
+              "el / la dependiente / dependienta",
+              "продавець / продавчиня",
+              "імен. ч./ж.",
+              "/de.penˈdjen.te/",
+              "La dependienta es muy amable."
+            ],
+            [
+              "el / la cliente / clienta",
+              "клієнт / клієнтка, покупець",
+              "імен. ч./ж.",
+              "/ˈkljen.te/",
+              "Muchos clientes buscan ofertas hoy."
+            ],
+            [
+              "las rebajas",
+              "сезонні розпродажі",
+              "імен. ж. мн.",
+              "/reˈβa.xas/",
+              "En julio empiezan las rebajas en España."
+            ],
+            [
+              "el descuento",
+              "знижка",
+              "імен. ч. р.",
+              "/desˈkwen.to/",
+              "Este abrigo tiene un 25 % de descuento."
+            ],
+            [
+              "la oferta",
+              "акція, спеціальна пропозиція",
+              "імен. ж. р.",
+              "/oˈfeɾ.ta/",
+              "Las zapatillas blancas están de oferta."
+            ],
+            [
+              "barato / barata",
+              "дешевий / дешева",
+              "прикм.",
+              "/baˈɾa.to/",
+              "¿Cuáles son más baratos, estos o esos?"
+            ],
+            [
+              "caro / cara",
+              "дорогий / дорога",
+              "прикм.",
+              "/ˈka.ɾo/",
+              "Aquel bolso de piel es demasiado caro."
+            ],
+            [
+              "pagar",
+              "платити",
+              "дієсл.",
+              "/paˈɣaɾ/",
+              "¿Dónde se paga en esta tienda?"
+            ],
+            [
+              "con tarjeta",
+              "карткою (оплата)",
+              "вираз",
+              "/kon taɾˈxe.ta/",
+              "Prefiero pagar con tarjeta."
+            ],
+            [
+              "en efectivo",
+              "готівкою (оплата)",
+              "вираз",
+              "/en e.fekˈti.βo/",
+              "Hoy pago en efectivo."
+            ],
+            [
+              "cambiar",
+              "обміняти",
+              "дієсл.",
+              "/kamˈbjaɾ/",
+              "¿Puedo cambiar esta camisa de talla?"
+            ],
+            [
+              "devolver (o→ue)",
+              "повернути (товар / гроші)",
+              "дієсл.",
+              "/de.βolˈβeɾ/",
+              "Si queda mal, devuelvo los zapatos."
+            ],
+            [
+              "el recibo",
+              "чек, квитанція",
+              "імен. ч. р.",
+              "/reˈθi.βo/",
+              "Guardo siempre el recibo."
+            ],
+            [
+              "el cuero / la piel",
+              "шкіра (матеріал)",
+              "імен. ч. / ж.",
+              "/ˈkwe.ɾo/ · /pjel/",
+              "Me gustan mucho las botas de piel."
+            ],
+            [
+              "el escaparate",
+              "вітрина магазину",
+              "імен. ч. р.",
+              "/es.ka.paˈɾa.te/",
+              "Me encanta el vestido azul del escaparate."
+            ],
+            [
+              "abierto / abierta",
+              "відкритий / відчинений",
+              "прикм.",
+              "/aˈβjeɾ.to/",
+              "El centro comercial está abierto hasta las diez."
+            ],
+            [
+              "cerrado / cerrada",
+              "закритий / зачинений",
+              "прикм.",
+              "/θeˈra.ðo/",
+              "Esta tienda está cerrada los domingos."
+            ],
+            [
+              "usar",
+              "носити (розмір), користуватися",
+              "дієсл.",
+              "/uˈsaɾ/",
+              "¿Qué número usas en botas?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Сезонні розпродажі (las rebajas) в Іспанії",
+        "body": "В Іспанії головні сезонні розпродажі (las rebajas) традиційно починаються в січні (після свята Трьох Королів 7 січня) та в липні. У центрі Мадрида великі магазини відкриті щодня, але багато менших крамниць по неділях зачинені (<code>cerrado los domingos</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 1: На вулиці Фуенкарраль під час розпродажів (Мадрид)",
+      "notes": [
+        "Катерина й Богдан заходять до магазину на популярній торговій вулиці Фуенкарраль у Мадриді під час літніх розпродажів.",
+        "Зверніть увагу на ідеальний контраст <code>¿Qué modelos…?</code>, <code>¿Qué talla tienes…?</code> проти <code>¿Cuál prefieres?</code>, <code>¿Cuál es tu talla?</code>, <code>¿Cuáles te gustan más?</code>, а також на скорочення <code>la marrón</code>, <code>la M y la L</code>, <code>las negras</code> і три дистанції вказівних (esta / esa / aquellas)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dependiente",
+          "target": "¡Hola, buenas tardes! ¿Necesitáis ayuda?",
+          "translation": "Привіт, доброго дня! Вам потрібна допомога?",
+          "note": "форма vosotros (<code>necesitáis</code>) у звертанні до двох покупців"
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "¡Hola! Buscamos una chaqueta de cuero y unas botas de piel. ¿Qué modelos están de oferta en las rebajas?",
+          "translation": "Привіт! Ми шукаємо шкіряну куртку й шкіряні черевики. Які моделі зараз по акції на розпродажі?",
+          "note": "одразу стоїть іменник modelos → <code>¿Qué modelos…?</code>"
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "Aquí tenemos esta chaqueta negra y esa marrón. Y en aquel escaparate están las botas con un 20 % de descuento.",
+          "translation": "Тут у нас є ця чорна куртка й ота коричнева. А на он тій вітрині стоять черевики зі знижкою 20 %.",
+          "note": "три дистанції вказівних: esta (поруч) / esa (біля тебе) / aquel (далеко)"
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "¿Cuánto cuesta esta chaqueta negra?",
+          "translation": "Скільки коштує ця чорна куртка?",
+          "note": "однина товару → cuesta"
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "Esta cuesta 220 euros, pero la marrón cuesta 185 euros. ¿Cuál prefieres?",
+          "translation": "Ця коштує 220 євро, а коричнева коштує 185 євро. Якій ти надаєш перевагу?",
+          "note": "la <code>marrón</code> (= la chaqueta <code>marrón</code>); вибір 1 з 2 перед дієсловом → <code>¿Cuál?</code>"
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "La marrón es más barata y muy bonita. ¿Qué talla tienes en la marrón?",
+          "translation": "Коричнева дешевша й дуже гарна. Який розмір у тебе є в коричневій?",
+          "note": "одразу стоїть іменник talla → <code>¿Qué talla…?</code>"
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "Tengo la M y la L. ¿Cuál es tu talla?",
+          "translation": "У мене є M і L. Який твій розмір?",
+          "note": "одразу дієслово es (конкретний факт) → <code>¿Cuál es tu talla?</code>"
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Uso la L. ¿Y cuánto cuestan aquellas botas marrones del escaparate?",
+          "translation": "Я ношу L. А скільки коштують он ті коричневі черевики з вітрини?",
+          "note": "множина botas → cuestan; aquella(s) для вітрини; <code>de + el = del</code>"
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "Aquellas cuestan 140 euros, y las negras de aquí cuestan 110 euros. ¿Cuáles te gustan más, Kateryna?",
+          "translation": "Он ті коштують 140 євро, а чорні ось тут коштують 110 євро. Котрі тобі подобаються більше, Катерино?",
+          "note": "las negras (= las botas negras); множина перед дієсловом → <code>¿Cuáles?</code>"
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "Me gustan más las negras porque son más baratas y combinan con todo.",
+          "translation": "Мені більше подобаються чорні, бо вони дешевші й поєднуються з усім.",
+          "note": "las negras без зайвого повторення botas"
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Прочитайте ціни з діалогу вголос",
+        "body": "Потренуйтеся називати всі суми з діалогу словами: 220 € = doscientos veinte euros; 185 € = ciento ochenta y cinco euros; 140 € = ciento cuarenta euros; 110 € = ciento diez euros."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 2: Оплата на касі, умови повернення та графік роботи",
+      "notes": [
+        "Богдан і Катерина підходять до каси, уточнюють спосіб оплати, умови обміну й повернення з чеком, а також графік роботи магазину.",
+        "Простежте за безособовим <code>¿Se puede pagar con tarjeta?</code> та <code>¿se pueden cambiar o devolver?</code>, за словами <code>el recibo</code>, <code>abiertos / cerrada</code> і виразом часу <code>de diez de la mañana a nueve de la noche</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dependiente",
+          "target": "Entonces, son la chaqueta marrón de la talla L y las botas negras del número 38. En total son 295 euros.",
+          "translation": "Отже, це коричнева куртка розміру L і чорні черевики 38-го розміру. Разом 295 євро.",
+          "note": "295 = doscientos noventa y cinco; контраст talla L vs <code>número</code> 38"
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Perfecto. ¿Se puede pagar con tarjeta?",
+          "translation": "Чудово. Можна заплатити карткою?",
+          "note": "безособове se puede + con tarjeta"
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "Sí, claro, aceptamos tarjeta y también efectivo.",
+          "translation": "Так, звісно, ми приймаємо картку і також готівку.",
+          "note": "tarjeta vs efectivo"
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "Una pregunta más: si la chaqueta o las botas no quedan bien en casa, ¿se pueden cambiar o devolver?",
+          "translation": "Ще одне запитання: якщо куртка чи черевики не підійдуть удома, їх можна обміняти або повернути?",
+          "note": "se pueden у множині, бо йдеться про дві речі"
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "Sí, con el recibo puedes cambiar o devolver cualquier prenda en treinta días. Aquí tienes el recibo.",
+          "translation": "Так, із чеком ти можеш обміняти або повернути будь-яку річ протягом тридцяти днів. Ось твій чек.",
+          "note": "el recibo (чек); cambiar (обміняти) vs devolver (повернути)"
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "¡Muchas gracias! ¿Y qué horario tiene la tienda? ¿Está abierta los domingos?",
+          "translation": "Дуже дякуємо! А який графік роботи у магазину? Він відкритий по неділях?",
+          "note": "<code>¿qué horario…?</code> (іменник після <code>qué</code>); estar abierta (стан); los domingos (без en)"
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "De lunes a sábado estamos abiertos de diez de la mañana a nueve de la noche. Los domingos la tienda está cerrada.",
+          "translation": "З понеділка по суботу ми відкриті з десятої ранку до дев’ятої вечора. По неділях магазин зачинений.",
+          "note": "повторення de… a… для днів і годин + estar abiertos / cerrada"
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "¡Vale, genial! Muchas gracias y hasta luego.",
+          "translation": "Добре, чудово! Дуже дякуємо і до побачення.",
+          "note": "природне іспанське завершення розмови <code>¡Vale, genial!</code>"
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Estar abierto / cerrado",
+        "body": "Для стану магазину (відчинено / зачинено) в іспанській завжди вживають дієслово <code>estar</code> + узгоджений прикметник: <code>La tienda está abierta / cerrada</code>, <code>Estamos abiertos de lunes a sábado</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "¿Qué + іменник?",
+      "¿Cuál / ¿Cuáles + дієслово / de?",
+      "el azul / la pequeña",
+      "los de algodón / las de piel",
+      "las rebajas / el descuento / la oferta",
+      "la tienda de ropa / el centro comercial",
+      "el/la dependiente / el/la cliente",
+      "pagar con tarjeta / en efectivo",
+      "cambiar / devolver (devuelvo)",
+      "el recibo / el escaparate",
+      "barato/a / caro/a",
+      "abierto/a / cerrado/a"
+    ],
+    "gaps": [
+      {
+        "prompt": "¿___ talla usas en camisetas? — Uso la M.",
+        "solution": "Qué",
+        "accepted": [
+          "Qué",
+          "qué"
+        ],
+        "hint": "Подивіться, яка частина мови стоїть одразу після пропуску (<code>talla</code> — іменник!).",
+        "explanation": "Одразу після питального слова йде іменник <code>talla</code> → у європейській іспанській завжди <code>¿Qué?</code>."
+      },
+      {
+        "prompt": "Aquí tienes dos vestidos: uno rojo y uno azul. ¿___ prefieres?",
+        "solution": "Cuál",
+        "accepted": [
+          "Cuál",
+          "cuál"
+        ],
+        "hint": "Одразу йде дієслово <code>prefieres</code>, і ви обираєте ОДНУ сукню з двох.",
+        "explanation": "Вибір одного предмета перед дієсловом вимагає форми однини <code>¿Cuál?</code>."
+      },
+      {
+        "prompt": "¿___ son los zapatos más baratos de la tienda?",
+        "solution": "Cuáles",
+        "accepted": [
+          "Cuáles",
+          "cuáles"
+        ],
+        "hint": "Дієслово <code>son</code> і підмет <code>los zapatos</code> стоять у множині.",
+        "explanation": "Перед дієсловом у множині для вибору з групи вживаємо <code>¿Cuáles?</code>."
+      },
+      {
+        "prompt": "La camiseta grande me queda demasiado ancha; necesito ___. (la camiseta pequeña, без повтору)",
+        "solution": "la pequeña",
+        "accepted": [
+          "la pequeña"
+        ],
+        "hint": "Опустіть <code>camiseta</code>, залишивши артикль жіночого роду однини + прикметник (без <code>una</code>!).",
+        "explanation": "<code>la camiseta</code> (жін. одн.) → скорочення <code>la pequeña</code> без жодного зайвого <code>una</code>."
+      },
+      {
+        "prompt": "¿Se puede pagar ___ tarjeta o solo en efectivo?",
+        "solution": "con",
+        "accepted": [
+          "con"
+        ],
+        "hint": "Який прийменник утворює сталий вираз «платити карткою»?",
+        "explanation": "В іспанській завжди кажемо <code>pagar con tarjeta</code> (карткою) проти <code>pagar en efectivo</code> (готівкою)."
+      },
+      {
+        "prompt": "Si los zapatos me quedan pequeños, ___ los zapatos mañana. (yo / devolver)",
+        "solution": "devuelvo",
+        "accepted": [
+          "devuelvo"
+        ],
+        "hint": "<code>devolver</code> — дієслово зі зміною кореня o→ue в теперішньому часі!",
+        "explanation": "Форма yo від <code>devolver</code> (o→ue) → <code>devuelvo</code> (не <code>*devolvo</code>)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Який розмір взуття ти носиш? — Я ношу 40-й.",
+        "solution": "¿Qué número usas en zapatos? — Uso el 40.",
+        "accepted": [
+          "¿Qué número usas en zapatos? — Uso el 40.",
+          "¿Qué número usas en zapatos? Uso el 40.",
+          "¿Qué número de zapato usas? — Uso el 40.",
+          "¿Qué número de zapato usas? Uso el 40.",
+          "¿Cuál es tu número de zapato? — Uso el 40."
+        ],
+        "hint": "Перед іменником <code>número</code> ставимо <code>¿Qué?</code>; у відповіді опускаємо <code>número</code>, залишаючи <code>el 40</code>.",
+        "explanation": "<code>¿Qué número usas en zapatos? — Uso el 40.</code> — <code>¿Qué + іменник?</code> + скорочення <code>el 40</code>."
+      },
+      {
+        "prompt": "Мені не подобається зелена куртка; я віддаю перевагу синій.",
+        "solution": "No me gusta la chaqueta verde; prefiero la azul.",
+        "accepted": [
+          "No me gusta la chaqueta verde; prefiero la azul.",
+          "No me gusta la chaqueta verde, prefiero la azul."
+        ],
+        "hint": "Замість повтору <code>la chaqueta azul</code> вжийте <code>la azul</code> (без <code>una</code>!).",
+        "explanation": "<code>No me gusta la chaqueta verde; prefiero la azul.</code> — <code>la chaqueta</code> жіночого роду → <code>la azul</code>."
+      },
+      {
+        "prompt": "Скільки коштують ті шкіряні туфлі (он там)? — Вони коштують 150 євро.",
+        "solution": "¿Cuánto cuestan aquellos zapatos de piel? — Cuestan ciento cincuenta euros.",
+        "accepted": [
+          "¿Cuánto cuestan aquellos zapatos de piel? — Cuestan ciento cincuenta euros.",
+          "¿Cuánto cuestan aquellos zapatos de piel? Cuestan ciento cincuenta euros.",
+          "¿Cuánto cuestan aquellos zapatos de cuero? — Cuestan ciento cincuenta euros.",
+          "¿Cuánto cuestan aquellos zapatos de cuero? Cuestan ciento cincuenta euros.",
+          "¿Cuánto cuestan aquellos zapatos de piel? — Cuestan 150 euros.",
+          "¿Cuánto cuestan aquellos zapatos de cuero? — Cuestan 150 euros."
+        ],
+        "hint": "Далеко + чол. мн. → <code>aquellos</code>; множина → <code>cuestan</code>; 150 = <code>ciento cincuenta</code>.",
+        "explanation": "<code>¿Cuánto cuestan aquellos zapatos de piel? — Cuestan ciento cincuenta euros.</code> — дальня дистанція <code>aquellos</code> + <code>cuestan</code> + <code>ciento cincuenta</code>."
+      },
+      {
+        "prompt": "Можна заплатити карткою? У мене немає грошей готівкою.",
+        "solution": "¿Se puede pagar con tarjeta? No tengo dinero en efectivo.",
+        "accepted": [
+          "¿Se puede pagar con tarjeta? No tengo dinero en efectivo.",
+          "¿Puedo pagar con tarjeta? No tengo dinero en efectivo."
+        ],
+        "hint": "Безособове <code>¿Se puede pagar…?</code> + контраст <code>con tarjeta</code> проти <code>en efectivo</code>.",
+        "explanation": "<code>¿Se puede pagar con tarjeta? No tengo dinero en efectivo.</code> — точні прийменники для способів оплати."
+      },
+      {
+        "prompt": "Яка ціна того вовняного пальта (он там)? — Воно коштує 100 євро.",
+        "solution": "¿Cuál es el precio de aquel abrigo de lana? — Cuesta cien euros.",
+        "accepted": [
+          "¿Cuál es el precio de aquel abrigo de lana? — Cuesta cien euros.",
+          "¿Cuál es el precio de aquel abrigo de lana? Cuesta cien euros.",
+          "¿Cuál es el precio de aquel abrigo de lana? — Cuesta 100 euros."
+        ],
+        "hint": "Запит конкретного факту перед <code>es</code> → <code>¿Cuál es el precio…?</code>; рівно 100 = <code>cien</code> (не <code>ciento</code>!).",
+        "explanation": "<code>¿Cuál es el precio de aquel abrigo de lana? — Cuesta cien euros.</code> — <code>¿Cuál es…?</code>, дальнє <code>aquel</code> та рівно 100 <code>cien</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Граматичні формули магазину (¿Qué? / ¿Cuál? / el + прикм.)",
+      "items": [
+        {
+          "term": "¿Qué + іменник? (¿Qué talla usas? / ¿Qué color prefieres?)",
+          "meaning": "завжди незмінне ¿Qué? безпосередньо перед іменником в es-ES"
+        },
+        {
+          "term": "¿Cuál / ¿Cuáles + дієслово або de?",
+          "meaning": "вибір із групи без повтору іменника (¿Cuál prefieres? / ¿Cuáles son más baratos?)"
+        },
+        {
+          "term": "¿Cuál es tu talla? / ¿Cuál es el precio?",
+          "meaning": "запит конкретних даних перед ser (¿Qué es…? лише для визначень!)"
+        },
+        {
+          "term": "el azul · la pequeña · los de algodón · las de piel",
+          "meaning": "уникнення повтору іменника (артикль + прикметник / de, без uno!)"
+        },
+        {
+          "term": "este / ese / aquel + ¿Cuánto cuesta / cuestan?",
+          "meaning": "три дистанції вказівних + запитання про ціну (одн. / мн.)"
+        },
+        {
+          "term": "cien (100) vs ciento… (101–199) · quinientos (500)",
+          "meaning": "точна вимова сотень із чоловічим родом euros"
+        },
+        {
+          "term": "pagar con tarjeta vs pagar en efectivo",
+          "meaning": "платити карткою проти платити готівкою"
+        },
+        {
+          "term": "cambiar / devolver (devuelvo, o→ue) + el recibo",
+          "meaning": "обміняти / повернути товар із чеком"
+        }
+      ]
+    },
+    {
+      "title": "Лексика шопінгу, знижок і каси",
+      "items": [
+        {
+          "term": "la tienda de ropa · el centro comercial",
+          "meaning": "магазин одягу · торговий центр"
+        },
+        {
+          "term": "el/la dependiente/a · el/la cliente/a",
+          "meaning": "продавець / продавчиня · клієнт / клієнтка"
+        },
+        {
+          "term": "las rebajas · el descuento · la oferta",
+          "meaning": "сезонні розпродажі · знижка · акція"
+        },
+        {
+          "term": "barato/a · caro/a",
+          "meaning": "дешевий · дорогий"
+        },
+        {
+          "term": "el cuero · la piel",
+          "meaning": "шкіра (матеріал для одягу, сумок і взуття)"
+        },
+        {
+          "term": "el escaparate · el recibo",
+          "meaning": "вітрина магазину · чек"
+        },
+        {
+          "term": "estar abierto/a · estar cerrado/a",
+          "meaning": "бути відчиненим · бути зачиненим"
+        },
+        {
+          "term": "¿Se puede pagar con tarjeta? / ¿Se puede devolver?",
+          "meaning": "Можна заплатити карткою? / Можна повернути?"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильне питальне слово за нормою Іспанії (es-ES): ¿___ color te gusta más, el gris o el verde?",
+      "options": [
+        "Cuál",
+        "Qué",
+        "Cuáles",
+        "Quién"
+      ],
+      "answer": 1,
+      "why": "Одразу після питального слова стоїть іменник «color», тому навіть за наявності вибору в es-ES ставимо тільки «¿Qué?»."
+    },
+    {
+      "prompt": "Оберіть правильне питальне слово: ¿___ es el precio de este abrigo de lana?",
+      "options": [
+        "Qué",
+        "Cuáles",
+        "Cuál",
+        "Cuánto"
+      ],
+      "answer": 2,
+      "why": "Запит конкретного факту («el precio», «tu talla», «tu número») перед дієсловом «es» вимагає «¿Cuál?»."
+    },
+    {
+      "prompt": "Оберіть правильне питальне слово: Tenemos camisetas blancas y negras. ¿___ prefieres?",
+      "options": [
+        "Qué",
+        "Cuál",
+        "Cuánta",
+        "Cuáles"
+      ],
+      "answer": 3,
+      "why": "Одразу стоїть дієслово «prefieres», і йдеться про множину («camisetas»), тому потрібна форма множини «¿Cuáles?»."
+    },
+    {
+      "prompt": "Оберіть природне скорочення без повтору «las botas»: Me encantan estas botas, pero ___ son más bonitas. (las botas del escaparate)",
+      "options": [
+        "las del escaparate",
+        "los del escaparate",
+        "las unas del escaparate",
+        "del escaparate"
+      ],
+      "answer": 0,
+      "why": "«las botas» — жіночий рід множини → зберігаємо артикль «las» + злиття «del escaparate» (без «unas»!)."
+    },
+    {
+      "prompt": "Оберіть граматично правильне речення для каси:",
+      "options": [
+        "¿Puedo pagar en tarjeta? No tengo dinero con efectivo.",
+        "¿Puedo pagar con tarjeta? No tengo dinero en efectivo.",
+        "¿Puedo pagar por tarjeta? No tengo dinero con efectivo.",
+        "¿Puedo pagar a tarjeta? No tengo dinero en efectivo."
+      ],
+      "answer": 1,
+      "why": "Сталими виразами оплати в іспанській є «pagar con tarjeta» (карткою) та «en efectivo» (готівкою)."
+    },
+    {
+      "prompt": "Оберіть правильний варіант для цін 100 € і 540 €: Aquel vestido cuesta ___ euros y este bolso cuesta ___ euros.",
+      "options": [
+        "ciento / cinco cientos cuarenta",
+        "cien / cinco cientos cuarenta",
+        "ciento / quinientos cuarenta",
+        "cien / quinientos cuarenta"
+      ],
+      "answer": 3,
+      "why": "Рівно 100 перед іменником — завжди «cien» (не «ciento»), а 500 має неправильний корінь «quinientos»."
+    },
+    {
+      "prompt": "Оберіть рядок без жодної помилки:",
+      "options": [
+        "¿Cuál talla usas? Prefiero la azul una.",
+        "¿Qué número usas? Si queda mal, yo devolvo los zapatos.",
+        "¿Qué talla usas? Si no queda bien, devuelvo la prenda con el recibo.",
+        "¿Qué es tu número de zapato? Esta tienda es cerrada los domingos."
+      ],
+      "answer": 2,
+      "why": "Правильні всі три елементи: «¿Qué + іменник?», зміна кореня «devolver → devuelvo» і «el recibo» (у інших варіантах є «*Cuál talla», «*la azul una», «*devolvo» та «*es cerrada»)."
+    }
+  ],
+  "mission": {
+    "title": "Діалог у магазині одягу в Мадриді під час rebajas",
+    "prompt": "Напиши реалістичний діалог (8–10 реплік) між клієнтом (Cliente) та продавцем (Dependiente/a) у магазині на вулиці Фуенкарраль під час літніх розпродажів, а потім прочитай обидві ролі вголос. Пройди весь шлях від запитання про моделі й розмір до оплати та умов повернення.",
+    "criteria": [
+      "Включено мінімум одне запитання «¿Qué + іменник?» (наприклад, ¿Qué talla tienes?) та одне «¿Cuál / Cuáles + дієслово?» (наприклад, ¿Cuál prefieres?).",
+      "Використано мінімум дві конструкції без повтору іменника «el / la / los / las + прикметник / de» (наприклад, el negro, los de piel) без жодного «uno».",
+      "Задіяно мінімум два вказівні слова різних дистанцій (este / ese / aquel) та реалістичну ціну від 100 € до 500 € зі знижкою (rebajas / descuento).",
+      "Додано запитання про оплату (con tarjeta / en efectivo) та умови обміну або повернення (cambiar / devolver / el recibo)."
+    ]
+  }
+}

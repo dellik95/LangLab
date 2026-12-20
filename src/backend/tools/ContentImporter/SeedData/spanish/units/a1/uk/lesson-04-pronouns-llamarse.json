@@ -1,0 +1,917 @@
+{
+  "place": "Salamanca, España",
+  "heroImage": "/images/cities/salamanca.webp",
+  "estimatedMinutes": 40,
+  "xpReward": 75,
+  "objectives": [
+    "Безпомилково обирати особовий займенник у всіх 6 граматичних особах з урахуванням роду групи та регістру спілкування в Іспанії (<code>tú</code>/usted, vosotros/ustedes).",
+    "Природно застосовувати правило опускання особового займенника (sujeto omitido) і знати три ситуації, коли займенник краще залишити.",
+    "Відмінювати й уживати дієслова llamarse («зватися») та apellidarse («мати прізвище») в усіх 6 особах у твердженнях і запитаннях.",
+    "Застосовувати фонетичне правило заміни сполучника y → e перед словами на звук <code>/i/</code> (i-, hi-).",
+    "Розуміти іспанську традицію двох прізвищ, автентичні зменшувальні імена та доречно реагувати при знайомстві (Encantado/a, Mucho gusto, Igualmente)."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "Особові займенники та правило їх опускання (sujeto omitido)",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-cafe-greetings.webp",
+        "caption": "Знайомство в Іспанії: вибір між tú/vosotros для друзів та usted/ustedes для ввічливого спілкування.",
+        "altText": "Люди вітаються і знайомляться в іспанському кафе"
+      },
+      "notes": [
+        "Особові займенники-підмети (pronombres personales sujeto) називають виконавця дії: «я», «ти», «він», «вона», «Ви», «ми», «ви», «вони». В іспанській мові дієслово змінює закінчення залежно від 6 граматичних осіб (3 в однині та 3 у множині). Базове правило іспанської мови — опускання підмета (sujeto omitido): оскільки закінчення дієслова вже вказує на особу, у нейтральній фразі займенник зазвичай не ставлять: кажуть <code>Me llamo Marta</code>, а не <code>Yo me llamo Marta</code>.",
+        "<p>Особовий займенник залишають у трьох ситуаціях:</p><ol><li>для контрасту чи підкреслення (<code>Yo me llamo Marta, y tú, ¿cómo te llamas?</code>)</li><li>для зняття двозначності в 3-й особі, адже <code>se llama</code> однакове для <code>él</code>, ella й usted, а <code>se llaman</code> — для ellos, ellas й ustedes (<code>Él se llama Diego y ella se llama Clara</code>)</li><li>для підкресленої ввічливості з usted та ustedes (<code>¿Cómo se llama usted?</code>).</li></ol>",
+        "В Іспанії (es-ES) чітко розмежовують кількість людей і регістр. До однієї людини звертаються на <code>tú</code> (неформально: друзі, однолітки, колеги) або на <code>usted</code> (ввічливо: старші незнайомці, офіційні ситуації; граматично завжди 3-тя особа однини!). До 2+ людей неформально вживають <code>vosotros</code> (чоловіча або змішана група, навіть 10 жінок і 1 чоловік) та <code>vosotras</code> (виключно жінки). Для ввічливого звертання до групи слугує <code>ustedes</code> (завжди 3-тя особа множини). У Латинській Америці та на Канарських островах vosotros/as не використовують — там для будь-якої групи кажуть ustedes.",
+        "Зверніть увагу на орфографію та типові помилки: на відміну від англійського <code>I</code>, іспанське <code>yo</code> у середині речення пишеться з малої літери. Тильди в <code>tú</code> та <code>él</code> обов’язкові (вони відрізняють їх від інших слів, які ви вивчите далі). Повні слова <code>usted</code> і <code>ustedes</code> у середині речення пишуться з малої літери, хоча скорочення <code>Ud.</code> / <code>Vd.</code> і <code>Uds.</code> / <code>Vds.</code> завжди з великої. Не переносьте українське «Ви» на <code>vosotros</code>: для однієї поважної людини вживайте <code>usted</code> (3-тя ос. одн.), а не <code>vosotros</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Примітка"
+          ],
+          "rows": [
+            [
+              "1-ша одн.",
+              "yo",
+              "я",
+              "З малої літери в середині речення"
+            ],
+            [
+              "2-га одн.",
+              "tú",
+              "ти",
+              "Обов’язкова тильда (ú)"
+            ],
+            [
+              "3-тя одн.",
+              "él / ella / usted",
+              "він / вона / Ви (ввічл., 1 особа)",
+              "él має тильду (é); usted бере дієслово 3-ї ос. одн."
+            ],
+            [
+              "1-ша мн.",
+              "nosotros / nosotras",
+              "ми (чол. або зміш. / лише жін.)",
+              "Залежить від складу групи"
+            ],
+            [
+              "2-га мн.",
+              "vosotros / vosotras",
+              "ви (неформ. в Іспанії: чол. або зміш. / лише жін.)",
+              "Основна повсякденна норма материкової Іспанії"
+            ],
+            [
+              "3-тя мн.",
+              "ellos / ellas / ustedes",
+              "вони (чол. або зміш. / лише жін.) / Ви (ввічл., група)",
+              "ustedes бере дієслово 3-ї ос. мн."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me llamo Olena.",
+          "Мене звати Олена. (Займенник yo опущено.)",
+          "",
+          "/me ˈʝa.mo oˈle.na/"
+        ],
+        [
+          "Yo me llamo Olena y tú te llamas Pablo.",
+          "Мене звати Олена, а тебе звати Пабло. (Контраст.)",
+          "",
+          "/ʝo me ˈʝa.mo oˈle.na i tu te ˈʝa.mas ˈpa.βlo/"
+        ],
+        [
+          "¿Cómo se llama usted?",
+          "Як Вас звати? (Ввічливо до 1 особи.)",
+          "",
+          "/ˈko.mo se ˈʝa.ma usˈteð/"
+        ],
+        [
+          "Nosotras nos llamamos Ana e Irene.",
+          "Нас звати Ана та Ірене. (Лише жінки.)",
+          "",
+          "/noˈso.tɾas nos ʝaˈma.mos ˈa.na e iˈɾe.ne/"
+        ],
+        [
+          "Vosotros os llamáis Carlos y Sofía.",
+          "Вас звати Карлос і Софія. (Змішана група, Іспанія.)",
+          "",
+          "/boˈso.tɾos os ʝaˈmajs ˈkaɾ.los i soˈfi.a/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Головне правило: не повторюйте «yo» без потреби",
+        "body": "В українській та англійській ми часто називаємо підмет у кожному реченні, але в іспанській <code>Yo me llamo Ana. Yo me apellido Ruiz.</code> звучить надто категорично. Природний варіант: <code>Me llamo Ana. Me apellido Ruiz.</code> Залишайте займенник лише для контрасту, уточнення 3-ї особи або ввічливого <code>usted</code>."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Дієслова llamarse та apellidarse в усіх 6 особах",
+      "notes": [
+        "Дієслова <code>llamarse</code> («зватися / називатися») та <code>apellidarse</code> («мати прізвище») — основа будь-якого знайомства в Іспанії. Дослівно <code>Me llamo Ana</code> означає «Я називаю себе Ана», а <code>Me apellido García</code> — «Я ношу прізвище Гарсія». Обидва дієслова відмінюються цілком правильно, без жодних винятків в основі.",
+        "Кожна форма складається з двох обов’язкових частин, що змінюються синхронно: 1) короткої частки перед дієсловом (me, te, se, nos, os, se — повну систему зворотних дієслів ви вивчите в Уроці 16, а зараз запам’ятайте їх як невіддільну частину формули) та 2) основи (llam- / apellid-) із особовим закінченням (<code>-o</code>, <code>-as</code>, <code>-a</code>, <code>-amos</code>, <code>-áis</code>, <code>-an</code>). Зверніть увагу на обов’язкову тильду на <code>á</code> у формах vosotros: <code>os llamáis</code> та <code>os apellidáis</code>.",
+        "На відміну від українського «Мене звати…» (де інфінітив «звати» незмінний) або англійського <code>What is your name?</code>, в іспанській змінюються обидві частини, а запитання завжди ставлять через <code>¿Cómo…?</code> («Як…?»): <code>¿Cómo te llamas?</code>, <code>¿Cómo te apellidas?</code>, <code>¿Cómo se llama usted?</code>, <code>¿Cómo os llamáis?</code>. Ніколи не пропускайте частку me/te/se/nos/os: <code>Llamo Ana</code> звучить як «Я дзвоню Ані»!",
+        "Після знайомства вживають ввічливі реакції: <code>Encantado</code> (каже чоловік) / <code>Encantada</code> (каже жінка) — «Дуже приємно». Форма узгоджується виключно з родом того, хто говорить, а не співрозмовника! Якщо жінка знайомиться з чоловіком, вона завжди каже <code>Encantada</code>. Універсальні незмінні формули для всіх — <code>Mucho gusto</code> («Дуже приємно») та <code>Igualmente</code> («Навзаєм»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "Займенник (можна опустити)",
+            "llamarse (зватися)",
+            "apellidarse (мати прізвище)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "1-ша одн.",
+              "(yo)",
+              "me llamo",
+              "me apellido",
+              "мене звати / моє прізвище"
+            ],
+            [
+              "2-га одн.",
+              "(tú)",
+              "te llamas",
+              "te apellidas",
+              "тебе звати / твоє прізвище"
+            ],
+            [
+              "3-тя одн.",
+              "(él / ella / usted)",
+              "se llama",
+              "se apellida",
+              "його, її, Вас звати / прізвище"
+            ],
+            [
+              "1-ша мн.",
+              "(nosotros / nosotras)",
+              "nos llamamos",
+              "nos apellidamos",
+              "нас звати / наше прізвище"
+            ],
+            [
+              "2-га мн.",
+              "(vosotros / vosotras)",
+              "os llamáis",
+              "os apellidáis",
+              "вас звати / ваше прізвище"
+            ],
+            [
+              "3-тя мн.",
+              "(ellos / ellas / ustedes)",
+              "se llaman",
+              "se apellidan",
+              "їх, Вас (групу) звати / прізвище"
+            ]
+          ],
+          "readingColumns": [
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡Hola! Me llamo Lucía. Me apellido Torres Martín.",
+          "Привіт! Мене звати Лусія. Моє прізвище Торрес Мартін.",
+          "",
+          "/ˈo.la me ˈʝa.mo luˈθi.a me a.peˈʝi.ðo ˈto.res maɾˈtin/"
+        ],
+        [
+          "¿Cómo te apellidas?",
+          "Яке твоє прізвище? (неформально)",
+          "",
+          "/ˈko.mo te a.peˈʝi.ðas/"
+        ],
+        [
+          "¿Cómo os llamáis?",
+          "Як вас звати? (до 2+ друзів в Іспанії)",
+          "",
+          "/ˈko.mo os ʝaˈmajs/"
+        ],
+        [
+          "Nos llamamos Marcos y Elena. Nos apellidamos Ruiz Gómez.",
+          "Нас звати Маркос і Елена. Наше прізвище Руїс Гомес.",
+          "",
+          "/nos ʝaˈma.mos ˈmaɾ.kos i eˈle.na nos a.pe.ʝiˈða.mos rwiθ ˈɣo.meθ/"
+        ],
+        [
+          "¿Cómo se apellidan ustedes?",
+          "Які Ваші прізвища? (ввічливо до групи)",
+          "",
+          "/ˈko.mo se a.peˈʝi.ðan usˈte.ðes/"
+        ],
+        [
+          "Me llamo Javier. Encantado. — Mucho gusto. Igualmente.",
+          "Мене звати Хав’єр. Дуже приємно. — Рада знайомству. Навзаєм.",
+          "",
+          "/me ˈʝa.mo xaˈβjeɾ eŋ.kanˈta.ðo ˈmu.tʃo ˈɣus.to i.ɣwalˈmen.te/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Три часті пастки у llamarse та Encantado/a",
+        "body": "1) Із vosotros завжди вживайте частку <code>os</code> і тильду на <code>á</code> (<code>¿Cómo os llamáis?</code>), а не <code>se llamáis</code>. 2) Із usted завжди йде 3-тя особа однини (<code>¿Cómo se llama usted?</code>), а не <code>te llamas usted</code>. 3) У <code>Encantado / Encantada</code> обирайте закінчення за власним родом мовця, а не за родом співрозмовника."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Правило y → e та культура імен і прізвищ в Іспанії",
+      "notes": [
+        "Сполучник <code>y</code> («і / та», звучить [i]) змінюється на <code>e</code> перед словами та іменами, які починаються на звук <code>/i/</code> — тобто на літери <code>i-</code> або <code>hi-</code> (оскільки літера <code>h</code> в іспанській німа). Це правило милозвучності уникає злиття двох однакових звуків [i] + [i]: кажемо <code>Raúl e Isabel</code>, <code>Marta e Irene</code>, <code>Carlos e Ignacio</code>, <code>Ana e Hilario</code>.",
+        "Заміна діє <mark>ТІЛЬКИ</mark> перед чистим звуком <code>/i/</code>. Перед іменами на <code>e-</code> (<code>Pedro y Elena</code>) або на приголосний <code>y-</code> (<code>Carlos y Yolanda</code>, де Y звучить як <code>/ʝ/</code>) залишається звичайне <code>y</code>. Також <code>y</code> не змінюється перед дифтонгом <code>hie-</code> (<code>/je/</code>), як у <code>agua y hielo</code>.",
+        "Кожен громадянин Іспанії офіційно має два прізвища (dos apellidos): перше (primer apellido, традиційно батькове) та друге (segundo apellido, традиційно материне), наприклад <code>Lucía García López</code>. Із 2017 року батьки при народженні дитини можуть самі обрати порядок прізвищ. Важлива культурна особливість: в Іспанії жінки не змінюють своїх прізвищ після одруження! Поширені прізвища на -ez (González, Sánchez, Pérez, Martínez, Rodríguez, Fernández, López) історично є патронімами зі значенням «син когось».",
+        "В Іспанії надзвичайно популярні автентичні зменшувальні імена (<code>hipocorísticos</code>), деякі з яких історично зовсім не схожі на повне ім’я. Запам’ятайте точні пари, щоб не переплутати: José → Pepe (не Paco!), Francisco → Paco (в Андалусії також Curro), Antonio → Toni / Toño, María Dolores → Lola, Ignacio → Nacho, Javier → Javi, Isabel → Isa, Alejandro / Alejandra → Álex."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація",
+            "Сполучник",
+            "Приклад (ES)",
+            "Пояснення"
+          ],
+          "rows": [
+            [
+              "Звичайне поєднання",
+              "y",
+              "Carlos y Marta · Pedro y Elena",
+              "Наступне слово починається не на звук /i/"
+            ],
+            [
+              "Перед словом на i-",
+              "e",
+              "Raúl e Isabel · Sofía e Inés",
+              "Слово починається на голосний звук /i/"
+            ],
+            [
+              "Перед словом на hi-",
+              "e",
+              "Ana e Hilario",
+              "Літера h німа, тому слово звучить із /i/"
+            ],
+            [
+              "Перед приголосним y-",
+              "y",
+              "Carlos y Yolanda",
+              "Y на початку імені звучить як приголосний /ʝ/"
+            ]
+          ],
+          "readingColumns": [
+            2
+          ]
+        },
+        {
+          "headers": [
+            "Повне ім’я (ES)",
+            "Традиційне прізвисько",
+            "Коментар"
+          ],
+          "rows": [
+            [
+              "José",
+              "Pepe",
+              "Класична пара — не плутайте з Paco!"
+            ],
+            [
+              "Francisco",
+              "Paco (також Curro)",
+              "Одне з найпоширеніших скорочень в Іспанії"
+            ],
+            [
+              "Antonio",
+              "Toni / Toño",
+              "Неформальне звертання серед друзів"
+            ],
+            [
+              "María Dolores",
+              "Lola",
+              "Від другого імені Dolores"
+            ],
+            [
+              "Ignacio",
+              "Nacho",
+              "Дуже часте в повсякденній мові"
+            ],
+            [
+              "Javier / Isabel / Alejandro",
+              "Javi / Isa / Álex",
+              "Прямі короткі форми"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Nosotros nos llamamos Raúl e Isabel.",
+          "Нас звати Рауль та Ісабель.",
+          "",
+          "/noˈso.tɾos nos ʝaˈma.mos raˈul e i.saˈβel/"
+        ],
+        [
+          "Me apellido Martínez González.",
+          "Моє прізвище Мартінес Гонсалес.",
+          "",
+          "/me a.peˈʝi.ðo maɾˈti.neθ ɣonˈθa.leθ/"
+        ],
+        [
+          "Él se llama José, ¡Pepe!, y ella se llama María Dolores, ¡Lola!",
+          "Його звати Хосе — Пепе, а її звати Марія Долорес — Лола!",
+          "",
+          "/el se ˈʝa.ma xoˈse ˈpe.pe i ˈe.ʝa se ˈʝa.ma maˈɾi.a ðoˈlo.ɾes ˈlo.la/"
+        ],
+        [
+          "Ellas se llaman Sofía e Inés.",
+          "Їх звати Софія та Інес.",
+          "",
+          "/ˈe.ʝas se ˈʝa.man soˈfi.a e iˈnes/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Два прізвища в іспанських документах",
+        "body": "У повсякденному знайомстві іспанці часто називають лише перше прізвище (primer apellido), але в анкетах, готелях, школах і документах завжди вказують обидва (primer y segundo apellido). Іспанська традиція зберігає обидва прізвища жінки на все життя."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: займенники та знайомство",
+      "notes": [
+        "У таблиці зібрано всю ключову лексику Уроку 04 із фонетичною транскрипцією норми Іспанії (es-ES). Звертайте увагу на вимову літер <code>ll / y</code> (/ʝ/), міжзубний звук <code>c / z</code> (<code>/θ/</code>) та обов’язкові тильди в <code>tú</code>, <code>él</code>, <code>¿Cómo…?</code>, <code>llamáis</code>, <code>apellidáis</code>.",
+        "Для іменників <code>(el) nombre</code> та <code>(el) apellido</code> артикль подано в дужках лише для ознайомлення з чоловічим родом — повну систему артиклів ви опануєте в Уроці 06."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "yo",
+              "я",
+              "займенник",
+              "/ʝo/",
+              "Yo me llamo Ana."
+            ],
+            [
+              "tú",
+              "ти",
+              "займенник",
+              "/tu/",
+              "¿Cómo te llamas tú?"
+            ],
+            [
+              "él / ella",
+              "він / вона",
+              "займенник",
+              "/el/ · /ˈe.ʝa/",
+              "Él se llama Pablo. Ella se llama Lucía."
+            ],
+            [
+              "usted / ustedes",
+              "Ви (1 особа / група, ввічливо)",
+              "займенник",
+              "/usˈteð/ · /usˈte.ðes/",
+              "¿Cómo se llama usted?"
+            ],
+            [
+              "nosotros / nosotras",
+              "ми (чол., зміш. / жін.)",
+              "займенник",
+              "/noˈso.tɾos/ · /noˈso.tɾas/",
+              "Nosotras nos llamamos Ana e Inés."
+            ],
+            [
+              "vosotros / vosotras",
+              "ви (неформ., Іспанія)",
+              "займенник",
+              "/boˈso.tɾos/ · /boˈso.tɾas/",
+              "¿Cómo os llamáis vosotros?"
+            ],
+            [
+              "ellos / ellas",
+              "вони (чол., зміш. / жін.)",
+              "займенник",
+              "/ˈe.ʝos/ · /ˈe.ʝas/",
+              "Ellos se apellidan Ruiz."
+            ],
+            [
+              "llamarse",
+              "зватися, називатися",
+              "дієслово",
+              "/ʝaˈmaɾ.se/",
+              "Me llamo Marta."
+            ],
+            [
+              "apellidarse",
+              "мати прізвище",
+              "дієслово",
+              "/a.pe.ʝiˈðaɾ.se/",
+              "Me apellido Pérez López."
+            ],
+            [
+              "(el) nombre / (el) apellido",
+              "ім’я / прізвище",
+              "іменник (чол.)",
+              "/ˈnom.bɾe/ · /a.peˈʝi.ðo/",
+              "Nombre: Sofía. Apellido: García Ruiz."
+            ],
+            [
+              "¿Cómo…?",
+              "Як…?",
+              "питальне слово",
+              "/ˈko.mo/",
+              "¿Cómo te apellidas?"
+            ],
+            [
+              "encantado / encantada",
+              "дуже приємно (чол. / жін.)",
+              "формула ввічливості",
+              "/eŋ.kanˈta.ðo/ · /eŋ.kanˈta.ða/",
+              "¡Hola! Encantada."
+            ],
+            [
+              "mucho gusto / igualmente",
+              "дуже приємно / навзаєм",
+              "сталі фрази",
+              "/ˈmu.tʃo ˈɣus.to/ · /i.ɣwalˈmen.te/",
+              "Mucho gusto. — Igualmente."
+            ],
+            [
+              "y / e",
+              "і, та (e перед i-/hi-)",
+              "сполучник",
+              "/i/ · /e/",
+              "Raúl e Isabel; Ana y Luis."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Перевірка наголосу вголос",
+        "body": "Вимовте вголос <code>os llamáis</code> <code>/os ʝaˈmajs/</code> і <code>os apellidáis</code> <code>/os a.pe.ʝiˈðajs/</code>: наголос падає на <code>á</code>, а закінчення <code>-áis</code> звучить як один короткий дифтонг [ajs]."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 1: Перший день у мовній школі в Мадриді (tú і vosotros)",
+      "notes": [
+        "У першому діалозі студенти-однолітки знайомляться вранці у мовній школі. Софія звертається до Хав’єра на <code>tú</code> (<code>¿Cómo te llamas tú?</code>), а до змішаної пари Рауля та Ісабель — на <code>vosotros</code> (<code>¿Cómo os llamáis?</code>).",
+        "Зверніть увагу на узгодження роду в <code>Encantado</code> (Хав’єр) і <code>Encantada</code> (Софія, Ісабель), автентичне прізвисько <code>Javi</code>, два прізвища (<code>Martínez Ruiz</code>, <code>Gómez Sánchez</code>) та заміну <code>y → e</code> в <code>Raúl e Isabel</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sofía",
+          "target": "¡Hola! ¡Buenos días! Me llamo Sofía. ¿Cómo te llamas tú?",
+          "translation": "Привіт! Доброго ранку! Мене звати Софія. А як тебе звати?",
+          "note": "Контрастне <code>tú</code> наприкінці підкреслює запитання у відповідь."
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Hola, Sofía! Me llamo Javier, ¡Javi! Encantado.",
+          "translation": "Привіт, Софіє! Мене звати Хав’єр — Хаві! Дуже приємно.",
+          "note": "Чоловік каже <code>Encantado</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Encantada, Javi. ¿Cómo te apellidas?",
+          "translation": "Дуже приємно, Хаві. Яке твоє прізвище?",
+          "note": "Жінка каже <code>Encantada</code>, навіть звертаючись до чоловіка."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Me apellido Martínez Ruiz. ¿Y tú?",
+          "translation": "Моє прізвище Мартінес Руїс. А твоє?",
+          "note": "Традиційні два іспанські прізвища."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Me apellido Kovalenko. ¡Hola! ¿Y vosotros? ¿Cómo os llamáis?",
+          "translation": "Моє прізвище Коваленко. Привіт! А ви? Як вас звати?",
+          "note": "Неформальне звертання до змішаної групи в Іспанії: vosotros + os <code>llamáis</code>."
+        },
+        {
+          "speaker": "Raúl",
+          "target": "¡Buenas! Nosotros nos llamamos Raúl e Isabel. Nos apellidamos Gómez Sánchez.",
+          "translation": "Привіт! Нас звати Рауль та Ісабель. Наше прізвище Гомес Санчес.",
+          "note": "Правило y → e перед <code>Isabel</code>."
+        },
+        {
+          "speaker": "Isabel",
+          "target": "¡Hola! Encantada. Mucho gusto.",
+          "translation": "Привіт! Дуже приємно. Рада знайомству.",
+          "note": "Можна поєднувати <code>Encantada</code> і незмінне <code>Mucho gusto</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Igualmente. ¡Qué bien!",
+          "translation": "Навзаєм. Як чудово!",
+          "note": "<code>Igualmente</code> не змінюється за родом."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Спіральне повторення Модуля 01",
+        "body": "У діалозі природно поєднано ранкове вітання <code>¡Buenos días!</code>, розмовне <code>¡Buenas!</code> та позитивну реакцію <code>¡Qué bien!</code> з Уроку 03."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 2: На рецепції в Мадриді (формально: usted і ustedes)",
+      "notes": [
+        "У формальному контексті на рецепції адміністраторка звертається до однієї клієнтки на <code>usted</code> (<code>¿Cómo se llama usted?</code> — 3-тя особа однини), а до подружжя — на <code>ustedes</code> (<code>¿Cómo se llaman?</code> — 3-тя особа множини).",
+        "Діалог також закріплює навичку з Уроку 01 — диктування прізвища по літерах (<code>Navarro con uve</code> → <code>ene-a-uve-a-erre-erre-o</code>) та ввічливі формули з Уроку 03 (<code>Perdón</code>, <code>Muchas gracias</code>, <code>¡Vale!</code>, <code>Hasta luego</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Buenas tardes! ¿Cómo se llama usted?",
+          "translation": "Доброго дня! Як Вас звати?",
+          "note": "Ввічливе <code>usted</code> бере 3-тю ос. одн.: <code>se llama</code>."
+        },
+        {
+          "speaker": "Sra. Navarro",
+          "target": "Buenas tardes. Me llamo Carmen. Me apellido Navarro Díaz.",
+          "translation": "Доброго дня. Мене звати Кармен. Моє прізвище Наварро Діас.",
+          "note": "Займенник <code>yo</code> природно опущено."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Perdón, ¿Navarro con uve?",
+          "translation": "Перепрошую, Наварро через «v» (uve)?",
+          "note": "<code>con</code> = «з»; <code>b</code> і <code>v</code> звучать однаково, тому їх уточнюють по літерах."
+        },
+        {
+          "speaker": "Sra. Navarro",
+          "target": "Sí, ene-a-uve-a-erre-erre-o. Navarro Díaz.",
+          "translation": "Так, n-a-v-a-r-r-o. Наварро Діас.",
+          "note": "Повторення назв літер іспанського алфавіту (Урок 01)."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Muchas gracias. ¿Y ustedes? ¿Cómo se llaman?",
+          "translation": "Дуже дякую. А Ви? Як Вас звати?",
+          "note": "Ввічливе <code>ustedes</code> бере 3-тю ос. мн.: <code>se llaman</code>."
+        },
+        {
+          "speaker": "Sr. Pérez",
+          "target": "Nos llamamos Francisco e Irene. Nos apellidamos Pérez Morales.",
+          "translation": "Нас звати Франсіско та Ірене. Наше прізвище Перес Моралес.",
+          "note": "Знову правило y → e перед <code>Irene</code>."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Encantada. ¡Vale! Hasta luego.",
+          "translation": "Дуже приємно. Добре! До зустрічі.",
+          "note": "Адміністраторка — жінка, тому <code>Encantada</code>."
+        },
+        {
+          "speaker": "Sr. Pérez",
+          "target": "Gracias. Igualmente. Hasta luego.",
+          "translation": "Дякую. Навзаєм. До зустрічі.",
+          "note": "Ввічливе завершення розмови."
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Ключова різниця: usted vs ustedes",
+        "body": "Обидва займенники — ввічливе звертання «Ви», але <code>usted</code> (1 людина) завжди вимагає дієслова в 3-й ос. одн. (<code>se llama / se apellida</code>), а <code>ustedes</code> (2+ людей) — у 3-й ос. мн. (<code>se llaman / se apellidan</code>)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "yo",
+      "tú",
+      "usted",
+      "vosotros",
+      "vosotras",
+      "ustedes",
+      "llamarse",
+      "apellidarse",
+      "¿Cómo te llamas?",
+      "¿Cómo os llamáis?",
+      "Encantado / Encantada",
+      "Igualmente"
+    ],
+    "gaps": [
+      {
+        "prompt": "¡Hola! (yo) ___ Olena. (дієслово llamarse)",
+        "solution": "me llamo",
+        "accepted": [
+          "me llamo",
+          "Me llamo"
+        ],
+        "hint": "1-ша особа однини (yo): частка + закінчення <code>-o</code>.",
+        "explanation": "Для yo форма llamarse складається з частки <code>me</code> та закінчення <code>-o</code>: <code>me llamo</code>. Не пропускайте <code>me</code>!"
+      },
+      {
+        "prompt": "¿Cómo ___ tú? (дієслово apellidarse)",
+        "solution": "te apellidas",
+        "accepted": [
+          "te apellidas"
+        ],
+        "hint": "2-га особа однини (<code>tú</code>): частка te + основа apellid- + закінчення <code>-as</code>.",
+        "explanation": "Для <code>tú</code> дієслово apellidarse має форму <code>te apellidas</code>."
+      },
+      {
+        "prompt": "Vosotros ___ Marcos e Inés. (дієслово llamarse)",
+        "solution": "os llamáis",
+        "accepted": [
+          "os llamáis"
+        ],
+        "hint": "Для vosotros в Іспанії потрібна частка os та закінчення <code>-áis</code> із тильдою.",
+        "explanation": "Із vosotros/vosotras завжди вживається частка <code>os</code> і тильда на <code>á</code>: <code>os llamáis</code>."
+      },
+      {
+        "prompt": "Nosotros ___ Sánchez López. (дієслово apellidarse)",
+        "solution": "nos apellidamos",
+        "accepted": [
+          "nos apellidamos"
+        ],
+        "hint": "1-ша особа множини (nosotros): частка nos + закінчення <code>-amos</code>.",
+        "explanation": "Для nosotros/nosotras формула така: <code>nos</code> + apellid- + <code>-amos</code> = <code>nos apellidamos</code>."
+      },
+      {
+        "prompt": "Buenas tardes. ¿Cómo ___ ustedes? (дієслово llamarse)",
+        "solution": "se llaman",
+        "accepted": [
+          "se llaman"
+        ],
+        "hint": "Ввічливе ustedes завжди узгоджується з 3-ю особою множини.",
+        "explanation": "Ustedes завжди бере 3-тю особу множини: <code>se llaman</code>."
+      },
+      {
+        "prompt": "Nosotras nos llamamos Marta ___ Irene. (оберіть y або e)",
+        "solution": "e",
+        "accepted": [
+          "e"
+        ],
+        "hint": "Подивіться на перший звук імені Irene.",
+        "explanation": "Перед словами й іменами на звук <code>/i/</code> (i- або hi-) сполучник <code>y</code> обов’язково змінюється на <code>e</code>: <code>Marta e Irene</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Привіт! Мене звати Олена. (опустіть yo)",
+        "solution": "¡Hola! Me llamo Olena.",
+        "accepted": [
+          "¡Hola! Me llamo Olena.",
+          "Hola, me llamo Olena."
+        ],
+        "hint": "Вітання + 1-ша ос. одн. llamarse без займенника yo.",
+        "explanation": "У нейтральній фразі підмет <code>yo</code> опускаємо: <code>¡Hola! Me llamo Olena.</code>"
+      },
+      {
+        "prompt": "Як Вас звати? (ввічливо до 1 людини)",
+        "solution": "¿Cómo se llama usted?",
+        "accepted": [
+          "¿Cómo se llama usted?",
+          "¿Cómo se llama?"
+        ],
+        "hint": "Питання через <code>¿Cómo…?</code> + 3-тя ос. одн. llamarse + usted.",
+        "explanation": "Ввічливе <code>usted</code> до 1 людини завжди бере 3-тю ос. одн. (<code>se llama</code>)."
+      },
+      {
+        "prompt": "Як вас звати? (до двох друзів в Іспанії)",
+        "solution": "¿Cómo os llamáis?",
+        "accepted": [
+          "¿Cómo os llamáis?",
+          "¿Cómo os llamáis vosotros?",
+          "¿Cómo os llamáis vosotras?"
+        ],
+        "hint": "Використайте форму vosotros із часткою os і тильдою на <code>á</code>.",
+        "explanation": "Неформальна множина в Іспанії — <code>vosotros/as</code>: <code>¿Cómo os llamáis?</code>"
+      },
+      {
+        "prompt": "Нас звати Рауль та Ісабель.",
+        "solution": "Nos llamamos Raúl e Isabel.",
+        "accepted": [
+          "Nos llamamos Raúl e Isabel.",
+          "Nosotros nos llamamos Raúl e Isabel."
+        ],
+        "hint": "1-ша ос. мн. llamarse + правило y → e перед Isabel.",
+        "explanation": "<code>Nos llamamos</code> (1-ша ос. мн.) та <code>e</code> замість <code>y</code> перед іменем на <code>I-</code>."
+      },
+      {
+        "prompt": "Моє прізвище Гарсія Лопес.",
+        "solution": "Me apellido García López.",
+        "accepted": [
+          "Me apellido García López.",
+          "Yo me apellido García López."
+        ],
+        "hint": "1-ша ос. одн. apellidarse без займенника yo.",
+        "explanation": "Для назви прізвища вживаємо дієслово <code>apellidarse</code>: <code>Me apellido García López.</code>"
+      },
+      {
+        "prompt": "Його звати Хосе — Пепе!",
+        "solution": "Él se llama José, ¡Pepe!",
+        "accepted": [
+          "Él se llama José, ¡Pepe!",
+          "Él se llama José, Pepe."
+        ],
+        "hint": "Не забудьте тильди в Él та José!",
+        "explanation": "Займенник <code>Él</code> («він») пишеться з тильдою навіть із великої літери; класичне прізвисько для José — <code>Pepe</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Особові займенники та форми llamarse / apellidarse",
+      "items": [
+        {
+          "term": "yo → me llamo / me apellido",
+          "meaning": "я → мене звати / моє прізвище (yo зазвичай опускають)"
+        },
+        {
+          "term": "tú → te llamas / te apellidas",
+          "meaning": "ти → тебе звати / твоє прізвище (тильда на ú)"
+        },
+        {
+          "term": "él / ella / usted → se llama / se apellida",
+          "meaning": "він, вона, Ви (1 ос., ввічл.) → 3-тя особа однини"
+        },
+        {
+          "term": "nosotros / nosotras → nos llamamos / nos apellidamos",
+          "meaning": "ми (чол. або зміш. / лише жін.) → нас звати / наше прізвище"
+        },
+        {
+          "term": "vosotros / vosotras → os llamáis / os apellidáis",
+          "meaning": "ви (неформ. в Іспанії) → вас звати / ваше прізвище (тильда на á!)"
+        },
+        {
+          "term": "ellos / ellas / ustedes → se llaman / se apellidan",
+          "meaning": "вони / Ви (група, ввічл.) → 3-тя особа множини"
+        },
+        {
+          "term": "¿Cómo te llamas? / ¿Cómo te apellidas?",
+          "meaning": "Як тебе звати? / Яке твоє прізвище?"
+        },
+        {
+          "term": "¿Cómo se llama usted? / ¿Cómo se llaman ustedes?",
+          "meaning": "Як Вас звати? (1 особа / група, ввічливо)"
+        },
+        {
+          "term": "(el) nombre / (el) apellido",
+          "meaning": "ім’я / прізвище (в Іспанії — два прізвища)"
+        }
+      ]
+    },
+    {
+      "title": "Реакції при знайомстві, правило y → e та прізвиська",
+      "items": [
+        {
+          "term": "Encantado / Encantada",
+          "meaning": "Дуже приємно (чоловік / жінка — за родом мовця!)"
+        },
+        {
+          "term": "Mucho gusto",
+          "meaning": "Дуже приємно (незмінна універсальна фраза)"
+        },
+        {
+          "term": "Igualmente",
+          "meaning": "Навзаєм (незмінна відповідь на приємні побажання)"
+        },
+        {
+          "term": "y → e (перед i- / hi-)",
+          "meaning": "Raúl e Isabel, Marta e Irene, Ana e Hilario"
+        },
+        {
+          "term": "y (без заміни перед e- / y-)",
+          "meaning": "Pedro y Elena, Carlos y Yolanda"
+        },
+        {
+          "term": "José → Pepe",
+          "meaning": "Класичне іспанське прізвисько для Хосе"
+        },
+        {
+          "term": "Francisco → Paco",
+          "meaning": "Класичне іспанське прізвисько для Франсіско"
+        },
+        {
+          "term": "Antonio → Toni / Toño",
+          "meaning": "Зменшувальні форми імені Антоніо"
+        },
+        {
+          "term": "María Dolores → Lola · Ignacio → Nacho",
+          "meaning": "Поширені іспанські скорочені імена"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Ви звертаєтеся на «ти» до двох подруг (Ани й Марти) у Мадриді. Який займенник правильний?",
+      "options": [
+        "vosotros",
+        "vosotras",
+        "ustedes",
+        "ellas"
+      ],
+      "answer": 1,
+      "why": "Для неформального звертання до групи в Іспанії вживають vosotros/vosotras. Оскільки обидві співрозмовниці — жінки, потрібна жіноча форма «vosotras»."
+    },
+    {
+      "prompt": "Ви ввічливо звертаєтеся до незнайомого літнього чоловіка на рецепції: «Як Вас звати?»",
+      "options": [
+        "¿Cómo te llamas usted?",
+        "¿Cómo os llamáis usted?",
+        "¿Cómo se llama usted?",
+        "¿Cómo se llaman usted?"
+      ],
+      "answer": 2,
+      "why": "Ввічливе «usted» (1 особа) завжди вимагає дієслова в 3-й особі однини: «¿Cómo se llama usted?»"
+    },
+    {
+      "prompt": "Доповніть речення: «Nosotros ___ llamamos Pablo y Elena.»",
+      "options": [
+        "me",
+        "os",
+        "se",
+        "nos"
+      ],
+      "answer": 3,
+      "why": "Із займенником nosotros/nosotras завжди поєднується частка «nos» та закінчення -amos → «nos llamamos»."
+    },
+    {
+      "prompt": "Марія (жінка) знайомиться з Карлосом (чоловіком). Що скаже Марія?",
+      "options": [
+        "Encantado.",
+        "Encantada.",
+        "Encantados.",
+        "Encantadas."
+      ],
+      "answer": 1,
+      "why": "«Encantado/a» завжди узгоджується з родом того, хто говорить. Оскільки говорить Марія (жінка), вона каже «Encantada.»"
+    },
+    {
+      "prompt": "Оберіть правильне поєднання імен за правилом y → e:",
+      "options": [
+        "Carlos y Isabel",
+        "Carlos e Isabel",
+        "Carlos e Elena",
+        "Carlos e Yolanda"
+      ],
+      "answer": 1,
+      "why": "Перед словом на звук /i/ («Isabel») сполучник «y» змінюється на «e»: «Carlos e Isabel». Перед «Elena» і «Yolanda» залишається «y»."
+    },
+    {
+      "prompt": "Яке традиційне іспанське прізвисько відповідає імені José?",
+      "options": [
+        "Paco",
+        "Toni",
+        "Pepe",
+        "Nacho"
+      ],
+      "answer": 2,
+      "why": "Класичне іспанське прізвисько для José — «Pepe» (Paco — це Francisco, Toni — Antonio, Nacho — Ignacio)."
+    },
+    {
+      "prompt": "Оберіть речення БЕЗ граматичних чи орфографічних помилок:",
+      "options": [
+        "El se llama Francisco, ¡Paco!",
+        "¿Cómo se llamáis vosotros?",
+        "¡Hola! Llamo Pedro y me apellido Ruiz.",
+        "¿Cómo se apellida usted?"
+      ],
+      "answer": 3,
+      "why": "«¿Cómo se apellida usted?» повністю правильне (usted + 3-тя ос. одн.). В інших варіантах бракує тильди в «Él», неправильна частка «se» замість «os» для vosotros або пропущена частка «me» перед «llamo»."
+    }
+  ],
+  "mission": {
+    "title": "Подвійне знайомство в Мадриді (два регістри)",
+    "prompt": "Напишіть і прочитайте вголос два короткі міні-монологи (по 3–4 речення) для ситуації у мовній школі в Мадриді, використовуючи лише матеріал Уроків 01–04. Сценарій А (неформально): привітайтеся вранці з новими одногрупниками, назвіть своє ім’я та прізвище, ввічливо відреагуйте (Encantado/a або Mucho gusto) і запитайте, як звати двох одногрупників (vosotros). Сценарій Б (формально): привітайтеся вдень з адміністратором школи, ввічливо запитайте його/її ім’я (usted), назвіть себе і попрощайтеся.",
+    "criteria": [
+      "У Сценарії А використано ранкове вітання («¡Buenos días!»), «Me llamo…», «Me apellido…» та форму vosotros («¿Cómo os llamáis?»).",
+      "У Сценарії Б використано денне вітання («¡Buenas tardes!»), ввічливу форму usted («¿Cómo se llama usted?») та прощання («Hasta luego» / «Adiós»).",
+      "Формула «Encantado / Encantada» узгоджена з вашим власним родом (або використано незмінне «Mucho gusto»).",
+      "Займенник «yo» природно опущено в нейтральних фразах, а всі знаки ¿ ?, ¡ ! та тильди (cómo, llamáis) розставлено правильно."
+    ]
+  }
+}

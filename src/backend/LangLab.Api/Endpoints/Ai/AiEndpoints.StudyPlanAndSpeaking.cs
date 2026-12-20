@@ -44,7 +44,7 @@ public static partial class AiEndpoints
             var outcome = await handler.HandleAsync(
                 userId,
                 req,
-                ctx.DailyMinutes,
+                ctx.DailyGoalPoints,
                 ctx.ActiveTargetLanguage,
                 traceId,
                 ct,
@@ -179,29 +179,5 @@ public static partial class AiEndpoints
         .Produces<SpeechAttemptDto>(StatusCodes.Status200OK)
         .ProducesProblem(StatusCodes.Status403Forbidden)
         .ProducesProblem(StatusCodes.Status404NotFound);
-
-        // --- Onboarding AI Placement Test (available to every authenticated learner) ---
-
-        group.MapGet(PlacementTestRoute, async (
-            string? targetLanguage,
-            string? instructionLocale,
-            GetPlacementTestQueryHandler handler) =>
-            Results.Ok(await handler.HandleAsync(targetLanguage, instructionLocale)))
-        .WithName("GetAiPlacementTest")
-        .Produces<PlacementTestDto>(StatusCodes.Status200OK);
-
-        group.MapPost(PlacementEvaluateRoute, async (
-            EvaluatePlacementRequest request,
-            EvaluatePlacementTestCommandHandler handler,
-            HttpContext httpContext,
-            CancellationToken ct) =>
-        {
-            var traceId = ApiOutcomeMapper.ResolveTraceId(httpContext);
-            var outcome = await handler.HandleAsync(httpContext.GetRequiredUserId(), request, traceId, ct);
-            return outcome.ToHttpResult(httpContext, Results.Ok);
-        })
-        .WithName("EvaluateAiPlacementTest")
-        .Produces<PlacementEvaluationResultDto>(StatusCodes.Status200OK)
-        .ProducesProblem(StatusCodes.Status400BadRequest);
     }
 }

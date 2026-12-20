@@ -8,6 +8,7 @@ using static LangLab.Identity.Application.SystemOps.SystemDefaults;
 namespace LangLab.Identity.Application.SystemOps;
 
 public sealed class UpdateSettingCommandHandler(
+    EditableSettingsOptions settings,
     ISystemOpsRepository repository,
     IClock clock)
 {
@@ -31,7 +32,7 @@ public sealed class UpdateSettingCommandHandler(
         if (request.Value?.Length > SystemSetting.TypedValueMaxLength)
             return (DomainFailure)ValidationFailure.ForField("value", "Setting value is too long.");
 
-        if (IsLegacySetting(key))
+        if (!settings.Contains(key))
             return (DomainFailure)ValidationFailure.ForField("key", "This setting is managed by deployment configuration.");
         var now = clock.UtcNow;
         var existing = await repository.FindSettingAsync(key, ct);

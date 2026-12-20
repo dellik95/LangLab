@@ -24,9 +24,10 @@ public sealed class PlacementAttempt : Entity<Guid>
         }
     }
 
-    public bool UsesMixedTest { get; private set; }
-    public string CurrentBand { get; private set; } = "A2";
-    public int TotalPlannedQuestions { get; private set; } = 18;
+    public int BankVersion { get; private set; }
+    public bool UsedAiEvaluation { get; private set; }
+    public string CurrentBand { get; private set; } = string.Empty;
+    public int TotalPlannedQuestions { get; private set; }
     public string? RecommendedLevel { get; private set; }
     public int ScorePercent { get; private set; }
     public int CorrectCount { get; private set; }
@@ -43,6 +44,8 @@ public sealed class PlacementAttempt : Entity<Guid>
         Guid userId,
         LanguageCode targetLanguage,
         string instructionLocale,
+        int bankVersion,
+        string startingBand,
         int totalPlannedQuestions,
         DateTimeOffset nowUtc) => new()
     {
@@ -51,8 +54,8 @@ public sealed class PlacementAttempt : Entity<Guid>
         TargetLanguage = targetLanguage,
         InstructionLocale = string.Equals(instructionLocale?.Trim(), "en", StringComparison.OrdinalIgnoreCase) ? "en" : "uk",
         Status = PlacementAttemptStatus.InProgress,
-        UsesMixedTest = true,
-        CurrentBand = "A2",
+        BankVersion = bankVersion,
+        CurrentBand = startingBand,
         TotalPlannedQuestions = Math.Clamp(totalPlannedQuestions, 4, 30),
         StartedAtUtc = nowUtc
     };
@@ -84,6 +87,7 @@ public sealed class PlacementAttempt : Entity<Guid>
         DateTimeOffset nowUtc)
     {
         Status = PlacementAttemptStatus.Completed;
+        UsedAiEvaluation = true;
         RecommendedLevel = recommendedLevel;
         ScorePercent = Math.Clamp(scorePercent, 0, 100);
         CorrectCount = Math.Max(0, correctCount);

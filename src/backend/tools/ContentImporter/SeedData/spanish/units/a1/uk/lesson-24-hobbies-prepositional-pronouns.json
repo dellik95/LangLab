@@ -1,0 +1,866 @@
+{
+  "place": "Bilbao, España",
+  "heroImage": "/images/cities/bilbao.webp",
+  "estimatedMinutes": 40,
+  "xpReward": 80,
+  "objectives": [
+    "Правильно вживати займенники після прийменників (<code>mí</code>, ti, <code>él</code>, ella, usted, nosotros/as, vosotros/as, ellos/as, ustedes), включно зі злитими формами <code>conmigo</code> і <code>contigo</code>, та розрізняти <code>mí</code> і <code>mi</code>.",
+    "Уточнювати й підсилювати особу в конструкціях типу <code>gustar</code> за моделлю <code>A mí me gusta… / A María le encanta…</code>, зберігаючи і прийменник <code>a</code>, і займенник <code>me/te/le/nos/os/les</code>.",
+    "Миттєво реагувати в діалозі за 4-стороннім компасом: <code>A mí también / tampoco / sí / no</code> (після <code>gustar</code>-дієслів) проти <code>Yo también / tampoco / sí / no</code> (після звичайних дієслів).",
+    "Описувати спорт, музику й дозвілля за допомогою природних колокацій <code>jugar al/a los</code>, <code>hacer</code> (без артикля) та <code>tocar el/la</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Прийменникові займенники (mí, ti, conmigo, contigo) та підсилення «A + особа»",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-latin-plaza-chat.webp",
+        "caption": "Жива розмова про хобі, спорт і спільні плани в Більбао.",
+        "altText": "Друзі жваво спілкуються на міській площі"
+      },
+      "notes": [
+        "Після прийменників (a, con, de, sin, en…) в іспанській мові не можна вживати особові займенники <code>yo</code> і <code>tú</code>. Замість них використовуються спеціальні прийменникові форми: <code>mí</code> (для <code>yo</code>, <mark>ОБОВ’ЯЗКОВО</mark> з тильдою!) і <code>ti</code> (для <code>tú</code>, <mark>НІКОЛИ</mark> без тильди — тобто завжди <strong>БЕЗ</strong> тильди!). Усі інші особи (<code>él</code>, ella, usted, nosotros/as, vosotros/as, ellos/as, ustedes) збігаються з особовими займенниками. А з прийменником <code>con</code> форми <code>mí</code> й <code>ti</code> зливаються в єдині слова <code>conmigo</code> (зі мною) і <code>contigo</code> (з тобою); решта лишаються двома словами (<code>con él, con ella, con nosotros</code>).",
+        "Запам’ятайте важливу орфографічну різницю: <code>mí</code> з тильдою означає «мене / мені» після прийменника (<code>a mí, sin mí</code>), тоді як <code>mi</code> без тильди — присвійне «мій / моя» (<code>mi guitarra, mi afición</code>). Слово <code>ti</code> ніколи не має тильди, бо в іспанській немає іншого слова <code>ti</code>, з яким його можна переплутати. Єдиний базовий виняток серед прийменників — <code>entre</code> («між»): кажемо <code>entre tú y yo</code> («між тобою і мною»).",
+        "<p>Конструкція <code>A + [прийменниковий займенник або ім’я]</code> перед дієсловом типу <code>gustar</code> виконує дві функції:</p><ol><li>підсилення чи контраст (<code>A mí me encanta el yoga, pero a ti te aburre</code>)</li><li>уточнення багатозначних <code>le</code> та <code>les</code> (<code>A María le gusta el tenis, pero a Carlos le gusta el fútbol</code>, <code>A mis padres les encanta el teatro</code>).</li></ol>",
+        "Залізне правило обов’язкового дублювання: навіть коли речення починається з <code>A mí</code> чи <code>A María</code>, короткий займенник (me / te / le / nos / os / les) <mark>НІКОЛИ</mark> не зникає! Помилково казати *María le gusta (забуто <code>A</code>) або *A María gusta (забуто <code>le</code>). Правильно лише разом: <code>A María le gusta…</code>. А заперечення <code>no</code> завжди стоїть МІЖ <code>A + особа</code> і коротким займенником: <code>A mí no me gusta el fútbol</code>, <code>A Laura no le interesan los videojuegos</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Підмет",
+            "Після прийменника",
+            "З прийменником con",
+            "Повна модель із gustar"
+          ],
+          "rows": [
+            [
+              "yo",
+              "mí (з тильдою!)",
+              "conmigo",
+              "A mí me gusta(n)…"
+            ],
+            [
+              "tú",
+              "ti (без тильди!)",
+              "contigo",
+              "A ti te gusta(n)…"
+            ],
+            [
+              "él / ella / usted",
+              "él / ella / usted",
+              "con él / ella / usted",
+              "A él / ella / usted / [ім’я] le gusta(n)…"
+            ],
+            [
+              "nosotros / nosotras",
+              "nosotros / nosotras",
+              "con nosotros / nosotras",
+              "A nosotros / nosotras nos gusta(n)…"
+            ],
+            [
+              "vosotros / vosotras",
+              "vosotros / vosotras",
+              "con vosotros / vosotras",
+              "A vosotros / vosotras os gusta(n)…"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "ellos / ellas / ustedes",
+              "con ellos / ellas / ustedes",
+              "A ellos / ellas / ustedes / [імена] les gusta(n)…"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Quieres quedar conmigo esta tarde en el centro?",
+          "Хочеш зустрітися зі мною сьогодні ввечері в центрі?",
+          "",
+          "/ˈkjeɾes keˈðaɾ komˈmiɣo ˈesta ˈtaɾðe en el ˈθentɾo/"
+        ],
+        [
+          "Siempre voy de excursión contigo porque eres muy divertido.",
+          "Я завжди ходжу в похід із тобою, бо ти дуже веселий.",
+          "",
+          "/ˈsjempɾe βoj ðe ekskuɾˈsjon konˈtiɣo ˈpoɾke ˈeɾes muj diβeɾˈtiðo/"
+        ],
+        [
+          "A Elena le encanta el yoga, pero a sus hermanos les gusta el baloncesto.",
+          "Олена обожнює йогу, а її братам подобається баскетбол.",
+          "",
+          "/a eˈlena le eŋˈkanta el ˈʝoɣa ˈpeɾo a sus eɾˈmanos les ˈɣusta el balonˈθesto/"
+        ],
+        [
+          "A mí no me gusta el fútbol, pero a mis padres les encanta.",
+          "Мені не подобається футбол, але мої батьки його обожнюють.",
+          "",
+          "/a ˈmi no me ˈɣusta el ˈfutβol ˈpeɾo a mis ˈpaðɾes les eŋˈkanta/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Перевірте три головні деталі: conmigo, ti, A + le",
+        "body": "Ніколи не пишіть <code>con mí / con ti</code> — тільки <code>conmigo / contigo</code>. У <code>mí</code> завжди ставимо тильду, а в <code>ti</code> — <mark>НІКОЛИ</mark> (<code>A ti te gusta</code>). І перед іменем завжди тримайте обидві частини разом: <code>A Elena le gusta</code> (ніколи <code>Elena le gusta</code> чи <code>A Elena gusta</code>)."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Компас реакцій: A mí también / tampoco / sí / no проти Yo también / tampoco / sí / no",
+      "notes": [
+        "Щоб природно й миттєво реагувати на репліки співрозмовника («І я теж!», «Я теж ні», «А я ні», «А я так!»), виконуйте два швидкі кроки. Крок 1: подивіться на дієслово в репліці співрозмовника. Якщо це дієслово типу <code>gustar</code> (gustar, encantar, interesar, aburrir) → починайте з <code>A mí…</code>. Якщо це будь-яке звичайне дієслово (jugar, hacer, tocar, bailar, cantar, ir, estudiar, odiar…) → починайте з <code>Yo…</code>!",
+        "Крок 2: визначте знак репліки (+ чи −) і вашу позицію (згода чи незгода). Згода зі ствердженням (+) → <code>también</code>; незгода зі ствердженням (+) → <code>no</code>; згода із запереченням (−) → <code>tampoco</code>; незгода із запереченням (−) → <code>sí</code> (обов’язково з тильдою над <code>í</code>, бо <code>si</code> без тильди — «якщо»!).",
+        "У живому мовленні Іспанії перед незгодою дуже часто додають м’яке розмовне слово <code>Pues…</code> («Ну… / А…»): <code>Pues a mí no</code>, <code>¡Pues a mí sí!</code>, <code>Pues yo no</code>, <code>¡Pues yo sí!</code>. Та сама логіка працює і для інших осіб: <code>A nosotros también</code>, <code>A Carlos tampoco</code> проти <code>Nosotros también</code>, <code>Carlos tampoco</code>.",
+        "<strong>Увага на дві типові пастки:</strong> 1) дієслово <code>odiar</code> (Урок 23) хоч і виражає антипатію, граматично є ЗВИЧАЙНИМ дієсловом (<code>yo odio</code>), тому на <code>Odio madrugar</code> відповідаємо <code>¡Yo también!</code> або <code>Pues yo no</code>, а <strong>НЕ</strong> <code>A mí también</code>! 2) Ніколи не вживайте <code>también</code> у відповідь на заперечення і не калькіруйте *Yo <code>también</code> no — згода із запереченням завжди передається словом <code>tampoco</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Репліка співрозмовника",
+            "Згода (у мене так само)",
+            "Незгода (у мене інакше)"
+          ],
+          "rows": [
+            [
+              "gustar (+) Ствердження: Me gusta mucho el cine.",
+              "¡A mí también! (І мені теж!)",
+              "(Pues) a mí no. (А мені ні.)"
+            ],
+            [
+              "gustar (−) Заперечення: No me gusta nada el fútbol.",
+              "A mí tampoco. (І мені теж ні.)",
+              "¡(Pues) a mí sí! (А мені так!)"
+            ],
+            [
+              "Звичайне дієслово (+): Juego al tenis. / Odio el frío.",
+              "¡Yo también! (Я теж!)",
+              "(Pues) yo no. (А я ні.)"
+            ],
+            [
+              "Звичайне дієслово (−): No salgo de fiesta. / No toco el piano.",
+              "Yo tampoco. (Я теж ні.)",
+              "¡(Pues) yo sí! (А я так!)"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "— Me encanta ir de excursión a la montaña. — ¡A mí también!",
+          "— Я обожнюю ходити в походи в гори. — І я теж!",
+          "",
+          "/me eŋˈkanta iɾ ðe ekskuɾˈsjon a la monˈtaɲa a ˈmi tamˈbjen/"
+        ],
+        [
+          "— No me gusta nada salir de fiesta. — Pues a mí sí, los sábados salgo con mis amigos.",
+          "— Мені зовсім не подобається ходити на вечірки. — А мені подобається, по суботах я гуляю з друзями.",
+          "",
+          "/no me ˈɣusta ˈnaða saˈliɾ ðe ˈfjesta pwes a ˈmi si/"
+        ],
+        [
+          "— Toco la guitarra en casa. — ¡Yo también!",
+          "— Я граю на гітарі вдома. — Я теж!",
+          "",
+          "/ˈtoko la ɣiˈtara eŋ ˈkasa ʝo tamˈbjen/"
+        ],
+        [
+          "— No juego al fútbol. — Yo tampoco, hago natación.",
+          "— Я не граю у футбол. — Я теж ні, я займаюся плаванням.",
+          "",
+          "/no ˈxweɣo al ˈfutβol ʝo tamˈpoko ˈaɣo nataˈθjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Золоте дзеркало: me → A mí, yo → Yo",
+        "body": "Подивіться на перші два слова співрозмовника: якщо там є <code>me</code> (<code>Me gusta / No me interesa</code>), ваша відповідь обов’язково починається з <code>A mí</code>. Якщо <code>me</code> немає (<code>Toco / No salgo / Odio</code>), ваша відповідь починається з <code>Yo</code>!"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Спорт, музика та дозвілля: JUGAR A, HACER, TOCAR",
+      "notes": [
+        "В українській ми кажемо «грати у футбол» і «грати на гітарі» одним дієсловом «грати». В іспанській мові ці сфери чітко розподілені між трьома різними дієсловами: <code>jugar a</code> (командні/ігрові види спорту та ігри), <code>hacer</code> (індивідуальні види спорту й фітнес) та <code>tocar</code> (музичні інструменти).",
+        "1) <code>jugar</code> (зміна кореня u → ue: juego, juegas, juega, jugamos, <code>jugáis</code>, juegan — у nosotros і vosotros корінь не змінюється!) вживається з прийменником <code>a</code> + означений артикль (пам’ятайте злиття <code>a + el = al!</code>): <code>jugar al fútbol</code>, <code>jugar al baloncesto</code>, <code>jugar al tenis</code>, <code>jugar a los videojuegos</code>. У сучасній іспанській Іспанії прийменник <code>a</code> (al) є обов’язковою нормою.",
+        "2) <code>hacer</code> (неправильне yo: hago, haces, hace, hacemos, <code>hacéis</code>, hacen) уживається для індивідуального спорту зазвичай <mark>БЕЗ</mark> артикля: <code>hacer natación</code> (займатися плаванням), <code>hacer yoga</code>, <code>hacer ciclismo</code>, <code>hacer deporte</code>. 3) <code>tocar</code> (правильне <code>-ar</code>: toco, tocas, toca, tocamos, <code>tocáis</code>, tocan) вживається <mark>ТІЛЬКИ</mark> для музичних інструментів з означеним артиклем: <code>tocar la guitarra</code>, <code>tocar el piano</code>.",
+        "Доповніть словник найчастотнішими соціальними виразами Іспанії: <code>quedar con amigos</code> (зустрічатися з друзями — не плутайте зі зворотним <code>quedarse en casa</code>, що означає «залишатися вдома»!), <code>salir de fiesta</code> (ходити на вечірки), <code>ir de excursión</code> (їздити на екскурсію / ходити в похід) та <code>pasear</code> (прогулюватися містом чи парком)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово",
+            "Формула",
+            "Приклади (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "jugar (u→ue)",
+              "jugar a + el/la/los/las + спорт/гра",
+              "jugar al fútbol / al baloncesto / al tenis / a los videojuegos",
+              "грати у футбол / баскетбол / теніс / відеоігри"
+            ],
+            [
+              "hacer (yo hago)",
+              "hacer + індивідуальний спорт (без артикля)",
+              "hacer natación / yoga / ciclismo / deporte",
+              "займатися плаванням / йогою / велоспортом / спортом"
+            ],
+            [
+              "tocar (рег. -ar)",
+              "tocar + el/la + музичний інструмент",
+              "tocar la guitarra / el piano",
+              "грати на гітарі / на піаніно"
+            ],
+            [
+              "Соціальні вирази",
+              "сталі вирази дозвілля",
+              "quedar con amigos, salir de fiesta, ir de excursión",
+              "зустрічатися з друзями, ходити на вечірки, їздити на екскурсію / в похід"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Los martes hago yoga y los jueves juego al tenis con mi vecino.",
+          "По вівторках я займаюся йогою, а по четвергах граю в теніс зі своїм сусідом.",
+          "",
+          "/los ˈmaɾtes ˈaɣo ˈʝoɣa i los ˈxweβes ˈxweɣo al ˈtenis kom mi βeˈθino/"
+        ],
+        [
+          "Mi hermana toca la guitarra y canta muy bien.",
+          "Моя сестра грає на гітарі й дуже гарно співає.",
+          "",
+          "/mi eɾˈmana ˈtoka la ɣiˈtara i ˈkanta muj ˈβjen/"
+        ],
+        [
+          "Los viernes quedo con mis amigos en el centro, pero los domingos me quedo en casa.",
+          "По п’ятницях я зустрічаюся з друзями в центрі, а по неділях залишаюся вдома.",
+          "",
+          "/los ˈbjeɾnes ˈkeðo kom mis aˈmiɣos en el ˈθentɾo ˈpeɾo los doˈmiŋɡos me ˈkeðo eŋ ˈkasa/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Ніколи не кажіть «Juego la guitarra» чи «Juego a la natación»!",
+        "body": "Для музичних інструментів завжди вживаємо <code>tocar</code> (<code>Toco la guitarra</code>), для індивідуальних занять — <code>hacer</code> без артикля (<code>Hago natación, hago yoga</code>), а для спорту з м’ячем — <code>jugar al</code> (<code>Juego al tenis</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: хобі, спорт, музика та займенники",
+      "notes": [
+        "Опануйте 20 ключових слів і виразів із вимовою Іспанії (es-ES). Зверніть увагу на звук <code>/θ/</code> у словах <code>la afición</code>, <code>el baloncesto</code>, <code>la natación</code>, <code>el ciclismo</code> та на диграф <code>gu</code> перед <code>i</code> у слові <code>la guitarra</code> (<code>/la ɣiˈtara/</code>, де <code>u</code> не читається).",
+        "Запам’ятайте рід слова <code>el yoga</code> (в іспанській — чоловічого роду!) та тильду в <code>el fútbol</code> і <code>la afición / la natación / la excursión</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "el tiempo libre",
+              "вільний час",
+              "іменник ч.",
+              "/el ˈtjempo ˈliβɾe/",
+              "En mi tiempo libre paseo mucho."
+            ],
+            [
+              "la afición",
+              "хобі, захоплення",
+              "іменник ж.",
+              "/la afiˈθjon/",
+              "Tengo muchas aficiones."
+            ],
+            [
+              "el fútbol",
+              "футбол",
+              "іменник ч.",
+              "/el ˈfutβol/",
+              "Jugamos al fútbol los domingos."
+            ],
+            [
+              "el baloncesto",
+              "баскетбол",
+              "іменник ч.",
+              "/el balonˈθesto/",
+              "A Lucía le gusta el baloncesto."
+            ],
+            [
+              "el tenis",
+              "теніс",
+              "іменник ч.",
+              "/el ˈtenis/",
+              "¿Juegas al tenis conmigo?"
+            ],
+            [
+              "la natación",
+              "плавання",
+              "іменник ж.",
+              "/la nataˈθjon/",
+              "Hago natación los miércoles."
+            ],
+            [
+              "el yoga",
+              "йога",
+              "іменник ч.",
+              "/el ˈʝoɣa/",
+              "A mí me encanta hacer yoga."
+            ],
+            [
+              "el ciclismo",
+              "велоспорт",
+              "іменник ч.",
+              "/el θiˈklismo/",
+              "En Bilbao mucha gente hace ciclismo."
+            ],
+            [
+              "la guitarra",
+              "гітара",
+              "іменник ж.",
+              "/la ɣiˈtara/",
+              "Mi primo toca la guitarra."
+            ],
+            [
+              "el piano",
+              "піаніно, фортепіано",
+              "іменник ч.",
+              "/el ˈpjano/",
+              "A Elena le gusta tocar el piano."
+            ],
+            [
+              "tocar",
+              "грати (на інструменті)",
+              "дієслово (-ar)",
+              "/toˈkaɾ/",
+              "¿Tocas algún instrumento?"
+            ],
+            [
+              "bailar",
+              "танцювати",
+              "дієслово (-ar)",
+              "/bajˈlaɾ/",
+              "Nos encanta bailar salsa."
+            ],
+            [
+              "cantar",
+              "співати",
+              "дієслово (-ar)",
+              "/kanˈtaɾ/",
+              "Canto en la ducha por la mañana."
+            ],
+            [
+              "pintar",
+              "малювати (фарбами)",
+              "дієслово (-ar)",
+              "/pinˈtaɾ/",
+              "A mi hermana le interesa pintar."
+            ],
+            [
+              "pasear",
+              "прогулюватися",
+              "дієслово (-ar)",
+              "/paseˈaɾ/",
+              "Paseo por el Casco Viejo."
+            ],
+            [
+              "quedar con amigos",
+              "зустрічатися з друзями",
+              "вираз",
+              "/keˈðaɾ kon aˈmiɣos/",
+              "Los viernes quedo con amigos."
+            ],
+            [
+              "salir de fiesta",
+              "ходити на вечірки / гуляти вночі",
+              "вираз",
+              "/saˈliɾ ðe ˈfjesta/",
+              "No salgo de fiesta entre semana."
+            ],
+            [
+              "ir de excursión",
+              "їздити на екскурсію / в похід",
+              "вираз",
+              "/iɾ ðe ekskuɾˈsjon/",
+              "En primavera vamos de excursión."
+            ],
+            [
+              "conmigo",
+              "зі мною",
+              "займенник",
+              "/komˈmiɣo/",
+              "¿Vas al cine conmigo?"
+            ],
+            [
+              "contigo",
+              "з тобою (неформ.)",
+              "займенник",
+              "/konˈtiɣo/",
+              "Siempre paseo contigo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Зверніть увагу на «el yoga» і «jugáis»",
+        "body": "В іспанській <code>el yoga</code> має чоловічий рід (як <code>el mapa</code> та <code>el día</code>). А форма <code>vosotros</code> від <code>jugar</code> не має зміни кореня, зате має тильду над <code>á</code>: <code>¿Jugáis al tenis?</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 1: У кав’ярні Старого міста Більбао (Casco Viejo)",
+      "notes": [
+        "Ікер і Надія обговорюють свої хобі в Більбао. Простежте в діалозі повний набір реакцій компаса: <code>¡A mí también!</code>, <code>A mí tampoco</code>, <code>¡Yo también!</code>, <code>¡Pues yo sí!</code>.",
+        "Також зверніть увагу на контраст <code>conmigo y con ellos</code> (злите <code>conmigo</code> поруч із роздільним <code>con ellos</code>) та на уточнення <code>A mi hermana Ane le gusta…</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Iker",
+          "target": "Oye, Nadia, ¿qué haces normalmente en tu tiempo libre aquí en Bilbao?",
+          "translation": "Слухай, Надіє, що ти зазвичай робиш у вільний час тут, у Більбао?",
+          "note": "Природний початок розмови про дозвілля."
+        },
+        {
+          "speaker": "Nadia",
+          "target": "Pues a mí me encanta el deporte. Hago yoga los martes y los jueves, y los sábados voy de excursión a la montaña.",
+          "translation": "Ну, я обожнюю спорт. Я займаюся йогою по вівторках і четвергах, а по суботах їжджу в походи в гори.",
+          "note": "Підсилення <code>a mí me encanta</code>, <code>hacer yoga</code> без артикля, <code>ir de excursión</code>."
+        },
+        {
+          "speaker": "Iker",
+          "target": "¡A mí también me encanta la montaña! Pero no hago yoga.",
+          "translation": "Я теж обожнюю гори! Але я не займаюся йогою.",
+          "note": "Згода з <code>me encanta</code> (+) → <code>¡A mí también!</code>."
+        },
+        {
+          "speaker": "Nadia",
+          "target": "¿En serio? ¿Y tú qué deportes haces?",
+          "translation": "Серйозно? А яким спортом займаєшся ти?",
+          "note": "Розмовна реакція <code>¿En serio?</code> («Серйозно?»)."
+        },
+        {
+          "speaker": "Iker",
+          "target": "Juego al baloncesto con mis amigos del trabajo y hago ciclismo los domingos por la mañana. A mi hermana Ane, en cambio, le gusta mucho la natación.",
+          "translation": "Я граю в баскетбол із друзями з роботи й займаюся велоспортом у неділю вранці. А моїй сестрі Ане, натомість, дуже подобається плавання.",
+          "note": "<code>Jugar al baloncesto</code>, <code>hacer ciclismo</code> та дублювання <code>A mi hermana Ane … le gusta</code>."
+        },
+        {
+          "speaker": "Nadia",
+          "target": "¡Qué activa es tu familia! A mí no me gusta nada el fútbol, la verdad.",
+          "translation": "Яка активна в тебе родина! А мені зовсім не подобається футбол, чесно кажучи.",
+          "note": "<code>No</code> стоїть між <code>A mí</code> та <code>me</code>: <code>A mí no me gusta nada</code>."
+        },
+        {
+          "speaker": "Iker",
+          "target": "A mí tampoco, me aburre bastante. Oye, ¿y te gusta la música? Yo toco un poco la guitarra y a veces canto en casa.",
+          "translation": "І мені теж ні, він мені досить набридає. Слухай, а музика тобі подобається? Я трохи граю на гітарі й іноді співаю вдома.",
+          "note": "Згода з <code>no me gusta</code> (−) → <code>A mí tampoco</code>; інструмент → <code>toco la guitarra</code>."
+        },
+        {
+          "speaker": "Nadia",
+          "target": "¡Yo también toco la guitarra! Pero no canto bien… ¡odio cantar delante de la gente!",
+          "translation": "Я теж граю на гітарі! Але я не співаю гарно… Я ненавиджу співати перед людьми!",
+          "note": "Звичайне дієслово <code>toco</code> (+) → <code>¡Yo también!</code>."
+        },
+        {
+          "speaker": "Iker",
+          "target": "¡Pues yo sí canto con mis amigos! Oye, el viernes por la tarde quedo con Ane y con Pablo: paseamos por el Casco Viejo y tomamos algo. No salimos de fiesta hasta tarde, es un plan tranquilo. ¿Quedas conmigo y con ellos a las siete?",
+          "translation": "Ну а я співаю з друзями! Слухай, у п’ятницю ввечері я зустрічаюся з Ане й Пабло: ми прогулюємося Старим містом і щось перекушуємо. Ми не ходимо на вечірки допізна, це спокійний план. Зустрінешся зі мною і з ними о сьомій?",
+          "note": "Незгода з <code>no canto</code> (−) → <code>¡Pues yo sí!</code>; злите <code>conmigo</code> + роздільне <code>con ellos</code>."
+        },
+        {
+          "speaker": "Nadia",
+          "target": "¡Vale, genial! Voy contigo a las siete.",
+          "translation": "Добре, чудово! Піду з тобою о сьомій.",
+          "note": "Злите <code>contigo</code> = con + ti."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Простежте всі 4 реакції в одному діалозі",
+        "body": "Мене захоплює → <code>¡A mí también!</code>; мені не подобається → <code>A mí tampoco</code>; я граю на гітарі → <code>¡Yo también!</code>; я не співаю → <code>¡Pues yo sí!</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 2: Груповий чат «Клуб вихідного дня в Більбао»",
+      "notes": [
+        "У чаті друзів з Більбао учасники обговорюють плани на суботу. Зверніть увагу на конструкції з <code>vosotros</code> (<code>¿A vosotros os gusta…?</code>), складеним підметом особи (<code>a Marta y a mí nos encanta…</code>) та короткою відповіддю <code>¡Yo sí!</code> на звичайне дієслово <code>salir de fiesta</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Laura (18:15)",
+          "target": "¡Hola, chicos! ¿A vosotros os gusta el tenis o el ciclismo? Este sábado hace buen tiempo.",
+          "translation": "Привіт, друзі! Вам подобається теніс чи велоспорт? Цієї суботи гарна погода.",
+          "note": "Підсилене звертання до групи друзів в Іспанії: <code>¿A vosotros os gusta…?</code>."
+        },
+        {
+          "speaker": "Mateo (18:17)",
+          "target": "¡A mí me encanta el tenis! Juego todos los sábados con mi hermano.",
+          "translation": "Я обожнюю теніс! Я граю кожної суботи зі своїм братом.",
+          "note": "<code>A mí me encanta</code> + звичайне дієслово <code>juego</code>."
+        },
+        {
+          "speaker": "Sofía (18:19)",
+          "target": "A mí el tenis no me gusta mucho, pero a Marta y a mí nos encanta pasear y pintar en el parque.",
+          "translation": "Мені теніс не дуже подобається, але нам із Мартою дуже подобається прогулюватися й малювати в парку.",
+          "note": "<code>a Marta y a mí nos</code> = ми; два інфінітиви (<code>pasear y pintar</code>) → однина <code>encanta</code>!"
+        },
+        {
+          "speaker": "Mateo (18:21)",
+          "target": "¡Qué buena idea! A Marta le interesa mucho el arte, ¿verdad?",
+          "translation": "Яка чудова ідея! Марту дуже цікавить мистецтво, правда?",
+          "note": "Уточнення 3-ї особи: <code>A Marta le interesa mucho el arte</code>."
+        },
+        {
+          "speaker": "Sofía (18:22)",
+          "target": "¡Sí! A ella le encanta pintar. Y por la noche quedamos todos y bailamos un poco. ¿Quién sale de fiesta con nosotros?",
+          "translation": "Так! Вона обожнює малювати. А ввечері ми всі зустрічаємося й трохи танцюємо. Хто йде на вечірку з нами?",
+          "note": "<code>A ella le encanta</code> + <code>con nosotros</code> (окремо, без злиття)."
+        },
+        {
+          "speaker": "Laura (18:25)",
+          "target": "¡Yo sí!",
+          "translation": "Я так!",
+          "note": "Відповідь на звичайне дієслово <code>salir</code> → <code>¡Yo sí!</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Культура «quedar» та активний вікенд у Більбао",
+        "body": "У Країні Басків і по всій Іспанії дієслово <code>quedar</code> («домовитися про зустріч») є серцем соцжиття: у групових чатах друзі швидко узгоджують денну прогулянку чи похід у гори (<code>ir de excursión</code>) і вечірню зустріч у Старому місті (<code>Casco Viejo</code>)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "mí / ti",
+      "conmigo / contigo",
+      "A mí me / A ti te",
+      "A [nombre] le / les",
+      "A mí también / tampoco",
+      "Pues a mí sí / no",
+      "Yo también / tampoco",
+      "Pues yo sí / no",
+      "jugar al fútbol / tenis",
+      "hacer yoga / natación",
+      "tocar la guitarra / el piano",
+      "quedar con amigos"
+    ],
+    "gaps": [
+      {
+        "prompt": "¿Vas al concierto ___ esta noche? (зі мною)",
+        "solution": "conmigo",
+        "accepted": [
+          "conmigo"
+        ],
+        "hint": "Як зливаються прийменник <code>con</code> і займенник <code>mí</code>?",
+        "explanation": "<code>Con + mí</code> в іспанській завжди зливається в одне слово <code>conmigo</code>."
+      },
+      {
+        "prompt": "Siempre paseo por el parque ___. (з тобою)",
+        "solution": "contigo",
+        "accepted": [
+          "contigo"
+        ],
+        "hint": "Як зливаються прийменник <code>con</code> і займенник <code>ti</code>?",
+        "explanation": "<code>Con + ti</code> в іспанській завжди зливається в одне слово <code>contigo</code>."
+      },
+      {
+        "prompt": "A mi madre ___ gusta mucho pintar.",
+        "solution": "le",
+        "accepted": [
+          "le"
+        ],
+        "hint": "Навіть коли на початку є <code>A mi madre</code>, короткий непрямий займенник обов’язковий!",
+        "explanation": "За правилом обов’язкового дублювання після <code>A mi madre</code> завжди ставимо займенник <code>le</code>: <code>A mi madre le gusta mucho pintar.</code>"
+      },
+      {
+        "prompt": "Los sábados (yo) ___ tenis con mi hermano. (jugar + прийменник + артикль)",
+        "solution": "juego al",
+        "accepted": [
+          "juego al"
+        ],
+        "hint": "Зміна кореня u → ue в <code>jugar</code> + злиття <code>a + el</code>.",
+        "explanation": "Для <code>yo</code> дієслово <code>jugar</code> має форму <code>juego</code>, а з грою <code>el tenis</code> поєднується через <code>a + el = al</code>: <code>juego al tenis</code>."
+      },
+      {
+        "prompt": "Pablo ___ guitarra en un grupo. (tocar + артикль)",
+        "solution": "toca la",
+        "accepted": [
+          "toca la"
+        ],
+        "hint": "Музичні інструменти вимагають дієслова <code>tocar</code> (3-тя ос. одн.) + означений артикль жін. роду.",
+        "explanation": "Для музичних інструментів завжди вживаємо <code>tocar</code> + означений артикль: <code>Pablo toca la guitarra en un grupo.</code>"
+      },
+      {
+        "prompt": "En invierno (nosotros) ___ natación en la piscina. (hacer)",
+        "solution": "hacemos",
+        "accepted": [
+          "hacemos"
+        ],
+        "hint": "1-ша ос. множини від <code>hacer</code> (індивідуальний спорт вживається без артикля).",
+        "explanation": "Для <code>nosotros</code> форма <code>hacer</code> — <code>hacemos</code>, а <code>natación</code> іде без артикля: <code>hacemos natación</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Зустрінешся зі мною в суботу о шостій?",
+        "solution": "¿Quedas conmigo el sábado a las seis?",
+        "accepted": [
+          "¿Quedas conmigo el sábado a las seis?"
+        ],
+        "hint": "Використайте <code>quedar</code> (<code>tú</code>), злите <code>conmigo</code>, <code>el sábado</code> (без <code>en</code>) і <code>a las seis</code>.",
+        "explanation": "<code>Quedar con</code> означає «зустрічатися», а <code>con + mí</code> дає <code>conmigo</code>: <code>¿Quedas conmigo el sábado a las seis?</code>"
+      },
+      {
+        "prompt": "Олена обожнює грати на піаніно.",
+        "solution": "A Elena le encanta tocar el piano.",
+        "accepted": [
+          "A Elena le encanta tocar el piano."
+        ],
+        "hint": "Не забудьте прийменник <code>A</code>, займенник <code>le</code> та дієслово <code>tocar</code> для інструмента!",
+        "explanation": "Перед іменем ставимо <code>A</code> і дублюємо <code>le</code>, а грати на піаніно — <code>tocar el piano</code>: <code>A Elena le encanta tocar el piano.</code>"
+      },
+      {
+        "prompt": "Мої батьки обожнюють подорожі й театр.",
+        "solution": "A mis padres les encantan los viajes y el teatro.",
+        "accepted": [
+          "A mis padres les encantan los viajes y el teatro."
+        ],
+        "hint": "Обов’язкове дублювання <code>A mis padres les</code> + множина <code>encantan</code> + означені артиклі.",
+        "explanation": "<code>A mis padres</code> вимагає <code>les</code>, а підмет <code>los viajes y el teatro</code> — множини <code>encantan</code> з артиклями <code>los</code> і <code>el</code>."
+      },
+      {
+        "prompt": "— Мені зовсім не подобається ходити на вечірки. — Мені теж ні.",
+        "solution": "— No me gusta nada salir de fiesta. — A mí tampoco.",
+        "accepted": [
+          "— No me gusta nada salir de fiesta. — A mí tampoco.",
+          "No me gusta nada salir de fiesta. — A mí tampoco.",
+          "No me gusta nada salir de fiesta. A mí tampoco."
+        ],
+        "hint": "Заперечне <code>gustar</code> + згода → <code>A mí tampoco</code> (тильда на <code>í</code>!).",
+        "explanation": "Згода із заперечним <code>gustar</code>-реченням завжди формується як <code>A mí tampoco</code> (ніколи <code>Yo tampoco</code> чи <code>A mí también</code>)."
+      },
+      {
+        "prompt": "— Я граю на гітарі вдома. — Я теж!",
+        "solution": "— Toco la guitarra en casa. — ¡Yo también!",
+        "accepted": [
+          "— Toco la guitarra en casa. — ¡Yo también!",
+          "Toco la guitarra en casa. — ¡Yo también!",
+          "Toco la guitarra en casa. ¡Yo también!"
+        ],
+        "hint": "<code>Tocar</code> — звичайне дієслово (+), тому згода починається з <code>Yo</code>!",
+        "explanation": "Після звичайного стверджувального дієслова <code>toco</code> згода звучить як <code>¡Yo también!</code> (не <code>¡A mí también!</code>)."
+      },
+      {
+        "prompt": "Ви (друзі) граєте у футбол по неділях?",
+        "solution": "¿Jugáis al fútbol los domingos?",
+        "accepted": [
+          "¿Jugáis al fútbol los domingos?"
+        ],
+        "hint": "Форма <code>vosotros</code> від <code>jugar</code> БЕЗ зміни кореня, але з тильдою на <code>á</code> + <code>al</code>.",
+        "explanation": "У <code>vosotros</code> корінь <code>jugar</code> не змінюється (<code>jugáis</code>), далі <code>al fútbol</code> і <code>los domingos</code> (по неділях)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Прийменникові займенники та компас реакцій",
+      "items": [
+        {
+          "term": "mí (тильда!) · ti (без тильди!)",
+          "meaning": "форми після прийменників (a mí, a ti, sin mí, sin ti)"
+        },
+        {
+          "term": "conmigo · contigo",
+          "meaning": "зі мною · з тобою (обов’язкове злиття з «con»)"
+        },
+        {
+          "term": "A mí me / A ti te / A [ім’я] le",
+          "meaning": "підсилення й уточнення в конструкціях типу «gustar»"
+        },
+        {
+          "term": "A nosotros nos / A vosotros os / A [імена] les",
+          "meaning": "множинні підсилені моделі з обов’язковим дублюванням"
+        },
+        {
+          "term": "A mí también / A mí tampoco",
+          "meaning": "згода з gustar (+) / згода з gustar (−)"
+        },
+        {
+          "term": "(Pues) a mí no / ¡(Pues) a mí sí!",
+          "meaning": "незгода з gustar (+) / незгода з gustar (−)"
+        },
+        {
+          "term": "Yo también / Yo tampoco",
+          "meaning": "згода зі звичайним дієсловом (+) / (−), включно з «odiar»"
+        },
+        {
+          "term": "(Pues) yo no / ¡(Pues) yo sí!",
+          "meaning": "незгода зі звичайним дієсловом (+) / (−)"
+        },
+        {
+          "term": "entre tú y yo",
+          "meaning": "між тобою і мною (виняток після «entre»)"
+        }
+      ]
+    },
+    {
+      "title": "Спорт, музика та вирази вільного часу",
+      "items": [
+        {
+          "term": "jugar al fútbol / al baloncesto / al tenis",
+          "meaning": "грати у футбол / баскетбол / теніс (u→ue + a + el = al)"
+        },
+        {
+          "term": "hacer natación / yoga / ciclismo / deporte",
+          "meaning": "займатися плаванням / йогою / велоспортом / спортом (без артикля)"
+        },
+        {
+          "term": "tocar la guitarra / el piano",
+          "meaning": "грати на гітарі / на піаніно (завжди «tocar» + артикль)"
+        },
+        {
+          "term": "el tiempo libre · la afición",
+          "meaning": "вільний час · хобі / захоплення"
+        },
+        {
+          "term": "bailar · cantar · pintar",
+          "meaning": "танцювати · співати · малювати (фарбами)"
+        },
+        {
+          "term": "pasear",
+          "meaning": "прогулюватися (містом, парком)"
+        },
+        {
+          "term": "quedar con amigos",
+          "meaning": "зустрічатися з друзями (vs «quedarse en casa» = залишатися вдома)"
+        },
+        {
+          "term": "salir de fiesta",
+          "meaning": "ходити на вечірки / гуляти вночі"
+        },
+        {
+          "term": "ir de excursión",
+          "meaning": "їздити на екскурсію / ходити в похід"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильну реакцію (згода): «— Me encanta el ciclismo. — ___»",
+      "options": [
+        "¡Yo también!",
+        "¡A mí también!",
+        "A mí tampoco.",
+        "¡Pues a mí sí!"
+      ],
+      "answer": 1,
+      "why": "«Me encanta» — дієслово типу «gustar» у ствердженні (+), тому згода звучить «¡A mí también!»."
+    },
+    {
+      "prompt": "Оберіть правильну реакцію (згода): «— No me gusta nada el baloncesto. — ___»",
+      "options": [
+        "A mí tampoco.",
+        "Yo tampoco.",
+        "A mí también.",
+        "Pues a mí no."
+      ],
+      "answer": 0,
+      "why": "Заперечне «gustar»-речення + згода завжди вимагає «A mí tampoco»."
+    },
+    {
+      "prompt": "Оберіть правильну реакцію (незгода): «— Toco el piano todos los días. — ___»",
+      "options": [
+        "Pues a mí no.",
+        "Yo tampoco.",
+        "Pues yo no.",
+        "¡Pues yo sí!"
+      ],
+      "answer": 2,
+      "why": "«Toco» — звичайне стверджувальне дієслово (+), тому незгода — «Pues yo no»."
+    },
+    {
+      "prompt": "Оберіть правильну реакцію (незгода): «— No salgo de fiesta los viernes. — ___»",
+      "options": [
+        "¡Pues yo sí!",
+        "¡Pues a mí sí!",
+        "Yo también.",
+        "Yo tampoco."
+      ],
+      "answer": 0,
+      "why": "«No salgo» — звичайне заперечне дієслово (−), тому незгода — «¡Pues yo sí!» (із тильдою на «í»!)."
+    },
+    {
+      "prompt": "Оберіть правильну реакцію (незгода): «— No me interesan los videojuegos. — ___»",
+      "options": [
+        "¡Pues yo sí!",
+        "¡Pues a mí sí!",
+        "A mí también.",
+        "A mí tampoco."
+      ],
+      "answer": 1,
+      "why": "«No me interesan» — дієслово типу «gustar» (−), тому незгода — «¡Pues a mí sí!»."
+    },
+    {
+      "prompt": "Оберіть правильну реакцію (згода): «— Odio el frío del invierno. — ___»",
+      "options": [
+        "¡A mí también!",
+        "Yo tampoco.",
+        "¡Yo también!",
+        "Pues a mí sí."
+      ],
+      "answer": 2,
+      "why": "Пастка «odiar»: хоч слово виражає ставлення, граматично «odio» — звичайне дієслово (+), тому згода — «¡Yo también!»."
+    },
+    {
+      "prompt": "Яке речення написане БЕЗ жодної граматичної чи орфографічної помилки?",
+      "options": [
+        "¿Quedas con mí el domingo a las cinco?",
+        "A tí te gusta mucho el baloncesto.",
+        "A Ana le gusta mucho hacer yoga.",
+        "Juego la guitarra los fines de semana."
+      ],
+      "answer": 2,
+      "why": "Правильно: «conmigo» (не «con mí»), «A ti» без тильди (не «A tí»), «Toco la guitarra» (не «Juego»), а «A Ana le gusta mucho hacer yoga» має і «A», і «le», і «hacer yoga» без артикля."
+    }
+  ],
+  "mission": {
+    "title": "Контраст хобі: мій вільний час проти хобі мого друга або члена родини",
+    "prompt": "Напиши зв’язний текст (7–9 речень) іспанською, порівнюючи свій вільний час із вільним часом друга, подруги або члена родини, а потім розкажи його вголос. Розкажи, що подобається тобі, а що іншій людині, яким спортом чи музикою ви займаєтеся та що любите робити разом на вихідних.",
+    "criteria": [
+      "Використано контраст «A mí me…» та «a [ім’я / mi hermano / mi amiga] le…» із збереженням і прийменника «a», і займенника «me / le».",
+      "Правильно використано щонайменше 2 колокації («jugar al…», «hacer…», «tocar…») без помилкового «jugar la guitarra» та щонайменше 2 вирази дозвілля (quedar con amigos, pasear, bailar, cantar, pintar, salir de fiesta, ir de excursión).",
+      "Включено щонайменше 1 форму «conmigo» або «contigo» (чи «con él / con ella») із правильним правописом «mí» (з тильдою) і «ti» (без тильди).",
+      "Використано щонайменше 1 точну реакцію з компаса («A mí también / tampoco» або «Yo también / tampoco»), узгоджену з типом попереднього дієслова."
+    ]
+  }
+}

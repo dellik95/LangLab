@@ -1,0 +1,986 @@
+{
+  "language": "es",
+  "scale": "CEFR",
+  "version": 1,
+  "bands": [
+    "A1",
+    "A2",
+    "B1",
+    "B2",
+    "C1"
+  ],
+  "startingBand": "A2",
+  "minimumScorePercent": { "A2": 35, "B1": 48, "B2": 60, "C1": 72 },
+  "masteryPercent": 60,
+  "objectiveCount": 16,
+  "questions": [
+    {
+      "id": "es-a1-voc-1",
+      "levelBand": "A1",
+      "skill": "vocabulary",
+      "promptUk": "Виберіть картку з привітанням.",
+      "promptEn": "Pick the greeting card.",
+      "context": null,
+      "options": [
+        "Agua",
+        "Hola",
+        "Pan",
+        "Calle"
+      ],
+      "correctIndex": 1,
+      "kind": "cards",
+      "expected": null,
+      "goals": [
+        "Travel",
+        "Culture"
+      ]
+    },
+    {
+      "id": "es-a1-voc-2",
+      "levelBand": "A1",
+      "skill": "vocabulary",
+      "promptUk": "Яку фразу використати, щоб ввічливо подякувати?",
+      "promptEn": "Which phrase do you use to politely say thank you?",
+      "context": null,
+      "options": [
+        "Muchas gracias",
+        "Hasta mañana",
+        "Lo siento",
+        "Con permiso"
+      ],
+      "correctIndex": 0,
+      "kind": "cards",
+      "expected": null,
+      "goals": [
+        "Travel",
+        "Culture"
+      ]
+    },
+    {
+      "id": "es-a1-grm-1",
+      "levelBand": "A1",
+      "skill": "grammar",
+      "promptUk": "Оберіть правильну форму дієслова ser:",
+      "promptEn": "Choose the correct form of ser:",
+      "context": "Hola, me llamo Olena y ___ de Ucrania.",
+      "options": [
+        "estoy",
+        "soy",
+        "eres",
+        "son"
+      ],
+      "correctIndex": 1,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Study",
+        "Relocation"
+      ]
+    },
+    {
+      "id": "es-a1-grm-2",
+      "levelBand": "A1",
+      "skill": "grammar",
+      "promptUk": "Оберіть правильний артикль:",
+      "promptEn": "Choose the correct article:",
+      "context": "___ problema es muy sencillo.",
+      "options": [
+        "La",
+        "El",
+        "Las",
+        "Unas"
+      ],
+      "correctIndex": 1,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Study",
+        "Work"
+      ]
+    },
+    {
+      "id": "es-a1-gap-1",
+      "levelBand": "A1",
+      "skill": "grammar",
+      "promptUk": "Вставте правильну форму дієслова tener (yo):",
+      "promptEn": "Insert the correct form of tener (yo):",
+      "context": "Yo ___ veintiocho años y vivo en Valencia.",
+      "options": [],
+      "correctIndex": -1,
+      "kind": "gap",
+      "expected": "tengo",
+      "goals": [
+        "Relocation",
+        "Culture"
+      ]
+    },
+    {
+      "id": "es-a1-dlg-1",
+      "levelBand": "A1",
+      "skill": "dialogue",
+      "promptUk": "Як ввічливо замовити каву з молоком у кав’ярні?",
+      "promptEn": "How do you politely order a coffee with milk at a café?",
+      "context": "Camarero: ¡Buenos días! ¿Qué desea tomar?",
+      "options": [
+        "Un café con leche, por favor.",
+        "Yo es café con leche.",
+        "Dónde está leche café.",
+        "Quiero pagar mañana."
+      ],
+      "correctIndex": 0,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Travel",
+        "Culture"
+      ]
+    },
+    {
+      "id": "es-a1-tns-1",
+      "levelBand": "A1",
+      "skill": "tenses",
+      "promptUk": "Оберіть правильну форму теперішнього часу:",
+      "promptEn": "Choose the correct present tense form:",
+      "context": "Nosotros ___ español tres veces por semana.",
+      "options": [
+        "estudias",
+        "estudian",
+        "estudiamos",
+        "estudio"
+      ],
+      "correctIndex": 2,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Study"
+      ]
+    },
+    {
+      "id": "es-a1-rdg-1",
+      "levelBand": "A1",
+      "skill": "reading",
+      "promptUk": "Прочитайте оголошення та оберіть правильну відповідь: коли зачинено аптеку?",
+      "promptEn": "Read the sign and choose the right answer: when is the pharmacy closed?",
+      "context": "FARMACIA CENTRAL · Horario: lunes a sábado de 9:00 a 21:00. Domingos cerrado.",
+      "options": [
+        "У суботу ввечері",
+        "У неділю",
+        "З понеділка по п’ятницю",
+        "Щодня після 18:00"
+      ],
+      "correctIndex": 1,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Relocation",
+        "Travel"
+      ]
+    },
+    {
+      "id": "es-a2-gap-1",
+      "levelBand": "A2",
+      "skill": "grammar",
+      "promptUk": "Вставте пропущену форму дієслова gustar:",
+      "promptEn": "Insert the missing form of gustar:",
+      "context": "A mí me ___ mucho los viajes en tren por España.",
+      "options": [],
+      "correctIndex": -1,
+      "kind": "gap",
+      "expected": "gustan",
+      "goals": [
+        "Travel",
+        "Culture"
+      ]
+    },
+    {
+      "id": "es-a2-tns-1",
+      "levelBand": "A2",
+      "skill": "tenses",
+      "promptUk": "Оберіть правильну форму в минулому часі (Pretérito Indefinido):",
+      "promptEn": "Choose the correct simple past form:",
+      "context": "Ayer nosotros ___ a una entrevista muy importante.",
+      "options": [
+        "vamos",
+        "fuimos",
+        "íbamos",
+        "iremos"
+      ],
+      "correctIndex": 1,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Work"
+      ]
+    },
+    {
+      "id": "es-a2-grm-1",
+      "levelBand": "A2",
+      "skill": "grammar",
+      "promptUk": "Доповніть речення зворотним дієсловом:",
+      "promptEn": "Complete the sentence with a reflexive verb:",
+      "context": "Todos los días yo ___ a las siete y media.",
+      "options": [
+        "despierto me",
+        "me despierto",
+        "se despierta",
+        "nos despertamos"
+      ],
+      "correctIndex": 1,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Relocation",
+        "Study"
+      ]
+    },
+    {
+      "id": "es-a2-grm-2",
+      "levelBand": "A2",
+      "skill": "grammar",
+      "promptUk": "Оберіть правильний вибір між ser, estar та hay:",
+      "promptEn": "Choose the right option between ser, estar, and hay:",
+      "context": "En mi barrio ___ una estación de metro y el supermercado ___ muy cerca.",
+      "options": [
+        "está / hay",
+        "hay / está",
+        "es / está",
+        "hay / es"
+      ],
+      "correctIndex": 1,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Relocation",
+        "Travel"
+      ]
+    },
+    {
+      "id": "es-a2-voc-1",
+      "levelBand": "A2",
+      "skill": "vocabulary",
+      "promptUk": "Оберіть правильний прийменник:",
+      "promptEn": "Choose the correct preposition:",
+      "context": "Este informe es ___ la reunión del lunes.",
+      "options": [
+        "por",
+        "para",
+        "en",
+        "desde"
+      ],
+      "correctIndex": 1,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Work",
+        "Study"
+      ]
+    },
+    {
+      "id": "es-a2-dlg-1",
+      "levelBand": "A2",
+      "skill": "dialogue",
+      "promptUk": "Ви на рецепції готелю і хочете уточнити час сніданку. Яка репліка природна?",
+      "promptEn": "You are at hotel reception and want to check breakfast hours. Which line is natural?",
+      "context": "Recepcionista: Aquí tiene la llave de la habitación 304.",
+      "options": [
+        "¿A qué hora sirven el desayuno, por favor?",
+        "¿Cuántos años tiene el desayuno?",
+        "El desayuno está muy tarde ayer.",
+        "Yo desayuno nunca en hotel."
+      ],
+      "correctIndex": 0,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Travel"
+      ]
+    },
+    {
+      "id": "es-a2-tns-2",
+      "levelBand": "A2",
+      "skill": "tenses",
+      "promptUk": "Оберіть правильну форму майбутнього плану (ir a + інфінітив):",
+      "promptEn": "Choose the right near-future form (ir a + infinitive):",
+      "context": "El próximo mes mis amigos ___ un piso cerca del centro.",
+      "options": [
+        "van a alquilar",
+        "alquilaron",
+        "han alquilado ayer",
+        "iban alquilar"
+      ],
+      "correctIndex": 0,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Relocation"
+      ]
+    },
+    {
+      "id": "es-a2-rdg-1",
+      "levelBand": "A2",
+      "skill": "reading",
+      "promptUk": "Прочитайте повідомлення колеги. Що потрібно зробити сьогодні?",
+      "promptEn": "Read your colleague's message. What needs to be done today?",
+      "context": "«Hola, hoy no puedo ir a la oficina porque tengo fiebre. ¿Puedes enviar la presentación al cliente antes de las cinco?»",
+      "options": [
+        "Прийти в офіс о 17:00",
+        "Надіслати презентацію клієнту до 17:00",
+        "Купити ліки для колеги",
+        "Перенести презентацію на наступний тиждень"
+      ],
+      "correctIndex": 1,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Work"
+      ]
+    },
+    {
+      "id": "es-b1-gap-1",
+      "levelBand": "B1",
+      "skill": "tenses",
+      "promptUk": "Вставте правильну форму дієслова tener у Presente de Subjuntivo:",
+      "promptEn": "Insert the right Present Subjunctive form of tener:",
+      "context": "Espero que tú ___ un buen viaje y descanses mucho.",
+      "options": [],
+      "correctIndex": -1,
+      "kind": "gap",
+      "expected": "tengas",
+      "goals": [
+        "Travel",
+        "Culture"
+      ]
+    },
+    {
+      "id": "es-b1-tns-1",
+      "levelBand": "B1",
+      "skill": "tenses",
+      "promptUk": "Оберіть правильну пару минулих часів (Imperfecto vs Indefinido):",
+      "promptEn": "Pick the correct past tense pair (Imperfecto vs Indefinido):",
+      "context": "Cuando ___ por el aeropuerto, ___ a mi antiguo jefe.",
+      "options": [
+        "caminaba / encontré",
+        "caminé / encontraba",
+        "camino / encontraré",
+        "había caminado / encuentro"
+      ],
+      "correctIndex": 0,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Travel",
+        "Work"
+      ]
+    },
+    {
+      "id": "es-b1-grm-1",
+      "levelBand": "B1",
+      "skill": "grammar",
+      "promptUk": "Оберіть правильні прийменники por / para:",
+      "promptEn": "Choose the correct por / para pair:",
+      "context": "Gracias ___ tu ayuda; necesito terminar este proyecto ___ el viernes.",
+      "options": [
+        "para / por",
+        "por / para",
+        "por / por",
+        "para / para"
+      ],
+      "correctIndex": 1,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Work",
+        "Study"
+      ]
+    },
+    {
+      "id": "es-b1-grm-2",
+      "levelBand": "B1",
+      "skill": "grammar",
+      "promptUk": "Оберіть правильну комбінацію займенників:",
+      "promptEn": "Choose the correct object pronoun pair:",
+      "context": "¿Le enviaste el contrato a Ana? — Sí, ___ envié esta mañana.",
+      "options": [
+        "le lo",
+        "se lo",
+        "me la",
+        "nos lo"
+      ],
+      "correctIndex": 1,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Work",
+        "Relocation"
+      ]
+    },
+    {
+      "id": "es-b1-tns-2",
+      "levelBand": "B1",
+      "skill": "tenses",
+      "promptUk": "Оберіть правильний спосіб дієслова для поради:",
+      "promptEn": "Choose the correct verb form for giving advice:",
+      "context": "Te aconsejo que ___ todos los documentos antes de ir a extranjería.",
+      "options": [
+        "revisas",
+        "revises",
+        "revisaste",
+        "revisarás"
+      ],
+      "correctIndex": 1,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Relocation",
+        "Study"
+      ]
+    },
+    {
+      "id": "es-b1-rdg-1",
+      "levelBand": "B1",
+      "skill": "reading",
+      "promptUk": "Що означає фразеологізм «estar en las nubes» у цьому контексті?",
+      "promptEn": "What does the idiom 'estar en las nubes' mean in this context?",
+      "context": "Durante toda la reunión, Carlos estaba en las nubes y no escuchó la fecha de entrega.",
+      "options": [
+        "Бути перевантаженим задачами",
+        "Витати в хмарах / бути неуважним",
+        "Летіти у відрядження",
+        "Не погоджуватися з командою"
+      ],
+      "correctIndex": 1,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Work",
+        "Culture"
+      ]
+    },
+    {
+      "id": "es-b1-dlg-1",
+      "levelBand": "B1",
+      "skill": "dialogue",
+      "promptUk": "Вам потрібно ввічливо перенести зустріч з викладачем. Який варіант найкращий?",
+      "promptEn": "You need to politely reschedule a meeting with your professor. Which option is best?",
+      "context": "Situación: no puedes asistir a la tutoría del jueves.",
+      "options": [
+        "Disculpe, ¿sería posible cambiar nuestra tutoría al viernes por la tarde?",
+        "No voy el jueves, ven el viernes.",
+        "Quise cambiar ayer pero tú no puedes.",
+        "Dame otra hora ahora mismo."
+      ],
+      "correctIndex": 0,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Study",
+        "Work"
+      ]
+    },
+    {
+      "id": "es-b1-voc-1",
+      "levelBand": "B1",
+      "skill": "vocabulary",
+      "promptUk": "Оберіть правильний конектор причини/наслідку:",
+      "promptEn": "Choose the right discourse connector:",
+      "context": "El alquiler en el centro subió mucho; ___, decidimos buscar piso en un barrio más tranquilo.",
+      "options": [
+        "por lo tanto",
+        "aunque",
+        "sin embargo",
+        "a pesar de"
+      ],
+      "correctIndex": 0,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Relocation"
+      ]
+    },
+    {
+      "id": "es-b2-tns-1",
+      "levelBand": "B2",
+      "skill": "tenses",
+      "promptUk": "Оберіть правильну форму умовного речення II типу:",
+      "promptEn": "Choose the correct second conditional verb form:",
+      "context": "Si ___ más presupuesto, ampliaríamos el equipo este trimestre.",
+      "options": [
+        "tenemos",
+        "tendremos",
+        "tuviéramos",
+        "habríamos tenido"
+      ],
+      "correctIndex": 2,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Work"
+      ]
+    },
+    {
+      "id": "es-b2-tns-2",
+      "levelBand": "B2",
+      "skill": "tenses",
+      "promptUk": "Оберіть правильну форму для нереальної умови в минулому:",
+      "promptEn": "Choose the correct third conditional form:",
+      "context": "Si hubiera reservado los billetes con antelación, no ___ tanto dinero.",
+      "options": [
+        "habría gastado",
+        "gasté",
+        "gastaría ahora",
+        "haya gastado"
+      ],
+      "correctIndex": 0,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Travel"
+      ]
+    },
+    {
+      "id": "es-b2-grm-1",
+      "levelBand": "B2",
+      "skill": "grammar",
+      "promptUk": "Оберіть правильний спосіб дієслова після «aunque» (гіпотетична ситуація):",
+      "promptEn": "Choose the right mood after 'aunque' (hypothetical concession):",
+      "context": "Aunque mañana ___ todo el día, no cancelaremos la excursión a Toledo.",
+      "options": [
+        "llueve",
+        "llueva",
+        "llovió",
+        "ha llovido"
+      ],
+      "correctIndex": 1,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Travel",
+        "Culture"
+      ]
+    },
+    {
+      "id": "es-b2-gap-1",
+      "levelBand": "B2",
+      "skill": "grammar",
+      "promptUk": "Вставте правильну форму дієслова poder у Condicional Simple (nosotros):",
+      "promptEn": "Insert the right Conditional Simple form of poder (nosotros):",
+      "context": "Si ajustamos el calendario, nosotros ___ entregar el informe mañana mismo.",
+      "options": [],
+      "correctIndex": -1,
+      "kind": "gap",
+      "expected": "podríamos",
+      "goals": [
+        "Work",
+        "Study"
+      ]
+    },
+    {
+      "id": "es-b2-rdg-1",
+      "levelBand": "B2",
+      "skill": "reading",
+      "promptUk": "Прочитайте уривок статті. Який головний висновок автора?",
+      "promptEn": "Read the article excerpt. What is the author's main conclusion?",
+      "context": "«El teletrabajo ha reducido los desplazamientos diarios, pero sin límites claros entre la jornada y el descanso, aumenta el agotamiento digital.»",
+      "options": [
+        "Віддалена робота повністю усуває втому",
+        "Віддалена робота економить час на дорогу, але без чітких меж підвищує вигорання",
+        "Потрібно повернути всіх працівників в офіси",
+        "Дорога на роботу корисніша за відпочинок"
+      ],
+      "correctIndex": 1,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Work",
+        "Relocation"
+      ]
+    },
+    {
+      "id": "es-b2-dlg-1",
+      "levelBand": "B2",
+      "skill": "dialogue",
+      "promptUk": "Як дипломатично не погодитися з колегою на нараді?",
+      "promptEn": "How do you diplomatically disagree with a colleague in a meeting?",
+      "context": "Colega: «Creo que deberíamos lanzar la campaña sin probarla antes.»",
+      "options": [
+        "Entiendo tu punto de vista, pero convendría hacer una prueba piloto antes de invertir todo el presupuesto.",
+        "Eso es completamente absurdo y no sabes nada.",
+        "Sí, totalmente de acuerdo, nunca hay que probar.",
+        "No quiero hablar sobre campañas hoy."
+      ],
+      "correctIndex": 0,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Work"
+      ]
+    },
+    {
+      "id": "es-b2-voc-1",
+      "levelBand": "B2",
+      "skill": "vocabulary",
+      "promptUk": "Оберіть точне дієслово для сталого виразу:",
+      "promptEn": "Choose the exact verb for this collocation:",
+      "context": "Antes de firmar el contrato de alquiler, conviene ___ en cuenta todos los gastos de comunidad.",
+      "options": [
+        "hacer",
+        "poner",
+        "tener",
+        "llevar"
+      ],
+      "correctIndex": 2,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Relocation"
+      ]
+    },
+    {
+      "id": "es-c1-tns-1",
+      "levelBand": "C1",
+      "skill": "tenses",
+      "promptUk": "Оберіть природний академічний зворот із Subjuntivo:",
+      "promptEn": "Choose the natural academic subjunctive construction:",
+      "context": "Por mucho que ___, no lograron convencer al comité evaluador.",
+      "options": [
+        "insistieran",
+        "insisten",
+        "insistirán",
+        "insistieron"
+      ],
+      "correctIndex": 0,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Study",
+        "Work"
+      ]
+    },
+    {
+      "id": "es-c1-grm-1",
+      "levelBand": "C1",
+      "skill": "grammar",
+      "promptUk": "Доповніть складну умовну конструкцію з «de + інфінітив»:",
+      "promptEn": "Complete the advanced conditional with 'de + infinitive':",
+      "context": "De haberlo sabido con antelación, no ___ aquella decisión tan precipitada.",
+      "options": [
+        "tomaría",
+        "habría tomado",
+        "haya tomado",
+        "tomé"
+      ],
+      "correctIndex": 1,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Work",
+        "Relocation"
+      ]
+    },
+    {
+      "id": "es-c1-voc-1",
+      "levelBand": "C1",
+      "skill": "vocabulary",
+      "promptUk": "Оберіть точний синонім до «imprescindible» у діловому контексті:",
+      "promptEn": "Choose the exact synonym for 'imprescindible' in a formal context:",
+      "context": "Su coordinación resulta imprescindible para la viabilidad del proyecto.",
+      "options": [
+        "prescindible",
+        "ineludible",
+        "circunstancial",
+        "superflua"
+      ],
+      "correctIndex": 1,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Work",
+        "Study"
+      ]
+    },
+    {
+      "id": "es-c1-rdg-1",
+      "levelBand": "C1",
+      "skill": "reading",
+      "promptUk": "Який відтінок значення має вираз «no dar abasto» у реченні?",
+      "promptEn": "What nuance does 'no dar abasto' convey in this sentence?",
+      "context": "«Tras la publicación del nuevo decreto, las oficinas de extranjería no dan abasto con las solicitudes.»",
+      "options": [
+        "Установи зачинилися на ремонт",
+        "Установи не встигають опрацьовувати наплив заявок",
+        "Заявники відмовилися подавати документи",
+        "Новий закон спростив усі процедури"
+      ],
+      "correctIndex": 1,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Relocation"
+      ]
+    },
+    {
+      "id": "es-c1-grm-2",
+      "levelBand": "C1",
+      "skill": "grammar",
+      "promptUk": "Оберіть правильний відносний займенник високого регістру:",
+      "promptEn": "Choose the formal relative pronoun:",
+      "context": "La normativa, ___ alcance todavía se debate en el Parlamento, entrará en vigor en otoño.",
+      "options": [
+        "cuyo",
+        "cuya",
+        "el cual",
+        "quien"
+      ],
+      "correctIndex": 0,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Study",
+        "Culture"
+      ]
+    },
+    {
+      "id": "es-c1-dlg-1",
+      "levelBand": "C1",
+      "skill": "dialogue",
+      "promptUk": "Яка фраза найприродніше пом’якшує критику під час академічної дискусії?",
+      "promptEn": "Which phrase most naturally hedges criticism in an academic debate?",
+      "context": "Contexto: respondes a una ponencia universitaria con datos incompletos.",
+      "options": [
+        "Sin restar mérito al análisis, cabría matizar las conclusiones a la luz de la muestra disponible.",
+        "El análisis está mal hecho y no sirve.",
+        "A mí me gusta mucho todo, sin preguntas.",
+        "Creo que la muestra es un poco rara."
+      ],
+      "correctIndex": 0,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Study"
+      ]
+    },
+    {
+      "id": "es-c1-voc-2",
+      "levelBand": "C1",
+      "skill": "vocabulary",
+      "promptUk": "Що означає розмовна ідіома «tomar el pelo a alguien»?",
+      "promptEn": "What does the colloquial Spanish idiom 'tomar el pelo a alguien' mean?",
+      "context": "¡No te lo creas, solo te está tomando el pelo!",
+      "options": [
+        "Зробити комплімент зачісці",
+        "Піддражнювати або жартувати над кимось",
+        "Раптово образитися",
+        "Допомогти у скрутній ситуації"
+      ],
+      "correctIndex": 1,
+      "kind": "choice",
+      "expected": null,
+      "goals": [
+        "Culture"
+      ]
+    },
+    {
+      "id": "es-open-a1-phrase",
+      "levelBand": "A1",
+      "skill": "writing",
+      "promptUk": "Завершіть коротке знайомство іспанською (1–2 простих речення):",
+      "promptEn": "Complete this short self-introduction in Spanish (1–2 simple sentences):",
+      "context": "Hola, me llamo … Soy de … y me gusta …",
+      "options": [],
+      "correctIndex": -1,
+      "kind": "phrase",
+      "expected": null,
+      "goals": [
+        "Culture",
+        "Study",
+        "Relocation"
+      ]
+    },
+    {
+      "id": "es-open-a1-writing",
+      "levelBand": "A1",
+      "skill": "writing",
+      "promptUk": "Напишіть 2–3 прості речення іспанською про свій типовий день або що ви замовляєте в кав’ярні.",
+      "promptEn": "Write 2–3 simple sentences in Spanish about your typical day or what you order at a café.",
+      "context": null,
+      "options": [],
+      "correctIndex": -1,
+      "kind": "writing",
+      "expected": null,
+      "goals": [
+        "Travel",
+        "Culture"
+      ]
+    },
+    {
+      "id": "es-open-a2-phrase",
+      "levelBand": "A2",
+      "skill": "writing",
+      "promptUk": "Доповніть повідомлення другу іспанською про ваші плани на вихідні (2–3 речення):",
+      "promptEn": "Finish this message to a friend in Spanish about your weekend plans (2–3 sentences):",
+      "context": "Este fin de semana voy a … porque …",
+      "options": [],
+      "correctIndex": -1,
+      "kind": "phrase",
+      "expected": null,
+      "goals": [
+        "Travel",
+        "Culture"
+      ]
+    },
+    {
+      "id": "es-open-a2-writing-travel",
+      "levelBand": "A2",
+      "skill": "writing",
+      "promptUk": "Ви бронюєте номер у готелі в Іспанії. Напишіть короткий запит (3–4 речення): дати, кількість людей і одне запитання.",
+      "promptEn": "You are booking a hotel room in Spain. Write a short message (3–4 sentences): dates, guests, and one question.",
+      "context": null,
+      "options": [],
+      "correctIndex": -1,
+      "kind": "writing",
+      "expected": null,
+      "goals": [
+        "Travel",
+        "Relocation"
+      ]
+    },
+    {
+      "id": "es-open-a2-writing-work",
+      "levelBand": "A2",
+      "skill": "writing",
+      "promptUk": "Напишіть коротке повідомлення колезі іспанською (3–4 речення): розкажіть про свій графік і запропонуйте час зустрічі.",
+      "promptEn": "Write a short message to a colleague in Spanish (3–4 sentences): share your schedule and suggest a meeting time.",
+      "context": null,
+      "options": [],
+      "correctIndex": -1,
+      "kind": "writing",
+      "expected": null,
+      "goals": [
+        "Work",
+        "Study"
+      ]
+    },
+    {
+      "id": "es-open-b1-phrase",
+      "levelBand": "B1",
+      "skill": "writing",
+      "promptUk": "Завершіть фразу іспанською та поясніть свою думку (2–3 речення):",
+      "promptEn": "Finish the sentence in Spanish and explain your reason (2–3 sentences):",
+      "context": "Si pudiera viajar o mudarme a España el año que viene, …",
+      "options": [],
+      "correctIndex": -1,
+      "kind": "phrase",
+      "expected": null,
+      "goals": [
+        "Travel",
+        "Relocation",
+        "Culture"
+      ]
+    },
+    {
+      "id": "es-open-b1-writing-work",
+      "levelBand": "B1",
+      "skill": "writing",
+      "promptUk": "Друг хоче змінити роботу або сферу діяльності. Напишіть йому пораду іспанською (4–5 речень) і порівняйте два варіанти.",
+      "promptEn": "A friend wants to change jobs or careers. Write advice in Spanish (4–5 sentences) comparing two options.",
+      "context": null,
+      "options": [],
+      "correctIndex": -1,
+      "kind": "writing",
+      "expected": null,
+      "goals": [
+        "Work",
+        "Study"
+      ]
+    },
+    {
+      "id": "es-open-b1-writing-travel",
+      "levelBand": "B1",
+      "skill": "writing",
+      "promptUk": "Опишіть іспанською подорож або місто, яке вам запам’яталося (4–5 речень): що сталося і чому радите там побувати.",
+      "promptEn": "Describe a memorable trip or city in Spanish (4–5 sentences): what happened and why you recommend visiting.",
+      "context": null,
+      "options": [],
+      "correctIndex": -1,
+      "kind": "writing",
+      "expected": null,
+      "goals": [
+        "Travel",
+        "Culture",
+        "Relocation"
+      ]
+    },
+    {
+      "id": "es-open-b2-phrase",
+      "levelBand": "B2",
+      "skill": "writing",
+      "promptUk": "Продовжте аргумент іспанською, навівши умову або приклад (2–3 речення):",
+      "promptEn": "Continue the argument in Spanish with a condition or example (2–3 sentences):",
+      "context": "Aunque trabajar a distancia ofrece mayor flexibilidad, considero que …",
+      "options": [],
+      "correctIndex": -1,
+      "kind": "phrase",
+      "expected": null,
+      "goals": [
+        "Work",
+        "Study",
+        "Relocation"
+      ]
+    },
+    {
+      "id": "es-open-b2-writing",
+      "levelBand": "B2",
+      "skill": "writing",
+      "promptUk": "Напишіть обґрунтовану думку іспанською (5–6 речень): які переваги й виклики має життя в новому місті або робота в міжнародній команді?",
+      "promptEn": "Write a structured opinion in Spanish (5–6 sentences): what are the pros and challenges of moving to a new city or working in an international team?",
+      "context": null,
+      "options": [],
+      "correctIndex": -1,
+      "kind": "writing",
+      "expected": null,
+      "goals": [
+        "Relocation",
+        "Work",
+        "Travel",
+        "Study",
+        "Culture"
+      ]
+    },
+    {
+      "id": "es-open-c1-phrase",
+      "levelBand": "C1",
+      "skill": "writing",
+      "promptUk": "Доповніть аналітичну тезу іспанською, використавши точний сполучник протиставлення чи поступки:",
+      "promptEn": "Complete this analytical thesis in Spanish using a nuanced concession or contrast connector:",
+      "context": "Por mucho que la inteligencia artificial transforme el aprendizaje de idiomas, …",
+      "options": [],
+      "correctIndex": -1,
+      "kind": "phrase",
+      "expected": null,
+      "goals": [
+        "Study",
+        "Work",
+        "Culture"
+      ]
+    },
+    {
+      "id": "es-open-c1-writing",
+      "levelBand": "C1",
+      "skill": "writing",
+      "promptUk": "Чи варто обмежувати автомобільний рух і короткострокову оренду житла в історичних центрах міст? Сформулюйте позицію іспанською, розгляньте контраргумент і запропонуйте компроміс.",
+      "promptEn": "Should cities restrict cars and short-term rentals in historic centers? Argue your position in Spanish, address a counterargument, and propose a compromise.",
+      "context": null,
+      "options": [],
+      "correctIndex": -1,
+      "kind": "writing",
+      "expected": null,
+      "goals": [
+        "Relocation",
+        "Travel",
+        "Culture",
+        "Work",
+        "Study"
+      ]
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Options;
 using LangLab.Api.Constants;
 using LangLab.Api.Endpoints;
 using LangLab.Api.Health;
@@ -11,7 +12,6 @@ namespace LangLab.Api.Configuration;
 internal static class ApiPipeline
 {
     internal const string TestingEnvironment = "Testing";
-    private const string OpenApiSetting = "OpenApi:Enabled";
     private const string WebRootDirectory = "wwwroot";
     private const string IndexDocument = "index.html";
     private const string LocalePath = "/i18n";
@@ -52,7 +52,7 @@ internal static class ApiPipeline
 
         if (app.Environment.IsDevelopment()
             || app.Environment.IsEnvironment(TestingEnvironment)
-            || app.Configuration.GetValue<bool>(OpenApiSetting))
+            || app.Services.GetRequiredService<IOptions<ApiDocumentationOptions>>().Value.Enabled)
         {
             app.MapOpenApi();
         }

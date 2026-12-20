@@ -2,4 +2,7 @@
   <PropertyGroup>
     <RootNamespace>LangLab.Billing.Contracts</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\LangLab.BuildingBlocks.Domain\LangLab.BuildingBlocks.Domain.csproj" />
+  </ItemGroup>
 </Project>

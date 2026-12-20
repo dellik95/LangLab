@@ -2,11 +2,11 @@ using LangLab.Ai.Contracts;
 using LangLab.Ai.Domain.Entities;
 using LangLab.Ai.Infrastructure.Options;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Options;
 
 namespace LangLab.Ai.Infrastructure.Persistence;
 
-public sealed class AiOperations(AiDbContext db, AiProviderRegistration registration, IConfiguration config) : IAiOperations
+public sealed class AiOperations(AiDbContext db, AiProviderRegistration registration, IOptions<TranslationOptions> config) : IAiOperations
 {
     public Task<int> CountActiveKnowledgeChunksAsync(CancellationToken ct) => db.KnowledgeChunks.CountAsync(c => c.IsActive, ct);
 
@@ -20,6 +20,6 @@ public sealed class AiOperations(AiDbContext db, AiProviderRegistration registra
                 .OrderByDescending(a => a.StartedAtUtc).Select(a => a.Status).FirstOrDefault()
         }).ToListAsync(ct);
         return statuses.Select(p => new TranslationProviderStatus(
-            p.Name, p.Enabled, registration.IsTranslationConfigured(p.Name, config), p.LastStatus)).ToList();
+            p.Name, p.Enabled, registration.IsTranslationConfigured(p.Name, config.Value), p.LastStatus)).ToList();
     }
 }

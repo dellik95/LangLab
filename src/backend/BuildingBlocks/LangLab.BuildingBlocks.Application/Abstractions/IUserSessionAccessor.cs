@@ -29,7 +29,7 @@ public sealed record UserSessionContext(
         Timezone: "UTC",
         PlanCode: PlanCodes.Free,
         PlanName: PlanCodes.GetDisplayName(PlanCodes.Free),
-        Entitlements: PlanEntitlementMatrix.ResolveEntitlements(PlanCodes.Free, isAdministrator: false));
+        Entitlements: new Dictionary<string, bool>());
 
     public bool IsInRole(string role) =>
         Roles.Any(r => string.Equals(r, role, StringComparison.OrdinalIgnoreCase));

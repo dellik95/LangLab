@@ -50,21 +50,21 @@ public sealed class ProfileHandlerTests
         // Stale version returns 409 Conflict
         var stale = Assert.IsType<DomainFailure>((await handler.HandleAsync(
             user.Id,
-            new PatchUserProfileRequest(ExpectedVersion: 1, DailyMinutes: 15))).Value);
+            new PatchUserProfileRequest(ExpectedVersion: 1, DailyGoalPoints: 50))).Value);
         Assert.Equal(IdentityErrorCodes.ProfileVersionConflict, Assert.IsType<ConflictFailure>(stale.Value).Code);
 
-        // Invalid dailyMinutes & CEFR level return 400 validation errors
+        // Invalid dailyGoalPoints & CEFR level return 400 validation errors
         var invalid = Assert.IsType<DomainFailure>((await handler.HandleAsync(
             user.Id,
-            new PatchUserProfileRequest(ExpectedVersion: 2, DailyMinutes: 99, LevelCode: "Z9"))).Value);
+            new PatchUserProfileRequest(ExpectedVersion: 2, DailyGoalPoints: 99, LevelCode: "Z9"))).Value);
         var vf = Assert.IsType<ValidationFailure>(invalid.Value);
-        Assert.Contains("dailyMinutes", vf.FieldErrors.Keys);
+        Assert.Contains("dailyGoalPoints", vf.FieldErrors.Keys);
         Assert.Contains(FieldNames.LevelCode, vf.FieldErrors.Keys);
 
         // Complete onboarding sets CompletedAtUtc
         var completed = Assert.IsType<UserProfileDto>((await handler.HandleAsync(
             user.Id,
-            new PatchUserProfileRequest(ExpectedVersion: 2, LevelCode: "A2", DailyMinutes: 20, CompleteOnboarding: true))).Value);
+            new PatchUserProfileRequest(ExpectedVersion: 2, LevelCode: "A2", DailyGoalPoints: 100, CompleteOnboarding: true))).Value);
         Assert.Equal(FixedNow, completed.ActiveLanguageProfile.CompletedAtUtc);
         Assert.Equal(OnboardingStep.Completed, completed.ActiveLanguageProfile.OnboardingStep);
     }
@@ -91,19 +91,19 @@ public sealed class ProfileHandlerTests
 
         var esUpdated = Assert.IsType<UserProfileDto>((await updateProfileCommand.HandleAsync(
             user.Id,
-            new PatchUserProfileRequest(ExpectedVersion: 1, ActiveTargetLanguage: "es", LevelCode: "B1", DailyMinutes: 20))).Value);
+            new PatchUserProfileRequest(ExpectedVersion: 1, ActiveTargetLanguage: "es", LevelCode: "B1", DailyGoalPoints: 100))).Value);
 
         var enUpdated = Assert.IsType<UserProfileDto>((await updateProfileCommand.HandleAsync(
             user.Id,
-            new PatchUserProfileRequest(ExpectedVersion: esUpdated.Version, ActiveTargetLanguage: "en", LevelCode: "A1", DailyMinutes: 10))).Value);
+            new PatchUserProfileRequest(ExpectedVersion: esUpdated.Version, ActiveTargetLanguage: "en", LevelCode: "A1", DailyGoalPoints: 30))).Value);
 
         Assert.Equal("en", enUpdated.ActiveTargetLanguage);
         Assert.Equal("A1", enUpdated.ActiveLanguageProfile.LevelCode);
-        Assert.Equal(10, enUpdated.ActiveLanguageProfile.DailyMinutes);
+        Assert.Equal(30, enUpdated.ActiveLanguageProfile.DailyGoalPoints);
 
         var esReloaded = Assert.IsType<UserProfileDto>((await getProfileQuery.HandleAsync(user.Id, "es")).Value);
         Assert.Equal("B1", esReloaded.ActiveLanguageProfile.LevelCode);
-        Assert.Equal(20, esReloaded.ActiveLanguageProfile.DailyMinutes);
+        Assert.Equal(100, esReloaded.ActiveLanguageProfile.DailyGoalPoints);
 
         // Simulate legacy duplicates which predate the uniqueness constraint.
         db.UserLanguageProfiles.Add(UserLanguageProfile.Create(user.Id, LanguageCode.FromTrusted("es"), DefaultLocales.CefrScale));
@@ -111,7 +111,7 @@ public sealed class ProfileHandlerTests
         var ambiguous = await getProfileQuery.HandleAsync(user.Id, " ES ");
         Assert.IsType<ConflictFailure>(Assert.IsType<DomainFailure>(ambiguous.Value).Value);
         var rejected = await updateProfileCommand.HandleAsync(user.Id,
-            new PatchUserProfileRequest(ExpectedVersion: enUpdated.Version, ActiveTargetLanguage: "es", DailyMinutes: 10));
+            new PatchUserProfileRequest(ExpectedVersion: enUpdated.Version, ActiveTargetLanguage: "es", DailyGoalPoints: 30));
         Assert.IsType<ConflictFailure>(Assert.IsType<DomainFailure>(rejected.Value).Value);
         Assert.Equal("en", user.Profile!.ActiveTargetLanguage);
         Assert.False(db.ChangeTracker.HasChanges());

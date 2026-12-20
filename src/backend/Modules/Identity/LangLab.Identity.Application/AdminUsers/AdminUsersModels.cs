@@ -39,7 +39,7 @@ public sealed record AdminUserLanguageProfileDto(
     string LevelScale,
     string? LevelCode,
     string OnboardingStep,
-    int DailyMinutes,
+    int DailyGoalPoints,
     DateTimeOffset? CompletedAtUtc);
 public sealed record AdminUserSessionItemDto(
     Guid SessionId,

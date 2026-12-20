@@ -4,6 +4,7 @@
   </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="LangLab.Ai.Tests" />
+    <ProjectReference Include="..\..\Billing\LangLab.Billing.Contracts\LangLab.Billing.Contracts.csproj" />
     <ProjectReference Include="..\..\Identity\LangLab.Identity.Contracts\LangLab.Identity.Contracts.csproj" />
     <ProjectReference Include="..\..\..\BuildingBlocks\LangLab.BuildingBlocks.Application\LangLab.BuildingBlocks.Application.csproj" />
     <ProjectReference Include="..\LangLab.Ai.Contracts\LangLab.Ai.Contracts.csproj" />

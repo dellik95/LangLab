@@ -22,7 +22,7 @@ public sealed class OnboardingPlacementTests
         await using var app = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
         {
             builder.UseSetting("ConnectionStrings:DefaultConnection", sql.GetConnectionString());
-            builder.UseSetting("Ai:Provider", Environment.GetEnvironmentVariable("LANGLAB_LIVE_PLACEMENT") == "1" ? "AzureOpenAI" : "Mock");
+            builder.UseSetting("AI:Provider", Environment.GetEnvironmentVariable("LANGLAB_LIVE_PLACEMENT") == "1" ? "AzureAI" : "Mock");
         });
         var user = Guid.NewGuid();
         PlacementAttemptDto attempt;
@@ -36,8 +36,8 @@ public sealed class OnboardingPlacementTests
             var ai = scope.ServiceProvider.GetRequiredService<AiDbContext>();
             await ai.Database.MigrateAsync();
             await AiAgentSeeder.SeedAsync(ai);
-            attempt = await scope.ServiceProvider.GetRequiredService<StartOrResumePlacementAttemptCommandHandler>()
-                .HandleAsync(user, new("es", "uk"));
+            attempt = Assert.IsType<PlacementAttemptDto>((await scope.ServiceProvider.GetRequiredService<StartOrResumePlacementAttemptCommandHandler>()
+                .HandleAsync(user, new("es", "uk"))).Value);
         }
         while (attempt.NextQuestion is { } q)
         {

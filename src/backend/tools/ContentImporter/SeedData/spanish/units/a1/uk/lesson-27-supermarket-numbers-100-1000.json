@@ -1,0 +1,838 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 45,
+  "xpReward": 85,
+  "objectives": [
+    "Безпомилково читати, писати й узгоджувати за родом числа від 100 до 1000 (cien / ciento, doscientos/as … novecientos/as, mil).",
+    "Правильно читати ціни в євро та центах (3,50 € = tres euros con cincuenta) і ставити запитання <code>¿Cuánto cuesta / cuestan?</code> та <code>¿Cuánto/a/os/as + іменник?</code>.",
+    "Будувати фрази з мірами й упаковками без помилкового артикля після de (un kilo de tomates, medio kilo de carne, una barra de pan, una docena de huevos).",
+    "Орієнтуватися в традиційних крамницях Іспанії (<code>panadería</code>, <code>frutería</code>, <code>carnicería</code>, <code>pescadería</code>) та проводити діалог покупки й оплати (con tarjeta / en efectivo)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Числа 100–1000: cien проти ciento, рід сотень і незмінне mil",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-market-spain.webp",
+        "caption": "Свіжі фрукти, овочі та цінники на традиційному іспанському ринку у Валенсії",
+        "altText": "Яскраві прилавки зі свіжими овочами й апельсинами на критому іспанському ринку"
+      },
+      "notes": [
+        "Іспанські сотні від 100 до 1000 підпорядковуються чотирьом чітким правилам, які одразу убезпечать вас від усіх типових помилок. По-перше, точне число 100 — це завжди незмінне <code>cien</code> (<code>cien gramos</code>, <code>cien botellas</code>, <code>cien euros</code>), а для всіх чисел від 101 до 199 вживається <code>ciento</code> (<code>ciento uno</code>, <code>ciento veinte</code>, <code>ciento noventa y nueve</code>). Між сотнею і десятками чи одиницями сполучник y <mark>НІКОЛИ</mark> не ставиться: 105 = <code>ciento cinco</code> (не <code>ciento y cinco</code>); y ставиться лише між 31 і 99 (<code>ciento cuarenta y cinco</code>).",
+        "По-друге, на відміну від української (де «двісті, триста, п’ятсот» незмінні за родом), іспанські сотні від 200 до 900 працюють як прикметники й обов’язково узгоджуються за родом з іменником (навіть якщо між ними є десятки й одиниці!): <code>doscientos gramos</code> (ч. р.) проти <code>doscientas manzanas</code> (ж. р.), <code>quinientos veinte euros</code> (ч. р.) проти <code>quinientas veinte cajas</code> (ж. р.). Згадайте й правило з Уроку 08: uno скорочується до un перед чоловічим родом (<code>ciento un euros</code>) і стає una перед жіночим (<code>trescientas una botellas</code>).",
+        "По-третє, запам’ятайте три особливі корені, які не утворюються механічно від 5, 7 і 9: 500 = quinientos / quinientas (<strong>НЕ</strong> <code>cincocientos</code>), 700 = setecientos / setecientas (без літери i, <strong>НЕ</strong> <code>sietecientos</code>), 900 = novecientos / novecientas (основа nove-, <strong>НЕ</strong> <code>nuevecientos</code>). У словах doscientos, trescientos, seiscientos не губіть поєднання -sc-, яке в Іспанії чітко звучить як <code>/sθ/</code>!",
+        "По-четверте, число 1000 — це завжди незмінне <code>mil</code> <mark>БЕЗ</mark> слова un попереду: <code>mil gramos</code> (= un kilo), <code>mil euros</code>, <code>mil personas</code> (<mark>НІКОЛИ</mark> <code>un mil gramos</code>). У ціні 100,50 € євро рівно сто, тому читаємо <code>cien euros con cincuenta</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Число",
+            "Чоловічий рід",
+            "Жіночий рід",
+            "Ключова примітка"
+          ],
+          "rows": [
+            [
+              "100",
+              "cien",
+              "cien",
+              "Тільки для точного 100 (cien gramos / cien cajas)"
+            ],
+            [
+              "101–199",
+              "ciento uno / ciento veinte…",
+              "ciento una / ciento veinte…",
+              "Завжди ciento, БЕЗ y після сотні!"
+            ],
+            [
+              "200",
+              "doscientos",
+              "doscientas",
+              "Зберігає -sc- (/sθ/)"
+            ],
+            [
+              "300",
+              "trescientos",
+              "trescientas",
+              "Зберігає -sc- (/sθ/)"
+            ],
+            [
+              "400",
+              "cuatrocientos",
+              "cuatrocientas",
+              "cuatro + cientos/as"
+            ],
+            [
+              "500",
+              "quinientos",
+              "quinientas",
+              "Особливий корінь! (НЕ cincocientos)"
+            ],
+            [
+              "600",
+              "seiscientos",
+              "seiscientas",
+              "Зберігає -sc- (/sθ/)"
+            ],
+            [
+              "700",
+              "setecientos",
+              "setecientas",
+              "Без i! (НЕ sietecientos)"
+            ],
+            [
+              "800",
+              "ochocientos",
+              "ochocientas",
+              "ocho + cientos/as"
+            ],
+            [
+              "900",
+              "novecientos",
+              "novecientas",
+              "Основа nove-! (НЕ nuevecientos)"
+            ],
+            [
+              "1000",
+              "mil",
+              "mil",
+              "Незмінне, БЕЗ un! (mil gramos = un kilo)"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Quiero doscientos cincuenta gramos de jamón y quinientos gramos de queso.",
+          "Я хочу двісті п’ятдесят грамів хамону й п’ятсот грамів сиру.",
+          "",
+          ""
+        ],
+        [
+          "En el mercado venden quinientas botellas de aceite de oliva cada semana.",
+          "На ринку щотижня продають п’ятсот пляшок оливкової олії.",
+          "",
+          ""
+        ],
+        [
+          "Esta compra cuesta ciento quince euros.",
+          "Ця покупка коштує сто п’ятнадцять євро.",
+          "",
+          ""
+        ],
+        [
+          "Un kilo son mil gramos y medio kilo son quinientos gramos.",
+          "Один кілограм — це тисяча грамів, а півкіло — п’ятсот грамів.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Чотири головні пастки в числах 100–1000",
+        "body": "1) Точно 100 = cien, а 101–199 = ciento без y (ciento cinco). 2) Особливі корені: quinientos (500), setecientos (700), novecientos (900). 3) Жіночий рід: quinientas botellas, setecientas cajas. 4) 1000 = просто mil (без un!)."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Ціни в євро й центах, ¿Cuánto cuesta / cuestan? та ¿Cuánto/a/os/as + іменник?",
+      "notes": [
+        "Щоб запитати ціну товару в Іспанії, вживаємо дієслово costar (зміна кореня o→ue, Урок 15) в однині (cuesta) або у множині (cuestan), залежно від підмета. Уважно стежте за підметом: <code>¿Cuánto cuesta el kilo de tomates?</code> (однина, бо підмет — el kilo) проти <code>¿Cuánto cuestan los tomates?</code> (множина, бо підмет — los tomates). У цьому запитанні слово <code>cuánto</code> <mark>ЗАВЖДИ</mark> залишається в незмінній формі чоловічого роду однини (бо це прислівник «скільки», а не означення іменника) — <mark>НІКОЛИ</mark> не кажіть <code>¿Cuántas cuestan las naranjas?</code>!",
+        "На касі для підсумкової суми всієї покупки питаємо <code>¿Cuánto es (todo)?</code> («Скільки всього?»). Касир відповідає <code>Es un euro</code> (для 1 €) або <code>Son doce euros con cincuenta</code> (для 2+ € чи кількох центів). Натомість коли ви питаєте про кількість конкретного продукту, вживайте узгоджене питальне слово <code>¿Cuánto / Cuánta / Cuántos / Cuántas + іменник?</code> <mark>БЕЗ</mark> прийменника de й обов’язково з тильдою на <code>á</code>: <code>¿Cuánto pan?</code>, <code>¿Cuánta leche?</code>, <code>¿Cuántos huevos?</code>, <code>¿Cuántas barras de pan?</code>.",
+        "В Іспанії десятковим роздільником у цінах є кома (,), а символ € стоїть після числа: 3,50 €. Основна жива модель читання цін в Іспанії — «[євро] euros con [центи]» (або коротко «[євро] con [центи]»): 1,00 € = un euro, 3,50 € = tres euros con cincuenta, 12,95 € = doce euros con noventa y cinco, 0,80 € = ochenta <code>céntimos</code>, 1,05 € = un euro con cinco. Запам’ятайте слово Іспанії <code>el céntimo</code> (<code>/el ˈθentimo/</code>, євроцент — не латиноамериканське <code>centavo</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Модель запитання",
+            "Узгодження",
+            "Приклад діалогу (ES)"
+          ],
+          "rows": [
+            [
+              "¿Cuánto cuesta + однина?",
+              "cuesta (3-тя ос. одн., cuánto незмінне)",
+              "¿Cuánto cuesta una barra de pan? — Cuesta un euro con veinte."
+            ],
+            [
+              "¿Cuánto cuestan + множина?",
+              "cuestan (3-тя ос. мн., cuánto незмінне)",
+              "¿Cuánto cuestan estos plátanos? — Cuestan dos euros con diez."
+            ],
+            [
+              "¿Cuánto es todo?",
+              "Підсумок на касі (Son… / Es…)",
+              "¿Cuánto es todo? — Son catorce euros con ochenta."
+            ],
+            [
+              "¿Cuánto + ч. р. одн.?",
+              "незлічуваний чоловічий рід (без de)",
+              "¿Cuánto queso quieres? — Doscientos gramos."
+            ],
+            [
+              "¿Cuánta + ж. р. одн.?",
+              "незлічуваний жіночий рід (без de)",
+              "¿Cuánta agua bebemos? — Dos litros."
+            ],
+            [
+              "¿Cuántos + ч. р. мн.?",
+              "злічуваний чоловічий рід (без de)",
+              "¿Cuántos tomates necesitas? — Seis tomates."
+            ],
+            [
+              "¿Cuántas + ж. р. мн.?",
+              "злічуваний жіночий рід (без de)",
+              "¿Cuántas barras de pan compramos? — Dos barras."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, ¿cuánto cuesta el kilo de patatas? — Cuesta un euro con noventa.",
+          "Вибачте, скільки коштує кілограм картоплі? — Коштує один євро дев’яносто.",
+          "",
+          ""
+        ],
+        [
+          "¿Cuánto cuestan dos docenas de huevos? — Cuestan cinco euros con cuarenta.",
+          "Скільки коштують дві дюжини яєць? — П’ять євро сорок.",
+          "",
+          ""
+        ],
+        [
+          "¿Cuánta leche y cuántos paquetes de pasta necesitamos hoy?",
+          "Скільки молока і скільки пачок пасти нам потрібно сьогодні?",
+          "",
+          ""
+        ],
+        [
+          "Son ciento veinte euros con ochenta. ¿Paga con tarjeta o en efectivo?",
+          "З вас сто двадцять євро вісімдесят. Оплачуєте карткою чи готівкою?",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "¿Cuánto cuestan las naranjas? — незмінне cuánto!",
+        "body": "Перед дієсловом costar слово <code>cuánto</code> ніколи не змінюється за родом чи числом: <code>¿Cuánto cuestan las manzanas?</code>. Змінюється тільки саме дієслово (cuesta / cuestan). А між євро й центами завжди вимовляйте con: 3,50 € = <code>tres euros con cincuenta</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Міри, упаковки, крамниці на -ería та фрази на касі",
+      "notes": [
+        "Щоб купити конкретну вагу, об’єм чи упаковку, іспанська використовує єдину прозору формулу: <code>число / артикль + міра чи упаковка + de + продукт (БЕЗ артикля!)</code>. Український родовий відмінок («пляшка води, кілограм помідорів») тут завжди передається обов’язковим прийменником de без артикля: <code>un kilo de tomates</code> (<strong>НЕ</strong> <code>de los tomates</code>), <code>una barra de pan</code> (<strong>НЕ</strong> <code>una barra pan</code>), <code>un paquete de pasta</code>. Злічувані продукти після de стоять у множині (tomates, huevos, naranjas), незлічувані — в однині (pan, leche, arroz, <code>jamón</code>).",
+        "Зверніть увагу на три живі культурні й граматичні деталі Іспанії. По-перше, слова medio / media вживаються <mark>БЕЗ</mark> артикля un / una: кажіть просто <code>medio kilo de carne</code>, <code>media docena de huevos</code>, <code>medio litro de agua</code> — <mark>НІКОЛИ</mark> <code>un medio kilo</code>! По-друге, в Іспанії яйця продають дюжинами (una docena = 12 штук, media docena = 6 штук), а хліб найчастіше купують багетами — <code>una barra de pan</code>. По-третє, слово la caja має два дуже часті значення: «коробка» (una caja de galletas) і «каса» (pagar en la caja).",
+        "Іспанські традиційні крамниці легко запам’ятати завдяки суфіксу -ería (усі вони жіночого роду!): pan → la <code>panadería</code> (пекарня), fruta → la <code>frutería</code> (овочево-фруктова крамниця), carne → la <code>carnicería</code> (м’ясна крамниця), pescado → la <code>pescadería</code> (рибна крамниця). А на касі чітко тримайте пару прийменників: оплачуємо <code>con tarjeta</code> (карткою) або <code>en efectivo</code> (готівкою), і за потреби беремо <code>el ticket</code> (касовий чек)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Міра або упаковка (ES)",
+            "IPA",
+            "Переклад (UK)",
+            "Типова крамниця"
+          ],
+          "rows": [
+            [
+              "un kilo de tomates",
+              "/un ˈkilo ðe toˈmates/",
+              "кілограм помідорів",
+              "la frutería / el mercado"
+            ],
+            [
+              "medio kilo de carne",
+              "/ˈmeðjo ˈkilo ðe ˈkaɾne/",
+              "півкіло м’яса (без un!)",
+              "la carnicería"
+            ],
+            [
+              "doscientos gramos de queso",
+              "/dosˈθjentos ˈɡɾamos/",
+              "200 грамів сиру",
+              "el supermercado / el mercado"
+            ],
+            [
+              "un litro de leche",
+              "/un ˈlitɾo ðe ˈletʃe/",
+              "літр молока",
+              "el supermercado"
+            ],
+            [
+              "una barra de pan",
+              "/ˈuna ˈbara ðe pan/",
+              "батон / багет хліба",
+              "la panadería"
+            ],
+            [
+              "una botella de agua / de aceite",
+              "/ˈuna βoˈteʎa/",
+              "пляшка води / олії",
+              "el supermercado"
+            ],
+            [
+              "un paquete de pasta / de arroz",
+              "/um paˈkete/",
+              "пачка пасти / рису",
+              "el supermercado"
+            ],
+            [
+              "una caja de galletas / de té",
+              "/ˈuna ˈkaxa/",
+              "коробка печива / чаю",
+              "el supermercado"
+            ],
+            [
+              "una lata de atún / de refresco",
+              "/ˈuna ˈlata/",
+              "бляшанка тунця / напою",
+              "el supermercado"
+            ],
+            [
+              "una bolsa de patatas",
+              "/ˈuna ˈbolsa/",
+              "пакет картоплі",
+              "la frutería / el supermercado"
+            ],
+            [
+              "una docena / media docena de huevos",
+              "/ˈuna ðoˈθena/",
+              "дюжина (12) / півдюжини (6) яєць",
+              "el mercado / el supermercado"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        },
+        {
+          "headers": [
+            "Крамниці й каса (ES)",
+            "IPA",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "el supermercado / el mercado",
+              "/el supeɾmeɾˈkaðo/ · /el meɾˈkaðo/",
+              "супермаркет / критий ринок"
+            ],
+            [
+              "la panadería / la frutería",
+              "/la panaðeˈɾia/ · /la fɾuteˈɾia/",
+              "пекарня / крамниця фруктів і овочів"
+            ],
+            [
+              "la carnicería / la pescadería",
+              "/la kaɾniθeˈɾia/ · /la peskaðeˈɾia/",
+              "м’ясна крамниця / рибна крамниця"
+            ],
+            [
+              "el precio / el euro / el céntimo",
+              "/el ˈpɾeθjo/ · /el ˈewɾo/ · /el ˈθentimo/",
+              "ціна / євро / євроцент (es-ES)"
+            ],
+            [
+              "la caja / el ticket",
+              "/la ˈkaxa/ · /el ˈtiket/",
+              "каса (також коробка) / касовий чек"
+            ],
+            [
+              "pagar con tarjeta / en efectivo",
+              "/paˈɣaɾ kon taɾˈxeta/ · /en efekˈtiβo/",
+              "оплатити карткою / готівкою"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En la panadería compro dos barras de pan fresco todos los días.",
+          "У пекарні я щодня купую два батони свіжого хліба.",
+          "",
+          ""
+        ],
+        [
+          "En la frutería compro medio kilo de tomates y una bolsa de patatas.",
+          "В овочевій крамниці я купую півкіло помідорів і пакет картоплі.",
+          "",
+          ""
+        ],
+        [
+          "¿Dónde está la caja? Quiero pagar con tarjeta, por favor.",
+          "Де каса? Я хочу оплатити карткою, будь ласка.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "medio kilo без un, яйця дюжинами й пара con tarjeta / en efectivo",
+        "body": "В Іспанії завжди кажіть <code>medio kilo</code> і <code>media docena</code> без un/una, пам’ятайте, що una docena = 12 яєць, і чітко розрізняйте прийменники оплати: <code>con tarjeta</code> (карткою) проти <code>en efectivo</code> (готівкою)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 1: На Центральному ринку Валенсії (Mercado Central)",
+      "notes": [
+        "10:30 ранку на знаменитому Центральному ринку Валенсії. Олена купує фрукти й овочі у продавця Вісенте (звертання на ввічливе usted: <code>¿Qué desea?</code>, <code>Aquí tiene</code>, <code>¿Necesita una bolsa?</code>). Простежте за контрастом <code>¿cuánto cuestan las patatas?</code> (мн.) проти <code>El kilo cuesta…</code> (одн.), відсутністю артикля після de та живою вимовою цін із con."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Vicente",
+          "target": "¡Buenos días! ¿Qué desea?",
+          "translation": "Доброго ранку! Що бажаєте?",
+          "note": "Класичне ввічливе звертання продавця на usted."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Buenos días! Quiero un kilo de naranjas de Valencia y medio kilo de tomates, por favor.",
+          "translation": "Доброго ранку! Я хочу кілограм валенсійських апельсинів і півкіло помідорів, будь ласка.",
+          "note": "medio kilo без un; нульовий артикль після de."
+        },
+        {
+          "speaker": "Vicente",
+          "target": "Muy bien. Aquí tiene: un kilo de naranjas y medio kilo de tomates frescos. ¿Algo más?",
+          "translation": "Дуже добре. Ось, будь ласка: кілограм апельсинів і півкіло свіжих помідорів. Ще щось?",
+          "note": "<code>Aquí tiene</code> («Ось, будь ласка») і <code>¿Algo más?</code> («Ще щось?»)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Sí, ¿cuánto cuestan las patatas?",
+          "translation": "Так, скільки коштує картопля?",
+          "note": "las patatas (мн.) → cuestan, а <code>cuánto</code> залишається незмінним!"
+        },
+        {
+          "speaker": "Vicente",
+          "target": "El kilo cuesta un euro con sesenta. ¿Cuántos kilos quiere?",
+          "translation": "Кілограм коштує один євро шістдесят. Скільки кілограмів бажаєте?",
+          "note": "El kilo (одн.) → cuesta; <code>¿Cuántos kilos?</code> узгоджено з ч. р. мн."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Quiero dos kilos de patatas y también trescientos gramos de fresas. Perdón, ¿cuánto cuesta la caja de fresas?",
+          "translation": "Я хочу два кілограми картоплі, а також триста грамів полуниці. Перепрошую, скільки коштує коробка полуниці?",
+          "note": "trescientos gramos (ч. р., із -sc-)."
+        },
+        {
+          "speaker": "Vicente",
+          "target": "La caja de quinientos gramos cuesta tres euros con veinticinco.",
+          "translation": "Коробка на п’ятсот грамів коштує три євро двадцять п’ять.",
+          "note": "quinientos (особливий корінь для 500) + ціна з con."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Perfecto! Entonces quiero una caja de fresas, por favor. ¿Cuánto es todo?",
+          "translation": "Чудово! Тоді я хочу одну коробку полуниці, будь ласка. Скільки всього?",
+          "note": "<code>¿Cuánto es todo?</code> — ключова фраза для підсумку."
+        },
+        {
+          "speaker": "Vicente",
+          "target": "A ver… las naranjas son dos con cuarenta, los tomates uno con noventa, dos kilos de patatas son tres con veinte y la caja de fresas tres con veinticinco. En total son diez euros con setenta y cinco. ¿Necesita una bolsa?",
+          "translation": "Подивимось… апельсини два сорок, помідори один дев’яносто, два кілограми картоплі три двадцять і коробка полуниці три двадцять п’ять. Разом десять євро сімдесят п’ять. Вам потрібен пакет?",
+          "note": "Скорочена жива модель читання цін: <code>dos con cuarenta</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "No, gracias, tengo mi bolsa. ¿Puedo pagar con tarjeta?",
+          "translation": "Ні, дякую, в мене є свій пакет. Я можу оплатити карткою?",
+          "note": "pagar con tarjeta (прийменник con!)."
+        },
+        {
+          "speaker": "Vicente",
+          "target": "¡Claro! Aquí tiene su ticket. ¡Muchas gracias y hasta pronto!",
+          "translation": "Звичайно! Ось ваш чек. Щиро дякую і до зустрічі!",
+          "note": "el ticket = касовий чек в Іспанії."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Gracias, hasta luego!",
+          "translation": "Дякую, до побачення!",
+          "note": "Природне прощання в іспанських крамницях."
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Живе узгодження costar у діалозі",
+        "body": "Порівняйте дві сусідні репліки: Олена питає <code>¿cuánto cuestan las patatas?</code> (множина), а Вісенте відповідає <code>El kilo cuesta un euro con sesenta</code> (однина, бо підмет — el kilo)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 2: Сімейний бюджет і список покупок у Валенсії",
+      "notes": [
+        "Студенти Марта й Хорхе складають список покупок на тиждень і рахують місячний бюджет на продукти. Зверніть увагу на живу роботу чисел 100–1000: cien gramos (точне 100), ciento sesenta і ciento cincuenta (без y!), doscientos cincuenta, seiscientos cuarenta, novecientos і mil (без un!)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Marta",
+          "target": "Jorge, ¿cuánta leche y cuántos huevos hay en la nevera?",
+          "translation": "Хорхе, скільки молока і скільки яєць є в холодильнику?",
+          "note": "Узгодження <code>cuánta</code> leche (ж. р. одн.) та <code>cuántos</code> huevos (ч. р. мн.)."
+        },
+        {
+          "speaker": "Jorge",
+          "target": "Hay muy poca leche y solo dos huevos. Necesitamos dos litros de leche y una docena de huevos.",
+          "translation": "Молока дуже мало і лише два яйця. Нам потрібно два літри молока й дюжина (12) яєць.",
+          "note": "poca leche (Урок 26) + dos litros de / una docena de (Урок 27)."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Vale, apunto: una docena de huevos, dos litros de leche, dos paquetes de pasta, tres latas de atún, una botella de aceite de oliva y doscientos cincuenta gramos de jamón.",
+          "translation": "Добре, записую: дюжина яєць, два літри молока, дві пачки пасти, три банки тунця, пляшка оливкової олії та двісті п’ятдесят грамів хамону.",
+          "note": "Увесь набір упаковок із de без артикля + doscientos cincuenta gramos."
+        },
+        {
+          "speaker": "Jorge",
+          "target": "Y yo compro dos barras de pan en la panadería de la esquina. Cada barra cuesta noventa y cinco céntimos.",
+          "translation": "А я купую два батони хліба в пекарні на розі. Кожен батон коштує дев’яносто п’ять центів.",
+          "note": "la <code>panadería</code>, dos barras de pan, noventa y cinco <code>céntimos</code>."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Genial. Oye, ¿cuánto gastamos en comida al mes entre los cuatro compañeros de piso?",
+          "translation": "Чудово. Слухай, скільки ми витрачаємо на їжу за місяць на чотирьох сусідів по квартирі?",
+          "note": "gastar en comida = витрачати на їжу."
+        },
+        {
+          "speaker": "Jorge",
+          "target": "Unos seiscientos cuarenta euros en total: ciento sesenta euros cada persona. No es mucho, porque en el mercado los precios son buenos. En el restaurante un grupo grande gasta fácilmente novecientos o mil euros al mes.",
+          "translation": "Приблизно шістсот сорок євро загалом: сто шістдесят євро на людину. Це небагато, бо на ринку гарні ціни. У ресторані велика компанія легко витрачає дев’ятсот або тисячу євро на місяць.",
+          "note": "seiscientos cuarenta, ciento sesenta, novecientos, mil (без un!)."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¡Es verdad! Además, en nuestra frutería cien gramos de aceitunas cuestan solo un euro con diez, y con ciento cincuenta euros a la semana comemos de maravilla.",
+          "translation": "Це правда! До того ж у нашій овочевій крамниці сто грамів оливок коштують лише один євро десять, і на сто п’ятдесят євро на тиждень ми чудово харчуємося.",
+          "note": "Контраст cien gramos (100) проти ciento cincuenta euros (150)."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Перевірка чисел 100–1000 у контексті",
+        "body": "В останній репліці Марти обидві форми стоять поруч: точне 100 = <code>cien gramos</code>, а 150 = <code>ciento cincuenta euros</code> (без сполучника y!)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el supermercado",
+      "la panadería",
+      "la frutería",
+      "un kilo de",
+      "medio kilo",
+      "una barra de pan",
+      "una docena de huevos",
+      "quinientos",
+      "setecientos",
+      "novecientos",
+      "con tarjeta",
+      "en efectivo"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdone, ¿cuánto ___ el kilo de tomates? (costar)",
+        "solution": "cuesta",
+        "hint": "Подивися на підмет <code>el kilo</code> (однина) і згадай зміну o→ue в costar.",
+        "explanation": "Підмет <code>el kilo</code> стоїть в однині, тому дієслово costar (o→ue) має форму 3-ї особи однини: cuesta."
+      },
+      {
+        "prompt": "¿Cuánto ___ estas dos botellas de agua? (costar)",
+        "solution": "cuestan",
+        "hint": "Підмет <code>estas dos botellas</code> у множині.",
+        "explanation": "Множина <code>estas dos botellas</code> вимагає 3-ї особи множини: cuestan (слово <code>cuánto</code> залишається незмінним!)."
+      },
+      {
+        "prompt": "¿___ leche necesitamos para el desayuno? (Скільки)",
+        "solution": "Cuánta",
+        "accepted": [
+          "cuánta"
+        ],
+        "hint": "Перевір рід і число іменника la leche та не забудь тильду!",
+        "explanation": "Іменник la leche жіночого роду однини, тому питальне слово узгоджується: <code>¿Cuánta leche?</code> (без de!)."
+      },
+      {
+        "prompt": "¿___ barras de pan compras en la panadería? (Скільки)",
+        "solution": "Cuántas",
+        "accepted": [
+          "cuántas"
+        ],
+        "hint": "Іменник las barras стоїть у жіночому роді множини (з тильдою!).",
+        "explanation": "las barras — жіночий рід множини, отже <code>¿Cuántas barras de pan?</code>."
+      },
+      {
+        "prompt": "¿Puedo pagar ___ tarjeta, por favor?",
+        "solution": "con",
+        "hint": "Який прийменник вживається в Іспанії зі словом tarjeta (картка)?",
+        "explanation": "Стійкий вираз для оплати карткою в Іспанії: pagar con tarjeta."
+      },
+      {
+        "prompt": "Lo siento, en esta panadería solo pagamos ___ efectivo.",
+        "solution": "en",
+        "hint": "Запам’ятай контраст: con tarjeta, але ___ efectivo!",
+        "explanation": "Для оплати готівкою в іспанській завжди використовується прийменник en: pagar en efectivo."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я хочу двісті п’ятдесят грамів хамону.",
+        "solution": "Quiero doscientos cincuenta gramos de jamón.",
+        "accepted": [
+          "Quiero doscientos cincuenta gramos de jamón"
+        ],
+        "hint": "gramos — чоловічий рід (-sc- у doscientos), без y між сотнею і десятком, і de без артикля.",
+        "explanation": "<code>doscientos cincuenta gramos de jamón</code> поєднує точне число, чоловічий рід і формулу міри з de без артикля."
+      },
+      {
+        "prompt": "На ринку продають п’ятсот пляшок оливкової олії.",
+        "solution": "En el mercado venden quinientas botellas de aceite de oliva.",
+        "accepted": [
+          "En el mercado venden quinientas botellas de aceite de oliva"
+        ],
+        "hint": "500 має особливий корінь quinient- і узгоджується в жіночому роді з botellas!",
+        "explanation": "la botella — жіночого роду, тому 500 = quinientas botellas; після de артикль не ставиться."
+      },
+      {
+        "prompt": "Мені потрібен кілограм апельсинів і півкіло помідорів.",
+        "solution": "Necesito un kilo de naranjas y medio kilo de tomates.",
+        "accepted": [
+          "Necesito un kilo de naranjas y medio kilo de tomates"
+        ],
+        "hint": "Пам’ятай: medio kilo без un, і жодного артикля після de!",
+        "explanation": "un kilo de naranjas + medio kilo de tomates (без un перед medio і без los/las після de)."
+      },
+      {
+        "prompt": "Скільки коштує картопля? — Коштує два євро сорок.",
+        "solution": "¿Cuánto cuestan las patatas? — Cuestan dos euros con cuarenta.",
+        "accepted": [
+          "¿Cuánto cuestan las patatas? Cuestan dos euros con cuarenta.",
+          "¿Cuánto cuestan las patatas? — Cuestan dos con cuarenta."
+        ],
+        "hint": "las patatas у множині (cuestan), <code>cuánto</code> незмінне, ціна з con.",
+        "explanation": "У питанні й відповіді дієслово costar узгоджується з множиною las patatas (cuestan), а євро й центи поєднує con."
+      },
+      {
+        "prompt": "У пекарні я купую два батони хліба й дюжину яєць.",
+        "solution": "En la panadería compro dos barras de pan y una docena de huevos.",
+        "accepted": [
+          "En la panadería compro dos barras de pan y una docena de huevos"
+        ],
+        "hint": "Пекарня = la <code>panadería</code>; батони = barras de pan; дюжина = una docena de huevos.",
+        "explanation": "Типова покупка в Іспанії: дві barras de pan і una docena de huevos (12 штук) без артикля після de."
+      },
+      {
+        "prompt": "Один кілограм — це тисяча грамів, а разом сто двадцять євро.",
+        "solution": "Un kilo son mil gramos y en total son ciento veinte euros.",
+        "accepted": [
+          "Un kilo son mil gramos y el total son ciento veinte euros.",
+          "Un kilo son mil gramos y en total son ciento veinte euros"
+        ],
+        "hint": "1000 = mil (без un!), 120 = ciento veinte (без y!).",
+        "explanation": "Незмінне mil без un і ciento veinte без y між сотнею та десятком."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Числа 100–1000 і ціни в євро",
+      "items": [
+        {
+          "term": "cien (/θjen/)",
+          "meaning": "точне 100 (cien gramos, cien cajas)"
+        },
+        {
+          "term": "ciento uno … ciento noventa y nueve",
+          "meaning": "101–199 (без y після сотні!)"
+        },
+        {
+          "term": "doscientos/as · trescientos/as · cuatrocientos/as",
+          "meaning": "200 · 300 · 400 (узгоджуються за родом!)"
+        },
+        {
+          "term": "quinientos / quinientas",
+          "meaning": "500 (особливий корінь!)"
+        },
+        {
+          "term": "seiscientos/as · setecientos/as · ochocientos/as",
+          "meaning": "600 · 700 (без i!) · 800"
+        },
+        {
+          "term": "novecientos / novecientas",
+          "meaning": "900 (основа nove-!)"
+        },
+        {
+          "term": "mil (/mil/)",
+          "meaning": "1000 (незмінне, БЕЗ un!)"
+        },
+        {
+          "term": "¿Cuánto cuesta / cuestan…? · ¿Cuánto es todo?",
+          "meaning": "Скільки коштує / коштують…? · Скільки всього?"
+        },
+        {
+          "term": "3,50 € = tres euros con cincuenta",
+          "meaning": "Читання цін в Іспанії через con (el céntimo)"
+        },
+        {
+          "term": "¿Cuánto / Cuánta / Cuántos / Cuántas + іменник?",
+          "meaning": "Скільки + продукт? (узгоджується без de)"
+        }
+      ]
+    },
+    {
+      "title": "Міри, упаковки, крамниці й каса",
+      "items": [
+        {
+          "term": "un kilo de… · medio kilo de… · … gramos de…",
+          "meaning": "кілограм · півкіло (без un!) · … грамів (без артикля після de!)"
+        },
+        {
+          "term": "un litro de… · una botella de…",
+          "meaning": "літр · пляшка"
+        },
+        {
+          "term": "una barra de pan (/ˈuna ˈbara ðe pan/)",
+          "meaning": "батон / іспанський багет хліба"
+        },
+        {
+          "term": "un paquete de… · una caja de… · una lata de…",
+          "meaning": "пачка · коробка · бляшанка (консервна банка)"
+        },
+        {
+          "term": "una bolsa de… · una docena / media docena de huevos",
+          "meaning": "пакет · дюжина (12 шт.) / півдюжини (6 шт.) яєць"
+        },
+        {
+          "term": "el supermercado · el mercado",
+          "meaning": "супермаркет · критий ринок"
+        },
+        {
+          "term": "la panadería · la frutería",
+          "meaning": "пекарня · крамниця овочів і фруктів"
+        },
+        {
+          "term": "la carnicería · la pescadería",
+          "meaning": "м’ясна крамниця · рибна крамниця"
+        },
+        {
+          "term": "la caja · el ticket · con tarjeta / en efectivo",
+          "meaning": "каса · чек · карткою / готівкою"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як правильно записати «100 грамів хамону» іспанською?",
+      "options": [
+        "ciento gramos de jamón",
+        "cien gramos de jamón",
+        "cienes gramos de jamón",
+        "un cien gramos de jamón"
+      ],
+      "answer": 1,
+      "why": "Для точного числа 100 завжди вживається незмінна форма cien: cien gramos de jamón (ciento — тільки для 101–199)."
+    },
+    {
+      "prompt": "Як правильно записати число 145 євро іспанською?",
+      "options": [
+        "cien cuarenta y cinco euros",
+        "ciento y cuarenta y cinco euros",
+        "ciento cuarenta y cinco euros",
+        "ciento cuarenta cinco euros"
+      ],
+      "answer": 2,
+      "why": "101–199 починаються з ciento БЕЗ y після сотні, а між 40 і 5 сполучник y обов’язковий: ciento cuarenta y cinco euros."
+    },
+    {
+      "prompt": "Як правильно сказати «500 коробок печива»?",
+      "options": [
+        "cincocientas cajas de galletas",
+        "quinientos cajas de galletas",
+        "quinientas cajas de galletas",
+        "cinco cientos cajas de galletas"
+      ],
+      "answer": 2,
+      "why": "500 має особливий корінь quinient-, а оскільки la caja — жіночого роду, потрібне закінчення -as: quinientas cajas."
+    },
+    {
+      "prompt": "Як правильно сказати «920 апельсинів»?",
+      "options": [
+        "novecientas veinte naranjas",
+        "nuevecientas veinte naranjas",
+        "novecientos veinte naranjas",
+        "novecientas y veinte naranjas"
+      ],
+      "answer": 0,
+      "why": "900 має основу nove-, узгоджується з жіночим родом naranjas (-as) і не бере y перед veinte: novecientas veinte naranjas."
+    },
+    {
+      "prompt": "Як іспанською записати «1000 грамів»?",
+      "options": [
+        "un mil gramos",
+        "miles gramos",
+        "mil gramos",
+        "mila gramos"
+      ],
+      "answer": 2,
+      "why": "1000 в іспанській — завжди незмінне mil БЕЗ слова un попереду: mil gramos (= un kilo)."
+    },
+    {
+      "prompt": "Оберіть правильне запитання про ціну яблук:",
+      "options": [
+        "¿Cuántas cuestan las manzanas?",
+        "¿Cuánto cuesta las manzanas?",
+        "¿Cuánto cuestan las manzanas?",
+        "¿Cuántos cuestan las manzanas?"
+      ],
+      "answer": 2,
+      "why": "Перед costar слово cuánto залишається незмінним, а дієслово узгоджується з множиною las manzanas: ¿Cuánto cuestan las manzanas?."
+    },
+    {
+      "prompt": "Як правильно сказати «півкіло помідорів»?",
+      "options": [
+        "medio kilo de tomates",
+        "un medio kilo de tomates",
+        "medio kilo de los tomates",
+        "media kilo de tomates"
+      ],
+      "answer": 0,
+      "why": "Слово medio вживається БЕЗ un, el kilo — чоловічого роду, а після de у формулі міри артикль опускається: medio kilo de tomates."
+    },
+    {
+      "prompt": "Як правильно сказати «оплатити карткою чи готівкою»?",
+      "options": [
+        "pagar en tarjeta o con efectivo",
+        "pagar con tarjeta o en efectivo",
+        "pagar por tarjeta o por efectivo",
+        "pagar de tarjeta o de efectivo"
+      ],
+      "answer": 1,
+      "why": "Запам’ятайте точну пару іспанських прийменників: pagar con tarjeta (карткою) та pagar en efectivo (готівкою)."
+    }
+  ],
+  "mission": {
+    "title": "Список покупок і діалог на ринку у Валенсії",
+    "prompt": "Склади список покупок із 6 позицій для вечері з друзями у Валенсії з різними мірами й упаковками (un kilo de…, medio kilo de…, 250 gramos de…, una barra de…, una botella de…, una docena de…), а потім напиши й розіграй уголос короткий діалог (6–8 реплік) у <code>frutería</code> або <code>panadería</code>: привітайся, попроси 3 товари, запитай ціну одного з них, дізнайся загальну суму й укажи спосіб оплати.",
+    "criteria": [
+      "У списку покупок 6 позицій за формулою «міра/упаковка + de + продукт» без артикля після de, а medio/media вжито без un/una.",
+      "У діалозі є привітання, прохання про 3 товари, запитання ціни (¿Cuánto cuesta / cuestan? із точним узгодженням), підсумок (¿Cuánto es todo?) і спосіб оплати (con tarjeta або en efectivo).",
+      "Усі ціни в євро й центах записано й прочитано вголос із прийменником con (наприклад, dos euros con ochenta).",
+      "Усі числа 100–1000 (наприклад, doscientos cincuenta gramos або quinientos gramos) узгоджено за родом і написано без зайвого y."
+    ]
+  }
+}

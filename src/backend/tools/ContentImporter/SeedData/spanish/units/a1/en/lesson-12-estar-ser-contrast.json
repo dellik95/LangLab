@@ -1,0 +1,882 @@
+{
+  "place": "Sevilla, España",
+  "heroImage": "/images/cities/sevilla.webp",
+  "estimatedMinutes": 45,
+  "xpReward": 90,
+  "objectives": [
+    "Conjugate estar accurately across all 6 persons (estoy, <code>estás</code>, <code>está</code>, estamos, <code>estáis</code>, <code>están</code>) with every mandatory tilde.",
+    "Use estar to express moods, health, availability, marital status, and basic location (en casa, en la oficina, en España, <code>aquí</code>, <code>ahí</code>, <code>allí</code>).",
+    "Consciously choose between ser and estar when talking about people and places (Soy de Madrid vs Estoy en Madrid vs Madrid <code>está</code> en España).",
+    "Distinguish <code>¿Cómo es?</code> from <code>¿Cómo está?</code>, as well as the meaning-changing pairs ser aburrido/listo vs estar aburrido/listo.",
+    "Complete the Module 04 Capstone Scenario combining family &amp; possessives (L10), appearance &amp; personality descriptions (L11), and states &amp; location with estar (L12)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Conjugation of ESTAR (Mandatory Tildes) & Its 3 Core Functions",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-family-dinner.webp",
+        "caption": "A family gathering in Seville: talking about where relatives are and how they are feeling.",
+        "altText": "Spanish family and friends gathered warmly at home"
+      },
+      "notes": [
+        "<strong>ESTAR</strong> is the second Spanish verb meaning 'to be'. Unlike ser (which defines identity and essence), estar expresses states/conditions and location. At A1, master its 3 core functions: (1) moods, emotions &amp; health (Estoy muy contento, Mi abuela <code>está</code> cansada, <code>¿Estás enfermo?</code>, Estamos bien); (2) temporary conditions, availability &amp; marital status (<code>está</code> ocupado, <code>está</code> libre, estamos listos, <code>está</code> casada, <code>está</code> soltero); (3) ALL physical and geographic locations — people, objects, AND cities (Estoy en casa, <code>¿Dónde está tu móvil?</code>, Sevilla <code>está</code> en España).",
+        "Conjugation &amp; mandatory tildes: the yo form is irregular (<code>estoy</code>, ending in -oy like <code>soy</code>). Four out of six forms <mark>MUST</mark> carry a tilde on <code>á</code>: <code>estás</code>, <code>está</code>, <code>estáis</code>, <code>están</code>! Under the Lesson 02 stress rules, words ending in a vowel, -n, or <code>-s</code> naturally stress the second-to-last syllable, whereas <code>estás</code>/está/están stress the final syllable (without a tilde, <code>esta</code> is a completely different word!). In <code>estamos</code> (es-TA-mos), the stress is penultimate, so it takes <strong>NO</strong> tilde!",
+        "Location nuances: three distance adverbs — <code>aquí</code> (here, near the speaker), <code>ahí</code> (there, near the listener / close by), <code>allí</code> (over there, far from both). 'At home' is always <code>en casa</code> with ZERO article (never <code>en la casa</code>!), whereas 'at the office' is <code>en la oficina</code> and 'at the hotel' is <code>en el hotel</code>. For marital status in Spain, <code>estar casado/a</code> and <code>estar soltero/a</code> are the most natural everyday forms.",
+        "Comparison with English &amp; common pitfalls: English uses one verb 'to be' for everything ('She is Spanish', 'She is tired', 'She is in Madrid'), whereas Spanish splits it into ser vs estar. Beware the #1 English-speaker trap: never treat ser as simply 'permanent' — even though a city never moves, ALL geographic location <mark>ALWAYS</mark> requires estar (<code>Sevilla está en España</code>, <mark>NEVER</mark> <code>Sevilla es en España</code>!). Also remember adjectives after estar still agree in gender and number (<code>Estoy contenta</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Subject",
+            "ESTAR Form",
+            "IPA (es-ES)",
+            "Tilde?",
+            "Example (ES)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "estoy",
+              "[esˈtoi̯]",
+              "No",
+              "Estoy muy contenta."
+            ],
+            [
+              "tú",
+              "estás",
+              "[esˈtas]",
+              "YES (á)",
+              "¿Dónde estás?"
+            ],
+            [
+              "él / ella / usted",
+              "está",
+              "[esˈta]",
+              "YES (á)",
+              "Mi madre está en casa."
+            ],
+            [
+              "nosotros / nosotras",
+              "estamos",
+              "[esˈtamos]",
+              "No",
+              "Estamos un poco cansados."
+            ],
+            [
+              "vosotros / vosotras",
+              "estáis",
+              "[esˈtai̯s]",
+              "YES (á)",
+              "Chicos, ¿estáis listos?"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "están",
+              "[esˈtan]",
+              "YES (á)",
+              "Mis tíos están en Sevilla."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Cómo estás, Pablo? — Estoy bien, gracias, pero un poco cansado.",
+          "How are you, Pablo? — I'm well, thanks, though a bit tired.",
+          "",
+          ""
+        ],
+        [
+          "¿Dónde están tus padres? — Mi madre está en casa y mi padre está en la oficina.",
+          "Where are your parents? — My mother is at home and my father is at the office.",
+          "",
+          ""
+        ],
+        [
+          "Sevilla está en España y Kyiv está en Ucrania.",
+          "Seville is in Spain and Kyiv is in Ukraine.",
+          "",
+          ""
+        ],
+        [
+          "¿Vosotros estáis ocupados o estáis libres?",
+          "Are you (pl.) busy or free? (to friends in Spain)",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Ironclad Location & Tilde Rule",
+        "body": "ALL physical and geographic locations — even permanent cities and countries — <mark>ALWAYS</mark> take <strong>ESTAR</strong> (<code>Madrid está en España</code>). And check all 4 mandatory tildes: <code>estás</code>, <code>está</code>, <code>estáis</code>, <code>están</code> (<strong>NO</strong> tilde on estoy or estamos!)."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "The First Systematic SER vs ESTAR Contrast",
+      "notes": [
+        "Choosing between <strong>SER</strong> and <strong>ESTAR</strong> is not just 'permanent vs temporary' — it is about the type of information. <strong>SER</strong> answers 'WHO/WHAT is it? Where is it from? What is it like by nature?' (identity, profession, nationality, origin, physical &amp; character traits). <strong>ESTAR</strong> answers 'HOW is s/he feeling? What condition is s/he in? WHERE is s/he?' (emotions, health, availability, marital status, location).",
+        "Three practical anchors make choosing effortless: (1) Question Contrast — <code>¿Cómo es tu hermano?</code> (What is your brother like? → Es alto y muy <code>simpático</code>) vs <code>¿Cómo está tu hermano?</code> (How is your brother doing? → Está bien, pero un poco cansado). (2) Origin vs Location — <code>Soy de Kyiv</code> (origin: ser de) vs <code>Estoy en Sevilla</code> (current location: estar en) and <code>Kyiv está en Ucrania</code> (city location: estar en).",
+        "(3) Meaning-Changing Adjectives: switching between ser and estar completely changes the meaning of key adjectives! <code>Es aburrido</code> = he is boring (trait), while <code>Está aburrido</code> = he is bored (state). <code>Es muy lista</code> = she is very clever, while <code>Está lista</code> = she is ready. <code>Es guapa</code> = she is attractive generally, while <code>¡Estás muy guapa!</code> = you look great right now!",
+        "Two strict prohibitions: <mark>NEVER</mark> use <code>estar + noun! Professions</code>, nationalities, and family roles exclusively take ser (<code>Es profesora</code>, <code>Es mi primo</code>, <mark>NEVER</mark> <code>Está profesora</code>!). Conversely, <code>bien</code> and <code>mal</code> with people exclusively take estar (<code>Estoy bien</code>, <strong>NEVER</strong> <code>Soy bien</code>!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Category",
+            "SER (Identity & Essence)",
+            "ESTAR (State & Location)"
+          ],
+          "rows": [
+            [
+              "Who? What? Profession",
+              "Es Carlos. Es médico. (It's Carlos. He's a doctor.)",
+              "(never used with nouns!)"
+            ],
+            [
+              "Origin vs Location",
+              "Somos de Ucrania. (We are from Ukraine.)",
+              "Estamos en España. Madrid está en España."
+            ],
+            [
+              "Appearance & Personality",
+              "¿Cómo es? — Es alta, amable y divertida.",
+              "—"
+            ],
+            [
+              "Mood, Health, State",
+              "—",
+              "¿Cómo está? — Está contenta / enferma / cansada."
+            ],
+            [
+              "Availability / Marital Status",
+              "Mi primo es soltero. (also possible)",
+              "Está ocupado / libre / casado / soltero."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        },
+        {
+          "headers": [
+            "Adjective",
+            "With SER (Inherent Trait / Quality)",
+            "With ESTAR (State Right Now)"
+          ],
+          "rows": [
+            [
+              "aburrido / a",
+              "Es aburrido. = He is boring.",
+              "Está aburrido. = He is bored."
+            ],
+            [
+              "listo / a",
+              "Es muy lista. = She is very clever/smart.",
+              "Está lista. = She is ready."
+            ],
+            [
+              "nervioso / a",
+              "Es nervioso. = He is an anxious person.",
+              "Está nervioso. = He feels nervous right now."
+            ],
+            [
+              "tranquilo / a",
+              "Es tranquila. = She is a calm person.",
+              "Está tranquila. = She feels calm right now."
+            ],
+            [
+              "guapo / a",
+              "Es muy guapa. = She is attractive (generally).",
+              "¡Estás muy guapa! = You look wonderful today!"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Mi sobrino es muy listo, pero no está listo.",
+          "My nephew is very clever, but he isn't ready.",
+          "",
+          ""
+        ],
+        [
+          "Carlos no es aburrido; es un amigo muy divertido, pero en la oficina está un poco aburrido.",
+          "Carlos isn't boring; he is a very fun friend, but at the office he is a bit bored.",
+          "",
+          ""
+        ],
+        [
+          "Soy de Valencia, pero estoy en Sevilla con mis primos.",
+          "I'm from Valencia, but I'm in Seville with my cousins.",
+          "",
+          ""
+        ],
+        [
+          "Mi abuelo es muy tranquilo, pero está un poco preocupado.",
+          "My grandfather is very calm (by nature), but he is a bit worried (right now).",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Watch Out for Meaning Shifts!",
+        "body": "Never say <code>Soy aburrido</code> when you mean 'I'm bored' (that means 'I'm a boring person' — say <code>Estoy aburrido/a</code>). Likewise, 'I'm ready' is <code>Estoy listo/a</code>, <strong>NOT</strong> <code>Soy listo/a</code> ('I'm clever')!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Vocabulary: States, Moods, Marital Status & Location (20 Target Entries)",
+      "notes": [
+        "Learn 20 essential words to express emotions, health, availability, marital status, and core locations with estar.",
+        "Remember adjective agreement after estar: adjectives still match the subject in gender and number just like after ser (<code>Estoy contenta</code>, <code>Mis padres están cansados</code>, <code>¿Vosotras estáis enfermas?</code>). Adjectives ending in -e ('triste', 'libre') only add <code>-s</code> in the plural ('tristes', 'libres').",
+        "Master the three-step Spanish distance adverbs: <code>aquí</code> (here, near me), <code>ahí</code> (there, near you / close by), and <code>allí</code> (over there, far from both of us)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Español",
+            "English",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "estar",
+              "to be (state, location)",
+              "verb",
+              "[esˈtaɾ]",
+              "¿Dónde están tus padres?"
+            ],
+            [
+              "contento / contenta",
+              "happy, glad, pleased",
+              "adj.",
+              "[konˈtento / -ta]",
+              "Estoy muy contenta en Sevilla."
+            ],
+            [
+              "triste (pl. tristes)",
+              "sad",
+              "adj.",
+              "[ˈtɾiste]",
+              "¿Por qué estás triste?"
+            ],
+            [
+              "cansado / cansada",
+              "tired",
+              "adj.",
+              "[kanˈsaðo / -ða]",
+              "Mis padres están muy cansados."
+            ],
+            [
+              "enfermo / enferma",
+              "sick, ill",
+              "adj.",
+              "[emˈfeɾmo / -ma]",
+              "Mi tío está un poco enfermo."
+            ],
+            [
+              "ocupado / ocupada",
+              "busy",
+              "adj.",
+              "[okuˈpaðo / -ða]",
+              "Perdón, estoy bastante ocupado."
+            ],
+            [
+              "libre (pl. libres)",
+              "free, available",
+              "adj.",
+              "[ˈliβɾe]",
+              "¿Estás libre? — Sí, estoy libre."
+            ],
+            [
+              "preocupado / preocupada",
+              "worried",
+              "adj.",
+              "[pɾeokuˈpaðo / -ða]",
+              "Mi madre está un poco preocupada."
+            ],
+            [
+              "enfadado / enfadada",
+              "angry, upset",
+              "adj.",
+              "[emfaˈðaðo / -ða]",
+              "¿Estás enfadado? — No, estoy tranquilo."
+            ],
+            [
+              "tranquilo / tranquila",
+              "calm (with estar — right now)",
+              "adj.",
+              "[tɾaŋˈkilo / -la]",
+              "Estamos muy tranquilos en casa."
+            ],
+            [
+              "listo / lista",
+              "with ser: clever; with estar: ready",
+              "adj.",
+              "[ˈlisto / ˈlista]",
+              "Chicos, ¿estáis listos?"
+            ],
+            [
+              "aburrido / aburrida",
+              "with ser: boring; with estar: bored",
+              "adj.",
+              "[aβuˈriðo / -ða]",
+              "Mi primo está un poco aburrido."
+            ],
+            [
+              "casado / casada",
+              "married (with estar)",
+              "adj.",
+              "[kaˈsaðo / -ða]",
+              "Mi hermana está casada."
+            ],
+            [
+              "soltero / soltera",
+              "single (with estar)",
+              "adj.",
+              "[solˈteɾo / -ɾa]",
+              "Mis dos primos están solteros."
+            ],
+            [
+              "bien / regular / mal",
+              "well / so-so / unwell",
+              "adv.",
+              "[bjen / reɣuˈlaɾ / mal]",
+              "¿Cómo está tu abuelo? — Está regular."
+            ],
+            [
+              "aquí",
+              "here (near speaker)",
+              "adv.",
+              "[aˈki]",
+              "Tus gafas están aquí."
+            ],
+            [
+              "ahí",
+              "there (near listener)",
+              "adv.",
+              "[aˈi]",
+              "Tu móvil está ahí."
+            ],
+            [
+              "allí",
+              "over there (far from both)",
+              "adv.",
+              "[aˈʎi]",
+              "Nuestros amigos están allí."
+            ],
+            [
+              "en casa",
+              "at home (zero article!)",
+              "phrase",
+              "[eŋ ˈkasa]",
+              "Mis abuelos están en casa."
+            ],
+            [
+              "en la oficina / en España",
+              "at the office / in Spain",
+              "phrases",
+              "[en la ofiˈθina / en esˈpaɲa]",
+              "Mi padre está en la oficina; mis tíos están en España."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Zero-Article en casa vs en la oficina",
+        "body": "'At home' is a fixed expression with no article: <code>en casa</code> (never <code>en la casa</code>). Other buildings normally take a definite article: <code>en la oficina</code> (at the office), <code>en el hotel</code> (at the hotel)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 1: ¿Dónde estáis todos? (A Phone Call in Seville)",
+      "notes": [
+        "A phone call in Seville before a family gathering in the Triana neighborhood. Javier calls his friend Iryna (from Ukraine) to ask if she is ready and explain where everyone is. (Natural conversational markers: <code>ya</code> = already, <code>todavía</code> = still, 'mejor' = better.)",
+        "Notice how cleanly ser and estar separate in natural speech: location (<code>¿Dónde estás?</code>, <code>Estoy en el hotel</code>, <code>estamos en casa</code>, <code>está en la oficina</code>, <code>está en Málaga</code>, <code>está aquí</code>), moods &amp; conditions (<code>estoy lista</code>, <code>estamos muy contentos</code>, <code>está un poco nerviosa</code>, <code>está muy ocupado</code>, <code>no está enfermo</code>), and an instant shift to personality with ser (<code>¿Cómo es Diego?</code> → <code>Es muy abierto y divertido, ¡no es aburrido!</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Javier",
+          "target": "¡Hola, Iryna! ¿Qué tal? ¿Dónde estás?",
+          "translation": "Hi, Iryna! How's it going? Where are you?",
+          "note": "mandatory tildes on <code>¿Dónde?</code> and <code>estás</code>"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Hola, Javier! Estoy muy bien, gracias. Estoy en el hotel, pero ya estoy lista. ¿Y vosotros dónde estáis?",
+          "translation": "Hi, Javier! I'm very well, thanks. I'm at the hotel, and I'm already ready. Where are you all?",
+          "note": "estoy lista = ready; <code>estáis</code> with tilde (vosotros)"
+        },
+        {
+          "speaker": "Javier",
+          "target": "Mi madre y yo estamos en casa, en Triana. Estamos muy contentos, pero mi madre está un poco nerviosa.",
+          "translation": "My mum and I are at home, in Triana. We're very happy, though my mum is a bit nervous.",
+          "note": "estamos takes no tilde; zero-article en casa; <code>está</code> nerviosa = nervous right now"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¿Y tu padre? ¿Está en casa también?",
+          "translation": "And your dad? Is he at home too?",
+          "note": "<code>está</code> with tilde (3rd person singular)"
+        },
+        {
+          "speaker": "Javier",
+          "target": "No, mi padre está en la oficina todavía; está muy ocupado. Y mi hermana Carmen está en Málaga con su marido, pero están muy bien.",
+          "translation": "No, my dad is still at the office; he's very busy. And my sister Carmen is in Málaga with her husband, and they're doing very well.",
+          "note": "location + availability + well-being all take estar"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¿Y cómo está tu abuelo? ¿Está mejor?",
+          "translation": "And how is your grandfather? Is he better?",
+          "note": "<code>¿Cómo está?</code> asks about health and well-being"
+        },
+        {
+          "speaker": "Javier",
+          "target": "Sí, gracias, está mucho mejor. Ya no está enfermo; está tranquilo y contento. ¡Ah, y mi primo Diego está aquí con nosotros!",
+          "translation": "Yes, thanks, he's much better. He isn't sick anymore; he's calm and happy. Oh, and my cousin Diego is here with us!",
+          "note": "health, mood, and location <code>aquí</code>"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Qué bien! ¿Cómo es Diego?",
+          "translation": "How nice! What is Diego like?",
+          "note": "switching to ser: <code>¿Cómo es?</code> asks about personality/appearance"
+        },
+        {
+          "speaker": "Javier",
+          "target": "Es muy abierto y divertido, ¡no es aburrido! ¡Vale, hasta luego, Iryna!",
+          "translation": "He's very outgoing and fun — he's not boring at all! Alright, see you soon, Iryna!",
+          "note": "no es aburrido = he isn't boring (personality trait with ser)"
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Switching Between ESTAR and SER in Real Conversation",
+        "body": "Notice how smoothly Iryna asks about grandfather's health (<code>¿Cómo está tu abuelo?</code>) and moments later about Diego's personality (<code>¿Cómo es Diego?</code>). One verb swap shifts the entire question!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 2 (Module 04 Capstone): En casa de la familia de Javier",
+      "notes": [
+        "Iryna is now at the family gathering in Seville, chatting with Javier's aunt Ana (Ana uses warm <code>tú</code>; Iryna politely uses usted).",
+        "This capstone dialogue synthesizes ALL of Module 04: family &amp; possessives (mi padre, tus padres, mi hermana, su marido, tu sobrino — L10), appearance &amp; personality descriptions (alto, tiene el pelo corto, lleva gafas y bigote, rubia, tiene los ojos azules, seria, trabajadora, generosa, divertida — L11), and every ser vs estar contrast (<code>¡Qué guapa estás!</code>, Somos de Ucrania, Kyiv <code>está</code> en Ucrania, <code>están</code> en Kyiv, <code>está</code> casada, es muy listo vs <code>está</code> un poco serio — L12)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Ana",
+          "target": "¡Hola, Iryna! ¡Qué guapa estás! ¿Cómo estás?",
+          "translation": "Hi, Iryna! You look so lovely! How are you?",
+          "note": "<code>¡Qué guapa estás!</code> uses estar to compliment how someone looks right now"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Muchas gracias, Ana! Estoy muy contenta aquí en Sevilla. ¿Y usted cómo está?",
+          "translation": "Thank you so much, Ana! I'm very happy here in Seville. And how are you? (formal)",
+          "note": "polite usted + <code>está</code>"
+        },
+        {
+          "speaker": "Ana",
+          "target": "Muy bien, gracias. ¿Tienes una foto de tu familia? ¿De dónde sois?",
+          "translation": "Very well, thanks. Do you have a photo of your family? Where are you all from?",
+          "note": "origin with ser de (vosotros sois)"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Sí, aquí en mi móvil. Somos de Ucrania, de Kyiv. Kyiv está en Ucrania, claro.",
+          "translation": "Yes, right here on my phone. We're from Ukraine, from Kyiv. Kyiv is in Ukraine, of course.",
+          "note": "contrast: Somos de Ucrania (ser) vs Kyiv <code>está</code> en Ucrania (estar)"
+        },
+        {
+          "speaker": "Ana",
+          "target": "¡Qué familia tan bonita! ¿Quién es el señor alto con gafas?",
+          "translation": "What a lovely family! Who is the tall gentleman with glasses?",
+          "note": "post-noun adjective alto after <code>señor</code>"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Es mi padre; se llama Serhii y tiene cincuenta y seis años. Es arquitecto. Tiene el pelo corto y lleva gafas y bigote. Es una persona muy seria y trabajadora, pero muy generosa.",
+          "translation": "That's my father; his name is Serhii and he is fifty-six years old. He's an architect. He has short hair and wears glasses and a mustache. He's a very serious and hard-working person, yet very generous.",
+          "note": "all 3 L11 description models + feminine agreement with persona"
+        },
+        {
+          "speaker": "Ana",
+          "target": "¿Y dónde están tus padres? ¿Están en España?",
+          "translation": "And where are your parents? Are they in Spain?",
+          "note": "plural location: <code>están</code>"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "No, están en Kyiv. Mi hermana sí está en España, en Valencia; está casada y su marido es español. Ella es rubia, tiene los ojos azules y es muy divertida.",
+          "translation": "No, they're in Kyiv. My sister is in Spain, in Valencia; she is married and her husband is Spanish. She's blonde, has blue eyes, and is very fun.",
+          "note": "<code>está</code> en Valencia + <code>está</code> casada (estar) vs es <code>español</code>, es rubia, es divertida (ser)"
+        },
+        {
+          "speaker": "Ana",
+          "target": "¿Y tu sobrino? ¿Cuántos años tiene?",
+          "translation": "And your nephew? How old is he?",
+          "note": "tu without tilde + tener ... <code>años</code>"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Tiene cinco años y es muy listo. ¡Pero en las fotos está un poco serio!",
+          "translation": "He is five years old and he is very clever. But in photos he is a bit serious!",
+          "note": "es muy listo (clever) vs <code>está</code> un poco serio (looks serious in photos)"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Spanish Compliments with ESTAR",
+        "body": "When greeting friends or relatives in Spain, it is warm and common to say <code>¡Qué guapa estás!</code> or <code>¡Qué guapo estás!</code> ('You look great today!'). Using estar highlights a fresh, immediate impression."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "estoy · estás · está · estamos · estáis · están",
+      "contento / triste",
+      "cansado / enfermo",
+      "ocupado / libre",
+      "preocupado / enfadado",
+      "ser listo / estar listo",
+      "ser aburrido / estar aburrido",
+      "casado / soltero",
+      "bien / regular / mal",
+      "aquí / ahí / allí",
+      "en casa",
+      "¿Cómo es? vs ¿Cómo está?"
+    ],
+    "gaps": [
+      {
+        "prompt": "Valencia ___ en España.",
+        "solution": "está",
+        "accepted": [
+          "está"
+        ],
+        "hint": "Which verb ALWAYS expresses geographic location of cities? Remember the tilde!",
+        "explanation": "Geographic location of a city or country ALWAYS takes <code>estar</code> → <code>Valencia está en España.</code>"
+      },
+      {
+        "prompt": "Nosotros somos de Polonia, pero ___ en Valencia.",
+        "solution": "estamos",
+        "accepted": [
+          "estamos"
+        ],
+        "hint": "Current location takes the nosotros form of <code>estar</code>. Does it carry a tilde?",
+        "explanation": "The nosotros form of <code>estar</code> is <code>estamos</code> with NO tilde (origin = <code>somos de</code>, location = <code>estamos en</code>)."
+      },
+      {
+        "prompt": "¿Cómo ___ tu primo Marcos? — Es alto, moreno y muy simpático.",
+        "solution": "es",
+        "accepted": [
+          "es"
+        ],
+        "hint": "Look at the answer: it describes physical appearance and personality, not mood.",
+        "explanation": "Because the answer describes appearance and character (<code>alto, moreno, simpático</code>), the question uses <code>ser</code> → <code>¿Cómo es tu primo Marcos?</code>"
+      },
+      {
+        "prompt": "¿Cómo ___ tu madre? — Está bien, pero un poco preocupada.",
+        "solution": "está",
+        "accepted": [
+          "está"
+        ],
+        "hint": "The answer describes well-being (<code>bien</code>) and mood ('preocupada'). Add the tilde!",
+        "explanation": "Health and temporary emotions require <code>estar</code> → <code>¿Cómo está tu madre?</code>"
+      },
+      {
+        "prompt": "Mi tía es abogada y ahora ___ muy ocupada en la oficina.",
+        "solution": "está",
+        "accepted": [
+          "está"
+        ],
+        "hint": "Being busy ('ocupada') at the office expresses a temporary state and location.",
+        "explanation": "Profession takes <code>ser</code> (<code>es abogada</code>), while being busy and located at the office take <code>estar</code> → <code>está muy ocupada en la oficina</code>."
+      },
+      {
+        "prompt": "¿Vosotras ___ enfermas? — No, solo estamos un poco cansadas.",
+        "solution": "estáis",
+        "accepted": [
+          "estáis"
+        ],
+        "hint": "Health takes <code>estar</code> in the vosotras form (don't forget the tilde on <code>á</code>!).",
+        "explanation": "In Spain, the vosotros/vosotras form of <code>estar</code> carries a mandatory tilde on <code>á</code> → <code>estáis</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "My niece is very clever, but she is not ready.",
+        "solution": "Mi sobrina es muy lista, pero no está lista.",
+        "accepted": [
+          "Mi sobrina es muy lista, pero no está lista."
+        ],
+        "hint": "Contrast the meaning-changing pair <code>ser lista</code> (clever) vs <code>estar lista</code> (ready).",
+        "explanation": "The same adjective 'lista' means 'clever' with <code>es</code> and 'ready' with <code>está</code>: <code>Mi sobrina es muy lista, pero no está lista.</code>"
+      },
+      {
+        "prompt": "Our neighbor is not boring, but at home he is a bit bored.",
+        "solution": "Nuestro vecino no es aburrido, pero en casa está un poco aburrido.",
+        "accepted": [
+          "Nuestro vecino no es aburrido, pero en casa está un poco aburrido.",
+          "Nuestro vecino no es aburrido, pero está un poco aburrido en casa."
+        ],
+        "hint": "Contrast <code>ser aburrido</code> (boring) vs <code>estar aburrido</code> (bored), and use zero-article <code>en casa</code>.",
+        "explanation": "<code>no es aburrido</code> describes personality, <code>está un poco aburrido</code> describes a temporary state, and <code>en casa</code> takes no article."
+      },
+      {
+        "prompt": "Where are you from, friends? — We are from Ukraine, but we are in Madrid.",
+        "solution": "¿De dónde sois, amigos? — Somos de Ucrania, pero estamos en Madrid.",
+        "accepted": [
+          "¿De dónde sois, amigos? — Somos de Ucrania, pero estamos en Madrid.",
+          "¿De dónde sois, amigos? Somos de Ucrania, pero estamos en Madrid."
+        ],
+        "hint": "Address friends in Spain with vosotros (<code>sois</code>), use <code>ser de</code> for origin, and <code>estar en</code> for location.",
+        "explanation": "<code>¿De dónde sois?</code> + <code>Somos de Ucrania</code> (origin with ser) vs <code>estamos en Madrid</code> (current location with estar)."
+      },
+      {
+        "prompt": "My female cousin is married, and my brother is single. (use estar)",
+        "solution": "Mi prima está casada y mi hermano está soltero.",
+        "accepted": [
+          "Mi prima está casada y mi hermano está soltero.",
+          "Mi prima está casada, pero mi hermano está soltero."
+        ],
+        "hint": "Use <code>estar</code> for marital status and agree feminine 'casada' and masculine 'soltero'.",
+        "explanation": "In Spain, marital status naturally uses <code>estar</code>: <code>Mi prima está casada y mi hermano está soltero.</code>"
+      },
+      {
+        "prompt": "Where are your glasses? — They are there (near you), and my phone is here.",
+        "solution": "¿Dónde están tus gafas? — Están ahí y mi móvil está aquí.",
+        "accepted": [
+          "¿Dónde están tus gafas? — Están ahí y mi móvil está aquí.",
+          "¿Dónde están tus gafas? Están ahí y mi móvil está aquí.",
+          "¿Dónde están tus gafas? — Están ahí, pero mi móvil está aquí."
+        ],
+        "hint": "<code>las gafas</code> is plural (<code>están</code>), 'near you' = <code>ahí</code>, and <code>near me</code> = <code>aquí</code>.",
+        "explanation": "'gafas' is always plural → <code>están</code>; <code>ahí</code> means near the listener and <code>aquí</code> means near the speaker."
+      },
+      {
+        "prompt": "They are ready, but a bit tired. (masculine / mixed group)",
+        "solution": "Están listos, pero están un poco cansados.",
+        "accepted": [
+          "Están listos, pero están un poco cansados.",
+          "Están listos, pero un poco cansados."
+        ],
+        "hint": "Both being ready ('listos') and being tired ('cansados') take 3rd-person plural <code>están</code> with a tilde.",
+        "explanation": "<code>Están listos</code> (ready) + <code>están un poco cansados</code> (a bit tired), using masculine plural for a mixed group."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "ESTAR Conjugation & SER vs ESTAR Contrasts",
+      "items": [
+        {
+          "term": "estoy · estás · está · estamos · estáis · están",
+          "meaning": "all 6 forms of estar (tildes on estás, está, estáis, están; NO tilde on estoy/estamos)"
+        },
+        {
+          "term": "¿Cómo es...? vs ¿Cómo está...?",
+          "meaning": "What is s/he like? (appearance/personality) vs How is s/he doing? (mood/health)"
+        },
+        {
+          "term": "ser de + country/city vs estar en + place",
+          "meaning": "origin (Soy de Kyiv) vs location (Estoy en Sevilla; Kyiv está en Ucrania)"
+        },
+        {
+          "term": "ser aburrido/a vs estar aburrido/a",
+          "meaning": "to be boring (trait) vs to be bored (state)"
+        },
+        {
+          "term": "ser listo/a vs estar listo/a",
+          "meaning": "to be clever/smart vs to be ready"
+        },
+        {
+          "term": "ser nervioso/a vs estar nervioso/a",
+          "meaning": "to be an anxious person vs to feel nervous right now"
+        },
+        {
+          "term": "ser tranquilo/a vs estar tranquilo/a",
+          "meaning": "to be a calm person vs to feel calm right now"
+        },
+        {
+          "term": "ser guapo/a vs ¡Qué guapo/a estás!",
+          "meaning": "to be attractive generally vs to look great today"
+        },
+        {
+          "term": "estar bien / regular / mal",
+          "meaning": "to feel well / so-so / unwell (NEVER with ser!)"
+        },
+        {
+          "term": "ser + noun / profession / nationality",
+          "meaning": "nouns NEVER take estar (Es profesora, Es mi primo)"
+        }
+      ]
+    },
+    {
+      "title": "States, Moods & Basic Locations",
+      "items": [
+        {
+          "term": "contento/a ↔ triste (tristes)",
+          "meaning": "happy, pleased ↔ sad"
+        },
+        {
+          "term": "cansado/a · enfermo/a",
+          "meaning": "tired · sick, ill"
+        },
+        {
+          "term": "ocupado/a ↔ libre (libres)",
+          "meaning": "busy ↔ free, available"
+        },
+        {
+          "term": "preocupado/a · enfadado/a",
+          "meaning": "worried · angry, upset"
+        },
+        {
+          "term": "estar casado/a · estar soltero/a",
+          "meaning": "to be married · to be single"
+        },
+        {
+          "term": "aquí",
+          "meaning": "here (near the speaker)"
+        },
+        {
+          "term": "ahí",
+          "meaning": "there (near the listener / close by)"
+        },
+        {
+          "term": "allí",
+          "meaning": "over there (far from both)"
+        },
+        {
+          "term": "en casa",
+          "meaning": "at home (zero article!)"
+        },
+        {
+          "term": "en la oficina · en el hotel · en España",
+          "meaning": "at the office · at the hotel · in Spain"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the correct option: Yo ___ muy contento en Madrid.",
+      "options": [
+        "está",
+        "estoy",
+        "soy",
+        "estóy"
+      ],
+      "answer": 1,
+      "why": "Mood ('contento') and location take 'estar'; the yo form is 'estoy' with no tilde."
+    },
+    {
+      "prompt": "Choose the correct option: ¿Dónde ___ tus abuelos?",
+      "options": [
+        "estan",
+        "son",
+        "están",
+        "estáis"
+      ],
+      "answer": 2,
+      "why": "Location ('¿Dónde?') with a 3rd-person plural subject ('tus abuelos') requires 'están' with a mandatory tilde on 'á'."
+    },
+    {
+      "prompt": "Choose the correct option: Chicos, ¿___ listos? (Spain, to friends)",
+      "options": [
+        "estais",
+        "estáis",
+        "están",
+        "sois"
+      ],
+      "answer": 1,
+      "why": "'To be ready' is 'estar listo', and Spain's vosotros form always takes a tilde on 'á' → 'estáis' ('sois listos' would mean 'Are you clever?')."
+    },
+    {
+      "prompt": "Choose the correct option: Mi madre ___ en la oficina y mi padre ___ en casa.",
+      "options": [
+        "esta / esta",
+        "es / es",
+        "está / está",
+        "están / está"
+      ],
+      "answer": 2,
+      "why": "Both subjects are 3rd-person singular + location → 'está / está' with mandatory tildes."
+    },
+    {
+      "prompt": "Choose the correct option: Nosotros ___ un poco cansados.",
+      "options": [
+        "estámos",
+        "somos",
+        "estamos",
+        "estáis"
+      ],
+      "answer": 2,
+      "why": "Fatigue is a physical state requiring 'estar', and 'estamos' takes NO tilde (es-TA-mos)."
+    },
+    {
+      "prompt": "Choose the correct option: ¿Cómo ___ tú? (asking how someone is doing)",
+      "options": [
+        "estas",
+        "estás",
+        "eres",
+        "está"
+      ],
+      "answer": 1,
+      "why": "Asking 'tú' how they feel requires '¿Cómo estás tú?' with a tilde on 'á' ('¿Cómo eres?' asks about appearance/personality)."
+    },
+    {
+      "prompt": "Choose the correct pair of verbs: Kyiv ___ en Ucrania y ___ una ciudad muy bonita.",
+      "options": [
+        "es / está",
+        "está / es",
+        "es / es",
+        "está / está"
+      ],
+      "answer": 1,
+      "why": "Geographic location always requires 'estar' ('Kyiv está en Ucrania'), while classification and inherent description ('una ciudad muy bonita') take 'ser' ('es')."
+    },
+    {
+      "prompt": "What does 'Mi vecino está aburrido' mean compared to 'Mi vecino es aburrido'?",
+      "options": [
+        "'está aburrido' = he is boring; 'es aburrido' = he is bored",
+        "both sentences mean 'my neighbor is bored'",
+        "'está aburrido' = he is bored right now; 'es aburrido' = he is a boring person",
+        "'está aburrido' = he is ready; 'es aburrido' = he is clever"
+      ],
+      "answer": 2,
+      "why": "With 'estar', 'aburrido' expresses a temporary state ('he is bored'); with 'ser', it describes personality ('he is boring')."
+    }
+  ],
+  "mission": {
+    "title": "Module 04 Capstone Mission: Family Gathering in Seville",
+    "prompt": "You are at a family gathering hosted by your Spanish friend Javier in Seville. His aunt asks you to show a photo of your family on your phone, tell her about 3–4 close people, describe their appearance and personality, and say where they are and how they are doing. Write 8–10 connected sentences and deliver your presentation aloud.",
+    "criteria": [
+      "L10 (Family & Possessives): introduced 3–4 relatives using at least 3 possessives (mi/mis, nuestro/a/os/as, su/sus with zero articles!) and at least 1 possession phrase with de (e.g., el marido de mi hermana).",
+      "L11 (Appearance & Personality): used all 3 description patterns (ser + adjective, tener el pelo / los ojos + adjective, llevar gafas / barba / bigote) and at least 2 quantifiers (muy, bastante, un poco) with agreed post-noun adjectives.",
+      "L12 (ESTAR & SER vs ESTAR): accurately separated origin (ser de) from people and city location (estar en / en casa / en la oficina / aquí), used estar for moods, states, or marital status, and wrote every mandatory tilde (estás, está, estáis, están).",
+      "A1 Grammar Boundary: stuck strictly to taught verbs (ser, estar, tener, llamarse, apellidarse, dedicarse, descriptive llevar) — zero hay or untaught verbs (vivir, trabajar, estudiar, gustar)."
+    ]
+  }
+}

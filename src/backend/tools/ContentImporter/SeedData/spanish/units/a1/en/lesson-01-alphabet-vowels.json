@@ -1,366 +1,474 @@
 {
-  "place": "Seville, Spain",
+  "place": "Sevilla, España",
   "heroImage": "/images/cities/sevilla.webp",
-  "estimatedMinutes": 20,
-  "xpReward": 55,
+  "estimatedMinutes": 45,
+  "xpReward": 70,
   "objectives": [
-    "Recognize and name all 27 letters of the Spanish alphabet (including ñ)",
-    "Pronounce all 5 Spanish vowels cleanly with zero vowel reduction",
-    "Distinguish strong (open: a, e, o) from weak (closed: i, u) vowels",
-    "Spell your name and dictate an email address aloud in Spain"
+    "Recognize and accurately name all 27 letters of the modern Spanish alphabet (Real Academia Española — RAE standard).",
+    "Pronounce all 5 Spanish pure vowels <code>/a, e, i, o, u/</code> cleanly and consistently without English glides or schwa reduction.",
+    "Break transparent Spanish words into open syllables and read them aloud with an even, syllable-timed rhythm.",
+    "Spell aloud and decode spoken names, surnames, and email addresses using arroba (@), punto (.), guion (-), and guion bajo (_)."
   ],
   "letters": [
     {
-      "letter": "A",
+      "letter": "A a",
       "name": "a",
-      "word": "agua",
-      "translation": "water",
-      "note": "Pure open vowel, like 'a' in 'father' — never reduced to 'uh'."
-    },
-    {
-      "letter": "B",
-      "name": "be",
-      "word": "barco",
-      "translation": "boat",
-      "note": "In Spanish, B and V represent the exact same sound: crisp /b/ after a pause, softer /β/ between vowels."
-    },
-    {
-      "letter": "C",
-      "name": "ce",
       "word": "casa",
-      "translation": "house",
-      "note": "Hard /k/ before a, o, u. Before e or i in Spain, pronounced /θ/ like 'th' in 'think'."
+      "translation": "house, home",
+      "note": "<code>/a/</code> — pure open 'a' (like 'father'), never reduced to schwa."
     },
     {
-      "letter": "D",
+      "letter": "B b",
+      "name": "be",
+      "word": "libro",
+      "translation": "book",
+      "note": "<code>/be/</code> — bilabial 'b'; pronounced identically to 'v' inside words."
+    },
+    {
+      "letter": "C c",
+      "name": "ce",
+      "word": "café",
+      "translation": "coffee",
+      "note": "<code>/θe/</code> — in Spain, the letter name starts with interdental 'th' (as in 'think')."
+    },
+    {
+      "letter": "D d",
       "name": "de",
-      "word": "día",
-      "translation": "day",
-      "note": "Crisp dental /d/ at the start of a phrase; softens to /ð/ (like 'th' in 'this') between vowels."
+      "word": "radio",
+      "translation": "radio",
+      "note": "<code>/de/</code> — soft dental 'd' with the tongue tip against the upper teeth."
     },
     {
-      "letter": "E",
+      "letter": "E e",
       "name": "e",
-      "word": "eco",
-      "translation": "echo",
-      "note": "Short, pure 'eh' like 'e' in 'met', never gliding into 'ay'."
+      "word": "España",
+      "translation": "Spain",
+      "note": "<code>/e/</code> — crisp pure 'eh' (like 'met'), never sliding into 'ay'."
     },
     {
-      "letter": "F",
+      "letter": "F f",
       "name": "efe",
-      "word": "flor",
-      "translation": "flower",
-      "note": "Same as English 'f'."
+      "word": "foto",
+      "translation": "photo",
+      "note": "<code>/ˈefe/</code> — pronounced EH-feh, same crisp 'f' sound as English."
     },
     {
-      "letter": "G",
+      "letter": "G g",
       "name": "ge",
-      "word": "gato",
-      "translation": "cat",
-      "note": "Hard /g/ before a, o, u. Before e or i in Spain, strong throat /x/ (like 'ch' in Scottish 'loch')."
+      "word": "guion",
+      "translation": "hyphen",
+      "note": "<code>/xe/</code> — strong raspy 'heh' (like the 'ch' in Scottish 'loch' + 'eh')."
     },
     {
-      "letter": "H",
+      "letter": "H h",
       "name": "hache",
       "word": "hola",
       "translation": "hello",
-      "note": "Always completely silent! (Except in 'ch'.) 'Hola' is pronounced 'OH-lah'."
+      "note": "<code>/ˈatʃe/</code> — named AH-cheh, yet the letter is <mark>ALWAYS</mark> silent inside words!"
     },
     {
-      "letter": "I",
+      "letter": "I i",
       "name": "i",
-      "word": "isla",
-      "translation": "island",
-      "note": "Always pure 'ee' like 'machine' — never short 'i' as in 'sit'."
+      "word": "piano",
+      "translation": "piano",
+      "note": "<code>/i/</code> — short pure 'ee' (like 'machine'), never like 'sit' or 'eye'."
     },
     {
-      "letter": "J",
+      "letter": "J j",
       "name": "jota",
-      "word": "jardín",
-      "translation": "garden",
-      "note": "In Spain, a strong raspy /x/ from the back of the throat (like 'ch' in 'Bach')."
+      "word": "bajo",
+      "translation": "low (in guion bajo)",
+      "note": "<code>/ˈxota/</code> — HOH-tah, strong raspy <code>/x/</code> sound."
     },
     {
-      "letter": "K",
+      "letter": "K k",
       "name": "ka",
       "word": "kilo",
       "translation": "kilogram",
-      "note": "Hard /k/ sound. Appears mainly in loanwords (kilo, kilómetro)."
+      "note": "<code>/ka/</code> — appears mainly in international loanwords and foreign names."
     },
     {
-      "letter": "L",
+      "letter": "L l",
       "name": "ele",
       "word": "luna",
       "translation": "moon",
-      "note": "Clear light 'l' with the tongue tip touching behind the upper teeth."
+      "note": "<code>/ˈele/</code> — clear light 'l' produced near the front of the mouth."
     },
     {
-      "letter": "M",
+      "letter": "M m",
       "name": "eme",
-      "word": "mano",
-      "translation": "hand",
-      "note": "Same as English 'm'."
+      "word": "mapa",
+      "translation": "map",
+      "note": "<code>/ˈeme/</code> — clean bilabial 'm', pronounced EH-meh."
     },
     {
-      "letter": "N",
+      "letter": "N n",
       "name": "ene",
-      "word": "nube",
-      "translation": "cloud",
-      "note": "Same as English 'n'."
+      "word": "nombre",
+      "translation": "first name",
+      "note": "<code>/ˈene/</code> — plain 'n', completely distinct from the separate letter <code>ñ</code>."
     },
     {
-      "letter": "Ñ",
+      "letter": "Ñ ñ",
       "name": "eñe",
       "word": "niño",
-      "translation": "boy",
-      "note": "Its own 15th letter of the alphabet! Sounds like 'ny' in 'canyon' (España, año). Never replace with 'n'."
+      "translation": "boy, child",
+      "note": "<code>/ˈeɲe/</code> — Spain's unique 15th letter, smooth palatal <code>/ɲ/</code> (like 'ny' in 'canyon')."
     },
     {
-      "letter": "O",
+      "letter": "O o",
       "name": "o",
-      "word": "ojo",
-      "translation": "eye",
-      "note": "Short, pure 'oh' — never glides into 'ow' and never reduces in unstressed syllables."
+      "word": "oso",
+      "translation": "bear",
+      "note": "<code>/o/</code> — pure rounded 'oh', never gliding into English 'ow'."
     },
     {
-      "letter": "P",
+      "letter": "P p",
       "name": "pe",
-      "word": "pan",
-      "translation": "bread",
-      "note": "Unaspirated 'p' (no puff of air like in English 'pin')."
+      "word": "patata",
+      "translation": "potato",
+      "note": "<code>/pe/</code> — crisp unaspirated 'p' (like the 'p' in 'spin')."
     },
     {
-      "letter": "Q",
+      "letter": "Q q",
       "name": "cu",
       "word": "queso",
       "translation": "cheese",
-      "note": "Only appears in 'que' and 'qui': the 'u' is silent, pronounced /ke/, /ki/."
+      "note": "<code>/ku/</code> — appears in que and qui (covered systematically in Lesson 02)."
     },
     {
-      "letter": "R",
+      "letter": "R r",
       "name": "erre",
-      "word": "río",
-      "translation": "river",
-      "note": "Rolled trill /r/ at the start of a word; single quick tap /ɾ/ between vowels."
+      "word": "radio",
+      "translation": "radio",
+      "note": "<code>/ˈere/</code> — official RAE name since 2010 for the letter r."
     },
     {
-      "letter": "S",
+      "letter": "S s",
       "name": "ese",
-      "word": "sol",
-      "translation": "sun",
-      "note": "In central and northern Spain, pronounced with the tongue tip slightly raised (apical /s/)."
+      "word": "sopa",
+      "translation": "soup",
+      "note": "<code>/ˈese/</code> — crisp voiceless 's', pronounced EH-seh."
     },
     {
-      "letter": "T",
+      "letter": "T t",
       "name": "te",
-      "word": "taza",
-      "translation": "cup",
-      "note": "Dental, unaspirated 't' (tongue against the back of the upper teeth)."
+      "word": "tomate",
+      "translation": "tomato",
+      "note": "<code>/te/</code> — dental, unaspirated 't' with the tongue tip touching the upper teeth."
     },
     {
-      "letter": "U",
+      "letter": "U u",
       "name": "u",
-      "word": "uva",
-      "translation": "grape",
-      "note": "Pure 'oo' as in 'flute' (silent inside que/qui and gue/gui)."
+      "word": "uno",
+      "translation": "one",
+      "note": "<code>/u/</code> — short pure 'oo' (like 'flute'), never 'yoo'."
     },
     {
-      "letter": "V",
+      "letter": "V v",
       "name": "uve",
-      "word": "vino",
-      "translation": "wine",
-      "note": "Pronounced IDENTICALLY to Spanish B! Never bite your lower lip like English 'v'."
+      "word": "vocal",
+      "translation": "vowel",
+      "note": "<code>/ˈube/</code> — standard Spain name OO-beh; pronounced like 'b', never English 'v'!"
     },
     {
-      "letter": "W",
+      "letter": "W w",
       "name": "uve doble",
       "word": "wifi",
       "translation": "Wi-Fi",
-      "note": "Used only in foreign loanwords (wifi, web)."
+      "note": "<code>/ˈube ˈdoble/</code> — Spain standard name; appears mostly in loanwords."
     },
     {
-      "letter": "X",
+      "letter": "X x",
       "name": "equis",
       "word": "taxi",
       "translation": "taxi",
-      "note": "Usually /ks/ between vowels (taxi, examen); /s/ at the start of a word."
+      "note": "<code>/ˈekis/</code> — EH-kees, normally pronounced <code>/ks/</code> in words."
     },
     {
-      "letter": "Y",
-      "name": "ye / i griega",
-      "word": "yo",
-      "translation": "I",
-      "note": "Standalone 'y' ('and') sounds like 'ee'; before a vowel it sounds like a crisp 'y' (/ʝ/)."
+      "letter": "Y y",
+      "name": "ye",
+      "word": "yoga",
+      "translation": "yoga",
+      "note": "<code>/ʝe/</code> — official RAE name 'yeh' (the older name i griega is still widely heard)."
     },
     {
-      "letter": "Z",
+      "letter": "Z z",
       "name": "zeta",
-      "word": "zapato",
-      "translation": "shoe",
-      "note": "In Spain, always pronounced /θ/ like 'th' in 'think'."
+      "word": "zumo",
+      "translation": "juice",
+      "note": "<code>/ˈθeta/</code> — in Spain, starts with interdental 'th' (as in 'think'): THEH-tah."
     }
   ],
   "blocks": [
     {
       "kind": "alphabet",
-      "title": "The Spanish Alphabet (el abecedario): 27 Letters",
-      "notes": [
-        "Spanish is one of the most phonetic languages in the world: once you learn its letter-to-sound rules, you can read almost any word aloud accurately. The official Royal Spanish Academy (RAE) alphabet has 27 letters — the 26 Latin letters plus the iconic Ñ (eñe).",
-        "This course teaches modern European Spanish (Español de España / Castellano). Click any letter above to hear its example word and read its pronunciation tip. In IPA transcriptions, the mark ˈ sits directly before the stressed syllable."
-      ],
-      "callout": {
-        "tone": "culture",
-        "title": "Why Ñ Is a Letter, Not an Accent",
-        "body": "Ñ is its own 15th letter of the alphabet, not an 'n' with decoration! Dropping the tilde (la virgulilla) changes both sound and meaning — famously 'año' (year) vs 'ano' (anus). Always use the ñ key!"
-      },
+      "title": "The 27-Letter Spanish Alphabet (Spain RAE Standard)",
       "media": {
         "mediaKind": "image",
-        "url": "/images/lessons/a1-cafe-greetings.webp",
-        "caption": "Seville — the sunny starting point for your journey into Spanish",
-        "altText": "Illustration of a sunny café terrace in Seville"
-      }
-    },
-    {
-      "kind": "pronunciation",
-      "title": "Five Pure Vowels (las cinco vocales)",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Learning the official 27-letter Spanish alphabet on day one in class",
+        "altText": "Spanish language classroom with a world map in the background"
+      },
       "notes": [
-        "Spanish has only 5 vowel sounds: A, E, I, O, U. The single biggest upgrade for an English speaker's accent is keeping Spanish vowels SHORT and PURE — never turning them into diphthongs ('ay', 'oh-oo') and never reducing unstressed vowels to 'uh' (schwa).",
-        "Compare English 'solo' ('SOH-loh' with a glide) vs Spanish 'solo' (crisp 'SO-lo'), or English 'banana' ('buh-NA-nuh') vs Spanish 'banana' ('ba-NA-na', every 'a' identical!).",
-        "Spanish vowels fall into two groups: strong/open vowels (vocales abiertas: a, e, o) and weak/closed vowels (vocales cerradas: i, u). You will use this distinction in Lesson 3 for stress rules."
+        "The modern official Spanish alphabet (el alfabeto or el abecedario) has 27 letters: the 26 standard Latin letters plus one uniquely Spanish letter — Ñ / <code>ñ</code> (<code>eñe</code>). Since 2010, the Real Academia Española (RAE) established unified recommended letter names that serve as the standard across Spain. Knowing these names is essential from day one: whenever you check into a hotel, register at a language school, visit a clinic, or confirm a booking, you will almost certainly need to spell aloud (deletrear) your foreign name, surname, or email address.",
+        "Pay special attention to <code>ñ</code> (<code>eñe</code>): it represents a single smooth palatal nasal sound <code>/ɲ/</code> (like the 'ny' in 'canyon' or 'ni' in 'onion'). The wavy mark on top (~) is called a virgulilla. Never treat <code>ñ</code> as just an 'n with decoration' — dropping it creates a totally different word, such as mono ('monkey') vs <code>moño</code> ('hair bun') or <code>año</code> ('year') vs ano. All letter names in Spanish are grammatically feminine (la a, la be, la <code>eñe</code>), though we will cover gender and articles systematically in Lesson 06.",
+        "Before 2010, ch and ll were sometimes listed as separate entries, but under current RAE rules they are digraphs (<code>dígrafos</code>), not separate letters (we master their pronunciation in Lesson 02). In dictionaries, chico is filed under C and lluvia under L. The letters k and w rarely occur in native Spanish words and appear mostly in loanwords (kilo, wifi, web). Regional note: in parts of Latin America you may hear ve corta for v, doble ve for w, and i griega for y; in Spain the standard names are uve, uve doble, and ye.",
+        "Unlike English — where a single spelling pattern can have many unpredictable pronunciations ('though, through, tough') — Spanish is phonetically transparent. The biggest beginner trap for English speakers is slipping into English letter names ('ay, ee, eye, jay, jee, aitch') when spelling aloud. Lock in Spain's key names right away: c (ce <code>/θe/</code>), g (ge <code>/xe/</code>), h (hache), j (jota), <code>ñ</code> (<code>eñe</code>), v (uve), w (uve doble), x (equis), y (ye), and z (zeta <code>/ˈθeta/</code>)."
       ],
       "tables": [
         {
           "headers": [
-            "Vowel",
-            "Type",
-            "Example",
-            "Translation",
-            "Sound Guide"
+            "Letter",
+            "Spain Name (RAE)",
+            "IPA",
+            "Quick Pronunciation Guide"
           ],
           "rows": [
             [
-              "A",
-              "strong (abierta)",
-              "casa",
-              "house",
-              "KAH-sah (as in 'father')"
+              "C, c",
+              "ce",
+              "/θe/",
+              "In Spain: theh (like 'th' in 'think' + 'eh')"
             ],
             [
-              "E",
-              "strong (abierta)",
-              "mesa",
-              "table",
-              "MEH-sah (as in 'met')"
+              "G, g",
+              "ge",
+              "/xe/",
+              "Strong raspy heh (like Scottish 'loch' + 'eh')"
             ],
             [
-              "I",
-              "weak (cerrada)",
-              "isla",
-              "island",
-              "EES-lah (as in 'machine')"
+              "H, h",
+              "hache",
+              "/ˈatʃe/",
+              "AH-cheh (the letter is silent inside words!)"
             ],
             [
-              "O",
-              "strong (abierta)",
-              "solo",
-              "alone / only",
-              "SO-lo (pure, no 'w' glide)"
+              "J, j",
+              "jota",
+              "/ˈxota/",
+              "HOH-tah (strong raspy /x/)"
             ],
             [
-              "U",
-              "weak (cerrada)",
-              "luna",
-              "moon",
-              "LOO-nah (as in 'flute')"
+              "Ñ, ñ",
+              "eñe",
+              "/ˈeɲe/",
+              "EH-nyeh (unique Spanish letter /ɲ/)"
+            ],
+            [
+              "R, r",
+              "erre",
+              "/ˈere/",
+              "EH-rreh (official RAE name since 2010)"
+            ],
+            [
+              "V, v",
+              "uve",
+              "/ˈube/",
+              "OO-beh (pronounced like 'b', never English 'v'!)"
+            ],
+            [
+              "W, w",
+              "uve doble",
+              "/ˈube ˈdoble/",
+              "OO-beh DOH-bleh (Spain standard)"
+            ],
+            [
+              "X, x",
+              "equis",
+              "/ˈekis/",
+              "EH-kees (as in taxi)"
+            ],
+            [
+              "Y, y",
+              "ye",
+              "/ʝe/",
+              "yeh (older name i griega is still widely understood)"
+            ],
+            [
+              "Z, z",
+              "zeta",
+              "/ˈθeta/",
+              "In Spain: THEH-tah ('th' in 'think' + 'eh-tah')"
             ]
           ],
           "readingColumns": [
-            2
+            0,
+            1
           ]
         }
       ],
       "examples": [
         [
-          "casa",
-          "house",
-          "KAH-sah",
-          "ˈkasa"
+          "M-A-P-A: eme – a – pe – a",
+          "'map' spelled aloud",
+          "",
+          "/ˈmapa/"
         ],
         [
-          "mesa",
-          "table",
-          "MEH-sah",
-          "ˈmesa"
+          "N-I-Ñ-O: ene – i – eñe – o",
+          "'boy / child' spelled aloud",
+          "",
+          "/ˈniɲo/"
         ],
         [
-          "agua",
-          "water",
-          "AH-gwah",
-          "ˈaɣwa"
+          "E-S-P-A-Ñ-A: e – ese – pe – a – eñe – a",
+          "'Spain' spelled aloud",
+          "",
+          "/esˈpaɲa/"
         ],
         [
-          "España",
-          "Spain",
-          "ehs-PAH-nyah",
-          "esˈpaɲa"
-        ],
-        [
-          "hola",
-          "hello",
-          "OH-lah",
-          "ˈola"
+          "T-A-X-I: te – a – equis – i",
+          "'taxi' spelled aloud",
+          "",
+          "/ˈtaksi/"
         ]
       ],
       "callout": {
         "tone": "warning",
-        "title": "English-Speaker Trap: No Schwa ('uh')!",
-        "body": "English naturally weakens unstressed vowels into 'uh' (e.g., 'to-MAH-tuh'). In Spanish, every single vowel keeps its full crisp sound: 'tomate' is strictly 'to-MAH-teh'."
+        "title": "Watch Out: Ñ Is Its Own Letter!",
+        "body": "The Spanish alphabet has 27 letters. The wavy mark over <code>ñ</code> (virgulilla) makes it a completely separate letter (<code>eñe</code>, <code>/ɲ/</code>) from n (ene). Also remember Spain's key letter names: V is uve (<code>/ˈube/</code>), and in words b and v sound identical."
       }
     },
     {
-      "kind": "vocabulary",
-      "title": "Spelling Names & Email Addresses (deletrear)",
+      "kind": "pronunciation",
+      "title": "The 5 Pure Vowels & Syllable Rhythm",
       "notes": [
-        "In Spain you will quickly need to spell your name, surname, or email address — at a hotel, bank, pharmacy, or language school. The verb for spelling letter-by-letter is 'deletrear'.",
-        "For email addresses, learn four essential symbols: @ — arroba, . — punto, - — guion, _ — guion bajo. Because B and V sound identical in Spanish, Spaniards clarify them with cities: 'be de Barcelona' or 'uve de Valencia'."
+        "Spanish has exactly 5 vowel letters (<code>a</code>, <code>e</code>, <code>i</code>, <code>o</code>, <code>u</code>) and exactly 5 pure vowel sounds (<code>/a, e, i, o, u/</code>). Every vowel keeps the exact same short, crisp, tense quality whether it is stressed or unstressed. Mastering these 5 pure vowels is the single fastest way to build a clear, natural Spanish accent.",
+        "Hold your lips and tongue steady from start to finish of every vowel so no off-glide sneaks in at the end. Spanish is also a syllable-timed language that strongly favors open <code>consonant + vowel</code> (CV) syllables, giving words an even metronome-like rhythm: ca-sa, ma-pa, to-ma-te, pa-ta-ta, fo-to. Adjacent weak vowels (i, u) combine smoothly with strong vowels (<code>a</code>, <code>e</code>, <code>o</code>) into one syllable (pia-no, ra-dio, guion), while two strong vowels form separate syllables (te-a-tro).",
+        "English has more than a dozen vowel sounds and heavily reduces unstressed syllables to schwa (/ə/). Avoid the two classic English-speaker traps: turning e into 'ay' (/eɪ/) or o into 'ow' (/oʊ/) — never say 'foh-tow' for foto or 'may-sah' for mesa — and reducing unstressed vowels to 'uh' (never say 'puh-TAH-tuh' for patata or 'tuh-MAH-tuh' for tomate). Keep every vowel pure: <code>/ˈfoto/</code>, <code>/ˈmesa/</code>, <code>/paˈtata/</code>, <code>/toˈmate/</code>.",
+        "One quick preview for later: the letter u is silent in a few specific combinations (que, qui, gue, gui — such as queso and guitarra). We will cover all position-dependent consonant rules and word stress systematically in Lesson 02."
       ],
       "tables": [
         {
           "headers": [
-            "Symbol / Phrase",
+            "Vowel",
+            "IPA",
+            "Articulation Guide",
+            "Syllable Examples"
+          ],
+          "rows": [
+            [
+              "A, a",
+              "/a/",
+              "Open, crisp 'a' (like 'father', never 'cat' or 'make')",
+              "ca-sa, ma-pa, pa-ta-ta"
+            ],
+            [
+              "E, e",
+              "/e/",
+              "Crisp pure 'eh' (like 'met', never sliding into 'ay')",
+              "me-sa, ca-fé, te-le"
+            ],
+            [
+              "I, i",
+              "/i/",
+              "Short crisp 'ee' (like 'machine', never like 'sit')",
+              "ta-xi, li-bro, pia-no"
+            ],
+            [
+              "O, o",
+              "/o/",
+              "Pure rounded 'oh' cut short, never 'ow' or 'uh'",
+              "fo-to, so-pa, to-ma-te, o-so"
+            ],
+            [
+              "U, u",
+              "/u/",
+              "Crisp rounded 'oo' (like 'flute', never 'yoo' or 'uh')",
+              "lu-na, me-nú, u-no"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "ca-sa",
+          "house (two open syllables, both 'a' pure /a/)",
+          "",
+          "/ˈkasa/"
+        ],
+        [
+          "fo-to",
+          "photo (both 'o' crisp /o/, no off-glide 'ow')",
+          "",
+          "/ˈfoto/"
+        ],
+        [
+          "to-ma-te",
+          "tomato (even three-syllable rhythm, no schwa)",
+          "",
+          "/toˈmate/"
+        ],
+        [
+          "pa-ta-ta",
+          "potato (Spain standard; three pure /a/ sounds)",
+          "",
+          "/paˈtata/"
+        ],
+        [
+          "me-nú",
+          "menu (stressed on the final syllable ú)",
+          "",
+          "/meˈnu/"
+        ],
+        [
+          "ca-fé",
+          "coffee (accent mark ´ marks final-syllable stress)",
+          "",
+          "/kaˈfe/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "The Golden 5-Vowel Rule",
+        "body": "5 vowel letters = 5 pure, unchanging sounds (<code>/a, e, i, o, u/</code>). No schwa /ə/, no English glides ('ay' or 'ow'), and equal timing across open syllables."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Spelling Names & Email Addresses Aloud (arroba, punto, guion)",
+      "notes": [
+        "When giving your email address, username, or compound surname at a language school, hotel, or shop in Spain, four essential symbol words work alongside the 27 letter names: arroba (@), punto (.), guion (-), and guion bajo (_). To clarify letter case if needed, add <code>mayúscula</code> (uppercase) or <code>minúscula</code> (lowercase); for doubled letters, use doble (for example, doble eme = mm).",
+        "Follow a steady three-step pattern: spell the first part letter by letter, clearly name the symbol (punto, guion, or guion bajo), then say arroba (@), spell the domain letter by letter (such as e – equis – a – eme – pe – ele – e), say punto (.), and finish with the ending (ce – o – eme for .com or e – ese for .es).",
+        "RAE spelling note: since 2010, guion is written without a written accent mark (not <code>guión</code>) because it is treated as a single-syllable word (<code>/ˈɡjon/</code>). Avoid slipping into English 'at' or 'dot' mid-dictation — always use arroba (@) and punto (.)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Symbol",
             "Spanish",
-            "Meaning"
+            "IPA",
+            "English Meaning"
           ],
           "rows": [
             [
               "@",
               "arroba",
-              "'at' symbol in emails"
+              "/aˈroba/",
+              "at sign (@)"
             ],
             [
               ".",
               "punto",
-              "dot / period"
+              "/ˈpunto/",
+              "dot / period (.)"
             ],
             [
               "-",
               "guion",
-              "hyphen / dash"
+              "/ˈɡjon/",
+              "hyphen / dash (-)"
             ],
             [
               "_",
               "guion bajo",
-              "underscore"
-            ],
-            [
-              "B / V",
-              "be de Barcelona / uve de Valencia",
-              "clarifying B vs V aloud"
-            ],
-            [
-              "Phrase",
-              "¿Cómo se escribe?",
-              "How do you spell it?"
+              "/ˈɡjon ˈbaxo/",
+              "underscore (_)"
             ]
           ],
           "readingColumns": [
@@ -370,400 +478,551 @@
       ],
       "examples": [
         [
-          "¿Cómo se escribe tu nombre?",
-          "How do you spell your name?",
-          "KO-mo seh ehs-KREE-beh too NOHM-breh",
-          "ˈkomo se esˈkɾiβe tu ˈnombɾe"
+          "ana.sol@example.com → a – ene – a – punto – ese – o – ele – arroba – e – equis – a – eme – pe – ele – e – punto – ce – o – eme",
+          "Spelling an address with a dot (punto) and at sign (arroba)",
+          "",
+          ""
         ],
         [
-          "Con be de Barcelona.",
-          "With B as in Barcelona.",
-          "kohn beh deh bahr-theh-LO-nah",
-          "kom be ðe βaɾθeˈlona"
+          "leo-mapa@example.es → ele – e – o – guion – eme – a – pe – a – arroba – e – equis – a – eme – pe – ele – e – punto – e – ese",
+          "Spelling an address with a hyphen (guion) and Spain domain .es",
+          "",
+          ""
         ],
         [
-          "ana.lopez arroba correo punto es",
-          "ana.lopez@correo.es",
-          "AH-nah POON-to LO-pehth ah-RRO-bah ko-RREH-o POON-to ehs",
-          "ˈana ˈpunto ˈlopeθ aˈroβa koˈreo ˈpunto es"
-        ],
-        [
-          "Un momento, por favor.",
-          "One moment, please.",
-          "oon mo-MEHN-to por fah-BOR",
-          "um moˈmento poɾ faˈβoɾ"
+          "nina_foto@example.com → ene – i – ene – a – guion bajo – efe – o – te – o – arroba – e – equis – a – eme – pe – ele – e – punto – ce – o – eme",
+          "Spelling an address with an underscore (guion bajo)",
+          "",
+          ""
         ]
       ],
       "callout": {
-        "tone": "tip",
-        "title": "Letter Names in Spain",
-        "body": "In Spain, V is called 'uve' (not 've corta', which you may hear in parts of Latin America) and W is 'uve doble'. Y is usually 'ye' or 'i griega'."
+        "tone": "culture",
+        "title": "Where Does the Word arroba Come From?",
+        "body": "While English calls @ 'at', Spanish arroba comes from an old Spanish unit of weight of Arabic origin (ar-rub') that merchants abbreviated with a symbol remarkably similar to today's @ sign."
       }
     },
     {
       "kind": "dialogue",
-      "title": "Live Dialogue: Registering at a Language School in Seville",
+      "title": "Micro-Scenes at a Language School Reception in Spain",
       "notes": [
-        "Read this short front-desk exchange in Seville. Notice how spelling a name and dictating an email address work naturally in everyday Spanish."
+        "See how the alphabet and email dictation symbols work in real life from day one in Spain. In these two reception micro-scenes, students Olena and Daniel register their details. Words like <code>¡Hola!</code> (silent h), Por favor, Gracias, Sí, and <code>¡Perfecto!</code> appear strictly as fixed politeness formulas — we will master full reading rules in Lesson 02 and full greetings in Lesson 03.",
+        "Notice two helpful phonetic details: correo <code>electrónico</code> (<code>/koˈreo elekˈtroniko/</code>, 'email') showcases crisp vowels o-e-o; <code>país</code> (<code>/paˈis/</code>, 'country') splits into two syllables pa-ís thanks to the accent on <code>í</code>; and the short word o means 'or' (<code>/o/</code>)."
       ],
       "dialogue": [
         {
           "speaker": "Recepcionista",
-          "target": "¡Hola! Buenos días. ¿Cómo te llamas?",
-          "translation": "Hello! Good morning. What is your name?",
-          "note": "Language schools in Spain typically use informal 'tú' with students."
+          "target": "¡Hola! Nombre, por favor.",
+          "translation": "Hello! First name, please.",
+          "note": "In <code>¡Hola!</code>, the letter h is silent (<code>/ˈola/</code>)."
         },
         {
           "speaker": "Olena",
-          "target": "¡Hola! Me llamo Olena.",
-          "translation": "Hello! My name is Olena.",
-          "note": "The 'h' in 'hola' is completely silent: [OH-lah]."
+          "target": "Olena.",
+          "translation": "Olena.",
+          "note": "Crisp vowels o – e – a with zero schwa reduction."
         },
         {
           "speaker": "Recepcionista",
-          "target": "¿Cómo se escribe tu nombre?",
-          "translation": "How do you spell your name?",
-          "note": "Literally: 'How is your name written?'"
+          "target": "¿O – ele – e – ene – a?",
+          "translation": "O – L – E – N – A?",
+          "note": "Confirming spelling aloud; inverted ¿ opens a question."
         },
         {
           "speaker": "Olena",
-          "target": "O, ele, e, ene, a: Olena.",
-          "translation": "O, L, E, N, A: Olena.",
-          "note": "Every vowel stays short and crisp."
+          "target": "Sí: o – ele – e – ene – a.",
+          "translation": "Yes: o – ele – e – ene – a.",
+          "note": "Sí ('yes') always carries a written accent mark."
         },
         {
           "speaker": "Recepcionista",
-          "target": "Perfecto. ¿Y tu correo electrónico?",
-          "translation": "Great. And your email address?",
-          "note": "correo electrónico = email."
+          "target": "Gracias. ¿País?",
+          "translation": "Thank you. Country?",
+          "note": "pa-ís splits into two crisp syllables (<code>/paˈis/</code>)."
         },
         {
           "speaker": "Olena",
-          "target": "olena punto k arroba correo punto es.",
-          "translation": "olena.k@correo.es.",
-          "note": "punto (.), arroba (@)."
+          "target": "Ucrania: u – ce – erre – a – ene – i – a.",
+          "translation": "Ukraine: u – ce – erre – a – ene – i – a.",
+          "note": "Spain RAE names: C = ce (<code>/θe/</code>), R = erre."
         },
         {
           "speaker": "Recepcionista",
-          "target": "¿Con uve o con be?",
-          "translation": "With a V or with a B?",
-          "note": "Necessary because B and V sound identical!"
+          "target": "¡Perfecto! Correo electrónico, por favor.",
+          "translation": "Perfect! Email address, please.",
+          "note": "Micro-scene 2 begins: spelling an email address aloud."
         },
         {
-          "speaker": "Olena",
-          "target": "Sin uve ni be, solo ka. ¡Gracias!",
-          "translation": "No V or B, just K. Thank you!",
-          "note": "Short, clear, and polite."
+          "speaker": "Daniel",
+          "target": "dani-foto@example.es — de – a – ene – i – guion – efe – o – te – o – arroba – e – equis – a – eme – pe – ele – e – punto – e – ese.",
+          "translation": "dani-foto@example.es — de – a – ene – i – hyphen – efe – o – te – o – at – e – equis – a – eme – pe – ele – e – dot – e – ese.",
+          "note": "Uses all three core symbols: guion (-), arroba (@), punto (.)."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿Guion o guion bajo?",
+          "translation": "Hyphen or underscore?",
+          "note": "o = 'or' (<code>/o/</code>)."
+        },
+        {
+          "speaker": "Daniel",
+          "target": "Guion. Sí, perfecto. Gracias.",
+          "translation": "Hyphen. Yes, perfect. Thank you.",
+          "note": "guion takes no written accent mark under current RAE rules."
         }
-      ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Lesson 01 Scope Reminder",
+        "body": "Polite words such as <code>¡Hola!</code>, Por favor, Gracias, Correo <code>electrónico</code>, and País are treated as ready-made labels here. Position-dependent consonants (c/z, g/j, h, r/rr), stress rules, and ¿? / ¡! come next in Lesson 02, and full greetings in Lesson 03."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Core Transparent Words for Vowel Practice",
+      "notes": [
+        "This table gathers your first transparent words with IPA transcriptions and syllable breaks. Articles (el) and (la) appear in parentheses purely as passive dictionary gender markers — we will study noun gender and articles systematically in Lesson 06. Right now, focus on pure vowels, steady open-syllable rhythm, and spelling each word aloud."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish",
+            "English",
+            "IPA",
+            "Syllables"
+          ],
+          "rows": [
+            [
+              "¡Hola!",
+              "Hello! / Hi!",
+              "/ˈola/",
+              "ho-la (silent h)"
+            ],
+            [
+              "(la) casa",
+              "house, home",
+              "/ˈkasa/",
+              "ca-sa"
+            ],
+            [
+              "(el) mapa",
+              "map",
+              "/ˈmapa/",
+              "ma-pa"
+            ],
+            [
+              "(la) foto",
+              "photo",
+              "/ˈfoto/",
+              "fo-to"
+            ],
+            [
+              "(el) café",
+              "coffee",
+              "/kaˈfe/",
+              "ca-fé"
+            ],
+            [
+              "(el) taxi",
+              "taxi",
+              "/ˈtaksi/",
+              "ta-xi"
+            ],
+            [
+              "(el) menú",
+              "menu",
+              "/meˈnu/",
+              "me-nú"
+            ],
+            [
+              "(la) sopa",
+              "soup",
+              "/ˈsopa/",
+              "so-pa"
+            ],
+            [
+              "(el) tomate",
+              "tomato",
+              "/toˈmate/",
+              "to-ma-te"
+            ],
+            [
+              "(la) patata",
+              "potato (Spain)",
+              "/paˈtata/",
+              "pa-ta-ta"
+            ],
+            [
+              "(el) piano",
+              "piano",
+              "/ˈpjano/",
+              "pia-no"
+            ],
+            [
+              "(la) radio",
+              "radio",
+              "/ˈradjo/",
+              "ra-dio"
+            ],
+            [
+              "(el) sofá",
+              "sofa, couch",
+              "/soˈfa/",
+              "so-fá"
+            ],
+            [
+              "(la) luna",
+              "moon",
+              "/ˈluna/",
+              "lu-na"
+            ],
+            [
+              "(la) mesa",
+              "table",
+              "/ˈmesa/",
+              "me-sa"
+            ],
+            [
+              "(el) libro",
+              "book",
+              "/ˈlibro/",
+              "li-bro"
+            ],
+            [
+              "(el) niño",
+              "boy, child",
+              "/ˈniɲo/",
+              "ni-ño (letter ñ)"
+            ],
+            [
+              "España",
+              "Spain",
+              "/esˈpaɲa/",
+              "Es-pa-ña (letter ñ)"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Spain Standard Vocabulary Note",
+        "body": "Notice patata ('potato') — this is the standard Spain word (Latin America commonly uses papa) and a great drill for three identical pure <code>/a/</code> vowels: pa-ta-ta."
+      }
     }
   ],
   "practice": {
     "words": [
-      "España",
-      "hola",
+      "¡Hola!",
       "casa",
-      "mesa",
-      "agua",
-      "vino",
+      "mapa",
+      "foto",
+      "café",
+      "tomate",
+      "patata",
       "niño",
-      "año",
-      "sol",
-      "luna",
-      "queso",
-      "zapato",
+      "España",
       "arroba",
       "punto",
-      "gracias"
+      "guion"
     ],
     "gaps": [
       {
-        "prompt": "The official Spanish alphabet has ___ letters (write the number).",
-        "solution": "27",
+        "prompt": "Decode the spoken spelling: eme – a – pe – a → ___",
+        "solution": "mapa",
         "accepted": [
-          "veintisiete"
+          "Mapa"
         ],
-        "hint": "26 standard Latin letters + Spain's signature letter ñ.",
-        "explanation": "The official RAE alphabet has 27 letters (including ñ)."
+        "hint": "eme = m, pe = p.",
+        "explanation": "eme (m) + <code>a + pe </code>(p) + a spells mapa ('map')."
       },
       {
-        "prompt": "The 15th letter of the Spanish alphabet in Espa___a.",
-        "solution": "ñ",
-        "hint": "Use the special-character toolbar above.",
-        "explanation": "Ñ (eñe) is a distinct letter pronounced like 'ny' in 'canyon': España."
-      },
-      {
-        "prompt": "Hello in Spanish: ___ (starts with a silent letter!).",
-        "solution": "hola",
+        "prompt": "Decode the spoken spelling: te – a – equis – i → ___",
+        "solution": "taxi",
         "accepted": [
-          "¡hola!",
-          "Hola"
+          "Taxi"
         ],
-        "hint": "It begins with the silent letter h.",
-        "explanation": "'Hola' is always spelled with an initial silent h."
+        "hint": "Remember which letter is called equis.",
+        "explanation": "te (t) + <code>a + equis </code>(x) + i spells taxi."
       },
       {
-        "prompt": "How do you spell your name? — ¿Cómo se ___ tu nombre?",
-        "solution": "escribe",
-        "hint": "Literally 'is written' — from the spelling table.",
-        "explanation": "'¿Cómo se escribe...?' is the standard way to ask how to spell something."
+        "prompt": "Decode the spoken spelling: ele – u – ene – a → ___",
+        "solution": "luna",
+        "accepted": [
+          "Luna"
+        ],
+        "hint": "ele = l, ene = n.",
+        "explanation": "ele (l) + u + ene (n) + a spells luna ('moon')."
       },
       {
-        "prompt": "The @ symbol in a Spanish email address is called ___.",
-        "solution": "arroba",
-        "hint": "Starts with a- and has a double rr.",
-        "explanation": "In Spanish, @ is always read aloud as 'arroba'."
+        "prompt": "Decode the spoken spelling (with a stress mark on the last letter): ese – o – efe – a → ___",
+        "solution": "sofá",
+        "accepted": [
+          "Sofá"
+        ],
+        "hint": "ese = s, efe = f; include the acute accent on the final <code>á</code>.",
+        "explanation": "ese (s) + o + efe (f) + <code>á</code> spells <code>sofá</code> ('sofa')."
       },
       {
-        "prompt": "The dot (.) in an email address is called ___.",
-        "solution": "punto",
-        "hint": "Related to the English word 'point'.",
-        "explanation": "'Punto' means dot/period in email and web addresses."
+        "prompt": "Write the email address: a – ene – a – punto – ese – o – ele – arroba – e – equis – a – eme – pe – ele – e – punto – ce – o – eme → ___",
+        "solution": "ana.sol@example.com",
+        "hint": "Check the symbols: punto = dot (.), arroba = at sign (@).",
+        "explanation": "a-n-<code>a + punto </code>(.) + s-o-l + arroba (@) + e-x-a-m-p-l-e + punto (.) + c-o-m = ana.sol@example.com."
       },
       {
-        "prompt": "In Spain, the letter V is named ___.",
-        "solution": "uve",
-        "hint": "Three letters starting with u-.",
-        "explanation": "In European Spanish, V is called 'uve' (and W is 'uve doble')."
-      },
-      {
-        "prompt": "The three strong (open) vowels are a, e, and ___.",
-        "solution": "o",
-        "hint": "Which other vowel is open? (i and u are weak/closed.)",
-        "explanation": "Strong/open vowels: a, e, o. Weak/closed vowels: i, u."
+        "prompt": "Write the email address: eme – a – erre – guion bajo – te – o – eme – a – te – e – arroba – e – equis – a – eme – pe – ele – e – punto – e – ese → ___",
+        "solution": "mar_tomate@example.es",
+        "hint": "Watch closely: guion bajo is underscore (_), not hyphen (-).",
+        "explanation": "m-a-r + guion bajo (_) + t-o-m-a-t-e + arroba (@) + e-x-a-m-p-l-e + punto (.) + e-s = mar_tomate@example.es."
       }
     ],
     "translations": [
       {
-        "prompt": "How do you spell your name?",
-        "solution": "¿Cómo se escribe tu nombre?",
+        "prompt": "at sign (the @ symbol in an email address)",
+        "solution": "arroba",
         "accepted": [
-          "Como se escribe tu nombre"
+          "la arroba"
         ],
-        "hint": "Use the pattern '¿Cómo se escribe...?'",
-        "explanation": "'¿Cómo se escribe tu nombre?' literally means 'How is your name written?'"
+        "hint": "Do not use the English word 'at' when spelling in Spanish.",
+        "explanation": "In Spanish, the @ symbol is always called arroba (<code>/aˈroba/</code>)."
       },
       {
-        "prompt": "Hello! My name is Olena.",
-        "solution": "¡Hola! Me llamo Olena.",
+        "prompt": "underscore (the _ symbol)",
+        "solution": "guion bajo",
         "accepted": [
-          "Hola, me llamo Olena"
+          "el guion bajo"
         ],
-        "hint": "Remember the silent h in 'hola'.",
-        "explanation": "'¡Hola!' (hello) + 'Me llamo...' (my name is...)."
+        "hint": "Combines the word for hyphen (no accent mark) + bajo.",
+        "explanation": "Hyphen (-) is guion, and underscore (_) is guion bajo."
       },
       {
-        "prompt": "One moment, please.",
-        "solution": "Un momento, por favor.",
-        "hint": "Combine 'un momento' and 'por favor'.",
-        "explanation": "'Un momento, por favor' is a polite way to ask someone to wait a second."
-      },
-      {
-        "prompt": "With B as in Barcelona.",
-        "solution": "Con be de Barcelona.",
+        "prompt": "potato (Spain standard)",
+        "solution": "patata",
         "accepted": [
-          "Con b de Barcelona"
+          "la patata"
         ],
-        "hint": "Pattern: 'Con + letter name + de + city'.",
-        "explanation": "Because B and V sound alike, Spaniards clarify with 'con be de Barcelona'."
+        "hint": "Three open syllables with pure <code>/a/</code> vowels.",
+        "explanation": "In Spain, the standard word for potato is patata (<code>/paˈtata/</code>)."
       },
       {
-        "prompt": "Water and bread.",
-        "solution": "Agua y pan.",
-        "hint": "The word for 'and' is just the single letter 'y'.",
-        "explanation": "'Agua' (water) + 'y' (and) + 'pan' (bread)."
-      },
-      {
-        "prompt": "House and garden.",
-        "solution": "Casa y jardín.",
+        "prompt": "boy / child (with the unique Spanish letter)",
+        "solution": "niño",
         "accepted": [
-          "Casa y jardin"
+          "el niño"
         ],
-        "hint": "Recall the alphabet words for C and J.",
-        "explanation": "'Casa' (house) and 'jardín' (garden, with an accent on í)."
+        "hint": "Be sure to use the letter <code>ñ</code> (<code>eñe</code>).",
+        "explanation": "<code>niño</code> (<code>/ˈniɲo/</code>) contains the letter <code>ñ</code>, pronounced <code>/ɲ/</code>."
       },
       {
-        "prompt": "Sun and moon.",
-        "solution": "Sol y luna.",
-        "hint": "Recall the alphabet words for S and L.",
-        "explanation": "'Sol' (sun) and 'luna' (moon)."
+        "prompt": "Spain",
+        "solution": "España",
+        "hint": "Starts with capital E and includes <code>ñ</code>.",
+        "explanation": "España (<code>/esˈpaɲa/</code>) is spelled with the unique Spanish letter <code>ñ</code>."
       },
       {
-        "prompt": "Thank you!",
-        "solution": "¡Gracias!",
+        "prompt": "Hello!",
+        "solution": "¡Hola!",
         "accepted": [
-          "Gracias"
+          "Hola",
+          "Hola!"
         ],
-        "hint": "One of the core politeness words from the dialogue.",
-        "explanation": "'Gracias' = thank you. In Spain, c before i sounds like 'th' (/θ/)."
+        "hint": "Starts with a silent h (hache) and an opening inverted ¡.",
+        "explanation": "<code>¡Hola!</code> (<code>/ˈola/</code>) is the universal greeting, pronounced with a silent h."
       }
     ]
   },
   "reviewLists": [
     {
-      "title": "Key Alphabet Words",
+      "title": "Key Alphabet Names & Dictation Symbols",
       "items": [
         {
-          "term": "el agua",
-          "meaning": "water"
+          "term": "Ñ, ñ — eñe (/ˈeɲe/)",
+          "meaning": "unique 15th letter of the Spanish alphabet (/ɲ/)"
         },
         {
-          "term": "la casa",
-          "meaning": "house"
+          "term": "V, v — uve (/ˈube/)",
+          "meaning": "Spain RAE name for V; sounds like 'b' in words"
         },
         {
-          "term": "la mesa",
-          "meaning": "table"
+          "term": "W, w — uve doble",
+          "meaning": "standard Spain name for W"
         },
         {
-          "term": "España",
-          "meaning": "Spain"
+          "term": "H, h — hache (/ˈatʃe/)",
+          "meaning": "name of H (always silent inside words)"
         },
         {
-          "term": "el niño",
-          "meaning": "boy"
+          "term": "J, j — jota (/ˈxota/)",
+          "meaning": "name of J (strong raspy /x/)"
         },
         {
-          "term": "el año",
-          "meaning": "year"
+          "term": "X, x — equis (/ˈekis/)",
+          "meaning": "name of X (as in taxi)"
         },
         {
-          "term": "el vino",
-          "meaning": "wine"
+          "term": "Y, y — ye (/ʝe/)",
+          "meaning": "official name of Y (older name: i griega)"
         },
         {
-          "term": "el queso",
-          "meaning": "cheese"
+          "term": "arroba (@)",
+          "meaning": "at sign in email addresses"
+        },
+        {
+          "term": "punto (.)",
+          "meaning": "dot / period in email addresses"
+        },
+        {
+          "term": "guion (-) / guion bajo (_)",
+          "meaning": "hyphen / underscore"
         }
       ]
     },
     {
-      "title": "Spelling & Email Phrases",
+      "title": "Transparent Words for Pure Vowels",
       "items": [
         {
-          "term": "¿Cómo se escribe?",
-          "meaning": "How do you spell it?"
+          "term": "¡Hola! (/ˈola/)",
+          "meaning": "Hello! / Hi!"
         },
         {
-          "term": "deletrear",
-          "meaning": "to spell aloud"
+          "term": "(la) casa (/ˈkasa/)",
+          "meaning": "house, home"
         },
         {
-          "term": "arroba (@)",
-          "meaning": "at sign in emails"
+          "term": "(el) mapa (/ˈmapa/)",
+          "meaning": "map"
         },
         {
-          "term": "punto (.)",
-          "meaning": "dot / period"
+          "term": "(la) foto (/ˈfoto/)",
+          "meaning": "photo (two pure /o/ vowels)"
         },
         {
-          "term": "guion (-)",
-          "meaning": "hyphen / dash"
+          "term": "(el) café (/kaˈfe/)",
+          "meaning": "coffee"
         },
         {
-          "term": "be de Barcelona / uve de Valencia",
-          "meaning": "clarifying B vs V"
+          "term": "(el) tomate (/toˈmate/)",
+          "meaning": "tomato (three crisp pure vowels)"
+        },
+        {
+          "term": "(la) patata (/paˈtata/)",
+          "meaning": "potato (Spain standard)"
+        },
+        {
+          "term": "(el) niño (/ˈniɲo/)",
+          "meaning": "boy, child"
+        },
+        {
+          "term": "España (/esˈpaɲa/)",
+          "meaning": "Spain"
+        },
+        {
+          "term": "(el) nombre (/ˈnombre/)",
+          "meaning": "first name"
         }
       ]
     }
   ],
   "questions": [
     {
-      "prompt": "How many letters are in the official Spanish alphabet (RAE)?",
+      "prompt": "What is the official Spanish name of the letter Ñ?",
       "options": [
-        "26",
-        "27",
-        "29",
-        "30"
+        "ene",
+        "eñe",
+        "eme",
+        "ye"
       ],
       "answer": 1,
-      "why": "The official RAE alphabet has 27 letters: the 26 Latin letters plus ñ (ch and ll are digraphs, not separate letters)."
+      "why": "The letter Ñ/ñ is uniquely named eñe (/ˈeɲe/). Option ene is plain N, eme is M, and ye is Y."
     },
     {
-      "prompt": "How is the letter H pronounced in 'hola'?",
+      "prompt": "What is the official name of the letter V in Spain (RAE standard)?",
       "options": [
-        "Like English 'h' in 'hat'",
-        "Like 'k'",
-        "It is completely silent",
-        "Like 'y'"
+        "be",
+        "ve doble",
+        "uve",
+        "u"
       ],
       "answer": 2,
-      "why": "Spanish H is always silent (except in 'ch'), so 'hola' is pronounced [OH-lah]."
+      "why": "In Spain, the official RAE name for V is uve (/ˈube/). Option be is B, u is the vowel U, and ve doble is a non-Spain name for W."
     },
     {
-      "prompt": "How are B and V pronounced in modern Spanish ('barco', 'vino')?",
+      "prompt": "What is the correct Spanish name of the letter H?",
       "options": [
-        "B like English 'b', V like English 'v'",
-        "Both represent the exact same bilabial sound (/b/–/β/)",
-        "V is silent",
-        "B sounds like 'p'"
-      ],
-      "answer": 1,
-      "why": "In Spanish, B and V are pronounced identically with both lips — never bite your lower lip for V."
-    },
-    {
-      "prompt": "What is the golden rule for Spanish vowels (a, e, i, o, u)?",
-      "options": [
-        "Unstressed vowels reduce to 'uh'",
-        "All 5 vowels stay short, crisp, and pure in every syllable",
-        "Final vowels are silent",
-        "E sounds like 'ay'"
-      ],
-      "answer": 1,
-      "why": "Spanish never uses the English schwa ('uh'): every vowel keeps its pure sound regardless of stress."
-    },
-    {
-      "prompt": "Which vowels are weak (closed / vocales cerradas)?",
-      "options": [
-        "A, E, O",
-        "A, I, U",
-        "I, U",
-        "E, I"
+        "jota",
+        "ge",
+        "hache",
+        "equis"
       ],
       "answer": 2,
-      "why": "I and U are the two weak/closed vowels; A, E, O are strong/open vowels."
+      "why": "The letter H is called hache (/ˈatʃe/), even though it is silent inside Spanish words. jota = J, ge = G, equis = X."
     },
     {
-      "prompt": "How do you say the @ symbol in an email address in Spanish?",
+      "prompt": "What is the official name of the letter J in Spanish?",
       "options": [
-        "punto",
-        "guion",
-        "arroba",
-        "eñe"
-      ],
-      "answer": 2,
-      "why": "The @ symbol is always read as 'arroba' in Spanish."
-    },
-    {
-      "prompt": "Why is 'Espana' wrong instead of 'España'?",
-      "options": [
-        "Ñ is an independent 15th letter with its own /ɲ/ sound, not optional decoration",
-        "It is only used in formal letters",
-        "It marks syllable stress",
-        "Both spellings are equally accepted"
+        "jota",
+        "ye",
+        "ge",
+        "ka"
       ],
       "answer": 0,
-      "why": "Ñ is a distinct letter of the alphabet; omitting the tilde changes both sound and meaning (año vs ano)."
+      "why": "The letter J is named jota (/ˈxota/). Do not confuse it with Y (ye) or G (ge); ka is K."
     },
     {
-      "prompt": "How does a Spaniard clarify the letter V when spelling a surname on the phone?",
+      "prompt": "How is the letter W officially named in Spain?",
       "options": [
-        "ve larga",
-        "uve de Valencia",
-        "i griega",
-        "hache"
+        "uve",
+        "uve doble",
+        "equis",
+        "doble erre"
       ],
       "answer": 1,
-      "why": "In Spain, V is called 'uve' and clarified with a city: 'uve de Valencia' (contrasted with 'be de Barcelona')."
+      "why": "Spain's standard name for W is uve doble (literally 'double uve'). uve is V and equis is X."
+    },
+    {
+      "prompt": "What is the official Spanish name of the letter X?",
+      "options": [
+        "zeta",
+        "ese",
+        "equis",
+        "ce"
+      ],
+      "answer": 2,
+      "why": "The letter X is named equis (/ˈekis/), as in taxi. zeta = Z, ese = S, ce = C."
+    },
+    {
+      "prompt": "How many letters are in the modern official Spanish alphabet (RAE standard since 2010)?",
+      "options": [
+        "26 (without ñ)",
+        "27 (26 Latin letters + ñ)",
+        "29 (including ch and ll)",
+        "30 (including rr)"
+      ],
+      "answer": 1,
+      "why": "The modern RAE alphabet has exactly 27 letters (26 Latin letters + ñ). Combinations ch and ll are digraphs, not separate letters."
+    },
+    {
+      "prompt": "Why can't the Spanish word tomate be pronounced 'tuh-MAH-tuh'?",
+      "options": [
+        "Because all 5 Spanish vowels are pure and never reduce to schwa in unstressed syllables (/toˈmate/).",
+        "Because Spanish o is always stressed.",
+        "Because the letter t turns o into u.",
+        "Because tomate is always spelled letter by letter."
+      ],
+      "answer": 0,
+      "why": "Each of Spanish's 5 vowels (/a, e, i, o, u/) keeps the exact same pure, crisp quality in every syllable — never weakening to schwa /ə/."
     }
   ],
   "mission": {
-    "title": "Spell Your Contact Card",
-    "prompt": "Imagine you are registering at a language school in Seville. Write 3 short lines: greet the receptionist and give your name, spell your name using Spanish letter names (e.g., a, ene, a), and write out an email address in words using 'punto' and 'arroba'.",
+    "title": "Language School Check-In: Spell Your Details Aloud",
+    "prompt": "Imagine standing at the reception desk of a language school in Spain. Write out (using Spanish letter and symbol names) your first name (or Olena / Taras), your country (Ucrania or another), and a practice email address name-mapa@example.com, then read the entire sequence aloud twice with steady open-syllable rhythm.",
     "criteria": [
-      "Includes '¡Hola!' and 'Me llamo ...'.",
-      "Spells your name accurately using Spanish letter names.",
-      "Writes out an email address using 'arroba' and 'punto'."
+      "Every letter uses exclusively Spanish RAE names (no English 'ay, ee, eye'; v = uve, j = jota, h = hache, y = ye).",
+      "All 5 vowels (a, e, i, o, u) sound pure, short, and completely free of schwa or English off-glides.",
+      "Email symbols are named accurately: guion (-), arroba (@), and punto (.).",
+      "The full dictation is read aloud twice — first slowly, then at a smooth, confident pace."
     ]
   }
 }

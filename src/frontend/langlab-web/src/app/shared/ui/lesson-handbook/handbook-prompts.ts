@@ -4,12 +4,13 @@ import { LanguageRegistryStore } from '../../../core/languages/language-registry
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { UiButton } from '../button/ui-button';
 import { UiInteractiveText } from '../word-popover/ui-interactive-text';
+import { UiRichText } from '../rich-text/ui-rich-text';
 import type { HandbookPromptExercise } from './handbook.models';
 import { checkAnswers } from './handbook-progress';
 
 @Component({
   selector: 'll-handbook-prompts',
-  imports: [TranslatePipe, UiButton, UiInteractiveText],
+  imports: [TranslatePipe, UiButton, UiInteractiveText, UiRichText],
   host: { class: 'contents' },
   templateUrl: './handbook-prompts.html',
 })
@@ -44,10 +45,11 @@ export class HandbookPrompts extends HandbookPart {
     this.wrong.update(current => new Set([...current].filter(i => i !== index)));
     this.revealed.update(current => new Set([...current].filter(i => i !== index)));
     const gaps = this.kind() === 'gaps';
+    const anchor = gaps ? `handbook-gap-${index}` : `handbook-translation-${index}`;
     this.updateState(prev => gaps
       ? { ...prev, gapInputs: { ...prev.gapInputs, [index]: value }, gapSolved: prev.gapSolved.filter(i => i !== index) }
       : { ...prev, translationInputs: { ...prev.translationInputs, [index]: value },
-          translationSolved: prev.translationSolved.filter(i => i !== index) }, 'handbook-practice');
+          translationSolved: prev.translationSolved.filter(i => i !== index) }, anchor);
   }
 
   protected check(event?: Event) {
@@ -57,6 +59,7 @@ export class HandbookPrompts extends HandbookPart {
     this.wrong.set(new Set(wrong));
     this.checked.set(true);
     const gaps = this.kind() === 'gaps';
-    this.updateState(prev => gaps ? { ...prev, gapSolved: solved } : { ...prev, translationSolved: solved }, 'handbook-practice');
+    const anchor = gaps ? 'handbook-practice-gaps' : 'handbook-practice-translations';
+    this.updateState(prev => gaps ? { ...prev, gapSolved: solved } : { ...prev, translationSolved: solved }, anchor);
   }
 }

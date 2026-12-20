@@ -12,7 +12,7 @@ public sealed class AiDbContextFactory : IDesignTimeDbContextFactory<AiDbContext
     public AiDbContext CreateDbContext(string[] args)
     {
         var optionsBuilder = new DbContextOptionsBuilder<AiDbContext>();
-        var connectionString = Environment.GetEnvironmentVariable("LANGLAB_CONNECTION_STRING")
+        var connectionString = Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection")
             ?? DatabaseConfiguration.DesignTimeConnectionString;
 
         optionsBuilder.UseSqlServer(connectionString, sql =>

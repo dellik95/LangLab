@@ -1,0 +1,851 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 40,
+  "xpReward": 85,
+  "objectives": [
+    "Утворювати й уживати перифразу <code>ir a + infinitivo в усіх 6 особах </code>(включно з vosotros/vosotras vais a) для опису планів і намірів, ніколи не пропускаючи прийменник a.",
+    "Правильно поєднувати плани з часовими маркерами майбутнього (esta tarde, esta noche, <code>mañana</code>, pasado <code>mañana</code>, este fin de semana, la semana que viene, el <code>próximo</code> <code>sábado</code>) без зайвого прийменника en.",
+    "Розміщувати зворотний займенник (<code>me</code>, <code>te</code>, <code>se</code>, <code>nos</code>, <code>os</code>, <code>se</code>) в обох граматично правильних позиціях (me voy a acostar і voy a acostarme) без дублювання.",
+    "Пропонувати спільні плани й реагувати на запрошення живими іспанськими формулами (<code>¿Vamos a…?</code>, <code>¿Quieres venir?</code>, <code>¿Te apetece…?</code>, <code>¡Qué buena idea!</code>, Lo siento, no puedo)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Найближче майбутнє: IR A + infinitivo, маркери часу та зворотні дієслова",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-weekend-plans.webp",
+        "caption": "Дружня зустріч на сонячній терасі в районі Русафа (Валенсія): обговорюємо плани на вихідні з конструкцією ir a + infinitivo.",
+        "altText": "Друзі спілкуються на сонячній терасі у Валенсії та планують вихідні"
+      },
+      "notes": [
+        "В іспанській мові найпоширеніший і найприродніший спосіб розповісти про свої майбутні плани й наміри — це дієслівна перифраза <code>ir a + infinitivo</code> («збиратися щось зробити / планувати щось зробити / буду робити»). Вона покриває понад 80% побутових розмов про майбутнє в Іспанії — від планів на сьогоднішній вечір до відпустки наступного місяця — і дає змогу говорити про майбутнє вже на рівні A1 без потреби вивчати нову систему дієвідмінювання (простий майбутній час Futuro Simple вивчається на рівні A2).",
+        "Формула складається з трьох обов’язкових частин: <code>(No) + [відміняне ir у Presente] + a + [інфінітив на -ar / -er / -ir]</code>. Вживайте її для особистих планів і рішень (<code>Este fin de semana voy a visitar a mis padres</code>), запланованих поїздок із маркером часу (<code>El mes que viene vamos a viajar a Valencia</code>) та очевидного найближчого розвитку подій (<code>Hay muchas nubes negras; va a llover</code>). У запереченні <code>no</code> стоїть перед <code>ir</code> (<code>No voy a salir esta noche</code>). Поєднання <code>ir a ir</code> (<code>Mañana voy a ir a un concierto</code>) є на 100% правильним і природним!",
+        "Зі зворотними дієсловами (<code>levantarse, ducharse, acostarse, vestirse, quedarse</code>) зворотний займенник (<code>me, te, se, nos, os, se</code>) узгоджується з підметом і має два однаково правильні місця: 1) перед <code>ir</code> окремим словом (<code>Mañana me voy a levantar a las ocho</code>); 2) приєднаним у кінці інфінітива разом (<code>Mañana voy a levantarme a las ocho</code>). Ніколи не ставте займенник посередині (<em>*voy me a levantar</em>) і не дублюйте його (<em>*me voy a levantarme</em>)!",
+        "<p>Пам’ятайте три важливі орфографічні й граматичні деталі:</p><ol><li>форма vosotros <code>vais</code> односкладова і пишеться <mark>БЕЗ</mark> тильди (на відміну від <code>habláis, coméis</code>)</li><li>злиття <code>a + el = al</code> відбувається лише перед іменником (<code>Voy al cine</code>), але не перед інфінітивом (<code>Voy a ir al cine</code>)</li><li>не плутайте <code>mañana</code> («завтра») і <code>la mañana</code> («ранок»): <code>Mañana por la mañana voy a estudiar</code> («Завтра вранці я буду вчитися»).</li></ol><p>І ніколи не ставте <code>en</code> перед маркерами <code>esta tarde, esta noche, este fin de semana, el próximo sábado</code>!</p>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "ir (Presente)",
+            "+ a + infinitivo",
+            "Зі зворотним дієсловом (levantarse)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "voy",
+              "a estudiar / comer / salir",
+              "me voy a levantar / voy a levantarme"
+            ],
+            [
+              "tú",
+              "vas",
+              "a estudiar / comer / salir",
+              "te vas a levantar / vas a levantarte"
+            ],
+            [
+              "él / ella / usted",
+              "va",
+              "a estudiar / comer / salir",
+              "se va a levantar / va a levantarse"
+            ],
+            [
+              "nosotros / nosotras",
+              "vamos",
+              "a estudiar / comer / salir",
+              "nos vamos a levantar / vamos a levantarnos"
+            ],
+            [
+              "vosotros / vosotras (Іспанія)",
+              "vais",
+              "a estudiar / comer / salir",
+              "os vais a levantar / vais a levantaros"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "van",
+              "a estudiar / comer / salir",
+              "se van a levantar / van a levantarse"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Маркер майбутнього (ES)",
+            "Українською (UK)",
+            "Важлива деталь"
+          ],
+          "rows": [
+            [
+              "esta tarde",
+              "сьогодні вдень / після обіду",
+              "Без прийменника en!"
+            ],
+            [
+              "esta noche",
+              "сьогодні ввечері / вночі",
+              "Без прийменника en!"
+            ],
+            [
+              "mañana",
+              "завтра",
+              "mañana por la mañana = завтра вранці"
+            ],
+            [
+              "pasado mañana",
+              "післязавтра",
+              "Дослівно «після завтра»"
+            ],
+            [
+              "este fin de semana",
+              "цими вихідними",
+              "З вказівним este (чол. рід)"
+            ],
+            [
+              "el próximo sábado / viernes",
+              "наступної суботи / п’ятниці",
+              "Обов’язковий артикль el (без en)!"
+            ],
+            [
+              "la próxima semana / la semana que viene",
+              "наступного тижня",
+              "Обидва варіанти дуже часті в Іспанії"
+            ],
+            [
+              "el próximo mes / el mes que viene",
+              "наступного місяця",
+              "que viene = «який іде» (наступний)"
+            ],
+            [
+              "el año que viene",
+              "наступного року",
+              "Також el próximo año"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Esta tarde voy a organizar una fiesta en mi piso.",
+          "Сьогодні після обіду я збираюся організувати вечірку у своїй квартирі.",
+          "",
+          "/ˈesta ˈtaɾðe ˈβoj a oɾɣaniˈθaɾ ˈuna ˈfjesta em mi ˈpiso/"
+        ],
+        [
+          "¿Qué vais a hacer vosotros este fin de semana?",
+          "Що ви (друзі) збираєтеся робити цими вихідними?",
+          "",
+          "/ke ˈβajs a aˈθeɾ βoˈsotɾos ˈeste fin de seˈmana/"
+        ],
+        [
+          "El próximo sábado nos vamos a levantar temprano para coger el tren a Madrid.",
+          "Наступної суботи ми збираємося встати рано, щоб сісти на поїзд до Мадрида.",
+          "",
+          "/el ˈpɾoksimo ˈsaβaðo nos ˈβamos a leβanˈtaɾ temˈpɾano ˈpaɾa koˈxeɾ el tɾen a maˈðɾið/"
+        ],
+        [
+          "La semana que viene Marta va a descansar en casa y no va a trabajar.",
+          "Наступного тижня Марта буде відпочивати вдома й не працюватиме.",
+          "",
+          "/la seˈmana ke ˈβjene ˈmaɾta ˈβa a deskanˈsaɾ eŋ ˈkasa i no ˈβa a tɾaβaˈxaɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Типові помилки, яких слід уникати",
+        "body": "Ніколи не пропускайте обов’язковий прийменник <code>a</code> (правильно: <code>Voy a comprar pan</code>, а не <code>Voy comprar pan</code>), не відмінюйте друге дієслово (<code>voy a trabajar</code>, а не <code>voy a trabajo</code>), не дублюйте зворотний займенник (<code>Me voy a acostar</code> або <code>Voy a acostarme</code>, але не <code>Me voy a acostarme</code>) і не ставте <code>en</code> перед <code>el próximo sábado</code>!"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Запрошення, пропозиції планів і ввічливі відповіді",
+      "notes": [
+        "Соціальне життя в Іспанії будується навколо зустрічей за домовленістю (<code>quedar</code>) — піти на каву, тапас, виставку, концерт чи прогулянку. Щоб запропонувати спільний план другу (<code>tú</code>), компанії друзів (vosotros) або знайомому на «Ви» (usted), використовуйте чотири високочастотні моделі: 1) <code>¿Vamos a + infinitivo / місце?</code> («Може, підемо…?»); 2) <code>¿Quieres / Queréis + infinitivo?</code> («Хочеш / Хочете…?»); 3) <code>¿Te / Os / Le apetece + infinitivo або іменник в одн.?</code> («Тобі / Вам хочеться…?»); 4) <code>¿Quedamos…?</code> («Зустрінемося…?»).",
+        "Дієслово <code>apetecer</code> («хотітися, мати бажання») — візитівка саме сучасної Іспанії (es-ES) — працює точно за моделлю <code>gustar</code> з Уроку 23! З інфінітивом або іменником в однині завжди ставимо <code>apetece</code> (<code>¿Te apetece tomar un helado?</code>, <code>¿Te apetece un café?</code>), а з іменником у множині — <code>apetecen</code> (<code>¿Os apetecen unas tapas?</code>). Ніколи не відмінюйте його як звичайне дієслово (<em>*¿Apeteces tomar un café? — помилка!</em>).",
+        "Розрізняйте два схожі дієслова: без частки <code>se</code> дієслово <code>quedar con + людина</code> означає «зустрітися за домовленістю» (<code>Voy a quedar con Laura</code>), а зворотне <code>quedarse en + місце</code> — «залишитися десь» (<code>Este domingo voy a quedarme en casa</code>). Для значення «піти на прогулянку» в Іспанії найприродніше звучить сталий вираз <code>dar un paseo</code> (дослівно «дати прогулянку») або дієслово <code>pasear</code>.",
+        "На запрошення іспанці реагують тепло й емоційно: згода — <code>¡Vale!</code> («Гаразд!»), <code>¡Claro que sí!</code> («Звісно, так!»), <code>¡Qué buena idea!</code> («Яка чудова ідея!»), <code>¡Genial! / ¡Perfecto!</code>. Для ввічливої відмови використовуйте зв’язку <code>Lo siento, no puedo. Es que…</code> («Вибач, я не можу. Справа в тому, що…»), де <code>es que…</code> м’яко вводить причину у теперішньому часі або з <code>necesitar</code> (<code>Es que trabajo esta noche / necesito estudiar</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Функція",
+            "Іспанською (ES)",
+            "Українською (UK)"
+          ],
+          "rows": [
+            [
+              "Пропозиція разом",
+              "¿Vamos a cenar / al concierto?",
+              "Може, підемо повечеряти / на концерт?"
+            ],
+            [
+              "Пряме запрошення",
+              "¿Quieres venir con nosotros?",
+              "Хочеш піти з нами?"
+            ],
+            [
+              "М’яке «чи є бажання»",
+              "¿Te apetece dar un paseo?",
+              "Тобі хочеться прогулятися?"
+            ],
+            [
+              "До групи друзів (Іспанія)",
+              "¿Os apetece ir a la playa?",
+              "Вам хочеться поїхати на пляж?"
+            ],
+            [
+              "Ентузіастична згода",
+              "¡Qué buena idea! / ¡Claro que sí!",
+              "Яка чудова ідея! / Звісно, так!"
+            ],
+            [
+              "Звичайна згода",
+              "¡Vale! / ¡Sí, genial!",
+              "Гаразд! / Так, чудово!"
+            ],
+            [
+              "Ввічлива відмова",
+              "Lo siento, no puedo. Es que…",
+              "Вибач, не можу. Справа в тому, що…"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Te apetece ir a un concierto esta noche? — ¡Qué buena idea! ¿A qué hora quedamos?",
+          "Тобі хочеться піти на концерт сьогодні ввечері? — Яка чудова ідея! О котрій зустрінемося?",
+          "",
+          "/te apeˈteθe ˈiɾ a uŋ konˈθjeɾto ˈesta ˈnotʃe ke ˈβwena iˈðea a ke ˈoɾa keˈðamos/"
+        ],
+        [
+          "¿Queréis venir a cenar el viernes? — Lo siento, no podemos; es que vamos a visitar a mis abuelos.",
+          "Хочете прийти на вечерю в п’ятницю? — Вибач, ми не можемо; справа в тому, що ми збираємося відвідати моїх дідуся й бабусю.",
+          "",
+          "/keˈɾejs βeˈniɾ a θeˈnaɾ el ˈβjeɾnes lo ˈsjento no poˈðemos es ke ˈβamos a βisiˈtaɾ a mis aˈβwelos/"
+        ],
+        [
+          "Este domingo voy a quedarme en casa y voy a descansar.",
+          "Цієї неділі я збираюся залишитися вдома й відпочити.",
+          "",
+          "/ˈeste doˈmiŋɡo ˈβoj a keˈðaɾme eŋ ˈkasa i ˈβoj a deskanˈsaɾ/"
+        ],
+        [
+          "¿Vamos a cenar en el centro? — ¡Claro que sí!",
+          "Може, підемо повечеряти в центр? — Звісно, так!",
+          "",
+          "/ˈβamos a θeˈnaɾ en el ˈθentɾo ˈklaɾo ke si/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Запам’ятайте пару quedar vs quedarse і модель apetecer",
+        "body": "<code>Quedar con amigos</code> означає «зустрітися з друзями», тоді як <code>quedarse en casa</code> — «залишитися вдома». А дієслово <code>apetecer</code> перед інфінітивом завжди стоїть в однині: <code>¿Os apetece ir a la exposición?</code> (ніколи <code>apetecen ir</code>!)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: плани, дозвілля та запрошення",
+      "notes": [
+        "Опануйте базову лексику для обговорення вихідних, відпустки, культурних подій і запрошень із вимовою Іспанії (es-ES). Зверніть увагу на звук <code>/θ/</code> у <code>las vacaciones</code>, <code>el concierto</code>, <code>la exposición</code>, <code>la cena</code>, <code>organizar</code>, <code>apetecer</code>.",
+        "Запам’ятайте важливу граматичну рису: іменник <code>las vacaciones</code> («відпустка, канікули») в іспанській вживається у множині жіночого роду, а дієслово <code>invitar</code> керує прийменником <code>a</code> як перед людиною (особове <code>a</code> з Уроку 32), так і перед подією: <code>Voy a invitar a Ana a mi cumpleaños</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el plan",
+              "план",
+              "іменник (m)",
+              "/el plan/",
+              "¿Cuál es tu plan para hoy?"
+            ],
+            [
+              "el fin de semana",
+              "вихідні (субота й неділя)",
+              "іменник (m)",
+              "/el fin de seˈmana/",
+              "Este fin de semana voy a descansar."
+            ],
+            [
+              "las vacaciones",
+              "відпустка, канікули (завжди мн.)",
+              "іменник (f, pl)",
+              "/las bakaˈθjones/",
+              "En agosto vamos de vacaciones a Galicia."
+            ],
+            [
+              "la fiesta",
+              "вечірка, свято",
+              "іменник (f)",
+              "/la ˈfjesta/",
+              "Mis amigos van a organizar una fiesta."
+            ],
+            [
+              "el concierto",
+              "концерт",
+              "іменник (m)",
+              "/el konˈθjerto/",
+              "Mañana voy a ir a un concierto de rock."
+            ],
+            [
+              "la exposición",
+              "виставка",
+              "іменник (f)",
+              "/la ekposiˈθjon/",
+              "¿Te apetece visitar esta exposición?"
+            ],
+            [
+              "la cena",
+              "вечеря",
+              "іменник (f)",
+              "/la ˈθena/",
+              "Esta noche vamos a preparar una cena especial."
+            ],
+            [
+              "el paseo",
+              "прогулянка",
+              "іменник (m)",
+              "/el paˈseo/",
+              "Vamos a dar un paseo por el parque."
+            ],
+            [
+              "el viaje",
+              "подорож, поїздка",
+              "іменник (m)",
+              "/el ˈbjaxe/",
+              "El mes que viene vamos a hacer un viaje."
+            ],
+            [
+              "invitar (a)",
+              "запрошувати (когось / на щось)",
+              "дієслово (-ar)",
+              "/imbiˈtar/",
+              "Voy a invitar a Ana a mi cumpleaños."
+            ],
+            [
+              "quedar (con)",
+              "зустрітися за домовленістю",
+              "дієслово (-ar)",
+              "/keˈðar/",
+              "¿Quedamos mañana a las siete?"
+            ],
+            [
+              "visitar",
+              "відвідувати",
+              "дієслово (-ar)",
+              "/bisiˈtar/",
+              "Vamos a visitar el museo el domingo."
+            ],
+            [
+              "descansar",
+              "відпочивати",
+              "дієслово (-ar)",
+              "/deskanˈsar/",
+              "Esta tarde no trabajo; voy a descansar."
+            ],
+            [
+              "organizar",
+              "організовувати",
+              "дієслово (-ar)",
+              "/orɣaniˈθar/",
+              "Sara va a organizar el viaje."
+            ],
+            [
+              "apetecer",
+              "хотітися (модель gustar)",
+              "дієслово (-er)",
+              "/apeteˈθer/",
+              "¿Os apetece tomar algo en la terraza?"
+            ],
+            [
+              "pasado mañana",
+              "післязавтра",
+              "прислівник",
+              "/paˈsaðo maˈɲana/",
+              "Pasado mañana voy a coger el tren."
+            ],
+            [
+              "la semana que viene",
+              "наступного тижня",
+              "вираз часу",
+              "/la seˈmana ke ˈbjene/",
+              "La semana que viene empezamos el curso."
+            ],
+            [
+              "el próximo sábado",
+              "наступної суботи",
+              "вираз часу",
+              "/el ˈproksimo ˈsaβaðo/",
+              "El próximo sábado vamos a la playa."
+            ],
+            [
+              "¡Qué buena idea!",
+              "Яка чудова ідея!",
+              "вираз",
+              "/ke ˈbwena iˈðea/",
+              "— ¿Vamos al cine? — ¡Qué buena idea!"
+            ],
+            [
+              "Lo siento, no puedo.",
+              "Вибач(те), я не можу.",
+              "вираз",
+              "/lo ˈsjento no ˈpweðo/",
+              "Lo siento, no puedo; es que trabajo mañana."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Природні словосполучення з новою лексикою",
+        "body": "В Іспанії кажуть <code>dar un paseo</code> («прогулятися»), <code>hacer un viaje</code> («здійснити поїздку»), <code>ir de vacaciones</code> («поїхати у відпустку») та <code>organizar una cena / una fiesta</code> («влаштувати вечерю / вечірку»)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 1: Плани на вихідні на терасі в Русафі (Валенсія)",
+      "notes": [
+        "Лусія й Маркос обговорюють свої вихідні на терасі в популярному валенсійському районі Русафа. Простежте, як у живій розмові працюють різні особи <code>ir a + infinitivo</code>, зокрема форма vosotros <code>vais a ir</code> (без тильди!) і зворотна форма <code>me voy a levantar</code>.",
+        "Зверніть також увагу на модальне поєднання <code>no va a poder salir</code> («не зможе вийти») та розмовну зв’язку <code>Es que…</code> для м’якого пояснення причини."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Lucía",
+          "target": "Oye, Marcos, ¿qué vas a hacer este fin de semana?",
+          "translation": "Слухай, Маркосе, що ти збираєшся робити цими вихідними?",
+          "note": "Питання про плани з <code>vas a hacer</code> + <code>este fin de semana</code> (без en)."
+        },
+        {
+          "speaker": "Marcos",
+          "target": "Pues el sábado por la mañana me voy a levantar tarde porque estoy muy cansado. Luego voy a comer en casa de mis padres. ¿Y tú?",
+          "translation": "Ну, у суботу вранці я збираюся встати пізно, бо дуже втомлений. Потім я пообідаю вдома у батьків. А ти?",
+          "note": "Зворотний займенник перед ir: <code>me voy a levantar</code> (або <code>voy a levantarme</code>)."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Yo voy a visitar una exposición de arte moderno con mi hermana. Por la tarde vamos a dar un paseo por el centro. ¿Quieres venir con nosotras?",
+          "translation": "Я збираюся відвідати виставку сучасного мистецтва із сестрою. Після обіду ми прогуляємося центром. Хочеш піти з нами?",
+          "note": "Сталий вираз <code>dar un paseo</code> + пряме запрошення <code>¿Quieres venir…?</code>."
+        },
+        {
+          "speaker": "Marcos",
+          "target": "¡Qué buena idea! A mí me encanta el arte. ¿A qué hora vais a ir a la exposición?",
+          "translation": "Яка чудова ідея! Я обожнюю мистецтво. О котрій ви підете на виставку?",
+          "note": "Форма vosotros <code>vais a ir</code> (без тильди!) — абсолютно природна в Іспанії."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "A las cinco y media. Después, ¿te apetece cenar en un bar de tapas?",
+          "translation": "О пів на шосту. А потім тобі хочеться повечеряти в тапас-барі?",
+          "note": "М’яке запрошення <code>¿te apetece + інфінітив?</code>."
+        },
+        {
+          "speaker": "Marcos",
+          "target": "¡Claro que sí! ¿Vamos a invitar a Pablo también?",
+          "translation": "Звісно, так! Запросимо Пабло також?",
+          "note": "Особове <code>a</code> перед іменем людини: <code>invitar a Pablo</code>."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Sí, claro. Pero creo que el sábado por la noche él no va a poder salir.",
+          "translation": "Так, звісно. Але думаю, що в суботу ввечері він не зможе вийти.",
+          "note": "Заперечення з модальним: <code>no va a poder salir</code>."
+        },
+        {
+          "speaker": "Marcos",
+          "target": "¿Por qué?",
+          "translation": "Чому?",
+          "note": "Питальне <code>¿Por qué?</code> (роздільно, з тильдою)."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Es que el domingo muy temprano va a coger el tren para ir a Madrid. Va a pasar la semana que viene allí por trabajo.",
+          "translation": "Справа в тому, що в неділю дуже рано він сяде на поїзд, щоб поїхати до Мадрида. Наступний тиждень він проведе там по роботі.",
+          "note": "<code>Es que…</code> вводить пояснення; <code>coger el tren</code> — норма Іспанії; <code>la semana que viene</code>."
+        },
+        {
+          "speaker": "Marcos",
+          "target": "¡Ah, vale! Pues el sábado quedamos los tres por la tarde, y el próximo fin de semana organizamos una cena grande con Pablo.",
+          "translation": "А, зрозуміло! Тоді в суботу зустрінемося втрьох після обіду, а наступними вихідними організуємо велику вечерю з Пабло.",
+          "note": "Presente (<code>quedamos, organizamos</code>) для чіткої фіксованої домовленості."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Секрет природного мовлення в Іспанії",
+        "body": "Зверніть увагу на <code>vais a ir</code> (повторення ir у <code>ir a ir</code> цілком нормальне!) та на зв’язку <code>Es que…</code>, яка пом’якшує будь-яке пояснення чи відмову."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог 2: Коротке запрошення в месенджері",
+      "notes": [
+        "У короткому листуванні між Софією та Дані показано, як ввічливо відхилити запрошення в Іспанії й одразу запропонувати альтернативну зустріч.",
+        "Зверніть увагу на теплий вираз підтримки <code>¡Mucho ánimo!</code> («Тримайся! Успіхів!») і доброзичливу реакцію на відмову <code>¡No pasa nada!</code> («Нічого страшного!»)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sofía",
+          "target": "¡Hola, Dani! Esta noche voy a ir a un concierto en la plaza. ¿Te apetece venir?",
+          "translation": "Привіт, Дані! Сьогодні ввечері я збираюся піти на концерт на площі. Тобі хочеться піти?",
+          "note": "<code>Esta noche</code> + <code>voy a ir a un concierto</code> + <code>¿Te apetece venir?</code>."
+        },
+        {
+          "speaker": "Dani",
+          "target": "¡Hola, Sofía! Lo siento, no puedo. Es que mañana tengo un examen importante y necesito estudiar esta noche.",
+          "translation": "Привіт, Софіє! Вибач, не можу. Справа в тому, що завтра в мене важливий іспит і мені потрібно вчитися сьогодні ввечері.",
+          "note": "Класична ввічлива відмова: <code>Lo siento, no puedo. Es que…</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡No pasa nada! Mucho ánimo. ¿Quedamos pasado mañana para tomar un café?",
+          "translation": "Нічого страшного! Тримайся (успіхів)! Зустрінемося післязавтра випити кави?",
+          "note": "<code>¡No pasa nada!</code> знімає незручність; <code>pasado mañana</code> = післязавтра."
+        },
+        {
+          "speaker": "Dani",
+          "target": "¡Vale, perfecto! Pasado mañana voy a estar libre toda la tarde.",
+          "translation": "Гаразд, ідеально! Післязавтра я буду вільний увесь вечір (після обіду).",
+          "note": "Згода <code>¡Vale, perfecto!</code> + план <code>voy a estar libre</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Як ввічливо відмовляють друзям в Іспанії",
+        "body": "Просто сказати <code>No</code> або <code>No quiero</code> в Іспанії звучить різко. Зазвичай спочатку вибачаються (<code>Lo siento, no puedo</code>), далі пояснюють причину через <code>es que…</code>, а співрозмовник тепло відповідає <code>¡No pasa nada!</code> («Нічого страшного!»)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "voy a + infinitivo",
+      "vais a",
+      "esta tarde",
+      "esta noche",
+      "pasado mañana",
+      "este fin de semana",
+      "la semana que viene",
+      "el próximo sábado",
+      "¿Te apetece…?",
+      "quedar / quedarse",
+      "¡Qué buena idea!",
+      "Lo siento, no puedo"
+    ],
+    "gaps": [
+      {
+        "prompt": "Esta noche yo ___ una paella para mis amigos. (ir a + cocinar)",
+        "solution": "voy a cocinar",
+        "accepted": [
+          "voy a cocinar"
+        ],
+        "hint": "Формула з трьох елементів для yo: voy + <code>a + інфінітив</code>.",
+        "explanation": "Правильна форма для yo — <code>voy a cocinar</code>. Прийменник <code>a</code> обов’язковий, а друге дієслово залишається в інфінітиві."
+      },
+      {
+        "prompt": "¿Qué ___ hacer vosotros el próximo domingo? (ir a)",
+        "solution": "vais a",
+        "accepted": [
+          "vais a"
+        ],
+        "hint": "Форма vosotros дієслова ir в Іспанії (один склад, без тильди!) + a.",
+        "explanation": "Для vosotros в Іспанії вживаємо <code>vais a</code> (без тильди над a/i)."
+      },
+      {
+        "prompt": "Mis padres ___ viajar a Sevilla el mes que viene. (ir a)",
+        "solution": "van a",
+        "accepted": [
+          "van a"
+        ],
+        "hint": "Mis padres = ellos (3-тя особа множини) + обов’язкове a.",
+        "explanation": "<code>Mis padres</code> узгоджується з 3-ю особою множини: <code>van a</code>."
+      },
+      {
+        "prompt": "Mañana Elena y yo ___ a un concierto en el parque. (ir a + ir)",
+        "solution": "vamos a ir",
+        "accepted": [
+          "vamos a ir"
+        ],
+        "hint": "Elena y yo = nosotros; поєднання <code>ir a + ir є цілком правильним!</code>",
+        "explanation": "Для nosotros використовуємо <code>vamos a</code> + інфінітив <code>ir</code>: <code>vamos a ir</code>."
+      },
+      {
+        "prompt": "¿___ venir a mi fiesta este sábado? (apetecer, a ti)",
+        "solution": "Te apetece",
+        "accepted": [
+          "Te apetece",
+          "te apetece"
+        ],
+        "hint": "Дієслово apetecer працює за моделлю gustar; перед інфінітивом завжди однина.",
+        "explanation": "Перед інфінітивом <code>venir</code> вживаємо непрямий займенник <code>te</code> та однину <code>apetece</code>: <code>¿Te apetece venir…?</code>."
+      },
+      {
+        "prompt": "Pasado mañana ___ a las seis y media. (levantarse, yo — займенник перед ir)",
+        "solution": "me voy a levantar",
+        "accepted": [
+          "me voy a levantar",
+          "voy a levantarme"
+        ],
+        "hint": "Зворотний займенник me перед voy + <code>a + інфінітив levantar </code>(без повтору me!).",
+        "explanation": "Обидва варіанти — <code>me voy a levantar</code> і <code>voy a levantarme</code> — правильні; важливо вжити <code>me</code> лише один раз."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Завтра ввечері я збираюся подивитися фільм.",
+        "solution": "Mañana por la noche voy a ver una película.",
+        "accepted": [
+          "Mañana por la noche voy a ver una película.",
+          "Mañana por la tarde voy a ver una película.",
+          "Mañana por la noche yo voy a ver una película."
+        ],
+        "hint": "Завтра ввечері = Mañana por la noche; далі voy <code>a + ver una película</code>.",
+        "explanation": "Поєднуємо часовий маркер <code>Mañana por la noche</code> (без en!) із конструкцією <code>voy a ver una película</code>."
+      },
+      {
+        "prompt": "Що ви (друзі в Іспанії) збираєтеся робити наступного тижня?",
+        "solution": "¿Qué vais a hacer la semana que viene?",
+        "accepted": [
+          "¿Qué vais a hacer la semana que viene?",
+          "¿Qué vais a hacer la próxima semana?",
+          "¿Qué vais a hacer vosotros la semana que viene?"
+        ],
+        "hint": "Використайте форму vosotros (vais a без тильди) і вираз la semana que viene.",
+        "explanation": "У формі vosotros питаємо <code>¿Qué vais a hacer la semana que viene?</code> (або <code>la próxima semana</code>)."
+      },
+      {
+        "prompt": "Вона збирається залишитися вдома. (використайте quedarse)",
+        "solution": "Se va a quedar en casa.",
+        "accepted": [
+          "Se va a quedar en casa.",
+          "Va a quedarse en casa.",
+          "Ella se va a quedar en casa.",
+          "Ella va a quedarse en casa."
+        ],
+        "hint": "Залишитися = quedarse; поставте se перед va або приєднайте до quedar.",
+        "explanation": "Обидві позиції рівноправні: <code>Se va a quedar en casa</code> або <code>Va a quedarse en casa</code>."
+      },
+      {
+        "prompt": "Тобі хочеться випити соку? (використайте apetecer)",
+        "solution": "¿Te apetece tomar un zumo?",
+        "accepted": [
+          "¿Te apetece tomar un zumo?",
+          "¿Te apetece beber un zumo?"
+        ],
+        "hint": "Модель gustar: <code>¿Te apetece + інфінітив?</code>; сік в Іспанії = un zumo.",
+        "explanation": "Перед інфінітивом <code>apetecer</code> завжди в однині: <code>¿Te apetece tomar un zumo?</code>."
+      },
+      {
+        "prompt": "Післязавтра я збираюся поїхати на пляж.",
+        "solution": "Pasado mañana voy a ir a la playa.",
+        "accepted": [
+          "Pasado mañana voy a ir a la playa.",
+          "Pasado mañana yo voy a ir a la playa."
+        ],
+        "hint": "Післязавтра = Pasado <code>mañana</code> (без en!), далі voy a ir a la playa.",
+        "explanation": "Не ставте <code>en</code> перед <code>pasado mañana</code> і не пропускайте <code>a</code> між <code>voy</code> та <code>ir</code>."
+      },
+      {
+        "prompt": "Вибач, я не можу; справа в тому, що я працюю сьогодні ввечері.",
+        "solution": "Lo siento, no puedo; es que trabajo esta noche.",
+        "accepted": [
+          "Lo siento, no puedo; es que trabajo esta noche.",
+          "Lo siento, no puedo, es que trabajo esta noche.",
+          "Lo siento, no puedo. Es que trabajo esta noche."
+        ],
+        "hint": "Ввічлива відмова Lo siento, no puedo + зв’язка es que… + esta noche.",
+        "explanation": "В Іспанії причину відмови природно вводять через <code>es que…</code>: <code>Lo siento, no puedo; es que trabajo esta noche.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Формули майбутніх планів і маркери часу",
+      "items": [
+        {
+          "term": "voy / vas / va / vamos / vais / van + a + inf",
+          "meaning": "найближче майбутнє (збиратися щось зробити) — vais без тильди!"
+        },
+        {
+          "term": "me voy a levantar = voy a levantarme",
+          "meaning": "обидві правильні позиції зворотного займенника (без повтору!)"
+        },
+        {
+          "term": "esta tarde / esta noche",
+          "meaning": "сьогодні після обіду / сьогодні ввечері (без прийменника en)"
+        },
+        {
+          "term": "mañana / pasado mañana",
+          "meaning": "завтра / післязавтра (mañana por la mañana = завтра вранці)"
+        },
+        {
+          "term": "este fin de semana",
+          "meaning": "цими вихідними"
+        },
+        {
+          "term": "la semana que viene / la próxima semana",
+          "meaning": "наступного тижня"
+        },
+        {
+          "term": "el próximo sábado / el mes que viene",
+          "meaning": "наступної суботи / наступного місяця (з артиклем el, без en!)"
+        },
+        {
+          "term": "quedar (con) vs quedarse (en)",
+          "meaning": "зустрітися за домовленістю vs залишитися десь"
+        }
+      ]
+    },
+    {
+      "title": "Дозвілля, запрошення та ввічливі реакції",
+      "items": [
+        {
+          "term": "el plan · el viaje · las vacaciones",
+          "meaning": "план · поїздка · відпустка / канікули (завжди мн.)"
+        },
+        {
+          "term": "la fiesta · el concierto · la exposición",
+          "meaning": "вечірка · концерт · виставка"
+        },
+        {
+          "term": "dar un paseo · organizar · descansar",
+          "meaning": "прогулятися · організовувати · відпочивати"
+        },
+        {
+          "term": "invitar (a) · visitar",
+          "meaning": "запрошувати (когось / на щось) · відвідувати"
+        },
+        {
+          "term": "¿Vamos a…? / ¿Quieres…?",
+          "meaning": "Може, підемо…? / Хочеш…?"
+        },
+        {
+          "term": "¿Te / Os apetece + inf?",
+          "meaning": "Тобі / Вам хочеться…? (модель gustar, Іспанія)"
+        },
+        {
+          "term": "¡Qué buena idea! · ¡Claro que sí! · ¡Vale!",
+          "meaning": "Яка чудова ідея! · Звісно, так! · Гаразд!"
+        },
+        {
+          "term": "Lo siento, no puedo; es que… · ¡No pasa nada!",
+          "meaning": "Вибач, не можу; справа в тому, що… · Нічого страшного!"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Заповніть пропуск: «Esta noche yo ___ una paella para mis amigos.»",
+      "options": [
+        "voy cocinar",
+        "voy a cocinar",
+        "voy a cocino",
+        "vas a cocinar"
+      ],
+      "answer": 1,
+      "why": "Перифраза має 3 обов’язкові частини: відміняне «voy» + прийменник «a» + інфінітив «cocinar»."
+    },
+    {
+      "prompt": "Оберіть правильну форму для друзів в Іспанії: «¿Qué ___ hacer vosotros el próximo domingo?»",
+      "options": [
+        "vais a",
+        "vaís a",
+        "vamos a",
+        "van a"
+      ],
+      "answer": 0,
+      "why": "Для vosotros дієслово «ir» має односкладову форму «vais» без тильди + обов’язкове «a»."
+    },
+    {
+      "prompt": "Оберіть граматично правильний варіант: «Mañana Elena y yo ___ a un concierto en el parque.»",
+      "options": [
+        "vamos a vamos",
+        "vais a ir",
+        "vamos a ir",
+        "vamos ir"
+      ],
+      "answer": 2,
+      "why": "«Elena y yo» = nosotros («vamos»), далі обов’язкове «a» та інфінітив «ir»: поєднання «vamos a ir» цілком правильне."
+    },
+    {
+      "prompt": "Як правильно запропонувати другу: «¿___ venir a mi fiesta este sábado?»",
+      "options": [
+        "Apeteces",
+        "Te apetece",
+        "Te apetecen",
+        "Os apetecen"
+      ],
+      "answer": 1,
+      "why": "Дієслово «apetecer» працює за моделлю «gustar», а перед інфінітивом («venir») завжди вживається однина «apetece»."
+    },
+    {
+      "prompt": "Яке речення зі зворотним дієсловом побудоване БЕЗ помилок?",
+      "options": [
+        "Mañana me voy a acostarme tarde.",
+        "Mañana voy me a acostar tarde.",
+        "Mañana voy a me acostar tarde.",
+        "Mañana me voy a acostar tarde."
+      ],
+      "answer": 3,
+      "why": "Зворотний займенник ставиться або перед «ir» («me voy a acostar»), або в кінці інфінітива («voy a acostarme»), ніколи посередині й ніколи двічі."
+    },
+    {
+      "prompt": "Оберіть виправлений варіант речення «En el próximo sábado vamos a organizar una cena.»",
+      "options": [
+        "El próximo sábado vamos a organizar una cena.",
+        "A el próximo sábado vamos a organizar una cena.",
+        "En próximo sábado vamos a organizar una cena.",
+        "El próximo sábado vamos organizar una cena."
+      ],
+      "answer": 0,
+      "why": "Перед виразами часу з «el próximo» прийменник «en» не вживається, а між «vamos» та інфінітивом обов’язково стоїть «a»."
+    },
+    {
+      "prompt": "У чому різниця між дієсловами «quedar» і «quedarse»?",
+      "options": [
+        "Це повні синоніми, різниці немає.",
+        "«quedar» означає «залишитися», а «quedarse» — «зустрітися».",
+        "«quedar con» означає «зустрітися за домовленістю», а «quedarse en» — «залишитися десь».",
+        "«quedarse» вживається лише у множині."
+      ],
+      "answer": 2,
+      "why": "Без «se» дієслово «quedar con + людина» = «домовитися про зустріч», а зворотне «quedarse en + місце» = «залишитися десь»."
+    }
+  ],
+  "mission": {
+    "title": "Повідомлення другу: мої плани на вихідні",
+    "prompt": "Напишіть коротке повідомлення другу іспанською (6–8 речень) про свої плани на ці вихідні й запросіть його або її приєднатися, а потім прочитайте текст уголос двічі. Обов’язково включіть: мінімум 3 часові маркери (este fin de semana, el <code>sábado</code> por la <code>mañana</code>, esta noche, el <code>próximo</code>…), мінімум 4 різні дієслова з <code>ir a + infinitivo </code>(включно з 1 зворотним дієсловом), 1 заперечний план (no voy a…) та 1 запрошення (<code>¿Te apetece…?</code>, <code>¿Quieres…?</code> або <code>¿Vamos a…?</code>).",
+    "criteria": [
+      "Використано мінімум 3 часові маркери майбутнього без зайвого прийменника en (este fin de semana, el sábado…).",
+      "Усі 4+ плани побудовано за формулою ir + a + infinitivo (прийменник a на місці, друге дієслово не відміняється).",
+      "Є 1 зворотне дієслово з однією правильною позицією займенника (me voy a levantar або voy a levantarme) без дублювання.",
+      "Є 1 заперечний план (no voy a…) і 1 граматично правильне запрошення (¿Te apetece…? / ¿Quieres…? / ¿Vamos a…?)."
+    ]
+  }
+}

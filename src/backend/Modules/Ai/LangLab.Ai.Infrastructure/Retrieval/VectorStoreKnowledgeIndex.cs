@@ -2,6 +2,7 @@ using LangLab.Ai.Application.Retrieval;
 using LangLab.Ai.Domain.Entities;
 using LangLab.Ai.Infrastructure.Options;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using Microsoft.Extensions.VectorData;
 
 namespace LangLab.Ai.Infrastructure.Retrieval;
@@ -13,8 +14,8 @@ namespace LangLab.Ai.Infrastructure.Retrieval;
 /// </summary>
 public sealed class VectorStoreKnowledgeIndex(
     VectorStore store,
-    KnowledgeVectorStoreOptions storeOptions,
-    EmbeddingOptions embeddingOptions,
+    IOptions<KnowledgeVectorStoreOptions> storeOptions,
+    IOptions<AiGatewayOptions> aiOptions,
     ILogger<VectorStoreKnowledgeIndex> logger) : IKnowledgeVectorIndex
 {
     private const int UpsertBatchSize = 32;
@@ -23,9 +24,9 @@ public sealed class VectorStoreKnowledgeIndex(
 
     private readonly VectorStoreCollection<string, KnowledgeVectorRecord> _collection =
         store.GetCollection<string, KnowledgeVectorRecord>(
-            string.IsNullOrWhiteSpace(storeOptions.CollectionName) ? "knowledge" : storeOptions.CollectionName.Trim(),
+            storeOptions.Value.CollectionName.Trim(),
             BuildCollectionDefinition(
-                ResolveDimensions(storeOptions, embeddingOptions),
+                aiOptions.Value.Embeddings!.EmbeddingDimensions,
                 store.GetType().Name.Contains("Cosmos", StringComparison.OrdinalIgnoreCase)
                     ? IndexKind.QuantizedFlat
                     : IndexKind.Flat));
@@ -195,12 +196,6 @@ public sealed class VectorStoreKnowledgeIndex(
         Title = document.Title,
         ContentText = document.ContentText
     };
-
-    private static int ResolveDimensions(KnowledgeVectorStoreOptions storeOptions, EmbeddingOptions embeddingOptions)
-    {
-        var configured = storeOptions.EmbeddingDimensions ?? embeddingOptions.Dimensions;
-        return configured > 0 ? configured : 1536;
-    }
 
     public static VectorStoreCollectionDefinition BuildCollectionDefinition(int dimensions, string indexKind = IndexKind.QuantizedFlat) => new()
     {

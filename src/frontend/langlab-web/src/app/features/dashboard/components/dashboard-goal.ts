@@ -12,8 +12,8 @@ import { UiStatCard, UiIcon, UiProgressBar } from '../../../shared/ui';
 export class DashboardGoal {
   protected readonly progressStore = inject(StudentProgressStore);
   protected readonly percent = computed(() => {
-    const goal = this.progressStore.dailyGoalMinutes();
-    return goal > 0 ? Math.min(100, Math.round(100 * this.progressStore.todayStudyMinutes() / goal)) : 0;
+    const goal = this.progressStore.dailyGoalPoints();
+    return goal > 0 ? Math.min(100, Math.round(100 * this.progressStore.todayPoints() / goal)) : 0;
   });
 
 }

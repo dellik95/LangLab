@@ -36,12 +36,12 @@ export interface LearningOptions {
   readonly defaultExerciseCount: number;
   readonly goals: readonly string[];
   readonly interests: readonly string[];
-  readonly dailyMinutes: readonly number[];
-  readonly defaultDailyMinutes: number;
+  readonly dailyGoalPoints: readonly number[];
+  readonly defaultDailyGoalPoints: number;
   readonly instructionLocales: readonly string[];
 }
 
-const OPTIONS_KEY = 'langlab.learningOptions.v1';
+const OPTIONS_KEY = 'langlab.learningOptions.v2';
 
 function isStringList(value: unknown): value is string[] {
   return Array.isArray(value) && value.every(item => typeof item === 'string' && item.trim().length > 0);
@@ -59,8 +59,8 @@ function parseOptions(value: unknown): LearningOptions {
       !Number.isSafeInteger(options.exerciseMaxCount) || !Number.isSafeInteger(options.defaultExerciseCount) ||
       options.defaultExerciseCount < options.exerciseMinCount || options.defaultExerciseCount > options.exerciseMaxCount ||
       !isStringList(options.programs) || !isStringList(options.goals) || !isStringList(options.interests) ||
-      !Array.isArray(options.dailyMinutes) || !options.dailyMinutes.every(n => Number.isInteger(n) && n > 0) ||
-      !options.dailyMinutes.includes(options.defaultDailyMinutes) ||
+      !Array.isArray(options.dailyGoalPoints) || !options.dailyGoalPoints.every(n => Number.isInteger(n) && n > 0) ||
+      !options.dailyGoalPoints.includes(options.defaultDailyGoalPoints) ||
       !isStringList(options.instructionLocales) || !options.levelScale) {
     throw new Error('Invalid learning options');
   }
@@ -118,7 +118,7 @@ export const LanguageRegistryStore = signalStore(
       programs: computed(() => data()?.programs ?? []),
       goals: computed(() => data()?.goals ?? []),
       interests: computed(() => data()?.interests ?? []),
-      dailyMinutes: computed(() => data()?.dailyMinutes ?? []),
+      dailyGoalPoints: computed(() => data()?.dailyGoalPoints ?? []),
       instructionLocales: computed(() => data()?.instructionLocales ?? []),
       hasMultipleLanguages: computed(() => languages().length > 1),
       defaultLanguage: computed(() => languages()[0]),
@@ -128,11 +128,11 @@ export const LanguageRegistryStore = signalStore(
   }),
   withMethods(store => ({
     reload: () => store._options.reload(),
-    dailyMinutesSelection() {
+    dailyGoalPointsSelection() {
       return linkedSignal<LearningOptions | undefined, number>({
         source: store.data,
-        computation: (options, previous) => previous && options?.dailyMinutes.includes(previous.value)
-          ? previous.value : options?.defaultDailyMinutes ?? 0,
+        computation: (options, previous) => previous && options?.dailyGoalPoints.includes(previous.value)
+          ? previous.value : options?.defaultDailyGoalPoints ?? 0,
       });
     },
     languageSelection() {
