@@ -77,15 +77,17 @@ public sealed class KnowledgeRetrievalTests
         using var configuration = new ConfigurationManager
         {
             ["Knowledge:CosmosEndpoint"] = "https://cosmos.example.invalid/",
-            ["Knowledge:EmbeddingDeployment"] = "text-embedding-3-small",
-            ["Ai:AzureOpenAI:Endpoint"] = "https://embedding.example.invalid/"
+            ["AI:EmbeddingProvider"] = "AzureAI",
+            ["AI:AzureAI:EmbeddingDimensions"] = "1536",
+            ["AI:AzureAI:EmbeddingModel"] = "text-embedding-3-small",
+            ["AI:AzureAI:Endpoint"] = "https://embedding.example.invalid/"
         };
         await using var services = new ServiceCollection()
             .AddLogging()
             .AddAiModule(configuration)
             .BuildServiceProvider(validateScopes: true);
 
-        Assert.False(services.GetRequiredService<KnowledgeVectorStoreOptions>().RepairIndexDrift);
+        Assert.False(services.GetRequiredService<Microsoft.Extensions.Options.IOptions<KnowledgeVectorStoreOptions>>().Value.RepairIndexDrift);
         Assert.IsType<CosmosVectorStore>(services.GetRequiredService<VectorStore>());
         Assert.NotNull(services.GetRequiredService<IKnowledgeVectorIndex>());
     }
@@ -191,12 +193,13 @@ public sealed class KnowledgeRetrievalTests
             ["Knowledge:Provider"] = provider,
             ["Knowledge:RepairIndexDrift"] = repair.ToString(),
             ["Knowledge:CosmosEndpoint"] = provider == "CosmosNoSql" ? "https://cosmos.example.invalid/" : null,
-            ["Ai:Embeddings:Provider"] = "OpenAiCompatible",
-            ["Ai:Embeddings:Endpoint"] = "http://localhost:11434/v1",
-            ["Ai:Embeddings:Model"] = "test"
+            ["AI:EmbeddingProvider"] = "Ollama",
+            ["AI:Ollama:EmbeddingDimensions"] = "768",
+            ["AI:Ollama:Endpoint"] = "http://localhost:11434/v1",
+            ["AI:Ollama:EmbeddingModel"] = "test"
         };
         await using var services = new ServiceCollection().AddLogging().AddAiModule(config).BuildServiceProvider();
-        Assert.Equal(expected, services.GetRequiredService<KnowledgeVectorStoreOptions>().RepairIndexDrift);
+        Assert.Equal(expected, services.GetRequiredService<Microsoft.Extensions.Options.IOptions<KnowledgeVectorStoreOptions>>().Value.RepairIndexDrift);
     }
 
     private sealed class Clock : IClock

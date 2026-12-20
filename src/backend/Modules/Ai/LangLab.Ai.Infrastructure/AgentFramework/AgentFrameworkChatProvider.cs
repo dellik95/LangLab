@@ -47,28 +47,6 @@ public sealed class AgentFrameworkChatProvider : IAiChatProvider
         _logger = logger;
     }
 
-    /// <summary>
-    /// Convenience constructor for tests constructing the provider directly without DI.
-    /// </summary>
-    public AgentFrameworkChatProvider(
-        IChatClient chatClient,
-        IOptions<AiGatewayOptions> options,
-        IAiContentModerator moderator,
-        ILangLabAiToolRegistry toolRegistry,
-        ITokenCounter tokenCounter,
-        ILogger<AgentFrameworkChatProvider> logger)
-        : this(
-            chatClient,
-            options,
-            moderator,
-            toolRegistry,
-            tokenCounter,
-            new AiModelResolver(options),
-            new AiRetryPolicy(options),
-            logger)
-    {
-    }
-
     public string ProviderName => string.IsNullOrWhiteSpace(_options.Provider) ? "ChatClient" : _options.Provider;
 
     internal static StructuredOutputMode ResolveOutputMode(AiProviderRequest request)

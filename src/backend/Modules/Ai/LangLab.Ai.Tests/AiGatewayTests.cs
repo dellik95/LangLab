@@ -82,7 +82,6 @@ public sealed class AiGatewayTests
             EnforceEuResidency = enforceEu,
             DefaultMonthlyTokenLimit = monthlyTokenLimit,
             DefaultMonthlySpendCapUsd = monthlySpendCapUsd,
-            DefaultModel = "gpt-4.1-nano"
         };
 
         var provider = new MockLlmProvider();
@@ -288,7 +287,6 @@ public sealed class AiGatewayTests
             EnforceEuResidency = true,
             DefaultMonthlyTokenLimit = 600, // Only enough for ONE 500-token reservation!
             DefaultMonthlySpendCapUsd = 5.00m,
-            DefaultModel = "gpt-4.1-nano"
         };
 
         var provider = new MockLlmProvider { SimulatedDelay = TimeSpan.FromMilliseconds(80) };

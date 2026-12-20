@@ -11,11 +11,15 @@ using LangLab.Ai.Application.Safety;
 using LangLab.Ai.Application.Translation;
 using LangLab.Ai.Application.Tutor;
 using LangLab.Ai.Domain.Constants;
+using LangLab.Ai.Infrastructure;
 using LangLab.Ai.Infrastructure.AgentFramework;
 using LangLab.Ai.Infrastructure.Options;
 using LangLab.Ai.Infrastructure.Tokenization;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Xunit;
@@ -24,6 +28,69 @@ namespace LangLab.Ai.Tests;
 
 public sealed class AgentFrameworkChatProviderHardeningTests
 {
+    [Theory]
+    [InlineData("Ollama", "local")]
+    [InlineData("AzureAI", "deployment")]
+    [InlineData("OpenAI", "remote")]
+    public void Model_and_embeddings_are_resolved_from_independent_sections(string provider, string expected)
+    {
+        using var config = new ConfigurationManager
+        {
+            ["AI:Provider"] = provider,
+            ["AI:EmbeddingProvider"] = "Ollama",
+            ["AI:Timeout"] = "300",
+            ["AI:Retry:MaxRetries"] = "1",
+            ["AI:Ollama:Endpoint"] = "http://localhost:11434/v1",
+            ["AI:Ollama:Model"] = "local",
+            ["AI:Ollama:EmbeddingModel"] = "embed",
+            ["AI:Ollama:EmbeddingDimensions"] = "768",
+            ["AI:AzureAI:Endpoint"] = "https://azure.example.invalid/",
+            ["AI:AzureAI:Model"] = "deployment",
+            ["AI:OpenAI:Endpoint"] = "https://openai.example.invalid/v1",
+            ["AI:OpenAI:Model"] = "remote",
+            ["AI:OpenAI:ApiKey"] = "test-key"
+        };
+        using var services = new ServiceCollection().AddLogging().AddAiModule(config).BuildServiceProvider();
+        var settings = services.GetRequiredService<IOptions<AiGatewayOptions>>().Value;
+        Assert.Same(settings, services.GetRequiredService<IAiGatewayOptions>());
+        Assert.Equal(expected, services.GetRequiredService<IAiModelResolver>().ResolveDefaultModel());
+        Assert.Equal("embed", settings.Embeddings?.EmbeddingModel);
+        Assert.Equal(300, settings.Timeout);
+        Assert.Equal(1, settings.Retry.MaxRetries);
+        Assert.NotNull(services.GetRequiredService<IChatClient>());
+    }
+
+    [Theory]
+    [InlineData("AI:Provider", "unregistered")]
+    [InlineData("AI:Provider", "OpenAI")]
+    [InlineData("AI:EmbeddingProvider", "AzureAI")]
+    [InlineData("AI:Timeout", "-1")]
+    [InlineData("AI:Retry:MaxRetries", "-1")]
+    public void Invalid_settings_fail_before_a_provider_call(string key, string value)
+    {
+        using var config = new ConfigurationManager { [key] = value };
+        using var services = new ServiceCollection().AddLogging().AddAiModule(config).BuildServiceProvider();
+        Assert.Throws<OptionsValidationException>(() => services.GetRequiredService<IOptions<AiGatewayOptions>>().Value);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(120)]
+    [InlineData(300)]
+    public void Compatible_client_honors_the_configured_timeout_or_preserves_the_sdk_default(int seconds)
+    {
+        var options = new AiGatewayOptions
+        {
+            Timeout = seconds
+        };
+
+        var client = new OpenAI.OpenAIClientOptions();
+        AiClientRegistration.ConfigureTransport(client, options, chat: true);
+
+        Assert.NotNull(client.RetryPolicy);
+        Assert.Equal(seconds > 0 ? TimeSpan.FromSeconds(seconds) : (TimeSpan?)null, client.NetworkTimeout);
+    }
+
     private const string ValidTranslationJson = """
         {
           "translation": "Hola",
@@ -41,7 +108,7 @@ public sealed class AgentFrameworkChatProviderHardeningTests
         // 1. OpenAI / Azure OpenAI ClientResultException with Retry-After header (seconds)
         var clientRes7 = new StubPipelineResponse(429, new Dictionary<string, string> { ["Retry-After"] = "7" });
         var classified1 = Assert.IsType<AiProviderException>(
-            AiProviderExceptionClassifier.Classify(new ClientResultException(clientRes7), "AzureOpenAI", CancellationToken.None));
+            AiProviderExceptionClassifier.Classify(new ClientResultException(clientRes7), "AzureAI", CancellationToken.None));
         Assert.Equal(AiProviderErrorKind.RateLimited, classified1.Kind);
         Assert.Equal(7, classified1.RetryAfterSeconds);
         Assert.Equal("azureopenai_rate_limited", classified1.DetailCategory);
@@ -49,14 +116,14 @@ public sealed class AgentFrameworkChatProviderHardeningTests
         // 2. ClientResultException with retry-after-ms header
         var clientResMs = new StubPipelineResponse(429, new Dictionary<string, string> { ["retry-after-ms"] = "2500" });
         var classified2 = Assert.IsType<AiProviderException>(
-            AiProviderExceptionClassifier.Classify(new ClientResultException(clientResMs), "OpenAiCompatible", CancellationToken.None));
+            AiProviderExceptionClassifier.Classify(new ClientResultException(clientResMs), "Ollama", CancellationToken.None));
         Assert.Equal(AiProviderErrorKind.RateLimited, classified2.Kind);
         Assert.Equal(3, classified2.RetryAfterSeconds);
 
         // 3. Azure RequestFailedException with x-ms-retry-after-ms header
         var azureRes = new StubAzureResponse(429, new Dictionary<string, string> { ["x-ms-retry-after-ms"] = "4200" });
         var classified3 = Assert.IsType<AiProviderException>(
-            AiProviderExceptionClassifier.Classify(new RequestFailedException(azureRes), "AzureOpenAI", CancellationToken.None));
+            AiProviderExceptionClassifier.Classify(new RequestFailedException(azureRes), "AzureAI", CancellationToken.None));
         Assert.Equal(AiProviderErrorKind.RateLimited, classified3.Kind);
         Assert.Equal(5, classified3.RetryAfterSeconds);
 
@@ -73,18 +140,18 @@ public sealed class AgentFrameworkChatProviderHardeningTests
     public void ExceptionClassifier_PreservesConfigurationAndProgrammingErrors_InsteadOfMaskingAsUnavailable()
     {
         var argEx = new ArgumentException("Invalid model config");
-        Assert.Same(argEx, AiProviderExceptionClassifier.Classify(argEx, "AzureOpenAI", CancellationToken.None));
+        Assert.Same(argEx, AiProviderExceptionClassifier.Classify(argEx, "AzureAI", CancellationToken.None));
 
         var notSupEx = new NotSupportedException("Unsupported feature");
-        Assert.Same(notSupEx, AiProviderExceptionClassifier.Classify(notSupEx, "OpenAiCompatible", CancellationToken.None));
+        Assert.Same(notSupEx, AiProviderExceptionClassifier.Classify(notSupEx, "Ollama", CancellationToken.None));
 
         var http401 = new HttpRequestException("Unauthorized", null, HttpStatusCode.Unauthorized);
-        var classified401 = AiProviderExceptionClassifier.Classify(http401, "AzureOpenAI", CancellationToken.None);
+        var classified401 = AiProviderExceptionClassifier.Classify(http401, "AzureAI", CancellationToken.None);
         Assert.IsType<InvalidOperationException>(classified401);
 
         var http503 = new HttpRequestException("Service Unavailable", null, HttpStatusCode.ServiceUnavailable);
         var classified503 = Assert.IsType<AiProviderException>(
-            AiProviderExceptionClassifier.Classify(http503, "AzureOpenAI", CancellationToken.None));
+            AiProviderExceptionClassifier.Classify(http503, "AzureAI", CancellationToken.None));
         Assert.Equal(AiProviderErrorKind.Unavailable, classified503.Kind);
     }
 
@@ -111,7 +178,7 @@ public sealed class AgentFrameworkChatProviderHardeningTests
                 return Task.FromResult("ok");
             },
             hasExecutedSideEffectTool: () => false,
-            "AzureOpenAI", "gpt-4.1-nano", "trace-retry-1", NullLogger.Instance, CancellationToken.None);
+            "AzureAI", "gpt-4.1-nano", "trace-retry-1", NullLogger.Instance, CancellationToken.None);
 
         Assert.Equal("ok", result);
         Assert.Equal(2, attempts);
@@ -128,7 +195,7 @@ public sealed class AgentFrameworkChatProviderHardeningTests
                     throw new HttpRequestException("503", null, HttpStatusCode.ServiceUnavailable);
                 },
                 hasExecutedSideEffectTool: () => true,
-                "AzureOpenAI", "gpt-4.1-nano", "trace-retry-2", NullLogger.Instance, CancellationToken.None));
+                "AzureAI", "gpt-4.1-nano", "trace-retry-2", NullLogger.Instance, CancellationToken.None));
 
         Assert.Equal(AiProviderErrorKind.Unavailable, ex.Kind);
         Assert.Equal(1, sideEffectAttempts);
@@ -138,9 +205,9 @@ public sealed class AgentFrameworkChatProviderHardeningTests
     public async Task StructuredOutputModes_AreIndependentOfProviderConfig_AndProviderAgnostic()
     {
         var capturingClient = new CapturingChatClient(ValidTranslationJson, ChatFinishReason.Stop, new UsageDetails { InputTokenCount = 20, OutputTokenCount = 15 });
-        var provider = BuildProvider(capturingClient, providerName: "OpenAiCompatible");
+        var provider = BuildProvider(capturingClient, providerName: "Ollama");
 
-        // Mode 1: Native JSON Schema works even when Provider == OpenAiCompatible (via M.E.AI ChatResponseFormat.ForJsonSchema)
+        // Mode 1: Native JSON Schema works even when Provider == Ollama (via M.E.AI ChatResponseFormat.ForJsonSchema)
         var nativeReq = BuildRequest(requireJsonObject: false, requireNativeSchema: true);
         var nativeRes = await provider.CompleteStructuredAsync<TranslationAgentOutput>(nativeReq);
         Assert.Equal("Hola", nativeRes.TypedOutput!.Translation);
@@ -246,20 +313,20 @@ public sealed class AgentFrameworkChatProviderHardeningTests
         Assert.Equal("langlab-chat", countingTokenCounter.LastModelName);
 
         // ModelResolver honors AllowRequestModelOverride
-        var lockedResolver = new AiModelResolver(new AiGatewayOptions
+        var lockedResolver = new AiModelResolver(Microsoft.Extensions.Options.Options.Create(new AiGatewayOptions
         {
-            Provider = "AzureOpenAI",
-            AzureOpenAi = new AzureOpenAiOptions { DeploymentName = "prod-gpt-4.1" },
+            Provider = "AzureAI",
+            AzureAI = new AiProviderOptions { Model = "prod-gpt-4.1" },
             AllowRequestModelOverride = false
-        });
+        }));
         Assert.Equal("prod-gpt-4.1", lockedResolver.ResolveEffectiveModel("custom-model"));
 
-        var overrideResolver = new AiModelResolver(new AiGatewayOptions
+        var overrideResolver = new AiModelResolver(Microsoft.Extensions.Options.Options.Create(new AiGatewayOptions
         {
-            Provider = "OpenAiCompatible",
-            OpenAiCompatible = new OpenAiCompatibleOptions { Model = "default-local" },
+            Provider = "Ollama",
+            Ollama = new AiProviderOptions { Model = "default-local" },
             AllowRequestModelOverride = true
-        });
+        }));
         Assert.Equal("custom-local", overrideResolver.ResolveEffectiveModel("custom-local"));
     }
 
@@ -352,14 +419,14 @@ public sealed class AgentFrameworkChatProviderHardeningTests
 
     private static AgentFrameworkChatProvider BuildProvider(
         IChatClient client,
-        string providerName = "OpenAiCompatible",
+        string providerName = "Ollama",
         ITokenCounter? tokenCounter = null)
     {
         var opts = Microsoft.Extensions.Options.Options.Create(new AiGatewayOptions
         {
             Provider = providerName,
-            OpenAiCompatible = new OpenAiCompatibleOptions { Endpoint = "http://localhost:11434/v1", Model = "langlab-chat" },
-            AzureOpenAi = new AzureOpenAiOptions { Endpoint = "https://example.openai.azure.com", DeploymentName = "gpt-4.1-nano" },
+            Ollama = new AiProviderOptions { Endpoint = "http://localhost:11434/v1", Model = "langlab-chat" },
+            AzureAI = new AiProviderOptions { Endpoint = "https://example.openai.azure.com", Model = "gpt-4.1-nano" },
             Retry = new AiRetryOptions { MaxRetries = 0 }
         });
 

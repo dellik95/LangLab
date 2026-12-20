@@ -16,7 +16,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.Caching.Memory;
-using Microsoft.Extensions.Configuration;
+using LangLab.Ai.Infrastructure.Options;
+using Microsoft.Extensions.Options;
 using Testcontainers.MsSql;
 using Xunit;
 
@@ -157,7 +158,7 @@ public sealed class GenerationRecoveryTests
         await using var nextAi = new AiDbContext(aiOptions);
         await using var nextContent = new ContentDbContext(contentOptions);
         using var memory = new MemoryCache(new MemoryCacheOptions());
-        var config = new ConfigurationBuilder().Build();
+        var config = Options.Create(new TranslationOptions());
         var translator = new TranslationStore(ai, memory, config, clock);
         var nextTranslator = new TranslationStore(nextAi, memory, config, clock);
         var speech = new EfSpeechAudioCacheStore(content, clock);

@@ -59,7 +59,7 @@ public sealed partial class ContextualTranslatorAndEvalTests
             NullLogger<AgentRunner>.Instance, new TestEntitlements());
 
         var store = new TranslationStore(db, new Microsoft.Extensions.Caching.Memory.MemoryCache(new Microsoft.Extensions.Caching.Memory.MemoryCacheOptions()),
-            new Microsoft.Extensions.Configuration.ConfigurationBuilder().Build());
+            Microsoft.Extensions.Options.Options.Create(new TranslationOptions()));
         var handler = new TranslationActions(
             new TranslateCommandHandler(new ResolveTranslationBatchCommandHandler(store, new TranslationGeneration([new AiTranslationProvider(runner, new TestEntitlements())], store, clock))),
             new GetTranslationHistoryQueryHandler(repo),

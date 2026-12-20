@@ -22,6 +22,7 @@ using LangLab.Ai.Infrastructure.Translation;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Identity.Contracts.Privacy;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
@@ -44,8 +45,16 @@ public static class DependencyInjection
         services.AddScoped<LangLab.Ai.Contracts.IAiOperations, LangLab.Ai.Infrastructure.Persistence.AiOperations>();
         services.AddAiApplication();
 
+        var ai = configuration.GetSection(AiGatewayOptions.SectionName);
         services.AddOptions<AiGatewayOptions>()
-            .Bind(configuration.GetSection(AiGatewayOptions.SectionName))
+            .Bind(ai)
+            .Validate(o => o.Timeout >= 0 && o.Timeout <= TimeSpan.FromMilliseconds(uint.MaxValue - 1).TotalSeconds,
+                "AI:Timeout must be a non-negative number of seconds supported by CancellationTokenSource.")
+            .Validate(o => o.Retry.IsValid, "Invalid AI:Retry configuration.")
+            .Validate(o => o.IsConfigured(o.Provider, embedding: false),
+                "AI:Provider must select a configured Ollama, AzureAI, OpenAI or Mock chat provider.")
+            .Validate(o => o.IsConfigured(o.EmbeddingProvider, embedding: true),
+                "AI:EmbeddingProvider requires an endpoint, embedding model and dimensions, or None.")
             .Validate(o => o.DefaultMonthlyTokenLimit > 0 && o.UltraMonthlyTokenLimit > o.DefaultMonthlyTokenLimit &&
                 o.TeamMonthlyTokenLimit > o.UltraMonthlyTokenLimit, "AI token limits must increase from Pro to Ultra to Team.")
             .ValidateOnStart();
@@ -58,6 +67,10 @@ public static class DependencyInjection
                 sql.MigrationsHistoryTable(AiSchema.MigrationsHistoryTable, AiSchema.Name))
             .AddLangLabInterceptors(sp));
 
+        services.AddOptions<TranslationOptions>()
+            .Bind(configuration.GetSection(TranslationOptions.SectionName))
+            .Validate(o => o.CacheSeconds is >= 1 and <= 86400, "Translation:CacheSeconds must be between 1 and 86400.")
+            .ValidateOnStart();
         services.AddScoped<ITranslationStore, TranslationStore>();
         services.AddScoped<ITranslationProvider, AzureTranslationProvider>();
         services.AddSingleton<Google.Apis.Auth.OAuth2.ITokenAccess, GoogleTranslationToken>();
@@ -76,36 +89,28 @@ public static class DependencyInjection
         services.AddSingleton<ITokenCounter, TiktokenTokenCounter>();
         services.AddSingleton<IAiModelResolver, AiModelResolver>();
         services.AddSingleton<AiRetryPolicy>();
-        services.AddKnowledgeVectorStore(configuration);
+        // Only provider selection determines the service graph. Clients receive the validated options from DI.
+        var embeddings = ai[nameof(AiGatewayOptions.EmbeddingProvider)] ?? AiGatewayOptions.Disabled;
+        services.AddKnowledgeVectorStore(configuration.GetSection(KnowledgeVectorStoreOptions.SectionName),
+            !embeddings.Equals(AiGatewayOptions.Disabled, StringComparison.OrdinalIgnoreCase));
         services.AddScoped<KnowledgeVectorDelivery>();
-        services.AddHostedService<KnowledgeCatalogWorker>();
-        if (services.Any(s => s.ServiceType == typeof(IKnowledgeVectorIndex)))
-            services.AddHostedService<KnowledgeVectorWorker>();
         services.AddScoped<IKnowledgeRepository, EfKnowledgeRepository>();
         services.AddScoped<IDataRetentionHandler, AiDataRetentionHandler>();
         services.AddSingleton<ILangLabAiToolRegistry, LangLabAiToolRegistry>();
 
-        var configuredOptions = new AiGatewayOptions();
-        configuration.GetSection(AiGatewayOptions.SectionName).Bind(configuredOptions);
-
-        var hasRealChatClient = AiClientRegistration.TryAddConfiguredChatClient(services, configuredOptions);
-
-        var aiTranslationEnabled = hasRealChatClient || configuration.GetValue<bool>(AiProviderRegistration.AllowTestProviderKey);
-        services.AddSingleton(new AiProviderRegistration(hasRealChatClient,
-            string.Equals(configuredOptions.Provider, AiGatewayOptions.MockProvider, StringComparison.OrdinalIgnoreCase),
-            aiTranslationEnabled));
-        if (aiTranslationEnabled)
+        var provider = ai[nameof(AiGatewayOptions.Provider)] ?? AiGatewayOptions.MockProvider;
+        var mock = provider.Equals(AiGatewayOptions.MockProvider, StringComparison.OrdinalIgnoreCase);
+        services.AddSingleton(new AiProviderRegistration(!mock, mock));
+        if (mock)
         {
-            services.AddScoped<ITranslationProvider, AiTranslationProvider>();
-        }
-
-        if (hasRealChatClient)
-        {
-            services.AddSingleton<IAiChatProvider, AgentFrameworkChatProvider>();
+            services.AddSingleton<IAiChatProvider, MockLlmProvider>();
         }
         else
         {
-            services.AddSingleton<IAiChatProvider, MockLlmProvider>();
+            services.AddSingleton<IChatClient>(sp =>
+                AiClientRegistration.CreateChatClient(sp.GetRequiredService<IOptions<AiGatewayOptions>>()));
+            services.AddScoped<IAiChatProvider, AgentFrameworkChatProvider>();
+            services.AddScoped<ITranslationProvider, AiTranslationProvider>();
         }
 
         return services;

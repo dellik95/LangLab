@@ -65,7 +65,7 @@ Copy-Item .env.example .env
 | `Speech__Provider` | `OpenAiCompatible` | `OpenAiCompatible` (локальний Piper) або `AzureSpeech` / `Disabled` |
 | `Smtp__Host` / `Smtp__Port` | `localhost` / `1025` | Локальний поштовий перехоплювач Mailpit (UI: `http://localhost:8025`) |
 
-> **Примітка про AI провайдер:** За замовчуванням, якщо `AiGateway:Provider` не встановлено в `AzureOpenAI` із заповненим `Endpoint`, бекенд автоматично використовує `MockLlmProvider` — усі 8 AI-інструментів працюють локально без ключів Azure OpenAI.
+> У Docker Compose чат і пошук використовують Ollama. Для запуску API окремо від Docker за замовчуванням налаштовано `AI:Provider=Mock` і `AI:EmbeddingProvider=None`. Параметри провайдерів описані в [налаштуваннях локального стеку](integrations-and-local-stack.md).
 
 ### Крок 2. Запуск Docker-інфраструктури
 

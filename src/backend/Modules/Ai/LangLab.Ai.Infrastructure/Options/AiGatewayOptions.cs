@@ -4,14 +4,6 @@ using LangLab.BuildingBlocks.Domain.Constants;
 
 namespace LangLab.Ai.Infrastructure.Options;
 
-public sealed class AzureOpenAiOptions
-{
-    public string Endpoint { get; set; } = string.Empty;
-    public string DeploymentName { get; set; } = "gpt-4.1-nano";
-    public string? ApiKey { get; set; }
-    public string? Region { get; set; }
-}
-
 public sealed class AgentOverrideConfig
 {
     public string? Model { get; set; }
@@ -23,9 +15,10 @@ public sealed class AgentOverrideConfig
 
 public sealed class AiGatewayOptions : IAiGatewayOptions
 {
-    public const string SectionName = "Ai";
+    public const string SectionName = "AI";
 
     public const string MockProvider = "Mock";
+    public const string Disabled = "None";
     public string Provider { get; set; } = MockProvider;
     public string Region { get; set; } = "swedencentral";
     public bool EnforceEuResidency { get; set; } = true;
@@ -42,24 +35,40 @@ public sealed class AiGatewayOptions : IAiGatewayOptions
     };
 
     public decimal DefaultMonthlySpendCapUsd { get; set; } = AiLimits.DefaultMonthlySpendCapUsd;
-    public int MinTimeoutSeconds { get; set; }
+    public int Timeout { get; set; }
     public bool AllowRequestModelOverride { get; set; }
-    public string DefaultModel { get; set; } = "gpt-4.1-nano";
-    public AzureOpenAiOptions AzureOpenAi { get; set; } = new();
-    public OpenAiCompatibleOptions OpenAiCompatible { get; set; } = new();
-    public EmbeddingOptions Embeddings { get; set; } = new();
+    public string EmbeddingProvider { get; set; } = Disabled;
+    public AiProviderOptions Ollama { get; set; } = new();
+    public AiProviderOptions AzureAI { get; set; } = new();
+    public AiProviderOptions OpenAI { get; set; } = new();
     public AiRetryOptions Retry { get; set; } = new();
     public Dictionary<string, AgentOverrideConfig> Agents { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
-    string IAiGatewayOptions.Region =>
-        !string.IsNullOrWhiteSpace(AzureOpenAi.Region) ? AzureOpenAi.Region : Region;
+    internal AiProviderOptions? Chat => Resolve(Provider);
+    internal AiProviderOptions? Embeddings => Resolve(EmbeddingProvider);
 
-    string IAiGatewayOptions.DefaultModel =>
-        string.Equals(Provider, "OpenAiCompatible", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrWhiteSpace(OpenAiCompatible.Model)
-            ? OpenAiCompatible.Model
-            : !string.IsNullOrWhiteSpace(AzureOpenAi.DeploymentName)
-                ? AzureOpenAi.DeploymentName
-                : DefaultModel;
+    public string DefaultModel => Chat?.Model.Trim() ?? MockProvider;
+    string IAiGatewayOptions.Region => Chat is null || Chat == Ollama ? Chat?.Region ?? Region : Chat.Region ?? string.Empty;
+
+    private AiProviderOptions? Resolve(string name)
+    {
+        if (name.Equals(nameof(Ollama), StringComparison.OrdinalIgnoreCase)) return Ollama;
+        if (name.Equals(nameof(AzureAI), StringComparison.OrdinalIgnoreCase)) return AzureAI;
+        if (name.Equals(nameof(OpenAI), StringComparison.OrdinalIgnoreCase)) return OpenAI;
+        return null;
+    }
+
+    internal bool IsConfigured(string name, bool embedding)
+    {
+        if (name.Equals(embedding ? Disabled : MockProvider, StringComparison.OrdinalIgnoreCase)) return true;
+        var provider = Resolve(name);
+        if (provider is null || !Uri.TryCreate(provider.Endpoint, UriKind.Absolute, out var uri)) return false;
+        if (uri.Scheme != Uri.UriSchemeHttps && !(provider == Ollama && uri.Scheme == Uri.UriSchemeHttp)) return false;
+        if (provider == OpenAI && string.IsNullOrWhiteSpace(provider.ApiKey)) return false;
+        return embedding
+            ? !string.IsNullOrWhiteSpace(provider.EmbeddingModel) && provider.EmbeddingDimensions > 0
+            : !string.IsNullOrWhiteSpace(provider.Model);
+    }
 
     public AgentRuntimeOverride? GetAgentOverride(string agentKey)
     {

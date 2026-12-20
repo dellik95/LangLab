@@ -15,7 +15,7 @@ namespace LangLab.Api.Tests;
 
 public sealed class OptionalDependencyChecksTests
 {
-    private static readonly AiProviderRegistration Mock = new(false, true, false);
+    private static readonly AiProviderRegistration Mock = new(false, true);
 
     [Fact]
     public async Task Missing_integrations_are_disabled_and_do_not_probe_default_ports()
@@ -49,7 +49,7 @@ public sealed class OptionalDependencyChecksTests
         {
             Provider = SpeechProviderKind.OpenAiCompatible,
             Endpoint = $"http://{address}/speech?token=sensitive"
-        }, new(true, false, true));
+        }, new(true, false));
         var active = await checks.ReadAsync(default);
         Assert.Equal(HealthStatusValues.Healthy, Find(active, OptionalDependencyChecks.Mail).Status);
         Assert.Equal(HealthStatusValues.Healthy, Find(active, OptionalDependencyChecks.Speech).Status);
@@ -94,7 +94,7 @@ public sealed class OptionalDependencyChecksTests
         var config = new ConfigurationBuilder().Build();
         await using var redis = new RedisIdentityCache(config, NullLogger<RedisIdentityCache>.Instance);
         var voice = new SpeechOptions { Provider = provider, Endpoint = url, AzureKey = key, AzureRegion = "region" };
-        var result = await Create(config, redis, voice, new(false, false, false)).ReadAsync(default);
+        var result = await Create(config, redis, voice, new(false, false)).ReadAsync(default);
         Assert.Equal(expected, Find(result, OptionalDependencyChecks.Speech).Status);
         Assert.Equal(expected == HealthStatusValues.Configured, voice.IsConfigured);
         Assert.Equal(HealthStatusValues.Unconfigured, Find(result, OptionalDependencyChecks.Chat).Status);
