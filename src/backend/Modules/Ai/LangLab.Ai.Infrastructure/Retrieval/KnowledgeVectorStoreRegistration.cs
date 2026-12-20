@@ -18,22 +18,15 @@ internal static class KnowledgeVectorStoreRegistration
 {
     internal static void AddKnowledgeVectorStore(this IServiceCollection services, IConfigurationSection section, bool embeddingsEnabled)
     {
-        services.AddOptions<KnowledgeVectorStoreOptions>()
+        services.AddOptionsWithValidateOnStart<KnowledgeVectorStoreOptions, ValidateKnowledgeVectorStoreOptions>()
             .Bind(section)
             .PostConfigure(o =>
             {
-                if (o.Provider.Equals("Auto", StringComparison.OrdinalIgnoreCase))
+                if (string.Equals(o.Provider, "Auto", StringComparison.OrdinalIgnoreCase))
                     o.Provider = string.IsNullOrWhiteSpace(o.CosmosEndpoint) ? "InMemory" : "CosmosNoSql";
-                if (o.Provider.Equals("InMemory", StringComparison.OrdinalIgnoreCase))
+                if (string.Equals(o.Provider, "InMemory", StringComparison.OrdinalIgnoreCase))
                     o.RepairIndexDrift = true;
-            })
-            .Validate(o => o.SyncInterval > TimeSpan.Zero, "Knowledge:SyncInterval must be positive.")
-            .Validate(o => !string.IsNullOrWhiteSpace(o.CollectionName), "Knowledge:CollectionName is required.")
-            .Validate(o => o.Provider.ToUpperInvariant() is "NONE" or "INMEMORY" or "COSMOSNOSQL",
-                "Unknown Knowledge:Provider.")
-            .Validate(o => !o.Provider.Equals("CosmosNoSql", StringComparison.OrdinalIgnoreCase)
-                || Uri.TryCreate(o.CosmosEndpoint, UriKind.Absolute, out _), "Knowledge:CosmosEndpoint is required.")
-            .ValidateOnStart();
+            });
 
         services.AddHostedService<KnowledgeCatalogWorker>();
         if (!embeddingsEnabled || string.Equals(section[nameof(KnowledgeVectorStoreOptions.Provider)],

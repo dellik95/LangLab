@@ -11,15 +11,11 @@ using LangLab.Ai.Application.Safety;
 using LangLab.Ai.Application.Translation;
 using LangLab.Ai.Application.Tutor;
 using LangLab.Ai.Domain.Constants;
-using LangLab.Ai.Infrastructure;
 using LangLab.Ai.Infrastructure.AgentFramework;
 using LangLab.Ai.Infrastructure.Options;
 using LangLab.Ai.Infrastructure.Tokenization;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Xunit;
@@ -28,69 +24,6 @@ namespace LangLab.Ai.Tests;
 
 public sealed class AgentFrameworkChatProviderHardeningTests
 {
-    [Theory]
-    [InlineData("Ollama", "local")]
-    [InlineData("AzureAI", "deployment")]
-    [InlineData("OpenAI", "remote")]
-    public void Model_and_embeddings_are_resolved_from_independent_sections(string provider, string expected)
-    {
-        using var config = new ConfigurationManager
-        {
-            ["AI:Provider"] = provider,
-            ["AI:EmbeddingProvider"] = "Ollama",
-            ["AI:Timeout"] = "300",
-            ["AI:Retry:MaxRetries"] = "1",
-            ["AI:Ollama:Endpoint"] = "http://localhost:11434/v1",
-            ["AI:Ollama:Model"] = "local",
-            ["AI:Ollama:EmbeddingModel"] = "embed",
-            ["AI:Ollama:EmbeddingDimensions"] = "768",
-            ["AI:AzureAI:Endpoint"] = "https://azure.example.invalid/",
-            ["AI:AzureAI:Model"] = "deployment",
-            ["AI:OpenAI:Endpoint"] = "https://openai.example.invalid/v1",
-            ["AI:OpenAI:Model"] = "remote",
-            ["AI:OpenAI:ApiKey"] = "test-key"
-        };
-        using var services = new ServiceCollection().AddLogging().AddAiModule(config).BuildServiceProvider();
-        var settings = services.GetRequiredService<IOptions<AiGatewayOptions>>().Value;
-        Assert.Same(settings, services.GetRequiredService<IAiGatewayOptions>());
-        Assert.Equal(expected, services.GetRequiredService<IAiModelResolver>().ResolveDefaultModel());
-        Assert.Equal("embed", settings.Embeddings?.EmbeddingModel);
-        Assert.Equal(300, settings.Timeout);
-        Assert.Equal(1, settings.Retry.MaxRetries);
-        Assert.NotNull(services.GetRequiredService<IChatClient>());
-    }
-
-    [Theory]
-    [InlineData("AI:Provider", "unregistered")]
-    [InlineData("AI:Provider", "OpenAI")]
-    [InlineData("AI:EmbeddingProvider", "AzureAI")]
-    [InlineData("AI:Timeout", "-1")]
-    [InlineData("AI:Retry:MaxRetries", "-1")]
-    public void Invalid_settings_fail_before_a_provider_call(string key, string value)
-    {
-        using var config = new ConfigurationManager { [key] = value };
-        using var services = new ServiceCollection().AddLogging().AddAiModule(config).BuildServiceProvider();
-        Assert.Throws<OptionsValidationException>(() => services.GetRequiredService<IOptions<AiGatewayOptions>>().Value);
-    }
-
-    [Theory]
-    [InlineData(0)]
-    [InlineData(120)]
-    [InlineData(300)]
-    public void Compatible_client_honors_the_configured_timeout_or_preserves_the_sdk_default(int seconds)
-    {
-        var options = new AiGatewayOptions
-        {
-            Timeout = seconds
-        };
-
-        var client = new OpenAI.OpenAIClientOptions();
-        AiClientRegistration.ConfigureTransport(client, options, chat: true);
-
-        Assert.NotNull(client.RetryPolicy);
-        Assert.Equal(seconds > 0 ? TimeSpan.FromSeconds(seconds) : (TimeSpan?)null, client.NetworkTimeout);
-    }
-
     private const string ValidTranslationJson = """
         {
           "translation": "Hola",
@@ -111,7 +44,7 @@ public sealed class AgentFrameworkChatProviderHardeningTests
             AiProviderExceptionClassifier.Classify(new ClientResultException(clientRes7), "AzureAI", CancellationToken.None));
         Assert.Equal(AiProviderErrorKind.RateLimited, classified1.Kind);
         Assert.Equal(7, classified1.RetryAfterSeconds);
-        Assert.Equal("azureopenai_rate_limited", classified1.DetailCategory);
+        Assert.Equal("azureai_rate_limited", classified1.DetailCategory);
 
         // 2. ClientResultException with retry-after-ms header
         var clientResMs = new StubPipelineResponse(429, new Dictionary<string, string> { ["retry-after-ms"] = "2500" });

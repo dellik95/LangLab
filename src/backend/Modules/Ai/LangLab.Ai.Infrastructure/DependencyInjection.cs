@@ -46,18 +46,7 @@ public static class DependencyInjection
         services.AddAiApplication();
 
         var ai = configuration.GetSection(AiGatewayOptions.SectionName);
-        services.AddOptions<AiGatewayOptions>()
-            .Bind(ai)
-            .Validate(o => o.Timeout >= 0 && o.Timeout <= TimeSpan.FromMilliseconds(uint.MaxValue - 1).TotalSeconds,
-                "AI:Timeout must be a non-negative number of seconds supported by CancellationTokenSource.")
-            .Validate(o => o.Retry.IsValid, "Invalid AI:Retry configuration.")
-            .Validate(o => o.IsConfigured(o.Provider, embedding: false),
-                "AI:Provider must select a configured Ollama, AzureAI, OpenAI or Mock chat provider.")
-            .Validate(o => o.IsConfigured(o.EmbeddingProvider, embedding: true),
-                "AI:EmbeddingProvider requires an endpoint, embedding model and dimensions, or None.")
-            .Validate(o => o.DefaultMonthlyTokenLimit > 0 && o.UltraMonthlyTokenLimit > o.DefaultMonthlyTokenLimit &&
-                o.TeamMonthlyTokenLimit > o.UltraMonthlyTokenLimit, "AI token limits must increase from Pro to Ultra to Team.")
-            .ValidateOnStart();
+        services.AddOptionsWithValidateOnStart<AiGatewayOptions, ValidateAiGatewayOptions>().Bind(ai);
         services.AddSingleton<IPlanTokenLimits>(sp => sp.GetRequiredService<IAiGatewayOptions>());
         services.AddSingleton<IAiGatewayOptions>(sp => sp.GetRequiredService<IOptions<AiGatewayOptions>>().Value);
 
@@ -67,10 +56,8 @@ public static class DependencyInjection
                 sql.MigrationsHistoryTable(AiSchema.MigrationsHistoryTable, AiSchema.Name))
             .AddLangLabInterceptors(sp));
 
-        services.AddOptions<TranslationOptions>()
-            .Bind(configuration.GetSection(TranslationOptions.SectionName))
-            .Validate(o => o.CacheSeconds is >= 1 and <= 86400, "Translation:CacheSeconds must be between 1 and 86400.")
-            .ValidateOnStart();
+        services.AddOptionsWithValidateOnStart<TranslationOptions, ValidateTranslationOptions>()
+            .Bind(configuration.GetSection(TranslationOptions.SectionName));
         services.AddScoped<ITranslationStore, TranslationStore>();
         services.AddScoped<ITranslationProvider, AzureTranslationProvider>();
         services.AddSingleton<Google.Apis.Auth.OAuth2.ITokenAccess, GoogleTranslationToken>();
