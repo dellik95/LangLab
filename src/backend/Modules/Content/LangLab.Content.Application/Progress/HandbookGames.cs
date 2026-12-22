@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.Json;
+using static LangLab.Content.Application.Handbooks.HandbookJson;
 
 namespace LangLab.Content.Application.Progress;
 
@@ -79,13 +80,4 @@ internal readonly record struct HandbookGames(int Pairs, int Sentences)
             .Distinct(StringComparer.OrdinalIgnoreCase).Take(MaxSentences).Count();
         return new(Math.Min(pairs, MaxPairs), sentences);
     }
-
-    private static JsonElement Property(JsonElement parent, string name) =>
-        parent.ValueKind == JsonValueKind.Object && parent.TryGetProperty(name, out var value) ? value : default;
-
-    private static IEnumerable<JsonElement> Items(JsonElement parent, string name) =>
-        Property(parent, name) is { ValueKind: JsonValueKind.Array } array ? array.EnumerateArray() : [];
-
-    private static string? Text(JsonElement parent, string name) =>
-        Property(parent, name) is { ValueKind: JsonValueKind.String } text ? text.GetString()?.Trim() : null;
 }

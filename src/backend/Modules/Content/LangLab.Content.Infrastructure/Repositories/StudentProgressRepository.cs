@@ -35,32 +35,26 @@ public sealed class StudentProgressRepository(ContentDbContext dbContext) : IStu
              lesson.ContentJson, lesson.Version))
         .SingleOrDefaultAsync(cancellationToken);
 
-    public async Task<IReadOnlyList<PublishedLessonMeta>> GetPublishedLessonsByLanguageAsync(
-        LanguageCode targetLanguage,
-        CancellationToken cancellationToken = default) =>
+    public async Task<IReadOnlyList<ProgressLesson>> GetProgressLessonsAsync(
+        Guid userId, LanguageCode language, bool includeContent, CancellationToken ct) =>
         await (from lesson in dbContext.Lessons.AsNoTracking()
-               join module in dbContext.Modules.AsNoTracking() on lesson.ModuleId equals module.Id
-               join course in dbContext.Courses.AsNoTracking() on module.CourseId equals course.Id
-               where course.TargetLanguage == targetLanguage &&
+               join module in dbContext.Modules on lesson.ModuleId equals module.Id
+               join course in dbContext.Courses on module.CourseId equals course.Id
+               join progress in dbContext.LessonProgresses.Where(p => p.UserId == userId)
+                   on lesson.Id equals progress.LessonId into saved
+               from progress in saved.DefaultIfEmpty()
+               where course.TargetLanguage == language &&
                      course.Status == PublicationStatus.Published &&
                      module.Status == PublicationStatus.Published &&
                      lesson.Status == PublicationStatus.Published
-               orderby course.LevelCode, course.Title, module.Position, lesson.Position
-               select new PublishedLessonMeta(
-                   lesson.Id,
-                   lesson.Title,
-                   module.Id,
-                   module.Title,
-                   module.Position,
-                   lesson.Position,
-                   course.Id,
-                   course.Slug,
-                   course.Title,
-                   course.LevelCode,
-                   course.CoverUrl,
-                   course.TargetLanguage.Value,
-                   lesson.ContentJson, lesson.Version))
-        .ToListAsync(cancellationToken);
+               orderby course.LevelCode, course.Title, module.Position, lesson.Position, lesson.Id
+               select new ProgressLesson(
+                   new PublishedLessonMeta(lesson.Id, lesson.Title, module.Id, module.Title, module.Position,
+                       lesson.Position, course.Id, course.Slug, course.Title, course.LevelCode, course.CoverUrl,
+                       course.TargetLanguage.Value, includeContent ? lesson.ContentJson : null, lesson.Version),
+                   progress != null && progress.IsCompleted, progress == null ? 0 : progress.ProgressPercent,
+                   progress == null ? null : progress.LastSectionId, progress == null ? null : progress.UpdatedAtUtc))
+        .ToListAsync(ct);
 
     public Task<LessonProgress?> FindLessonProgressAsync(
         Guid userId,
@@ -68,22 +62,6 @@ public sealed class StudentProgressRepository(ContentDbContext dbContext) : IStu
         CancellationToken cancellationToken = default) =>
         dbContext.LessonProgresses
             .SingleOrDefaultAsync(p => p.UserId == userId && p.LessonId == lessonId, cancellationToken);
-
-    public async Task<IReadOnlyList<LessonProgress>> GetUserLessonProgressesAsync(
-        Guid userId,
-        IReadOnlyCollection<Guid> lessonIds,
-        CancellationToken cancellationToken = default)
-    {
-        if (lessonIds.Count == 0)
-        {
-            return [];
-        }
-
-        return await dbContext.LessonProgresses
-            .AsNoTracking()
-            .Where(p => p.UserId == userId && lessonIds.Contains(p.LessonId))
-            .ToListAsync(cancellationToken);
-    }
 
     public Task AddLessonProgressAsync(
         LessonProgress progress,
@@ -107,21 +85,31 @@ public sealed class StudentProgressRepository(ContentDbContext dbContext) : IStu
         return Task.CompletedTask;
     }
 
-    public async Task<IReadOnlyList<LearningActivity>> GetActivitiesInRangeAsync(
-        Guid userId,
-        LanguageCode targetLanguage,
-        DateOnly fromLocalDateInclusive,
-        DateOnly toLocalDateInclusive,
-        CancellationToken cancellationToken = default) =>
-        await dbContext.LearningActivities
-            .AsNoTracking()
-            .Where(a =>
-                a.UserId == userId &&
-                a.TargetLanguage == targetLanguage &&
-                a.LocalDate >= fromLocalDateInclusive &&
-                a.LocalDate <= toLocalDateInclusive)
-            .OrderBy(a => a.OccurredAtUtc)
-            .ToListAsync(cancellationToken);
+    public async Task<IReadOnlyList<ProgressDay>> GetProgressDaysAsync(
+        Guid userId, LanguageCode language, DateOnly from, DateOnly to, CancellationToken ct)
+    {
+        // Sum both event streams by day without multiplying rows when a single activity earns several awards.
+        var activity = dbContext.LearningActivities
+            .Where(a => a.UserId == userId && a.TargetLanguage == language && a.LocalDate >= from && a.LocalDate <= to)
+            .Select(a => new
+            {
+                a.LocalDate, Seconds = a.DurationSec, Completed = a.Kind == LearningActivityKind.LessonCompleted ? 1 : 0,
+                Active = 1, Earned = 0, Bonus = 0
+            });
+        var xp = dbContext.XpTransactions
+            .Where(t => t.UserId == userId && t.TargetLanguage == language && t.LocalDate >= from && t.LocalDate <= to)
+            .Select(t => new
+            {
+                t.LocalDate, Seconds = 0, Completed = 0, Active = 0,
+                Earned = t.EventType == XpEventType.DailyGoalMet ? 0 : t.Delta,
+                Bonus = t.EventType == XpEventType.DailyGoalMet ? t.Delta : 0
+            });
+        return await activity.Concat(xp)
+            .GroupBy(item => item.LocalDate)
+            .Select(day => new ProgressDay(day.Key, day.Sum(e => e.Seconds), day.Sum(e => e.Completed),
+                day.Max(e => e.Active) > 0, new DailyXp(day.Sum(e => e.Earned), day.Sum(e => e.Bonus))))
+            .ToListAsync(ct);
+    }
 
     public async Task<IReadOnlyList<LearningActivity>> GetRecentActivitiesAsync(
         Guid userId,
@@ -132,6 +120,7 @@ public sealed class StudentProgressRepository(ContentDbContext dbContext) : IStu
             .AsNoTracking()
             .Where(a => a.UserId == userId && a.TargetLanguage == targetLanguage)
             .OrderByDescending(a => a.OccurredAtUtc)
+            .ThenByDescending(a => a.Id)
             .Take(limit)
             .ToListAsync(cancellationToken);
 
@@ -200,22 +189,6 @@ public sealed class StudentProgressRepository(ContentDbContext dbContext) : IStu
         dbContext.XpTransactions.Add(transaction);
         return Task.CompletedTask;
     }
-
-    public async Task<IReadOnlyList<XpTransaction>> GetXpTransactionsInRangeAsync(
-        Guid userId,
-        LanguageCode targetLanguage,
-        DateOnly fromLocalDateInclusive,
-        DateOnly toLocalDateInclusive,
-        CancellationToken cancellationToken = default) =>
-        await dbContext.XpTransactions
-            .AsNoTracking()
-            .Where(t =>
-                t.UserId == userId &&
-                t.TargetLanguage == targetLanguage &&
-                t.LocalDate >= fromLocalDateInclusive &&
-                t.LocalDate <= toLocalDateInclusive)
-            .OrderBy(t => t.OccurredAtUtc)
-            .ToListAsync(cancellationToken);
 
     public Task<int> GetCompletedLessonsCountForLanguageAsync(
         Guid userId,
