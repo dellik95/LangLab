@@ -2,6 +2,7 @@
 .git
 .github
 .vs
+**/.vs/
 .vscode
 .idea
 *.user
@@ -12,6 +13,7 @@
 .env.*
 !.env.example
 infrastructure/local/secrets/
+infrastructure/local/**/*.json
 infrastructure/pulumi-docker/Pulumi.*.yaml
 **/TestResults/
 **/.pulumi/
