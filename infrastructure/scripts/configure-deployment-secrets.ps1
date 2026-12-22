@@ -178,6 +178,7 @@ if (-not (Test-Path (Join-Path $pulumiDir 'Pulumi.yaml'))) {
 }
 
 $prevBackend = $env:PULUMI_BACKEND_URL
+$prevCredential = $env:AZURE_TOKEN_CREDENTIALS
 $prevPassphrase = $env:PULUMI_CONFIG_PASSPHRASE
 $prevPassphraseFile = $env:PULUMI_CONFIG_PASSPHRASE_FILE
 $hadStorageKey = Test-Path Env:AZURE_STORAGE_KEY
@@ -197,6 +198,7 @@ try {
     if ($Environment -eq 'dev') {
         $env:PULUMI_CONFIG_PASSPHRASE = $null
         $env:PULUMI_CONFIG_PASSPHRASE_FILE = $null
+        $env:AZURE_TOKEN_CREDENTIALS = 'AzureCLICredential'
         & "$PSScriptRoot/assert-dev-stack.ps1"
     } else {
         if (!$env:PULUMI_CONFIG_PASSPHRASE -and !$env:PULUMI_CONFIG_PASSPHRASE_FILE) {
@@ -214,6 +216,11 @@ try {
         foreach ($prop in $cfgObj.PSObject.Properties) {
             $existingPulumiConfig[$prop.Name] = $true
         }
+    }
+
+    if ($SkipGoogle -and $SkipStripe -and !$GoogleTranslation -and !$AzureOpenAiApiKey) {
+        Write-Host "Конфігурацію стека $Environment прочитано без змін." -ForegroundColor Green
+        return
     }
 
     $needsPublicUrl = (-not $SkipGoogle) -or (-not $SkipStripe)
@@ -385,6 +392,7 @@ try {
 } finally {
     Pop-Location
     $env:PULUMI_BACKEND_URL = $prevBackend
+    $env:AZURE_TOKEN_CREDENTIALS = $prevCredential
     $env:PULUMI_CONFIG_PASSPHRASE = $prevPassphrase
     $env:PULUMI_CONFIG_PASSPHRASE_FILE = $prevPassphraseFile
     if ($hadStorageKey) { $env:AZURE_STORAGE_KEY = $prevStorageKey } else { Remove-Item Env:AZURE_STORAGE_KEY -ErrorAction SilentlyContinue }

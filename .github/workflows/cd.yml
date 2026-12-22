@@ -123,6 +123,8 @@ jobs:
 
           if [ "${TARGET_ENV}" = "dev" ]; then
             unset PULUMI_CONFIG_PASSPHRASE PULUMI_CONFIG_PASSPHRASE_FILE
+            # Use the OIDC login above, even on runners with a managed identity endpoint.
+            export AZURE_TOKEN_CREDENTIALS=AzureCLICredential
             pwsh -NoProfile -File ../scripts/assert-dev-stack.ps1
             pulumi stack select dev --non-interactive
           elif [ "${PULUMI_ACTION}" = "preview" ]; then
