@@ -181,6 +181,19 @@ public sealed partial class MigrationsIntegrationTests
         Assert.Empty(empty.ActiveCourses);
         Assert.All(empty.WeeklyActivity, d => Assert.Equal(0, d.XpEarned));
 
+        // A reset has to remain replayable without counting as study or earning a streak freeze.
+        var idleUser = Guid.NewGuid();
+        var reset = new LessonChange(lesson.Id, 0, false, 0, "intro", "{}", Guid.NewGuid().ToString(),
+            Reset: true, ExpectedGeneration: Guid.Empty);
+        for (var attempt = 0; attempt < 2; attempt++)
+            Assert.IsType<LessonWriteResult>((await writer.SaveAsync(idleUser, reset, default)).Value);
+        Assert.Single(await db.LearningActivities.Where(a => a.UserId == idleUser).ToListAsync());
+        var idle = await new GetDashboardQueryHandler(reader).HandleAsync(idleUser, preferences);
+        Assert.Empty(idle.RecentActivity);
+        Assert.Equal(0, idle.Rewards.WeeklyActiveDays);
+        Assert.Empty(await repo.GetDistinctActivityLocalDatesInRangeAsync(idleUser, language,
+            idle.WeeklyActivity[0].Date, idle.WeeklyActivity[^1].Date));
+
         var archived = await db.Modules.SingleAsync(m => m.Id == module.Id);
         archived.Archive();
         await db.SaveChangesAsync();

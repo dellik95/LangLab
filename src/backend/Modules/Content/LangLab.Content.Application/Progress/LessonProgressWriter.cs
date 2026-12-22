@@ -140,16 +140,18 @@ public sealed class LessonProgressWriter(
             var awarded = await repository.GetExistingXpEventKeysAsync(userId, keys, ct);
             var newActivityRewards = activityRewards.Where(item => !awarded.Contains(item.EventKey)).ToArray();
             var first = complete && !awarded.Contains(xpKey);
-            var hasExerciseXp = newActivityRewards.Length > 0;
+            var studied = first || newActivityRewards.Length > 0 || seconds > 0;
 
-            if (first || hasExerciseXp || seconds > 0 || eventId is not null)
+            if (studied || eventId is not null)
             {
-                var kind = first ? LearningActivityKind.LessonCompleted : LearningActivityKind.LessonStudy;
+                var kind = first ? LearningActivityKind.LessonCompleted
+                    : studied ? LearningActivityKind.LessonStudy
+                    : LearningActivityKind.ProgressSaved;
                 await repository.AddActivityAsync(LearningActivity.Create(userId, lessonId, language, kind,
                     now, day, zone, seconds, eventId ?? $"lesson:{Guid.CreateVersion7():N}", hash), ct);
             }
 
-            if (first || hasExerciseXp || seconds > 0)
+            if (studied)
             {
                 if (stats is null)
                 {

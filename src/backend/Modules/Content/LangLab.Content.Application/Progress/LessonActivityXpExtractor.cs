@@ -121,22 +121,19 @@ internal static class LessonActivityXpExtractor
         string propertyName,
         string keyPrefix,
         int xp,
-        int maxCount,
+        int exerciseCount,
         Dictionary<string, int> items)
     {
-        if (!root.TryGetProperty(propertyName, out var arr) || arr.ValueKind != JsonValueKind.Array)
+        if (exerciseCount <= 0 || !root.TryGetProperty(propertyName, out var arr) || arr.ValueKind != JsonValueKind.Array)
         {
             return;
         }
 
-        var count = 0;
         foreach (var entry in arr.EnumerateArray())
         {
-            if (count >= maxCount) break;
-            if (entry.ValueKind == JsonValueKind.Number && entry.TryGetInt32(out var idx) && idx >= 0 && idx < maxCount)
+            if (entry.ValueKind == JsonValueKind.Number && entry.TryGetInt32(out var idx) && idx >= 0 && idx < exerciseCount)
             {
                 items[$"{keyPrefix}{idx}"] = xp;
-                count++;
             }
         }
     }
