@@ -4,7 +4,7 @@ The [Pulumi Docker project](../pulumi-docker) owns the local containers. Use Pow
 
 ## First use
 
-Copy `.env.example` to `.env` only if you have no existing configuration. Set your own SQL, JWT, admin and speech credentials. Keep the SQL password consistent with any host connection strings. Environment files use one literal assignment per line, without variable expansion. Optional [integration secrets](secrets/README.md) stay in ignored files.
+Copy `.env.example` to `.env` only if you have no existing configuration. Keep only non-secret settings in `.env`, one literal assignment per line without variable expansion. The first initialization prompts for the four required secrets. Use the existing SQL password when adopting volumes. Configure standalone host processes separately using .NET User Secrets.
 
 On Windows the first initialization generates a random passphrase protected for the current user with DPAPI. On other platforms set `PULUMI_CONFIG_PASSPHRASE_FILE` to a private file outside the repository. When supplying a passphrase explicitly, reuse the same provider every time. Back up the local state and its key securely.
 
@@ -13,6 +13,35 @@ On Windows the first initialization generates a random passphrase protected for 
 ./infrastructure/local/up.ps1 -Initialize -Preview -ImportContent
 ./infrastructure/local/up.ps1 -ImportContent
 ```
+
+## Desktop secrets
+
+The `desktop` stack reads encrypted settings from `~/.langlab/pulumi/Pulumi.desktop.yaml` across checkouts. On Windows, `desktop.dpapi` in the same private directory holds the passphrase protected by your Windows profile. On other platforms protect the external passphrase file separately. Back up the entire state and your key before moving machines. Protect access to Docker as well. SQL, JWT, Piper and bootstrap credentials are passed to their containers as environment variables. Integration credentials are supplied under `/run/secrets` inside the app container.
+
+```powershell
+# Initialize missing required secrets with masked prompts, or list only configured names
+./infrastructure/scripts/configure-local-secrets.ps1 -Initialize
+./infrastructure/scripts/configure-local-secrets.ps1 -List
+
+# Add or rotate a setting using a masked prompt
+./infrastructure/scripts/configure-local-secrets.ps1 -Name googleOidcClientSecret
+./infrastructure/scripts/configure-local-secrets.ps1 -Name azureOpenAiApiKey
+./infrastructure/scripts/configure-local-secrets.ps1 -Name googleTranslationServiceAccountJson -FromFile "$HOME/google-translate-sa.json"
+
+# Review and apply the update
+./infrastructure/local/up.ps1 -Preview
+./infrastructure/local/up.ps1
+```
+
+| Scope | Pulumi keys |
+| --- | --- |
+| Required | `sqlSaPassword`, `jwtSigningKey`, `ttsApiKey`, `bootstrapAdminPassword` |
+| Google OIDC | `googleOidcClientId`, `googleOidcClientSecret` |
+| Google Translation | `googleTranslationProject`, `googleTranslationServiceAccountJson` |
+| Stripe | `stripePublishableKey`, `stripeSecretKey`, `stripeWebhookSecret` |
+| AI | `azureOpenAiApiKey`, `openAiApiKey`, `ollamaApiKey` |
+
+Only the configured chat and embedding providers receive their AI keys. Use `-UseStripeCli` to capture a local signing secret or `-Name <key> -Remove` to remove an optional key. For Stripe Sandbox set `Billing__Provider=Stripe` in `.env` and configure matching test credentials. Updating a configuration value alone does not rotate existing database accounts.
 
 ## Existing volumes
 

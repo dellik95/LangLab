@@ -10,33 +10,13 @@ param(
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 $root = (Resolve-Path "$PSScriptRoot/../..").Path
-$state = Join-Path $HOME '.langlab/pulumi'
+. "$PSScriptRoot/desktop-stack.ps1"
 $stack = 'desktop'
 $previous = @{}
 
 function Set-DeployVariable([string] $Name, [string] $Value) {
     if (!$previous.ContainsKey($Name)) { $previous[$Name] = [Environment]::GetEnvironmentVariable($Name) }
     [Environment]::SetEnvironmentVariable($Name, $Value)
-}
-
-function Use-LocalBackend {
-    if ($Initialize) { [void][IO.Directory]::CreateDirectory($state) }
-    if (!(Test-Path -LiteralPath $state)) { throw 'Use -Initialize for the first desktop deployment.' }
-    Set-DeployVariable PULUMI_BACKEND_URL ([Uri]::new($state).AbsoluteUri)
-    if ($env:PULUMI_CONFIG_PASSPHRASE_FILE -or $env:PULUMI_CONFIG_PASSPHRASE) { return }
-    if (!$IsWindows) { throw 'Set PULUMI_CONFIG_PASSPHRASE_FILE to a private file outside this repository.' }
-
-    # Windows DPAPI binds the generated key to the current user on this computer.
-    $key = Join-Path $state 'desktop.dpapi'
-    if ($Initialize -and !(Test-Path -LiteralPath $key)) {
-        if (Test-Path -LiteralPath "$state/.pulumi/stacks/langlab-local-docker/desktop.json") {
-            throw 'The state already exists. Restore its original passphrase.'
-        }
-        $random = [Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
-        ConvertTo-SecureString $random -AsPlainText -Force | ConvertFrom-SecureString | Set-Content -LiteralPath $key -NoNewline
-    }
-    $secure = Get-Content -LiteralPath $key -Raw | ConvertTo-SecureString
-    Set-DeployVariable PULUMI_CONFIG_PASSPHRASE ([Net.NetworkCredential]::new('', $secure).Password)
 }
 
 function Resolve-LocalImages {
@@ -91,33 +71,33 @@ try {
     foreach ($line in Get-Content -LiteralPath $EnvFile) {
         if ($line -match '^\s*((?:LANGLAB_|AI__|Speech__|Knowledge__|Billing__|Jwt__|BootstrapAdmin__|Smtp__|CatalogCache__)\w+)\s*=(.*)$') {
             $name = $Matches[1]
+            if ($name -match '(?:Password|SigningKey|ApiKey|Api_Key|Secret|ServiceAccountJson)$') { continue }
             $value = $Matches[2].Trim()
             if ($value -match '^"(.*)"$' -or $value -match "^'(.*)'$") { $value = $Matches[1] }
             Set-DeployVariable $name $value
         }
     }
-    Set-DeployVariable LANGLAB_SECRETS_DIR (Join-Path $PSScriptRoot 'secrets')
     Set-DeployVariable LANGLAB_IMPORT_CONTENT $ImportContent.IsPresent
     Assert-StorageAvailable
+    if ($Initialize) { & "$PSScriptRoot/../scripts/configure-local-secrets.ps1" -Initialize }
     Resolve-LocalImages
-    Use-LocalBackend
-
-    Set-Location infrastructure/pulumi-docker
-    dotnet build LangLab.Infrastructure.Docker.slnx -c Release -warnaserror
-    if ($Initialize) {
-        pulumi stack select $stack --create --non-interactive
-        pulumi install --non-interactive
-    }
-    pulumi preview --stack $stack --non-interactive
-    if (!$Preview) {
-        pulumi up --stack $stack --yes --skip-preview --non-interactive
-        $url = pulumi stack output appUrl --stack $stack --non-interactive
-        Invoke-WebRequest "$url/health/ready" -TimeoutSec 20 | Out-Null
-        Write-Host "LangLab is ready at $url"
+    Invoke-DesktopStack -Run {
+        foreach ($key in $required) {
+            if ($key -notin $configured) { throw "Missing $key in Pulumi. Run configure-local-secrets.ps1 -Initialize." }
+        }
+        dotnet build LangLab.Infrastructure.Docker.slnx -c Release -warnaserror
+        if ($Initialize) { pulumi install --non-interactive }
+        pulumi preview @options
+        if (!$Preview) {
+            pulumi up @options --yes --skip-preview
+            $url = pulumi stack output appUrl --stack $stack --non-interactive
+            Invoke-WebRequest "$url/health/ready" -TimeoutSec 20 | Out-Null
+            Write-Host "LangLab is ready at $url"
+        }
     }
 } finally {
     Pop-Location
     foreach ($name in $previous.Keys) {
-        [Environment]::SetEnvironmentVariable($name, $previous[$name])
+        Set-Item -LiteralPath "Env:$name" -Value $previous[$name]
     }
 }

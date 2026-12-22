@@ -11,7 +11,7 @@
 
 ## 1. Локальний E2E-стек (Pulumi for Docker)
 
-[Інструкція запуску](../infrastructure/local/README.md) описує налаштування нового стека й підключення наявних томів. Для першого запуску нової БД виконайте `./infrastructure/local/up.ps1 -Initialize -ImportContent`. Для оновлення без повторної публікації матеріалів виконайте `./infrastructure/local/up.ps1`. Pulumi зчитує налаштування з `.env` і передає значення з `infrastructure/local/secrets` у `/run/secrets` під час створення контейнера.
+[Інструкція запуску](../infrastructure/local/README.md) описує налаштування нового стека й підключення наявних томів. Для першого запуску нової БД виконайте `./infrastructure/local/up.ps1 -Initialize -ImportContent`. Для оновлення без повторної публікації матеріалів виконайте `./infrastructure/local/up.ps1`. Відкриті налаштування зберігаються у `.env`, секрети — у зашифрованій [конфігурації Pulumi](../infrastructure/local/README.md#desktop-secrets).
 
 [Локальні перевірки CI](../infrastructure/ci/README.md) запускаються ізольовано і не потребують доступу до БД розробника.
 
@@ -22,7 +22,7 @@
 ### 2.1. Активація Card, Apple Pay та Google Pay у Sandbox / Production
 LangLab підтримує **Stripe Embedded Checkout** на `/pricing` і перехід до Stripe Hosted Checkout. Обидва режими використовують один обробник платежів і підписані події Stripe.
 
-Для вбудованої форми встановіть `Billing:Stripe:PublishableKey` з того самого акаунта й режиму, що й серверний ключ. Для локального стека передайте `-StripePublishableKey` у локальний скрипт. Для наявного набору файлів один раз виконайте `./infrastructure/scripts/configure-local-secrets.ps1 -InitOnly`, щоб додати порожній файл без зміни попередніх значень. У Pulumi Azure публічному ключу відповідає параметр `stripePublishableKey`. Без нього й для клієнтів, які не запитують вбудовану форму, зберігається Hosted Checkout.
+Для вбудованої форми потрібен публічний ключ з того самого акаунта й режиму, що й серверний ключ. У конфігурації Pulumi це `stripePublishableKey`.
 
 Клієнт читає `embeddedCheckoutEnabled` з `GET /api/billing/status`. Якщо опцію ввімкнено, він передає `embedded=true` і поточну тему через `darkMode` у `POST /api/billing/checkout`. API створює [сесію Stripe](https://docs.stripe.com/api/checkout/sessions/create) з `ui_mode=embedded_page`, `redirect_on_completion=if_required` та локальним `return_url`. Фон, колір кнопки, заокруглення й шрифт задаються для окремої сесії. Stripe керує полями картки й може відкривати сторінку платіжного провайдера для додаткового підтвердження.
 
@@ -75,10 +75,9 @@ LangLab підтримує **Stripe Embedded Checkout** на `/pricing` і пе�
 1. Авторизуйся у Stripe CLI: `stripe login`
 2. Запиши ключі в локальні секрети (автоматично зчитує `whsec_...` зі Stripe CLI):
    ```powershell
-   .\infrastructure\scripts\configure-local-secrets.ps1 `
-     -StripeSecretKey "sk_test_<твій-ключ>" `
-     -StripePublishableKey "pk_test_<публічний-ключ>" `
-     -UseStripeCli
+   ./infrastructure/scripts/configure-local-secrets.ps1 -Name stripeSecretKey
+   ./infrastructure/scripts/configure-local-secrets.ps1 -Name stripePublishableKey
+   ./infrastructure/scripts/configure-local-secrets.ps1 -UseStripeCli
    ./infrastructure/local/up.ps1
    ```
 3. Запусти локальне пересилання подій. У PowerShell візьми весь список `--events` в одинарні лапки, щоб CLI отримав один аргумент.
@@ -134,9 +133,8 @@ LangLab підтримує **Stripe Embedded Checkout** на `/pricing` і пе�
 
 ### 3.2. Підключення та перевірка
 ```powershell
-.\infrastructure\scripts\configure-local-secrets.ps1 `
-  -GoogleClientId "<client-id>.apps.googleusercontent.com" `
-  -GoogleClientSecret "GOCSPX-<secret>"
+./infrastructure/scripts/configure-local-secrets.ps1 -Name googleOidcClientId
+./infrastructure/scripts/configure-local-secrets.ps1 -Name googleOidcClientSecret
 ./infrastructure/local/up.ps1
 ```
 Перевірка:
@@ -159,9 +157,8 @@ LangLab використовує **Cloud Translation API v3** виключно �
 ### 4.2. Підключення та перевірка
 **Локально:**
 ```powershell
-.\infrastructure\scripts\configure-local-secrets.ps1 `
-  -GoogleTranslationProject "<gcp-project-id>" `
-  -GoogleServiceAccountPath "C:\path\to\google-translate-sa.json"
+./infrastructure/scripts/configure-local-secrets.ps1 -Name googleTranslationProject
+./infrastructure/scripts/configure-local-secrets.ps1 -Name googleTranslationServiceAccountJson -FromFile "$HOME/google-translate-sa.json"
 ./infrastructure/local/up.ps1
 ```
 **У хмарі (Pulumi):**
@@ -191,7 +188,7 @@ LangLab використовує **Cloud Translation API v3** виключно �
 
 `AI:Provider` вибирає чат, а `AI:EmbeddingProvider` окремо вибирає генератор векторів. Обидва читають параметри свого провайдера з `AI:Ollama`, `AI:AzureAI` або `AI:OpenAI`. `Model` і `EmbeddingModel` для Azure означають назви розгортань. `EmbeddingDimensions` має відповідати моделі та колекції. Після зміни моделі векторів використайте нову колекцію та переіндексуйте опубліковані уроки. Зміна лише чату не вимагає переіндексації.
 
-Під час оновлення перенесіть старі значення чату й векторів у відповідні секції за зразком [.env.example](../.env.example). Для наявного локального стеку один раз виконайте `./infrastructure/scripts/configure-local-secrets.ps1 -InitOnly`, щоб додати порожні файли для необов’язкових ключів. Заповнюйте лише потрібні [секрети](../infrastructure/local/secrets/README.md). Для Azure доступна керована ідентичність. Для зовнішнього сервісу вкажіть регіон, узгоджений з політикою розміщення даних.
+Виберіть провайдерів чату й векторів у відповідних секціях за зразком [.env.example](../.env.example). Для збереження ключа Azure OpenAI виконайте `./infrastructure/scripts/configure-local-secrets.ps1 -Name azureOpenAiApiKey`. Збереження ключа не змінює активного провайдера.
 
 ### Переклад з локальною моделлю
 

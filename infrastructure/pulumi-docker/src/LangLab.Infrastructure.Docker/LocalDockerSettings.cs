@@ -5,6 +5,8 @@ namespace LangLab.Infrastructure.Docker;
 
 internal sealed class LocalDockerSettings
 {
+    private readonly Config config = new();
+
     internal string Prefix { get; } = $"langlab-{Deployment.Instance.StackName}";
     internal string? ExistingVolumePrefix { get; } = Read("LANGLAB_EXISTING_VOLUME_PREFIX");
     internal int SqlPort { get; } = Port("LANGLAB_SQL_PORT", 14333);
@@ -19,11 +21,11 @@ internal sealed class LocalDockerSettings
     internal string OllamaEmbeddingModel => Read("LANGLAB_OLLAMA_EMBEDDING_MODEL") ?? "hf.co/nomic-ai/nomic-embed-text-v1.5-GGUF:Q4_K_M";
     internal string TtsPreloadVoices => Read("LANGLAB_TTS_PRELOAD_VOICES") ?? "es_ES-davefx-medium es_ES-sharvard-medium";
     internal string OllamaThreads => Read("LANGLAB_OLLAMA_NUM_THREAD") ?? "6";
-    internal Output<string> SqlSaPassword => Secret("LANGLAB_SQL_SA_PASSWORD");
-    internal Output<string> JwtSigningKey => Secret("Jwt__SigningKey");
-    internal Output<string> TtsApiKey => Secret("LANGLAB_TTS_API_KEY");
+    internal Output<string> SqlSaPassword => config.RequireSecret("sqlSaPassword");
+    internal Output<string> JwtSigningKey => config.RequireSecret("jwtSigningKey");
+    internal Output<string> TtsApiKey => config.RequireSecret("ttsApiKey");
     internal string BootstrapAdminEmail => Required("BootstrapAdmin__Email");
-    internal Output<string> BootstrapAdminPassword => Secret("BootstrapAdmin__Password");
+    internal Output<string> BootstrapAdminPassword => config.RequireSecret("bootstrapAdminPassword");
     internal string BootstrapAdminDisplayName => Read("BootstrapAdmin__DisplayName") ?? "LangLab Administrator";
     internal bool ImportContent => bool.Parse(Read("LANGLAB_IMPORT_CONTENT") ?? "false");
 
@@ -33,8 +35,6 @@ internal sealed class LocalDockerSettings
     internal static string Required(string key) =>
         Read(key) ?? throw new InvalidOperationException($"Missing local setting {key}. Run infrastructure/local/up.ps1.");
 
-    private static Output<string> Secret(string key) => Output.CreateSecret(Required(key));
-
     private static int Port(string key, int fallback) => Read(key) switch
     {
         null => fallback,
@@ -42,28 +42,35 @@ internal sealed class LocalDockerSettings
         _ => throw new InvalidOperationException($"Invalid port setting {key}.")
     };
 
-    internal static InputList<ContainerUploadArgs> ServiceSecrets()
+    internal InputList<ContainerUploadArgs> ServiceSecrets()
     {
         var uploads = new InputList<ContainerUploadArgs>();
-        var directory = Required("LANGLAB_SECRETS_DIR");
-        string[] names =
-        [
-            "Oidc__Google__ClientId", "Oidc__Google__ClientSecret",
-            "Translation__Google__Project", "Translation__Google__ServiceAccountJson",
-            "Billing__Stripe__PublishableKey", "Billing__Stripe__SecretKey", "Billing__Stripe__WebhookSecret",
-            "AI__AzureAI__ApiKey", "AI__OpenAI__ApiKey", "AI__Ollama__ApiKey"
-        ];
-        foreach (var name in names)
+        Add("googleOidcClientId", "Oidc__Google__ClientId");
+        Add("googleOidcClientSecret", "Oidc__Google__ClientSecret");
+        Add("googleTranslationProject", "Translation__Google__Project");
+        Add("googleTranslationServiceAccountJson", "Translation__Google__ServiceAccountJson");
+        Add("stripePublishableKey", "Billing__Stripe__PublishableKey");
+        Add("stripeSecretKey", "Billing__Stripe__SecretKey");
+        Add("stripeWebhookSecret", "Billing__Stripe__WebhookSecret");
+        if (UsesProvider("AzureAI")) Add("azureOpenAiApiKey", "AI__AzureAI__ApiKey");
+        if (UsesProvider("OpenAI")) Add("openAiApiKey", "AI__OpenAI__ApiKey");
+        if (UsesProvider("Ollama")) Add("ollamaApiKey", "AI__Ollama__ApiKey");
+        return uploads;
+
+        void Add(string key, string file)
         {
-            var path = Path.Combine(directory, name);
-            if (!File.Exists(path)) continue;
-            var content = File.ReadAllText(path).Trim();
-            if (content.Length == 0) continue;
+            if (config.GetSecret(key) is not { } value) return;
             uploads.Add(new ContainerUploadArgs
             {
-                File = $"/run/secrets/{name}", Content = Output.CreateSecret(content), Permissions = "0400"
+                File = $"/run/secrets/{file}", Content = value, Permissions = "0400"
             });
         }
-        return uploads;
     }
+
+    internal string ChatProvider { get; } = Read("AI__Provider") ?? "Ollama";
+    internal string EmbeddingProvider { get; } = Read("AI__EmbeddingProvider") ?? "Ollama";
+
+    private bool UsesProvider(string name) =>
+        ChatProvider.Equals(name, StringComparison.OrdinalIgnoreCase) ||
+        EmbeddingProvider.Equals(name, StringComparison.OrdinalIgnoreCase);
 }

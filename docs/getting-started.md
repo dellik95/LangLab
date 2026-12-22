@@ -55,15 +55,16 @@ flowchart LR
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-Ключові змінні у `.env`:
+Під час першого запуску `-Initialize` запитає чотири [секрети Pulumi](../infrastructure/local/README.md#desktop-secrets). У `.env` зберігайте лише відкриті налаштування.
 
-| Змінна | Локальне значення за замовчуванням | Опис |
+| Налаштування | Джерело або типове значення | Опис |
 |---|---|---|
-| `ConnectionStrings__DefaultConnection` | `Server=localhost,14333;Database=LangLab;...` | Рядок підключення до SQL Server |
-| `Jwt__SigningKey` | `.env` | Ключ підпису JWT (поза `Development`/`Testing` обов'язково унікальний >= 32 символи) |
+| `sqlSaPassword` | Pulumi Config | SQL Server |
+| `jwtSigningKey` | Pulumi Config | Ключ підпису JWT |
+| `ttsApiKey` | Pulumi Config | Ключ локального Piper |
 | `BootstrapAdmin__Email` | `.env` | Email першого адміністратора (ідемпотентний seed) |
-| `BootstrapAdmin__Password` | `.env` | Пароль першого адміністратора |
-| `PublicApp__BaseUrl` | `http://localhost:4200` | Базовий URL фронтенду для листів, OIDC та CSRF |
+| `bootstrapAdminPassword` | Pulumi Config | Пароль першого адміністратора |
+| `PublicApp__BaseUrl` | `http://localhost:5080` у Docker, `http://localhost:4200` для окремого фронтенду | Базовий URL для листів, OIDC та CSRF |
 | `Speech__Provider` | `OpenAiCompatible` | `OpenAiCompatible` (локальний Piper) або `AzureSpeech` / `Disabled` |
 | `Smtp__Host` / `Smtp__Port` | `localhost` / `1025` | Локальний поштовий перехоплювач Mailpit (UI: `http://localhost:8025`) |
 
@@ -85,7 +86,7 @@ Pulumi виконує міграції перед запуском [LangLab](htt
 
 | Роль | Email | Пароль | Доступ |
 |---|---|---|---|
-| **Administrator** | `BootstrapAdmin__Email` | `.env` | Повний доступ до `/app`, `/admin`, усіх тарифних можливостей |
+| **Administrator** | `BootstrapAdmin__Email` | `bootstrapAdminPassword` (Pulumi) | Повний доступ до `/app`, `/admin`, усіх тарифних можливостей |
 | **Student** | Зареєструйте через `/auth/register` | Будь-який (>= 8 симв.) | Лист підтвердження прийде у Mailpit (`http://localhost:8025`) |
 
 ---
