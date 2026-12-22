@@ -12,6 +12,9 @@
 .env.*
 !.env.example
 infrastructure/local/secrets/
+infrastructure/pulumi-docker/Pulumi.*.yaml
+**/TestResults/
+**/.pulumi/
 course-materislas/
 
 # Build outputs & dependencies

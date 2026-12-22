@@ -1,54 +1,69 @@
 using Pulumi;
+using Pulumi.Docker.Inputs;
 
 namespace LangLab.Infrastructure.Docker;
 
-public sealed class LocalDockerSettings(Config config)
+internal sealed class LocalDockerSettings
 {
-    public string Prefix => config.Get("prefix") ?? "langlab-pulumi";
-    public int SqlPort => config.GetInt32("sqlPort") ?? 14334;
-    public int RedisPort => config.GetInt32("redisPort") ?? 63800;
-    public int AzuritePort => config.GetInt32("azuritePort") ?? 10001;
-    public int MailpitSmtpPort => config.GetInt32("mailpitSmtpPort") ?? 1026;
-    public int MailpitUiPort => config.GetInt32("mailpitUiPort") ?? 8026;
-    public int TtsPort => config.GetInt32("ttsPort") ?? 5056;
-    public int OllamaPort => config.GetInt32("ollamaPort") ?? 11435;
-    public int AppPort => config.GetInt32("appPort") ?? 5081;
+    internal string Prefix { get; } = $"langlab-{Deployment.Instance.StackName}";
+    internal string? ExistingVolumePrefix { get; } = Read("LANGLAB_EXISTING_VOLUME_PREFIX");
+    internal int SqlPort { get; } = Port("LANGLAB_SQL_PORT", 14333);
+    internal int RedisPort { get; } = Port("LANGLAB_REDIS_PORT", 63799);
+    internal int AzuritePort { get; } = Port("LANGLAB_AZURITE_PORT", 10000);
+    internal int MailpitSmtpPort { get; } = Port("LANGLAB_MAILPIT_SMTP_PORT", 1025);
+    internal int MailpitUiPort { get; } = Port("LANGLAB_MAILPIT_UI_PORT", 8025);
+    internal int TtsPort { get; } = Port("LANGLAB_TTS_PORT", 5055);
+    internal int OllamaPort { get; } = Port("LANGLAB_OLLAMA_PORT", 11434);
+    internal int AppPort { get; } = Port("LANGLAB_API_PORT", 5080);
+    internal string OllamaChatModel => Read("LANGLAB_OLLAMA_CHAT_MODEL") ?? "hf.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M";
+    internal string OllamaEmbeddingModel => Read("LANGLAB_OLLAMA_EMBEDDING_MODEL") ?? "hf.co/nomic-ai/nomic-embed-text-v1.5-GGUF:Q4_K_M";
+    internal string TtsPreloadVoices => Read("LANGLAB_TTS_PRELOAD_VOICES") ?? "es_ES-davefx-medium es_ES-sharvard-medium";
+    internal string OllamaThreads => Read("LANGLAB_OLLAMA_NUM_THREAD") ?? "6";
+    internal Output<string> SqlSaPassword => Secret("LANGLAB_SQL_SA_PASSWORD");
+    internal Output<string> JwtSigningKey => Secret("Jwt__SigningKey");
+    internal Output<string> TtsApiKey => Secret("LANGLAB_TTS_API_KEY");
+    internal string BootstrapAdminEmail => Required("BootstrapAdmin__Email");
+    internal Output<string> BootstrapAdminPassword => Secret("BootstrapAdmin__Password");
+    internal string BootstrapAdminDisplayName => Read("BootstrapAdmin__DisplayName") ?? "LangLab Administrator";
+    internal bool ImportContent => bool.Parse(Read("LANGLAB_IMPORT_CONTENT") ?? "false");
 
-    public bool EnableTts => config.GetBoolean("enableTts") ?? true;
-    public bool EnableOllama => config.GetBoolean("enableOllama") ?? true;
-    public bool EnableFullApp => config.GetBoolean("enableFullApp") ?? true;
+    internal static string? Read(string key) =>
+        Environment.GetEnvironmentVariable(key) is { Length: > 0 } value ? value : null;
 
-    public string OllamaChatModel => config.Get("ollamaChatModel") ?? "hf.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M";
-    public string OllamaEmbeddingModel => config.Get("ollamaEmbeddingModel") ?? "hf.co/nomic-ai/nomic-embed-text-v1.5-GGUF:Q4_K_M";
-    public string TtsPreloadVoices => config.Get("ttsPreloadVoices") ?? "es_ES-davefx-medium es_ES-sharvard-medium";
+    internal static string Required(string key) =>
+        Read(key) ?? throw new InvalidOperationException($"Missing local setting {key}. Run infrastructure/local/up.ps1.");
 
-    public Output<string> SqlSaPassword =>
-        config.GetSecret("sqlSaPassword") ?? Output.Create("LangLab_Dev_Pass123!");
+    private static Output<string> Secret(string key) => Output.CreateSecret(Required(key));
 
-    public Output<string> JwtSigningKey =>
-        config.GetSecret("jwtSigningKey") ?? Output.Create("LangLab_Local_Development_Signing_Key_Must_Be_At_Least_32_Bytes_Long!");
+    private static int Port(string key, int fallback) => Read(key) switch
+    {
+        null => fallback,
+        var text when int.TryParse(text, out var port) && port is > 0 and <= 65535 => port,
+        _ => throw new InvalidOperationException($"Invalid port setting {key}.")
+    };
 
-    public Output<string> TtsApiKey =>
-        config.GetSecret("ttsApiKey") ?? Output.Create("langlab-local-tts-dev-key");
-
-    public string BootstrapAdminEmail => config.Get("bootstrapAdminEmail") ?? "admin@langlab.local";
-
-    public Output<string> BootstrapAdminPassword =>
-        config.GetSecret("bootstrapAdminPassword") ?? Output.Create("Admin_Dev_Pass123!");
-
-    public string BootstrapAdminDisplayName => config.Get("bootstrapAdminDisplayName") ?? "LangLab Administrator";
-
-    // External service credentials — ALWAYS read from encrypted Pulumi stack secrets
-    public Output<string>? GoogleOidcClientId =>
-        config.GetSecret("googleOidcClientId") ?? config.GetSecret("googleClientId");
-    public Output<string>? GoogleOidcClientSecret =>
-        config.GetSecret("googleOidcClientSecret") ?? config.GetSecret("googleClientSecret");
-    public string? GoogleTranslationProject => config.Get("googleTranslationProject");
-    public Output<string>? GoogleTranslationServiceAccountJson =>
-        config.GetSecret("googleTranslationServiceAccountJson");
-
-    public string BillingProvider => config.Get("billingProvider") ?? (StripeSecretKey is not null ? "Stripe" : "Disabled");
-    public string? StripePublishableKey => config.Get("stripePublishableKey");
-    public Output<string>? StripeSecretKey => config.GetSecret("stripeSecretKey");
-    public Output<string>? StripeWebhookSecret => config.GetSecret("stripeWebhookSecret");
+    internal static InputList<ContainerUploadArgs> ServiceSecrets()
+    {
+        var uploads = new InputList<ContainerUploadArgs>();
+        var directory = Required("LANGLAB_SECRETS_DIR");
+        string[] names =
+        [
+            "Oidc__Google__ClientId", "Oidc__Google__ClientSecret",
+            "Translation__Google__Project", "Translation__Google__ServiceAccountJson",
+            "Billing__Stripe__PublishableKey", "Billing__Stripe__SecretKey", "Billing__Stripe__WebhookSecret",
+            "AI__AzureAI__ApiKey", "AI__OpenAI__ApiKey", "AI__Ollama__ApiKey"
+        ];
+        foreach (var name in names)
+        {
+            var path = Path.Combine(directory, name);
+            if (!File.Exists(path)) continue;
+            var content = File.ReadAllText(path).Trim();
+            if (content.Length == 0) continue;
+            uploads.Add(new ContainerUploadArgs
+            {
+                File = $"/run/secrets/{name}", Content = Output.CreateSecret(content), Permissions = "0400"
+            });
+        }
+        return uploads;
+    }
 }

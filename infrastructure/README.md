@@ -4,8 +4,9 @@ This directory holds the local development stack, Pulumi Azure IaC program, disa
 
 ## Directory Layout
 
-- `local/` — Docker Compose stack for local SQL Server, Redis, Mailpit, and Piper TTS.
-- `pulumi/` — Pulumi Azure Native TypeScript program (`Pulumi.dev.yaml`, `Pulumi.staging.yaml`, `Pulumi.prod.yaml`).
+- [local/](local/README.md) runs the desktop stack using [Pulumi for Docker](pulumi-docker/README.md).
+- [ci/run.ps1](ci/run.ps1) runs the same checks locally and on manual GitHub dispatch.
+- `pulumi/` — Pulumi Azure Native .NET program (`Pulumi.dev.yaml`, `Pulumi.staging.yaml`, `Pulumi.prod.yaml`).
 - `scripts/bootstrap-azure-github.ps1` — Idempotent bootstrap script that configures Azure OIDC, Pulumi Blob state backend, RBAC roles, and GitHub Environment variables/secrets.
 - `recovery/` — Disaster recovery & backup verification runbooks.
 
@@ -84,7 +85,7 @@ Run the idempotent bootstrap script from the repository root:
 
 ## CI/CD Flow
 
-- **CI (`.github/workflows/ci.yml`):** Runs on pushes and PRs to `develop`/`main` (Backend .NET 11 + migrations check, Frontend Angular 22 + i18n parity + unit tests, Docker image verification).
+- Run `pwsh -File infrastructure/ci/run.ps1` before merging. [CI](../.github/workflows/ci.yml) is manual only. Choose a job with `workflow_dispatch` once the workflow is on the default branch.
 - **Accessibility Audit (`.github/workflows/a11y.yml`):** Manual-only (`workflow_dispatch`) Playwright + axe-core WCAG 2.1 AA audit.
 - **CD (`.github/workflows/cd.yml`):**
   - Runs only via manual `workflow_dispatch` from `main` or `develop` for `dev`/`staging`/`prod` (`up` or `preview`).
