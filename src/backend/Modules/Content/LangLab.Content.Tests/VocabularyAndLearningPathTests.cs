@@ -42,7 +42,7 @@ public sealed class VocabularyAndLearningPathTests
         var clock = new FixedTimeProvider(now);
 
         var repo = new InMemoryVocabularyRepo([]);
-        var progressRepo = new StubProgressRepo();
+        var progressRepo = new InMemoryStudentProgressRepository([]);
         var saveWordCommand = new SaveWordCommandHandler(repo, clock);
         var patchWordCommand = new PatchWordCommandHandler(repo, clock);
         var deleteWordCommand = new DeleteWordCommandHandler(repo);
@@ -198,40 +198,6 @@ public sealed class VocabularyAndLearningPathTests
             Task.FromResult(ReviewEvents.SingleOrDefault(e => e.UserId == userId && e.RequestId == requestId));
         public Task AddReviewEventAsync(WordReviewEvent ev, CancellationToken ct = default) { ReviewEvents.Add(ev); return Task.CompletedTask; }
         public Task<bool> TrySaveReviewAsync(CancellationToken ct) => Task.FromResult(true);
-        public Task SaveChangesAsync(CancellationToken ct = default) => Task.CompletedTask;
-    }
-
-    private sealed class StubProgressRepo : IStudentProgressRepository
-    {
-        private readonly List<LearningActivity> _activities = [];
-        private readonly List<XpTransaction> _xp = [];
-        private readonly List<UserLanguageStats> _stats = [];
-
-        public Task<PublishedLessonMeta?> FindPublishedLessonMetaAsync(Guid lessonId, CancellationToken ct = default) => Task.FromResult<PublishedLessonMeta?>(null);
-        public Task<IReadOnlyList<PublishedLessonMeta>> GetPublishedLessonsByLanguageAsync(LanguageCode lang, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<PublishedLessonMeta>>([]);
-        public Task<LessonProgress?> FindLessonProgressAsync(Guid userId, Guid lessonId, CancellationToken ct = default) => Task.FromResult<LessonProgress?>(null);
-        public Task<IReadOnlyList<LessonProgress>> GetUserLessonProgressesAsync(Guid userId, IReadOnlyCollection<Guid> ids, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<LessonProgress>>([]);
-        public Task AddLessonProgressAsync(LessonProgress progress, CancellationToken ct = default) => Task.CompletedTask;
-        public Task<LearningActivity?> FindActivityAsync(Guid userId, string eventId, CancellationToken ct = default) => Task.FromResult(_activities.SingleOrDefault(a => a.UserId == userId && a.EventId == eventId));
-        public Task AddActivityAsync(LearningActivity activity, CancellationToken ct = default) { _activities.Add(activity); return Task.CompletedTask; }
-        public Task<IReadOnlyList<LearningActivity>> GetActivitiesInRangeAsync(Guid userId, LanguageCode lang, DateOnly from, DateOnly to, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<LearningActivity>>([]);
-        public Task<IReadOnlyList<LearningActivity>> GetRecentActivitiesAsync(Guid userId, LanguageCode lang, int limit, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<LearningActivity>>([]);
-        public Task<IReadOnlyList<DateOnly>> GetDistinctActivityLocalDatesInRangeAsync(Guid userId, LanguageCode lang, DateOnly from, DateOnly to, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<DateOnly>>([]);
-        public Task<int?> GetAwardedXpAsync(Guid userId, string eventKey, CancellationToken ct = default) => Task.FromResult(_xp.SingleOrDefault(t => t.UserId == userId && t.EventKey == eventKey)?.Delta);
-        public Task<IReadOnlySet<string>> GetExistingXpEventKeysAsync(Guid userId, IReadOnlyCollection<string> eventKeys, CancellationToken ct = default) =>
-            Task.FromResult<IReadOnlySet<string>>(_xp.Where(t => t.UserId == userId && eventKeys.Contains(t.EventKey)).Select(t => t.EventKey).ToHashSet(StringComparer.Ordinal));
-        public Task<DailyXp> GetDailyXpAsync(Guid userId, LanguageCode language, DateOnly date, CancellationToken ct = default)
-        {
-            var day = _xp.Where(t => t.UserId == userId && t.TargetLanguage == language && t.LocalDate == date).ToList();
-            var bonus = day.Where(t => t.EventType == XpEventType.DailyGoalMet).Sum(t => t.Delta);
-            return Task.FromResult(new DailyXp(day.Sum(t => t.Delta) - bonus, bonus));
-        }
-
-        public Task AddXpTransactionAsync(XpTransaction tx, CancellationToken ct = default) { _xp.Add(tx); return Task.CompletedTask; }
-        public Task<IReadOnlyList<XpTransaction>> GetXpTransactionsInRangeAsync(Guid userId, LanguageCode lang, DateOnly from, DateOnly to, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<XpTransaction>>([]);
-        public Task<int> GetCompletedLessonsCountForLanguageAsync(Guid userId, LanguageCode lang, CancellationToken ct = default) => Task.FromResult(0);
-        public Task<UserLanguageStats?> FindUserLanguageStatsAsync(Guid userId, LanguageCode lang, CancellationToken ct = default) => Task.FromResult(_stats.SingleOrDefault(s => s.UserId == userId && s.TargetLanguage == lang));
-        public Task AddUserLanguageStatsAsync(UserLanguageStats stats, CancellationToken ct = default) { _stats.Add(stats); return Task.CompletedTask; }
         public Task SaveChangesAsync(CancellationToken ct = default) => Task.CompletedTask;
     }
 }

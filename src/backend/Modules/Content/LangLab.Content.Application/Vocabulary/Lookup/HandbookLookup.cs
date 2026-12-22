@@ -1,4 +1,5 @@
 using System.Text.Json;
+using static LangLab.Content.Application.Handbooks.HandbookJson;
 
 namespace LangLab.Content.Application.Vocabulary.Lookup;
 
@@ -26,7 +27,6 @@ internal static class HandbookLookup
         }
         catch (JsonException)
         {
-            // Legacy free-form lessons still have dictionary lookup.
             return null;
         }
 
@@ -41,13 +41,4 @@ internal static class HandbookLookup
             return null;
         }
     }
-
-    private static JsonElement Property(JsonElement element, string name) =>
-        element.ValueKind == JsonValueKind.Object && element.TryGetProperty(name, out var value) ? value : default;
-
-    private static string? Text(JsonElement element, string name) =>
-        Property(element, name) is { ValueKind: JsonValueKind.String } value ? value.GetString()?.Trim() : null;
-
-    private static IEnumerable<JsonElement> Items(JsonElement element, string name) =>
-        Property(element, name) is { ValueKind: JsonValueKind.Array } array ? array.EnumerateArray() : [];
 }

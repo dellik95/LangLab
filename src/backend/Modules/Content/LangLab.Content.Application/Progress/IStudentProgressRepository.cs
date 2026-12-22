@@ -9,18 +9,12 @@ public interface IStudentProgressRepository
         Guid lessonId,
         CancellationToken cancellationToken = default);
 
-    Task<IReadOnlyList<PublishedLessonMeta>> GetPublishedLessonsByLanguageAsync(
-        LanguageCode targetLanguage,
-        CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<ProgressLesson>> GetProgressLessonsAsync(
+        Guid userId, LanguageCode language, bool includeContent, CancellationToken ct);
 
     Task<LessonProgress?> FindLessonProgressAsync(
         Guid userId,
         Guid lessonId,
-        CancellationToken cancellationToken = default);
-
-    Task<IReadOnlyList<LessonProgress>> GetUserLessonProgressesAsync(
-        Guid userId,
-        IReadOnlyCollection<Guid> lessonIds,
         CancellationToken cancellationToken = default);
 
     Task AddLessonProgressAsync(
@@ -34,12 +28,8 @@ public interface IStudentProgressRepository
         LearningActivity activity,
         CancellationToken cancellationToken = default);
 
-    Task<IReadOnlyList<LearningActivity>> GetActivitiesInRangeAsync(
-        Guid userId,
-        LanguageCode targetLanguage,
-        DateOnly fromLocalDateInclusive,
-        DateOnly toLocalDateInclusive,
-        CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<ProgressDay>> GetProgressDaysAsync(
+        Guid userId, LanguageCode language, DateOnly from, DateOnly to, CancellationToken ct);
 
     Task<IReadOnlyList<LearningActivity>> GetRecentActivitiesAsync(
         Guid userId,
@@ -53,9 +43,6 @@ public interface IStudentProgressRepository
         DateOnly fromLocalDateInclusive,
         DateOnly toLocalDateInclusive,
         CancellationToken cancellationToken = default);
-
-    async Task<bool> HasXpTransactionAsync(Guid userId, string eventKey, CancellationToken cancellationToken = default) =>
-        await GetAwardedXpAsync(userId, eventKey, cancellationToken) is not null;
 
     Task<int?> GetAwardedXpAsync(
         Guid userId,
@@ -75,13 +62,6 @@ public interface IStudentProgressRepository
 
     Task AddXpTransactionAsync(
         XpTransaction transaction,
-        CancellationToken cancellationToken = default);
-
-    Task<IReadOnlyList<XpTransaction>> GetXpTransactionsInRangeAsync(
-        Guid userId,
-        LanguageCode targetLanguage,
-        DateOnly fromLocalDateInclusive,
-        DateOnly toLocalDateInclusive,
         CancellationToken cancellationToken = default);
 
     Task<int> GetCompletedLessonsCountForLanguageAsync(

@@ -62,6 +62,7 @@ public static class DependencyInjection
         services.AddScoped<GetDashboardQueryHandler>();
         services.AddScoped<GetProgressOverviewQueryHandler>();
         services.AddScoped<StudentRewards>();
+        services.AddScoped<StudentProgressReader>();
         services.AddScoped<RefreshPracticeOverviewCommandHandler>();
         services.AddScoped<CheckSingleExerciseCommandHandler>();
         services.AddScoped<StartPracticeSessionCommandHandler>();

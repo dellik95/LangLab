@@ -1,5 +1,6 @@
 using System.Text.Json;
 using LangLab.Content.Domain.Constants;
+using static LangLab.Content.Application.Handbooks.HandbookJson;
 
 namespace LangLab.Content.Application.Progress;
 
@@ -114,10 +115,6 @@ internal static class LessonActivityXpExtractor
             attempt.TryGetProperty("answers", out answers) && answers.ValueKind == JsonValueKind.Object &&
             answers.EnumerateObject().Any();
     }
-
-    private static int ArrayLength(JsonElement parent, string name) =>
-        parent.ValueKind == JsonValueKind.Object && parent.TryGetProperty(name, out var array) &&
-        array.ValueKind == JsonValueKind.Array ? array.GetArrayLength() : 0;
 
     private static void AddIndexedItems(
         JsonElement root,

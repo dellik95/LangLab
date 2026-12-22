@@ -61,7 +61,7 @@ public sealed class EfOfflineSyncRepository(ContentDbContext db, LessonProgressW
         var change = new LessonChange(action.LessonId, action.ProgressPercent, action.IsCompleted,
             action.ActiveDurationSec, action.LastSectionId, action.StateJson, action.ClientEventId,
             action.ResetTrainer, action.OccurredAtUtc, action.ExpectedGeneration, action.ExpectedLessonVersion);
-        var outcome = await writer.StageAsync(userId, change, ct, offline: true);
+        var outcome = await writer.StageAsync(userId, change, ct);
         return outcome.Value is DomainFailure error ? error : (DomainFailure?)null;
     }
 

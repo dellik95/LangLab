@@ -1,6 +1,3 @@
-using LangLab.BuildingBlocks.Domain.ValueObjects;
-using LangLab.Content.Domain.Entities;
-
 namespace LangLab.Content.Application.Progress;
 
 public sealed record PublishedLessonMeta(

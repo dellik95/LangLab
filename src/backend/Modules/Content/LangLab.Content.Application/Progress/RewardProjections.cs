@@ -1,154 +1,77 @@
 using LangLab.BuildingBlocks.Domain.Constants;
-using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;
 
 namespace LangLab.Content.Application.Progress;
 
-using static StudentRewards;
-
 internal static class RewardProjections
 {
-    internal static (IReadOnlyList<CourseProgressItemDto> Courses, NextLessonRecommendationDto? Recommendation)
-        BuildCoursesAndRecommendation(
-            IReadOnlyList<PublishedLessonMeta> publishedLessons,
-            IReadOnlyDictionary<Guid, LessonProgress> progressByLessonId)
-    {
-        if (publishedLessons.Count == 0)
-        {
-            return ([], null);
-        }
+    internal const int SecondsPerMinute = (int)TimeSpan.SecondsPerMinute;
 
-        var courseGroups = publishedLessons
-            .GroupBy(l => l.CourseId)
+    internal static (IReadOnlyList<CourseProgressItemDto> Courses, NextLessonRecommendationDto? Recommendation)
+        BuildCoursesAndRecommendation(IReadOnlyList<ProgressLesson> lessons)
+    {
+        if (lessons.Count == 0) return ([], null);
+
+        var courses = lessons.GroupBy(l => l.Lesson.CourseId)
             .Select(group =>
             {
-                var ordered = group
-                    .OrderBy(l => l.ModulePosition)
-                    .ThenBy(l => l.LessonPosition)
-                    .ToArray();
-
-                var first = ordered[0];
-                var total = ordered.Length;
-                var completed = ordered.Count(l =>
-                    progressByLessonId.TryGetValue(l.LessonId, out var p) && p.IsCompleted);
-                var percent = ComputePercent(completed, total);
-
-                DateTimeOffset? lastActivity = ordered
-                    .Select(l => progressByLessonId.TryGetValue(l.LessonId, out var p) ? (DateTimeOffset?)p.UpdatedAtUtc : null)
-                    .Where(dt => dt.HasValue)
-                    .OrderByDescending(dt => dt!.Value)
-                    .FirstOrDefault();
-
-                var inProgressLesson = ordered
-                    .Where(l => progressByLessonId.TryGetValue(l.LessonId, out var p) && !p.IsCompleted &&
-                        (p.ProgressPercent > 0 || !string.IsNullOrWhiteSpace(p.LastSectionId)))
-                    .OrderByDescending(l => progressByLessonId[l.LessonId].UpdatedAtUtc)
-                    .FirstOrDefault();
-
-                var nextLesson = inProgressLesson
-                    ?? ordered.FirstOrDefault(l =>
-                        !progressByLessonId.TryGetValue(l.LessonId, out var p) || !p.IsCompleted)
-                    ?? ordered[^1];
-
-                return new
-                {
-                    Ordered = ordered,
-                    NextLesson = nextLesson,
-                    HasIncomplete = completed < total,
-                    LastActivity = lastActivity,
-                    Item = new CourseProgressItemDto(
-                        first.CourseId,
-                        first.CourseSlug,
-                        first.CourseTitle,
-                        first.CourseLevelCode,
-                        first.CourseCoverUrl,
-                        total,
-                        completed,
-                        percent,
-                        lastActivity,
-                        nextLesson.LessonId)
-                };
+                var ordered = group.OrderBy(l => l.Lesson.ModulePosition).ThenBy(l => l.Lesson.LessonPosition).ToArray();
+                var first = ordered[0].Lesson;
+                var completed = ordered.Count(l => l.IsCompleted);
+                var next = ordered.Where(l => !l.IsCompleted && (l.ProgressPercent > 0 || !string.IsNullOrWhiteSpace(l.LastSectionId)))
+                    .MaxBy(l => l.UpdatedAtUtc) ?? ordered.FirstOrDefault(l => !l.IsCompleted) ?? ordered[^1];
+                var item = new CourseProgressItemDto(first.CourseId, first.CourseSlug, first.CourseTitle,
+                    first.CourseLevelCode, first.CourseCoverUrl, ordered.Length, completed, ComputePercent(completed, ordered.Length),
+                    ordered.Max(l => l.UpdatedAtUtc), next.Lesson.LessonId);
+                return (Item: item, Next: next);
             })
-            .OrderByDescending(g => g.LastActivity.HasValue)
-            .ThenByDescending(g => g.LastActivity)
+            .OrderByDescending(g => g.Item.LastActivityAtUtc)
             .ThenBy(g => g.Item.LevelCode, StringComparer.OrdinalIgnoreCase)
             .ThenBy(g => g.Item.Title, StringComparer.OrdinalIgnoreCase)
             .ToArray();
 
-        var selectedGroup = courseGroups.FirstOrDefault(g => g.LastActivity.HasValue && g.HasIncomplete)
-            ?? courseGroups.FirstOrDefault(g => g.HasIncomplete)
-            ?? courseGroups.First();
-
-        var targetLesson = selectedGroup.NextLesson;
-        progressByLessonId.TryGetValue(targetLesson.LessonId, out var targetProgress);
-
+        var selected = courses.FirstOrDefault(g => !g.Next.IsCompleted, courses[0]);
+        var targetLesson = selected.Next.Lesson;
         var recommendation = new NextLessonRecommendationDto(
-            selectedGroup.Item.CourseId,
-            selectedGroup.Item.Slug,
-            selectedGroup.Item.Title,
-            selectedGroup.Item.LevelCode,
+            selected.Item.CourseId,
+            selected.Item.Slug,
+            selected.Item.Title,
+            selected.Item.LevelCode,
             targetLesson.ModuleId,
             targetLesson.ModuleTitle,
             targetLesson.LessonId,
             targetLesson.LessonTitle,
-            targetProgress?.LastSectionId,
-            targetProgress?.ProgressPercent ?? 0,
-            selectedGroup.Item.ProgressPercent,
-            selectedGroup.Item.CompletedLessons,
-            selectedGroup.Item.TotalLessons);
+            selected.Next.LastSectionId,
+            selected.Next.ProgressPercent,
+            selected.Item.ProgressPercent,
+            selected.Item.CompletedLessons,
+            selected.Item.TotalLessons);
 
-        return (courseGroups.Select(g => g.Item).ToArray(), recommendation);
+        return (courses.Select(g => g.Item).ToArray(), recommendation);
     }
 
     internal static IReadOnlyList<WeeklyActivityDayDto> BuildActivitySeries(
-        DateOnly fromDate,
-        int periodDays,
-        IReadOnlyList<LearningActivity> activities,
-        IReadOnlyList<XpTransaction> xpTransactions,
-        int dailyGoalPoints)
+        DateOnly fromDate, int periodDays, IReadOnlyDictionary<DateOnly, ProgressDay> days, int dailyGoalPoints)
     {
-        var activityByDate = activities
-            .GroupBy(a => a.LocalDate)
-            .ToDictionary(
-                g => g.Key,
-                g => (
-                    StudySeconds: g.Sum(x => x.DurationSec),
-                    LessonsCompleted: g.Count(x => x.Kind == LearningActivityKind.LessonCompleted),
-                    HasGoalMetEvent: g.Any(x => x.Kind == LearningActivityKind.DailyGoalMet)));
-
-        var xpByDate = xpTransactions
-            .GroupBy(x => x.LocalDate)
-            .ToDictionary(g => g.Key, g => g.Sum(x => x.Delta));
-
         var series = new List<WeeklyActivityDayDto>(periodDays);
         for (var i = 0; i < periodDays; i++)
         {
             var date = fromDate.AddDays(i);
-            activityByDate.TryGetValue(date, out var dayStats);
-            xpByDate.TryGetValue(date, out var xp);
-
-            var studyMinutes = dayStats.StudySeconds / SecondsPerMinute;
-            var goalMet = dayStats.HasGoalMetEvent || xp >= dailyGoalPoints;
-
-            series.Add(new WeeklyActivityDayDto(
-                date,
-                ToDayKey(date.DayOfWeek),
-                studyMinutes,
-                dayStats.LessonsCompleted,
-                xp,
-                goalMet));
+            days.TryGetValue(date, out var day);
+            series.Add(new WeeklyActivityDayDto(date, ToDayKey(date.DayOfWeek),
+                (day?.StudySeconds ?? 0) / SecondsPerMinute, day?.LessonsCompleted ?? 0,
+                day?.Xp.Total ?? 0, day?.Xp.GoalMet(dailyGoalPoints) ?? false));
         }
-
         return series;
     }
 
     internal static IReadOnlyList<RecentActivityItemDto> MapRecentActivity(
         IReadOnlyList<LearningActivity> activities,
-        IReadOnlyList<PublishedLessonMeta> publishedLessons)
+        IReadOnlyList<ProgressLesson> publishedLessons)
     {
-        var metaByLessonId = publishedLessons.ToDictionary(l => l.LessonId);
+        var metaByLessonId = publishedLessons.ToDictionary(l => l.Lesson.LessonId, l => l.Lesson);
 
         return activities.Select(a =>
         {
@@ -205,17 +128,4 @@ internal static class RewardProjections
 
     internal static string NormalizeLanguage(string? language) =>
         string.IsNullOrWhiteSpace(language) ? DefaultLocales.Spanish : language.Trim().ToLowerInvariant();
-
-    internal static string? NormalizeEventId(string? eventId)
-    {
-        if (string.IsNullOrWhiteSpace(eventId))
-        {
-            return null;
-        }
-
-        var trimmed = eventId.Trim();
-        return trimmed.Length <= ContentLimits.EventIdMaxLength
-            ? trimmed
-            : trimmed[..ContentLimits.EventIdMaxLength];
-    }
 }
