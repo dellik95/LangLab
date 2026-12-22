@@ -75,12 +75,12 @@ On first use, `-Initialize` prompts for four [Pulumi secrets](../../infrastructu
 The following commands are for a fresh database. To reuse existing volumes, first follow the [adoption guide](../../infrastructure/local/README.md).
 
 ```powershell
-./infrastructure/local/up.ps1 -Initialize -Preview -ImportContent
-./infrastructure/local/up.ps1 -ImportContent
+./deploy.ps1 desktop -Initialize -ImportContent
+./deploy.ps1 desktop -Apply -ImportContent
 Invoke-RestMethod http://localhost:5080/health/ready
 ```
 
-Pulumi runs migrations before starting [LangLab](http://localhost:5080). Use `./infrastructure/local/up.ps1` for routine updates. Add `-ImportContent` only to publish course material.
+Pulumi runs migrations before starting [LangLab](http://localhost:5080). Use `./deploy.ps1 desktop -Apply` for routine updates. Add `-ImportContent` only to publish course material.
 
 ## 4. Local Development Accounts
 

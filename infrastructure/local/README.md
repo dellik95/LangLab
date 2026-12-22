@@ -10,8 +10,8 @@ On Windows the first initialization generates a random passphrase protected for 
 
 ```powershell
 # Review the deployment of an empty machine, including the initial course import.
-./infrastructure/local/up.ps1 -Initialize -Preview -ImportContent
-./infrastructure/local/up.ps1 -ImportContent
+./deploy.ps1 desktop -Initialize -ImportContent
+./deploy.ps1 desktop -Apply -ImportContent
 ```
 
 ## Desktop secrets
@@ -29,8 +29,8 @@ The `desktop` stack reads encrypted settings from `~/.langlab/pulumi/Pulumi.desk
 ./infrastructure/scripts/configure-local-secrets.ps1 -Name googleTranslationServiceAccountJson -FromFile "$HOME/google-translate-sa.json"
 
 # Review and apply the update
-./infrastructure/local/up.ps1 -Preview
-./infrastructure/local/up.ps1
+./deploy.ps1 desktop
+./deploy.ps1 desktop -Apply
 ```
 
 | Scope | Pulumi keys |
@@ -48,16 +48,16 @@ Only the configured chat and embedding providers receive their AI keys. Use `-Us
 Set `LANGLAB_EXISTING_VOLUME_PREFIX=langlab` in `.env` **before the first preview** to reuse the existing SQL, Redis, speech, TTS and Ollama volumes. They must all exist. Pulumi reads these volumes by name and does not own their deletion. Without this setting a fresh deployment creates protected volumes prefixed with `langlab-desktop`. Keep the selected volume policy stable. The launcher checks the current SQL mount before updating a desktop container.
 
 1. Back up SQL Server and verify the backup. Retain the previous images and record the old containers and restart policies.
-2. Run `./infrastructure/local/up.ps1 -Initialize -Preview`. Verify five volume reads and the expected service ports.
+2. Run `./deploy.ps1 desktop -Initialize`. Verify five volume reads and the expected service ports.
 3. Disable automatic restart on the old containers and stop them. Only one SQL instance may use the data volume at a time.
-4. Run `./infrastructure/local/up.ps1`. Existing content stays in place. Check readiness and the course catalog.
+4. Run `./deploy.ps1 desktop -Apply`. Existing content stays in place. Check readiness and the course catalog.
 5. For rollback, stop the desktop containers and disable their restart policy before restarting the former services. Verify schema compatibility first. Preserve the volumes.
 
 ## Updates
 
 ```powershell
-./infrastructure/local/up.ps1 -Preview
-./infrastructure/local/up.ps1
+./deploy.ps1 desktop
+./deploy.ps1 desktop -Apply
 docker ps --filter name=langlab-desktop-
 Invoke-RestMethod http://localhost:5080/health/ready
 ```

@@ -11,7 +11,7 @@ This document explains how **LangLab** is built, verified, containerized, and de
 | Workflow | Trigger | Pipeline Steps |
 |---|---|---|
 | **[`ci.yml`](../../.github/workflows/ci.yml)** | Manual `workflow_dispatch` | [Local CI](../../infrastructure/ci/README.md) runs the same .NET, Pulumi, Angular, Docker and browser checks. |
-| **[`cd.yml`](../../.github/workflows/cd.yml)** | Manual `workflow_dispatch` from `main` or `develop` (`dev` / `staging` / `prod`, `up` / `preview`) | Azure OIDC login → Docker build & push (`ghcr.io` or ACR) → `pulumi preview` (read-only) or `pulumi up` (Azure Blob state) → temporary Azure SQL firewall rule (`trap cleanup EXIT`) + `LangLab.Migrator` (3 retries for Serverless resume) → post-deploy smoke checks (`/health/live`, `/health/ready`, `/api/languages`, `/`). |
+| **[`cd.yml`](../../.github/workflows/cd.yml)** | Manual from `develop` for dev | Run `./deploy.ps1 dev` for preview. After review, `./deploy.ps1 dev -Apply` builds the image, stops dev, runs migrations, updates Pulumi, resumes the app and checks the API and SPA. Staging and production retain manual dispatch from `main` or `develop`. |
 | **[`a11y.yml`](../../.github/workflows/a11y.yml)** | Manual `workflow_dispatch` | Builds Angular into `wwwroot`, starts SQL Server 2022 + `LangLab.Migrator` + live `LangLab.Api`, polls `/health/ready`, and runs Playwright WCAG 2.1 AA `axe-core` audit across public & authenticated routes. |
 
 ```mermaid
@@ -28,7 +28,7 @@ flowchart LR
 
     PR --> CI_BE --> CI_DK
     PR --> CI_FE --> CI_DK
-    CI_DK --> MergeDev --> Manual["Manual CD"] --> CD_Build --> CD_Pulumi --> CD_Mig --> CD_Smoke
+    CI_DK --> MergeDev --> Manual["Manual CD"] --> CD_Build --> Stop["Stop dev"] --> CD_Mig --> CD_Pulumi --> Start["Resume dev"] --> CD_Smoke
 ```
 
 ---
