@@ -118,31 +118,6 @@ export interface LessonPositionResultDto {
   readonly updatedAtUtc: string;
 }
 
-export interface CompleteLessonRequest {
-  readonly activeDurationSec?: number;
-  readonly lastSectionId?: string | null;
-  readonly stateJson?: string | null;
-  readonly eventId?: string | null;
-  readonly occurredAtUtc?: string;
-  readonly expectedGeneration?: string;
-  readonly expectedLessonVersion?: number;
-}
-
-export interface LessonCompletionResultDto {
-  readonly lessonId: string;
-  readonly progressPercent: number;
-  readonly isCompleted: boolean;
-  readonly newlyCompleted: boolean;
-  readonly xpAwarded: number;
-  readonly dailyGoalBonusXp: number;
-  readonly totalXp: number;
-  readonly currentStreak: number;
-  readonly longestStreak: number;
-  readonly streakFreezes: number;
-  readonly updatedAtUtc: string;
-  readonly completedAtUtc: string | null;
-}
-
 export interface SaveLessonProgressPayload {
   readonly expectedGeneration?: string;
   readonly expectedLessonVersion?: number;

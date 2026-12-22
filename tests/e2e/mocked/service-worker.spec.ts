@@ -33,7 +33,7 @@ test('a failed update and two tabs preserve the previous shell and a cold offlin
     };
     if (path === '/api/auth/refresh') return json({ user, accessToken: 'test', expiresAtUtc: '2099-01-01T00:00:00Z' });
     if (path === '/api/languages/options') return json(learningOptions);
-    if (path === '/api/me/dashboard') return json({ rewards: {}, activeCourses: [] });
+    if (path === '/api/me/dashboard') return json({ targetLanguage: 'es', rewards: { targetLanguage: 'es' }, activeCourses: [] });
     if (path === '/api/me/profile') return json({ activeLanguageProfile: { goals: [] } });
     if (path === '/api/courses') return json({ items: [], totalPages: 1 });
     if (path === '/i18n/uk.json' || path === '/i18n/en.json') {
