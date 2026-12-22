@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
     Configures local external service secrets (Google OIDC, Google Cloud Translation, Stripe)
-    for BOTH Docker Compose (/run/secrets files) and Pulumi for Docker (encrypted Pulumi secrets).
+    for the desktop Pulumi stack. Run up.ps1 again to update the application.
 
 .EXAMPLE
     ./infrastructure/scripts/configure-local-secrets.ps1 -InitOnly
@@ -23,9 +23,6 @@ param(
     [string]$StripeSecretKey,
     [string]$StripeWebhookSecret,
     [switch]$UseStripeCli,
-    [switch]$SkipPulumi,
-    [string]$PulumiStack = "local",
-    [string]$PulumiPassphrase = "langlab-local-dev",
     [ValidatePattern('^(?:pk_(?:test|live)_[A-Za-z0-9]+)?$')]
     [string]$StripePublishableKey
 )
@@ -35,7 +32,6 @@ $ErrorActionPreference = "Stop"
 
 $repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $secretsDir = Join-Path $repoRoot "infrastructure\local\secrets"
-$pulumiDir = Join-Path $repoRoot "infrastructure\pulumi-docker"
 
 New-Item -ItemType Directory -Force -Path $secretsDir | Out-Null
 
@@ -52,7 +48,7 @@ $allSecretFiles = @(
     "Billing__Stripe__WebhookSecret"
 )
 
-# Ensure all Docker Compose secret files exist (empty placeholder = disabled cleanly)
+# Empty files disable optional integrations.
 foreach ($name in $allSecretFiles) {
     $path = Join-Path $secretsDir $name
     if (-not (Test-Path $path)) {
@@ -104,40 +100,3 @@ Write-SecretFile "Translation__Google__ServiceAccountJson" $googleSaJson
 Write-SecretFile "Billing__Stripe__PublishableKey" $StripePublishableKey
 Write-SecretFile "Billing__Stripe__SecretKey" $StripeSecretKey
 Write-SecretFile "Billing__Stripe__WebhookSecret" $StripeWebhookSecret
-
-if (-not $SkipPulumi -and (Get-Command pulumi -ErrorAction SilentlyContinue) -and (Test-Path $pulumiDir)) {
-    Write-Host "Syncing encrypted secrets into Pulumi Docker stack '$PulumiStack'..." -ForegroundColor Cyan
-    Push-Location $pulumiDir
-    try {
-        $env:PULUMI_CONFIG_PASSPHRASE = $PulumiPassphrase
-        & pulumi login --local | Out-Null
-        & pulumi stack select $PulumiStack --create | Out-Null
-
-        function Set-PulumiConfig([string]$Key, [string]$Value, [bool]$Secret = $true) {
-            if ([string]::IsNullOrWhiteSpace($Value)) { return }
-            if ($Secret) {
-                $Value.Trim() | & pulumi config set --secret $Key | Out-Null
-            }
-            else {
-                & pulumi config set $Key $Value.Trim() | Out-Null
-            }
-            Write-Host "  [Pulumi secret] Updated $Key" -ForegroundColor DarkCyan
-        }
-
-        Set-PulumiConfig "googleOidcClientId" $GoogleClientId $true
-        Set-PulumiConfig "googleOidcClientSecret" $GoogleClientSecret $true
-        Set-PulumiConfig "googleTranslationProject" $GoogleTranslationProject $false
-        Set-PulumiConfig "googleTranslationServiceAccountJson" $googleSaJson $true
-        Set-PulumiConfig "stripePublishableKey" $StripePublishableKey $false
-        Set-PulumiConfig "stripeSecretKey" $StripeSecretKey $true
-        Set-PulumiConfig "stripeWebhookSecret" $StripeWebhookSecret $true
-        if (-not [string]::IsNullOrWhiteSpace($StripeSecretKey)) {
-            Set-PulumiConfig "billingProvider" "Stripe" $false
-        }
-    }
-    finally {
-        Pop-Location
-    }
-}
-
-Write-Host "Done! Local Google & Stripe secrets are ready for Docker Compose and Pulumi Docker." -ForegroundColor Green

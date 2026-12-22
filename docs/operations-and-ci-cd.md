@@ -10,16 +10,16 @@
 
 | Workflow | Тригер | Що виконує |
 |---|---|---|
-| **[`ci.yml`](../.github/workflows/ci.yml)** | `push` та `pull_request` у `develop` і `main` | 1) **Backend (.NET 11) + Migrations**: Release-збірка (warnings=errors), 175 тестів (unit/contract/API/NetArchTest), реальний прогін `LangLab.Migrator` проти сервісу SQL Server 2022.<br>2) **Frontend (Angular 22.3) + i18n**: Node 24, `npm ci`, `npm run i18n:check`, `npm run build`, `npm test -- --watch=false`.<br>3) **Verify Docker image**: `docker/build-push-action@v7` + Buildx GHA layer cache для єдиного образу API+SPA. |
+| **[`ci.yml`](../.github/workflows/ci.yml)** | Вручну через `workflow_dispatch` | [Локальний CI](../infrastructure/ci/README.md) виконує такі ж перевірки .NET, Pulumi, Angular, Docker та браузера. |
 | **[`cd.yml`](../.github/workflows/cd.yml)** | Ручний `workflow_dispatch` з `main` або `develop` (`dev` / `staging` / `prod`, `up` / `preview`) | Azure OIDC login → Docker build & push (`ghcr.io` або ACR) → `pulumi preview` (read-only) або `pulumi up` (стан у Azure Blob) → тимчасове правило фаєрволу Azure SQL (`trap cleanup EXIT`) + `LangLab.Migrator` (3 ретраї для Serverless auto-resume) → post-deploy smoke test (`/health/live`, `/health/ready`, `/api/languages`, `/`). |
 | **[`a11y.yml`](../.github/workflows/a11y.yml)** | Ручний `workflow_dispatch` | Збирає Angular у `wwwroot`, піднімає SQL Server 2022 + `LangLab.Migrator` + живий `LangLab.Api`, чекає `/health/ready` і запускає Playwright WCAG 2.1 AA `axe-core` аудит публічних та авторизованих маршрутів. |
 
 ```mermaid
 flowchart LR
-    PR["PR -> develop"]
-    CI_BE["CI: Backend .NET 11\nBuild + 175 Tests + Migrator"]
-    CI_FE["CI: Frontend Angular 22\ni18n + Build + 53 Vitest"]
-    CI_DK["CI: Docker Buildx\nMonolith Image + GHA Cache"]
+    PR["Local CI / manual dispatch"]
+    CI_BE["CI: Backend .NET 11\nBuild + tests"]
+    CI_FE["CI: Frontend Angular 22\ni18n + Build + Vitest"]
+    CI_DK["CI: Docker\nMigrations + API + SPA + Playwright"]
     MergeDev["Merge у develop"]
     CD_Build["CD: Push Image\nghcr.io/dellik95/langlab-api"]
     CD_Pulumi["CD: Pulumi up\nAzure Container App + SQL + KV"]
@@ -28,7 +28,7 @@ flowchart LR
 
     PR --> CI_BE --> CI_DK
     PR --> CI_FE --> CI_DK
-    CI_DK --> MergeDev --> CD_Build --> CD_Pulumi --> CD_Mig --> CD_Smoke
+    CI_DK --> MergeDev --> Manual["Manual CD"] --> CD_Build --> CD_Pulumi --> CD_Mig --> CD_Smoke
 ```
 
 ---
