@@ -84,40 +84,14 @@ function Set-PulumiConfigPlain([string]$Key, [string]$Value) {
 }
 
 function Set-PulumiConfigSecret([string]$Key, [string]$Value) {
-    $psi = New-Object System.Diagnostics.ProcessStartInfo
-    $psi.FileName = (Get-Command pulumi).Source
-    $psi.Arguments = "config set --secret --stack $Environment langlab:$Key"
-    $psi.WorkingDirectory = (Get-Location).Path
-    $psi.UseShellExecute = $false
-    $psi.RedirectStandardInput = $true
-    $psi.RedirectStandardOutput = $true
-    $psi.RedirectStandardError = $true
-    $psi.StandardOutputEncoding = [System.Text.Encoding]::UTF8
-    $psi.StandardErrorEncoding = [System.Text.Encoding]::UTF8
-
-    $proc = [System.Diagnostics.Process]::Start($psi)
-    try {
-        $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-        $writer = New-Object System.IO.StreamWriter($proc.StandardInput.BaseStream, $utf8NoBom)
-        $writer.Write($Value)
-        $writer.Flush()
-        $writer.Close()
-        $stdout = $proc.StandardOutput.ReadToEnd()
-        $stderr = $proc.StandardError.ReadToEnd()
-        $proc.WaitForExit()
-        if ($proc.ExitCode -ne 0) {
-            throw "Не вдалося зберегти Pulumi secret langlab:$Key (код $($proc.ExitCode)): $stderr $stdout"
-        }
-    } finally {
-        $proc.Dispose()
-    }
+    $Value | pulumi config set --secret --stack $Environment "langlab:$Key"
+    Assert-Success "Не вдалося зберегти секрет langlab:$Key"
 }
 
 Assert-Tool 'az'
 Assert-Tool 'pulumi'
 if (-not $SkipGitHub) { Assert-Tool 'gh' }
 
-$legacyGoogleClientId = $null
 $envArgs = @('--env', $Environment)
 
 # 1. Core GitHub Actions secrets (only CI/CD OIDC, staging/prod passphrases, SQL/JWT/Bootstrap admin)
@@ -126,8 +100,6 @@ if (-not $SkipGitHub) {
     Assert-Success 'Не вдалося прочитати секрети репозиторію. Перевірте gh auth status'
     $envSecrets = @(gh secret list --repo $Repository @envArgs --json name --jq '.[].name')
     Assert-Success "Не вдалося прочитати секрети середовища $Environment"
-    $envVars = @(gh variable list --repo $Repository @envArgs --json name --jq '.[].name')
-    Assert-Success "Не вдалося прочитати змінні середовища $Environment"
     Write-Host "GitHub: $Repository / $Environment" -ForegroundColor Cyan
 
     foreach ($name in 'AZURE_CLIENT_ID', 'AZURE_TENANT_ID', 'AZURE_SUBSCRIPTION_ID') {
@@ -138,17 +110,6 @@ if (-not $SkipGitHub) {
     }
     foreach ($name in 'SQL_ADMIN_PASSWORD', 'JWT_SIGNING_KEY', 'BOOTSTRAP_ADMIN_EMAIL', 'BOOTSTRAP_ADMIN_PASSWORD') {
         Set-MissingGitHubSecret $name $envSecrets $envArgs
-    }
-
-    if ($envVars -contains 'GOOGLE_OIDC_CLIENT_ID') {
-        $legacyGoogleClientId = (gh variable get GOOGLE_OIDC_CLIENT_ID --repo $Repository @envArgs 2>$null)
-        if ($legacyGoogleClientId) { $legacyGoogleClientId = $legacyGoogleClientId.Trim() }
-    }
-
-    $legacyNames = @('GOOGLE_OIDC_CLIENT_ID', 'GOOGLE_OIDC_CLIENT_SECRET', 'GOOGLE_TRANSLATION_PROJECT', 'GOOGLE_TRANSLATION_SERVICE_ACCOUNT_JSON')
-    $foundLegacy = @($legacyNames | Where-Object { ($envVars -contains $_) -or ($envSecrets -contains $_) })
-    if ($foundLegacy.Count -gt 0) {
-        Write-Host "Примітка: у GitHub environment '$Environment' знайдено застарілі записи ($($foundLegacy -join ', ')). Після перенесення в Pulumi.<env>.yaml їх можна видалити з GitHub." -ForegroundColor Yellow
     }
 }
 
@@ -242,10 +203,6 @@ try {
 
             if ($Force -or -not $hasClientId) {
                 $clientId = $null
-                if ($legacyGoogleClientId) {
-                    $inputId = (Read-Host "Google Client ID [Enter для наявного: $legacyGoogleClientId]").Trim()
-                    $clientId = if ([string]::IsNullOrWhiteSpace($inputId)) { $legacyGoogleClientId } else { $inputId }
-                }
                 while ($clientId -notmatch '^[a-zA-Z0-9_-]+\.apps\.googleusercontent\.com$') {
                     $clientId = (Read-Host 'Google Client ID (*.apps.googleusercontent.com)').Trim()
                 }

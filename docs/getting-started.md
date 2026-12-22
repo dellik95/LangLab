@@ -75,12 +75,12 @@ if (!(Test-Path .env)) { Copy-Item .env.example .env }
 Команди нижче призначені для нової БД. Для наявних даних спочатку виконайте [інструкцію підключення томів](../infrastructure/local/README.md).
 
 ```powershell
-./infrastructure/local/up.ps1 -Initialize -Preview -ImportContent
-./infrastructure/local/up.ps1 -ImportContent
+./deploy.ps1 desktop -Initialize -ImportContent
+./deploy.ps1 desktop -Apply -ImportContent
 Invoke-RestMethod http://localhost:5080/health/ready
 ```
 
-Pulumi виконує міграції перед запуском [LangLab](http://localhost:5080). Для звичайних оновлень використовуйте `./infrastructure/local/up.ps1`. Додавайте `-ImportContent` лише для публікації курсів.
+Pulumi виконує міграції перед запуском [LangLab](http://localhost:5080). Для звичайних оновлень використовуйте `./deploy.ps1 desktop -Apply`. Додавайте `-ImportContent` лише для публікації курсів.
 
 ## 4. Облікові записи та ролі для локальної розробки
 

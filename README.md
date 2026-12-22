@@ -6,17 +6,24 @@ AI-powered multi-language learning platform (launching with Spanish `es`, with U
 
 Install PowerShell 7.4+, .NET 11, Docker with Linux containers, Pulumi 3 and Node.js 24.
 
-### Desktop deployment
+### Deploy desktop or Azure dev
 
 For a fresh workspace, copy `.env.example` to `.env`. Initialization prompts for [encrypted desktop settings](infrastructure/local/README.md#desktop-secrets). For an existing database, follow the [volume adoption instructions](infrastructure/local/README.md) first.
 
 ```powershell
 # New database only
-./infrastructure/local/up.ps1 -Initialize -ImportContent
+./deploy.ps1 desktop -Apply -Initialize -ImportContent
 
-# Normal updates
-./infrastructure/local/up.ps1
+# Preview, review the changes, then apply
+./deploy.ps1 desktop
+./deploy.ps1 desktop -Apply
+
+# Azure dev uses the GitHub CLI from an up-to-date develop checkout
+./deploy.ps1 dev
+./deploy.ps1 dev -Apply
 ```
+
+The Azure commands dispatch separate [manual workflows](.github/workflows/cd.yml). Follow each returned link and check the preview before applying. Dev pauses the app for database upgrades. See [deployment details](infrastructure/README.md#cicd-flow).
 
 Open [LangLab](http://localhost:5080) or [Mailpit](http://localhost:8025).
 

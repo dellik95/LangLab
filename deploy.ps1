@@ -1,17 +1,40 @@
 #requires -Version 7.4
 [CmdletBinding()]
 param(
+    [Parameter(Mandatory, Position=0)][ValidateSet('desktop','dev')][string]$Stack,
+    [switch]$Apply,
     [switch]$Initialize,
-    [switch]$Preview,
     [switch]$ImportContent,
-    [string]$EnvFile = "$PSScriptRoot/../../.env"
+    [string]$EnvFile = "$PSScriptRoot/.env"
 )
 
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
-$root = (Resolve-Path "$PSScriptRoot/../..").Path
-. "$PSScriptRoot/desktop-stack.ps1"
-$stack = 'desktop'
+if ($Stack -eq 'dev') {
+    if ($Initialize -or $ImportContent -or $PSBoundParameters.ContainsKey('EnvFile')) {
+        throw 'Initialize, ImportContent and EnvFile are desktop options.'
+    }
+    Push-Location -LiteralPath $PSScriptRoot
+    try {
+        $repo = gh repo view --json nameWithOwner --jq .nameWithOwner
+        if ((gh api user --jq .login) -ine ($repo -split '/')[0]) {
+            throw 'Select the personal GitHub account of the repository owner before running CD.'
+        }
+        $revision = gh api "repos/$repo/commits/develop" --jq .sha
+        if (!$revision -or $revision -cne (git rev-parse HEAD) -or @(git status --porcelain).Count) {
+            throw 'Dev deploys the current remote develop commit. Use a clean, up-to-date checkout.'
+        }
+        $action = if ($Apply) { 'up' } else { 'preview' }
+        Write-Host "Dispatching $action for $repo dev at develop ($revision). Follow the returned Actions URL."
+        gh workflow run cd.yml --repo $repo --ref develop -f environment=dev -f "pulumi_action=$action"
+    } finally {
+        Pop-Location
+    }
+    return
+}
+
+$root = $PSScriptRoot
+. "$root/infrastructure/local/desktop-stack.ps1"
 $previous = @{}
 
 function Set-DeployVariable([string] $Name, [string] $Value) {
@@ -58,7 +81,7 @@ function Assert-StorageAvailable {
         docker volume inspect $name | Out-Null
         $users = docker ps --filter "volume=$name" --format '{{.Names}}'
         foreach ($container in $users) {
-            if (!$Preview -and $container -notlike "langlab-$stack-*") {
+            if ($Apply -and $container -notlike "langlab-$stack-*") {
                 throw "$name is in use by $container. Stop the previous stack before switching."
             }
         }
@@ -79,7 +102,7 @@ try {
     }
     Set-DeployVariable LANGLAB_IMPORT_CONTENT $ImportContent.IsPresent
     Assert-StorageAvailable
-    if ($Initialize) { & "$PSScriptRoot/../scripts/configure-local-secrets.ps1" -Initialize }
+    if ($Initialize) { & "$root/infrastructure/scripts/configure-local-secrets.ps1" -Initialize }
     Resolve-LocalImages
     Invoke-DesktopStack -Run {
         foreach ($key in $required) {
@@ -87,17 +110,18 @@ try {
         }
         dotnet build LangLab.Infrastructure.Docker.slnx -c Release -warnaserror
         if ($Initialize) { pulumi install --non-interactive }
-        pulumi preview @options
-        if (!$Preview) {
-            pulumi up @options --yes --skip-preview
+        if ($Apply) {
+            pulumi up @options --yes
             $url = pulumi stack output appUrl --stack $stack --non-interactive
             Invoke-WebRequest "$url/health/ready" -TimeoutSec 20 | Out-Null
             Write-Host "LangLab is ready at $url"
+        } else {
+            pulumi preview @options
         }
     }
 } finally {
     Pop-Location
     foreach ($name in $previous.Keys) {
-        Set-Item -LiteralPath "Env:$name" -Value $previous[$name]
+        [Environment]::SetEnvironmentVariable($name, $previous[$name])
     }
 }
