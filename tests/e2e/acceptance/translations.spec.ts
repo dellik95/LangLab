@@ -6,11 +6,14 @@ test('admin publishes, finds and edits a shared translation', async ({ page }) =
   await signInAdmin(page);
   await page.goto('/admin/ai');
   await page.getByRole('tab', { name: 'Переклади' }).click();
-  await page.getByText('Додати загальнодоступний навчальний переклад', {exact: true}).click();
-  await page.getByLabel('Вихідний текст', {exact: true}).fill(text);
-  await page.getByLabel('Переклад', {exact: true}).fill('Перший переклад');
-  await page.getByRole('button', {name: 'Додати', exact: true}).click();
-  await expect(page.locator('ll-standard-translation-form ll-translation-feedback').getByRole('status')).toContainText('Навчальний переклад додано');
+  await page.locator('ll-standard-translation-form').getByRole('button', { name: 'Додати' }).click();
+  const add = page.getByRole('dialog', { name: 'Додати загальнодоступний навчальний переклад' });
+  await add.getByRole('textbox', { name: 'Вихідний текст', exact: true }).fill(text);
+  await add.getByRole('textbox', { name: 'Переклад', exact: true }).fill('Перший переклад');
+  await add.getByRole('button', { name: 'Додати', exact: true }).click();
+  await expect(add.locator('ll-translation-feedback').getByRole('status')).toContainText('Навчальний переклад додано');
+  await add.getByRole('button', { name: 'Закрити' }).click();
+  await expect(add).toBeHidden();
   await page.getByLabel('Пошук', {exact: true}).fill(text);
   await page.getByRole('button', {name: 'Знайти'}).click();
   await page.getByRole('button', {name: new RegExp(text)}).click();
@@ -20,9 +23,10 @@ test('admin publishes, finds and edits a shared translation', async ({ page }) =
   await other.getByLabel('Пошук', { exact: true }).fill(text);
   await other.getByRole('button', { name: 'Знайти' }).click();
   await other.getByRole('button', { name: new RegExp(text) }).click();
-  const draft = other.getByLabel('Текст редакції', { exact: true });
+  const editor = other.getByRole('dialog', { name: 'Текст редакції' });
+  const draft = editor.getByRole('textbox', { name: 'Текст редакції', exact: true });
   await draft.fill('Інша редакція');
-  await page.getByLabel('Текст редакції', {exact: true}).fill('Уточнений переклад');
+  await page.getByRole('textbox', { name: 'Текст редакції', exact: true }).fill('Уточнений переклад');
   await page.getByRole('button', {name: 'Зберегти редакцію'}).click();
   await expect(page.getByRole('button', {name: new RegExp(text)})).toContainText('Уточнений переклад');
   await page.getByRole('button', {name: new RegExp(text)}).click();
@@ -34,6 +38,8 @@ test('admin publishes, finds and edits a shared translation', async ({ page }) =
   await expect(other.getByText(/Актуальний переклад/)).toContainText('Уточнений переклад');
   await other.getByRole('button', { name: /Застосувати актуальну версію/ }).click();
   await expect(draft).toHaveValue('Інша редакція');
+  await editor.getByRole('button', { name: 'Закрити' }).click();
+  await expect(editor).toBeHidden();
   await other.getByRole('button', { name: 'Знайти' }).click();
   await other.getByRole('button', { name: new RegExp(text) }).click();
   await expect(draft).toHaveValue('Інша редакція');
@@ -41,9 +47,14 @@ test('admin publishes, finds and edits a shared translation', async ({ page }) =
 
 
   const remove = page.getByRole('button', { name: 'Видалити', exact: true });
-  const dialog = page.getByRole('dialog');
+  const dialog = page.getByRole('dialog', { name: 'Видалити', exact: true });
   await remove.click();
   await dialog.getByRole('button', { name: 'Скасувати' }).click();
+  await expect(dialog).toBeHidden();
+  await expect(remove).toBeFocused();
+  await remove.click();
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
   await expect(remove).toBeFocused();
   await remove.click();

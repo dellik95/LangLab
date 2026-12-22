@@ -6,7 +6,6 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import {
   UiAlert,
   UiButton,
-  UiCard,
   UiField,
   UiIcon,
   UiInput,
@@ -25,7 +24,7 @@ interface LessonFormModel {
 
 @Component({
   selector: 'll-course-lesson-form',
-  imports: [UiAlert, UiCard, UiButton, UiIcon, UiField, UiInput, UiTextarea, TranslatePipe],
+  imports: [UiAlert, UiButton, UiIcon, UiField, UiInput, UiTextarea, TranslatePipe],
   templateUrl: './course-lesson-form.html',
 })
 export class CourseLessonForm {
