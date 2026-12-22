@@ -133,3 +133,5 @@ flowchart BT
 - [ADR-004 · Мультимовні конвенції (R1–R8)](multi-language-conventions.md) — `targetLanguage`, `uiLocale`, `instructionLocale`, реєстр мов, нормалізація та AI-промпти.
 
 [Сховище перекладів, провайдери, адміністрування та розгортання](translations.md)
+
+[План розвитку перекладача, маршрутизації, квот та контролю якості](translation-improvement-plan.md)
