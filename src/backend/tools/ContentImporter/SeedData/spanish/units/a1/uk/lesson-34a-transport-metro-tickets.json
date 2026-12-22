@@ -1,0 +1,679 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Безпомилково вживати прийменник <code>en</code> із видами транспорту без артикля (<code>en metro</code>, <code>en tren</code>, <code>en autobús</code>, <code>en avión</code>, <code>en coche</code>, <code>en taxi</code>) та контрастувати його з виразом <code>a pie</code> (пішки).",
+    "Правильно відмінювати іспанське дієслово <code>coger</code> у Presente в усіх 6 особах (<code>cojo, coges, coge, cogemos, cogéis, cogen</code>, з орфографією <code>g → j</code> у <code>yo</code>) і в імперативі (<code>coge / coja</code>) разом з артиклем.",
+    "Купувати залізничні й міські квитки в Іспанії (<code>billete sencillo</code> / <code>de ida y vuelta</code>, <code>AVE</code>, <code>Cercanías</code>), уточнювати платформу (<code>andén</code>), лінію (<code>línea</code>), пересадку (<code>transbordo</code>), розклад і затримку (<code>retraso</code>).",
+    "Точно вживати прийменники вокзалу та метро: <code>salir de</code>, <code>llegar a</code>, <code>bajar en</code> і <code>hacer transbordo en</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Прийменник «en» із транспортом проти «a pie» та іспанське дієслово COGER",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "У метро та на вокзалі Мадрида: квитки, лінії й дієслово coger.",
+        "altText": "Іспанський вокзал і міський транспорт у Мадриді"
+      },
+      "notes": [
+        "Щоб сказати, яким видом транспорту ви пересуваєтеся, іспанська використовує єдину просту модель: дієслово руху (<code>ir</code>, <code>viajar</code>, <code>venir</code>, <code>llegar</code>) + <code>en</code> + назва транспорту в однині <mark>БЕЗ</mark> артикля (<code>Voy en metro</code>, <code>Viajo en tren</code>, <code>Llego en taxi</code>, <code>Voy en autobús / en tranvía / en coche / en bicicleta / en avión</code>). Єдиний головний виняток — пересування пішки, яке завжди передається через <code>a pie</code> (<code>La estación está cerca: vamos a pie</code> — ніколи <code>en pie</code>, що означає «стоячи на ногах»!).",
+        "Зверніть увагу на тонку різницю з артиклем після <code>en</code>: <code>Voy a Madrid en tren</code> (без артикля) означає спосіб пересування («потягом»), тоді як <code>Ahora estoy en el tren</code> (з артиклем <code>el</code>) описує ваше фізичне місцезнаходження прямо зараз («я всередині потяга»).",
+        "Щоб сказати «сідати на / брати конкретний транспорт», в Іспанії щодня вживають дієслово <code>coger</code> + артикль + транспорт (<code>Cojo el metro</code>, <code>Cogemos un taxi</code>, <code>Coge la línea 1</code>). Запам’ятайте контраст: з <code>en</code> артикля немає (<code>Voy en metro</code>), а з <code>coger</code> артикль обов’язковий (<code>Cojo el metro</code>).",
+        "Дієслово <code>coger</code> належить до <code>-er</code> і правильне в усіх особах, КРІМ 1-ї особи однини (<code>yo</code>), де літера <code>g</code> змінюється на <code>j</code> перед <code>o</code>, щоб зберегти хрипкий звук <code>/x/</code>: <code>yo cojo</code> (ніколи <code>yo cogo</code>!). У формі <code>vosotros</code> перед <code>e</code> літера <code>g</code> <strong>НЕ</strong> змінюється, зате обов’язкова тильда: <code>cogéis</code> (ніколи <code>cojéis</code>!). Імператив з Уроку 33: <code>coge</code> (<code>tú</code>) / <code>coja</code> (<code>usted</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "COGER (Presente)",
+            "Вимова (IPA es-ES)",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "cojo (g → j!)",
+              "/ˈkoxo/",
+              "Cojo el metro en Atocha.",
+              "Я сідаю на метро на Аточі."
+            ],
+            [
+              "tú",
+              "coges",
+              "/ˈkoxes/",
+              "¿Coges el autobús o vas a pie?",
+              "Ти сідаєш на автобус чи йдеш пішки?"
+            ],
+            [
+              "él / ella / usted",
+              "coge",
+              "/ˈkoxe/",
+              "Ana coge un taxi al aeropuerto.",
+              "Ана бере таксі до аеропорту."
+            ],
+            [
+              "nosotros / nosotras",
+              "cogemos",
+              "/koˈxemos/",
+              "Cogemos el AVE a las diez.",
+              "Ми сідаємо на AVE о десятій."
+            ],
+            [
+              "vosotros / vosotras",
+              "cogéis (тильда!)",
+              "/koˈxejs/",
+              "¿Qué línea cogéis vosotros?",
+              "На яку лінію ви сідаєте?"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "cogen",
+              "/ˈkoxen/",
+              "Mis padres cogen el avión el viernes.",
+              "Мої батьки летять літаком у п’ятницю."
+            ],
+            [
+              "Імператив (tú / usted)",
+              "coge / coja",
+              "/ˈkoxe/ · /ˈkoxa/",
+              "Coja la línea 1 hasta Sol.",
+              "Сідайте на 1-шу лінію до Соль."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Normalmente voy a la oficina en metro, pero los viernes vuelvo a casa a pie.",
+          "Зазвичай я їжджу в офіс на метро, але по п’ятницях повертаюся додому пішки.",
+          "",
+          "/noɾmalˈmente ˈβoj a la ofiˈθina em ˈmetɾo ˈpeɾo los ˈβjeɾnes ˈbwelβo a ˈkasa a ˈpje/"
+        ],
+        [
+          "Para ir de Madrid a Sevilla, nosotros cogemos el AVE; en avión es menos cómodo.",
+          "Щоб поїхати з Мадрида до Севільї, ми сідаємо на швидкісний потяг AVE; літаком менш зручно.",
+          "",
+          "/ˈpaɾa ˈiɾ ðe maˈðɾið a seˈβiʎa noˈsotɾos koˈxemos el ˈaβe en aˈβjon es ˈmenos ˈkomoðo/"
+        ],
+        [
+          "¿Vosotros cogéis un taxi al aeropuerto o vais en Cercanías?",
+          "Ви (друзі) берете таксі до аеропорту чи їдете приміською електричкою Серканіас?",
+          "",
+          "/boˈsotɾos koˈxejs un ˈtaksi al aeɾoˈpweɾto o ˈβajs en θeɾkaˈnias/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Іспанія проти Латинської Америки: «coger» vs «tomar»",
+        "body": "В Іспанії <code>coger</code> — 100% нейтральне й найчастотніше слово для транспорту (<code>coger el metro / el tren / un taxi</code>). Натомість у багатьох країнах Латинської Америки (Аргентина, Уругвай, Мексика) це слово має вульгарне значення, тому там для транспорту завжди кажуть <code>tomar</code> (<code>tomar el metro</code>). В Іспанії сміливо вживайте <code>coger</code>, а в Латинській Америці переходьте на <code>tomar</code>!"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "На вокзалі й у метро: купівля квитків, розклад і пересадки",
+      "notes": [
+        "В іспанській транспортній системі (швидкісні потяги <code>AVE</code> — Alta Velocidad Española, приміські електрички <code>Cercanías</code>, <code>Metro</code> та автобуси) усі базові діалоги в касі й на станції природно звучать у звичайному Presente — навіть про майбутні відправлення за розкладом (<code>El próximo tren sale a las cinco</code>).",
+        "Для купівлі квитка використовуйте готові формули: <code>Quiero un billete sencillo para Toledo, por favor</code> (квиток в один бік), <code>¿Me da dos billetes de ida y vuelta a Valencia?</code> (квиток туди й назад), <code>¿Cuánto cuesta el billete?</code> та <code>¿Se puede pagar con tarjeta?</code>. В Іспанії транспортний квиток (потяг, літак, метро, автобус) називається <code>el billete</code>, тоді як для музеїв, кіно й концертів вживається <code>la entrada</code>!",
+        "Запам’ятайте точні прийменники вокзалу: відправлятися звідкись — <code>salir de</code> (<code>El AVE sale del andén 4</code>, <code>¿De qué andén sale el tren?</code> — ніколи без <code>de</code>!); прибувати кудись — <code>llegar a</code> (<code>El tren llega a Valencia a las doce</code> — ніколи <code>llega en Valencia</code>!); виходити на зупинці — <code>bajar en</code> (<code>Baje en la tercera parada</code>); робити пересадку — <code>hacer transbordo en</code> (<code>¿Necesito hacer transbordo?</code>, <code>Hago transbordo en Sol</code>).",
+        "Для повідомлення про затримку іспанська використовує дієслово <code>tener</code> або <code>salir con</code>: <code>El tren tiene diez minutos de retraso</code> або <code>El tren sale con retraso</code> (ніколи <code>es retraso</code> чи <code>está retraso</code>!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація",
+            "Формула іспанською (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Квиток в один бік",
+              "Quiero un billete sencillo para…",
+              "Я хочу квиток в один бік до…"
+            ],
+            [
+              "Квиток туди й назад",
+              "Un billete de ida y vuelta a / para…",
+              "Квиток туди й назад до…"
+            ],
+            [
+              "Запитати платформу",
+              "¿De qué andén sale el tren?",
+              "З якої платформи відправляється потяг?"
+            ],
+            [
+              "Відправлення і прибуття",
+              "Sale de Atocha y llega a Sevilla.",
+              "Відправляється з Аточі й прибуває до Севільї."
+            ],
+            [
+              "Затримка рейсу",
+              "Tiene quince minutos de retraso.",
+              "Має п’ятнадцять хвилин затримки."
+            ],
+            [
+              "Пересадка в метро",
+              "¿Necesito hacer transbordo?",
+              "Чи потрібно мені робити пересадку?"
+            ],
+            [
+              "Вихід на зупинці",
+              "Coja la línea 1 y baje en la cuarta parada.",
+              "Сідайте на 1-шу лінію і вийдіть на четвертій зупинці."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El AVE a Valencia sale del andén 6 a las once y media y llega a la una y veinte.",
+          "Швидкісний потяг AVE до Валенсії відправляється з 6-ї платформи об 11:30 і прибуває о 13:20.",
+          "",
+          "/el ˈaβe a βaˈlenθja ˈsale ðel anˈden ˈsejs a las ˈonθe i ˈmeðja i ˈʎeɣa a la ˈuna i ˈβejnte/"
+        ],
+        [
+          "Para llegar a Gran Vía, coja la línea 1 y baje en la quinta parada; no necesita hacer transbordo.",
+          "Щоб дістатися до Гран-Віа, сідайте на 1-шу лінію і вийдіть на п’ятій зупинці; вам не потрібно робити пересадку.",
+          "",
+          "/ˈpaɾa ʎeˈɣaɾ a ɣɾam ˈbia ˈkoxa la ˈlinea ˈuno i ˈβaxe en la ˈkinta paˈɾaða no neθeˈsita aˈθeɾ tɾansˈβoɾðo/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Увага на «llegar a» та «el billete»!",
+        "body": "Не кажіть <code>El tren llega en Madrid</code> — після <code>llegar</code> завжди ставиться <code>a</code> (<code>llega a Madrid</code>, <code>llega al aeropuerto</code>). І пам’ятайте: для потяга, літака чи метро в Іспанії завжди <code>el billete</code>, а не <code>la entrada</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів транспорту, метро та вокзалу",
+      "notes": [
+        "Вивчіть 15 ключових слів для пересування Іспанією: види транспорту, квитки та вокзальна термінологія з точним родом і вимовою es-ES. Зверніть увагу на звук <code>/θ/</code> у <code>Cercanías</code> і <code>sencillo</code>.",
+        "Пам’ятайте: у спосіб пересування після <code>en</code> артикль зникає (<code>en tren</code>, <code>en metro</code>, <code>en tranvía</code>), а з дієсловом <code>coger</code> артикль завжди лишається (<code>cojo el tren</code>, <code>cojo el tranvía</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el tren (AVE / Cercanías)",
+              "потяг (швидкісний AVE / електричка)",
+              "ім. ч. р.",
+              "/ˈtɾen/ · /ˈaβe/ · /θeɾkaˈnias/",
+              "Viajamos de Madrid a Sevilla en AVE."
+            ],
+            [
+              "el metro",
+              "метро",
+              "ім. ч. р.",
+              "/ˈmetɾo/",
+              "Todos los días cojo el metro."
+            ],
+            [
+              "el autobús",
+              "автобус",
+              "ім. ч. р.",
+              "/awtoˈβus/",
+              "Voy a la universidad en autobús."
+            ],
+            [
+              "el tranvía",
+              "трамвай",
+              "ім. ч. р.",
+              "/tɾamˈbia/",
+              "En Sevilla hay un tranvía muy moderno."
+            ],
+            [
+              "el taxi",
+              "таксі",
+              "ім. ч. р.",
+              "/ˈtaksi/",
+              "Cogemos un taxi para ir al aeropuerto."
+            ],
+            [
+              "el avión",
+              "літак",
+              "ім. ч. р.",
+              "/aˈβjon/",
+              "El avión sale a las siete de la mañana."
+            ],
+            [
+              "a pie",
+              "пішки",
+              "присл. вираз",
+              "/a ˈpje/",
+              "La estación está cerca: voy a pie."
+            ],
+            [
+              "el billete sencillo",
+              "квиток в один бік",
+              "вираз ч. р.",
+              "/biˈʎete senˈθiʎo/",
+              "Quiero un billete sencillo para Toledo."
+            ],
+            [
+              "el billete de ida y vuelta",
+              "квиток туди й назад",
+              "вираз ч. р.",
+              "/biˈʎete ðe ˈiða i ˈβwelta/",
+              "¿Cuánto cuesta un billete de ida y vuelta?"
+            ],
+            [
+              "el andén",
+              "платформа, перон",
+              "ім. ч. р.",
+              "/anˈden/",
+              "El tren sale del andén número cinco."
+            ],
+            [
+              "la línea",
+              "лінія (метро / автобуса)",
+              "ім. ж. р.",
+              "/ˈlinea/",
+              "Coja la línea 1 dirección Sol."
+            ],
+            [
+              "el transbordo",
+              "пересадка",
+              "ім. ч. р.",
+              "/tɾansˈβoɾðo/",
+              "Hago transbordo en la estación de Sol."
+            ],
+            [
+              "la salida",
+              "відправлення; вихід",
+              "ім. ж. р.",
+              "/saˈliða/",
+              "La salida del tren es a las diez y cuarto."
+            ],
+            [
+              "la llegada",
+              "прибуття",
+              "ім. ж. р.",
+              "/ʎeˈɣaða/",
+              "La llegada a Valencia es a las doce."
+            ],
+            [
+              "el retraso",
+              "затримка, запізнення",
+              "ім. ч. р.",
+              "/reˈtɾaso/",
+              "El AVE tiene diez minutos de retraso."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Чоловічий рід слова «el tranvía»!",
+        "body": "Хоча <code>tranvía</code> закінчується на <code>-a</code>, це іменник чоловічого роду: <code>el tranvía</code>, <code>un tranvía moderno</code>. У конструкції способу руху артикль опускається: <code>Voy en tranvía</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: У касі вокзалу Madrid-Puerta de Atocha",
+      "notes": [
+        "Богдан купує квиток на потяг до Толедо й розпитує про метро до центральної вулиці Gran Vía. Подивіться, як органічно працюють разом купівля квитка, ціни в євро, платформа (<code>del andén 4 o 5</code>), затримка (<code>tienen cinco minutos de retraso</code>), імператив <code>usted</code> (<code>Coja</code>, <code>pase</code>, <code>baje</code>), <code>en metro</code> проти <code>a pie</code> і форма <code>cojo el metro</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Bohdan",
+          "target": "Buenos días. Quiero un billete de ida y vuelta para Toledo, para mañana por la mañana, por favor.",
+          "translation": "Добрий день. Я хочу квиток туди й назад до Толедо, на завтрашній ранок, будь ласка.",
+          "note": "Формула купівлі квитка <code>billete de ida y vuelta</code>."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Buenos días. El primer tren sale de Atocha a las ocho y cincuenta y llega a Toledo a las nueve y veinticinco. ¿Para qué hora prefiere la vuelta?",
+          "translation": "Добрий день. Перший потяг відправляється з Аточі о восьмій п’ятдесят і прибуває до Толедо о дев’ятій двадцять п’ять. На котру годину ви віддаєте перевагу зворотному потягу?",
+          "note": "Апокопа <code>primer tren</code> + <code>sale de</code> + <code>llega a</code>."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "A las seis y media de la tarde, por favor. ¿Cuánto cuesta el billete?",
+          "translation": "На пів на сьому вечора, будь ласка. Скільки коштує квиток?",
+          "note": "Уточнення ціни (<code>¿Cuánto cuesta…?</code>)."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Son veintisiete euros con ochenta céntimos. ¿Paga con tarjeta o en efectivo?",
+          "translation": "Двадцять сім євро вісімдесят центів. Ви платите карткою чи готівкою?",
+          "note": "Оплата <code>con tarjeta o en efectivo</code>."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Con tarjeta. Perdone, ¿de qué andén sale normalmente ese tren?",
+          "translation": "Карткою. Вибачте, з якої платформи зазвичай відправляється цей потяг?",
+          "note": "<code>¿de qué andén sale…?</code> (обов’язкове <code>de</code>!)."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Normalmente sale del andén 4 o 5, pero mire las pantallas de salidas diez minutos antes. A veces los trenes tienen cinco minutos de retraso.",
+          "translation": "Зазвичай він відправляється з 4-ї або 5-ї платформи, але подивіться на табло відправлень за десять хвилин до того. Іноді потяги мають п’ять хвилин затримки.",
+          "note": "<code>sale del andén</code> + <code>tienen cinco minutos de retraso</code>."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Vale, muchas gracias. Y una pregunta sobre Madrid: ¿cómo se va desde aquí a Gran Vía en transporte público?",
+          "translation": "Гаразд, дуже дякую. І ще одне запитання про Мадрид: як звідси дістатися до Гран-Віа громадським транспортом?",
+          "note": "<code>¿cómo se va…?</code> + <code>en transporte público</code>."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Muy fácil. Coja el metro aquí mismo, la línea 1 dirección Pinar de Chamartín. No necesita hacer transbordo: pase cuatro estaciones y baje en la quinta parada, Gran Vía. Está a diez minutos en metro, pero también puede ir a pie en unos treinta minutos.",
+          "translation": "Дуже просто. Сідайте на метро прямо тут, 1-ша лінія у напрямку Пінар-де-Чамартін. Вам не потрібна пересадка: проїдьте чотири станції й вийдіть на п’ятій зупинці, Гран-Віа. Це десять хвилин на метро, але ви також можете піти пішки приблизно за тридцять хвилин.",
+          "note": "Імператив <code>usted</code> (<code>Coja</code>, <code>pase</code>, <code>baje</code>) + <code>en metro</code> vs <code>a pie</code>."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Hoy llevo una maleta grande, así que cojo el metro. ¡Muchas gracias por todo!",
+          "translation": "Сьогодні в мене велика валіза, тому я їду на метро. Дуже дякую за все!",
+          "note": "1-ша ос. одн. <code>yo cojo el metro</code> (<code>g → j</code> + артикль!)."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "¡De nada y buen viaje!",
+          "translation": "Нема за що й гарної подорожі!",
+          "note": "Природне побажання в дорогу."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Вокзал Atocha і потяги AVE",
+        "body": "Madrid-Puerta de Atocha — головний залізничний вузол Іспанії з тропічним садом усередині старовинної зали. Потяги <code>AVE</code> долають відстань від Мадрида до Валенсії чи Севільї приблизно за 2–2,5 години."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "en metro / en tren",
+      "a pie",
+      "coger (cojo)",
+      "cogéis",
+      "el billete sencillo",
+      "de ida y vuelta",
+      "el andén",
+      "la línea",
+      "el transbordo",
+      "la salida",
+      "la llegada",
+      "el retraso"
+    ],
+    "gaps": [
+      {
+        "prompt": "Para ir a Barcelona prefiero viajar ___ tren.",
+        "solution": "en",
+        "accepted": [
+          "en"
+        ],
+        "hint": "Прийменник способу пересування транспортом без артикля.",
+        "explanation": "Спосіб пересування транспортом завжди вимагає <code>en</code> без артикля: <code>viajar en tren</code>."
+      },
+      {
+        "prompt": "El museo está muy cerca, así que vamos ___.",
+        "solution": "a pie",
+        "accepted": [
+          "a pie"
+        ],
+        "hint": "Сталий вираз «пішки» (обережно: не <code>en pie</code>!).",
+        "explanation": "«Пішки» іспанською завжди <code>a pie</code> (<code>en pie</code> означає «стоячи на ногах»)."
+      },
+      {
+        "prompt": "Para llegar a tiempo al aeropuerto, yo siempre ___ un taxi. (coger)",
+        "solution": "cojo",
+        "accepted": [
+          "cojo"
+        ],
+        "hint": "1-ша особа однини (<code>yo</code>) дієслова <code>coger</code> має орфографічну зміну <code>g → j</code>!",
+        "explanation": "Щоб зберегти звук <code>/x/</code> перед <code>o</code>, у формі <code>yo</code> пишемо <code>cojo</code> (ніколи <code>cogo</code>)."
+      },
+      {
+        "prompt": "¿Vosotros ___ el Cercanías en Atocha o vais a pie? (coger)",
+        "solution": "cogéis",
+        "accepted": [
+          "cogéis"
+        ],
+        "hint": "2-га особа множини (<code>vosotros</code>) від <code>-er</code> дієслова: не забудьте тильду і збережіть <code>g</code>!",
+        "explanation": "Перед <code>e</code> літера <code>g</code> не змінюється на <code>j</code>, а закінчення <code>vosotros</code> для <code>-er</code> — <code>-éis</code>: <code>cogéis</code>."
+      },
+      {
+        "prompt": "El AVE a Valencia sale ___ andén 6 a las once y media. (de + el)",
+        "solution": "del",
+        "accepted": [
+          "del"
+        ],
+        "hint": "Дієслово <code>salir de</code> + чоловічий рід <code>el andén</code>.",
+        "explanation": "Відправлення з платформи вимагає <code>salir de</code>, що зливається з <code>el</code> у <code>del</code>: <code>sale del andén 6</code>."
+      },
+      {
+        "prompt": "El tren llega ___ Toledo a las nueve y veinticinco.",
+        "solution": "a",
+        "accepted": [
+          "a"
+        ],
+        "hint": "Який прийменник завжди стоїть після <code>llegar</code> перед пунктом призначення?",
+        "explanation": "Після <code>llegar</code> завжди вживається <code>a</code> (<code>llega a Toledo</code>), ніколи <code>en</code>!"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я хочу квиток туди й назад до Мадрида, будь ласка.",
+        "solution": "Quiero un billete de ida y vuelta para Madrid, por favor.",
+        "accepted": [
+          "Quiero un billete de ida y vuelta para Madrid, por favor.",
+          "Quiero un billete de ida y vuelta a Madrid, por favor."
+        ],
+        "hint": "Квиток туди й назад = <code>un billete de ida y vuelta</code>.",
+        "explanation": "Стандартна вокзальна формула: <code>Quiero un billete de ida y vuelta para Madrid, por favor.</code>"
+      },
+      {
+        "prompt": "Я їду в центр на метро, але повертаюся додому пішки.",
+        "solution": "Voy al centro en metro, pero vuelvo a casa a pie.",
+        "accepted": [
+          "Voy al centro en metro, pero vuelvo a casa a pie.",
+          "Yo voy al centro en metro, pero vuelvo a casa a pie."
+        ],
+        "hint": "<code>en metro</code> без артикля проти <code>a pie</code>; не забудьте злиття <code>al</code>!",
+        "explanation": "Контраст <code>en metro</code> (без артикля) і <code>a pie</code>, плюс <code>a + el = al</code>."
+      },
+      {
+        "prompt": "Потяг відправляється з 4-ї платформи і прибуває до Валенсії о дванадцятій.",
+        "solution": "El tren sale del andén 4 y llega a Valencia a las doce.",
+        "accepted": [
+          "El tren sale del andén 4 y llega a Valencia a las doce.",
+          "El tren sale del andén cuatro y llega a Valencia a las doce."
+        ],
+        "hint": "<code>salir de + el = del andén</code> і <code>llegar a</code> (ніколи <code>llegar en</code>!).",
+        "explanation": "Точні вокзальні прийменники: <code>sale del andén 4</code> і <code>llega a Valencia</code>."
+      },
+      {
+        "prompt": "Я сідаю на 1-шу лінію і роблю пересадку на станції Соль.",
+        "solution": "Cojo la línea 1 y hago transbordo en Sol.",
+        "accepted": [
+          "Cojo la línea 1 y hago transbordo en Sol.",
+          "Cojo la línea uno y hago transbordo en Sol.",
+          "Yo cojo la línea 1 y hago transbordo en Sol."
+        ],
+        "hint": "<code>yo cojo</code> (з <code>j</code>!) + артикль <code>la línea 1</code> + <code>hacer transbordo en</code>.",
+        "explanation": "Дієслово <code>coger</code> у <code>yo</code> дає <code>cojo</code>, а пересадка — <code>hago transbordo en Sol</code>."
+      },
+      {
+        "prompt": "З якої платформи відправляється наступний потяг?",
+        "solution": "¿De qué andén sale el próximo tren?",
+        "accepted": [
+          "¿De qué andén sale el próximo tren?"
+        ],
+        "hint": "Не забудьте початкове <code>De</code>: «з якої платформи» = <code>¿De qué andén…?</code>",
+        "explanation": "Іспанське питання про платформу завжди починається з прийменника <code>de</code>: <code>¿De qué andén sale…?</code>"
+      },
+      {
+        "prompt": "Потяг має десять хвилин затримки.",
+        "solution": "El tren tiene diez minutos de retraso.",
+        "accepted": [
+          "El tren tiene diez minutos de retraso."
+        ],
+        "hint": "Для затримки вживаємо конструкцію <code>tener … minutos de retraso</code>.",
+        "explanation": "Іспанська виражає затримку через дієслово <code>tener</code>: <code>El tren tiene diez minutos de retraso.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Транспорт із «en» проти «a pie» та дієслово COGER",
+      "items": [
+        {
+          "term": "en metro / tren / autobús / tranvía / avión / coche / taxi",
+          "meaning": "спосіб пересування транспортом (завжди «en» БЕЗ артикля!)"
+        },
+        {
+          "term": "en tren vs en el tren",
+          "meaning": "потягом (спосіб) vs всередині потяга (фізичне місце)"
+        },
+        {
+          "term": "a pie",
+          "meaning": "пішки (ніколи «en pie»!)"
+        },
+        {
+          "term": "coger: cojo, coges, coge, cogemos, cogéis, cogen",
+          "meaning": "сідати на транспорт (Іспанія; g → j у yo; + артикль: cojo el metro)"
+        },
+        {
+          "term": "coge (tú) / coja (usted)",
+          "meaning": "сідай / сідайте (стверджувальний імператив L33)"
+        },
+        {
+          "term": "el tranvía",
+          "meaning": "трамвай (чоловічого роду попри закінчення -a!)"
+        }
+      ]
+    },
+    {
+      "title": "Вокзал, метро та купівля квитків",
+      "items": [
+        {
+          "term": "AVE · Cercanías",
+          "meaning": "швидкісний потяг · приміська електричка в Іспанії"
+        },
+        {
+          "term": "el billete sencillo / de ida y vuelta",
+          "meaning": "квиток в один бік / квиток туди й назад (не la entrada!)"
+        },
+        {
+          "term": "salir de (+ andén) · llegar a (+ місце)",
+          "meaning": "відправлятися з (платформи) · прибувати до"
+        },
+        {
+          "term": "hacer transbordo en · bajar en (+ parada)",
+          "meaning": "робити пересадку на · виходити на зупинці"
+        },
+        {
+          "term": "la línea · la salida · la llegada",
+          "meaning": "лінія · відправлення/вихід · прибуття"
+        },
+        {
+          "term": "tener … minutos de retraso",
+          "meaning": "мати … хвилин затримки"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Заповніть пропуски: «Yo siempre ___ el metro para ir al centro, pero hoy voy ___ porque hace sol.»",
+      "options": [
+        "cogo / en pie",
+        "cojo / a pie",
+        "coja / a pie",
+        "cojo / en pie"
+      ],
+      "answer": 1,
+      "why": "У 1-й ос. одн. (<code>yo</code>) <code>coger</code> дає <code>cojo</code> (<code>g → j</code>), а «пішки» — завжди <code>a pie</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «¿Vosotros ___ el AVE o vais en avión a Sevilla?»",
+      "options": [
+        "cogéis",
+        "cojéis",
+        "cogís",
+        "cogeis"
+      ],
+      "answer": 0,
+      "why": "<code>coger</code> — дієслово на <code>-er</code>; перед <code>e</code> літера <code>g</code> не змінюється, а в <code>vosotros</code> обов’язкова тильда: <code>cogéis</code>."
+    },
+    {
+      "prompt": "Заповніть пропуски: «El AVE sale ___ andén 7 y llega ___ Valencia a las doce y media.»",
+      "options": [
+        "de el / en",
+        "del / en",
+        "al / a",
+        "del / a"
+      ],
+      "answer": 3,
+      "why": "<code>salir de + el = del</code> (<code>del andén 7</code>) і <code>llegar a</code> (<code>llega a Valencia</code>, ніколи <code>en</code>!)."
+    },
+    {
+      "prompt": "Як називається зміна лінії метро з 1-ї на 3-тю на станції Sol?",
+      "options": [
+        "el retraso",
+        "el andén",
+        "el transbordo",
+        "el billete sencillo"
+      ],
+      "answer": 2,
+      "why": "Пересадка з однієї лінії на іншу називається <code>el transbordo</code> (<code>hacer transbordo en Sol</code>)."
+    },
+    {
+      "prompt": "Оберіть речення, де ПРАВИЛЬНО вжито артикль і слово для квитка:",
+      "options": [
+        "Quiero una entrada de ida y vuelta y voy en el tren.",
+        "Quiero un billete de ida y vuelta y voy en tren.",
+        "Quiero un billete de ida y vuelta y voy por tren.",
+        "Quiero una entrada sencillo y cojo metro."
+      ],
+      "answer": 1,
+      "why": "Транспортний квиток в Іспанії — <code>el billete</code>, а спосіб пересування — <code>en tren</code> без артикля."
+    },
+    {
+      "prompt": "Як природно сказати іспанською «Потяг має п’ятнадцять хвилин затримки»?",
+      "options": [
+        "El tren es quince minutos de retraso.",
+        "El tren está quince minutos retraso.",
+        "El tren tiene quince minutos de retraso.",
+        "El tren hace quince minutos de retraso."
+      ],
+      "answer": 2,
+      "why": "Для повідомлення про затримку іспанська використовує <code>tener … minutos de retraso</code> (або <code>salir con retraso</code>)."
+    }
+  ],
+  "mission": {
+    "title": "У касі вокзалу Аточа та маршрут міським транспортом",
+    "prompt": "<p>Складіть короткий транспортний сценарій у Мадриді (6–8 речень) письмово й прочитайте його вголос, дотримуючись суворо Presente та стверджувального імператива L33 (без минулих часів і без <code>ir a + infinitivo</code>):</p><ol><li><strong>Частина 1 (У касі, <code>usted</code>, 3–4 речення):</strong> купіть квиток <code>de ida y vuelta</code> до Севільї або Валенсії, запитайте ціну, платформу (<code>¿De qué andén sale…?</code>) та час прибуття (<code>llega a…</code>)</li><li><strong>Частина 2 (Метро й пересування містом, 3–4 речення):</strong> запитайте, на яку лінію метро сісти й чи потрібна пересадка (<code>transbordo</code>), а також напишіть 2 речення про те, як ви самі пересуваєтеся містом, поєднавши <code>cojo + артикль</code>, <code>en + транспорт</code> без артикля та <code>a pie</code>.</li></ol>",
+    "criteria": [
+      "Використано формули купівлі квитка (billete sencillo / de ida y vuelta), запитання про платформу (salir de / del andén) і час прибуття (llegar a).",
+      "Правильно вжито дієслово «coger» (cojo / coja) з артиклем та протиставлено «en + транспорт» (без артикля) і «a pie».",
+      "Включено терміни метро (la línea, hacer transbordo, bajar en) і витримано ввічливий регістр usted у касі.",
+      "Усі речення написані суворо в Presente (та імперативі L33 за потреби), без «en pie», «cogo» чи «llegar en»."
+    ]
+  }
+}

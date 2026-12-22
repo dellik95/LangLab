@@ -1,0 +1,767 @@
+{
+  "place": "Málaga, España",
+  "heroImage": "/images/cities/malaga.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Читати, писати й вимовляти числа 0–100 за чотирма моделями (<code>0–15</code>, одне слово <code>16–29</code>, три слова <code>30–99</code> і <code>cien</code>).",
+    "Правильно ставити 5 обов'язкових тильд (<code>dieciséis, veintidós, veintitrés, veintiséis, veintiún</code>) і не плутати <code>sesenta</code> (60) із <code>setenta</code> (70).",
+    "Застосовувати правило скорочення <code>uno → un / una</code> перед іменниками (<code>veintiún años</code>, <code>treinta y una personas</code>).",
+    "Диктувати 9-значні іспанські номери телефонів парами в межах 0–99, називати іспанську адресу й заповнювати анкету <code>Ficha de inscripción</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Числа 0–100 і правило скорочення uno → un / una",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-cafe-greetings.webp",
+        "caption": "Числа 0–100, диктування телефону й заповнення реєстраційної анкети в Іспанії",
+        "altText": "Люди спілкуються в іспанському кафе та обмінюються контактною інформацією"
+      },
+      "notes": [
+        "Іспанські числівники 0–100 складаються з чотирьох прозорих блоків: <strong>0–15</strong> — унікальні базові слова (<code>cero … quince</code>), <strong>16–29</strong> — пишуться <mark>ОДНИМ</mark> словом (<code>dieciséis … veintinueve</code>), <strong>30–99</strong> — пишуться <mark>ТРЬОМА</mark> словами через сполучник <code>y</code> (<code>treinta y uno … noventa y nueve</code>), а <strong>100</strong> — це <code>cien</code>.",
+        "Запам'ятай чотири обов'язкові тильди в числах 16–29: <code>dieciséis</code> (16), <code>veintidós</code> (22), <code>veintitrés</code> (23) і <code>veintiséis</code> (26) — усі вони є словами <code>agudas</code> на <code>-s</code>! Також пильнуй правопис <code>catorce</code> (14, через <code>c</code>), <code>cuarenta</code> (40, через <code>cu-</code>), <code>cincuenta</code> (50, через <code>c</code>), <code>veinte</code> (20, через <code>ei</code>) і не плутай <code>sesenta</code> (60, як <code>seis</code>) із <code>setenta</code> (70, як <code>siete</code>).",
+        "Правило скорочення (<code>apócope</code>) діє для чисел на 1 (1, 21, 31 … 91), коли після них стоїть іменник: перед іменником чоловічого роду <code>uno</code> скорочується до <code>un</code> (<code>un año</code>, <code>veintiún años</code> — тут з'являється тильда на <code>ú</code>!, <code>treinta y un días</code>, <code>cincuenta y un euros</code>), а перед іменником жіночого роду набуває форми <code>una</code> (<code>una calle</code>, <code>veintiuna personas</code>, <code>treinta y una páginas</code>). Якщо число стоїть саме по собі без іменника після нього, залишається <code>uno, veintiuno, treinta y uno</code> (без тильди в <code>veintiuno</code> і <code>veintiuna</code>!).",
+        "Для простих обчислень в іспанській використовуються слова <code>más</code> (+), <code>menos</code> (-) і <code>son</code> (=): <code>Diez más catorce son veinticuatro</code>, <code>Cien menos veintidós son setenta y ocho</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "0–10",
+            "11–20",
+            "21–29 (одне слово)",
+            "Десятки 30–100 (три слова)"
+          ],
+          "rows": [
+            [
+              "0 — cero",
+              "11 — once",
+              "21 — veintiuno",
+              "30 — treinta (31: treinta y uno)"
+            ],
+            [
+              "1 — uno",
+              "12 — doce",
+              "22 — veintidós",
+              "40 — cuarenta (42: cuarenta y dos)"
+            ],
+            [
+              "2 — dos",
+              "13 — trece",
+              "23 — veintitrés",
+              "50 — cincuenta (53: cincuenta y tres)"
+            ],
+            [
+              "3 — tres",
+              "14 — catorce",
+              "24 — veinticuatro",
+              "60 — sesenta (64: sesenta y cuatro)"
+            ],
+            [
+              "4 — cuatro",
+              "15 — quince",
+              "25 — veinticinco",
+              "70 — setenta (75: setenta y cinco)"
+            ],
+            [
+              "5 — cinco",
+              "16 — dieciséis",
+              "26 — veintiséis",
+              "80 — ochenta (86: ochenta y seis)"
+            ],
+            [
+              "6 — seis",
+              "17 — diecisiete",
+              "27 — veintisiete",
+              "90 — noventa (99: noventa y nueve)"
+            ],
+            [
+              "7 — siete",
+              "18 — dieciocho",
+              "28 — veintiocho",
+              "100 — cien"
+            ],
+            [
+              "8 — ocho",
+              "19 — diecinueve",
+              "29 — veintinueve",
+              "60 = sesenta · 70 = setenta"
+            ],
+            [
+              "9 — nueve · 10 — diez",
+              "20 — veinte",
+              "Тильди: 16, 22, 23, 26",
+              "más (+) · menos (-) · son (=)"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Число саме по собі",
+            "Перед чол. іменником",
+            "Перед жін. іменником",
+            "Примітка"
+          ],
+          "rows": [
+            [
+              "uno (1)",
+              "un año / un euro",
+              "una calle / una persona",
+              "Скорочення uno → un перед чол."
+            ],
+            [
+              "veintiuno (21)",
+              "veintiún años",
+              "veintiuna personas",
+              "У veintiún з'являється тильда на ú!"
+            ],
+            [
+              "treinta y uno (31)",
+              "treinta y un días",
+              "treinta y una páginas",
+              "Три слова: десяток + y + un / una"
+            ],
+            [
+              "cuarenta y uno (41)",
+              "cuarenta y un euros",
+              "cuarenta y una profesoras",
+              "Та сама модель для 41–91"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Tengo veintiún años.",
+          "Мені 21 рік.",
+          "",
+          ""
+        ],
+        [
+          "La clase tiene treinta y una personas.",
+          "У групі 31 людина.",
+          "",
+          ""
+        ],
+        [
+          "Cincuenta más cuarenta y cinco son noventa y cinco.",
+          "П'ятдесят плюс сорок п'ять дорівнює дев'яносто п'ять.",
+          "",
+          ""
+        ],
+        [
+          "Cien menos veintidós son setenta y ocho.",
+          "Сто мінус двадцять два дорівнює сімдесят вісім.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Три золоті перевірки для чисел 0–100",
+        "body": "1) <code>16–29</code> пишуться одним словом (<code>veinticinco</code>, не <em>*veinte y cinco</em>), а <code>31–99</code> — трьома (<code>treinta y uno</code>). 2) Став тильди в <code>dieciséis, veintidós, veintitrés, veintiséis, veintiún</code>. 3) Перед іменником <code>uno → un / una</code> (<code>veintiún años</code>, <code>cuarenta y una profesoras</code>)."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Телефон, адреса й анкета в Іспанії (Ficha de inscripción)",
+      "notes": [
+        "В Іспанії номери телефонів мають <strong>9 цифр</strong> (код країни <code>+34</code>). Мобільні (<code>el móvil</code>) починаються на <strong>6 або 7</strong>, а стаціонарні (<code>teléfono fijo</code>) — на <strong>9 або 8</strong> (Мадрид 91, Барселона 93, Валенсія 96). Найприродніший спосіб диктування в Іспанії в межах 0–99: <strong>перші 3 цифри читають по одній, а решту 6 — парами</strong>! Наприклад, <code>612 34 56 78</code> звучить як <code>seis, uno, dos — treinta y cuatro — cincuenta y seis — setenta y ocho</code>. Якщо пара починається з нуля (<code>08</code>), кажуть <code>cero ocho</code>.",
+        "В іспанській адресі (<code>la dirección</code>) тип і назва вулиці <mark>ЗАВЖДИ</mark> стоять ПЕРШИМИ, а номер будинку, поверх і двері — ПІСЛЯ них: <code>Calle Mayor, 24, piso 3, puerta B</code> (скорочення: <code>C/</code> = Calle, <code>Avda.</code> = Avenida, <code>Pl.</code> = Plaza). Ніколи не став номер перед назвою вулиці (<em>*24 Calle Mayor — помилка!</em>).",
+        "Поштовий індекс (<code>el código postal</code>) складається з <strong>5 цифр</strong> і диктується парою + по цифрі або парами: <code>28013</code> → <code>veintiocho, cero, trece</code>. Електронну пошту диктують із <code>arroba</code> (<code>@</code>), <code>punto</code> (<code>.</code>) і <code>guion bajo</code> (<code>_</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Поле анкети (ES)",
+            "Українська (UK)",
+            "Приклад заповнення"
+          ],
+          "rows": [
+            [
+              "Nombre",
+              "Ім'я",
+              "Olena"
+            ],
+            [
+              "Apellidos",
+              "Прізвище (в Іспанії — 2)",
+              "Petrenko"
+            ],
+            [
+              "Nacionalidad",
+              "Національність (з малої літери)",
+              "ucraniana"
+            ],
+            [
+              "Edad",
+              "Вік",
+              "27 años"
+            ],
+            [
+              "Profesión",
+              "Професія (з малої літери)",
+              "programadora"
+            ],
+            [
+              "Dirección",
+              "Адреса",
+              "Calle de Alcalá, 48, piso 2, puerta A"
+            ],
+            [
+              "Código postal",
+              "Поштовий індекс (5 цифр)",
+              "28014"
+            ],
+            [
+              "Teléfono / Móvil",
+              "Телефон / Мобільний (9 цифр)",
+              "645 28 19 07"
+            ],
+            [
+              "Correo electrónico",
+              "Електронна пошта",
+              "olena.petrenko@correo.es"
+            ],
+            [
+              "DNI / Pasaporte",
+              "Посвідчення / Паспорт",
+              "FE 45 89 12"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El número de móvil es seis, cuatro, cinco — veintiocho — diecinueve — cero siete.",
+          "Номер мобільного: 645 28 19 07.",
+          "",
+          ""
+        ],
+        [
+          "La dirección es Calle Mayor, número treinta y seis, piso cuatro, puerta B.",
+          "Адреса: вулиця Майор, будинок 36, поверх 4, квартира B.",
+          "",
+          ""
+        ],
+        [
+          "El código postal de Madrid es veintiocho, cero, trece.",
+          "Поштовий індекс Мадрида: 28013.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Поверхи в Іспанії та вимова слова dirección",
+        "body": "В Іспанії вуличний поверх 0 називається <code>planta baja</code> (те, що в Україні зазвичай 1-й поверх), тому <code>piso 1</code> — це фактично другий поверх! У слові <code>dirección</code> подвійне <code>cc</code> вимовляється як <code>/kθ/</code>: <code>/di.ɾekˈθjon/</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Лексика контактів, адреси й реєстраційної анкети",
+      "notes": [
+        "Окремо закріпи слова, що трапляються на рецепції, в анкетах та іспанських адресах. Зверни увагу на вимову міжзубного <code>/θ/</code> в Іспанії у словах <code>dirección</code> та <code>ficha de inscripción</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською",
+            "Переклад",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la ficha de inscripción",
+              "реєстраційна анкета",
+              "ім. (ж.)",
+              "/ˈfi.tʃa ðe ins.kɾipˈθjon/",
+              "Es la ficha de inscripción."
+            ],
+            [
+              "el teléfono fijo",
+              "стаціонарний телефон",
+              "ім. (ч.)",
+              "/teˈle.fo.no ˈfi.xo/",
+              "No tengo teléfono fijo."
+            ],
+            [
+              "el número de móvil",
+              "номер мобільного",
+              "ім. (ч.)",
+              "/ˈnu.me.ɾo ðe ˈmo.βil/",
+              "Es el número de móvil."
+            ],
+            [
+              "la dirección",
+              "адреса",
+              "ім. (ж.)",
+              "/di.ɾekˈθjon/",
+              "La dirección es Calle Mayor, 12."
+            ],
+            [
+              "la calle (C/)",
+              "вулиця",
+              "ім. (ж.)",
+              "/ˈka.ʎe/",
+              "Calle de Alcalá, 48."
+            ],
+            [
+              "la planta baja",
+              "нульовий (вуличний) поверх",
+              "ім. (ж.)",
+              "/ˈplan.ta ˈβa.xa/",
+              "La academia es planta baja."
+            ],
+            [
+              "el piso / la puerta",
+              "поверх / двері (квартира)",
+              "ім. (ч. / ж.)",
+              "/ˈpi.so / ˈpweɾ.ta/",
+              "Piso tres, puerta B."
+            ],
+            [
+              "el código postal",
+              "поштовий індекс",
+              "ім. (ч.)",
+              "/ˈko.ði.ɣo posˈtal/",
+              "El código postal es 28013."
+            ],
+            [
+              "el correo electrónico",
+              "електронна пошта",
+              "ім. (ч.)",
+              "/koˈre.o e.lekˈtɾo.ni.ko/",
+              "¿Tienes correo electrónico?"
+            ],
+            [
+              "arroba (@) / punto (.)",
+              "собачка (@) / крапка (.)",
+              "ім. (ж. / ч.)",
+              "/aˈro.βa / ˈpun.to/",
+              "olena punto p arroba correo punto es."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La dirección es Calle de Colón, dieciocho, piso dos, puerta A.",
+          "Адреса: вулиця Колон, 18, поверх 2, квартира A.",
+          "",
+          ""
+        ],
+        [
+          "El código postal de Valencia es cuarenta y seis, cero, cero, uno.",
+          "Поштовий індекс Валенсії: 46001.",
+          "",
+          ""
+        ],
+        [
+          "Elena tiene veintiún años y su clase tiene treinta y una personas.",
+          "Елені 21 рік, а в її групі 31 людина.",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Реєстрація на рецепції Academia Sol (usted)",
+      "notes": [
+        "Увесь діалог тримається ввічливого регістру <code>usted</code>. Простеж, як Максим називає вік (<code>veintiséis años</code>), диктує 9-значний мобільний парами (<code>642 38 15 09</code>), вимовляє адресу з номером після назви вулиці та диктує 5-значний поштовий індекс."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Buenos días! Bienvenido a Academia Sol. La ficha de inscripción, por favor. ¿Cómo se llama usted?",
+          "translation": "Добрий день! Ласкаво просимо до Academia Sol. Реєстраційна анкета, будь ласка. Як вас звати?",
+          "note": "Офіційне привітання на <code>usted</code>"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡Buenos días! Me llamo Maksym y me apellido Kovalenko.",
+          "translation": "Добрий день! Мене звати Максим, а моє прізвище Коваленко.",
+          "note": "Поєднання <code>llamarse</code> та <code>apellidarse</code>"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿De dónde es usted y a qué se dedica?",
+          "translation": "Звідки ви і чим займаєтеся?",
+          "note": "Повторення походження й професії"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Soy de Ucrania, soy ucraniano. Soy diseñador y me dedico al diseño.",
+          "translation": "Я з України, я українець. Я дизайнер і займаюся дизайном.",
+          "note": "Національність і професія без артикля + <code>al</code>"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Perfecto. ¿Cuántos años tiene usted?",
+          "translation": "Чудово. Скільки вам років?",
+          "note": "Запитання про вік на <code>usted</code>"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Tengo veintiséis años.",
+          "translation": "Мені 26 років.",
+          "note": "<code>veintiséis</code> — одне слово з тильдою"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿Tiene usted móvil español?",
+          "translation": "У вас є іспанський мобільний?",
+          "note": "<code>móvil</code> — норма Іспанії"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Sí, es el seis, cuatro, dos — treinta y ocho — quince — cero nueve.",
+          "translation": "Так, це 642 38 15 09.",
+          "note": "3 цифри + 3 пари (<code>09 = cero nueve</code>)"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Seis, cuatro, dos — treinta y ocho — quince — cero nueve. ¿Tiene correo electrónico?",
+          "translation": "642 38 15 09. У вас є електронна пошта?",
+          "note": "Перевірка номера повтором"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Sí, es maksym.k@correo.es.",
+          "translation": "Так, maksym.k@correo.es.",
+          "note": "Читається з <code>punto</code> та <code>arroba</code>"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿Tiene usted dirección en Madrid?",
+          "translation": "У вас є адреса в Мадриді?",
+          "note": "Запит адреси"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Sí, Calle de Alcalá, número setenta y cuatro, piso tres, puerta B. Código postal: veintiocho, cero, cero, nueve.",
+          "translation": "Так, вулиця Алькала, будинок 74, поверх 3, квартира B. Поштовий індекс: 28009.",
+          "note": "Номер будинку після назви вулиці + <code>setenta y cuatro</code>"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Vale! Todo perfecto, señor Kovalenko. ¡Hasta mañana!",
+          "translation": "Добре! Усе чудово, пане Коваленку. До завтра!",
+          "note": "Живе іспанське <code>¡Vale!</code>"
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Швидка перевірка: 16, 21, 22, 23, 26",
+        "body": "Перед чоловічим іменником 21 стає <code>veintiún</code> (із тильдою), а 16, 22, 23 і 26 завжди мають тильду: <code>dieciséis, veintidós, veintitrés, veintiséis</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "cero",
+      "catorce",
+      "dieciséis",
+      "veintiún",
+      "veintidós",
+      "veintitrés",
+      "veintiséis",
+      "sesenta",
+      "setenta",
+      "cien",
+      "la dirección",
+      "el código postal"
+    ],
+    "gaps": [
+      {
+        "prompt": "El profesor tiene ___ años. (31 — напиши словами)",
+        "solution": "treinta y un",
+        "accepted": [
+          "treinta y un"
+        ],
+        "hint": "31 пишеться трьома словами, а перед чоловічим іменником <code>años</code> слово <code>uno</code> скорочується.",
+        "explanation": "Перед чоловічим іменником <code>años</code> число 31 має форму <code>treinta y un</code> (ніколи не <em>*treinta y uno años</em>)."
+      },
+      {
+        "prompt": "La academia tiene ___ profesoras. (41 — напиши словами)",
+        "solution": "cuarenta y una",
+        "accepted": [
+          "cuarenta y una"
+        ],
+        "hint": "<code>profesoras</code> — жіночий рід, тому <code>uno</code> набуває жіночої форми.",
+        "explanation": "Перед жіночим іменником <code>profesoras</code> 41 пишеться як <code>cuarenta y una</code>."
+      },
+      {
+        "prompt": "Veinticinco más treinta y ocho son ___. (63 — напиши словами)",
+        "solution": "sesenta y tres",
+        "accepted": [
+          "sesenta y tres"
+        ],
+        "hint": "25 + 38 = 63; пам'ятай різницю між <code>sesenta</code> (60) і <code>setenta</code> (70).",
+        "explanation": "63 пишеться трьома словами: <code>sesenta y tres</code>."
+      },
+      {
+        "prompt": "Cien menos veintidós son ___. (78 — напиши словами)",
+        "solution": "setenta y ocho",
+        "accepted": [
+          "setenta y ocho"
+        ],
+        "hint": "100 - 22 = 78; 70 — це <code>setenta</code> (як <code>siete</code>).",
+        "explanation": "78 пишеться трьома словами: <code>setenta y ocho</code>."
+      },
+      {
+        "prompt": "Elena tiene ___ años. (21 — напиши словами)",
+        "solution": "veintiún",
+        "accepted": [
+          "veintiún"
+        ],
+        "hint": "21 пишеться одним словом, скорочується перед <code>años</code> і отримує тильду на <code>ú</code>.",
+        "explanation": "Перед чоловічим іменником <code>años</code> число 21 має форму <code>veintiún</code> з обов'язковою тильдою."
+      },
+      {
+        "prompt": "Mi móvil es seis, cuatro, cinco — veintiocho — ___ — cero siete. (16 — напиши словами)",
+        "solution": "dieciséis",
+        "accepted": [
+          "dieciséis"
+        ],
+        "hint": "16 пишеться одним словом на <code>dieci-</code> і має обов'язкову тильду на <code>é</code>.",
+        "explanation": "Число 16 — <code>dieciséis</code> (слово <code>aguda</code> на <code>-s</code>)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Мені 21 рік. (напиши число словами)",
+        "solution": "Tengo veintiún años.",
+        "accepted": [
+          "Tengo veintiún años",
+          "Yo tengo veintiún años.",
+          "Yo tengo veintiún años"
+        ],
+        "hint": "Для віку вживай <code>tener</code>, а 21 перед чоловічим <code>años</code> скорочується й отримує тильду.",
+        "explanation": "Правильна форма: <code>Tengo veintiún años</code> (одне слово з тильдою на <code>ú</code>)."
+      },
+      {
+        "prompt": "У групі 31 людина. (напиши число словами)",
+        "solution": "La clase tiene treinta y una personas.",
+        "accepted": [
+          "La clase tiene treinta y una personas"
+        ],
+        "hint": "<code>personas</code> — жіночий рід, тому 31 набуває форми <code>treinta y una</code>.",
+        "explanation": "Перед жіночим іменником <code>personas</code> ставимо <code>treinta y una</code>: <code>La clase tiene treinta y una personas</code>."
+      },
+      {
+        "prompt": "Мені 26 років. (напиши число словами)",
+        "solution": "Tengo veintiséis años.",
+        "accepted": [
+          "Tengo veintiséis años",
+          "Yo tengo veintiséis años.",
+          "Yo tengo veintiséis años"
+        ],
+        "hint": "26 пишеться одним словом з тильдою на <code>é</code>.",
+        "explanation": "Правильне написання: <code>Tengo veintiséis años</code>."
+      },
+      {
+        "prompt": "Адреса: вулиця Майор, 45.",
+        "solution": "La dirección es Calle Mayor, 45.",
+        "accepted": [
+          "La dirección es Calle Mayor, 45",
+          "La dirección es Calle Mayor, cuarenta y cinco.",
+          "La dirección es Calle Mayor, número cuarenta y cinco."
+        ],
+        "hint": "В іспанській адресі назва вулиці завжди стоїть ПЕРЕД номером будинку.",
+        "explanation": "Правильний порядок елементів іспанської адреси: <code>La dirección es Calle Mayor, 45</code>."
+      },
+      {
+        "prompt": "П'ятдесят плюс сорок п'ять дорівнює дев'яносто п'ять.",
+        "solution": "Cincuenta más cuarenta y cinco son noventa y cinco.",
+        "accepted": [
+          "Cincuenta más cuarenta y cinco son noventa y cinco"
+        ],
+        "hint": "Плюс = <code>más</code>, дорівнює = <code>son</code>; числа 45 і 95 пишуться трьома словами.",
+        "explanation": "Повна арифметична фраза: <code>Cincuenta más cuarenta y cinco son noventa y cinco</code>."
+      },
+      {
+        "prompt": "У нас є 23 студенти. (напиши число словами)",
+        "solution": "Tenemos veintitrés estudiantes.",
+        "accepted": [
+          "Tenemos veintitrés estudiantes",
+          "Nosotros tenemos veintitrés estudiantes."
+        ],
+        "hint": "23 пишеться одним словом і має обов'язкову тильду на <code>é</code>.",
+        "explanation": "Правильна форма: <code>Tenemos veintitrés estudiantes</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Числа 0–100: правила, тильди й скорочення",
+      "items": [
+        {
+          "term": "dieciséis (16) · veintidós (22)",
+          "meaning": "одне слово з обов'язковою тильдою"
+        },
+        {
+          "term": "veintitrés (23) · veintiséis (26)",
+          "meaning": "одне слово з обов'язковою тильдою"
+        },
+        {
+          "term": "veintiún años / treinta y una personas",
+          "meaning": "скорочення uno → un / una перед іменником"
+        },
+        {
+          "term": "treinta y uno … noventa y nueve",
+          "meaning": "числа 31–99 пишуться трьома словами через y"
+        },
+        {
+          "term": "sesenta (60) · setenta (70)",
+          "meaning": "60 (як seis) проти 70 (як siete)"
+        },
+        {
+          "term": "cien (100) · más (+) · menos (-) · son (=)",
+          "meaning": "сто та слова для простих обчислень"
+        }
+      ]
+    },
+    {
+      "title": "Телефон, адреса й поля анкети в Іспанії",
+      "items": [
+        {
+          "term": "el móvil (9 цифр: 6xx / 7xx)",
+          "meaning": "мобільний (диктуємо: 3 цифри + 3 пари)"
+        },
+        {
+          "term": "la dirección",
+          "meaning": "адреса (Calle + Назва, номер, piso, puerta)"
+        },
+        {
+          "term": "la planta baja / piso 1",
+          "meaning": "вуличний поверх 0 / другий поверх (piso 1)"
+        },
+        {
+          "term": "el código postal (5 цифр)",
+          "meaning": "поштовий індекс в Іспанії"
+        },
+        {
+          "term": "el correo electrónico (arroba / punto)",
+          "meaning": "електронна пошта (@ = arroba, . = punto)"
+        },
+        {
+          "term": "la ficha de inscripción",
+          "meaning": "реєстраційна анкета"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Carlos tiene ___ años. (21)",
+      "options": [
+        "veintiuno",
+        "veinte y un",
+        "veintiún",
+        "veintiuna"
+      ],
+      "answer": 2,
+      "why": "21 пишеться одним словом, а перед чоловічим іменником <code>años</code> скорочується до <code>veintiún</code> і отримує тильду."
+    },
+    {
+      "prompt": "16 + 10 = 26. Як правильно написати 26 іспанською?",
+      "options": [
+        "veinte y seis",
+        "veintiseis",
+        "veintiséis",
+        "ventiséis"
+      ],
+      "answer": 2,
+      "why": "Числа 21–29 пишуться одним словом на <code>veinti-</code>, а <code>veintiséis</code> має обов'язкову тильду на <code>é</code>."
+    },
+    {
+      "prompt": "Як іспанською правильно написати пару чисел 76 і 67?",
+      "options": [
+        "sesenta y seis / setenta y siete",
+        "setenta y seis / sesenta y siete",
+        "setentaiséis / sesentaisiete",
+        "siete y seis / seis y siete"
+      ],
+      "answer": 1,
+      "why": "70 = <code>setenta</code> (як <code>siete</code>), 60 = <code>sesenta</code> (як <code>seis</code>), а числа 31–99 пишуться трьома словами: <code>setenta y seis</code> (76) і <code>sesenta y siete</code> (67)."
+    },
+    {
+      "prompt": "Яке речення з адресою НЕ містить помилки?",
+      "options": [
+        "La dirección es 45 Calle Mayor.",
+        "La dirección es número 45, Calle Mayor.",
+        "La dirección es Calle Mayor, 45.",
+        "El dirección es Calle Mayor, 45."
+      ],
+      "answer": 2,
+      "why": "Слово <code>la dirección</code> жіночого роду, а номер будинку в Іспанії завжди ставиться ПІСЛЯ назви вулиці: <code>Calle Mayor, 45</code>."
+    },
+    {
+      "prompt": "Як правильно написати «31 сторінка» (la página — жіночий рід)?",
+      "options": [
+        "treinta y un páginas",
+        "treinta y una páginas",
+        "treinta y uno páginas",
+        "treintaiuna páginas"
+      ],
+      "answer": 1,
+      "why": "Перед жіночим іменником <code>páginas</code> число 31 пишеться трьома словами у жіночому роді: <code>treinta y una páginas</code>."
+    },
+    {
+      "prompt": "Як в Іспанії найприродніше продиктувати номер 645 28 19 07 у межах 0–99?",
+      "options": [
+        "seis, cuatro, cinco — veintiocho — diecinueve — cero siete",
+        "sesenta y cuatro — cincuenta y dos — ochenta y uno — noventa y siete",
+        "seis, cuatro, cinco — veinte y ocho — diez y nueve — siete",
+        "seiscientos cuarenta y cinco — veintiocho — diecinueve — cero siete"
+      ],
+      "answer": 0,
+      "why": "Природний іспанський шаблон у межах 0–99: 3 окремі цифри + 3 двозначні пари (<code>07 = cero siete</code>), а 28 і 19 пишуться одним словом."
+    },
+    {
+      "prompt": "Що означає «planta baja» в іспанській адресі?",
+      "options": [
+        "останній поверх будинку",
+        "нульовий (вуличний) поверх",
+        "підвал",
+        "другий поверх"
+      ],
+      "answer": 1,
+      "why": "В Іспанії вуличний рівень 0 називається <code>planta baja</code>, тому <code>piso 1</code> розташований уже на один проліт вище."
+    }
+  ],
+  "mission": {
+    "title": "Заповнення анкети Ficha de inscripción та усне диктування у Валенсії",
+    "prompt": "Ти реєструєшся на курсі іспанської у Валенсії. Спочатку заповни власну (або вигадану реалістичну) анкету <code>Ficha de inscripción</code> з усіма 9 полями (<code>Nombre, Apellidos, Nacionalidad, Edad, Profesión, Dirección, Código postal, Móvil, Correo electrónico</code>). Потім промов уголос 5 речень про себе (<code>Me llamo…, Soy…, Tengo … años, El móvil es…, La dirección es…</code>), диктуючи 9-значний телефон парами цифр у межах 0–99, адресу у форматі «вулиця + номер» та e-mail із <code>arroba</code> і <code>punto</code>.",
+    "criteria": [
+      "Заповнено всі 9 полів анкети; національність і професія написані з малої літери.",
+      "В адресі номер будинку стоїть після назви вулиці (наприклад, Calle de Colón, 18, piso 2, puerta C).",
+      "Вік названо словами через «Tengo … años» із правильним скороченням veintiún / treinta y un, якщо число закінчується на 1.",
+      "9-значний іспанський мобільний (починається на 6 або 7) продиктовано в межах 0–99 (3 цифри + 3 пари), а e-mail — із «arroba» і «punto»."
+    ]
+  }
+}

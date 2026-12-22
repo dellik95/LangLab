@@ -1,0 +1,615 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/lessons/a1-hotel-reception.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Handle hotel check-in smoothly at reception in Spain using strictly the Present Tense (<code>Tengo una reserva a nombre de…</code>, <code>habitación individual / doble</code>, <code>para … noches</code>, <code>desayuno incluido</code>).",
+    "Navigate hotel facilities and Spanish floor numbering accurately (<code>la planta baja</code> = 0/PB vs. <code>la primera / tercera planta</code>, <code>el ascensor</code>, <code>el comedor</code>, <code>la tarjeta</code>).",
+    "Politely report broken devices or missing items in your room with exact number agreement: <code>No funciona / No funcionan…</code>, <code>Falta / Faltan…</code>, and <code>No hay…</code>.",
+    "Master 14 essential hotel and room words with exact gender and European Spanish (es-ES) pronunciation (including <code>el wifi</code> <code>/ˈwifi/</code> and silent <code>h</code> in <code>hotel</code> and <code>habitación</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "Hotel Check-In in the Present Tense: Bookings, Rooms, Breakfast & Floors",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/cities/madrid.webp",
+        "caption": "Checking into a hotel near Madrid's Gran Vía: polite, natural Present-Tense formulas.",
+        "altText": "Sunny central Madrid avenue and historic Spanish architecture"
+      },
+      "notes": [
+        "Checking into a hotel in Spain requires zero past tenses! The most natural opener at reception is pure Present Tense: <code>Buenas tardes, tengo una reserva a nombre de… para dos noches</code>. Watch the fixed preposition <code>a</code> in <code>a nombre de</code> (always <code>a nombre de</code>—never <code>en nombre de</code> or <code>bajo el nombre de</code>!).",
+        "Next, reception typically confirms three things: room type (<code>una habitación individual</code> = single / <code>una habitación doble</code> = double), your ID (<code>¿Me puede dar su pasaporte, por favor? — Sí, claro, aquí tiene.</code>), and breakfast (<code>¿Está incluido el desayuno? ¿A qué hora y dónde es el desayuno?</code>).",
+        "Remember Spanish hotel floor numbering: elevator button <code>0</code> or <code>PB</code> is <code>la planta baja</code> (ground floor, where reception and the breakfast room <code>el comedor</code> are usually located), while button <code>1</code> is <code>la primera planta</code> (one level above street level!).",
+        "At the end of check-in, the receptionist hands you your key or electronic key card (<code>Aquí tiene su llave / la tarjeta de su habitación</code>), points out the wifi password (<code>La contraseña del wifi está en la tarjeta</code>), and tells you where the elevator is (<code>El ascensor está al fondo, a la derecha</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Check-In Step",
+            "Spanish Formula (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "State your booking",
+              "Tengo una reserva a nombre de… para dos noches.",
+              "I have a reservation under the name… for two nights."
+            ],
+            [
+              "Confirm room type",
+              "Es una habitación individual / doble.",
+              "It's a single / double room."
+            ],
+            [
+              "Hand over ID",
+              "¿Me puede dar su pasaporte? — Sí, aquí tiene.",
+              "Could you give me your passport? — Yes, here you are."
+            ],
+            [
+              "Ask about breakfast",
+              "¿Está incluido el desayuno? ¿A qué hora es?",
+              "Is breakfast included? What time is it?"
+            ],
+            [
+              "Ask for wifi password",
+              "Perdone, ¿cuál es la contraseña del wifi?",
+              "Excuse me, what is the wifi password?"
+            ],
+            [
+              "Ask which floor",
+              "¿En qué planta está mi habitación?",
+              "Which floor is my room on?"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenas tardes, tengo una reserva a nombre de Maksym Petrenko para una habitación doble con desayuno incluido.",
+          "Good afternoon, I have a reservation under the name Maksym Petrenko for a double room with breakfast included.",
+          "",
+          "/ˈbwenas ˈtaɾðes ˈteŋɡo ˈuna reˈseɾβa a ˈnombɾe ðe makˈsim peˈtɾeŋko ˈpaɾa ˈuna aβitaˈθjon ˈdoβle kon desaˈjuno iŋkluˈiðo/"
+        ],
+        [
+          "El desayuno es desde las siete y media hasta las diez y media, en el comedor de la planta baja.",
+          "Breakfast is from 7:30 until 10:30, in the dining room on the ground floor.",
+          "",
+          "/el desaˈjuno es ˈdezðe las ˈsjete i ˈmeðja ˈasta las ˈdjeθ i ˈmeðja en el komeˈðoɾ ðe la ˈplanta ˈβaxa/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Always 'a nombre de'!",
+        "body": "In Spanish, a hotel booking is always <code>a nombre de…</code> (<code>Tengo una reserva a nombre de Sofía Melnyk</code>). Never say <code>en nombre de</code>—that means 'on behalf of someone'!"
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Reporting Room Issues Politely: No funciona(n) · Falta(n) · No hay",
+      "notes": [
+        "If something in your room is broken or missing, open concisely and politely at reception: <code>Perdone, soy de la habitación 308. Tengo un pequeño problema…</code>. Then use three crisp Present Tense structures.",
+        "<strong>1) <code>No funciona</code> (singular) vs. <code>No funcionan</code> (plural)</strong> — for appliances, devices, and services: <code>No funciona el aire acondicionado / el wifi / la televisión / el ascensor</code>, but <code>No funcionan las luces del baño</code>. Remember the golden rule: people <code>trabajan</code>, while machines and services <mark><code>funcionan</code></mark>! Never say <code>el aire no trabaja</code>.",
+        "<strong>2) <code>Falta</code> (singular) vs. <code>Faltan</code> (plural)</strong> — when an item is missing: <code>Falta una toalla en el baño</code> (singular), but <code>Faltan dos toallas / Faltan dos vasos</code> (plural). Just like <code>gustar</code>, <code>faltar</code> agrees in number with the item that follows it!",
+        "<strong>3) <code>No hay</code></strong> — always invariable for uncountables or complete absence: <code>No hay agua caliente en la ducha</code> (there is no hot water in the shower), <code>No hay jabón</code>, <code>No hay wifi</code>, <code>No hay toallas</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Issue Type",
+            "Singular (ES)",
+            "Plural (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "Not working (device)",
+              "No funciona el aire acondicionado / el wifi.",
+              "No funcionan las luces del baño.",
+              "The AC/wifi doesn't work · The bathroom lights don't work"
+            ],
+            [
+              "Missing item(s)",
+              "Falta una toalla.",
+              "Faltan dos toallas.",
+              "A towel is missing · Two towels are missing"
+            ],
+            [
+              "There is no…",
+              "No hay agua caliente en la ducha.",
+              "No hay toallas limpias.",
+              "There is no hot water in the shower · There are no clean towels"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, en la habitación 205 no funciona el wifi y faltan dos toallas en el baño.",
+          "Excuse me, in room 205 the wifi isn't working and two towels are missing in the bathroom.",
+          "",
+          "/peɾˈðone en la aβitaˈθjon dosˈθjentos ˈθiŋko no funˈθjona el ˈwifi i ˈfaltan ˈdos toˈaʎas en el ˈbaɲo/"
+        ],
+        [
+          "Disculpe, en la habitación 308 no funcionan las luces del baño y no hay agua caliente en la ducha.",
+          "Excuse me, in room 308 the bathroom lights aren't working and there is no hot water in the shower.",
+          "",
+          "/disˈkulpe en la aβitaˈθjon tɾesˈθjentos ˈotʃo no funˈθjonan las ˈluθes ðel ˈbaɲo i no aj ˈaɣwa kaˈljente en la ˈdutʃa/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "How 'el wifi' Sounds in Spain",
+        "body": "In Spain, <code>el wifi</code> is generally masculine and pronounced <code>/el ˈwifi/</code> ('wee-fee')! And always check number agreement: <code>no funciona el wifi</code> (sg.), but <code>no funcionan las luces</code> and <code>faltan dos toallas</code> (pl.)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 14 Hotel, Reception & Room Words",
+      "notes": [
+        "Learn 14 high-frequency hotel words and phrases with their exact gender and European Spanish (es-ES) IPA. Notice silent <code>h</code> in <code>el hotel</code> and <code>la habitación</code>, plus interdental <code>/θ/</code> in <code>recepción</code>, <code>ascensor</code>, and <code>acondicionado</code>.",
+        "Recall the gender rule from Lesson 26: <code>el agua caliente</code> is feminine (<code>agua fría / caliente</code>), even though it takes <code>el</code> in the singular before stressed <code>a-</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el hotel",
+              "hotel",
+              "m. noun",
+              "/oˈtel/",
+              "Nuestro hotel está cerca de Gran Vía."
+            ],
+            [
+              "la recepción",
+              "reception, front desk",
+              "f. noun",
+              "/reθepˈθjon/",
+              "Dejo la llave en la recepción."
+            ],
+            [
+              "la reserva",
+              "reservation, booking",
+              "f. noun",
+              "/reˈseɾβa/",
+              "Tengo una reserva a nombre de Carlos."
+            ],
+            [
+              "el pasaporte",
+              "passport",
+              "m. noun",
+              "/pasaˈpoɾte/",
+              "Aquí tiene mi pasaporte, por favor."
+            ],
+            [
+              "la habitación individual / doble",
+              "single / double room",
+              "f. phrase",
+              "/aβitaˈθjon indiβiˈðwal / ˈdoβle/",
+              "Es una habitación doble para dos noches."
+            ],
+            [
+              "la llave / la tarjeta",
+              "key / key card",
+              "f. noun",
+              "/ˈʎaβe/ · /taɾˈxeta/",
+              "Aquí tiene la tarjeta de su habitación."
+            ],
+            [
+              "el desayuno incluido",
+              "breakfast included",
+              "m. phrase",
+              "/desaˈjuno iŋkluˈiðo/",
+              "La reserva tiene el desayuno incluido."
+            ],
+            [
+              "la planta baja",
+              "ground floor (0 / PB)",
+              "f. phrase",
+              "/ˈplanta ˈβaxa/",
+              "El comedor está en la planta baja."
+            ],
+            [
+              "el ascensor",
+              "elevator, lift",
+              "m. noun",
+              "/asθenˈsoɾ/",
+              "El ascensor está al fondo, a la derecha."
+            ],
+            [
+              "el wifi",
+              "wi-fi",
+              "m. noun",
+              "/ˈwifi/",
+              "Perdone, no funciona el wifi."
+            ],
+            [
+              "la contraseña",
+              "password",
+              "f. noun",
+              "/kontɾaˈseɲa/",
+              "La contraseña del wifi está en la tarjeta."
+            ],
+            [
+              "el aire acondicionado",
+              "air conditioning",
+              "m. phrase",
+              "/ˈajɾe akondiθjoˈnaðo/",
+              "Hace calor y no funciona el aire acondicionado."
+            ],
+            [
+              "la ducha / el agua caliente",
+              "shower / hot water",
+              "f. noun",
+              "/ˈdutʃa/ · /ˈaɣwa kaˈljente/",
+              "En la ducha no hay agua caliente."
+            ],
+            [
+              "la toalla",
+              "towel",
+              "f. noun",
+              "/toˈaʎa/",
+              "En el baño falta una toalla."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "'la tarjeta' in Spanish Hotels",
+        "body": "Modern hotels in Spain almost always issue an electronic key card (<code>la tarjeta de la habitación</code>) instead of a metal key (<code>la llave</code>), and the card sleeve usually lists your room number and wifi password."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: At Hotel Reception near Gran Vía (Check-In & Room Issues)",
+      "notes": [
+        "Bohdan checks into Hotel Sol Gran Vía and returns to reception 15 minutes later about two small room issues. Notice how the entire interaction stays strictly in the Present Tense—no past tenses needed!",
+        "Focus on the fixed check-in and complaint formulas: <code>Tengo una reserva a nombre de…</code>, <code>habitación individual con desayuno incluido</code>, <code>en la planta baja</code>, <code>en la tercera planta</code>, <code>no funciona el aire acondicionado</code>, and <code>falta una toalla</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Buenas tardes! Bienvenido al Hotel Sol Gran Vía.",
+          "translation": "Good afternoon! Welcome to Hotel Sol Gran Vía.",
+          "note": "Warm reception welcome."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Buenas tardes. Tengo una reserva a nombre de Bohdan Savchenko para dos noches.",
+          "translation": "Good afternoon. I have a reservation under the name Bohdan Savchenko for two nights.",
+          "note": "Present Tense check-in formula: <code>tengo una reserva a nombre de…</code>."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Un momento, por favor… Sí, aquí está: una habitación individual con desayuno incluido. ¿Me puede dar su pasaporte, por favor?",
+          "translation": "One moment, please… Yes, here it is: a single room with breakfast included. Could you give me your passport, please?",
+          "note": "<code>habitación individual con desayuno incluido</code>."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Sí, claro, aquí tiene. Perdone, ¿a qué hora es el desayuno?",
+          "translation": "Yes, of course, here you are. Excuse me, what time is breakfast?",
+          "note": "Polite <code>aquí tiene</code> (<code>usted</code>) + breakfast time question."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "El desayuno es desde las siete y media hasta las diez y media, en el comedor de la planta baja. Aquí tiene la tarjeta de su habitación, la 308, en la tercera planta. El ascensor está al fondo, a la derecha. La contraseña del wifi está en la tarjeta.",
+          "translation": "Breakfast is from 7:30 until 10:30, in the dining room on the ground floor. Here is your room key card, room 308, on the third floor. The elevator is at the back, on the right. The wifi password is on the card.",
+          "note": "<code>desde… hasta…</code> + <code>planta baja</code> (floor 0) vs. <code>tercera planta</code> (3rd floor)."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Perdone otra vez. Soy de la habitación 308. Tengo dos pequeños problemas: no funciona el aire acondicionado y hace bastante calor, y también falta una toalla en el baño.",
+          "translation": "Excuse me again. I'm from room 308. I have two small problems: the air conditioning isn't working and it's quite warm, and a towel is also missing in the bathroom.",
+          "note": "15 minutes later: singular <code>no funciona el aire acondicionado</code> and <code>falta una toalla</code>."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Lo siento mucho, señor Savchenko. Ahora mismo sube el técnico para revisar el aire acondicionado y en cinco minutos le suben dos toallas limpias. ¿Funciona bien el wifi?",
+          "translation": "I am very sorry, Mr. Savchenko. The technician is coming up right now to check the air conditioning, and in five minutes they'll bring you two clean towels. Is the wifi working well?",
+          "note": "Reception response + <code>¿Funciona bien el wifi?</code>."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Sí, el wifi funciona muy bien. ¡Muchas gracias por su rapidez!",
+          "translation": "Yes, the wifi works very well. Thank you very much for your quick help!",
+          "note": "Polite thank-you."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Quick Reception Formula for Room Issues",
+        "body": "Open concisely and politely: <code>Perdone, soy de la habitación [number].</code> Then state the exact issue using <code>no funciona(n)…</code>, <code>falta(n)…</code>, or <code>no hay…</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el hotel",
+      "la recepción",
+      "la reserva",
+      "a nombre de",
+      "la habitación individual",
+      "la habitación doble",
+      "la llave / la tarjeta",
+      "el desayuno incluido",
+      "la planta baja",
+      "el wifi",
+      "no funciona(n)",
+      "falta(n)"
+    ],
+    "gaps": [
+      {
+        "prompt": "Buenas tardes, tengo una reserva ___ nombre de Laura García.",
+        "solution": "a",
+        "accepted": [
+          "a"
+        ],
+        "hint": "Which preposition belongs in the fixed Spanish check-in phrase 'under the name of'?",
+        "explanation": "A hotel reservation in Spanish is always <code>a nombre de…</code> (never <code>en nombre de</code>)."
+      },
+      {
+        "prompt": "El desayuno es en el comedor de la planta ___. (ground floor, 0 / PB)",
+        "solution": "baja",
+        "accepted": [
+          "baja"
+        ],
+        "hint": "What is the street-level ground floor called in Spain?",
+        "explanation": "The ground / street-level floor (button 0 or PB) is called <code>la planta baja</code>."
+      },
+      {
+        "prompt": "Perdone, en mi habitación no ___ el aire acondicionado. (funcionar)",
+        "solution": "funciona",
+        "accepted": [
+          "funciona"
+        ],
+        "hint": "<code>el aire acondicionado</code> is singular! Use <code>funcionar</code> for appliances.",
+        "explanation": "The subject <code>el aire acondicionado</code> is singular, so use <code>no funciona</code>."
+      },
+      {
+        "prompt": "Perdone, en mi habitación no ___ las luces del baño. (funcionar)",
+        "solution": "funcionan",
+        "accepted": [
+          "funcionan"
+        ],
+        "hint": "Check the number of the subject <code>las luces</code> (plural!).",
+        "explanation": "<code>las luces</code> is plural, so <code>funcionar</code> must agree in the plural: <code>no funcionan las luces</code>."
+      },
+      {
+        "prompt": "Disculpe, en el baño ___ una toalla. (faltar)",
+        "solution": "falta",
+        "accepted": [
+          "falta"
+        ],
+        "hint": "<code>una toalla</code> is singular—match <code>faltar</code> in number!",
+        "explanation": "With a singular missing item (<code>una toalla</code>), use singular <code>falta</code>: <code>falta una toalla</code>."
+      },
+      {
+        "prompt": "Disculpe, en la habitación 204 ___ dos toallas en el baño. (faltar)",
+        "solution": "faltan",
+        "accepted": [
+          "faltan"
+        ],
+        "hint": "<code>dos toallas</code> is plural—match <code>faltar</code> in number!",
+        "explanation": "<code>faltar</code> agrees in number with the item after it: plural <code>dos toallas</code> takes <code>faltan</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I have a reservation under the name Sofía Melnyk.",
+        "solution": "Tengo una reserva a nombre de Sofía Melnyk.",
+        "accepted": [
+          "Tengo una reserva a nombre de Sofía Melnyk.",
+          "Yo tengo una reserva a nombre de Sofía Melnyk."
+        ],
+        "hint": "Fixed Present Tense check-in phrase: <code>a nombre de</code> (never <code>en nombre de</code>!).",
+        "explanation": "Hotel check-in uses Present Tense and <code>a nombre de</code>: <code>Tengo una reserva a nombre de…</code>"
+      },
+      {
+        "prompt": "Excuse me, the air conditioning isn't working.",
+        "solution": "Perdone, no funciona el aire acondicionado.",
+        "accepted": [
+          "Perdone, no funciona el aire acondicionado.",
+          "Disculpe, no funciona el aire acondicionado.",
+          "Perdone, el aire acondicionado no funciona."
+        ],
+        "hint": "Use <code>funcionar</code> (singular!) for machines/devices, never <code>trabajar</code>.",
+        "explanation": "Devices and appliances use <code>funcionar</code>: <code>Perdone, no funciona el aire acondicionado.</code>"
+      },
+      {
+        "prompt": "Two towels are missing in the bathroom.",
+        "solution": "En el baño faltan dos toallas.",
+        "accepted": [
+          "En el baño faltan dos toallas.",
+          "Faltan dos toallas en el baño."
+        ],
+        "hint": "<code>dos toallas</code> is plural, so use <code>faltan</code>!",
+        "explanation": "<code>faltar</code> agrees with plural <code>dos toallas</code>: <code>En el baño faltan dos toallas.</code>"
+      },
+      {
+        "prompt": "Is breakfast included?",
+        "solution": "¿Está incluido el desayuno?",
+        "accepted": [
+          "¿Está incluido el desayuno?",
+          "¿El desayuno está incluido?"
+        ],
+        "hint": "Use the verb <code>estar</code> + <code>incluido</code>.",
+        "explanation": "The standard reception question is <code>¿Está incluido el desayuno?</code>"
+      },
+      {
+        "prompt": "The dining room is on the ground floor.",
+        "solution": "El comedor está en la planta baja.",
+        "accepted": [
+          "El comedor está en la planta baja."
+        ],
+        "hint": "Location = <code>estar en</code>; ground floor = <code>la planta baja</code>.",
+        "explanation": "Use <code>estar en</code> for room location: <code>El comedor está en la planta baja.</code>"
+      },
+      {
+        "prompt": "There is no hot water in the shower.",
+        "solution": "En la ducha no hay agua caliente.",
+        "accepted": [
+          "En la ducha no hay agua caliente.",
+          "No hay agua caliente en la ducha."
+        ],
+        "hint": "For the absence of an uncountable (hot water), use invariable <code>no hay</code> with no article.",
+        "explanation": "General absence of water takes invariable <code>no hay</code>: <code>En la ducha no hay agua caliente.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Hotel Check-In & Reservation Formulas",
+      "items": [
+        {
+          "term": "Tengo una reserva a nombre de…",
+          "meaning": "I have a reservation under the name… (always 'a nombre de'!)"
+        },
+        {
+          "term": "el hotel · la recepción · la reserva · el pasaporte",
+          "meaning": "hotel · reception · reservation · passport"
+        },
+        {
+          "term": "la habitación individual / doble",
+          "meaning": "single / double room"
+        },
+        {
+          "term": "el desayuno incluido",
+          "meaning": "breakfast included"
+        },
+        {
+          "term": "la planta baja (0 / PB) · el ascensor",
+          "meaning": "ground floor (street level) · elevator"
+        },
+        {
+          "term": "la llave / la tarjeta · la contraseña del wifi",
+          "meaning": "key / key card · wifi password"
+        }
+      ]
+    },
+    {
+      "title": "Reporting Room Issues Politely",
+      "items": [
+        {
+          "term": "Perdone, soy de la habitación [number].",
+          "meaning": "Excuse me, I'm from room [number]. (polite opener)"
+        },
+        {
+          "term": "No funciona (+ sg.) / No funcionan (+ pl.)",
+          "meaning": "Doesn't work / Don't work — for devices and appliances (never trabajar!)"
+        },
+        {
+          "term": "Falta (+ sg.) / Faltan (+ pl.)",
+          "meaning": "Is missing / Are missing (agrees in number with the item)"
+        },
+        {
+          "term": "No hay (+ uncountable / plural)",
+          "meaning": "There is no… (No hay agua caliente / No hay wifi / No hay toallas)"
+        },
+        {
+          "term": "el wifi (/ˈwifi/) · el aire acondicionado · la ducha · la toalla",
+          "meaning": "wi-fi · air conditioning · shower · towel"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Fill in the blank: 'Perdone, tengo una reserva ___ nombre de Laura García.'",
+      "options": [
+        "en",
+        "por",
+        "de",
+        "a"
+      ],
+      "answer": 3,
+      "why": "The fixed Spanish hotel booking formula is <code>a nombre de…</code> (never <code>en nombre de</code>)."
+    },
+    {
+      "prompt": "Fill in the blanks: 'Perdone, en la habitación 201 no ___ las luces y ___ una toalla.'",
+      "options": [
+        "funciona / falta",
+        "funcionan / falta",
+        "funcionan / faltan",
+        "trabajan / falta"
+      ],
+      "answer": 1,
+      "why": "Plural <code>las luces</code> takes <code>funcionan</code> and singular <code>una toalla</code> takes <code>falta</code>. Never use <code>trabajar</code> for devices."
+    },
+    {
+      "prompt": "Which sentence accurately fixes 'El aire acondicionado no trabaja y falta dos toallas'?",
+      "options": [
+        "El aire acondicionado no funciona y falta dos toallas.",
+        "El aire acondicionado no trabaja y faltan dos toallas.",
+        "El aire acondicionado no funciona y faltan dos toallas.",
+        "El aire acondicionado no funcionan y faltan dos toallas."
+      ],
+      "answer": 2,
+      "why": "Devices use <code>funciona</code> (singular with <code>el aire acondicionado</code>), and plural <code>dos toallas</code> requires <code>faltan</code>."
+    },
+    {
+      "prompt": "Where is the hotel dining room if reception tells you 'Está en la planta baja'?",
+      "options": [
+        "On the ground floor (street level, elevator button 0 / PB)",
+        "On the third floor",
+        "In the basement under the car park",
+        "On the hotel rooftop"
+      ],
+      "answer": 0,
+      "why": "In Spain, <code>la planta baja</code> is the ground / street-level floor (marked <code>0</code> or <code>PB</code> in elevators)."
+    },
+    {
+      "prompt": "Which question sounds natural at hotel reception during check-in?",
+      "options": [
+        "¿Está incluido el desayuno y a qué hora es?",
+        "¿Es incluido el desayuno y en qué hora está?",
+        "¿Trabaja el desayuno en la planta baja?",
+        "¿Falta el desayuno a nombre de mí?"
+      ],
+      "answer": 0,
+      "why": "Ask <code>¿Está incluido el desayuno?</code> and <code>¿A qué hora es el desayuno?</code> (scheduled events take <code>es</code>)."
+    },
+    {
+      "prompt": "Choose the accurate sentence when there is no hot water in the shower and the wifi isn't working:",
+      "options": [
+        "En la ducha no funciona agua caliente y no hay el wifi.",
+        "En la ducha no hay agua caliente y no funciona el wifi.",
+        "En la ducha no faltan agua caliente y no trabaja el wifi.",
+        "En la ducha no es agua caliente y no funcionan el wifi."
+      ],
+      "answer": 1,
+      "why": "Absence of hot water takes <code>no hay agua caliente</code>, and a broken singular service takes <code>no funciona el wifi</code>."
+    }
+  ],
+  "mission": {
+    "title": "At Hotel Reception in Madrid: Check-In & Reporting Room Issues",
+    "prompt": "<p>Write and speak aloud a 2-part scenario at a hotel near Gran Vía (strictly in the Present Tense—no past tenses and no <code>ir a + infinitive</code>):</p><ol><li><strong>Part 1 (Check-In, <code>usted</code>, 4–5 sentences):</strong> greet the receptionist, state your booking (<code>Tengo una reserva a nombre de…</code>), room type (<code>individual / doble</code>), and number of nights; ask about breakfast (<code>¿Está incluido…? ¿A qué hora y dónde es?</code>), your floor, and the wifi password (<code>la contraseña del wifi</code>).</li><li><strong>Part 2 (Reporting Issues, 3–4 sentences):</strong> open politely with your room number (<code>Perdone, soy de la habitación…</code>) and report <strong>2 issues</strong>—one singular (<code>no funciona / falta / no hay</code>) and one plural (<code>no funcionan / faltan</code>), then thank the receptionist.</li></ol>",
+    "criteria": [
+      "Used the check-in formula ('Tengo una reserva a nombre de…', room type, nights) plus questions about breakfast, floor, and wifi password.",
+      "Politely reported 2 room issues: 1 singular (no funciona / falta / no hay) and 1 plural (no funcionan / faltan).",
+      "Maintained polite usted register (Perdone, aquí tiene, su pasaporte) and used 'funcionar' accurately (never 'trabajar'!).",
+      "Kept all sentences strictly in the Present Tense with no unintroduced grammar and no 'en nombre de'."
+    ]
+  }
+}

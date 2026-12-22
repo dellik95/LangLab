@@ -1,0 +1,610 @@
+{
+  "place": "Pamplona, España",
+  "heroImage": "/images/cities/pamplona.webp",
+  "estimatedMinutes": 15,
+  "xpReward": 50,
+  "objectives": [
+    "Називати й правильно писати всі 7 днів тижня з малої літери, не забуваючи обов’язкові тильди у словах <code>miércoles</code> і <code>sábado</code>.",
+    "Розрізняти одноразову подію (<code>el lunes</code> — у понеділок) і регулярну звичку (<code>los lunes</code> — по понеділках / щопонеділка) без помилкового прийменника <code>en</code>.",
+    "Опускати артикль після <code>Hoy es</code> / <code>Mañana es</code> (<code>Hoy es jueves</code>) і правильно утворювати множину днів тижня (<code>los lunes</code> без змін vs <code>los sábados</code>).",
+    "Описувати свій тижневий ритм за допомогою <code>de lunes a viernes</code>, <code>el fin de semana / los fines de semana</code> і слів-орієнтирів <code>hoy / mañana / pasado mañana</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "Дні тижня (Los días de la semana): рід, мала літера й наголос",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-time-weather-spain.webp",
+        "caption": "Іспанський тижневий ритм: від понеділка (el lunes) до вихідних (el fin de semana)",
+        "altText": "Ілюстрація іспанського календаря та сонячного тижня в Іспанії"
+      },
+      "notes": [
+        "В іспанській мові всі 7 днів тижня належать до <strong>чоловічого роду</strong> (<em>género masculino</em>) і завжди пишуться з <strong>малої літери</strong>, окрім початку речення. Іспанський календар завжди починається з понеділка (<code>lunes</code>), а не з неділі.",
+        "Два дні мають обов’язкову тильду за правилом <em>esdrújulas</em> (наголос на третьому складі з кінця): <code>miércoles</code> і <code>sábado</code> (у множині тильда зберігається: <code>los miércoles</code>, <code>los sábados</code>).",
+        "Утворення множини днів тижня дуже прозоре: п’ять днів закінчуються на ненаголошене <code>-s</code> (<code>lunes</code>, <code>martes</code>, <code>miércoles</code>, <code>jueves</code>, <code>viernes</code>), тому в множині <strong>саме слово не змінюється</strong> — змінюється лише артикль (<code>el lunes → los lunes</code>, <code>el viernes → los viernes</code>). Два дні закінчуються на голосний <code>-o</code> (<code>sábado</code>, <code>domingo</code>), тому додають <code>-s</code> (<code>los sábados</code>, <code>los domingos</code>). Вираз <code>el fin de semana</code> (вихідні, однина) у множині має форму <code>los fines de semana</code> (по вихідних)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Однина (ES)",
+            "Множина (ES)",
+            "Українською",
+            "IPA"
+          ],
+          "rows": [
+            [
+              "el lunes",
+              "los lunes",
+              "понеділок / по понеділках",
+              "/el ˈlunes/"
+            ],
+            [
+              "el martes",
+              "los martes",
+              "вівторок / по вівторках",
+              "/el ˈmaɾtes/"
+            ],
+            [
+              "el miércoles",
+              "los miércoles",
+              "середа / по середах",
+              "/el ˈmjeɾkoles/"
+            ],
+            [
+              "el jueves",
+              "los jueves",
+              "четвер / по четвергах",
+              "/el ˈxweβes/"
+            ],
+            [
+              "el viernes",
+              "los viernes",
+              "п’ятниця / по п’ятницях",
+              "/el ˈbjeɾnes/"
+            ],
+            [
+              "el sábado",
+              "los sábados",
+              "субота / по суботах",
+              "/el ˈsaβaðo/"
+            ],
+            [
+              "el domingo",
+              "los domingos",
+              "неділя / по неділях",
+              "/el doˈmiŋɡo/"
+            ],
+            [
+              "el fin de semana",
+              "los fines de semana",
+              "вихідні / по вихідних",
+              "/el fin de seˈmana/"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El miércoles tengo una reunión importante.",
+          "У середу в мене важлива зустріч. (Усі дні чоловічого роду, не *la miércoles!)",
+          "",
+          ""
+        ],
+        [
+          "Los sábados y los domingos descanso con mi familia.",
+          "По суботах і неділях я відпочиваю зі своєю сім’єю.",
+          "",
+          ""
+        ],
+        [
+          "Los viernes cenamos juntos en casa.",
+          "По п’ятницях ми вечеряємо разом удома. (viernes у множині не змінюється.)",
+          "",
+          ""
+        ],
+        [
+          "El fin de semana camino mucho por el parque.",
+          "На вихідних я багато гуляю в парку.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Чоловічий рід, мала літера та тильди!",
+        "body": "Не перенось жіночий рід з української: в іспанській завжди <code>el miércoles</code>, <code>el viernes</code>, <code>el sábado</code> (ніколи <code>*la miércoles</code> чи <code>*la viernes</code>). І не додавай зайве <code>-es</code> до слів на <code>-s</code>: правильно <code>los lunes</code>, а не <code>*los luneses</code>."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "el lunes проти los lunes, Hoy es і графік тижня",
+      "notes": [
+        "Головна відмінність від української: перед днем тижня в іспанській мові <mark>НІКОЛИ</mark> не ставиться прийменник <code>en</code>! Роль українського «у [день]» для одноразової події виконує означений артикль однини <code>el</code> (<code>El lunes empiezo el curso</code>), а роль «по [днях] / щотижня» — артикль множини <code>los</code> (<code>Los lunes trabajo en la oficina</code>).",
+        "Проте після <code>Hoy es</code>, <code>Mañana es</code> або <code>Pasado mañana es</code> для простого називання дня тижня артикль <strong>опускається</strong>: <code>Hoy es lunes</code>, <code>Mañana es martes</code> (ніколи <code>*Hoy es el lunes</code>!).",
+        "Для проміжку днів «з … по …» працює чиста формула без артиклів: <code>de lunes a viernes</code> (<code>Trabajo de lunes a viernes</code>). Якщо ж уживається конструкція <code>desde … hasta …</code>, артикль зберігається: <code>desde el lunes hasta el viernes</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Модель (ES)",
+            "Значення",
+            "Приклад",
+            "Пастка (❌)"
+          ],
+          "rows": [
+            [
+              "Hoy es + день",
+              "Називаємо сьогоднішній день (без артикля!)",
+              "Hoy es miércoles.",
+              "*Hoy es el miércoles."
+            ],
+            [
+              "el + день",
+              "Одноразова подія («у понеділок»)",
+              "El lunes empiezo el curso.",
+              "*En lunes empiezo el curso."
+            ],
+            [
+              "los + день (мн.)",
+              "Регулярна звичка («по понеділках / щопонеділка»)",
+              "Los lunes trabajo en la oficina.",
+              "*En los lunes trabajo…"
+            ],
+            [
+              "de … a …",
+              "Проміжок днів без артиклів («з … по …»)",
+              "Trabajo de lunes a viernes.",
+              "*de el lunes a el viernes"
+            ],
+            [
+              "desde el … hasta el …",
+              "Проміжок днів з артиклями («від … до …»)",
+              "Estudio desde el lunes hasta el jueves.",
+              "*desde lunes hasta jueves"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Qué día es hoy? — Hoy es miércoles y mañana es jueves.",
+          "Який сьогодні день? — Сьогодні середа, а завтра четвер.",
+          "",
+          ""
+        ],
+        [
+          "El sábado como con mi familia.",
+          "У суботу я обідаю зі своєю сім’єю. (Одноразова подія: el + день.)",
+          "",
+          ""
+        ],
+        [
+          "Los martes y los jueves estudio español por la tarde.",
+          "По вівторках і четвергах я вивчаю іспанську в другій половині дня. (Регулярна дія: los + день.)",
+          "",
+          ""
+        ],
+        [
+          "¿Trabajáis los sábados? — No, trabajamos de lunes a viernes.",
+          "Ви (мн.) працюєте по суботах? — Ні, ми працюємо з понеділка по п’ятницю.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Жодного en перед днем тижня!",
+        "body": "В українській ми кажемо «у понеділок», тому легко помилитися й сказати <code>*En lunes</code>. Запам’ятай золоте правило: <code>el lunes</code> = у понеділок, <code>los lunes</code> = щопонеділка. А після <code>Hoy es</code> артикль взагалі не потрібен: <code>Hoy es lunes</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник тижневого ритму й календарних орієнтирів",
+      "notes": [
+        "Календарні слова-орієнтири вибудовуються на простій осі: <code>ayer</code> (вчора — на рівні A1 вивчаємо лише як календарне слово, без дієслів минулого часу!) ← <code>hoy</code> (сьогодні) → <code>mañana</code> (завтра) → <code>pasado mañana</code> (післязавтра).",
+        "Усі іменники в таблиці подано з означеним артиклем для точного запам’ятовування роду."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською",
+            "Українською",
+            "IPA",
+            "Приклад у реченні"
+          ],
+          "rows": [
+            [
+              "el día",
+              "день (ч. р., виняток на -a!)",
+              "/el ˈdi.a/",
+              "¿Qué día es hoy?"
+            ],
+            [
+              "la semana",
+              "тиждень",
+              "/la seˈmana/",
+              "Estudio español tres días a la semana."
+            ],
+            [
+              "el fin de semana",
+              "вихідні (субота й неділя)",
+              "/el fin de seˈmana/",
+              "El fin de semana descanso en casa."
+            ],
+            [
+              "hoy",
+              "сьогодні",
+              "/oj/",
+              "Hoy es martes."
+            ],
+            [
+              "mañana",
+              "завтра",
+              "/maˈɲana/",
+              "Mañana es miércoles."
+            ],
+            [
+              "pasado mañana",
+              "післязавтра",
+              "/paˈsaðo maˈɲana/",
+              "Pasado mañana es jueves."
+            ],
+            [
+              "ayer",
+              "вчора (календарне слово)",
+              "/aˈʝeɾ/",
+              "En el calendario: ayer ← hoy → mañana."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Обережно: mañana проти la mañana",
+        "body": "Без артикля слово <code>mañana</code> означає прислівник «завтра» (<code>Mañana es sábado</code>), а з артиклем <code>la mañana</code> — іменник «ранок» (<code>por la mañana</code>). Артикль і контекст завжди чітко їх розрізняють."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Розклад занять у мовній академії в Памплоні",
+      "notes": [
+        "Андрій прийшов на рецепцію мовної академії в Памплоні дізнатися про тижневий розклад курсів іспанської. Адміністраторка звертається до нього ввічливо на <code>usted</code>.",
+        "Зверни увагу на живі моделі уроку: <code>Hoy es martes</code> (без артикля), <code>el lunes</code> (одноразовий старт без <code>en</code>), <code>de lunes a viernes</code> (графік без артиклів), <code>los martes y los jueves</code> і <code>los fines de semana</code> (регулярний ритм із <code>los</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Buenos días! ¿Quiere información sobre los horarios de los cursos?",
+          "translation": "Доброго ранку! Вам потрібна інформація про розклад курсів?",
+          "note": "Формальне звертання на <code>usted</code> (<code>quiere</code>) на рецепції."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¡Hola, buenos días! Sí, quiero estudiar español aquí. ¿Qué días hay clase?",
+          "translation": "Привіт, доброго ранку! Так, я хочу вивчати іспанську тут. У які дні є заняття?",
+          "note": "<code>¿Qué días hay clase?</code> — природне запитання про розклад тижня."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "El curso intensivo es de lunes a viernes, por la mañana. También tenemos un curso los martes y los jueves por la tarde.",
+          "translation": "Інтенсивний курс — з понеділка по п’ятницю, вранці. Також у нас є курс по вівторках і четвергах у другій половині дня.",
+          "note": "<code>de lunes a viernes</code> (без артиклів) і <code>los martes y los jueves</code> (регулярно щотижня)."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Trabajo de lunes a viernes por la mañana, así que prefiero el curso de los martes y los jueves. ¿Hay clase los fines de semana?",
+          "translation": "Я працюю з понеділка по п’ятницю вранці, тож віддаю перевагу курсу по вівторках і четвергах. Чи є заняття по вихідних?",
+          "note": "<code>los fines de semana</code> — множина від <code>el fin de semana</code>."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "No, los sábados y los domingos la academia no abre. Solo abrimos de lunes a viernes.",
+          "translation": "Ні, по суботах і неділях академія не відчиняється. Ми працюємо лише з понеділка по п’ятницю.",
+          "note": "<code>sábado</code> і <code>domingo</code> додають <code>-s</code> у множині: <code>los sábados y los domingos</code>."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Vale, perfecto. Hoy es martes y mañana es miércoles… ¿cuándo empieza el grupo nuevo?",
+          "translation": "Добре, чудово. Сьогодні вівторок, а завтра середа… коли починається нова група?",
+          "note": "Після <code>Hoy es</code> і <code>mañana es</code> артикль не ставиться!"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "El grupo nuevo empieza el lunes por la tarde. Y el jueves tenemos una sesión de conversación abierta.",
+          "translation": "Нова група починається в понеділок після обіду. А в четвер у нас відкрита розмовна зустріч.",
+          "note": "Одноразова подія в конкретний день тижня: <code>el lunes</code>, <code>el jueves</code> (без <code>en</code>!)."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¡Estupendo! Entonces el jueves vengo a la sesión y el lunes empiezo el curso.",
+          "translation": "Чудово! Тоді в четвер я прийду на зустріч, а в понеділок починаю курс.",
+          "note": "Чітке поєднання <code>el + день</code> з дієсловами теперішнього часу."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Тижневий ритм в Іспанії",
+        "body": "В Іспанії стандартний робочий тиждень триває <code>de lunes a viernes</code>, а <code>el fin de semana</code> (особливо <code>el sábado</code> і <code>el domingo</code>) присвячують родині, прогулянкам і довгим обідам. Багато невеликих крамниць у неділю (<code>los domingos</code>) зачинені."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el lunes",
+      "el martes",
+      "el miércoles",
+      "el jueves",
+      "el viernes",
+      "el sábado",
+      "el domingo",
+      "el fin de semana",
+      "la semana",
+      "hoy",
+      "mañana",
+      "pasado mañana"
+    ],
+    "gaps": [
+      {
+        "prompt": "___ domingos siempre desayuno tarde con mi familia.",
+        "solution": "Los",
+        "accepted": [
+          "los"
+        ],
+        "hint": "Зверни увагу на слово <code>siempre</code> і множину <code>domingos</code> — який артикль передає «по неділях» без <code>en</code>?",
+        "explanation": "Регулярна звичка щонеділі передається означеним артиклем множини <code>Los</code> без прийменника <code>en</code>: <code>Los domingos</code>."
+      },
+      {
+        "prompt": "___ lunes empiezo un curso nuevo de español.",
+        "solution": "El",
+        "accepted": [
+          "el"
+        ],
+        "hint": "Одноразова подія («у понеділок») вимагає артикля однини чоловічого роду без <code>en</code>.",
+        "explanation": "Для одноразової події в понеділок використовуємо артикль <code>El</code> без <code>en</code>: <code>El lunes</code>."
+      },
+      {
+        "prompt": "La biblioteca abre de lunes ___ sábado.",
+        "solution": "a",
+        "accepted": [
+          "A"
+        ],
+        "hint": "Згадай стійку пару прийменників для проміжку днів «з … по …» без артиклів.",
+        "explanation": "Проміжок днів без артиклів утворюється парою <code>de … a …</code>: <code>de lunes a sábado</code>."
+      },
+      {
+        "prompt": "¿Qué ___ es hoy? — Hoy es miércoles.",
+        "solution": "día",
+        "accepted": [
+          "Día"
+        ],
+        "hint": "Стандартне запитання «Який сьогодні день?» — не забудь тильду в іменнику!",
+        "explanation": "Запитання про день тижня звучить <code>¿Qué día es hoy?</code> (слово <code>día</code> має тильду над <code>í</code>)."
+      },
+      {
+        "prompt": "Los ___ y los domingos la academia no abre.",
+        "solution": "sábados",
+        "accepted": [
+          "Sábados"
+        ],
+        "hint": "Який день іде перед неділею (<code>domingos</code>)? Не забудь тильду й закінчення <code>-s</code>!",
+        "explanation": "<code>sábado</code> закінчується на <code>-o</code>, тому в множині додає <code>-s</code> і зберігає тильду: <code>los sábados</code>."
+      },
+      {
+        "prompt": "Hoy es jueves y ___ es viernes.",
+        "solution": "mañana",
+        "accepted": [
+          "Mañana"
+        ],
+        "hint": "Як сказати «завтра» (без артикля)?",
+        "explanation": "Прислівник «завтра» вживається без артикля: <code>mañana</code> (<code>Hoy es jueves y mañana es viernes</code>)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Сьогодні середа, а завтра четвер.",
+        "solution": "Hoy es miércoles y mañana es jueves.",
+        "accepted": [
+          "Hoy es miércoles y mañana es jueves.",
+          "Hoy es miércoles y mañana es jueves"
+        ],
+        "hint": "Після <code>Hoy es</code> і <code>mañana es</code> артикль не ставиться; не забудь тильду в <code>miércoles</code>.",
+        "explanation": "Після <code>Hoy es</code> / <code>mañana es</code> день тижня стоїть без артикля і з малої літери: <code>Hoy es miércoles y mañana es jueves.</code>"
+      },
+      {
+        "prompt": "По четвергах я працюю вдома.",
+        "solution": "Los jueves trabajo en casa.",
+        "accepted": [
+          "Los jueves trabajo desde casa.",
+          "Los jueves trabajo en casa",
+          "Los jueves trabajo desde casa"
+        ],
+        "hint": "Регулярний день тижня — артикль <code>los</code> без <code>en</code>; слово <code>jueves</code> у множині не змінюється.",
+        "explanation": "Для регулярної дії щочетверга ставимо <code>Los jueves</code> (без <code>en</code> і без змін у самому слові): <code>Los jueves trabajo en casa.</code>"
+      },
+      {
+        "prompt": "У понеділок у мене урок іспанської вранці.",
+        "solution": "El lunes tengo clase de español por la mañana.",
+        "accepted": [
+          "El lunes tengo clase de español por la mañana"
+        ],
+        "hint": "Одноразова подія в конкретний день — артикль <code>el</code> (без <code>en</code>!) + <code>tener clase de español</code>.",
+        "explanation": "Для одноразової події в понеділок використовуємо <code>El lunes</code> без <code>en</code>: <code>El lunes tengo clase de español por la mañana.</code>"
+      },
+      {
+        "prompt": "Я працюю з понеділка по п’ятницю.",
+        "solution": "Trabajo de lunes a viernes.",
+        "accepted": [
+          "Yo trabajo de lunes a viernes.",
+          "Trabajo de lunes a viernes"
+        ],
+        "hint": "Конструкція <code>de … a …</code> із днями тижня без артиклів.",
+        "explanation": "Робочий тиждень природно передається формулою без артиклів: <code>Trabajo de lunes a viernes.</code>"
+      },
+      {
+        "prompt": "По вихідних я відпочиваю вдома.",
+        "solution": "Los fines de semana descanso en casa.",
+        "accepted": [
+          "Los fines de semana descanso en casa",
+          "Yo descanso en casa los fines de semana."
+        ],
+        "hint": "Множина від <code>el fin de semana</code> — <code>los fines de semana</code> (без <code>en</code>!).",
+        "explanation": "Регулярний відпочинок по вихідних передається без <code>en</code>: <code>Los fines de semana descanso en casa.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "7 днів тижня та вихідні",
+      "items": [
+        {
+          "term": "el lunes / los lunes (/el ˈlunes/)",
+          "meaning": "понеділок / по понеділках (незмінне в мн.)"
+        },
+        {
+          "term": "el martes / los martes (/el ˈmaɾtes/)",
+          "meaning": "вівторок / по вівторках (незмінне в мн.)"
+        },
+        {
+          "term": "el miércoles / los miércoles (/el ˈmjeɾkoles/)",
+          "meaning": "середа / по середах (ч. р., обов’язкова тильда!)"
+        },
+        {
+          "term": "el jueves / los jueves (/el ˈxweβes/)",
+          "meaning": "четвер / по четвергах (незмінне в мн.)"
+        },
+        {
+          "term": "el viernes / los viernes (/el ˈbjeɾnes/)",
+          "meaning": "п’ятниця / по п’ятницях (ч. р., незмінне в мн.)"
+        },
+        {
+          "term": "el sábado / los sábados (/el ˈsaβaðo/)",
+          "meaning": "субота / по суботах (додає -s, обов’язкова тильда!)"
+        },
+        {
+          "term": "el domingo / los domingos (/el doˈmiŋɡo/)",
+          "meaning": "неділя / по неділях (додає -s)"
+        },
+        {
+          "term": "el fin de semana / los fines de semana",
+          "meaning": "вихідні / по вихідних"
+        }
+      ]
+    },
+    {
+      "title": "Формули тижневого ритму",
+      "items": [
+        {
+          "term": "¿Qué día es hoy? — Hoy es martes.",
+          "meaning": "Який сьогодні день? — Сьогодні вівторок (без el!)"
+        },
+        {
+          "term": "el lunes vs los lunes",
+          "meaning": "у понеділок (одноразово) vs по понеділках (регулярно), без en!"
+        },
+        {
+          "term": "de lunes a viernes",
+          "meaning": "з понеділка по п’ятницю (без артиклів)"
+        },
+        {
+          "term": "hoy / mañana / pasado mañana",
+          "meaning": "сьогодні / завтра / післязавтра"
+        },
+        {
+          "term": "mañana vs la mañana",
+          "meaning": "завтра (без артикля) vs ранок (por la mañana)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Обери правильний варіант: «___ tengo clase de español por la mañana.» (У понеділок у мене урок іспанської вранці.)",
+      "options": [
+        "En lunes",
+        "El lunes",
+        "La lunes",
+        "En el lunes"
+      ],
+      "answer": 1,
+      "why": "Для одноразової події («у понеділок») вживається чоловічий артикль <code>el</code> без прийменника <code>en</code>: <code>El lunes</code>. Усі дні тижня належать до чоловічого роду."
+    },
+    {
+      "prompt": "Як правильно сказати «По середах я працюю в офісі»?",
+      "options": [
+        "Los miércoles trabajo en la oficina.",
+        "Los miércoless trabajo en la oficina.",
+        "En los miércoles trabajo en la oficina.",
+        "Las miércoles trabajo en la oficina."
+      ],
+      "answer": 0,
+      "why": "Регулярна звичка потребує <code>los + день тижня</code> без <code>en</code>. Оскільки <code>miércoles</code> закінчується на ненаголошене <code>-s</code>, його форма у множині не змінюється."
+    },
+    {
+      "prompt": "Яке речення НЕ містить граматичної помилки?",
+      "options": [
+        "Hoy es el domingo y descanso en casa.",
+        "La viernes voy al cine con amigos.",
+        "Hoy es domingo y descanso en casa.",
+        "En martes estudio español."
+      ],
+      "answer": 2,
+      "why": "Після <code>Hoy es</code> артикль опускається (<code>Hoy es domingo</code>); <code>viernes</code> — чоловічого роду, а перед днями тижня ніколи не ставиться <code>en</code>."
+    },
+    {
+      "prompt": "Доповни речення: «___ y los domingos la academia no abre.» (По суботах і неділях академія не відчиняється.)",
+      "options": [
+        "Los sábado",
+        "Las sábados",
+        "En sábados",
+        "Los sábados"
+      ],
+      "answer": 3,
+      "why": "<code>sábado</code> закінчується на <code>-o</code>, має чоловічий рід і зберігає тильду у множині: <code>Los sábados</code>."
+    },
+    {
+      "prompt": "Яке з речень правильно передає «У суботу я йду на ринок»?",
+      "options": [
+        "En sábado voy al mercado.",
+        "El Sábado voy al mercado.",
+        "El sábado voy al mercado.",
+        "A sábado voy al mercado."
+      ],
+      "answer": 2,
+      "why": "Дні тижня пишуться з малої літери (окрім початку речення) і вживаються з артиклем <code>el</code> без прийменника <code>en</code>: <code>El sábado voy al mercado.</code>"
+    },
+    {
+      "prompt": "Доповни графік роботи: «La tienda abre ___ lunes ___ viernes.»",
+      "options": [
+        "desde / a",
+        "de / a",
+        "en / hasta",
+        "del / al"
+      ],
+      "answer": 1,
+      "why": "Проміжок днів тижня без артиклів утворюється сталою парою <code>de … a …</code>: <code>de lunes a viernes</code>."
+    }
+  ],
+  "mission": {
+    "title": "Мій тижневий ритм",
+    "prompt": "Напиши короткий зв’язний текст (5–6 речень) іспанською про свій типовий тиждень, а потім прочитай його двічі вголос. Назви сьогоднішній і завтрашній день (<code>Hoy es…</code>, <code>Mañana es…</code>), вкажи графік роботи чи навчання (<code>de … a …</code>), опиши дві регулярні звички (<code>los martes</code>, <code>los jueves</code>…), один план на конкретний день (<code>el sábado…</code>) і свій відпочинок по вихідних (<code>los fines de semana</code>).",
+    "criteria": [
+      "Сьогоднішній і завтрашній день названо без артикля після Hoy es / Mañana es.",
+      "Усі дні тижня написано з малої літери, з правильними тильдами (miércoles, sábado/sábados) і без помилкового прийменника en.",
+      "Чітко розрізнено одноразову подію (el + день) і регулярну звичку (los + день) та використано de … a ….",
+      "Текст двічі прочитано вголос із правильним наголосом у miércoles, sábado й los fines de semana."
+    ]
+  }
+}

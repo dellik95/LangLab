@@ -1,0 +1,781 @@
+{
+  "place": "Alicante, España",
+  "heroImage": "/images/cities/alicante.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Орієнтуватися у 5 традиційних прийомах їжі в Іспанії (<code>desayuno, almuerzo, comida, merienda, cena</code>) та їхньому розкладі дня.",
+    "Правильно відмінювати в усіх 6 особах (включно з <code>vosotros</code>) дієслова <code>desayunar</code>, <code>comer</code>, <code>merendar (e→ie)</code>, <code>cenar</code> і універсальне <code>tomar</code>.",
+    "Називати базові продукти харчування, напої й кухонні інгредієнти Іспанії з правильним граматичним родом та нормою es-ES (<code>el zumo</code>, <code>las patatas</code>, <code>el jamón</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "culture",
+      "title": "5 прийомів їжі в Іспанії та щоденний ритм харчування",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-paella-kitchen.webp",
+        "caption": "Традиційна середземноморська кухня Іспанії: оливкова олія, овочі, рис та свіжі продукти",
+        "altText": "Іспанська кухня зі свіжими овочами, рисом і продуктами для приготування страв"
+      },
+      "notes": [
+        "Іспанія живе за характерним 5-разовим ритмом харчування, помітно зміщеним у бік вечора порівняно з Україною. Головний і найситніший прийом їжі — це обід (<code>la comida</code>) приблизно о 14:00–15:30, а вечеря (<code>la cena</code>) зазвичай легша і пізня — о 21:00–22:00.",
+        "<p>П’ять традиційних прийомів їжі в Іспанії:</p><ol><li><code>el desayuno</code> (~7:30–9:00) — легкий сніданок (<code>café con leche</code>, <code>zumo de naranja</code>, <code>pan con tomate y aceite de oliva</code>).</li><li><code>el almuerzo</code> / <code>la media mañana</code> (~11:00–11:30) — другий сніданок або короткий перекус на роботі чи навчанні.</li><li><code>la comida</code> (~14:00–15:30) — головний обід дня (<code>arroz</code>, <code>pasta</code>, <code>pollo</code>, <code>pescado</code>, <code>ensalada</code>).</li><li><code>la merienda</code> (~17:30–19:00) — підвечірок, який допомагає дочекатися пізньої вечері (<code>fruta</code>, <code>té</code>, <code>café</code>, <code>pan con queso</code>).</li><li><code>la cena</code> (~21:00–22:00) — легша вечірня трапеза (<code>ensalada</code>, <code>huevos</code>, <code>pescado</code>, <code>fruta</code>).</li></ol>",
+        "<strong>Важливий регіональний нюанс Іспанії:</strong> у Мадриді, Барселоні, Севільї та Аліканте головний обід о 14:00–15:30 називають <code>la comida</code> (дієслово <code>comer</code>), а <code>el almuerzo</code> — це перекус близько 11:00 ранку (особливо популярний у Валенсії)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Прийом їжі (ES)",
+            "Орієнтовний час",
+            "Дієслово",
+            "Типова їжа в Іспанії"
+          ],
+          "rows": [
+            [
+              "el desayuno",
+              "~7:30 – 9:00",
+              "desayunar",
+              "café con leche, zumo de naranja, pan con tomate y aceite"
+            ],
+            [
+              "el almuerzo / la media mañana",
+              "~11:00 – 11:30",
+              "tomar algo",
+              "невелика кава, бутерброд або фрукт на перерві"
+            ],
+            [
+              "la comida",
+              "~14:00 – 15:30",
+              "comer",
+              "головний обід дня: arroz, pasta, pollo, pescado, ensalada"
+            ],
+            [
+              "la merienda",
+              "~17:30 – 19:00",
+              "merendar (e→ie)",
+              "легкий підвечірок: una manzana, un plátano, té, pan con queso"
+            ],
+            [
+              "la cena",
+              "~21:00 – 22:00",
+              "cenar",
+              "легша пізня вечеря: ensalada, pescado, huevos, fruta"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En España muchas familias comen a las dos y media de la tarde.",
+          "В Іспанії багато сімей обідають о пів на третю дня.",
+          "",
+          ""
+        ],
+        [
+          "A las once de la mañana tomamos un café en la pausa.",
+          "Об одинадцятій ранку ми п’ємо каву на перерві.",
+          "",
+          ""
+        ],
+        [
+          "Los fines de semana cenamos tarde, a las diez de la noche.",
+          "По вихідних ми вечеряємо пізно, о десятій вечора.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Чому la merienda так потрібна в Іспанії?",
+        "body": "Між обідом о 14:30 і вечерею о 21:30 минає сім годин, тому близько 18:00 іспанці залюбки влаштовують підвечірок (<code>la merienda</code>) — з’їдають фрукт, йогурт або випивають каву чи чай."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Дієслова прийомів їжі: desayunar, comer, merendar (e→ie), cenar і tomar",
+      "notes": [
+        "Кожен основний прийом їжі в іспанській має власне однослівне дієслово: <code>desayunar</code> (снідати), <code>comer</code> (обідати — і водночас «їсти взагалі»), <code>merendar</code> (підвечіркувати) та <code>cenar</code> (вечеряти). Кожне з них може стояти самостійно (<code>Desayuno a las ocho</code>) або приймати продукт одразу після себе (<code>Desayuno pan con tomate y café con leche</code>).",
+        "У відмінюванні Presente дієслова <code>desayunar</code>, <code>cenar</code> і універсальне <code>tomar</code> («їсти / пити / брати») — правильні на <code>-ar</code>, <code>comer</code> — правильне на <code>-er</code>, а <code>merendar</code> має зміну кореня <strong>e→ie</strong> за правилом «чобітка»: <code>meriendo, meriendas, merienda, meriendan</code>, але <code>nosotros merendamos</code> і <code>vosotros merendáis</code> <mark>БЕЗ</mark> зміни кореня!",
+        "Не забувайте тильду в усіх формах <code>vosotros</code> (стандарт Іспанії): <code>desayunáis</code>, <code>coméis</code>, <code>merendáis</code>, <code>cenáis</code>, <code>tomáis</code>. Також уникайте кальок на кшталт <code>*comer el desayuno</code> — достатньо одного дієслова <code>desayunar</code> (або <code>tomar el desayuno</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "desayunar (-ar)",
+            "comer (-er)",
+            "merendar (e→ie)",
+            "cenar (-ar)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "desayuno",
+              "como",
+              "meriendo",
+              "ceno"
+            ],
+            [
+              "tú",
+              "desayunas",
+              "comes",
+              "meriendas",
+              "cenas"
+            ],
+            [
+              "él / ella / usted",
+              "desayuna",
+              "come",
+              "merienda",
+              "cena"
+            ],
+            [
+              "nosotros / nosotras",
+              "desayunamos",
+              "comemos",
+              "merendamos",
+              "cenamos"
+            ],
+            [
+              "vosotros / vosotras",
+              "desayunáis",
+              "coméis",
+              "merendáis",
+              "cenáis"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "desayunan",
+              "comen",
+              "meriendan",
+              "cenan"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿A qué hora desayunas los lunes? — Desayuno a las ocho.",
+          "О котрій годині ти снідаєш по понеділках? — Я снідаю о восьмій.",
+          "",
+          ""
+        ],
+        [
+          "¿A qué hora merendáis vosotros? — Merendamos a las seis, normalmente fruta.",
+          "О котрій годині ви підвечіркуєте? — Ми підвечіркуємо о шостій, зазвичай їмо фрукти.",
+          "",
+          ""
+        ],
+        [
+          "Por la tarde siempre tomo un té y un plátano.",
+          "У другій половині дня я завжди п’ю чай і їм банан.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Правило «чобітка» у merendar + універсальне tomar",
+        "body": "У <code>merendar</code> корінь змінюється в 4 особах (<code>yo meriendo</code>, <code>tú meriendas</code>, <code>ella merienda</code>, <code>ellos meriendan</code>), але <strong>НЕ</strong> змінюється в <code>nosotros merendamos</code> і <code>vosotros merendáis</code>. А <code>tomar</code> зручно замінює «їсти» й «пити»: <code>Tomo un café</code>, <code>Tomo una manzana</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Продукти харчування (Таблиця 1)",
+      "notes": [
+        "Вивчайте кожен продукт одразу з його означеним артиклем, щоб безпомилково знати граматичний рід. Зверніть особливу увагу на слова, рід яких відрізняється від українського: <code>la carne</code> (м’ясо — ж. р.!), <code>el pescado</code> (риба як страва — ч. р.!), <code>las patatas</code> (картопля — ж. р. мн.), <code>la fruta</code> (фрукти — збірна однина ж. р.).",
+        "Тренуйте вимову стандарту Іспанії: міжзубний <code>/θ/</code> у <code>el arroz</code> (<code>/el aˈroθ/</code>) та <code>la manzana</code> (<code>/la manˈθana/</code>), твердий гортанний <code>/x/</code> у <code>el jamón</code> (<code>/el xaˈmon/</code>) і <code>la naranja</code> (<code>/la naˈɾaŋxa/</code>), а також повністю німу <code>h</code> у <code>el huevo</code> (<code>/el ˈweβo/</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Продукт (ES)",
+            "IPA (es-ES)",
+            "Переклад (UK)",
+            "Рід і примітка"
+          ],
+          "rows": [
+            [
+              "el pan",
+              "/el pan/",
+              "хліб",
+              "ч. р."
+            ],
+            [
+              "el queso",
+              "/el ˈkeso/",
+              "сир",
+              "ч. р."
+            ],
+            [
+              "el huevo",
+              "/el ˈweβo/",
+              "яйце",
+              "ч. р. (німа h)"
+            ],
+            [
+              "la carne",
+              "/la ˈkaɾne/",
+              "м’ясо",
+              "ж. р.!"
+            ],
+            [
+              "el pollo",
+              "/el ˈpoʎo/",
+              "курка (м’ясо)",
+              "ч. р."
+            ],
+            [
+              "el pescado",
+              "/el pesˈkaðo/",
+              "риба (як їжа)",
+              "ч. р.!"
+            ],
+            [
+              "el jamón",
+              "/el xaˈmon/",
+              "хамон / шинка",
+              "ч. р."
+            ],
+            [
+              "el arroz",
+              "/el aˈroθ/",
+              "рис",
+              "ч. р."
+            ],
+            [
+              "la pasta",
+              "/la ˈpasta/",
+              "паста / макарони",
+              "ж. р."
+            ],
+            [
+              "las patatas (la patata)",
+              "/las paˈtatas/",
+              "картопля",
+              "ж. р. (стандарт Іспанії)"
+            ],
+            [
+              "el tomate",
+              "/el toˈmate/",
+              "помідор",
+              "ч. р."
+            ],
+            [
+              "la ensalada",
+              "/la ensaˈlaða/",
+              "салат",
+              "ж. р."
+            ],
+            [
+              "las verduras",
+              "/las beɾˈðuɾas/",
+              "овочі",
+              "ж. р. мн."
+            ],
+            [
+              "la fruta",
+              "/la ˈfɾuta/",
+              "фрукти (збірне)",
+              "ж. р. одн."
+            ],
+            [
+              "la manzana",
+              "/la manˈθana/",
+              "яблуко",
+              "ж. р."
+            ],
+            [
+              "la naranja",
+              "/la naˈɾaŋxa/",
+              "апельсин",
+              "ж. р."
+            ],
+            [
+              "el plátano",
+              "/el ˈplatano/",
+              "банан",
+              "ч. р."
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En nuestra casa comemos arroz, pollo, pescado y verduras.",
+          "У нашому домі ми їмо рис, курку, рибу й овочі.",
+          "",
+          ""
+        ],
+        [
+          "Por la tarde meriendo una manzana o un plátano.",
+          "Увечері я підвечіркую яблуком або бананом.",
+          "",
+          ""
+        ],
+        [
+          "Me encantan las patatas y el queso, pero odio el pescado.",
+          "Я обожнюю картоплю і сир, але ненавиджу рибу.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанська Іспанії: las patatas",
+        "body": "В Іспанії для картоплі завжди кажуть <code>las patatas</code> (а не латиноамериканське <code>las papas</code>). І пам’ятайте про рід: <code>el pescado</code> (чоловічий), але <code>la carne</code> (жіночий)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Напої та базові інгредієнти (Таблиця 2)",
+      "notes": [
+        "У цій таблиці зібрано головні напої та базові кухонні інгредієнти іспанського столу. Запам’ятайте рід слів, що часто збивають початківців: <code>la leche</code> (молоко — ж. р.!), <code>el aceite de oliva</code> (оливкова олія — ч. р.!), <code>la sal</code> (сіль — ж. р.) та <code>el azúcar</code> (цукор — на A1 запам’ятовуйте як ч. р.).",
+        "Слово <code>el agua</code> (вода) має жіночий рід, хоча в однині стоїть з артиклем <code>el</code> (детально ми розберемо це правило вже в наступному уроці). У слові <code>el té</code> (чай) тильда обов’язкова — вона відрізняє напій від займенника <code>te</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Напій / інгредієнт (ES)",
+            "IPA (es-ES)",
+            "Переклад (UK)",
+            "Рід і нюанс"
+          ],
+          "rows": [
+            [
+              "el agua",
+              "/el ˈaɣwa/",
+              "вода",
+              "ж. р. (особливий артикль el в одн.)"
+            ],
+            [
+              "la leche",
+              "/la ˈletʃe/",
+              "молоко",
+              "ж. р.!"
+            ],
+            [
+              "el café con leche",
+              "/el kaˈfe kon ˈletʃe/",
+              "кава з молоком",
+              "ч. р."
+            ],
+            [
+              "el café solo",
+              "/el kaˈfe ˈsolo/",
+              "чорна кава / еспресо",
+              "ч. р."
+            ],
+            [
+              "el té",
+              "/el te/",
+              "чай",
+              "ч. р. (тильда відрізняє від te!)"
+            ],
+            [
+              "el zumo (de naranja)",
+              "/el ˈθumo/",
+              "сік (апельсиновий)",
+              "ч. р., стандарт Іспанії (es-ES)"
+            ],
+            [
+              "el vino",
+              "/el ˈbino/",
+              "вино",
+              "ч. р."
+            ],
+            [
+              "la cerveza",
+              "/la θeɾˈβeθa/",
+              "пиво",
+              "ж. р."
+            ],
+            [
+              "el refresco",
+              "/el reˈfɾesko/",
+              "газований напій",
+              "ч. р."
+            ],
+            [
+              "el aceite de oliva",
+              "/el aˈθejte ðe oˈliβa/",
+              "оливкова олія",
+              "ч. р.!"
+            ],
+            [
+              "la sal",
+              "/la sal/",
+              "сіль",
+              "ж. р."
+            ],
+            [
+              "el azúcar",
+              "/el aˈθukaɾ/",
+              "цукор",
+              "ч. р. на рівні A1"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Por la mañana desayuno un café con leche y un zumo de naranja.",
+          "Зранку я снідаю кавою з молоком і апельсиновим соком.",
+          "",
+          ""
+        ],
+        [
+          "En España el pan con tomate y aceite de oliva es muy típico.",
+          "В Іспанії хліб із помідором та оливковою олією дуже типовий.",
+          "",
+          ""
+        ],
+        [
+          "¿Prefieres el té o el café solo?",
+          "Ти надаєш перевагу чаю чи чорній каві?",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Стандарт Іспанії: el zumo (/el ˈθumo/)",
+        "body": "В іспанських кав’ярнях і супермаркетах скрізь пишуть <code>zumo de naranja natural</code> (свіжовичавлений апельсиновий сік), а не латиноамериканське <code>jugo</code>. Тримайте чіткий міжзубний звук <code>/θ/</code> у <code>zumo</code>, <code>cerveza</code>, <code>aceite</code> й <code>azúcar</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Сніданок і розклад їжі у спільній квартирі в Аліканте",
+      "notes": [
+        "Софія (іспанка) і Максим (студент з України) снідають на кухні о 8:15 ранку й обговорюють, о котрій годині та що їдять в Іспанії протягом дня. Зверніть увагу на дієслова <code>desayunar, comer, merendar, cenar, tomar</code> та форми <code>vosotros</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sofía",
+          "target": "¡Buenos días, Maksym! ¿Qué desayunas hoy?",
+          "translation": "Доброго ранку, Максиме! Що ти сьогодні снідаєш?",
+          "note": "<code>desayunar</code> приймає назву їжі прямо без прийменника."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡Buenos días, Sofía! Tomo un café solo y dos huevos. ¿Y tú?",
+          "translation": "Доброго ранку, Софіє! Я п’ю чорну каву й їм два яйця. А ти?",
+          "note": "Універсальне дієслово <code>tomar</code> для їжі та напоїв."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Yo desayuno pan con tomate, aceite de oliva y un zumo de naranja. ¡Me encanta este desayuno!",
+          "translation": "Я снідаю хлібом із помідором, оливковою олією й апельсиновим соком. Я обожнюю цей сніданок!",
+          "note": "Класичний іспанський сніданок; <code>zumo</code> — стандарт es-ES."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Oye, ¿a qué hora comes tú normalmente?",
+          "translation": "Слухай, о котрій годині ти зазвичай обідаєш?",
+          "note": "Тут <code>comer</code> означає саме «обідати»."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "En Ucrania como a la una, pero aquí tengo clase hasta las dos.",
+          "translation": "В Україні я обідаю о першій, але тут у мене заняття до другої.",
+          "note": "Повторення годин: <code>a la una</code> (одн.) проти <code>hasta las dos</code> (мн.)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Claro, en España la comida es a las dos o a las dos y media: comemos arroz, pasta, pollo o pescado con ensalada.",
+          "translation": "Звичайно, в Іспанії обід о другій або о пів на третю: ми їмо рис, пасту, курку або рибу із салатом.",
+          "note": "<code>la comida</code> — головний прийом їжі дня."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Y después, a las seis, merendamos algo: una manzana, un plátano o un té. ¿Tú meriendas?",
+          "translation": "А потім, о шостій, ми щось підвечіркуємо: яблуко, банан або чай. Ти підвечіркуєш?",
+          "note": "Контраст <code>merendamos</code> (<code>nosotros</code>, без зміни) проти <code>meriendas</code> (<code>tú</code>, e→ie)."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡Ahora sí! Porque aquí cenáis muy tarde, a las nueve y media o a las diez, ¿verdad?",
+          "translation": "Тепер так! Бо тут ви вечеряєте дуже пізно, о пів на десяту або о десятій, правда?",
+          "note": "Автентична іспанська форма <code>vosotros</code> із тильдою: <code>cenáis</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Sí! Aquí tenemos cinco comidas al día: desayuno, almuerzo a media mañana, comida, merienda y cena.",
+          "translation": "Так! Тут у нас п’ять прийомів їжі на день: сніданок, другий сніданок об 11-й, обід, підвечірок і вечеря.",
+          "note": "Усі 5 прийомів їжі іспанського дня в одному реченні."
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Зверніть увагу в діалозі",
+        "body": "Простежте за живою парою <code>merendamos</code> (без зміни кореня) — <code>meriendas</code> (зміна e→ie) та за формою <code>vosotros cenáis</code>. В Іспанії питання <code>¿A qué hora comes?</code> майже завжди означає «О котрій ти обідаєш?»."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el desayuno / desayunar",
+      "el almuerzo / la media mañana",
+      "la comida / comer",
+      "la merienda / merendar",
+      "la cena / cenar",
+      "tomar",
+      "el zumo de naranja",
+      "las patatas",
+      "el jamón",
+      "el pescado / la carne",
+      "el aceite de oliva",
+      "el café con leche / el té"
+    ],
+    "gaps": [
+      {
+        "prompt": "Por la mañana yo ___ café con leche y pan con tomate a las ocho. (desayunar)",
+        "solution": "desayuno",
+        "hint": "Правильне дієслово на <code>-ar</code> у 1-й особі однини (<code>yo</code>).",
+        "explanation": "<code>desayunar</code> — правильне дієслово на <code>-ar</code>: <code>yo desayuno</code>."
+      },
+      {
+        "prompt": "Yo siempre ___ una manzana o un plátano a las seis de la tarde. (merendar)",
+        "solution": "meriendo",
+        "hint": "Дієслово <code>merendar</code> має зміну кореня <code>e→ie</code> у «чобітку».",
+        "explanation": "У 1-й особі однини (<code>yo</code>) основа <code>merend-</code> змінюється на <code>meriend-</code> → <code>meriendo</code>."
+      },
+      {
+        "prompt": "¿A qué hora ___ vosotros normalmente en España? (merendar)",
+        "solution": "merendáis",
+        "hint": "Пам’ятайте правило «чобітка»: чи змінюється корінь у <code>vosotros</code>? Не забудьте тильду!",
+        "explanation": "У формі <code>vosotros</code> корінь не змінюється, а закінчення <code>-áis</code> має тильду: <code>merendáis</code>."
+      },
+      {
+        "prompt": "En Valencia mis amigos ___ muy tarde los sábados, a las diez de la noche. (cenar)",
+        "solution": "cenan",
+        "hint": "Правильне дієслово <code>cenar</code> у 3-й особі множини (<code>ellos</code>).",
+        "explanation": "Для <code>mis amigos</code> (<code>ellos</code>) форма правильного <code>cenar</code> → <code>cenan</code>."
+      },
+      {
+        "prompt": "¿Vosotros ___ pescado y ensalada en la comida? (comer)",
+        "solution": "coméis",
+        "hint": "Правильне дієслово на <code>-er</code> у формі <code>vosotros</code> (з тильдою!).",
+        "explanation": "Для <code>vosotros</code> дієслово на <code>-er</code> має закінчення <code>-éis</code>: <code>coméis</code>."
+      },
+      {
+        "prompt": "A las once de la mañana nosotros ___ un zumo de naranja en el bar. (tomar)",
+        "solution": "tomamos",
+        "hint": "Правильне дієслово <code>tomar</code> у формі <code>nosotros</code>.",
+        "explanation": "Для <code>nosotros</code> дієслово <code>tomar</code> має закінчення <code>-amos</code> → <code>tomamos</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Зранку я снідаю кавою з молоком і хлібом із помідором.",
+        "solution": "Por la mañana desayuno café con leche y pan con tomate.",
+        "accepted": [
+          "Por la mañana desayuno café con leche y pan con tomate",
+          "Por la mañana desayuno un café con leche y pan con tomate."
+        ],
+        "hint": "Використайте однослівне дієслово <code>desayunar</code> (<code>yo desayuno</code>).",
+        "explanation": "<code>Desayunar</code> одразу приймає продукти: <code>Por la mañana desayuno café con leche y pan con tomate.</code>"
+      },
+      {
+        "prompt": "В Іспанії ми обідаємо о пів на третю й вечеряємо о пів на десяту.",
+        "solution": "En España comemos a las dos y media y cenamos a las nueve y media.",
+        "accepted": [
+          "En España comemos a las dos y media y cenamos a las nueve y media"
+        ],
+        "hint": "«Обідати» в Іспанії — <code>comer</code> (<code>comemos</code>), «вечеряти» — <code>cenar</code> (<code>cenamos</code>).",
+        "explanation": "<code>comemos a las dos y media</code> (14:30) і <code>cenamos a las nueve y media</code> (21:30) — типовий розклад Іспанії."
+      },
+      {
+        "prompt": "У другій половині дня я підвечіркую яблуком або бананом.",
+        "solution": "Por la tarde meriendo una manzana o un plátano.",
+        "accepted": [
+          "Por la tarde meriendo una manzana o un plátano"
+        ],
+        "hint": "Використайте <code>merendar (e→ie)</code> для <code>yo</code>: <code>meriendo</code>.",
+        "explanation": "<code>meriendo</code> (зміна <code>e→ie</code>) + <code>una manzana o un plátano</code>."
+      },
+      {
+        "prompt": "Я обожнюю картоплю й сир, але не люблю рибу.",
+        "solution": "Me encantan las patatas y el queso, pero no me gusta el pescado.",
+        "accepted": [
+          "Me encantan las patatas y el queso, pero no me gusta el pescado",
+          "Me encantan las patatas y el queso pero no me gusta el pescado."
+        ],
+        "hint": "Стандарт Іспанії для картоплі — <code>las patatas</code>; <code>el pescado</code> — чоловічого роду!",
+        "explanation": "Зверніть увагу на іспанське <code>las patatas</code> і чоловічий рід <code>el queso</code> та <code>el pescado</code>."
+      },
+      {
+        "prompt": "О котрій годині ви (друзі) вечеряєте в суботу?",
+        "solution": "¿A qué hora cenáis el sábado?",
+        "accepted": [
+          "¿A qué hora cenáis vosotros el sábado?",
+          "¿A qué hora cenáis los sábados?"
+        ],
+        "hint": "Для <code>vosotros</code> форма <code>cenar</code> має тильду: <code>cenáis</code>; день тижня — з артиклем <code>el</code>.",
+        "explanation": "<code>¿A qué hora cenáis el sábado?</code> — тильда в <code>cenáis</code> і артикль <code>el</code> перед днем тижня."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "5 прийомів їжі та дієслова",
+      "items": [
+        {
+          "term": "el desayuno / desayunar",
+          "meaning": "сніданок (~7:30–9:00) / снідати"
+        },
+        {
+          "term": "el almuerzo / la media mañana",
+          "meaning": "другий сніданок, перекус (~11:00–11:30)"
+        },
+        {
+          "term": "la comida / comer",
+          "meaning": "головний обід (~14:00–15:30) / обідати, їсти"
+        },
+        {
+          "term": "la merienda / merendar (e→ie)",
+          "meaning": "підвечірок (~17:30–19:00) / підвечіркувати (meriendo, merendáis)"
+        },
+        {
+          "term": "la cena / cenar",
+          "meaning": "вечеря (~21:00–22:00) / вечеряти"
+        },
+        {
+          "term": "tomar",
+          "meaning": "їсти, пити, брати (універсальне дієслово в Іспанії)"
+        }
+      ]
+    },
+    {
+      "title": "Ключові продукти та напої Іспанії",
+      "items": [
+        {
+          "term": "el pan · el queso · el huevo · el jamón",
+          "meaning": "хліб · сир · яйце (німа h) · хамон"
+        },
+        {
+          "term": "la carne · el pollo · el pescado",
+          "meaning": "м’ясо (ж. р.) · курка · риба як їжа (ч. р.!)"
+        },
+        {
+          "term": "el arroz · la pasta · las patatas",
+          "meaning": "рис · паста · картопля (es-ES)"
+        },
+        {
+          "term": "el tomate · la ensalada · las verduras · la fruta",
+          "meaning": "помідор · салат · овочі · фрукти (збірне ж. р.)"
+        },
+        {
+          "term": "la manzana · la naranja · el plátano",
+          "meaning": "яблуко · апельсин · банан"
+        },
+        {
+          "term": "el agua · la leche · el café con leche · el té",
+          "meaning": "вода · молоко (ж. р.!) · кава з молоком · чай (з тильдою!)"
+        },
+        {
+          "term": "el zumo · el vino · la cerveza · el refresco",
+          "meaning": "сік (es-ES) · вино · пиво · газований напій"
+        },
+        {
+          "term": "el aceite de oliva · la sal · el azúcar",
+          "meaning": "оливкова олія (ч. р.) · сіль (ж. р.) · цукор (ч. р. на A1)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Коли в Іспанії зазвичай їдять la comida (головний і найситніший прийом їжі дня)?",
+      "options": [
+        "Близько 8:00–9:00",
+        "Близько 11:00–11:30",
+        "Близько 14:00–15:30",
+        "Близько 21:00–22:00"
+      ],
+      "answer": 2,
+      "why": "В Іспанії <code>la comida</code> — це головний обід приблизно о 14:00–15:30; близько 11:00 — <code>el almuerzo / la media mañana</code>, а о 21:00–22:00 — <code>la cena</code>."
+    },
+    {
+      "prompt": "Яка пара форм дієслова merendar правильна для yo та vosotros?",
+      "options": [
+        "merendo / merendáis",
+        "meriendo / merendáis",
+        "meriendo / meriendáis",
+        "merendo / meriendáis"
+      ],
+      "answer": 1,
+      "why": "<code>merendar</code> має зміну кореня <code>e→ie</code> за правилом «чобітка»: <code>yo meriendo</code> (зі зміною), але <code>vosotros merendáis</code> (без зміни кореня, з тильдою)."
+    },
+    {
+      "prompt": "Яка пара слів відповідає нормі іспанської Іспанії (es-ES) для «сік» і «картопля»?",
+      "options": [
+        "el jugo / las papas",
+        "el zumo / las patatas",
+        "la zuma / los patatos",
+        "el zumo / las papas"
+      ],
+      "answer": 1,
+      "why": "У стандарті Іспанії завжди вживають <code>el zumo</code> (<code>/el ˈθumo/</code>) та <code>las patatas</code>."
+    },
+    {
+      "prompt": "Оберіть рядок, де граматичний рід усіх трьох продуктів визначено ПРАВИЛЬНО:",
+      "options": [
+        "el leche, el carne, la pescado",
+        "la leche, la carne, el pescado",
+        "la leche, el carne, la pescado",
+        "el leche, la carne, el pescado"
+      ],
+      "answer": 1,
+      "why": "Запам’ятайте: <code>la leche</code> (ж. р.), <code>la carne</code> (ж. р.) та <code>el pescado</code> (риба як страва — ч. р.!)."
+    },
+    {
+      "prompt": "Як природно сказати іспанською «Я снідаю о восьмій» без кальки?",
+      "options": [
+        "Tengo desayuno a las ocho.",
+        "Como el desayuno a las ocho.",
+        "Desayuno a las ocho.",
+        "Hago el desayuno a las ocho."
+      ],
+      "answer": 2,
+      "why": "В іспанській для «снідати» існує окреме однослівне дієслово <code>desayunar</code>: <code>Desayuno a las ocho.</code>"
+    },
+    {
+      "prompt": "Навіщо в іменнику el té (чай) ставиться графічний наголос (тильда)?",
+      "options": [
+        "Бо слово закінчується на голосний",
+        "Щоб відрізнити напій «чай» від займенника te («тобі / тебе»)",
+        "Бо це слово жіночого роду",
+        "Бо наголос падає на другий склад"
+      ],
+      "answer": 1,
+      "why": "Тильда в односкладовому <code>el té</code> (чай) є смислорозрізнювальною — вона відрізняє іменник від займенника <code>te</code>."
+    }
+  ],
+  "mission": {
+    "title": "Мій день у 5 прийомах їжі",
+    "prompt": "Напиши короткий текст (6–7 речень) і прочитай його вголос для нового сусіда по квартирі в Аліканте: розкажи, о котрій годині і що ти снідаєш, обідаєш, підвечіркуєш і вечеряєш, які продукти та напої любиш, і порівняй свій графік із 5-разовим розкладом Іспанії.",
+    "criteria": [
+      "Названо щонайменше 3 прийоми їжі з точним часом і правильними формами дієслів (desayuno, como, meriendo, ceno або tomo).",
+      "Вжито мінімум 8 продуктів і напоїв із двох таблиць уроку з правильним родом (зокрема el zumo, las patatas, la leche або el pescado).",
+      "Є щонайменше одне речення-порівняння свого графіка їжі з іспанським розкладом (наприклад, про пізню вечерю чи підвечірок la merienda)."
+    ]
+  }
+}

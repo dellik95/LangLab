@@ -1,0 +1,754 @@
+{
+  "place": "Granada, España",
+  "heroImage": "/images/cities/granada.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Розуміти граматичну логіку дієслів <code>gustar</code>, <code>encantar</code>, <code>interesar</code>, <code>aburrir</code> і правильно поєднувати непрямі займенники (<code>me</code>, <code>te</code>, <code>le</code>, <code>nos</code>, <code>os</code>, <code>les</code>) із формою однини чи множини.",
+    "Завжди ставити обов’язковий означений артикль (<code>el</code>, <code>la</code>, <code>los</code>, <code>las</code>) перед загальними іменниками після дієслів типу <code>gustar</code> і зберігати однину перед одним або кількома інфінітивами.",
+    "Виражати весь спектр вподобань за шкалою від <code>encantar</code> до <code>no gustar nada</code> та відрізняти цю модель від звичайного дієслова <code>odiar</code>.",
+    "Вільно використовувати 20 базових слів на тему культури, мистецтва та вільного часу в Іспанії."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Дієслова типу GUSTAR (gustar, encantar, interesar, aburrir) і шкала вподобань",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-fiesta-plaza.webp",
+        "caption": "Вечірня площа в Гранаді: спілкування про кіно, музику, подорожі та вільний час.",
+        "altText": "Люди відпочивають і спілкуються на затишній іспанській площі"
+      },
+      "notes": [
+        "В іспанській мові дієслово <code>gustar</code> буквально означає «подобатися» — структурно точно так само, як в українській («Мені подобається кіно» / «Мені подобаються серіали»). Підметом речення є саме те, що подобається, а людина позначається займенником непрямого додатка: <code>me</code> (мені), <code>te</code> (тобі), <code>le</code> (йому / їй / Вам <code>usted</code>), <code>nos</code> (нам), <code>os</code> (вам <code>vosotros/as</code> в Іспанії), <code>les</code> (їм / Вам <code>ustedes</code>). За тією самою моделлю працюють <code>encantar</code> (обожнювати / дуже подобатися), <code>interesar</code> (цікавити) та <code>aburrir</code> (набридати / викликати нудьгу).",
+        "Вибір між 3-ю особою однини (<code>gusta / encanta / interesa / aburre</code>) та множини (<code>gustan / encantan / interesan / aburren</code>) залежить виключно від того, що стоїть після дієслова. Однину вживаємо перед одним іменником в однині (<code>Me gusta el cine</code>), одним інфінітивом (<code>Me gusta viajar</code>) і — <mark>УВАГА!</mark> — перед двома чи більше інфінітивами (<code>Me gusta leer, cocinar y escuchar música</code>). Множину вживаємо перед іменником у множині (<code>Me gustan las series españolas</code>) або перед двома чи більше іменниками (<code>Me gustan la playa y la montaña</code>).",
+        "Перед будь-яким загальним іменником після дієслів типу <code>gustar</code> означений артикль (<code>el / la / los / las</code>) є обов’язковим: <code>Me gusta el café</code>, <code>Nos interesa la fotografía</code>. Натомість перед інфінітивами (<code>Me gusta leer</code>) та власними назвами міст чи країн (<code>Me encanta Granada</code>) артикль не ставиться. Заперечна частка <code>no</code> завжди стоїть безпосередньо перед займенником: <code>No me gusta el frío</code>, <code>No nos aburre el teatro</code>. Конструкцію уточнення з <code>a</code> (<code>A María le gusta…</code>) ви вивчите в Уроці 24a, а детальне правило про <code>muy</code> проти <code>mucho</code> — уже в наступному уроці.",
+        "Запам’ятайте три важливі деталі: 1) слово <code>el arte</code> (мистецтво) в однині має артикль чоловічого роду (<code>el arte moderno</code>); 2) ніколи не додавайте <code>mucho</code> до <code>encantar</code>, бо воно вже передає максимальний ступінь захоплення (правильно: <code>Me encanta el teatro</code> або <code>Me gusta mucho el teatro</code>); 3) дієслово <code>odiar</code> («ненавидіти»: <code>odio, odias, odia, odiamos, odiáis, odian</code>) — це звичайне правильне дієслово на <code>-ar</code>, тому кажемо <code>Odio el frío</code>, а <strong>НЕ</strong> <code>Me odia el frío</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "Займенник",
+            "+ Однина або інфінітив(и)",
+            "+ Множина або 2+ іменники"
+          ],
+          "rows": [
+            [
+              "я (yo)",
+              "me",
+              "gusta / encanta / interesa / aburre",
+              "gustan / encantan / interesan / aburren"
+            ],
+            [
+              "ти (tú)",
+              "te",
+              "gusta / encanta / interesa / aburre",
+              "gustan / encantan / interesan / aburren"
+            ],
+            [
+              "він / вона / Ви (usted)",
+              "le",
+              "gusta / encanta / interesa / aburre",
+              "gustan / encantan / interesan / aburren"
+            ],
+            [
+              "ми (nosotros/as)",
+              "nos",
+              "gusta / encanta / interesa / aburre",
+              "gustan / encantan / interesan / aburren"
+            ],
+            [
+              "ви (vosotros/as, Іспанія)",
+              "os",
+              "gusta / encanta / interesa / aburre",
+              "gustan / encantan / interesan / aburren"
+            ],
+            [
+              "вони / Ви (ustedes)",
+              "les",
+              "gusta / encanta / interesa / aburre",
+              "gustan / encantan / interesan / aburren"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Інтенсивність",
+            "Конструкція (ES)",
+            "Переклад (UK)",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "100% (максимум)",
+              "encantar (без mucho!)",
+              "обожнювати / бути в захваті",
+              "Me encanta la música."
+            ],
+            [
+              "80%",
+              "gustar mucho",
+              "дуже подобатися",
+              "Me gusta mucho el cine."
+            ],
+            [
+              "60%",
+              "gustar bastante",
+              "досить / доволі подобатися",
+              "Me gusta bastante la lectura."
+            ],
+            [
+              "40%",
+              "gustar (un poco)",
+              "(трохи) подобатися",
+              "Me gustan un poco los videojuegos."
+            ],
+            [
+              "20%",
+              "no gustar mucho",
+              "не дуже подобатися",
+              "No me gusta mucho la playa."
+            ],
+            [
+              "0%",
+              "no gustar nada",
+              "зовсім не подобатися",
+              "No me gusta nada el frío."
+            ],
+            [
+              "-100% (антипатія)",
+              "odiar (звичайне -ar!)",
+              "ненавидіти (odio, odias, odia…)",
+              "Odio los días lluviosos."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me gusta mucho el cine español, pero no me gustan nada las películas de miedo.",
+          "Мені дуже подобається іспанське кіно, але зовсім не подобаються фільми жахів.",
+          "",
+          "/me ˈɣusta ˈmutʃo el ˈθine espaˈɲol ˈpeɾo no me ˈɣustan ˈnaða las peˈlikulas ðe ˈmjeðo/"
+        ],
+        [
+          "¿Os interesa el arte moderno?",
+          "Вас (друзі) цікавить сучасне мистецтво?",
+          "",
+          "/os inteˈɾesa el ˈaɾte moˈðeɾno/"
+        ],
+        [
+          "Nos encanta viajar en verano y caminar por la montaña.",
+          "Ми обожнюємо подорожувати влітку й гуляти в горах.",
+          "",
+          "/nos eŋˈkanta bjaˈxaɾ em beˈɾano i kamiˈnaɾ poɾ la monˈtaɲa/"
+        ],
+        [
+          "Odio el frío del invierno.",
+          "Я ненавиджу зимовий холод.",
+          "",
+          "/ˈoðjo el ˈfɾio ðel imˈbjeɾno/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Три головні пастки дієслів типу GUSTAR",
+        "body": "1) Два і більше інфінітивів завжди вимагають ОДНИНИ: <code>Me gusta leer y cocinar</code> (не <code>gustan</code>). 2) Перед загальним іменником артикль обов’язковий: <code>Me gusta la música</code> (не <code>Me gusta música</code>). 3) Ніколи не поєднуйте <code>encantar</code> із <code>mucho</code>: кажіть <code>Me encanta el teatro</code> або <code>Me gusta mucho el teatro</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: дієслова вподобань, культура та дозвілля",
+      "notes": [
+        "Вивчіть дієслова вподобань та іменники дозвілля у двох окремих таблицях із вимовою Іспанії (es-ES). Зверніть увагу на міжзубний звук <code>/θ/</code> у словах <code>el cine</code>, <code>la cocina</code>, <code>la naturaleza</code> та на глухий задньоязиковий <code>/x/</code> у словах <code>el viaje</code> і <code>el videojuego</code>.",
+        "У діалозі також трапляться живі розмовні зв’язки <code>sobre todo</code> («особливо») і <code>en cambio</code> («натомість»), які чудово підходять для порівняння своїх смаків."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово (ES)",
+            "Українською (UK)",
+            "Модель",
+            "Вимова (IPA)",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "gustar",
+              "подобатися",
+              "тип gustar",
+              "/ɡusˈtaɾ/",
+              "Me gusta la cocina italiana."
+            ],
+            [
+              "encantar",
+              "обожнювати / дуже подобатися",
+              "тип gustar",
+              "/eŋkanˈtaɾ/",
+              "Nos encantan los viajes."
+            ],
+            [
+              "interesar",
+              "цікавити",
+              "тип gustar",
+              "/inteɾeˈsaɾ/",
+              "¿Te interesa el arte?"
+            ],
+            [
+              "aburrir",
+              "набридати / викликати нудьгу",
+              "тип gustar",
+              "/abuˈriɾ/",
+              "Me aburren esos videojuegos."
+            ],
+            [
+              "odiar",
+              "ненавидіти",
+              "звичайне -ar",
+              "/oˈðjaɾ/",
+              "Odio los días grises."
+            ],
+            [
+              "madrugar",
+              "прокидатися рано",
+              "звичайне -ar",
+              "/maðɾuˈɣaɾ/",
+              "No me gusta nada madrugar."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        },
+        {
+          "headers": [
+            "Культура і дозвілля (ES)",
+            "Українською (UK)",
+            "Рід",
+            "Вимова (IPA)",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "el cine",
+              "кіно, кінотеатр",
+              "чол.",
+              "/el ˈθine/",
+              "Me gusta el cine español."
+            ],
+            [
+              "el teatro",
+              "театр",
+              "чол.",
+              "/el teˈatɾo/",
+              "Le encanta el teatro clásico."
+            ],
+            [
+              "la música",
+              "музика",
+              "жін.",
+              "/la ˈmusika/",
+              "Me encanta la música en directo."
+            ],
+            [
+              "la lectura",
+              "читання",
+              "жін.",
+              "/la lekˈtuɾa/",
+              "Me gusta bastante la lectura."
+            ],
+            [
+              "el deporte",
+              "спорт",
+              "чол.",
+              "/el deˈpoɾte/",
+              "¿Te gusta el deporte?"
+            ],
+            [
+              "el viaje",
+              "подорож, поїздка",
+              "чол.",
+              "/el ˈbjaxe/",
+              "Nos encantan los viajes cortos."
+            ],
+            [
+              "la cocina",
+              "кулінарія; кухня",
+              "жін.",
+              "/la koˈθina/",
+              "Le interesa la cocina española."
+            ],
+            [
+              "la fotografía",
+              "фотографія (мистецтво / знімок)",
+              "жін.",
+              "/la fotoɣɾaˈfia/",
+              "Me interesa la fotografía."
+            ],
+            [
+              "la serie",
+              "серіал",
+              "жін.",
+              "/la ˈseɾje/",
+              "Me gustan las series de misterio."
+            ],
+            [
+              "el videojuego",
+              "відеогра",
+              "чол.",
+              "/el biðeoˈxweɣo/",
+              "¿Os gustan los videojuegos?"
+            ],
+            [
+              "el arte",
+              "мистецтво",
+              "чол. (одн.)",
+              "/el ˈaɾte/",
+              "Nos interesa el arte moderno."
+            ],
+            [
+              "la naturaleza",
+              "природа",
+              "жін.",
+              "/la natuɾaˈleθa/",
+              "Me gusta caminar por la naturaleza."
+            ],
+            [
+              "la playa",
+              "пляж",
+              "жін.",
+              "/la ˈplaʝa/",
+              "En verano nos encanta la playa."
+            ],
+            [
+              "la montaña",
+              "гора, гори",
+              "жін.",
+              "/la monˈtaɲa/",
+              "Les gusta la montaña."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Наголос у «la fotografía» та рід «el arte»",
+        "body": "У слові <code>fotografía</code> тильда над <code>í</code> розриває дифтонг, тож наголошуємо саме «і»: <code>/fotoɣɾaˈfia/</code>. Слово <code>arte</code> в однині вживаємо з артиклем чоловічого роду: <code>Me interesa el arte clásico</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: На терасі в районі Реалехо (Гранада)",
+      "notes": [
+        "Клара й Давід спілкуються на сонячній терасі в історичному районі Реалехо в Гранаді. У діалозі природно поєднано всі чотири дієслова типу <code>gustar</code>, повну шкалу вподобань від <code>encantar</code> до <code>odiar</code>, а також контраст однини й множини.",
+        "Зверніть увагу на живу іспанську лексику: <code>Oye</code> («Слухай!» — неформальне привернення уваги), <code>sobre todo</code> («особливо»), <code>en cambio</code> («натомість») та зворотний інфінітив <code>levantarme</code> після <code>odio</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Clara",
+          "target": "¡Hola, David! ¡Qué buen tiempo hace hoy en Granada!",
+          "translation": "Привіт, Давіде! Яка чудова погода сьогодні в Гранаді!",
+          "note": "Оклична конструкція з <code>hacer buen tiempo</code> (Урок 22)."
+        },
+        {
+          "speaker": "David",
+          "target": "Sí, es un día perfecto. Oye, Clara, ¿te gusta vivir aquí?",
+          "translation": "Так, чудовий день. Слухай, Кларо, тобі подобається жити тут?",
+          "note": "<code>¿Te gusta + інфінітив?</code> — артикль перед інфінітивом не ставиться."
+        },
+        {
+          "speaker": "Clara",
+          "target": "¡Me encanta Granada! Me gustan la playa y la montaña, y aquí están cerca. ¿Y qué te gusta hacer los fines de semana?",
+          "translation": "Я обожнюю Гранаду! Мені подобаються і пляж, і гори, а тут вони близько. А що тобі подобається робити на вихідних?",
+          "note": "Перед містом <code>Granada</code> артикля немає; два іменники (<code>la playa y la montaña</code>) → множина <code>gustan</code>."
+        },
+        {
+          "speaker": "David",
+          "target": "Me gusta mucho el cine, sobre todo las películas divertidas. También me gustan las series españolas. ¿Te interesa el cine?",
+          "translation": "Мені дуже подобається кіно, особливо веселі фільми. Також мені подобаються іспанські серіали. Тебе цікавить кіно?",
+          "note": "Обов’язкові означені артиклі: <code>el cine</code>, <code>las series españolas</code>."
+        },
+        {
+          "speaker": "Clara",
+          "target": "Sí, me encantan el cine y el teatro. Además, me gusta caminar por la naturaleza y hacer fotos. Me interesa bastante la fotografía.",
+          "translation": "Так, я обожнюю кіно й театр. Крім того, мені подобається гуляти на природі й фотографувати. Мене досить цікавить фотографія.",
+          "note": "Два іменники (<code>el cine y el teatro</code>) → множина <code>encantan</code>; два інфінітиви (<code>caminar y hacer</code>) → однина <code>gusta</code>!"
+        },
+        {
+          "speaker": "David",
+          "target": "¡Qué bien! En cambio, no me gusta nada madrugar los sábados… ¡odio levantarme temprano el fin de semana!",
+          "translation": "Як чудово! Натомість мені зовсім не подобається вставати рано по суботах… Я ненавиджу прокидатися рано у вихідні!",
+          "note": "<code>no me gusta nada</code> (0%) і звичайне дієслово <code>odio</code> + зворотний інфінітив <code>levantarme</code>."
+        },
+        {
+          "speaker": "Clara",
+          "target": "¡Ja, ja! Normal. ¿Y los videojuegos? ¿Te interesan?",
+          "translation": "Ха-ха! Це нормально. А відеоігри? Вони тебе цікавлять?",
+          "note": "<code>los videojuegos</code> (множина) → <code>¿Te interesan?</code>."
+        },
+        {
+          "speaker": "David",
+          "target": "Un poco, pero a veces me aburren. Normalmente leo un buen libro o escucho música. Mi hermana Lucía es diferente: le encantan los videojuegos y el deporte.",
+          "translation": "Трохи, але іноді вони мені набридають. Зазвичай я читаю гарну книжку або слухаю музику. Моя сестра Лусія інша: вона обожнює відеоігри й спорт.",
+          "note": "Контекст <code>Mi hermana Lucía</code> пояснює займенник <code>le</code>; два іменники → множина <code>encantan</code>."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Чому «caminar y hacer» має «gusta», а «el cine y el teatro» — «encantan»?",
+        "body": "Перевірте це правило на репліці Клари: два інфінітиви сприймаються як єдина дія в однині (<code>Me gusta caminar y hacer fotos</code>), тоді як два іменники завжди утворюють множину (<code>Me encantan el cine y el teatro</code>)."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Афіша культурного центру в Гранаді та звертання на «os»",
+      "notes": [
+        "У міських культурних центрах (<code>centros culturales</code>) і студентських клубах Іспанії афіші та оголошення майже завжди звертаються до аудиторії неформально на <code>vosotros</code> — через займенник <code>os</code>: <code>¿Os gusta leer…?</code>, <code>¿Os interesa la cocina?</code>, <code>¿Os encantan el cine español y las series?</code>.",
+        "Гранада — одне з найулюбленіших студентських міст Іспанії. У районі Реалехо й центрі міста щотижня працюють клуби читання, кінопокази й кулінарні майстер-класи, а унікальна географія дозволяє за годину дістатися і гір Сьєрра-Невади (<code>la montaña</code>), і узбережжя Середземного моря (<code>la playa</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Клуб (Centro Cultural Realejo)",
+            "Оголошення іспанською (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Club de Lectura",
+              "¿Os gusta leer y hablar de libros? Nos reunimos los martes a las siete de la tarde en la biblioteca del barrio.",
+              "Вам подобається читати й обговорювати книжки? Ми зустрічаємося по вівторках о 19:00 у бібліотеці району."
+            ],
+            [
+              "Taller de Cocina Andaluza",
+              "¿Os interesa la cocina? Los jueves de seis a ocho cocinamos platos tradicionales y sencillos.",
+              "Вас цікавить кулінарія? По четвергах із шостої до восьмої ми готуємо традиційні й прості страви."
+            ],
+            [
+              "Grupo de Cine y Series",
+              "¿Os encantan el cine español y las series? Los viernes a las ocho y media vemos una película y tomamos un café juntos.",
+              "Ви обожнюєте іспанське кіно й серіали? По п’ятницях о 20:30 ми дивимося фільм і разом п’ємо каву."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Культура вільного часу в Гранаді",
+        "body": "Для іспанців дозвілля — це передусім спільне спілкування: навіть після перегляду фільму чи книжкового клубу група традиційно йде <code>tomar un café juntos</code> (разом випити кави й обговорити враження)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "me / te / le / nos / os / les",
+      "gusta / gustan",
+      "encanta / encantan",
+      "interesa / interesan",
+      "aburre / aburren",
+      "odiar",
+      "no … nada",
+      "el cine / el teatro",
+      "la fotografía / el arte",
+      "la playa / la montaña",
+      "madrugar"
+    ],
+    "gaps": [
+      {
+        "prompt": "¿___ el teatro clásico? (ти / gustar)",
+        "solution": "Te gusta",
+        "accepted": [
+          "Te gusta",
+          "te gusta"
+        ],
+        "hint": "Займенник для <code>tú</code> + форма однини для <code>el teatro clásico</code>.",
+        "explanation": "Підмет <code>el teatro clásico</code> стоїть в однині → <code>gusta</code>, а для <code>tú</code> вживаємо <code>te</code>: <code>¿Te gusta el teatro clásico?</code>"
+      },
+      {
+        "prompt": "___ viajar y visitar ciudades nuevas. (ми / encantar)",
+        "solution": "Nos encanta",
+        "accepted": [
+          "Nos encanta",
+          "nos encanta"
+        ],
+        "hint": "Згадайте правило для двох інфінітивів (<code>viajar y visitar</code>)!",
+        "explanation": "Два інфінітиви завжди вимагають однини <code>encanta</code>, а для «ми» беремо <code>nos</code>: <code>Nos encanta viajar y visitar ciudades nuevas.</code>"
+      },
+      {
+        "prompt": "Mis padres viven cerca del mar. ___ mucho la playa. (вони / gustar)",
+        "solution": "Les gusta",
+        "accepted": [
+          "Les gusta",
+          "les gusta"
+        ],
+        "hint": "Хто відчуває (вони = <code>les</code>), а що саме подобається (<code>la playa</code> = однина)?",
+        "explanation": "<code>Mis padres</code> → <code>les</code>, а підмет <code>la playa</code> в однині → <code>gusta</code>: <code>Les gusta mucho la playa.</code>"
+      },
+      {
+        "prompt": "Chicos, ¿___ los videojuegos? (ви, друзі / interesar)",
+        "solution": "os interesan",
+        "accepted": [
+          "os interesan",
+          "Os interesan"
+        ],
+        "hint": "Займенник для <code>vosotros</code> в Іспанії + множина для <code>los videojuegos</code>.",
+        "explanation": "Для <code>vosotros</code> займенник — <code>os</code>, а <code>los videojuegos</code> (множина) вимагає <code>interesan</code>: <code>¿os interesan los videojuegos?</code>"
+      },
+      {
+        "prompt": "A veces ___ las películas largas. (я / aburrir)",
+        "solution": "me aburren",
+        "accepted": [
+          "me aburren",
+          "Me aburren"
+        ],
+        "hint": "Займенник для <code>yo</code> + форма множини для <code>las películas largas</code>.",
+        "explanation": "Підмет <code>las películas largas</code> стоїть у множині → <code>aburren</code>, а для «я» вживаємо <code>me</code>: <code>A veces me aburren las películas largas.</code>"
+      },
+      {
+        "prompt": "___ el frío del invierno; prefiero el verano. (я / odiar)",
+        "solution": "Odio",
+        "accepted": [
+          "Odio",
+          "odio"
+        ],
+        "hint": "Пам’ятайте: <code>odiar</code> — звичайне правильне дієслово на <code>-ar</code>, а не модель <code>gustar</code>!",
+        "explanation": "<code>Odiar</code> відмінюється за особою як звичайне дієслово (<code>yo odio</code>), тому <code>me</code> не ставимо: <code>Odio el frío del invierno.</code>"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Мені подобається іспанська музика.",
+        "solution": "Me gusta la música española.",
+        "accepted": [
+          "Me gusta la música española."
+        ],
+        "hint": "Не забудьте обов’язковий означений артикль перед іменником <code>música</code>!",
+        "explanation": "Після <code>gustar</code> перед загальним іменником завжди ставимо артикль: <code>Me gusta la música española.</code>"
+      },
+      {
+        "prompt": "Мені дуже подобається кіно, але я ненавиджу довгі фільми.",
+        "solution": "Me gusta mucho el cine, pero odio las películas largas.",
+        "accepted": [
+          "Me gusta mucho el cine, pero odio las películas largas."
+        ],
+        "hint": "Для «дуже подобається» вжийте <code>gusta mucho</code>; <code>odiar</code> відмінюється як звичайне дієслово (<code>odio</code>).",
+        "explanation": "<code>Me gusta mucho el cine</code> (обов’язковий артикль <code>el</code>) + звичайне дієслово <code>odio las películas largas</code>."
+      },
+      {
+        "prompt": "Нам подобається готувати й подорожувати влітку.",
+        "solution": "Nos gusta cocinar y viajar en verano.",
+        "accepted": [
+          "Nos gusta cocinar y viajar en verano."
+        ],
+        "hint": "Два інфінітиви вимагають ОДНИНИ дієслова і не потребують артикля.",
+        "explanation": "Перед двома інфінітивами (<code>cocinar y viajar</code>) ставимо форму однини <code>gusta</code>: <code>Nos gusta cocinar y viajar en verano.</code>"
+      },
+      {
+        "prompt": "Я обожнюю пляж Малаги.",
+        "solution": "Me encanta la playa de Málaga.",
+        "accepted": [
+          "Me encanta la playa de Málaga."
+        ],
+        "hint": "Використайте <code>encantar</code> БЕЗ слова <code>mucho</code> та додайте артикль <code>la</code>.",
+        "explanation": "<code>Encantar</code> уже виражає максимум захоплення, тому <code>mucho</code> не додається: <code>Me encanta la playa de Málaga.</code>"
+      },
+      {
+        "prompt": "Вам (друзі) цікаві відеоігри?",
+        "solution": "¿Os interesan los videojuegos?",
+        "accepted": [
+          "¿Os interesan los videojuegos?"
+        ],
+        "hint": "Для друзів у множині в Іспанії — <code>os</code>; <code>los videojuegos</code> у множині.",
+        "explanation": "<code>Vosotros</code> → <code>os</code>, множина <code>los videojuegos</code> → <code>interesan</code> з обов’язковим артиклем <code>los</code>."
+      },
+      {
+        "prompt": "Мені зовсім не подобаються холод і дощ.",
+        "solution": "No me gustan nada el frío y la lluvia.",
+        "accepted": [
+          "No me gustan nada el frío y la lluvia."
+        ],
+        "hint": "<code>No</code> стоїть перед <code>me</code>, а два іменники (<code>el frío y la lluvia</code>) вимагають множини!",
+        "explanation": "Заперечення <code>No me gustan nada</code> узгоджується у множині з двома іменниками <code>el frío y la lluvia</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Дієслова типу GUSTAR та шкала вподобань",
+      "items": [
+        {
+          "term": "me / te / le / nos / os / les",
+          "meaning": "непрямі займенники: мені / тобі / йому, їй, Вам / нам / вам (Іспанія) / їм, Вам"
+        },
+        {
+          "term": "gusta / gustan",
+          "meaning": "подобається (+ одн. або 1+ інфінітивів) / подобаються (+ мн. або 2+ іменників)"
+        },
+        {
+          "term": "encanta / encantan",
+          "meaning": "обожнювати / дуже подобатися (НІКОЛИ з «mucho»!)"
+        },
+        {
+          "term": "interesa / interesan",
+          "meaning": "цікавити (¿Te interesa el arte? / ¿Os interesan los videojuegos?)"
+        },
+        {
+          "term": "aburre / aburren",
+          "meaning": "набридати / викликати нудьгу (Me aburren las películas largas.)"
+        },
+        {
+          "term": "gustar mucho / bastante / un poco",
+          "meaning": "дуже / досить / трохи подобатися"
+        },
+        {
+          "term": "no gustar mucho / no gustar nada",
+          "meaning": "не дуже / зовсім не подобатися («no» завжди перед займенником!)"
+        },
+        {
+          "term": "odiar (odio, odias, odia…)",
+          "meaning": "ненавидіти — звичайне дієслово на -ar, НЕ модель «gustar»!"
+        },
+        {
+          "term": "Me gusta el cine (обов’язковий артикль)",
+          "meaning": "загальні іменники після «gustar» завжди вживаються з el / la / los / las"
+        }
+      ]
+    },
+    {
+      "title": "Культура, мистецтво та дозвілля",
+      "items": [
+        {
+          "term": "el cine · el teatro · la serie",
+          "meaning": "кіно · театр · серіал"
+        },
+        {
+          "term": "la música · la lectura · el arte",
+          "meaning": "музика · читання · мистецтво (в однині чол. р.: el arte)"
+        },
+        {
+          "term": "la fotografía · la cocina · el videojuego",
+          "meaning": "фотографія · кулінарія / кухня · відеогра"
+        },
+        {
+          "term": "el deporte · el viaje",
+          "meaning": "спорт · подорож / поїздка"
+        },
+        {
+          "term": "la naturaleza · la playa · la montaña",
+          "meaning": "природа · пляж · гора / гори"
+        },
+        {
+          "term": "madrugar · sobre todo · en cambio",
+          "meaning": "рано прокидатися · особливо · натомість"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Заповніть пропуск (я): «___ mucho las series de misterio.»",
+      "options": [
+        "Me gustan",
+        "Me gusta",
+        "Yo gusto",
+        "Me gustas"
+      ],
+      "answer": 0,
+      "why": "Підмет <code>las series de misterio</code> стоїть у множині → <code>gustan</code>, займенник для «я» → <code>me</code>."
+    },
+    {
+      "prompt": "Оберіть правильний варіант (ми): «___ leer y escuchar música.»",
+      "options": [
+        "Nos gustan",
+        "Nos gusta",
+        "Nosotros gustamos",
+        "Nos gustamos"
+      ],
+      "answer": 1,
+      "why": "Два інфінітиви (<code>leer y escuchar</code>) завжди вимагають форми однини <code>gusta</code>, а для «ми» беремо <code>nos</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск (Mi primo Carlos): «No ___ el deporte y la naturaleza.»",
+      "options": [
+        "él aburre",
+        "le aburre",
+        "le aburren",
+        "les aburren"
+      ],
+      "answer": 2,
+      "why": "<code>Mi primo Carlos</code> → <code>le</code>, а два іменники (<code>el deporte y la naturaleza</code>) утворюють підмет у множині → <code>aburren</code>."
+    },
+    {
+      "prompt": "Яке речення побудоване БЕЗ граматичних помилок?",
+      "options": [
+        "Me encanta el cine español.",
+        "Me encanta mucho el cine español.",
+        "Me gusta cine español.",
+        "Yo gusto mucho el cine español."
+      ],
+      "answer": 0,
+      "why": "<code>Encantar</code> ніколи не поєднується з <code>mucho</code>, перед загальним іменником <code>cine</code> обов’язковий артикль <code>el</code>, а <code>yo gusto</code> — помилкова калька."
+    },
+    {
+      "prompt": "Оберіть правильний варіант (ви, друзі в Іспанії): «Chicos, ¿___ el arte moderno?»",
+      "options": [
+        "os interesan",
+        "os interesa",
+        "les interesa",
+        "vosotros interesáis"
+      ],
+      "answer": 1,
+      "why": "Для <code>vosotros</code> в Іспанії вживаємо <code>os</code>, а <code>el arte moderno</code> стоїть в однині → <code>os interesa</code>."
+    },
+    {
+      "prompt": "Оберіть правильний варіант («Я ненавиджу холод»): «___ el frío del invierno.»",
+      "options": [
+        "Me odia",
+        "Me odio",
+        "Odio",
+        "Me odian"
+      ],
+      "answer": 2,
+      "why": "<code>Odiar</code> — звичайне правильне дієслово на <code>-ar</code> (<code>odio, odias, odia…</code>), а <strong>НЕ</strong> дієслово типу <code>gustar</code>."
+    },
+    {
+      "prompt": "Де правильно стоїть заперечна частка «no»?",
+      "options": [
+        "Me no gusta nada madrugar.",
+        "No gusta me nada madrugar.",
+        "Me gusta no nada madrugar.",
+        "No me gusta nada madrugar."
+      ],
+      "answer": 3,
+      "why": "Заперечна частка <code>no</code> завжди стоїть безпосередньо перед непрямим займенником: <code>No me gusta nada madrugar.</code>"
+    }
+  ],
+  "mission": {
+    "title": "Мій профіль дозвілля для культурного клубу в Гранаді",
+    "prompt": "Ти записуєшся до культурного клубу в районі Реалехо (Гранада). Напиши короткий профіль про себе (6–7 речень) іспанською, а потім прочитай його вголос у природному темпі. Розкажи, що ти обожнюєш, що тебе цікавить, що тобі подобається робити на вихідних, а що тобі набридає або зовсім не подобається.",
+    "criteria": [
+      "Використано щонайменше 3 різні дієслова типу «gustar» (gustar, encantar, interesar, aburrir) у формах однини та множини.",
+      "Перед кожним загальним іменником після «gustar»-дієслів стоїть означений артикль (el, la, los, las), а перед інфінітивом(ами) дієслово стоїть в однині.",
+      "Включено щонайменше 1 заперечення («No me gusta nada…» або «Odio…») із правильним місцем частки «no» перед займенником.",
+      "Уникнено типових пасток «me encanta mucho», «yo gusto» та пропуску артиклів."
+    ]
+  }
+}

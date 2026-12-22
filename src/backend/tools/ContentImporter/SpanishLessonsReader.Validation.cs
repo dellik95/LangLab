@@ -30,6 +30,8 @@ public sealed partial class SpanishLessonsReader
         }
 
         Check(manifest.Courses is { Count: > 0 }, "$.courses");
+        foreach (var (mi, imageUrl) in (manifest.MediaLibraryImages ?? []).Index())
+            ValidateMedia(root, imageUrl, $"{CoursesManifestFileName} $.mediaLibraryImages[{mi}]");
         foreach (var (ci, course) in manifest.Courses!.Index())
         {
             var cp = $"$.courses[{ci}]";

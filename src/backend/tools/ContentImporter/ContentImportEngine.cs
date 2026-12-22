@@ -39,7 +39,7 @@ public sealed class ContentImportEngine(
             courses = await images.BindAsync(repository, courses, sourcePath, targetLanguage, now, cancellationToken);
             var plan = await new ContentImportPlanner(repository, now, publishImported)
                 .BuildAsync(courses, targetLanguage, cancellationToken);
-            images.Additions.RemoveAll(asset => !plan.ImageIds.Contains(asset.Id));
+            images.Additions.RemoveAll(asset => !plan.ImageIds.Contains(asset.Id) && !images.LibraryImageIds.Contains(asset.Id));
             LessonEnrichmentReport? enrichment = null;
             async Task StageAssets(CancellationToken ct)
             {

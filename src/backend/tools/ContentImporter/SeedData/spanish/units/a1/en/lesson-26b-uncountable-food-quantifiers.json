@@ -1,0 +1,562 @@
+{
+  "place": "Alicante, España",
+  "heroImage": "/images/cities/alicante.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Choose accurately between zero article (<code>bebo leche, como tomates</code>), indefinite articles (<code>como una manzana</code>), and mandatory definite articles after <code>gustar/encantar/odiar</code> (<code>me encanta el queso</code>).",
+    "Use the special feminine noun <code>el agua</code> accurately with adjectives and quantifiers (<code>el agua fría</code>, <code>mucha agua</code>, <code>poca agua</code>, <code>las aguas</code>).",
+    "Agree variable quantifiers <code>mucho/a/os/as</code> and <code>poco/a/os/as</code> (without <code>de</code>) and use invariable <code>un poco de</code>, <code>algo de</code>, and double-negation <code>no … nada de</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "Countable vs. Uncountable Foods: Zero Article vs. un/una & el/la",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-paella-kitchen.webp",
+        "caption": "Everyday Spanish kitchen ingredients: mastering articles and food quantifiers",
+        "altText": "Spanish kitchen counter with fresh vegetables, rice, and ingredients for cooking"
+      },
+      "notes": [
+        "When talking about food and drinks, Spanish distinguishes clearly between uncountable substances (<code>agua, leche, pan, queso, carne, pescado, arroz, café, azúcar, sal, fruta</code>) and countable items (<code>manzana, naranja, plátano, huevo, tomate, patata</code>). Whenever you refer to an unspecified amount of an uncountable food or plural countable items after everyday action verbs (<code>comer, beber, tomar, comprar, necesitar, querer, hay</code>), Spanish uses <strong>NO</strong> article at all: <code>Bebo agua</code>, <code>Como pan con queso</code>, <code>En la nevera hay leche, huevos y tomates</code>.",
+        "A single countable food item requires the indefinite article <code>un</code> or <code>una</code> (or a number): <code>Como una manzana</code>, <code>Desayuno un plátano y dos huevos</code>. Drinks also become countable when referring to one individual serving (cup, glass, or bottle): <code>Tomo café</code> (I drink coffee in general) vs <code>Tomo un café solo</code> (I'm having an espresso), <code>Quiero una cerveza</code> (I want a beer). Just like English 'fruit', <code>la fruta</code> works as a singular uncountable collective noun: <code>Como fruta</code>.",
+        "<strong>Watch the critical mirror contrast with English:</strong> after verbs of liking such as <code>gustar, encantar</code>, and <code>odiar</code>, English omits 'the' in general statements ('I like coffee'), whereas Spanish <mark>ALWAYS</mark> requires the definite article <code>el / la / los / las</code>: <code>Me gusta el café</code>, <code>Me encanta el queso</code>, <code>Me encantan las patatas</code>. You also use the definite article when pointing to a specific known item right here: <code>La leche está en la nevera</code>, <code>El pan está en la mesa</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Situation",
+            "Uncountable Nouns (Singular)",
+            "Countable Nouns (Singular / Plural)"
+          ],
+          "rows": [
+            [
+              "Unspecified quantity (comer, beber, tomar, comprar, hay)",
+              "Zero article (Ø): Como pan. / Bebo agua. / Hay arroz.",
+              "Singular with un/una: Como una manzana. · Plural with Ø: Como manzanas. / Hay huevos."
+            ],
+            [
+              "Likes & dislikes (gustar, encantar, odiar)",
+              "Always el / la: Me gusta el pan. / Me encanta el queso.",
+              "Always los / las: Me gustan las manzanas. / Odio los tomates."
+            ],
+            [
+              "Specific known item right here (estar)",
+              "Definite el / la: La leche está en la nevera.",
+              "Definite el / la / los / las: Los huevos están en la cocina."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me gusta mucho el queso, pero hoy no como queso.",
+          "I really like cheese, but today I am not eating cheese.",
+          "",
+          ""
+        ],
+        [
+          "Normalmente como una naranja después de comer.",
+          "I normally eat an orange after lunch.",
+          "",
+          ""
+        ],
+        [
+          "En la nevera hay leche, huevos y tomates.",
+          "In the fridge there is milk, eggs, and tomatoes.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Check the Contrast: gustar vs. comer / beber / hay",
+        "body": "Say <code>Me encanta el café</code> (with <code>el</code>!), but <code>Por la mañana bebo café</code> (zero article) and <code>Quiero un café solo</code> (one serving). Never omit <code>un/una</code> before a single countable item: <code>Como una manzana</code>."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Special Exception: The Feminine Noun el agua (el agua fría)",
+      "notes": [
+        "The noun <code>agua</code> (water) is <strong>FEMININE</strong>! In the singular, it takes the definite article <code>el</code> instead of <code>la</code> purely for a phonetic reason — to avoid two clashing stressed <code>/a/</code> sounds (<code>la agua</code> → <code>el agua</code>).",
+        "However, this phonetic adjustment applies <em>only</em> to the singular article itself: every adjective, quantifier, and plural article remains <strong>feminine</strong>! Always say <code>el agua fría</code> (cold water), <code>mucha agua</code> (a lot of water), <code>poca agua</code> (little water), <code>esta agua</code> (this water), and in the plural <code>las aguas</code>.",
+        "Alongside <code>el agua</code>, keep three other tricky uncountable genders clear: at A1, learn <code>el azúcar</code> (sugar) as masculine (<code>mucho azúcar</code>, <code>poco azúcar</code>), while <code>la leche</code> (milk) and <code>la sal</code> (salt) are feminine (<code>mucha leche</code>, <code>poca sal</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Structure",
+            "Correct (ES)",
+            "Common Mistake",
+            "Why?"
+          ],
+          "rows": [
+            [
+              "Definite article (sg.)",
+              "el agua",
+              "*la agua",
+              "Phonetic el before stressed /a/"
+            ],
+            [
+              "With an adjective (sg.)",
+              "el agua fría / el agua mineral",
+              "*el agua frío",
+              "agua is feminine, so the adjective takes -a!"
+            ],
+            [
+              "With quantifiers mucho / poco",
+              "mucha agua / poca agua",
+              "*mucho agua / *poco agua",
+              "Feminine agreement with no de"
+            ],
+            [
+              "In the plural",
+              "las aguas",
+              "*los aguas",
+              "No clash in plural: feminine las returns"
+            ],
+            [
+              "Compare: sugar (A1)",
+              "el azúcar · mucho azúcar",
+              "*la azúcar",
+              "At A1, use el azúcar as masculine"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En verano en Alicante bebemos mucha agua fría.",
+          "In summer in Alicante we drink a lot of cold water.",
+          "",
+          ""
+        ],
+        [
+          "¿Dónde está el agua fría? — Está en la nevera.",
+          "Where is the cold water? — It is in the fridge.",
+          "",
+          ""
+        ],
+        [
+          "Tomo poca agua por la noche, pero mucha agua por la mañana.",
+          "I drink little water at night, but a lot of water in the morning.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Golden Formula: el agua fría, mucha agua!",
+        "body": "Never let the singular <code>el</code> fool you! Always say <code>mucha agua fría</code> and <code>poca agua</code> — <mark>NEVER</mark> <code>*mucho agua frío</code>."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Food Quantifiers: mucho/a/os/as, poco/a/os/as, un poco de, algo de, nada de",
+      "notes": [
+        "To express approximate amounts of food and drink (a lot, little/few, a little, some, none at all), Spanish uses two clean groups of quantifiers. Group 1 consists of <strong>variable</strong> quantifiers <code>mucho/a/os/as</code> ('a lot of / much / many') and <code>poco/a/os/as</code> ('little / few'): they agree in gender and number with the noun and <mark>NEVER</mark> take <code>de</code>, even though English says 'a lot OF': <code>mucho arroz</code>, <code>mucha leche</code>, <code>mucha agua</code>, <code>muchos huevos</code>, <code>muchas naranjas</code>, <code>poco azúcar</code>, <code>poca sal</code>, <code>pocos tomates</code>, <code>pocas patatas</code>.",
+        "Group 2 consists of <strong>invariable</strong> expressions that <mark>ALWAYS</mark> require <code>de</code>: <code>un poco de</code> ('a little / a bit of'), <code>algo de</code> ('some / any' in statements and questions), and <code>nada de</code> ('no … at all / none' in negations). They pair with singular uncountable nouns with zero article and <mark>NEVER</mark> change for gender: <code>un poco de leche</code>, <code>un poco de sal</code>, <code>¿Hay algo de queso?</code>, <code>No como nada de carne</code>.",
+        "Watch three essential rules. First, English avoids double negatives ('I eat no meat'), whereas Spanish REQUIRES <code>no</code> before the verb when <code>nada de</code> follows it: <code>No tomo nada de azúcar</code> (never <code>*Tomo nada de azúcar</code>). Second, <code>un poco de</code> never changes to <code>*una poca de</code> and is never used with plural countable nouns (never say <code>*un poco de patatas</code> — say <code>patatas</code> or <code>pocas patatas</code>). Third, distinguish <code>un poco + adjective</code> (no <code>de</code>: <code>El café está un poco frío</code>) from <code>un poco de + noun</code> (with <code>de</code>: <code>Quiero un poco de café</code>).",
+        "Notice the nuance between <code>poco/poca</code> and <code>un poco de</code>: <code>Hay poca leche</code> means there is very little milk left (almost run out — negative feel), whereas <code>Hay un poco de leche</code> means there is a little milk (enough for a coffee — positive feel)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Quantifier",
+            "English",
+            "Usage Rule",
+            "Examples (ES)"
+          ],
+          "rows": [
+            [
+              "mucho / mucha",
+              "a lot of / much",
+              "Variable, no de · singular uncountable",
+              "mucho arroz, mucha leche, mucha agua"
+            ],
+            [
+              "muchos / muchas",
+              "many / a lot of",
+              "Variable, no de · plural countable",
+              "muchos huevos, muchas naranjas"
+            ],
+            [
+              "poco / poca",
+              "little / not much",
+              "Variable, no de · singular uncountable",
+              "poco azúcar, poca sal, poca carne"
+            ],
+            [
+              "pocos / pocas",
+              "few / not many",
+              "Variable, no de · plural countable",
+              "pocos plátanos, pocas patatas"
+            ],
+            [
+              "un poco de",
+              "a little / a bit of",
+              "Invariable, with de · singular uncountable",
+              "un poco de queso, un poco de leche, un poco de sal"
+            ],
+            [
+              "algo de",
+              "some / any",
+              "Invariable, with de · questions & statements",
+              "¿Hay algo de pan? · Quiero algo de fruta."
+            ],
+            [
+              "no … nada de",
+              "no … at all / none",
+              "Invariable, with de + mandatory no before verb",
+              "No bebo nada de vino. · No como nada de carne."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Tomo el café con un poco de leche y nada de azúcar.",
+          "I drink coffee with a little milk and no sugar at all.",
+          "",
+          ""
+        ],
+        [
+          "Hay poca leche y pocos huevos en la nevera.",
+          "There is little milk and few eggs in the fridge.",
+          "",
+          ""
+        ],
+        [
+          "¿Tienes algo de pan? Tengo mucha hambre.",
+          "Do you have any bread? I'm very hungry.",
+          "",
+          ""
+        ],
+        [
+          "Mi hermana no come nada de carne, pero come mucho pescado.",
+          "My sister doesn't eat any meat at all, but she eats a lot of fish.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "un poco de Never Changes — and mucho/poco Never Take de!",
+        "body": "Even before feminine nouns (<code>leche, sal, agua</code>), always say <code>un poco de leche</code>, <code>un poco de sal</code>, <code>un poco de agua</code> — <mark>NEVER</mark> <code>*una poca de</code>. Conversely, never add <code>de</code> after <code>mucho/poco</code>: <code>mucha agua</code>, <code>poca sal</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Kitchen Dialogue & Blog Snippet: Checking the Fridge & Carmen's Diet",
+      "notes": [
+        "Read this short kitchen check-in between Sofía and Maksym followed by two lines from Carmen's family food blog. Track the live grammar: zero article (<code>hay pan, tomates y queso</code>), <code>el agua fría / mucha agua</code>, invariable <code>un poco de / algo de / no… nada de</code>, and <code>poco/poca</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Maksym",
+          "target": "Sofía, ¿hay algo de pan y queso en la cocina? Tengo mucha hambre.",
+          "translation": "Sofía, is there any bread and cheese in the kitchen? I'm very hungry.",
+          "note": "Question with invariable <code>algo de</code> + bare uncountable nouns."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Sí, hay pan en la mesa, pero en la nevera hay poca leche y pocos huevos. ¿Quieres un poco de leche en tu café?",
+          "translation": "Yes, there is bread on the table, but in the fridge there is little milk and few eggs. Do you want a little milk in your coffee?",
+          "note": "Contrast <code>poca leche</code> (f., barely enough) vs <code>un poco de leche</code> (a bit of)."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "No, gracias. No tomo nada de leche ni azúcar en el café. Pero bebo mucha agua fría todos los días.",
+          "translation": "No, thanks. I don't take any milk or sugar at all in my coffee. But I drink a lot of cold water every day.",
+          "note": "Double negation <code>no … nada de</code> + feminine <code>mucha agua fría</code>!"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "El agua fría está en la nevera. A mí me encanta el queso, pero hoy solo tomo una naranja y un poco de jamón.",
+          "translation": "The cold water is in the fridge. I love cheese, but today I'm just having an orange and a little cured ham.",
+          "note": "<code>el agua fría</code> (specific item + f.), <code>me encanta el queso</code> (with <code>el</code>!), <code>una naranja</code> (1 item)."
+        },
+        {
+          "speaker": "Carmen (Blog — Lunch)",
+          "target": "En nuestra casa comemos arroz, pollo o pescado con ensalada y un poco de aceite de oliva y poca sal.",
+          "translation": "In our home we eat rice, chicken, or fish with salad, a little olive oil, and little salt.",
+          "note": "Bare <code>arroz, pollo, pescado</code> + <code>un poco de aceite</code> + <code>poca sal</code> (f.)."
+        },
+        {
+          "speaker": "Carmen (Blog — Drinks)",
+          "target": "En casa bebemos mucha agua, poco vino y no bebemos nada de refrescos. ¡Nos gusta mucho la comida mediterránea!",
+          "translation": "At home we drink a lot of water, little wine, and no soft drinks at all. We really like Mediterranean food!",
+          "note": "Quantifier trio: <code>mucha agua</code>, <code>poco vino</code>, <code>no … nada de refrescos</code>."
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Live Grammar in Action",
+        "body": "Every core rule works side by side: <code>hay poca leche</code> vs <code>un poco de leche</code>, feminine <code>el agua fría / mucha agua</code>, zero-article <code>comemos arroz</code> vs <code>me encanta el queso</code>, and double negation <code>no tomo nada de azúcar</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el agua fría",
+      "mucha agua / poca agua",
+      "mucho azúcar / poca sal",
+      "muchos huevos / pocas patatas",
+      "un poco de leche",
+      "un poco de aceite de oliva",
+      "algo de pan",
+      "algo de queso",
+      "no … nada de carne",
+      "no … nada de azúcar",
+      "bebo leche / como pan",
+      "me encanta el queso"
+    ],
+    "gaps": [
+      {
+        "prompt": "Yo no como ___ carne porque prefiero el pescado y las verduras. (none at all)",
+        "solution": "nada de",
+        "hint": "Double negation with the invariable quantifier plus <code>de</code>.",
+        "explanation": "The pattern <code>no + verb + nada de + uncountable noun</code> expresses 'no … at all' and never changes for gender."
+      },
+      {
+        "prompt": "¿Quieres ___ leche en tu café solo? (a little)",
+        "solution": "un poco de",
+        "accepted": [
+          "algo de"
+        ],
+        "hint": "Use the invariable quantifier with <code>de</code> (even before feminine <code>leche</code>!).",
+        "explanation": "<code>un poco de</code> never changes to <code>*una poca de</code> and always requires <code>de</code> before a noun: <code>un poco de leche</code>."
+      },
+      {
+        "prompt": "En verano en Alicante bebemos ___ agua fría. (a lot of)",
+        "solution": "mucha",
+        "hint": "Remember the grammatical gender of <code>el agua</code> and that <code>mucho</code> takes no <code>de</code>.",
+        "explanation": "<code>agua</code> is feminine singular, so the agreeing quantifier is <code>mucha</code>: <code>mucha agua fría</code> (no <code>de</code>!)."
+      },
+      {
+        "prompt": "¿Hay ___ queso en la nevera? Tengo hambre. (some / any)",
+        "solution": "algo de",
+        "accepted": [
+          "un poco de"
+        ],
+        "hint": "Invariable quantifier with <code>de</code> used naturally in 'Is there any…?' questions.",
+        "explanation": "<code>algo de</code> sounds very natural when asking if there is some/any of an uncountable food (<code>un poco de</code> is also accepted)."
+      },
+      {
+        "prompt": "En mi ensalada siempre pongo ___ sal y mucho aceite de oliva. (little)",
+        "solution": "poca",
+        "hint": "<code>la sal</code> is feminine singular; use the variable quantifier for 'little' without <code>de</code>.",
+        "explanation": "<code>la sal</code> is feminine singular, so 'little salt' is <code>poca sal</code> (never add <code>de</code>!)."
+      },
+      {
+        "prompt": "Por la mañana como ___ manzana y bebo agua fría. (an apple)",
+        "solution": "una",
+        "hint": "A single countable feminine fruit (<code>manzana</code>) requires the indefinite article.",
+        "explanation": "Singular countable foods take <code>un/una</code>: <code>una manzana</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Every day I drink a lot of cold water.",
+        "solution": "Todos los días bebo mucha agua fría.",
+        "accepted": [
+          "Bebo mucha agua fría todos los días.",
+          "Todos los días bebo mucha agua fría"
+        ],
+        "hint": "Make both the quantifier and adjective feminine to agree with <code>agua</code> (and no <code>de</code>!).",
+        "explanation": "<code>agua</code> is feminine: <code>mucha agua fría</code>; unspecified amounts after <code>beber</code> take zero article."
+      },
+      {
+        "prompt": "I love cheese, but today I am not eating cheese.",
+        "solution": "Me encanta el queso, pero hoy no como queso.",
+        "accepted": [
+          "Me encanta el queso pero hoy no como queso.",
+          "Me encanta el queso, pero hoy no como queso"
+        ],
+        "hint": "<code>encantar</code> requires the definite article, whereas <code>comer</code> takes zero article!",
+        "explanation": "Classic contrast: <code>Me encanta el queso</code> (with <code>el</code>) vs <code>no como queso</code> (zero article)."
+      },
+      {
+        "prompt": "I want a little milk and no sugar at all.",
+        "solution": "Quiero un poco de leche y nada de azúcar.",
+        "accepted": [
+          "Quiero un poco de leche y nada de azúcar"
+        ],
+        "hint": "Both quantifiers are invariable and require the preposition <code>de</code>.",
+        "explanation": "Invariable <code>un poco de leche</code> and <code>nada de azúcar</code> (keep the tilde on <code>azúcar</code>)."
+      },
+      {
+        "prompt": "In the fridge there is milk, eggs, and tomatoes.",
+        "solution": "En la nevera hay leche, huevos y tomates.",
+        "accepted": [
+          "Hay leche, huevos y tomates en la nevera.",
+          "En la nevera hay leche, huevos y tomates"
+        ],
+        "hint": "After <code>hay</code>, singular uncountable and plural countable foods take no article.",
+        "explanation": "<code>hay</code> never takes definite articles: <code>hay leche, huevos y tomates</code>."
+      },
+      {
+        "prompt": "In the fridge there is little milk and few eggs.",
+        "solution": "En la nevera hay poca leche y pocos huevos.",
+        "accepted": [
+          "Hay poca leche y pocos huevos en la nevera.",
+          "En la nevera hay poca leche y pocos huevos"
+        ],
+        "hint": "Agree <code>poco/a/os/as</code> in gender and number: <code>la leche</code> (f. sg.), <code>los huevos</code> (m. pl.) — without <code>de</code>!",
+        "explanation": "<code>poca leche</code> (f. sg.) and <code>pocos huevos</code> (m. pl.) never take <code>de</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Food Articles & Feminine el agua",
+      "items": [
+        {
+          "term": "Ø (zero article)",
+          "meaning": "unspecified amount after comer, beber, tomar, comprar, hay (bebo agua, hay huevos)"
+        },
+        {
+          "term": "un / una",
+          "meaning": "one countable food item or 1 serving of a drink (una manzana, un café solo)"
+        },
+        {
+          "term": "el / la / los / las",
+          "meaning": "always after gustar/encantar/odiar, or for a specific known item with estar"
+        },
+        {
+          "term": "el agua fría · mucha agua · las aguas",
+          "meaning": "agua is FEMININE (el is only phonetic in singular!)"
+        },
+        {
+          "term": "el azúcar (mucho azúcar) · la sal (poca sal)",
+          "meaning": "sugar is masculine at A1; salt and milk are feminine"
+        }
+      ]
+    },
+    {
+      "title": "Food Quantifiers",
+      "items": [
+        {
+          "term": "mucho / mucha / muchos / muchas",
+          "meaning": "a lot of / much / many (agrees in gender & number, NO de!)"
+        },
+        {
+          "term": "poco / poca / pocos / pocas",
+          "meaning": "little / few (agrees in gender & number, NO de!)"
+        },
+        {
+          "term": "un poco de + singular uncountable",
+          "meaning": "a little / a bit of (invariable, ALWAYS with de: un poco de leche)"
+        },
+        {
+          "term": "algo de + singular uncountable",
+          "meaning": "some / any (invariable, with de; natural in questions: ¿Hay algo de pan?)"
+        },
+        {
+          "term": "no … nada de + singular uncountable",
+          "meaning": "no … at all / none (invariable, with de + mandatory no before verb!)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the right option for: 'Todos los días bebo ___ agua y ___ té.'",
+      "options": [
+        "el / el",
+        "Ø / Ø (no article)",
+        "un / una",
+        "la / el"
+      ],
+      "answer": 1,
+      "why": "After <code>beber</code>, unspecified amounts of uncountable liquids take zero article: <code>bebo agua y té</code>."
+    },
+    {
+      "prompt": "Complete the sentence: 'Por la tarde normalmente como ___ manzana o ___ plátano.'",
+      "options": [
+        "Ø / Ø",
+        "la / el",
+        "una / un",
+        "unas / unos"
+      ],
+      "answer": 2,
+      "why": "Singular countable foods take the indefinite article matching their gender: <code>una manzana</code> (f.) and <code>un plátano</code> (m.)."
+    },
+    {
+      "prompt": "Which option is correct after verbs of liking: 'A mí me encanta ___ queso y me gustan mucho ___ patatas.'?",
+      "options": [
+        "Ø / Ø",
+        "un / unas",
+        "el / las",
+        "la / los"
+      ],
+      "answer": 2,
+      "why": "After <code>gustar</code> and <code>encantar</code>, definite articles are always mandatory: <code>el queso</code> (m. sg.) and <code>las patatas</code> (f. pl.)."
+    },
+    {
+      "prompt": "How do you correctly say 'In summer we always drink a lot of very cold water'?",
+      "options": [
+        "En verano siempre bebemos mucho agua muy frío.",
+        "En verano siempre bebemos mucha agua muy fría.",
+        "En verano siempre bebemos el agua muy frío.",
+        "En verano siempre bebemos un agua muy fría."
+      ],
+      "answer": 1,
+      "why": "<code>agua</code> is a feminine noun (<code>el</code> is only phonetic in singular), so both quantifier and adjective stay feminine: <code>mucha agua muy fría</code>."
+    },
+    {
+      "prompt": "Choose the correct Spanish phrase for 'a little salt':",
+      "options": [
+        "una poca de sal",
+        "un poco sal",
+        "un poco de sal",
+        "poca de sal"
+      ],
+      "answer": 2,
+      "why": "<code>un poco de</code> is completely invariable (even before feminine <code>sal</code>!) and always requires <code>de</code> before a noun."
+    },
+    {
+      "prompt": "Choose the grammatically correct double-negation sentence for 'I don't drink any wine at all':",
+      "options": [
+        "Bebo nada de vino.",
+        "No bebo nada vino.",
+        "No bebo nada de vino.",
+        "No bebo nada del vino."
+      ],
+      "answer": 2,
+      "why": "Spanish requires mandatory double negation <code>no + verb + nada de + bare uncountable noun</code>: <code>No bebo nada de vino.</code>"
+    },
+    {
+      "prompt": "What is the difference between 'Hay poca leche' and 'Hay un poco de leche'?",
+      "options": [
+        "There is no difference; they are exact synonyms",
+        "poca leche means barely enough / almost out, while un poco de leche means a small sufficient amount",
+        "un poco de leche is only used in negative sentences",
+        "poca leche means 'a lot of milk'"
+      ],
+      "answer": 1,
+      "why": "<code>poco/poca</code> has a negative nuance of scarcity ('too little'), while <code>un poco de</code> has a positive nuance ('a bit, enough')."
+    }
+  ],
+  "mission": {
+    "title": "Fridge Check & My Eating Habits",
+    "prompt": "Write a short note (6–7 sentences) and read it aloud: describe what is in your fridge right now (what you have a lot of, little of, and none of), how much cold water, coffee, sugar, or salt you have daily, and contrast one food you love with what you are eating today.",
+    "criteria": [
+      "Demonstrates the article contrast: zero article after hay/comer/beber, un/una before a single countable item, and el/la/los/las after gustar/encantar.",
+      "Accurately uses the feminine noun el agua with an agreeing adjective or quantifier (e.g., el agua fría or mucha agua).",
+      "Uses at least 4 different quantifiers: variable mucho/a/os/as, variable poco/a/os/as, invariable un poco de or algo de, and double-negation no … nada de."
+    ]
+  }
+}

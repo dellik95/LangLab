@@ -1,0 +1,624 @@
+{
+  "place": "Segovia, España",
+  "heroImage": "/images/cities/segovia.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Choose appropriately between definite (<code>el, la, los, las</code>) and indefinite (<code>un, una, unos, unas</code>) articles based on gender, number, and specificity.",
+    "Apply the mandatory contractions <code>de + el = del</code> and <code>a + el = al</code> automatically while keeping <code>de / a</code> separate before <code>la, los, las</code>.",
+    "Accurately distinguish the accented subject pronoun <code>él</code> ('he') from the unaccented definite article <code>el</code> ('the') in writing.",
+    "Read real Spanish signs with <code>AL</code> and <code>DEL</code> and complete the Module 02 lobby introduction at a Madrid language school."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Definite (el / la / los / las) vs. Indefinite (un / una / unos / unas) Articles",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Articles and AL / DEL signs appear on every street corner across Spain",
+        "altText": "Spanish plaza with street signs, books, and historic city architecture"
+      },
+      "notes": [
+        "Articles are small determiners before most Spanish nouns that show gender, number, and specificity. Unlike English 'the' (one invariable word), Spanish articles always match the noun's gender and number.",
+        "<strong>Definite articles</strong> (<code>artículos determinados</code>: <code>el, la, los, las</code> = 'the') point to a <strong>specific, known, or identified</strong> noun: <code>el profesor de la clase</code> ('the teacher of the class'), <code>el mapa de Madrid</code> ('the map of Madrid'), <code>los libros de la clase</code>. <strong>Indefinite articles</strong> (<code>artículos indeterminados</code>: <code>un, una, unos, unas</code> = 'a / an / some') introduce a noun for the <strong>first time</strong> or as one of many: <code>Madrid es una ciudad de España</code>, <code>No es un problema</code>, <code>Sofía es una amiga de Polonia</code>. In the plural, <code>unos / unas</code> means 'some / a few': <code>unos lápices</code> ('some pencils'), <code>unas fotos</code> ('some photos').",
+        "<strong>Preview bridge to Lesson 07:</strong> singular countable nouns require an article in Spanish (<code>Ucrania es un país</code>, <code>Madrid es una ciudad</code>). One key exception coming up next: stating someone's profession in general after <code>ser</code> drops <code>un / una</code> (<code>Soy profesor</code>, never <em>*Soy un profesor</em>), whereas identifying a specific person takes a definite article naturally (<code>Él es el profesor de la clase</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Gender & Number",
+            "Definite (specific)",
+            "Indefinite (new / general)",
+            "Example (ES)"
+          ],
+          "rows": [
+            [
+              "Masculine sg. (m. sg.)",
+              "el",
+              "un",
+              "el libro / un libro · el mapa / un mapa"
+            ],
+            [
+              "Feminine sg. (f. sg.)",
+              "la",
+              "una",
+              "la ciudad / una ciudad · la foto / una foto"
+            ],
+            [
+              "Masculine pl. (m. pl.)",
+              "los",
+              "unos (some)",
+              "los lápices / unos lápices"
+            ],
+            [
+              "Feminine pl. (f. pl.)",
+              "las",
+              "unas (some)",
+              "las fotos / unas fotos"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Madrid es una ciudad de España.",
+          "Madrid is a city in Spain. (One of many → una)",
+          "",
+          "/maˈðɾið es ˈu.na θjuˈðað de esˈpa.ɲa/"
+        ],
+        [
+          "No es un problema.",
+          "It is not a problem. (el problema is masculine → un)",
+          "",
+          "/no es um pɾoˈβle.ma/"
+        ],
+        [
+          "Son unos lápices y unas fotos.",
+          "They are some pencils and some photos. (unos / unas = some)",
+          "",
+          "/son ˈu.nos ˈla.pi.θes i ˈu.nas ˈfo.tos/"
+        ],
+        [
+          "Es el mapa de Madrid y son los libros de la clase.",
+          "It is the map of Madrid and they are the class books. (Specific → el / los)",
+          "",
+          "/es el ˈma.pa ðe maˈðɾið i son los ˈli.βɾos de la ˈkla.se/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Quick Choice: el / la or un / una?",
+        "body": "Introducing something for the first time or as one of many → <code>un / una</code> (plural 'some' → <code>unos / unas</code>). Referring to a specific, known, or specified item → <code>el / la / los / las</code>."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Mandatory Contractions del / al & the él vs. el Contrast",
+      "notes": [
+        "<p>Spanish has <strong>ONLY TWO</strong> mandatory preposition + article contractions, and both occur <mark>ONLY</mark> with masculine singular <code>el</code>:</p><ol><li><code>de + el = del</code> ('of the / from the': <code>el mapa del hotel</code>, <code>el amigo del profesor</code>, <code>el teléfono del café</code>)</li><li><code>a + el = al</code> ('to the': <code>Entrada al hotel</code>, <code>Acceso al café</code>, <code>De la estación al hotel</code>).</li></ol><p>Leaving <em>*de el</em> or <em>*a el</em> uncontracted is a clear error! And <mark>NEVER</mark> contract before <code>la, los, las</code>: <code>de la ciudad</code>, <code>de los profesores</code>, <code>de las calles</code>, <code>a la estación</code>.</p>",
+        "<strong>Two smart non-contraction exceptions:</strong> do <strong>not</strong> contract when <code>El</code> is part of an official proper name (<code>Soy de El Salvador</code>), and never contract <code>de</code> with the accented subject pronoun <code>él</code> ('he'): <code>el libro de él</code> ('his book').",
+        "<strong>Diacritic contrast <code>él</code> vs. <code>el</code>:</strong> <code>él</code> (<strong>WITH TILDE</strong>, even when capitalized — <code>Él</code>!) is the subject pronoun 'he', while <code>el</code> (<mark>NO TILDE</mark>!) is the masculine singular definite article 'the'. Both often sit right next to each other: <code>Él es el profesor de la clase.</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Preposition + Article",
+            "Result (ES)",
+            "Example",
+            "Rule"
+          ],
+          "rows": [
+            [
+              "de + el (m. sg.)",
+              "del",
+              "el mapa del hotel · el amigo del profesor",
+              "Mandatory contraction!"
+            ],
+            [
+              "a + el (m. sg.)",
+              "al",
+              "Entrada al hotel · Acceso al café",
+              "Mandatory contraction!"
+            ],
+            [
+              "de / a + la (f. sg.)",
+              "de la · a la",
+              "de la ciudad · a la estación",
+              "No contraction!"
+            ],
+            [
+              "de / a + los / las (pl.)",
+              "de los · de las · a los · a las",
+              "de los estudiantes · de las calles",
+              "Never contract in the plural!"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        },
+        {
+          "headers": [
+            "Word (ES)",
+            "Part of Speech",
+            "Tilde",
+            "Example"
+          ],
+          "rows": [
+            [
+              "él / Él",
+              "Subject pronoun ('he')",
+              "ALWAYS with a tilde!",
+              "Él es Javier. · El libro de él."
+            ],
+            [
+              "el / El",
+              "Definite article ('the', m. sg.)",
+              "NO tilde",
+              "Él es el profesor de la clase."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Él es el profesor de la clase.",
+          "He is the teacher of the class. (Contrast Él vs. el)",
+          "",
+          "/el es el pɾo.feˈsoɾ de la ˈkla.se/"
+        ],
+        [
+          "Ella es la amiga del profesor.",
+          "She is the teacher's friend. (de + el = del)",
+          "",
+          "/ˈe.ʝa es la aˈmi.ɣa ðel pɾo.feˈsoɾ/"
+        ],
+        [
+          "De la estación al hotel.",
+          "From the station to the hotel. (de la uncontracted + a + el = al)",
+          "",
+          "/de la es.taˈθjon al oˈtel/"
+        ],
+        [
+          "Soy de El Salvador. · Es el libro de él.",
+          "I'm from El Salvador. · It's his book. (Both non-contraction exceptions)",
+          "",
+          "/soi de el sal.βaˈðoɾ · es el ˈli.βɾo ðe el/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Remember: 'Él' ≠ 'el' & 'del / al' Only with 'el'",
+        "body": "In <code>Él es el amigo del profesor</code>, both rules shine together: accented <code>Él</code> = 'He', unaccented <code>el</code> = 'the', and <code>de + el profesor</code> automatically contracts to <code>del profesor</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: At a Language School in Madrid",
+      "notes": [
+        "This classroom dialogue brings all of Module 02 together: introductions, origin, the <code>Él es el profesor</code> contrast, definite vs. indefinite articles (<code>una amiga, una foto, unos lápices, un problema</code>), and contractions (<code>del profesor, del hotel, al hotel</code>).",
+        "The preposition <code>para</code> ('for') appears in context here as a fixed word; the full <code>por / para</code> contrast is taught later in the course."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Carlos",
+          "target": "¡Buenos días, Olena! Él es Javier. Él es el profesor de la clase.",
+          "translation": "Good morning, Olena! This is Javier. He is the teacher of the class.",
+          "note": "<code>Él</code> (He) vs. <code>el</code> (the); <code>de la clase</code> does not contract."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Hola, Javier! Encantada. Soy Olena, soy de Ucrania.",
+          "translation": "Hi, Javier! Pleased to meet you. I'm Olena, I'm from Ukraine.",
+          "note": "Spiral review of Lessons 04–05."
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Hola, Olena! Mucho gusto. ¿Y ella? ¿Quién es?",
+          "translation": "Hi, Olena! Nice to meet you. And her? Who is she?",
+          "note": "Singular <code>¿Quién es?</code> for one person."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Ella es Sofía. Es una amiga de Polonia.",
+          "translation": "She is Sofía. She is a friend from Poland.",
+          "note": "Indefinite <code>una amiga</code> introduces a new person."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Encantado, Sofía. ¡Mira! Es el mapa de Madrid y es una foto de la ciudad.",
+          "translation": "Pleased to meet you, Sofía. Look! This is the map of Madrid and a photo of the city.",
+          "note": "Specific map (<code>el mapa</code>) vs. one photo of many (<code>una foto</code>)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Qué bien! ¿Y los libros? ¿Son los libros del profesor?",
+          "translation": "How nice! And the books? Are they the teacher's books?",
+          "note": "Mandatory contraction <code>de + el profesor = del profesor</code>."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Sí, son los libros de la clase y son unos lápices para los estudiantes.",
+          "translation": "Yes, they are the class books and some pencils for the students.",
+          "note": "<code>unos lápices</code> = 'some pencils' (indefinite plural)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Perdón, ¿el hotel?",
+          "translation": "Excuse me, the hotel?",
+          "note": "Natural quick follow-up."
+        },
+        {
+          "speaker": "Javier",
+          "target": "No es un problema. Es el mapa del hotel: de la estación al hotel.",
+          "translation": "It's not a problem. Here is the hotel map: from the station to the hotel.",
+          "note": "<code>un problema</code> (m.), <code>del hotel</code> (<code>de + el</code>), <code>de la estación</code> (no contraction), <code>al hotel</code> (<code>a + el</code>)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Muchas gracias. ¡Vale!",
+          "translation": "Thank you very much. Okay!",
+          "note": "Everyday Spain agreement <code>¡Vale!</code> from Lesson 03."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Track Definite vs. Indefinite Articles in Context",
+        "body": "First mentions use indefinite articles — <code>una amiga</code>, <code>una foto</code>, <code>unos lápices</code> ('some pencils'). Specific, identified items use definite articles — <code>el profesor</code>, <code>el mapa del hotel</code>, <code>los libros de la clase</code>."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Information Card & Real Signs in Spain (AL / DEL)",
+      "notes": [
+        "On real street signs, hotel entrances, cafés, and language schools across Spain, <code>del</code> and <code>al</code> appear everywhere! Read this <em>Escuela Sol — Madrid</em> welcome card: '<code>¡Bienvenidos!</code> <code>Madrid es una ciudad de España. Los profesores de la escuela son Javier y Carmen. Él es el profesor de la clase A y ella es la profesora de la clase B. Los estudiantes son de Ucrania, Polonia, Italia, Francia e Inglaterra. Guía del día: el mapa de la ciudad, el teléfono del hotel, las calles y las estaciones.</code>'",
+        "<p>Spot three live grammar details in that card:</p><ol><li><code>Los profesores</code> uses masculine plural for a mixed pair (Javier and Carmen)</li><li><code>Francia e Inglaterra</code> applies <code>y → e</code> before <code>Inglaterra</code></li><li><code>Guía del día</code> ('Guide of the day') combines the masculine exception <code>el día</code> with <code>de + el = del</code>!</li></ol>",
+        "Look at the authentic signs below: whenever the noun is masculine singular (<code>el hotel, el café, el día</code>), the preposition contracts to <code>al / del</code>. Whenever the noun is feminine (<code>la estación, la calle, la universidad</code>), prepositions stay separate (<code>DE LA</code>, <code>A LA</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Real Sign in Spain (ES)",
+            "English (EN)",
+            "Grammar Breakdown"
+          ],
+          "rows": [
+            [
+              "ENTRADA AL HOTEL",
+              "ENTRANCE TO THE HOTEL",
+              "a + el hotel = al hotel (mandatory contraction)"
+            ],
+            [
+              "ACCESO AL CAFÉ",
+              "ACCESS TO THE CAFÉ",
+              "a + el café = al café (mandatory contraction)"
+            ],
+            [
+              "MENÚ DEL DÍA",
+              "DAILY SET MENU (MENU OF THE DAY)",
+              "de + el día = del día (el día is masculine!)"
+            ],
+            [
+              "DE LA ESTACIÓN AL HOTEL",
+              "FROM THE STATION TO THE HOTEL",
+              "de la (uncontracted, f.) + a + el = al (m.)"
+            ],
+            [
+              "DE LA UNIVERSIDAD A LA CALLE SOL",
+              "FROM THE UNIVERSITY TO SOL STREET",
+              "both nouns feminine → no contraction"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Guía del día: el mapa de la ciudad y el teléfono del hotel.",
+          "Guide of the day: the city map and the hotel phone.",
+          "",
+          "/ˈɡi.a ðel ˈdi.a el ˈma.pa ðe la θjuˈðað i el teˈle.fo.no ðel oˈtel/"
+        ],
+        [
+          "Los profesores de la escuela son Javier y Carmen.",
+          "The teachers of the school are Javier and Carmen. (Mixed plural)",
+          "",
+          "/los pɾo.feˈso.ɾes de la esˈkwe.la son xaˈβjeɾ i ˈkaɾ.men/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Street Signs as a Live Gender Coach",
+        "body": "Walking around Spain, signs with <code>AL</code> (<code>Acceso al metro</code>, <code>Entrada al museo</code>) and <code>DEL</code> (<code>Menú del día</code>, <code>Mapa del centro</code>) instantly tell you that the following noun is masculine singular!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el / la / los / las",
+      "un / una / unos / unas",
+      "del (de + el)",
+      "al (a + el)",
+      "él vs. el",
+      "de la",
+      "a la",
+      "de los",
+      "entrada al hotel",
+      "menú del día"
+    ],
+    "gaps": [
+      {
+        "prompt": "___ es el amigo de Marta. (He is Marta's friend: él or el)",
+        "solution": "Él",
+        "accepted": [
+          "Él"
+        ],
+        "hint": "The subject pronoun 'He' requires a tilde even when capitalized.",
+        "explanation": "Accented <code>Él</code> means 'He', while unaccented <code>el</code> is the definite article before <code>amigo</code>."
+      },
+      {
+        "prompt": "Es el mapa ___ hotel. (the map of the hotel: de + el)",
+        "solution": "del",
+        "accepted": [
+          "del"
+        ],
+        "hint": "Contract the preposition <code>de</code> with masculine singular <code>el</code>.",
+        "explanation": "<code>de</code> + <code>el</code> always contracts to <code>del</code>: <code>el mapa del hotel</code>."
+      },
+      {
+        "prompt": "Es una foto ___ ciudad de Sevilla. (a photo of the city of Seville)",
+        "solution": "de la",
+        "accepted": [
+          "de la"
+        ],
+        "hint": "<code>ciudad</code> is feminine (<code>-dad</code>) — does <code>de</code> contract with <code>la</code>?",
+        "explanation": "There is never a contraction before <code>la</code>: <code>de la ciudad</code>."
+      },
+      {
+        "prompt": "Sign: Entrada ___ café. (Entrance to the café: a + el)",
+        "solution": "al",
+        "accepted": [
+          "al"
+        ],
+        "hint": "<code>el café</code> is masculine singular; contract <code>a + el</code>.",
+        "explanation": "<code>a</code> + <code>el</code> always contracts to <code>al</code>: <code>Entrada al café</code>."
+      },
+      {
+        "prompt": "Sign: De la universidad ___ estación. (From the university to the station)",
+        "solution": "a la",
+        "accepted": [
+          "a la"
+        ],
+        "hint": "<code>la estación</code> is feminine (<code>-ción</code>).",
+        "explanation": "Never contract before feminine <code>la</code>: <code>a la estación</code>."
+      },
+      {
+        "prompt": "Son los libros ___ estudiantes. (the students' books: de + los)",
+        "solution": "de los",
+        "accepted": [
+          "de los"
+        ],
+        "hint": "Do not contract before plural <code>los</code>.",
+        "explanation": "<code>del</code> works only with singular <code>el</code>; plural <code>los</code> stays separate: <code>de los estudiantes</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "It is not a problem.",
+        "solution": "No es un problema.",
+        "accepted": [
+          "No es un problema.",
+          "No es un problema"
+        ],
+        "hint": "Watch the gender of <code>problema</code> (masculine exception) and indefinite article <code>un</code>.",
+        "explanation": "<code>el problema</code> is masculine, and a general statement takes the indefinite article: <code>No es un problema.</code>"
+      },
+      {
+        "prompt": "He is the teacher of the class.",
+        "solution": "Él es el profesor de la clase.",
+        "accepted": [
+          "Él es el profesor de la clase.",
+          "Él es el profesor de la clase"
+        ],
+        "hint": "Contrast <code>Él</code> (with tilde) vs. <code>el</code> (no tilde) + <code>de la clase</code>.",
+        "explanation": "Accented <code>Él</code> = 'He', unaccented <code>el</code> = 'the', and <code>la clase</code> is feminine (<code>de la clase</code>)."
+      },
+      {
+        "prompt": "It is the photo of the hotel.",
+        "solution": "Es la foto del hotel.",
+        "accepted": [
+          "Es la foto del hotel.",
+          "Es una foto del hotel.",
+          "Es la foto del hotel",
+          "Es una foto del hotel"
+        ],
+        "hint": "<code>la foto</code> is a feminine exception, and <code>de + el hotel = del hotel</code>.",
+        "explanation": "<code>la foto</code> is feminine (from <code>fotografía</code>), and <code>de + el hotel</code> contracts to <code>del hotel</code>."
+      },
+      {
+        "prompt": "Madrid is a city in Spain.",
+        "solution": "Madrid es una ciudad de España.",
+        "accepted": [
+          "Madrid es una ciudad de España.",
+          "Madrid es una ciudad de España"
+        ],
+        "hint": "Suffix <code>-dad</code> → feminine; singular countable nouns require <code>una</code>.",
+        "explanation": "Singular countable nouns require an article in Spanish: <code>Madrid es una ciudad de España.</code>"
+      },
+      {
+        "prompt": "From the station to the hotel.",
+        "solution": "De la estación al hotel.",
+        "accepted": [
+          "De la estación al hotel.",
+          "De la estación al hotel"
+        ],
+        "hint": "<code>de la</code> (feminine, no contraction) + <code>a + el = al</code> (masculine).",
+        "explanation": "<code>la estación</code> is feminine (<code>de la estación</code>), while <code>a + el hotel</code> contracts to <code>al hotel</code>."
+      },
+      {
+        "prompt": "They are some pencils and some photos.",
+        "solution": "Son unos lápices y unas fotos.",
+        "accepted": [
+          "Son unos lápices y unas fotos.",
+          "Son unos lápices y unas fotos"
+        ],
+        "hint": "'Some' → <code>unos / unas</code>; <code>lápiz → lápices</code>, <code>la foto → unas fotos</code>.",
+        "explanation": "Plural <code>unos / unas</code> translates 'some'; <code>lápiz</code> changes <code>-z → -ces</code> (<code>unos lápices</code>) and <code>foto</code> stays feminine (<code>unas fotos</code>)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Definite & Indefinite Articles",
+      "items": [
+        {
+          "term": "el / la / los / las",
+          "meaning": "definite articles ('the' — specific, known, or identified noun)"
+        },
+        {
+          "term": "un / una",
+          "meaning": "singular indefinite articles ('a / an' — first mention / one of many)"
+        },
+        {
+          "term": "unos / unas",
+          "meaning": "plural indefinite articles ('some / a few'): unos lápices, unas fotos"
+        },
+        {
+          "term": "Madrid es una ciudad · Ucrania es un país",
+          "meaning": "singular countable nouns require an article"
+        },
+        {
+          "term": "Él es el profesor vs Soy profesor",
+          "meaning": "specific person takes el; general profession after ser drops un/una (covered in L07)"
+        }
+      ]
+    },
+    {
+      "title": "Contractions del / al, él vs. el & Signs",
+      "items": [
+        {
+          "term": "de + el = del",
+          "meaning": "mandatory contraction: el mapa del hotel, menú del día"
+        },
+        {
+          "term": "a + el = al",
+          "meaning": "mandatory contraction: Entrada al hotel, Acceso al café"
+        },
+        {
+          "term": "de la · a la · de los · de las",
+          "meaning": "NEVER contract before la, los, or las!"
+        },
+        {
+          "term": "Soy de El Salvador · el libro de él",
+          "meaning": "no contraction with proper name El or accented pronoun él"
+        },
+        {
+          "term": "él / Él (with tilde) vs el (no tilde)",
+          "meaning": "pronoun 'he' vs article 'the': Él es el profesor."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the correct sentence showing the 'él' vs. 'el' contrast:",
+      "options": [
+        "El es el profesor.",
+        "Él es él profesor.",
+        "El es él profesor.",
+        "Él es el profesor."
+      ],
+      "answer": 3,
+      "why": "The pronoun <code>Él</code> ('He') requires a tilde even when capitalized, whereas the definite article <code>el</code> ('the') takes no tilde."
+    },
+    {
+      "prompt": "How do you say 'the map of the day'?",
+      "options": [
+        "la mapa de la día",
+        "el mapa de el día",
+        "el mapa del día",
+        "el mapa al día"
+      ],
+      "answer": 2,
+      "why": "Both <code>el mapa</code> and <code>el día</code> are masculine exceptions, and <code>de + el</code> must contract to <code>del</code>: <code>el mapa del día</code>."
+    },
+    {
+      "prompt": "Choose the accurate pair of signs ('Entrance to the café' and 'Entrance to the station'):",
+      "options": [
+        "Entrada a el café · Entrada al estación",
+        "Entrada al café · Entrada a la estación",
+        "Entrada del café · Entrada de la estación",
+        "Entrada al café · Entrada al estación"
+      ],
+      "answer": 1,
+      "why": "<code>a + el café = al café</code> (mandatory contraction), while <code>estación</code> is feminine (<code>la estación</code>), so <code>a la estación</code> never contracts."
+    },
+    {
+      "prompt": "Which phrase correctly combines 'de' with plural 'los profesores'?",
+      "options": [
+        "los libros de los profesores",
+        "los libros dels profesores",
+        "los libros del profesores",
+        "los libros de el profesores"
+      ],
+      "answer": 0,
+      "why": "The contraction <code>del</code> works <strong>only</strong> with singular <code>el</code>; before plural <code>los</code>, the preposition stays separate: <code>de los profesores</code>."
+    },
+    {
+      "prompt": "Choose the natural first-mention sentence ('Sofía is a friend from Poland'):",
+      "options": [
+        "Sofía es el amiga de Polonia.",
+        "Sofía es una amiga de Polonia.",
+        "Sofía es un amiga de Polonia.",
+        "Sofía es unas amiga de Polonia."
+      ],
+      "answer": 1,
+      "why": "Introducing a female friend for the first time uses the feminine singular indefinite article <code>una</code>: <code>Sofía es una amiga de Polonia.</code>"
+    },
+    {
+      "prompt": "What does 'unos lápices' mean?",
+      "options": [
+        "one pencil",
+        "the teacher's specific pencils",
+        "some / a few pencils",
+        "from the pencil"
+      ],
+      "answer": 2,
+      "why": "Plural indefinite articles <code>unos / unas</code> mean 'some / a few': <code>unos lápices</code>."
+    },
+    {
+      "prompt": "In which case does 'de' NEVER contract to 'del'?",
+      "options": [
+        "Before el hotel (el mapa ___ hotel)",
+        "Before el profesor (la amiga ___ profesor)",
+        "Before el día (menú ___ día)",
+        "Before the proper name El Salvador or accented pronoun él (Soy de El Salvador · el libro de él)"
+      ],
+      "answer": 3,
+      "why": "<code>de</code> never contracts with <code>El</code> inside an official proper name (<code>de El Salvador</code>) or with the accented subject pronoun <code>él</code> (<code>de él</code>)."
+    }
+  ],
+  "mission": {
+    "title": "Module 02 Capstone: Madrid Language School Lobby Presentation",
+    "prompt": "<p>Imagine introducing yourself in the lobby of a Madrid language school. Write <strong>6 sentences in Spanish</strong> (and read them aloud!) combining all of Module 02 (Lessons 04–06):</p><ol><li>a greeting + your first name and surname (<code>Me llamo…, Me apellido…</code>)</li><li>where you are from (<code>Soy de…</code>) + a negative correction (<code>No soy de…</code>)</li><li>introducing a friend or teacher using the <code>Él vs. el</code> contrast (<code>Él es… Él es el profesor / el amigo de…</code>)</li><li>a pairing triggering <code>y → e</code></li><li>naming two items with definite/indefinite articles, a gender exception or plural, and <code>del / al</code> (<code>Es el mapa del hotel, Son unas fotos… / unos lápices…</code>)</li><li>a question to two classmates in Madrid (<code>¿Cómo os llamáis? / ¿De dónde sois?</code>).</li></ol>",
+    "criteria": [
+      "Accurately uses 'Me llamo…', 'Me apellido…' (L04), 'Soy de…', 'No soy de…' (L05), and the y → e rule before i-/hi-.",
+      "Correctly distinguishes the accented pronoun 'Él' ('he') from the unaccented article 'el' ('the').",
+      "Uses definite (el/la/los/las) and indefinite (un/una/unos/unas) articles plus mandatory contractions 'del' and/or 'al' accurately (no contraction before la/los/las).",
+      "Addresses two classmates in Madrid with Spain's vosotros form ('¿Cómo os llamáis?', '¿De dónde sois?' with no tilde on sois)."
+    ]
+  }
+}

@@ -1,0 +1,678 @@
+{
+  "place": "Burgos, España",
+  "heroImage": "/images/cities/burgos.webp",
+  "estimatedMinutes": 25,
+  "xpReward": 60,
+  "objectives": [
+    "Застосовувати правило «чобітка» для всіх чотирьох груп дієслів зі зміною кореня (<code>e→ie</code>, <code>o→ue</code>, <code>e→i</code>, <code>u→ue</code>).",
+    "Зберігати незмінну основу у формах <code>nosotros/as</code> і <code>vosotros/as</code> для будь-якого дієслова зі зміною кореня (<code>queremos</code>, <code>podéis</code>, <code>pedimos</code>, <code>jugáis</code>).",
+    "Будувати модальні конструкції <code>querer / poder / preferir + інфінітив</code> і правильно питати ціну через <code>cuesta / cuestan</code>.",
+    "Вільно використовувати 14 базових дієслів зі зміною кореня у повсякденних розмовах про навчання, кафе й дім."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Дієслова зі зміною кореня: правило «чобітка»",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Правило «чобітка»: наголошена голосна основи змінюється в 4 особах, але ніколи в nosotros і vosotros",
+        "altText": "Ілюстрація іспанської площі для вивчення дієслів зі зміною кореня"
+      },
+      "notes": [
+        "У багатьох найпотрібніших іспанських дієсловах (хотіти, могти, спати, розуміти, замовляти, починати, повертатися, грати) особові закінчення в Presente залишаються на 100% правильними (<code>-ar</code>, <code>-er</code>, <code>-ir</code>), але змінюється наголошена голосна в корені. Є чотири типи зміни: <code>e → ie</code>, <code>o → ue</code>, <code>e → i</code> (тільки в дієсловах на <code>-ir</code>!) та <code>u → ue</code> (єдине таке дієслово — <code>jugar</code>). Один приклад ти вже знаєш із Уроку 8: <code>tener</code> → <code>tienes</code>, <code>tiene</code>, <code>tienen</code>, але <code>tenemos</code>, <code>tenéis</code>!",
+        "Зміна голосної відбувається лише в тих 4 особах, де наголос падає на корінь: <code>yo</code>, <code>tú</code>, <code>él/ella/usted</code> і <code>ellos/ellas/ustedes</code>. У формах <code>nosotros/as</code> та <code>vosotros/as</code> наголос переходить на закінчення, тому корінь <mark>НІКОЛИ</mark> не змінюється! Якщо обвести 4 змінені форми у таблиці, вийде контур чобітка (<em>la bota</em>) — звідси назва «правило чобітка».",
+        "Якщо в основі дві голосні <code>e</code> (як у <code>preferir</code> або <code>repetir</code>), змінюється <strong>остання</strong> голосна основи перед закінченням: <code>prefiero</code>, <code>repito</code> (не <code>*priefiero</code> і не <code>*ripito</code>). Після модальних дієслів <code>querer</code>, <code>poder</code> і <code>preferir</code> друге дієслово завжди стоїть в інфінітиві — відмінюємо тільки перше: <code>Quiero aprender español</code>, <code>¿Puedes hablar más despacio?</code>, <code>Preferimos cenar en casa</code>.",
+        "Дієслово <code>costar</code> (коштувати, <code>o → ue</code>) у побуті майже завжди вживається у 3-й особі однини (<code>cuesta</code> — для 1 предмета) або множини (<code>cuestan</code> — для 2+ предметів): <code>El café cuesta dos euros</code>, <code>Los libros cuestan veinte euros</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "e→ie: QUERER",
+            "o→ue: PODER",
+            "e→i: PEDIR",
+            "u→ue: JUGAR",
+            "У «чобітку»?"
+          ],
+          "rows": [
+            [
+              "yo",
+              "quiero",
+              "puedo",
+              "pido",
+              "juego",
+              "так (зміна)"
+            ],
+            [
+              "tú",
+              "quieres",
+              "puedes",
+              "pides",
+              "juegas",
+              "так (зміна)"
+            ],
+            [
+              "él / ella / usted",
+              "quiere",
+              "puede",
+              "pide",
+              "juega",
+              "так (зміна)"
+            ],
+            [
+              "nosotros / nosotras",
+              "queremos",
+              "podemos",
+              "pedimos",
+              "jugamos",
+              "НІ (без зміни!)"
+            ],
+            [
+              "vosotros / vosotras",
+              "queréis",
+              "podéis",
+              "pedís",
+              "jugáis",
+              "НІ (без зміни!)"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "quieren",
+              "pueden",
+              "piden",
+              "juegan",
+              "так (зміна)"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "headers": [
+            "Тип зміни",
+            "Цільові дієслова (14)",
+            "Форма yo",
+            "Форма nosotros (поза чобітком)"
+          ],
+          "rows": [
+            [
+              "e → ie (5)",
+              "querer, empezar, entender, preferir, cerrar",
+              "quiero, empiezo, entiendo, prefiero, cierro",
+              "queremos, empezamos, entendemos, preferimos, cerramos"
+            ],
+            [
+              "o → ue (5)",
+              "poder, dormir, volver, encontrar, costar",
+              "puedo, duermo, vuelvo, encuentro (cuesta)",
+              "podemos, dormimos, volvemos, encontramos"
+            ],
+            [
+              "e → i (3, лише -ir)",
+              "pedir, servir, repetir",
+              "pido, sirvo, repito",
+              "pedimos, servimos, repetimos"
+            ],
+            [
+              "u → ue (1)",
+              "jugar",
+              "juego",
+              "jugamos"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Quiero un café, pero mis amigos prefieren zumo.",
+          "Я хочу каву, але мої друзі віддають перевагу соку.",
+          "",
+          ""
+        ],
+        [
+          "¿Podéis repetir la pregunta, por favor? No entendemos bien.",
+          "Ви можете повторити запитання, будь ласка? Ми погано розуміємо.",
+          "",
+          ""
+        ],
+        [
+          "¿Cuánto cuesta el libro? — Cuesta quince euros.",
+          "Скільки коштує книжка? — Вона коштує п’ятнадцять євро.",
+          "",
+          ""
+        ],
+        [
+          "Mis hermanos duermen muy bien y vuelven a casa tranquilos.",
+          "Мої брати дуже добре сплять і спокійно повертаються додому.",
+          "",
+          ""
+        ],
+        [
+          "¿Cuánto cuestan los libros? — Cuestan treinta euros.",
+          "Скільки коштують книжки? — Вони коштують тридцять євро.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Nosotros і vosotros завжди поза «чобітком»",
+        "body": "Ніколи не змінюй корінь у <code>nosotros</code> і <code>vosotros</code>: правильно <code>nosotros queremos</code>, <code>vosotros podéis</code>, <code>nosotros dormimos</code>, <code>vosotros jugáis</code> (а не <code>*quieremos</code> чи <code>*puédéis</code>). І після <code>querer / poder / preferir</code> друге дієслово завжди в інфінітиві: <code>Quiero hablar español</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "14 ключових дієслів зі зміною кореня",
+      "notes": [
+        "Вивчай кожне дієслово одразу разом із позначкою типу зміни поруч з інфінітивом — так ти миттєво згадаєш потрібну голосну для форм усередині «чобітка».",
+        "Зверни увагу, що всі три дієслова групи <code>e → i</code> (<code>pedir</code>, <code>servir</code>, <code>repetir</code>) закінчуються на <code>-ir</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово (зміна)",
+            "Українська",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "querer (e→ie)",
+              "хотіти",
+              "/ke.ˈɾeɾ/",
+              "Quiero un café con leche."
+            ],
+            [
+              "empezar (e→ie)",
+              "починати",
+              "/em.pe.ˈθaɾ/",
+              "¿Cuándo empieza la clase?"
+            ],
+            [
+              "entender (e→ie)",
+              "розуміти",
+              "/en.ten.ˈdeɾ/",
+              "Entiendo casi todo."
+            ],
+            [
+              "preferir (e→ie)",
+              "віддавати перевагу",
+              "/pɾe.fe.ˈɾiɾ/",
+              "¿Prefieres té o café?"
+            ],
+            [
+              "cerrar (e→ie)",
+              "зачиняти",
+              "/θe.ˈraɾ/",
+              "El café cierra pronto."
+            ],
+            [
+              "poder (o→ue)",
+              "могти",
+              "/po.ˈðeɾ/",
+              "¿Puedes repetir, por favor?"
+            ],
+            [
+              "dormir (o→ue)",
+              "спати",
+              "/doɾ.ˈmiɾ/",
+              "Siempre duermo muy bien."
+            ],
+            [
+              "volver (o→ue)",
+              "повертатися",
+              "/bol.ˈβeɾ/",
+              "Volvemos a casa juntos."
+            ],
+            [
+              "encontrar (o→ue)",
+              "знаходити",
+              "/eŋ.kon.ˈtɾaɾ/",
+              "No encuentro mi móvil."
+            ],
+            [
+              "costar (o→ue)",
+              "коштувати",
+              "/kos.ˈtaɾ/",
+              "El libro cuesta diez euros."
+            ],
+            [
+              "pedir (e→i)",
+              "просити, замовляти",
+              "/pe.ˈðiɾ/",
+              "Siempre pido agua."
+            ],
+            [
+              "servir (e→i)",
+              "подавати, слугувати",
+              "/seɾ.ˈβiɾ/",
+              "Aquí sirven comida buena."
+            ],
+            [
+              "repetir (e→i)",
+              "повторювати",
+              "/re.pe.ˈtiɾ/",
+              "La profesora repite la frase."
+            ],
+            [
+              "jugar (u→ue)",
+              "грати",
+              "/xu.ˈɣaɾ/",
+              "Juego con mis primos."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Швидкий лайфхак для запам’ятовування",
+        "body": "Усі 4 групи діляться на прості пари: <code>querer / preferir</code> (хотіти / віддавати перевагу), <code>empezar / cerrar</code> (починати / зачиняти), <code>pedir / servir</code> (замовляти / подавати). Проговорюй уголос пару <code>yo</code> + <code>nosotros</code>: <code>pido — pedimos</code>, <code>puedo — podemos</code>, <code>juego — jugamos</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Кава й іспанська розмова в Бургосі",
+      "notes": [
+        "Ірина з України зустрілася з друзями Кармен і Дієго у затишному кафе в центрі Бургоса, щоб поспілкуватися й попрактикувати іспанську.",
+        "У цьому діалозі зібрано всі 4 групи правила «чобітка»: <code>e→i</code> (<code>pides</code>, <code>sirven</code>, <code>pido</code>, <code>repetir</code>), <code>e→ie</code> (<code>prefiero</code>, <code>entiendes</code>, <code>entiendo</code>, <code>empieza</code>, <code>cierra</code>, <code>quiero</code>), <code>o→ue</code> (<code>cuesta</code>, <code>cuestan</code>, <code>encuentro</code>, <code>puedes</code>, <code>podemos</code>, <code>volvemos</code>, <code>duermen</code>) та <code>u→ue</code> (<code>jugamos</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Carmen",
+          "target": "¡Hola, Iryna! ¿Qué pides? Aquí sirven un café muy bueno y zumo natural.",
+          "translation": "Привіт, Ірино! Що ти замовляєш? Тут подають дуже смачну каву та натуральний сік.",
+          "note": "<code>pedir (e→i)</code> → <code>pides</code>; <code>servir (e→i)</code> → <code>sirven</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Normalmente pido café con leche, pero hoy prefiero un zumo. ¿Cuánto cuesta el zumo aquí?",
+          "translation": "Зазвичай я замовляю каву з молоком, але сьогодні віддаю перевагу соку. Скільки тут коштує сік?",
+          "note": "<code>pido (e→i)</code>, <code>prefiero (e→ie)</code>, <code>cuesta (o→ue)</code> для одного предмета."
+        },
+        {
+          "speaker": "Diego",
+          "target": "El zumo cuesta tres euros, y el café y el pan cuestan cuatro euros. ¿Cuándo empieza tu clase de español?",
+          "translation": "Сік коштує три євро, а кава й хліб коштують чотири євро. Коли починається твоє заняття з іспанської?",
+          "note": "Контраст <code>cuesta</code> (однина) vs <code>cuestan</code> (множина); <code>empezar (e→ie)</code> → <code>empieza</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Empieza pronto, y la biblioteca cierra tarde. ¡Espera! No encuentro mi cuaderno en la mochila… ¡Ah, aquí está!",
+          "translation": "Воно починається скоро, а бібліотека зачиняється пізно. Зачекай! Я не знаходжу свій зошит у рюкзаку… А, ось він!",
+          "note": "<code>cerrar (e→ie)</code> → <code>cierra</code>; <code>encontrar (o→ue)</code> → <code>encuentro</code>."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "¿Y entiendes bien cuando hablamos en clase o en el café?",
+          "translation": "А ти добре розумієш, коли ми говоримо на занятті чи в кафе?",
+          "note": "<code>entender (e→ie)</code> → <code>entiendes</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Entiendo casi todo, pero cuando habláis rápido, a veces no entiendo nada y pido: «¿Puedes repetir, por favor?».",
+          "translation": "Я розумію майже все, але коли ви говорите швидко, іноді нічого не розумію і прошу: «Можеш повторити, будь ласка?».",
+          "note": "Подвійне заперечення <code>no entiendo nada</code>; модальне <code>puedes + repetir</code>."
+        },
+        {
+          "speaker": "Diego",
+          "target": "¡Claro! Nosotros siempre podemos hablar más despacio. Después volvemos a casa, cenamos y jugamos con mis primos.",
+          "translation": "Звісно! Ми завжди можемо говорити повільніше. Потім ми повертаємося додому, вечеряємо й граємо з моїми двоюрідними братами.",
+          "note": "Усі три форми <code>nosotros</code> поза «чобітком»: <code>podemos</code>, <code>volvemos</code>, <code>jugamos</code>!"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Qué bien! Yo quiero aprender muchas frases nuevas y hablar sin miedo. Mis compañeros nunca duermen poco antes de clase, y yo tampoco.",
+          "translation": "Як чудово! Я хочу вивчити багато нових фраз і говорити без страху. Мої одногрупники ніколи не сплять мало перед заняттям, і я теж.",
+          "note": "<code>quiero + aprender</code>; <code>dormir (o→ue)</code> → <code>duermen</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Фраза порятунку в Іспанії",
+        "body": "В Іспанії люди часто говорять швидко й емоційно. Фраза <code>¿Puedes repetir más despacio, por favor?</code> («Можеш повторити повільніше, будь ласка?») ідеально тренує модель <code>poder + інфінітив</code> і завжди допомагає в реальній розмові."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "ТОП-4 пастки правила «чобітка»",
+      "notes": [
+        "Щоб безпомилково відмінювати будь-яке дієслово зі зміною кореня, щоразу перевіряй 2 речі: <strong>чи належить особа до «чобітка»</strong> (<code>yo / tú / él / ellos</code> = зміна; <code>nosotros / vosotros</code> = без зміни) та <strong>чи є після нього друге дієслово</strong> (після <code>querer / poder / preferir</code> друге дієслово лишається в інфінітиві).",
+        "Переглянь 4 найтиповіші помилки на рівні A1 у таблиці нижче — уникаючи їх, ти автоматично звучатимеш грамотно."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Типова помилка (❌)",
+            "Правильно (✅)",
+            "Пояснення"
+          ],
+          "rows": [
+            [
+              "Nosotros quieremos / Vosotros puédéis",
+              "Nosotros queremos / Vosotros podéis",
+              "nosotros і vosotros завжди поза «чобітком»!"
+            ],
+            [
+              "Quiero hablo español.",
+              "Quiero hablar español.",
+              "Після querer/poder/preferir — лише інфінітив."
+            ],
+            [
+              "Yo priefiero / Yo ripito",
+              "Yo prefiero / Yo repito",
+              "Змінюємо ОСТАННЮ голосну e в основі."
+            ],
+            [
+              "¿Cuánto cuesta los libros?",
+              "¿Cuánto cuestan los libros?",
+              "Для 2+ предметів потрібна множина cuestan."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Nosotros queremos estudiar, pero ellos quieren descansar.",
+          "Ми хочемо вчитися, але вони хочуть відпочивати. (Контраст поза чобітком / у чобітку.)",
+          "",
+          ""
+        ],
+        [
+          "¿Vosotros entendéis esta palabra? — Sí, la profesora repite despacio.",
+          "Ви розумієте це слово? — Так, викладачка повторює повільно.",
+          "",
+          ""
+        ],
+        [
+          "Nosotros jugamos en casa, pero mis amigos juegan en el parque.",
+          "Ми граємо вдома, але мої друзі грають у парку. (jugamos vs juegan.)",
+          "",
+          ""
+        ],
+        [
+          "Preferimos comer aquí porque la comida cuesta poco.",
+          "Ми віддаємо перевагу обідати тут, бо їжа коштує недорого.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Алгоритм на 2 секунди",
+        "body": "<strong>Крок 1:</strong> Це <code>nosotros</code> чи <code>vosotros</code>? Якщо так — просто додай правильне закінчення без зміни кореня. <strong>Крок 2:</strong> Якщо це <code>yo / tú / él / ellos</code> — зміни наголошену голосну кореня (<code>e→ie</code>, <code>o→ue</code>, <code>e→i</code> або <code>u→ue</code>) і додай звичайне закінчення."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "querer",
+      "empezar",
+      "entender",
+      "preferir",
+      "cerrar",
+      "poder",
+      "dormir",
+      "volver",
+      "encontrar",
+      "costar",
+      "pedir",
+      "jugar"
+    ],
+    "gaps": [
+      {
+        "prompt": "Nosotros siempre (volver) ___ a casa tranquilos.",
+        "solution": "volvemos",
+        "accepted": [
+          "volvemos"
+        ],
+        "hint": "Згадай правило «чобітка»: чи змінюється корінь у <code>nosotros</code>?",
+        "explanation": "<code>nosotros</code> завжди поза «чобітком», тому основа <code>volv-</code> не змінюється: <code>volvemos</code>."
+      },
+      {
+        "prompt": "¿Cuánto (costar) ___ el café y el zumo?",
+        "solution": "cuestan",
+        "accepted": [
+          "cuestan"
+        ],
+        "hint": "<code>el café y el zumo</code> — два предмети (множина <code>ellos</code>), <code>costar (o→ue)</code> у «чобітку».",
+        "explanation": "Два предмети вимагають 3-ї особи множини зі зміною <code>o→ue</code>: <code>cuestan</code>."
+      },
+      {
+        "prompt": "Yo normalmente (pedir) ___ agua con gas en el café.",
+        "solution": "pido",
+        "accepted": [
+          "pido"
+        ],
+        "hint": "<code>pedir</code> належить до групи <code>e→i</code>, а форма <code>yo</code> — усередині «чобітка».",
+        "explanation": "У формі <code>yo</code> дієслово <code>pedir (e→i)</code> змінює <code>e</code> на <code>i</code>: <code>pido</code>."
+      },
+      {
+        "prompt": "¿Vosotros (poder) ___ repetir la pregunta, por favor?",
+        "solution": "podéis",
+        "accepted": [
+          "podéis"
+        ],
+        "hint": "Перевір, чи входить <code>vosotros</code> у «чобіток», і не забудь тильду в закінченні <code>-éis</code>.",
+        "explanation": "<code>vosotros</code> завжди поза «чобітком», тому основа <code>pod-</code> не змінюється: <code>podéis</code>."
+      },
+      {
+        "prompt": "La clase de español (empezar) ___ pronto.",
+        "solution": "empieza",
+        "accepted": [
+          "empieza"
+        ],
+        "hint": "<code>la clase</code> = <code>ella</code> (у «чобітку»); <code>empezar</code> має зміну <code>e→ie</code>.",
+        "explanation": "Для 3-ї особи однини <code>empezar (e→ie)</code> змінює другу <code>e</code> основи на <code>ie</code>: <code>empieza</code>."
+      },
+      {
+        "prompt": "Mis primos siempre (jugar) ___ en el parque.",
+        "solution": "juegan",
+        "accepted": [
+          "juegan"
+        ],
+        "hint": "<code>Mis primos</code> = <code>ellos</code> (у «чобітку»); <code>jugar</code> — єдине дієслово <code>u→ue</code>.",
+        "explanation": "У 3-й особі множини <code>jugar (u→ue)</code> переходить у <code>juegan</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я хочу вивчати іспанську.",
+        "solution": "Quiero aprender español.",
+        "accepted": [
+          "Quiero aprender español.",
+          "Yo quiero aprender español.",
+          "Quiero estudiar español.",
+          "Yo quiero estudiar español."
+        ],
+        "hint": "<code>querer (e→ie)</code> у формі <code>yo</code> + інфінітив другого дієслова.",
+        "explanation": "Після <code>quiero</code> друге дієслово стоїть в інфінітиві: <code>Quiero aprender español.</code>"
+      },
+      {
+        "prompt": "Ми віддаємо перевагу вечеряти вдома.",
+        "solution": "Preferimos cenar en casa.",
+        "accepted": [
+          "Preferimos cenar en casa.",
+          "Nosotros preferimos cenar en casa."
+        ],
+        "hint": "<code>preferir</code> у формі <code>nosotros</code> (поза «чобітком»!) + інфінітив <code>cenar</code>.",
+        "explanation": "У <code>nosotros</code> корінь не змінюється (<code>preferimos</code>), а друге дієслово лишається в інфінітиві: <code>Preferimos cenar en casa.</code>"
+      },
+      {
+        "prompt": "Ти можеш говорити повільніше, будь ласка?",
+        "solution": "¿Puedes hablar más despacio, por favor?",
+        "accepted": [
+          "¿Puedes hablar más despacio, por favor?",
+          "¿Puedes hablar más despacio por favor?"
+        ],
+        "hint": "<code>poder (o→ue)</code> для <code>tú</code> + інфінітив <code>hablar</code> + <code>más despacio</code>.",
+        "explanation": "У формі <code>tú</code> дієслово <code>poder</code> дає <code>puedes</code> + інфінітив: <code>¿Puedes hablar más despacio, por favor?</code>"
+      },
+      {
+        "prompt": "Скільки коштує книжка?",
+        "solution": "¿Cuánto cuesta el libro?",
+        "accepted": [
+          "¿Cuánto cuesta el libro?"
+        ],
+        "hint": "Питальне слово <code>¿Cuánto?</code> (з тильдою) + <code>costar (o→ue)</code> в однині.",
+        "explanation": "Для одного предмета <code>costar (o→ue)</code> вживається у 3-й особі однини: <code>¿Cuánto cuesta el libro?</code>"
+      },
+      {
+        "prompt": "Я не знаходжу свій мобільний телефон.",
+        "solution": "No encuentro mi móvil.",
+        "accepted": [
+          "No encuentro mi móvil.",
+          "Yo no encuentro mi móvil."
+        ],
+        "hint": "<code>encontrar (o→ue)</code> у формі <code>yo</code> + іспанське слово <code>móvil</code>.",
+        "explanation": "<code>encontrar (o→ue)</code> у формі <code>yo</code> має вигляд <code>encuentro</code>: <code>No encuentro mi móvil.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "4 групи зміни кореня («чобіток»)",
+      "items": [
+        {
+          "term": "querer / preferir (e→ie)",
+          "meaning": "хотіти (quiero) / віддавати перевагу (prefiero)"
+        },
+        {
+          "term": "empezar / entender / cerrar (e→ie)",
+          "meaning": "починати / розуміти / зачиняти"
+        },
+        {
+          "term": "poder / dormir (o→ue)",
+          "meaning": "могти (puedo) / спати (duermo)"
+        },
+        {
+          "term": "volver / encontrar / costar (o→ue)",
+          "meaning": "повертатися / знаходити / коштувати (cuesta/cuestan)"
+        },
+        {
+          "term": "pedir / servir / repetir (e→i)",
+          "meaning": "просити, замовляти / подавати / повторювати"
+        },
+        {
+          "term": "jugar (u→ue)",
+          "meaning": "грати (juego, але jugamos / jugáis)"
+        }
+      ]
+    },
+    {
+      "title": "Золоті правила «чобітка»",
+      "items": [
+        {
+          "term": "nosotros / vosotros поза «чобітком»",
+          "meaning": "корінь ніколи не змінюється (queremos, podéis, pedimos, jugáis)"
+        },
+        {
+          "term": "querer / poder / preferir + інфінітив",
+          "meaning": "відмінюємо лише перше дієслово (Quiero aprender español)"
+        },
+        {
+          "term": "preferir → prefiero / repetir → repito",
+          "meaning": "змінюється остання голосна e в основі"
+        },
+        {
+          "term": "¿Cuánto cuesta…? / ¿Cuánto cuestan…?",
+          "meaning": "скільки коштує (1 предмет) / скільки коштують (2+ предмети)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Обери правильну форму дієслова entender (e→ie): Nosotros ___ muy bien el español.",
+      "options": [
+        "entiendemos",
+        "entendemos",
+        "entienden",
+        "entendéis"
+      ],
+      "answer": 1,
+      "why": "<code>nosotros</code> завжди поза «чобітком», тому голосна кореня не змінюється: <code>entendemos</code>."
+    },
+    {
+      "prompt": "Обери правильну форму дієслова pedir (e→i): Yo siempre ___ agua en el café.",
+      "options": [
+        "pedo",
+        "piedo",
+        "pido",
+        "pides"
+      ],
+      "answer": 2,
+      "why": "<code>pedir</code> належить до групи <code>e→i</code>, а підмет <code>yo</code> знаходиться всередині «чобітка»: <code>pido</code>."
+    },
+    {
+      "prompt": "Обери правильну форму дієслова poder (o→ue): ¿Vosotros ___ hablar más despacio?",
+      "options": [
+        "puédéis",
+        "pueden",
+        "podemos",
+        "podéis"
+      ],
+      "answer": 3,
+      "why": "<code>vosotros</code> поза «чобітком», тому основа <code>pod-</code> залишається без зміни + закінчення <code>-éis</code>: <code>podéis</code>."
+    },
+    {
+      "prompt": "Обери правильну форму дієслова dormir (o→ue): Mis primos ___ muy bien en casa.",
+      "options": [
+        "dormen",
+        "duermen",
+        "durmen",
+        "duermís"
+      ],
+      "answer": 1,
+      "why": "<code>Mis primos</code> = <code>ellos</code> (усередині «чобітка»), тому <code>o</code> переходить у <code>ue</code>: <code>duermen</code>."
+    },
+    {
+      "prompt": "Обери правильну пару форм для jugar (u→ue): Nosotros ___ en casa, pero tú ___ en el parque.",
+      "options": [
+        "jugamos / juegas",
+        "juegamos / juegas",
+        "jugamos / jugas",
+        "juegamos / jugas"
+      ],
+      "answer": 0,
+      "why": "<code>nosotros</code> поза «чобітком» (<code>jugamos</code>), а <code>tú</code> всередині «чобітка» (<code>juegas</code>)."
+    },
+    {
+      "prompt": "Яке речення побудовано граматично правильно?",
+      "options": [
+        "Queremos estudiamos español aquí.",
+        "Quieremos estudiar español aquí.",
+        "Queremos estudiar español aquí.",
+        "Quiere estudiar español nosotros."
+      ],
+      "answer": 2,
+      "why": "У <code>nosotros</code> корінь не змінюється (<code>queremos</code>), а друге дієслово після <code>querer</code> стоїть в інфінітиві (<code>estudiar</code>)."
+    }
+  ],
+  "mission": {
+    "title": "Мій день із дієсловами «чобітка»",
+    "prompt": "Напиши короткий зв’язний абзац (5–6 речень) про свої вподобання в кафе, навчання та щоденні звички, а потім прочитай його вголос. Поєднай щонайменше по одному дієслову з трьох різних груп зміни кореня (<code>e→ie</code>, <code>o→ue</code>, <code>e→i</code> або <code>u→ue</code>) і додай принаймні одну форму <code>nosotros</code> або <code>vosotros</code> поза «чобітком».",
+    "criteria": [
+      "Правильно провідміняно щонайменше 3 дієслова зі зміною кореня всередині «чобітка» (наприклад, quiero, prefiero, pido, duermo, encuentro, juego).",
+      "Використано щонайменше одну форму nosotros або vosotros без зміни кореня (наприклад, queremos, podemos, volvemos, jugamos).",
+      "Є принаймні одна правильна конструкція querer / poder / preferir + інфінітив (відміняється лише перше дієслово).",
+      "Текст прочитано вголос із чітким наголосом у формах всередині та поза «чобітком»."
+    ]
+  }
+}
