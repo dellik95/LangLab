@@ -15,7 +15,7 @@ on:
       pulumi_action:
         description: "Pulumi execution mode"
         required: true
-        default: "up"
+        default: "preview"
         type: choice
         options:
           - up
@@ -32,7 +32,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
+    if: github.ref == 'refs/heads/develop' || (github.ref == 'refs/heads/main' && inputs.environment != 'dev')
     name: Build, Provision (Pulumi) & Deploy (${{ inputs.environment }})
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment }}
@@ -93,6 +93,10 @@ jobs:
       - name: Build Pulumi solution
         run: dotnet build infrastructure/pulumi/LangLab.Infrastructure.slnx --configuration Release
 
+      - name: Build database migrator before maintenance
+        if: ${{ env.PULUMI_ACTION == 'up' }}
+        run: dotnet build src/backend/tools/LangLab.Migrator --configuration Release
+
       - name: Run Pulumi (${{ inputs.pulumi_action }}) against Azure Blob state
         id: pulumi
         working-directory: infrastructure/pulumi
@@ -106,12 +110,18 @@ jobs:
           ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
           SQL_ADMIN_PASSWORD: ${{ secrets.SQL_ADMIN_PASSWORD }}
           JWT_SIGNING_KEY: ${{ secrets.JWT_SIGNING_KEY }}
+          SQL_ADMIN_LOGIN: ${{ vars.SQL_ADMIN_LOGIN || 'langlabadmin' }}
+          BootstrapAdmin__Email: ${{ secrets.BOOTSTRAP_ADMIN_EMAIL }}
+          BootstrapAdmin__Password: ${{ secrets.BOOTSTRAP_ADMIN_PASSWORD }}
+          BootstrapAdmin__DisplayName: LangLab ${{ inputs.environment }} Admin
+        shell: bash
         run: |
+          set -euo pipefail
           STATE_CONTAINER="${{ vars.PULUMI_STATE_CONTAINER }}"
           STATE_ACCOUNT="${{ vars.PULUMI_STATE_STORAGE_ACCOUNT }}"
           REG="${{ steps.registry.outputs.server }}"
 
-          # Obtain short-lived storage key via OIDC-authenticated Azure CLI (no static key stored in GitHub)
+          # Resolve the state backend using the OIDC session.
           STORAGE_KEY=$(az storage account keys list \
             --resource-group "${{ vars.PULUMI_STATE_RG || 'rg-langlab-pulumi-state' }}" \
             --account-name "${STATE_ACCOUNT}" \
@@ -143,68 +153,71 @@ jobs:
           set_secret sqlAdminPassword "${SQL_ADMIN_PASSWORD:?Missing SQL_ADMIN_PASSWORD}"
           set_secret jwtSigningKey "${JWT_SIGNING_KEY:?Missing JWT_SIGNING_KEY}"
 
-          if [ "${PULUMI_ACTION}" = "preview" ]; then
+          if [[ "$PULUMI_ACTION" == preview ]]; then
             pulumi preview --diff
-          else
-            pulumi up --yes --skip-preview
-            {
-              echo "resource_group=$(pulumi stack output resourceGroupName)"
-              echo "sql_server_name=$(pulumi stack output sqlServerName)"
-              echo "sql_server_fqdn=$(pulumi stack output sqlServerFqdn)"
-              echo "sql_database_name=$(pulumi stack output sqlDatabaseName)"
-              echo "api_app_name=$(pulumi stack output apiAppName)"
-              echo "app_fqdn=$(pulumi stack output apiFqdn)"
-            } >> "$GITHUB_OUTPUT"
+            exit 0
           fi
 
-      - name: Run EF Core migrations and seed data
-        if: ${{ env.PULUMI_ACTION == 'up' }}
-        env:
-          SQL_ADMIN_LOGIN: ${{ vars.SQL_ADMIN_LOGIN || 'langlabadmin' }}
-          SQL_ADMIN_PASSWORD: ${{ secrets.SQL_ADMIN_PASSWORD }}
-          BootstrapAdmin__Email: ${{ secrets.BOOTSTRAP_ADMIN_EMAIL }}
-          BootstrapAdmin__Password: ${{ secrets.BOOTSTRAP_ADMIN_PASSWORD }}
-          BootstrapAdmin__DisplayName: "LangLab ${{ inputs.environment }} Admin"
-        run: |
-          RG="${{ steps.pulumi.outputs.resource_group }}"
-          SQL_SERVER="${{ steps.pulumi.outputs.sql_server_name }}"
-          SQL_FQDN="${{ steps.pulumi.outputs.sql_server_fqdn }}"
-          SQL_DB="${{ steps.pulumi.outputs.sql_database_name }}"
-          RULE_NAME="gh-runner-${{ github.run_id }}"
+          # Dev already has a database. New staging/prod stacks provision their database first.
+          if [[ "$TARGET_ENV" != dev ]]; then
+            pulumi up --yes --skip-preview
+          fi
+          outputs=$(pulumi stack output --json)
+          output() { jq -er --arg key "$1" '.[$key] | strings | select(length > 0)' <<< "$outputs"; }
+          rg=$(output resourceGroupName)
+          server=$(output sqlServerName)
+          fqdn=$(output sqlServerFqdn)
+          database=$(output sqlDatabaseName)
+          rule="gh-runner-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          runner_ip=$(curl -4fsS --retry 3 https://api.ipify.org)
 
-          RUNNER_IP=$(curl -fsS https://api.ipify.org)
-          echo "Opening temporary Azure SQL firewall rule ${RULE_NAME} for runner IP..."
-          az sql server firewall-rule create \
-            --resource-group "${RG}" \
-            --server "${SQL_SERVER}" \
-            --name "${RULE_NAME}" \
-            --start-ip-address "${RUNNER_IP}" \
-            --end-ip-address "${RUNNER_IP}" \
-            --output none
-
-          cleanup() {
-            echo "Removing temporary Azure SQL firewall rule ${RULE_NAME}..."
-            az sql server firewall-rule delete \
-              --resource-group "${RG}" \
-              --server "${SQL_SERVER}" \
-              --name "${RULE_NAME}" \
-              --output none || true
+          # Always close the SQL rule and resume only the app stopped by this run.
+          resume_app=''
+          app_api='2025-07-01'
+          app_status() {
+            az rest --method get --url "$app_id?api-version=$app_api" --query properties.runningStatus -o tsv
           }
+          cleanup() {
+            result=$?
+            if [[ -n "$resume_app" && "$(app_status)" != Running ]]; then
+              az rest --method post --url "$resume_app/start?api-version=$app_api" -o none || result=1
+            fi
+            az sql server firewall-rule delete -g "$rg" -s "$server" -n "$rule" -o none || result=1
+            exit "$result"
+          }
+          az sql server firewall-rule create -g "$rg" -s "$server" -n "$rule" \
+            --start-ip-address "$runner_ip" --end-ip-address "$runner_ip" -o none
           trap cleanup EXIT
 
-          export ConnectionStrings__DefaultConnection="Server=tcp:${SQL_FQDN},1433;Initial Catalog=${SQL_DB};User ID=${SQL_ADMIN_LOGIN};Password=${SQL_ADMIN_PASSWORD};Encrypt=True;TrustServerCertificate=False;Connection Timeout=60;"
+          if [[ "$TARGET_ENV" == dev ]]; then
+            app_name=$(output apiAppName)
+            app_id=$(az containerapp show -g "$rg" -n "$app_name" --query id -o tsv)
+            [[ -n "$app_id" && "$(app_status)" == Running ]] || { echo 'Expected a running dev app.'; exit 1; }
+            echo 'Stopping dev replicas before data upgrades.'
+            az rest --method post --url "$app_id/stop?api-version=$app_api" -o none
+            resume_app=$app_id
+            deadline=$((SECONDS + 180))
+            until [[ "$(app_status)" == Stopped ]]; do
+              if (( SECONDS >= deadline )); then echo 'Dev did not stop in time.'; exit 1; fi
+              sleep 5
+            done
+          fi
 
           for attempt in 1 2 3; do
-            echo "Running LangLab.Migrator (attempt ${attempt}/3)..."
-            if dotnet run --project src/backend/tools/LangLab.Migrator --configuration Release; then
-              exit 0
+            echo "Running LangLab.Migrator (attempt $attempt/3)"
+            if ConnectionStrings__DefaultConnection="Server=tcp:$fqdn,1433;Initial Catalog=$database;User ID=$SQL_ADMIN_LOGIN;Password=$SQL_ADMIN_PASSWORD;Encrypt=True;TrustServerCertificate=False;Connection Timeout=60;" \
+              dotnet run --project ../../src/backend/tools/LangLab.Migrator --configuration Release --no-build; then
+              break
             fi
-            echo "Migrator attempt ${attempt} failed (Azure SQL Serverless may be resuming), retrying in 20s..."
+            if (( attempt == 3 )); then exit 1; fi
             sleep 20
           done
 
-          echo "LangLab.Migrator failed after 3 attempts."
-          exit 1
+          if [[ "$TARGET_ENV" == dev ]]; then
+            pulumi up --yes --skip-preview
+          fi
+          echo "resource_group=$rg" >> "$GITHUB_OUTPUT"
+          echo "app_fqdn=$(pulumi stack output apiFqdn)" >> "$GITHUB_OUTPUT"
 
       - name: Post-deploy smoke test (Monolith SPA + API)
         if: ${{ env.PULUMI_ACTION == 'up' }}

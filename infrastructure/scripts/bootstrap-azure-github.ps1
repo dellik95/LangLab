@@ -14,10 +14,9 @@
     6. Creates the target GitHub Environment (dev/staging/prod) and configures repo variables,
        OIDC secrets, and cryptographically generated environment secrets.
     7. For dev, provisions a dedicated Key Vault key alongside the state backend.
-    8. Optionally connects an existing Azure OpenAI resource key into the environment secret.
 
 .EXAMPLE
-    .\infrastructure\scripts\bootstrap-azure-github.ps1 -Environment dev -AzureOpenAiResourceGroup rg-dellik95-4841 -AzureOpenAiAccountName ai-preparation-resource
+    .\infrastructure\scripts\bootstrap-azure-github.ps1 -Environment dev
 
 .EXAMPLE
     .\infrastructure\scripts\bootstrap-azure-github.ps1 -Environment prod -AdminEmail "admin@langlab.eu" -RotateEnvironmentSecrets:$false
@@ -48,12 +47,6 @@ param(
 
     [Parameter(Mandatory = $false)]
     [string]$AdminEmail = "",
-
-    [Parameter(Mandatory = $false)]
-    [string]$AzureOpenAiResourceGroup = "",
-
-    [Parameter(Mandatory = $false)]
-    [string]$AzureOpenAiAccountName = "",
 
     [Parameter(Mandatory = $false)]
     [switch]$RotateEnvironmentSecrets
@@ -244,14 +237,6 @@ Set-EnvSecretIfNeeded "SQL_ADMIN_PASSWORD"       { "Ll!" + (New-RandomSecret 22 
 Set-EnvSecretIfNeeded "JWT_SIGNING_KEY"          { New-RandomSecret 64 $alnum }
 Set-EnvSecretIfNeeded "BOOTSTRAP_ADMIN_EMAIL"    { $AdminEmail }
 Set-EnvSecretIfNeeded "BOOTSTRAP_ADMIN_PASSWORD" { "Admin!" + (New-RandomSecret 18 $alnum) + "7bQ" }
-
-if (-not [string]::IsNullOrWhiteSpace($AzureOpenAiResourceGroup) -and -not [string]::IsNullOrWhiteSpace($AzureOpenAiAccountName)) {
-    Write-Host "    Connecting Azure OpenAI key from $AzureOpenAiResourceGroup/$AzureOpenAiAccountName..."
-    $aiKey = az cognitiveservices account keys list -g $AzureOpenAiResourceGroup -n $AzureOpenAiAccountName --query "key1" -o tsv
-    if (-not $aiKey) { throw "Failed to retrieve Azure OpenAI key." }
-    $aiKey | gh secret set AZURE_OPENAI_API_KEY --env $Environment
-    Write-Host "    Set secret [$Environment]: AZURE_OPENAI_API_KEY"
-}
 
 Write-Host ""
 Write-Host "Bootstrap completed for environment '$Environment'!" -ForegroundColor Green
