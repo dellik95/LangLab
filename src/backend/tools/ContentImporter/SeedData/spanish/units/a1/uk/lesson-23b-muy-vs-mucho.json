@@ -1,0 +1,520 @@
+{
+  "place": "Granada, España",
+  "heroImage": "/images/cities/granada.webp",
+  "estimatedMinutes": 15,
+  "xpReward": 50,
+  "objectives": [
+    "Засвоїти золоте правило іспанської: незмінне <code>muy</code> ставиться виключно перед прикметниками та прислівниками.",
+    "Правильно вживати незмінне <code>mucho</code> після дієслів (<code>Me gusta mucho</code>, <code>Trabajamos mucho</code>) та у коротких відповідях (<code>¡Sí, mucho!</code>).",
+    "Узгоджувати форми <code>mucho / mucha / muchos / muchas</code> у роді й числі перед іменниками без артикля та без прийменника <code>de</code>.",
+    "Уникати найчастіших помилок початківців: <code>*muy mucho</code>, <code>*me gusta muy</code>, <code>*hace muy calor</code> та <code>*tengo muy hambre</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Золоте правило: MUY проти MUCHO / MUCHA / MUCHOS / MUCHAS",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-fiesta-plaza.webp",
+        "caption": "Сонячна Гранада: контраст muy tranquila і mucho sol в одній фразі.",
+        "altText": "Люди відпочивають і спілкуються на затишній іспанській площі"
+      },
+      "notes": [
+        "Україномовні студенти часто перекладають слово «дуже» як <code>muy</code> у будь-якій позиції (наприклад, *Me gusta muy або *Hace muy calor). В іспанській мові діє просте й безвідмовне золоте правило: завжди дивіться, яка частина мови стоїть поруч — прикметник / прислівник, дієслово чи іменник.",
+        "Незмінне <code>muy</code> вживається <mark>ТІЛЬКИ</mark> перед прикметниками (<code>muy interesante</code>, <code>muy divertida</code>, <code>muy divertidos</code>) та прислівниками (<code>muy bien</code>, <code>muy mal</code>, <code>muy tarde</code>, <code>muy cerca</code>). Воно ніколи не змінюється за родом чи числом і ніколи не стоїть саме по собі у короткій відповіді.",
+        "Незмінне <code>mucho</code> (завжди із закінченням <code>-o</code>) ставиться <strong>ПІСЛЯ</strong> дієслова, позначаючи інтенсивність або частоту дії: <code>Me gusta mucho el cine</code>, <code>Trabajamos mucho</code>, <code>Viaja mucho</code>. Воно також вживається в короткій відповіді: <code>— ¿Te gusta Granada? — ¡Sí, mucho!</code> (ніколи <code>*¡Sí, muy!</code>).",
+        "Перед іменником (без артикля і <strong>БЕЗ</strong> прийменника <code>de</code>!) <code>mucho</code> перетворюється на узгоджуване слово з 4 формами: <code>mucho</code> (чол. одн.: <code>mucho deporte, mucho tiempo</code>), <code>mucha</code> (жін. одн.: <code>mucha música, mucha gente</code>), <code>muchos</code> (чол. мн.: <code>muchos libros, muchos viajes</code>) та <code>muchas</code> (жін. мн.: <code>muchas series, muchas fotos</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Слово",
+            "Змінюється?",
+            "З чим уживається",
+            "Позиція",
+            "Приклади (ES)"
+          ],
+          "rows": [
+            [
+              "muy",
+              "Ні",
+              "Прикметник",
+              "перед",
+              "una serie muy interesante, unos libros muy buenos"
+            ],
+            [
+              "muy",
+              "Ні",
+              "Прислівник",
+              "перед",
+              "Se levanta muy temprano, vive muy cerca"
+            ],
+            [
+              "mucho",
+              "Ні",
+              "Дієслово",
+              "після",
+              "Me gusta mucho el cine, lee mucho"
+            ],
+            [
+              "mucho",
+              "Так (чол. одн.)",
+              "Іменник чол. одн.",
+              "перед",
+              "Hace mucho deporte, hace mucho sol"
+            ],
+            [
+              "mucha",
+              "Так (жін. одн.)",
+              "Іменник жін. одн.",
+              "перед",
+              "Escucha mucha música, tiene mucha hambre"
+            ],
+            [
+              "muchos",
+              "Так (чол. мн.)",
+              "Іменник чол. мн.",
+              "перед",
+              "Hay muchos teatros, hacemos muchos viajes"
+            ],
+            [
+              "muchas",
+              "Так (жін. мн.)",
+              "Іменник жін. мн.",
+              "перед",
+              "Veo muchas series, toma muchas fotos"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Esta exposición de fotografía es muy interesante y hay mucha gente.",
+          "Ця фотовиставка дуже цікава, і там багато людей.",
+          "",
+          "/ˈesta eksposiˈθjon de fotoɣɾaˈfia es muj inteɾeˈsante i aj ˈmutʃa ˈxente/"
+        ],
+        [
+          "Nos gusta mucho la playa, pero en verano hace mucho calor.",
+          "Нам дуже подобається пляж, але влітку дуже спекотно.",
+          "",
+          "/nos ˈɣusta ˈmutʃo la ˈplaʝa ˈpeɾo em beˈɾano ˈaθe ˈmutʃo kaˈloɾ/"
+        ],
+        [
+          "En Granada hay muchos cafés tranquilos y muchas actividades culturales.",
+          "У Гранаді є багато спокійних кав’ярень і багато культурних заходів.",
+          "",
+          "/eŋ ɡɾaˈnaða aj ˈmutʃos kaˈfes tɾaŋˈkilos i ˈmutʃas aktiβiˈðaðes kultuˈɾales/"
+        ],
+        [
+          "Esta obra de teatro es muy divertida y tiene muchos espectadores.",
+          "Ця театральна вистава дуже весела і має багато глядачів.",
+          "",
+          "/ˈesta ˈoβɾa ðe teˈatɾo es muj diβeɾˈtiða i ˈtjene ˈmutʃos espektaˈðoɾes/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Заборонені комбінації: *muy mucho і *me gusta muy",
+        "body": "В іспанській мові <strong>НІКОЛИ</strong> не ставимо <code>muy</code> і <code>mucho</code> поруч (<code>*muy mucho</code> не існує!), ніколи не кажемо <code>*me gusta muy</code> після дієслова і не відповідаємо <code>*¡Sí, muy!</code>. Правильно лише: <code>Me gusta mucho</code> та <code>¡Sí, mucho!</code>."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Головні пастки: погода з HACER, стани з TENER і порівняння з BASTANTE",
+      "notes": [
+        "Найпідступніша пастка для початківців — сталі вирази з <code>tener</code> (Урок 08a) та погода з <code>hacer</code> (Урок 22). В українській ми кажемо «дуже холодно» чи «я дуже голодний» (прислівник/прикметник), але в іспанській слова <code>calor, frío, sol, viento, sueño</code> (чол. р.) та <code>hambre, sed, prisa</code> (жін. р.) — це <strong>ІМЕННИКИ</strong>!",
+        "Тому перед ними завжди стоять узгоджені форми <code>mucho</code> або <code>mucha</code>: <code>Hoy hace mucho calor / mucho frío / mucho sol / mucho viento</code>, <code>Tengo mucho sueño</code>, <code>Tengo mucha hambre / mucha sed / mucha prisa</code>. Слово <code>muy</code> тут граматично неможливе.",
+        "Також зверніть увагу на порівняння з <code>bastante</code> (Урок 11b): на відміну від жорсткого поділу <code>muy / mucho</code>, слово <code>bastante</code> універсальне — воно поєднується і з прикметником (<code>bastante interesante</code>), і з дієсловом (<code>me gusta bastante</code>), і з іменником (<code>bastante tiempo / bastantes libros</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація",
+            "Правильно (ES)",
+            "Типова помилка",
+            "Чому саме так?"
+          ],
+          "rows": [
+            [
+              "Після дієслова",
+              "Me gusta mucho el cine.",
+              "*Me gusta muy el cine.",
+              "Після дієслова завжди незмінне mucho"
+            ],
+            [
+              "Посилення (без дублювання)",
+              "Me gusta mucho viajar.",
+              "*Me gusta muy mucho viajar.",
+              "Комбінації muy mucho в іспанській не існує"
+            ],
+            [
+              "Коротка відповідь",
+              "— ¿Te gusta? — ¡Sí, mucho!",
+              "*— ¿Te gusta? — ¡Sí, muy!",
+              "muy ніколи не вживається самостійно"
+            ],
+            [
+              "Погода з hacer",
+              "En verano hace mucho calor.",
+              "*En verano hace muy calor.",
+              "el calor — іменник чол. р. одн."
+            ],
+            [
+              "Стан із tener (жін. р.)",
+              "Tengo mucha hambre y mucha sed.",
+              "*Tengo muy hambre.",
+              "el/la hambre і la sed — іменники жін. р."
+            ],
+            [
+              "Іменник у множині",
+              "Veo muchas series españolas.",
+              "*Veo mucho de series.",
+              "Узгодження за родом/числом, без «de»"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Швидкий тест за 2 секунди",
+        "body": "Бачите прикметник (<code>bonita, caro, tranquilo</code>) або прислівник (<code>bien, cerca, tarde</code>)? → <code>muy</code>. Бачите дієслово (<code>gusta, lee, trabaja</code>)? → <code>mucho</code> після нього. Бачите іменник (<code>calor, hambre, libros, fotos</code>)? → <code>mucho / mucha / muchos / muchas</code> перед ним!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Прогулянка сонячною Гранадою",
+      "notes": [
+        "Клара й Давід гуляють районом Реалехо в Гранаді. Простежте в кожній репліці точний вибір між <code>muy</code>, дієслівним <code>mucho</code> та узгодженими формами <code>mucho / mucha / muchos / muchas</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "David",
+          "target": "¡Qué día tan bonito! Hoy hace mucho sol, pero esta calle es muy tranquila.",
+          "translation": "Який гарний день! Сьогодні дуже сонячно, але ця вулиця дуже спокійна.",
+          "note": "Контраст в одній фразі: <code>mucho sol</code> (іменник чол. р.) проти <code>muy tranquila</code> (прикметник)."
+        },
+        {
+          "speaker": "Clara",
+          "target": "Sí, y el barrio tiene mucha historia y mucho arte. Además, la gente aquí es muy simpática.",
+          "translation": "Так, і в цьому районі багато історії та багато мистецтва. До того ж люди тут дуже приємні.",
+          "note": "<code>mucha historia</code> (жін. одн.), <code>mucho arte</code> (чол. одн.), <code>muy simpática</code> (прикметник)."
+        },
+        {
+          "speaker": "David",
+          "target": "¿Te gusta vivir en el centro de Granada?",
+          "translation": "Тобі подобається жити в центрі Гранади?",
+          "note": "Запитання про вподобання перед короткою відповіддю."
+        },
+        {
+          "speaker": "Clara",
+          "target": "¡Sí, mucho! Todo está muy cerca y hay muchos cafés pequeños. Saco muchas fotos cuando camino por el barrio.",
+          "translation": "Так, дуже! Усе дуже близько, і є багато маленьких кав’ярень. Я роблю багато фото, коли гуляю районом.",
+          "note": "<code>¡Sí, mucho!</code> (ніколи <code>*¡Sí, muy!</code>), <code>muy cerca</code> (прислівник), <code>muchos cafés</code>, <code>muchas fotos</code>."
+        },
+        {
+          "speaker": "David",
+          "target": "Yo también camino mucho los fines de semana. Pero ahora tengo mucha hambre y mucha sed.",
+          "translation": "Я теж багато ходжу пішки у вихідні. Але зараз я дуже голодний і дуже хочу пити.",
+          "note": "<code>camino mucho</code> (після дієслова) + <code>mucha hambre / mucha sed</code> (іменники жін. р.)."
+        },
+        {
+          "speaker": "Clara",
+          "target": "¡Mira, ahí hay una cafetería muy agradable! Tienen muchos platos ricos y no es muy cara.",
+          "translation": "Дивись, там є дуже приємна кав’ярня! У них багато смачних страв, і вона не дуже дорога.",
+          "note": "<code>muy agradable</code> і <code>muy cara</code> (прикметники) проти <code>muchos platos</code> (іменник чол. мн.)."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Чому «mucha hambre», але «mucho arte»?",
+        "body": "У слові <code>el arte</code> рід чоловічий (однина) → <code>mucho arte</code>. А слово <code>hambre</code> — жіночого роду (незважаючи на артикль <code>el hambre</code>, про який ви дізнаєтеся в Модулі 09), тому з прикметниками й <code>mucha</code> воно завжди жіночого роду: <code>tengo mucha hambre</code>!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "muy + прикметник",
+      "muy + прислівник",
+      "дієслово + mucho",
+      "¡Sí, mucho!",
+      "mucho calor / frío / sol",
+      "mucha hambre / sed / gente",
+      "muchos libros / cafés",
+      "muchas fotos / series",
+      "bastante / bastantes",
+      "no … mucho"
+    ],
+    "gaps": [
+      {
+        "prompt": "Esta película española es ___ divertida. (muy / mucho / mucha / muchos / muchas)",
+        "solution": "muy",
+        "accepted": [
+          "muy"
+        ],
+        "hint": "Яка частина мови слово <code>divertida</code>?",
+        "explanation": "<code>Divertida</code> — прикметник, а перед прикметниками завжди стоїть незмінне <code>muy</code>."
+      },
+      {
+        "prompt": "La montaña está ___ cerca de Granada. (muy / mucho / mucha / muchos / muchas)",
+        "solution": "muy",
+        "accepted": [
+          "muy"
+        ],
+        "hint": "<code>Cerca</code> («близько») — це прислівник!",
+        "explanation": "Перед прислівниками (<code>cerca, bien, tarde, temprano</code>) завжди вживаємо незмінне <code>muy</code>."
+      },
+      {
+        "prompt": "Nos gusta ___ el cine español. (muy / mucho / mucha / muchos / muchas)",
+        "solution": "mucho",
+        "accepted": [
+          "mucho"
+        ],
+        "hint": "Слово стоїть одразу ПІСЛЯ дієслова <code>gusta</code>.",
+        "explanation": "Після дієслова завжди ставимо незмінне <code>mucho</code> (ніколи <code>*muy</code> і ніколи <code>*muy mucho</code>!)."
+      },
+      {
+        "prompt": "Hoy hace ___ frío en Granada. (muy / mucho / mucha / muchos / muchas)",
+        "solution": "mucho",
+        "accepted": [
+          "mucho"
+        ],
+        "hint": "Пам’ятаєте пастку з погодою? <code>Frío</code> після <code>hace</code> — це іменник чол. роду!",
+        "explanation": "У виразі <code>hacer frío</code> слово <code>frío</code> є іменником чоловічого роду в однині → <code>mucho frío</code> (ніколи <code>*muy frío</code>!)."
+      },
+      {
+        "prompt": "Mi amiga Laura escucha ___ música clásica. (muy / mucho / mucha / muchos / muchas)",
+        "solution": "mucha",
+        "accepted": [
+          "mucha"
+        ],
+        "hint": "Визначте рід і число іменника <code>música</code>.",
+        "explanation": "<code>Música</code> — іменник жіночого роду в однині → узгоджена форма <code>mucha</code>: <code>escucha mucha música clásica</code>."
+      },
+      {
+        "prompt": "En la biblioteca hay ___ libros de arte. (muy / mucho / mucha / muchos / muchas)",
+        "solution": "muchos",
+        "accepted": [
+          "muchos"
+        ],
+        "hint": "Визначте рід і число іменника <code>libros</code>.",
+        "explanation": "<code>Libros</code> — іменник чоловічого роду в множині → <code>muchos libros</code> (без <code>de</code>!)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Гранада дуже гарна й має багато історії.",
+        "solution": "Granada es muy bonita y tiene mucha historia.",
+        "accepted": [
+          "Granada es muy bonita y tiene mucha historia."
+        ],
+        "hint": "Перед прикметником <code>bonita</code> — <code>muy</code>; перед іменником жін. роду <code>historia</code> — <code>mucha</code>.",
+        "explanation": "<code>Muy bonita</code> (прикметник) + <code>mucha historia</code> (іменник жін. одн.)."
+      },
+      {
+        "prompt": "Мені дуже подобається фотографія, і я багато читаю ввечері.",
+        "solution": "Me gusta mucho la fotografía y leo mucho por la noche.",
+        "accepted": [
+          "Me gusta mucho la fotografía y leo mucho por la noche."
+        ],
+        "hint": "В обох частинах стоїть дієслово (<code>gusta</code>, <code>leo</code>), тож після них — незмінне <code>mucho</code>.",
+        "explanation": "Після дієслів завжди ставимо <code>mucho</code>: <code>Me gusta mucho…</code> і <code>leo mucho</code>."
+      },
+      {
+        "prompt": "Влітку дуже спекотно, і на пляжі багато людей.",
+        "solution": "En verano hace mucho calor y hay mucha gente en la playa.",
+        "accepted": [
+          "En verano hace mucho calor y hay mucha gente en la playa.",
+          "En verano hace mucho calor y en la playa hay mucha gente."
+        ],
+        "hint": "Обидва слова — <code>calor</code> (чол. р.) і <code>gente</code> (жін. р.) — іменники, тому потрібні <code>mucho</code> і <code>mucha</code>.",
+        "explanation": "Перед іменниками ставимо узгоджені форми <code>mucho calor</code> і <code>mucha gente</code> (ніколи <code>*muy calor</code>!)."
+      },
+      {
+        "prompt": "Я дуже голодний і дуже хочу пити.",
+        "solution": "Tengo mucha hambre y mucha sed.",
+        "accepted": [
+          "Tengo mucha hambre y mucha sed."
+        ],
+        "hint": "<code>Hambre</code> і <code>sed</code> — іменники жіночого роду з дієсловом <code>tener</code>!",
+        "explanation": "У сталих виразах із <code>tener</code> ставимо <code>mucha</code> перед <code>hambre</code> і <code>sed</code>: <code>Tengo mucha hambre y mucha sed.</code>"
+      },
+      {
+        "prompt": "На цій вулиці є багато спокійних кав’ярень і багато магазинів.",
+        "solution": "En esta calle hay muchos cafés tranquilos y muchas tiendas.",
+        "accepted": [
+          "En esta calle hay muchos cafés tranquilos y muchas tiendas."
+        ],
+        "hint": "<code>Cafés</code> (чол. мн.) → <code>muchos</code>; <code>tiendas</code> (жін. мн.) → <code>muchas</code>.",
+        "explanation": "Узгоджуємо за родом і числом без <code>de</code>: <code>muchos cafés tranquilos y muchas tiendas</code>."
+      },
+      {
+        "prompt": "— Тобі подобається Гранада? — Так, дуже!",
+        "solution": "— ¿Te gusta Granada? — ¡Sí, mucho!",
+        "accepted": [
+          "— ¿Te gusta Granada? — ¡Sí, mucho!",
+          "¿Te gusta Granada? — ¡Sí, mucho!",
+          "¿Te gusta Granada? ¡Sí, mucho!"
+        ],
+        "hint": "Коротка відповідь на запитання з дієсловом — <code>¡Sí, mucho!</code> (ніколи <code>*¡Sí, muy!</code>).",
+        "explanation": "Слово <code>muy</code> не може стояти саме по собі, тому правильна коротка відповідь — <code>¡Sí, mucho!</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Три золоті правила MUY проти MUCHO",
+      "items": [
+        {
+          "term": "muy + прикметник / прислівник",
+          "meaning": "незмінне «дуже» (muy interesante, muy bonita, muy cerca, muy bien)"
+        },
+        {
+          "term": "дієслово + mucho",
+          "meaning": "незмінне «дуже / багато» після дієслова (Me gusta mucho, lee mucho, trabaja mucho)"
+        },
+        {
+          "term": "mucho + іменник чол. одн.",
+          "meaning": "mucho tiempo, mucho deporte, mucho arte, mucho sol"
+        },
+        {
+          "term": "mucha + іменник жін. одн.",
+          "meaning": "mucha música, mucha gente, mucha historia, mucha hambre"
+        },
+        {
+          "term": "muchos + іменник чол. мн.",
+          "meaning": "muchos libros, muchos viajes, muchos cafés"
+        },
+        {
+          "term": "muchas + іменник жін. мн.",
+          "meaning": "muchas series, muchas fotos, muchas tiendas"
+        }
+      ]
+    },
+    {
+      "title": "Головні пастки та перевірка",
+      "items": [
+        {
+          "term": "¡Sí, mucho! (не *¡Sí, muy!)",
+          "meaning": "коротка відповідь на запитання про дію чи вподобання"
+        },
+        {
+          "term": "hacer mucho calor / frío / sol / viento",
+          "meaning": "погодні іменники чол. р. завжди з «mucho»"
+        },
+        {
+          "term": "tener mucha hambre / sed / prisa",
+          "meaning": "іменники жін. р. завжди з «mucha»"
+        },
+        {
+          "term": "НІКОЛИ *muy mucho",
+          "meaning": "muy і mucho ніколи не ставляться поруч!"
+        },
+        {
+          "term": "НІКОЛИ *mucho de + іменник",
+          "meaning": "іменник іде одразу після mucho/a/os/as без прийменника «de»"
+        },
+        {
+          "term": "bastante / bastantes",
+          "meaning": "досить / достатньо (працює з прикметником, дієсловом та іменником)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильне слово: «Esta película española es ___ divertida.»",
+      "options": [
+        "muy",
+        "mucho",
+        "mucha",
+        "muchas"
+      ],
+      "answer": 0,
+      "why": "<code>Divertida</code> — прикметник, а перед прикметниками вживається тільки незмінне <code>muy</code>."
+    },
+    {
+      "prompt": "Оберіть правильне слово: «En la biblioteca hay ___ libros de arte.»",
+      "options": [
+        "muy",
+        "mucho",
+        "muchas",
+        "muchos"
+      ],
+      "answer": 3,
+      "why": "<code>Libros</code> — іменник чоловічого роду в множині → узгоджена форма <code>muchos</code>."
+    },
+    {
+      "prompt": "Оберіть правильну коротку відповідь: «— ¿Te gusta vivir en Granada? — ¡Sí, ___!»",
+      "options": [
+        "muy",
+        "mucho",
+        "mucha",
+        "muy mucho"
+      ],
+      "answer": 1,
+      "why": "У короткій відповіді до дієслова <code>gusta</code> вживаємо тільки <code>mucho</code> (<code>*muy</code> і <code>*muy mucho</code> неможливі!)."
+    },
+    {
+      "prompt": "Оберіть правильне слово: «Tengo ___ hambre después de caminar.»",
+      "options": [
+        "muy",
+        "mucho",
+        "mucha",
+        "muchas"
+      ],
+      "answer": 2,
+      "why": "<code>Hambre</code> — іменник жіночого роду в однині, тому перед ним ставимо <code>mucha</code>: <code>Tengo mucha hambre.</code>"
+    },
+    {
+      "prompt": "Оберіть правильне слово: «En verano veo ___ series españolas en casa.»",
+      "options": [
+        "muchas",
+        "muchos",
+        "mucho",
+        "muy"
+      ],
+      "answer": 0,
+      "why": "<code>Series</code> — іменник жіночого роду в множині → <code>muchas series</code>."
+    },
+    {
+      "prompt": "Оберіть правильне слово: «Mi amigo vive ___ cerca del teatro.»",
+      "options": [
+        "mucho",
+        "muy",
+        "mucha",
+        "muchos"
+      ],
+      "answer": 1,
+      "why": "<code>Cerca</code> — прислівник («близько»), тому перед ним ставимо незмінне <code>muy</code>: <code>muy cerca</code>."
+    },
+    {
+      "prompt": "Яке речення побудоване БЕЗ граматичних помилок?",
+      "options": [
+        "Me gusta muy el cine español.",
+        "Me gusta muy mucho viajar en verano.",
+        "Hoy hace muy calor en Granada.",
+        "Hoy hace mucho calor y la terraza es muy tranquila."
+      ],
+      "answer": 3,
+      "why": "<code>Calor</code> — іменник чол. роду (<code>mucho calor</code>), <code>tranquila</code> — прикметник (<code>muy tranquila</code>). Комбінації <code>*gusta muy</code>, <code>*muy mucho</code> та <code>*hace muy calor</code> — помилкові."
+    }
+  ],
+  "mission": {
+    "title": "Міні-відгук про улюблене місто або район",
+    "prompt": "Напиши короткий відгук (5–6 речень) іспанською про своє улюблене місто, район чи місце для прогулянок, а потім прочитай його вголос. Опиши атмосферу, погоду, людей та кількість кав’ярень, парків чи культурних заходів, точно розрізняючи <code>muy</code> та <code>mucho / mucha / muchos / muchas</code>.",
+    "criteria": [
+      "Використано щонайменше 2 рази незмінне «muy» перед прикметником або прислівником (наприклад: muy bonito, muy tranquilo, muy cerca).",
+      "Використано щонайменше 1 раз дієслово + незмінне «mucho» (наприклад: Me gusta mucho…, Camino mucho…).",
+      "Використано щонайменше 3 різні узгоджені форми «mucho / mucha / muchos / muchas» перед іменниками без «de» (включно з погодою або «hay mucha gente / muchos cafés»).",
+      "Не допущено жодної з заборонених комбінацій: «*muy mucho», «*gusta muy» або «*hace muy calor / frío»."
+    ]
+  }
+}

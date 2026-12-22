@@ -1,0 +1,624 @@
+{
+  "place": "Segovia, España",
+  "heroImage": "/images/cities/segovia.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Доречно обирати між означеними (<code>el, la, los, las</code>) та неозначеними (<code>un, una, unos, unas</code>) артиклями відповідно до роду, числа й контексту.",
+    "Автоматично застосовувати обов’язкові злиття <code>de + el = del</code> і <code>a + el = al</code> та залишати <code>de / a</code> окремо перед <code>la, los, las</code>.",
+    "Безпомилково розрізняти на письмі особовий займенник <code>él</code> («він») та означений артикль <code>el</code>.",
+    "Розуміти реальні іспанські вивіски з <code>AL</code> і <code>DEL</code> та завершити фінальне знайомство Модуля 02 у мовній школі в Мадриді."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Означені (el / la / los / las) проти неозначених (un / una / unos / unas) артиклів",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Артиклі й вивіски з AL та DEL супроводжують кожен крок в Іспанії",
+        "altText": "Іспанська площа зі знаками, книгами та міською архітектурою"
+      },
+      "notes": [
+        "Артикль — це обов’язкове службове слово перед більшістю іспанських іменників, яке передає рід, число й ступінь конкретності. В українській мові артиклів немає, тому важливо одразу відчути логіку вибору між двома групами.",
+        "<strong>Означені артиклі</strong> (<code>artículos determinados</code>: <code>el, la, los, las</code>) вказують на <strong>конкретний, уже відомий або уточнений</strong> предмет чи особу: <code>el profesor de la clase</code> («викладач цього класу»), <code>el mapa de Madrid</code> («конкретна мапа Мадрида»), <code>los libros de la clase</code>. <strong>Неозначені артиклі</strong> (<code>artículos indeterminados</code>: <code>un, una, unos, unas</code>) називають предмет <strong>уперше</strong> або як «один із багатьох»: <code>Madrid es una ciudad de España</code>, <code>No es un problema</code>, <code>Sofía es una amiga de Polonia</code>. У множині <code>unos / unas</code> означають «кілька / якісь»: <code>unos lápices</code> («кілька олівців»), <code>unas fotos</code> («кілька фото»).",
+        "<strong>Важливий місток до Уроку 07:</strong> перед злічуваним іменником в однині іспанська вимагає артикля (<code>Ucrania es un país</code>, <code>Madrid es una ciudad</code>). Єдиний важливий виняток, який ми детально розберемо далі — коли називаємо професію загалом після <code>ser</code> без уточнення, неозначений артикль не ставиться (<code>Soy profesor</code>), але для конкретної людини означений артикль цілком природний (<code>Él es el profesor de la clase</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Рід і число",
+            "Означений (конкретний)",
+            "Неозначений (новий / один із)",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "Чоловічий одн. (m. sg.)",
+              "el",
+              "un",
+              "el libro / un libro · el mapa / un mapa"
+            ],
+            [
+              "Жіночий одн. (f. sg.)",
+              "la",
+              "una",
+              "la ciudad / una ciudad · la foto / una foto"
+            ],
+            [
+              "Чоловічий мн. (m. pl.)",
+              "los",
+              "unos (кілька)",
+              "los lápices / unos lápices"
+            ],
+            [
+              "Жіночий мн. (f. pl.)",
+              "las",
+              "unas (кілька)",
+              "las fotos / unas fotos"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Madrid es una ciudad de España.",
+          "Мадрид — місто в Іспанії. (Одне з міст → una)",
+          "",
+          "/maˈðɾið es ˈu.na θjuˈðað de esˈpa.ɲa/"
+        ],
+        [
+          "No es un problema.",
+          "Це не проблема. (el problema — чол. рід → un)",
+          "",
+          "/no es um pɾoˈβle.ma/"
+        ],
+        [
+          "Son unos lápices y unas fotos.",
+          "Це кілька олівців і кілька фото. (unos / unas = кілька)",
+          "",
+          "/son ˈu.nos ˈla.pi.θes i ˈu.nas ˈfo.tos/"
+        ],
+        [
+          "Es el mapa de Madrid y son los libros de la clase.",
+          "Це мапа Мадрида і книги класу. (Конкретні → el / los)",
+          "",
+          "/es el ˈma.pa ðe maˈðɾið i son los ˈli.βɾos de la ˈkla.se/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Швидкий вибір: el / la чи un / una?",
+        "body": "Називаєте предмет уперше або як «один із багатьох» → <code>un / una</code> (у множині «кілька» → <code>unos / unas</code>). Говорите про конкретний, уже відомий або уточнений предмет → <code>el / la / los / las</code>."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Обов’язкові злиття del / al та контраст él vs el",
+      "notes": [
+        "<p>В іспанській мові є лише <strong>ДВА</strong> обов’язкових злиття прийменника з артиклем — і обидва працюють <mark>ТІЛЬКИ</mark> з чоловічим артиклем однини <code>el</code>:</p><ol><li><code>de + el = del</code> (<code>el mapa del hotel</code>, <code>el amigo del profesor</code>, <code>el teléfono del café</code>)</li><li><code>a + el = al</code> (<code>Entrada al hotel</code>, <code>Acceso al café</code>, <code>De la estación al hotel</code>).</li></ol><p>Писати окремо <em>*de el</em> або <em>*a el</em> — груба помилка! Перед <code>la, los, las</code> злиття <mark>НІКОЛИ</mark> не відбувається: <code>de la ciudad</code>, <code>de los profesores</code>, <code>de las calles</code>, <code>a la estación</code>.</p>",
+        "<strong>Два розумні винятки без злиття:</strong> злиття <strong>не</strong> роблять, коли <code>El</code> є частиною офіційної власної назви (<code>Soy de El Salvador</code>), і ніколи не зливають <code>de</code> із займенником <code>él</code> («він» із тильдою): <code>el libro de él</code> («його книга»).",
+        "<strong>Діакритичний контраст <code>él</code> vs <code>el</code>:</strong> слово <code>él</code> (<strong>ІЗ ТИЛЬДОЮ</strong>, навіть із великої літери — <code>Él</code>!) — це особовий займенник «він», а <code>el</code> (<mark>БЕЗ ТИЛЬДИ</mark>!) — означений артикль чоловічого роду однини. Обидва часто стоять поруч в одному реченні: <code>Él es el profesor de la clase.</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Прийменник + артикль",
+            "Результат (ES)",
+            "Приклад",
+            "Правило"
+          ],
+          "rows": [
+            [
+              "de + el (m. sg.)",
+              "del",
+              "el mapa del hotel · el amigo del profesor",
+              "Обов’язкове злиття!"
+            ],
+            [
+              "a + el (m. sg.)",
+              "al",
+              "Entrada al hotel · Acceso al café",
+              "Обов’язкове злиття!"
+            ],
+            [
+              "de / a + la (f. sg.)",
+              "de la · a la",
+              "de la ciudad · a la estación",
+              "Без злиття!"
+            ],
+            [
+              "de / a + los / las (pl.)",
+              "de los · de las · a los · a las",
+              "de los estudiantes · de las calles",
+              "У множині без злиття!"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        },
+        {
+          "headers": [
+            "Слово (ES)",
+            "Частина мови",
+            "Тильда",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "él / Él",
+              "Особовий займенник («він»)",
+              "ЗАВЖДИ з тильдою!",
+              "Él es Javier. · El libro de él."
+            ],
+            [
+              "el / El",
+              "Означений артикль (m. sg.)",
+              "НІКОЛИ без потреби (без тильди)",
+              "Él es el profesor de la clase."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Él es el profesor de la clase.",
+          "Він — викладач класу. (Контраст Él vs el)",
+          "",
+          "/el es el pɾo.feˈsoɾ de la ˈkla.se/"
+        ],
+        [
+          "Ella es la amiga del profesor.",
+          "Вона — подруга викладача. (de + el = del)",
+          "",
+          "/ˈe.ʝa es la aˈmi.ɣa ðel pɾo.feˈsoɾ/"
+        ],
+        [
+          "De la estación al hotel.",
+          "Від вокзалу до готелю. (de la без злиття + a + el = al)",
+          "",
+          "/de la es.taˈθjon al oˈtel/"
+        ],
+        [
+          "Soy de El Salvador. · Es el libro de él.",
+          "Я із Сальвадору. · Це його книга. (Обидва винятки без злиття)",
+          "",
+          "/soi de el sal.βaˈðoɾ · es el ˈli.βɾo ðe el/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Запам’ятайте: «Él» ≠ «el» та «del / al» тільки з «el»",
+        "body": "В одному реченні <code>Él es el amigo del profesor</code> працюють обидва правила: <code>Él</code> із тильдою = «Він», <code>el</code> без тильди = артикль, а <code>de + el profesor</code> обов’язково зливається у <code>del profesor</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: У мовній школі в Мадриді",
+      "notes": [
+        "У цьому діалозі органічно поєднано весь матеріал Модуля 02: знайомство, походження, контраст <code>Él es el profesor</code>, означені й неозначені артиклі (<code>una amiga, una foto, unos lápices, un problema</code>) та злиття <code>del profesor, del hotel, al hotel</code>.",
+        "Прийменник <code>para</code> («для») подано в контексті як незмінне слово; системно контраст <code>por / para</code> ми вивчатимемо пізніше."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Carlos",
+          "target": "¡Buenos días, Olena! Él es Javier. Él es el profesor de la clase.",
+          "translation": "Доброго ранку, Олено! Це Хав’єр. Він — викладач класу.",
+          "note": "Контраст <code>Él</code> (Він) vs <code>el</code> (артикль); <code>de la clase</code> без злиття."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Hola, Javier! Encantada. Soy Olena, soy de Ucrania.",
+          "translation": "Привіт, Хав’єре! Дуже приємно. Я Олена, я з України.",
+          "note": "Спіральне повторення Уроків 04–05."
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Hola, Olena! Mucho gusto. ¿Y ella? ¿Quién es?",
+          "translation": "Привіт, Олено! Дуже приємно. А вона? Хто вона?",
+          "note": "Однину <code>¿Quién es?</code> вжито для однієї людини."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Ella es Sofía. Es una amiga de Polonia.",
+          "translation": "Вона — Софія. Це подруга з Польщі.",
+          "note": "Неозначений артикль <code>una amiga</code> при першому представленні."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Encantado, Sofía. ¡Mira! Es el mapa de Madrid y es una foto de la ciudad.",
+          "translation": "Дуже приємно, Софіє. Дивись! Це мапа Мадрида і фото міста.",
+          "note": "Конкретна мапа (<code>el mapa</code>) і одне фото з багатьох (<code>una foto</code>)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Qué bien! ¿Y los libros? ¿Son los libros del profesor?",
+          "translation": "Як чудово! А книги? Це книги викладача?",
+          "note": "Обов’язкове злиття <code>de + el profesor = del profesor</code>."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Sí, son los libros de la clase y son unos lápices para los estudiantes.",
+          "translation": "Так, це книги класу і кілька олівців для студентів.",
+          "note": "<code>unos lápices</code> = «кілька олівців» (неозначена множина)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Perdón, ¿el hotel?",
+          "translation": "Перепрошую, а готель?",
+          "note": "Коротке природне уточнення."
+        },
+        {
+          "speaker": "Javier",
+          "target": "No es un problema. Es el mapa del hotel: de la estación al hotel.",
+          "translation": "Це не проблема. Ось мапа готелю: від вокзалу до готелю.",
+          "note": "<code>un problema</code> (m.), <code>del hotel</code> (<code>de + el</code>), <code>de la estación</code> (без злиття), <code>al hotel</code> (<code>a + el</code>)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Muchas gracias. ¡Vale!",
+          "translation": "Дуже дякую. Добре!",
+          "note": "Розмовна згода <code>¡Vale!</code> з Уроку 03."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Простежте логіку артиклів у діалозі",
+        "body": "Софію представляють уперше — <code>una amiga</code>; фото показують як одне з багатьох — <code>una foto</code>; кілька олівців — <code>unos lápices</code>. А конкретна мапа конкретного готелю й книги цього класу беруть означені артиклі — <code>el mapa del hotel</code>, <code>los libros de la clase</code>."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Інформаційна картка та реальні вивіски в Іспанії (AL / DEL)",
+      "notes": [
+        "На реальних вуличних вивісках, у готелях, кафе й мовних школах Іспанії злиття <code>del</code> і <code>al</code> трапляються на кожному кроці! Прочитайте картку школи <em>Escuela Sol — Madrid</em>: «<code>¡Bienvenidos!</code> <code>Madrid es una ciudad de España. Los profesores de la escuela son Javier y Carmen. Él es el profesor de la clase A y ella es la profesora de la clase B. Los estudiantes son de Ucrania, Polonia, Italia, Francia e Inglaterra. Guía del día: el mapa de la ciudad, el teléfono del hotel, las calles y las estaciones.</code>»",
+        "<p>Зверніть увагу на три живі деталі тексту:</p><ol><li><code>Los profesores</code> — змішана група (Хав’єр і Кармен), тому чоловіча множина</li><li><code>Francia e Inglaterra</code> — заміна <code>y → e</code> перед <code>Inglaterra</code></li><li><code>Guía del día</code> («Путівник дня») — чоловічий виняток <code>el día</code> у злитті <code>de + el = del</code>!</li></ol>",
+        "Подивіться на таблицю автентичних вивісок нижче: щойно іменник чоловічого роду в однині (<code>el hotel, el café, el día</code>), прийменник зливається в <code>al / del</code>. Щойно іменник жіночого роду (<code>la estación, la calle, la universidad</code>), прийменники залишаються окремо (<code>DE LA</code>, <code>A LA</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Вивіска в Іспанії (ES)",
+            "Переклад (UK)",
+            "Граматичний розбір"
+          ],
+          "rows": [
+            [
+              "ENTRADA AL HOTEL",
+              "ВХІД ДО ГОТЕЛЮ",
+              "a + el hotel = al hotel (обов’язкове злиття)"
+            ],
+            [
+              "ACCESO AL CAFÉ",
+              "ПРОХІД ДО КАФЕ",
+              "a + el café = al café (обов’язкове злиття)"
+            ],
+            [
+              "MENÚ DEL DÍA",
+              "КОМПЛЕКСНИЙ ОБІД (МЕНЮ ДНЯ)",
+              "de + el día = del día (el día — чоловічий!)"
+            ],
+            [
+              "DE LA ESTACIÓN AL HOTEL",
+              "ВІД ВОКЗАЛУ ДО ГОТЕЛЮ",
+              "de la (без злиття, f.) + a + el = al (m.)"
+            ],
+            [
+              "DE LA UNIVERSIDAD A LA CALLE SOL",
+              "ВІД УНІВЕРСИТЕТУ ДО ВУЛИЦІ СОЛЬ",
+              "обидва іменники жіночі → без злиття"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Guía del día: el mapa de la ciudad y el teléfono del hotel.",
+          "Путівник дня: мапа міста і телефон готелю.",
+          "",
+          "/ˈɡi.a ðel ˈdi.a el ˈma.pa ðe la θjuˈðað i el teˈle.fo.no ðel oˈtel/"
+        ],
+        [
+          "Los profesores de la escuela son Javier y Carmen.",
+          "Викладачі школи — Хав’єр і Кармен. (Змішана множина)",
+          "",
+          "/los pɾo.feˈso.ɾes de la esˈkwe.la son xaˈβjeɾ i ˈkaɾ.men/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Міський тренажер в Іспанії",
+        "body": "Гуляючи Іспанією, звертайте увагу на вивіски з <code>AL</code> (<code>Acceso al metro</code>, <code>Entrada al museo</code>) і <code>DEL</code> (<code>Menú del día</code>, <code>Mapa del centro</code>): вони самі підкажуть вам, що наступний іменник — чоловічого роду в однині!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el / la / los / las",
+      "un / una / unos / unas",
+      "del (de + el)",
+      "al (a + el)",
+      "él vs el",
+      "de la",
+      "a la",
+      "de los",
+      "entrada al hotel",
+      "menú del día"
+    ],
+    "gaps": [
+      {
+        "prompt": "___ es el amigo de Marta. (Він — друг Марти: él або el)",
+        "solution": "Él",
+        "accepted": [
+          "Él"
+        ],
+        "hint": "Особовий займенник «Він» вимагає тильди навіть із великої літери.",
+        "explanation": "<code>Él</code> із тильдою означає «Він», а наступне <code>el</code> без тильди — означений артикль перед <code>amigo</code>."
+      },
+      {
+        "prompt": "Es el mapa ___ hotel. (мапа готелю: de + el)",
+        "solution": "del",
+        "accepted": [
+          "del"
+        ],
+        "hint": "Злийте прийменник <code>de</code> та артикль чоловічого роду <code>el</code>.",
+        "explanation": "Прийменник <code>de</code> + означений артикль <code>el</code> завжди зливаються в <code>del</code>: <code>el mapa del hotel</code>."
+      },
+      {
+        "prompt": "Es una foto ___ ciudad de Sevilla. (фото міста Севілья)",
+        "solution": "de la",
+        "accepted": [
+          "de la"
+        ],
+        "hint": "Слово <code>ciudad</code> жіночого роду (<code>-dad</code>) — чи відбувається злиття перед <code>la</code>?",
+        "explanation": "Перед <code>la</code> злиття ніколи не відбувається: <code>de la ciudad</code>."
+      },
+      {
+        "prompt": "Вивіска: Entrada ___ café. (Вхід до кафе: a + el)",
+        "solution": "al",
+        "accepted": [
+          "al"
+        ],
+        "hint": "<code>el café</code> — чоловічого роду; злийте <code>a + el</code>.",
+        "explanation": "Прийменник <code>a</code> + артикль <code>el</code> обов’язково зливаються в <code>al</code>: <code>Entrada al café</code>."
+      },
+      {
+        "prompt": "Вивіска: De la universidad ___ estación. (Від університету до вокзалу)",
+        "solution": "a la",
+        "accepted": [
+          "a la"
+        ],
+        "hint": "<code>la estación</code> — жіночого роду (<code>-ción</code>).",
+        "explanation": "Перед <code>la</code> злиття немає: <code>a la estación</code>."
+      },
+      {
+        "prompt": "Son los libros ___ estudiantes. (книги студентів: de + los)",
+        "solution": "de los",
+        "accepted": [
+          "de los"
+        ],
+        "hint": "Перед множиною <code>los</code> злиття не відбувається.",
+        "explanation": "Злиття <code>del</code> діє лише в однині (<code>de + el</code>); у множині завжди окремо: <code>de los estudiantes</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Це не проблема.",
+        "solution": "No es un problema.",
+        "accepted": [
+          "No es un problema.",
+          "No es un problema"
+        ],
+        "hint": "Увага на рід слова <code>problema</code> (чоловічий виняток) і неозначений артикль <code>un</code>.",
+        "explanation": "<code>el problema</code> — слово чоловічого роду, а при загальному твердженні ставимо неозначений артикль: <code>No es un problema.</code>"
+      },
+      {
+        "prompt": "Він — викладач класу.",
+        "solution": "Él es el profesor de la clase.",
+        "accepted": [
+          "Él es el profesor de la clase.",
+          "Él es el profesor de la clase"
+        ],
+        "hint": "Контраст <code>Él</code> (із тильдою) vs <code>el</code> (без тильди) + <code>de la clase</code>.",
+        "explanation": "<code>Él</code> із тильдою = «Він»; <code>el profesor</code> — означений артикль без тильди; <code>la clase</code> — жіночого роду."
+      },
+      {
+        "prompt": "Це фото готелю.",
+        "solution": "Es la foto del hotel.",
+        "accepted": [
+          "Es la foto del hotel.",
+          "Es una foto del hotel.",
+          "Es la foto del hotel",
+          "Es una foto del hotel"
+        ],
+        "hint": "<code>la foto</code> — виняток жіночого роду, а <code>de + el hotel = del hotel</code>.",
+        "explanation": "<code>la foto</code> жіночого роду (від <code>fotografía</code>), а <code>de + el hotel</code> обов’язково зливається у <code>del hotel</code>."
+      },
+      {
+        "prompt": "Мадрид — місто Іспанії.",
+        "solution": "Madrid es una ciudad de España.",
+        "accepted": [
+          "Madrid es una ciudad de España.",
+          "Madrid es una ciudad de España"
+        ],
+        "hint": "Суфікс <code>-dad</code> → жіночий рід; перед злічуваним іменником в однині потрібен <code>una</code>.",
+        "explanation": "В іспанській перед злічуваним іменником в однині артикль обов’язковий: <code>Madrid es una ciudad de España.</code>"
+      },
+      {
+        "prompt": "Від вокзалу до готелю.",
+        "solution": "De la estación al hotel.",
+        "accepted": [
+          "De la estación al hotel.",
+          "De la estación al hotel"
+        ],
+        "hint": "<code>de la</code> (жіночий рід, без злиття) + <code>a + el = al</code> (чоловічий рід).",
+        "explanation": "<code>la estación</code> жіночого роду (<code>de la estación</code>), а <code>a + el hotel</code> зливається в <code>al hotel</code>."
+      },
+      {
+        "prompt": "Це кілька олівців і кілька фото.",
+        "solution": "Son unos lápices y unas fotos.",
+        "accepted": [
+          "Son unos lápices y unas fotos.",
+          "Son unos lápices y unas fotos"
+        ],
+        "hint": "«Кілька» → <code>unos / unas</code>; <code>lápiz → lápices</code>, <code>la foto → unas fotos</code>.",
+        "explanation": "У множині <code>unos / unas</code> передають «кілька»; <code>lápiz</code> змінює <code>-z → -ces</code> (<code>unos lápices</code>), а <code>foto</code> зберігає жіночий рід (<code>unas fotos</code>)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Означені й неозначені артиклі",
+      "items": [
+        {
+          "term": "el / la / los / las",
+          "meaning": "означені артиклі (конкретний, відомий або уточнений іменник)"
+        },
+        {
+          "term": "un / una",
+          "meaning": "неозначені артиклі однини (перша згадка / один із багатьох)"
+        },
+        {
+          "term": "unos / unas",
+          "meaning": "неозначені артиклі множини («кілька, якісь»): unos lápices, unas fotos"
+        },
+        {
+          "term": "Madrid es una ciudad · Ucrania es un país",
+          "meaning": "перед злічуваним іменником в однині артикль обов’язковий"
+        },
+        {
+          "term": "Él es el profesor vs Soy profesor",
+          "meaning": "конкретна людина бере el; загальна професія після ser — без un/una (детально в Уроці 07)"
+        }
+      ]
+    },
+    {
+      "title": "Злиття del / al, контраст él vs el і вивіски",
+      "items": [
+        {
+          "term": "de + el = del",
+          "meaning": "обов’язкове злиття: el mapa del hotel, menú del día"
+        },
+        {
+          "term": "a + el = al",
+          "meaning": "обов’язкове злиття: Entrada al hotel, Acceso al café"
+        },
+        {
+          "term": "de la · a la · de los · de las",
+          "meaning": "перед la, los, las злиття НІКОЛИ не відбувається!"
+        },
+        {
+          "term": "Soy de El Salvador · el libro de él",
+          "meaning": "без злиття з власною назвою El та займенником él"
+        },
+        {
+          "term": "él / Él (із тильдою) vs el (без тильди)",
+          "meaning": "займенник «він» vs артикль: Él es el profesor."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильне речення з контрастом «él» vs «el»:",
+      "options": [
+        "El es el profesor.",
+        "Él es él profesor.",
+        "El es él profesor.",
+        "Él es el profesor."
+      ],
+      "answer": 3,
+      "why": "Займенник <code>Él</code> («Він») обов’язково пишеться з тильдою навіть із великої літери, а означений артикль <code>el</code> — без тильди."
+    },
+    {
+      "prompt": "Як правильно сказати «мапа дня»?",
+      "options": [
+        "la mapa de la día",
+        "el mapa de el día",
+        "el mapa del día",
+        "el mapa al día"
+      ],
+      "answer": 2,
+      "why": "Обидва слова (<code>el mapa, el día</code>) — чоловічого роду, а <code>de + el</code> обов’язково зливається у <code>del</code>: <code>el mapa del día</code>."
+    },
+    {
+      "prompt": "Оберіть правильну пару вивісок («Вхід до кафе» та «Вхід до вокзалу»):",
+      "options": [
+        "Entrada a el café · Entrada al estación",
+        "Entrada al café · Entrada a la estación",
+        "Entrada del café · Entrada de la estación",
+        "Entrada al café · Entrada al estación"
+      ],
+      "answer": 1,
+      "why": "<code>a + el café = al café</code> (обов’язкове злиття), а <code>estación</code> жіночого роду (<code>la estación</code>), тому <code>a la estación</code> без злиття."
+    },
+    {
+      "prompt": "Яка фраза правильно поєднує прийменник «de» із множиною «los profesores»?",
+      "options": [
+        "los libros de los profesores",
+        "los libros dels profesores",
+        "los libros del profesores",
+        "los libros de el profesores"
+      ],
+      "answer": 0,
+      "why": "Злиття <code>del</code> працює <strong>лише</strong> з одниною <code>el</code>; перед множиною <code>los</code> прийменник завжди стоїть окремо: <code>de los profesores</code>."
+    },
+    {
+      "prompt": "Оберіть природне перше представлення («Софія — подруга з Польщі»):",
+      "options": [
+        "Sofía es el amiga de Polonia.",
+        "Sofía es una amiga de Polonia.",
+        "Sofía es un amiga de Polonia.",
+        "Sofía es unas amiga de Polonia."
+      ],
+      "answer": 1,
+      "why": "Для першої згадки про подругу (жіночий рід однини) вживаємо неозначений артикль <code>una</code>: <code>Sofía es una amiga de Polonia.</code>"
+    },
+    {
+      "prompt": "Що означає вираз «unos lápices»?",
+      "options": [
+        "один олівець",
+        "конкретні олівці викладача",
+        "кілька / якісь олівці",
+        "від олівця"
+      ],
+      "answer": 2,
+      "why": "Неозначені артиклі множини <code>unos / unas</code> передають значення «кілька, якісь»: <code>unos lápices</code>."
+    },
+    {
+      "prompt": "У якому випадку прийменник «de» НЕ зливається в «del»?",
+      "options": [
+        "Перед el hotel (el mapa ___ hotel)",
+        "Перед el profesor (la amiga ___ profesor)",
+        "Перед el día (menú ___ día)",
+        "Перед власною назвою El Salvador та займенником él (Soy de El Salvador · el libro de él)"
+      ],
+      "answer": 3,
+      "why": "<code>de</code> ніколи не зливається з <code>El</code> у складі офіційної власної назви (<code>de El Salvador</code>) і з особовим займенником <code>él</code> (<code>de él</code>)."
+    }
+  ],
+  "mission": {
+    "title": "Фінал Модуля 02: Презентація в холі мовної школи в Мадриді",
+    "prompt": "<p>Уявіть, що ви знайомитеся в холі мовної школи в Мадриді. Напишіть <strong>6 речень іспанською</strong> (і прочитайте їх уголос!), поєднавши весь Модуль 02 (Уроки 04–06):</p><ol><li>привітання + своє ім’я та прізвище (<code>Me llamo…, Me apellido…</code>)</li><li>звідки ви (<code>Soy de…</code>) + виправлення через заперечення (<code>No soy de…</code>)</li><li>представлення друга чи викладача з контрастом <code>Él vs el</code> (<code>Él es… Él es el profesor / el amigo de…</code>)</li><li>пара країн чи імен із правилом <code>y → e</code></li><li>два предмети з означеним/неозначеним артиклем, винятком роду чи множиною та злиттям <code>del / al</code> (<code>Es el mapa del hotel, Son unas fotos… / unos lápices…</code>)</li><li>запитання до двох одногрупників у Мадриді (<code>¿Cómo os llamáis? / ¿De dónde sois?</code>).</li></ol>",
+    "criteria": [
+      "Правильно вжито «Me llamo…», «Me apellido…» (L04), «Soy de…», «No soy de…» (L05) та правило y → e перед i-/hi-.",
+      "Чітко розрізнено займенник «Él» (із тильдою) та означений артикль «el» (без тильди).",
+      "Доречно використано означені (el/la/los/las) і неозначені (un/una/unos/unas) артиклі, а також обов’язкові злиття «del» і/або «al» (без злиття перед la/los/las).",
+      "Запитання до двох одногрупників у Мадриді побудовано у формі vosotros («¿Cómo os llamáis?», «¿De dónde sois?» без тильди в sois)."
+    ]
+  }
+}

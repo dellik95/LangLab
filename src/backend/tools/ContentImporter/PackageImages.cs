@@ -12,6 +12,7 @@ internal sealed class PackageImages
 {
     private readonly Dictionary<string, ImportImage> images = new(StringComparer.OrdinalIgnoreCase);
     public List<MediaAsset> Additions { get; } = [];
+    public HashSet<Guid> LibraryImageIds { get; } = [];
 
     private static readonly HashSet<string> SupportedExtensions = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -31,9 +32,19 @@ internal sealed class PackageImages
         if (imagesRoot is null || courses.Count == 0) return courses;
         var lang = targetLanguage.Trim().ToLowerInvariant();
         var requested = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var libraryUrls = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (var course in courses)
         {
             if (course.CoverUrl is not null) requested.Add(course.CoverUrl.Trim());
+            foreach (var libraryUrl in course.LibraryImageUrls)
+            {
+                var trimmed = libraryUrl.Trim();
+                if (trimmed.StartsWith("/images/", StringComparison.OrdinalIgnoreCase))
+                {
+                    requested.Add(trimmed);
+                    libraryUrls.Add(trimmed);
+                }
+            }
             foreach (var lesson in course.Modules.SelectMany(x => x.Lessons))
                 if (lesson.ContentJson is { } content && content.Contains("/images/", StringComparison.OrdinalIgnoreCase))
                     CollectUrls(JsonNode.Parse(content), requested);
@@ -67,6 +78,7 @@ internal sealed class PackageImages
                 byHash.Add(scan.Sha256, image);
             }
             images[url] = image;
+            if (libraryUrls.Contains(url)) LibraryImageIds.Add(image.Id);
         }
         return courses.Select(BindCourse).ToArray();
     }

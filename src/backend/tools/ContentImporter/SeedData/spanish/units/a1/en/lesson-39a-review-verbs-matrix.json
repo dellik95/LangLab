@@ -1,0 +1,788 @@
+{
+  "place": "Santiago de Compostela, España",
+  "heroImage": "/images/cities/santiago.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Accurately distinguish <code>ser</code>, <code>estar</code>, <code>hay</code>, and <code>tener</code> (plus weather <code>hacer</code>) using one unified decision matrix across all A1 contexts.",
+    "Conjugate any A1 verb smoothly in the <code>Presente de Indicativo</code> using a 3-step algorithm: regular <code>-ar/-er/-ir</code> verbs, boot stem-changers, irregular <code>yo</code> verbs, and <code>ir</code>.",
+    "Confidently contrast reflexive verbs (<code>me levanto, os probáis</code>) with the <code>gustar / encantar / quedar / doler</code> pattern and accurate replies (<code>Yo también</code> vs. <code>A mí también</code>).",
+    "Combine all core A1 verb systems naturally in a realistic Madrid café conversation using Spain Spanish (<code>vosotros</code>, <code>zumo</code>, <code>¡Vale!</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Unified 4-Verb Decision Matrix: SER · ESTAR · HAY · TENER",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Systematic A1 verb review: the four core pillars and the full Presente engine with zero A2 grammar.",
+        "altText": "Spanish plaza architecture representing A1 verb mastery review"
+      },
+      "notes": [
+        "In 80% of everyday Spanish sentences, choosing the core verb comes down to four A1 pillars: <code>ser</code> (identity, origin, profession, inherent traits, clock time, and dates), <code>estar</code> (mood, temporary states, and the exact location of a specific person or object), <code>hay</code> (existence of a non-specific person or object in a place), and <code>tener</code> (possession, family, age, hair/eye descriptions with <code>pelo/ojos</code>, bodily sensations like <code>hambre/frío/calor</code>, and symptoms like <code>fiebre/tos</code>).",
+        "<code>Ser</code>, <code>estar</code>, and <code>tener</code> are irregular across all 6 persons—never drop the mandatory written accents in <code>estás, está, estáis, están</code> and <code>tenéis</code> (conversely, <strong>NO</strong> form of <code>ser</code>, including one-syllable <code>sois</code>, carries an accent!). Impersonal <code>hay</code> (from <code>haber</code>) <mark>NEVER</mark> changes: the exact same form works for singular and plural (<code>Hay un banco</code> / <code>Hay dos bancos</code>), and it <mark>NEVER</mark> takes definite articles (<code>el/la/los/las</code>) or possessives (<code>mi/tu</code>).",
+        "Keep key meaning-changing adjective pairs sharp: <code>ser listo</code> (smart) vs. <code>estar listo</code> (ready); <code>ser aburrido</code> (boring) vs. <code>estar aburrido</code> (bored); <code>ser bueno</code> (good/kind) vs. <code>estar bueno</code> (delicious — for food!); <code>ser malo</code> (bad) vs. <code>estar malo</code> (ill/spoiled). For hot and cold, lock in the 3-way split: person → <code>tener calor/frío</code>, weather → <code>hacer calor/frío</code>, food or object → <code>estar caliente/frío</code>.",
+        "English overloads a single verb ('be') across identity, age, hunger, weather, and location, while Ukrainian often omits 'be' altogether in the present tense. Spanish never omits the verb and cleanly separates these functions across <code>ser</code>, <code>estar</code>, <code>hay</code>, <code>tener</code>, and weather <code>hacer</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "SER (essence)",
+            "ESTAR (state / location)",
+            "TENER (have / age)",
+            "HAY (existence)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "soy",
+              "estoy",
+              "tengo",
+              "—"
+            ],
+            [
+              "tú",
+              "eres",
+              "estás",
+              "tienes",
+              "—"
+            ],
+            [
+              "él / ella / usted",
+              "es",
+              "está",
+              "tiene",
+              "hay (singular & plural)"
+            ],
+            [
+              "nosotros / nosotras",
+              "somos",
+              "estamos",
+              "tenemos",
+              "—"
+            ],
+            [
+              "vosotros / vosotras",
+              "sois",
+              "estáis",
+              "tenéis",
+              "—"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "son",
+              "están",
+              "tienen",
+              "hay (invariable)"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "headers": [
+            "Category",
+            "SER",
+            "ESTAR",
+            "HAY",
+            "TENER (+ HACER)"
+          ],
+          "rows": [
+            [
+              "Identity & Job",
+              "Soy Ana. Soy médica. Somos de Ucrania.",
+              "—",
+              "—",
+              "—"
+            ],
+            [
+              "Traits & Appearance",
+              "Es alto, simpático y rubio.",
+              "—",
+              "—",
+              "Tiene el pelo corto y los ojos azules."
+            ],
+            [
+              "State, Mood & Symptoms",
+              "—",
+              "Estoy cansado / contento / resfriado.",
+              "—",
+              "Tengo hambre / sed / frío / calor / prisa / fiebre."
+            ],
+            [
+              "Location vs. Existence",
+              "—",
+              "Specific item: El banco está aquí.",
+              "Non-specific item: Hay un banco. No hay ascensor.",
+              "—"
+            ],
+            [
+              "Time, Date & Age",
+              "Son las tres. Hoy es lunes, 10 de mayo.",
+              "¿A cuántos estamos?",
+              "—",
+              "Tengo 28 años."
+            ],
+            [
+              "Weather & Temperature",
+              "—",
+              "Está nublado. El té está caliente.",
+              "Hay nubes / niebla / tormenta.",
+              "Weather: Hace calor / frío / sol; llueve."
+            ],
+            [
+              "Possession, Price & Material",
+              "La camisa es de algodón. Son 15 euros.",
+              "—",
+              "—",
+              "Tengo dos hermanos y una reserva."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Mi piso es pequeño pero luminoso; está cerca del metro, tiene dos dormitorios y en la calle hay una farmacia.",
+          "My flat is small but bright; it is located near the metro, has two bedrooms, and there is a pharmacy on the street.",
+          ""
+        ],
+        [
+          "Hoy hace mucho frío, pero yo no tengo frío porque estoy en casa y el té está caliente.",
+          "Today it is very cold, but I am not cold because I am at home and the tea is hot.",
+          ""
+        ],
+        [
+          "Carlos es muy listo, pero hoy no está listo para el examen porque tiene dolor de cabeza.",
+          "Carlos is very smart, but today he is not ready for the exam because he has a headache.",
+          ""
+        ],
+        [
+          "Soy ucraniana, tengo veintinueve años y vivo en Valencia desde septiembre.",
+          "I am Ukrainian, I am twenty-nine years old, and I have been living (live) in Valencia since September.",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Top Three 4-Verb Matrix Pitfalls",
+        "body": "Never put <code>el/la/mi</code> after <code>hay</code> (<code>En mi barrio está el metro</code> or <code>Hay una parada de metro</code>). Age and bodily sensations strictly take <code>tener</code> (<code>Tengo 25 años y tengo hambre</code>). And ALL geographic locations—even permanent cities—take <code>estar</code> (<code>Madrid está en España</code>)."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Steps 1–2 of Presente: Regular Verbs, Boot Verbs & Irregular YO",
+      "notes": [
+        "<code>Presente de Indicativo</code> is the central and only conjugated tense of A1, covering routines, habits, facts, and schedules. <strong>Step 1:</strong> identify the infinitive ending (<code>-ar</code>, <code>-er</code>, <code>-ir</code>) and attach the standard person ending. Remember the golden <code>vosotros</code> rule: <mark>ALWAYS</mark> write an accent (<code>-áis</code>, <code>-éis</code>, <code>-ís</code>), except on one-syllable forms (<code>sois, vais, veis, dais</code>).",
+        "<strong>Step 2:</strong> check if the verb belongs to the boot stem-changing group. In boot verbs, the stem vowel changes in every person EXCEPT <code>nosotros</code> and <code>vosotros</code>: <code>e→ie</code> (<code>querer, empezar, entender, preferir, cerrar, despertarse</code>), <code>o→ue</code> (<code>poder, dormir, volver, encontrar, costar, acostarse, probarse, doler</code>), <code>e→i</code> (<code>pedir, servir, repetir, vestirse</code>), and <code>u→ue</code> (<code>jugar</code>).",
+        "Keep high-frequency irregular-<code>yo</code> verbs sharp—only 1st-person singular is special: <code>hacer → hago</code>, <code>salir → salgo</code>, <code>poner → pongo</code>, <code>traer → traigo</code>, <code>saber → sé</code>, <code>conocer → conozco</code>, <code>ver → veo</code>, <code>dar → doy</code>—plus completely irregular <code>ir</code> (<code>voy, vas, va, vamos, vais, van</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "-AR (hablar)",
+            "-ER (comer)",
+            "-IR (vivir)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "hablo",
+              "como",
+              "vivo"
+            ],
+            [
+              "tú",
+              "hablas",
+              "comes",
+              "vives"
+            ],
+            [
+              "él / ella / usted",
+              "habla",
+              "come",
+              "vive"
+            ],
+            [
+              "nosotros / nosotras",
+              "hablamos",
+              "comemos",
+              "vivimos"
+            ],
+            [
+              "vosotros / vosotras",
+              "habláis",
+              "coméis",
+              "vivís"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "hablan",
+              "comen",
+              "viven"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Person",
+            "e→ie (querer)",
+            "o→ue (poder)",
+            "e→i (pedir)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "quiero",
+              "puedo",
+              "pido"
+            ],
+            [
+              "tú",
+              "quieres",
+              "puedes",
+              "pides"
+            ],
+            [
+              "él / ella / usted",
+              "quiere",
+              "puede",
+              "pide"
+            ],
+            [
+              "nosotros / nosotras (no change!)",
+              "queremos",
+              "podemos",
+              "pedimos"
+            ],
+            [
+              "vosotros / vosotras (no change!)",
+              "queréis",
+              "podéis",
+              "pedís"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "quieren",
+              "pueden",
+              "piden"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Irregular Group",
+            "YO Form",
+            "Other Persons / Example (ES)"
+          ],
+          "rows": [
+            [
+              "hacer / poner / salir / traer",
+              "hago / pongo / salgo / traigo",
+              "Rest are regular: haces, pone, salimos, traéis."
+            ],
+            [
+              "saber / conocer",
+              "sé / conozco",
+              "sabes, sabemos / conoces, conocemos."
+            ],
+            [
+              "ver / dar",
+              "veo / doy",
+              "ves, veis / das, dais (one syllable, no accent!)."
+            ],
+            [
+              "ir (fully irregular)",
+              "voy",
+              "vas, va, vamos, vais, van."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Nosotros empezamos a trabajar a las nueve, pero vosotros empezáis a las diez.",
+          "We start working at nine, whereas you (plural, Spain) start at ten.",
+          ""
+        ],
+        [
+          "Yo salgo de casa temprano, hago deporte y los viernes voy al cine con amigos.",
+          "I leave home early, work out, and on Fridays I go to the cinema with friends.",
+          ""
+        ],
+        [
+          "Conozco bien el centro de Madrid, pero no sé exactamente dónde está esa librería.",
+          "I know central Madrid well, but I don't know exactly where that bookshop is.",
+          ""
+        ],
+        [
+          "¿Podéis repetir la pregunta, por favor? Nosotros no entendemos bien esta palabra.",
+          "Can you (plural) repeat the question, please? We don't quite understand this word.",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Quick Check: saber vs. conocer",
+        "body": "Use <code>saber</code> (<code>yo sé</code>) for facts and information (<code>No sé la hora</code>) or learned skills + infinitive (<code>Sé conducir y cocinar</code>). Use <code>conocer</code> (<code>yo conozco</code>) for being acquainted with people (+ personal <code>a</code>: <code>Conozco a Marta</code>) or places (<code>Conozco bien Valencia</code>)."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Step 3 of Presente: Reflexive Verbs & the GUSTAR / QUEDAR / DOLER Pattern",
+      "notes": [
+        "<strong>Reflexive verbs</strong> (<code>levantarse, ducharse, vestirse, acostarse, ponerse, probarse</code>) place <code>me, te, se, nos, os, se</code> BEFORE the conjugated verb (<code>me levanto, os probáis</code>). Many reflexive verbs are also boot stem-changers (<code>me despierto, me visto, me acuesto</code> — but <code>nos despertamos, os vestís</code>!). With body parts and clothing, Spanish uses definite articles instead of possessives: <code>Me lavo las manos</code>, <code>Me pongo el abrigo</code>.",
+        "<strong>The <code>gustar / encantar / interesar / quedar / doler</code> pattern</strong> works in reverse: the indirect pronoun (<code>me, te, le, nos, os, les</code>) marks the person, while the verb agrees in 3rd-person singular or plural with the THING liked, fitting, or hurting (<code>Me gusta el café / Me gustan los viajes</code>; <code>Me queda bien esta camisa / Me quedan grandes estos zapatos</code>; <code>Me duele la cabeza / Me duelen los pies</code>). With infinitives, <code>gustar</code> is always singular even when listing two actions (<code>Me gusta leer y viajar</code>).",
+        "Keep agreement replies distinct: regular verbs take <code>Yo también / Yo tampoco / Yo sí / Yo no</code>, whereas <code>gustar</code>-type verbs strictly take <code>A mí también / A mí tampoco / A mí sí / A mí no</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "Reflexive (levantarse)",
+            "gustar / quedar / doler Pattern",
+            "Agreement Reply (gustar)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "me levanto",
+              "(a mí) me gusta(n) / queda(n) / duele(n)",
+              "A mí también / tampoco / sí / no"
+            ],
+            [
+              "tú",
+              "te levantas",
+              "(a ti) te gusta(n) / queda(n) / duele(n)",
+              "¿Y a ti?"
+            ],
+            [
+              "él / ella / usted",
+              "se levanta",
+              "(a él/ella/Vd.) le gusta(n) / queda(n) / duele(n)",
+              "A él / ella también / tampoco"
+            ],
+            [
+              "nosotros / as",
+              "nos levantamos",
+              "(a nosotros/as) nos gusta(n) / queda(n) / duele(n)",
+              "A nosotros también / tampoco"
+            ],
+            [
+              "vosotros / as",
+              "os levantáis",
+              "(a vosotros/as) os gusta(n) / queda(n) / duele(n)",
+              "¿Y a vosotros?"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "se levantan",
+              "(a ellos/as/Vds.) les gusta(n) / queda(n) / duele(n)",
+              "A ellos también / tampoco"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me despierto a las siete, me ducho rápido y me pongo la chaqueta azul.",
+          "I wake up at seven, take a quick shower, and put on my blue jacket.",
+          ""
+        ],
+        [
+          "A mis padres les encantan las tapas; a mí también, pero no me gustan nada las bebidas dulces.",
+          "My parents love tapas; me too, but I don't like sweet drinks at all.",
+          ""
+        ],
+        [
+          "Estas zapatillas me quedan un poco pequeñas, pero la camiseta me queda perfecta.",
+          "These sneakers are a bit small on me, but the T-shirt fits me perfectly.",
+          ""
+        ],
+        [
+          "Hoy me duele la cabeza y me duelen un poco los pies porque camino mucho.",
+          "Today my head hurts and my feet ache a bit because I walk a lot.",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Three Easy-to-Fix Step 3 Pitfalls",
+        "body": "Never say <code>Yo gusto</code> (use <code>Me gusta</code>), never forget plural agreement in <code>Me gustan los perros</code> and <code>Me duelen los pies</code>, and never reply <code>Yo también</code> to a <code>gustar</code> sentence—always say <code>A mí también</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue at a Madrid Café: A1 Verbs in Action",
+      "notes": [
+        "Read this natural conversation between Andriy and Lucía in a Malasaña café in Madrid. Every verb pillar from this lesson works together seamlessly: the 4-verb matrix (<code>estoy cansado</code>, <code>tengo trabajo</code>, <code>hace calor</code>, <code>está Marta</code>, <code>hay un problema</code>), boot verbs and irregular <code>yo</code> forms (<code>quiero, salgo, empiezo, conozco, sé</code>), reflexives (<code>me levanto, me acuesto</code>), and the <code>gustar / doler</code> pattern.",
+        "Notice authentic Spain Spanish (es-ES) details: plural <code>vosotros</code> (<code>empezáis</code>), Spain's <code>zumo</code> instead of <code>jugo</code>, and the reply <code>A mí también</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Lucía",
+          "target": "¡Hola, Andriy! ¿Qué tal estás hoy? Pareces un poco cansado.",
+          "translation": "Hi, Andriy! How are you doing today? You look a little tired.",
+          "note": "Mood and current state → <code>estar</code> (<code>¿Qué tal estás?</code>)."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¡Hola, Lucía! Sí, estoy bastante cansado porque esta semana tengo mucho trabajo y me levanto siempre a las seis y media. Además, hoy hace un calor terrible.",
+          "translation": "Hi, Lucía! Yes, I'm quite tired because I have a lot of work this week and I always get up at six-thirty. Besides, it's terribly hot today.",
+          "note": "Matrix in action: <code>estoy cansado</code> + <code>tengo trabajo</code> + reflexive <code>me levanto</code> + weather <code>hace calor</code>."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Qué razón tienes! Yo quiero un zumo de naranja bien frío, y tú, ¿qué pides?",
+          "translation": "You're so right! I want a nice cold orange juice—what are you ordering?",
+          "note": "Boot verbs: <code>quiero</code> (e→ie) and <code>pides</code> (e→i) + Spain's <code>zumo</code>."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Pido un café con hielo y una botella de agua. Oye, ¿dónde está Marta? ¿No viene?",
+          "translation": "I'll order an iced coffee and a bottle of water. Hey, where is Marta? Isn't she coming?",
+          "note": "Specific person → <code>está</code>; <code>pido</code> (e→i), <code>viene</code> (e→ie)."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Está en el metro de Sol. Hay un problema con la línea 1, pero llega en diez minutos. Además, le duele un poco la cabeza hoy.",
+          "translation": "She is at the Sol metro station. There is a problem with line 1, but she arrives in ten minutes. Also, she has a slight headache today.",
+          "note": "Contrast <code>está</code> (location) vs. <code>hay</code> (existence) + <code>le duele la cabeza</code>."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¡Pobre! Por cierto, ¿a qué hora empezáis vosotros las clases de español esta semana?",
+          "translation": "Poor thing! By the way, what time do you guys start Spanish classes this week?",
+          "note": "<code>empezáis</code>: <code>vosotros</code> stays outside the boot (no stem change!), with mandatory <code>-áis</code> accent."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Empezamos a las seis, pero yo salgo de la oficina a las cinco y hago un poco de deporte antes. Me encanta este barrio porque conozco muchas cafeterías tranquilas.",
+          "translation": "We start at six, but I leave the office at five and work out a bit beforehand. I love this neighborhood because I know lots of quiet cafés.",
+          "note": "<code>empezamos</code> (no stem change!), irregular <code>yo</code> (<code>salgo, hago, conozco</code>), and <code>me encanta</code>."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¡A mí también me encanta Malasaña! Conozco este café, pero todavía no sé bien dónde está la biblioteca nueva.",
+          "translation": "I love Malasaña too! I know this café, but I still don't quite know where the new library is.",
+          "note": "Agreeing with <code>encantar</code> → <code>A mí también</code>; contrast <code>conozco</code> (place) vs. <code>no sé</code> (fact)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Everyday Madrid Phrases: '¡Vale!' & 'un café con hielo'",
+        "body": "In Spain, <code>¡Vale!</code> ('Okay / Deal!') appears in nearly every conversation, and sympathetic <code>¡Pobre!</code> ('Poor thing!') is the warmest reaction when a friend isn't feeling well. In summer Madrid cafés, order <code>un café con hielo</code>—hot espresso served alongside a glass of ice to pour over yourself."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "ser / estar",
+      "hay / está",
+      "hace frío / tengo frío",
+      "ser listo / estar listo",
+      "empezamos / empiezan",
+      "salgo / hago",
+      "conocer / saber",
+      "me levanto / os levantáis",
+      "me gustan / a mí también",
+      "me duele / me duelen"
+    ],
+    "gaps": [
+      {
+        "prompt": "Mi hermana es médica, ___ veintinueve años y vive en Valencia. (age: tener / ser)",
+        "solution": "tiene",
+        "accepted": [
+          "tiene"
+        ],
+        "hint": "Recall which Spanish verb is strictly used for age.",
+        "explanation": "Age in Spanish always uses <code>tener</code>, never <code>ser</code>: <code>tiene veintinueve años</code>."
+      },
+      {
+        "prompt": "En mi barrio ___ una biblioteca moderna y está al lado del parque. (existence: hay / está)",
+        "solution": "hay",
+        "accepted": [
+          "hay"
+        ],
+        "hint": "This states the existence of a non-specific place introduced by <code>una</code>.",
+        "explanation": "Existence of a non-specific object (<code>una biblioteca</code>) uses invariable <code>hay</code>, while locating that specific library uses <code>está</code>."
+      },
+      {
+        "prompt": "Hoy ___ mucho frío en Madrid, pero yo no tengo frío porque llevo abrigo. (weather: hacer / estar)",
+        "solution": "hace",
+        "accepted": [
+          "hace"
+        ],
+        "hint": "Remember the 3-way split for hot and cold—this slot describes the weather.",
+        "explanation": "Weather takes <code>hace frío</code>, a person feeling cold takes <code>tengo frío</code>, and a cold drink/object takes <code>está frío</code>."
+      },
+      {
+        "prompt": "Nosotros siempre ___ las clases a las nueve, pero ellos empiezan a las diez. (empezar — e→ie)",
+        "solution": "empezamos",
+        "accepted": [
+          "empezamos"
+        ],
+        "hint": "Check the boot rule for <code>nosotros</code>.",
+        "explanation": "<code>nosotros</code> and <code>vosotros</code> stay outside the boot, so the stem vowel does not change: <code>empezamos</code>."
+      },
+      {
+        "prompt": "Yo ___ bien el centro de Sevilla, pero no sé exactamente dónde está ese hotel. (conocer — yo)",
+        "solution": "conozco",
+        "accepted": [
+          "conozco"
+        ],
+        "hint": "<code>conocer</code> has an irregular 1st-person singular ending (<code>-zco</code>).",
+        "explanation": "Being familiar with a place or person takes <code>conocer</code>, whose irregular <code>yo</code> form is <code>conozco</code>."
+      },
+      {
+        "prompt": "A mis padres les ___ mucho las tapas y a mí también. (gustar — plural)",
+        "solution": "gustan",
+        "accepted": [
+          "gustan"
+        ],
+        "hint": "Check whether the liked item <code>las tapas</code> is singular or plural.",
+        "explanation": "With <code>gustar</code>, the verb agrees with what is liked: plural <code>las tapas</code> requires <code>gustan</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "My brother is a programmer, he is 31 years old, and he lives in a bright flat near the park.",
+        "solution": "Mi hermano es programador, tiene 31 años y vive en un piso luminoso cerca del parque.",
+        "accepted": [
+          "Mi hermano es programador, tiene 31 años y vive en un piso luminoso cerca del parque.",
+          "Mi hermano es programador, tiene treinta y un años y vive en un piso luminoso cerca del parque."
+        ],
+        "hint": "No article before profession (<code>es programador</code>), age with <code>tener</code>, Spain's <code>piso</code>, and regular <code>vive</code> (<code>-ir</code>).",
+        "explanation": "Combines article-free <code>ser</code> for professions (<code>es programador</code>), <code>tener</code> for age (<code>tiene 31 años</code>), and regular <code>vivir</code> (<code>vive</code>)."
+      },
+      {
+        "prompt": "Today it is very hot, but I am not hot because I am at home and the water is cold.",
+        "solution": "Hoy hace mucho calor, pero no tengo calor porque estoy en casa y el agua está fría.",
+        "accepted": [
+          "Hoy hace mucho calor, pero no tengo calor porque estoy en casa y el agua está fría.",
+          "Hoy hace mucho calor, pero yo no tengo calor porque estoy en casa y el agua está fría."
+        ],
+        "hint": "Full 3-way temperature contrast: weather (<code>hace</code>), person (<code>tengo</code>), and water (<code>está fría</code> — feminine <code>el agua</code>!).",
+        "explanation": "Weather uses <code>hace mucho calor</code>, personal sensation uses <code>no tengo calor</code>, location uses <code>estoy en casa</code>, and drink temperature uses <code>el agua está fría</code>."
+      },
+      {
+        "prompt": "We wake up at seven, take a shower, and leave home early.",
+        "solution": "Nos despertamos a las siete, nos duchamos y salimos de casa temprano.",
+        "accepted": [
+          "Nos despertamos a las siete, nos duchamos y salimos de casa temprano.",
+          "Nosotros nos despertamos a las siete, nos duchamos y salimos de casa temprano."
+        ],
+        "hint": "Reflexives <code>despertarse</code> (outside the boot in <code>nosotros</code>!) and <code>ducharse</code> + <code>salir</code> (<code>salimos</code>).",
+        "explanation": "In <code>nosotros</code>, <code>despertarse</code> keeps its stem vowel (<code>nos despertamos</code>), <code>ducharse</code> becomes <code>nos duchamos</code>, and <code>salir</code> is only irregular in <code>yo</code>, giving regular <code>salimos</code>."
+      },
+      {
+        "prompt": "I really like these sneakers, but they are too big on me.",
+        "solution": "Me gustan mucho estas zapatillas, pero me quedan demasiado grandes.",
+        "accepted": [
+          "Me gustan mucho estas zapatillas, pero me quedan demasiado grandes.",
+          "Me gustan mucho estas zapatillas, pero me quedan muy grandes."
+        ],
+        "hint": "Both verbs follow the <code>gustar</code> pattern in plural: <code>me gustan</code> and <code>me quedan</code>.",
+        "explanation": "Feminine plural <code>estas zapatillas</code> triggers plural agreement on <code>me gustan</code>, <code>me quedan</code>, and <code>grandes</code>."
+      },
+      {
+        "prompt": "I know how to cook, but I don't know where that pharmacy is.",
+        "solution": "Sé cocinar, pero no sé dónde está esa farmacia.",
+        "accepted": [
+          "Sé cocinar, pero no sé dónde está esa farmacia.",
+          "Yo sé cocinar, pero no sé dónde está esa farmacia."
+        ],
+        "hint": "Learned skill + infinitive and factual knowledge both use <code>saber</code> (<code>sé</code> with an accent!), while location takes <code>está</code>.",
+        "explanation": "<code>saber</code> covers both skills (<code>Sé cocinar</code>) and information (<code>no sé dónde está</code>); geographic location always uses <code>estar</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "A1 4-Verb Decision Matrix (SER · ESTAR · HAY · TENER)",
+      "items": [
+        {
+          "term": "SER (soy, eres, es, somos, sois, son)",
+          "meaning": "essence, unmodified profession, origin, personality, clock time, date, material"
+        },
+        {
+          "term": "ESTAR (estoy, estás, está, estamos, estáis, están)",
+          "meaning": "mood, temporary state, and any geographic location of a specific person or object"
+        },
+        {
+          "term": "HAY (invariable singular & plural)",
+          "meaning": "existence of non-specific items; NEVER takes el/la/los/las or mi/tu"
+        },
+        {
+          "term": "TENER (tengo, tienes, tiene, tenemos, tenéis, tienen)",
+          "meaning": "possession, family, age (tener … años), hair/eyes, sensations, and symptoms"
+        },
+        {
+          "term": "hace frío / tengo frío / está frío",
+          "meaning": "weather (it's cold) / person feeling cold / temperature of food or an object"
+        },
+        {
+          "term": "ser listo / estar listo",
+          "meaning": "to be smart / to be ready (also: ser/estar aburrido, bueno, malo)"
+        },
+        {
+          "term": "estar (location) vs. hay (existence)",
+          "meaning": "El banco está aquí (specific) / Aquí hay un banco (non-specific)"
+        }
+      ]
+    },
+    {
+      "title": "Presente Algorithm: Boot Verbs, Irregular YO, Reflexives & gustar",
+      "items": [
+        {
+          "term": "Regular endings -ar / -er / -ir",
+          "meaning": "-o/-as/-a/-amos/-áis/-an · -o/-es/-e/-emos/-éis/-en · -o/-es/-e/-imos/-ís/-en"
+        },
+        {
+          "term": "Boot rule (e→ie, o→ue, e→i, u→ue)",
+          "meaning": "stem changes in all persons EXCEPT nosotros and vosotros (quiero, but queremos/queréis)"
+        },
+        {
+          "term": "Irregular YO verbs",
+          "meaning": "hago, pongo, salgo, traigo, sé, conozco, veo, doy"
+        },
+        {
+          "term": "Verb IR",
+          "meaning": "voy, vas, va, vamos, vais, van (one-syllable vais takes no accent!)"
+        },
+        {
+          "term": "saber (sé) vs. conocer (conozco)",
+          "meaning": "facts & skills + infinitive / acquaintance with people (+ a) or places"
+        },
+        {
+          "term": "Reflexive verbs (me, te, se, nos, os, se)",
+          "meaning": "me levanto, os probáis; body parts & clothes take definite articles (me lavo las manos)"
+        },
+        {
+          "term": "gustar / quedar / doler pattern",
+          "meaning": "me/te/le/nos/os/les + 3rd person sg./pl.; reply: A mí también / tampoco"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Fill in both blanks: 'Mi hermana ___ arquitecta y ___ treinta y dos años.'",
+      "options": [
+        "está / es",
+        "es / tiene",
+        "es / está",
+        "hay / tiene"
+      ],
+      "answer": 1,
+      "why": "Unmodified professions take <code>ser</code> with no article (<code>es arquitecta</code>), and age strictly takes <code>tener</code> (<code>tiene treinta y dos años</code>)."
+    },
+    {
+      "prompt": "Choose the accurate verb pair: 'En mi barrio ___ una biblioteca muy moderna y ___ al lado del parque.'",
+      "options": [
+        "está / hay",
+        "es / está",
+        "hay / está",
+        "tiene / es"
+      ],
+      "answer": 2,
+      "why": "Existence of a non-specific place (<code>una biblioteca</code>) takes <code>hay</code>, while the exact location of that specific library takes <code>está</code>."
+    },
+    {
+      "prompt": "Choose the right weather vs. person pair: 'Hoy ___ mucho frío en Madrid y yo ___ frío porque no llevo abrigo.'",
+      "options": [
+        "está / estoy",
+        "hace / tengo",
+        "hay / soy",
+        "hace / estoy"
+      ],
+      "answer": 1,
+      "why": "Weather ('it is cold') uses <code>hace frío</code>, while a person feeling cold strictly uses <code>tengo frío</code> (never <code>estoy frío</code>!)."
+    },
+    {
+      "prompt": "What is the meaning contrast between 'Carlos es listo' and 'Carlos está listo'?",
+      "options": [
+        "'es listo' = smart; 'está listo' = ready",
+        "'es listo' = ready; 'está listo' = smart",
+        "Both sentences mean 'Carlos is smart'",
+        "'está listo' is used only for food"
+      ],
+      "answer": 0,
+      "why": "With <code>ser</code>, <code>listo</code> describes an inherent trait ('smart'), whereas with <code>estar</code> it expresses a current state ('ready')."
+    },
+    {
+      "prompt": "Conjugate 'empezar (e→ie)' accurately: 'Nosotros siempre ___ las clases a las nueve, pero ellos ___ a las diez.'",
+      "options": [
+        "empezamos / empiezan",
+        "empiezamos / empiezan",
+        "empezamos / empezan",
+        "empiezamos / empezan"
+      ],
+      "answer": 0,
+      "why": "By the boot rule, <code>nosotros</code> never stem-changes (<code>empezamos</code>), while <code>ellos</code> takes the <code>e→ie</code> change (<code>empiezan</code>)."
+    },
+    {
+      "prompt": "Fill in both slots: 'A mis amigos ___ mucho los deportes de montaña, y a mí ___.'",
+      "options": [
+        "le gusta / yo también",
+        "les gusta / a mí tampoco",
+        "les gustan / a mí también",
+        "les gustan / yo también"
+      ],
+      "answer": 2,
+      "why": "<code>A mis amigos</code> requires <code>les</code>, plural subject <code>los deportes</code> requires <code>gustan</code>, and positive agreement with <code>gustar</code> is <code>a mí también</code>."
+    },
+    {
+      "prompt": "Choose the accurate 'conocer / saber' pair: '___ a Marta desde septiembre, pero no ___ dónde trabaja ahora.'",
+      "options": [
+        "Sé / conozco",
+        "Conoco / sé",
+        "Sé / se",
+        "Conozco / sé"
+      ],
+      "answer": 3,
+      "why": "Being acquainted with a person takes <code>conocer</code> (<code>yo conozco</code>), while knowing a fact or piece of information takes <code>saber</code> (<code>yo sé</code> with an accent)."
+    }
+  ],
+  "mission": {
+    "title": "My Day & City Using the 4-Verb Matrix & Presente",
+    "prompt": "<p>Write a 60–80 word message to a new friend in Spain using ONLY verbs in the <code>Presente de Indicativo</code>. Include:</p><ol><li>who you are, your age, what your flat or house is like, and what exists in your neighborhood (<code>ser</code>, <code>estar</code>, <code>hay</code>, <code>tener</code> + weather <code>hacer</code>)</li><li>your typical morning routine (at least one reflexive verb, one boot verb, and one irregular-<code>yo</code> verb such as <code>salgo / hago / pongo</code>)</li><li>two likes, dislikes, or aches using <code>gustar / encantar / doler</code>, plus one sentence using <code>saber</code> or <code>conocer</code>.</li></ol>",
+    "criteria": [
+      "All four matrix verbs (ser, estar, hay, tener) plus weather hacer are used accurately without mixing functions.",
+      "At least one reflexive verb, one boot stem-changing verb, and one irregular-yo verb are conjugated accurately.",
+      "At least one gustar / encantar / doler sentence agrees accurately in singular or plural.",
+      "Mandatory written accents (estás, está, sé, vosotros accents if used) and ¿? / ¡! punctuation are accurate."
+    ]
+  }
+}

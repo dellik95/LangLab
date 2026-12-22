@@ -1,0 +1,767 @@
+{
+  "place": "Málaga, España",
+  "heroImage": "/images/cities/malaga.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Read, write, and pronounce numbers 0–100 across four clear groups (<code>0–15</code>, one-word <code>16–29</code>, three-word <code>30–99</code>, and <code>cien</code>).",
+    "Spell all 5 mandatory accent marks accurately (<code>dieciséis, veintidós, veintitrés, veintiséis, veintiún</code>) and distinguish <code>sesenta</code> (60) from <code>setenta</code> (70).",
+    "Apply the <code>uno → un / una</code> shortening rule before nouns (<code>veintiún años</code>, <code>treinta y una personas</code>).",
+    "Dictate 9-digit Spanish phone numbers in pairs within 0–99, format Spanish street addresses, and complete a <code>Ficha de inscripción</code> registration form."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Numbers 0–100 & the uno → un / una Apócope Rule",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-cafe-greetings.webp",
+        "caption": "Numbers 0–100, phone dictation, and registration forms in Spain",
+        "altText": "People chatting at a Spanish café and exchanging contact details"
+      },
+      "notes": [
+        "Spanish cardinal numbers 0–100 fall into four transparent blocks: <strong>0–15</strong> are unique base words (<code>cero … quince</code>), <strong>16–29</strong> are written as <mark>ONE</mark> single word (<code>dieciséis … veintinueve</code>), <strong>30–99</strong> are written as <mark>THREE</mark> separate words joined by <code>y</code> (<code>treinta y uno … noventa y nueve</code>), and <strong>100</strong> is <code>cien</code>.",
+        "Memorize four mandatory accent marks in 16–29: <code>dieciséis</code> (16), <code>veintidós</code> (22), <code>veintitrés</code> (23), and <code>veintiséis</code> (26) — all four are <code>agudas</code> ending in <code>-s</code>! Also watch tricky spellings: <code>catorce</code> (14, with <code>c</code>), <code>cuarenta</code> (40, <code>cu-</code>), <code>cincuenta</code> (50, <code>c-</code>), <code>veinte</code> (20, <code>ei</code>), and never mix up <code>sesenta</code> (60, think <code>seis</code>) with <code>setenta</code> (70, think <code>siete</code>).",
+        "The shortening rule (<code>apócope</code>) applies to numbers ending in 1 (1, 21, 31 … 91) directly before a noun: before a masculine noun, <code>uno</code> shortens to <code>un</code> (<code>un año</code>, <code>veintiún años</code> — which gains an accent on <code>ú</code>!, <code>treinta y un días</code>, <code>cincuenta y un euros</code>); before a feminine noun, it becomes <code>una</code> (<code>una calle</code>, <code>veintiuna personas</code>, <code>treinta y una páginas</code>). Standing alone without a following noun, keep <code>uno, veintiuno, treinta y uno</code> (no accent on <code>veintiuno</code> or <code>veintiuna</code>!).",
+        "For simple arithmetic, Spanish uses <code>más</code> (+), <code>menos</code> (-), and <code>son</code> (=): <code>Diez más catorce son veinticuatro</code>, <code>Cien menos veintidós son setenta y ocho</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "0–10",
+            "11–20",
+            "21–29 (one word)",
+            "Tens 30–100 (three words)"
+          ],
+          "rows": [
+            [
+              "0 — cero",
+              "11 — once",
+              "21 — veintiuno",
+              "30 — treinta (31: treinta y uno)"
+            ],
+            [
+              "1 — uno",
+              "12 — doce",
+              "22 — veintidós",
+              "40 — cuarenta (42: cuarenta y dos)"
+            ],
+            [
+              "2 — dos",
+              "13 — trece",
+              "23 — veintitrés",
+              "50 — cincuenta (53: cincuenta y tres)"
+            ],
+            [
+              "3 — tres",
+              "14 — catorce",
+              "24 — veinticuatro",
+              "60 — sesenta (64: sesenta y cuatro)"
+            ],
+            [
+              "4 — cuatro",
+              "15 — quince",
+              "25 — veinticinco",
+              "70 — setenta (75: setenta y cinco)"
+            ],
+            [
+              "5 — cinco",
+              "16 — dieciséis",
+              "26 — veintiséis",
+              "80 — ochenta (86: ochenta y seis)"
+            ],
+            [
+              "6 — seis",
+              "17 — diecisiete",
+              "27 — veintisiete",
+              "90 — noventa (99: noventa y nueve)"
+            ],
+            [
+              "7 — siete",
+              "18 — dieciocho",
+              "28 — veintiocho",
+              "100 — cien"
+            ],
+            [
+              "8 — ocho",
+              "19 — diecinueve",
+              "29 — veintinueve",
+              "60 = sesenta · 70 = setenta"
+            ],
+            [
+              "9 — nueve · 10 — diez",
+              "20 — veinte",
+              "Accents: 16, 22, 23, 26",
+              "más (+) · menos (-) · son (=)"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Standing Alone",
+            "Before Masculine Noun",
+            "Before Feminine Noun",
+            "Key Note"
+          ],
+          "rows": [
+            [
+              "uno (1)",
+              "un año / un euro",
+              "una calle / una persona",
+              "uno → un before masculine nouns"
+            ],
+            [
+              "veintiuno (21)",
+              "veintiún años",
+              "veintiuna personas",
+              "veintiún gains an accent on ú!"
+            ],
+            [
+              "treinta y uno (31)",
+              "treinta y un días",
+              "treinta y una páginas",
+              "Three words: tens + y + un / una"
+            ],
+            [
+              "cuarenta y uno (41)",
+              "cuarenta y un euros",
+              "cuarenta y una profesoras",
+              "Same pattern for 41–91"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Tengo veintiún años.",
+          "I am 21 years old.",
+          "",
+          ""
+        ],
+        [
+          "La clase tiene treinta y una personas.",
+          "The class has 31 people.",
+          "",
+          ""
+        ],
+        [
+          "Cincuenta más cuarenta y cinco son noventa y cinco.",
+          "Fifty plus forty-five is ninety-five.",
+          "",
+          ""
+        ],
+        [
+          "Cien menos veintidós son setenta y ocho.",
+          "One hundred minus twenty-two is seventy-eight.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Three Golden Checks for Numbers 0–100",
+        "body": "1) <code>16–29</code> are one word (<code>veinticinco</code>, never <em>*veinte y cinco</em>), while <code>31–99</code> are three words (<code>treinta y uno</code>). 2) Mark accents on <code>dieciséis, veintidós, veintitrés, veintiséis, veintiún</code>. 3) Before a noun, <code>uno → un / una</code> (<code>veintiún años</code>, <code>cuarenta y una profesoras</code>)."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Spanish Phone Numbers, Addresses & Registration Forms",
+      "notes": [
+        "Spanish phone numbers have <strong>9 digits</strong> (country code <code>+34</code>). Mobiles (<code>el móvil</code>) start with <strong>6 or 7</strong>, while landlines (<code>teléfono fijo</code>) start with <strong>9 or 8</strong> (Madrid 91, Barcelona 93, Valencia 96). The most natural way in Spain to dictate a mobile within 0–99 is reading the <strong>first 3 digits one by one and the remaining 6 in two-digit pairs</strong>: <code>612 34 56 78</code> → <code>seis, uno, dos — treinta y cuatro — cincuenta y seis — setenta y ocho</code>. When a pair starts with zero (<code>08</code>), say <code>cero ocho</code>.",
+        "In a Spanish street address (<code>la dirección</code>), the street type and name <mark>ALWAYS</mark> come FIRST, followed by the building number, floor, and door: <code>Calle Mayor, 24, piso 3, puerta B</code> (abbreviations: <code>C/</code> = Calle, <code>Avda.</code> = Avenida, <code>Pl.</code> = Plaza). Never place the number before the street name (<em>*24 Calle Mayor is incorrect!</em>).",
+        "A Spanish postal code (<code>el código postal</code>) has <strong>5 digits</strong>, commonly read as a pair + zero + pair or digit by digit: <code>28013</code> → <code>veintiocho, cero, trece</code>. Email addresses use <code>arroba</code> (<code>@</code>), <code>punto</code> (<code>.</code>), and <code>guion bajo</code> (<code>_</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Form Field (ES)",
+            "English (EN)",
+            "Sample Entry"
+          ],
+          "rows": [
+            [
+              "Nombre",
+              "First name",
+              "Olena"
+            ],
+            [
+              "Apellidos",
+              "Surname(s) (two in Spain)",
+              "Petrenko"
+            ],
+            [
+              "Nacionalidad",
+              "Nationality (lowercase)",
+              "ucraniana"
+            ],
+            [
+              "Edad",
+              "Age",
+              "27 años"
+            ],
+            [
+              "Profesión",
+              "Profession (lowercase)",
+              "programadora"
+            ],
+            [
+              "Dirección",
+              "Street address",
+              "Calle de Alcalá, 48, piso 2, puerta A"
+            ],
+            [
+              "Código postal",
+              "Postal code (5 digits)",
+              "28014"
+            ],
+            [
+              "Teléfono / Móvil",
+              "Phone / Mobile (9 digits)",
+              "645 28 19 07"
+            ],
+            [
+              "Correo electrónico",
+              "Email address",
+              "olena.petrenko@correo.es"
+            ],
+            [
+              "DNI / Pasaporte",
+              "National ID / Passport",
+              "FE 45 89 12"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El número de móvil es seis, cuatro, cinco — veintiocho — diecinueve — cero siete.",
+          "The mobile number is 645 28 19 07.",
+          "",
+          ""
+        ],
+        [
+          "La dirección es Calle Mayor, número treinta y seis, piso cuatro, puerta B.",
+          "The address is Calle Mayor, number 36, floor 4, door B.",
+          "",
+          ""
+        ],
+        [
+          "El código postal de Madrid es veintiocho, cero, trece.",
+          "Madrid's postal code is 28013.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Spanish Floors & Pronouncing dirección",
+        "body": "In Spain, street level (0) is <code>planta baja</code> (ground floor), so <code>piso 1</code> is one flight up (US 2nd floor / UK 1st floor)! Notice the double <code>cc</code> in <code>dirección</code>, pronounced <code>/kθ/</code> in European Spanish: <code>/di.ɾekˈθjon/</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Contact, Address & Registration Form Vocabulary",
+      "notes": [
+        "Consolidate the dedicated vocabulary you need at reception desks, on forms, and for Spanish street addresses. Notice European Spanish <code>/θ/</code> in <code>dirección</code> and <code>ficha de inscripción</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish",
+            "English",
+            "POS",
+            "Pronunciation (IPA es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la ficha de inscripción",
+              "registration form",
+              "n. (f.)",
+              "/ˈfi.tʃa ðe ins.kɾipˈθjon/",
+              "Es la ficha de inscripción."
+            ],
+            [
+              "el teléfono fijo",
+              "landline phone",
+              "n. (m.)",
+              "/teˈle.fo.no ˈfi.xo/",
+              "No tengo teléfono fijo."
+            ],
+            [
+              "el número de móvil",
+              "mobile number",
+              "n. (m.)",
+              "/ˈnu.me.ɾo ðe ˈmo.βil/",
+              "Es el número de móvil."
+            ],
+            [
+              "la dirección",
+              "street address",
+              "n. (f.)",
+              "/di.ɾekˈθjon/",
+              "La dirección es Calle Mayor, 12."
+            ],
+            [
+              "la calle (C/)",
+              "street",
+              "n. (f.)",
+              "/ˈka.ʎe/",
+              "Calle de Alcalá, 48."
+            ],
+            [
+              "la planta baja",
+              "ground (street-level) floor",
+              "n. (f.)",
+              "/ˈplan.ta ˈβa.xa/",
+              "La academia es planta baja."
+            ],
+            [
+              "el piso / la puerta",
+              "floor / door (apartment)",
+              "n. (m. / f.)",
+              "/ˈpi.so / ˈpweɾ.ta/",
+              "Piso tres, puerta B."
+            ],
+            [
+              "el código postal",
+              "postal code, ZIP code",
+              "n. (m.)",
+              "/ˈko.ði.ɣo posˈtal/",
+              "El código postal es 28013."
+            ],
+            [
+              "el correo electrónico",
+              "email address",
+              "n. (m.)",
+              "/koˈre.o e.lekˈtɾo.ni.ko/",
+              "¿Tienes correo electrónico?"
+            ],
+            [
+              "arroba (@) / punto (.)",
+              "at sign (@) / dot (.)",
+              "n. (f. / m.)",
+              "/aˈro.βa / ˈpun.to/",
+              "olena punto p arroba correo punto es."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La dirección es Calle de Colón, dieciocho, piso dos, puerta A.",
+          "The address is Calle de Colón, 18, floor 2, door A.",
+          "",
+          ""
+        ],
+        [
+          "El código postal de Valencia es cuarenta y seis, cero, cero, uno.",
+          "Valencia's postal code is 46001.",
+          "",
+          ""
+        ],
+        [
+          "Elena tiene veintiún años y su clase tiene treinta y una personas.",
+          "Elena is 21 years old and her class has 31 people.",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Registering at Academia Sol Reception (usted)",
+      "notes": [
+        "The entire conversation stays in polite <code>usted</code> register. Watch how Maksym states his age (<code>veintiséis años</code>), dictates his 9-digit mobile in pairs (<code>642 38 15 09</code>), gives a street-first Spanish address, and reads his 5-digit postal code."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Buenos días! Bienvenido a Academia Sol. La ficha de inscripción, por favor. ¿Cómo se llama usted?",
+          "translation": "Good morning! Welcome to Academia Sol. The registration form, please. What is your name?",
+          "note": "Polite greeting in <code>usted</code> register"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡Buenos días! Me llamo Maksym y me apellido Kovalenko.",
+          "translation": "Good morning! My name is Maksym and my surname is Kovalenko.",
+          "note": "Combining <code>llamarse</code> and <code>apellidarse</code>"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿De dónde es usted y a qué se dedica?",
+          "translation": "Where are you from and what do you do for a living?",
+          "note": "Spiral review of origin and profession"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Soy de Ucrania, soy ucraniano. Soy diseñador y me dedico al diseño.",
+          "translation": "I am from Ukraine, I am Ukrainian. I am a designer and I work in design.",
+          "note": "Zero-article nationality and profession + <code>al</code>"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Perfecto. ¿Cuántos años tiene usted?",
+          "translation": "Perfect. How old are you?",
+          "note": "Formal age question (<code>usted</code>)"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Tengo veintiséis años.",
+          "translation": "I am 26 years old.",
+          "note": "<code>veintiséis</code> — one word with accent"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿Tiene usted móvil español?",
+          "translation": "Do you have a Spanish mobile phone?",
+          "note": "<code>móvil</code> — standard Spain Spanish"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Sí, es el seis, cuatro, dos — treinta y ocho — quince — cero nueve.",
+          "translation": "Yes, it is 642 38 15 09.",
+          "note": "3 digits + 3 pairs (<code>09 = cero nueve</code>)"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Seis, cuatro, dos — treinta y ocho — quince — cero nueve. ¿Tiene correo electrónico?",
+          "translation": "642 38 15 09. Do you have an email address?",
+          "note": "Repeating back to confirm"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Sí, es maksym.k@correo.es.",
+          "translation": "Yes, it is maksym.k@correo.es.",
+          "note": "Read aloud with <code>punto</code> and <code>arroba</code>"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿Tiene usted dirección en Madrid?",
+          "translation": "Do you have an address in Madrid?",
+          "note": "Asking for street address"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Sí, Calle de Alcalá, número setenta y cuatro, piso tres, puerta B. Código postal: veintiocho, cero, cero, nueve.",
+          "translation": "Yes, Calle de Alcalá, number 74, floor 3, door B. Postal code: 28009.",
+          "note": "Building number after street name + <code>setenta y cuatro</code>"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Vale! Todo perfecto, señor Kovalenko. ¡Hasta mañana!",
+          "translation": "Okay! Everything is all set, Mr. Kovalenko. See you tomorrow!",
+          "note": "Authentic Spain <code>¡Vale!</code>"
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Quick Memory Check: 16, 21, 22, 23, 26",
+        "body": "Before a masculine noun, 21 becomes <code>veintiún</code> (with an accent), while 16, 22, 23, and 26 always carry a tilde: <code>dieciséis, veintidós, veintitrés, veintiséis</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "cero",
+      "catorce",
+      "dieciséis",
+      "veintiún",
+      "veintidós",
+      "veintitrés",
+      "veintiséis",
+      "sesenta",
+      "setenta",
+      "cien",
+      "la dirección",
+      "el código postal"
+    ],
+    "gaps": [
+      {
+        "prompt": "El profesor tiene ___ años. (31 — write in words)",
+        "solution": "treinta y un",
+        "accepted": [
+          "treinta y un"
+        ],
+        "hint": "31 is three words, and <code>uno</code> shortens before masculine <code>años</code>.",
+        "explanation": "Before masculine <code>años</code>, 31 becomes <code>treinta y un</code> (never <em>*treinta y uno años</em>)."
+      },
+      {
+        "prompt": "La academia tiene ___ profesoras. (41 — write in words)",
+        "solution": "cuarenta y una",
+        "accepted": [
+          "cuarenta y una"
+        ],
+        "hint": "<code>profesoras</code> is feminine, so <code>uno</code> takes its feminine form.",
+        "explanation": "Before feminine <code>profesoras</code>, 41 is written <code>cuarenta y una</code>."
+      },
+      {
+        "prompt": "Veinticinco más treinta y ocho son ___. (63 — write in words)",
+        "solution": "sesenta y tres",
+        "accepted": [
+          "sesenta y tres"
+        ],
+        "hint": "25 + 38 = 63; remember <code>sesenta</code> (60) vs <code>setenta</code> (70).",
+        "explanation": "63 is written as three words: <code>sesenta y tres</code>."
+      },
+      {
+        "prompt": "Cien menos veintidós son ___. (78 — write in words)",
+        "solution": "setenta y ocho",
+        "accepted": [
+          "setenta y ocho"
+        ],
+        "hint": "100 - 22 = 78; 70 is <code>setenta</code> (like <code>siete</code>).",
+        "explanation": "78 is written as three words: <code>setenta y ocho</code>."
+      },
+      {
+        "prompt": "Elena tiene ___ años. (21 — write in words)",
+        "solution": "veintiún",
+        "accepted": [
+          "veintiún"
+        ],
+        "hint": "21 is one word, shortens before <code>años</code>, and gains an accent on <code>ú</code>.",
+        "explanation": "Before masculine <code>años</code>, 21 becomes accented <code>veintiún</code>."
+      },
+      {
+        "prompt": "Mi móvil es seis, cuatro, cinco — veintiocho — ___ — cero siete. (16 — write in words)",
+        "solution": "dieciséis",
+        "accepted": [
+          "dieciséis"
+        ],
+        "hint": "16 is one word starting with <code>dieci-</code> and requires an accent on <code>é</code>.",
+        "explanation": "16 is spelled <code>dieciséis</code> (an <code>aguda</code> word ending in <code>-s</code>)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I am 21 years old. (write the number in words)",
+        "solution": "Tengo veintiún años.",
+        "accepted": [
+          "Tengo veintiún años",
+          "Yo tengo veintiún años.",
+          "Yo tengo veintiún años"
+        ],
+        "hint": "Use <code>tener</code> for age, and remember that 21 shortens and gains an accent before masculine <code>años</code>.",
+        "explanation": "The accurate form is <code>Tengo veintiún años</code> (one word with a tilde on <code>ú</code>)."
+      },
+      {
+        "prompt": "The class has 31 people. (write the number in words)",
+        "solution": "La clase tiene treinta y una personas.",
+        "accepted": [
+          "La clase tiene treinta y una personas"
+        ],
+        "hint": "<code>personas</code> is feminine, so 31 takes the form <code>treinta y una</code>.",
+        "explanation": "Before feminine <code>personas</code>, use <code>treinta y una</code>: <code>La clase tiene treinta y una personas</code>."
+      },
+      {
+        "prompt": "I am 26 years old. (write the number in words)",
+        "solution": "Tengo veintiséis años.",
+        "accepted": [
+          "Tengo veintiséis años",
+          "Yo tengo veintiséis años.",
+          "Yo tengo veintiséis años"
+        ],
+        "hint": "26 is one word with an accent mark on <code>é</code>.",
+        "explanation": "Correct spelling: <code>Tengo veintiséis años</code>."
+      },
+      {
+        "prompt": "The address is Calle Mayor, 45.",
+        "solution": "La dirección es Calle Mayor, 45.",
+        "accepted": [
+          "La dirección es Calle Mayor, 45",
+          "La dirección es Calle Mayor, cuarenta y cinco.",
+          "La dirección es Calle Mayor, número cuarenta y cinco."
+        ],
+        "hint": "In Spanish addresses, the street name ALWAYS comes before the building number.",
+        "explanation": "Standard Spanish address order: <code>La dirección es Calle Mayor, 45</code>."
+      },
+      {
+        "prompt": "Fifty plus forty-five equals ninety-five.",
+        "solution": "Cincuenta más cuarenta y cinco son noventa y cinco.",
+        "accepted": [
+          "Cincuenta más cuarenta y cinco son noventa y cinco"
+        ],
+        "hint": "Plus = <code>más</code>, equals = <code>son</code>; 45 and 95 are written as three words.",
+        "explanation": "Complete arithmetic sentence: <code>Cincuenta más cuarenta y cinco son noventa y cinco</code>."
+      },
+      {
+        "prompt": "We have 23 students. (write the number in words)",
+        "solution": "Tenemos veintitrés estudiantes.",
+        "accepted": [
+          "Tenemos veintitrés estudiantes",
+          "Nosotros tenemos veintitrés estudiantes."
+        ],
+        "hint": "23 is written as one word with a mandatory accent on <code>é</code>.",
+        "explanation": "Correct form: <code>Tenemos veintitrés estudiantes</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Numbers 0–100: Rules, Accents & Apócope",
+      "items": [
+        {
+          "term": "dieciséis (16) · veintidós (22)",
+          "meaning": "single word with mandatory tilde"
+        },
+        {
+          "term": "veintitrés (23) · veintiséis (26)",
+          "meaning": "single word with mandatory tilde"
+        },
+        {
+          "term": "veintiún años / treinta y una personas",
+          "meaning": "uno → un / una apócope before a noun"
+        },
+        {
+          "term": "treinta y uno … noventa y nueve",
+          "meaning": "numbers 31–99 take three words with y"
+        },
+        {
+          "term": "sesenta (60) · setenta (70)",
+          "meaning": "60 (like seis) vs 70 (like siete)"
+        },
+        {
+          "term": "cien (100) · más (+) · menos (-) · son (=)",
+          "meaning": "one hundred and simple arithmetic words"
+        }
+      ]
+    },
+    {
+      "title": "Phone Numbers, Addresses & Spanish Form Fields",
+      "items": [
+        {
+          "term": "el móvil (9 digits: 6xx / 7xx)",
+          "meaning": "mobile phone (dictated as 3 single digits + 3 pairs)"
+        },
+        {
+          "term": "la dirección",
+          "meaning": "street address (Calle + Name, number, piso, puerta)"
+        },
+        {
+          "term": "la planta baja / piso 1",
+          "meaning": "ground floor (0) / one flight up (piso 1)"
+        },
+        {
+          "term": "el código postal (5 digits)",
+          "meaning": "Spanish postal code"
+        },
+        {
+          "term": "el correo electrónico (arroba / punto)",
+          "meaning": "email address (@ = arroba, . = punto)"
+        },
+        {
+          "term": "la ficha de inscripción",
+          "meaning": "registration form"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Carlos tiene ___ años. (21)",
+      "options": [
+        "veintiuno",
+        "veinte y un",
+        "veintiún",
+        "veintiuna"
+      ],
+      "answer": 2,
+      "why": "21 is written as one word, and before masculine <code>años</code> it shortens to <code>veintiún</code> and gains a tilde."
+    },
+    {
+      "prompt": "16 + 10 = 26. How is 26 spelled correctly in Spanish?",
+      "options": [
+        "veinte y seis",
+        "veintiseis",
+        "veintiséis",
+        "ventiséis"
+      ],
+      "answer": 2,
+      "why": "Numbers 21–29 are one word starting with <code>veinti-</code>, and <code>veintiséis</code> requires an accent mark on <code>é</code>."
+    },
+    {
+      "prompt": "How do you write 76 and 67 in Spanish?",
+      "options": [
+        "sesenta y seis / setenta y siete",
+        "setenta y seis / sesenta y siete",
+        "setentaiséis / sesentaisiete",
+        "siete y seis / seis y siete"
+      ],
+      "answer": 1,
+      "why": "70 = <code>setenta</code> (like <code>siete</code>), 60 = <code>sesenta</code> (like <code>seis</code>), and 31–99 take three words: <code>setenta y seis</code> (76) and <code>sesenta y siete</code> (67)."
+    },
+    {
+      "prompt": "Which address sentence has NO errors?",
+      "options": [
+        "La dirección es 45 Calle Mayor.",
+        "La dirección es número 45, Calle Mayor.",
+        "La dirección es Calle Mayor, 45.",
+        "El dirección es Calle Mayor, 45."
+      ],
+      "answer": 2,
+      "why": "<code>la dirección</code> is feminine, and in Spain the building number always follows the street name: <code>Calle Mayor, 45</code>."
+    },
+    {
+      "prompt": "How do you write '31 pages' (la página — feminine)?",
+      "options": [
+        "treinta y un páginas",
+        "treinta y una páginas",
+        "treinta y uno páginas",
+        "treintaiuna páginas"
+      ],
+      "answer": 1,
+      "why": "Before feminine <code>páginas</code>, 31 is written as three words in the feminine form: <code>treinta y una páginas</code>."
+    },
+    {
+      "prompt": "What is the most natural Spain way to dictate 645 28 19 07 within 0–99?",
+      "options": [
+        "seis, cuatro, cinco — veintiocho — diecinueve — cero siete",
+        "sesenta y cuatro — cincuenta y dos — ochenta y uno — noventa y siete",
+        "seis, cuatro, cinco — veinte y ocho — diez y nueve — siete",
+        "seiscientos cuarenta y cinco — veintiocho — diecinueve — cero siete"
+      ],
+      "answer": 0,
+      "why": "Spain's everyday pattern within 0–99 is 3 single digits + 3 two-digit pairs (<code>07 = cero siete</code>), with one-word 28 and 19."
+    },
+    {
+      "prompt": "What does 'planta baja' mean in a Spanish address?",
+      "options": [
+        "the top floor of the building",
+        "the ground (street-level) floor",
+        "the basement",
+        "the second floor"
+      ],
+      "answer": 1,
+      "why": "In Spain, street level (0) is <code>planta baja</code>, so <code>piso 1</code> is one flight above street level."
+    }
+  ],
+  "mission": {
+    "title": "Filling Out a Ficha de inscripción & Spoken Dictation in Valencia",
+    "prompt": "You are registering for a Spanish course in Valencia. First, complete your own (or a realistic fictional) <code>Ficha de inscripción</code> with all 9 fields (<code>Nombre, Apellidos, Nacionalidad, Edad, Profesión, Dirección, Código postal, Móvil, Correo electrónico</code>). Then speak 5 sentences aloud about yourself (<code>Me llamo…, Soy…, Tengo … años, El móvil es…, La dirección es…</code>), dictating your 9-digit phone number in pairs within 0–99, your street-first address, and your email using <code>arroba</code> and <code>punto</code>.",
+    "criteria": [
+      "All 9 form fields are completed, with nationality and profession written in lowercase.",
+      "The building number follows the street name in the address (e.g., Calle de Colón, 18, piso 2, puerta C).",
+      "Age is written in words with 'Tengo … años' using veintiún / treinta y un shortening if ending in 1.",
+      "The 9-digit Spanish mobile number (starting with 6 or 7) is dictated within 0–99 (3 single digits + 3 pairs), and the email uses 'arroba' and 'punto'."
+    ]
+  }
+}

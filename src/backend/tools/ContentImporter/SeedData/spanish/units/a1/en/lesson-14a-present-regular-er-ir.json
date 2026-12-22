@@ -1,0 +1,724 @@
+{
+  "place": "Logroño, España",
+  "heroImage": "/images/cities/logrono.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Conjugate regular 2nd (<code>-er</code>) and 3rd (<code>-ir</code>) conjugation verbs accurately across all six persons in the Present Tense.",
+    "Clearly distinguish the endings of all three regular conjugations (<code>-ar</code>, <code>-er</code>, <code>-ir</code>), especially in <code>nosotros/as</code> and <code>vosotros/as</code>.",
+    "Use 14 high-frequency <code>-er</code> and <code>-ir</code> verbs actively to talk about housing, meals, learning, reading, and messaging.",
+    "Use authentic Spain vocabulary (<code>el piso</code>, <code>el zumo</code>, <code>el ordenador</code>, <code>el té</code>) and write a short message about your daily life."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Regular -ER & -IR Verbs: Side-by-Side 3-Group Comparison",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "The complete regular Present Tense system: -AR, -ER, and -IR verbs side by side",
+        "altText": "Illustration of a Spanish plaza illustrating regular -ER and -IR verb conjugation"
+      },
+      "notes": [
+        "Alongside <code>-ar</code> verbs from Lesson 13, Spanish has two more regular verb groups in the <code>Presente de Indicativo</code>: the 2nd conjugation (<code>-er</code>: <code>comer, beber, leer, aprender</code>) and the 3rd conjugation (<code>-ir</code>: <code>vivir, escribir, abrir, recibir</code>). Best of all, <code>-er</code> and <code>-ir</code> endings are identical in 4 out of 6 persons!",
+        "The exact same two-step formula applies: drop <code>-er</code> or <code>-ir</code> to find the stem (<code>com-</code>, <code>beb-</code>, <code>viv-</code>, <code>escrib-</code>), then add the personal endings. For <code>-er</code> use <code>-o, -es, -e, -emos, -éis, -en</code>. For <code>-ir</code> use <code>-o, -es, -e, -imos, -ís, -en</code> — they differ from <code>-er</code> <mark>ONLY</mark> in <code>nosotros</code> (<code>-emos</code> vs <code>-imos</code>) and <code>vosotros</code> (<code>-éis</code> vs <code>-ís</code>). The <code>vosotros</code> tilde is always mandatory: <code>coméis, leéis, vivís, escribís</code>.",
+        "Keep three authentic Spain details in mind: 1) verbs whose stem ends in <code>-e</code> (<code>leer → le-</code>, <code>creer → cre-</code>) keep a double <code>ee</code> before endings (<code>lees, lee, leemos, leéis, leen</code>); 2) in Spain, <code>comer</code> means both 'to eat' and 'to have lunch' (<code>Comemos en casa</code>); 3) Spain Spanish uses <code>el piso</code> for flat, <code>el zumo</code> for juice, and <code>el ordenador</code> for computer.",
+        "Avoid the classic beginner trap: putting <code>i</code> in every <code>-ir</code> ending (wrong: <code>*tú vivis, *él vivi, *ellos vivin</code> → right: <code>tú vives, él vive, ellos viven</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "1st: -AR (hablar)",
+            "2nd: -ER (comer)",
+            "3rd: -IR (vivir)",
+            "-ER vs. -IR Comparison"
+          ],
+          "rows": [
+            [
+              "yo",
+              "hablo",
+              "como",
+              "vivo",
+              "identical (-o)"
+            ],
+            [
+              "tú",
+              "hablas",
+              "comes",
+              "vives",
+              "identical (-es)"
+            ],
+            [
+              "él / ella / usted",
+              "habla",
+              "come",
+              "vive",
+              "identical (-e)"
+            ],
+            [
+              "nosotros / nosotras",
+              "hablamos",
+              "comemos",
+              "vivimos",
+              "different: -emos vs. -imos"
+            ],
+            [
+              "vosotros / vosotras",
+              "habláis",
+              "coméis",
+              "vivís",
+              "different: -éis vs. -ís (tilde!)"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "hablan",
+              "comen",
+              "viven",
+              "identical (-en)"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Vivo en un piso pequeño en Barcelona y escribo correos en inglés.",
+          "I live in a small flat in Barcelona and write emails in English.",
+          "",
+          ""
+        ],
+        [
+          "Normalmente comemos en casa y bebemos agua o zumo.",
+          "We usually eat lunch at home and drink water or juice.",
+          "",
+          ""
+        ],
+        [
+          "¿Vosotros leéis libros en español o escribís correos?",
+          "Do you (plural informal) read books in Spanish or write emails?",
+          "",
+          ""
+        ],
+        [
+          "Nosotros aprendemos español y comprendemos casi todo.",
+          "We are learning Spanish and understand almost everything.",
+          "",
+          ""
+        ],
+        [
+          "Mi padre vende libros en el centro de la ciudad.",
+          "My father sells books in the city center.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Where Does 'i' Appear in -IR Verbs?",
+        "body": "<mark>ONLY</mark> in <code>nosotros</code> (<code>-imos</code>: <code>vivimos, escribimos</code>) and <code>vosotros</code> (<code>-ís</code> with tilde: <code>vivís, escribís</code>)! In all other persons, <code>-ir</code> verbs take the exact same endings as <code>-er</code>: <code>vives, vive, viven</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "14 Core -ER & -IR Verbs & Everyday Nouns in Spain",
+      "notes": [
+        "Table 1 gives you 14 100% regular everyday verbs (8 <code>-er</code> and 6 <code>-ir</code>). Combined with your <code>-ar</code> verbs from Lesson 13, they unlock real conversations about housing, food, studying, and work.",
+        "Table 2 lists 9 core everyday nouns in Spain. Notice the accent mark on <code>el té</code> (tea) — it distinguishes the noun <code>té</code> from the pronoun <code>te</code> (<code>¿Cómo te llamas?</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Verb",
+            "Group",
+            "English",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "comer",
+              "-er",
+              "to eat; to have lunch",
+              "/ko.ˈmeɾ/",
+              "Comemos comida casera en casa."
+            ],
+            [
+              "beber",
+              "-er",
+              "to drink",
+              "/be.ˈβeɾ/",
+              "Bebo agua y zumo."
+            ],
+            [
+              "leer",
+              "-er",
+              "to read",
+              "/le.ˈeɾ/",
+              "¿Qué libros lees normalmente?"
+            ],
+            [
+              "aprender",
+              "-er",
+              "to learn",
+              "/a.pɾen.ˈdeɾ/",
+              "Aprendemos español en Barcelona."
+            ],
+            [
+              "comprender",
+              "-er",
+              "to understand",
+              "/kom.pɾen.ˈdeɾ/",
+              "¿Comprendéis bien el español?"
+            ],
+            [
+              "creer",
+              "-er",
+              "to think, to believe",
+              "/kɾe.ˈeɾ/",
+              "Creo que vives en Valencia."
+            ],
+            [
+              "vender",
+              "-er",
+              "to sell",
+              "/ben.ˈdeɾ/",
+              "Venden pan muy bueno aquí."
+            ],
+            [
+              "correr",
+              "-er",
+              "to run",
+              "/ko.ˈreɾ/",
+              "Corro a veces con mi hermano."
+            ],
+            [
+              "vivir",
+              "-ir",
+              "to live",
+              "/bi.ˈβiɾ/",
+              "¿Dónde vivís vosotros?"
+            ],
+            [
+              "escribir",
+              "-ir",
+              "to write",
+              "/es.kɾi.ˈβiɾ/",
+              "Escribo un correo a mi madre."
+            ],
+            [
+              "abrir",
+              "-ir",
+              "to open",
+              "/a.ˈβɾiɾ/",
+              "Abro el libro y estudio."
+            ],
+            [
+              "recibir",
+              "-ir",
+              "to receive",
+              "/re.θi.ˈβiɾ/",
+              "Recibo mensajes de mis amigos."
+            ],
+            [
+              "subir",
+              "-ir",
+              "to go up; to upload",
+              "/su.ˈβiɾ/",
+              "Subimos al piso con la compra."
+            ],
+            [
+              "decidir",
+              "-ir",
+              "to decide",
+              "/de.θi.ˈðiɾ/",
+              "Nosotros decidimos la comida."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        },
+        {
+          "headers": [
+            "Everyday Noun",
+            "English",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el libro",
+              "book",
+              "/el ˈli.βɾo/",
+              "Leo un libro muy interesante."
+            ],
+            [
+              "el correo",
+              "email, mail",
+              "/el ko.ˈre.o/",
+              "Escribo un correo al trabajo."
+            ],
+            [
+              "el mensaje",
+              "message",
+              "/el men.ˈsa.xe/",
+              "Recibo un mensaje de Ana."
+            ],
+            [
+              "la comida",
+              "food; lunch",
+              "/la ko.ˈmi.ða/",
+              "La comida española es muy buena."
+            ],
+            [
+              "el pan",
+              "bread",
+              "/el pan/",
+              "Compro pan y café."
+            ],
+            [
+              "el té",
+              "tea",
+              "/el te/",
+              "Siempre bebo té por la tarde."
+            ],
+            [
+              "el zumo (es-ES)",
+              "juice",
+              "/el ˈθu.mo/",
+              "Desayunamos pan y zumo."
+            ],
+            [
+              "el piso (es-ES)",
+              "flat, apartment; floor",
+              "/el ˈpi.so/",
+              "Vivimos en un piso en el Eixample."
+            ],
+            [
+              "la ciudad",
+              "city",
+              "/la θju.ˈðað/",
+              "Barcelona es una ciudad bonita."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "European Spanish Vocabulary Markers",
+        "body": "Remember these four everyday Spain essentials: <code>el piso</code> (flat), <code>el zumo</code> (juice), <code>el ordenador</code> (computer), and <code>el té</code> (tea — always accented so it isn't confused with the pronoun <code>te</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: New Flatmates in Eixample (Barcelona)",
+      "notes": [
+        "Danylo (from Ukraine) has just moved into a shared flat (<code>piso compartido</code>) in Barcelona and is getting to know the daily routine of his new flatmates, Núria and Marc.",
+        "Spot all three regular groups in <code>vosotros</code> inside the same conversation — <code>vivís</code> (<code>-ir</code>), <code>coméis</code> (<code>-er</code>), <code>habláis</code> (<code>-ar</code>) — along with <code>leer, escribir, comprender, recibir</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Núria",
+          "target": "¡Hola, Danylo! ¿Qué tal tu día en el piso?",
+          "translation": "Hi, Danylo! How is your day in the flat?",
+          "note": "<code>el piso</code> — flat (es-ES)"
+        },
+        {
+          "speaker": "Danylo",
+          "target": "¡Muy bien, gracias! El piso es muy tranquilo y la ciudad es bonita. ¿Vosotros vivís aquí desde hace tiempo?",
+          "translation": "Very good, thanks! The flat is very quiet and the city is lovely. Have you two lived here for a long time?",
+          "note": "<code>vivís</code> (<code>-ir</code>, <code>vosotros</code> with tilde)"
+        },
+        {
+          "speaker": "Marc",
+          "target": "Sí, vivimos aquí desde el año pasado. Oye, ¿tú comes en casa normalmente?",
+          "translation": "Yes, we've lived here since last year. Hey, do you usually have lunch at home?",
+          "note": "<code>vivimos</code> (<code>-imos</code>); <code>comer</code> = to have lunch"
+        },
+        {
+          "speaker": "Danylo",
+          "target": "Casi siempre como en casa porque trabajo con el ordenador. ¿Vosotros coméis en la universidad?",
+          "translation": "I almost always eat lunch at home because I work on my computer. Do you two eat at the university?",
+          "note": "<code>el ordenador</code> (es-ES); <code>coméis</code> (<code>-er</code>, <code>vosotros</code> with tilde)"
+        },
+        {
+          "speaker": "Núria",
+          "target": "Sí, Marc y yo estudiamos y comemos allí normalmente. Yo siempre bebo té o agua, y Marc bebe zumo.",
+          "translation": "Yes, Marc and I usually study and eat lunch there. I always drink tea or water, and Marc drinks juice.",
+          "note": "<code>comemos</code> (<code>-emos</code>); <code>el té</code>; <code>el zumo</code>"
+        },
+        {
+          "speaker": "Danylo",
+          "target": "Yo no bebo café en la oficina, pero en casa siempre tomo un café y como pan.",
+          "translation": "I don't drink coffee at the office, but at home I always have a coffee and eat bread.",
+          "note": "simple negation <code>no bebo</code>"
+        },
+        {
+          "speaker": "Marc",
+          "target": "¡Muy bien! ¿Y lees libros en español?",
+          "translation": "Very nice! And do you read books in Spanish?",
+          "note": "<code>leer → lees</code> (double <code>ee</code>)"
+        },
+        {
+          "speaker": "Danylo",
+          "target": "Sí, leo un libro sencillo y escribo mensajes a mis amigos españoles. Ya comprendo casi todo, pero a veces vosotros habláis muy rápido.",
+          "translation": "Yes, I read a simple book and write messages to my Spanish friends. I already understand almost everything, but sometimes you speak very fast.",
+          "note": "<code>leo, escribo, comprendo</code>; <code>habláis</code> (<code>-ar</code>, <code>vosotros</code>)"
+        },
+        {
+          "speaker": "Núria",
+          "target": "Tranquilo, nosotros hablamos más despacio. ¿Y tú recibes muchos correos del trabajo?",
+          "translation": "Don't worry, we speak more slowly. And do you receive many work emails?",
+          "note": "<code>recibes</code> (<code>-ir</code> takes <code>-es</code> for <code>tú</code>)"
+        },
+        {
+          "speaker": "Danylo",
+          "target": "Sí, abro el ordenador por la mañana y recibo muchos mensajes, pero decido mi horario en casa.",
+          "translation": "Yes, I open my computer in the morning and receive lots of messages, but I decide my own schedule at home.",
+          "note": "<code>abro, recibo, decido</code> — three <code>-ir</code> verbs in <code>yo</code>"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Living in a piso compartido in Spain",
+        "body": "Students and young professionals across Spain frequently rent a room in a shared flat (<code>piso compartido</code>) and share lunch (<code>la comida</code>) or grocery shopping (<code>la compra</code>) with flatmates."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "A Message Home: All Three Verb Groups in Action",
+      "notes": [
+        "See how Danylo's short message to his mother naturally blends all three regular verb groups: <code>-ar</code> (<code>desayuno, trabajo, hablamos</code>), <code>-er</code> (<code>bebo, leo, comemos, aprendo, corro</code>), and <code>-ir</code> (<code>vivo, escribo, recibo, subimos, decidimos</code>).",
+        "In Lesson 14b next, you will combine these verbs with Spanish double negation (<code>no ... nada / nadie / nunca</code>)."
+      ],
+      "examples": [
+        [
+          "¡Hola, mamá! Todo muy bien en Barcelona. Vivo en un piso muy bonito con dos estudiantes españoles.",
+          "Hi, Mom! Everything is great in Barcelona. I live in a very nice flat with two Spanish students.",
+          "",
+          ""
+        ],
+        [
+          "Normalmente desayuno pan y zumo, y bebo agua o café. En casa trabajo con el ordenador, escribo correos, leo documentos y recibo mensajes de clientes.",
+          "I usually have bread and juice for breakfast, and drink water or coffee. At home I work on my computer, write emails, read documents, and receive messages from clients.",
+          "",
+          ""
+        ],
+        [
+          "Por la tarde casi siempre comemos comida casera en el piso. Nosotros decidimos el menú y subimos la compra juntos.",
+          "In the afternoon we almost always eat home-cooked food at the flat. We decide the menu and carry the groceries up together.",
+          "",
+          ""
+        ],
+        [
+          "A veces corro con Marc por la ciudad, aprendo mucho español y ya comprendo casi todo cuando hablamos.",
+          "Sometimes I run through the city with Marc, learn a lot of Spanish, and already understand almost everything when we talk.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "All 3 Regular Conjugations Mastered!",
+        "body": "You now command all three regular verb groups in the Present Tense: <code>-ar</code>, <code>-er</code>, and <code>-ir</code>. In Lesson 14b, you will add Spanish double negation."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "comer",
+      "beber",
+      "leer",
+      "aprender",
+      "comprender",
+      "creer",
+      "vender",
+      "correr",
+      "vivir",
+      "escribir",
+      "abrir",
+      "recibir"
+    ],
+    "gaps": [
+      {
+        "prompt": "Mi hermana y yo (comer) ___ pan con zumo.",
+        "solution": "comemos",
+        "accepted": [
+          "comemos"
+        ],
+        "hint": "<code>Mi hermana y yo</code> = <code>nosotros</code>; <code>comer</code> is an <code>-er</code> verb.",
+        "explanation": "For <code>nosotros</code>, regular <code>-er</code> verbs take <code>-emos</code>: <code>com- + -emos = comemos</code>."
+      },
+      {
+        "prompt": "¿Dónde (vivir, vosotros) ___ en España?",
+        "solution": "vivís",
+        "accepted": [
+          "vivís"
+        ],
+        "hint": "<code>vivir</code> is an <code>-ir</code> verb; <code>vosotros</code> takes <code>-ís</code> with a mandatory tilde.",
+        "explanation": "For <code>vosotros</code>, <code>-ir</code> verbs end in <code>-ís</code> with a tilde: <code>vivís</code> (never <code>*vivéis</code>!)."
+      },
+      {
+        "prompt": "Carlos (abrir) ___ su libro de español.",
+        "solution": "abre",
+        "accepted": [
+          "abre"
+        ],
+        "hint": "<code>Carlos</code> = <code>él</code>; in 3rd person singular, <code>-ir</code> verbs take the same <code>-e</code> ending as <code>-er</code>.",
+        "explanation": "In 3rd person singular, <code>-ir</code> verbs take <code>-e</code>: <code>abr- + -e = abre</code>."
+      },
+      {
+        "prompt": "Mis amigos (leer) ___ libros en español.",
+        "solution": "leen",
+        "accepted": [
+          "leen"
+        ],
+        "hint": "<code>Mis amigos</code> = <code>ellos</code>; stem <code>le-</code> keeps its <code>e</code> before <code>-en</code>.",
+        "explanation": "Stem <code>le-</code> + <code>-en</code> creates a double <code>ee</code>: <code>leen</code>."
+      },
+      {
+        "prompt": "¿Tú (comprender) ___ el problema?",
+        "solution": "comprendes",
+        "accepted": [
+          "comprendes"
+        ],
+        "hint": "<code>tú</code> + <code>comprender</code> (<code>-er</code>) → ending <code>-es</code>.",
+        "explanation": "Stem <code>comprend-</code> + <code>-es</code> for <code>tú</code> gives <code>comprendes</code>."
+      },
+      {
+        "prompt": "(Nosotros, decidir) ___ la comida en casa.",
+        "solution": "Decidimos",
+        "accepted": [
+          "Decidimos",
+          "decidimos"
+        ],
+        "hint": "<code>nosotros</code> + <code>decidir</code> (<code>-ir</code>) → ending <code>-imos</code>.",
+        "explanation": "For <code>nosotros</code>, <code>-ir</code> verbs take <code>-imos</code>: <code>Decidimos</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "We live in a small flat in Barcelona.",
+        "solution": "Vivimos en un piso pequeño en Barcelona.",
+        "accepted": [
+          "Vivimos en un piso pequeño en Barcelona.",
+          "Nosotros vivimos en un piso pequeño en Barcelona."
+        ],
+        "hint": "<code>vivir</code> (<code>-ir</code>) takes <code>-imos</code> for <code>nosotros</code>; flat in Spain is <code>el piso</code>.",
+        "explanation": "<code>vivir</code> for <code>nosotros</code> → <code>vivimos</code>, and the adjective <code>pequeño</code> follows <code>un piso</code>."
+      },
+      {
+        "prompt": "Do you (plural informal) have lunch at home or at the university?",
+        "solution": "¿Vosotros coméis en casa o en la universidad?",
+        "accepted": [
+          "¿Vosotros coméis en casa o en la universidad?",
+          "¿Coméis en casa o en la universidad?"
+        ],
+        "hint": "Conjugate <code>comer</code> (<code>-er</code>) for <code>vosotros</code> with a tilde on <code>é</code>.",
+        "explanation": "For <code>vosotros</code>, <code>-er</code> verbs end in <code>-éis</code>: <code>coméis</code>."
+      },
+      {
+        "prompt": "I read books in Spanish and write emails in English.",
+        "solution": "Leo libros en español y escribo correos en inglés.",
+        "accepted": [
+          "Leo libros en español y escribo correos en inglés.",
+          "Yo leo libros en español y escribo correos en inglés."
+        ],
+        "hint": "Both verbs (<code>leer</code> and <code>escribir</code>) take <code>-o</code> in the <code>yo</code> form.",
+        "explanation": "For <code>yo</code>, both <code>-er</code> and <code>-ir</code> take <code>-o</code>: <code>leo</code> and <code>escribo</code>."
+      },
+      {
+        "prompt": "My brother drinks water and juice, but he doesn't drink tea.",
+        "solution": "Mi hermano bebe agua y zumo, pero no bebe té.",
+        "accepted": [
+          "Mi hermano bebe agua y zumo, pero no bebe té."
+        ],
+        "hint": "Juice in Spain is <code>zumo</code>, tea needs a tilde (<code>té</code>), and <code>beber</code> for <code>él</code> is <code>bebe</code>.",
+        "explanation": "In 3rd person singular, <code>beber</code> → <code>bebe</code>; simple negation is <code>no bebe té</code>."
+      },
+      {
+        "prompt": "We are learning Spanish and understand almost everything.",
+        "solution": "Aprendemos español y comprendemos casi todo.",
+        "accepted": [
+          "Aprendemos español y comprendemos casi todo.",
+          "Nosotros aprendemos español y comprendemos casi todo."
+        ],
+        "hint": "Both <code>aprender</code> and <code>comprender</code> belong to the <code>-er</code> group (<code>-emos</code> for <code>nosotros</code>).",
+        "explanation": "Both <code>-er</code> verbs take <code>-emos</code> in <code>nosotros</code>: <code>aprendemos</code> and <code>comprendemos</code>."
+      },
+      {
+        "prompt": "You (informal) open the book and receive messages from your friends.",
+        "solution": "Abres el libro y recibes mensajes de tus amigos.",
+        "accepted": [
+          "Abres el libro y recibes mensajes de tus amigos.",
+          "Tú abres el libro y recibes mensajes de tus amigos."
+        ],
+        "hint": "For <code>tú</code>, <code>-ir</code> verbs (<code>abrir, recibir</code>) take <code>-es</code>, never <code>-is</code>!",
+        "explanation": "In the <code>tú</code> form, <code>-ir</code> verbs end in <code>-es</code>: <code>abres</code> and <code>recibes</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "14 Regular -ER & -IR Verbs",
+      "items": [
+        {
+          "term": "comer / beber",
+          "meaning": "to eat (have lunch) / to drink (-er)"
+        },
+        {
+          "term": "leer / creer",
+          "meaning": "to read / to think, believe (-er, double ee)"
+        },
+        {
+          "term": "aprender / comprender",
+          "meaning": "to learn / to understand (-er)"
+        },
+        {
+          "term": "vender / correr",
+          "meaning": "to sell / to run (-er)"
+        },
+        {
+          "term": "vivir / escribir",
+          "meaning": "to live / to write (-ir)"
+        },
+        {
+          "term": "abrir / recibir",
+          "meaning": "to open / to receive (-ir)"
+        },
+        {
+          "term": "subir / decidir",
+          "meaning": "to go up / to decide (-ir)"
+        }
+      ]
+    },
+    {
+      "title": "Present Tense Endings & Spain Vocabulary",
+      "items": [
+        {
+          "term": "-o, -es, -e, -emos, -éis, -en",
+          "meaning": "regular -er present tense endings"
+        },
+        {
+          "term": "-o, -es, -e, -imos, -ís, -en",
+          "meaning": "regular -ir present tense endings"
+        },
+        {
+          "term": "nosotros: -amos / -emos / -imos",
+          "meaning": "three conjugation endings side by side"
+        },
+        {
+          "term": "vosotros: -áis / -éis / -ís",
+          "meaning": "three endings with mandatory tilde"
+        },
+        {
+          "term": "el piso / el zumo / el ordenador",
+          "meaning": "flat / juice / computer (Spain Spanish)"
+        },
+        {
+          "term": "el té / el pan / la comida / el correo",
+          "meaning": "tea (with tilde!) / bread / food, lunch / email"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the correct form of vivir: Nosotros ___ en un piso en el centro de Barcelona.",
+      "options": [
+        "vivemos",
+        "vivimos",
+        "viven",
+        "vivís"
+      ],
+      "answer": 1,
+      "why": "<code>vivir</code> is an <code>-ir</code> verb, so its <code>nosotros</code> ending is <code>-imos</code> (<code>vivimos</code>), never <code>-emos</code>."
+    },
+    {
+      "prompt": "Choose the correct vosotros form of leer: ¿Vosotros ___ libros en español a menudo?",
+      "options": [
+        "leemos",
+        "lees",
+        "leéis",
+        "leís"
+      ],
+      "answer": 2,
+      "why": "Stem <code>le-</code> + <code>-éis</code> for <code>-er</code> verbs gives <code>leéis</code> (double <code>ee</code> and mandatory tilde)."
+    },
+    {
+      "prompt": "Choose the correct form of escribir: Mi hermano ___ correos en inglés normalmente.",
+      "options": [
+        "escribi",
+        "escriba",
+        "escribe",
+        "escriben"
+      ],
+      "answer": 2,
+      "why": "For <code>él</code> (3rd person singular), <code>-ir</code> verbs take <code>-e</code> (<code>escribe</code>), never <code>-i</code> or <code>-a</code>."
+    },
+    {
+      "prompt": "Fill in the blank with beber: ¿Tú ___ té o zumo?",
+      "options": [
+        "bebes",
+        "bebas",
+        "bebe",
+        "bebéis"
+      ],
+      "answer": 0,
+      "why": "For <code>tú</code>, regular <code>-er</code> verbs always end in <code>-es</code> (<code>bebes</code>)."
+    },
+    {
+      "prompt": "Choose the correct form of recibir: ¿Vosotros ___ mensajes de vuestros amigos?",
+      "options": [
+        "recibéis",
+        "recibimos",
+        "recibís",
+        "reciben"
+      ],
+      "answer": 2,
+      "why": "<code>recibir</code> is an <code>-ir</code> verb, so <code>vosotros</code> takes <code>-ís</code> with a tilde (<code>recibís</code>)."
+    },
+    {
+      "prompt": "Choose the correct form of creer: Yo ___ que Barcelona es una ciudad muy bonita.",
+      "options": [
+        "creo",
+        "cree",
+        "crees",
+        "creamos"
+      ],
+      "answer": 0,
+      "why": "All three regular verb groups share <code>-o</code> for <code>yo</code>: <code>cre- + -o = creo</code>."
+    },
+    {
+      "prompt": "In which two persons do regular -er and -ir endings differ?",
+      "options": [
+        "yo y tú",
+        "él/ella y ellos/ellas",
+        "tú y vosotros/as",
+        "nosotros/as y vosotros/as"
+      ],
+      "answer": 3,
+      "why": "<code>-er</code> and <code>-ir</code> verbs share 4 endings (<code>-o, -es, -e, -en</code>) and differ only in <code>nosotros</code> (<code>-emos</code> vs <code>-imos</code>) and <code>vosotros</code> (<code>-éis</code> vs <code>-ís</code>)."
+    }
+  ],
+  "mission": {
+    "title": "A Message Home: My Daily Life in Spain",
+    "prompt": "Write a short message to a friend or family member (5–6 sentences) following Danylo's model: say where you live, what you are learning, what you usually eat and drink, what you read, and who you write messages or emails to.",
+    "criteria": [
+      "Used at least 2 regular verbs from each group (-ar, -er, -ir) with accurate endings.",
+      "Used at least 2 different grammatical persons (e.g., yo and nosotros/as or él/ella).",
+      "Used authentic Spain vocabulary accurately (el piso, el zumo, el té, el ordenador, el correo).",
+      "Avoided erroneous 'i' in tú / él / ellos forms of -ir verbs (correct: vives, escribe, abren)."
+    ]
+  }
+}

@@ -1,0 +1,679 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Accurately use the preposition <code>en</code> with modes of transport without an article (<code>en metro</code>, <code>en tren</code>, <code>en autobús</code>, <code>en avión</code>, <code>en coche</code>, <code>en taxi</code>) and contrast it with <code>a pie</code> (on foot).",
+    "Conjugate Spain's everyday verb <code>coger</code> across all 6 persons of the Present Tense (<code>cojo, coges, coge, cogemos, cogéis, cogen</code>, with <code>g → j</code> in <code>yo</code>) and in the imperative (<code>coge / coja</code>) paired with an article.",
+    "Buy train and city transport tickets in Spain (<code>billete sencillo</code> / <code>de ida y vuelta</code>, <code>AVE</code>, <code>Cercanías</code>) and ask about platforms (<code>andén</code>), lines (<code>línea</code>), transfers (<code>transbordo</code>), schedules, and delays (<code>retraso</code>).",
+    "Use exact station and metro prepositions: <code>salir de</code>, <code>llegar a</code>, <code>bajar en</code>, and <code>hacer transbordo en</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Preposition 'en' with Transport vs. 'a pie' & Spain's Verb COGER",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Navigating Madrid metro and train stations: tickets, lines, and the verb coger.",
+        "altText": "Spanish train station and city transit in Madrid"
+      },
+      "notes": [
+        "To state how / by what mode of transport you travel, Spanish uses one clean pattern: movement verb (<code>ir</code>, <code>viajar</code>, <code>venir</code>, <code>llegar</code>) + <code>en</code> + bare singular transport noun with <mark>NO</mark> article (<code>Voy en metro</code>, <code>Viajo en tren</code>, <code>Llego en taxi</code>, <code>Voy en autobús / en tranvía / en coche / en bicicleta / en avión</code>). Never use <code>por</code> for English 'by train'. The key exception is going on foot, which is always <code>a pie</code> (<code>La estación está cerca: vamos a pie</code>—never <code>en pie</code>, which means 'standing up'!).",
+        "Notice the crisp difference with and without an article after <code>en</code>: <code>Voy a Madrid en tren</code> (no article) expresses mode of transport ('by train'), whereas <code>Ahora estoy en el tren</code> (with <code>el</code>) describes your physical location right now ('I am on/inside the train').",
+        "To say 'to take / catch a specific train, bus, metro, or taxi', contemporary Spain Spanish uses <code>coger</code> + article + transport (<code>Cojo el metro</code>, <code>Cogemos un taxi</code>, <code>Coge la línea 1</code>). Keep the contrast sharp: <code>en</code> takes <strong>NO</strong> article (<code>Voy en metro</code>), while <code>coger</code> requires an article (<code>Cojo el metro</code>).",
+        "<code>coger</code> is an <code>-er</code> verb that is completely regular EXCEPT in <code>yo</code>, where <code>g</code> changes to <code>j</code> before <code>o</code> to preserve the <code>/x/</code> sound: <code>yo cojo</code> (never <code>yo cogo</code>!). In <code>vosotros</code>, <code>g</code> stays <code>g</code> before <code>e</code> with a mandatory tilde: <code>cogéis</code> (never <code>cojéis</code>!). Recall the Lesson 33 imperative forms too: <code>coge</code> (<code>tú</code>) / <code>coja</code> (<code>usted</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "COGER (Presente)",
+            "IPA (es-ES)",
+            "Example (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "cojo (g → j!)",
+              "/ˈkoxo/",
+              "Cojo el metro en Atocha.",
+              "I take the metro at Atocha."
+            ],
+            [
+              "tú",
+              "coges",
+              "/ˈkoxes/",
+              "¿Coges el autobús o vas a pie?",
+              "Are you taking the bus or going on foot?"
+            ],
+            [
+              "él / ella / usted",
+              "coge",
+              "/ˈkoxe/",
+              "Ana coge un taxi al aeropuerto.",
+              "Ana takes a taxi to the airport."
+            ],
+            [
+              "nosotros / nosotras",
+              "cogemos",
+              "/koˈxemos/",
+              "Cogemos el AVE a las diez.",
+              "We take the AVE at ten."
+            ],
+            [
+              "vosotros / vosotras",
+              "cogéis (tilde!)",
+              "/koˈxejs/",
+              "¿Qué línea cogéis vosotros?",
+              "Which line do you all take?"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "cogen",
+              "/ˈkoxen/",
+              "Mis padres cogen el avión el viernes.",
+              "My parents take the plane on Friday."
+            ],
+            [
+              "Imperative (tú / usted)",
+              "coge / coja",
+              "/ˈkoxe/ · /ˈkoxa/",
+              "Coja la línea 1 hasta Sol.",
+              "Take line 1 to Sol."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Normalmente voy a la oficina en metro, pero los viernes vuelvo a casa a pie.",
+          "Normally I go to the office by metro, but on Fridays I walk back home.",
+          "",
+          "/noɾmalˈmente ˈβoj a la ofiˈθina em ˈmetɾo ˈpeɾo los ˈβjeɾnes ˈbwelβo a ˈkasa a ˈpje/"
+        ],
+        [
+          "Para ir de Madrid a Sevilla, nosotros cogemos el AVE; en avión es menos cómodo.",
+          "To go from Madrid to Seville, we take the AVE high-speed train; by plane it's less convenient.",
+          "",
+          "/ˈpaɾa ˈiɾ ðe maˈðɾið a seˈβiʎa noˈsotɾos koˈxemos el ˈaβe en aˈβjon es ˈmenos ˈkomoðo/"
+        ],
+        [
+          "¿Vosotros cogéis un taxi al aeropuerto o vais en Cercanías?",
+          "Are you (all, Spain) taking a taxi to the airport or going by Cercanías commuter train?",
+          "",
+          "/boˈsotɾos koˈxejs un ˈtaksi al aeɾoˈpweɾto o ˈβajs en θeɾkaˈnias/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Spain vs. Latin America: 'coger' vs. 'tomar'",
+        "body": "In Spain, <code>coger</code> is 100% polite, everyday Spanish for taking transport (<code>coger el metro / el tren / un taxi</code>). In several Latin American countries (notably Argentina, Uruguay, and Mexico), however, <code>coger</code> is taboo slang, so speakers there always use <code>tomar</code> (<code>tomar el metro</code>). Use <code>coger</code> confidently in Spain and switch to <code>tomar</code> in Latin America!"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "At the Station & Metro: Buying Tickets, Schedules & Transfers",
+      "notes": [
+        "Across Spain's transit network—<code>AVE</code> high-speed trains (Alta Velocidad Española), <code>Cercanías</code> commuter trains, <code>Metro</code>, and city buses—ticket-office dialogues and scheduled departures naturally use the Present Tense (<code>El próximo tren sale a las cinco</code>), with no future tense needed!",
+        "Use ready-made counter formulas to buy tickets: <code>Quiero un billete sencillo para Toledo, por favor</code> (one-way/single), <code>¿Me da dos billetes de ida y vuelta a Valencia?</code> (round-trip/return), <code>¿Cuánto cuesta el billete?</code>, and <code>¿Se puede pagar con tarjeta?</code>. In Spain, transport tickets (train, flight, metro, bus) are always <code>el billete</code>, whereas museum, cinema, and concert tickets use <code>la entrada</code>.",
+        "Master the exact station prepositions: departing from a place or platform uses <code>salir de</code> (<code>El AVE sale del andén 4</code>, <code>¿De qué andén sale el tren?</code>—never drop <code>de</code>!); arriving at or in a destination <mark>ALWAYS</mark> uses <code>llegar a</code> (<code>El tren llega a Valencia a las doce</code>—never <code>llega en Valencia</code>!); getting off at a stop uses <code>bajar en</code> (<code>Baje en la tercera parada</code>); transferring lines uses <code>hacer transbordo en</code> (<code>¿Necesito hacer transbordo?</code>, <code>Hago transbordo en Sol</code>).",
+        "To express a delay, Spanish uses <code>tener</code> or <code>salir con</code>: <code>El tren tiene diez minutos de retraso</code> or <code>El tren sale con retraso</code> (never <code>es retraso</code> or <code>está retraso</code>!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Situation",
+            "Spanish Formula (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "One-way ticket",
+              "Quiero un billete sencillo para…",
+              "I'd like a one-way ticket to…"
+            ],
+            [
+              "Round-trip ticket",
+              "Un billete de ida y vuelta a / para…",
+              "A round-trip / return ticket to…"
+            ],
+            [
+              "Ask the platform",
+              "¿De qué andén sale el tren?",
+              "Which platform does the train leave from?"
+            ],
+            [
+              "Departure & arrival",
+              "Sale de Atocha y llega a Sevilla.",
+              "It departs from Atocha and arrives in Seville."
+            ],
+            [
+              "Train / flight delay",
+              "Tiene quince minutos de retraso.",
+              "It has a 15-minute delay."
+            ],
+            [
+              "Metro transfer",
+              "¿Necesito hacer transbordo?",
+              "Do I need to transfer / change lines?"
+            ],
+            [
+              "Getting off at a stop",
+              "Coja la línea 1 y baje en la cuarta parada.",
+              "Take line 1 and get off at the fourth stop."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El AVE a Valencia sale del andén 6 a las once y media y llega a la una y veinte.",
+          "The AVE to Valencia departs from platform 6 at 11:30 and arrives at 1:20.",
+          "",
+          "/el ˈaβe a βaˈlenθja ˈsale ðel anˈden ˈsejs a las ˈonθe i ˈmeðja i ˈʎeɣa a la ˈuna i ˈβejnte/"
+        ],
+        [
+          "Para llegar a Gran Vía, coja la línea 1 y baje en la quinta parada; no necesita hacer transbordo.",
+          "To reach Gran Vía, take line 1 and get off at the fifth stop; you don't need to transfer.",
+          "",
+          "/ˈpaɾa ʎeˈɣaɾ a ɣɾam ˈbia ˈkoxa la ˈlinea ˈuno i ˈβaxe en la ˈkinta paˈɾaða no neθeˈsita aˈθeɾ tɾansˈβoɾðo/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Watch 'llegar a' and 'el billete'!",
+        "body": "English says 'arrive in Madrid', but Spanish <mark>ALWAYS</mark> uses <code>llegar a</code> (<code>llega a Madrid</code>, <code>llega al aeropuerto</code>—never <code>llega en</code>). And in Spain, transport tickets are always <code>el billete</code>, not <code>la entrada</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Transport, Metro & Station Words",
+      "notes": [
+        "Learn these 15 core transport and station words with their exact gender and European Spanish (es-ES) IPA. Notice interdental <code>/θ/</code> in <code>Cercanías</code> and <code>sencillo</code>.",
+        "Remember: drop the article after <code>en</code> for mode of travel (<code>en tren</code>, <code>en metro</code>, <code>en tranvía</code>), and keep the article with <code>coger</code> (<code>cojo el tren</code>, <code>cojo el tranvía</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el tren (AVE / Cercanías)",
+              "train (AVE high-speed / Cercanías commuter)",
+              "m. noun",
+              "/ˈtɾen/ · /ˈaβe/ · /θeɾkaˈnias/",
+              "Viajamos de Madrid a Sevilla en AVE."
+            ],
+            [
+              "el metro",
+              "metro, subway, underground",
+              "m. noun",
+              "/ˈmetɾo/",
+              "Todos los días cojo el metro."
+            ],
+            [
+              "el autobús",
+              "bus",
+              "m. noun",
+              "/awtoˈβus/",
+              "Voy a la universidad en autobús."
+            ],
+            [
+              "el tranvía",
+              "tram, streetcar",
+              "m. noun",
+              "/tɾamˈbia/",
+              "En Sevilla hay un tranvía muy moderno."
+            ],
+            [
+              "el taxi",
+              "taxi, cab",
+              "m. noun",
+              "/ˈtaksi/",
+              "Cogemos un taxi para ir al aeropuerto."
+            ],
+            [
+              "el avión",
+              "airplane, plane",
+              "m. noun",
+              "/aˈβjon/",
+              "El avión sale a las siete de la mañana."
+            ],
+            [
+              "a pie",
+              "on foot",
+              "adv. phrase",
+              "/a ˈpje/",
+              "La estación está cerca: voy a pie."
+            ],
+            [
+              "el billete sencillo",
+              "one-way / single ticket",
+              "m. phrase",
+              "/biˈʎete senˈθiʎo/",
+              "Quiero un billete sencillo para Toledo."
+            ],
+            [
+              "el billete de ida y vuelta",
+              "round-trip / return ticket",
+              "m. phrase",
+              "/biˈʎete ðe ˈiða i ˈβwelta/",
+              "¿Cuánto cuesta un billete de ida y vuelta?"
+            ],
+            [
+              "el andén",
+              "platform",
+              "m. noun",
+              "/anˈden/",
+              "El tren sale del andén número cinco."
+            ],
+            [
+              "la línea",
+              "line (metro / bus)",
+              "f. noun",
+              "/ˈlinea/",
+              "Coja la línea 1 dirección Sol."
+            ],
+            [
+              "el transbordo",
+              "transfer, connection",
+              "m. noun",
+              "/tɾansˈβoɾðo/",
+              "Hago transbordo en la estación de Sol."
+            ],
+            [
+              "la salida",
+              "departure; exit",
+              "f. noun",
+              "/saˈliða/",
+              "La salida del tren es a las diez y cuarto."
+            ],
+            [
+              "la llegada",
+              "arrival",
+              "f. noun",
+              "/ʎeˈɣaða/",
+              "La llegada a Valencia es a las doce."
+            ],
+            [
+              "el retraso",
+              "delay",
+              "m. noun",
+              "/reˈtɾaso/",
+              "El AVE tiene diez minutos de retraso."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Masculine 'el tranvía'!",
+        "body": "Even though <code>tranvía</code> ends in <code>-a</code>, it is masculine: <code>el tranvía</code>, <code>un tranvía moderno</code>. As a mode of transport, drop the article as usual: <code>Voy en tranvía</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: At the Madrid-Puerta de Atocha Ticket Office",
+      "notes": [
+        "Bohdan buys a train ticket to Toledo and asks how to take the metro to Gran Vía in central Madrid. Notice how ticket buying, euro prices, platforms (<code>del andén 4 o 5</code>), delays (<code>tienen cinco minutos de retraso</code>), <code>usted</code> imperatives (<code>Coja</code>, <code>pase</code>, <code>baje</code>), <code>en metro</code> vs. <code>a pie</code>, and <code>yo cojo el metro</code> all work together seamlessly."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Bohdan",
+          "target": "Buenos días. Quiero un billete de ida y vuelta para Toledo, para mañana por la mañana, por favor.",
+          "translation": "Good morning. I would like a round-trip ticket to Toledo, for tomorrow morning, please.",
+          "note": "Ticket-buying formula <code>billete de ida y vuelta</code>."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Buenos días. El primer tren sale de Atocha a las ocho y cincuenta y llega a Toledo a las nueve y veinticinco. ¿Para qué hora prefiere la vuelta?",
+          "translation": "Good morning. The first train departs from Atocha at 8:50 and arrives in Toledo at 9:25. What time do you prefer for the return?",
+          "note": "<code>primer tren</code> apocope + <code>sale de</code> + <code>llega a</code>."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "A las seis y media de la tarde, por favor. ¿Cuánto cuesta el billete?",
+          "translation": "At 6:30 in the evening, please. How much is the ticket?",
+          "note": "Asking the price (<code>¿Cuánto cuesta…?</code>)."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Son veintisiete euros con ochenta céntimos. ¿Paga con tarjeta o en efectivo?",
+          "translation": "That's twenty-seven euros and eighty cents. Are you paying by card or in cash?",
+          "note": "Payment options <code>con tarjeta o en efectivo</code>."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Con tarjeta. Perdone, ¿de qué andén sale normalmente ese tren?",
+          "translation": "By card. Excuse me, which platform does that train normally leave from?",
+          "note": "<code>¿de qué andén sale…?</code> (mandatory <code>de</code>!)."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Normalmente sale del andén 4 o 5, pero mire las pantallas de salidas diez minutos antes. A veces los trenes tienen cinco minutos de retraso.",
+          "translation": "Normally it leaves from platform 4 or 5, but check the departure screens ten minutes beforehand. Sometimes trains have a five-minute delay.",
+          "note": "<code>sale del andén</code> + <code>tienen cinco minutos de retraso</code>."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Vale, muchas gracias. Y una pregunta sobre Madrid: ¿cómo se va desde aquí a Gran Vía en transporte público?",
+          "translation": "Okay, thank you very much. And one question about Madrid: how do you get from here to Gran Vía by public transport?",
+          "note": "<code>¿cómo se va…?</code> + <code>en transporte público</code>."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Muy fácil. Coja el metro aquí mismo, la línea 1 dirección Pinar de Chamartín. No necesita hacer transbordo: pase cuatro estaciones y baje en la quinta parada, Gran Vía. Está a diez minutos en metro, pero también puede ir a pie en unos treinta minutos.",
+          "translation": "Very easy. Take the metro right here, line 1 toward Pinar de Chamartín. You don't need to transfer: go past four stations and get off at the fifth stop, Gran Vía. It's ten minutes by metro, though you can also go on foot in about thirty minutes.",
+          "note": "<code>usted</code> imperatives (<code>Coja</code>, <code>pase</code>, <code>baje</code>) + <code>en metro</code> vs. <code>a pie</code>."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Hoy llevo una maleta grande, así que cojo el metro. ¡Muchas gracias por todo!",
+          "translation": "Today I have a big suitcase, so I'm taking the metro. Thank you very much for everything!",
+          "note": "1st-sg. <code>yo cojo el metro</code> (<code>g → j</code> + article!)."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "¡De nada y buen viaje!",
+          "translation": "You're welcome, and have a great trip!",
+          "note": "Natural travel farewell."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Atocha Station & Spain's AVE Network",
+        "body": "Madrid-Puerta de Atocha is Spain's flagship rail hub, famous for the indoor tropical garden inside its historic hall. <code>AVE</code> high-speed trains connect Madrid with Valencia or Seville in roughly 2 to 2.5 hours."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "en metro / en tren",
+      "a pie",
+      "coger (cojo)",
+      "cogéis",
+      "el billete sencillo",
+      "de ida y vuelta",
+      "el andén",
+      "la línea",
+      "el transbordo",
+      "la salida",
+      "la llegada",
+      "el retraso"
+    ],
+    "gaps": [
+      {
+        "prompt": "Para ir a Barcelona prefiero viajar ___ tren.",
+        "solution": "en",
+        "accepted": [
+          "en"
+        ],
+        "hint": "Preposition for mode of transport without an article.",
+        "explanation": "Mode of transport in Spanish always takes <code>en</code> with no article: <code>viajar en tren</code>."
+      },
+      {
+        "prompt": "El museo está muy cerca, así que vamos ___.",
+        "solution": "a pie",
+        "accepted": [
+          "a pie"
+        ],
+        "hint": "Fixed expression 'on foot' (watch out: never <code>en pie</code>!).",
+        "explanation": "'On foot' is always <code>a pie</code> (<code>en pie</code> means 'standing up')."
+      },
+      {
+        "prompt": "Para llegar a tiempo al aeropuerto, yo siempre ___ un taxi. (coger)",
+        "solution": "cojo",
+        "accepted": [
+          "cojo"
+        ],
+        "hint": "1st-person singular (<code>yo</code>) of <code>coger</code> shifts <code>g → j</code>!",
+        "explanation": "To preserve the <code>/x/</code> sound before <code>o</code>, <code>yo</code> is spelled <code>cojo</code> (never <code>cogo</code>)."
+      },
+      {
+        "prompt": "¿Vosotros ___ el Cercanías en Atocha o vais a pie? (coger)",
+        "solution": "cogéis",
+        "accepted": [
+          "cogéis"
+        ],
+        "hint": "2nd-person plural (<code>vosotros</code>) of an <code>-er</code> verb: keep <code>g</code> before <code>e</code> and add a tilde!",
+        "explanation": "Before <code>e</code>, <code>g</code> stays <code>g</code> and the <code>vosotros</code> <code>-er</code> ending is <code>-éis</code>: <code>cogéis</code>."
+      },
+      {
+        "prompt": "El AVE a Valencia sale ___ andén 6 a las once y media. (de + el)",
+        "solution": "del",
+        "accepted": [
+          "del"
+        ],
+        "hint": "Verb phrase <code>salir de</code> + masculine singular <code>el andén</code>.",
+        "explanation": "Departing from a platform uses <code>salir de</code>, contracting with <code>el</code> to <code>del</code>: <code>sale del andén 6</code>."
+      },
+      {
+        "prompt": "El tren llega ___ Toledo a las nueve y veinticinco.",
+        "solution": "a",
+        "accepted": [
+          "a"
+        ],
+        "hint": "Which preposition ALWAYS follows <code>llegar</code> before a destination?",
+        "explanation": "<code>llegar</code> always takes <code>a</code> before a destination (<code>llega a Toledo</code>), never <code>en</code>!"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I would like a round-trip ticket to Madrid, please.",
+        "solution": "Quiero un billete de ida y vuelta para Madrid, por favor.",
+        "accepted": [
+          "Quiero un billete de ida y vuelta para Madrid, por favor.",
+          "Quiero un billete de ida y vuelta a Madrid, por favor."
+        ],
+        "hint": "Round-trip ticket = <code>un billete de ida y vuelta</code>.",
+        "explanation": "Standard ticket-office formula: <code>Quiero un billete de ida y vuelta para Madrid, por favor.</code>"
+      },
+      {
+        "prompt": "I go downtown by metro, but I return home on foot.",
+        "solution": "Voy al centro en metro, pero vuelvo a casa a pie.",
+        "accepted": [
+          "Voy al centro en metro, pero vuelvo a casa a pie.",
+          "Yo voy al centro en metro, pero vuelvo a casa a pie."
+        ],
+        "hint": "<code>en metro</code> (no article) vs. <code>a pie</code>; don't forget <code>a + el = al</code>!",
+        "explanation": "Contrast <code>en metro</code> (no article) with <code>a pie</code>, plus the <code>al</code> contraction."
+      },
+      {
+        "prompt": "The train departs from platform 4 and arrives in Valencia at twelve.",
+        "solution": "El tren sale del andén 4 y llega a Valencia a las doce.",
+        "accepted": [
+          "El tren sale del andén 4 y llega a Valencia a las doce.",
+          "El tren sale del andén cuatro y llega a Valencia a las doce."
+        ],
+        "hint": "<code>salir de + el = del andén</code> and <code>llegar a</code> (never <code>llegar en</code>!).",
+        "explanation": "Exact station prepositions: <code>sale del andén 4</code> and <code>llega a Valencia</code>."
+      },
+      {
+        "prompt": "I take line 1 and transfer at Sol.",
+        "solution": "Cojo la línea 1 y hago transbordo en Sol.",
+        "accepted": [
+          "Cojo la línea 1 y hago transbordo en Sol.",
+          "Cojo la línea uno y hago transbordo en Sol.",
+          "Yo cojo la línea 1 y hago transbordo en Sol."
+        ],
+        "hint": "<code>yo cojo</code> (with <code>j</code>!) + article <code>la línea 1</code> + <code>hacer transbordo en</code>.",
+        "explanation": "<code>coger</code> gives <code>cojo</code> in <code>yo</code>, and changing lines is <code>hago transbordo en Sol</code>."
+      },
+      {
+        "prompt": "Which platform does the next train leave from?",
+        "solution": "¿De qué andén sale el próximo tren?",
+        "accepted": [
+          "¿De qué andén sale el próximo tren?"
+        ],
+        "hint": "Remember to start with <code>De</code>: 'from which platform' = <code>¿De qué andén…?</code>",
+        "explanation": "Spanish platform questions always start with the preposition <code>de</code>: <code>¿De qué andén sale…?</code>"
+      },
+      {
+        "prompt": "The train has a ten-minute delay.",
+        "solution": "El tren tiene diez minutos de retraso.",
+        "accepted": [
+          "El tren tiene diez minutos de retraso."
+        ],
+        "hint": "Use the Spanish delay structure <code>tener … minutos de retraso</code>.",
+        "explanation": "Spanish expresses delays with <code>tener</code>: <code>El tren tiene diez minutos de retraso.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Transport with 'en' vs. 'a pie' & Verb COGER",
+      "items": [
+        {
+          "term": "en metro / tren / autobús / tranvía / avión / coche / taxi",
+          "meaning": "mode of transport (always 'en' with NO article!)"
+        },
+        {
+          "term": "en tren vs en el tren",
+          "meaning": "by train (mode) vs inside the train (physical location)"
+        },
+        {
+          "term": "a pie",
+          "meaning": "on foot (never 'en pie'!)"
+        },
+        {
+          "term": "coger: cojo, coges, coge, cogemos, cogéis, cogen",
+          "meaning": "to take / catch transport (Spain; g → j in yo; + article: cojo el metro)"
+        },
+        {
+          "term": "coge (tú) / coja (usted)",
+          "meaning": "take! (affirmative imperative from L33)"
+        },
+        {
+          "term": "el tranvía",
+          "meaning": "tram / streetcar (masculine despite ending in -a!)"
+        }
+      ]
+    },
+    {
+      "title": "Train Station, Metro & Ticket Formulas",
+      "items": [
+        {
+          "term": "AVE · Cercanías",
+          "meaning": "high-speed train · commuter rail in Spain"
+        },
+        {
+          "term": "el billete sencillo / de ida y vuelta",
+          "meaning": "one-way ticket / round-trip ticket (not la entrada!)"
+        },
+        {
+          "term": "salir de (+ andén) · llegar a (+ place)",
+          "meaning": "depart from (platform) · arrive at / in"
+        },
+        {
+          "term": "hacer transbordo en · bajar en (+ parada)",
+          "meaning": "transfer / change lines at · get off at (stop)"
+        },
+        {
+          "term": "la línea · la salida · la llegada",
+          "meaning": "line · departure/exit · arrival"
+        },
+        {
+          "term": "tener … minutos de retraso",
+          "meaning": "to be … minutes delayed"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Fill in the blanks: 'Yo siempre ___ el metro para ir al centro, pero hoy voy ___ porque hace sol.'",
+      "options": [
+        "cogo / en pie",
+        "cojo / a pie",
+        "coja / a pie",
+        "cojo / en pie"
+      ],
+      "answer": 1,
+      "why": "In <code>yo</code>, <code>coger</code> shifts <code>g → j</code> (<code>cojo</code>), and 'on foot' is always <code>a pie</code>."
+    },
+    {
+      "prompt": "Fill in the blank: '¿Vosotros ___ el AVE o vais en avión a Sevilla?'",
+      "options": [
+        "cogéis",
+        "cojéis",
+        "cogís",
+        "cogeis"
+      ],
+      "answer": 0,
+      "why": "<code>coger</code> is an <code>-er</code> verb; before <code>e</code>, <code>g</code> remains <code>g</code> and <code>vosotros</code> takes a tilde: <code>cogéis</code>."
+    },
+    {
+      "prompt": "Fill in the blanks: 'El AVE sale ___ andén 7 y llega ___ Valencia a las doce y media.'",
+      "options": [
+        "de el / en",
+        "del / en",
+        "al / a",
+        "del / a"
+      ],
+      "answer": 3,
+      "why": "<code>salir de + el = del</code> (<code>del andén 7</code>) and <code>llegar a</code> (<code>llega a Valencia</code>, never <code>en</code>!)."
+    },
+    {
+      "prompt": "What is the Spanish word for changing from metro line 1 to line 3 at Sol station?",
+      "options": [
+        "el retraso",
+        "el andén",
+        "el transbordo",
+        "el billete sencillo"
+      ],
+      "answer": 2,
+      "why": "Changing from one line to another is called <code>el transbordo</code> (<code>hacer transbordo en Sol</code>)."
+    },
+    {
+      "prompt": "Choose the sentence that uses the right ticket word and article rule:",
+      "options": [
+        "Quiero una entrada de ida y vuelta y voy en el tren.",
+        "Quiero un billete de ida y vuelta y voy en tren.",
+        "Quiero un billete de ida y vuelta y voy por tren.",
+        "Quiero una entrada sencillo y cojo metro."
+      ],
+      "answer": 1,
+      "why": "A transport ticket in Spain is <code>el billete</code>, and mode of travel takes <code>en tren</code> without an article."
+    },
+    {
+      "prompt": "How do you naturally say 'The train has a 15-minute delay' in Spanish?",
+      "options": [
+        "El tren es quince minutos de retraso.",
+        "El tren está quince minutos retraso.",
+        "El tren tiene quince minutos de retraso.",
+        "El tren hace quince minutos de retraso."
+      ],
+      "answer": 2,
+      "why": "To state a delay, Spanish uses <code>tener … minutos de retraso</code> (or <code>salir con retraso</code>)."
+    }
+  ],
+  "mission": {
+    "title": "At Atocha Ticket Office & Getting Around by Public Transit",
+    "prompt": "<p>Write and speak aloud a short Madrid transit scenario (6–8 sentences) using strictly the Present Tense and Lesson 33 affirmative imperatives (no past tenses and no <code>ir a + infinitive</code>):</p><ol><li><strong>Part 1 (At the Ticket Counter, <code>usted</code>, 3–4 sentences):</strong> buy a round-trip ticket (<code>billete de ida y vuelta</code>) to Seville or Valencia, ask the price, platform (<code>¿De qué andén sale…?</code>), and arrival time (<code>llega a…</code>)</li><li><strong>Part 2 (Metro &amp; City Commute, 3–4 sentences):</strong> ask which metro line to take and whether you need a transfer (<code>transbordo</code>), then add 2 sentences about how you get around the city combining <code>cojo + article</code>, bare <code>en + transport</code>, and <code>a pie</code>.</li></ol>",
+    "criteria": [
+      "Used ticket-buying formulas (billete sencillo / de ida y vuelta), platform questions (salir de / del andén), and arrival time (llegar a).",
+      "Used 'coger' (cojo / coja) with an article and accurately contrasted bare 'en + transport' with 'a pie'.",
+      "Included metro terms (la línea, hacer transbordo, bajar en) and kept polite usted register at the counter.",
+      "Kept all sentences strictly in Present Tense (plus L33 imperatives if needed) with no 'en pie', 'cogo', or 'llegar en'."
+    ]
+  }
+}

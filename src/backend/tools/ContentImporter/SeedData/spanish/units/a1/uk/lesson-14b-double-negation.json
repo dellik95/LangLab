@@ -1,0 +1,570 @@
+{
+  "place": "Logroño, España",
+  "heroImage": "/images/cities/logrono.webp",
+  "estimatedMinutes": 15,
+  "xpReward": 50,
+  "objectives": [
+    "Упевнено будувати обов’язкове іспанське подвійне заперечення з <code>no + дієслово + nada / nadie / nunca / tampoco / ningún / ninguna</code>.",
+    "Правильно вживати заперечні слова перед дієсловом <strong>БЕЗ</strong> частки <code>no</code> (<code>Nunca como pan</code>, <code>Nadie vive aquí</code>, <code>Tampoco bebo café</code>).",
+    "Застосовувати скорочення <code>ningún</code> (з тильдою!) перед чоловічим родом однини та пам’ятати, що <code>ningún / ninguna</code> вживаються лише в однині.",
+    "Уникати англійських кальок одинарного заперечення (<code>*No como algo</code>) та української пастки в першій позиції (<code>*Nadie no vive</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Іспанське подвійне заперечення (la doble negación) та 5 ключових пар",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Іспанське подвійне заперечення: дві чіткі позиції навколо дієслова",
+        "altText": "Ілюстрація іспанської площі для вивчення подвійного заперечення"
+      },
+      "notes": [
+        "На відміну від англійської мови, де подвійне заперечення заборонене (<em>I don’t eat anything</em>), в іспанській воно <strong>ОБОВ’ЯЗКОВЕ</strong> щоразу, коли заперечне слово (<code>nada, nadie, nunca, tampoco, ningún/ninguna</code>) стоїть <strong>ПІСЛЯ</strong> дієслова. Перед дієсловом обов’язково ставимо <code>no</code>: <code>No como nada</code> (Я нічого не їм), <code>No vive nadie aquí</code> (Тут ніхто не живе), <code>No bebo té nunca</code> (Я ніколи не п’ю чай).",
+        "Головна пастка після англійської: після <code>no</code> <mark>НІКОЛИ</mark> не можна залишати стверджувальні слова <code>algo, alguien, algún</code>! Помилка: <code>*No como algo</code> / <code>*No tengo algún problema</code> → Правильно: <code>No como nada</code> / <code>No tengo ningún problema</code>.",
+        "У таблиці нижче — 5 базових пар «ствердження ↔ заперечення», які повністю закривають повсякденні заперечні речення рівня A1."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ствердження",
+            "Значення",
+            "Заперечення",
+            "Значення",
+            "Приклад трансформації"
+          ],
+          "rows": [
+            [
+              "algo",
+              "щось",
+              "nada",
+              "нічого",
+              "¿Comes algo? — No como nada."
+            ],
+            [
+              "alguien",
+              "хтось",
+              "nadie",
+              "ніхто",
+              "¿Vive alguien aquí? — No vive nadie aquí."
+            ],
+            [
+              "siempre",
+              "завжди",
+              "nunca",
+              "ніколи",
+              "Siempre bebo té. → No bebo té nunca."
+            ],
+            [
+              "también",
+              "також",
+              "tampoco",
+              "також ні",
+              "Yo también leo. → Yo no leo tampoco."
+            ],
+            [
+              "algún / alguna",
+              "якийсь / якась",
+              "ningún / ninguna",
+              "жоден / жодна",
+              "¿Tienes algún problema? — No tengo ningún problema."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Comprendes algo? — No, no comprendo nada.",
+          "Ти щось розумієш? — Ні, я нічого не розумію.",
+          "",
+          ""
+        ],
+        [
+          "No como nada de pan y no bebo café nunca.",
+          "Я зовсім не їм хліба і ніколи не п’ю каву.",
+          "",
+          ""
+        ],
+        [
+          "No recibo ningún correo del trabajo en casa.",
+          "Я не отримую жодного робочого листа вдома.",
+          "",
+          ""
+        ],
+        [
+          "No compro ninguna comida en esa tienda.",
+          "Я не купую жодної їжі в тій крамниці.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Контраст з англійською: ніколи не змішуй no + algo!",
+        "body": "Англійське <em>I don’t read anything</em> не перекладається дослівно як <code>*No leo algo</code>! Іспанська завжди перемикає пару на заперечну: <code>No leo nada</code>, <code>No vive nadie</code>, <code>No tengo ningún problema</code>."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Правило двох позицій, скорочення ningún/ninguna та короткі відповіді",
+      "notes": [
+        "Запам’ятай <strong>золоте правило двох позицій</strong>. <strong>Позиція 1</strong> (найчастіша): <code>no + дієслово + заперечне слово</code> (<code>No como nada</code>, <code>No vive nadie aquí</code>, <code>No bebo café nunca</code>). <strong>Позиція 2</strong>: заперечне слово стоїть <strong>ПЕРЕД</strong> дієсловом — тоді частка <code>no</code> <mark>ЗНИКАЄ</mark>! Правильно: <code>Nunca como pan</code>, <code>Nadie vive aquí</code>, <code>Tampoco bebo café</code>.",
+        "Головна пастка для україномовних — саме Позиція 2: українською ми кажемо «Ніхто <strong>НЕ</strong> живе» і «Я ніколи <strong>НЕ</strong> п’ю», але в іспанській після <code>Nadie / Nunca / Tampoco</code> перед дієсловом частка <code>no</code> <strong>ЗАБОРОНЕНА</strong> (ніколи <code>*Nadie no vive</code> або <code>*Nunca no bebo</code>!).",
+        "Правило для <code>ningún / ninguna</code>: перед іменником чоловічого роду однини <code>ninguno</code> скорочується до <code>ningún</code> із обов’язковою тильдою (<code>ningún libro</code>, <code>ningún problema</code> — пам’ятай, що <code>el problema</code> чоловічого роду!). Перед жіночим родом однини ставимо <code>ninguna</code> без тильди (<code>ninguna comida</code>, <code>ninguna ciudad</code>). У множині майже не вживається: правильно <code>No tengo ningún libro</code> (ніколи <code>*ningunos libros</code>).",
+        "Після дієслова можна поєднувати кілька заперечних слів підряд (<code>No escribo nunca nada en el móvil</code>), а в однослівній відповіді без дієслова <code>no</code> не потрібне: <code>¿Qué comes? — Nada.</code> / <code>¿Quién vive aquí? — Nadie.</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Позиція 1 (після дієслова + no)",
+            "Позиція 2 (перед дієсловом, БЕЗ no)",
+            "Типова помилка (так НЕ можна)"
+          ],
+          "rows": [
+            [
+              "No vive nadie en mi piso.",
+              "Nadie vive en mi piso.",
+              "*Nadie no vive en mi piso."
+            ],
+            [
+              "No bebo té nunca.",
+              "Nunca bebo té.",
+              "*Nunca no bebo té."
+            ],
+            [
+              "Yo no corro tampoco.",
+              "Yo tampoco corro.",
+              "*Yo tampoco no corro."
+            ],
+            [
+              "No tengo ningún problema.",
+              "— (зазвичай лише Позиція 1)",
+              "*No tengo algún problema."
+            ],
+            [
+              "No como nada en la oficina.",
+              "— (зазвичай лише Позиція 1)",
+              "*No como algo en la oficina."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Nunca bebo café en la oficina y tampoco como pan por la noche.",
+          "Я ніколи не п’ю каву в офісі й також не їм хліб увечері.",
+          "",
+          ""
+        ],
+        [
+          "Nadie cocina pan en nuestro piso.",
+          "У нашій квартирі ніхто не пече хліб.",
+          "",
+          ""
+        ],
+        [
+          "No escribo nunca nada en el ordenador por la noche.",
+          "Увечері я ніколи нічого не пишу за комп’ютером.",
+          "",
+          ""
+        ],
+        [
+          "¿Qué bebes ahora? — Nada, gracias.",
+          "Що ти зараз п’єш? — Нічого, дякую.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Формула 2 позицій за 10 секунд",
+        "body": "Заперечне слово <strong>ПІСЛЯ</strong> дієслова → обов’язкове <code>no</code> (<code>No vive nadie</code>, <code>No bebo nunca</code>). Заперечне слово <strong>ПЕРЕД</strong> дієсловом → <strong>БЕЗ</strong> <code>no</code> (<code>Nadie vive</code>, <code>Nunca bebo</code>, <code>Tampoco bebo</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Правила та звички у спільній квартирі",
+      "notes": [
+        "Данило, Нурія й Марк обговорюють свої побутові звички в квартирі в Барселоні: чи живе там ще хтось, хто чого не п’є і чи отримує Данило робочі листи на нову адресу.",
+        "Зверни увагу на живу зміну обох позицій у діалозі: <code>no vive nadie más</code>, <code>nunca bebemos café</code>, <code>Yo tampoco bebo</code>, <code>no comprendo nada</code>, <code>¡No pasa nada!</code>, <code>no recibo ningún correo</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Danylo",
+          "target": "Oye, ¿vosotros vivís aquí con algún amigo más?",
+          "translation": "Слухай, а ви живете тут ще з якимось другом?",
+          "note": "<code>algún</code> перед чоловічим родом однини <code>amigo</code>"
+        },
+        {
+          "speaker": "Marc",
+          "target": "No, no vive nadie más aquí; solo vivimos nosotros tres.",
+          "translation": "Ні, більше ніхто тут не живе; живемо лише ми втрьох.",
+          "note": "Позиція 1: <code>no + vive + nadie</code>"
+        },
+        {
+          "speaker": "Núria",
+          "target": "Nosotros comemos en la universidad, pero nunca bebemos café allí porque no es bueno.",
+          "translation": "Ми обідаємо в університеті, але ніколи не п’ємо там каву, бо вона несмачна.",
+          "note": "Позиція 2: <code>nunca bebemos</code> (БЕЗ <code>no</code>!)"
+        },
+        {
+          "speaker": "Danylo",
+          "target": "Yo tampoco bebo café en la oficina, y no como nada de pan al mediodía.",
+          "translation": "Я також не п’ю каву в офісі й зовсім не їм хліба в обід.",
+          "note": "<code>tampoco</code> перед дієсловом (без <code>no</code>) + <code>no como nada</code>"
+        },
+        {
+          "speaker": "Marc",
+          "target": "¿Y comprendes todo cuando hablamos rápido en español?",
+          "translation": "А ти все розумієш, коли ми швидко говоримо іспанською?",
+          "note": "повторення <code>-er</code> дієслова <code>comprender</code>"
+        },
+        {
+          "speaker": "Danylo",
+          "target": "Casi todo, pero a veces no comprendo nada.",
+          "translation": "Майже все, але іноді я нічого не розумію.",
+          "note": "подвійне заперечення <code>no comprendo nada</code>"
+        },
+        {
+          "speaker": "Núria",
+          "target": "¡No pasa nada! Hablamos más despacio. ¿Recibes algún correo importante aquí?",
+          "translation": "Нічого страшного! Говоритимемо повільніше. Ти отримуєш тут якісь важливі листи?",
+          "note": "<code>¡No pasa nada!</code> — суперчаста фраза з подвійним запереченням"
+        },
+        {
+          "speaker": "Danylo",
+          "target": "No, no recibo ningún correo todavía. ¡No tengo ningún problema aquí!",
+          "translation": "Ні, я ще не отримую жодного листа. У мене тут немає жодної проблеми!",
+          "note": "<code>ningún correo</code> та <code>ningún problema</code> (обидва чол. одн.)"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Найуживаніша фраза Іспанії: «¡No pasa nada!»",
+        "body": "В Іспанії ви почуєте <code>¡No pasa nada!</code> («Нічого страшного! / Усе гаразд! / Без проблем!») по десять разів на день — і це ідеальний живий приклад іспанського подвійного заперечення."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Міні-читання: Альба і Пау — звички вдома",
+      "notes": [
+        "Прочитай коротку анкету двох друзів із Барселони й простеж, як вони чергують Позицію 1 (<code>no bebemos café nunca</code>, <code>no comemos nada de pan</code>, <code>no compra ninguna bebida</code>) і Позицію 2 без <code>no</code> (<code>Nadie cocina pan</code>, <code>Nunca abrimos el ordenador</code>, <code>tampoco cocina</code>)."
+      ],
+      "examples": [
+        [
+          "Somos Alba y Pau y vivimos en un piso pequeño en Barcelona.",
+          "Ми — Альба і Пау, і ми живемо в маленькій квартирі в Барселоні.",
+          "",
+          ""
+        ],
+        [
+          "No bebemos café nunca y no comemos nada de pan por la noche.",
+          "Ми ніколи не п’ємо каву й зовсім не їмо хліба ввечері.",
+          "",
+          ""
+        ],
+        [
+          "Nadie cocina pan en casa, y Pau no corre nunca y tampoco cocina, pero limpia el piso siempre.",
+          "Удома ніхто не пече хліб, а Пау ніколи не бігає й також не готує, зате завжди прибирає квартиру.",
+          "",
+          ""
+        ],
+        [
+          "En casa nunca abrimos el ordenador del trabajo y no recibimos ningún correo los domingos.",
+          "Удома ми ніколи не відкриваємо робочий комп’ютер і не отримуємо жодного листа по неділях.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Місток до Уроку 15a",
+        "body": "Тепер ти впевнено володієш усіма правильними дієсловами (<code>-ar, -er, -ir</code>) та подвійним запереченням. В Уроці 15a ми перейдемо до дієслів зі зміною кореня за правилом «чобітка»!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "algo / nada",
+      "alguien / nadie",
+      "siempre / nunca",
+      "también / tampoco",
+      "algún / ningún",
+      "alguna / ninguna",
+      "no ... nada",
+      "no ... nadie",
+      "nunca + verbo",
+      "¡No pasa nada!"
+    ],
+    "gaps": [
+      {
+        "prompt": "No como ___ (нічого) en la oficina.",
+        "solution": "nada",
+        "accepted": [
+          "nada"
+        ],
+        "hint": "Після <code>no</code> слово <code>algo</code> обов’язково перетворюється на заперечну пару.",
+        "explanation": "В іспанському подвійному запереченні після <code>no</code> ставимо <code>nada</code> (ніколи <code>*algo</code>) → <code>No como nada</code>."
+      },
+      {
+        "prompt": "¿Vive alguien en ese piso? — No, no vive ___ (ніхто) allí.",
+        "solution": "nadie",
+        "accepted": [
+          "nadie"
+        ],
+        "hint": "Яка заперечна пара відповідає слову <code>alguien</code> («хтось»)?",
+        "explanation": "Антонім до <code>alguien</code> — <code>nadie</code>; після дієслова вживається в парі з <code>no</code> → <code>no vive nadie</code>."
+      },
+      {
+        "prompt": "No tengo ___ (жодної) problema con el español.",
+        "solution": "ningún",
+        "accepted": [
+          "ningún"
+        ],
+        "hint": "<code>el problema</code> — іменник чоловічого роду однини! Не забудьте скорочення й тильду.",
+        "explanation": "Перед чоловічим родом однини <code>ninguno</code> скорочується до <code>ningún</code> із тильдою → <code>ningún problema</code>."
+      },
+      {
+        "prompt": "No compro ___ (жодної) comida en esa tienda.",
+        "solution": "ninguna",
+        "accepted": [
+          "ninguna"
+        ],
+        "hint": "<code>la comida</code> — жіночий рід однини; чи потрібна тильда?",
+        "explanation": "Перед жіночим родом однини ставимо <code>ninguna</code> (без тильди) → <code>No compro ninguna comida</code>."
+      },
+      {
+        "prompt": "___ (Ніколи) bebo café por la noche.",
+        "solution": "Nunca",
+        "accepted": [
+          "Nunca",
+          "nunca"
+        ],
+        "hint": "Позиція 2 (перед дієсловом) — введіть лише одне заперечне слово БЕЗ <code>no</code>.",
+        "explanation": "Перед дієсловом <code>Nunca</code> стоїть самостійно без <code>no</code> → <code>Nunca bebo café</code>."
+      },
+      {
+        "prompt": "Marc no corre nunca, y yo ___ (також ні) corro.",
+        "solution": "tampoco",
+        "accepted": [
+          "tampoco"
+        ],
+        "hint": "Яка заперечна пара відповідає слову <code>también</code> («також»)?",
+        "explanation": "Для заперечної згоди перед дієсловом ставимо <code>tampoco</code> без <code>no</code> → <code>yo tampoco corro</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я нічого не їм в офісі.",
+        "solution": "No como nada en la oficina.",
+        "accepted": [
+          "No como nada en la oficina.",
+          "Yo no como nada en la oficina."
+        ],
+        "hint": "Використай подвійне заперечення: <code>no + como + nada</code>.",
+        "explanation": "У заперечному реченні <code>algo</code> переходить у <code>nada</code>, а перед дієсловом обов’язково ставиться <code>no</code>."
+      },
+      {
+        "prompt": "Я ніколи не п’ю чай (використай подвійне заперечення з no).",
+        "solution": "No bebo té nunca.",
+        "accepted": [
+          "No bebo té nunca.",
+          "Yo no bebo té nunca.",
+          "No bebo nunca té."
+        ],
+        "hint": "Постав <code>no</code> перед <code>bebo</code>, а <code>nunca</code> — після; не забудь тильду в слові <code>té</code>.",
+        "explanation": "Коли <code>nunca</code> стоїть після дієслова, перед дієсловом обов’язкове <code>no</code>: <code>No bebo té nunca.</code>"
+      },
+      {
+        "prompt": "У мене немає жодної проблеми з іспанською.",
+        "solution": "No tengo ningún problema con el español.",
+        "accepted": [
+          "No tengo ningún problema con el español.",
+          "Yo no tengo ningún problema con el español."
+        ],
+        "hint": "<code>el problema</code> — чоловічого роду, тому перед ним ставимо <code>ningún</code> (з тильдою!) в однині.",
+        "explanation": "Перед іменником чоловічого роду однини <code>ninguno</code> скорочується до <code>ningún</code> із тильдою; перед дієсловом стоїть <code>no</code>."
+      },
+      {
+        "prompt": "У моїй квартирі ніхто не живе (почни з no).",
+        "solution": "No vive nadie en mi piso.",
+        "accepted": [
+          "No vive nadie en mi piso.",
+          "No vive nadie en mi piso compartido."
+        ],
+        "hint": "Використай Позицію 1: <code>no + vive + nadie</code>; квартира в Іспанії — <code>el piso</code>.",
+        "explanation": "Після дієслова <code>alguien</code> перетворюється на <code>nadie</code>, а перед дієсловом обов’язкове <code>no</code>: <code>No vive nadie en mi piso.</code>"
+      },
+      {
+        "prompt": "Я не купую жодної їжі в кафе.",
+        "solution": "No compro ninguna comida en el café.",
+        "accepted": [
+          "No compro ninguna comida en el café.",
+          "Yo no compro ninguna comida en el café."
+        ],
+        "hint": "<code>la comida</code> — жіночого роду, тому вживаємо <code>ninguna</code> (без тильди) + <code>no</code> перед <code>compro</code>.",
+        "explanation": "Перед іменником жіночого роду однини <code>la comida</code> ставимо <code>ninguna</code> у парі з <code>no</code>."
+      },
+      {
+        "prompt": "Я ніколи не їм хліб і також не п’ю каву (почни з Nunca, без no).",
+        "solution": "Nunca como pan y tampoco bebo café.",
+        "accepted": [
+          "Nunca como pan y tampoco bebo café.",
+          "Yo nunca como pan y tampoco bebo café."
+        ],
+        "hint": "Постав <code>Nunca</code> і <code>tampoco</code> ПЕРЕД дієсловами — тоді частка <code>no</code> зникає!",
+        "explanation": "У Позиції 2 заперечні слова <code>Nunca</code> та <code>tampoco</code> перед дієсловами не потребують <code>no</code>: <code>Nunca como pan y tampoco bebo café.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "5 пар подвійного заперечення",
+      "items": [
+        {
+          "term": "algo ↔ nada",
+          "meaning": "щось ↔ нічого (No como nada)"
+        },
+        {
+          "term": "alguien ↔ nadie",
+          "meaning": "хтось ↔ ніхто (No vive nadie / Nadie vive)"
+        },
+        {
+          "term": "siempre ↔ nunca",
+          "meaning": "завжди ↔ ніколи (No bebo nunca / Nunca bebo)"
+        },
+        {
+          "term": "también ↔ tampoco",
+          "meaning": "також ↔ також ні (Yo tampoco bebo)"
+        },
+        {
+          "term": "algún / alguna ↔ ningún / ninguna",
+          "meaning": "якийсь ↔ жоден (завжди в однині!)"
+        }
+      ]
+    },
+    {
+      "title": "Правило 2 позицій та живі вирази",
+      "items": [
+        {
+          "term": "Позиція 1: no + дієслово + nada / nadie / nunca",
+          "meaning": "заперечне слово після дієслова → no обов’язкове"
+        },
+        {
+          "term": "Позиція 2: Nadie / Nunca / Tampoco + дієслово",
+          "meaning": "заперечне слово перед дієсловом → БЕЗ no!"
+        },
+        {
+          "term": "ningún problema · ninguna comida",
+          "meaning": "тильда тільки в чол. одн. ningún; множина не вживається"
+        },
+        {
+          "term": "¡No pasa nada!",
+          "meaning": "Нічого страшного! / Усе гаразд!"
+        },
+        {
+          "term": "¿Qué comes? — Nada.",
+          "meaning": "коротка відповідь без дієслова не потребує no"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яке речення з подвійним запереченням побудовано правильно?",
+      "options": [
+        "No tengo algún problema.",
+        "No tengo ningún problema.",
+        "No tengo ningunos problemas.",
+        "Nadie no vive en mi piso."
+      ],
+      "answer": 1,
+      "why": "У запереченні <code>algún</code> змінюється на <code>ningún</code> (в однині перед чол. родом), а після <code>Nadie</code> перед дієсловом <code>no</code> не ставимо."
+    },
+    {
+      "prompt": "Заповни пропуск: En la oficina no leo ___ interesante.",
+      "options": [
+        "algo",
+        "nada",
+        "alguien",
+        "siempre"
+      ],
+      "answer": 1,
+      "why": "Після <code>no</code> в іспанській мові <code>algo</code> обов’язково замінюється на <code>nada</code> → <code>no leo nada</code>."
+    },
+    {
+      "prompt": "Обери правильний варіант у Позиції 2 (перед дієсловом): ___ vive en esa casa.",
+      "options": [
+        "Nadie no",
+        "No nadie",
+        "Nadie",
+        "Alguien no"
+      ],
+      "answer": 2,
+      "why": "Коли заперечне слово <code>Nadie</code> стоїть ПЕРЕД дієсловом, частка <code>no</code> опускається → <code>Nadie vive en esa casa</code>."
+    },
+    {
+      "prompt": "Обери правильну форму: No recibo ___ carta en este piso.",
+      "options": [
+        "ningún",
+        "ninguna",
+        "alguna",
+        "ningunas"
+      ],
+      "answer": 1,
+      "why": "<code>la carta</code> — іменник жіночого роду однини, тому в запереченні ставимо <code>ninguna</code> (без тильди)."
+    },
+    {
+      "prompt": "Обери правильне слово для заперечної згоди: Elena no bebe té y yo ___ bebo té.",
+      "options": [
+        "también",
+        "tampoco",
+        "tampoco no",
+        "nada"
+      ],
+      "answer": 1,
+      "why": "Антонім до <code>también</code> — <code>tampoco</code>; перед дієсловом воно стоїть без <code>no</code> → <code>yo tampoco bebo té</code>."
+    },
+    {
+      "prompt": "Обери граматично правильне речення зі словом «nunca»:",
+      "options": [
+        "Nunca no comemos pan por la noche.",
+        "No nunca comemos pan por la noche.",
+        "Nunca comemos pan por la noche.",
+        "Comemos pan nunca por la noche."
+      ],
+      "answer": 2,
+      "why": "Перед дієсловом <code>Nunca</code> вживається без <code>no</code> (<code>Nunca comemos pan</code>); після дієслова потрібне <code>no</code> (<code>No comemos pan nunca</code>)."
+    },
+    {
+      "prompt": "Що означає популярна іспанська фраза «¡No pasa nada!»?",
+      "options": [
+        "Ніхто тут не живе!",
+        "Нічого страшного! / Усе гаразд!",
+        "Я ніколи не їм хліб!",
+        "У мене немає жодного листа!"
+      ],
+      "answer": 1,
+      "why": "<code>¡No pasa nada!</code> («Нічого не трапляється» → «Нічого страшного! / Усе гаразд!») — найчастіша розмовна фраза з подвійним запереченням в Іспанії."
+    }
+  ],
+  "mission": {
+    "title": "Анкета звичок: чого я ніколи не роблю",
+    "prompt": "Напиши коротку розповідь (5–6 речень) про свої звички вдома та на роботі/навчанні за зразком Альби й Пау, використовуючи обидві позиції іспанського заперечення.",
+    "criteria": [
+      "Ужито щонайменше 2 речення у Позиції 1 з подвійним запереченням (no + дієслово + nada / nadie / nunca / ningún / ninguna).",
+      "Ужито щонайменше 2 речення у Позиції 2 БЕЗ частки no (Nunca ..., Nadie ..., Tampoco ...).",
+      "Правильно узгоджено ningún (з тильдою, чол. одн.) або ninguna (жін. одн.) лише в однині.",
+      "Жодне речення не містить помилок на кшталт «*No como algo» або «*Nadie no vive»."
+    ]
+  }
+}

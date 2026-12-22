@@ -1,0 +1,720 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Conjugate the pronominal verb <code>dedicarse a</code> across all 6 persons, including Spain's <code>vosotros</code> form (<code>os dedicáis</code>).",
+    "Ask about someone's job naturally across registers: <code>¿A qué te dedicas?</code>, <code>¿A qué se dedica usted?</code>, <code>¿A qué os dedicáis?</code>, and <code>¿A qué se dedican ustedes?</code>.",
+    "Name work fields using the mandatory contraction <code>al</code> (<code>a + el</code>: <code>al diseño</code>, <code>al turismo</code>) vs feminine <code>a la</code> (<code>a la informática</code>, <code>a la educación</code>).",
+    "Keep <code>ser + profession</code> cleanly separate from <code>dedicarse a + work field</code>, avoiding the classic trap *Me dedico a profesor."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Conjugating DEDICARSE A & Asking ¿A qué te dedicas?",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "At a conference and coworking space in Spain: asking about work with tú, usted, and vosotros",
+        "altText": "An international group of students and professionals introducing themselves in a modern space"
+      },
+      "notes": [
+        "<code>dedicarse a</code> ('to work in / do for a living') is a pronominal (reflexive-form) verb. It follows the exact same pronoun pattern (<code>me, te, se, nos, os, se</code>) and <code>-ar</code> endings (<code>-o, -as, -a, -amos, -áis, -an</code>) as <code>llamarse</code> and <code>apellidarse</code>, except it <strong>always requires the preposition <code>a</code></strong>.",
+        "In Spain, the most natural everyday way to ask 'What do you do for a living?' is <code>¿A qué te dedicas?</code> (informal <code>tú</code>), <code>¿A qué se dedica usted?</code> (polite <code>usted</code>), <code>¿A qué os dedicáis?</code> (informal plural <code>vosotros</code>), or <code>¿A qué se dedican ustedes?</code> (formal plural).",
+        "Remember two spelling rules in the question: first, the preposition <code>A</code> must always stand at the very beginning before <code>qué</code> (never *¿Qué te dedicas?); second, both the question word <code>qué</code> and the <code>vosotros</code> form (<code>os dedicáis</code>) carry a mandatory written accent mark."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "Subject",
+            "dedicarse a Form",
+            "Example",
+            "English"
+          ],
+          "rows": [
+            [
+              "1st sg.",
+              "(yo)",
+              "me dedico a",
+              "Me dedico a la informática.",
+              "I work in IT."
+            ],
+            [
+              "2nd sg.",
+              "(tú)",
+              "te dedicas a",
+              "¿A qué te dedicas?",
+              "What do you do for a living?"
+            ],
+            [
+              "3rd sg.",
+              "(él / ella / usted)",
+              "se dedica a",
+              "Ella se dedica al diseño.",
+              "She works in design."
+            ],
+            [
+              "1st pl.",
+              "(nosotros / nosotras)",
+              "nos dedicamos a",
+              "Nos dedicamos a la educación.",
+              "We work in education."
+            ],
+            [
+              "2nd pl. (Spain)",
+              "(vosotros / vosotras)",
+              "os dedicáis a",
+              "¿A qué os dedicáis?",
+              "What do you all do? (informal pl.)"
+            ],
+            [
+              "3rd pl.",
+              "(ellos / ellas / ustedes)",
+              "se dedican a",
+              "Ellos se dedican al turismo.",
+              "They work in tourism."
+            ]
+          ],
+          "readingColumns": [
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿A qué te dedicas? — Soy diseñador.",
+          "What do you do for a living? — I'm a designer.",
+          "",
+          ""
+        ],
+        [
+          "¿A qué se dedica usted, señor Ruiz? — Soy abogado.",
+          "What do you do, Mr. Ruiz? — I'm a lawyer.",
+          "",
+          ""
+        ],
+        [
+          "¿A qué os dedicáis, chicos? — Nos dedicamos a la música.",
+          "What do you guys do? — We work in music.",
+          "",
+          ""
+        ],
+        [
+          "¿A qué se dedican ustedes? — Nos dedicamos al turismo.",
+          "What do you all do? (formal) — We work in tourism.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Check the Leading 'A' & Accent Marks",
+        "body": "Always start the question with the preposition <code>A</code> (<code>¿A qué te dedicas?</code>, never *¿Qué te dedicas?), and keep the written accents on <code>qué</code> and <code>vosotros</code>: <code>¿A qué os dedicáis?</code>."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Work Fields: al vs a la & the *Me dedico a profesor Trap",
+      "notes": [
+        "You can answer <code>¿A qué te dedicas?</code> in two equally natural ways (or combine them): state your job title with <code>ser</code> and zero article (<code>Soy programadora</code>), or name your industry with <code>dedicarse a + definite article (el / la) + field</code> (<code>Me dedico a la informática</code>).",
+        "<strong>Mandatory contraction <code>a + el = al</code>:</strong> whenever the work field is masculine (<code>el diseño</code>, <code>el turismo</code>, <code>el periodismo</code>, <code>el comercio</code>, <code>el deporte</code>, <code>el cine</code>), <code>a + el</code> always contracts to <code>al</code>: <code>Me dedico al diseño</code>, <code>Se dedican al turismo</code> (never *a el diseño!).",
+        "With feminine fields (<code>la informática</code>, <code>la educación</code>, <code>la medicina</code>, <code>la arquitectura</code>, <code>la música</code>, <code>la hostelería</code>), no contraction occurs—keep <code>a la</code>: <code>Me dedico a la informática</code>, <code>Nos dedicamos a la educación</code>.",
+        "<strong>Critical warning:</strong> never place a job title directly after <code>dedicarse a</code>! Saying *Me dedico a profesor or *Me dedico a diseñador is ungrammatical. Always use <code>ser</code> for a profession (<code>Soy profesor</code>) and <code>dedicarse a + el/la + field</code> for an industry (<code>Me dedico a la educación</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Situation",
+            "Correct (ES)",
+            "Common Mistake",
+            "Explanation"
+          ],
+          "rows": [
+            [
+              "Feminine field",
+              "Me dedico a la informática.",
+              "*Me dedico a informática.",
+              "Requires definite article la"
+            ],
+            [
+              "Masculine field",
+              "Me dedico al diseño.",
+              "*Me dedico a el diseño.",
+              "Mandatory contraction a + el = al"
+            ],
+            [
+              "Profession vs field",
+              "Soy profesor. / Me dedico a la educación.",
+              "*Me dedico a profesor.",
+              "dedicarse a takes a work field, not a job title"
+            ],
+            [
+              "Question (tú)",
+              "¿A qué te dedicas?",
+              "*¿Qué te dedicas?",
+              "Leading preposition A is mandatory before qué"
+            ],
+            [
+              "Question (vosotros)",
+              "¿A qué os dedicáis?",
+              "*¿A qué os dedicais?",
+              "Vosotros form requires a tilde on á"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Soy ingeniera. Me dedico a la arquitectura y al diseño.",
+          "I'm an engineer. I work in architecture and design.",
+          "",
+          ""
+        ],
+        [
+          "Soy médico. Me dedico a la medicina.",
+          "I'm a doctor. I work in medicine.",
+          "",
+          ""
+        ],
+        [
+          "Carlos es periodista. Se dedica al periodismo.",
+          "Carlos is a journalist. He works in journalism.",
+          "",
+          ""
+        ],
+        [
+          "Ana es actriz. Se dedica al cine.",
+          "Ana is an actress. She works in film.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Never *Me dedico a profesor and Never *a el!",
+        "body": "State your job title with <code>ser</code> (<code>Soy profesor</code>) and your field with <code>dedicarse a la / al</code> (<code>Me dedico a la educación</code>, <code>Me dedico al diseño</code>). Contracting <code>a + el = al</code> is always mandatory!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Work Fields & Industries Vocabulary",
+      "notes": [
+        "Learn 12 essential industries already paired with <code>a la</code> (feminine) or <code>al</code> (masculine) so you can answer <code>¿A qué te dedicas?</code> effortlessly.",
+        "Listen for European Spanish pronunciation: interdental <code>/θ/</code> in <code>la educación</code> (<code>/e.ðu.kaˈθjon/</code>), <code>la medicina</code> (<code>/me.ðiˈθi.na/</code>), <code>el comercio</code> (<code>/koˈmeɾ.θjo/</code>), and <code>el cine</code> (<code>/ˈθi.ne/</code>), plus silent <code>h</code> in <code>la hostelería</code> (hospitality / food & hotel industry)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Work Field",
+            "With dedicarse a",
+            "English",
+            "Pronunciation (IPA es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la informática",
+              "a la informática",
+              "IT, computer science",
+              "/iɱ.foɾˈma.ti.ka/",
+              "Me dedico a la informática."
+            ],
+            [
+              "la educación",
+              "a la educación",
+              "education",
+              "/e.ðu.kaˈθjon/",
+              "Nos dedicamos a la educación."
+            ],
+            [
+              "la medicina",
+              "a la medicina",
+              "medicine",
+              "/me.ðiˈθi.na/",
+              "Sofía se dedica a la medicina."
+            ],
+            [
+              "la arquitectura",
+              "a la arquitectura",
+              "architecture",
+              "/aɾ.ki.tekˈtu.ɾa/",
+              "Clara se dedica a la arquitectura."
+            ],
+            [
+              "la música",
+              "a la música",
+              "music",
+              "/ˈmu.si.ka/",
+              "Se dedican a la música."
+            ],
+            [
+              "la hostelería",
+              "a la hostelería",
+              "hospitality (hotels & restaurants)",
+              "/os.te.leˈɾi.a/",
+              "Diego se dedica a la hostelería."
+            ],
+            [
+              "el diseño",
+              "al diseño",
+              "design",
+              "/diˈse.ɲo/",
+              "Me dedico al diseño."
+            ],
+            [
+              "el turismo",
+              "al turismo",
+              "tourism",
+              "/tuˈɾiz.mo/",
+              "Nos dedicamos al turismo."
+            ],
+            [
+              "el periodismo",
+              "al periodismo",
+              "journalism",
+              "/pe.ɾjoˈðiz.mo/",
+              "Carlos se dedica al periodismo."
+            ],
+            [
+              "el comercio",
+              "al comercio",
+              "commerce, retail, trade",
+              "/koˈmeɾ.θjo/",
+              "Se dedican al comercio."
+            ],
+            [
+              "el deporte",
+              "al deporte",
+              "sports",
+              "/deˈpoɾ.te/",
+              "Elena se dedica al deporte."
+            ],
+            [
+              "el cine",
+              "al cine",
+              "film, cinema industry",
+              "/ˈθi.ne/",
+              "Ana se dedica al cine."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me dedico a la informática y él se dedica al comercio.",
+          "I work in IT and he works in commerce.",
+          "",
+          ""
+        ],
+        [
+          "¿A qué se dedican Laura y Diego? — Se dedican a la hostelería.",
+          "What do Laura and Diego do? — They work in hospitality.",
+          "",
+          ""
+        ],
+        [
+          "Nos dedicamos al deporte.",
+          "We work in sports.",
+          "",
+          ""
+        ],
+        [
+          "¿Os dedicáis a la música? — Sí, nos dedicamos a la música.",
+          "Do you all work in music? — Yes, we work in music.",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Networking at a Conference in Spain (usted, tú, vosotros)",
+      "notes": [
+        "First, the receptionist addresses Mr. Martín in polite <code>usted</code> register (<code>¿A qué se dedica usted?</code>); then colleagues in the lounge chat using informal <code>tú</code> (<code>¿A qué te dedicas?</code>) and Spain's plural <code>vosotros</code> (<code>¿A qué os dedicáis?</code>).",
+        "Track the contrast between feminine <code>a la</code> (<code>a la informática</code>, <code>a la educación</code>) and masculine contraction <code>al</code> (<code>al diseño</code>, <code>al turismo</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Buenos días! ¿Cómo se llama usted?",
+          "translation": "Good morning! What is your name? (formal)",
+          "note": "Polite <code>usted</code> register"
+        },
+        {
+          "speaker": "Señor Martín",
+          "target": "¡Buenos días! Me llamo Antonio y me apellido Martín Ruiz.",
+          "translation": "Good morning! My name is Antonio and my surnames are Martín Ruiz.",
+          "note": "Spain's two-surname convention"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Mucho gusto, señor Martín. ¿A qué se dedica usted?",
+          "translation": "Pleased to meet you, Mr. Martín. What do you do for a living? (formal)",
+          "note": "Formal <code>usted</code> question (3rd-person sg. <code>se dedica</code>)"
+        },
+        {
+          "speaker": "Señor Martín",
+          "target": "Soy abogado. Y ellos son Sophie y Marc.",
+          "translation": "I am a lawyer. And they are Sophie and Marc.",
+          "note": "Answering with <code>ser + profession</code> (zero article)"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Buenos días, chicos! ¿A qué os dedicáis?",
+          "translation": "Good morning, guys! What do you both do?",
+          "note": "Spain's <code>vosotros</code> form with mandatory tilde on <code>á</code>"
+        },
+        {
+          "speaker": "Sophie",
+          "target": "¡Buenos días! Nos dedicamos a la educación. Somos profesores.",
+          "translation": "Good morning! We work in education. We are teachers.",
+          "note": "Feminine field <code>a la educación</code> + profession with <code>ser</code>"
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Hola, Javier! ¿A qué te dedicas?",
+          "translation": "Hi, Javier! What do you do for a living?",
+          "note": "Informal <code>tú</code> question in the coworking lounge"
+        },
+        {
+          "speaker": "Javier",
+          "target": "Soy diseñador. Me dedico al diseño y al turismo. ¿Y tú? ¿A qué te dedicas?",
+          "translation": "I'm a designer. I work in design and tourism. And you? What do you do?",
+          "note": "Mandatory contraction <code>a + el = al</code> twice (<code>al diseño</code>, <code>al turismo</code>)"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Soy programadora. Me dedico a la informática.",
+          "translation": "I'm a programmer. I work in IT.",
+          "note": "Combining job title (<code>Soy programadora</code>) with work field (<code>Me dedico a la informática</code>)"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Professional Networking in Spain",
+        "body": "At conferences and formal receptions in Spain, staff often start with <code>usted</code> (<code>¿A qué se dedica usted?</code>) for older or senior guests, whereas peers and coworking colleagues quickly switch to <code>tú</code> and <code>vosotros</code> (<code>¿A qué os dedicáis?</code>)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "dedicarse a",
+      "me dedico",
+      "te dedicas",
+      "se dedica",
+      "nos dedicamos",
+      "os dedicáis",
+      "al diseño",
+      "al turismo",
+      "al periodismo",
+      "a la informática",
+      "a la educación",
+      "a la medicina"
+    ],
+    "gaps": [
+      {
+        "prompt": "¿A qué ___? (dedicarse, tú)",
+        "solution": "te dedicas",
+        "accepted": [
+          "te dedicas"
+        ],
+        "hint": "The subject is <code>tú</code> (2nd-person singular of the pronominal verb).",
+        "explanation": "For <code>tú</code>, pair pronoun <code>te</code> with the <code>-as</code> ending: <code>¿A qué te dedicas?</code>"
+      },
+      {
+        "prompt": "Nosotras ___ turismo. (dedicarse + a + el)",
+        "solution": "nos dedicamos al",
+        "accepted": [
+          "nos dedicamos al"
+        ],
+        "hint": "The subject is <code>nosotras</code>, and <code>a + el</code> always contracts.",
+        "explanation": "Use <code>nos dedicamos</code> for <code>nosotros/nosotras</code>, and contract <code>a + el turismo</code> into <code>al turismo</code>."
+      },
+      {
+        "prompt": "¿A qué ___? (dedicarse, vosotros)",
+        "solution": "os dedicáis",
+        "accepted": [
+          "os dedicáis"
+        ],
+        "hint": "The subject is <code>vosotros</code> (Spain); do not forget the accent mark in <code>-áis</code>!",
+        "explanation": "In 2nd-person plural (<code>vosotros</code>), the form is <code>os dedicáis</code> with a mandatory tilde on <code>á</code>."
+      },
+      {
+        "prompt": "¿A qué ___ usted, señora Gómez? (dedicarse, usted)",
+        "solution": "se dedica",
+        "accepted": [
+          "se dedica"
+        ],
+        "hint": "Polite <code>usted</code> always takes 3rd-person singular conjugation.",
+        "explanation": "For <code>él / ella / usted</code>, the form is <code>se dedica</code>: <code>¿A qué se dedica usted?</code>"
+      },
+      {
+        "prompt": "Yo ___ informática. (dedicarse + a + la)",
+        "solution": "me dedico a la",
+        "accepted": [
+          "me dedico a la"
+        ],
+        "hint": "<code>informática</code> is feminine, so use <code>a la</code> with no contraction.",
+        "explanation": "For <code>yo</code>, use <code>me dedico</code> followed by feminine <code>a la</code>: <code>Yo me dedico a la informática.</code>"
+      },
+      {
+        "prompt": "Ellos ___ cine. (dedicarse + a + el)",
+        "solution": "se dedican al",
+        "accepted": [
+          "se dedican al"
+        ],
+        "hint": "<code>ellos</code> is 3rd-person plural; <code>el cine</code> is masculine, so <code>a + el</code> contracts.",
+        "explanation": "Use <code>se dedican</code> for <code>ellos</code> plus the mandatory contraction <code>al cine</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I work in design. (using dedicarse a)",
+        "solution": "Me dedico al diseño.",
+        "accepted": [
+          "Me dedico al diseño",
+          "Yo me dedico al diseño.",
+          "Yo me dedico al diseño"
+        ],
+        "hint": "Use <code>dedicarse a</code> and contract <code>a + el</code> before masculine <code>diseño</code>.",
+        "explanation": "Because <code>el diseño</code> is masculine, <code>a + el</code> contracts to <code>al</code>: <code>Me dedico al diseño.</code>"
+      },
+      {
+        "prompt": "What do you all do for a living? (informal plural, vosotros)",
+        "solution": "¿A qué os dedicáis?",
+        "accepted": [
+          "¿A qué os dedicáis?"
+        ],
+        "hint": "Start with preposition <code>A</code>, include <code>¿ ?</code>, and keep both accents on <code>qué</code> and <code>dedicáis</code>.",
+        "explanation": "The Spain <code>vosotros</code> question is <code>¿A qué os dedicáis?</code>"
+      },
+      {
+        "prompt": "What do you do for a living? (formal singular, usted)",
+        "solution": "¿A qué se dedica usted?",
+        "accepted": [
+          "¿A qué se dedica usted?",
+          "¿A qué se dedica?"
+        ],
+        "hint": "Use 3rd-person singular (<code>se dedica</code>) and lead with preposition <code>A</code>.",
+        "explanation": "The polite singular question is <code>¿A qué se dedica usted?</code>"
+      },
+      {
+        "prompt": "We work in education.",
+        "solution": "Nos dedicamos a la educación.",
+        "accepted": [
+          "Nos dedicamos a la educación",
+          "Nosotros nos dedicamos a la educación.",
+          "Nosotras nos dedicamos a la educación."
+        ],
+        "hint": "<code>la educación</code> is feminine (<code>a la</code>); keep the accent on <code>educación</code>.",
+        "explanation": "Keep <code>a la</code> before feminine work fields: <code>Nos dedicamos a la educación.</code>"
+      },
+      {
+        "prompt": "She works in medicine.",
+        "solution": "Ella se dedica a la medicina.",
+        "accepted": [
+          "Ella se dedica a la medicina",
+          "Se dedica a la medicina.",
+          "Se dedica a la medicina"
+        ],
+        "hint": "3rd-person singular is <code>se dedica</code>; <code>la medicina</code> is feminine.",
+        "explanation": "Full structure: <code>Ella se dedica a la medicina.</code>"
+      },
+      {
+        "prompt": "I am a programmer (f.) and I work in IT.",
+        "solution": "Soy programadora y me dedico a la informática.",
+        "accepted": [
+          "Soy programadora y me dedico a la informática",
+          "Yo soy programadora y me dedico a la informática.",
+          "Yo soy programadora y me dedico a la informática"
+        ],
+        "hint": "Zero article after <code>soy</code> for the profession, and <code>a la</code> after <code>me dedico</code> for the field.",
+        "explanation": "Both structures paired naturally: <code>Soy programadora</code> (job title) + <code>me dedico a la informática</code> (field)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "dedicarse a Conjugation & Questions",
+      "items": [
+        {
+          "term": "me dedico a",
+          "meaning": "I work in (yo)"
+        },
+        {
+          "term": "te dedicas a",
+          "meaning": "you work in (tú)"
+        },
+        {
+          "term": "se dedica a",
+          "meaning": "he/she works in / you work in (usted)"
+        },
+        {
+          "term": "nos dedicamos a",
+          "meaning": "we work in (nosotros/as)"
+        },
+        {
+          "term": "os dedicáis a",
+          "meaning": "you all work in (vosotros/as, Spain)"
+        },
+        {
+          "term": "se dedican a",
+          "meaning": "they / you all work in (ellos/as, ustedes)"
+        },
+        {
+          "term": "¿A qué te dedicas?",
+          "meaning": "What do you do? (tú)"
+        },
+        {
+          "term": "¿A qué se dedica usted?",
+          "meaning": "What do you do? (formal)"
+        },
+        {
+          "term": "¿A qué os dedicáis?",
+          "meaning": "What do you all do? (vosotros)"
+        }
+      ]
+    },
+    {
+      "title": "Work Fields: a la vs al",
+      "items": [
+        {
+          "term": "a la informática",
+          "meaning": "in IT / computer science (fem.)"
+        },
+        {
+          "term": "a la educación",
+          "meaning": "in education (fem.)"
+        },
+        {
+          "term": "a la medicina",
+          "meaning": "in medicine (fem.)"
+        },
+        {
+          "term": "a la arquitectura",
+          "meaning": "in architecture (fem.)"
+        },
+        {
+          "term": "a la hostelería",
+          "meaning": "in hospitality (fem.)"
+        },
+        {
+          "term": "al diseño",
+          "meaning": "in design (a + el = al)"
+        },
+        {
+          "term": "al turismo",
+          "meaning": "in tourism (a + el = al)"
+        },
+        {
+          "term": "al periodismo",
+          "meaning": "in journalism (a + el = al)"
+        },
+        {
+          "term": "al comercio / al cine",
+          "meaning": "in commerce / in film (a + el = al)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which option correctly fixes the error in 'Me dedico a el turismo'?",
+      "options": [
+        "Me dedico la turismo.",
+        "Me dedico a turismo.",
+        "Me dedico al turismo.",
+        "Me dedico del turismo."
+      ],
+      "answer": 2,
+      "why": "<code>dedicarse a</code> requires a definite article before the field, and <code>a + el</code> always contracts to <code>al</code>: <code>Me dedico al turismo.</code>"
+    },
+    {
+      "prompt": "Which sentence is grammatically correct?",
+      "options": [
+        "Me dedico a profesor.",
+        "Me dedico a un profesor.",
+        "Me dedico a la educación.",
+        "Me dedico al educación."
+      ],
+      "answer": 2,
+      "why": "<code>dedicarse a</code> takes a field rather than a job title (*Me dedico a profesor is wrong), and <code>la educación</code> is feminine (<code>a la educación</code>)."
+    },
+    {
+      "prompt": "How do you naturally ask a peer (tú): 'What do you do for a living?'",
+      "options": [
+        "¿Qué te dedicas?",
+        "¿A qué te dedicas?",
+        "¿A qué se dedica?",
+        "¿De qué te dedicas?"
+      ],
+      "answer": 1,
+      "why": "Preposition <code>A</code> must lead before <code>qué</code>, and <code>tú</code> takes <code>te dedicas</code>."
+    },
+    {
+      "prompt": "How do you ask two friends in Spain (vosotros): 'What do you all do?'",
+      "options": [
+        "¿A qué os dedicais?",
+        "¿A qué nos dedicamos?",
+        "¿A qué os dedicáis?",
+        "¿A qué te dedicáis?"
+      ],
+      "answer": 2,
+      "why": "The <code>vosotros</code> form uses pronoun <code>os</code> and a mandatory written accent on <code>-áis</code>: <code>¿A qué os dedicáis?</code>"
+    },
+    {
+      "prompt": "Señora Ruiz, ¿a qué ___ usted?",
+      "options": [
+        "te dedicas",
+        "se dedica",
+        "se dedican",
+        "me dedico"
+      ],
+      "answer": 1,
+      "why": "Polite singular <code>usted</code> always takes 3rd-person singular: <code>se dedica</code>."
+    },
+    {
+      "prompt": "Olena ___ informática.",
+      "options": [
+        "se dedica al",
+        "se dedica a la",
+        "se dedica a",
+        "me dedico a la"
+      ],
+      "answer": 1,
+      "why": "<code>Olena</code> (<code>ella</code>) takes <code>se dedica</code>, and <code>la informática</code> is feminine, so use <code>a la</code>."
+    },
+    {
+      "prompt": "Choose the most natural reply to '¿A qué te dedicas?' for a journalist:",
+      "options": [
+        "Me dedico a periodista.",
+        "Soy un periodista. Me dedico a el periodismo.",
+        "Soy periodista. Me dedico al periodismo.",
+        "Soy periodisto. Me dedico a la periodismo."
+      ],
+      "answer": 2,
+      "why": "Plain professions after <code>ser</code> take zero article (<code>Soy periodista</code>), and masculine <code>el periodismo</code> contracts to <code>al</code> (<code>Me dedico al periodismo</code>)."
+    }
+  ],
+  "mission": {
+    "title": "Conference Networking Introduction in Barcelona",
+    "prompt": "Imagine you are networking at an international conference in Barcelona. Write 5 coherent sentences in Spanish, then say them aloud using ONLY taught verbs (<code>llamarse</code>, <code>apellidarse</code>, <code>ser</code>, <code>dedicarse a</code>). Greet your partner, share your name, nationality, and profession, state your work field (or a colleague's field) with <code>dedicarse a la / al</code>, and ask your partner what they do (using <code>tú</code>, <code>usted</code>, or <code>vosotros</code>).",
+    "criteria": [
+      "Contains 5 coherent sentences with paired ¡ ! and ¿ ? punctuation and zero untaught verbs (no tener, estar, trabajar, vivir).",
+      "'dedicarse a' uses a la or contracted al accurately (never *a el and never *Me dedico a + job title).",
+      "Nationality is lowercase and plain profession after ser has zero indefinite article.",
+      "The occupation question begins with A and includes all required accent marks (¿A qué te dedicas? / ¿A qué se dedica usted? / ¿A qué os dedicáis?)."
+    ]
+  }
+}

@@ -1,0 +1,520 @@
+{
+  "place": "Granada, España",
+  "heroImage": "/images/cities/granada.webp",
+  "estimatedMinutes": 15,
+  "xpReward": 50,
+  "objectives": [
+    "Master the golden rule of Spanish: invariable <code>muy</code> is used exclusively before adjectives and adverbs.",
+    "Use invariable <code>mucho</code> after verbs (<code>Me gusta mucho</code>, <code>Trabajamos mucho</code>) and in short answers (<code>¡Sí, mucho!</code>).",
+    "Agree <code>mucho / mucha / muchos / muchas</code> in gender and number directly before nouns, with no article and no preposition <code>de</code>.",
+    "Eliminate classic beginner mistakes: <code>*muy mucho</code>, <code>*me gusta muy</code>, <code>*hace muy calor</code>, and <code>*tengo muy hambre</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "The Golden Rule: MUY vs. MUCHO / MUCHA / MUCHOS / MUCHAS",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-fiesta-plaza.webp",
+        "caption": "Sunny Granada: contrasting muy tranquila and mucho sol in a single sentence.",
+        "altText": "People relaxing and chatting on a lively Spanish plaza"
+      },
+      "notes": [
+        "English learners often mix up <code>muy</code> and <code>mucho</code>, especially when translating 'very much' after <code>gustar</code> (avoid *Me gusta muy or *Me gusta muy mucho!). Spanish follows one airtight golden rule: always check which part of speech sits next to it—an adjective/adverb, a verb, or a noun.",
+        "Invariable <code>muy</code> is used <mark>ONLY</mark> before adjectives (<code>muy interesante</code>, <code>muy divertida</code>, <code>muy divertidos</code>) and adverbs (<code>muy bien</code>, <code>muy mal</code>, <code>muy tarde</code>, <code>muy cerca</code>). It never changes form and can never stand alone as a short answer.",
+        "Invariable <code>mucho</code> (always ending in <code>-o</code>) comes <strong>AFTER</strong> a verb to express intensity or frequency: <code>Me gusta mucho el cine</code>, <code>Trabajamos mucho</code>, <code>Viaja mucho</code>. It is also the only valid short answer: <code>— ¿Te gusta Granada? — ¡Sí, mucho!</code> (never <code>*¡Sí, muy!</code>).",
+        "Before a noun—with no article and <strong>NO</strong> <code>de</code> (unlike English 'a lot of')!—it agrees in gender and number across 4 forms: <code>mucho</code> (masc. sg.: <code>mucho deporte, mucho tiempo</code>), <code>mucha</code> (fem. sg.: <code>mucha música, mucha gente</code>), <code>muchos</code> (masc. pl.: <code>muchos libros, muchos viajes</code>), and <code>muchas</code> (fem. pl.: <code>muchas series, muchas fotos</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Word",
+            "Variable?",
+            "Used with",
+            "Position",
+            "Examples (ES)"
+          ],
+          "rows": [
+            [
+              "muy",
+              "No",
+              "Adjective",
+              "before",
+              "una serie muy interesante, unos libros muy buenos"
+            ],
+            [
+              "muy",
+              "No",
+              "Adverb",
+              "before",
+              "Se levanta muy temprano, vive muy cerca"
+            ],
+            [
+              "mucho",
+              "No",
+              "Verb",
+              "after",
+              "Me gusta mucho el cine, lee mucho"
+            ],
+            [
+              "mucho",
+              "Yes (m. sg.)",
+              "Masc. sg. noun",
+              "before",
+              "Hace mucho deporte, hace mucho sol"
+            ],
+            [
+              "mucha",
+              "Yes (f. sg.)",
+              "Fem. sg. noun",
+              "before",
+              "Escucha mucha música, tiene mucha hambre"
+            ],
+            [
+              "muchos",
+              "Yes (m. pl.)",
+              "Masc. pl. noun",
+              "before",
+              "Hay muchos teatros, hacemos muchos viajes"
+            ],
+            [
+              "muchas",
+              "Yes (f. pl.)",
+              "Fem. pl. noun",
+              "before",
+              "Veo muchas series, toma muchas fotos"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Esta exposición de fotografía es muy interesante y hay mucha gente.",
+          "This photography exhibition is very interesting, and there are a lot of people.",
+          "",
+          "/ˈesta eksposiˈθjon de fotoɣɾaˈfia es muj inteɾeˈsante i aj ˈmutʃa ˈxente/"
+        ],
+        [
+          "Nos gusta mucho la playa, pero en verano hace mucho calor.",
+          "We like the beach a lot, but in summer it is very hot.",
+          "",
+          "/nos ˈɣusta ˈmutʃo la ˈplaʝa ˈpeɾo em beˈɾano ˈaθe ˈmutʃo kaˈloɾ/"
+        ],
+        [
+          "En Granada hay muchos cafés tranquilos y muchas actividades culturales.",
+          "In Granada there are many quiet cafés and many cultural activities.",
+          "",
+          "/eŋ ɡɾaˈnaða aj ˈmutʃos kaˈfes tɾaŋˈkilos i ˈmutʃas aktiβiˈðaðes kultuˈɾales/"
+        ],
+        [
+          "Esta obra de teatro es muy divertida y tiene muchos espectadores.",
+          "This play is very funny and has many spectators.",
+          "",
+          "/ˈesta ˈoβɾa ðe teˈatɾo es muj diβeɾˈtiða i ˈtjene ˈmutʃos espektaˈðoɾes/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Forbidden Combos: *muy mucho and *me gusta muy",
+        "body": "In Spanish, <code>muy</code> and <code>mucho</code> can <strong>NEVER</strong> sit next to each other (<code>*muy mucho</code> does not exist!). Never say <code>*me gusta muy</code> after a verb, and never answer <code>*¡Sí, muy!</code>. Always say <code>Me gusta mucho</code> and <code>¡Sí, mucho!</code>."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Key Traps: HACER Weather, TENER States & Comparing BASTANTE",
+      "notes": [
+        "The trickiest trap for beginners involves <code>tener</code> idioms (Lesson 08a) and <code>hacer</code> weather phrases (Lesson 22). English uses adjectives ('very cold', 'very hungry'), but in Spanish <code>calor, frío, sol, viento, sueño</code> (masc.) and <code>hambre, sed, prisa</code> (fem.) are <strong>NOUNS</strong>!",
+        "Because they are nouns, they always take agreed <code>mucho</code> or <code>mucha</code>: <code>Hoy hace mucho calor / mucho frío / mucho sol / mucho viento</code>, <code>Tengo mucho sueño</code>, <code>Tengo mucha hambre / mucha sed / mucha prisa</code>. Using <code>muy</code> here is grammatically impossible.",
+        "Also contrast <code>muy / mucho</code> with <code>bastante</code> (Lesson 11b): unlike <code>muy</code> and <code>mucho</code>, which are never interchangeable, <code>bastante</code> works before adjectives (<code>bastante interesante</code>), after verbs (<code>me gusta bastante</code>), and before nouns (<code>bastante tiempo / bastantes libros</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Context",
+            "Correct (ES)",
+            "Common Error",
+            "Why?"
+          ],
+          "rows": [
+            [
+              "After a verb",
+              "Me gusta mucho el cine.",
+              "*Me gusta muy el cine.",
+              "Verbs always take invariable mucho"
+            ],
+            [
+              "Intensity (no stacking)",
+              "Me gusta mucho viajar.",
+              "*Me gusta muy mucho viajar.",
+              "Spanish never combines muy + mucho"
+            ],
+            [
+              "Short answer",
+              "— ¿Te gusta? — ¡Sí, mucho!",
+              "*— ¿Te gusta? — ¡Sí, muy!",
+              "muy can never stand alone"
+            ],
+            [
+              "Weather with hacer",
+              "En verano hace mucho calor.",
+              "*En verano hace muy calor.",
+              "el calor is a masc. sg. noun"
+            ],
+            [
+              "Physical states (fem.)",
+              "Tengo mucha hambre y mucha sed.",
+              "*Tengo muy hambre.",
+              "hambre and sed are fem. sg. nouns"
+            ],
+            [
+              "Plural noun",
+              "Veo muchas series españolas.",
+              "*Veo mucho de series.",
+              "Agree in gender/number, with no 'de'"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "The 2-Second Quick Check",
+        "body": "See an adjective (<code>bonita, caro, tranquilo</code>) or adverb (<code>bien, cerca, tarde</code>)? → <code>muy</code>. See a verb (<code>gusta, lee, trabaja</code>)? → <code>mucho</code> after it. See a noun (<code>calor, hambre, libros, fotos</code>)? → <code>mucho / mucha / muchos / muchas</code> before it!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Walking Through Sunny Granada",
+      "notes": [
+        "Clara and David are strolling through Granada's Realejo neighborhood. Notice in every line how <code>muy</code>, post-verb <code>mucho</code>, and agreeing <code>mucho / mucha / muchos / muchas</code> fall naturally into place."
+      ],
+      "dialogue": [
+        {
+          "speaker": "David",
+          "target": "¡Qué día tan bonito! Hoy hace mucho sol, pero esta calle es muy tranquila.",
+          "translation": "What a lovely day! It's very sunny today, yet this street is very quiet.",
+          "note": "Contrast in one line: <code>mucho sol</code> (masc. noun) vs. <code>muy tranquila</code> (adjective)."
+        },
+        {
+          "speaker": "Clara",
+          "target": "Sí, y el barrio tiene mucha historia y mucho arte. Además, la gente aquí es muy simpática.",
+          "translation": "Yes, and the neighborhood has a lot of history and a lot of art. Plus, the people here are very friendly.",
+          "note": "<code>mucha historia</code> (fem. sg.), <code>mucho arte</code> (masc. sg.), <code>muy simpática</code> (adjective)."
+        },
+        {
+          "speaker": "David",
+          "target": "¿Te gusta vivir en el centro de Granada?",
+          "translation": "Do you like living in central Granada?",
+          "note": "Question setting up a short answer."
+        },
+        {
+          "speaker": "Clara",
+          "target": "¡Sí, mucho! Todo está muy cerca y hay muchos cafés pequeños. Saco muchas fotos cuando camino por el barrio.",
+          "translation": "Yes, very much! Everything is very close and there are many little cafés. I take lots of photos when I walk around the neighborhood.",
+          "note": "<code>¡Sí, mucho!</code> (never <code>*¡Sí, muy!</code>), <code>muy cerca</code> (adverb), <code>muchos cafés</code>, <code>muchas fotos</code>."
+        },
+        {
+          "speaker": "David",
+          "target": "Yo también camino mucho los fines de semana. Pero ahora tengo mucha hambre y mucha sed.",
+          "translation": "I walk a lot on weekends too. Right now, though, I'm very hungry and very thirsty.",
+          "note": "<code>camino mucho</code> (after verb) + <code>mucha hambre / mucha sed</code> (feminine nouns)."
+        },
+        {
+          "speaker": "Clara",
+          "target": "¡Mira, ahí hay una cafetería muy agradable! Tienen muchos platos ricos y no es muy cara.",
+          "translation": "Look, there's a very nice café right there! They have lots of tasty dishes and it's not very expensive.",
+          "note": "<code>muy agradable</code> and <code>muy cara</code> (adjectives) vs. <code>muchos platos</code> (masc. pl. noun)."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Why 'mucha hambre' but 'mucho arte'?",
+        "body": "In the singular, <code>el arte</code> is masculine → <code>mucho arte</code>. By contrast, <code>hambre</code> is feminine (despite taking <code>el hambre</code> with the definite article, which you will explore in Module 09), so adjectives and quantifiers stay feminine: <code>tengo mucha hambre</code>!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "muy + adjective",
+      "muy + adverb",
+      "verb + mucho",
+      "¡Sí, mucho!",
+      "mucho calor / frío / sol",
+      "mucha hambre / sed / gente",
+      "muchos libros / cafés",
+      "muchas fotos / series",
+      "bastante / bastantes",
+      "no … mucho"
+    ],
+    "gaps": [
+      {
+        "prompt": "Esta película española es ___ divertida. (muy / mucho / mucha / muchos / muchas)",
+        "solution": "muy",
+        "accepted": [
+          "muy"
+        ],
+        "hint": "What part of speech is <code>divertida</code>?",
+        "explanation": "<code>Divertida</code> is an adjective, and Spanish always uses invariable <code>muy</code> before adjectives."
+      },
+      {
+        "prompt": "La montaña está ___ cerca de Granada. (muy / mucho / mucha / muchos / muchas)",
+        "solution": "muy",
+        "accepted": [
+          "muy"
+        ],
+        "hint": "<code>Cerca</code> ('close / nearby') is an adverb!",
+        "explanation": "Before adverbs (<code>cerca, bien, tarde, temprano</code>), always use invariable <code>muy</code>."
+      },
+      {
+        "prompt": "Nos gusta ___ el cine español. (muy / mucho / mucha / muchos / muchas)",
+        "solution": "mucho",
+        "accepted": [
+          "mucho"
+        ],
+        "hint": "The blank comes directly AFTER the verb <code>gusta</code>.",
+        "explanation": "After a verb, always use invariable <code>mucho</code> (never <code>*muy</code> and never <code>*muy mucho</code>!)."
+      },
+      {
+        "prompt": "Hoy hace ___ frío en Granada. (muy / mucho / mucha / muchos / muchas)",
+        "solution": "mucho",
+        "accepted": [
+          "mucho"
+        ],
+        "hint": "Remember the weather trap: <code>frío</code> after <code>hace</code> is a masculine noun!",
+        "explanation": "In <code>hacer frío</code>, <code>frío</code> is a masculine singular noun → <code>mucho frío</code> (never <code>*muy frío</code>!)."
+      },
+      {
+        "prompt": "Mi amiga Laura escucha ___ música clásica. (muy / mucho / mucha / muchos / muchas)",
+        "solution": "mucha",
+        "accepted": [
+          "mucha"
+        ],
+        "hint": "Identify the gender and number of the noun <code>música</code>.",
+        "explanation": "<code>Música</code> is a feminine singular noun → agreed form <code>mucha</code>: <code>escucha mucha música clásica</code>."
+      },
+      {
+        "prompt": "En la biblioteca hay ___ libros de arte. (muy / mucho / mucha / muchos / muchas)",
+        "solution": "muchos",
+        "accepted": [
+          "muchos"
+        ],
+        "hint": "Identify the gender and number of the noun <code>libros</code>.",
+        "explanation": "<code>Libros</code> is a masculine plural noun → <code>muchos libros</code> (with no <code>de</code>!)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Granada is very pretty and has a lot of history.",
+        "solution": "Granada es muy bonita y tiene mucha historia.",
+        "accepted": [
+          "Granada es muy bonita y tiene mucha historia."
+        ],
+        "hint": "Use <code>muy</code> before adjective <code>bonita</code> and <code>mucha</code> before feminine noun <code>historia</code>.",
+        "explanation": "<code>Muy bonita</code> (adjective) + <code>mucha historia</code> (feminine singular noun)."
+      },
+      {
+        "prompt": "I like photography a lot, and I read a lot at night.",
+        "solution": "Me gusta mucho la fotografía y leo mucho por la noche.",
+        "accepted": [
+          "Me gusta mucho la fotografía y leo mucho por la noche."
+        ],
+        "hint": "Both blanks follow verbs (<code>gusta</code>, <code>leo</code>), so use invariable <code>mucho</code>.",
+        "explanation": "After verbs, always use invariable <code>mucho</code>: <code>Me gusta mucho…</code> and <code>leo mucho</code>."
+      },
+      {
+        "prompt": "In summer it is very hot, and there are a lot of people at the beach.",
+        "solution": "En verano hace mucho calor y hay mucha gente en la playa.",
+        "accepted": [
+          "En verano hace mucho calor y hay mucha gente en la playa.",
+          "En verano hace mucho calor y en la playa hay mucha gente."
+        ],
+        "hint": "Both <code>calor</code> (masc.) and <code>gente</code> (fem.) are nouns, so use <code>mucho</code> and <code>mucha</code>.",
+        "explanation": "Before nouns, use agreed forms <code>mucho calor</code> and <code>mucha gente</code> (never <code>*muy calor</code>!)."
+      },
+      {
+        "prompt": "I am very hungry and very thirsty.",
+        "solution": "Tengo mucha hambre y mucha sed.",
+        "accepted": [
+          "Tengo mucha hambre y mucha sed."
+        ],
+        "hint": "<code>Hambre</code> and <code>sed</code> are feminine nouns used with <code>tener</code>!",
+        "explanation": "With <code>tener</code> idioms, use <code>mucha</code> before feminine nouns <code>hambre</code> and <code>sed</code>: <code>Tengo mucha hambre y mucha sed.</code>"
+      },
+      {
+        "prompt": "On this street there are many quiet cafés and many shops.",
+        "solution": "En esta calle hay muchos cafés tranquilos y muchas tiendas.",
+        "accepted": [
+          "En esta calle hay muchos cafés tranquilos y muchas tiendas."
+        ],
+        "hint": "<code>Cafés</code> (masc. pl.) → <code>muchos</code>; <code>tiendas</code> (fem. pl.) → <code>muchas</code>.",
+        "explanation": "Agree in gender and number with no <code>de</code>: <code>muchos cafés tranquilos y muchas tiendas</code>."
+      },
+      {
+        "prompt": "— Do you like Granada? — Yes, very much!",
+        "solution": "— ¿Te gusta Granada? — ¡Sí, mucho!",
+        "accepted": [
+          "— ¿Te gusta Granada? — ¡Sí, mucho!",
+          "¿Te gusta Granada? — ¡Sí, mucho!",
+          "¿Te gusta Granada? ¡Sí, mucho!"
+        ],
+        "hint": "The short answer to a verb question is <code>¡Sí, mucho!</code> (never <code>*¡Sí, muy!</code>).",
+        "explanation": "<code>Muy</code> can never stand alone, so the natural short answer is <code>¡Sí, mucho!</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "The Three Golden Rules of MUY vs. MUCHO",
+      "items": [
+        {
+          "term": "muy + adjective / adverb",
+          "meaning": "invariable 'very' (muy interesante, muy bonita, muy cerca, muy bien)"
+        },
+        {
+          "term": "verb + mucho",
+          "meaning": "invariable 'a lot / very much' after a verb (Me gusta mucho, lee mucho, trabaja mucho)"
+        },
+        {
+          "term": "mucho + masc. sg. noun",
+          "meaning": "mucho tiempo, mucho deporte, mucho arte, mucho sol"
+        },
+        {
+          "term": "mucha + fem. sg. noun",
+          "meaning": "mucha música, mucha gente, mucha historia, mucha hambre"
+        },
+        {
+          "term": "muchos + masc. pl. noun",
+          "meaning": "muchos libros, muchos viajes, muchos cafés"
+        },
+        {
+          "term": "muchas + fem. pl. noun",
+          "meaning": "muchas series, muchas fotos, muchas tiendas"
+        }
+      ]
+    },
+    {
+      "title": "Key Traps & Quick Verification",
+      "items": [
+        {
+          "term": "¡Sí, mucho! (not *¡Sí, muy!)",
+          "meaning": "short answer to a question about a verb or preference"
+        },
+        {
+          "term": "hacer mucho calor / frío / sol / viento",
+          "meaning": "masculine weather nouns always take 'mucho'"
+        },
+        {
+          "term": "tener mucha hambre / sed / prisa",
+          "meaning": "feminine state nouns always take 'mucha'"
+        },
+        {
+          "term": "NEVER *muy mucho",
+          "meaning": "muy and mucho can never be placed side by side"
+        },
+        {
+          "term": "NEVER *mucho de + noun",
+          "meaning": "nouns follow mucho/a/os/as directly with no 'de'"
+        },
+        {
+          "term": "bastante / bastantes",
+          "meaning": "quite / enough (works with adjectives, verbs, and nouns)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the right word: 'Esta película española es ___ divertida.'",
+      "options": [
+        "muy",
+        "mucho",
+        "mucha",
+        "muchas"
+      ],
+      "answer": 0,
+      "why": "<code>Divertida</code> is an adjective, and Spanish always uses invariable <code>muy</code> before adjectives."
+    },
+    {
+      "prompt": "Choose the right word: 'En la biblioteca hay ___ libros de arte.'",
+      "options": [
+        "muy",
+        "mucho",
+        "muchas",
+        "muchos"
+      ],
+      "answer": 3,
+      "why": "<code>Libros</code> is a masculine plural noun → agreed form <code>muchos</code>."
+    },
+    {
+      "prompt": "Choose the right short answer: '— ¿Te gusta vivir en Granada? — ¡Sí, ___!'",
+      "options": [
+        "muy",
+        "mucho",
+        "mucha",
+        "muy mucho"
+      ],
+      "answer": 1,
+      "why": "In a short answer referring back to <code>gusta</code>, only <code>mucho</code> is correct (<code>*muy</code> and <code>*muy mucho</code> are impossible!)."
+    },
+    {
+      "prompt": "Choose the right word: 'Tengo ___ hambre después de caminar.'",
+      "options": [
+        "muy",
+        "mucho",
+        "mucha",
+        "muchas"
+      ],
+      "answer": 2,
+      "why": "<code>Hambre</code> is a feminine singular noun, so it takes <code>mucha</code>: <code>Tengo mucha hambre.</code>"
+    },
+    {
+      "prompt": "Choose the right word: 'En verano veo ___ series españolas en casa.'",
+      "options": [
+        "muchas",
+        "muchos",
+        "mucho",
+        "muy"
+      ],
+      "answer": 0,
+      "why": "<code>Series</code> is a feminine plural noun → <code>muchas series</code>."
+    },
+    {
+      "prompt": "Choose the right word: 'Mi amigo vive ___ cerca del teatro.'",
+      "options": [
+        "mucho",
+        "muy",
+        "mucha",
+        "muchos"
+      ],
+      "answer": 1,
+      "why": "<code>Cerca</code> is an adverb ('nearby'), so it takes invariable <code>muy</code>: <code>muy cerca</code>."
+    },
+    {
+      "prompt": "Which sentence has NO grammatical mistakes?",
+      "options": [
+        "Me gusta muy el cine español.",
+        "Me gusta muy mucho viajar en verano.",
+        "Hoy hace muy calor en Granada.",
+        "Hoy hace mucho calor y la terraza es muy tranquila."
+      ],
+      "answer": 3,
+      "why": "<code>Calor</code> is a masculine noun (<code>mucho calor</code>) and <code>tranquila</code> is an adjective (<code>muy tranquila</code>). Forms like <code>*gusta muy</code>, <code>*muy mucho</code>, and <code>*hace muy calor</code> are incorrect."
+    }
+  ],
+  "mission": {
+    "title": "Mini-Review of a Favorite City or Neighborhood",
+    "prompt": "Write a short review (5–6 sentences) in Spanish about your favorite city, neighborhood, or walking spot, then read it aloud. Describe the atmosphere, weather, people, and number of cafés, parks, or cultural activities while accurately distinguishing <code>muy</code> from <code>mucho / mucha / muchos / muchas</code>.",
+    "criteria": [
+      "Used invariable 'muy' at least twice before an adjective or adverb (e.g., muy bonito, muy tranquilo, muy cerca).",
+      "Used a verb + invariable 'mucho' at least once (e.g., Me gusta mucho…, Camino mucho…).",
+      "Used at least 3 different agreed forms of 'mucho / mucha / muchos / muchas' before nouns with no 'de' (including weather or 'hay mucha gente / muchos cafés').",
+      "Avoided all forbidden combinations: '*muy mucho', '*gusta muy', and '*hace muy calor / frío'."
+    ]
+  }
+}

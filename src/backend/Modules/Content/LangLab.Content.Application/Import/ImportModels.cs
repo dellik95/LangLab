@@ -44,6 +44,7 @@ public sealed record ImportedCourseInput(
 {
     public Guid? CoverAssetId { get; init; }
     public IReadOnlyList<string> ArchiveSourceKeys { get; init; } = [];
+    public IReadOnlyList<string> LibraryImageUrls { get; init; } = [];
 }
 public sealed record ImportSummaryReport(
     string Source,

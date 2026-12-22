@@ -1,0 +1,655 @@
+{
+  "place": "Zaragoza, España",
+  "heroImage": "/images/cities/zaragoza.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Ставити просте заперечення <code>no</code> у точній позиції — безпосередньо перед дієвідмінюваним дієсловом або перед зворотним займенником (<code>No me llamo…</code>, <code>No se dedica…</code>).",
+    "Правильно будувати повні заперечні відповіді з подвійним <code>No, no…</code> (<code>—¿Tienes frío? —No, no tengo frío.</code>).",
+    "Застосовувати правила милозвучності сполучників <code>y → e</code> (перед <code>i- / hi-</code>) та <code>o → u</code> (перед <code>o- / ho-</code>).",
+    "Зв'язувати думки й реагувати в діалозі за допомогою <code>pero</code>, <code>porque</code>, <code>también</code> (+) і <code>tampoco</code> (-)."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "Просте заперечення NO: точна позиція в реченні",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Заперечення та сполучники в живому діалозі на площі в Іспанії",
+        "altText": "Іспанська площа як символ живого діалогу та зв'язного мовлення"
+      },
+      "notes": [
+        "Щоб зробити ствердне речення заперечним, в іспанській мові достатньо поставити слово <code>no</code> безпосередньо <strong>ПЕРЕД дієвідмінюваним дієсловом</strong>: <code>No soy francés</code>, <code>Carlos no tiene coche</code>, <code>No tenemos prisa</code>. Жодних допоміжних дієслів не потрібно, а позиція <code>no</code> природно збігається з українським «не».",
+        "Найголовніша пастка для початківців — займенникові (зворотні) дієслова <code>llamarse</code>, <code>apellidarse</code> та <code>dedicarse</code>: частка <code>no</code> <mark>ЗАВЖДИ</mark> стоїть ПЕРЕД займенником (<code>me, te, se, nos, os</code>), і між займенником та дієсловом нічого вставляти не можна! Правильно: <code>No me llamo Pedro</code>, <code>Ella no se apellida Ruiz</code>, <code>No nos dedicamos al turismo</code> (ніколи не <em>*Me no llamo!</em>).",
+        "У повній заперечній відповіді на запитання «так/ні» вживаються <strong>два слова <code>no</code></strong>: перше <code>No,</code> означає коротку відповідь «Ні» і відділяється комою, а друге <code>no</code> заперечує дієслово: <code>—¿Tienes frío? —No, no tengo frío.</code> Без другого <code>no</code> друга частина речення стала б ствердною!",
+        "У цьому уроці ми відпрацьовуємо саме просте заперечення <code>no</code>; іспанське подвійне заперечення зі словами <code>nada, nadie, nunca</code> ми окремо розберемо в Уроці 14."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Тип речення",
+            "Ствердження",
+            "Заперечення",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "ser",
+              "Soy inglés.",
+              "No soy inglés.",
+              "Я не англієць."
+            ],
+            [
+              "tener",
+              "Tenemos pasaporte.",
+              "No tenemos pasaporte.",
+              "У нас немає паспорта."
+            ],
+            [
+              "llamarse",
+              "Me llamo Luis.",
+              "No me llamo Luis.",
+              "Мене звати не Луїс."
+            ],
+            [
+              "dedicarse a",
+              "Se dedica al diseño.",
+              "No se dedica al diseño.",
+              "Він/Вона не займається дизайном."
+            ],
+            [
+              "Повна відповідь «Ні»",
+              "¿Eres médico?",
+              "No, no soy médico.",
+              "Ні, я не лікар."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "No me apellido Gómez; me apellido García.",
+          "Моє прізвище не Гомес; моє прізвище Гарсія.",
+          "",
+          ""
+        ],
+        [
+          "¿Tenéis coche? — No, no tenemos coche.",
+          "У вас є машина? — Ні, у нас немає машини.",
+          "",
+          ""
+        ],
+        [
+          "Elena no se dedica a la medicina; es arquitecta.",
+          "Елена не займається медициною; вона архітекторка.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Займенник і дієслово нерозривні!",
+        "body": "Ніколи не став <code>no</code> між займенником і дієсловом (<em>*Me no llamo, *Se no dedica — помилка!</em>). Правильний порядок завжди: <code>no + me/te/se/nos/os + дієслово</code> (<code>No me llamo Carlos</code>, <code>No me dedico al turismo</code>)."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Базові сполучники: y/e, o/u, pero, porque, también, tampoco",
+      "notes": [
+        "Шість ключових сполучників перетворюють окремі короткі фрази на плавну іспанську мову: додавання (<code>y / e</code> — «і/та»), вибір (<code>o / u</code> — «або/чи»), протиставлення (<code>pero</code> — «але», зазвичай після коми), причина (<code>porque</code> — «тому що», одним словом без тильди), згода зі ствердженням (<code>también</code> — «також/теж») і згода із запереченням (<code>tampoco</code> — «також ні / теж не»).",
+        "<p>Два правила милозвучності (подібно до українського чергування «і/й»):</p><ol><li>сполучник <code>y</code> змінюється на <code>e</code> перед словами, що починаються на звук <code>/i/</code> (літери <code>i-</code> або <code>hi-</code>): <code>español e inglés</code>, <code>polaco e italiano</code>, <code>Marta e Inés</code>, <code>profesores e ingenieros</code> (але перед дифтонгом <code>hie-</code>, як у <code>agua y hielo</code>, і на початку питання <code>¿Y Inés?</code> залишається <code>y</code>!);</li><li>сполучник <code>o</code> змінюється на <code>u</code> перед словами на звук <code>/o/</code> (літери <code>o-</code> або <code>ho-</code>): <code>siete u ocho</code>, <code>setenta u ochenta</code>, <code>hotel u hostal</code>.</li></ol>",
+        "Для україномовних критично важливий суворий поділ між <code>también</code> і <code>tampoco</code>. В українській ми кажемо «Я теж» і на ствердження, і на заперечення, але в іспанській для стверджень (+) вживається <mark>ТІЛЬКИ</mark> <code>también</code> (<code>—Tengo frío. —Yo también.</code>), а для заперечень (-) — <mark>ТІЛЬКИ</mark> <code>tampoco</code> (<code>—No tengo coche. —Yo tampoco.</code>). Форми <em>*Yo no también</em> не існує!",
+        "Зверни увагу на дві деталі: коли <code>tampoco</code> стоїть ПЕРЕД дієсловом, друге <code>no</code> <strong>НЕ</strong> додається (<code>Tampoco soy italiano</code>, ніколи не <em>*Tampoco no soy italiano!</em>). І не плутай у вимові <code>pero</code> («але», одне <code>r /ɾ/</code>) із <code>perro</code> («собака», подвійне <code>rr /r/</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Сполучник",
+            "Функція",
+            "Правило",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "y / e",
+              "Додавання",
+              "e перед i- / hi-",
+              "Sofía e Isabel son profesoras.",
+              "Софія та Ісабель — викладачки."
+            ],
+            [
+              "o / u",
+              "Вибір",
+              "u перед o- / ho-",
+              "¿Tienes siete u ocho clases?",
+              "У тебе сім чи вісім занять?"
+            ],
+            [
+              "pero",
+              "Протиставлення",
+              "Контраст після коми",
+              "Soy ucraniano, pero tengo DNI.",
+              "Я українець, але в мене є DNI."
+            ],
+            [
+              "porque",
+              "Причина",
+              "1 слово, без тильди",
+              "Tengo prisa porque tengo clase.",
+              "Я поспішаю, тому що в мене заняття."
+            ],
+            [
+              "también",
+              "Ствердна згода",
+              "Лише зі ствердженнями (+)",
+              "—Tengo frío. —Yo también.",
+              "—Мені холодно. —Мені теж."
+            ],
+            [
+              "tampoco",
+              "Заперечна згода",
+              "Лише із запереченнями (-)",
+              "—No tengo prisa. —Yo tampoco.",
+              "—Я не поспішаю. —Я теж ні."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Carlos es abogado e ingeniero.",
+          "Карлос — адвокат та інженер.",
+          "",
+          ""
+        ],
+        [
+          "¿El profesor tiene setenta u ochenta estudiantes?",
+          "У викладача сімдесят чи вісімдесят студентів?",
+          "",
+          ""
+        ],
+        [
+          "No soy profesora, pero me dedico a la educación.",
+          "Я не викладачка, але займаюся освітою.",
+          "",
+          ""
+        ],
+        [
+          "—No tengo pasaporte español. —Yo tampoco.",
+          "—У мене немає іспанського паспорта. —У мене теж.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Швидка формула для сполучників",
+        "body": "Перед <code>i-/hi-</code> → <code>e</code> (<code>francés e inglés</code>); перед <code>o-/ho-</code> → <code>u</code> (<code>siete u ocho</code>); причина → <code>porque</code> (1 слово); згода з «+» → <code>Yo también</code>; згода з «-» → <code>Yo tampoco</code> (перед дієсловом без <code>no</code>: <code>Tampoco soy médico</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Опорний словник заперечення та сполучників",
+      "notes": [
+        "Закріпи точну вимову й наголос усіх ключових слів-зв'язок уроку. Зверни увагу на тильду в <code>sí</code> та <code>también</code>, а також на одне м'яке <code>/ɾ/</code> у слові <code>pero</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською",
+            "Переклад",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "no",
+              "ні; не",
+              "присл.",
+              "/ˈno/",
+              "No, no soy francés."
+            ],
+            [
+              "sí",
+              "так",
+              "присл.",
+              "/ˈsi/",
+              "Sí, tengo pasaporte."
+            ],
+            [
+              "y / e",
+              "і, та (e перед i-/hi-)",
+              "спол.",
+              "/i / e/",
+              "polaco e inglés"
+            ],
+            [
+              "o / u",
+              "або, чи (u перед o-/ho-)",
+              "спол.",
+              "/o / u/",
+              "siete u ocho"
+            ],
+            [
+              "pero",
+              "але",
+              "спол.",
+              "/ˈpe.ɾo/",
+              "Tengo sueño, pero no tengo frío."
+            ],
+            [
+              "porque",
+              "тому що",
+              "спол.",
+              "/ˈpoɾ.ke/",
+              "Tengo prisa porque tengo clase."
+            ],
+            [
+              "también",
+              "також, теж (+)",
+              "присл.",
+              "/tamˈbjen/",
+              "Yo también soy estudiante."
+            ],
+            [
+              "tampoco",
+              "також ні, теж не (-)",
+              "присл.",
+              "/tamˈpo.ko/",
+              "—No tengo coche. —Yo tampoco."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "No me llamo Javier; me llamo Jorge.",
+          "Мене звати не Хав'єр; мене звати Хорхе.",
+          "",
+          ""
+        ],
+        [
+          "No tenemos coche y tampoco tenemos ordenador.",
+          "У нас немає машини і також немає комп'ютера.",
+          "",
+          ""
+        ],
+        [
+          "Tenemos sueño porque tenemos siete u ocho clases.",
+          "Ми хочемо спати, тому що в нас сім чи вісім занять.",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Знайомство студентів у коридорі (tú)",
+      "notes": [
+        "Ця жива розмова об'єднує всі правила заперечення й сполучників: повну заперечну відповідь <code>No, no soy…</code>, <code>no</code> перед зворотним займенником (<code>No me dedico…</code>), <code>tampoco</code> без зайвого <code>no</code>, два приклади <code>y → e</code> (<code>diseñadora e ingeniera</code>, <code>Marta e Ignacio</code>), <code>o → u</code> (<code>siete u ocho</code>), <code>pero</code>, <code>porque</code> і <code>también</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Andrii",
+          "target": "¡Hola! ¿Eres estudiante de español? ¿Te llamas Isabel?",
+          "translation": "Привіт! Ти студентка іспанської? Тебе звати Ісабель?",
+          "note": "Інтонаційні питання на <code>tú</code>"
+        },
+        {
+          "speaker": "Inés",
+          "target": "¡Hola! Sí, soy estudiante, pero no me llamo Isabel; me llamo Inés.",
+          "translation": "Привіт! Так, я студентка, але мене звати не Ісабель; мене звати Інес.",
+          "note": "<code>pero</code> + <code>no</code> перед займенником <code>me</code>"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "¡Perdón, Inés! Me llamo Andrii. Encantado.",
+          "translation": "Вибач, Інес! Мене звати Андрій. Дуже приємно.",
+          "note": "Ввічливе знайомство"
+        },
+        {
+          "speaker": "Inés",
+          "target": "Encantada. Soy de Italia, soy italiana. ¿Eres alemán o polaco?",
+          "translation": "Дуже приємно. Я з Італії, я італійка. Ти німець чи поляк?",
+          "note": "Вибір через <code>o</code>"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "No, no soy alemán y tampoco soy polaco; soy ucraniano.",
+          "translation": "Ні, я не німець і також не поляк; я українець.",
+          "note": "Подвійне <code>No, no…</code> + <code>tampoco</code> без другого <code>no</code>"
+        },
+        {
+          "speaker": "Inés",
+          "target": "¡Qué bien! ¿Te dedicas al turismo?",
+          "translation": "Чудово! Ти займаєшся туризмом?",
+          "note": "Повторення <code>dedicarse a</code>"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "No, no me dedico al turismo. Soy programador, pero también soy estudiante de español. ¿Y tú?",
+          "translation": "Ні, я не займаюся туризмом. Я програміст, але також я студент іспанської. А ти?",
+          "note": "<code>No, no me dedico…</code> + <code>pero también</code>"
+        },
+        {
+          "speaker": "Inés",
+          "target": "Soy diseñadora e ingeniera. No tengo coche en Madrid, pero tengo un piso en el centro.",
+          "translation": "Я дизайнерка й інженерка. У мене немає машини в Мадриді, але в мене є квартира в центрі.",
+          "note": "Заміна <code>y → e</code> перед <code>ingeniera</code>"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "¡Yo tampoco tengo coche! ¿Tienes siete u ocho clases en el curso?",
+          "translation": "У мене теж немає машини! У тебе сім чи вісім занять на курсі?",
+          "note": "Реакція <code>Yo tampoco</code> + заміна <code>o → u</code> перед <code>ocho</code>"
+        },
+        {
+          "speaker": "Inés",
+          "target": "Tengo ocho clases. Perdón, tengo mucha prisa porque tengo clase con Marta e Ignacio.",
+          "translation": "У мене вісім занять. Вибач, я дуже поспішаю, тому що в мене заняття з Мартою та Ігнасіо.",
+          "note": "<code>porque</code> (причина) + <code>y → e</code> перед <code>Ignacio</code>"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "¡Yo también tengo clase ahora! ¡Hasta mañana, Inés!",
+          "translation": "У мене теж зараз заняття! До завтра, Інес!",
+          "note": "Ствердна згода <code>Yo también</code>"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Повний набір для першої розмови в Іспанії",
+        "body": "Усього з п'ятьма дієсловами (<code>ser, tener, llamarse, apellidarse, dedicarse</code>), числами 0–100, запитаннями, запереченням і сполучниками ти вже здатен самостійно пройти реєстрацію в академії й підтримати живу бесіду в Іспанії!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "no",
+      "No me llamo",
+      "No se dedica",
+      "y",
+      "e",
+      "o",
+      "u",
+      "pero",
+      "porque",
+      "también",
+      "tampoco",
+      "Yo tampoco"
+    ],
+    "gaps": [
+      {
+        "prompt": "___ me llamo Roberto; me llamo Raúl. (заперечення)",
+        "solution": "No",
+        "accepted": [
+          "No",
+          "no"
+        ],
+        "hint": "Куди ставиться заперечення зі зворотним дієсловом <code>llamarse</code>?",
+        "explanation": "Заперечення <code>No</code> завжди стоїть перед зворотним займенником <code>me</code>: <code>No me llamo Roberto</code>."
+      },
+      {
+        "prompt": "En el curso somos estudiantes de Italia, Polonia ___ Inglaterra. (сполучник «і»)",
+        "solution": "e",
+        "accepted": [
+          "e"
+        ],
+        "hint": "Подивися на першу літеру слова <code>Inglaterra</code>.",
+        "explanation": "Перед словом на звук <code>/i/</code> (<code>Inglaterra</code>) сполучник <code>y</code> змінюється на <code>e</code> для милозвучності."
+      },
+      {
+        "prompt": "Soy arquitecta, ___ no tengo ordenador nuevo. (протиставлення)",
+        "solution": "pero",
+        "accepted": [
+          "pero"
+        ],
+        "hint": "Який сполучник поєднує дві контрастні думки («але»)?",
+        "explanation": "Для протиставлення після коми вживається <code>pero</code>: <code>Soy arquitecta, pero no tengo ordenador nuevo</code>."
+      },
+      {
+        "prompt": "—No tengo coche en Barcelona. —Yo ___. (згода із запереченням)",
+        "solution": "tampoco",
+        "accepted": [
+          "tampoco"
+        ],
+        "hint": "Попередня репліка заперечна (<code>No tengo…</code>). Яке слово означає «теж ні»?",
+        "explanation": "Згода із запереченням передається виключно словом <code>tampoco</code>: <code>Yo tampoco</code> (ніколи <em>*Yo no también</em>)."
+      },
+      {
+        "prompt": "—Tengo mucha hambre. —Yo ___. (згода зі ствердженням)",
+        "solution": "también",
+        "accepted": [
+          "también"
+        ],
+        "hint": "Попередня репліка ствердна (<code>Tengo…</code>). Не забудь тильду на <code>é</code>!",
+        "explanation": "Згода зі ствердженням передається словом <code>también</code>: <code>Yo también</code>."
+      },
+      {
+        "prompt": "¿La academia tiene setenta ___ ochenta estudiantes? (сполучник «чи/або»)",
+        "solution": "u",
+        "accepted": [
+          "u"
+        ],
+        "hint": "Подивися на першу літеру слова <code>ochenta</code>.",
+        "explanation": "Перед словом на <code>o-</code> (<code>ochenta</code>) сполучник <code>o</code> змінюється на <code>u</code>: <code>setenta u ochenta</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Мене звати не Карлос, а моє прізвище не Руїс.",
+        "solution": "No me llamo Carlos y no me apellido Ruiz.",
+        "accepted": [
+          "No me llamo Carlos y no me apellido Ruiz",
+          "No me llamo Carlos, y no me apellido Ruiz."
+        ],
+        "hint": "Слово <code>no</code> завжди стоїть перед займенником <code>me</code> (ніколи <em>*me no</em>).",
+        "explanation": "В обох зворотних дієсловах <code>no</code> передує <code>me</code>: <code>No me llamo Carlos y no me apellido Ruiz</code>."
+      },
+      {
+        "prompt": "Софія та Ісабель — іспанки.",
+        "solution": "Sofía e Isabel son españolas.",
+        "accepted": [
+          "Sofía e Isabel son españolas"
+        ],
+        "hint": "Зверни увагу на першу літеру імені <code>Isabel</code> та жіночу множину національності з малої літери.",
+        "explanation": "Перед <code>Isabel</code> сполучник <code>y</code> змінюється на <code>e</code>, а <code>españolas</code> пишеться з малої літери."
+      },
+      {
+        "prompt": "У нас немає машини і також немає комп'ютера.",
+        "solution": "No tenemos coche y tampoco tenemos ordenador.",
+        "accepted": [
+          "No tenemos coche y tampoco tenemos ordenador"
+        ],
+        "hint": "Коли <code>tampoco</code> стоїть перед дієсловом, друге <code>no</code> НЕ додається.",
+        "explanation": "Перед дієсловом <code>tampoco</code> вже містить заперечення, тому кажемо <code>y tampoco tenemos ordenador</code> (без <code>no</code>)."
+      },
+      {
+        "prompt": "Ні, я не поляк; я українець.",
+        "solution": "No, no soy polaco; soy ucraniano.",
+        "accepted": [
+          "No, no soy polaco; soy ucraniano",
+          "No, no soy polaco, soy ucraniano.",
+          "No, no soy polaco. Soy ucraniano."
+        ],
+        "hint": "Повна заперечна відповідь потребує двох слів <code>no</code>: <code>No, no soy…</code>.",
+        "explanation": "Перше <code>No,</code> відповідає «Ні», а друге <code>no</code> заперечує дієслово <code>soy</code>: <code>No, no soy polaco; soy ucraniano</code>."
+      },
+      {
+        "prompt": "Я не викладачка, але займаюся освітою.",
+        "solution": "No soy profesora, pero me dedico a la educación.",
+        "accepted": [
+          "No soy profesora, pero me dedico a la educación"
+        ],
+        "hint": "Професія без артикля + протиставлення через <code>pero</code> після коми.",
+        "explanation": "Природне поєднання заперечення і протиставлення: <code>No soy profesora, pero me dedico a la educación</code>."
+      },
+      {
+        "prompt": "Я поспішаю, тому що в мене заняття.",
+        "solution": "Tengo prisa porque tengo clase.",
+        "accepted": [
+          "Tengo prisa porque tengo clase",
+          "Yo tengo prisa porque tengo clase."
+        ],
+        "hint": "Сполучник причини «тому що» пишеться одним словом без тильди: <code>porque</code>.",
+        "explanation": "Дві частини з'єднуються сполучником <code>porque</code>: <code>Tengo prisa porque tengo clase</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Правила простого заперечення NO",
+      "items": [
+        {
+          "term": "No soy… / No tengo…",
+          "meaning": "no завжди стоїть безпосередньо перед дієсловом"
+        },
+        {
+          "term": "No me llamo… / No se dedica…",
+          "meaning": "no завжди стоїть перед зворотним займенником (ніколи *Me no)"
+        },
+        {
+          "term": "No, no soy médico.",
+          "meaning": "повна заперечна відповідь із двома no"
+        },
+        {
+          "term": "Tampoco soy italiano.",
+          "meaning": "перед дієсловом tampoco вживається без другого no"
+        }
+      ]
+    },
+    {
+      "title": "Базові сполучники й правила милозвучності",
+      "items": [
+        {
+          "term": "y → e (перед i- / hi-)",
+          "meaning": "і, та (español e inglés, Marta e Inés)"
+        },
+        {
+          "term": "o → u (перед o- / ho-)",
+          "meaning": "або, чи (siete u ocho, setenta u ochenta)"
+        },
+        {
+          "term": "pero",
+          "meaning": "але (протиставлення, зазвичай після коми)"
+        },
+        {
+          "term": "porque",
+          "meaning": "тому що (1 слово, без тильди)"
+        },
+        {
+          "term": "también / Yo también",
+          "meaning": "також, теж (лише зі ствердженнями +)"
+        },
+        {
+          "term": "tampoco / Yo tampoco",
+          "meaning": "також ні, теж не (лише із запереченнями -)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Який варіант правильно заперечує речення «Me dedico al turismo»?",
+      "options": [
+        "Me no dedico al turismo.",
+        "No me dedico al turismo.",
+        "Me dedico no al turismo.",
+        "Tampoco no me dedico al turismo."
+      ],
+      "answer": 1,
+      "why": "Частка <code>no</code> завжди стоїть перед зворотним займенником <code>me</code>, ніколи між <code>me</code> і дієсловом: <code>No me dedico al turismo</code>."
+    },
+    {
+      "prompt": "Carlos es profesor ___ ingeniero.",
+      "options": [
+        "y",
+        "e",
+        "u",
+        "o"
+      ],
+      "answer": 1,
+      "why": "Перед словом на <code>i-</code> (<code>ingeniero</code>) сполучник <code>y</code> змінюється на <code>e</code> для милозвучності."
+    },
+    {
+      "prompt": "¿Tienes siete ___ ocho clases?",
+      "options": [
+        "o",
+        "y",
+        "e",
+        "u"
+      ],
+      "answer": 3,
+      "why": "Перед словом на <code>o-</code> (<code>ocho</code>) сполучник <code>o</code> змінюється на <code>u</code>."
+    },
+    {
+      "prompt": "Яка репліка правильно відповідає «Я теж ні» на речення «No tengo pasaporte español»?",
+      "options": [
+        "Yo no también.",
+        "Yo también no.",
+        "Yo tampoco.",
+        "Yo tampoco no."
+      ],
+      "answer": 2,
+      "why": "Форми <em>*no también</em> в іспанській не існує; для згоди із запереченням вживається <code>Yo tampoco</code>."
+    },
+    {
+      "prompt": "—¿Tienes frío? —___ (Обери повну граматично правильну заперечну відповідь)",
+      "options": [
+        "No, no tengo frío.",
+        "No, tengo frío.",
+        "No tengo, no frío.",
+        "Tampoco no tengo frío."
+      ],
+      "answer": 0,
+      "why": "Повна заперечна відповідь містить два <code>no</code>: <code>No,</code> («Ні,») + <code>no tengo frío</code> («мені не холодно»)."
+    },
+    {
+      "prompt": "Як правильно сказати «Я також не італієць» із tampoco перед дієсловом?",
+      "options": [
+        "Tampoco no soy italiano.",
+        "No tampoco soy italiano.",
+        "Tampoco soy italiano.",
+        "También no soy italiano."
+      ],
+      "answer": 2,
+      "why": "Коли <code>tampoco</code> стоїть ПЕРЕД дієсловом, друге <code>no</code> не додається: <code>Tampoco soy italiano</code>."
+    },
+    {
+      "prompt": "Обери правильний сполучник: «Tengo mucha prisa ___ tengo clase.»",
+      "options": [
+        "pero",
+        "por qué",
+        "tampoco",
+        "porque"
+      ],
+      "answer": 3,
+      "why": "Для пояснення причини («тому що») вживається одне слово без тильди — <code>porque</code>."
+    }
+  ],
+  "mission": {
+    "title": "Фінальна місія Модуля 03: знайомство в Academia Sol",
+    "prompt": "Ти щойно зареєструвався на курсі в Мадриді й знайомишся в коридорі з новою одногрупницею Лаурою (на <code>tú</code>). Напиши діалог із 8 реплік (4 твої репліки + 4 репліки Лаури), а потім прочитай його вголос за обидві ролі. Використовуй лише 5 вивчених дієслів (<code>ser, tener, llamarse, apellidarse, dedicarse</code>), обов'язково включи ввічливе виправлення з подвійним <code>No, no…</code>, заперечення зі зворотним дієсловом (<code>No me llamo / No me dedico…</code>), протиставлення через <code>pero</code>, причину через <code>porque</code>, реакцію <code>Yo también</code> або <code>Yo tampoco</code> та хоча б одну заміну <code>y → e</code> або <code>o → u</code>.",
+    "criteria": [
+      "Діалог містить 8 зв'язних реплік і використовує виключно 5 вивчених дієслів (ser, tener, llamarse, apellidarse, dedicarse).",
+      "Правильно поставлено частку «no» перед дієсловом і перед зворотним займенником, а також є повна відповідь «No, no…».",
+      "Ужито сполучники «pero» (протиставлення) і «porque» (причина, 1 слово без тильди).",
+      "Коректно використано «también» (+) або «tampoco» (-) та хоча б одну заміну милозвучності (y → e або o → u)."
+    ]
+  }
+}

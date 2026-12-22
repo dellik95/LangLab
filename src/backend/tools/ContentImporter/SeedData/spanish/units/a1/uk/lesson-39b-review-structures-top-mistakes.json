@@ -1,0 +1,813 @@
+{
+  "place": "Santiago de Compostela, España",
+  "heroImage": "/images/cities/santiago.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Безпомилково узгоджувати іменники (винятки роду й множину), артиклі (<code>el/la/un/una</code>, нульовий артикль, <code>al/del</code>), присвійні, вказівні та прийменникові займенники (<code>mí, ti, conmigo, contigo</code>).",
+    "Упевнено розрізняти ключові прийменники A1 (<code>para</code> проти <code>por</code>, особове <code>a</code>, <code>en</code> + транспорт проти <code>a pie</code>, <code>de… a…</code> проти <code>desde… hasta…</code>), питання (<code>¿Qué?</code> vs <code>¿Cuál?</code>), <code>muy</code> vs <code>mucho</code> і подвійне заперечення.",
+    "Комбінувати всі перифрази A1 (<code>ir a + infinitivo</code>, <code>tener que / hay que / deber + infinitivo</code>, <code>estar + gerundio</code>), безособове <code>se</code> та базовий стверджувальний імператив <code>tú/usted</code> для маршрутів.",
+    "Миттєво знаходити й виправляти ТОП-15 типових помилок початківців та розпізнавати граматичні маркери перед фінальним іспитом A1."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "Іменники, артиклі, займенники, прийменники й питання A1",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Систематизація конструкцій A1: артиклі, прийменники, перифрази та самоперевірка за ТОП-15 пасток.",
+        "altText": "Іспанська площа з архітектурою для повторення конструкцій рівня A1"
+      },
+      "notes": [
+        "Саме дрібні службові слова й закінчення узгодження найчастіше перевіряються в Частині 1 фінального іспиту A1. Запам’ятайте ключові винятки роду A1: чоловічий рід на <code>-a</code> (<code>el día, el mapa, el problema, el sofá</code>) і жіночий рід на <code>-o</code> (<code>la mano, la foto, la radio, la moto</code>). У множині після голосної додаємо <code>-s</code>, після приголосної — <code>-es</code>, а <code>-z</code> змінюється на <code>-ces</code> (<code>lápiz → lápices</code>); перед іменником чол. роду однини усікаються <code>un, veintiún, primer, tercer, ningún</code> (<code>el primer piso</code>, <code>ningún problema</code>).",
+        "Перевіряйте вибір артикля: <code>el/la/los/las</code> ставимо для конкретних предметів, узагальнень із <code>gustar</code>, днів тижня без <code>en</code> (<code>el lunes / los lunes</code>), частин тіла зі зворотними та заміни повтору іменника (<code>el azul / la pequeña</code>); нульовий артикль — після <code>ser</code> із професією без прикметника (<code>Soy ingeniero</code>), із незлічуваними продуктами (<code>Bebo agua</code>) та після <code>hay</code> у запереченні (<code>No hay café</code>). Обов’язкові злиття: <code>a + el = al</code>, <code>de + el = del</code>. Присвійні (<code>mi, tu, su, nuestro, vuestro</code>) ЗАМІНЮЮТЬ артикль (<code>nuestra casa</code>, ніколи <code>la nuestra casa</code>).",
+        "Слідкуйте за прийменниками та прийменниковими займенниками: після <code>con</code> обов’язкові злиті форми <code>conmigo</code> і <code>contigo</code>; перед конкретною людиною в прямому додатку ставимо особове <code>a</code> (<code>Visito a mi abuela</code>, <code>No conozco a nadie</code>), але <mark>НІКОЛИ</mark> після <code>tener</code> (<code>Tengo dos hermanos</code>). Із транспортом уживаємо <code>en</code> (<code>en metro, en tren, en coche</code>), але «пішки» — завжди <code>a pie</code>. Для проміжків: <code>de… a…</code> без артиклів (<code>de lunes a viernes</code>), а <code>desde… hasta…</code> із конкретними точками й артиклями (<code>desde las nueve hasta las dos</code>).",
+        "Чітко розмежовуйте 4+4 функції <code>para</code> і <code>por</code> рівня A1: <code>para</code> — отримувач (<code>para mi madre</code>), мета + інфінітив (<code>para viajar</code>), призначення (<code>una bolsa para el portátil</code>) і дедлайн (<code>para mañana</code>); <code>por</code> — причина/подяка (<code>gracias por tu ayuda</code>), ціна/обмін (<code>por 20 euros</code>), канал зв’язку (<code>por teléfono</code>) і частина доби (<code>por la mañana</code>). Для запитань: <code>¿Qué + іменник?</code> (<code>¿Qué talla usas?</code>) проти <code>¿Cuál / Cuáles + дієслово?</code> (<code>¿Cuál prefieres?</code>). І пам’ятайте подвійне заперечення: <code>No como nada</code>, <code>No conozco a nadie</code>, <code>No voy nunca al cine</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Категорія",
+            "Форми",
+            "Ключове правило",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "Присвійні",
+              "mi(s), tu(s), su(s), nuestro/a/os/as, vuestro/a/os/as",
+              "Узгоджуються з предметом, БЕЗ артикля",
+              "Nuestra casa es grande; tus llaves están aquí."
+            ],
+            [
+              "Вказівні (3 дистанції)",
+              "este/a/os/as · ese/a/os/as · aquel/lla/llos/llas · esto/eso/aquello",
+              "Близько до мене / до тебе / далеко; середні без множини",
+              "Prefiero esta chaqueta, no aquella. ¿Qué es eso?"
+            ],
+            [
+              "Займенники з прийменником",
+              "mí, ti, él/ella/Vd., nosotros/as, vosotros/as, ellos/as/Vds. + conmigo, contigo",
+              "«mí» з тильдою (проти «mi»), «ti» без тильди; з «con» злиття",
+              "Este regalo es para ti. ¿Vienes conmigo?"
+            ],
+            [
+              "PARA проти POR (A1)",
+              "PARA: отримувач, мета, призначення, дедлайн | POR: подяка/причина, ціна, канал, час доби",
+              "Напрямок вперед і мета (para) проти обміну й причини (por)",
+              "Compro un libro para mi padre por 18 euros."
+            ],
+            [
+              "MUY проти MUCHO",
+              "muy + прикм./присл. | mucho (дієсл.) | mucho/a/os/as + іменник",
+              "Ніколи «muy mucho»!",
+              "Hace mucho calor y la playa está muy lejos."
+            ],
+            [
+              "Подвійне заперечення",
+              "no + дієслово + nada / nadie / nunca / tampoco / ningún(a)",
+              "Перед дієсловом «no» не потрібне (Nunca bebo café)",
+              "No tengo ningún problema y no compro nada."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Los sábados voy al centro en metro, pero hoy voy a pie contigo.",
+          "По суботах я їжджу в центр на метро, але сьогодні йду пішки з тобою.",
+          ""
+        ],
+        [
+          "¿Cuál es tu camisa favorita, la blanca o la azul? — Prefiero la azul para la cena.",
+          "Яка твоя улюблена сорочка — біла чи синя? — Я надаю перевагу синій для вечері.",
+          ""
+        ],
+        [
+          "Visito a mis abuelos los domingos, pero no conozco a nadie en este barrio todavía.",
+          "Я відвідую дідуся й бабусю по неділях, але ще нікого не знаю в цьому районі.",
+          ""
+        ],
+        [
+          "Trabajo de lunes a viernes desde las nueve hasta las cinco, y gracias por tu ayuda.",
+          "Я працюю з понеділка по п’ятницю з дев’ятої до п’ятої, і дякую за твою допомогу.",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Тильди, що змінюють значення слів",
+        "body": "Завжди перевіряйте пари з діакритичною тильдою: <code>tú</code> (ти) vs <code>tu</code> (твій), <code>él</code> (він) vs <code>el</code> (артикль), <code>mí</code> (мене/мені) vs <code>mi</code> (мій), <code>sí</code> (так) vs <code>si</code> (якщо), <code>sé</code> (я знаю) vs <code>se</code> (зворотне/безособове), <code>¿por qué?</code> (чому?) vs <code>porque</code> (тому що)."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Перифрази A1, безособове SE та імператив маршрутів",
+      "notes": [
+        "Навіть володіючи лише <code>Presente de Indicativo</code>, на рівні A1 ви можете говорити про майбутні плани (<code>ir a + infinitivo</code>), обов’язки й правила (<code>tener que / hay que / deber + infinitivo</code>), дії прямо в цю секунду (<code>estar + gerundio</code>), уміння й бажання (<code>saber / poder / querer / preferir / necesitar + infinitivo</code>), загальні звичаї чи заборони (<code>se + 3-тя ос.</code>, <code>no se puede + infinitivo</code>) та пояснювати дорогу за допомогою базового стверджувального імператива <code>tú/usted</code>.",
+        "Для <code>estar + gerundio</code> пам’ятайте закінчення <code>-ando</code> (<code>-ar</code>) та <code>-iendo</code> (<code>-er/-ir</code>), а також 6 неправильних герундіїв A1: <code>leyendo, oyendo, durmiendo, pidiendo, vistiendo, yendo</code>. Зворотний займенник у перифразах може стояти перед першим дієсловом або приєднуватися до кінця інфінітива/герундія (<code>Me voy a levantar</code> = <code>Voy a levantarme</code>; <code>Me estoy duchando</code> = <code>Estoy duchándome</code> — із тильдою!). В імперативі маршрутів <code>tú</code> збігається з 3-ю ос. одн. <code>Presente</code> (<code>sigue, gira, cruza, coge</code>), а <code>usted</code> міняє голосну закінчення (<code>siga, gire, cruce, coja</code>).",
+        "<p>Уникайте трьох критичних пасток перифраз:</p><ol><li><mark>НІКОЛИ</mark> не додавайте <code>que</code> після <code>deber</code> або <code>poder</code> (<code>Debo trabajar</code>, а не <code>Debo que trabajar</code>), але <mark>НІКОЛИ</mark> не губіть <code>a</code> в <code>ir a</code> і <code>que</code> в <code>tener que / hay que</code>;</li><li><mark>НІКОЛИ</mark> не вживайте <code>estar + gerundio</code> для майбутніх планів за англійською моделлю — замість <code>Mañana estoy viajando</code> завжди кажемо <code>Mañana voy a viajar</code>;</li><li>на рівні A1 не використовуйте заперечний імператив — для заборон служить <code>No se puede fumar</code> або <code>No debes girar aquí</code>.</li></ol>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція A1",
+            "Формула",
+            "Значення (UK)",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "Майбутні плани",
+              "ir (voy..van) + a + inf.",
+              "збиратися щось зробити",
+              "Mañana vamos a visitar el Museo del Prado."
+            ],
+            [
+              "Особистий обов’язок",
+              "tener (tengo..tienen) + que + inf.",
+              "мусити (конкретна особа)",
+              "Tengo que estudiar para el examen."
+            ],
+            [
+              "Загальне правило",
+              "hay + que + inf. (незмінне)",
+              "треба, потрібно (усім)",
+              "Hay que reservar mesa los sábados."
+            ],
+            [
+              "Порада / обов’язок",
+              "deber (debo..deben) + inf.",
+              "слід, варто",
+              "Debes beber mucha agua y descansar."
+            ],
+            [
+              "Дія прямо зараз",
+              "estar (estoy..están) + gerundio",
+              "робити саме в цю мить",
+              "Ahora mismo estoy leyendo tu mensaje."
+            ],
+            [
+              "Модальні дієслова",
+              "saber / poder / querer / preferir / necesitar + inf.",
+              "вміти / могти / хотіти / воліти / потребувати",
+              "Sé cocinar, pero hoy prefiero cenar fuera."
+            ],
+            [
+              "Дозвіл / заборона",
+              "(No) se puede + inf.",
+              "(не) можна, заборонено",
+              "Aquí no se puede hacer fotos."
+            ],
+            [
+              "Імператив маршрутів",
+              "tú: sigue, gira, cruza, coge | usted: siga, gire, cruce, coja",
+              "іди прямо, поверни, перейди, сядь",
+              "Perdone, siga todo recto y gire a la izquierda."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Ahora estoy esperando el tren, pero esta noche voy a cenar con mis amigos.",
+          "Зараз я чекаю на потяг, а сьогодні ввечері збираюся повечеряти з друзями.",
+          ""
+        ],
+        [
+          "Para aprobar el examen hay que practicar todos los días y vosotros tenéis que repasar los verbos.",
+          "Щоб скласти іспит, потрібно практикуватися щодня, а вам треба повторити дієслова.",
+          ""
+        ],
+        [
+          "Perdone, siga todo recto hasta la plaza y gire a la derecha en la primera calle.",
+          "Вибачте, ідіть прямо до площі й поверніть праворуч на першій вулиці.",
+          ""
+        ],
+        [
+          "Ahora mismo estoy leyendo tu correo, pero luego tengo que llamar a mi jefe.",
+          "Прямо зараз я читаю твого листа, але потім мені треба зателефонувати своєму керівникові.",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Сувора чистота A1: жодного вгадування часів A2",
+        "body": "На рівні A1 не потрібно вигадувати минулий час чи умовний спосіб. Усі реальні потреби покриває поєднання <code>Presente</code> + <code>ir a + inf.</code> + <code>estar + gerundio</code> + <code>tener que / hay que / deber</code> + стверджувальний імператив маршрутів."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "ТОП-15 типових помилок початківців на рівні A1",
+      "notes": [
+        "У цій таблиці зібрано ТОП-15 реальних граматичних пасток, на яких найчастіше втрачають бали носії української та англійської мов на рівні A1. Усунення цих 15 повторюваних помилок миттєво підвищує точність на фінальному іспиті на 15–20%.",
+        "Перед тим як здати письмове завдання або вимовити довге речення, пробіжіться поглядом по чотирьох перевірках: <strong>дієслово матриці</strong> (1–5, 8, 11) → <strong>рід і артиклі</strong> (2, 4, 6, 7) → <strong>прийменники й займенники</strong> (9, 10, 12–14) → <strong>перифрази</strong> (15)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "№",
+            "Помилка (неправильно)",
+            "Правильний варіант (ES)",
+            "Причина і правило"
+          ],
+          "rows": [
+            [
+              "1",
+              "Soy 26 años.",
+              "Tengo 26 años.",
+              "Вік передається виключно через tener."
+            ],
+            [
+              "2",
+              "Soy un profesor.",
+              "Soy profesor. (або: Soy un buen profesor.)",
+              "Професія після ser без прикметника — БЕЗ артикля."
+            ],
+            [
+              "3",
+              "El hotel es cerca del centro.",
+              "El hotel está cerca del centro.",
+              "Будь-яке розташування (навіть постійне) — estar."
+            ],
+            [
+              "4",
+              "En mi calle hay el banco.",
+              "En mi calle hay un banco. / El banco está en mi calle.",
+              "Після hay ніколи не ставимо el/la/los/las чи mi/tu."
+            ],
+            [
+              "5",
+              "Estoy calor / estoy frío.",
+              "Tengo calor / tengo frío.",
+              "Людина = tener; погода = hacer; їжа/предмет = estar."
+            ],
+            [
+              "6",
+              "La problema / La día / El mano / El foto",
+              "El problema / El día / La mano / La foto",
+              "Ключові винятки граматичного роду A1."
+            ],
+            [
+              "7",
+              "En el lunes trabajo.",
+              "El lunes trabajo. (щопонеділка: Los lunes)",
+              "Перед днями тижня прийменник en НЕ ставиться."
+            ],
+            [
+              "8",
+              "Me gusta los perros / Yo gusto el café.",
+              "Me gustan los perros / Me gusta el café.",
+              "Дієслово узгоджується з предметом у множині; займенник me, не yo."
+            ],
+            [
+              "9",
+              "Me gusta muy / Es mucho caro / Muy mucho.",
+              "Me gusta mucho / Es muy caro / Muchísimo.",
+              "muy + прикм./присл.; mucho + дієслово/іменник."
+            ],
+            [
+              "10",
+              "Con mí / Con ti",
+              "Conmigo / Contigo",
+              "Обов’язкові злиті форми після прийменника con."
+            ],
+            [
+              "11",
+              "Sé a Carlos / Conozco nadar.",
+              "Conozco a Carlos / Sé nadar.",
+              "conocer = люди й місця; saber = факти й вміння + інфінітив."
+            ],
+            [
+              "12",
+              "Gracias para tu ayuda / Un regalo por ti.",
+              "Gracias por tu ayuda / Un regalo para ti.",
+              "Подяка, причина, ціна = por; отримувач, мета = para."
+            ],
+            [
+              "13",
+              "Visito mi madre / Tengo a un hermano.",
+              "Visito a mi madre / Tengo un hermano.",
+              "Особове a перед конкретною людиною, але НЕ після tener."
+            ],
+            [
+              "14",
+              "Voy a el trabajo en pie.",
+              "Voy al trabajo a pie.",
+              "Обов’язкове злиття a + el = al; «пішки» завжди a pie."
+            ],
+            [
+              "15",
+              "Voy estudiar / Tengo estudiar / Mañana estoy viajando.",
+              "Voy a estudiar / Tengo que estudiar / Mañana voy a viajar.",
+              "Не губіть a і que; не вживайте estar + gerundio для майбутнього."
+            ]
+          ],
+          "readingColumns": [
+            2
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "30-секундна самоперевірка перед здачею іспиту",
+        "body": "Перечитайте свій текст один раз, шукаючи лише п’ять речей: чи немає <code>en</code> перед днем тижня, чи злито <code>a + el = al</code> і <code>de + el = del</code>, чи не випали <code>a/que</code> у перифразах, чи стоять тильди (<code>estás, está, sé, mí, ¿qué?</code>) та знаки <code>¿ ?</code> / <code>¡ !</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Ключові граматичні маркери, сполучники та опори A1",
+      "notes": [
+        "Ці опорні маркери поділено на дві чисті групи: <strong>сигнали часу й порядку дій</strong> (підказують вибір між <code>Presente</code>, <code>estar + gerundio</code> та <code>ir a + infinitivo</code>) і <strong>сполучники, заперечення й ступені</strong>, які склеюють речення у зв’язну іспанську.",
+        "Зверніть увагу на вимову за нормою Іспанії (es-ES): <code>/θ/</code> у <code>a veces</code> (<code>/a ˈbe.θes/</code>), наголос у <code>¿por qué?</code> проти <code>porque</code>, а також точні заперечні пари <code>algo / nada</code> і <code>alguien / nadie</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Маркери часу й порядку (ES)",
+            "Українською (UK)",
+            "Вимова (IPA)",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "siempre / normalmente",
+              "завжди / зазвичай",
+              "/ˈsjem.pɾe/ · /noɾ.malˈmen.te/",
+              "Normalmente ceno a las nueve."
+            ],
+            [
+              "a menudo / a veces",
+              "часто / інколи",
+              "/a meˈnu.ðo/ · /a ˈbe.θes/",
+              "A veces trabajo desde casa."
+            ],
+            [
+              "nunca",
+              "ніколи",
+              "/ˈnuŋ.ka/",
+              "No como nunca carne."
+            ],
+            [
+              "primero / luego / después",
+              "спочатку / далі / потім",
+              "/pɾiˈme.ɾo/ · /ˈlwe.ɣo/ · /desˈpwes/",
+              "Primero estudio, luego salgo a pasear."
+            ],
+            [
+              "por último",
+              "нарешті, наостанок",
+              "/poɾ ˈul.ti.mo/",
+              "Por último, preparo la mochila."
+            ],
+            [
+              "ahora mismo",
+              "прямо зараз",
+              "/aˈo.ɾa ˈmiz.mo/",
+              "Ahora mismo estoy esperando el autobús."
+            ],
+            [
+              "este fin de semana / la semana que viene",
+              "цими вихідними / наступного тижня",
+              "/ˈes.te fin de seˈma.na/ · /la seˈma.na ke ˈbje.ne/",
+              "La semana que viene tengo un examen."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Сполучники й опори (ES)",
+            "Українською (UK)",
+            "Вимова (IPA)",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "pero / porque / ¿por qué?",
+              "але / тому що / чому?",
+              "/ˈpe.ɾo/ · /ˈpoɾ.ke/ · /poɾ ˈke/",
+              "¿Por qué estudias español? — Porque vivo aquí."
+            ],
+            [
+              "también / tampoco",
+              "також / також ні",
+              "/tamˈbjen/ · /tamˈpo.ko/",
+              "A mí también me gusta; a él tampoco."
+            ],
+            [
+              "algo / nada",
+              "щось / нічого",
+              "/ˈal.ɣo/ · /ˈna.ða/",
+              "¿Quieres algo? — No, no quiero nada."
+            ],
+            [
+              "alguien / nadie",
+              "хтось / ніхто",
+              "/ˈal.ɣjen/ · /ˈna.ðje/",
+              "No hay nadie en la oficina."
+            ],
+            [
+              "muy / mucho",
+              "дуже / багато",
+              "/mwi/ · /ˈmu.tʃo/",
+              "Es muy caro y trabajo mucho."
+            ],
+            [
+              "bastante / demasiado",
+              "досить / занадто",
+              "/basˈtan.te/ · /de.maˈsja.ðo/",
+              "Esta chaqueta me queda demasiado grande."
+            ],
+            [
+              "desde … hasta …",
+              "від … до …",
+              "/ˈdez.ðe ... ˈas.ta/",
+              "La tienda abre desde las diez hasta las ocho."
+            ],
+            [
+              "conmigo / contigo",
+              "зі мною / з тобою",
+              "/konˈmi.ɣo/ · /konˈti.ɣo/",
+              "¿Quieres venir conmigo al concierto?"
+            ],
+            [
+              "ir a / tener que / hay que / no se puede + inf.",
+              "збиратися / мусити / потрібно / не можна",
+              "/ˈiɾ a/ · /teˈneɾ ke/ · /ˈaj ke/ · /no se ˈpwe.ðe/",
+              "Vamos a estudiar; no se puede entrar con perro."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Ловіть граматичні сигнали в реченні",
+        "body": "Перед вибором форми дієслова знайдіть у реченні маркер: <code>los lunes / siempre</code> → <code>Presente</code>; <code>ahora mismo</code> → <code>estar + gerundio</code>; <code>mañana / este sábado</code> → <code>ir a + infinitivo</code>; <code>no</code> + слово після дієслова → подвійне заперечення (<code>nada, nadie, nunca, ningún</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог у Мадриді: плани, маршрути й конструкції A1 у дії",
+      "notes": [
+        "Прочитайте продовження розмови Андрія й Лусії в Мадриді. Тут природно поєднано всі конструкції цього уроку: <code>para</code> проти <code>por</code>, <code>conmigo / contigo</code>, <code>el sábado</code> без <code>en</code>, особове <code>a</code> (<code>visitar a mis padres</code>), злиття <code>al / del</code>, подвійне заперечення (<code>no tengo ningún plan</code>) та всі перифрази A1 поруч.",
+        "Зверніть увагу на автентичне <code>vosotros</code> (<code>¿qué vais a hacer vosotros?</code>), контраст трьох форм обов’язку (<code>tengo que comprar</code>, <code>debo repasar</code>, <code>hay que practicar</code>), безособове <code>no se puede</code> та чіткий маршрутний імператив <code>tú</code> (<code>sigue, gira, cruza</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Andriy",
+          "target": "Oye, Lucía, ¿qué estás mirando en el móvil ahora mismo?",
+          "translation": "Слухай, Лусіє, що ти дивишся в телефоні прямо зараз?",
+          "note": "Маркер <code>ahora mismo</code> → <code>estar + gerundio</code> + іспанське <code>el móvil</code> (es-ES)."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Estoy leyendo un mensaje de Marta: ahora mismo está esperando el metro en Sol. ¿Y qué vais a hacer vosotros este fin de semana?",
+          "translation": "Я читаю повідомлення від Марти: прямо зараз вона чекає на метро на «Соль». А що ви збираєтеся робити цими вихідними?",
+          "note": "Неправильний герундій <code>leyendo</code> + майбутній план у <code>vosotros</code>: <code>vais a hacer</code> (без тильди в <code>vais</code>!)."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Yo el sábado no tengo ningún plan todavía, pero el domingo debo repasar toda la gramática porque la semana que viene tengo el examen de A1.",
+          "translation": "У мене в суботу ще немає жодного плану, але в неділю я мушу повторити всю граматику, бо наступного тижня в мене іспит на рівень A1.",
+          "note": "<code>el sábado / el domingo</code> без <code>en</code>, подвійне заперечення + усічення <code>ningún plan</code>, <code>debo repasar</code> (без <code>que</code>!)."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Mucho ánimo! El sábado por la mañana vamos a visitar a mis padres en Toledo en tren. Por la tarde tengo que comprar un regalo para el cumpleaños de mi hermano.",
+          "translation": "Успіху! У суботу вранці ми збираємося відвідати моїх батьків у Толедо потягом. Після обіду мені треба купити подарунок на день народження мого брата.",
+          "note": "<code>por la mañana/tarde</code>, особове <code>a</code> (<code>visitar a mis padres</code>), <code>en tren</code>, <code>tener que</code> і <code>para</code> (мета)."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¿Qué regalo buscas? ¿Quieres ir conmigo luego a la tienda nueva cerca del parque?",
+          "translation": "Який подарунок ти шукаєш? Хочеш піти зі мною потім до нового магазину біля парку?",
+          "note": "<code>¿Qué + іменник?</code>, злиття <code>con + mí = conmigo</code> та <code>de + el = del</code>."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Sí, claro! Busco unos auriculares por unos cuarenta euros. Podemos ir a pie, está muy cerca.",
+          "translation": "Так, звісно! Я шукаю навушники приблизно за сорок євро. Ми можемо піти пішки, це дуже близько.",
+          "note": "Ціна/обмін → <code>por cuarenta euros</code>; «пішки» завжди <code>a pie</code>; <code>muy</code> перед прислівником <code>cerca</code>."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Genial. Oye, ¿cómo se va exactamente desde aquí a esa tienda? No conozco bien esa calle.",
+          "translation": "Чудово. Слухай, а як саме пройти звідси до того магазину? Я не дуже знаю ту вулицю.",
+          "note": "Безособове <code>¿cómo se va…?</code> + <code>desde aquí</code>."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Es muy fácil: sigue todo recto hasta la primera plaza, gira a la derecha y cruza el paso de peatones. Y recuerda: dentro de la tienda no se puede entrar con bebida, ¡así que hay que terminar el café primero!",
+          "translation": "Це дуже просто: іди прямо до першої площі, поверни праворуч і перейди пішохідний перехід. І пам’ятай: усередину магазину не можна заходити з напоєм, тож треба спершу допити каву!",
+          "note": "Імперативи <code>tú</code> (<code>sigue, gira, cruza</code>) + заборона <code>no se puede</code> + загальне правило <code>hay que</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Іспанські формули підтримки: «¡Mucho ánimo!»",
+        "body": "В Іспанії фраза <code>¡Mucho ánimo!</code> — найтепліша підтримка перед іспитом, переїздом чи насиченим тижнем. А звертаючись до незнайомця на вулиці за маршрутом, завжди переходьте на ввічливе <code>usted</code>: <code>Perdone, ¿cómo se va al…?</code> — <code>Siga todo recto y gire…</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "al / del",
+      "el lunes / los lunes",
+      "en metro / a pie",
+      "conmigo / contigo",
+      "para / por",
+      "muy / mucho",
+      "no … nada / ningún",
+      "ir a + infinitivo",
+      "tener que / hay que / deber",
+      "estar leyendo / no se puede"
+    ],
+    "gaps": [
+      {
+        "prompt": "Este regalo es ___ mi madre y cuesta veinticinco euros. (для — отримувач: para / por)",
+        "solution": "para",
+        "accepted": [
+          "para"
+        ],
+        "hint": "Визначте отримувача подарунка.",
+        "explanation": "Для отримувача подарунка («для моєї мами») завжди вживаємо прийменник <code>para</code>."
+      },
+      {
+        "prompt": "Gracias ___ tu ayuda; eres muy amable. (за — подяка: para / por)",
+        "solution": "por",
+        "accepted": [
+          "por"
+        ],
+        "hint": "Подяка й причина в іспанській вимагають конкретного прийменника.",
+        "explanation": "Подяка та причина завжди передаються через <code>por</code>: <code>Gracias por tu ayuda</code>."
+      },
+      {
+        "prompt": "Los domingos visito ___ mis abuelos y luego voy al cine en metro. (особове a чи нуль?)",
+        "solution": "a",
+        "accepted": [
+          "a"
+        ],
+        "hint": "<code>mis abuelos</code> — конкретні люди після дієслова <code>visitar</code>.",
+        "explanation": "Перед конкретними людьми в прямому додатку (крім дієслова <code>tener</code>) ставимо особове <code>a</code>: <code>visito a mis abuelos</code>."
+      },
+      {
+        "prompt": "Ahora mismo Marta ___ un libro en el salón. (leer — estar + gerundio)",
+        "solution": "está leyendo",
+        "accepted": [
+          "está leyendo"
+        ],
+        "hint": "Не забудьте тильду в <code>está</code> та неправильний герундій від <code>leer</code>!",
+        "explanation": "Маркер <code>ahora mismo</code> вимагає <code>estar + gerundio</code>; у <code>leer</code> голосна <code>i</code> між голосними переходить у <code>y</code> → <code>está leyendo</code>."
+      },
+      {
+        "prompt": "Mañana nosotros ___ a Córdoba en tren AVE. (ir a + viajar)",
+        "solution": "vamos a viajar",
+        "accepted": [
+          "vamos a viajar"
+        ],
+        "hint": "Перифраза найближчого майбутнього для <code>nosotros</code> — не загубіть прийменник <code>a</code>!",
+        "explanation": "Для планів на завтра вживаємо <code>ir a + infinitivo</code> (<code>vamos a viajar</code>), а не <code>estar + gerundio</code>."
+      },
+      {
+        "prompt": "En el museo no ___ hacer fotos y hay que apagar el móvil. (не можна — безособове se + poder)",
+        "solution": "se puede",
+        "accepted": [
+          "se puede"
+        ],
+        "hint": "Безособова формула заборони на табличках рівня A1.",
+        "explanation": "Для правил і заборон без заперечного імператива на рівні A1 використовуємо <code>no se puede + infinitivo</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "По суботах я їжджу в центр на метро, але сьогодні йду пішки з тобою.",
+        "solution": "Los sábados voy al centro en metro, pero hoy voy a pie contigo.",
+        "accepted": [
+          "Los sábados voy al centro en metro, pero hoy voy a pie contigo."
+        ],
+        "hint": "<code>Los sábados</code> без <code>en</code>, злиття <code>al centro</code>, транспорт <code>en metro</code>, «пішки» <code>a pie</code> і злите <code>contigo</code>.",
+        "explanation": "Поєднано п’ять базових опор A1: дні тижня без <code>en</code>, злиття <code>a + el = al</code>, контраст <code>en metro</code> проти <code>a pie</code> і <code>con + ti = contigo</code>."
+      },
+      {
+        "prompt": "Цей подарунок для моєї сестри; він коштує двадцять євро, і в мене немає жодної проблеми.",
+        "solution": "Este regalo es para mi hermana; cuesta veinte euros y no tengo ningún problema.",
+        "accepted": [
+          "Este regalo es para mi hermana; cuesta veinte euros y no tengo ningún problema.",
+          "Este regalo es para mi hermana; cuesta 20 euros y no tengo ningún problema.",
+          "Este regalo es para mi hermana, cuesta veinte euros y no tengo ningún problema."
+        ],
+        "hint": "Отримувач → <code>para</code>, чоловічий рід <code>el problema</code> та подвійне заперечення з усіченням <code>ningún</code>.",
+        "explanation": "<code>para mi hermana</code> позначає отримувача, а перед іменником чоловічого роду однини <code>problema</code> (виняток на <code>-a</code>!) форма <code>ninguno</code> усікається до <code>ningún</code>."
+      },
+      {
+        "prompt": "Прямо зараз я чекаю перед аптекою, бо потім мушу купити таблетки й подзвонити мамі.",
+        "solution": "Ahora mismo estoy esperando delante de la farmacia porque luego tengo que comprar pastillas y llamar a mi madre.",
+        "accepted": [
+          "Ahora mismo estoy esperando delante de la farmacia porque luego tengo que comprar pastillas y llamar a mi madre.",
+          "Ahora mismo estoy esperando delante de la farmacia porque después tengo que comprar pastillas y llamar a mi madre.",
+          "Ahora mismo estoy esperando delante de la farmacia porque luego tengo que comprar unas pastillas y llamar a mi madre."
+        ],
+        "hint": "<code>Ahora mismo + estar + gerundio</code>, <code>delante de</code>, <code>tener que + inf.</code> і особове <code>a</code> в <code>llamar a mi madre</code>.",
+        "explanation": "Дія прямо зараз вимагає <code>estoy esperando</code>, особистий обов’язок — <code>tengo que comprar</code>, а конкретна людина після <code>llamar</code> — особове <code>a</code> (<code>llamar a mi madre</code>)."
+      },
+      {
+        "prompt": "Щоб скласти іспит, потрібно практикуватися щодня, а завтра ми збираємося повторювати граматику.",
+        "solution": "Para aprobar el examen hay que practicar todos los días y mañana vamos a repasar la gramática.",
+        "accepted": [
+          "Para aprobar el examen hay que practicar todos los días y mañana vamos a repasar la gramática.",
+          "Para aprobar el examen hay que practicar todos los días y mañana vamos a repasar gramática."
+        ],
+        "hint": "Мета + інфінітив (<code>Para aprobar</code>), загальне правило (<code>hay que</code>) і майбутній план (<code>vamos a repasar</code>).",
+        "explanation": "<code>para + infinitivo</code> виражає мету, <code>hay que + infinitivo</code> — загальну необхідність для всіх, а <code>ir a + infinitivo</code> — план на завтра."
+      },
+      {
+        "prompt": "Вибачте, як пройти до музею? — Ідіть прямо до другої вулиці, поверніть праворуч і перейдіть площу.",
+        "solution": "Perdone, ¿cómo se va al museo? — Siga todo recto hasta la segunda calle, gire a la derecha y cruce la plaza.",
+        "accepted": [
+          "Perdone, ¿cómo se va al museo? — Siga todo recto hasta la segunda calle, gire a la derecha y cruce la plaza.",
+          "Perdone, ¿cómo se va al museo? Siga todo recto hasta la segunda calle, gire a la derecha y cruce la plaza."
+        ],
+        "hint": "Ввічливий регістр <code>usted</code>: <code>Perdone</code>, <code>¿cómo se va al…?</code>, імперативи <code>Siga, gire, cruce</code>.",
+        "explanation": "Безособове питання <code>¿cómo se va al museo?</code> (<code>a + el = al</code>) і послідовні ввічливі імперативи <code>usted</code>: <code>siga</code>, <code>gire</code>, <code>cruce</code> (<code>z→c</code> перед <code>e</code>)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Артиклі, займенники, прийменники й заперечення A1",
+      "items": [
+        {
+          "term": "el día · el mapa · el problema · el sofá",
+          "meaning": "чоловічий рід на -a (ключові винятки A1)"
+        },
+        {
+          "term": "la mano · la foto · la radio · la moto",
+          "meaning": "жіночий рід на -o (ключові винятки A1)"
+        },
+        {
+          "term": "el lunes / los lunes (БЕЗ en!)",
+          "meaning": "у понеділок / по понеділках"
+        },
+        {
+          "term": "al (a + el) · del (de + el)",
+          "meaning": "обов’язкові злиття артикля «el» із прийменниками"
+        },
+        {
+          "term": "en metro / en tren · a pie",
+          "meaning": "транспорт із прийменником «en», але «пішки» — завжди «a pie»"
+        },
+        {
+          "term": "conmigo / contigo",
+          "meaning": "зі мною / з тобою (замість помилкових «con mí / con ti»)"
+        },
+        {
+          "term": "para vs por (A1)",
+          "meaning": "para = отримувач, мета, призначення, дедлайн; por = подяка, причина, ціна, канал"
+        },
+        {
+          "term": "muy vs mucho",
+          "meaning": "muy + прикметник/прислівник; mucho + дієслово або іменник (ніколи «muy mucho»)"
+        },
+        {
+          "term": "no … nada / nadie / nunca / ningún",
+          "meaning": "обов’язкове подвійне заперечення після дієслова"
+        }
+      ]
+    },
+    {
+      "title": "Перифрази A1, імператив і маркери-підказки",
+      "items": [
+        {
+          "term": "ir a + infinitivo",
+          "meaning": "майбутні плани (mañana voy a viajar — ніколи не губіть «a»!)"
+        },
+        {
+          "term": "estar + gerundio",
+          "meaning": "дія прямо зараз (ahora estoy leyendo / durmiendo / pidiendo)"
+        },
+        {
+          "term": "tener que / hay que / deber + infinitivo",
+          "meaning": "особистий обов’язок / загальне правило / порада (без «que» після deber!)"
+        },
+        {
+          "term": "(no) se puede + infinitivo",
+          "meaning": "безособовий дозвіл або заборона на рівні A1"
+        },
+        {
+          "term": "Імператив маршрутів (tú / usted)",
+          "meaning": "sigue/siga, gira/gire, cruza/cruce, coge/coja"
+        },
+        {
+          "term": "Особове «a» (a personal)",
+          "meaning": "перед конкретною людиною (Visito a mi madre), але НІКОЛИ після tener (Tengo un hermano)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильну пару: «¿Quieres venir ___ al concierto? — No puedo, hoy no tengo ___ libre.»",
+      "options": [
+        "con mí / algo",
+        "conmigo / nada",
+        "con ti / nadie",
+        "conmigo / algo"
+      ],
+      "answer": 1,
+      "why": "<code>con + mí</code> обов’язково зливається в <code>conmigo</code>, а після заперечення <code>no tengo</code> потрібне заперечне слово <code>nada</code>."
+    },
+    {
+      "prompt": "Оберіть правильне поєднання майбутнього плану й дії прямо зараз: «Mañana ___ a Barcelona en tren y ahora mismo ___ leyendo el horario.»",
+      "options": [
+        "estoy viajando / voy",
+        "voy viajar / estoy",
+        "voy a viajar / soy",
+        "voy a viajar / estoy"
+      ],
+      "answer": 3,
+      "why": "Для завтрашніх планів вживаємо <code>ir a + infinitivo</code> (<code>voy a viajar</code> із обов’язковим <code>a</code>), а для дії прямо зараз — <code>estar + gerundio</code> (<code>estoy leyendo</code>)."
+    },
+    {
+      "prompt": "У якому реченні правильно розмежовано прийменники «para» і «por»?",
+      "options": [
+        "Compro flores por mi madre para quince euros.",
+        "Gracias para tu ayuda; este libro es por ti.",
+        "Compro flores para mi madre por quince euros.",
+        "Estudio por aprobar el examen para la mañana."
+      ],
+      "answer": 2,
+      "why": "Отримувач подарунка вимагає <code>para</code> (<code>para mi madre</code>), а ціна чи обмін — <code>por</code> (<code>por quince euros</code>)."
+    },
+    {
+      "prompt": "Оберіть речення без жодної помилки в роді іменників, запереченні та «muy / mucho»:",
+      "options": [
+        "No tengo ningún problema; el mapa está aquí y el hotel es muy bonito.",
+        "No tengo ninguna problema; la mapa está aquí y el hotel es mucho bonito.",
+        "No tengo ningún problema; el mapa está aquí y el hotel es muy mucho bonito.",
+        "No tengo algún problema; la mapa está aquí y el hotel es muy bonito."
+      ],
+      "answer": 0,
+      "why": "Обидва слова <code>el problema</code> і <code>el mapa</code> належать до чоловічого роду (винятки на <code>-a</code>), тому потрібне <code>ningún problema</code>, а перед прикметником <code>bonito</code> ставимо <code>muy</code>."
+    },
+    {
+      "prompt": "Оберіть правильне речення з особовим «a» і конструкцією обов’язку:",
+      "options": [
+        "El domingo visito mi abuela y debo que estudiar por la tarde.",
+        "El domingo visito a mis abuelos y debo estudiar por la tarde.",
+        "El domingo tengo a dos hermanos y tengo estudiar por la tarde.",
+        "En el domingo visito a mis abuelos y hay estudiar por la tarde."
+      ],
+      "answer": 1,
+      "why": "Перед конкретними людьми після <code>visitar</code> ставимо особове <code>a</code> (<code>visito a mis abuelos</code>), а після <code>deber</code> сполучник <code>que</code> не вживається (<code>debo estudiar</code>)."
+    },
+    {
+      "prompt": "Як ввічливо (на «usted») сказати: «Ідіть прямо й поверніть ліворуч. Тут не можна палити»?",
+      "options": [
+        "Sigue todo recto y gira a la izquierda. Aquí no puedes que fumar.",
+        "Siga todo recto y gira a la izquierda. Aquí no se fumar.",
+        "Siga todo recto y gire a la izquierda. Aquí no se puede fumar.",
+        "Sigo todo recto y giro a la izquierda. Aquí no se puede fumar."
+      ],
+      "answer": 2,
+      "why": "Ввічливі імперативи <code>usted</code> міняють голосну закінчення (<code>siga, gire</code>), а заборона на рівні A1 передається безособовою конструкцією <code>no se puede + infinitivo</code>."
+    },
+    {
+      "prompt": "У якому варіанті виправлено ВСІ чотири типові помилки A1 із речення «En el lunes voy a el hospital en pie porque soy un médico»?",
+      "options": [
+        "El lunes voy al hospital a pie porque soy médico.",
+        "En lunes voy al hospital a pie porque soy médico.",
+        "El lunes voy al hospital en pie porque soy un médico.",
+        "El lunes voy a el hospital a pie porque estoy médico."
+      ],
+      "answer": 0,
+      "why": "Правильна форма прибирає <code>en</code> перед днем тижня (<code>El lunes</code>), робить злиття <code>al</code>, змінює <code>en pie</code> на <code>a pie</code> й опускає артикль перед професією (<code>soy médico</code>)."
+    }
+  ],
+  "mission": {
+    "title": "Підсумковий лист із іспанського міста та самоперевірка за ТОП-15",
+    "prompt": "<p>Напишіть електронний лист (70–90 слів) другу або родині з одного з міст Іспанії (наприклад, Мадрида, Валенсії чи Сантьяго-де-Компостели), використовуючи ВИКЛЮЧНО граматику A1. Включіть:</p><ol><li>ваш тижневий графік і транспорт (<code>el/los + день тижня</code> без <code>en</code>, <code>de… a…</code> або <code>desde… hasta…</code>, <code>en metro/tren</code> або <code>a pie</code>, злиття <code>al/del</code>)</li><li>що ви робите прямо зараз (<code>ahora mismo + estar + gerundio</code>) та одне речення з <code>para</code> і <code>por</code> або <code>muy / mucho</code></li><li>ваші плани на вихідні та один обов’язок або правило (<code>ir a + infinitivo</code>, <code>tener que / hay que / deber</code>, <code>no se puede</code>)</li><li>одну коротку підказку маршруту (<code>sigue / siga, gira / gire</code>) або фразу з подвійним запереченням (<code>no … nada / ningún</code>).</li></ol><p>Після написання перевірте кожне речення за таблицею ТОП-15 помилок.</p>",
+    "criteria": [
+      "Правильно використано щонайменше три прийменникові й артиклеві правила (al/del, para/por, el + день без en, en + транспорт / a pie, особове a).",
+      "Коректно поєднано щонайменше дві перифрази A1 (ir a + infinitivo, estar + gerundio, tener que / hay que / deber) без жодної помилкової форми A2.",
+      "У тексті безпомилково вжито щонайменше одну конструкцію маршруту, заборони (no se puede) або подвійного заперечення.",
+      "Текст перевірено на винятки роду, тильди, знаки ¿? і ¡! та всі пастки зі списку ТОП-15."
+    ]
+  }
+}

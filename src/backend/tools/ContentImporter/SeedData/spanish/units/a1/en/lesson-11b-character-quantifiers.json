@@ -1,0 +1,627 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Describe someone's personality in response to <code>¿Cómo es (de carácter)?</code> / <code>¿Cómo son?</code> using the verb <code>ser</code>.",
+    "Use 14 core personality adjectives organized in antonym pairs with accurate gender and number agreement.",
+    "Intensify or politely soften descriptions with the invariable degree modifiers <code>muy</code>, <code>bastante</code>, <code>un poco</code>, and <code>no ... nada</code>.",
+    "Avoid the false friend <code>simpático</code> (friendly, NOT sympathetic or handsome) and agree adjectives accurately with feminine <code>una persona</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "Personality Descriptions with ¿Cómo es…? & Degree Words (muy, bastante, un poco, nada)",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-latin-plaza-chat.webp",
+        "caption": "Friends in Valencia chatting over coffee about the personalities of colleagues and family members.",
+        "altText": "Friends talking on a sunny plaza in a Spanish city"
+      },
+      "notes": [
+        "To ask about someone's personality, Spanish also uses <code>ser</code>: <code>¿Cómo es tu amigo?</code> or more specifically <code>¿Cómo es de carácter?</code> (What is he like personality-wise?). Answer with <code>ser</code> + degree word + personality adjective: <code>Mi compañera es muy simpática y bastante abierta</code>.",
+        "Before adjectives, four <strong>completely invariable</strong> degree modifiers refine your tone: <code>muy</code> (very), <code>bastante</code> (quite, fairly), <code>un poco</code> (a bit, a little — ideal for politely softening critical traits: <code>un poco serio</code>, <code>un poco tímida</code>), and <code>no ... nada</code> (not ... at all: <code>No es nada antipático</code>, <code>No soy nada vago</code>).",
+        "Lock in the golden invariance rule: these degree words <mark>NEVER</mark> change for gender or plural before an adjective! Correct: <code>Paula es un poco tímida</code> (never <code>*una poco tímida</code>), <code>Mis amigos son bastante serios</code> (never <code>*bastantes serios</code>), <code>Clara no es nada vaga</code>.",
+        "Watch two essential nuances: 1) the noun <code>una persona</code> is always grammatically feminine even when referring to a man (<code>Mi padre es una persona muy tranquila y generosa</code>); 2) the false friend <code>simpático/a</code> means 'nice, friendly, likeable' (never 'sympathetic' and never physical beauty, which is <code>guapo/a</code> from Lesson 11a)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Degree Modifier",
+            "Meaning",
+            "Usage Note",
+            "Example (ES)"
+          ],
+          "rows": [
+            [
+              "muy + adjective",
+              "very",
+              "invariable; strong intensifier",
+              "Mi madre es muy amable y trabajadora."
+            ],
+            [
+              "bastante + adjective",
+              "quite, fairly",
+              "invariable before adjectives (never bastantes!)",
+              "Mis primos son bastante abiertos."
+            ],
+            [
+              "un poco + adjective",
+              "a bit, a little",
+              "invariable (never una poco!); softens criticism",
+              "Mi hermana es un poco tímida, pero muy divertida."
+            ],
+            [
+              "no + ser + nada + adjective",
+              "not ... at all",
+              "invariable; total negation of a trait",
+              "El profesor no es nada antipático."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Cómo es tu nuevo compañero de carácter? — Es muy simpático y generoso.",
+          "What is your new colleague like personality-wise? — He is very friendly and generous.",
+          "",
+          ""
+        ],
+        [
+          "Nuestro primo es un poco tímido, pero es muy divertido.",
+          "Our cousin is a bit shy, but he is very fun.",
+          "",
+          ""
+        ],
+        [
+          "Mi padre es una persona bastante tranquila y nada nerviosa.",
+          "My father is a fairly calm person and not nervous at all.",
+          "",
+          ""
+        ],
+        [
+          "Mis compañeras de piso son muy trabajadoras; no son nada vagas.",
+          "My female flatmates are very hard-working; they are not lazy at all.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Three Personality Description Traps",
+        "body": "1) <code>un poco</code> and <code>bastante</code> are <strong>INVARIABLE</strong> before adjectives (<code>un poco tímida</code>, <code>bastante serios</code>); 2) <code>una persona</code> always takes feminine adjectives (<code>Mi abuelo es una persona tranquila</code>); 3) <code>simpático/a</code> = friendly/nice, NOT sympathetic or handsome!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Personality Vocabulary: Antonym Pairs & Core Positive Traits",
+      "notes": [
+        "Memorizing personality traits in antonym pairs (Table 1) makes recall faster and prepares you to build natural contrasts with <code>pero</code>.",
+        "Table 2 highlights 4 essential positive traits. Remember that <code>-e</code> adjectives (<code>amable, inteligente, paciente</code>) are gender-invariable (Group 2 from Lesson 11a), while <code>trabajador / trabajadora</code> follows Group 4 (<code>-or / -ora</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Español",
+            "English",
+            "Opposite",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "simpático / simpática",
+              "nice, friendly, likeable",
+              "antipático/a",
+              "[simˈpatiko / -ka]",
+              "Nuestros vecinos son muy simpáticos."
+            ],
+            [
+              "antipático / antipática",
+              "unfriendly, unpleasant",
+              "simpático/a",
+              "[antiˈpatiko / -ka]",
+              "El señor no es nada antipático."
+            ],
+            [
+              "trabajador / trabajadora",
+              "hard-working",
+              "vago/a",
+              "[tɾaβaxaˈðoɾ / -ˈðoɾa]",
+              "Mis padres son muy trabajadores."
+            ],
+            [
+              "vago / vaga",
+              "lazy",
+              "trabajador/a",
+              "[ˈbaɣo / ˈbaɣa]",
+              "Mi hermano es inteligente, pero un poco vago."
+            ],
+            [
+              "tranquilo / tranquila",
+              "calm, quiet",
+              "nervioso/a",
+              "[tɾaŋˈkilo / -la]",
+              "Mi abuela es una mujer muy tranquila."
+            ],
+            [
+              "nervioso / nerviosa",
+              "nervous, anxious (by nature)",
+              "tranquilo/a",
+              "[neɾˈβjoso / -sa]",
+              "Soy una persona un poco nerviosa."
+            ],
+            [
+              "tímido / tímida",
+              "shy",
+              "abierto/a",
+              "[ˈtimiðo / -ða]",
+              "Mi sobrina es un poco tímida."
+            ],
+            [
+              "abierto / abierta",
+              "open, outgoing",
+              "tímido/a",
+              "[aˈβjeɾto / -ta]",
+              "Los españoles son personas muy abiertas."
+            ],
+            [
+              "divertido / divertida",
+              "fun, entertaining",
+              "serio/a",
+              "[diβeɾˈtiðo / -ða]",
+              "Lucía es muy abierta y divertida."
+            ],
+            [
+              "serio / seria",
+              "serious",
+              "divertido/a",
+              "[ˈseɾjo / ˈseɾja]",
+              "Mi tío es un poco serio, pero muy generoso."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        },
+        {
+          "headers": [
+            "Core Positive Trait",
+            "English",
+            "Agreement Group",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "amable (pl. amables)",
+              "kind, polite",
+              "2 (-e)",
+              "[aˈmaβle / aˈmaβles]",
+              "Tu compañera de piso es muy amable."
+            ],
+            [
+              "inteligente (pl. inteligentes)",
+              "intelligent, smart",
+              "2 (-e)",
+              "[inteliˈxente / -tes]",
+              "Es una estudiante muy inteligente."
+            ],
+            [
+              "generoso / generosa",
+              "generous",
+              "1 (-o/-a)",
+              "[xeneˈɾoso / -sa]",
+              "Sofía es una amiga muy generosa."
+            ],
+            [
+              "paciente (pl. pacientes)",
+              "patient",
+              "2 (-e)",
+              "[paˈθjente / -tes]",
+              "Nuestra profesora es muy paciente."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "False Friend Alert: simpático vs guapo",
+        "body": "<code>simpático/a</code> always describes a <strong>friendly, likeable personality</strong> (never 'sympathetic'!). To compliment physical attractiveness ('handsome / pretty'), use <code>guapo/a</code> from Lesson 11a."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: ¿Y cómo es de carácter? (And What Is He Like Personality-Wise?)",
+      "notes": [
+        "Continuing Daryna and Marta's chat in Valencia: now that Daryna knows what Adrián looks like from Lesson 11a, she asks about the personalities of Adrián and his twin sister Lucía (<code>Al principio</code> = at first).",
+        "Spot all four degree modifiers in natural speech: <code>muy</code>, <code>bastante</code>, <code>un poco</code>, and <code>no es nada</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Daryna",
+          "target": "¿Y cómo es Adrián de carácter? ¿Es simpático?",
+          "translation": "And what is Adrián like personality-wise? Is he nice?",
+          "note": "<code>¿Cómo es ... de carácter?</code>"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sí, es muy simpático y amable. Al principio es un poco tímido y serio, pero no es nada antipático.",
+          "translation": "Yes, he's very friendly and kind. At first he's a bit shy and serious, but he's not unfriendly at all.",
+          "note": "<code>muy</code>, <code>un poco</code>, and <code>no es nada</code> in one turn"
+        },
+        {
+          "speaker": "Daryna",
+          "target": "¿Y en la oficina? ¿Es una persona tranquila?",
+          "translation": "And at the office? Is he a calm person?",
+          "note": "<code>una persona tranquila</code> — feminine even for a man"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sí, es bastante tranquilo y paciente. Además, es muy inteligente y trabajador; no es nada vago.",
+          "translation": "Yes, he's fairly calm and patient. Besides, he's very intelligent and hard-working; he's not lazy at all.",
+          "note": "<code>bastante</code> + <code>trabajador</code> vs <code>no es nada vago</code>"
+        },
+        {
+          "speaker": "Daryna",
+          "target": "¡Qué bien! ¿Y su hermana gemela, Lucía, es parecida?",
+          "translation": "That's great! And is his twin sister, Lucía, similar?",
+          "note": "<code>parecida</code> = similar"
+        },
+        {
+          "speaker": "Marta",
+          "target": "No, Lucía es diferente: es muy abierta, divertida y generosa, pero un poco nerviosa.",
+          "translation": "No, Lucía is different: she's very outgoing, fun, and generous, though a bit nervous.",
+          "note": "feminine agreement: <code>abierta, divertida, generosa, nerviosa</code>"
+        },
+        {
+          "speaker": "Daryna",
+          "target": "¡Son dos personas muy interesantes!",
+          "translation": "They are two very interesting people!",
+          "note": "plural <code>personas</code> + <code>-e</code> adjective <code>interesantes</code>"
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Bridge to Lesson 12: ¿Cómo es? vs ¿Cómo está?",
+        "body": "The question <code>¿Cómo es?</code> with <code>ser</code> describes lasting appearance and personality traits ('What is s/he like?'). In Lesson 12, you will contrast it with <code>¿Cómo está?</code> ('How is s/he feeling / doing?')."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Reading: Dos primas con caracteres muy diferentes",
+      "notes": [
+        "Read this short personality portrait of two cousins from Valencia, Clara and Raquel (transparent words: <code>diferentes</code> = different, <code>maravillosas</code> = wonderful).",
+        "Track consistent feminine agreement across <code>-o/-a</code> and <code>-or/-ora</code> adjectives (<code>tranquila, trabajadora, tímida, abierta, divertida, generosa, nerviosa</code>), and see how <code>un poco ..., pero muy ...</code> keeps descriptions warm and tactful."
+      ],
+      "examples": [
+        [
+          "Mis dos primas de Valencia, Clara y Raquel, tienen caracteres muy diferentes.",
+          "My two female cousins from Valencia, Clara and Raquel, have very different personalities.",
+          "",
+          ""
+        ],
+        [
+          "Clara es una persona muy tranquila, inteligente, paciente y trabajadora.",
+          "Clara is a very calm, intelligent, patient, and hard-working person.",
+          "",
+          ""
+        ],
+        [
+          "Al principio Clara es un poco tímida y bastante seria, pero no es nada antipática.",
+          "At first Clara is a bit shy and fairly serious, but she is not unfriendly at all.",
+          "",
+          ""
+        ],
+        [
+          "Raquel es muy abierta, divertida y generosa, aunque a veces es un poco nerviosa.",
+          "Raquel is very outgoing, fun, and generous, though sometimes she is a bit nervous.",
+          "",
+          ""
+        ],
+        [
+          "Clara y Raquel no son nada vagas: son dos chicas maravillosas y muy amables.",
+          "Clara and Raquel are not lazy at all: they are two wonderful and very kind girls.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Polite Softening in Spanish Descriptions",
+        "body": "In Spain, speakers rarely make harsh comments about character. To sound natural and warm, soften critical traits with <code>un poco</code> and balance them with <code>pero</code> and a positive quality: <code>Es un poco serio, pero es muy generoso</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "simpático / antipático",
+      "trabajador / vago",
+      "tranquilo / nervioso",
+      "tímido / abierto",
+      "divertido / serio",
+      "amable / inteligente",
+      "generoso / paciente",
+      "muy",
+      "bastante",
+      "un poco",
+      "no ... nada",
+      "¿Cómo es de carácter?"
+    ],
+    "gaps": [
+      {
+        "prompt": "Mi madre es muy amable y ___ (trabajador).",
+        "solution": "trabajadora",
+        "accepted": [
+          "trabajadora"
+        ],
+        "hint": "<code>-or</code> adjectives (Group 4) add <code>-a</code> in the feminine singular.",
+        "explanation": "The subject <code>mi madre</code> is feminine singular, so <code>trabajador</code> becomes <code>trabajadora</code>."
+      },
+      {
+        "prompt": "Tu sobrina es una chica muy ___ (inteligente).",
+        "solution": "inteligente",
+        "accepted": [
+          "inteligente"
+        ],
+        "hint": "Do adjectives ending in <code>-e</code> change for feminine gender?",
+        "explanation": "Group 2 adjectives ending in <code>-e</code> have the same form for masculine and feminine → <code>inteligente</code>."
+      },
+      {
+        "prompt": "Paula es ___ (a bit) tímida, pero muy divertida.",
+        "solution": "un poco",
+        "accepted": [
+          "un poco"
+        ],
+        "hint": "Recall the invariable degree modifier for 'a bit' before an adjective.",
+        "explanation": "The degree modifier <code>un poco</code> never changes to feminine before an adjective → <code>un poco tímida</code>."
+      },
+      {
+        "prompt": "El nuevo profesor no es ___ (at all) antipático; es muy paciente.",
+        "solution": "nada",
+        "accepted": [
+          "nada"
+        ],
+        "hint": "Which invariable word completes <code>no + ser + ... + adjective</code> ('not ... at all')?",
+        "explanation": "The pattern <code>no es nada + adjective</code> means 'not ... at all': <code>no es nada antipático</code>."
+      },
+      {
+        "prompt": "Mi abuelo es una persona muy ___ (tranquilo).",
+        "solution": "tranquila",
+        "accepted": [
+          "tranquila"
+        ],
+        "hint": "Which noun does the adjective agree with: <code>mi abuelo</code> or <code>una persona</code>?",
+        "explanation": "The noun <code>una persona</code> is always grammatically feminine, so the adjective matches it → <code>una persona muy tranquila</code>."
+      },
+      {
+        "prompt": "Mis primas de Valencia son bastante ___ (abierto) y generosas.",
+        "solution": "abiertas",
+        "accepted": [
+          "abiertas"
+        ],
+        "hint": "Agree <code>abierto</code> with feminine plural <code>mis primas</code>.",
+        "explanation": "<code>mis primas</code> is feminine plural, so <code>abierto</code> becomes <code>abiertas</code> (while <code>bastante</code> stays invariable!)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Sofía is a very friendly and generous friend.",
+        "solution": "Sofía es una amiga muy simpática y generosa.",
+        "accepted": [
+          "Sofía es una amiga muy simpática y generosa.",
+          "Sofía es una amiga muy generosa y simpática."
+        ],
+        "hint": "Place the feminine adjectives <code>simpática y generosa</code> AFTER the noun <code>una amiga</code>.",
+        "explanation": "Descriptive adjectives follow <code>una amiga</code> and agree in feminine singular: <code>una amiga muy simpática y generosa</code>."
+      },
+      {
+        "prompt": "My brother is intelligent, but a bit lazy.",
+        "solution": "Mi hermano es inteligente, pero un poco vago.",
+        "accepted": [
+          "Mi hermano es inteligente, pero un poco vago.",
+          "Mi hermano es inteligente, pero es un poco vago."
+        ],
+        "hint": "Use <code>pero</code> for contrast and invariable <code>un poco</code> before <code>vago</code>.",
+        "explanation": "<code>inteligente</code> (<code>-e</code> group) contrasts via <code>pero</code> with softened <code>un poco vago</code>."
+      },
+      {
+        "prompt": "My grandmother is a very calm person.",
+        "solution": "Mi abuela es una persona muy tranquila.",
+        "accepted": [
+          "Mi abuela es una persona muy tranquila."
+        ],
+        "hint": "Keep the word order <code>una persona + muy + tranquila</code>.",
+        "explanation": "The modified adjective <code>muy tranquila</code> stands after <code>una persona</code> in feminine singular."
+      },
+      {
+        "prompt": "The teacher is not unfriendly at all.",
+        "solution": "El profesor no es nada antipático.",
+        "accepted": [
+          "El profesor no es nada antipático."
+        ],
+        "hint": "Use the pattern <code>no es nada + adjective</code>.",
+        "explanation": "For 'not ... at all' before an adjective, pair <code>no</code> with invariable <code>nada</code>: <code>no es nada antipático</code>."
+      },
+      {
+        "prompt": "My parents are very hard-working and patient.",
+        "solution": "Mis padres son muy trabajadores y pacientes.",
+        "accepted": [
+          "Mis padres son muy trabajadores y pacientes.",
+          "Mis padres son muy pacientes y trabajadores."
+        ],
+        "hint": "Make <code>trabajador</code> (<code>+es</code>) and <code>paciente</code> (<code>+s</code>) plural.",
+        "explanation": "Mixed-gender <code>mis padres</code> takes masculine plural: <code>trabajadores</code> and <code>pacientes</code>."
+      },
+      {
+        "prompt": "What is your colleague like personality-wise?",
+        "solution": "¿Cómo es tu compañero de carácter?",
+        "accepted": [
+          "¿Cómo es tu compañero de carácter?",
+          "¿Cómo es tu compañero?"
+        ],
+        "hint": "Start with <code>¿Cómo es...?</code> and remember the accent marks on <code>Cómo</code> and <code>carácter</code>.",
+        "explanation": "Personality questions use <code>ser</code>: <code>¿Cómo es tu compañero de carácter?</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Personality Traits: Antonym Pairs & Core Qualities",
+      "items": [
+        {
+          "term": "simpático/a ↔ antipático/a",
+          "meaning": "friendly, nice ↔ unfriendly"
+        },
+        {
+          "term": "trabajador/a ↔ vago/a",
+          "meaning": "hard-working ↔ lazy"
+        },
+        {
+          "term": "tranquilo/a ↔ nervioso/a",
+          "meaning": "calm ↔ nervous (by nature)"
+        },
+        {
+          "term": "tímido/a ↔ abierto/a",
+          "meaning": "shy ↔ open, outgoing"
+        },
+        {
+          "term": "divertido/a ↔ serio/a",
+          "meaning": "fun ↔ serious"
+        },
+        {
+          "term": "amable · inteligente · paciente · generoso/a",
+          "meaning": "kind · intelligent · patient · generous"
+        }
+      ]
+    },
+    {
+      "title": "Degree Words & Personality Patterns",
+      "items": [
+        {
+          "term": "muy + adjective",
+          "meaning": "very (invariable)"
+        },
+        {
+          "term": "bastante + adjective",
+          "meaning": "quite, fairly (invariable before adjectives)"
+        },
+        {
+          "term": "un poco + adjective",
+          "meaning": "a bit, a little (invariable; softens criticism)"
+        },
+        {
+          "term": "no + ser + nada + adjective",
+          "meaning": "not ... at all (No es nada vago)"
+        },
+        {
+          "term": "una persona muy tranquila",
+          "meaning": "persona is always grammatically feminine!"
+        },
+        {
+          "term": "¿Cómo es (de carácter)?",
+          "meaning": "What is s/he like (personality-wise)?"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the correct option: Mi hermana es muy ___. (hard-working)",
+      "options": [
+        "trabajador",
+        "trabajadora",
+        "trabajadores",
+        "trabajadore"
+      ],
+      "answer": 1,
+      "why": "<code>-or</code> adjectives (Group 4) add <code>-a</code> in the feminine singular: <code>mi hermana</code> → <code>trabajadora</code>."
+    },
+    {
+      "prompt": "Choose the correct option: Paula es ___ tímida, pero muy divertida. (a bit)",
+      "options": [
+        "una poco",
+        "un poco",
+        "un poca",
+        "muy poco de"
+      ],
+      "answer": 1,
+      "why": "Before an adjective, <code>un poco</code> is completely invariable even with a feminine subject: <code>Paula es un poco tímida</code>."
+    },
+    {
+      "prompt": "Which adjective is the opposite of 'trabajador'?",
+      "options": [
+        "vago",
+        "serio",
+        "antipático",
+        "nervioso"
+      ],
+      "answer": 0,
+      "why": "<code>trabajador</code> (hard-working) pairs with its antonym <code>vago</code> (lazy)."
+    },
+    {
+      "prompt": "What does 'simpático/a' mean, and which word means 'handsome / pretty'?",
+      "options": [
+        "simpático = handsome/pretty; guapo = friendly",
+        "simpático = friendly/nice; guapo = handsome/pretty",
+        "simpático = shy; guapo = intelligent",
+        "simpático = serious; guapo = calm"
+      ],
+      "answer": 1,
+      "why": "<code>simpático/a</code> describes personality ('friendly, nice, likeable'), whereas physical attractiveness is <code>guapo/a</code>."
+    },
+    {
+      "prompt": "Choose the grammatically correct sentence with 'bastante':",
+      "options": [
+        "Mis compañeros son bastantes serios.",
+        "Mis compañeros son bastante serios.",
+        "Mis compañeros son bastanta serios.",
+        "Mis compañeros son un pocos serios."
+      ],
+      "answer": 1,
+      "why": "Before an adjective, <code>bastante</code> stays singular and invariable: <code>son bastante serios</code>."
+    },
+    {
+      "prompt": "Choose the correct option: Mi padre es una persona muy ___. (calm)",
+      "options": [
+        "tranquilo",
+        "tranquila",
+        "tranquilos",
+        "tranquilas"
+      ],
+      "answer": 1,
+      "why": "The adjective agrees with feminine singular <code>una persona</code>, even when describing a man → <code>tranquila</code>."
+    },
+    {
+      "prompt": "Choose the correct option: Adrián ___ vago; es muy trabajador. (not at all)",
+      "options": [
+        "es nada",
+        "no es nada",
+        "no es un poco",
+        "es no nada"
+      ],
+      "answer": 1,
+      "why": "For 'not ... at all' before an adjective, use <code>no + ser + nada + adjective</code> → <code>no es nada vago</code>."
+    }
+  ],
+  "mission": {
+    "title": "Valencia Mission: Two Personality Portraits",
+    "prompt": "Your Spanish friend in Valencia asks: <code>¿Cómo son de carácter tu mejor amigo y una persona de tu familia?</code>. Write 2 connected personality portraits (4 sentences each) and read them aloud.",
+    "criteria": [
+      "Used at least 5 different personality adjectives (including a contrast with pero, e.g., un poco tímido, pero muy generoso).",
+      "Included at least 3 different invariable degree modifiers (muy, bastante, un poco, no ... nada).",
+      "Used una persona + feminine adjective at least once and agreed all adjectives accurately (including -e or -or types).",
+      "Used ser strictly for personality traits (without estar)."
+    ]
+  }
+}

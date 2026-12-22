@@ -1,0 +1,731 @@
+{
+  "place": "Segovia, España",
+  "heroImage": "/images/cities/segovia.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Identify masculine and feminine noun gender from productive endings (<code>-o/-a</code>, <code>-ción/-sión/-dad/-tad</code>, <code>-or/-ora</code>, invariable <code>-e</code>).",
+    "Memorize and accurately use key A1 exceptions: masculine <code>el día, el mapa, el problema, el idioma, el sofá</code> and feminine <code>la mano, la foto, la moto, la persona</code>.",
+    "Form noun plurals accurately using all three rules (<code>-s</code>, <code>-es</code>, <code>-z → -ces</code>), including mixed-gender groups (<code>los amigos, los profesores</code>).",
+    "Update accent marks accurately in the plural (<code>la estación → las estaciones</code>, <code>el país → los países</code>, <code>el lápiz → los lápices</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "Noun Gender (el género) & Key A1 Exceptions",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Every Spanish noun—object, place, or person—carries masculine (el) or feminine (la) grammatical gender",
+        "altText": "Spanish plaza with street signs, books, and historic city architecture"
+      },
+      "notes": [
+        "In Spanish, every noun belongs to one of two grammatical genders: <strong>masculine</strong> (<code>masculino</code>, marked by <code>el</code>) or <strong>feminine</strong> (<code>femenino</code>, marked by <code>la</code>). Spanish has no neuter gender for nouns! Build one golden habit from day one: memorize every new noun together with <code>el</code> or <code>la</code> (we will cover the full definite vs. indefinite article system <code>el/la</code> vs. <code>un/una</code> in the very next lesson).",
+        "<strong>Productive patterns:</strong> nouns ending in <code>-o</code> (<code>el libro, el amigo, el teléfono</code>) and <code>-or</code> (<code>el profesor</code>) are usually MASCULINE, along with many consonant and <code>-e</code> nouns (<code>el hotel, el país, el café, el lápiz</code>). Nouns ending in <code>-a</code> (<code>la mesa, la amiga, la casa</code>) and nearly 100% of nouns ending in <code>-ción, -sión, -dad, -tad</code> (<code>la estación, la televisión, la ciudad, la universidad</code>) are FEMININE, along with specific consonant and <code>-e</code> nouns (<code>la calle, la luz, la clase</code>). People nouns follow <code>-o/-a</code> (<code>el amigo / la amiga</code>), <code>-or/-ora</code> (<code>el profesor / la profesora</code>), or invariable <code>-e</code> (<code>el estudiante / la estudiante</code>).",
+        "<strong>Key A1 exceptions:</strong> MASCULINE despite ending in <code>-a / -á</code> — <code>el día</code> (day), <code>el mapa</code> (map), <code>el problema</code> (problem), <code>el idioma</code> (language — Greek-origin nouns in <code>-ma</code> are generally masculine!), and <code>el sofá</code> (sofa). FEMININE despite ending in <code>-o</code> — <code>la mano</code> (hand), <code>la foto</code> (short for <code>la fotografía</code>), and <code>la moto</code> (short for <code>la motocicleta</code>). And <code>la persona</code> ('person') is <mark>ALWAYS</mark> grammatically feminine, even when referring to a man!",
+        "<em>Beginner trap to avoid:</em> never guess noun gender blindly from the final letter alone — avoid <em>*la mapa</em>, <em>*la problema</em>, <em>*la día</em>, <em>*el mano</em>, <em>*el foto</em>, or <em>*el moto</em>. Always anchor each noun with <code>el</code> or <code>la</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Pattern",
+            "Gender",
+            "Examples (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "-o",
+              "Masculine (m.)",
+              "el libro, el amigo, el teléfono",
+              "book, friend (m.), telephone"
+            ],
+            [
+              "-a",
+              "Feminine (f.)",
+              "la mesa, la amiga, la casa",
+              "table, friend (f.), house"
+            ],
+            [
+              "-ción / -sión",
+              "Feminine (f.)",
+              "la estación, la televisión",
+              "station, television"
+            ],
+            [
+              "-dad / -tad",
+              "Feminine (f.)",
+              "la ciudad, la universidad",
+              "city, university"
+            ],
+            [
+              "-or / -ora",
+              "Masc. / Fem.",
+              "el profesor / la profesora",
+              "teacher (m. / f.)"
+            ],
+            [
+              "-e (people)",
+              "Shown by el / la",
+              "el estudiante / la estudiante",
+              "student (m. / f.)"
+            ],
+            [
+              "Consonant / -e",
+              "Learn with el / la",
+              "el hotel, el país, el lápiz · la calle, la luz, la clase",
+              "hotel, country, pencil · street, light, class"
+            ]
+          ],
+          "readingColumns": [
+            2
+          ]
+        },
+        {
+          "headers": [
+            "Key Exception",
+            "Gender",
+            "Singular · Plural (ES)",
+            "Memory Hook"
+          ],
+          "rows": [
+            [
+              "el día",
+              "Masculine (m.)",
+              "el día · los días",
+              "Ends in -a, yet masculine (¡Buenos días!)"
+            ],
+            [
+              "el mapa",
+              "Masculine (m.)",
+              "el mapa · los mapas",
+              "Never 'la mapa'! Always 'el mapa'"
+            ],
+            [
+              "el problema · el idioma",
+              "Masculine (m.)",
+              "el problema · los idiomas",
+              "Greek-origin -ma nouns are masculine"
+            ],
+            [
+              "el sofá",
+              "Masculine (m.)",
+              "el sofá · los sofás",
+              "Ends in stressed -á"
+            ],
+            [
+              "la mano",
+              "Feminine (f.)",
+              "la mano · las manos",
+              "Ends in -o, yet feminine!"
+            ],
+            [
+              "la foto · la moto",
+              "Feminine (f.)",
+              "la foto · las fotos · la moto · las motos",
+              "Short for la fotografía / la motocicleta"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La ciudad es Madrid y el país es España.",
+          "The city is Madrid and the country is Spain. (-dad → f.)",
+          "",
+          "/la θjuˈðað es maˈðɾið i el paˈis es esˈpa.ɲa/"
+        ],
+        [
+          "El problema es el idioma.",
+          "The problem is the language. (Both -ma nouns are masculine!)",
+          "",
+          "/el pɾoˈβle.ma es el iˈðjo.ma/"
+        ],
+        [
+          "Es el mapa de Madrid y es la foto de Sevilla.",
+          "It is the map of Madrid and the photo of Seville. (el mapa vs la foto)",
+          "",
+          "/es el ˈma.pa ðe maˈðɾið i es la ˈfo.to ðe seˈβi.ʝa/"
+        ],
+        [
+          "Ella es la estudiante de Italia y él es el profesor.",
+          "She is the student from Italy and he is the teacher.",
+          "",
+          "/ˈe.ʝa es la es.tuˈðjan.te ðe iˈta.lja i el es el pɾo.feˈsoɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "The Core A1 Exception Set",
+        "body": "Drill these as fixed units: masculine — <code>el día, el mapa, el problema, el idioma, el sofá</code>; feminine — <code>la mano, la foto, la moto, la persona</code>. Memorizing each noun with <code>el</code> or <code>la</code> prevents 90% of beginner gender mistakes."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Plural Formation (el número): -s, -es & -z → -ces",
+      "notes": [
+        "To make a Spanish noun plural (2+ items or people), update <strong>both the noun</strong> (using one of three clean rules) <strong>and its gender marker</strong> in front of it: <code>el → los</code>, <code>la → las</code>. Unlike English 'the' (which never changes), Spanish always matches number.",
+        "<strong>Rule 1 (+ <code>-s</code>):</strong> nouns ending in a vowel (<code>-a, -e, -i, -o, -u</code> or stressed <code>-á, -é, -ó</code>) take <code>-s</code>: <code>el libro → los libros</code>, <code>la mesa → las mesas</code>, <code>el día → los días</code>, <code>la foto → las fotos</code>, <code>la moto → las motos</code>, <code>el café → los cafés</code>, <code>el sofá → los sofás</code>, <code>la calle → las calles</code>. <strong>Rule 2 (+ <code>-es</code>):</strong> nouns ending in a consonant (other than <code>-z</code>) take <code>-es</code>: <code>el hotel → los hoteles</code>, <code>la ciudad → las ciudades</code>, <code>el profesor → los profesores</code>.",
+        "<strong>Watch accent marks when adding <code>-es</code></strong> (using Lesson 02b stress rules!): nouns ending in <code>-ción / -sión</code> <mark>DROP</mark> their tilde in the plural — <code>la estación → las estaciones</code> — because <code>estaciones</code> ends in <code>-s</code> and naturally stresses the second-to-last syllable <code>-cio-</code>! Meanwhile, <code>el país → los países</code> <mark>KEEPS</mark> its tilde on <code>í</code> to separate the vowels <code>a-í</code>.",
+        "<strong>Rule 3 (<code>-z → -ces</code>):</strong> nouns ending in <code>-z</code> change <code>z</code> to <code>c</code> and add <code>-es</code>: <code>el lápiz → los lápices</code> (keeps its tilde on <code>á</code>!), <code>la luz → las luces</code>, <code>la voz → las voces</code>. Spanish spelling never allows <code>-zes</code> (<em>*lápizes, *luzes are wrong!</em>). For mixed-gender groups of people (men + women), Spanish uses the masculine plural: <code>los amigos, los profesores, los estudiantes</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ending Type",
+            "Rule",
+            "Singular (ES)",
+            "Plural (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "Vowel (-a,-e,-o,-á,-é)",
+              "+ -s",
+              "el mapa · el café · la foto",
+              "los mapas · los cafés · las fotos",
+              "maps · coffees · photos"
+            ],
+            [
+              "Consonant (not -z)",
+              "+ -es",
+              "el hotel · la ciudad · el país",
+              "los hoteles · las ciudades · los países",
+              "hotels · cities · countries"
+            ],
+            [
+              "-ción / -sión",
+              "+ -es (tilde drops!)",
+              "la estación",
+              "las estaciones",
+              "stations"
+            ],
+            [
+              "-z",
+              "-z → -ces",
+              "el lápiz · la luz",
+              "los lápices · las luces",
+              "pencils · lights"
+            ]
+          ],
+          "readingColumns": [
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Son los libros y los lápices.",
+          "They are the books and the pencils. (-s and -z → -ces)",
+          "",
+          "/son los ˈli.βɾos i los ˈla.pi.θes/"
+        ],
+        [
+          "Las estaciones y las calles de Valencia.",
+          "The stations and streets of Valencia. (No tilde on estaciones!)",
+          "",
+          "/las es.taˈθjo.nes i las ˈka.ʝes de βaˈlen.θja/"
+        ],
+        [
+          "España y Polonia son países de Europa.",
+          "Spain and Poland are countries in Europe. (países keeps its tilde!)",
+          "",
+          "/esˈpa.ɲa i poˈlo.nja son paˈi.ses de euˈɾo.pa/"
+        ],
+        [
+          "Las manos, las motos y las luces.",
+          "The hands, the motorbikes, and the lights.",
+          "",
+          "/las ˈma.nos las ˈmo.tos i las ˈlu.θes/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Spelling Watch: -z → -ces & Dropping Tildes",
+        "body": "Never write <code>los hotels</code>, <code>las estaciónes</code>, or <code>los lápizes</code>. The correct forms are <code>los hoteles</code> (<code>+ -es</code>), <code>las estaciones</code> (no tilde!), and <code>los lápices</code> (<code>-z → -ces</code> with the tilde on <code>á</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: Core Nouns by Gender & Plural",
+      "notes": [
+        "The vocabulary is split into two clean tables: <strong>Table 1</strong> covers regular nouns and people; <strong>Table 2</strong> isolates gender exceptions and <code>-z</code> nouns.",
+        "Read each row aloud in singular → plural pairs, watching Spain's interdental <code>/θ/</code> in <code>ciudad, estación, lápiz, luz</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Singular (ES)",
+            "Plural (ES)",
+            "English (EN)",
+            "Pattern + IPA"
+          ],
+          "rows": [
+            [
+              "el amigo / la amiga",
+              "los amigos / las amigas",
+              "friend (m. / f.)",
+              "-o / -a · /el aˈmi.ɣo/"
+            ],
+            [
+              "el libro / la mesa",
+              "los libros / las mesas",
+              "book / table",
+              "+ -s · /el ˈli.βɾo/ · /la ˈme.sa/"
+            ],
+            [
+              "la ciudad / el país",
+              "las ciudades / los países",
+              "city / country",
+              "+ -es (países keeps í!) · /la θjuˈðað/"
+            ],
+            [
+              "la calle / el hotel",
+              "las calles / los hoteles",
+              "street / hotel",
+              "-s / -es · /la ˈka.ʝe/ · /el oˈtel/"
+            ],
+            [
+              "el café / el teléfono",
+              "los cafés / los teléfonos",
+              "coffee, café / telephone",
+              "+ -s · /el kaˈfe/ · /el teˈle.fo.no/"
+            ],
+            [
+              "el profesor / la profesora",
+              "los profesores / las profesoras",
+              "teacher (m. / f.)",
+              "-or / -ora · /el pɾo.feˈsoɾ/"
+            ],
+            [
+              "el / la estudiante",
+              "los / las estudiantes",
+              "student (m. / f.)",
+              "invariable -e · /es.tuˈðjan.te/"
+            ],
+            [
+              "la estación / la universidad",
+              "las estaciones / las universidades",
+              "station / university",
+              "-ción drops tilde in pl.! · /es.taˈθjon/"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        },
+        {
+          "headers": [
+            "Singular (ES)",
+            "Plural (ES)",
+            "English (EN)",
+            "Exception / Rule + IPA"
+          ],
+          "rows": [
+            [
+              "el día",
+              "los días",
+              "day",
+              "m. despite -a · /el ˈdi.a/"
+            ],
+            [
+              "el mapa",
+              "los mapas",
+              "map",
+              "m. despite -a · /el ˈma.pa/"
+            ],
+            [
+              "el problema / el idioma",
+              "los problemas / los idiomas",
+              "problem / language",
+              "m. (Greek -ma) · /el pɾoˈβle.ma/"
+            ],
+            [
+              "el sofá",
+              "los sofás",
+              "sofa",
+              "m. (-á) · /el soˈfa/"
+            ],
+            [
+              "la mano / la foto / la moto",
+              "las manos / las fotos / las motos",
+              "hand / photo / motorbike",
+              "f. despite -o · /la ˈma.no/ · /la ˈfo.to/"
+            ],
+            [
+              "el lápiz / la luz",
+              "los lápices / las luces",
+              "pencil / light",
+              "-z → -ces · /el ˈla.piθ/ · /la luθ/"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Study Hack: Pair Every Noun with el / la",
+        "body": "Never write bare <code>mapa</code>, <code>foto</code>, or <code>moto</code> in your notebook. Write <code>el mapa</code>, <code>la foto</code>, and <code>la moto</code> so your brain carries the exact gender effortlessly into plurals (<code>los mapas, las fotos, las motos</code>) and upcoming lessons!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: What's on the Spanish Classroom Table?",
+      "notes": [
+        "Read this brief Madrid classroom scene. It uses only the already-taught verb <code>ser</code> (Lesson 05) plus the singular and plural nouns of this lesson — zero untaught grammar.",
+        "Spot the gender exceptions (<code>el mapa, la foto, el problema, el idioma</code>), the <code>-z → -ces</code> plural (<code>los lápices</code>), and the dropped tilde in <code>las estaciones</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Javier",
+          "target": "¡Buenos días! Yo soy Javier y ella es Carmen. Somos los profesores de la clase.",
+          "translation": "Good morning! I'm Javier and she is Carmen. We are the teachers of the class.",
+          "note": "<code>¡Buenos días!</code> (<code>el día</code> is masculine); <code>los profesores</code> is masculine plural for a mixed pair."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Hola! Yo soy Olena y ella es Sofía. Somos las estudiantes de Ucrania y Polonia.",
+          "translation": "Hello! I'm Olena and she is Sofía. We are the students from Ukraine and Poland.",
+          "note": "<code>las estudiantes</code> — two women, so feminine plural <code>las</code>."
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Bienvenidas! Mira: son los libros y los lápices de la clase.",
+          "translation": "Welcome! Look: these are the class books and pencils.",
+          "note": "<code>los libros</code> (<code>+ -s</code>) and <code>los lápices</code> (<code>-z → -ces</code>, tilde on <code>á</code> stays)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¿Y el mapa? ¿Es el mapa de Madrid?",
+          "translation": "And the map? Is it the map of Madrid?",
+          "note": "Masculine exception: <code>el mapa</code> (never <em>*la mapa</em>!)."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Sí, es el mapa de Madrid: las calles, los hoteles y las estaciones.",
+          "translation": "Yes, it's the map of Madrid: the streets, the hotels, and the stations.",
+          "note": "<code>los hoteles</code> (<code>+ -es</code>) and <code>las estaciones</code> (<code>-ción → -ciones</code> without tilde!)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Qué bien! ¿Y la foto? ¿Es Sevilla?",
+          "translation": "How nice! And the photo? Is it Seville?",
+          "note": "Feminine exception: <code>la foto</code> (from <code>la fotografía</code>)."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Sí, son las fotos de Sevilla y Valencia. Son ciudades de España.",
+          "translation": "Yes, they are the photos of Seville and Valencia. They are cities of Spain.",
+          "note": "<code>las fotos</code> (fem. pl.) and <code>ciudades</code> (<code>-dad → -dades</code>)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "El idioma español es muy bonito. ¡El problema no es el idioma!",
+          "translation": "The Spanish language is very nice. The problem isn't the language!",
+          "note": "Both Greek-origin <code>-ma</code> nouns are masculine: <code>el idioma</code>, <code>el problema</code>."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Notice Mixed-Gender Plurals",
+        "body": "Javier and Carmen are a man and a woman, so together they are <code>los profesores</code> (masculine plural). Olena and Sofía are two women, so together they are <code>las estudiantes</code> (feminine plural)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el día",
+      "el mapa",
+      "el problema",
+      "el idioma",
+      "el sofá",
+      "la mano",
+      "la foto",
+      "la moto",
+      "los hoteles",
+      "las estaciones",
+      "los países",
+      "los lápices"
+    ],
+    "gaps": [
+      {
+        "prompt": "Choose the right gender marker (el or la): Es ___ mapa de Madrid.",
+        "solution": "el",
+        "accepted": [
+          "el"
+        ],
+        "hint": "<code>mapa</code> is a core masculine exception despite ending in <code>-a</code>.",
+        "explanation": "<code>el mapa</code> is always masculine (<code>los mapas</code>) — never <em>*la mapa</em>."
+      },
+      {
+        "prompt": "Choose the right gender marker (el or la): Es ___ foto de Sevilla.",
+        "solution": "la",
+        "accepted": [
+          "la"
+        ],
+        "hint": "<code>foto</code> is short for the feminine noun <code>la fotografía</code>.",
+        "explanation": "<code>la foto</code> (just like <code>la moto</code>) is a feminine exception despite ending in <code>-o</code>."
+      },
+      {
+        "prompt": "Form the plural (consonant → + -es): el hotel → los ___",
+        "solution": "hoteles",
+        "accepted": [
+          "hoteles"
+        ],
+        "hint": "The noun ends in consonant <code>-l</code>, so add <code>-es</code>.",
+        "explanation": "By Rule 2, nouns ending in a consonant (other than <code>-z</code>) take <code>-es</code>: <code>el hotel → los hoteles</code>."
+      },
+      {
+        "prompt": "Form the plural (-ción → + -es, check the tilde!): la estación → las ___",
+        "solution": "estaciones",
+        "accepted": [
+          "estaciones"
+        ],
+        "hint": "The tilde over <code>o</code> drops in plural <code>-ciones</code>!",
+        "explanation": "<code>la estación → las estaciones</code>: ending in <code>-s</code> with second-to-last stress <code>-cio-</code>, no tilde is needed."
+      },
+      {
+        "prompt": "Form the plural (-z → -ces, check the tilde!): el lápiz → los ___",
+        "solution": "lápices",
+        "accepted": [
+          "lápices"
+        ],
+        "hint": "Change <code>-z</code> to <code>-ces</code> and keep the tilde on <code>á</code>.",
+        "explanation": "By Rule 3, <code>-z</code> always becomes <code>-ces</code>: <code>el lápiz → los lápices</code> (the tilde on <code>á</code> stays)."
+      },
+      {
+        "prompt": "Form the plural (watch the tilde on í!): el país → los ___",
+        "solution": "países",
+        "accepted": [
+          "países"
+        ],
+        "hint": "Add <code>-es</code> and keep the tilde on <code>í</code> separating <code>a-í</code>.",
+        "explanation": "<code>el país → los países</code> keeps its written accent on <code>í</code> in the plural."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "The map and the photo",
+        "solution": "El mapa y la foto",
+        "accepted": [
+          "el mapa y la foto",
+          "El mapa y la foto."
+        ],
+        "hint": "Two core exceptions: masculine <code>el mapa</code> and feminine <code>la foto</code>.",
+        "explanation": "<code>El mapa y la foto</code> contrasts a masculine <code>-a</code> exception with a feminine <code>-o</code> exception."
+      },
+      {
+        "prompt": "The problem and the language",
+        "solution": "El problema y el idioma",
+        "accepted": [
+          "el problema y el idioma",
+          "El problema y el idioma."
+        ],
+        "hint": "Both are Greek-origin <code>-ma</code> nouns (masculine!).",
+        "explanation": "<code>El problema</code> and <code>el idioma</code> are both masculine despite ending in <code>-a</code>."
+      },
+      {
+        "prompt": "The hands and the motorbikes",
+        "solution": "Las manos y las motos",
+        "accepted": [
+          "las manos y las motos",
+          "Las manos y las motos."
+        ],
+        "hint": "Both are feminine <code>-o</code> exceptions (<code>la mano</code>, <code>la moto</code>) in the plural.",
+        "explanation": "In the plural, both feminine exceptions take <code>las</code> and add <code>-s</code>: <code>Las manos y las motos</code>."
+      },
+      {
+        "prompt": "The hotels and the cities",
+        "solution": "Los hoteles y las ciudades",
+        "accepted": [
+          "los hoteles y las ciudades",
+          "Los hoteles y las ciudades."
+        ],
+        "hint": "Both end in a consonant → add <code>-es</code>; <code>ciudad</code> (<code>-dad</code>) is feminine.",
+        "explanation": "<code>el hotel → los hoteles</code> (m.) and <code>la ciudad → las ciudades</code> (f., suffix <code>-dad</code>)."
+      },
+      {
+        "prompt": "The pencils and the lights",
+        "solution": "Los lápices y las luces",
+        "accepted": [
+          "los lápices y las luces",
+          "Los lápices y las luces."
+        ],
+        "hint": "Both <code>-z</code> nouns (<code>el lápiz</code>, <code>la luz</code>) change <code>-z → -ces</code>.",
+        "explanation": "<code>el lápiz → los lápices</code> (keeping the tilde on <code>á</code>) and <code>la luz → las luces</code> (feminine)."
+      },
+      {
+        "prompt": "The stations and the streets of Madrid.",
+        "solution": "Las estaciones y las calles de Madrid.",
+        "accepted": [
+          "Las estaciones y las calles de Madrid",
+          "las estaciones y las calles de Madrid."
+        ],
+        "hint": "<code>la estación → las estaciones</code> (no tilde!) and <code>la calle → las calles</code>.",
+        "explanation": "<code>estaciones</code> drops its tilde in the plural, and both feminine nouns take <code>las</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Gender Patterns & Key A1 Exceptions",
+      "items": [
+        {
+          "term": "-o (m.) / -a (f.)",
+          "meaning": "core pattern: el libro, el amigo · la mesa, la amiga"
+        },
+        {
+          "term": "-ción / -sión / -dad / -tad (f.)",
+          "meaning": "feminine suffixes: la estación, la televisión, la ciudad, la universidad"
+        },
+        {
+          "term": "-or / -ora · invariable -e",
+          "meaning": "el profesor / la profesora · el / la estudiante"
+        },
+        {
+          "term": "el día · el mapa · el sofá",
+          "meaning": "masculine despite -a / -á (day, map, sofa)"
+        },
+        {
+          "term": "el problema · el idioma",
+          "meaning": "masculine Greek -ma nouns (problem, language)"
+        },
+        {
+          "term": "la mano · la foto · la moto",
+          "meaning": "feminine despite -o (hand, photo, motorbike)"
+        },
+        {
+          "term": "la persona",
+          "meaning": "person (always grammatically feminine!)"
+        }
+      ]
+    },
+    {
+      "title": "Three Plural Rules (-s, -es, -z → -ces)",
+      "items": [
+        {
+          "term": "el libro → los libros · la foto → las fotos",
+          "meaning": "vowel ending → + -s"
+        },
+        {
+          "term": "el hotel → los hoteles · la ciudad → las ciudades",
+          "meaning": "consonant ending → + -es"
+        },
+        {
+          "term": "la estación → las estaciones",
+          "meaning": "-ción → -ciones (tilde DROPS!)"
+        },
+        {
+          "term": "el país → los países",
+          "meaning": "+ -es (tilde on í STAYS!)"
+        },
+        {
+          "term": "el lápiz → los lápices · la luz → las luces",
+          "meaning": "-z → -ces (never -zes!)"
+        },
+        {
+          "term": "los profesores · los amigos",
+          "meaning": "mixed-gender groups use masculine plural"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the correct gender for 'problema':",
+      "options": [
+        "la problema",
+        "el problema",
+        "las problema",
+        "los problema"
+      ],
+      "answer": 1,
+      "why": "<code>el problema</code> is a classic masculine exception (Greek-origin <code>-ma</code> noun) despite ending in <code>-a</code>."
+    },
+    {
+      "prompt": "Choose the correct gender for 'mano':",
+      "options": [
+        "el mano",
+        "los mano",
+        "la mano",
+        "las mano"
+      ],
+      "answer": 2,
+      "why": "<code>la mano</code> is a key feminine exception ending in <code>-o</code> (plural: <code>las manos</code>)."
+    },
+    {
+      "prompt": "Which Spanish word is FEMININE (-dad suffix)?",
+      "options": [
+        "el país",
+        "el mapa",
+        "la ciudad",
+        "el sofá"
+      ],
+      "answer": 2,
+      "why": "Nouns ending in <code>-dad</code> (<code>la ciudad, la universidad</code>) are feminine; all other options are masculine."
+    },
+    {
+      "prompt": "Why are 'la foto' and 'la moto' feminine even though they end in -o?",
+      "options": [
+        "Because all four-letter nouns in Spanish are feminine",
+        "Because they are shortened forms of feminine nouns la fotografía and la motocicleta",
+        "Because object gender in Spanish is optional",
+        "Because they come from Greek -ma nouns"
+      ],
+      "answer": 1,
+      "why": "Shortened nouns keep the gender of the full word: <code>la fotografía → la foto</code>, <code>la motocicleta → la moto</code>."
+    },
+    {
+      "prompt": "Choose the correct plural of 'el lápiz':",
+      "options": [
+        "los lápizs",
+        "los lápizes",
+        "los lápices",
+        "las lápices"
+      ],
+      "answer": 2,
+      "why": "Nouns ending in <code>-z</code> change to <code>-ces</code> while keeping the tilde on <code>á</code> and masculine gender: <code>los lápices</code>."
+    },
+    {
+      "prompt": "Choose the correct plural of 'la estación':",
+      "options": [
+        "las estacións",
+        "las estaciónes",
+        "las estaciones",
+        "los estaciones"
+      ],
+      "answer": 2,
+      "why": "After consonant <code>-n</code>, add <code>-es</code> and drop the tilde under standard stress rules: <code>las estaciones</code>."
+    },
+    {
+      "prompt": "Choose the correct plural of 'el país':",
+      "options": [
+        "los países",
+        "los paíss",
+        "los paises",
+        "las países"
+      ],
+      "answer": 0,
+      "why": "Add <code>-es</code> to <code>el país</code> and keep the tilde on <code>í</code>: <code>los países</code>."
+    }
+  ],
+  "mission": {
+    "title": "Spanish Classroom Inventory: 6 Singular → Plural Pairs",
+    "prompt": "<p>Write a short classroom and city inventory in Spanish (and read it aloud!), listing <strong>6 singular → plural pairs</strong> with accurate gender:</p><ol><li>one regular <code>-o</code> noun and one regular <code>-a</code> noun (e.g., <code>el libro → los libros</code>)</li><li>one masculine exception ending in <code>-a / -ma</code> (<code>el mapa</code>, <code>el día</code>, <code>el problema</code>, or <code>el idioma</code>)</li><li>one feminine exception ending in <code>-o</code> (<code>la mano</code>, <code>la foto</code>, or <code>la moto</code>)</li><li>one consonant noun taking <code>+ -es</code> (<code>el hotel</code>, <code>la ciudad</code>, or <code>el país</code>)</li><li>one <code>-ción</code> noun dropping its tilde (<code>la estación → las estaciones</code>)</li><li>one <code>-z</code> noun using <code>-z → -ces</code> (<code>el lápiz</code> or <code>la luz</code>).</li></ol>",
+    "criteria": [
+      "All 6 pairs show accurate grammatical gender (el / la in singular and los / las in plural).",
+      "Key A1 exceptions (el mapa / el problema / el día / la foto / la moto / la mano) are used without gender errors.",
+      "All three plural rules (-s, -es, -z → -ces) are applied accurately.",
+      "Plural accent marks are exact (las estaciones without tilde; los países and los lápices keeping their tilde)."
+    ]
+  }
+}

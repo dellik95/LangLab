@@ -1,0 +1,627 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Описувати характер людини у відповідь на запитання <code>¿Cómo es (de carácter)?</code> / <code>¿Cómo son?</code> за допомогою дієслова <code>ser</code>.",
+    "Вільно використовувати 14 базових прикметників характеру, згрупованих у пари антонімів, і правильно узгоджувати їх за родом і числом.",
+    "Підсилювати або м’яко пом’якшувати опис незмінними словами ступеня: <code>muy</code>, <code>bastante</code>, <code>un poco</code> та <code>no ... nada</code>.",
+    "Уникати хибного друга <code>simpático</code> (приємний за характером, а не гарний) і правильно узгоджувати прикметники зі словом <code>una persona</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "Опис характеру через ¿Cómo es…? і слова ступеня (muy, bastante, un poco, nada)",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-latin-plaza-chat.webp",
+        "caption": "У Валенсії друзі обговорюють характер колег і близьких за чашкою кави.",
+        "altText": "Друзі спілкуються на сонячній площі в іспанському місті"
+      },
+      "notes": [
+        "Щоб запитати про характер людини, в іспанській мові також використовують дієслово <code>ser</code>: <code>¿Cómo es tu amigo?</code> або уточнювальне <code>¿Cómo es de carácter?</code> (Який він за характером?). У відповіді поєднуємо <code>ser</code> + слово ступеня + прикметник характеру: <code>Mi compañera es muy simpática y bastante abierta</code>.",
+        "Перед прикметниками працюють 4 <strong>повністю незмінні</strong> слова ступеня: <code>muy</code> (дуже), <code>bastante</code> (досить, доволі), <code>un poco</code> (трохи — ідеально пом’якшує менш приємні риси: <code>un poco serio</code>, <code>un poco tímida</code>) та <code>no ... nada</code> (зовсім не: <code>No es nada antipático</code>, <code>No soy nada vago</code>).",
+        "Запам’ятайте головне правило незмінності: слова ступеня <mark>НІКОЛИ</mark> не змінюються за родом чи числом перед прикметником! Правильно: <code>Paula es un poco tímida</code> (ніколи <code>*una poco tímida</code>), <code>Mis amigos son bastante serios</code> (ніколи <code>*bastantes serios</code>), <code>Clara no es nada vaga</code>.",
+        "Зверніть увагу на дві важливі тонкощі: 1) іменник <code>una persona</code> завжди жіночого роду, навіть якщо йдеться про чоловіка (<code>Mi padre es una persona muy tranquila y generosa</code>); 2) хибний друг <code>simpático/a</code> описує характер («приємний, доброзичливий»), тоді як зовнішню красу передає <code>guapo/a</code> з Уроку 11a."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Слово ступеня",
+            "Значення",
+            "Особливість уживання",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "muy + прикметник",
+              "дуже",
+              "незмінне; сильне підсилення",
+              "Mi madre es muy amable y trabajadora."
+            ],
+            [
+              "bastante + прикметник",
+              "досить, доволі",
+              "незмінне перед прикметником (не bastantes!)",
+              "Mis primos son bastante abiertos."
+            ],
+            [
+              "un poco + прикметник",
+              "трохи",
+              "незмінне (не una poco!); пом’якшує критику",
+              "Mi hermana es un poco tímida, pero muy divertida."
+            ],
+            [
+              "no + ser + nada + прикметник",
+              "зовсім не",
+              "незмінне; повне заперечення риси",
+              "El profesor no es nada antipático."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Cómo es tu nuevo compañero de carácter? — Es muy simpático y generoso.",
+          "Який твій новий колега за характером? — Він дуже приємний і щедрий.",
+          "",
+          ""
+        ],
+        [
+          "Nuestro primo es un poco tímido, pero es muy divertido.",
+          "Наш двоюрідний брат трохи сором’язливий, але дуже веселий.",
+          "",
+          ""
+        ],
+        [
+          "Mi padre es una persona bastante tranquila y nada nerviosa.",
+          "Мій тато — досить спокійна й зовсім не нервова людина.",
+          "",
+          ""
+        ],
+        [
+          "Mis compañeras de piso son muy trabajadoras; no son nada vagas.",
+          "Мої сусідки по квартирі дуже працьовиті; вони зовсім не ліниві.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Три пастки в описі характеру",
+        "body": "1) <code>un poco</code> і <code>bastante</code> перед прикметниками <strong>НЕ змінюються</strong> (<code>un poco tímida</code>, <code>bastante serios</code>); 2) <code>una persona</code> завжди вимагає жіночих прикметників (<code>Mi abuelo es una persona tranquila</code>); 3) <code>simpático/a</code> = приємний у спілкуванні, а НЕ гарний на вигляд!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник характеру: пари антонімів та ключові позитивні риси",
+      "notes": [
+        "Найкраще вчити прикметники характеру парами антонімів (Таблиця 1) — так мозок одразу пов’язує протилежності й швидше підбирає контраст через <code>pero</code>.",
+        "У Таблиці 2 зібрано 4 високочастотні позитивні риси. Зверніть увагу, що прикметники на <code>-e</code> (<code>amable, inteligente, paciente</code>) не змінюються за родом (Група 2 з Уроку 11a), а <code>trabajador / trabajadora</code> належить до Групи 4 (<code>-or / -ora</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Español",
+            "Українська",
+            "Антонім",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "simpático / simpática",
+              "приємний, доброзичливий",
+              "antipático/a",
+              "[simˈpatiko / -ka]",
+              "Nuestros vecinos son muy simpáticos."
+            ],
+            [
+              "antipático / antipática",
+              "неприємний, недружелюбний",
+              "simpático/a",
+              "[antiˈpatiko / -ka]",
+              "El señor no es nada antipático."
+            ],
+            [
+              "trabajador / trabajadora",
+              "працьовитий / працьовита",
+              "vago/a",
+              "[tɾaβaxaˈðoɾ / -ˈðoɾa]",
+              "Mis padres son muy trabajadores."
+            ],
+            [
+              "vago / vaga",
+              "лінивий / лінива",
+              "trabajador/a",
+              "[ˈbaɣo / ˈbaɣa]",
+              "Mi hermano es inteligente, pero un poco vago."
+            ],
+            [
+              "tranquilo / tranquila",
+              "спокійний / спокійна",
+              "nervioso/a",
+              "[tɾaŋˈkilo / -la]",
+              "Mi abuela es una mujer muy tranquila."
+            ],
+            [
+              "nervioso / nerviosa",
+              "нервовий (за характером)",
+              "tranquilo/a",
+              "[neɾˈβjoso / -sa]",
+              "Soy una persona un poco nerviosa."
+            ],
+            [
+              "tímido / tímida",
+              "сором’язливий / сором’язлива",
+              "abierto/a",
+              "[ˈtimiðo / -ða]",
+              "Mi sobrina es un poco tímida."
+            ],
+            [
+              "abierto / abierta",
+              "відкритий, товариський",
+              "tímido/a",
+              "[aˈβjeɾto / -ta]",
+              "Los españoles son personas muy abiertas."
+            ],
+            [
+              "divertido / divertida",
+              "веселий, цікавий у спілкуванні",
+              "serio/a",
+              "[diβeɾˈtiðo / -ða]",
+              "Lucía es muy abierta y divertida."
+            ],
+            [
+              "serio / seria",
+              "серйозний / серйозна",
+              "divertido/a",
+              "[ˈseɾjo / ˈseɾja]",
+              "Mi tío es un poco serio, pero muy generoso."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        },
+        {
+          "headers": [
+            "Ключова позитивна риса",
+            "Українська",
+            "Тип узгодження",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "amable (мн. amables)",
+              "люб’язний, привітний",
+              "2 (-e)",
+              "[aˈmaβle / aˈmaβles]",
+              "Tu compañera de piso es muy amable."
+            ],
+            [
+              "inteligente (мн. inteligentes)",
+              "розумний",
+              "2 (-e)",
+              "[inteliˈxente / -tes]",
+              "Es una estudiante muy inteligente."
+            ],
+            [
+              "generoso / generosa",
+              "щедрий / щедра",
+              "1 (-o/-a)",
+              "[xeneˈɾoso / -sa]",
+              "Sofía es una amiga muy generosa."
+            ],
+            [
+              "paciente (мн. pacientes)",
+              "терплячий / терпляча",
+              "2 (-e)",
+              "[paˈθjente / -tes]",
+              "Nuestra profesora es muy paciente."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Хибний друг: simpático проти guapo",
+        "body": "<code>simpático/a</code> завжди означає <strong>приємний, доброзичливий характер</strong>. Якщо хочете похвалити зовнішність («гарний, привабливий»), поверніться до <code>guapo/a</code> з Уроку 11a."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: ¿Y cómo es de carácter? (А який він за характером?)",
+      "notes": [
+        "Продовження розмови Дарини й Марти у Валенсії: дізнавшись про зовнішність колеги Адріана в Уроці 11a, Дарина розпитує про характер Адріана та його сестри-близнючки Лусії (<code>Al principio</code> — спочатку).",
+        "Простежте за всіма чотирма словами ступеня в природному діалозі: <code>muy</code>, <code>bastante</code>, <code>un poco</code> і <code>no es nada</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Daryna",
+          "target": "¿Y cómo es Adrián de carácter? ¿Es simpático?",
+          "translation": "А який Адріан за характером? Він приємний?",
+          "note": "<code>¿Cómo es ... de carácter?</code>"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sí, es muy simpático y amable. Al principio es un poco tímido y serio, pero no es nada antipático.",
+          "translation": "Так, він дуже приємний і привітний. Спочатку він трохи сором’язливий і серйозний, але зовсім не неприємний.",
+          "note": "<code>muy</code>, <code>un poco</code> і <code>no es nada</code> в одній репліці"
+        },
+        {
+          "speaker": "Daryna",
+          "target": "¿Y en la oficina? ¿Es una persona tranquila?",
+          "translation": "А в офісі? Він спокійна людина?",
+          "note": "<code>una persona tranquila</code> — жіночий рід навіть для чоловіка"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sí, es bastante tranquilo y paciente. Además, es muy inteligente y trabajador; no es nada vago.",
+          "translation": "Так, він досить спокійний і терплячий. Крім того, він дуже розумний і працьовитий; він зовсім не лінивий.",
+          "note": "<code>bastante</code> + <code>trabajador</code> проти <code>no es nada vago</code>"
+        },
+        {
+          "speaker": "Daryna",
+          "target": "¡Qué bien! ¿Y su hermana gemela, Lucía, es parecida?",
+          "translation": "Як чудово! А його сестра-близнючка Лусія схожа за характером?",
+          "note": "<code>parecida</code> — схожа"
+        },
+        {
+          "speaker": "Marta",
+          "target": "No, Lucía es diferente: es muy abierta, divertida y generosa, pero un poco nerviosa.",
+          "translation": "Ні, Лусія інша: вона дуже відкрита, весела й щедра, але трохи нервова.",
+          "note": "жіноче узгодження: <code>abierta, divertida, generosa, nerviosa</code>"
+        },
+        {
+          "speaker": "Daryna",
+          "target": "¡Son dos personas muy interesantes!",
+          "translation": "Вони двоє дуже цікавих людей!",
+          "note": "<code>personas</code> — множина, <code>interesantes</code> на <code>-e</code>"
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Місток до Уроку 12: ¿Cómo es? проти ¿Cómo está?",
+        "body": "Запитання <code>¿Cómo es?</code> із дієсловом <code>ser</code> описує постійні риси зовнішності й характеру («Який він? Яка вона?»). В Уроці 12 ви порівняєте його з <code>¿Cómo está?</code> (про настрій і самопочуття)."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Читання: Dos primas con caracteres muy diferentes",
+      "notes": [
+        "Прочитайте короткий портрет характерів двох двоюрідних сестер із Валенсії — Клари й Ракель (прозорі слова: <code>diferentes</code> — різні, <code>maravillosas</code> — чудові).",
+        "Зверніть увагу на послідовне жіноче узгодження прикметників на <code>-o/-a</code> та <code>-or/-ora</code> (<code>tranquila, trabajadora, tímida, abierta, divertida, generosa, nerviosa</code>) та на те, як конструкція <code>un poco ..., pero muy ...</code> робить опис делікатним і дружнім."
+      ],
+      "examples": [
+        [
+          "Mis dos primas de Valencia, Clara y Raquel, tienen caracteres muy diferentes.",
+          "У моїх двох двоюрідних сестер із Валенсії, Клари й Ракель, дуже різні характери.",
+          "",
+          ""
+        ],
+        [
+          "Clara es una persona muy tranquila, inteligente, paciente y trabajadora.",
+          "Клара — дуже спокійна, розумна, терпляча й працьовита людина.",
+          "",
+          ""
+        ],
+        [
+          "Al principio Clara es un poco tímida y bastante seria, pero no es nada antipática.",
+          "Спочатку Клара трохи сором’язлива й досить серйозна, але вона зовсім не неприємна.",
+          "",
+          ""
+        ],
+        [
+          "Raquel es muy abierta, divertida y generosa, aunque a veces es un poco nerviosa.",
+          "Ракель дуже відкрита, весела й щедра, хоча іноді трохи нервова.",
+          "",
+          ""
+        ],
+        [
+          "Clara y Raquel no son nada vagas: son dos chicas maravillosas y muy amables.",
+          "Клара й Ракель зовсім не ліниві: вони дві чудові й дуже привітні дівчини.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Делікатність описів в Іспанії",
+        "body": "В Іспанії рідко дають різкі оцінки характеру. Щоб звучати природно й доброзичливо, пом’якшуйте критичну рису словом <code>un poco</code> і врівноважуйте її позитивом через <code>pero</code>: <code>Es un poco serio, pero es muy generoso</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "simpático / antipático",
+      "trabajador / vago",
+      "tranquilo / nervioso",
+      "tímido / abierto",
+      "divertido / serio",
+      "amable / inteligente",
+      "generoso / paciente",
+      "muy",
+      "bastante",
+      "un poco",
+      "no ... nada",
+      "¿Cómo es de carácter?"
+    ],
+    "gaps": [
+      {
+        "prompt": "Mi madre es muy amable y ___ (trabajador).",
+        "solution": "trabajadora",
+        "accepted": [
+          "trabajadora"
+        ],
+        "hint": "Прикметники на <code>-or</code> (Група 4) додають <code>-a</code> у жіночому роді однини.",
+        "explanation": "Підмет <code>mi madre</code> — жіночий рід однини, тому <code>trabajador</code> перетворюється на <code>trabajadora</code>."
+      },
+      {
+        "prompt": "Tu sobrina es una chica muy ___ (inteligente).",
+        "solution": "inteligente",
+        "accepted": [
+          "inteligente"
+        ],
+        "hint": "Чи змінюються прикметники на <code>-e</code> за родом?",
+        "explanation": "Прикметники Групи 2 на <code>-e</code> мають однакову форму для чоловічого й жіночого роду → <code>inteligente</code>."
+      },
+      {
+        "prompt": "Paula es ___ (трохи) tímida, pero muy divertida.",
+        "solution": "un poco",
+        "accepted": [
+          "un poco"
+        ],
+        "hint": "Згадайте незмінне слово ступеня для «трохи» перед прикметником.",
+        "explanation": "Слово ступеня <code>un poco</code> ніколи не змінюється на жіночий рід перед прикметником → <code>un poco tímida</code>."
+      },
+      {
+        "prompt": "El nuevo profesor no es ___ (зовсім) antipático; es muy paciente.",
+        "solution": "nada",
+        "accepted": [
+          "nada"
+        ],
+        "hint": "Яке незмінне слово доповнює формулу <code>no + ser + ... + прикметник</code> («зовсім не»)?",
+        "explanation": "Конструкція <code>no es nada + прикметник</code> означає «зовсім не»: <code>no es nada antipático</code>."
+      },
+      {
+        "prompt": "Mi abuelo es una persona muy ___ (tranquilo).",
+        "solution": "tranquila",
+        "accepted": [
+          "tranquila"
+        ],
+        "hint": "З яким іменником узгоджується прикметник: із <code>mi abuelo</code> чи з <code>una persona</code>?",
+        "explanation": "Іменник <code>una persona</code> завжди жіночого роду, тому прикметник узгоджується саме з ним → <code>una persona muy tranquila</code>."
+      },
+      {
+        "prompt": "Mis primas de Valencia son bastante ___ (abierto) y generosas.",
+        "solution": "abiertas",
+        "accepted": [
+          "abiertas"
+        ],
+        "hint": "Узгодьте <code>abierto</code> із жіночою множиною <code>mis primas</code>.",
+        "explanation": "<code>mis primas</code> — жіночий рід множини, тому <code>abierto</code> стає <code>abiertas</code> (а <code>bastante</code> лишається незмінним!)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Софія — дуже приємна й щедра подруга.",
+        "solution": "Sofía es una amiga muy simpática y generosa.",
+        "accepted": [
+          "Sofía es una amiga muy simpática y generosa.",
+          "Sofía es una amiga muy generosa y simpática."
+        ],
+        "hint": "Поставте прикметники <code>simpática y generosa</code> ПІСЛЯ іменника <code>una amiga</code>.",
+        "explanation": "Описові прикметники стоять після іменника <code>una amiga</code> й узгоджуються в жіночому роді однини: <code>una amiga muy simpática y generosa</code>."
+      },
+      {
+        "prompt": "Мій брат розумний, але трохи лінивий.",
+        "solution": "Mi hermano es inteligente, pero un poco vago.",
+        "accepted": [
+          "Mi hermano es inteligente, pero un poco vago.",
+          "Mi hermano es inteligente, pero es un poco vago."
+        ],
+        "hint": "Використайте <code>pero</code> для контрасту та незмінне <code>un poco</code> перед <code>vago</code>.",
+        "explanation": "<code>inteligente</code> (на <code>-e</code>) поєднується через <code>pero</code> з пом’якшеною рисою <code>un poco vago</code>."
+      },
+      {
+        "prompt": "Моя бабуся — дуже спокійна людина.",
+        "solution": "Mi abuela es una persona muy tranquila.",
+        "accepted": [
+          "Mi abuela es una persona muy tranquila."
+        ],
+        "hint": "Не забудьте порядок слів: <code>una persona + muy + tranquila</code>.",
+        "explanation": "Прикметник зі словом ступеня <code>muy tranquila</code> стоїть після <code>una persona</code> у жіночому роді однини."
+      },
+      {
+        "prompt": "Учитель зовсім не неприємний.",
+        "solution": "El profesor no es nada antipático.",
+        "accepted": [
+          "El profesor no es nada antipático."
+        ],
+        "hint": "Використайте формулу <code>no es nada + прикметник</code>.",
+        "explanation": "Для значення «зовсім не» перед прикметником уживаємо незмінне <code>nada</code> разом із <code>no</code>: <code>no es nada antipático</code>."
+      },
+      {
+        "prompt": "Мої батьки дуже працьовиті й терплячі.",
+        "solution": "Mis padres son muy trabajadores y pacientes.",
+        "accepted": [
+          "Mis padres son muy trabajadores y pacientes.",
+          "Mis padres son muy pacientes y trabajadores."
+        ],
+        "hint": "Поставте <code>trabajador</code> (<code>+es</code>) і <code>paciente</code> (<code>+s</code>) у множину.",
+        "explanation": "Змішана група <code>mis padres</code> вимагає чоловічої множини: <code>trabajadores</code> і <code>pacientes</code>."
+      },
+      {
+        "prompt": "Який твій колега за характером?",
+        "solution": "¿Cómo es tu compañero de carácter?",
+        "accepted": [
+          "¿Cómo es tu compañero de carácter?",
+          "¿Cómo es tu compañero?"
+        ],
+        "hint": "Почніть із <code>¿Cómo es...?</code> і не забудьте тильду в <code>Cómo</code> та <code>carácter</code>.",
+        "explanation": "Запитання про характер будується з дієсловом <code>ser</code>: <code>¿Cómo es tu compañero de carácter?</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Риси характеру: пари антонімів і позитивні риси",
+      "items": [
+        {
+          "term": "simpático/a ↔ antipático/a",
+          "meaning": "приємний, доброзичливий ↔ неприємний"
+        },
+        {
+          "term": "trabajador/a ↔ vago/a",
+          "meaning": "працьовитий ↔ лінивий"
+        },
+        {
+          "term": "tranquilo/a ↔ nervioso/a",
+          "meaning": "спокійний ↔ нервовий (за характером)"
+        },
+        {
+          "term": "tímido/a ↔ abierto/a",
+          "meaning": "сором’язливий ↔ відкритий, товариський"
+        },
+        {
+          "term": "divertido/a ↔ serio/a",
+          "meaning": "веселий ↔ серйозний"
+        },
+        {
+          "term": "amable · inteligente · paciente · generoso/a",
+          "meaning": "привітний · розумний · терплячий · щедрий"
+        }
+      ]
+    },
+    {
+      "title": "Слова ступеня та формули опису характеру",
+      "items": [
+        {
+          "term": "muy + прикметник",
+          "meaning": "дуже (незмінне)"
+        },
+        {
+          "term": "bastante + прикметник",
+          "meaning": "досить, доволі (незмінне перед прикметником)"
+        },
+        {
+          "term": "un poco + прикметник",
+          "meaning": "трохи (незмінне; пом’якшує критику)"
+        },
+        {
+          "term": "no + ser + nada + прикметник",
+          "meaning": "зовсім не (No es nada vago)"
+        },
+        {
+          "term": "una persona muy tranquila",
+          "meaning": "слово persona завжди жіночого роду!"
+        },
+        {
+          "term": "¿Cómo es (de carácter)?",
+          "meaning": "Який він / яка вона (за характером)?"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильний варіант: Mi hermana es muy ___. (працьовита)",
+      "options": [
+        "trabajador",
+        "trabajadora",
+        "trabajadores",
+        "trabajadore"
+      ],
+      "answer": 1,
+      "why": "Прикметники на <code>-or</code> (Група 4) додають <code>-a</code> у жіночому роді однини: <code>mi hermana</code> → <code>trabajadora</code>."
+    },
+    {
+      "prompt": "Оберіть правильний варіант: Paula es ___ tímida, pero muy divertida. (трохи)",
+      "options": [
+        "una poco",
+        "un poco",
+        "un poca",
+        "muy poco de"
+      ],
+      "answer": 1,
+      "why": "Слово ступеня <code>un poco</code> перед прикметником абсолютно незмінне навіть із жіночим підметом: <code>Paula es un poco tímida</code>."
+    },
+    {
+      "prompt": "Який прикметник є антонімом до «trabajador»?",
+      "options": [
+        "vago",
+        "serio",
+        "antipático",
+        "nervioso"
+      ],
+      "answer": 0,
+      "why": "<code>trabajador</code> (працьовитий) утворює пару антонімів із <code>vago</code> (лінивий)."
+    },
+    {
+      "prompt": "Що означає іспанський прикметник «simpático/a» і яким словом передають «гарний на вигляд»?",
+      "options": [
+        "simpático = гарний на вигляд; guapo = приємний",
+        "simpático = приємний, доброзичливий; guapo = гарний на вигляд",
+        "simpático = сором’язливий; guapo = розумний",
+        "simpático = серйозний; guapo = спокійний"
+      ],
+      "answer": 1,
+      "why": "<code>simpático/a</code> описує характер («приємний, доброзичливий»), а зовнішню привабливість передає <code>guapo/a</code>."
+    },
+    {
+      "prompt": "Оберіть граматично правильне речення зі словом «bastante»:",
+      "options": [
+        "Mis compañeros son bastantes serios.",
+        "Mis compañeros son bastante serios.",
+        "Mis compañeros son bastanta serios.",
+        "Mis compañeros son un pocos serios."
+      ],
+      "answer": 1,
+      "why": "Перед прикметником слово ступеня <code>bastante</code> завжди лишається в однині (незмінне): <code>son bastante serios</code>."
+    },
+    {
+      "prompt": "Оберіть правильний варіант: Mi padre es una persona muy ___. (спокійний)",
+      "options": [
+        "tranquilo",
+        "tranquila",
+        "tranquilos",
+        "tranquilas"
+      ],
+      "answer": 1,
+      "why": "Прикметник узгоджується з іменником <code>una persona</code> (жіночий рід однини), навіть коли йдеться про чоловіка → <code>tranquila</code>."
+    },
+    {
+      "prompt": "Оберіть правильний варіант: Adrián ___ vago; es muy trabajador. (зовсім не)",
+      "options": [
+        "es nada",
+        "no es nada",
+        "no es un poco",
+        "es no nada"
+      ],
+      "answer": 1,
+      "why": "Для значення «зовсім не» перед прикметником вживається формула <code>no + ser + nada + прикметник</code> → <code>no es nada vago</code>."
+    }
+  ],
+  "mission": {
+    "title": "Місія у Валенсії: два портрети характерів",
+    "prompt": "Ваш друг із Валенсії питає: <code>¿Cómo son de carácter tu mejor amigo y una persona de tu familia?</code>. Напишіть 2 зв’язні описи характеру (по 4 речення кожен) і прочитайте їх уголос.",
+    "criteria": [
+      "Використано щонайменше 5 різних прикметників характеру (у тому числі контраст через pero, наприклад un poco tímido, pero muy generoso).",
+      "Включено щонайменше 3 різні незмінні слова ступеня (muy, bastante, un poco, no ... nada).",
+      "Ужито хоча б один раз конструкцію una persona + прикметник у жіночому роді та узгоджено всі прикметники (включно з типами -e або -or).",
+      "Використано лише дієслово ser для характеру (без estar)."
+    ]
+  }
+}

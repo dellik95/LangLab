@@ -1,0 +1,742 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Узгоджувати прикметники всіх 4 груп (<code>-o/-a</code>, <code>-e</code>, приголосний, <code>-or/-ora</code>) за родом і числом іменника, включно зі змішаними групами.",
+    "Ставити описовий прикметник після іменника (<code>un chico alto</code>, <code>el pelo corto y castaño</code>, <code>los ojos azules</code>).",
+    "Розрізняти три чіткі моделі опису зовнішності: <code>ser</code> (зріст, статура, вік), <code>tener + el pelo / los ojos</code> та <code>llevar + gafas / barba / bigote</code> без артикля.",
+    "Описати зовнішність двох людей (родича й друга) у відповідь на запитання <code>¿Cómo es...?</code> / <code>¿Cómo son...?</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Узгодження прикметників (4 групи) і позиція після іменника",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-latin-plaza-chat.webp",
+        "caption": "Друзі у Валенсії описують зовнішність знайомих на сонячній площі.",
+        "altText": "Друзі спілкуються на сонячній площі в іспанському місті"
+      },
+      "notes": [
+        "В іспанській мові кожен прикметник (<code>adjetivo</code>) обов’язково узгоджується з іменником або підметом у роді (чоловічий / жіночий) та числі (однина / множина). Описові прикметники зазвичай стоять <strong>ПІСЛЯ</strong> іменника: <code>un chico alto</code> (високий хлопець), <code>una mujer joven</code> (молода жінка), <code>los ojos verdes</code> (зелені очі).",
+        "Для змішаної групи (чоловік і жінка разом) завжди використовується чоловічий рід множини: <code>Mi padre y mi madre son altos y delgados</code>.",
+        "За формою утворення прикметники поділяються на 4 групи: <strong>Група 1</strong> (<code>-o / -a</code>, 4 форми) — <code>alto, alta, altos, altas</code>; <strong>Група 2</strong> (<code>-e</code>, 2 форми, незмінні за родом) — <code>grande / grandes</code>, <code>verde / verdes</code>, <code>fuerte / fuertes</code>; <strong>Група 3</strong> (приголосний, 2 форми, у множині <code>+es</code>) — <code>joven / jóvenes</code>, <code>mayor / mayores</code>, <code>azul / azules</code>, <code>marrón / marrones</code>; <strong>Група 4</strong> (<code>-or / -ora</code>, 4 форми) — <code>encantador, encantadora, encantadores, encantadoras</code> (та <code>trabajador / trabajadora</code>, які ви активно закріпите в Уроці 11b).",
+        "Три головні орфографічні нюанси: 1) у <code>joven → jóvenes</code> у множині з’являється обов’язкова тильда (слово <em>esdrújula</em>: JÓ-ve-nes); 2) у <code>marrón → marrones</code> тильда в множині зникає (ma-RRO-nes); 3) прикметник <code>mayor</code> (старший, літній) належить до Групи 3 і <mark>НІКОЛИ</mark> не бере закінчення <code>-a</code> (<code>una mujer mayor</code>, не <code>mayora</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Група прикметника",
+            "Чол. однина",
+            "Жін. однина",
+            "Чол. множина",
+            "Жін. множина"
+          ],
+          "rows": [
+            [
+              "1. Закінчення -o / -a",
+              "alto, rubio",
+              "alta, rubia",
+              "altos, rubios",
+              "altas, rubias"
+            ],
+            [
+              "2. Закінчення -e",
+              "grande, verde, fuerte",
+              "grande, verde, fuerte",
+              "grandes, verdes, fuertes",
+              "grandes, verdes, fuertes"
+            ],
+            [
+              "3. Приголосний",
+              "joven, mayor, azul, marrón",
+              "joven, mayor, azul, marrón",
+              "jóvenes, mayores, azules, marrones",
+              "jóvenes, mayores, azules, marrones"
+            ],
+            [
+              "4. Закінчення -or / -ora",
+              "encantador, trabajador",
+              "encantadora, trabajadora",
+              "encantadores, trabajadores",
+              "encantadoras, trabajadoras"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Mi hermano es un chico alto, fuerte y moreno.",
+          "Мій брат — високий, міцний і темноволосий хлопець.",
+          "",
+          ""
+        ],
+        [
+          "Mis primos son jóvenes y altos.",
+          "Мої двоюрідні брати й сестри молоді та високі.",
+          "",
+          ""
+        ],
+        [
+          "Mi abuela es una mujer mayor y elegante.",
+          "Моя бабуся — літня й елегантна жінка.",
+          "",
+          ""
+        ],
+        [
+          "Mis hermanas tienen los ojos grandes y verdes.",
+          "У моїх сестер великі зелені очі.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Три пастки узгодження",
+        "body": "1) <code>joven → jóvenes</code> набуває тильди у множині; 2) <code>marrón → marrones</code> втрачає тильду у множині; 3) <code>mayor → mayores</code> і прикметники на <code>-e</code> (<code>grande, verde, fuerte</code>) ніколи не отримують <code>-a</code> в жіночому роді."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Три моделі опису зовнішності: SER, TENER і LLEVAR",
+      "notes": [
+        "Щоб відповісти на запитання <code>¿Cómo es [людина]?</code> (Який він / яка вона на вигляд?) або <code>¿Cómo son...?</code> (Які вони?), іспанська чітко розподіляє три дієслова. <strong>Модель 1 — <code>SER + прикметник</code></strong>: загальна зовнішність — зріст, статура, вік, зовнішня привабливість і загальний колір волосся (<code>Mi hermano es alto, delgado y moreno</code>; <code>Mi prima es rubia</code>).",
+        "<strong>Модель 2 — <code>TENER + el pelo / los ojos + прикметник(и)</code></strong>: опис волосся й очей. В іспанській обов’язково ставте означений артикль <code>el</code> перед <code>pelo</code> (чол. одн.) та <code>los</code> перед <code>ojos</code> (чол. мн.), а прикметники узгоджуйте саме з <code>el pelo</code> або <code>los ojos</code>: <code>Mi madre tiene el pelo corto y castaño, y tiene los ojos verdes</code>. Пропустити артикль (<code>*tiene pelo largo</code>) — помилка!",
+        "<strong>Модель 3 — <code>LLEVAR + gafas / barba / bigote</code></strong>: окуляри, борода та вуса <mark>БЕЗ</mark> артикля (<code>Mi padre lleva gafas y barba</code>, ніколи не <code>*lleva una barba</code>). У цьому уроці ми використовуємо <code>llevar</code> як готову описову модель (повну систему правильних дієслів на <code>-ar</code> ви опануєте в Уроці 13). Зауважте різницю: <code>tener gafas</code> — просто мати окуляри, а «носити окуляри» в Іспанії — <code>llevar gafas</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "llevar (носити окуляри / бороду / вуса)",
+            "Приклад у моделі опису"
+          ],
+          "rows": [
+            [
+              "yo",
+              "llevo",
+              "Llevo gafas."
+            ],
+            [
+              "tú",
+              "llevas",
+              "¿Llevas gafas o barba?"
+            ],
+            [
+              "él / ella / usted",
+              "lleva",
+              "Mi tío lleva barba y bigote."
+            ],
+            [
+              "nosotros / nosotras",
+              "llevamos",
+              "Nosotros llevamos gafas."
+            ],
+            [
+              "vosotros / vosotras",
+              "lleváis",
+              "¿Vosotros lleváis gafas?"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "llevan",
+              "Mis abuelos llevan gafas."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        },
+        {
+          "headers": [
+            "Що описуємо",
+            "Модель",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "Зріст, статура, вік, загальний тип",
+              "SER + прикметник",
+              "Paula es alta, delgada y rubia."
+            ],
+            [
+              "Волосся (довжина, форма, колір)",
+              "TENER + el pelo + прикметник(и)",
+              "Javier tiene el pelo corto, rizado y negro."
+            ],
+            [
+              "Очі (колір, розмір)",
+              "TENER + los ojos + прикметник(и)",
+              "Sofía tiene los ojos grandes y marrones."
+            ],
+            [
+              "Окуляри, борода, вуса",
+              "LLEVAR + gafas / barba / bigote (без артикля)",
+              "Mi padre lleva gafas y barba."
+            ]
+          ],
+          "readingColumns": [
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Cómo es tu hermano? — Es alto, delgado y moreno.",
+          "Який твій брат на вигляд? — Він високий, стрункий і темноволосий.",
+          "",
+          ""
+        ],
+        [
+          "Mi abuelo tiene el pelo blanco, los ojos azules y lleva bigote.",
+          "У мого дідуся сиве (біле) волосся, блакитні очі, і він носить вуса.",
+          "",
+          ""
+        ],
+        [
+          "¿Vosotras lleváis gafas? — Yo sí llevo gafas, pero mi hermana no.",
+          "Ви носите окуляри? — Я ношу окуляри, а моя сестра — ні.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Золота формула артиклів в описі зовнішності",
+        "body": "Із <code>tener</code> перед <code>pelo</code> та <code>ojos</code> означений артикль <strong>ОБОВ’ЯЗКОВИЙ</strong> (<code>tiene el pelo largo</code>, <code>tiene los ojos azules</code>). Із <code>llevar</code> перед <code>gafas, barba, bigote</code> артикля <strong>НЕМАЄ</strong> (<code>lleva gafas y barba</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник зовнішності: фігура, вік, волосся, очі й деталі",
+      "notes": [
+        "Словник поділено на дві чисті групи: перша таблиця — прикметники зросту, статури, віку й загального типу (з дієсловом <code>ser</code>), друга — волосся, очі та аксесуари (з <code>tener</code> та <code>llevar</code>).",
+        "Про колір волосся можна сказати двома способами: через <code>ser</code> (<code>Es rubia / Es moreno</code>) або через <code>tener el pelo</code> (<code>Tiene el pelo rubio / castaño / negro / blanco</code>). Для каштанового волосся в Іспанії зазвичай кажуть саме <code>tiene el pelo castaño</code>.",
+        "Для ввічливого тону в Іспанії використовують лагідний суфікс у <code>gordito / gordita</code> (повненький) замість різкого <code>gordo</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Español",
+            "Українська",
+            "Тип узгодження",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "alto / alta",
+              "високий / висока",
+              "1 (-o/-a)",
+              "[ˈalto / ˈalta]",
+              "Mi padre es alto."
+            ],
+            [
+              "bajo / baja",
+              "невисокий, низький",
+              "1 (-o/-a)",
+              "[ˈbaxo / ˈbaxa]",
+              "Mi abuela es baja."
+            ],
+            [
+              "delgado / delgada",
+              "стрункий, худий",
+              "1 (-o/-a)",
+              "[delˈɣaðo / -ða]",
+              "Tu hermana es alta y delgada."
+            ],
+            [
+              "gordito / gordita",
+              "повненький (ввічливо)",
+              "1 (-o/-a)",
+              "[ɡoɾˈðito / -ta]",
+              "Mi sobrino es gordito."
+            ],
+            [
+              "fuerte (мн. fuertes)",
+              "міцний, спортивний",
+              "2 (-e)",
+              "[ˈfweɾte / ˈfweɾtes]",
+              "Mi primo es alto y fuerte."
+            ],
+            [
+              "joven (мн. jóvenes)",
+              "молодий / молода",
+              "3 (приголосний)",
+              "[ˈxoβen / ˈxoβenes]",
+              "Mis profesores son jóvenes."
+            ],
+            [
+              "mayor (мн. mayores)",
+              "старший, літній",
+              "3 (приголосний)",
+              "[maˈʝoɾ / maˈʝoɾes]",
+              "Mi abuelo es una persona mayor."
+            ],
+            [
+              "guapo / guapa",
+              "гарний, привабливий",
+              "1 (-o/-a)",
+              "[ˈɡwapo / ˈɡwapa]",
+              "Tu novia es guapa."
+            ],
+            [
+              "rubio / rubia",
+              "світловолосий, білявий",
+              "1 (-o/-a)",
+              "[ˈruβjo / ˈruβja]",
+              "Mi prima es rubia."
+            ],
+            [
+              "moreno / morena",
+              "темноволосий; смаглявий",
+              "1 (-o/-a)",
+              "[moˈɾeno / -na]",
+              "Carlos es moreno y alto."
+            ],
+            [
+              "castaño / castaña",
+              "каштановий (волосся/очі)",
+              "1 (-o/-a)",
+              "[kasˈtaɲo / -ɲa]",
+              "Tengo el pelo castaño."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        },
+        {
+          "headers": [
+            "Волосся, очі та деталі",
+            "Українська",
+            "Модель",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el pelo largo / corto",
+              "довге / коротке волосся",
+              "tener + el pelo",
+              "[el ˈpelo ˈlaɾɣo / ˈkoɾto]",
+              "Elena tiene el pelo largo."
+            ],
+            [
+              "el pelo liso / rizado",
+              "пряме / кучеряве волосся",
+              "tener + el pelo",
+              "[el ˈpelo ˈliso / riˈθaðo]",
+              "Javier tiene el pelo corto y rizado."
+            ],
+            [
+              "el pelo negro / blanco",
+              "чорне / сиве (біле) волосся",
+              "tener + el pelo",
+              "[ˈneɣɾo / ˈblaŋko]",
+              "Mi abuela tiene el pelo blanco."
+            ],
+            [
+              "los ojos azules / verdes",
+              "блакитні / зелені очі",
+              "tener + los ojos",
+              "[los ˈoxos aˈθules / ˈbeɾðes]",
+              "Tengo los ojos verdes."
+            ],
+            [
+              "los ojos marrones / negros",
+              "карі / чорні очі",
+              "tener + los ojos",
+              "[maˈrones / ˈneɣɾos]",
+              "Mis hijos tienen los ojos marrones."
+            ],
+            [
+              "los ojos grandes / pequeños",
+              "великі / невеликі очі",
+              "tener + los ojos",
+              "[ˈɡɾandes / peˈkeɲos]",
+              "Lucía tiene los ojos grandes."
+            ],
+            [
+              "gafas (las gafas)",
+              "окуляри",
+              "llevar + gafas",
+              "[ˈɡafas]",
+              "Mi madre lleva gafas."
+            ],
+            [
+              "barba / bigote",
+              "борода / вуса",
+              "llevar + barba / bigote",
+              "[ˈbaɾβa / biˈɣote]",
+              "Mi hermano lleva barba, pero no lleva bigote."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Прозорий орієнтир перед Уроком 11b",
+        "body": "У цьому уроці ви описуєте саме <strong>зовнішність</strong> (<code>guapo/a</code> — гарний на вигляд, <code>alto/a</code>, <code>el pelo</code>, <code>los ojos</code>, <code>gafas</code>). У наступному Уроці 11b ми додамо риси характеру та ступені (<code>muy</code>, <code>bastante</code>, <code>un poco</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: ¿Cómo es tu nuevo compañero? (Який на вигляд твій новий колега?)",
+      "notes": [
+        "Дві подруги, Марта й Дарина, розмовляють у Валенсії. Дарина розпитує Марту про зовнішність нового колеги з офісу та його сестри-близнючки (<code>hermana gemela</code>).",
+        "Простежте за всіма трьома моделями в живій мові: <code>es alto y delgado</code>, <code>tiene el pelo corto y rizado</code>, <code>tiene los ojos marrones</code> (без тильди у множині!), <code>lleva gafas y barba</code> (без артикля)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Daryna",
+          "target": "¡Hola, Marta! ¿Quién es tu nuevo compañero de oficina?",
+          "translation": "Привіт, Марто! Хто твій новий колега по офісу?",
+          "note": "<code>tu</code> без тильди перед іменником"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Se llama Adrián. Es de Alicante y tiene veintinueve años.",
+          "translation": "Його звати Адріан. Він з Аліканте, і йому двадцять дев’ять років.",
+          "note": "повторення L05 і L08"
+        },
+        {
+          "speaker": "Daryna",
+          "target": "¿Y cómo es? ¿Es alto?",
+          "translation": "А який він на вигляд? Він високий?",
+          "note": "<code>¿Cómo es?</code> — запитання про зовнішність"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sí, es alto, delgado y joven. Es moreno: tiene el pelo corto y rizado, y tiene los ojos marrones.",
+          "translation": "Так, він високий, стрункий і молодий. Він темноволосий: у нього коротке й кучеряве волосся і карі очі.",
+          "note": "моделі <code>ser</code> та <code>tener + el pelo / los ojos</code>"
+        },
+        {
+          "speaker": "Daryna",
+          "target": "¿Lleva gafas o barba?",
+          "translation": "Він носить окуляри чи бороду?",
+          "note": "<code>llevar</code> без артикля"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sí, lleva gafas y barba, pero no lleva bigote.",
+          "translation": "Так, він носить окуляри й бороду, але не носить вусів.",
+          "note": "заперечення <code>no lleva bigote</code> без артикля"
+        },
+        {
+          "speaker": "Daryna",
+          "target": "¡Ah! ¿Y tiene hermanos?",
+          "translation": "О! А в нього є брати чи сестри?",
+          "note": "збірна множина <code>hermanos</code>"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sí, tiene una hermana gemela, Lucía. Ellos son jóvenes y altos, y tienen los ojos grandes y marrones. Lucía tiene el pelo largo y rizado, pero no lleva gafas.",
+          "translation": "Так, у нього є сестра-близнючка Лусія. Вони молоді й високі, і в них великі карі очі. У Лусії довге кучеряве волосся, але вона не носить окулярів.",
+          "note": "змішана група: <code>jóvenes y altos</code>; узгодження <code>grandes y marrones</code>"
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Перевір себе на діалозі",
+        "body": "Зверни увагу, що у фразі <code>Ellos son jóvenes y altos</code> змішана пара (Адріан і Лусія) узгоджується в чоловічому роді множини, а <code>joven</code> набуває тильди: <code>jóvenes</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "alto / bajo",
+      "delgado / gordito",
+      "fuerte / fuertes",
+      "joven / jóvenes",
+      "mayor / mayores",
+      "guapo / guapa",
+      "rubio / moreno / castaño",
+      "el pelo largo / corto",
+      "el pelo liso / rizado",
+      "los ojos azules / verdes / marrones",
+      "llevar gafas / barba / bigote",
+      "¿Cómo es...? / ¿Cómo son...?"
+    ],
+    "gaps": [
+      {
+        "prompt": "Nosotros tenemos los ojos ___ (marrón).",
+        "solution": "marrones",
+        "accepted": [
+          "marrones"
+        ],
+        "hint": "Узгодьте <code>marrón</code> із множиною <code>los ojos</code> і перевірте, чи лишається тильда.",
+        "explanation": "<code>marrón</code> закінчується на приголосний, тому додає <code>-es</code>, а тильда у множині зникає → <code>marrones</code>."
+      },
+      {
+        "prompt": "¿Vosotros ___ (llevar) gafas?",
+        "solution": "lleváis",
+        "accepted": [
+          "lleváis"
+        ],
+        "hint": "Поставте дієслово <code>llevar</code> у форму <code>vosotros</code> (не забудьте тильду на <code>á</code>!).",
+        "explanation": "Для <code>vosotros</code> в Іспанії форма дієслова <code>llevar</code> — <code>lleváis</code> з обов’язковою тильдою на <code>á</code>."
+      },
+      {
+        "prompt": "Mis hermanos, Diego y Lucía, son ___ (alto) y delgados.",
+        "solution": "altos",
+        "accepted": [
+          "altos"
+        ],
+        "hint": "Який рід у множині вимагає змішана група (хлопець і дівчина)?",
+        "explanation": "Для змішаної групи (<code>Diego y Lucía</code>) завжди використовуємо чоловічий рід множини → <code>altos</code>."
+      },
+      {
+        "prompt": "Mis primos son ___ (joven) y tienen el pelo castaño.",
+        "solution": "jóvenes",
+        "accepted": [
+          "jóvenes"
+        ],
+        "hint": "Поставте <code>joven</code> у множину та перевірте наголос (слово <em>esdrújula</em>!).",
+        "explanation": "У множині <code>joven</code> додає <code>-es</code> і набуває обов’язкової тильди на першому складі → <code>jóvenes</code>."
+      },
+      {
+        "prompt": "Mis abuelas son ___ (mayor), pero tienen el pelo largo.",
+        "solution": "mayores",
+        "accepted": [
+          "mayores"
+        ],
+        "hint": "Чи приймає прикметник <code>mayor</code> закінчення <code>-a</code> у жіночому роді?",
+        "explanation": "<code>mayor</code> має лише 2 форми (<code>mayor / mayores</code>) і ніколи не додає <code>-a</code>, навіть із жіночою множиною <code>abuelas</code> → <code>mayores</code>."
+      },
+      {
+        "prompt": "Clara es una chica alta y ___ (fuerte).",
+        "solution": "fuerte",
+        "accepted": [
+          "fuerte"
+        ],
+        "hint": "<code>fuerte</code> закінчується на <code>-e</code> (Група 2): чи змінюється воно за родом?",
+        "explanation": "Прикметники Групи 2 на <code>-e</code> однакові для чоловічого й жіночого роду → <code>fuerte</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "У моєї двоюрідної сестри довге й світле (біляве) волосся.",
+        "solution": "Mi prima tiene el pelo largo y rubio.",
+        "accepted": [
+          "Mi prima tiene el pelo largo y rubio.",
+          "Mi prima tiene el pelo rubio y largo."
+        ],
+        "hint": "Не забудьте обов’язковий означений артикль <code>el</code> перед <code>pelo</code> та позицію прикметників після іменника.",
+        "explanation": "Модель опису волосся: <code>tener + el pelo + прикметники в чол. одн.</code> → <code>Mi prima tiene el pelo largo y rubio.</code>"
+      },
+      {
+        "prompt": "У моєї мами коротке каштанове волосся.",
+        "solution": "Mi madre tiene el pelo corto y castaño.",
+        "accepted": [
+          "Mi madre tiene el pelo corto y castaño.",
+          "Mi madre tiene el pelo castaño y corto."
+        ],
+        "hint": "Використайте модель <code>tiene el pelo...</code> і поєднайте два прикметники сполучником <code>y</code>.",
+        "explanation": "Перед <code>pelo</code> обов’язковий артикль <code>el</code>, а <code>corto</code> і <code>castaño</code> стоять після іменника в чоловічому роді однини."
+      },
+      {
+        "prompt": "Мій дядько носить бороду, але не носить окулярів.",
+        "solution": "Mi tío lleva barba, pero no lleva gafas.",
+        "accepted": [
+          "Mi tío lleva barba, pero no lleva gafas.",
+          "Mi tío no lleva gafas, pero lleva barba."
+        ],
+        "hint": "Для бороди й окулярів використовуйте <code>llevar</code> БЕЗ артиклів.",
+        "explanation": "Описова модель <code>llevar + barba / gafas</code> завжди вживається без артикля: <code>Mi tío lleva barba, pero no lleva gafas.</code>"
+      },
+      {
+        "prompt": "У моєї сестри коротке волосся й зелені очі.",
+        "solution": "Mi hermana tiene el pelo corto y los ojos verdes.",
+        "accepted": [
+          "Mi hermana tiene el pelo corto y los ojos verdes."
+        ],
+        "hint": "Поставте обидва обов’язкові означені артиклі: <code>el</code> перед <code>pelo</code> і <code>los</code> перед <code>ojos</code>.",
+        "explanation": "В іспанській обидва іменники потребують означеного артикля: <code>tiene el pelo corto y los ojos verdes</code>."
+      },
+      {
+        "prompt": "В Альби блакитні очі, а в Серхіо зелені очі.",
+        "solution": "Alba tiene los ojos azules y Sergio tiene los ojos verdes.",
+        "accepted": [
+          "Alba tiene los ojos azules y Sergio tiene los ojos verdes."
+        ],
+        "hint": "Узгодьте кольори <code>azul → azules</code> та <code>verde → verdes</code> із множиною <code>los ojos</code>.",
+        "explanation": "<code>azul</code> (на приголосний) додає <code>-es</code> → <code>azules</code>, а <code>verde</code> (на <code>-e</code>) додає <code>-s</code> → <code>verdes</code> після <code>los ojos</code>."
+      },
+      {
+        "prompt": "Мій дідусь — літній чоловік із сивим волоссям (у нього біле волосся).",
+        "solution": "Mi abuelo es un hombre mayor y tiene el pelo blanco.",
+        "accepted": [
+          "Mi abuelo es un hombre mayor y tiene el pelo blanco.",
+          "Mi abuelo es un señor mayor y tiene el pelo blanco."
+        ],
+        "hint": "Поставте <code>mayor</code> ПІСЛЯ <code>un hombre</code>, а для волосся вжийте <code>tiene el pelo blanco</code>.",
+        "explanation": "Прикметник <code>mayor</code> стоїть після іменника <code>un hombre</code>, а волосся описуємо через <code>tiene el pelo blanco</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Зовнішність і 4 групи узгодження",
+      "items": [
+        {
+          "term": "alto/a ↔ bajo/a",
+          "meaning": "високий ↔ невисокий (Група 1: -o/-a)"
+        },
+        {
+          "term": "delgado/a ↔ gordito/a",
+          "meaning": "стрункий ↔ повненький (ввічливо)"
+        },
+        {
+          "term": "fuerte / grande / verde (-es)",
+          "meaning": "міцний / великий / зелений (Група 2: -e, без -a)"
+        },
+        {
+          "term": "joven (jóvenes) ↔ mayor (mayores)",
+          "meaning": "молодий ↔ старший, літній (Група 3: приголосний)"
+        },
+        {
+          "term": "guapo/a · rubio/a · moreno/a · castaño/a",
+          "meaning": "гарний на вигляд · білявий · темноволосий · каштановий"
+        },
+        {
+          "term": "un chico alto · una mujer mayor",
+          "meaning": "описовий прикметник стоїть ПІСЛЯ іменника"
+        }
+      ]
+    },
+    {
+      "title": "Волосся, очі та аксесуари (SER · TENER · LLEVAR)",
+      "items": [
+        {
+          "term": "ser + alto / delgado / rubio / joven",
+          "meaning": "зріст, статура, вік і загальний тип зовнішності"
+        },
+        {
+          "term": "tener el pelo largo / corto / liso / rizado",
+          "meaning": "мати довге / коротке / пряме / кучеряве волосся (з el!)"
+        },
+        {
+          "term": "tener el pelo rubio / castaño / negro / blanco",
+          "meaning": "мати світле / каштанове / чорне / сиве волосся"
+        },
+        {
+          "term": "tener los ojos azules / verdes / marrones / negros",
+          "meaning": "мати блакитні / зелені / карі / чорні очі (з los!)"
+        },
+        {
+          "term": "llevar gafas / barba / bigote",
+          "meaning": "носити окуляри / бороду / вуса (БЕЗ артикля!)"
+        },
+        {
+          "term": "¿Cómo es...? / ¿Cómo son...?",
+          "meaning": "Який він (яка вона) на вигляд? / Які вони?"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильний варіант: Mis primos son ___ y altos. (молоді)",
+      "options": [
+        "joven",
+        "jovena",
+        "jóvenes",
+        "jovenes"
+      ],
+      "answer": 2,
+      "why": "Множина від <code>joven</code> — <code>jóvenes</code> з обов’язковою тильдою (слово <em>esdrújula</em>)."
+    },
+    {
+      "prompt": "Оберіть правильний варіант: Javier ___ el pelo corto y los ojos azules.",
+      "options": [
+        "es",
+        "lleva",
+        "tiene",
+        "son"
+      ],
+      "answer": 2,
+      "why": "Волосся й очі завжди описуємо за моделлю <code>tener + el pelo / los ojos</code> → <code>Javier tiene el pelo corto y los ojos azules</code>."
+    },
+    {
+      "prompt": "Оберіть правильний варіант: Mi abuelo ___ gafas y bigote.",
+      "options": [
+        "es",
+        "tiene el",
+        "lleva",
+        "lleva unas"
+      ],
+      "answer": 2,
+      "why": "Для окулярів, бороди та вусів в Іспанії вживається <code>llevar</code> без артикля → <code>lleva gafas y bigote</code>."
+    },
+    {
+      "prompt": "Оберіть правильну форму множини: Mis hermanos tienen los ojos ___. (карі)",
+      "options": [
+        "marrón",
+        "marrónes",
+        "marrones",
+        "marrona"
+      ],
+      "answer": 2,
+      "why": "У множині <code>marrón</code> додає <code>-es</code> і втрачає тильду → <code>marrones</code>."
+    },
+    {
+      "prompt": "Оберіть правильний порядок слів і узгодження: Mi tía es ___. (висока жінка)",
+      "options": [
+        "una alta mujer",
+        "una mujer alto",
+        "una mujer alta",
+        "mujer una alta"
+      ],
+      "answer": 2,
+      "why": "Описовий прикметник стоїть ПІСЛЯ іменника й узгоджується з жіночим родом <code>mujer</code> → <code>una mujer alta</code>."
+    },
+    {
+      "prompt": "Оберіть правильний варіант: Mi abuela es una mujer ___. (літня)",
+      "options": [
+        "mayora",
+        "mayor",
+        "mayores",
+        "mayore"
+      ],
+      "answer": 1,
+      "why": "<code>mayor</code> належить до Групи 3 (на приголосний) і має лише 2 форми (<code>mayor / mayores</code>) — воно ніколи не бере <code>-a</code>."
+    },
+    {
+      "prompt": "Яке речення описує волосся без помилок?",
+      "options": [
+        "Lucía tiene pelo largo y rizado.",
+        "Lucía es el pelo largo y rizado.",
+        "Lucía tiene el pelo largo y rizado.",
+        "Lucía lleva el pelo larga y rizada."
+      ],
+      "answer": 2,
+      "why": "Перед <code>pelo</code> обов’язковий означений артикль <code>el</code>, а прикметники узгоджуються з чоловічим родом однини: <code>tiene el pelo largo y rizado</code>."
+    }
+  ],
+  "mission": {
+    "title": "Місія у Валенсії: два портрети зовнішності",
+    "prompt": "Ваш друг із Валенсії питає: <code>¿Cómo son tu amigo y un familiar tuyo?</code>. Напишіть 2 короткі описи зовнішності (одного родича й одного друга — по 3–4 речення кожен) і прочитайте їх уголос.",
+    "criteria": [
+      "Використано всі 3 моделі зовнішності: ser + прикметник, tener + el pelo / los ojos (з обов’язковими el / los) та llevar + gafas / barba / bigote (без артикля, стверджувально чи заперечно).",
+      "Усі прикметники правильно узгоджені за родом і числом (включно з типами -e або на приголосний: joven/jóvenes, mayor/mayores, azul/azules, marrón/marrones).",
+      "Описові прикметники поставлено після іменника (наприклад, un chico alto, el pelo corto y castaño, los ojos grandes).",
+      "Використано лише вивчені дієслова (ser, tener, llevar, llamarse — без estar)."
+    ]
+  }
+}

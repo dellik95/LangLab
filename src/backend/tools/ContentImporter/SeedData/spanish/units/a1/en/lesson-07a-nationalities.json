@@ -1,0 +1,793 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Form and agree 18 core nationalities in gender and number across three clear patterns: <code>-o/-a</code>, consonant + <code>-a</code>, and gender-invariable <code>-e/-a/-í</code>.",
+    "Always write Spanish nationalities in lowercase and drop the written accent mark in derived forms (<code>inglés</code> → <code>inglesa</code>, <code>alemán</code> → <code>alemanes</code>).",
+    "Use the masculine plural for mixed-gender groups (<code>Carlos y Marta son españoles</code>) and combine <code>ser de + country</code> with <code>ser + nationality</code>.",
+    "Introduce yourself and international friends at a meetup in Spain using both <code>tú</code> and <code>vosotros</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Groups 1 & 2: -o/-a and Consonant + -a (with Accent Drop)",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "At an international meetup in Barcelona: where everyone is from and their nationalities",
+        "altText": "An international group of students and professionals introducing themselves in a modern space"
+      },
+      "notes": [
+        "In Spanish, nationalities (<code>nacionalidades</code> or <code>gentilicios</code>) function grammatically as adjectives, so they always agree in gender (masculine or feminine) and number (singular or plural) with the person or group described. Unlike country names (<code>España</code>, <code>Ucrania</code>) and unlike English, Spanish nationalities are <strong>always written in lowercase</strong> (<code>español</code>, <code>ucraniana</code>) and follow <code>ser</code> directly with no article.",
+        "<strong>Group 1 (ending in <code>-o</code>, 4 forms):</strong> change <code>-o</code> to <code>-a</code> for feminine and add <code>-s</code> for plural: <code>ucraniano</code> → <code>ucraniana</code> → <code>ucranianos</code> → <code>ucranianas</code>.",
+        "<strong>Group 2 (ending in a consonant <code>-l</code>, <code>-n</code>, <code>-s</code>, 4 forms):</strong> add <code>-a</code> for feminine (<code>español</code> → <code>española</code>), <code>-es</code> for masculine plural, and <code>-as</code> for feminine plural.",
+        "<strong>Golden accent rule for Group 2:</strong> whenever the masculine singular carries an accent on <code>-és</code> or <code>-án</code> (<code>inglés</code>, <code>francés</code>, <code>alemán</code>, <code>portugués</code>, <code>japonés</code>), the written accent <strong>drops</strong> in the feminine and both plurals: <code>inglesa</code>, <code>ingleses</code>, <code>inglesas</code>; <code>alemana</code>, <code>alemanes</code>, <code>alemanas</code>. The word now ends in a vowel or <code>-s</code> with stress on the second-to-last syllable (a regular <em>llana</em>), so the tilde is no longer needed."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Country (Group 1: -o/-a)",
+            "Masc. sg.",
+            "Fem. sg.",
+            "Plural (m. / f.)",
+            "English"
+          ],
+          "rows": [
+            [
+              "Ucrania",
+              "ucraniano",
+              "ucraniana",
+              "ucranianos / ucranianas",
+              "Ukrainian"
+            ],
+            [
+              "Italia",
+              "italiano",
+              "italiana",
+              "italianos / italianas",
+              "Italian"
+            ],
+            [
+              "Polonia",
+              "polaco",
+              "polaca",
+              "polacos / polacas",
+              "Polish"
+            ],
+            [
+              "México",
+              "mexicano",
+              "mexicana",
+              "mexicanos / mexicanas",
+              "Mexican"
+            ],
+            [
+              "Argentina",
+              "argentino",
+              "argentina",
+              "argentinos / argentinas",
+              "Argentine"
+            ],
+            [
+              "Colombia",
+              "colombiano",
+              "colombiana",
+              "colombianos / colombianas",
+              "Colombian"
+            ],
+            [
+              "Brasil",
+              "brasileño",
+              "brasileña",
+              "brasileños / brasileñas",
+              "Brazilian"
+            ],
+            [
+              "Suiza",
+              "suizo",
+              "suiza",
+              "suizos / suizas",
+              "Swiss"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Country (Group 2: cons. + -a)",
+            "Masc. sg.",
+            "Fem. sg.",
+            "Plural (m. / f.)",
+            "English"
+          ],
+          "rows": [
+            [
+              "España",
+              "español",
+              "española",
+              "españoles / españolas",
+              "Spanish"
+            ],
+            [
+              "Inglaterra / Reino Unido",
+              "inglés",
+              "inglesa",
+              "ingleses / inglesas",
+              "English"
+            ],
+            [
+              "Francia",
+              "francés",
+              "francesa",
+              "franceses / francesas",
+              "French"
+            ],
+            [
+              "Alemania",
+              "alemán",
+              "alemana",
+              "alemanes / alemanas",
+              "German"
+            ],
+            [
+              "Portugal",
+              "portugués",
+              "portuguesa",
+              "portugueses / portuguesas",
+              "Portuguese"
+            ],
+            [
+              "Japón",
+              "japonés",
+              "japonesa",
+              "japoneses / japonesas",
+              "Japanese"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Soy ucraniano y Marta es española.",
+          "I am Ukrainian and Marta is Spanish.",
+          "",
+          ""
+        ],
+        [
+          "Hans es alemán y Clara es alemana.",
+          "Hans is German and Clara is German.",
+          "",
+          ""
+        ],
+        [
+          "Claire es francesa y Paul es inglés.",
+          "Claire is French and Paul is English.",
+          "",
+          ""
+        ],
+        [
+          "Sofía y Paula son españolas.",
+          "Sofía and Paula are Spanish.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Watch Lowercase Spelling & Accent Drop!",
+        "body": "Never capitalize Spanish nationalities (<code>Soy español</code>, never *Soy Español), and always drop the accent mark as soon as you add <code>-a</code> or <code>-es</code>: <code>inglés</code> → <code>inglesa</code>, <code>ingleses</code>; <code>alemán</code> → <code>alemana</code>, <code>alemanes</code>; <code>francés</code> → <code>francesa</code>, <code>franceses</code>."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Group 3: Gender-Invariable (-e, -a, -í) & Mixed Groups",
+      "notes": [
+        "<strong>Group 3 (gender-invariable endings <code>-e</code>, <code>-a</code>, <code>-í</code>, only 2 forms):</strong> masculine and feminine singular are identical: <code>Él es estadounidense</code> / <code>Ella es estadounidense</code>; <code>Él es belga</code> / <code>Ella es belga</code>.",
+        "In the plural, words ending in <code>-e</code> or <code>-a</code> add <code>-s</code> (<code>estadounidenses</code>, <code>canadienses</code>, <code>belgas</code>), while words ending in stressed <code>-í</code> add <code>-es</code> in standard European Spanish (<code>marroquí</code> → <code>marroquíes</code>).",
+        "<strong>Mixed-gender groups:</strong> whenever a group includes both men and women (even one man and several women), Spanish uses the masculine plural: <code>Carlos y Marta son españoles</code>, <code>Lukas y Hannah son alemanes</code>. The feminine plural (<code>españolas</code>, <code>ucranianas</code>) is used only when every member is female.",
+        "<strong>Key edge cases:</strong> *estadounidensa does not exist (always <code>estadounidense</code>), and *belgo does not exist (always <code>belga</code>). For US citizens, <code>estadounidense</code> is the clearest, most natural choice in Spain because <code>americano/a</code> often refers to anyone from the Americas."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Country (Group 3)",
+            "Singular (m. & f.)",
+            "Plural (m. & f.)",
+            "English"
+          ],
+          "rows": [
+            [
+              "Estados Unidos",
+              "estadounidense",
+              "estadounidenses",
+              "US American"
+            ],
+            [
+              "Canadá",
+              "canadiense",
+              "canadienses",
+              "Canadian"
+            ],
+            [
+              "Bélgica",
+              "belga",
+              "belgas",
+              "Belgian"
+            ],
+            [
+              "Marruecos",
+              "marroquí",
+              "marroquíes",
+              "Moroccan"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Tom es belga y Sophie es belga también.",
+          "Tom is Belgian and Sophie is Belgian too.",
+          "",
+          ""
+        ],
+        [
+          "Sarah es de Estados Unidos. Ella es estadounidense.",
+          "Sarah is from the United States. She is American.",
+          "",
+          ""
+        ],
+        [
+          "Nadia y Karim son marroquíes.",
+          "Nadia and Karim are Moroccan.",
+          "",
+          ""
+        ],
+        [
+          "Carlos y Marta son españoles.",
+          "Carlos and Marta are Spanish.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Quick Check for Mixed Groups & Invariable Forms",
+        "body": "See a male and female name together (<code>Lukas y Greta</code>) → use masculine plural (<code>alemanes</code>). See a Group 3 ending in <code>-e</code> or <code>-a</code> → keep the singular identical for both genders: <code>Él es belga</code>, <code>Ella es estadounidense</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Pronunciation (es-ES) & Core Nationalities in Context",
+      "notes": [
+        "Pay attention to distinctive European Spanish sounds: interdental <code>/θ/</code> in <code>francés</code> (<code>/fɾanˈθes/</code>) and <code>suizo</code> (<code>/ˈswi.θo/</code>), palatal <code>/ɲ/</code> in <code>español</code> (<code>/es.paˈɲol/</code>) and <code>brasileño</code>, and strong <code>/x/</code> in <code>japonés</code> (<code>/xa.poˈnes/</code>) and <code>mexicano</code> (<code>/me.xiˈka.no/</code> — the letter <code>x</code> here is pronounced like <code>j</code>!).",
+        "Both <code>ser de + country</code> (<code>Soy de Ucrania</code>) and <code>ser + nationality</code> (<code>Soy ucraniano / ucraniana</code>) are equally natural and often paired together to add a city: <code>Soy ucraniana, de Kyiv</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Nationality",
+            "English",
+            "Pattern",
+            "Pronunciation (IPA es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "ucraniano / ucraniana",
+              "Ukrainian",
+              "1 (-o/-a)",
+              "/u.kɾaˈnja.no / u.kɾaˈnja.na/",
+              "Somos ucranianos."
+            ],
+            [
+              "italiano / italiana",
+              "Italian",
+              "1 (-o/-a)",
+              "/i.taˈlja.no / i.taˈlja.na/",
+              "Marco es italiano."
+            ],
+            [
+              "polaco / polaca",
+              "Polish",
+              "1 (-o/-a)",
+              "/poˈla.ko / poˈla.ka/",
+              "Anna es polaca."
+            ],
+            [
+              "mexicano / mexicana",
+              "Mexican",
+              "1 (-o/-a)",
+              "/me.xiˈka.no / me.xiˈka.na/",
+              "Diego es mexicano."
+            ],
+            [
+              "suizo / suiza",
+              "Swiss",
+              "1 (-o/-a)",
+              "/ˈswi.θo / ˈswi.θa/",
+              "Lukas es suizo."
+            ],
+            [
+              "español / española",
+              "Spanish",
+              "2 (cons. + -a)",
+              "/es.paˈɲol / es.paˈɲo.la/",
+              "Marta es española."
+            ],
+            [
+              "inglés / inglesa",
+              "English",
+              "2 (cons. + -a)",
+              "/iŋˈɡles / iŋˈɡle.sa/",
+              "Emily es inglesa."
+            ],
+            [
+              "francés / francesa",
+              "French",
+              "2 (cons. + -a)",
+              "/fɾanˈθes / fɾanˈθe.sa/",
+              "Ellos son franceses."
+            ],
+            [
+              "alemán / alemana",
+              "German",
+              "2 (cons. + -a)",
+              "/a.leˈman / a.leˈma.na/",
+              "¿Eres alemán?"
+            ],
+            [
+              "japonés / japonesa",
+              "Japanese",
+              "2 (cons. + -a)",
+              "/xa.poˈnes / xa.poˈne.sa/",
+              "Yuki es japonesa."
+            ],
+            [
+              "estadounidense",
+              "US American",
+              "3 (inv. -e)",
+              "/es.ta.ðow.niˈðen.se/",
+              "Ella es estadounidense."
+            ],
+            [
+              "belga",
+              "Belgian",
+              "3 (inv. -a)",
+              "/ˈbel.ɣa/",
+              "¿Sois belgas?"
+            ],
+            [
+              "marroquí (pl. marroquíes)",
+              "Moroccan",
+              "3 (inv. -í)",
+              "/ma.roˈki / ma.roˈki.es/",
+              "Son marroquíes."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿De dónde eres? — Soy de Polonia, soy polaca.",
+          "Where are you from? — I'm from Poland, I'm Polish.",
+          "",
+          ""
+        ],
+        [
+          "¿Sois franceses? — No, somos belgas.",
+          "Are you (pl.) French? — No, we're Belgian.",
+          "",
+          ""
+        ],
+        [
+          "Kenji es de Japón. Es japonés.",
+          "Kenji is from Japan. He is Japanese.",
+          "",
+          ""
+        ],
+        [
+          "Elena y María son de Argentina. Son argentinas.",
+          "Elena and María are from Argentina. They are Argentine.",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: At an International Meetup in Barcelona",
+      "notes": [
+        "Follow how participants at a Barcelona meetup combine <code>ser de + city/country</code> with lowercase nationalities and Spain's <code>vosotros</code> (<code>¿Sois franceses?</code>).",
+        "Notice the accent drop in Clara's line (<code>alemana</code>) and the gender-invariable plural <code>belgas</code> in Marc's reply."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Olena",
+          "target": "¡Hola! ¿Qué tal? Soy Olena.",
+          "translation": "Hi! How's it going? I'm Olena.",
+          "note": "Informal greeting at the meetup"
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Hola, Olena! Muy bien, gracias. Me llamo Javier. Encantado.",
+          "translation": "Hi, Olena! Very well, thanks. My name is Javier. Nice to meet you.",
+          "note": "Masculine form <code>encantado</code>"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Igualmente. ¿Eres de Barcelona?",
+          "translation": "Likewise. Are you from Barcelona?",
+          "note": "Asking origin with <code>ser de</code>"
+        },
+        {
+          "speaker": "Javier",
+          "target": "No, soy de Valencia, soy español. ¿Y tú? ¿De dónde eres?",
+          "translation": "No, I'm from Valencia, I'm Spanish. And you? Where are you from?",
+          "note": "City capitalized (<code>Valencia</code>), nationality lowercase (<code>español</code>)"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Soy de Ucrania, de Kyiv. Soy ucraniana. ¡Y ella es Clara!",
+          "translation": "I'm from Ukraine, from Kyiv. I'm Ukrainian. And she is Clara!",
+          "note": "Group 1 feminine form: <code>ucraniana</code>"
+        },
+        {
+          "speaker": "Clara",
+          "target": "¡Hola, Javier! Soy Clara. Soy de Alemania, soy alemana.",
+          "translation": "Hi, Javier! I'm Clara. I'm from Germany, I'm German.",
+          "note": "Group 2: <code>alemán</code> → <code>alemana</code> (tilde drops!)"
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Encantado, Clara! Y ellos son Sophie y Marc. ¡Hola, chicos! ¿Sois franceses?",
+          "translation": "Nice to meet you, Clara! And they are Sophie and Marc. Hi, guys! Are you French?",
+          "note": "Spain's <code>vosotros</code> (<code>sois</code>) + mixed plural <code>franceses</code> without tilde"
+        },
+        {
+          "speaker": "Marc",
+          "target": "¡Hola! No, no somos franceses. Somos de Bélgica, somos belgas.",
+          "translation": "Hi! No, we're not French. We're from Belgium, we're Belgian.",
+          "note": "Group 3: invariable <code>belga</code> → plural <code>belgas</code>"
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Qué bien! Clara es alemana, Javier es español, Sophie y Marc son belgas y yo soy ucraniana.",
+          "translation": "How great! Clara is German, Javier is Spanish, Sophie and Marc are Belgian, and I am Ukrainian.",
+          "note": "All three nationality groups in one natural sentence"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Talking About Origin in Spain",
+        "body": "In Spain, people often answer <code>¿De dónde eres?</code> by pairing their city with their nationality (<code>Soy de Valencia, soy español</code>). For US citizens, <code>estadounidense</code> is far clearer than <code>americano/a</code>, which often covers the whole American continent."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "ucraniano",
+      "ucraniana",
+      "española",
+      "inglesa",
+      "franceses",
+      "alemanes",
+      "italiana",
+      "polacos",
+      "japonés",
+      "estadounidense",
+      "belga",
+      "marroquíes"
+    ],
+    "gaps": [
+      {
+        "prompt": "Anna es de Polonia. Ella es ___. (nationality, fem. sg.)",
+        "solution": "polaca",
+        "accepted": [
+          "polaca"
+        ],
+        "hint": "Group 1 (<code>polaco</code>): change <code>-o</code> to <code>-a</code> for feminine and keep it lowercase.",
+        "explanation": "For a woman from Poland, the correct lowercase feminine form is <code>polaca</code>."
+      },
+      {
+        "prompt": "Marie es de Francia. Ella es ___. (watch the accent mark!)",
+        "solution": "francesa",
+        "accepted": [
+          "francesa"
+        ],
+        "hint": "The masculine singular is <code>francés</code> (Group 2). What happens to the tilde when you add <code>-a</code>?",
+        "explanation": "In Group 2, adding <code>-a</code> drops the written accent from <code>francés</code>: <code>francesa</code>."
+      },
+      {
+        "prompt": "Lukas y Hannah son de Alemania. Ellos son ___. (mixed group)",
+        "solution": "alemanes",
+        "accepted": [
+          "alemanes"
+        ],
+        "hint": "A mixed group takes masculine plural (<code>-es</code>), and <code>alemán</code> drops its tilde.",
+        "explanation": "Use lowercase masculine plural with no accent mark: <code>alemanes</code>."
+      },
+      {
+        "prompt": "Sarah es de Estados Unidos. Ella es ___. (Group 3)",
+        "solution": "estadounidense",
+        "accepted": [
+          "estadounidense"
+        ],
+        "hint": "Nationalities ending in <code>-e</code> do not change for gender.",
+        "explanation": "<code>estadounidense</code> is identical for men and women; *estadounidensa does not exist."
+      },
+      {
+        "prompt": "Tom es de Bélgica. Él es ___. (Group 3)",
+        "solution": "belga",
+        "accepted": [
+          "belga"
+        ],
+        "hint": "The nationality for Belgium ends in <code>-a</code> for both genders.",
+        "explanation": "<code>belga</code> is a Group 3 gender-invariable nationality: <code>Él es belga</code> (never *belgo)."
+      },
+      {
+        "prompt": "Nadia y Karim son de Marruecos. Son ___. (plural of -í)",
+        "solution": "marroquíes",
+        "accepted": [
+          "marroquíes"
+        ],
+        "hint": "In standard European Spanish, words ending in stressed <code>-í</code> form the plural with <code>-es</code>.",
+        "explanation": "Singular is <code>marroquí</code>, and the standard plural in Spain is <code>marroquíes</code> (keeping the accent on <code>í</code>)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I am Ukrainian (m.) and Marta is Spanish.",
+        "solution": "Soy ucraniano y Marta es española.",
+        "accepted": [
+          "Soy ucraniano y Marta es española",
+          "Yo soy ucraniano y Marta es española.",
+          "Yo soy ucraniano y Marta es española"
+        ],
+        "hint": "Write both nationalities in lowercase: Group 1 (<code>ucraniano</code>) and Group 2 (<code>español</code> → <code>española</code>).",
+        "explanation": "Use <code>ser</code> with zero article and match gender: <code>Soy ucraniano y Marta es española.</code>"
+      },
+      {
+        "prompt": "Claire is French and Paul is English.",
+        "solution": "Claire es francesa y Paul es inglés.",
+        "accepted": [
+          "Claire es francesa y Paul es inglés"
+        ],
+        "hint": "Check accent marks: feminine <code>francesa</code> drops the tilde, whereas masculine singular <code>inglés</code> keeps it.",
+        "explanation": "<code>francesa</code> has no accent mark, while masculine singular <code>inglés</code> retains the accent on <code>é</code>."
+      },
+      {
+        "prompt": "Lukas and Hannah are German.",
+        "solution": "Lukas y Hannah son alemanes.",
+        "accepted": [
+          "Lukas y Hannah son alemanes"
+        ],
+        "hint": "A mixed-gender group takes masculine plural, and <code>alemán</code> drops its tilde.",
+        "explanation": "Masculine plural in lowercase with no accent mark: <code>Lukas y Hannah son alemanes.</code>"
+      },
+      {
+        "prompt": "Are you French? — No, we are Belgian. (informal plural, vosotros)",
+        "solution": "¿Sois franceses? — No, somos belgas.",
+        "accepted": [
+          "¿Sois franceses? - No, somos belgas.",
+          "¿Sois franceses? No, somos belgas.",
+          "¿Sois franceses? No, somos belgas"
+        ],
+        "hint": "For <code>vosotros</code>, <code>ser</code> is <code>sois</code>; remember to drop the tilde in <code>franceses</code>.",
+        "explanation": "<code>¿Sois franceses?</code> (accent drops in plural) — <code>No, somos belgas.</code> (plural adds <code>-s</code>)."
+      },
+      {
+        "prompt": "Tomás and Sofía are American (from the US).",
+        "solution": "Tomás y Sofía son estadounidenses.",
+        "accepted": [
+          "Tomás y Sofía son estadounidenses",
+          "Tomas y Sofia son estadounidenses.",
+          "Tomas y Sofia son estadounidenses"
+        ],
+        "hint": "Use the gender-invariable nationality <code>estadounidense</code> in the plural.",
+        "explanation": "Add <code>-s</code> to <code>estadounidense</code>: <code>Tomás y Sofía son estadounidenses.</code>"
+      },
+      {
+        "prompt": "Sofía and Paula are Spanish.",
+        "solution": "Sofía y Paula son españolas.",
+        "accepted": [
+          "Sofía y Paula son españolas",
+          "Sofia y Paula son españolas.",
+          "Sofia y Paula son españolas"
+        ],
+        "hint": "Both people are women, so use the lowercase feminine plural.",
+        "explanation": "An all-female group requires the feminine plural: <code>Sofía y Paula son españolas.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Groups 1 & 2: -o/-a and Consonant + -a",
+      "items": [
+        {
+          "term": "ucraniano / ucraniana",
+          "meaning": "Ukrainian (-o/-a)"
+        },
+        {
+          "term": "italiano / italiana",
+          "meaning": "Italian (-o/-a)"
+        },
+        {
+          "term": "polaco / polaca",
+          "meaning": "Polish (-o/-a)"
+        },
+        {
+          "term": "mexicano / mexicana",
+          "meaning": "Mexican (-o/-a, x = /x/)"
+        },
+        {
+          "term": "brasileño / brasileña",
+          "meaning": "Brazilian (-o/-a)"
+        },
+        {
+          "term": "español / española / españoles",
+          "meaning": "Spanish (consonant + -a)"
+        },
+        {
+          "term": "inglés / inglesa / ingleses",
+          "meaning": "English (tilde drops!)"
+        },
+        {
+          "term": "francés / francesa / franceses",
+          "meaning": "French (tilde drops!)"
+        },
+        {
+          "term": "alemán / alemana / alemanes",
+          "meaning": "German (tilde drops!)"
+        },
+        {
+          "term": "japonés / japonesa / japoneses",
+          "meaning": "Japanese (tilde drops!)"
+        }
+      ]
+    },
+    {
+      "title": "Group 3 (Invariable) & Core Rules",
+      "items": [
+        {
+          "term": "estadounidense / estadounidenses",
+          "meaning": "US American (inv. -e)"
+        },
+        {
+          "term": "canadiense / canadienses",
+          "meaning": "Canadian (inv. -e)"
+        },
+        {
+          "term": "belga / belgas",
+          "meaning": "Belgian (inv. -a)"
+        },
+        {
+          "term": "marroquí / marroquíes",
+          "meaning": "Moroccan (inv. -í, pl. -íes)"
+        },
+        {
+          "term": "Soy español / Soy ucraniana",
+          "meaning": "Always lowercase and zero article"
+        },
+        {
+          "term": "Carlos y Marta son españoles",
+          "meaning": "Mixed-gender group → masculine plural"
+        },
+        {
+          "term": "¿De dónde sois?",
+          "meaning": "Where are you all from? (vosotros)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Marie es de Francia. Ella es ___.",
+      "options": [
+        "francés",
+        "francesa",
+        "francésa",
+        "Francesa"
+      ],
+      "answer": 1,
+      "why": "In Group 2 (<code>francés</code>), add <code>-a</code> for feminine, drop the accent mark, and write in lowercase: <code>francesa</code>."
+    },
+    {
+      "prompt": "Lukas y Greta son de Alemania. Ellos son ___.",
+      "options": [
+        "alemánes",
+        "alemanas",
+        "alemanes",
+        "alemanos"
+      ],
+      "answer": 2,
+      "why": "A mixed group takes the masculine plural (<code>-es</code>) and drops the accent mark from <code>alemán</code>: <code>alemanes</code>."
+    },
+    {
+      "prompt": "Tom es de Bélgica. Él es ___.",
+      "options": [
+        "belgo",
+        "belga",
+        "belgas",
+        "bélgico"
+      ],
+      "answer": 1,
+      "why": "<code>belga</code> is a gender-invariable nationality ending in <code>-a</code>: identical for both men and women."
+    },
+    {
+      "prompt": "Sofía y Paula son de España. Ellas son ___.",
+      "options": [
+        "españoles",
+        "española",
+        "Españolas",
+        "españolas"
+      ],
+      "answer": 3,
+      "why": "An all-female group requires the lowercase feminine plural: <code>españolas</code>."
+    },
+    {
+      "prompt": "Sarah es de Estados Unidos. Ella es ___.",
+      "options": [
+        "estadounidense",
+        "estadounidensa",
+        "Estadounidense",
+        "estadounidenses"
+      ],
+      "answer": 0,
+      "why": "Nationalities ending in <code>-e</code> are gender-invariable and lowercase: <code>estadounidense</code> (*estadounidensa does not exist)."
+    },
+    {
+      "prompt": "Nadia y Karim son de Marruecos. Ellos son ___.",
+      "options": [
+        "marroquís",
+        "marroquíes",
+        "marrocanos",
+        "Marroquíes"
+      ],
+      "answer": 1,
+      "why": "In standard European Spanish, words ending in stressed <code>-í</code> form the plural with <code>-es</code> and stay lowercase: <code>marroquíes</code>."
+    },
+    {
+      "prompt": "Which sentence has zero spelling or grammar errors?",
+      "options": [
+        "Kenji es Japonés y Yuki es japonésa.",
+        "Kenji es japonés y Yuki es japonesa.",
+        "Kenji es japones y Yuki es japonesa.",
+        "Kenji es japonés y Yuki es Japonesa."
+      ],
+      "answer": 1,
+      "why": "Masculine singular <code>japonés</code> keeps its accent, feminine <code>japonesa</code> drops it, and both nationalities stay lowercase."
+    }
+  ],
+  "mission": {
+    "title": "Introductions at an International Meetup in Barcelona",
+    "prompt": "Imagine you are at an international meetup in Barcelona introducing yourself and your group to someone new. Write 4–5 sentences in Spanish, then read them aloud using ONLY taught verbs (<code>llamarse</code>, <code>apellidarse</code>, <code>ser</code>). Greet your partner, share your name, city or country, and nationality, introduce two friends of different nationalities (for example, a mixed-gender pair or a friend from Group 2 or Group 3), and ask where your partner is from.",
+    "criteria": [
+      "Contains 4–5 coherent sentences with paired ¡ ! and ¿ ? punctuation and zero untaught verbs (no tener, estar, trabajar, vivir).",
+      "All nationalities are written in lowercase with zero article after ser.",
+      "Gender and number agree accurately (including dropping accent marks in derived forms like francesa / alemanes and using masculine plural for a mixed group).",
+      "Includes at least one natural question about origin or nationality (¿De dónde eres? / ¿Eres...? / ¿Sois...?)."
+    ]
+  }
+}

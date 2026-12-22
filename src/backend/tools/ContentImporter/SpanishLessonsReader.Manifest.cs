@@ -88,7 +88,13 @@ public sealed partial class SpanishLessonsReader
                     modules,
                     cDef.CoverUrl,
                     string.IsNullOrWhiteSpace(cDef.Program) ? null : NormalizeNfc(cDef.Program),
-                    MapManifestLocalizations(cDef.Localizations)) { ArchiveSourceKeys = cDef.ArchiveSourceKeys });
+                    MapManifestLocalizations(cDef.Localizations))
+                {
+                    ArchiveSourceKeys = cDef.ArchiveSourceKeys,
+                    LibraryImageUrls = courses.Count == 0 && manifest.MediaLibraryImages is { Count: > 0 }
+                        ? manifest.MediaLibraryImages.Where(u => !string.IsNullOrWhiteSpace(u)).Select(u => u.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).ToArray()
+                        : []
+                });
             }
         }
 

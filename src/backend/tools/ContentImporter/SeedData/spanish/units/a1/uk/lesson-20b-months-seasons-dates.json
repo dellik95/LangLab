@@ -1,0 +1,727 @@
+{
+  "place": "Pamplona, España",
+  "heroImage": "/images/cities/pamplona.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Називати й правильно писати всі 12 місяців і 4 пори року з малої літери без тильди та пам’ятати, що <code>la primavera</code> — єдина пора року жіночого роду.",
+    "Вживати прийменник <code>en</code> без артикля перед місяцями й порами року (<code>en agosto</code>, <code>en verano</code>), чітко відрізняючи це правило від днів тижня (<code>el lunes</code>).",
+    "Запитувати й називати сьогоднішню дату двома природними способами (<code>¿Qué fecha es hoy?</code> / <code>¿A cuántos estamos?</code> — <code>Estamos a 15 de mayo</code>).",
+    "Називати точні дати подій, дні народження та проміжки дат за формулами <code>el 15 de mayo</code>, <code>el primero (uno) de enero</code> і <code>del 24 de diciembre al 1 de enero</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "12 місяців року (Los meses del año)",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-time-weather-spain.webp",
+        "caption": "Місяці, пори року та важливі дати в іспанському календарі",
+        "altText": "Ілюстрація іспанського календаря, місяців та пір року в Іспанії"
+      },
+      "notes": [
+        "Усі 12 місяців в іспанській мові належать до <strong>чоловічого роду</strong>, завжди пишуться з <strong>малої літери</strong> (окрім початку речення) і <strong>жоден із них не має тильди</strong>.",
+        "На відміну від днів тижня з Уроку 20a, щоб сказати «у [місяці]», обов’язково вживаємо прийменник <code>en</code> <mark>БЕЗ</mark> артикля: <code>en enero</code>, <code>en abril</code>, <code>en agosto</code> (ніколи <code>*en el agosto</code> чи <code>*el agosto</code>!). Артикль із місяцем з’являється лише з прикметником: <code>un julio muy largo</code>.",
+        "Зверни увагу на типові орфографічні й фонетичні деталі норми Іспанії: <code>febrero</code> (з першим <code>r</code>), <code>marzo</code> (<code>z</code> → <code>/θ/</code>), <code>abril</code> (через <code>b</code>), <code>mayo</code> (через <code>y</code>), <code>septiembre</code> (стандарт в Іспанії з <code>p</code>), <code>octubre</code> (через <code>u</code>) і <code>diciembre</code> (<code>ci</code> → <code>/θi/</code>). Не плутай <code>junio</code> (червень, 6-й місяць, літера <code>n</code>) і <code>julio</code> (липень, 7-й місяць, літера <code>l</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Місяць (ES)",
+            "Українською",
+            "IPA",
+            "Примітка"
+          ],
+          "rows": [
+            [
+              "enero",
+              "січень",
+              "/eˈneɾo/",
+              "en enero (без артикля)"
+            ],
+            [
+              "febrero",
+              "лютий",
+              "/feˈβɾeɾo/",
+              "увага на -br- (fe-bre-ro)"
+            ],
+            [
+              "marzo",
+              "березень",
+              "/ˈmaɾθo/",
+              "z вимовляється як /θ/ в Іспанії"
+            ],
+            [
+              "abril",
+              "квітень",
+              "/aˈβɾil/",
+              "пишеться через b"
+            ],
+            [
+              "mayo",
+              "травень",
+              "/ˈmaʝo/",
+              "пишеться через y"
+            ],
+            [
+              "junio",
+              "червень",
+              "/ˈxunjo/",
+              "6-й місяць (літера n)"
+            ],
+            [
+              "julio",
+              "липень",
+              "/ˈxuljo/",
+              "7-й місяць (літера l)"
+            ],
+            [
+              "agosto",
+              "серпень",
+              "/aˈɣosto/",
+              "місяць відпусток в Іспанії"
+            ],
+            [
+              "septiembre",
+              "вересень",
+              "/sepˈtjembɾe/",
+              "початок навчального року"
+            ],
+            [
+              "octubre",
+              "жовтень",
+              "/okˈtuβɾe/",
+              "пишеться через u"
+            ],
+            [
+              "noviembre",
+              "листопад",
+              "/noˈβjembɾe/",
+              "без тильди"
+            ],
+            [
+              "diciembre",
+              "грудень",
+              "/diˈθjembɾe/",
+              "ci вимовляється як /θi/ в Іспанії"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En agosto casi todos mis amigos tienen vacaciones.",
+          "У серпні майже всі мої друзі мають відпустку.",
+          "",
+          ""
+        ],
+        [
+          "Las clases empiezan en septiembre y terminan en junio.",
+          "Заняття починаються у вересні й закінчуються в червні.",
+          "",
+          ""
+        ],
+        [
+          "Mi cumpleaños es en abril.",
+          "Мій день народження у квітні. (Лише місяць → en abril.)",
+          "",
+          ""
+        ],
+        [
+          "En diciembre visitamos a nuestra familia.",
+          "У грудні ми навідуємо нашу сім’ю.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Золота пара: el lunes проти en enero",
+        "body": "Дні тижня вживаються з артиклем і <mark>БЕЗ</mark> <code>en</code> (<code>el martes</code>, <code>los martes</code>). Місяці вживаються з <code>en</code> і <mark>БЕЗ</mark> артикля (<code>en mayo</code>, <code>en agosto</code>). Ніколи не кажи <code>*en el agosto</code>!"
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Чотири пори року (Las estaciones del año)",
+      "notes": [
+        "Усі 4 пори року також пишуться з малої літери й без тильди. Три з них належать до <strong>чоловічого роду</strong> (<code>el verano</code>, <code>el otoño</code>, <code>el invierno</code>), і лише <strong>ОДНА</strong> — до жіночого роду: <code>la primavera</code> (весна).",
+        "Щоб сказати «навесні / влітку / восени / взимку», використовуємо прийменник <code>en</code> без артикля: <code>en primavera</code>, <code>en verano</code>, <code>en otoño</code>, <code>en invierno</code>.",
+        "Коли пора року є підметом речення або предметом загального опису, означений артикль обов’язковий: <code>La primavera es muy bonita</code>, <code>El otoño es mi estación favorita</code>. Не перенось український жіночий рід слів «зима» й «осінь»: в іспанській завжди <code>el invierno</code> та <code>el otoño</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Пора року (ES)",
+            "Рід",
+            "Українською",
+            "IPA"
+          ],
+          "rows": [
+            [
+              "la primavera",
+              "жіночий (єдина!)",
+              "весна",
+              "/la pɾimaˈβeɾa/"
+            ],
+            [
+              "el verano",
+              "чоловічий",
+              "літо",
+              "/el beˈɾano/"
+            ],
+            [
+              "el otoño",
+              "чоловічий",
+              "осінь",
+              "/el oˈtoɲo/"
+            ],
+            [
+              "el invierno",
+              "чоловічий",
+              "зима",
+              "/el imˈbjeɾno/"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En primavera vivo en Madrid, pero en verano viajo a Valencia.",
+          "Навесні я живу в Мадриді, але влітку їжджу до Валенсії.",
+          "",
+          ""
+        ],
+        [
+          "La primavera es una estación muy bonita.",
+          "Весна — дуже гарна пора року. (Підмет речення → з артиклем La!)",
+          "",
+          ""
+        ],
+        [
+          "El otoño es mi estación favorita.",
+          "Осінь — моя улюблена пора року. (el otoño — чоловічий рід!)",
+          "",
+          ""
+        ],
+        [
+          "En invierno estudio mucho y leo en casa.",
+          "Взимку я багато вчуся й читаю вдома.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Тільки la primavera — жіночого роду!",
+        "body": "Запам’ятай контраст: <code>en invierno</code> (без артикля, не <code>*en el invierno</code>), але <code>El invierno es largo</code> (як підмет — з артиклем). Єдина пора року жіночого роду — <code>la primavera</code>."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Дати, запитання про число та дні народження",
+      "notes": [
+        "Іспанська дата має чіткий порядок: <strong>кількісне число + <code>de</code> + місяць</strong> (скорочений запис в Іспанії — ДД/ММ: <code>15/05 = 15 de mayo</code>). Для всіх чисел від <strong>2 до 31</strong> іспанська використовує <mark>ВИКЛЮЧНО</mark> кількісні числівники: <code>el dos de mayo</code>, <code>el tres de julio</code>, <code>el treinta y uno de octubre</code> (ніколи <code>*el tercero de julio</code>!).",
+        "Лише для <strong>1-го числа</strong> місяця допускаються два варіанти: в Іспанії у живому мовленні найчастіше кажуть <code>el uno de enero</code> (кількісний), а <code>el primero de enero</code> (порядковий) звучить більш офіційно й також є абсолютно правильним.",
+        "Запитувати сьогоднішню дату можна так: <code>¿Qué fecha es hoy?</code> / <code>¿Qué día es hoy?</code> (відповідь із <code>ser</code> без <code>el</code>: <code>Hoy es 15 de mayo</code>) або дуже популярним в Іспанії <code>¿A cuántos estamos?</code> (відповідь із <code>estar + a</code>: <code>Estamos a 15 de mayo</code>). Для конкретної дати події (дня народження, свята, іспиту) перед числом завжди ставимо <code>el</code>: <code>Mi cumpleaños es el 8 de octubre</code>. Порівняй: <code>en octubre</code> (у жовтні) vs <code>el 8 de octubre</code> (8 жовтня).",
+        "Для проміжку дат «з … по …» артикль <code>el</code> зливається з <code>de</code> та <code>a</code>: <code>del 24 de diciembre al 1 de enero</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Запитання / модель (ES)",
+            "Відповідь-модель (ES)",
+            "Українською",
+            "Коментар"
+          ],
+          "rows": [
+            [
+              "¿Qué fecha es hoy?",
+              "Hoy es 15 de mayo.",
+              "Яка сьогодні дата? — Сьогодні 15 травня.",
+              "Без артикля el після Hoy es"
+            ],
+            [
+              "¿Qué día es hoy?",
+              "Hoy es martes, 20 de marzo.",
+              "Який сьогодні день? — Вівторок, 20 березня.",
+              "День + кома + число + de + місяць"
+            ],
+            [
+              "¿A cuántos estamos?",
+              "Estamos a 20 de marzo.",
+              "Яке сьогодні число? — Сьогодні 20 березня.",
+              "Із estar обов’язковий прийменник a"
+            ],
+            [
+              "¿Cuándo es tu cumpleaños?",
+              "Es el 12 de noviembre.",
+              "Коли твій день народження? — 12 листопада.",
+              "Дата події вимагає артикля el"
+            ],
+            [
+              "1-ше число місяця",
+              "Es el primero (uno) de enero.",
+              "Це 1 січня.",
+              "Лише для 1-го допустимо primero"
+            ],
+            [
+              "Проміжок дат (del … al …)",
+              "Del 24 de diciembre al 1 de enero.",
+              "З 24 грудня по 1 січня.",
+              "Обов’язкові злиття de+el=del, a+el=al"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿A cuántos estamos hoy? — Estamos a 14 de febrero.",
+          "Яке сьогодні число? — Сьогодні 14 лютого.",
+          "",
+          ""
+        ],
+        [
+          "Mi cumpleaños es en noviembre, el 27 de noviembre.",
+          "Мій день народження в листопаді, 27 листопада. (en + місяць vs el + дата.)",
+          "",
+          ""
+        ],
+        [
+          "El primero de enero es festivo en España y en Ucrania.",
+          "Перше січня — державний вихідний в Іспанії та в Україні.",
+          "",
+          ""
+        ],
+        [
+          "En mi oficina cerramos del 24 de diciembre al 1 de enero.",
+          "У моєму офісі ми зачиняємося з 24 грудня по 1 січня.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Для чисел 2–31 — тільки кількісні числівники!",
+        "body": "Не переводь українське «третє липня» чи «друге грудня» як <code>*el tercero de julio</code> або <code>*el segundo de diciembre</code>. Правильно: <code>el tres de julio</code>, <code>el dos de diciembre</code>. Порядковий <code>primero</code> дозволений лише для 1-го числа (<code>el primero / el uno de mayo</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник дат, свят і відпусток",
+      "notes": [
+        "Ключові іменники для розмов про місяці, дати, свята та дні народження. Зверни особливу увагу на особливості числа: <code>el cumpleaños</code> не змінюється в множині (<code>los cumpleaños</code>), а <code>las vacaciones</code> майже завжди вживається в жіночому роді множини."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською",
+            "Українською",
+            "IPA",
+            "Приклад у реченні"
+          ],
+          "rows": [
+            [
+              "el mes",
+              "місяць",
+              "/el mes/",
+              "Un año tiene doce meses."
+            ],
+            [
+              "el año",
+              "рік",
+              "/el ˈaɲo/",
+              "Este año estudio en Madrid."
+            ],
+            [
+              "la fecha",
+              "дата",
+              "/la ˈfetʃa/",
+              "¿Cuál es la fecha del examen?"
+            ],
+            [
+              "la estación",
+              "пора року (також: станція)",
+              "/la estaˈθjon/",
+              "El verano es una estación muy larga."
+            ],
+            [
+              "el cumpleaños",
+              "день народження (незм. мн.)",
+              "/el kumpleˈaɲos/",
+              "Mi cumpleaños es el 5 de marzo."
+            ],
+            [
+              "el festivo",
+              "державний вихідний, свято",
+              "/el fesˈtiβo/",
+              "El 12 de octubre es festivo en España."
+            ],
+            [
+              "las vacaciones",
+              "відпустка, канікули (завжди мн.)",
+              "/las bakaˈθjones/",
+              "En agosto tengo vacaciones."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Місяць проти точної дати",
+        "body": "Коли називаєш лише місяць — ставиш <code>en</code> (<code>Mi cumpleaños es en octubre</code>). Щойно додаєш число — з’являється артикль <code>el</code> без <code>en</code> (<code>Mi cumpleaños es el 8 de octubre</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Дати курсу, свята й день народження в Мадриді",
+      "notes": [
+        "Андрій уточнює на рецепції академії дати нового триместру, державні свята та літні канікули, а потім ділиться датою свого дня народження.",
+        "Зверни увагу на всі календарні формули: <code>¿A cuántos estamos? — Estamos a 28 de enero</code>, <code>el 3 de febrero</code>, <code>el 2 de mayo es festivo</code>, <code>en verano / en julio y en agosto</code>, <code>del 1 de agosto al 15 de agosto</code> і <code>el primero de junio</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Andriy",
+          "target": "Perdone, ¿qué fecha es hoy? Siempre pierdo la cuenta en enero.",
+          "translation": "Перепрошую, яка сьогодні дата? Я завжди втрачаю лік у січні.",
+          "note": "<code>¿Qué fecha es hoy?</code> — пряме запитання про дату; <code>en enero</code> без артикля."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Hoy estamos a 28 de enero. El nuevo trimestre empieza el 3 de febrero y termina el 29 de mayo.",
+          "translation": "Сьогодні 28 січня. Новий триместр починається 3 лютого й закінчується 29 травня.",
+          "note": "<code>Estamos a 28 de enero</code> (обов’язкове <code>a</code>!); дати подій із <code>el</code>."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¡Perfecto! ¿Hay días festivos durante el trimestre en primavera?",
+          "translation": "Чудово! Чи є державні вихідні протягом триместру навесні?",
+          "note": "<code>en primavera</code> — пора року з <code>en</code> без артикля."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Sí: el primero de mayo es festivo nacional y el 2 de mayo es festivo en Madrid, así que esos días no hay clase.",
+          "translation": "Так: 1 травня — загальнонаціональне свято, а 2 травня — свято в Мадриді, тож у ці дні занять немає.",
+          "note": "Для 1-го числа допустимо <code>el primero de mayo</code> (або <code>el uno de mayo</code>), для 2-го — тільки <code>el 2 (dos) de mayo</code>."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Genial, la primavera es mi estación favorita en España. ¿Y cuándo tienen vacaciones en la academia?",
+          "translation": "Класно, весна — моя улюблена пора року в Іспанії. А коли в академії канікули?",
+          "note": "<code>la primavera</code> — єдина пора року жіночого роду; як підмет бере артикль <code>la</code>."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "En verano tenemos cursos especiales en junio y en julio, pero cerramos del 1 de agosto al 15 de agosto.",
+          "translation": "Влітку в нас є спеціальні курси в червні та липні, але ми зачиняємося з 1 по 15 серпня.",
+          "note": "<code>en verano</code>, <code>en junio</code>, <code>en julio</code>; злиття <code>del … al …</code> у діапазоні дат."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Qué bien, en agosto yo también tengo vacaciones. Para la ficha de inscripción: mi cumpleaños es el 14 de octubre.",
+          "translation": "Як добре, у серпні в мене теж відпустка. Для реєстраційної анкети: мій день народження — 14 жовтня.",
+          "note": "Контраст <code>en agosto</code> (місяць) vs <code>el 14 de octubre</code> (точна дата)."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Anotado! El otoño también es una estación muy bonita aquí.",
+          "translation": "Записано! Осінь тут також дуже гарна пора року.",
+          "note": "<code>El otoño</code> — чоловічий рід, з артиклем у ролі підмета."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Свята (los festivos) і серпень в Іспанії",
+        "body": "Окрім загальнонаціональних свят (1 січня, 1 травня, 12 жовтня, 1 листопада, 6 грудня), кожен регіон Іспанії має власні <em>festivos</em> — наприклад, 2 травня в Мадриді (<em>Día de la Comunidad de Madrid</em>). А серпень (<code>agosto</code>) — традиційний головний місяць відпусток по всій країні."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "enero",
+      "febrero",
+      "marzo",
+      "junio",
+      "julio",
+      "agosto",
+      "septiembre",
+      "diciembre",
+      "la primavera",
+      "el otoño",
+      "el cumpleaños",
+      "las vacaciones"
+    ],
+    "gaps": [
+      {
+        "prompt": "Las clases en la universidad empiezan ___ septiembre.",
+        "solution": "en",
+        "accepted": [
+          "En"
+        ],
+        "hint": "Який прийменник завжди вживається перед назвою місяця (без артикля)?",
+        "explanation": "Перед місяцями в іспанській завжди ставиться прийменник <code>en</code> без артикля: <code>en septiembre</code>."
+      },
+      {
+        "prompt": "El cumpleaños de mi madre es ___ 11 de abril.",
+        "solution": "el",
+        "accepted": [
+          "El"
+        ],
+        "hint": "Який артикль ставиться перед числом у точній даті події?",
+        "explanation": "Дата конкретної події будується за формулою <code>el + число + de + місяць</code>: <code>el 11 de abril</code>."
+      },
+      {
+        "prompt": "¿A cuántos ___ hoy? — Estamos a 12 de octubre.",
+        "solution": "estamos",
+        "accepted": [
+          "Estamos"
+        ],
+        "hint": "Подивися на дієслово у відповіді <code>Estamos a 12 de octubre</code>.",
+        "explanation": "Природне запитання про сьогоднішнє число в Іспанії — <code>¿A cuántos estamos hoy?</code> (дієслово <code>estar</code> у формі <code>nosotros</code>)."
+      },
+      {
+        "prompt": "Tenemos vacaciones ___ 1 de agosto al 15 de agosto.",
+        "solution": "del",
+        "accepted": [
+          "Del"
+        ],
+        "hint": "Перед датою стоїть <code>el</code> (<code>el 1 de agosto</code>). Як зливається <code>de + el</code>?",
+        "explanation": "Оскільки перед точною датою стоїть артикль <code>el</code>, <code>de + el</code> обов’язково зливається у <code>del</code>: <code>del 1 de agosto al 15 de agosto</code>."
+      },
+      {
+        "prompt": "___ primavera es una estación muy bonita.",
+        "solution": "La",
+        "accepted": [
+          "la"
+        ],
+        "hint": "Згадай рід єдиної пори року жіночого роду в ролі підмета речення.",
+        "explanation": "<code>La primavera</code> — єдина пора року жіночого роду; як підмет вона вимагає артикля <code>La</code>."
+      },
+      {
+        "prompt": "Hoy es martes y estamos ___ 15 de mayo.",
+        "solution": "a",
+        "accepted": [
+          "A"
+        ],
+        "hint": "Який прийменник є обов’язковим після <code>Estamos</code> перед датою?",
+        "explanation": "У формулі дати з дієсловом <code>estar</code> завжди стоїть прийменник <code>a</code>: <code>estamos a 15 de mayo</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Мій день народження — 4 липня.",
+        "solution": "Mi cumpleaños es el 4 de julio.",
+        "accepted": [
+          "Mi cumpleaños es el cuatro de julio.",
+          "Mi cumpleaños es el 4 de julio",
+          "Mi cumpleaños es el cuatro de julio"
+        ],
+        "hint": "Формула дати події: <code>el + кількісне число + de + місяць</code> (липень = <code>julio</code> з літерою <code>l</code>).",
+        "explanation": "Для дат 2–31 використовуємо кількісний числівник <code>cuatro</code> (4) і артикль <code>el</code>: <code>Mi cumpleaños es el 4 de julio.</code>"
+      },
+      {
+        "prompt": "Сьогодні 15 травня. (через формулу з estar)",
+        "solution": "Estamos a 15 de mayo.",
+        "accepted": [
+          "Estamos a quince de mayo.",
+          "Hoy estamos a 15 de mayo.",
+          "Estamos a 15 de mayo"
+        ],
+        "hint": "Формула відповіді на <code>¿A cuántos estamos?</code> потребує дієслова <code>estar</code> і прийменника <code>a</code>.",
+        "explanation": "З дієсловом <code>estar</code> для дати обов’язково вживаємо прийменник <code>a</code>: <code>Estamos a 15 de mayo.</code>"
+      },
+      {
+        "prompt": "Весна — дуже гарна пора року.",
+        "solution": "La primavera es una estación muy bonita.",
+        "accepted": [
+          "La primavera es una estación muy bonita"
+        ],
+        "hint": "Згадай єдину пору року жіночого роду та узгодь прикметник з іменником <code>la estación</code>.",
+        "explanation": "<code>La primavera</code> — єдина пора року жіночого роду; як підмет речення вона вимагає артикля <code>La</code>: <code>La primavera es una estación muy bonita.</code>"
+      },
+      {
+        "prompt": "У серпні в мене відпустка.",
+        "solution": "En agosto tengo vacaciones.",
+        "accepted": [
+          "En agosto tengo vacaciones",
+          "Tengo vacaciones en agosto."
+        ],
+        "hint": "Перед місяцем ставимо <code>en</code> без артикля; «відпустка» — <code>vacaciones</code> (множина).",
+        "explanation": "Місяці вживаються з <code>en</code> без артикля: <code>En agosto tengo vacaciones.</code>"
+      },
+      {
+        "prompt": "Перше січня — державне свято в Іспанії.",
+        "solution": "El primero de enero es festivo en España.",
+        "accepted": [
+          "El uno de enero es festivo en España.",
+          "El 1 de enero es festivo en España.",
+          "El primero de enero es festivo en España"
+        ],
+        "hint": "Для 1-го числа місяця правильні обидві форми: <code>El primero de enero</code> або <code>El uno de enero</code>.",
+        "explanation": "Тільки для 1-го числа місяця допускається порядковий числівник <code>primero</code> (або кількісний <code>uno</code>): <code>El primero de enero es festivo en España.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "12 місяців і 4 пори року",
+      "items": [
+        {
+          "term": "en enero / febrero / marzo / abril",
+          "meaning": "у січні / лютому / березні / квітні (з en, без el)"
+        },
+        {
+          "term": "en mayo / junio / julio / agosto",
+          "meaning": "у травні / червні (n) / липні (l) / серпні"
+        },
+        {
+          "term": "en septiembre / octubre / noviembre / diciembre",
+          "meaning": "у вересні / жовтні / листопаді / грудні"
+        },
+        {
+          "term": "la primavera (/la pɾimaˈβeɾa/)",
+          "meaning": "весна (єдина пора року жіночого роду!)"
+        },
+        {
+          "term": "el verano / el otoño / el invierno",
+          "meaning": "літо / осінь / зима (усі три — чоловічого роду)"
+        },
+        {
+          "term": "en primavera / en verano / en otoño / en invierno",
+          "meaning": "навесні / влітку / восени / взимку (без артикля!)"
+        }
+      ]
+    },
+    {
+      "title": "Формули дат, свят і днів народження",
+      "items": [
+        {
+          "term": "¿Qué fecha es hoy? — Hoy es 15 de mayo.",
+          "meaning": "Яка сьогодні дата? — Сьогодні 15 травня (без el)"
+        },
+        {
+          "term": "¿A cuántos estamos? — Estamos a 15 de mayo.",
+          "meaning": "Яке сьогодні число? — Сьогодні 15 травня (з a!)"
+        },
+        {
+          "term": "Mi cumpleaños es el 8 de octubre.",
+          "meaning": "Мій день народження — 8 жовтня (el + число + de + місяць)"
+        },
+        {
+          "term": "el primero (uno) de enero",
+          "meaning": "1 січня (лише для 1-го допустимо primero)"
+        },
+        {
+          "term": "del 24 de diciembre al 1 de enero",
+          "meaning": "з 24 грудня по 1 січня (злиття del / al)"
+        },
+        {
+          "term": "el cumpleaños / el festivo / las vacaciones",
+          "meaning": "день народження / державне свято / відпустка (мн.)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Заверши речення: «Mi familia siempre viaja a la playa ___.» (Моя сім’я завжди їздить на пляж у серпні.)",
+      "options": [
+        "el agosto",
+        "en el agosto",
+        "en agosto",
+        "a agosto"
+      ],
+      "answer": 2,
+      "why": "Перед місяцями завжди вживається прийменник <code>en</code> без означеного артикля: <code>en agosto</code>."
+    },
+    {
+      "prompt": "Доповни відповідь на запитання: «¿A cuántos estamos hoy? — ___ 22 de junio.»",
+      "options": [
+        "Estamos a",
+        "Estamos en",
+        "Somos a",
+        "Hoy estamos el"
+      ],
+      "answer": 0,
+      "why": "Запитання <code>¿A cuántos estamos?</code> вимагає відповіді з дієсловом <code>estar</code> і прийменником <code>a</code>: <code>Estamos a 22 de junio.</code>"
+    },
+    {
+      "prompt": "Яка єдина пора року жіночого роду в іспанській мові? Обери правильний початок речення: «___ es una estación muy bonita en España.»",
+      "options": [
+        "El primavera",
+        "La primavera",
+        "En primavera",
+        "La otoño"
+      ],
+      "answer": 1,
+      "why": "<code>La primavera</code> (весна) — єдина пора року жіночого роду, а як підмет речення вона потребує артикля <code>La</code>."
+    },
+    {
+      "prompt": "Обери правильний запис дати: «El cumpleaños de Carlos es ___.» (День народження Карлоса — 3 травня.)",
+      "options": [
+        "el tercero de mayo",
+        "mayo tres",
+        "el tres de mayo",
+        "en tres de mayo"
+      ],
+      "answer": 2,
+      "why": "Для чисел 2–31 в іспанських датах використовуються виключно кількісні числівники в порядку <code>el + число + de + місяць</code>: <code>el tres de mayo</code>."
+    },
+    {
+      "prompt": "Для якого числа місяця в іспанській даті дозволено порядковий числівник primero?",
+      "options": [
+        "Лише для 1-го числа місяця (el primero de enero)",
+        "Для чисел від 1 до 10",
+        "Для всіх чисел місяця",
+        "Для жодного — порядкові числівники в датах заборонені"
+      ],
+      "answer": 0,
+      "why": "Тільки 1-ше число допускає порядковий числівник <code>primero</code> (поруч із розмовним <code>uno</code>); усі інші числа (2–31) завжди кількісні."
+    },
+    {
+      "prompt": "Доповни проміжок дат: «La oficina cierra ___ 24 de diciembre ___ 1 de enero.»",
+      "options": [
+        "de / a",
+        "desde / hasta",
+        "de el / a el",
+        "del / al"
+      ],
+      "answer": 3,
+      "why": "Перед точною датою стоїть артикль <code>el</code>, тому прийменники <code>de</code> та <code>a</code> обов’язково зливаються з ним у <code>del</code> і <code>al</code>."
+    },
+    {
+      "prompt": "Яке речення НЕ містить граматичної помилки?",
+      "options": [
+        "En el invierno vivo en Madrid.",
+        "En invierno vivo en Madrid y en verano viajo a Valencia.",
+        "La otoño es una estación tranquila.",
+        "Mi cumpleaños es en 8 de octubre."
+      ],
+      "answer": 1,
+      "why": "Перед порами року після <code>en</code> артикль опускається (<code>en invierno</code>, <code>en verano</code>). У решті варіантів помилки: <code>el otoño</code> чоловічого роду, а точна дата вимагає <code>el 8 de octubre</code>."
+    }
+  ],
+  "mission": {
+    "title": "Мій календар: важливі дати й пори року",
+    "prompt": "Напиши зв’язний абзац (5–6 речень) про важливі дати свого року й улюблену пору року, а потім двічі прочитай його вголос. Назви сьогоднішню дату (<code>Hoy es…</code> або <code>Estamos a…</code>), свій день народження (<code>el … de …</code>), улюблену пору року з правильним артиклем, місяць відпустки (<code>en + місяць</code>) та один діапазон дат (<code>del … al …</code>).",
+    "criteria": [
+      "Сьогоднішню дату названо правильно (Hoy es … без el або Estamos a … з обов’язковим a).",
+      "Усі місяці та пори року написано з малої літери, без тильд, а після en немає зайвого артикля (en agosto, en verano).",
+      "День народження записано за формулою el + кількісне число + de + місяць (або el primero/uno для 1-го числа) і використано del … al ….",
+      "Текст двічі прочитано вголос із чіткою вимовою marzo /θ/, diciembre /θ/ і розрізненням junio / julio."
+    ]
+  }
+}

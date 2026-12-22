@@ -1,0 +1,694 @@
+{
+  "place": "Málaga, España",
+  "heroImage": "/images/cities/malaga.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Безпомилково відмінювати неправильне дієслово <code>tener</code> у всіх 6 особах (<code>tengo, tienes, tiene, tenemos, tenéis, tienen</code>).",
+    "Виражати володіння речами й документами та правильно називати вік через <code>tener … años</code> і запитання <code>¿Cuántos años tienes?</code> (ніколи через <code>ser</code>).",
+    "Уживати 8 базових сталих виразів із <code>tener</code> (<code>hambre, sed, frío, calor, sueño, miedo, prisa, razón</code>) без артикля.",
+    "Правильно підсилювати ці сталі стани словами <code>mucho</code> (чоловічий рід) або <code>mucha</code> (жіночий рід), а <mark>НІКОЛИ</mark> не <code>muy</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Дієслово TENER: відмінювання, володіння та вік",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-cafe-greetings.webp",
+        "caption": "Знайомство в іспанському кафе: вік, особисті речі та щоденні стани з дієсловом tener",
+        "altText": "Люди спілкуються в іспанському кафе та обмінюються особистою інформацією"
+      },
+      "notes": [
+        "Дієслово <code>tener</code> («мати») — друге ключове дієслово іспанської мови після <code>ser</code>. Воно неправильне і має дві характерні риси: у формі <code>yo</code> з'являється приголосний <code>-g-</code> (<code>tengo</code>), а у формах <code>tú</code>, <code>él/ella/usted</code> і <code>ellos/ellas/ustedes</code> голосна основи <code>e</code> переходить у <code>ie</code> (<code>tienes, tiene, tienen</code>). У <code>nosotros</code> і <code>vosotros</code> основа лишається регулярною: <code>tenemos</code>, <code>tenéis</code> (з обов'язковою тильдою на <code>é</code>!).",
+        "Окрім володіння речами й документами (<code>Tengo un móvil español</code>, <code>¿Tienes pasaporte?</code>), іспанська <mark>ЗАВЖДИ</mark> використовує <code>tener</code> для вираження віку: <code>Tengo veinticinco años</code> («Мені 25 років»), <code>¿Cuántos años tienes?</code> («Скільки тобі років?»), <code>¿Cuántos años tenéis?</code> («Скільки вам років?»). Конструкція з <code>ser</code> (<em>*Soy 25 años</em>) — груба помилка.",
+        "<p>Зверни увагу на три важливі деталі:</p><ol><li>у запереченні з обчислюваними предметами неозначений артикль зазвичай опускається: <code>Tengo un coche</code> → <code>No tengo coche</code>;</li><li>для віку 1 рік вживається однина: <code>Tiene un año</code>;</li><li>ніколи не пропускай тильду над <code>ñ</code> у слові <code>años</code>, адже <code>ano</code> має зовсім інше значення!</li></ol>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "Займенник",
+            "Форма tener",
+            "Приклад",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "1 ос. одн.",
+              "(yo)",
+              "tengo",
+              "Tengo veintiocho años.",
+              "Мені 28 років."
+            ],
+            [
+              "2 ос. одн.",
+              "(tú)",
+              "tienes",
+              "¿Tienes pasaporte?",
+              "У тебе є паспорт?"
+            ],
+            [
+              "3 ос. одн.",
+              "(él / ella / usted)",
+              "tiene",
+              "Marta tiene un coche.",
+              "У Марти є машина."
+            ],
+            [
+              "1 ос. мн.",
+              "(nosotros / nosotras)",
+              "tenemos",
+              "Tenemos un piso en Madrid.",
+              "У нас є квартира в Мадриді."
+            ],
+            [
+              "2 ос. мн. (Іспанія)",
+              "(vosotros / vosotras)",
+              "tenéis",
+              "¿Cuántos años tenéis?",
+              "Скільки вам років? (до друзів)"
+            ],
+            [
+              "3 ос. мн.",
+              "(ellos / ellas / ustedes)",
+              "tienen",
+              "Ellos tienen un ordenador nuevo.",
+              "У них є новий комп'ютер."
+            ]
+          ],
+          "readingColumns": [
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Tengo treinta años y tengo un piso en Málaga.",
+          "Мені 30 років, і в мене є квартира в Малазі.",
+          "",
+          ""
+        ],
+        [
+          "¿Tienes DNI? — No, no tengo DNI; tengo pasaporte ucraniano.",
+          "У тебе є DNI? — Ні, у мене немає DNI; у мене є український паспорт.",
+          "",
+          ""
+        ],
+        [
+          "¿Cuántos años tiene usted, señora López?",
+          "Скільки вам років, пані Лопес?",
+          "",
+          ""
+        ],
+        [
+          "No tenemos coche; tenemos un ordenador y un móvil.",
+          "У нас немає машини; у нас є комп'ютер і мобільний.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Вік — лише через TENER!",
+        "body": "В іспанській ми буквально «маємо» роки: <code>Tengo 25 años</code>, <code>¿Cuántos años tienes?</code>. Ніколи не кажи <em>*Soy 25 años</em> і завжди пиши <code>ñ</code> у слові <code>años</code>."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "8 базових сталих виразів із TENER і правило mucho / mucha",
+      "notes": [
+        "Для опису 8 базових фізичних і психологічних станів іспанська використовує дієслово <code>tener</code> + <strong>іменник без артикля</strong>: <code>tener hambre</code> (бути голодним), <code>tener sed</code> (хотіти пити), <code>tener frío</code> (мерзнути), <code>tener calor</code> (відчувати спеку), <code>tener sueño</code> (хотіти спати), <code>tener miedo</code> (боятися), <code>tener prisa</code> (поспішати) і <code>tener razón</code> (мати рацію).",
+        "Як сказати «дуже голодний / дуже холодно / дуже поспішаю»? Оскільки <code>hambre, sed, frío, calor, sueño, miedo, prisa, razón</code> — це іменники, а не прикметники, їх підсилюють словами <code>mucho</code> (чоловічий рід) або <code>mucha</code> (жіночий рід), і <mark>НІКОЛИ</mark> словом <code>muy</code>!",
+        "Запам'ятай просту формулу роду 4 + 4: <strong>чоловічий рід (<code>mucho</code>)</strong> — <code>frío, calor, sueño, miedo</code>; <strong>жіночий рід (<code>mucha</code>)</strong> — <code>hambre, sed, prisa, razón</code>. Особливу увагу зверни на <code>hambre</code>: хоч у словнику трапляється форма <code>el hambre</code>, це слово жіночого роду, тому завжди кажемо <code>mucha hambre</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Сталий вираз із tener",
+            "Рід і підсилення",
+            "Значення (UK)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "tener hambre",
+              "жін. → mucha hambre",
+              "бути голодним",
+              "Laura tiene mucha hambre."
+            ],
+            [
+              "tener sed",
+              "жін. → mucha sed",
+              "хотіти пити",
+              "Tenemos mucha sed."
+            ],
+            [
+              "tener frío",
+              "чол. → mucho frío",
+              "мерзнути, відчувати холод",
+              "Tengo mucho frío."
+            ],
+            [
+              "tener calor",
+              "чол. → mucho calor",
+              "відчувати спеку",
+              "Carlos tiene mucho calor."
+            ],
+            [
+              "tener sueño",
+              "чол. → mucho sueño",
+              "хотіти спати",
+              "Yo tengo mucho sueño."
+            ],
+            [
+              "tener miedo",
+              "чол. → mucho miedo",
+              "боятися",
+              "No tengo miedo."
+            ],
+            [
+              "tener prisa",
+              "жін. → mucha prisa",
+              "поспішати",
+              "Perdón, tengo mucha prisa."
+            ],
+            [
+              "tener razón",
+              "жін. → mucha razón",
+              "мати рацію",
+              "Sí, tienes mucha razón."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Carlos tiene mucho sueño y Laura tiene mucha hambre.",
+          "Карлос дуже хоче спати, а Лаура дуже голодна.",
+          "",
+          ""
+        ],
+        [
+          "¿Tenéis frío? — No, tenemos mucho calor.",
+          "Вам холодно? — Ні, нам дуже спекотно.",
+          "",
+          ""
+        ],
+        [
+          "Perdón, tengo mucha prisa.",
+          "Вибачте, я дуже поспішаю.",
+          "",
+          ""
+        ],
+        [
+          "Sí, tienes mucha razón.",
+          "Так, ти маєш цілковиту рацію.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Ніколи *Tengo muy hambre і ніколи *Tengo mucho prisa!",
+        "body": "Перед іменниками у виразах із <code>tener</code> вживається лише <code>mucho</code> (<code>frío, calor, sueño, miedo</code>) або <code>mucha</code> (<code>hambre, sed, prisa, razón</code>) — без артикля і без <code>muy</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Повсякденні речі та документи для вживання з TENER",
+      "notes": [
+        "Вивчи базову лексику Іспанії (<code>es-ES</code>) для розмови про речі, які ти маєш: <code>el móvil</code> (мобільний — в Іспанії не кажуть <em>*celular</em>), <code>el piso</code> (квартира), <code>el coche</code> (автомобіль) та <code>el ordenador</code> (комп'ютер). Зверни увагу на вимову міжзубного <code>/θ/</code> у слові <code>razón</code> (<code>/raˈθon/</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською",
+            "Переклад",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "tener",
+              "мати",
+              "дієсл. (непр.)",
+              "/teˈneɾ/",
+              "Tengo pasaporte."
+            ],
+            [
+              "el año",
+              "рік",
+              "ім. (ч.)",
+              "/ˈa.ɲo/",
+              "Tengo treinta años."
+            ],
+            [
+              "la edad",
+              "вік",
+              "ім. (ж.)",
+              "/eˈðað/",
+              "¿Qué edad tiene Marta?"
+            ],
+            [
+              "el pasaporte",
+              "паспорт",
+              "ім. (ч.)",
+              "/pa.saˈpoɾ.te/",
+              "Tengo pasaporte ucraniano."
+            ],
+            [
+              "el DNI",
+              "іспанське посвідчення особи",
+              "ім. (ч.)",
+              "/ˌde.e.neˈi/",
+              "No tengo DNI; tengo pasaporte."
+            ],
+            [
+              "el móvil (es-ES)",
+              "мобільний телефон",
+              "ім. (ч.)",
+              "/ˈmo.βil/",
+              "Tengo un móvil español."
+            ],
+            [
+              "el ordenador (es-ES)",
+              "комп'ютер",
+              "ім. (ч.)",
+              "/oɾ.ðe.naˈðoɾ/",
+              "Tengo un ordenador nuevo."
+            ],
+            [
+              "el piso (es-ES)",
+              "квартира",
+              "ім. (ч.)",
+              "/ˈpi.so/",
+              "Tenemos un piso en Valencia."
+            ],
+            [
+              "el coche (es-ES)",
+              "автомобіль, машина",
+              "ім. (ч.)",
+              "/ˈko.tʃe/",
+              "No tengo coche."
+            ],
+            [
+              "el diccionario",
+              "словник",
+              "ім. (ч.)",
+              "/dik.θjoˈna.ɾjo/",
+              "¿Tienes un diccionario español?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Tenéis ordenador en clase? — Sí, tenemos un ordenador.",
+          "У вас є комп'ютер у класі? — Так, у нас є комп'ютер.",
+          "",
+          ""
+        ],
+        [
+          "No tengo coche en Madrid; tengo un piso en el centro.",
+          "У мене немає машини в Мадриді; у мене є квартира в центрі.",
+          "",
+          ""
+        ],
+        [
+          "Laura y Tomás tienen pasaporte español.",
+          "Лаура й Томас мають іспанський паспорт.",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Перерва між заняттями в Малазі (tú і vosotros)",
+      "notes": [
+        "Простеж у цьому живому діалозі всі 6 форм дієслова <code>tener</code> (<code>tengo, tienes, tiene, tenemos, tenéis, tienen</code>), запитання про вік і точне узгодження <code>mucho / mucha</code> у сталих виразах."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Lucía",
+          "target": "¡Hola, chicos! ¿Qué tal? ¿Tenéis hambre?",
+          "translation": "Привіт, друзі! Як справи? Ви голодні?",
+          "note": "Форма <code>vosotros</code> (<code>tenéis</code> із тильдою на <code>é</code>)"
+        },
+        {
+          "speaker": "Tomás",
+          "target": "¡Hola, Lucía! Sí, tengo mucha hambre y mucha sed.",
+          "translation": "Привіт, Лусіє! Так, я дуже голодний і дуже хочу пити.",
+          "note": "<code>hambre</code> і <code>sed</code> — жіночий рід → <code>mucha</code>"
+        },
+        {
+          "speaker": "Anna",
+          "target": "Yo no tengo hambre; tengo mucho sueño y mucho frío.",
+          "translation": "Я не голодна; я дуже хочу спати і мені дуже холодно.",
+          "note": "<code>sueño</code> і <code>frío</code> — чоловічий рід → <code>mucho</code>"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Tienes mucha razón! Yo tengo frío también. ¿Tienes coche, Tomás?",
+          "translation": "Ти маєш цілковиту рацію! Мені теж холодно. У тебе є машина, Томасе?",
+          "note": "<code>tener razón</code> + володіння без артикля в питанні"
+        },
+        {
+          "speaker": "Tomás",
+          "target": "No, no tengo coche. Nosotros tenemos un piso en el centro y tenemos ordenador.",
+          "translation": "Ні, у мене немає машини. У нас є квартира в центрі і є комп'ютер.",
+          "note": "Заперечення без артикля (<code>no tengo coche</code>) + форма <code>tenemos</code>"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Genial! ¿Cuántos años tenéis?",
+          "translation": "Класно! Скільки вам років?",
+          "note": "Запитання про вік до кількох друзів (<code>vosotros</code>)"
+        },
+        {
+          "speaker": "Tomás",
+          "target": "Yo tengo 24 años y Anna tiene 25 años. ¿Y tú, cuántos años tienes?",
+          "translation": "Мені 24 роки, а Анні 25 років. А тобі скільки років?",
+          "note": "Контраст форм <code>tengo / tiene / tienes</code>"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Tengo 22 años. Los profesores tienen clase ahora. ¡Perdón, tengo mucha prisa!",
+          "translation": "Мені 22 роки. У викладачів зараз заняття. Вибачте, я дуже поспішаю!",
+          "note": "Форма <code>tienen</code> + сталий вираз <code>tengo mucha prisa</code>"
+        },
+        {
+          "speaker": "Anna",
+          "target": "¡Vale! ¡No tengo miedo del examen! ¡Hasta luego, Lucía!",
+          "translation": "Добре! Я не боюся іспиту! До зустрічі, Лусіє!",
+          "note": "Живе іспанське <code>¡Vale!</code> і вираз <code>tener miedo</code>"
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Перевірка всіх 6 осіб у діалозі",
+        "body": "Ти щойно побачив усі 6 форм <code>tener</code> у дії: <code>tengo</code> (yo), <code>tienes</code> (tú), <code>tiene</code> (él/ella/usted), <code>tenemos</code> (nosotros), <code>tenéis</code> (vosotros), <code>tienen</code> (ellos/ellas/ustedes)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "tengo",
+      "tienes",
+      "tiene",
+      "tenemos",
+      "tenéis",
+      "tienen",
+      "tener hambre",
+      "tener sed",
+      "tener frío",
+      "tener sueño",
+      "tener prisa",
+      "tener razón"
+    ],
+    "gaps": [
+      {
+        "prompt": "Yo ___ mucho sueño. (tener)",
+        "solution": "tengo",
+        "accepted": [
+          "tengo"
+        ],
+        "hint": "У 1-й особі однини (<code>yo</code>) дієслово <code>tener</code> отримує неправильний приголосний <code>-g-</code>.",
+        "explanation": "Для <code>yo</code> форма дієслова <code>tener</code> — <code>tengo</code>: <code>Yo tengo mucho sueño</code>."
+      },
+      {
+        "prompt": "Marta y Sofía ___ pasaporte español. (tener)",
+        "solution": "tienen",
+        "accepted": [
+          "tienen"
+        ],
+        "hint": "<code>Marta y Sofía</code> = <code>ellas</code> (3-тя особа множини зі зміною кореня <code>e → ie</code>).",
+        "explanation": "У 3-й особі множини дієслово <code>tener</code> має форму <code>tienen</code>."
+      },
+      {
+        "prompt": "¿Cuántos años ___ vosotros? (tener)",
+        "solution": "tenéis",
+        "accepted": [
+          "tenéis"
+        ],
+        "hint": "Форма <code>vosotros</code> не змінює корінь, але має обов'язкову тильду на <code>é</code>.",
+        "explanation": "В Іспанії для <code>vosotros</code> завжди пишеться <code>tenéis</code> із тильдою."
+      },
+      {
+        "prompt": "Elena tiene ___ prisa. (дуже — обери mucho або mucha)",
+        "solution": "mucha",
+        "accepted": [
+          "mucha"
+        ],
+        "hint": "Визнач рід іменника <code>la prisa</code>; пам'ятай, що <code>muy</code> тут заборонено.",
+        "explanation": "Оскільки <code>prisa</code> жіночого роду, підсилювач узгоджується у жіночому роді: <code>mucha prisa</code>."
+      },
+      {
+        "prompt": "Nosotros ___ un ordenador nuevo. (tener)",
+        "solution": "tenemos",
+        "accepted": [
+          "tenemos"
+        ],
+        "hint": "У формі <code>nosotros</code> основа <code>ten-</code> залишається регулярною.",
+        "explanation": "Для <code>nosotros</code> форма <code>tener</code> — <code>tenemos</code> (без зміни <code>e → ie</code>)."
+      },
+      {
+        "prompt": "Carlos tiene ___ frío. (дуже — обери mucho або mucha)",
+        "solution": "mucho",
+        "accepted": [
+          "mucho"
+        ],
+        "hint": "<code>el frío</code> — іменник чоловічого роду.",
+        "explanation": "Перед чоловічим іменником <code>frío</code> ставиться <code>mucho</code>: <code>Carlos tiene mucho frío</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "У мене є іспанський мобільний і комп'ютер.",
+        "solution": "Tengo un móvil español y un ordenador.",
+        "accepted": [
+          "Tengo un móvil español y un ordenador",
+          "Yo tengo un móvil español y un ordenador.",
+          "Yo tengo un móvil español y un ordenador"
+        ],
+        "hint": "Використай іспанські слова <code>el móvil</code> та <code>el ordenador</code> із формою <code>tengo</code>.",
+        "explanation": "Автентична лексика Іспанії (<code>es-ES</code>): <code>Tengo un móvil español y un ordenador</code>."
+      },
+      {
+        "prompt": "Ми дуже голодні й дуже хочемо пити.",
+        "solution": "Tenemos mucha hambre y mucha sed.",
+        "accepted": [
+          "Tenemos mucha hambre y mucha sed",
+          "Nosotros tenemos mucha hambre y mucha sed.",
+          "Nosotros tenemos mucha hambre y mucha sed"
+        ],
+        "hint": "Обидва іменники — <code>hambre</code> і <code>sed</code> — жіночого роду; підсилюй через <code>mucha</code>.",
+        "explanation": "Сталий вираз із <code>tener</code> + жіноче <code>mucha</code> перед обома словами: <code>Tenemos mucha hambre y mucha sed</code>."
+      },
+      {
+        "prompt": "Вибачте, я дуже поспішаю.",
+        "solution": "Perdón, tengo mucha prisa.",
+        "accepted": [
+          "Perdón, tengo mucha prisa",
+          "Perdón, yo tengo mucha prisa.",
+          "Perdón, yo tengo mucha prisa"
+        ],
+        "hint": "«поспішати» = <code>tener prisa</code>; іменник <code>prisa</code> жіночого роду.",
+        "explanation": "Оскільки <code>la prisa</code> жіночого роду, кажемо <code>Perdón, tengo mucha prisa</code>."
+      },
+      {
+        "prompt": "Скільки вам років? (до друзів, vosotros)",
+        "solution": "¿Cuántos años tenéis?",
+        "accepted": [
+          "¿Cuántos años tenéis?"
+        ],
+        "hint": "Не забудь тильду в <code>Cuántos</code>, тильду над <code>ñ</code> у <code>años</code> і тильду в <code>tenéis</code>.",
+        "explanation": "Автентичне запитання для <code>vosotros</code> в Іспанії: <code>¿Cuántos años tenéis?</code>."
+      },
+      {
+        "prompt": "Мені дуже спекотно.",
+        "solution": "Tengo mucho calor.",
+        "accepted": [
+          "Tengo mucho calor",
+          "Yo tengo mucho calor.",
+          "Yo tengo mucho calor"
+        ],
+        "hint": "<code>el calor</code> — іменник чоловічого роду, тому використовуй <code>mucho</code>, а не <code>muy</code>.",
+        "explanation": "Фізичний стан людини передається через <code>tener</code> + <code>mucho calor</code>."
+      },
+      {
+        "prompt": "Так, ти маєш цілковиту рацію. (tú)",
+        "solution": "Sí, tienes mucha razón.",
+        "accepted": [
+          "Sí, tienes mucha razón"
+        ],
+        "hint": "«мати рацію» = <code>tener razón</code> (іменник <code>la razón</code> жіночого роду).",
+        "explanation": "Оскільки <code>la razón</code> жіночого роду, підсилення утворюється через <code>mucha razón</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Відмінювання TENER і формула віку",
+      "items": [
+        {
+          "term": "tengo / tienes / tiene",
+          "meaning": "я маю / ти маєш / він, вона, ви (usted) маєте"
+        },
+        {
+          "term": "tenemos / tenéis / tienen",
+          "meaning": "ми маємо / ви (vosotros) маєте / вони мають"
+        },
+        {
+          "term": "tener … años / Tiene un año",
+          "meaning": "мати … років / Йому чи їй 1 рік (завжди з tener)"
+        },
+        {
+          "term": "¿Cuántos años tienes / tenéis?",
+          "meaning": "Скільки тобі / вам років?"
+        },
+        {
+          "term": "No tengo coche / No tengo DNI",
+          "meaning": "заперечення володіння без неозначеного артикля"
+        }
+      ]
+    },
+    {
+      "title": "8 сталих виразів із TENER (4 mucho + 4 mucha)",
+      "items": [
+        {
+          "term": "tener (mucha) hambre",
+          "meaning": "бути (дуже) голодним — жін. рід"
+        },
+        {
+          "term": "tener (mucha) sed",
+          "meaning": "(дуже) хотіти пити — жін. рід"
+        },
+        {
+          "term": "tener (mucha) prisa",
+          "meaning": "(дуже) поспішати — жін. рід"
+        },
+        {
+          "term": "tener (mucha) razón",
+          "meaning": "мати (цілковиту) рацію — жін. рід"
+        },
+        {
+          "term": "tener (mucho) frío",
+          "meaning": "(дуже) мерзнути — чол. рід"
+        },
+        {
+          "term": "tener (mucho) calor",
+          "meaning": "(дуже) відчувати спеку — чол. рід"
+        },
+        {
+          "term": "tener (mucho) sueño",
+          "meaning": "(дуже) хотіти спати — чол. рід"
+        },
+        {
+          "term": "tener (mucho) miedo",
+          "meaning": "(дуже) боятися — чол. рід"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Nosotros ___ un piso en Valencia.",
+      "options": [
+        "tenéis",
+        "tenemos",
+        "tienen",
+        "tienes"
+      ],
+      "answer": 1,
+      "why": "Для підмета <code>nosotros</code> правильна форма дієслова <code>tener</code> — <code>tenemos</code> (без зміни кореня)."
+    },
+    {
+      "prompt": "¿Cuántos años ___ vosotros?",
+      "options": [
+        "tenéis",
+        "teneis",
+        "tenemos",
+        "tienen"
+      ],
+      "answer": 0,
+      "why": "Форма <code>vosotros</code> від <code>tener</code> обов'язково пишеться з тильдою на <code>é</code>: <code>tenéis</code>."
+    },
+    {
+      "prompt": "Elena tiene ___ prisa.",
+      "options": [
+        "muy",
+        "mucho",
+        "mucha",
+        "una"
+      ],
+      "answer": 2,
+      "why": "<code>prisa</code> — іменник жіночого роду, тому сталий вираз <code>tener prisa</code> підсилюється словом <code>mucha</code> (ніколи не <em>*muy</em>)."
+    },
+    {
+      "prompt": "Carlos tiene ___ frío.",
+      "options": [
+        "muy",
+        "mucho",
+        "mucha",
+        "un"
+      ],
+      "answer": 1,
+      "why": "<code>frío</code> — іменник чоловічого роду, тому підсилюється через <code>mucho</code> без артикля: <code>tiene mucho frío</code>."
+    },
+    {
+      "prompt": "Як правильно сказати «Мені 28 років» іспанською?",
+      "options": [
+        "Soy 28 años.",
+        "Tengo 28 anos.",
+        "Tengo 28 años.",
+        "Me llamo 28 años."
+      ],
+      "answer": 2,
+      "why": "Вік завжди будується з дієсловом <code>tener</code> і словом <code>años</code> з обов'язковою тильдою над <code>ñ</code>."
+    },
+    {
+      "prompt": "Який із цих іменників у виразах із tener жіночого роду і потребує «mucha»?",
+      "options": [
+        "frío",
+        "sueño",
+        "calor",
+        "hambre"
+      ],
+      "answer": 3,
+      "why": "<code>hambre</code> — слово жіночого роду, тому завжди кажемо <code>mucha hambre</code> (а <code>frío, sueño, calor</code> — чоловічого роду → <code>mucho</code>)."
+    },
+    {
+      "prompt": "Яке речення НЕ містить помилки?",
+      "options": [
+        "Soy 24 años.",
+        "Tengo muy hambre.",
+        "No tengo coche.",
+        "Tienes mucho sed."
+      ],
+      "answer": 2,
+      "why": "<code>No tengo coche</code> — природне заперечення без артикля. В інших варіантах помилки: вік потребує <code>tener</code>, а <code>hambre</code> і <code>sed</code> — <code>mucha</code>."
+    }
+  ],
+  "mission": {
+    "title": "Мініпрезентація з TENER: вік, речі та твій стан сьогодні",
+    "prompt": "Уяви, що ти знайомишся з двома новими одногрупниками на перерві в Малазі. Напиши і промов уголос 6 коротких речень із дієсловом <code>tener</code>: назви свій вік (<code>Tengo … años</code>), 2 речі, які в тебе є (<code>el móvil, el ordenador, el pasaporte, el piso</code>), 1 річ, якої в тебе немає (без артикля: <code>No tengo …</code>), 2 свої або дружні стани зі списку 8 сталих виразів із <code>mucho</code> або <code>mucha</code>, а також 1 запитання до друзів у формі <code>vosotros</code> (<code>¿Tenéis …?</code> або <code>¿Cuántos años tenéis?</code>).",
+    "criteria": [
+      "Правильно використано щонайменше 3 різні особи дієслова tener (включно з tengo та формою vosotros tenéis із тильдою).",
+      "Вік названо через «Tengo … años» із літерою ñ (без помилки *Soy … años).",
+      "У запереченні володіння опущено неозначений артикль (наприклад, «No tengo coche»).",
+      "Ужито щонайменше 2 сталі вирази з tener із правильним узгодженням mucho або mucha (без *muy)."
+    ]
+  }
+}

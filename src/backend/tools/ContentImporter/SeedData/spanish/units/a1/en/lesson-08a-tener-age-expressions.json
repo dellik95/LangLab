@@ -1,0 +1,694 @@
+{
+  "place": "Málaga, España",
+  "heroImage": "/images/cities/malaga.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Conjugate the irregular verb <code>tener</code> accurately across all 6 persons (<code>tengo, tienes, tiene, tenemos, tenéis, tienen</code>).",
+    "Express possession of everyday items and documents, and state age with <code>tener … años</code> and <code>¿Cuántos años tienes?</code> (never with <code>ser</code>).",
+    "Use the 8 core everyday <code>tener</code> idioms (<code>hambre, sed, frío, calor, sueño, miedo, prisa, razón</code>) with zero article.",
+    "Intensify these idioms accurately using <code>mucho</code> (masculine) or <code>mucha</code> (feminine), and <mark>NEVER</mark> <code>muy</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "The Verb TENER: Conjugation, Possession & Age",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-cafe-greetings.webp",
+        "caption": "Meeting people at a Spanish café: age, belongings, and everyday states with tener",
+        "altText": "People chatting at a Spanish café and exchanging personal information"
+      },
+      "notes": [
+        "<code>tener</code> ('to have') is the second foundational verb of Spanish after <code>ser</code>. It is irregular in two ways: the <code>yo</code> form inserts <code>-g-</code> (<code>tengo</code>), and the <code>tú</code>, <code>él/ella/usted</code>, and <code>ellos/ellas/ustedes</code> forms change the stem vowel <code>e</code> to <code>ie</code> (<code>tienes, tiene, tienen</code>). The <code>nosotros</code> and <code>vosotros</code> forms keep the regular stem: <code>tenemos</code>, <code>tenéis</code> (with a mandatory accent mark on <code>é</code>!).",
+        "Beyond expressing possession of objects and documents (<code>Tengo un móvil español</code>, <code>¿Tienes pasaporte?</code>), Spanish <mark>ALWAYS</mark> uses <code>tener</code> for age where English uses 'to be': <code>Tengo veinticinco años</code> ('I am 25 years old'), <code>¿Cuántos años tienes?</code> ('How old are you?'), <code>¿Cuántos años tenéis?</code> ('How old are you all?'). Using <code>ser</code> (<em>*Soy 25 años</em>) is a major beginner error.",
+        "<p>Keep three practical nuances in mind:</p><ol><li>in negative possession statements, Spanish normally omits the indefinite article: <code>Tengo un coche</code> → <code>No tengo coche</code> ('I don't have a car');</li><li>for age 1, use singular <code>un año</code>: <code>Tiene un año</code>;</li><li>never omit the tilde over <code>ñ</code> in <code>años</code>, because <code>ano</code> is a completely different (and embarrassing) word!</li></ol>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "Subject",
+            "tener Form",
+            "Example",
+            "English"
+          ],
+          "rows": [
+            [
+              "1st sg.",
+              "(yo)",
+              "tengo",
+              "Tengo veintiocho años.",
+              "I am 28 years old."
+            ],
+            [
+              "2nd sg.",
+              "(tú)",
+              "tienes",
+              "¿Tienes pasaporte?",
+              "Do you have a passport?"
+            ],
+            [
+              "3rd sg.",
+              "(él / ella / usted)",
+              "tiene",
+              "Marta tiene un coche.",
+              "Marta has a car."
+            ],
+            [
+              "1st pl.",
+              "(nosotros / nosotras)",
+              "tenemos",
+              "Tenemos un piso en Madrid.",
+              "We have a flat in Madrid."
+            ],
+            [
+              "2nd pl. (Spain)",
+              "(vosotros / vosotras)",
+              "tenéis",
+              "¿Cuántos años tenéis?",
+              "How old are you all? (informal pl.)"
+            ],
+            [
+              "3rd pl.",
+              "(ellos / ellas / ustedes)",
+              "tienen",
+              "Ellos tienen un ordenador nuevo.",
+              "They have a new computer."
+            ]
+          ],
+          "readingColumns": [
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Tengo treinta años y tengo un piso en Málaga.",
+          "I am 30 years old and I have a flat in Málaga.",
+          "",
+          ""
+        ],
+        [
+          "¿Tienes DNI? — No, no tengo DNI; tengo pasaporte ucraniano.",
+          "Do you have a DNI? — No, I don't have a DNI; I have a Ukrainian passport.",
+          "",
+          ""
+        ],
+        [
+          "¿Cuántos años tiene usted, señora López?",
+          "How old are you, Ms. López?",
+          "",
+          ""
+        ],
+        [
+          "No tenemos coche; tenemos un ordenador y un móvil.",
+          "We don't have a car; we have a computer and a mobile phone.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Age Always Takes TENER!",
+        "body": "In Spanish, you literally 'have' years: <code>Tengo 25 años</code>, <code>¿Cuántos años tienes?</code>. Never say <em>*Soy 25 años</em>, and always keep the <code>ñ</code> in <code>años</code>."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "8 Core TENER Expressions & the mucho / mucha Rule",
+      "notes": [
+        "For 8 high-frequency physical and mental states where English uses 'to be + adjective', Spanish uses <code>tener</code> + a <strong>noun with zero article</strong>: <code>tener hambre</code> (to be hungry), <code>tener sed</code> (to be thirsty), <code>tener frío</code> (to be cold), <code>tener calor</code> (to be hot), <code>tener sueño</code> (to be sleepy), <code>tener miedo</code> (to be afraid), <code>tener prisa</code> (to be in a hurry), and <code>tener razón</code> (to be right).",
+        "How do you say 'very hungry / very cold / in a big hurry'? Because <code>hambre, sed, frío, calor, sueño, miedo, prisa, razón</code> are NOUNS rather than adjectives, you intensify them with <code>mucho</code> (masculine) or <code>mucha</code> (feminine) — and <mark>NEVER</mark> with <code>muy</code>!",
+        "Use a simple 4 + 4 gender split: <strong>masculine (<code>mucho</code>)</strong> — <code>frío, calor, sueño, miedo</code>; <strong>feminine (<code>mucha</code>)</strong> — <code>hambre, sed, prisa, razón</code>. Pay special attention to <code>hambre</code>: it is a feminine noun, so always say <code>mucha hambre</code> (never <em>*mucho hambre</em>)!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "tener Expression",
+            "Gender & Intensifier",
+            "English Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "tener hambre",
+              "fem. → mucha hambre",
+              "to be hungry",
+              "Laura tiene mucha hambre."
+            ],
+            [
+              "tener sed",
+              "fem. → mucha sed",
+              "to be thirsty",
+              "Tenemos mucha sed."
+            ],
+            [
+              "tener frío",
+              "masc. → mucho frío",
+              "to be cold",
+              "Tengo mucho frío."
+            ],
+            [
+              "tener calor",
+              "masc. → mucho calor",
+              "to be hot",
+              "Carlos tiene mucho calor."
+            ],
+            [
+              "tener sueño",
+              "masc. → mucho sueño",
+              "to be sleepy",
+              "Yo tengo mucho sueño."
+            ],
+            [
+              "tener miedo",
+              "masc. → mucho miedo",
+              "to be afraid / scared",
+              "No tengo miedo."
+            ],
+            [
+              "tener prisa",
+              "fem. → mucha prisa",
+              "to be in a hurry",
+              "Perdón, tengo mucha prisa."
+            ],
+            [
+              "tener razón",
+              "fem. → mucha razón",
+              "to be right",
+              "Sí, tienes mucha razón."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Carlos tiene mucho sueño y Laura tiene mucha hambre.",
+          "Carlos is very sleepy and Laura is very hungry.",
+          "",
+          ""
+        ],
+        [
+          "¿Tenéis frío? — No, tenemos mucho calor.",
+          "Are you all cold? — No, we are very hot.",
+          "",
+          ""
+        ],
+        [
+          "Perdón, tengo mucha prisa.",
+          "Excuse me, I am in a big hurry.",
+          "",
+          ""
+        ],
+        [
+          "Sí, tienes mucha razón.",
+          "Yes, you are completely right.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Never *Tengo muy hambre and Never *Tengo mucho prisa!",
+        "body": "Before nouns in <code>tener</code> expressions, use only <code>mucho</code> (<code>frío, calor, sueño, miedo</code>) or <code>mucha</code> (<code>hambre, sed, prisa, razón</code>) — zero article and never <code>muy</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Everyday Possessions & Documents to Use with TENER",
+      "notes": [
+        "Learn authentic Spain Spanish (<code>es-ES</code>) nouns for everyday possessions: <code>el móvil</code> (mobile phone — Spain never uses <em>*celular</em>), <code>el piso</code> (flat/apartment), <code>el coche</code> (car), and <code>el ordenador</code> (computer). Notice European Spanish <code>/θ/</code> in <code>razón</code> (<code>/raˈθon/</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish",
+            "English",
+            "POS",
+            "Pronunciation (IPA es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "tener",
+              "to have",
+              "v. (irreg.)",
+              "/teˈneɾ/",
+              "Tengo pasaporte."
+            ],
+            [
+              "el año",
+              "year",
+              "n. (m.)",
+              "/ˈa.ɲo/",
+              "Tengo treinta años."
+            ],
+            [
+              "la edad",
+              "age",
+              "n. (f.)",
+              "/eˈðað/",
+              "¿Qué edad tiene Marta?"
+            ],
+            [
+              "el pasaporte",
+              "passport",
+              "n. (m.)",
+              "/pa.saˈpoɾ.te/",
+              "Tengo pasaporte ucraniano."
+            ],
+            [
+              "el DNI",
+              "Spanish national ID",
+              "n. (m.)",
+              "/ˌde.e.neˈi/",
+              "No tengo DNI; tengo pasaporte."
+            ],
+            [
+              "el móvil (es-ES)",
+              "mobile phone",
+              "n. (m.)",
+              "/ˈmo.βil/",
+              "Tengo un móvil español."
+            ],
+            [
+              "el ordenador (es-ES)",
+              "computer",
+              "n. (m.)",
+              "/oɾ.ðe.naˈðoɾ/",
+              "Tengo un ordenador nuevo."
+            ],
+            [
+              "el piso (es-ES)",
+              "flat, apartment",
+              "n. (m.)",
+              "/ˈpi.so/",
+              "Tenemos un piso en Valencia."
+            ],
+            [
+              "el coche (es-ES)",
+              "car",
+              "n. (m.)",
+              "/ˈko.tʃe/",
+              "No tengo coche."
+            ],
+            [
+              "el diccionario",
+              "dictionary",
+              "n. (m.)",
+              "/dik.θjoˈna.ɾjo/",
+              "¿Tienes un diccionario español?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Tenéis ordenador en clase? — Sí, tenemos un ordenador.",
+          "Do you all have a computer in class? — Yes, we have a computer.",
+          "",
+          ""
+        ],
+        [
+          "No tengo coche en Madrid; tengo un piso en el centro.",
+          "I don't have a car in Madrid; I have a flat in the center.",
+          "",
+          ""
+        ],
+        [
+          "Laura y Tomás tienen pasaporte español.",
+          "Laura and Tomás have a Spanish passport.",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Break Between Classes in Málaga (tú & vosotros)",
+      "notes": [
+        "Track all 6 forms of <code>tener</code> in this lively conversation (<code>tengo, tienes, tiene, tenemos, tenéis, tienen</code>), along with age questions and exact <code>mucho / mucha</code> agreement in everyday idioms."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Lucía",
+          "target": "¡Hola, chicos! ¿Qué tal? ¿Tenéis hambre?",
+          "translation": "Hi, guys! How's it going? Are you hungry?",
+          "note": "Spain's <code>vosotros</code> form (<code>tenéis</code> with accent on <code>é</code>)"
+        },
+        {
+          "speaker": "Tomás",
+          "target": "¡Hola, Lucía! Sí, tengo mucha hambre y mucha sed.",
+          "translation": "Hi, Lucía! Yes, I'm very hungry and very thirsty.",
+          "note": "<code>hambre</code> and <code>sed</code> are feminine → <code>mucha</code>"
+        },
+        {
+          "speaker": "Anna",
+          "target": "Yo no tengo hambre; tengo mucho sueño y mucho frío.",
+          "translation": "I'm not hungry; I'm very sleepy and very cold.",
+          "note": "<code>sueño</code> and <code>frío</code> are masculine → <code>mucho</code>"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Tienes mucha razón! Yo tengo frío también. ¿Tienes coche, Tomás?",
+          "translation": "You're completely right! I'm cold too. Do you have a car, Tomás?",
+          "note": "<code>tener razón</code> + possession without article in a question"
+        },
+        {
+          "speaker": "Tomás",
+          "target": "No, no tengo coche. Nosotros tenemos un piso en el centro y tenemos ordenador.",
+          "translation": "No, I don't have a car. We have a flat in the center and we have a computer.",
+          "note": "Zero article in negation (<code>no tengo coche</code>) + <code>tenemos</code>"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Genial! ¿Cuántos años tenéis?",
+          "translation": "Great! How old are you two?",
+          "note": "Age question for informal plural (<code>vosotros</code>)"
+        },
+        {
+          "speaker": "Tomás",
+          "target": "Yo tengo 24 años y Anna tiene 25 años. ¿Y tú, cuántos años tienes?",
+          "translation": "I'm 24 years old and Anna is 25 years old. And you, how old are you?",
+          "note": "Contrast between <code>tengo / tiene / tienes</code>"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Tengo 22 años. Los profesores tienen clase ahora. ¡Perdón, tengo mucha prisa!",
+          "translation": "I'm 22 years old. The teachers have class now. Sorry, I'm in a big hurry!",
+          "note": "Form <code>tienen</code> + idiom <code>tengo mucha prisa</code>"
+        },
+        {
+          "speaker": "Anna",
+          "target": "¡Vale! ¡No tengo miedo del examen! ¡Hasta luego, Lucía!",
+          "translation": "Okay! I'm not afraid of the exam! See you later, Lucía!",
+          "note": "Authentic Spain <code>¡Vale!</code> and idiom <code>tener miedo</code>"
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "All 6 Persons in Action",
+        "body": "You just saw every form of <code>tener</code> in real speech: <code>tengo</code> (yo), <code>tienes</code> (tú), <code>tiene</code> (él/ella/usted), <code>tenemos</code> (nosotros), <code>tenéis</code> (vosotros), and <code>tienen</code> (ellos/ellas/ustedes)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "tengo",
+      "tienes",
+      "tiene",
+      "tenemos",
+      "tenéis",
+      "tienen",
+      "tener hambre",
+      "tener sed",
+      "tener frío",
+      "tener sueño",
+      "tener prisa",
+      "tener razón"
+    ],
+    "gaps": [
+      {
+        "prompt": "Yo ___ mucho sueño. (tener)",
+        "solution": "tengo",
+        "accepted": [
+          "tengo"
+        ],
+        "hint": "The 1st-person singular (<code>yo</code>) of <code>tener</code> inserts an irregular <code>-g-</code>.",
+        "explanation": "For <code>yo</code>, <code>tener</code> conjugates as <code>tengo</code>: <code>Yo tengo mucho sueño</code>."
+      },
+      {
+        "prompt": "Marta y Sofía ___ pasaporte español. (tener)",
+        "solution": "tienen",
+        "accepted": [
+          "tienen"
+        ],
+        "hint": "<code>Marta y Sofía</code> = <code>ellas</code> (3rd-person plural with stem change <code>e → ie</code>).",
+        "explanation": "In 3rd-person plural, <code>tener</code> takes <code>tienen</code>."
+      },
+      {
+        "prompt": "¿Cuántos años ___ vosotros? (tener)",
+        "solution": "tenéis",
+        "accepted": [
+          "tenéis"
+        ],
+        "hint": "The <code>vosotros</code> form keeps the regular stem but needs a mandatory accent on <code>é</code>.",
+        "explanation": "In Spain Spanish, <code>vosotros</code> always takes accented <code>tenéis</code>."
+      },
+      {
+        "prompt": "Elena tiene ___ prisa. (very — choose mucho or mucha)",
+        "solution": "mucha",
+        "accepted": [
+          "mucha"
+        ],
+        "hint": "Check the gender of <code>la prisa</code>; remember <code>muy</code> is never allowed here.",
+        "explanation": "Because <code>prisa</code> is feminine, the intensifier agrees in the feminine: <code>mucha prisa</code>."
+      },
+      {
+        "prompt": "Nosotros ___ un ordenador nuevo. (tener)",
+        "solution": "tenemos",
+        "accepted": [
+          "tenemos"
+        ],
+        "hint": "The <code>nosotros</code> form keeps the regular stem <code>ten-</code>.",
+        "explanation": "For <code>nosotros</code>, <code>tener</code> is <code>tenemos</code> (no <code>e → ie</code> stem change)."
+      },
+      {
+        "prompt": "Carlos tiene ___ frío. (very — choose mucho or mucha)",
+        "solution": "mucho",
+        "accepted": [
+          "mucho"
+        ],
+        "hint": "<code>el frío</code> is a masculine noun.",
+        "explanation": "Before masculine <code>frío</code>, use <code>mucho</code>: <code>Carlos tiene mucho frío</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I have a Spanish mobile phone and a computer.",
+        "solution": "Tengo un móvil español y un ordenador.",
+        "accepted": [
+          "Tengo un móvil español y un ordenador",
+          "Yo tengo un móvil español y un ordenador.",
+          "Yo tengo un móvil español y un ordenador"
+        ],
+        "hint": "Use Spain's words <code>el móvil</code> and <code>el ordenador</code> with <code>tengo</code>.",
+        "explanation": "Authentic European Spanish (<code>es-ES</code>): <code>Tengo un móvil español y un ordenador</code>."
+      },
+      {
+        "prompt": "We are very hungry and very thirsty.",
+        "solution": "Tenemos mucha hambre y mucha sed.",
+        "accepted": [
+          "Tenemos mucha hambre y mucha sed",
+          "Nosotros tenemos mucha hambre y mucha sed.",
+          "Nosotros tenemos mucha hambre y mucha sed"
+        ],
+        "hint": "Both <code>hambre</code> and <code>sed</code> are feminine nouns; intensify with <code>mucha</code>.",
+        "explanation": "Use <code>tener</code> + feminine <code>mucha</code> before both nouns: <code>Tenemos mucha hambre y mucha sed</code>."
+      },
+      {
+        "prompt": "Excuse me, I am in a big hurry.",
+        "solution": "Perdón, tengo mucha prisa.",
+        "accepted": [
+          "Perdón, tengo mucha prisa",
+          "Perdón, yo tengo mucha prisa.",
+          "Perdón, yo tengo mucha prisa"
+        ],
+        "hint": "'to be in a hurry' = <code>tener prisa</code>; <code>prisa</code> is feminine.",
+        "explanation": "Because <code>la prisa</code> is feminine, say <code>Perdón, tengo mucha prisa</code>."
+      },
+      {
+        "prompt": "How old are you all? (Spain informal plural, vosotros)",
+        "solution": "¿Cuántos años tenéis?",
+        "accepted": [
+          "¿Cuántos años tenéis?"
+        ],
+        "hint": "Keep the accent on <code>Cuántos</code>, the tilde on <code>ñ</code> in <code>años</code>, and the accent on <code>tenéis</code>.",
+        "explanation": "The authentic Spain Spanish <code>vosotros</code> question is <code>¿Cuántos años tenéis?</code>."
+      },
+      {
+        "prompt": "I am very hot.",
+        "solution": "Tengo mucho calor.",
+        "accepted": [
+          "Tengo mucho calor",
+          "Yo tengo mucho calor.",
+          "Yo tengo mucho calor"
+        ],
+        "hint": "<code>el calor</code> is a masculine noun, so use <code>mucho</code> rather than <code>muy</code>.",
+        "explanation": "A person's feeling of heat is expressed with <code>tener</code> + <code>mucho calor</code>."
+      },
+      {
+        "prompt": "Yes, you are completely right. (tú)",
+        "solution": "Sí, tienes mucha razón.",
+        "accepted": [
+          "Sí, tienes mucha razón"
+        ],
+        "hint": "'to be right' = <code>tener razón</code> (<code>la razón</code> is feminine).",
+        "explanation": "Because <code>la razón</code> is feminine, intensify with <code>mucha razón</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "TENER Conjugation & Age Pattern",
+      "items": [
+        {
+          "term": "tengo / tienes / tiene",
+          "meaning": "I have / you (sg.) have / he, she, you (usted) have"
+        },
+        {
+          "term": "tenemos / tenéis / tienen",
+          "meaning": "we have / you all (vosotros) have / they have"
+        },
+        {
+          "term": "tener … años / Tiene un año",
+          "meaning": "to be … years old / He or she is 1 year old (always with tener)"
+        },
+        {
+          "term": "¿Cuántos años tienes / tenéis?",
+          "meaning": "How old are you / you all?"
+        },
+        {
+          "term": "No tengo coche / No tengo DNI",
+          "meaning": "negative possession without indefinite article"
+        }
+      ]
+    },
+    {
+      "title": "8 Core TENER Expressions (4 mucho + 4 mucha)",
+      "items": [
+        {
+          "term": "tener (mucha) hambre",
+          "meaning": "to be (very) hungry — feminine"
+        },
+        {
+          "term": "tener (mucha) sed",
+          "meaning": "to be (very) thirsty — feminine"
+        },
+        {
+          "term": "tener (mucha) prisa",
+          "meaning": "to be in a (big) hurry — feminine"
+        },
+        {
+          "term": "tener (mucha) razón",
+          "meaning": "to be (completely) right — feminine"
+        },
+        {
+          "term": "tener (mucho) frío",
+          "meaning": "to be (very) cold — masculine"
+        },
+        {
+          "term": "tener (mucho) calor",
+          "meaning": "to be (very) hot — masculine"
+        },
+        {
+          "term": "tener (mucho) sueño",
+          "meaning": "to be (very) sleepy — masculine"
+        },
+        {
+          "term": "tener (mucho) miedo",
+          "meaning": "to be (very) afraid / scared — masculine"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Nosotros ___ un piso en Valencia.",
+      "options": [
+        "tenéis",
+        "tenemos",
+        "tienen",
+        "tienes"
+      ],
+      "answer": 1,
+      "why": "For <code>nosotros</code>, the correct form of <code>tener</code> is <code>tenemos</code> (no stem change)."
+    },
+    {
+      "prompt": "¿Cuántos años ___ vosotros?",
+      "options": [
+        "tenéis",
+        "teneis",
+        "tenemos",
+        "tienen"
+      ],
+      "answer": 0,
+      "why": "The <code>vosotros</code> form of <code>tener</code> always carries a written accent on <code>é</code>: <code>tenéis</code>."
+    },
+    {
+      "prompt": "Elena tiene ___ prisa.",
+      "options": [
+        "muy",
+        "mucho",
+        "mucha",
+        "una"
+      ],
+      "answer": 2,
+      "why": "<code>prisa</code> is a feminine noun, so <code>tener prisa</code> is intensified with <code>mucha</code> (never <em>*muy</em>)."
+    },
+    {
+      "prompt": "Carlos tiene ___ frío.",
+      "options": [
+        "muy",
+        "mucho",
+        "mucha",
+        "un"
+      ],
+      "answer": 1,
+      "why": "<code>frío</code> is a masculine noun, so it takes <code>mucho</code> with zero article: <code>tiene mucho frío</code>."
+    },
+    {
+      "prompt": "How do you correctly say 'I am 28 years old' in Spanish?",
+      "options": [
+        "Soy 28 años.",
+        "Tengo 28 anos.",
+        "Tengo 28 años.",
+        "Me llamo 28 años."
+      ],
+      "answer": 2,
+      "why": "Age always uses <code>tener</code> plus <code>años</code> with the mandatory tilde on <code>ñ</code>."
+    },
+    {
+      "prompt": "Which noun in tener expressions is feminine and requires 'mucha'?",
+      "options": [
+        "frío",
+        "sueño",
+        "calor",
+        "hambre"
+      ],
+      "answer": 3,
+      "why": "<code>hambre</code> is feminine, so always say <code>mucha hambre</code> (while <code>frío, sueño, calor</code> are masculine → <code>mucho</code>)."
+    },
+    {
+      "prompt": "Which sentence has NO errors?",
+      "options": [
+        "Soy 24 años.",
+        "Tengo muy hambre.",
+        "No tengo coche.",
+        "Tienes mucho sed."
+      ],
+      "answer": 2,
+      "why": "<code>No tengo coche</code> is natural zero-article negation. The other options break core rules: age takes <code>tener</code>, and <code>hambre</code> and <code>sed</code> take <code>mucha</code>."
+    }
+  ],
+  "mission": {
+    "title": "Mini-Presentation with TENER: Age, Possessions & How You Feel",
+    "prompt": "Imagine chatting with two new classmates during a break in Málaga. Write and speak aloud 6 short sentences using <code>tener</code>: state your age (<code>Tengo … años</code>), 2 items you have (<code>el móvil, el ordenador, el pasaporte, el piso</code>), 1 item you don't have (zero article: <code>No tengo …</code>), 2 states from the 8 core expressions intensified with <code>mucho</code> or <code>mucha</code>, and 1 question addressed to your friends using <code>vosotros</code> (<code>¿Tenéis …?</code> or <code>¿Cuántos años tenéis?</code>).",
+    "criteria": [
+      "Uses at least 3 distinct persons of tener accurately (including tengo and accented vosotros tenéis).",
+      "States age with 'Tengo … años' including ñ (avoiding *Soy … años).",
+      "Omits the indefinite article in negative possession (e.g., 'No tengo coche').",
+      "Includes at least 2 tener expressions with accurate mucho or mucha agreement (never *muy)."
+    ]
+  }
+}

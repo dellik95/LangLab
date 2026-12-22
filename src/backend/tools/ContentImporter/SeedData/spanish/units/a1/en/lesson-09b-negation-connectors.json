@@ -1,0 +1,655 @@
+{
+  "place": "Zaragoza, España",
+  "heroImage": "/images/cities/zaragoza.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Place simple negation <code>no</code> accurately — directly before the conjugated verb or before a pronominal pronoun (<code>No me llamo…</code>, <code>No se dedica…</code>).",
+    "Build complete negative replies with two <code>no</code>s (<code>—¿Tienes frío? —No, no tengo frío.</code>).",
+    "Apply euphonic connector shifts <code>y → e</code> (before <code>i- / hi-</code>) and <code>o → u</code> (before <code>o- / ho-</code>).",
+    "Link ideas and react naturally using <code>pero</code>, <code>porque</code>, <code>también</code> (+), and <code>tampoco</code> (-)."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "Simple Negation with NO: Exact Sentence Placement",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Negation and core connectors in lively conversation at a Spanish plaza",
+        "altText": "A Spanish plaza symbolizing lively dialogue and connected speech"
+      },
+      "notes": [
+        "Spanish negation is wonderfully direct: one word <code>no</code> replaces English 'not', 'don't', 'doesn't', and 'am not / isn't / aren't', and it always stands directly <strong>BEFORE the conjugated verb</strong>: <code>No soy francés</code>, <code>Carlos no tiene coche</code>, <code>No tenemos prisa</code>. Never put <code>no</code> after the verb (<em>*Soy no español</em> is an English word-order error).",
+        "Watch the #1 beginner trap with pronominal verbs (<code>llamarse</code>, <code>apellidarse</code>, <code>dedicarse</code>): <code>no</code> <mark>MUST</mark> stand BEFORE the pronoun (<code>me, te, se, nos, os</code>), and nothing can ever come between the pronoun and the verb! Correct: <code>No me llamo Pedro</code>, <code>Ella no se apellida Ruiz</code>, <code>No nos dedicamos al turismo</code> (never <em>*Me no llamo!</em>).",
+        "In a full negative answer to a yes/no question, Spanish uses <strong>two <code>no</code>s</strong>: the first <code>No,</code> answers 'No,' followed by a comma, and the second <code>no</code> negates the verb ('not'): <code>—¿Tienes frío? —No, no tengo frío.</code> Dropping the second <code>no</code> turns the second clause into an affirmative!",
+        "In this lesson we focus strictly on simple negation with <code>no</code>; Spanish double negation with words like <code>nada, nadie, nunca</code> is introduced in Lesson 14."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Sentence Type",
+            "Affirmative",
+            "Negative",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "ser",
+              "Soy inglés.",
+              "No soy inglés.",
+              "I am not English."
+            ],
+            [
+              "tener",
+              "Tenemos pasaporte.",
+              "No tenemos pasaporte.",
+              "We don't have a passport."
+            ],
+            [
+              "llamarse",
+              "Me llamo Luis.",
+              "No me llamo Luis.",
+              "My name isn't Luis."
+            ],
+            [
+              "dedicarse a",
+              "Se dedica al diseño.",
+              "No se dedica al diseño.",
+              "He/She doesn't work in design."
+            ],
+            [
+              "Full 'No' reply",
+              "¿Eres médico?",
+              "No, no soy médico.",
+              "No, I'm not a doctor."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "No me apellido Gómez; me apellido García.",
+          "My surname isn't Gómez; my surname is García.",
+          "",
+          ""
+        ],
+        [
+          "¿Tenéis coche? — No, no tenemos coche.",
+          "Do you all have a car? — No, we don't have a car.",
+          "",
+          ""
+        ],
+        [
+          "Elena no se dedica a la medicina; es arquitecta.",
+          "Elena doesn't work in medicine; she is an architect.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Never Separate Pronoun and Verb!",
+        "body": "Never insert <code>no</code> between a pronominal pronoun and its verb (<em>*Me no llamo, *Se no dedica are wrong!</em>). Always follow: <code>no + me/te/se/nos/os + verb</code> (<code>No me llamo Carlos</code>, <code>No me dedico al turismo</code>)."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Core Connectors: y/e, o/u, pero, porque, también, tampoco",
+      "notes": [
+        "Six everyday connectors link short statements into smooth, natural Spanish: addition (<code>y / e</code> — 'and'), choice (<code>o / u</code> — 'or'), contrast (<code>pero</code> — 'but', usually after a comma), cause (<code>porque</code> — 'because', one word, no accent), affirmative agreement (<code>también</code> — 'also/too'), and negative agreement (<code>tampoco</code> — 'neither/not either').",
+        "<p>Two sound-driven shifts work much like English <code>a → an</code>:</p><ol><li><code>y</code> changes to <code>e</code> before words starting with the <code>/i/</code> sound (spelled <code>i-</code> or <code>hi-</code>): <code>español e inglés</code>, <code>polaco e italiano</code>, <code>Marta e Inés</code>, <code>profesores e ingenieros</code> (exceptions: before the diphthong <code>hie-</code> as in <code>agua y hielo</code>, and at the start of a question like <code>¿Y Inés?</code>, <code>y</code> stays unchanged);</li><li><code>o</code> changes to <code>u</code> before words starting with the <code>/o/</code> sound (spelled <code>o-</code> or <code>ho-</code>): <code>siete u ocho</code>, <code>setenta u ochenta</code>, <code>hotel u hostal</code>.</li></ol>",
+        "The pair <code>también</code> vs <code>tampoco</code> mirrors English 'Me too' vs 'Me neither': use <code>también</code> <mark>ONLY</mark> with affirmative statements (<code>—Tengo frío. —Yo también.</code>), and <code>tampoco</code> <mark>ONLY</mark> with negative statements (<code>—No tengo coche. —Yo tampoco.</code>). Never say <em>*Yo no también</em> — it is ungrammatical in Spanish!",
+        "Watch two extra details: when <code>tampoco</code> stands BEFORE a verb, do <strong>NOT</strong> add <code>no</code> (<code>Tampoco soy italiano</code>, never <em>*Tampoco no soy italiano!</em>). And keep the pronunciation contrast clear between <code>pero</code> ('but', single tap <code>/ɾ/</code>) and <code>perro</code> ('dog', rolled <code>/r/</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Connector",
+            "Function",
+            "Rule",
+            "Example (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "y / e",
+              "Addition",
+              "e before i- / hi-",
+              "Sofía e Isabel son profesoras.",
+              "Sofía and Isabel are teachers."
+            ],
+            [
+              "o / u",
+              "Choice",
+              "u before o- / ho-",
+              "¿Tienes siete u ocho clases?",
+              "Do you have seven or eight classes?"
+            ],
+            [
+              "pero",
+              "Contrast",
+              "Contrast after comma",
+              "Soy ucraniano, pero tengo DNI.",
+              "I'm Ukrainian, but I have a DNI."
+            ],
+            [
+              "porque",
+              "Reason / Cause",
+              "1 word, no tilde",
+              "Tengo prisa porque tengo clase.",
+              "I'm in a hurry because I have class."
+            ],
+            [
+              "también",
+              "Affirmative agreement",
+              "Affirmative only (+)",
+              "—Tengo frío. —Yo también.",
+              "—I'm cold. —Me too."
+            ],
+            [
+              "tampoco",
+              "Negative agreement",
+              "Negative only (-)",
+              "—No tengo prisa. —Yo tampoco.",
+              "—I'm not in a hurry. —Me neither."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Carlos es abogado e ingeniero.",
+          "Carlos is a lawyer and an engineer.",
+          "",
+          ""
+        ],
+        [
+          "¿El profesor tiene setenta u ochenta estudiantes?",
+          "Does the teacher have seventy or eighty students?",
+          "",
+          ""
+        ],
+        [
+          "No soy profesora, pero me dedico a la educación.",
+          "I'm not a teacher, but I work in education.",
+          "",
+          ""
+        ],
+        [
+          "—No tengo pasaporte español. —Yo tampoco.",
+          "—I don't have a Spanish passport. —Me neither.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Quick Formula for Core Connectors",
+        "body": "Before <code>i-/hi-</code> → <code>e</code> (<code>francés e inglés</code>); before <code>o-/ho-</code> → <code>u</code> (<code>siete u ocho</code>); reason → <code>porque</code> (1 word); agreeing with '+' → <code>Yo también</code>; agreeing with '-' → <code>Yo tampoco</code> (before a verb omit <code>no</code>: <code>Tampoco soy médico</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Core Negation & Connector Vocabulary",
+      "notes": [
+        "Consolidate the exact pronunciation and stress of every linking word in this lesson. Keep the written accents on <code>sí</code> and <code>también</code>, and pronounce <code>pero</code> with a single light tap <code>/ɾ/</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish",
+            "English",
+            "POS",
+            "Pronunciation (IPA es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "no",
+              "no; not",
+              "adv.",
+              "/ˈno/",
+              "No, no soy francés."
+            ],
+            [
+              "sí",
+              "yes",
+              "adv.",
+              "/ˈsi/",
+              "Sí, tengo pasaporte."
+            ],
+            [
+              "y / e",
+              "and (e before i-/hi-)",
+              "conj.",
+              "/i / e/",
+              "polaco e inglés"
+            ],
+            [
+              "o / u",
+              "or (u before o-/ho-)",
+              "conj.",
+              "/o / u/",
+              "siete u ocho"
+            ],
+            [
+              "pero",
+              "but",
+              "conj.",
+              "/ˈpe.ɾo/",
+              "Tengo sueño, pero no tengo frío."
+            ],
+            [
+              "porque",
+              "because",
+              "conj.",
+              "/ˈpoɾ.ke/",
+              "Tengo prisa porque tengo clase."
+            ],
+            [
+              "también",
+              "also, too (+)",
+              "adv.",
+              "/tamˈbjen/",
+              "Yo también soy estudiante."
+            ],
+            [
+              "tampoco",
+              "neither, not either (-)",
+              "adv.",
+              "/tamˈpo.ko/",
+              "—No tengo coche. —Yo tampoco."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "No me llamo Javier; me llamo Jorge.",
+          "My name isn't Javier; my name is Jorge.",
+          "",
+          ""
+        ],
+        [
+          "No tenemos coche y tampoco tenemos ordenador.",
+          "We don't have a car and we don't have a computer either.",
+          "",
+          ""
+        ],
+        [
+          "Tenemos sueño porque tenemos siete u ocho clases.",
+          "We are sleepy because we have seven or eight classes.",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Students Meeting in the Hallway (tú)",
+      "notes": [
+        "This natural chat brings together every rule from this lesson: full negative reply <code>No, no soy…</code>, <code>no</code> before a pronominal pronoun (<code>No me dedico…</code>), pre-verbal <code>tampoco</code> with no extra <code>no</code>, two examples of <code>y → e</code> (<code>diseñadora e ingeniera</code>, <code>Marta e Ignacio</code>), <code>o → u</code> (<code>siete u ocho</code>), <code>pero</code>, <code>porque</code>, and <code>también</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Andrii",
+          "target": "¡Hola! ¿Eres estudiante de español? ¿Te llamas Isabel?",
+          "translation": "Hi! Are you a Spanish student? Is your name Isabel?",
+          "note": "Yes/no intonation questions (<code>tú</code>)"
+        },
+        {
+          "speaker": "Inés",
+          "target": "¡Hola! Sí, soy estudiante, pero no me llamo Isabel; me llamo Inés.",
+          "translation": "Hi! Yes, I'm a student, but my name isn't Isabel; my name is Inés.",
+          "note": "<code>pero</code> + <code>no</code> before pronoun <code>me</code>"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "¡Perdón, Inés! Me llamo Andrii. Encantado.",
+          "translation": "Sorry, Inés! My name is Andrii. Nice to meet you.",
+          "note": "Friendly introduction"
+        },
+        {
+          "speaker": "Inés",
+          "target": "Encantada. Soy de Italia, soy italiana. ¿Eres alemán o polaco?",
+          "translation": "Nice to meet you. I'm from Italy, I'm Italian. Are you German or Polish?",
+          "note": "Choice with <code>o</code>"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "No, no soy alemán y tampoco soy polaco; soy ucraniano.",
+          "translation": "No, I'm not German and I'm not Polish either; I'm Ukrainian.",
+          "note": "Double <code>No, no…</code> + <code>tampoco</code> with no extra <code>no</code>"
+        },
+        {
+          "speaker": "Inés",
+          "target": "¡Qué bien! ¿Te dedicas al turismo?",
+          "translation": "Nice! Do you work in tourism?",
+          "note": "Spiral review of <code>dedicarse a</code>"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "No, no me dedico al turismo. Soy programador, pero también soy estudiante de español. ¿Y tú?",
+          "translation": "No, I don't work in tourism. I'm a programmer, but I'm also a Spanish student. And you?",
+          "note": "<code>No, no me dedico…</code> + <code>pero también</code>"
+        },
+        {
+          "speaker": "Inés",
+          "target": "Soy diseñadora e ingeniera. No tengo coche en Madrid, pero tengo un piso en el centro.",
+          "translation": "I'm a designer and an engineer. I don't have a car in Madrid, but I have a flat in the center.",
+          "note": "Shift <code>y → e</code> before <code>ingeniera</code>"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "¡Yo tampoco tengo coche! ¿Tienes siete u ocho clases en el curso?",
+          "translation": "I don't have a car either! Do you have seven or eight classes in the course?",
+          "note": "<code>Yo tampoco</code> reaction + shift <code>o → u</code> before <code>ocho</code>"
+        },
+        {
+          "speaker": "Inés",
+          "target": "Tengo ocho clases. Perdón, tengo mucha prisa porque tengo clase con Marta e Ignacio.",
+          "translation": "I have eight classes. Sorry, I'm in a big hurry because I have class with Marta and Ignacio.",
+          "note": "<code>porque</code> (reason) + <code>y → e</code> before <code>Ignacio</code>"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "¡Yo también tengo clase ahora! ¡Hasta mañana, Inés!",
+          "translation": "I have class now too! See you tomorrow, Inés!",
+          "note": "Affirmative agreement <code>Yo también</code>"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Your Complete First-Conversation Toolkit in Spain",
+        "body": "With just five verbs (<code>ser, tener, llamarse, apellidarse, dedicarse</code>), numbers 0–100, questions, negation, and core connectors, you can already register at an academy and hold a genuine, smooth first conversation in Spain!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "no",
+      "No me llamo",
+      "No se dedica",
+      "y",
+      "e",
+      "o",
+      "u",
+      "pero",
+      "porque",
+      "también",
+      "tampoco",
+      "Yo tampoco"
+    ],
+    "gaps": [
+      {
+        "prompt": "___ me llamo Roberto; me llamo Raúl. (negation)",
+        "solution": "No",
+        "accepted": [
+          "No",
+          "no"
+        ],
+        "hint": "Where does negation go with a pronominal verb like <code>llamarse</code>?",
+        "explanation": "<code>No</code> always precedes the pronominal pronoun <code>me</code>: <code>No me llamo Roberto</code>."
+      },
+      {
+        "prompt": "En el curso somos estudiantes de Italia, Polonia ___ Inglaterra. (connector 'and')",
+        "solution": "e",
+        "accepted": [
+          "e"
+        ],
+        "hint": "Look at the opening letter of <code>Inglaterra</code>.",
+        "explanation": "Before a word starting with the <code>/i/</code> sound (<code>Inglaterra</code>), <code>y</code> shifts to <code>e</code> for smooth pronunciation."
+      },
+      {
+        "prompt": "Soy arquitecta, ___ no tengo ordenador nuevo. (contrast)",
+        "solution": "pero",
+        "accepted": [
+          "pero"
+        ],
+        "hint": "Which connector links two contrasting ideas ('but')?",
+        "explanation": "Use <code>pero</code> after a comma to express contrast: <code>Soy arquitecta, pero no tengo ordenador nuevo</code>."
+      },
+      {
+        "prompt": "—No tengo coche en Barcelona. —Yo ___. (agreeing with negation)",
+        "solution": "tampoco",
+        "accepted": [
+          "tampoco"
+        ],
+        "hint": "The previous statement is negative (<code>No tengo…</code>). Which word means 'neither'?",
+        "explanation": "Negative agreement always uses <code>tampoco</code>: <code>Yo tampoco</code> (never <em>*Yo no también</em>)."
+      },
+      {
+        "prompt": "—Tengo mucha hambre. —Yo ___. (agreeing with an affirmative)",
+        "solution": "también",
+        "accepted": [
+          "también"
+        ],
+        "hint": "The previous statement is affirmative (<code>Tengo…</code>). Remember the accent on <code>é</code>!",
+        "explanation": "Affirmative agreement uses <code>también</code>: <code>Yo también</code>."
+      },
+      {
+        "prompt": "¿La academia tiene setenta ___ ochenta estudiantes? (connector 'or')",
+        "solution": "u",
+        "accepted": [
+          "u"
+        ],
+        "hint": "Look at the opening letter of <code>ochenta</code>.",
+        "explanation": "Before a word starting with <code>o-</code> (<code>ochenta</code>), <code>o</code> shifts to <code>u</code>: <code>setenta u ochenta</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "My name isn't Carlos and my surname isn't Ruiz.",
+        "solution": "No me llamo Carlos y no me apellido Ruiz.",
+        "accepted": [
+          "No me llamo Carlos y no me apellido Ruiz",
+          "No me llamo Carlos, y no me apellido Ruiz."
+        ],
+        "hint": "<code>no</code> always stands before <code>me</code> (never <em>*me no</em>).",
+        "explanation": "In both pronominal verbs, <code>no</code> precedes <code>me</code>: <code>No me llamo Carlos y no me apellido Ruiz</code>."
+      },
+      {
+        "prompt": "Sofía and Isabel are Spanish.",
+        "solution": "Sofía e Isabel son españolas.",
+        "accepted": [
+          "Sofía e Isabel son españolas"
+        ],
+        "hint": "Check the first letter of <code>Isabel</code> and keep the feminine plural nationality lowercase.",
+        "explanation": "Before <code>Isabel</code>, <code>y</code> shifts to <code>e</code>, and <code>españolas</code> is lowercase."
+      },
+      {
+        "prompt": "We don't have a car and we don't have a computer either.",
+        "solution": "No tenemos coche y tampoco tenemos ordenador.",
+        "accepted": [
+          "No tenemos coche y tampoco tenemos ordenador"
+        ],
+        "hint": "When <code>tampoco</code> stands before a verb, do NOT add a second <code>no</code>.",
+        "explanation": "Pre-verbal <code>tampoco</code> already carries negation, so say <code>y tampoco tenemos ordenador</code> (no extra <code>no</code>)."
+      },
+      {
+        "prompt": "No, I am not Polish; I am Ukrainian.",
+        "solution": "No, no soy polaco; soy ucraniano.",
+        "accepted": [
+          "No, no soy polaco; soy ucraniano",
+          "No, no soy polaco, soy ucraniano.",
+          "No, no soy polaco. Soy ucraniano."
+        ],
+        "hint": "A full negative reply requires two <code>no</code>s: <code>No, no soy…</code>.",
+        "explanation": "The first <code>No,</code> answers 'No', and the second <code>no</code> negates <code>soy</code>: <code>No, no soy polaco; soy ucraniano</code>."
+      },
+      {
+        "prompt": "I am not a teacher, but I work in education. (female speaker)",
+        "solution": "No soy profesora, pero me dedico a la educación.",
+        "accepted": [
+          "No soy profesora, pero me dedico a la educación"
+        ],
+        "hint": "Zero-article profession + contrast with <code>pero</code> after a comma.",
+        "explanation": "Natural combination of negation and contrast: <code>No soy profesora, pero me dedico a la educación</code>."
+      },
+      {
+        "prompt": "I am in a hurry because I have class.",
+        "solution": "Tengo prisa porque tengo clase.",
+        "accepted": [
+          "Tengo prisa porque tengo clase",
+          "Yo tengo prisa porque tengo clase."
+        ],
+        "hint": "The reason connector 'because' is one unaccented word: <code>porque</code>.",
+        "explanation": "Link the two clauses with <code>porque</code>: <code>Tengo prisa porque tengo clase</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Simple Negation Rules (NO)",
+      "items": [
+        {
+          "term": "No soy… / No tengo…",
+          "meaning": "no always stands directly before the verb"
+        },
+        {
+          "term": "No me llamo… / No se dedica…",
+          "meaning": "no always precedes the pronominal pronoun (never *Me no)"
+        },
+        {
+          "term": "No, no soy médico.",
+          "meaning": "full negative reply using two 'no's"
+        },
+        {
+          "term": "Tampoco soy italiano.",
+          "meaning": "pre-verbal tampoco takes no second 'no'"
+        }
+      ]
+    },
+    {
+      "title": "Core Connectors & Euphony Rules",
+      "items": [
+        {
+          "term": "y → e (before i- / hi-)",
+          "meaning": "and (español e inglés, Marta e Inés)"
+        },
+        {
+          "term": "o → u (before o- / ho-)",
+          "meaning": "or (siete u ocho, setenta u ochenta)"
+        },
+        {
+          "term": "pero",
+          "meaning": "but (contrast, usually after a comma)"
+        },
+        {
+          "term": "porque",
+          "meaning": "because (1 word, no tilde)"
+        },
+        {
+          "term": "también / Yo también",
+          "meaning": "also, too (affirmative only +)"
+        },
+        {
+          "term": "tampoco / Yo tampoco",
+          "meaning": "neither, not either (negative only -)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which option correctly negates 'Me dedico al turismo'?",
+      "options": [
+        "Me no dedico al turismo.",
+        "No me dedico al turismo.",
+        "Me dedico no al turismo.",
+        "Tampoco no me dedico al turismo."
+      ],
+      "answer": 1,
+      "why": "<code>no</code> always precedes the pronominal pronoun <code>me</code>, never sitting between <code>me</code> and the verb: <code>No me dedico al turismo</code>."
+    },
+    {
+      "prompt": "Carlos es profesor ___ ingeniero.",
+      "options": [
+        "y",
+        "e",
+        "u",
+        "o"
+      ],
+      "answer": 1,
+      "why": "Before a word starting with <code>i-</code> (<code>ingeniero</code>), <code>y</code> shifts to <code>e</code> for euphony."
+    },
+    {
+      "prompt": "¿Tienes siete ___ ocho clases?",
+      "options": [
+        "o",
+        "y",
+        "e",
+        "u"
+      ],
+      "answer": 3,
+      "why": "Before a word starting with <code>o-</code> (<code>ocho</code>), <code>o</code> shifts to <code>u</code>."
+    },
+    {
+      "prompt": "Which reply accurately means 'Me neither' in response to 'No tengo pasaporte español'?",
+      "options": [
+        "Yo no también.",
+        "Yo también no.",
+        "Yo tampoco.",
+        "Yo tampoco no."
+      ],
+      "answer": 2,
+      "why": "<em>*no también</em> does not exist in Spanish; negative agreement always uses <code>Yo tampoco</code>."
+    },
+    {
+      "prompt": "—¿Tienes frío? —___ (Choose the grammatically complete negative reply)",
+      "options": [
+        "No, no tengo frío.",
+        "No, tengo frío.",
+        "No tengo, no frío.",
+        "Tampoco no tengo frío."
+      ],
+      "answer": 0,
+      "why": "A full negative answer uses two <code>no</code>s: <code>No,</code> ('No,') + <code>no tengo frío</code> ('I am not cold')."
+    },
+    {
+      "prompt": "How do you correctly say 'I am not Italian either' with tampoco before the verb?",
+      "options": [
+        "Tampoco no soy italiano.",
+        "No tampoco soy italiano.",
+        "Tampoco soy italiano.",
+        "También no soy italiano."
+      ],
+      "answer": 2,
+      "why": "When <code>tampoco</code> stands BEFORE the verb, do NOT add a second <code>no</code>: <code>Tampoco soy italiano</code>."
+    },
+    {
+      "prompt": "Choose the right connector: 'Tengo mucha prisa ___ tengo clase.'",
+      "options": [
+        "pero",
+        "por qué",
+        "tampoco",
+        "porque"
+      ],
+      "answer": 3,
+      "why": "To state a reason ('because'), use the single unaccented word <code>porque</code>."
+    }
+  ],
+  "mission": {
+    "title": "Module 03 Culminating Mission: Chatting at Academia Sol",
+    "prompt": "You have just registered for your course in Madrid and are chatting in the hallway with a new classmate named Laura (<code>tú</code>). Write a natural 8-line dialogue (4 turns from you + 4 turns from Laura), then read it aloud playing both roles. Use strictly the 5 taught verbs (<code>ser, tener, llamarse, apellidarse, dedicarse</code>), and be sure to include a polite correction with double <code>No, no…</code>, a negated pronominal verb (<code>No me llamo / No me dedico…</code>), a contrast with <code>pero</code>, a reason with <code>porque</code>, a <code>Yo también</code> or <code>Yo tampoco</code> reaction, and at least one euphonic shift (<code>y → e</code> or <code>o → u</code>).",
+    "criteria": [
+      "Dialogue has 8 natural turns using ONLY the 5 taught verbs (ser, tener, llamarse, apellidarse, dedicarse).",
+      "Places 'no' accurately before the verb and before a pronominal pronoun, plus includes a full 'No, no…' reply.",
+      "Uses both 'pero' (contrast) and 'porque' (reason, 1 word, no tilde).",
+      "Uses 'también' (+) or 'tampoco' (-) accurately and includes at least one euphonic shift (y → e or o → u)."
+    ]
+  }
+}
