@@ -17,7 +17,7 @@ async function lessons(page: Page, failure?: number, content = contentJson) {
       user: { ...user, entitlements: {} }, accessToken: 'test', expiresAtUtc: '2099-01-01T00:00:00Z',
     });
     if (path === '/api/languages/options') return respond(learningOptions);
-    if (path === '/api/me/rewards/summary') return respond({ totalXp: 0 });
+    if (path === '/api/me/rewards/summary') return respond({ targetLanguage: 'es', totalXp: 0 });
     if (/^\/api\/me\/lessons\/(a|b)\/position$/.test(path) && route.request().method() === 'PATCH') {
       return respond({ dailyGoalBonusXp: 0 });
     }

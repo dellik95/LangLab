@@ -1,7 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { of, Subject, throwError } from 'rxjs';
 import { vi } from 'vitest';
-import { SessionStore } from '../session/session.store';
+import { OfflineStorageService } from '../offline/offline-storage.service';
+import { ENTITLEMENT_KEYS, SessionStore } from '../session/session.store';
 import { ProgressApiService } from './progress-api.service';
 import { DashboardDto, RewardsSummaryDto } from './progress.models';
 import { formatXpCount, StudentProgressStore } from './student-progress.store';
@@ -46,11 +47,12 @@ describe('StudentProgressStore', () => {
     recentActivity: [],
   };
 
-  function signIn(id: string, language = 'es') {
+  function signIn(id: string, language = 'es', offline = false) {
     TestBed.inject(SessionStore).setSession({
       accessToken: 'test-' + id, expiresAtUtc: '', user: {
         id, email: 'test@example.com', displayName: 'Student', uiLocale: 'uk',
         activeTargetLanguage: language, roles: ['Student'], onboardingCompleted: true,
+        entitlements: { [ENTITLEMENT_KEYS.mobileOffline]: offline },
       },
     });
   }
@@ -119,48 +121,72 @@ describe('StudentProgressStore', () => {
     expect(formatXpCount(10500)).toBe('10 500');
   });
 
-  it('loads dashboard and applies live completion result cleanly', async () => {
-    const apiStub = {
-      getDashboard: () => of(sampleDashboard),
-      getRewardsSummary: () => of(sampleRewards),
-    };
-
-    TestBed.configureTestingModule({
-      providers: [{ provide: ProgressApiService, useValue: apiStub }],
-    });
-
+  it('retains newer summary values when the dashboard arrives last', async () => {
+    const pending = new Subject<DashboardDto>();
+    const rewards = { ...sampleRewards, totalXp: 1260, currentStreak: 5, completedLessonsCount: 7 };
+    TestBed.configureTestingModule({ providers: [{ provide: ProgressApiService, useValue: {
+      getDashboard: () => pending, getRewardsSummary: () => of(rewards),
+    } }] });
     const store = TestBed.inject(StudentProgressStore);
     signIn('alice');
-    await store.loadDashboard('es');
+    const first = store.loadDashboard();
+    await store.loadRewards();
+    pending.next(sampleDashboard);
+    await first;
 
-    expect(store.totalXp()).toBe(1240);
-    expect(store.formattedXp()).toBe('1 240');
-    expect(store.currentStreak()).toBe(4);
-    expect(store.streakFreezes()).toBe(1);
     expect(store.continueLearning()?.lessonId).toBe('l2');
-
-    store.applyCompletionResult({
-      lessonId: 'l2',
-      progressPercent: 100,
-      isCompleted: true,
-      newlyCompleted: true,
-      xpAwarded: 20,
-      dailyGoalBonusXp: 0,
-      totalXp: 1260,
-      currentStreak: 5,
-      longestStreak: 9,
-      streakFreezes: 2,
-      updatedAtUtc: '2026-05-10T12:00:00Z',
-      completedAtUtc: '2026-05-10T12:00:00Z',
-    });
-
     expect(store.totalXp()).toBe(1260);
+    expect(store.formattedXp()).toBe('1 260');
     expect(store.currentStreak()).toBe(5);
-    expect(store.streakFreezes()).toBe(2);
     expect(store.completedLessonsCount()).toBe(7);
-
     store.reset();
     expect(store.totalXp()).toBe(0);
     expect(store.continueLearning()).toBeNull();
+  });
+
+  it('ignores an older summary even if it has more completed lessons than the refreshed dashboard', async () => {
+    const pending = new Subject<RewardsSummaryDto>();
+    TestBed.configureTestingModule({ providers: [{ provide: ProgressApiService, useValue: {
+      getDashboard: () => of(sampleDashboard), getRewardsSummary: () => pending,
+    } }] });
+    const store = TestBed.inject(StudentProgressStore);
+    signIn('alice');
+    const first = store.loadRewards();
+    await store.loadDashboard();
+    pending.next({ ...sampleRewards, totalXp: 900, completedLessonsCount: 7 });
+    await first;
+    expect(store.totalXp()).toBe(1240);
+    expect(store.completedLessonsCount()).toBe(6);
+  });
+
+  it('keeps live rewards when only a cached dashboard is available', async () => {
+    TestBed.configureTestingModule({ providers: [
+      { provide: OfflineStorageService, useValue: {
+        isOnline: () => true, readDashboardSnapshot: async () => sampleDashboard,
+      } },
+      { provide: ProgressApiService, useValue: {
+        getDashboard: () => throwError(() => new Error('unavailable')),
+        getRewardsSummary: () => of({ ...sampleRewards, totalXp: 1300 }),
+      } },
+    ] });
+    const store = TestBed.inject(StudentProgressStore);
+    signIn('alice', 'es', true);
+    await store.loadRewards();
+    await store.loadDashboard();
+    expect(store.dashboardStatus()).toBe('ready');
+    expect(store.totalXp()).toBe(1300);
+  });
+
+  it('rejects rewards from another target language', async () => {
+    const rewards = { ...sampleRewards, targetLanguage: 'fr' };
+    TestBed.configureTestingModule({ providers: [{ provide: ProgressApiService, useValue: {
+      getDashboard: () => of({ ...sampleDashboard, rewards }), getRewardsSummary: () => of(rewards),
+    } }] });
+    const store = TestBed.inject(StudentProgressStore);
+    signIn('alice');
+    await store.loadDashboard();
+    await store.loadRewards();
+    expect(store.dashboardStatus()).toBe('error');
+    expect(store.rewards()).toBeNull();
   });
 });

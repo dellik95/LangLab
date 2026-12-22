@@ -6,16 +6,11 @@ import { firstValueFrom } from 'rxjs';
 import { OfflineStorageService } from '../offline/offline-storage.service';
 import { SessionStore } from '../session/session.store';
 import { ProgressApiService } from './progress-api.service';
-import {
-  DashboardDto,
-  LessonCompletionResultDto,
-  RewardsSummaryDto,
-} from './progress.models';
+import type { DashboardDto, RewardsSummaryDto } from './progress.models';
 
 interface StudentProgressState {
   readonly rewards: RewardsSummaryDto | null;
-  readonly dashboard: DashboardDto | null;
-  readonly loadingRewards: boolean;
+  readonly dashboard: Omit<DashboardDto, 'rewards'> | null;
   readonly dashboardStatus: 'idle' | 'loading' | 'ready' | 'error';
   readonly error: string | null;
 }
@@ -23,7 +18,6 @@ interface StudentProgressState {
 const INITIAL_STATE: StudentProgressState = {
   rewards: null,
   dashboard: null,
-  loadingRewards: false,
   dashboardStatus: 'idle',
   error: null,
 };
@@ -39,25 +33,18 @@ export const StudentProgressStore = signalStore(
   withState<StudentProgressState>(INITIAL_STATE),
   withComputed(({ rewards, dashboard, dashboardStatus }) => ({
     loadingDashboard: computed(() => dashboardStatus() === 'loading'),
-    totalXp: computed(() => rewards()?.totalXp ?? dashboard()?.rewards.totalXp ?? 0),
-    formattedXp: computed(() => formatXpCount(rewards()?.totalXp ?? dashboard()?.rewards.totalXp ?? 0)),
-    currentStreak: computed(() => rewards()?.currentStreak ?? dashboard()?.rewards.currentStreak ?? 0),
-    longestStreak: computed(() => rewards()?.longestStreak ?? dashboard()?.rewards.longestStreak ?? 0),
-    streakFreezes: computed(() => rewards()?.streakFreezes ?? dashboard()?.rewards.streakFreezes ?? 0),
-    maxStreakFreezes: computed(() => rewards()?.maxStreakFreezes ?? dashboard()?.rewards.maxStreakFreezes ?? 0),
-    weeklyActiveDays: computed(() => rewards()?.weeklyActiveDays ?? dashboard()?.rewards.weeklyActiveDays ?? 0),
-    weeklyDaysForFreeze: computed(() => rewards()?.weeklyDaysForFreeze ?? dashboard()?.rewards.weeklyDaysForFreeze ?? 0),
-    todayPoints: computed(() => rewards()?.todayPoints ?? dashboard()?.rewards.todayPoints ?? 0),
-    dailyGoalPoints: computed(() => rewards()?.dailyGoalPoints ?? dashboard()?.rewards.dailyGoalPoints ?? 0),
-    dailyGoalMetToday: computed(() => rewards()?.dailyGoalMetToday ?? dashboard()?.rewards.dailyGoalMetToday ?? false),
-    completedLessonsCount: computed(
-      () => rewards()?.completedLessonsCount ?? dashboard()?.rewards.completedLessonsCount ?? 0,
-    ),
-    totalStudyMinutes: computed(() => rewards()?.totalStudyMinutes ?? dashboard()?.rewards.totalStudyMinutes ?? 0),
+    totalXp: computed(() => rewards()?.totalXp ?? 0),
+    formattedXp: computed(() => formatXpCount(rewards()?.totalXp ?? 0)),
+    currentStreak: computed(() => rewards()?.currentStreak ?? 0),
+    streakFreezes: computed(() => rewards()?.streakFreezes ?? 0),
+    maxStreakFreezes: computed(() => rewards()?.maxStreakFreezes ?? 0),
+    todayPoints: computed(() => rewards()?.todayPoints ?? 0),
+    dailyGoalPoints: computed(() => rewards()?.dailyGoalPoints ?? 0),
+    completedLessonsCount: computed(() => rewards()?.completedLessonsCount ?? 0),
+    totalStudyMinutes: computed(() => rewards()?.totalStudyMinutes ?? 0),
     continueLearning: computed(() => dashboard()?.continueLearning ?? null),
     weeklyActivity: computed(() => dashboard()?.weeklyActivity ?? []),
     activeCourses: computed(() => dashboard()?.activeCourses ?? []),
-    recentActivity: computed(() => dashboard()?.recentActivity ?? []),
   })),
   withMethods(
     (
@@ -67,13 +54,14 @@ export const StudentProgressStore = signalStore(
       sessionStore = inject(SessionStore),
     ) => {
       let owner: ReturnType<typeof sessionStore.learningContext> = null;
+      let sequence = 0;
+      let latestLiveRewards = 0;
       let dashboardRequest = 0;
       let rewardsRequest = 0;
 
       function reset(): void {
         owner = null;
-        dashboardRequest++;
-        rewardsRequest++;
+        dashboardRequest = rewardsRequest = latestLiveRewards = 0;
         patchState(store, INITIAL_STATE);
       }
 
@@ -97,25 +85,34 @@ export const StudentProgressStore = signalStore(
       async function loadDashboard(language?: string): Promise<void> {
         const context = selectOwner(language);
         if (!context) return;
-        const request = ++dashboardRequest;
+        const request = dashboardRequest = ++sequence;
         const current = () => request === dashboardRequest && context === sessionStore.learningContext();
         patchState(store, { dashboardStatus: 'loading', error: null });
 
-        let dashboard: DashboardDto | null = null;
-        if (offlineStorage.isOnline()) {
-          dashboard = await firstValueFrom(api.getDashboard(context.language)).catch(() => null);
-          if (!current()) return;
-          if (dashboard && sessionStore.hasOfflineAccess()) {
-            void offlineStorage.saveDashboardSnapshot(context.userId, dashboard);
-          }
-        }
-        dashboard ??= await snapshot(context.userId, context.language);
+        const live = offlineStorage.isOnline()
+          ? await firstValueFrom(api.getDashboard(context.language)).catch(() => null)
+          : null;
         if (!current()) return;
-        if (!dashboard) {
+        const dashboard = live ?? await snapshot(context.userId, context.language);
+        if (!current()) return;
+        if (dashboard?.targetLanguage !== context.language || dashboard.rewards?.targetLanguage !== context.language) {
           patchState(store, { dashboardStatus: 'error', error: 'common.errorGeneric' });
           return;
         }
-        patchState(store, { dashboard, rewards: dashboard.rewards, dashboardStatus: 'ready', error: null });
+
+        const { rewards, ...details } = dashboard;
+        const accepted = selectRewards(request, rewards, !!live);
+        patchState(store, { dashboard: details, rewards: accepted, dashboardStatus: 'ready', error: null });
+        if (live && sessionStore.hasOfflineAccess()) {
+          void offlineStorage.saveDashboardSnapshot(context.userId, { ...details, rewards: accepted }).catch(() => undefined);
+        }
+      }
+
+      // Dashboard and summary requests overlap. A cached response can only seed an empty store.
+      function selectRewards(request: number, rewards: RewardsSummaryDto, live: boolean): RewardsSummaryDto {
+        if (!live || request < latestLiveRewards) return store.rewards() ?? rewards;
+        latestLiveRewards = request;
+        return rewards;
       }
 
       return {
@@ -130,36 +127,15 @@ export const StudentProgressStore = signalStore(
         async loadRewards(language?: string): Promise<void> {
           const context = selectOwner(language);
           if (!context) return;
-          const request = ++rewardsRequest;
+          const request = rewardsRequest = ++sequence;
           const current = () => request === rewardsRequest && context === sessionStore.learningContext();
-          patchState(store, { loadingRewards: true });
-          let rewards = offlineStorage.isOnline()
+          const live = offlineStorage.isOnline()
             ? await firstValueFrom(api.getRewardsSummary(context.language)).catch(() => null)
             : null;
           if (!current()) return;
-          rewards ??= (await snapshot(context.userId, context.language))?.rewards ?? null;
-          if (!current()) return;
-          patchState(store, { loadingRewards: false, ...(rewards && { rewards }) });
-        },
-
-        applyCompletionResult(result: LessonCompletionResultDto): void {
-          const current = store.rewards();
-          if (!current) {
-            return;
-          }
-
-          patchState(store, {
-            rewards: {
-              ...current,
-              totalXp: result.totalXp,
-              currentStreak: result.currentStreak,
-              longestStreak: result.longestStreak,
-              streakFreezes: result.streakFreezes,
-              completedLessonsCount: result.newlyCompleted
-                ? current.completedLessonsCount + 1
-                : current.completedLessonsCount,
-            },
-          });
+          const rewards = live ?? (await snapshot(context.userId, context.language))?.rewards;
+          if (!current() || rewards?.targetLanguage !== context.language) return;
+          patchState(store, { rewards: selectRewards(request, rewards, !!live) });
         },
       };
     },
