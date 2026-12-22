@@ -73,4 +73,8 @@ if (!$pinned) {
 }
 Grant-StateKeyAccess $operator User 'Key Vault Crypto User' $keyScope | Out-Null
 Grant-StateKeyAccess $ServicePrincipalObjectId ServicePrincipal 'Key Vault Crypto User' $keyScope | Out-Null
+$key = az keyvault key show --id ($pinned -replace '^azurekeyvault:', 'https:') -o json | ConvertFrom-Json
+if (!$key.attributes.enabled -or 'encrypt' -notin $key.key.keyOps -or 'decrypt' -notin $key.key.keyOps) {
+    throw 'The pinned state key must be enabled for encryption and decryption.'
+}
 Write-Output $pinned
