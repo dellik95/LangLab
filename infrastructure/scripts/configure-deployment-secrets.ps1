@@ -1,10 +1,10 @@
-﻿#requires -Version 5.1
+﻿#requires -Version 7.4
 <#
 .SYNOPSIS
     Configures core GitHub Actions credentials and Pulumi stack secrets (Google OIDC, Stripe via Stripe CLI,
     Google Translation, optional Azure OpenAI key) for a LangLab environment.
 .DESCRIPTION
-    - Keeps only core CI/CD & migrator secrets in GitHub Actions (Azure OIDC, PULUMI_CONFIG_PASSPHRASE,
+    - Keeps only core CI/CD & migrator secrets in GitHub Actions (Azure OIDC, staging/prod passphrases,
       SQL_ADMIN_PASSWORD, JWT_SIGNING_KEY, BOOTSTRAP_ADMIN_*).
     - Stores environment integration secrets (Google OIDC, Stripe, Google Translation, Azure OpenAI API key)
       as encrypted Pulumi secrets in infrastructure/pulumi/Pulumi.<Environment>.yaml.
@@ -120,7 +120,7 @@ if (-not $SkipGitHub) { Assert-Tool 'gh' }
 $legacyGoogleClientId = $null
 $envArgs = @('--env', $Environment)
 
-# 1. Core GitHub Actions secrets (only CI/CD OIDC, Pulumi passphrase, SQL/JWT/Bootstrap admin)
+# 1. Core GitHub Actions secrets (only CI/CD OIDC, staging/prod passphrases, SQL/JWT/Bootstrap admin)
 if (-not $SkipGitHub) {
     $repoSecrets = @(gh secret list --repo $Repository --json name --jq '.[].name')
     Assert-Success 'Не вдалося прочитати секрети репозиторію. Перевірте gh auth status'
@@ -133,7 +133,10 @@ if (-not $SkipGitHub) {
     foreach ($name in 'AZURE_CLIENT_ID', 'AZURE_TENANT_ID', 'AZURE_SUBSCRIPTION_ID') {
         Set-MissingGitHubSecret $name $repoSecrets @()
     }
-    foreach ($name in 'PULUMI_CONFIG_PASSPHRASE', 'SQL_ADMIN_PASSWORD', 'JWT_SIGNING_KEY', 'BOOTSTRAP_ADMIN_EMAIL', 'BOOTSTRAP_ADMIN_PASSWORD') {
+    if ($Environment -ne 'dev') {
+        Set-MissingGitHubSecret 'PULUMI_CONFIG_PASSPHRASE' $envSecrets $envArgs
+    }
+    foreach ($name in 'SQL_ADMIN_PASSWORD', 'JWT_SIGNING_KEY', 'BOOTSTRAP_ADMIN_EMAIL', 'BOOTSTRAP_ADMIN_PASSWORD') {
         Set-MissingGitHubSecret $name $envSecrets $envArgs
     }
 
@@ -174,7 +177,10 @@ if (-not (Test-Path (Join-Path $pulumiDir 'Pulumi.yaml'))) {
     throw "Не знайдено Pulumi.yaml у '$pulumiDir'."
 }
 
-$promptedPassphrase = $false
+$prevBackend = $env:PULUMI_BACKEND_URL
+$prevCredential = $env:AZURE_TOKEN_CREDENTIALS
+$prevPassphrase = $env:PULUMI_CONFIG_PASSPHRASE
+$prevPassphraseFile = $env:PULUMI_CONFIG_PASSPHRASE_FILE
 $hadStorageKey = Test-Path Env:AZURE_STORAGE_KEY
 $prevStorageKey = $env:AZURE_STORAGE_KEY
 $hadStorageAccount = Test-Path Env:AZURE_STORAGE_ACCOUNT
@@ -188,23 +194,33 @@ try {
     $env:AZURE_STORAGE_ACCOUNT = $StateStorageAccount
     $env:AZURE_STORAGE_KEY = $storageKey.Trim()
 
-    if ([string]::IsNullOrEmpty($env:PULUMI_CONFIG_PASSPHRASE)) {
-        $env:PULUMI_CONFIG_PASSPHRASE = Read-RequiredSecretPlain "Введіть PULUMI_CONFIG_PASSPHRASE для стеку $Environment" -PreserveWhitespace
-        $promptedPassphrase = $true
+    $env:PULUMI_BACKEND_URL = "azblob://${StateContainer}?storage_account=${StateStorageAccount}"
+    if ($Environment -eq 'dev') {
+        $env:PULUMI_CONFIG_PASSPHRASE = $null
+        $env:PULUMI_CONFIG_PASSPHRASE_FILE = $null
+        $env:AZURE_TOKEN_CREDENTIALS = 'AzureCLICredential'
+        & "$PSScriptRoot/assert-dev-stack.ps1"
+    } else {
+        if (!$env:PULUMI_CONFIG_PASSPHRASE -and !$env:PULUMI_CONFIG_PASSPHRASE_FILE) {
+            $env:PULUMI_CONFIG_PASSPHRASE = Read-RequiredSecretPlain "Введіть PULUMI_CONFIG_PASSPHRASE для стеку $Environment" -PreserveWhitespace
+        }
+        pulumi stack select $Environment --create --non-interactive | Out-Null
+        Assert-Success "Не вдалося обрати стек Pulumi '$Environment'"
     }
-
-    pulumi login "azblob://${StateContainer}?storage_account=${StateStorageAccount}" | Out-Null
-    Assert-Success 'Не вдалося виконати pulumi login'
-    pulumi stack select $Environment --create | Out-Null
-    Assert-Success "Не вдалося обрати стек Pulumi '$Environment'"
 
     $existingPulumiConfig = @{}
     $cfgJson = pulumi config --json --stack $Environment 2>$null | Out-String
-    if ($LASTEXITCODE -eq 0 -and -not [string]::IsNullOrWhiteSpace($cfgJson)) {
+    Assert-Success "Не вдалося прочитати конфігурацію стека $Environment"
+    if (![string]::IsNullOrWhiteSpace($cfgJson)) {
         $cfgObj = $cfgJson | ConvertFrom-Json
         foreach ($prop in $cfgObj.PSObject.Properties) {
             $existingPulumiConfig[$prop.Name] = $true
         }
+    }
+
+    if ($SkipGoogle -and $SkipStripe -and !$GoogleTranslation -and !$AzureOpenAiApiKey) {
+        Write-Host "Конфігурацію стека $Environment прочитано без змін." -ForegroundColor Green
+        return
     }
 
     $needsPublicUrl = (-not $SkipGoogle) -or (-not $SkipStripe)
@@ -375,7 +391,10 @@ try {
     Write-Host "Закомітьте оновлений infrastructure/pulumi/Pulumi.$Environment.yaml (усі секрети зашифровані Pulumi) і запустіть CD workflow." -ForegroundColor Cyan
 } finally {
     Pop-Location
-    if ($promptedPassphrase) { Remove-Item Env:PULUMI_CONFIG_PASSPHRASE -ErrorAction SilentlyContinue }
+    $env:PULUMI_BACKEND_URL = $prevBackend
+    $env:AZURE_TOKEN_CREDENTIALS = $prevCredential
+    $env:PULUMI_CONFIG_PASSPHRASE = $prevPassphrase
+    $env:PULUMI_CONFIG_PASSPHRASE_FILE = $prevPassphraseFile
     if ($hadStorageKey) { $env:AZURE_STORAGE_KEY = $prevStorageKey } else { Remove-Item Env:AZURE_STORAGE_KEY -ErrorAction SilentlyContinue }
     if ($hadStorageAccount) { $env:AZURE_STORAGE_ACCOUNT = $prevStorageAccount } else { Remove-Item Env:AZURE_STORAGE_ACCOUNT -ErrorAction SilentlyContinue }
 }
