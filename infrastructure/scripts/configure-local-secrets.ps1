@@ -1,102 +1,50 @@
-<#
-.SYNOPSIS
-    Configures local external service secrets (Google OIDC, Google Cloud Translation, Stripe)
-    for the desktop Pulumi stack. Run up.ps1 again to update the application.
-
-.EXAMPLE
-    ./infrastructure/scripts/configure-local-secrets.ps1 -InitOnly
-
-.EXAMPLE
-    ./infrastructure/scripts/configure-local-secrets.ps1 `
-        -GoogleClientId "12345.apps.googleusercontent.com" `
-        -GoogleClientSecret "GOCSPX-..." `
-        -StripeSecretKey "sk_test_..." `
-        -UseStripeCli
-#>
-[CmdletBinding()]
+#requires -Version 7.4
+[CmdletBinding(DefaultParameterSetName='Set')]
 param(
-    [switch]$InitOnly,
-    [string]$GoogleClientId,
-    [string]$GoogleClientSecret,
-    [string]$GoogleTranslationProject,
-    [string]$GoogleServiceAccountPath,
-    [string]$StripeSecretKey,
-    [string]$StripeWebhookSecret,
-    [switch]$UseStripeCli,
-    [ValidatePattern('^(?:pk_(?:test|live)_[A-Za-z0-9]+)?$')]
-    [string]$StripePublishableKey
+    [Parameter(Mandatory, ParameterSetName='Initialize')][switch] $Initialize,
+    [Parameter(Mandatory, ParameterSetName='List')][switch] $List,
+    [Parameter(Mandatory, ParameterSetName='Stripe')][switch] $UseStripeCli,
+    [Parameter(Mandatory, ParameterSetName='Set')]
+    [ValidateSet('sqlSaPassword','jwtSigningKey','ttsApiKey','bootstrapAdminPassword',
+        'googleOidcClientId','googleOidcClientSecret','googleTranslationProject','googleTranslationServiceAccountJson',
+        'stripePublishableKey','stripeSecretKey','stripeWebhookSecret','azureOpenAiApiKey','openAiApiKey','ollamaApiKey', IgnoreCase=$false)]
+    [string] $Name,
+    [Parameter(ParameterSetName='Set')][string] $FromFile,
+    [Parameter(ParameterSetName='Set')][switch] $Remove
 )
 
-Set-StrictMode -Version Latest
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = 'Stop'
+$PSNativeCommandUseErrorActionPreference = $true
+. "$PSScriptRoot/../local/desktop-stack.ps1"
 
-$repoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$secretsDir = Join-Path $repoRoot "infrastructure\local\secrets"
-
-New-Item -ItemType Directory -Force -Path $secretsDir | Out-Null
-
-$allSecretFiles = @(
-    "Oidc__Google__ClientId",
-    "Oidc__Google__ClientSecret",
-    "AI__AzureAI__ApiKey",
-    "AI__OpenAI__ApiKey",
-    "AI__Ollama__ApiKey",
-    "Translation__Google__Project",
-    "Translation__Google__ServiceAccountJson",
-    "Billing__Stripe__PublishableKey",
-    "Billing__Stripe__SecretKey",
-    "Billing__Stripe__WebhookSecret"
-)
-
-# Empty files disable optional integrations.
-foreach ($name in $allSecretFiles) {
-    $path = Join-Path $secretsDir $name
-    if (-not (Test-Path $path)) {
-        [System.IO.File]::WriteAllText($path, "", [System.Text.UTF8Encoding]::new($false))
-    }
+function Save-DesktopSecret([string] $Key, [string] $Value) {
+    if ([string]::IsNullOrWhiteSpace($Value)) { throw "Empty value for $Key" }
+    $Value.Trim() | pulumi config set $Key --secret @options | Out-Null
+    Write-Host "Encrypted $Key"
 }
 
-if ($InitOnly) {
-    Write-Host "Initialized local Docker secret placeholders in $secretsDir" -ForegroundColor Green
-    exit 0
+function Read-DesktopSecret([string] $Key) {
+    $value = Read-Host "Enter $Key" -AsSecureString
+    Save-DesktopSecret $Key ([Net.NetworkCredential]::new('', $value).Password)
 }
 
-if ($UseStripeCli -and [string]::IsNullOrWhiteSpace($StripeWebhookSecret)) {
-    if (Get-Command stripe -ErrorAction SilentlyContinue) {
-        Write-Host "Reading local Stripe CLI webhook signing secret..." -ForegroundColor Cyan
-        $printed = (& stripe listen --print-secret 2>$null | Out-String).Trim()
-        if ($printed -match '^whsec_') {
-            $StripeWebhookSecret = $printed
-            Write-Host "Captured Stripe CLI local webhook secret (whsec_***)." -ForegroundColor Green
+if ($FromFile) { $FromFile = (Resolve-Path -LiteralPath $FromFile).Path }
+Invoke-DesktopStack -Create:$Initialize -Run {
+    if ($List) { $configured | Sort-Object; return }
+    if ($Initialize) {
+        foreach ($key in $required) {
+            if ($key -notin $configured) { Read-DesktopSecret $key }
         }
-        else {
-            Write-Warning "Could not read webhook secret from Stripe CLI (run 'stripe login' first)."
-        }
-    }
-    else {
-        Write-Warning "Stripe CLI ('stripe') not found in PATH; pass -StripeWebhookSecret manually."
+    } elseif ($UseStripeCli) {
+        $value = (stripe listen --print-secret | Out-String).Trim()
+        if ($value -notmatch '^whsec_\S+$') { throw 'Stripe CLI did not return a webhook signing secret.' }
+        Save-DesktopSecret stripeWebhookSecret $value
+    } elseif ($Remove) {
+        if ($Name -in $required) { throw "Cannot remove required desktop setting $Name." }
+        pulumi config rm $Name @options
+    } elseif ($FromFile) {
+        Save-DesktopSecret $Name ([IO.File]::ReadAllText($FromFile))
+    } else {
+        Read-DesktopSecret $Name
     }
 }
-
-$googleSaJson = $null
-if (-not [string]::IsNullOrWhiteSpace($GoogleServiceAccountPath)) {
-    if (-not (Test-Path $GoogleServiceAccountPath)) {
-        throw "Google service account JSON file not found: $GoogleServiceAccountPath"
-    }
-    $googleSaJson = [System.IO.File]::ReadAllText((Resolve-Path $GoogleServiceAccountPath).Path).Trim()
-}
-
-function Write-SecretFile([string]$Name, [string]$Value) {
-    if ([string]::IsNullOrWhiteSpace($Value)) { return }
-    $path = Join-Path $secretsDir $Name
-    [System.IO.File]::WriteAllText($path, $Value.Trim(), [System.Text.UTF8Encoding]::new($false))
-    Write-Host "  [Docker secret] Updated $Name" -ForegroundColor DarkGreen
-}
-
-Write-SecretFile "Oidc__Google__ClientId" $GoogleClientId
-Write-SecretFile "Oidc__Google__ClientSecret" $GoogleClientSecret
-Write-SecretFile "Translation__Google__Project" $GoogleTranslationProject
-Write-SecretFile "Translation__Google__ServiceAccountJson" $googleSaJson
-Write-SecretFile "Billing__Stripe__PublishableKey" $StripePublishableKey
-Write-SecretFile "Billing__Stripe__SecretKey" $StripeSecretKey
-Write-SecretFile "Billing__Stripe__WebhookSecret" $StripeWebhookSecret

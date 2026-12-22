@@ -101,7 +101,7 @@ internal sealed class LocalDockerInfrastructure
         {
             Image = Output.Tuple(prepared, voices, models).Apply(_ => Image("APP")),
             Envs = ApplicationEnvironment(database),
-            Uploads = LocalDockerSettings.ServiceSecrets(),
+            Uploads = settings.ServiceSecrets(),
             Ports = { Port(8080, settings.AppPort) },
             Healthcheck = Health("CMD-SHELL",
                 "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080 && printf \"GET /health/ready HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n\" >&3 && grep -q \"200 OK\" <&3'")
@@ -133,8 +133,8 @@ internal sealed class LocalDockerInfrastructure
             $"ConnectionStrings__SpeechBlobs=DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey={AzuriteAccountKey};BlobEndpoint=http://azurite:10000/devstoreaccount1;",
             "Speech__Endpoint=http://tts:5000/v1/audio/speech", settings.TtsApiKey.Apply(k => $"Speech__ApiKey={k}"),
             $"Speech__PublicBlobBaseUrl=http://127.0.0.1:{settings.AzuritePort}",
-            $"AI__Provider={LocalDockerSettings.Read("AI__Provider") ?? "Ollama"}",
-            $"AI__EmbeddingProvider={LocalDockerSettings.Read("AI__EmbeddingProvider") ?? "Ollama"}",
+            $"AI__Provider={settings.ChatProvider}",
+            $"AI__EmbeddingProvider={settings.EmbeddingProvider}",
             $"AI__Ollama__Endpoint={LocalDockerSettings.Read("AI__Ollama__Endpoint") ?? "http://ollama:11434/v1"}",
             $"Knowledge__Provider={LocalDockerSettings.Read("Knowledge__Provider") ?? "InMemory"}",
             $"Billing__Provider={LocalDockerSettings.Read("Billing__Provider") ?? "Disabled"}"

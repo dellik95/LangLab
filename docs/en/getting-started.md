@@ -55,15 +55,16 @@ Copy [`.env.example`](../../.env.example) to `.env` at the repository root (`.en
 if (!(Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-Key environment variables:
+On first use, `-Initialize` prompts for four [Pulumi secrets](../../infrastructure/local/README.md#desktop-secrets). Keep only public settings in `.env`.
 
-| Variable | Local Default | Description |
+| Setting | Source or default | Description |
 |---|---|---|
-| `ConnectionStrings__DefaultConnection` | `Server=localhost,14333;Database=LangLab;...` | SQL Server connection string |
-| `Jwt__SigningKey` | `.env` | JWT signing secret (outside `Development`/`Testing`, a unique >= 32-char secret is enforced at startup) |
+| `sqlSaPassword` | Pulumi Config | SQL Server |
+| `jwtSigningKey` | Pulumi Config | JWT signing key |
+| `ttsApiKey` | Pulumi Config | Local Piper key |
 | `BootstrapAdmin__Email` | `.env` | First administrator email (idempotent seed) |
-| `BootstrapAdmin__Password` | `.env` | First administrator password |
-| `PublicApp__BaseUrl` | `http://localhost:4200` | Frontend base URL for emails, OIDC & CSRF origin check |
+| `bootstrapAdminPassword` | Pulumi Config | First administrator password |
+| `PublicApp__BaseUrl` | `http://localhost:5080` in Docker, `http://localhost:4200` for the standalone frontend | Frontend base URL for emails, OIDC & CSRF origin check |
 | `Speech__Provider` | `OpenAiCompatible` | `OpenAiCompatible` (local Piper) or `AzureSpeech` / `Disabled` |
 | `Smtp__Host` / `Smtp__Port` | `localhost` / `1025` | Local Mailpit SMTP catcher (Web UI: `http://localhost:8025`) |
 
@@ -85,7 +86,7 @@ Pulumi runs migrations before starting [LangLab](http://localhost:5080). Use `./
 
 | Role | Email | Password | Access |
 |---|---|---|---|
-| **Administrator** | `BootstrapAdmin__Email` | `.env` | Full access to `/app`, `/admin`, and all plan entitlements |
+| **Administrator** | `BootstrapAdmin__Email` | `bootstrapAdminPassword` (Pulumi) | Full access to `/app`, `/admin`, and all plan entitlements |
 | **Student** | Register via `/auth/register` | Any (>= 8 chars) | Verification email appears in Mailpit (`http://localhost:8025`) |
 
 ---
