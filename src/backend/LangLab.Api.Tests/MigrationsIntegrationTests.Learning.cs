@@ -34,13 +34,18 @@ public sealed partial class MigrationsIntegrationTests
     private sealed class OfflineReadCounter : DbCommandInterceptor
     {
         public int Reads { get; set; }
+        public bool ReadLessonBody { get; set; }
 
         public override ValueTask<InterceptionResult<DbDataReader>> ReaderExecutingAsync(
             DbCommand command, CommandEventData eventData, InterceptionResult<DbDataReader> result,
             CancellationToken cancellationToken = default)
         {
             if (command.CommandText.TrimStart().StartsWith("SELECT", StringComparison.OrdinalIgnoreCase))
+            {
                 Reads++;
+                ReadLessonBody |= command.CommandText.Contains("[ContentJson]", StringComparison.Ordinal) ||
+                    command.CommandText.Contains("[StateJson]", StringComparison.Ordinal);
+            }
             return base.ReaderExecutingAsync(command, eventData, result, cancellationToken);
         }
     }
@@ -115,6 +120,86 @@ public sealed partial class MigrationsIntegrationTests
         Assert.True(repeat.Position.DailyGoalMetToday);
         Assert.Equal(goal + XpRulesV1.DailyGoalMetXp, repeat.Position.TodayPoints);
         Assert.Single(await db.XpTransactions.Where(t => t.UserId == user && t.EventType == XpEventType.DailyGoalMet).ToListAsync());
+    }
+
+    [Fact]
+    public async Task Dashboard_projects_only_progress_and_aggregates_activity_without_duplicating_xp()
+    {
+        var counter = new OfflineReadCounter();
+        var options = new DbContextOptionsBuilder<ContentDbContext>(LearningOptions()).AddInterceptors(counter).Options;
+        await using var db = new ContentDbContext(options);
+        await db.Database.MigrateAsync();
+        var user = Guid.NewGuid();
+        var language = LanguageCode.FromTrusted("es");
+        var course = Assert.IsType<Course>(Course.Create(Slug.FromTrusted("reports"), language,
+            "en", Level.FromTrusted("CEFR", "A1"), "Course", "Test").Value);
+        course.Publish(true, course.Version);
+        var module = Assert.IsType<CourseModule>(CourseModule.Create(course.Id, "Module", "", 1).Value);
+        module.Update("Module", "", PublicationStatus.Published, module.Version);
+        const string handbook = """{"sections":[{"id":"intro","blocks":[{"kind":"vocabulary"}]}],"practice":{"gaps":[{},{}]}}""";
+        var lesson = Assert.IsType<Lesson>(Lesson.Create(module.Id, Slug.FromTrusted("report-lesson"), "Lesson",
+            "", "Theory", "Example", 1, contentJson: handbook).Value);
+        lesson.Update("Lesson", "", "Theory", "Example", 1, PublicationStatus.Published, lesson.Version);
+        db.AddRange(course, module, lesson);
+        await db.SaveChangesAsync();
+
+        const int goal = 30;
+        var preferences = new StudentLearningPreferences("UTC", "es", goal);
+        var repo = new StudentProgressRepository(db);
+        var writer = new LessonProgressWriter(repo, new StudentRewards(repo), new LearningContext(goal));
+        var change = new LessonChange(lesson.Id, 100, true, 90, "practice", """{"gapSolved":[0,1]}""", "study");
+        var saved = Assert.IsType<LessonWriteResult>((await writer.SaveAsync(user, change, default)).Value);
+        var expected = saved.Completion.TotalXp;
+        Assert.True(expected >= goal);
+        var foreignUser = Guid.NewGuid();
+        var other = change with { Percent = 10, Complete = false, Duration = 120 };
+        Assert.IsType<LessonWriteResult>((await writer.SaveAsync(foreignUser, other, default)).Value);
+
+        db.ChangeTracker.Clear();
+        var reader = new StudentProgressReader(repo);
+        counter.Reads = 0;
+        counter.ReadLessonBody = false;
+        var dashboard = await new GetDashboardQueryHandler(reader).HandleAsync(user, preferences);
+        Assert.Equal(4, counter.Reads);
+        Assert.False(counter.ReadLessonBody);
+        var today = dashboard.WeeklyActivity[^1];
+        Assert.Equal(expected, today.XpEarned);
+        Assert.Equal(1, today.LessonsCompleted);
+        Assert.Equal(1, today.StudyMinutes);
+        Assert.True(today.GoalMet);
+        Assert.Single(dashboard.ActiveCourses);
+        Assert.Equal(1, dashboard.Rewards.CompletedLessonsCount);
+
+        var overview = await new GetProgressOverviewQueryHandler(reader).HandleAsync(user, 1, preferences);
+        Assert.Equal(dashboard.Rewards, overview.Rewards);
+        Assert.Equal(expected, overview.XpInPeriod);
+        Assert.Equal(100, overview.Skills.Single(s => s.SkillKey == "vocabulary").Percent);
+        var second = await new GetDashboardQueryHandler(reader).HandleAsync(foreignUser, preferences);
+        Assert.Equal(0, second.Rewards.CompletedLessonsCount);
+        Assert.Equal(10, second.ContinueLearning!.LessonProgressPercent);
+        var empty = await new GetDashboardQueryHandler(reader).HandleAsync(user, preferences with { ActiveTargetLanguage = "fr" });
+        Assert.Empty(empty.ActiveCourses);
+        Assert.All(empty.WeeklyActivity, d => Assert.Equal(0, d.XpEarned));
+
+        // A reset has to remain replayable without counting as study or earning a streak freeze.
+        var idleUser = Guid.NewGuid();
+        var reset = new LessonChange(lesson.Id, 0, false, 0, "intro", "{}", Guid.NewGuid().ToString(),
+            Reset: true, ExpectedGeneration: Guid.Empty);
+        for (var attempt = 0; attempt < 2; attempt++)
+            Assert.IsType<LessonWriteResult>((await writer.SaveAsync(idleUser, reset, default)).Value);
+        Assert.Single(await db.LearningActivities.Where(a => a.UserId == idleUser).ToListAsync());
+        var idle = await new GetDashboardQueryHandler(reader).HandleAsync(idleUser, preferences);
+        Assert.Empty(idle.RecentActivity);
+        Assert.Equal(0, idle.Rewards.WeeklyActiveDays);
+        Assert.Empty(await repo.GetDistinctActivityLocalDatesInRangeAsync(idleUser, language,
+            idle.WeeklyActivity[0].Date, idle.WeeklyActivity[^1].Date));
+
+        var archived = await db.Modules.SingleAsync(m => m.Id == module.Id);
+        archived.Archive();
+        await db.SaveChangesAsync();
+        var after = await new GetRewardsSummaryQueryHandler(reader).HandleAsync(user, preferences);
+        Assert.Equal(0, after.CompletedLessonsCount);
+        Assert.Equal(expected, after.TotalXp);
     }
 
     [Fact]

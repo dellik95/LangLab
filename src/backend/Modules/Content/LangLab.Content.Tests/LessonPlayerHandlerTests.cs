@@ -50,7 +50,7 @@ public sealed class LessonPlayerHandlerTests
 
         var userId = Guid.CreateVersion7();
         var repository = new SingleCourseRepository(course);
-        var progress = new StudentProgressHandlerTests.InMemoryStudentProgressRepository(
+        var progress = new InMemoryStudentProgressRepository(
             [StudentProgressHandlerTests.BuildLessonMeta(lesson1.Id, "Lesson", 1, 1)]);
         repository.Progresses = progress.Progresses;
         var saveProgressCommand = new SaveProgressCommandHandler(new LessonProgressWriter(progress, new StudentRewards(progress), new LessonTestContext()));

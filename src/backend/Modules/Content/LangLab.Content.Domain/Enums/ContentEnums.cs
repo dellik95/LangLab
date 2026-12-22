@@ -25,7 +25,9 @@ public enum LearningActivityKind
     LessonStudy = 0,
     LessonCompleted = 1,
     PracticeCompleted = 2,
-    DailyGoalMet = 3
+    DailyGoalMet = 3,
+    SrsSessionCompleted = 4,
+    ProgressSaved = 5
 }
 
 public enum XpEventType

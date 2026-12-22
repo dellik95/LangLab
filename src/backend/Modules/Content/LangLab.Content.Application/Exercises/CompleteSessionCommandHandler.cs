@@ -68,7 +68,6 @@ public sealed class CompleteSessionCommandHandler(
                 session.LessonId,
                 session.TargetLanguage.Value,
                 XpEventType.PracticeCompleted,
-                XpRulesV1.PracticeCompletedXp,
                 $"practice-complete:{session.Id:D}",
                 $"practice:{userId:N}:{session.Id:N}",
                 durationSeconds,

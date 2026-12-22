@@ -4,6 +4,7 @@ using LangLab.BuildingBlocks.Infrastructure.Persistence.Configurations;
 using LangLab.Content.Domain.Authoring;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Entities;
+using LangLab.Content.Domain.Enums;
 using LangLab.Content.Domain.Leaderboards;
 using LangLab.Content.Domain.Offline;
 using LangLab.Content.Domain.Taxonomy;
@@ -68,6 +69,10 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
     public DbSet<ImportMap> ImportMaps => Set<ImportMap>();
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
     public DbSet<ProcessedMessage> ProcessedMessages => Set<ProcessedMessage>();
+
+    // A save with no study or reward is retained only for event replay detection.
+    internal IQueryable<LearningActivity> StudyActivities =>
+        LearningActivities.AsNoTracking().Where(a => a.Kind != LearningActivityKind.ProgressSaved);
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

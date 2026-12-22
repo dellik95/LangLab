@@ -1,3 +1,5 @@
+using LangLab.Content.Domain.Enums;
+
 namespace LangLab.Content.Domain.Constants;
 
 public static class ContentSchema
@@ -55,6 +57,15 @@ public static class XpRulesV1
     public const int PracticeCompletedXp = 15;
     public const int SrsSessionCompletedXp = 10;
     public const int DailyGoalMetXp = 10;
+
+    public static int ActivityXp(LearningActivityKind kind) => kind switch
+    {
+        LearningActivityKind.LessonCompleted => LessonCompletedXp,
+        LearningActivityKind.PracticeCompleted => PracticeCompletedXp,
+        LearningActivityKind.SrsSessionCompleted => SrsSessionCompletedXp,
+        LearningActivityKind.DailyGoalMet => DailyGoalMetXp,
+        _ => 0
+    };
 }
 
 public static class SpanishLanguageSeed

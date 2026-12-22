@@ -8,7 +8,6 @@ using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;
 using LangLab.Identity.Contracts;
 using static LangLab.Content.Application.Progress.RewardProjections;
-using static LangLab.Content.Application.Progress.StudentRewards;
 
 namespace LangLab.Content.Application.Progress;
 
@@ -45,7 +44,7 @@ public sealed class LessonProgressWriter(
 
     // Offline sync adds its receipt to this unit of work before committing.
     public async Task<Outcome<LessonWriteResult>> StageAsync(
-        Guid userId, LessonChange change, CancellationToken ct, bool offline = false)
+        Guid userId, LessonChange change, CancellationToken ct)
     {
         if (change.State?.Length > ContentLimits.MaxProgressStateJsonLength ||
             change.Section?.Length > ContentLimits.LastSectionIdMaxLength ||
@@ -61,7 +60,7 @@ public sealed class LessonProgressWriter(
             return (DomainFailure)new NotFoundFailure(ContentErrorCodes.LessonNotFound, "Lesson not found.");
         }
 
-        var now = rewards._timeProvider.GetUtcNow();
+        var now = rewards.UtcNow;
         // Offline actions can arrive after the learner has switched languages.
         var preferences = await contextReader.GetAsync(userId, meta.TargetLanguage, ct);
         var zone = NormalizeTimezone(preferences.Timezone);
@@ -70,12 +69,12 @@ public sealed class LessonProgressWriter(
         var goalPoints = preferences.DailyGoalPoints;
         var seconds = Math.Clamp(change.Duration, 0, ContentLimits.MaxActiveIntervalSeconds);
         var complete = change.Complete || change.Percent >= ContentLimits.MaxProgressPercent;
-        var eventId = NormalizeEventId(change.EventId);
+        var eventId = string.IsNullOrWhiteSpace(change.EventId) ? null : change.EventId.Trim();
         var hash = eventId is null ? null : Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(change)));
         var prior = eventId is null ? null : await repository.FindActivityAsync(userId, eventId, ct);
         var progress = await repository.FindLessonProgressAsync(userId, lessonId, ct);
         if (prior is not null && (prior.LessonId != lessonId || progress is null ||
-            (prior.PayloadHash is null ? prior.DurationSec != seconds : prior.PayloadHash != hash)))
+            prior.PayloadHash != hash))
         {
             return (DomainFailure)new ConflictFailure(ContentErrorCodes.ProgressEventReused, "Event id already used for a different action.");
         }
@@ -84,12 +83,15 @@ public sealed class LessonProgressWriter(
             return (DomainFailure)new ConflictFailure(ContentErrorCodes.ProgressStale, "The lesson changed. Reload the lesson.");
 
         var generation = progress?.TrainerGeneration ?? Guid.Empty;
-        if (prior is null && ((offline && change.ExpectedGeneration is null && generation != Guid.Empty) ||
-            change.ExpectedGeneration is { } expected && (expected != generation ||
-             change.Reset && (!Guid.TryParseExact(eventId, "D", out var next) || next == Guid.Empty || next == expected))))
+        if (prior is null && (change.ExpectedGeneration.GetValueOrDefault() != generation ||
+            change.Reset && change.ExpectedGeneration.HasValue &&
+            (!Guid.TryParseExact(eventId, "D", out var next) || next == Guid.Empty || next == generation)))
         {
             return (DomainFailure)new ConflictFailure(ContentErrorCodes.ProgressStale, "The trainer was reset. Reload the lesson.");
         }
+
+        if (prior is null && change.Reset && complete)
+            return (DomainFailure)ValidationFailure.ForField("resetTrainer", "A reset cannot complete the lesson.");
 
         if (prior is null && change.OccurredAtUtc is { } timestamp &&
             (timestamp > now + AllowedClockSkew || timestamp <= (progress?.LastActionAtUtc ?? progress?.UpdatedAtUtc)))
@@ -97,8 +99,7 @@ public sealed class LessonProgressWriter(
             return (DomainFailure)new ConflictFailure(ContentErrorCodes.ProgressStale, "Action is stale or dated in the future.");
         }
 
-        // An older client can repeat a completion without an action key. A new
-        // study interval on a completed lesson must carry its own key or timestamp.
+        // A new study interval on a completed lesson needs its own event or timestamp.
         var repeatedCompletion = eventId is null && change.OccurredAtUtc is null &&
             complete && !change.Reset && progress?.IsCompleted == true;
         if (repeatedCompletion) seconds = 0;
@@ -133,30 +134,24 @@ public sealed class LessonProgressWriter(
             var activityRewards = change.Reset
                 ? []
                 : LessonActivityXpExtractor.Extract(meta, change.State);
-            var newActivityRewards = Array.Empty<LessonActivityRewardItem>();
-            if (activityRewards.Count > 0)
-            {
-                var existingKeys = await repository.GetExistingXpEventKeysAsync(
-                    userId,
-                    activityRewards.Select(r => r.EventKey).ToArray(),
-                    ct);
-                newActivityRewards = activityRewards
-                    .Where(r => !existingKeys.Contains(r.EventKey))
-                    .ToArray();
-            }
-
             var xpKey = $"lesson-complete:{lessonId:D}";
-            var first = complete && !await repository.HasXpTransactionAsync(userId, xpKey, ct);
-            var hasExerciseXp = newActivityRewards.Length > 0;
+            var keys = activityRewards.Select(item => item.EventKey).ToList();
+            if (complete) keys.Add(xpKey);
+            var awarded = await repository.GetExistingXpEventKeysAsync(userId, keys, ct);
+            var newActivityRewards = activityRewards.Where(item => !awarded.Contains(item.EventKey)).ToArray();
+            var first = complete && !awarded.Contains(xpKey);
+            var studied = first || newActivityRewards.Length > 0 || seconds > 0;
 
-            if (first || hasExerciseXp || seconds > 0 || eventId is not null)
+            if (studied || eventId is not null)
             {
-                var kind = first ? LearningActivityKind.LessonCompleted : LearningActivityKind.LessonStudy;
+                var kind = first ? LearningActivityKind.LessonCompleted
+                    : studied ? LearningActivityKind.LessonStudy
+                    : LearningActivityKind.ProgressSaved;
                 await repository.AddActivityAsync(LearningActivity.Create(userId, lessonId, language, kind,
                     now, day, zone, seconds, eventId ?? $"lesson:{Guid.CreateVersion7():N}", hash), ct);
             }
 
-            if (first || hasExerciseXp || seconds > 0)
+            if (studied)
             {
                 if (stats is null)
                 {

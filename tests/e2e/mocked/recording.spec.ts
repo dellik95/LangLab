@@ -13,7 +13,7 @@ async function speakingApi(page: Page) {
       case '/api/auth/refresh':
         return respond({ user: student, accessToken: 'test', expiresAtUtc: '2099-01-01T00:00:00Z' });
       case '/api/me/translations': return respond([]);
-      case '/api/me/rewards/summary': return respond({ totalXp: 0 });
+      case '/api/me/rewards/summary': return respond({ targetLanguage: 'es', totalXp: 0 });
       case '/api/me': return respond(student);
       case '/api/languages/options': return respond(learningOptions);
       case '/api/ai/quota': return respond(null);

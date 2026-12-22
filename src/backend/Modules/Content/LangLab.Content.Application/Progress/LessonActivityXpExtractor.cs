@@ -1,5 +1,6 @@
 using System.Text.Json;
 using LangLab.Content.Domain.Constants;
+using static LangLab.Content.Application.Handbooks.HandbookJson;
 
 namespace LangLab.Content.Application.Progress;
 
@@ -115,31 +116,24 @@ internal static class LessonActivityXpExtractor
             answers.EnumerateObject().Any();
     }
 
-    private static int ArrayLength(JsonElement parent, string name) =>
-        parent.ValueKind == JsonValueKind.Object && parent.TryGetProperty(name, out var array) &&
-        array.ValueKind == JsonValueKind.Array ? array.GetArrayLength() : 0;
-
     private static void AddIndexedItems(
         JsonElement root,
         string propertyName,
         string keyPrefix,
         int xp,
-        int maxCount,
+        int exerciseCount,
         Dictionary<string, int> items)
     {
-        if (!root.TryGetProperty(propertyName, out var arr) || arr.ValueKind != JsonValueKind.Array)
+        if (exerciseCount <= 0 || !root.TryGetProperty(propertyName, out var arr) || arr.ValueKind != JsonValueKind.Array)
         {
             return;
         }
 
-        var count = 0;
         foreach (var entry in arr.EnumerateArray())
         {
-            if (count >= maxCount) break;
-            if (entry.ValueKind == JsonValueKind.Number && entry.TryGetInt32(out var idx) && idx >= 0 && idx < maxCount)
+            if (entry.ValueKind == JsonValueKind.Number && entry.TryGetInt32(out var idx) && idx >= 0 && idx < exerciseCount)
             {
                 items[$"{keyPrefix}{idx}"] = xp;
-                count++;
             }
         }
     }
