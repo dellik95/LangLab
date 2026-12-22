@@ -1,3 +1,4 @@
+encryptionsalt: v1:g+/LeH0loE0=:v1:VoQn/QWTwAm1SHF5:apGvLxAA27j70L1LfOGFlghMolRrGQ==
 config:
   azure-native:location: westeurope
   langlab:sqlLocation: francecentral
@@ -32,3 +33,5 @@ config:
   langlab:azureOpenAiDeployment: gpt-4.1-nano
   langlab:azureOpenAiRegion: swedencentral
   langlab:azureOpenAiResourceId: /subscriptions/a3c431b5-a1fb-4b9f-9864-964db428d563/resourceGroups/rg-dellik95-4841/providers/Microsoft.CognitiveServices/accounts/ai-preparation-resource
+  langlab:googleTranslationApiKey:
+    secure: v1:nGyo4zX3WkpGpjAr:hzMBFk8WDlKnjkbBSPyxWkdfk6ikgpOwDyVK5JYrH63X4kGop9rHHjOrsCgavmqISzrMel/smw==
