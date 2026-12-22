@@ -26,6 +26,10 @@
 
     <div class="flex flex-wrap items-center gap-2">
       @if (course(); as c) {
+        <ll-button variant="secondary" (clicked)="detailsOpen.set(true)">
+          <ll-icon name="edit" [size]="15" />
+          {{ 'admin.editCourse' | t }}
+        </ll-button>
         @if (c.status !== 'Published') {
           <ll-button variant="primary" (clicked)="pendingCourseStatus.set('Published')">
             <ll-icon name="rocket" [size]="15" />
@@ -90,24 +94,6 @@
   }
 
   @if (activeTab() === 'structure') {
-    @if (course(); as currentCourse) {
-      <details class="rounded-xl border border-[var(--color-border)] p-4" #detailsPanel (toggle)="detailsOpen.set(detailsPanel.open)">
-        <summary class="cursor-pointer font-semibold">{{ 'admin.courseDetailsHeading' | t }}</summary>
-        @if (detailsOpen()) {
-          <ll-course-details-form [editingCourse]="currentCourse" (cancelled)="detailsPanel.open = false"
-            (saved)="detailsPanel.open = false; courseResource.reload()" />
-        }
-      </details>
-    }
-    @if (showModuleForm()) {
-      <ll-course-module-form [courseId]="courseId()" [editingModule]="editingModule()"
-        (saved)="closeModuleForm(); courseResource.reload()" (cancelled)="closeModuleForm()" />
-    }
-    @if (lessonParent(); as parent) {
-      <ll-course-lesson-form [parent]="parent" (saved)="lessonParent.set(null); courseResource.reload()"
-        (cancelled)="lessonParent.set(null)" />
-    }
-
     @if (courseResource.isLoading()) {
       <ll-state-box kind="loading" [title]="'common.loading' | t" />
     } @else if (modules().length === 0) {
@@ -191,17 +177,6 @@
                     </ll-button>
                   </div>
                 </div>
-
-                @if (aiModuleId() === mod.id && course(); as currentCourse) {
-                  @defer (on immediate) {
-                    <ll-module-lesson-generator [course]="currentCourse" [module]="mod"
-                      (closed)="aiModuleId.set(null)" (saved)="aiModuleId.set(null); courseResource.reload()" />
-                  } @placeholder {
-                    <div class="min-h-24" aria-busy="true"></div>
-                  } @error {
-                    <p role="alert">{{ 'common.errorGeneric' | t }}</p>
-                  }
-                }
 
                 @if (mod.lessons.length > 0) {
                   <div class="border-t border-[var(--color-border)] pt-3 space-y-2">
@@ -292,6 +267,56 @@
     }
   }
   </ll-tabs>
+
+  @if (detailsOpen() && course(); as currentCourse) {
+    <ll-modal labelledBy="course-details-modal-title" size="2xl" (dismissed)="detailsOpen.set(false)">
+      <ll-course-details-form
+        [editingCourse]="currentCourse"
+        (cancelled)="detailsOpen.set(false)"
+        (saved)="detailsOpen.set(false); courseResource.reload()"
+      />
+    </ll-modal>
+  }
+
+  @if (showModuleForm()) {
+    <ll-modal labelledBy="module-form-modal-title" size="xl" (dismissed)="closeModuleForm()">
+      <ll-course-module-form
+        [courseId]="courseId()"
+        [editingModule]="editingModule()"
+        (saved)="closeModuleForm(); courseResource.reload()"
+        (cancelled)="closeModuleForm()"
+      />
+    </ll-modal>
+  }
+
+  @if (lessonParent(); as parent) {
+    <ll-modal labelledBy="lesson-form-modal-title" size="2xl" (dismissed)="lessonParent.set(null)">
+      <ll-course-lesson-form
+        [parent]="parent"
+        (saved)="lessonParent.set(null); courseResource.reload()"
+        (cancelled)="lessonParent.set(null)"
+      />
+    </ll-modal>
+  }
+
+  @if (aiTargetModule(); as aiMod) {
+    @if (course(); as currentCourse) {
+      <ll-modal labelledBy="ai-module-gen-modal-title" size="3xl" (dismissed)="aiModuleId.set(null)">
+        @defer (on immediate) {
+          <ll-module-lesson-generator
+            [course]="currentCourse"
+            [module]="aiMod"
+            (closed)="aiModuleId.set(null)"
+            (saved)="aiModuleId.set(null); courseResource.reload()"
+          />
+        } @placeholder {
+          <div class="min-h-24" aria-busy="true"></div>
+        } @error {
+          <p role="alert">{{ 'common.errorGeneric' | t }}</p>
+        }
+      </ll-modal>
+    }
+  }
 
   <ll-confirm-dialog
     [open]="moduleToDelete() !== null"

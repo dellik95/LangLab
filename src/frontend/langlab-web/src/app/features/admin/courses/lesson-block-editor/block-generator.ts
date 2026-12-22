@@ -8,9 +8,9 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 import {
   UiBadge,
   UiButton,
-  UiCard,
   UiField,
   UiIcon,
+  UiModal,
   UiSelect,
   UiSelectOption,
   UiTextarea,
@@ -19,7 +19,7 @@ import { BlockEditorStore } from './block-editor.store';
 
 @Component({
   selector: 'll-block-generator',
-  imports: [UiCard, UiIcon, UiButton, UiBadge, UiField, UiSelect, UiTextarea, TranslatePipe],
+  imports: [UiModal, UiIcon, UiButton, UiBadge, UiField, UiSelect, UiTextarea, TranslatePipe],
   templateUrl: './block-generator.html',
 })
 export class BlockGenerator {

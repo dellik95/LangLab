@@ -9,10 +9,10 @@ import {
   UiAlert,
   UiBadge,
   UiButton,
-  UiCard,
   UiField,
   UiIcon,
   UiInput,
+  UiModal,
 } from '../../../../shared/ui';
 import { blockKindIcon } from './lesson-block-studio.helpers';
 import { rxResource } from '@angular/core/rxjs-interop';
@@ -21,7 +21,7 @@ import { insertBlock, writeBlock } from './block-document';
 
 @Component({
   selector: 'll-block-templates',
-  imports: [UiAlert, UiButton, UiCard, UiIcon, UiBadge, UiField, UiInput, TranslatePipe],
+  imports: [UiAlert, UiButton, UiModal, UiIcon, UiBadge, UiField, UiInput, TranslatePipe],
   templateUrl: './block-templates.html',
 })
 export class BlockTemplates {

@@ -6,15 +6,25 @@ import { extractApiError } from '../../../core/api/api-error.model';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { parseHandbookJson } from '../../../shared/ui/lesson-handbook/handbook.models';
-import { UiAlert, UiButton, UiField, UiInput, UiTextarea } from '../../../shared/ui';
+import { UiAlert, UiButton, UiField, UiIcon, UiInput, UiTextarea } from '../../../shared/ui';
 import { UiLessonHandbook } from '../../../shared/ui/lesson-handbook/ui-lesson-handbook';
 import { AdminCourseDetailDto, AdminCoursesApiService, AdminModuleDetailDto } from './admin-courses-api.service';
 
 @Component({
   selector: 'll-module-lesson-generator',
-  imports: [TranslatePipe, UiAlert, UiButton, UiField, UiInput, UiLessonHandbook, UiTextarea],
+  imports: [TranslatePipe, UiAlert, UiButton, UiField, UiIcon, UiInput, UiLessonHandbook, UiTextarea],
   template: `
-    <section class="space-y-3 rounded-xl border border-[var(--color-border)] p-4">
+    <section class="space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <h2 id="ai-module-gen-modal-title" class="text-lg font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+          <ll-icon name="sparkles" [size]="18" class="text-[var(--color-primary)]" />
+          {{ 'studio.generateModuleLesson' | t }} · {{ module().title }}
+        </h2>
+        <ll-button variant="ghost" size="sm" [disabled]="busy()" (clicked)="closed.emit()">
+          <ll-icon name="x" [size]="15" />
+          {{ 'common.close' | t }}
+        </ll-button>
+      </div>
       @if (error(); as message) { <ll-alert tone="error" [message]="message" /> }
       @if (draft(); as lesson) {
         @if (handbook(); as doc) {

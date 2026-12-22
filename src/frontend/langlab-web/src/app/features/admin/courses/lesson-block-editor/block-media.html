@@ -1,22 +1,31 @@
-@if (media.error()) {
-  <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
-  <ll-button (clicked)="media.reload()">{{ 'common.retry' | t }}</ll-button>
-} @else if (media.isLoading()) {
-  <p role="status">{{ 'common.loading' | t }}</p>
-} @else {
-  <ll-card>
-    <div class="space-y-3">
-      <div class="flex items-center justify-between">
-        <h3 class="text-sm font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
-          <ll-icon name="image" [size]="16" class="text-[var(--color-primary)]" />
-          {{ 'studio.pickMediaTitle' | t }}
-        </h3>
-        <ll-button size="sm" variant="ghost" (clicked)="store.mediaPickerTarget.set(null)">
-          <ll-icon name="x" [size]="14" />
-        </ll-button>
-      </div>
-      <div class="grid gap-2.5 sm:grid-cols-3 lg:grid-cols-4 max-h-64 overflow-y-auto">
-        @for (asset of media.value() ?? []; track asset.id) {
+<ll-modal labelledBy="block-media-picker-title" size="3xl" (dismissed)="store.mediaPickerTarget.set(null)">
+  <div class="space-y-4">
+    <div class="flex items-center justify-between gap-2">
+      <h3 id="block-media-picker-title" class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+        <ll-icon name="image" [size]="16" class="text-[var(--color-primary)]" />
+        {{ 'studio.pickMediaTitle' | t }}
+      </h3>
+      <ll-button size="sm" variant="ghost" (clicked)="store.mediaPickerTarget.set(null)">
+        <ll-icon name="x" [size]="14" />
+      </ll-button>
+    </div>
+
+    <ll-input
+      type="search"
+      icon="search"
+      [clearable]="true"
+      [(value)]="search"
+      [placeholder]="'common.search' | t"
+    />
+
+    @if (media.error()) {
+      <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
+      <ll-button (clicked)="media.reload()">{{ 'common.retry' | t }}</ll-button>
+    } @else if (media.isLoading()) {
+      <p role="status" class="text-sm text-[var(--color-text-secondary)] py-6 text-center">{{ 'common.loading' | t }}</p>
+    } @else {
+      <div class="grid gap-3 sm:grid-cols-3 lg:grid-cols-4 max-h-[60vh] overflow-y-auto pr-1">
+        @for (asset of filteredMedia(); track asset.id) {
           <button
             type="button"
             (click)="pickMediaAsset(asset)"
@@ -26,11 +35,11 @@
               <img
                 [src]="asset.publicUrl"
                 [alt]="asset.altText || asset.fileName"
-                class="w-full h-20 object-cover rounded-lg"
+                class="w-full h-24 object-cover rounded-lg"
               />
             } @else {
               <div
-                class="h-20 rounded-lg bg-[var(--color-primary-soft)] flex items-center justify-center text-[var(--color-primary)]"
+                class="h-24 rounded-lg bg-[var(--color-primary-soft)] flex items-center justify-center text-[var(--color-primary)]"
               >
                 <ll-icon name="play" [size]="22" />
               </div>
@@ -41,11 +50,11 @@
             <ll-badge tone="neutral">{{ asset.kind }}</ll-badge>
           </button>
         } @empty {
-          <p class="text-xs text-[var(--color-text-muted)] py-4 col-span-full text-center">
+          <p class="text-xs text-[var(--color-text-muted)] py-6 col-span-full text-center">
             {{ 'common.noResults' | t }}
           </p>
         }
       </div>
-    </div>
-  </ll-card>
-}
+    }
+  </div>
+</ll-modal>

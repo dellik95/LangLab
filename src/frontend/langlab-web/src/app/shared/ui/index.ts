@@ -9,6 +9,8 @@ export { UiCard } from './card/ui-card';
 export { UiCheckbox } from './checkbox/ui-checkbox';
 export type { CheckboxSize, CheckboxTone, CheckboxVariant } from './checkbox/ui-checkbox';
 export { UiConfirmDialog } from './confirm-dialog/ui-confirm-dialog';
+export { UiModal } from './confirm-dialog/ui-modal';
+export type { ModalSize } from './confirm-dialog/ui-modal';
 export { UiDataTable } from './data-table/ui-data-table';
 export { UiFeatureCard } from './feature-card/ui-feature-card';
 export type { FeatureAccent } from './feature-card/ui-feature-card';

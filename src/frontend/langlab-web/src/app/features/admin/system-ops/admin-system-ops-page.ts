@@ -15,8 +15,11 @@ import {
   UiButton,
   UiCard,
   UiCheckbox,
+  UiConfirmDialog,
+  UiField,
   UiIcon,
   UiInput,
+  UiModal,
   UiPageHeader,
   UiStatCard,
   UiTabItem,
@@ -33,8 +36,11 @@ import {
     UiButton,
     UiCard,
     UiCheckbox,
+    UiConfirmDialog,
+    UiField,
     UiIcon,
     UiInput,
+    UiModal,
     UiPageHeader,
     UiStatCard,
     UiTabs,
@@ -111,7 +117,7 @@ import {
                       <div class="text-[var(--color-danger)]">{{ job.errorMessage }}</div>
                     }
                   </div>
-                  <ll-button size="sm" variant="secondary" [disabled]="pending.has(job.id) || job.status !== 'Failed'" (clicked)="retryJob(job)">
+                  <ll-button size="sm" variant="secondary" [disabled]="pending.has(job.id) || job.status !== 'Failed'" (clicked)="jobToRetry.set(job)">
                     <ll-icon name="rotate-ccw" [size]="13" />
                     {{ 'm4.retryJobBtn' | t }}
                   </ll-button>
@@ -173,20 +179,13 @@ import {
                         <ll-badge tone="neutral">v{{ setting.version }}</ll-badge>
                       </div>
                     </div>
-                    <div class="flex items-center gap-2">
-                      <div class="flex-1">
-                        <ll-input
-                          size="sm"
-                          [value]="settingDraftValue(setting)" [type]="setting.isSecret ? 'password' : 'text'"
-                          [disabled]="pending.has(setting.key)"
-                          (valueChange)="setDraftValue(setting, $event)"
-                        />
-                      </div>
-                      @if (hasDraft(setting.key)) {
-                        <ll-button size="sm" variant="ghost" [disabled]="pending.has(setting.key)" (clicked)="discard(setting.key)">{{ 'common.cancel' | t }}</ll-button>
-                      }
-                      <ll-button size="sm" variant="primary" [disabled]="pending.has(setting.key) || !hasDraft(setting.key)" (clicked)="saveSetting(setting)">
-                        {{ 'common.save' | t }}
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-mono text-[var(--color-text-secondary)] truncate">
+                        {{ setting.isSecret ? '••••••••' : (setting.displayValue || '—') }}
+                      </span>
+                      <ll-button size="sm" variant="secondary" [disabled]="pending.has(setting.key)" (clicked)="openSettingModal(setting)">
+                        <ll-icon name="edit" [size]="13" />
+                        {{ 'common.edit' | t }}
                       </ll-button>
                     </div>
                   </div>
@@ -271,6 +270,51 @@ import {
         </ll-card>
       }
       </ll-tabs>
+
+      <!-- Edit System Setting Modal -->
+      @if (editingSetting(); as setting) {
+        <ll-modal labelledBy="edit-setting-modal-title" [busy]="pending.has(setting.key)" (dismissed)="closeSettingModal()">
+          <form class="space-y-4" (submit)="saveSettingModal($event, setting)" novalidate>
+            <div class="flex items-center justify-between gap-2">
+              <h2 id="edit-setting-modal-title" class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2 min-w-0">
+                <ll-icon name="settings" [size]="17" class="text-[var(--color-primary)] shrink-0" />
+                <span class="font-mono truncate">{{ setting.key }}</span>
+              </h2>
+              <ll-button variant="ghost" size="sm" [disabled]="pending.has(setting.key)" (clicked)="closeSettingModal()">
+                <ll-icon name="x" [size]="15" />
+              </ll-button>
+            </div>
+            <ll-field [label]="setting.key" fieldId="edit-sys-setting">
+              <ll-input
+                inputId="edit-sys-setting"
+                [type]="setting.isSecret ? 'password' : 'text'"
+                [value]="settingDraftValue(setting)"
+                [disabled]="pending.has(setting.key)"
+                (valueChange)="setDraftValue(setting, $event)"
+              />
+            </ll-field>
+            <div class="flex justify-end gap-2 pt-2 border-t border-[var(--color-border)]">
+              <ll-button variant="secondary" [disabled]="pending.has(setting.key)" (clicked)="closeSettingModal()">
+                {{ 'common.cancel' | t }}
+              </ll-button>
+              <ll-button type="submit" variant="primary" [loading]="pending.has(setting.key)" [disabled]="!hasDraft(setting.key)">
+                {{ 'common.save' | t }}
+              </ll-button>
+            </div>
+          </form>
+        </ll-modal>
+      }
+
+      <ll-confirm-dialog
+        [open]="jobToRetry() !== null"
+        [title]="'admin.confirmActionTitle' | t"
+        [message]="retryJobMessage()"
+        [confirmLabel]="'m4.retryJobBtn' | t"
+        [cancelLabel]="'common.cancel' | t"
+        [loading]="jobToRetry() !== null && pending.has(jobToRetry()!.id)"
+        (confirmed)="confirmRetryJob()"
+        (cancelled)="jobToRetry.set(null)"
+      />
     </section>
   `,
 })
@@ -289,6 +333,14 @@ export class AdminSystemOpsPage {
   };
   protected readonly activeTab = signal('health');
   protected readonly auditTraceFilter = signal('');
+  protected readonly editingSetting = signal<SystemSettingDto | null>(null);
+  protected readonly jobToRetry = signal<SystemJobRunDto | null>(null);
+  protected readonly retryJobMessage = computed(() => {
+    const job = this.jobToRetry();
+    if (!job) return '';
+    const question = job.errorMessage === 'DeliveryUncertain' ? 'editor.retryUncertainEmail' : 'editor.retryJob';
+    return this.i18n.translate(question, { key: job.businessKey });
+  });
   protected readonly pending = new PendingRows();
   protected readonly feedback = signal<string | null>(null);
   protected readonly feedbackTone = signal<'success' | 'error' | 'info'>('info');
@@ -378,6 +430,25 @@ export class AdminSystemOpsPage {
     }
   }
 
+  protected openSettingModal(setting: SystemSettingDto): void {
+    this.editingSetting.set(setting);
+  }
+
+  protected closeSettingModal(): void {
+    const current = this.editingSetting();
+    if (current && this.pending.has(current.key)) return;
+    if (current) this.discard(current.key);
+    this.editingSetting.set(null);
+  }
+
+  protected async saveSettingModal(event: Event, setting: SystemSettingDto): Promise<void> {
+    event.preventDefault();
+    await this.saveSetting(setting);
+    if (!this.hasDraft(setting.key)) {
+      this.editingSetting.set(null);
+    }
+  }
+
   protected async saveSetting(setting: SystemSettingDto): Promise<void> {
     const draft = this.drafts().get(setting.key);
     if (!draft) return;
@@ -405,14 +476,14 @@ export class AdminSystemOpsPage {
     }
   }
 
-  protected async retryJob(job: SystemJobRunDto): Promise<void> {
-    if (job.status !== 'Failed' || this.pending.has(job.id)) return;
-    const question = job.errorMessage === 'DeliveryUncertain' ? 'editor.retryUncertainEmail' : 'editor.retryJob';
-    if (!confirm(this.i18n.translate(question, { key: job.businessKey }))) return;
+  protected async confirmRetryJob(): Promise<void> {
+    const job = this.jobToRetry();
+    if (!job || job.status !== 'Failed' || this.pending.has(job.id)) return;
     if (!this.pending.start(job.id)) return;
     this.feedback.set(null);
     try {
       const res = await firstValueFrom(this.systemOperationsApi.retrySystemJob(job.id));
+      this.jobToRetry.set(null);
       this.jobsResource.reload();
       this.feedbackTone.set('success');
       this.feedback.set(
@@ -421,6 +492,7 @@ export class AdminSystemOpsPage {
           : this.i18n.translate('notices.retried', { key: res.businessKey, count: res.attempt }),
       );
     } catch (err: unknown) {
+      this.jobToRetry.set(null);
       this.showError(err);
     } finally {
       this.pending.finish(job.id);

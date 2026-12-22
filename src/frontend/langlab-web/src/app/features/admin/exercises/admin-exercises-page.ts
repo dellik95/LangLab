@@ -11,7 +11,7 @@ import {
   ExerciseTypeValue,
 } from '../../../core/practice/practice.models';
 import { CharPaletteInput } from '../../../shared/ui/char-palette-input/char-palette-input';
-import { UiAlert, UiBadge, UiButton, UiCard, UiField, UiPageHeader, UiSelect, UiStateBox } from '../../../shared/ui';
+import { UiAlert, UiBadge, UiButton, UiCard, UiField, UiIcon, UiModal, UiPageHeader, UiSelect, UiStateBox } from '../../../shared/ui';
 
 @Component({
   selector: 'll-admin-exercises-page',
@@ -23,6 +23,8 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiField, UiPageHeader, UiSelect, Ui
     UiButton,
     UiCard,
     UiField,
+    UiIcon,
+    UiModal,
     UiPageHeader,
     UiSelect,
     UiStateBox,
@@ -121,6 +123,17 @@ export class AdminExercisesPage {
   protected readonly exercises = computed<readonly AdminExerciseDto[]>(
     () => this.exercisesResource.value()?.items ?? [],
   );
+
+  protected openCreator(): void {
+    this.createError.set(null);
+    this.showCreator.set(true);
+  }
+
+  protected closeCreator(): void {
+    if (this.creating()) return;
+    this.createError.set(null);
+    this.showCreator.set(false);
+  }
 
   protected onOptionChange(index: number, val: string): void {
     this.newOptions.update((arr) => arr.map((v, i) => (i === index ? val : v)));

@@ -127,6 +127,8 @@ it('attaches server validation to the submitted field and retains drafts on conf
 
 it('rejects matching languages and only clears a submitted, unchanged standard translation', async () => {
   const { api, get, enter, submit, settle } = await setup();
+  get<HTMLButtonElement>('ll-standard-translation-form button').click();
+  await settle();
   enter('#standard-text', 'Hola');
   enter('#standard-translation', 'Привіт');
   const chooseSourceAsTarget = get('#standard-targetLanguage');
