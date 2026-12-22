@@ -30,6 +30,7 @@ appsettings.*.Local.json
 *.pfx
 *.key
 infrastructure/local/secrets/
+infrastructure/local/**/*.json
 infrastructure/pulumi-docker/Pulumi.local.yaml
 infrastructure/pulumi-docker/Pulumi.desktop.yaml
 
