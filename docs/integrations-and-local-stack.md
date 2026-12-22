@@ -11,7 +11,7 @@
 
 ## 1. Локальний E2E-стек (Pulumi for Docker)
 
-[Інструкція запуску](../infrastructure/local/README.md) описує налаштування нового стека й підключення наявних томів. Для першого запуску нової БД виконайте `./infrastructure/local/up.ps1 -Initialize -ImportContent`. Для оновлення без повторної публікації матеріалів виконайте `./infrastructure/local/up.ps1`. Відкриті налаштування зберігаються у `.env`, секрети — у зашифрованій [конфігурації Pulumi](../infrastructure/local/README.md#desktop-secrets).
+[Інструкція запуску](../infrastructure/local/README.md) описує налаштування нового стека й підключення наявних томів. Для першого запуску нової БД виконайте `./deploy.ps1 desktop -Apply -Initialize -ImportContent`. Для оновлення без повторної публікації матеріалів виконайте `./deploy.ps1 desktop -Apply`. Відкриті налаштування зберігаються у `.env`, секрети — у зашифрованій [конфігурації Pulumi](../infrastructure/local/README.md#desktop-secrets).
 
 [Локальні перевірки CI](../infrastructure/ci/README.md) запускаються ізольовано і не потребують доступу до БД розробника.
 
@@ -78,7 +78,7 @@ LangLab підтримує **Stripe Embedded Checkout** на `/pricing` і пе�
    ./infrastructure/scripts/configure-local-secrets.ps1 -Name stripeSecretKey
    ./infrastructure/scripts/configure-local-secrets.ps1 -Name stripePublishableKey
    ./infrastructure/scripts/configure-local-secrets.ps1 -UseStripeCli
-   ./infrastructure/local/up.ps1
+   ./deploy.ps1 desktop -Apply
    ```
 3. Запусти локальне пересилання подій. У PowerShell візьми весь список `--events` в одинарні лапки, щоб CLI отримав один аргумент.
    ```powershell
@@ -135,7 +135,7 @@ LangLab підтримує **Stripe Embedded Checkout** на `/pricing` і пе�
 ```powershell
 ./infrastructure/scripts/configure-local-secrets.ps1 -Name googleOidcClientId
 ./infrastructure/scripts/configure-local-secrets.ps1 -Name googleOidcClientSecret
-./infrastructure/local/up.ps1
+./deploy.ps1 desktop -Apply
 ```
 Перевірка:
 - `GET http://localhost:5080/api/auth/oidc/providers` → `google: { enabledByFlag: true, configured: true, ready: true }`
@@ -159,7 +159,7 @@ LangLab використовує **Cloud Translation API v3** виключно �
 ```powershell
 ./infrastructure/scripts/configure-local-secrets.ps1 -Name googleTranslationProject
 ./infrastructure/scripts/configure-local-secrets.ps1 -Name googleTranslationServiceAccountJson -FromFile "$HOME/google-translate-sa.json"
-./infrastructure/local/up.ps1
+./deploy.ps1 desktop -Apply
 ```
 **У хмарі (Pulumi):**
 ```powershell

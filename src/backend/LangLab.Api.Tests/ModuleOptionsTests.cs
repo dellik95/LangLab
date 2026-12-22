@@ -24,7 +24,14 @@ public sealed class ModuleOptionsTests
     public async Task Active_invalid_options_fail_on_start_without_disclosing_credentials(string key, string value, string detail)
     {
         await using var app = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
-            builder.UseSetting("AI:Provider", "Mock").UseSetting(key, value));
+            builder.UseSetting("AI:Provider", "Mock")
+                // A developer's configured credentials must not complete the invalid provider settings.
+                .UseSetting("Speech:Provider", "Disabled")
+                .UseSetting("Speech:Endpoint", string.Empty)
+                .UseSetting("Speech:AzureKey", string.Empty)
+                .UseSetting("Oidc:Google:ClientId", string.Empty)
+                .UseSetting("Oidc:Google:ClientSecret", string.Empty)
+                .UseSetting(key, value));
         var error = Assert.Throws<OptionsValidationException>(() => app.CreateClient());
         Assert.Contains(detail, error.Message, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("missing-pair", error.Message);

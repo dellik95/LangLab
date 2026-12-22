@@ -33,7 +33,7 @@ internal sealed class LocalDockerSettings
         Environment.GetEnvironmentVariable(key) is { Length: > 0 } value ? value : null;
 
     internal static string Required(string key) =>
-        Read(key) ?? throw new InvalidOperationException($"Missing local setting {key}. Run infrastructure/local/up.ps1.");
+        Read(key) ?? throw new InvalidOperationException($"Missing local setting {key}. Run ./deploy.ps1 desktop.");
 
     private static int Port(string key, int fallback) => Read(key) switch
     {

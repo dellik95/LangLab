@@ -34,19 +34,14 @@ This directory holds the local development stack, Pulumi Azure IaC program, disa
 Run the idempotent bootstrap script from the repository root:
 
 ```powershell
-# Dev environment (with existing EU Azure OpenAI resource)
-.\infrastructure\scripts\bootstrap-azure-github.ps1 `
-  -Environment dev `
-  -AzureOpenAiResourceGroup rg-dellik95-4841 `
-  -AzureOpenAiAccountName ai-preparation-resource
+# Azure dev
+.\infrastructure\scripts\bootstrap-azure-github.ps1 -Environment dev
 
-# Staging or Production (add -RotateEnvironmentSecrets only when intentionally rotating credentials)
-.\infrastructure\scripts\bootstrap-azure-github.ps1 `
-  -Environment prod `
-  -AdminEmail "admin@langlab.eu" `
-  -AzureOpenAiResourceGroup rg-dellik95-4841 `
-  -AzureOpenAiAccountName ai-preparation-resource
+# Use -RotateEnvironmentSecrets only when intentionally rotating application credentials
+.\infrastructure\scripts\bootstrap-azure-github.ps1 -Environment prod -AdminEmail "test@example.com"
 ```
+
+Azure AI uses the application's managed identity when a resource ID is configured. For key-based access, use [Pulumi configuration](pulumi/README.md) with `configure-deployment-secrets.ps1 -AzureOpenAiApiKey`.
 
 ### What the Bootstrap Script Configures Step-by-Step
 
@@ -81,7 +76,6 @@ Run the idempotent bootstrap script from the repository root:
 | Env (`dev`/`staging`/`prod`) | Secret | `JWT_SIGNING_KEY` | 64-char HMAC-SHA256 JWT signing key |
 | Env (`dev`/`staging`/`prod`) | Secret | `BOOTSTRAP_ADMIN_EMAIL` | Initial administrator email for `LangLab.Migrator` |
 | Env (`dev`/`staging`/`prod`) | Secret | `BOOTSTRAP_ADMIN_PASSWORD` | Initial administrator password for `LangLab.Migrator` |
-| Env (`dev`/`staging`/`prod`) | Secret | `AZURE_OPENAI_API_KEY` | Optional Azure OpenAI key (EU `swedencentral`) |
 
 ---
 
@@ -89,10 +83,9 @@ Run the idempotent bootstrap script from the repository root:
 
 - Run `pwsh -File infrastructure/ci/run.ps1` before merging. [CI](../.github/workflows/ci.yml) is manual only. Choose a job with `workflow_dispatch` once the workflow is on the default branch.
 - **Accessibility Audit (`.github/workflows/a11y.yml`):** Manual-only (`workflow_dispatch`) Playwright + axe-core WCAG 2.1 AA audit.
-- **CD (`.github/workflows/cd.yml`):**
-  - Runs only via manual `workflow_dispatch` from `main` or `develop` for `dev`/`staging`/`prod` (`up` or `preview`).
-  - Uses a single serialized concurrency queue (`cd-azure-deploy`, `cancel-in-progress: false`) so deployments never run in parallel.
-  - Builds & pushes immutable SHA-tagged images to `ghcr.io`, runs `pulumi up` against Azure Blob state, applies EF Core migrations & seed data (`LangLab.Migrator` with a temporary firewall rule), and runs API + Web reverse-proxy smoke tests.
+- Run `./deploy.ps1 desktop` or `./deploy.ps1 dev` at the repository root to preview. Append `-Apply` after reviewing the plan. Desktop runs locally. Dev dispatches [CD](../.github/workflows/cd.yml) with the personal GitHub CLI login and prints the run link. A dispatch alone does not confirm deployment.
+- Select an up-to-date `develop` checkout for dev. Staging and production retain their manual workflows on `main` and `develop`. Deployments are serialized per environment.
+- Dev builds the image and migrator, stops the existing app, runs the database upgrades, then applies Pulumi. The workflow resumes the app and removes the temporary SQL rule on exit. Smoke checks cover the API and SPA. On cancellation verify the app is running and remove any leftover SQL rule named `gh-runner-<run-id>-<attempt>`.
 
 ## Known Azure EU Operational Notes
 
