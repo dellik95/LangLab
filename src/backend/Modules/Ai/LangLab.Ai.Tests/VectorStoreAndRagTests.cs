@@ -194,7 +194,7 @@ public sealed class VectorStoreAndRagTests
             Ollama = new AiProviderOptions { Endpoint = "http://localhost:11434/v1", Model = "langlab-chat" }
         });
         return new AgentFrameworkChatProvider(client, options, new RuleBasedAiContentModerator(),
-            new LangLabAiToolRegistry(), tokenCounter, new AiModelResolver(options), new AiRetryPolicy(options),
+            new LangLabAiToolRegistry(), tokenCounter, new AiRetryPolicy(options),
             NullLogger<AgentFrameworkChatProvider>.Instance);
     }
 

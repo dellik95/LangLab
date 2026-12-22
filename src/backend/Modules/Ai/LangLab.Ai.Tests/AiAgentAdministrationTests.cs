@@ -176,7 +176,8 @@ public sealed class AiAgentAdministrationTests
         var now = new DateTimeOffset(2026, 12, 6, 12, 0, 0, TimeSpan.Zero);
         var clock = new FixedClock(now);
         var repo = new EfAdminAiRepository(db);
-        var playground = new RunPlaygroundCommandHandler(repo, new MockLlmProvider(), new RuleBasedAiContentModerator(), new PromptTemplateRenderer());
+        var playground = new RunPlaygroundCommandHandler(repo, new MockLlmProvider(), new RuleBasedAiContentModerator(),
+            new PromptTemplateRenderer(), new AiGatewayOptions { Provider = "Ollama", Ollama = new() { Model = "local-chat" } });
         var getUsageSummaryQuery = new GetUsageSummaryQueryHandler(repo, clock);
         var queryLogsQuery = new QueryLogsQueryHandler(repo, clock);
         var updateSafetyReportStatusCommand = new UpdateSafetyReportStatusCommandHandler(repo, clock);
@@ -198,6 +199,8 @@ public sealed class AiAgentAdministrationTests
             Guid.NewGuid());
 
         var pgResult = Assert.IsType<PlaygroundRunResultDto>(pgOutcome.Value);
+        Assert.Equal("local-chat", pgResult.Model);
+        Assert.Equal(0m, pgResult.CostUsd);
         Assert.True(pgResult.InputModerationAllowed);
         Assert.True(pgResult.OutputModerationAllowed);
         Assert.Contains("Hola", pgResult.RawOutput);

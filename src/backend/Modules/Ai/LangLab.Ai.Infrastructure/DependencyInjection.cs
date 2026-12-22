@@ -19,6 +19,7 @@ using LangLab.Ai.Infrastructure.Retrieval;
 using LangLab.Ai.Infrastructure.Testing;
 using LangLab.Ai.Infrastructure.Tokenization;
 using LangLab.Ai.Infrastructure.Translation;
+using LangLab.Ai.Infrastructure.Speaking;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Identity.Contracts.Privacy;
 using Microsoft.EntityFrameworkCore;
@@ -57,6 +58,7 @@ public static class DependencyInjection
 
         services.AddOptionsWithValidateOnStart<TranslationOptions, ValidateTranslationOptions>()
             .Bind(configuration.GetSection(TranslationOptions.SectionName));
+        services.AddScoped<TranslationAdmission>();
         services.AddScoped<ITranslationStore, TranslationStore>();
         services.AddScoped<ITranslationProvider, AzureTranslationProvider>();
         services.AddSingleton<Google.Apis.Auth.OAuth2.ITokenAccess, GoogleTranslationToken>();
@@ -70,10 +72,17 @@ public static class DependencyInjection
         services.AddScoped<IRoleplayRepository, EfRoleplayRepository>();
         services.AddScoped<IWritingReviewRepository, EfWritingReviewRepository>();
         services.AddScoped<IStudyPlanRepository, EfStudyPlanRepository>();
+        services.AddOptionsWithValidateOnStart<SpeechAnalysisOptions, ValidateSpeechAnalysisOptions>()
+            .Bind(configuration.GetSection(SpeechAnalysisOptions.SectionName));
+        services.AddHttpClient<ISpeechAnalyzer, LocalSpeechAnalyzer>(client => client.Timeout = Timeout.InfiniteTimeSpan)
+            .RemoveAllLoggers().ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+            {
+                AllowAutoRedirect = false,
+                UseProxy = false
+            });
         services.AddScoped<ISpeechAttemptRepository, EfSpeechAttemptRepository>();
         services.AddScoped<IKnowledgeSearchReader, KnowledgeSearchReader>();
         services.AddSingleton<ITokenCounter, TiktokenTokenCounter>();
-        services.AddSingleton<IAiModelResolver, AiModelResolver>();
         services.AddSingleton<AiRetryPolicy>();
         // Only provider selection determines the service graph. Clients receive the validated options from DI.
         var embeddings = ai[nameof(AiGatewayOptions.EmbeddingProvider)] ?? AiGatewayOptions.Disabled;

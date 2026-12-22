@@ -75,7 +75,8 @@ public sealed class TranslationGeneration(
                             pending.Remove(key);
                             yield return (input, failure);
                         }
-                        else pending[key] = failure;
+                        else if (pending[key].Value is not TooManyRequestsFailure)
+                            pending[key] = failure;
                     }
                 }
             }

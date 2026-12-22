@@ -73,6 +73,8 @@ public sealed record AdminAgentEvalRunDto(
     DateTimeOffset ExecutedAtUtc);
 
 public sealed record AdminAgentDetailDto(
+    string EffectiveProvider,
+    string EffectiveModel,
     string AgentKey,
     bool IsEnabled,
     IReadOnlyList<AdminAgentVersionDto> Versions,

@@ -78,6 +78,8 @@ export interface AdminAgentEvalRunDto {
 }
 
 export interface AdminAgentDetailDto {
+  readonly effectiveProvider: string;
+  readonly effectiveModel: string;
   readonly minTemperature: number;
   readonly maxTemperature: number;
   readonly defaultTemperature: number;

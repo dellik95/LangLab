@@ -52,7 +52,7 @@ public sealed class AiQuota : Entity<Guid>
         && estimatedCostUsd >= 0m && !IsSpendCapReached(estimatedCostUsd);
 
     public bool IsSpendCapReached(decimal estimatedCostUsd) =>
-        SpentUsd + ReservedUsd + estimatedCostUsd > MonthlySpendCapUsd;
+        estimatedCostUsd > 0 && SpentUsd + ReservedUsd + estimatedCostUsd > MonthlySpendCapUsd;
 
     public void Reserve(int tokens, decimal estimatedCostUsd, DateTimeOffset nowUtc, int limit)
     {

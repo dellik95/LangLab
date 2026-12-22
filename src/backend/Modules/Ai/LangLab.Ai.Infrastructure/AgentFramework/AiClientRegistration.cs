@@ -18,6 +18,16 @@ internal static class AiClientRegistration
             .GetChatClient(options.DefaultModel).AsIChatClient();
     }
 
+    internal static OpenAI.Chat.ChatCompletionOptions OllamaCompletionOptions(int limit)
+    {
+        // Ollama 0.40.22 ignores the SDK's max_completion_tokens. Send the same cap as max_tokens.
+        var request = new OpenAI.Chat.ChatCompletionOptions();
+#pragma warning disable SCME0001 // OpenAI SDK exposes additional wire properties only through JsonPatch.
+        request.Patch.Set("$.max_tokens"u8, limit);
+#pragma warning restore SCME0001
+        return request;
+    }
+
     internal static IEmbeddingGenerator<string, Embedding<float>> CreateEmbeddingGenerator(IOptions<AiGatewayOptions> settings)
     {
         var options = settings.Value;

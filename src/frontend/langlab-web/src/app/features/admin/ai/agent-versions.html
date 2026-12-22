@@ -95,6 +95,7 @@
                 <ll-icon name="layers" [size]="18" class="text-[var(--color-primary)]" />
                 {{ detail.agentKey }} — {{ 'admin.aiVersionHistory' | t }}
               </h2>
+              <p class="text-sm">{{ 'admin.aiEffectiveModel' | t }} · {{ detail.effectiveProvider }} / {{ detail.effectiveModel }}</p>
               <p class="text-xs text-[var(--color-text-secondary)]">
                 {{ 'admin.aiEvalGateHint' | t }}
               </p>

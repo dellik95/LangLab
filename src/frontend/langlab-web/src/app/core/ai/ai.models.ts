@@ -454,7 +454,7 @@ export interface SpeechAttemptSummaryDto {
   readonly levelCode: string;
   readonly expectedText: string;
   readonly transcript: string;
-  readonly overallScore: number;
+  readonly overallScore: number | null;
   readonly hasAudio: boolean;
   readonly status: string;
   readonly createdAtUtc: string;
@@ -469,9 +469,9 @@ export interface SpeechAttemptDto {
   readonly promptId: string;
   readonly expectedText: string;
   readonly transcript: string;
-  readonly overallScore: number;
-  readonly accuracyScore: number;
-  readonly fluencyScore: number;
+  readonly overallScore: number | null;
+  readonly accuracyScore: number | null;
+  readonly fluencyScore: number | null;
   readonly summaryFeedback: string;
   readonly feedbackItems: readonly PronunciationFeedbackItemDto[];
   readonly hasAudio: boolean;

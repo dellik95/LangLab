@@ -1,10 +1,12 @@
+using LangLab.Ai.Application.Abstractions;
+using LangLab.Ai.Application.Gateway;
 using LangLab.Ai.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using static LangLab.Ai.Application.Admin.AgentVersionMapping;
 
 namespace LangLab.Ai.Application.Admin;
 
-public sealed class GetAgentDetailQueryHandler(IAdminAiRepository repository)
+public sealed class GetAgentDetailQueryHandler(IAdminAiRepository repository, IAiGatewayOptions options)
 {
     public async Task<Outcome<AdminAgentDetailDto>> HandleAsync(
         string agentKey,
@@ -25,6 +27,8 @@ public sealed class GetAgentDetailQueryHandler(IAdminAiRepository repository)
         return new AdminAgentDetailDto(
             AgentKey: normalizedKey,
             IsEnabled: active.IsEnabled,
+            EffectiveProvider: options.Provider,
+            EffectiveModel: options.Resolve(active).Model,
             Versions: versions.Select(MapVersion).ToArray(),
             RecentEvalRuns: evalRuns.Select(MapEvalRun).ToArray());
     }

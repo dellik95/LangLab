@@ -114,11 +114,15 @@ public sealed class AiExerciseGrader(
                 RubricFeedback: rubric,
                 Transcript: null);
         }
-        catch (Exception)
+        catch (Exception) when (!cancellationToken.IsCancellationRequested)
         {
             return BuildProviderUnavailableResult("AI grading service is temporarily unavailable.", isEn, request.AnswerKeyJson);
         }
     }
+
+    private static string NormalizeText(string text) =>
+        string.Join(' ', new string(text.Normalize().Select(c => char.IsPunctuation(c) ? ' ' : c).ToArray())
+            .Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
 
     private async Task<AiExerciseGradeResult> GradeSpokenResponseAsync(
         AiExerciseGradeRequest request,
@@ -170,14 +174,22 @@ public sealed class AiExerciseGrader(
             }
 
             var attempt = (SpeechAttemptDto)outcome.Value;
-            var normalizedScore = Math.Round(Math.Clamp(attempt.OverallScore, 0, 100) / 100.0, 2);
-            var isCorrect = normalizedScore >= 0.6;
-
-            var rubric = new List<AiRubricCriterionDto>
+            var rubric = new List<AiRubricCriterionDto>();
+            double normalizedScore;
+            if (attempt.OverallScore is int overall && attempt.AccuracyScore is int accuracy)
             {
-                new(isEn ? "Pronunciation accuracy" : "Точність вимови", Math.Round(attempt.AccuracyScore / 100.0, 2), 1.0, string.Empty),
-                new(isEn ? "Fluency & rhythm" : "Плавність та ритм", Math.Round(attempt.FluencyScore / 100.0, 2), 1.0, string.Empty)
-            };
+                normalizedScore = overall / 100.0;
+                rubric.Add(new(isEn ? "Phonetic similarity" : "Фонетична подібність", accuracy / 100.0, 1, string.Empty));
+                if (attempt.FluencyScore is int fluency)
+                    rubric.Add(new(isEn ? "Continuity" : "Безперервність мовлення", fluency / 100.0, 1, string.Empty));
+            }
+            else
+            {
+                normalizedScore = string.Equals(NormalizeText(attempt.Transcript), NormalizeText(expectedText),
+                    StringComparison.OrdinalIgnoreCase) ? 1 : 0;
+                rubric.Add(new(isEn ? "Text match" : "Збіг тексту", normalizedScore, 1, string.Empty));
+            }
+            var isCorrect = normalizedScore >= 0.6;
 
             var suggestions = attempt.FeedbackItems
                 .Take(5)
@@ -196,7 +208,7 @@ public sealed class AiExerciseGrader(
                 RubricFeedback: rubric,
                 Transcript: attempt.Transcript);
         }
-        catch (Exception)
+        catch (Exception) when (!cancellationToken.IsCancellationRequested)
         {
             return BuildProviderUnavailableResult("AI speech grading service is temporarily unavailable.", isEn, request.AnswerKeyJson);
         }

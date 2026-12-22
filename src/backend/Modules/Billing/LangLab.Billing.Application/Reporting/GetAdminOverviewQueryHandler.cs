@@ -5,7 +5,7 @@ using static LangLab.Billing.Application.BillingProjections;
 namespace LangLab.Billing.Application.Reporting;
 
 public sealed class GetAdminOverviewQueryHandler(
-    PlanTokenLimits limits,
+    PlanTokenLimits limits, TranslationLimits translations,
     IBillingReports repository,
     IPaymentGateway paymentGateway)
 {
@@ -18,7 +18,7 @@ public sealed class GetAdminOverviewQueryHandler(
         var totalPaidRevenueCents = await repository.SumPaidRevenueCentsAsync(cancellationToken);
 
         return new AdminBillingOverviewDto(
-            Plans: plans.Select(plan => MapPlan(plan, limits)).ToArray(),
+            Plans: plans.Select(plan => MapPlan(plan, limits, translations)).ToArray(),
             RecentSubscriptions: subs.Select(MapSubscription).ToArray(),
             RecentInvoices: invoices.Select(MapInvoice).ToArray(),
             TotalActiveSubscriptions: totalActiveSubs,

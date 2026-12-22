@@ -97,7 +97,22 @@ internal sealed class LocalDockerInfrastructure
             }, redis)
             : migrated;
 
-        Service("app", new ContainerArgs
+        var dependencies = new List<Resource> { sql, redis, blobs, mail, tts, ollama };
+        if (settings.SpeechAnalysis)
+        {
+            dependencies.Add(Service("speech-analysis", new ContainerArgs
+            {
+                Image = Image("SPEECH"),
+                Envs =
+                {
+                    $"CPU_THREADS={LocalDockerSettings.Read("LANGLAB_SPEECH_THREADS") ?? "4"}",
+                    $"MAX_AUDIO_SECONDS={LocalDockerSettings.Read("LANGLAB_SPEECH_MAX_SECONDS") ?? "60"}"
+                },
+                Healthcheck = Health("CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')")
+            }));
+        }
+
+        var app = Service("app", new ContainerArgs
         {
             Image = Output.Tuple(prepared, voices, models).Apply(_ => Image("APP")),
             Envs = ApplicationEnvironment(database),
@@ -105,7 +120,19 @@ internal sealed class LocalDockerInfrastructure
             Ports = { Port(8080, settings.AppPort) },
             Healthcheck = Health("CMD-SHELL",
                 "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080 && printf \"GET /health/ready HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n\" >&3 && grep -q \"200 OK\" <&3'")
-        }, sql, redis, blobs, mail, tts, ollama);
+        }, dependencies.ToArray());
+
+        if (settings.StripeListener)
+        {
+            Service("stripe-listener", new ContainerArgs
+            {
+                Image = Image("STRIPE"),
+                Uploads = settings.ListenerSecrets(),
+                Entrypoints = { "/bin/sh", "-ec" },
+                Command = { ListenForPayments.ReplaceLineEndings("\n") },
+                Healthcheck = Health("CMD", "test", "-f", "/tmp/ready")
+            }, app);
+        }
 
         return new Dictionary<string, object?>
         {
@@ -139,10 +166,14 @@ internal sealed class LocalDockerInfrastructure
             $"Knowledge__Provider={LocalDockerSettings.Read("Knowledge__Provider") ?? "InMemory"}",
             $"Billing__Provider={LocalDockerSettings.Read("Billing__Provider") ?? "Disabled"}"
         };
+        if (settings.SpeechAnalysis) env.Add("AI__SpeechAnalysis__Endpoint=http://speech-analysis:8000/analyze");
         string[] optional =
         [
             "Smtp__FromEmail", "Smtp__FromName", "Jwt__Issuer", "Jwt__Audience", "Jwt__AccessTokenMinutes",
             "Jwt__RefreshTokenDays", "Speech__Provider", "Speech__DefaultSpanishVoice", "Knowledge__CollectionName",
+            "Translation__MonthlyCharacterLimit", "AI__SpeechAnalysis__TimeoutSeconds",
+            "Billing__MonthlyTranslationCharacters__Free", "Billing__MonthlyTranslationCharacters__Pro",
+            "Billing__MonthlyTranslationCharacters__Ultra", "Billing__MonthlyTranslationCharacters__Team",
             "AI__Timeout", "AI__Retry__MaxRetries", "AI__Retry__BaseDelayMs", "AI__Retry__MaxDelayMs", "AI__Retry__JitterFactor",
             "AI__Ollama__Model", "AI__Ollama__EmbeddingModel", "AI__Ollama__EmbeddingDimensions",
             "AI__OpenAI__Endpoint", "AI__OpenAI__Model", "AI__OpenAI__Region", "AI__OpenAI__EmbeddingModel", "AI__OpenAI__EmbeddingDimensions",
@@ -196,6 +227,20 @@ internal sealed class LocalDockerInfrastructure
             AdditionalSecretOutputs = { "envs", "uploads" }
         });
     }
+
+    private const string ListenForPayments = """
+        rm -f /tmp/ready
+        export STRIPE_API_KEY="$(cat /run/secrets/api)"
+        signing=$(stripe listen --device-name langlab-desktop --print-secret 2>/dev/null)
+        if [ -z "$signing" ] || [ "$signing" != "$(cat /run/secrets/signing)" ]; then
+          echo "Stripe signing secret mismatch. Run configure-local-secrets.ps1 -UseStripeCli."
+          exit 1
+        fi
+        touch /tmp/ready
+        exec stripe listen --device-name langlab-desktop \
+          --events invoice.paid,invoice.payment_failed,checkout.session.completed,checkout.session.async_payment_succeeded,charge.refunded,customer.subscription.updated,customer.subscription.deleted \
+          --forward-to http://app:8080/api/billing/webhooks/stripe >/dev/null 2>&1
+        """;
 
     private const string PreloadVoices = """
         for voice in $TTS_VOICES; do

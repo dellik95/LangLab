@@ -242,6 +242,10 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
         var reports = await dbContext.AiSafetyReports.Where(r => r.UserId == userId).ToListAsync(cancellationToken);
         if (reports.Count > 0) { dbContext.AiSafetyReports.RemoveRange(reports); deleted += reports.Count; }
 
+        var attempts = await dbContext.Set<TranslationAttempt>().Where(x => x.UserId == userId).ToListAsync(cancellationToken);
+        foreach (var attempt in attempts) attempt.UserId = null;
+        anonymized += attempts.Count;
+
         // Anonymize execution cost logs while retaining aggregate model/cost accounting (GDPR-compliant)
         var logs = await dbContext.AiExecutionLogs.Where(l => l.UserId == userId).ToListAsync(cancellationToken);
         foreach (var log in logs)

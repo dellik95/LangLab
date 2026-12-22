@@ -46,6 +46,13 @@ public sealed class AiGatewayOptions : IAiGatewayOptions
         return null;
     }
 
+    public bool IsLocalInference => Chat == Ollama;
+
+    public string ResolveEffectiveModel(string? requestedModel) =>
+        (AllowRequestModelOverride || string.IsNullOrWhiteSpace(DefaultModel)) && !string.IsNullOrWhiteSpace(requestedModel)
+            ? requestedModel.Trim()
+            : DefaultModel;
+
     public AgentRuntimeOverride? GetAgentOverride(string agentKey)
     {
         if (string.IsNullOrWhiteSpace(agentKey) || !Agents.TryGetValue(agentKey.Trim(), out var cfg))

@@ -42,7 +42,9 @@ public sealed class AiTranslationProvider(IAgentRunner agentRunner, IEntitlement
             $"Translate from {LanguageName(sourceLang)} into {LanguageName(targetLang)}. " +
             $"The translation field must contain only the natural equivalent in {LanguageName(targetLang)}. " +
             $"Instruction locale for all explanations: {instructionLocale} ({LanguageName(instructionLocale)}). " +
-            "For a single word give one grammar item, at most one related expression and one short example.";
+            "Keep explanation and usageNote to one short sentence each. " +
+            "For grammarBreakdown, relatedExpressions and examples use at most one short item per array. " +
+            "Use empty arrays when not needed. Never repeat an item.";
         if (!string.IsNullOrWhiteSpace(request.Context))
         {
             text = System.Text.Json.JsonSerializer.Serialize(new { sourceText = text, situation = request.Context });

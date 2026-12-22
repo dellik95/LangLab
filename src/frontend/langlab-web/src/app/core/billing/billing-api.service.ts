@@ -22,6 +22,7 @@ export interface BillingPlanDto {
   readonly features: readonly string[];
   readonly entitlements: Readonly<Record<string, boolean>>;
   readonly monthlyTokensPerAgent: number;
+  readonly monthlyTranslationCharacters: number;
   readonly requiresQuote: boolean;
   readonly displayOrder: number;
 }

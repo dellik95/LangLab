@@ -152,6 +152,20 @@ public sealed class AgentVersion : Entity<Guid>
         IsEnabled = isEnabled;
     }
 
+    // Runtime selection must never modify the persisted, versioned agent definition.
+    public AgentVersion ForExecution(string provider, string model, bool local)
+    {
+        var runtime = (AgentVersion)MemberwiseClone();
+        runtime.Provider = provider;
+        runtime.Model = model;
+        if (local)
+        {
+            runtime.InputPricePer1kTokensUsd = 0;
+            runtime.OutputPricePer1kTokensUsd = 0;
+        }
+        return runtime;
+    }
+
     public decimal CalculateCostUsd(int inputTokens, int outputTokens)
     {
         var inputCost = (Math.Max(0, inputTokens) / 1000m) * InputPricePer1kTokensUsd;

@@ -30,7 +30,20 @@ public sealed class SpeakingCoachTests
         GetSpeakingAudioQueryHandler GetAudio,
         DeleteSpeakingAudioCommandHandler DeleteAudio);
 
-    private static async Task<(AiDbContext Db, SpeakingActions Handler, FixedClock Clock)> CreateHarnessAsync()
+    private sealed class Analyzer(bool available) : ISpeechAnalyzer
+    {
+        public Task<Outcome<SpeechAnalysis>> AnalyzeAsync(byte[] audio, string language, string expected, CancellationToken ct)
+        {
+            Assert.NotEmpty(audio);
+            Assert.Equal("es", language);
+            Outcome<SpeechAnalysis> result = available
+                ? new SpeechAnalysis("Buenos días", 20, 50)
+                : (DomainFailure)new UnexpectedFailure(AiErrorCodes.SpeechUnavailable, "Unavailable");
+            return Task.FromResult(result);
+        }
+    }
+
+    private static async Task<(AiDbContext Db, SpeakingActions Handler, FixedClock Clock)> CreateHarnessAsync(bool available = true)
     {
         var db = new AiDbContext(new DbContextOptionsBuilder<AiDbContext>()
             .UseInMemoryDatabase($"ai_speaking_{Guid.NewGuid():N}")
@@ -50,9 +63,30 @@ public sealed class SpeakingCoachTests
 
         var attempts = new EfSpeechAttemptRepository(db);
         return (db, new SpeakingActions(
-            new CreateSpeakingAttemptCommandHandler(runner, attempts, clock),
+            new CreateSpeakingAttemptCommandHandler(runner, attempts, clock, new Analyzer(available)),
             new GetSpeakingAudioQueryHandler(attempts, clock),
             new DeleteSpeakingAudioCommandHandler(attempts, clock)), clock);
+    }
+
+    [Fact]
+    public async Task Recognition_failure_cannot_substitute_hint_or_expected_text_and_text_practice_has_no_scores()
+    {
+        var (db, handler, _) = await CreateHarnessAsync(available: false);
+        var owner = Guid.NewGuid();
+        var request = new CreateSpeechAttemptRequest("Hola", ConsentGranted: true, AudioBase64: "AQI=",
+            AudioContentType: "audio/webm", SpokenTranscriptHint: "Buenas");
+        var failed = await handler.CreateAttempt.HandleAsync(owner, request, "speech-failed");
+        Assert.Equal(AiErrorCodes.SpeechUnavailable, Assert.IsType<DomainFailure>(failed.Value).GetCode());
+        Assert.False(await db.SpeechAttempts.AnyAsync());
+        Assert.False(await db.UsageReservations.AnyAsync());
+
+        var typed = await handler.CreateAttempt.HandleAsync(owner, request with { AudioBase64 = null }, "typed");
+        var practice = Assert.IsType<SpeechAttemptDto>(typed.Value);
+        Assert.Equal("Buenas", practice.Transcript);
+        Assert.Null(practice.OverallScore);
+        Assert.Null(practice.FluencyScore);
+        Assert.False(practice.HasAudio);
+        await db.DisposeAsync();
     }
 
     [Theory]
@@ -106,6 +140,7 @@ public sealed class SpeakingCoachTests
             new CreateSpeechAttemptRequest(
                 ExpectedText: "El perro corre rápido.",
                 PromptId: "es-rr-trill",
+                SpokenTranscriptHint: "El perro corre rápido.",
                 InstructionLocale: "uk",
                 LevelCode: "A2",
                 ConsentGranted: true,
@@ -115,6 +150,10 @@ public sealed class SpeakingCoachTests
 
         var created = Assert.IsType<SpeechAttemptDto>(createdOutcome.Value);
         Assert.True(created.HasAudio);
+        Assert.Equal("Buenos días", created.Transcript);
+        Assert.Equal(20, created.AccuracyScore);
+        Assert.Equal(50, created.FluencyScore);
+        Assert.Equal(15, created.OverallScore);
         Assert.Equal(clock.UtcNow.AddDays(30), created.ExpiresAtUtc);
         Assert.NotEmpty(created.FeedbackItems);
 
