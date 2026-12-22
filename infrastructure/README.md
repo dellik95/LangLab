@@ -26,7 +26,8 @@ This directory holds the local development stack, Pulumi Azure IaC program, disa
    gh auth login
    gh auth status
    ```
-3. **Pulumi CLI** (`pulumi`) — optional locally; installed automatically by GitHub Actions during CD.
+3. **PowerShell 7.4+** for Azure provisioning and secret configuration.
+4. **Pulumi CLI** (`pulumi`) — optional locally; installed automatically by GitHub Actions during CD.
 
 ### Automated Setup (Recommended)
 
@@ -63,6 +64,7 @@ Run the idempotent bootstrap script from the repository root:
    - `User Access Administrator` (subscription scope — allows Pulumi `LangLabDataProtection` to assign least-privilege Managed Identity roles on Key Vault, Storage & Azure OpenAI)
    - `Key Vault Secrets Officer` (subscription scope — allows Pulumi to write runtime secrets into `kv-langlab<env>`)
    - `Storage Blob Data Contributor` (scoped to `stlanglabpulumistate`)
+   - `Key Vault Crypto User` on the versioned dev state key for the operator and OIDC service principal. The key is provisioned in the state resource group by [initialize-dev-state-key.ps1](scripts/initialize-dev-state-key.ps1), outside the application stack.
 5. **GitHub Repository Variables & Secrets:**
 
 | Scope | Kind | Name | Purpose |
@@ -74,7 +76,7 @@ Run the idempotent bootstrap script from the repository root:
 | Repository | Secret | `AZURE_CLIENT_ID` | Entra ID OIDC App Client ID |
 | Repository | Secret | `AZURE_TENANT_ID` | Entra ID Tenant ID |
 | Repository | Secret | `AZURE_SUBSCRIPTION_ID` | Target Azure Subscription ID |
-| Env (`dev`/`staging`/`prod`) | Secret | `PULUMI_CONFIG_PASSPHRASE` | Encrypts secrets in Azure Blob Pulumi stack state |
+| Env (`staging`/`prod`) | Secret | `PULUMI_CONFIG_PASSPHRASE` | Unlocks the corresponding stack. Dev uses [Azure Key Vault](pulumi/README.md#dev-state-encryption). |
 | Env (`dev`/`staging`/`prod`) | Secret | `SQL_ADMIN_PASSWORD` | Azure SQL administrator password |
 | Env (`dev`/`staging`/`prod`) | Secret | `JWT_SIGNING_KEY` | 64-char HMAC-SHA256 JWT signing key |
 | Env (`dev`/`staging`/`prod`) | Secret | `BOOTSTRAP_ADMIN_EMAIL` | Initial administrator email for `LangLab.Migrator` |
