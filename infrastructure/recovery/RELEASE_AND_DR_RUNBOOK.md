@@ -10,13 +10,9 @@
 
 ## 1. Standard Release Procedure (`staging` -> `prod`)
 
-1. **Merge to `develop`** triggers CI (`ci.yml`) and Staging CD (`cd.yml`):
-   - Immutable Docker images tagged with full Git SHA (`langlab-api:<sha>`, `langlab-web:<sha>`) pushed to `ghcr.io` (or optional ACR).
-   - `LangLab.Migrator` executes pending EF Core migrations across `identity`, `content`, and `ai` schemas **before** container rollout; any migration error halts deployment automatically.
-   - Azure Container Apps updates API and Web revisions.
-   - Smoke check validates `/health/live`, `/health/ready`, and `/api/languages` (`"es"` present).
+1. Run `pwsh -File infrastructure/ci/run.ps1` on the proposed revision or manually dispatch CI. After review and merge, dispatch `cd.yml` from `develop` for `staging`. Inspect the Pulumi preview before choosing `up`. Check the migration and smoke results before promotion.
 2. **Promote to `prod`** via manual `workflow_dispatch` (`environment: prod`):
-   - Runs `pulumi-preview` gate (`npm run typecheck` + non-destructive `pulumi preview --stack prod`).
+   - Runs `pulumi-preview` gate (`pulumi preview --stack prod`).
    - Requires GitHub Environment `prod` reviewer approval.
    - Runs migrations -> captures previous healthy revision -> rolls out immutable SHA -> runs smoke test.
 

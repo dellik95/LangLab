@@ -1,231 +1,46 @@
 name: CI
 
 on:
-  push:
-    branches: [develop, main]
-  pull_request:
-    branches: [develop, main]
-
-concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  workflow_dispatch:
+    inputs:
+      job:
+        description: Checks to run
+        required: true
+        default: all
+        type: choice
+        options: [all, infrastructure, backend, frontend, stack]
 
 permissions:
   contents: read
 
 jobs:
-  infrastructure:
-    name: Pulumi (.NET 11)
+  checks:
+    name: LangLab (${{ inputs.job }})
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 11.0.x
-      - run: dotnet build infrastructure/pulumi/LangLab.Infrastructure.slnx --configuration Release
-
-  backend:
-    name: Backend unit and contract tests
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Setup .NET 11 SDK
-        uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: 11.0.x
-
-      - name: Restore backend dependencies
-        run: dotnet restore src/backend/LangLab.slnx
-
-      - name: Build solution (Release, warnings as errors)
-        run: dotnet build src/backend/LangLab.slnx --configuration Release --no-restore
-
-      - name: Run unit, contract, and architecture tests
-        run: >-
-          dotnet test src/backend/LangLab.slnx
-          --configuration Release
-          --no-build
-          --filter "Category!=Integration&LiveProvider!=Required"
-          --logger "trx;LogFileName=backend-tests.trx"
-          -- RunConfiguration.TreatNoTestsAsError=true
-
-      - name: Upload backend test results
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: backend-test-results
-          path: "**/TestResults/*.trx"
-          if-no-files-found: ignore
-
-  backend-integration:
-    name: SQL Server, Redis, storage and migrations
-    runs-on: ubuntu-latest
-    services:
-      redis:
-        image: redis:7-alpine
-        ports:
-          - 6379:6379
-      mailpit:
-        image: axllent/mailpit:latest
-        ports:
-          - 1025:1025
-          - 8025:8025
-      sqlserver:
-        image: mcr.microsoft.com/mssql/server:2022-latest
-        env:
-          ACCEPT_EULA: "Y"
-          MSSQL_SA_PASSWORD: "LangLab_CiPassword1!"
-        ports:
-          - 1433:1433
-        options: >-
-          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P LangLab_CiPassword1! -C -Q 'SELECT 1'"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 10
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Setup .NET 11 SDK
-        uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: 11.0.x
-
-      - name: Restore backend dependencies
-        run: dotnet restore src/backend/LangLab.slnx
-
-      - name: Build solution (Release, warnings as errors)
-        run: dotnet build src/backend/LangLab.slnx --configuration Release --no-restore
-
-      - name: Run integration tests in disposable containers
-        run: >-
-          dotnet test src/backend/LangLab.Api.Tests
-          --configuration Release
-          --no-build
-          --filter "Category=Integration&LiveProvider!=Required"
-          --logger "trx;LogFileName=integration-tests.trx"
-          -- RunConfiguration.TreatNoTestsAsError=true
-
-      - name: Apply EF Core migrations and verify admin bootstrap on SQL Server
-        env:
-          ConnectionStrings__DefaultConnection: "Server=localhost,1433;Database=LangLabCi;User Id=sa;Password=LangLab_CiPassword1!;TrustServerCertificate=True;Encrypt=False"
-          BootstrapAdmin__Email: "test@example.com"
-          BootstrapAdmin__Password: "CiAdminPassword123!"
-          BootstrapAdmin__DisplayName: "LangLab CI Admin"
-        run: |
-          dotnet run --project src/backend/tools/LangLab.Migrator --configuration Release --no-build
-          dotnet run --project src/backend/tools/LangLab.Migrator --configuration Release --no-build
-
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
           cache-dependency-path: |
             src/frontend/langlab-web/package-lock.json
             tests/e2e/package-lock.json
-
-      - name: Check publication and student citations against the API and SPA
+      - name: Run the local CI suite
+        shell: pwsh
         env:
-          ConnectionStrings__DefaultConnection: "Server=localhost,1433;Database=LangLabCi;User Id=sa;Password=LangLab_CiPassword1!;TrustServerCertificate=True;Encrypt=False"
-          ConnectionStrings__Redis: "localhost:6379"
-          ASPNETCORE_ENVIRONMENT: Development
-          ASPNETCORE_URLS: "http://127.0.0.1:5080"
-          PublicApp__BaseUrl: "http://127.0.0.1:5080"
-          Smtp__Host: "127.0.0.1"
-          Smtp__Port: "1025"
-          Smtp__FromEmail: "test@example.com"
-          Smtp__UseSsl: "false"
-          Knowledge__Provider: None
-          Knowledge__SyncInterval: "00:00:02"
-          E2E_BASE_URL: "http://127.0.0.1:5080"
-          E2E_API_URL: "http://127.0.0.1:5080"
-          MAILPIT_URL: "http://127.0.0.1:8025"
-          E2E_ADMIN_EMAIL: "test@example.com"
-          E2E_ADMIN_PASSWORD: "CiAdminPassword123!"
-        run: |
-          export Jwt__SigningKey="$(openssl rand -hex 48)"
-          (cd src/frontend/langlab-web && npm ci && npm run build)
-          mkdir -p src/backend/LangLab.Api/wwwroot
-          cp -r src/frontend/langlab-web/dist/langlab-web/browser/. src/backend/LangLab.Api/wwwroot/
-          dotnet run --project src/backend/LangLab.Api -c Release --no-build --no-launch-profile &
-          cd tests/e2e
-          npm ci
-          npx playwright install --with-deps chromium
-          curl --retry 20 --retry-connrefused -fsS "$E2E_API_URL/health/ready"
-          npx playwright test acceptance/mvp-e2e.spec.ts --workers=1
-
-      - name: Upload integration test results
-        if: always()
+          CHECKS: ${{ inputs.job }}
+        run: ./infrastructure/ci/run.ps1 -Job $env:CHECKS
+      - name: Upload test results
+        if: always() && (inputs.job == 'all' || inputs.job == 'backend')
         uses: actions/upload-artifact@v7
         with:
-          name: integration-test-results
+          name: backend-test-results
           path: "**/TestResults/*.trx"
-          if-no-files-found: ignore
-
-  frontend:
-    name: Frontend (Angular 22.3) + i18n
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: src/frontend/langlab-web
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Setup Node.js 24
-        uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: src/frontend/langlab-web/package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Verify UK/EN i18n key parity
-        run: npm run i18n:check
-
-      - name: Check production imports and TypeScript projects
-        run: |
-          npm run check:boundaries
-          npx tsc --noEmit -p tsconfig.app.json
-          npx tsc --noEmit -p tsconfig.spec.json
-
-      - name: Production build
-        run: npm run build
-
-      - name: Run unit tests (Vitest)
-        run: npm test -- --watch=false
-
-      - name: Run isolated catalog and accessibility checks on the production build
-        working-directory: tests/e2e
-        run: |
-          npm ci
-          npx playwright install --with-deps chromium
-          npm run test:mocked -- --workers=2
-
-  docker-build:
-    name: Verify Docker image (API + SPA monolith)
-    runs-on: ubuntu-latest
-    needs: [backend, backend-integration, frontend]
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
-
-      - name: Build unified App image (ASP.NET Core + Angular wwwroot)
-        uses: docker/build-push-action@v7
-        with:
-          context: .
-          file: src/backend/LangLab.Api/Dockerfile
-          push: false
-          tags: langlab-api:ci
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          if-no-files-found: warn

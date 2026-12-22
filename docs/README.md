@@ -9,7 +9,7 @@
 ## Навігація за розділами
 
 ### 1. Основні технічні посібники
-- [Швидкий старт та робота із системою](getting-started.md) — передумови, Docker Compose (`SQL Server`, `Redis`, `Mailpit`, `Piper TTS`), `.env`, `LangLab.Migrator`, `ContentImporter`, запуск API + SPA, тести та troubleshooting.
+- [Швидкий старт та робота із системою](getting-started.md) — передумови, Pulumi for Docker (`SQL Server`, `Redis`, `Mailpit`, `Piper TTS`), `.env`, `LangLab.Migrator`, `ContentImporter`, запуск API + SPA, тести та troubleshooting.
 - [Огляд архітектури та високорівнева схема](architecture/README.md) — системний контекст, 4 ізольовані доменні модулі, шари Clean Architecture та правила `NetArchTest`.
 - [Технічний довідник бекенду (.NET 11)](backend.md) — структура 28 проєктів, `BuildingBlocks`, 4 `DbContext`-и та SQL-схеми, middleware/filters конвеєр, карта всіх 36 груп ендпоінтів, AI-шлюз `AgentRunner`, 2-рівневий TTS-кеш, фонові воркери та CLI-інструменти.
 - [Технічний довідник фронтенду (Angular 22.3)](frontend.md) — 3 оболонки з per-route lazy loading (75 чанків), конвеєр HTTP-інтерсепторів із 401 silent refresh, `extractApiError`, стори на Signals, дизайн-система Day/Night, PWA та автоматичний офлайн-кеш (`IndexedDB`).

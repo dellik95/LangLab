@@ -1,7 +1,7 @@
 # LangLab — Повна інструкція з налаштування інтеграцій та локального E2E-стеку
 
 Цей документ охоплює повне налаштування всіх зовнішніх інтеграцій та локального середовища розробки LangLab:
-1. [Локальний E2E-стек (Docker Compose + Pulumi for Docker)](#1-локальний-e2e-стек-docker-compose--pulumi-for-docker)
+1. [Локальний E2E-стек (Pulumi for Docker)](#1-локальний-e2e-стек-pulumi-for-docker)
 2. [Stripe Billing (Card, Apple Pay, Google Pay, Customer Portal і Webhooks)](#2-stripe-billing-card-apple-pay-google-pay-portal-і-webhooks)
 3. [Google OIDC (Вхід через Google)](#3-google-oidc-вхід-через-google)
 4. [Google Cloud Translation API v3 (EU Data Residency)](#4-google-cloud-translation-api-v3-eu-data-residency)
@@ -9,38 +9,11 @@
 
 ---
 
-## 1. Локальний E2E-стек (Docker Compose + Pulumi for Docker)
+## 1. Локальний E2E-стек (Pulumi for Docker)
 
-Локальний стек піднімає всі залежності для повноцінного E2E-тестування без хмарних витрат:
-- **SQL Server 2022** (`localhost:14333`), **Redis 7** (`localhost:63799`), **Mailpit** (`http://localhost:8025`)
-- **Azurite** (емулятор Azure Blob Storage для кешу TTS-аудіо, `http://127.0.0.1:10000`)
-- **Piper Neural TTS** (`http://localhost:5055`) + автозавантаження іспанських голосів (`es_ES-davefx-medium`, `es_ES-sharvard-medium`)
-- **Ollama** (`http://localhost:11434`) + автозавантаження й тюнінг моделей:
-  - `langlab-chat` (`hf.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M`, `num_thread=6`)
-  - `langlab-embed` (`hf.co/nomic-ai/nomic-embed-text-v1.5-GGUF:Q4_K_M`, 768-dim, `num_thread=6`)
-- **EF Core Migrator**, **Content Importer** (93 ілюстровані уроки A1/A2/B1), **LangLab API + Angular SPA** (`http://localhost:5080`)
+[Інструкція запуску](../infrastructure/local/README.md) описує налаштування нового стека й підключення наявних томів. Для першого запуску нової БД виконайте `./infrastructure/local/up.ps1 -Initialize -ImportContent`. Для оновлення без повторної публікації матеріалів виконайте `./infrastructure/local/up.ps1`. Pulumi зчитує налаштування з `.env` і передає значення з `infrastructure/local/secrets` у `/run/secrets` під час створення контейнера.
 
-### Варіант A — Запуск через Docker Compose
-```powershell
-# 1. Ініціалізувати плейсхолдери секретів (одноразово)
-.\infrastructure\scripts\configure-local-secrets.ps1 -InitOnly
-
-# 2. Підняти повний локальний стек (інфраструктура + міграції + імпорт курсів + додаток)
-docker compose --profile full up -d --build
-
-# 3. Перевірити готовність
-Invoke-RestMethod http://localhost:5080/health/ready
-```
-
-### Варіант B — Запуск через Pulumi for Docker (`.NET 11`)
-```powershell
-Set-Location infrastructure\pulumi-docker
-$env:PULUMI_CONFIG_PASSPHRASE = "langlab-local-dev"
-pulumi login --local
-pulumi stack select local --create
-pulumi up
-```
-> Усі зовнішні секрети (Google OIDC, Google Translation, Stripe) монтуються в контейнер виключно як read-only Docker Secrets (`/run/secrets/*`, `AddDockerSecrets()`) і ніколи не комітяться в git.
+[Локальні перевірки CI](../infrastructure/ci/README.md) запускаються ізольовано і не потребують доступу до БД розробника.
 
 ---
 
@@ -49,7 +22,7 @@ pulumi up
 ### 2.1. Активація Card, Apple Pay та Google Pay у Sandbox / Production
 LangLab підтримує **Stripe Embedded Checkout** на `/pricing` і перехід до Stripe Hosted Checkout. Обидва режими використовують один обробник платежів і підписані події Stripe.
 
-Для вбудованої форми встановіть `Billing:Stripe:PublishableKey` з того самого акаунта й режиму, що й серверний ключ. У Docker Compose передайте `-StripePublishableKey` у локальний скрипт. Для наявного набору файлів один раз виконайте `./infrastructure/scripts/configure-local-secrets.ps1 -InitOnly`, щоб додати порожній файл без зміни попередніх значень. У Pulumi Azure і Docker публічному ключу відповідає параметр `stripePublishableKey`. Без нього й для клієнтів, які не запитують вбудовану форму, зберігається Hosted Checkout.
+Для вбудованої форми встановіть `Billing:Stripe:PublishableKey` з того самого акаунта й режиму, що й серверний ключ. Для локального стека передайте `-StripePublishableKey` у локальний скрипт. Для наявного набору файлів один раз виконайте `./infrastructure/scripts/configure-local-secrets.ps1 -InitOnly`, щоб додати порожній файл без зміни попередніх значень. У Pulumi Azure публічному ключу відповідає параметр `stripePublishableKey`. Без нього й для клієнтів, які не запитують вбудовану форму, зберігається Hosted Checkout.
 
 Клієнт читає `embeddedCheckoutEnabled` з `GET /api/billing/status`. Якщо опцію ввімкнено, він передає `embedded=true` і поточну тему через `darkMode` у `POST /api/billing/checkout`. API створює [сесію Stripe](https://docs.stripe.com/api/checkout/sessions/create) з `ui_mode=embedded_page`, `redirect_on_completion=if_required` та локальним `return_url`. Фон, колір кнопки, заокруглення й шрифт задаються для окремої сесії. Stripe керує полями картки й може відкривати сторінку платіжного провайдера для додаткового підтвердження.
 
@@ -95,7 +68,10 @@ LangLab підтримує **Stripe Embedded Checkout** на `/pricing` і пе�
 
 Ціну Team узгоджують окремо. Вкажіть адресу для звернень у `Billing__TeamContactEmail` (типово `teams@langlab.eu`). Checkout приймає Pro та Ultra. Щомісячні квоти окремого агента задають `Ai__DefaultMonthlyTokenLimit` для Pro, `Ai__UltraMonthlyTokenLimit` для Ultra та `Ai__TeamMonthlyTokenLimit` для власника Team. Учасники зберігають власні квоти. Див. [правила тарифів](architecture/README.md#plan-policy).
 
-#### Локально (Docker Compose + Pulumi Docker + Stripe CLI)
+#### Локально (Pulumi Docker + Stripe CLI)
+
+Укажіть `Billing__Provider=Stripe` у локальному `.env`. Для Sandbox використовуйте лише тестові ключі.
+
 1. Авторизуйся у Stripe CLI: `stripe login`
 2. Запиши ключі в локальні секрети (автоматично зчитує `whsec_...` зі Stripe CLI):
    ```powershell
@@ -103,7 +79,7 @@ LangLab підтримує **Stripe Embedded Checkout** на `/pricing` і пе�
      -StripeSecretKey "sk_test_<твій-ключ>" `
      -StripePublishableKey "pk_test_<публічний-ключ>" `
      -UseStripeCli
-   docker compose -f infrastructure/local/docker-compose.yml --profile full up -d --build app
+   ./infrastructure/local/up.ps1
    ```
 3. Запусти локальне пересилання подій. У PowerShell візьми весь список `--events` в одинарні лапки, щоб CLI отримав один аргумент.
    ```powershell
@@ -161,7 +137,7 @@ LangLab підтримує **Stripe Embedded Checkout** на `/pricing` і пе�
 .\infrastructure\scripts\configure-local-secrets.ps1 `
   -GoogleClientId "<client-id>.apps.googleusercontent.com" `
   -GoogleClientSecret "GOCSPX-<secret>"
-docker restart langlab-app
+./infrastructure/local/up.ps1
 ```
 Перевірка:
 - `GET http://localhost:5080/api/auth/oidc/providers` → `google: { enabledByFlag: true, configured: true, ready: true }`
@@ -186,7 +162,7 @@ LangLab використовує **Cloud Translation API v3** виключно �
 .\infrastructure\scripts\configure-local-secrets.ps1 `
   -GoogleTranslationProject "<gcp-project-id>" `
   -GoogleServiceAccountPath "C:\path\to\google-translate-sa.json"
-docker restart langlab-app
+./infrastructure/local/up.ps1
 ```
 **У хмарі (Pulumi):**
 ```powershell

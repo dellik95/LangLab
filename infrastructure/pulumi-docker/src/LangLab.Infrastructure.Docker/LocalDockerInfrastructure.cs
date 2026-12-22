@@ -4,552 +4,214 @@ using Pulumi.Docker.Inputs;
 
 namespace LangLab.Infrastructure.Docker;
 
-public static class LocalDockerInfrastructure
+internal sealed class LocalDockerInfrastructure
 {
-    private const string AzuriteAccountKey =
-        "Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==";
+    private readonly LocalDockerSettings settings = new();
+    private readonly Network network;
 
-    public static IDictionary<string, object?> Deploy()
+    private LocalDockerInfrastructure()
     {
-        var cfg = new LocalDockerSettings(new Pulumi.Config());
-        var repoRoot = ResolveRepositoryRoot();
+        network = new Network("network", new NetworkArgs { Name = $"{settings.Prefix}-net", Driver = "bridge" });
+    }
 
-        // 1. Dedicated bridge network & persistent volumes (SQL, Redis, Azurite, Piper TTS, Ollama AI+Embeddings)
-        var network = new Network($"{cfg.Prefix}-net", new NetworkArgs
+    internal static IDictionary<string, object?> Deploy() => new LocalDockerInfrastructure().Run();
+
+    private IDictionary<string, object?> Run()
+    {
+        var sql = Service("sqlserver", new ContainerArgs
         {
-            Name = $"{cfg.Prefix}-net",
-            Driver = "bridge"
+            Image = Image("SQL"), DestroyGraceSeconds = 120, Ports = { Port(1433, settings.SqlPort) },
+            Volumes = { Storage("sql-data", "/var/opt/mssql") },
+            Envs = { "ACCEPT_EULA=Y", "MSSQL_PID=Developer", settings.SqlSaPassword.Apply(p => $"MSSQL_SA_PASSWORD={p}") },
+            Healthcheck = Health("CMD-SHELL", """SQLCMDPASSWORD="$MSSQL_SA_PASSWORD" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -Q "SELECT 1" """)
         });
-
-        var sqlVolume = new Volume($"{cfg.Prefix}-sql-data", new VolumeArgs { Name = $"{cfg.Prefix}-sql-data" });
-        var redisVolume = new Volume($"{cfg.Prefix}-redis-data", new VolumeArgs { Name = $"{cfg.Prefix}-redis-data" });
-        var blobVolume = new Volume($"{cfg.Prefix}-speech-blobs", new VolumeArgs { Name = $"{cfg.Prefix}-speech-blobs" });
-        var ttsVolume = new Volume($"{cfg.Prefix}-tts-models", new VolumeArgs { Name = $"{cfg.Prefix}-tts-models" });
-        var ollamaVolume = new Volume($"{cfg.Prefix}-ollama-models", new VolumeArgs { Name = $"{cfg.Prefix}-ollama-models" });
-
-        // 2. Pull backing service images
-        var sqlImage = new RemoteImage("sqlserver-image", new RemoteImageArgs
+        var redis = Service("redis", new ContainerArgs
         {
-            Name = "mcr.microsoft.com/mssql/server:2022-latest",
-            KeepLocally = true
-        });
-
-        var redisImage = new RemoteImage("redis-image", new RemoteImageArgs
-        {
-            Name = "redis:7-alpine",
-            KeepLocally = true
-        });
-
-        var azuriteImage = new RemoteImage("azurite-image", new RemoteImageArgs
-        {
-            Name = "mcr.microsoft.com/azure-storage/azurite:3.35.0",
-            KeepLocally = true
-        });
-
-        var mailpitImage = new RemoteImage("mailpit-image", new RemoteImageArgs
-        {
-            Name = "axllent/mailpit:latest",
-            KeepLocally = true
-        });
-
-        // 3. Core backing containers
-        var sqlContainer = new Container("sqlserver", new ContainerArgs
-        {
-            Name = $"{cfg.Prefix}-sqlserver",
-            Image = sqlImage.ImageId,
-            Restart = "unless-stopped",
-            Envs =
-            {
-                "ACCEPT_EULA=Y",
-                "MSSQL_PID=Developer",
-                cfg.SqlSaPassword.Apply(pwd => $"MSSQL_SA_PASSWORD={pwd}")
-            },
-            Ports =
-            {
-                new ContainerPortArgs { Internal = 1433, External = cfg.SqlPort }
-            },
-            Volumes =
-            {
-                new ContainerVolumeArgs { VolumeName = sqlVolume.Name, ContainerPath = "/var/opt/mssql" }
-            },
-            NetworksAdvanced =
-            {
-                new ContainerNetworksAdvancedArgs { Name = network.Name, Aliases = { "sqlserver" } }
-            },
-            Healthcheck = new ContainerHealthcheckArgs
-            {
-                Tests =
-                {
-                    "CMD-SHELL",
-                    "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$MSSQL_SA_PASSWORD\" -C -Q \"SELECT 1\" || /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P \"$MSSQL_SA_PASSWORD\" -Q \"SELECT 1\""
-                },
-                Interval = "5s",
-                Timeout = "5s",
-                Retries = 25,
-                StartPeriod = "15s"
-            }
-        });
-
-        var redisContainer = new Container("redis", new ContainerArgs
-        {
-            Name = $"{cfg.Prefix}-redis",
-            Image = redisImage.ImageId,
-            Restart = "unless-stopped",
+            Image = Image("REDIS"), Ports = { Port(6379, settings.RedisPort) },
             Command = { "redis-server", "--appendonly", "yes" },
-            Ports =
-            {
-                new ContainerPortArgs { Internal = 6379, External = cfg.RedisPort }
-            },
-            Volumes =
-            {
-                new ContainerVolumeArgs { VolumeName = redisVolume.Name, ContainerPath = "/data" }
-            },
-            NetworksAdvanced =
-            {
-                new ContainerNetworksAdvancedArgs { Name = network.Name, Aliases = { "redis" } }
-            },
-            Healthcheck = new ContainerHealthcheckArgs
-            {
-                Tests = { "CMD", "redis-cli", "ping" },
-                Interval = "5s",
-                Timeout = "3s",
-                Retries = 10
-            }
+            Volumes = { Storage("redis-data", "/data") }, Healthcheck = Health("CMD", "redis-cli", "ping")
         });
-
-        var azuriteContainer = new Container("azurite", new ContainerArgs
+        var blobs = Service("azurite", new ContainerArgs
         {
-            Name = $"{cfg.Prefix}-azurite",
-            Image = azuriteImage.ImageId,
-            Restart = "unless-stopped",
+            Image = Image("AZURITE"), Ports = { Port(10000, settings.AzuritePort) },
             Command = { "azurite-blob", "--blobHost", "0.0.0.0", "--location", "/data" },
-            Ports =
-            {
-                new ContainerPortArgs { Internal = 10000, External = cfg.AzuritePort, Ip = "127.0.0.1" }
-            },
-            Volumes =
-            {
-                new ContainerVolumeArgs { VolumeName = blobVolume.Name, ContainerPath = "/data" }
-            },
-            NetworksAdvanced =
-            {
-                new ContainerNetworksAdvancedArgs { Name = network.Name, Aliases = { "azurite" } }
-            },
-            Healthcheck = new ContainerHealthcheckArgs
-            {
-                Tests =
-                {
-                    "CMD",
-                    "node",
-                    "-e",
-                    "const net=require('net');const s=net.connect(10000,'127.0.0.1',()=>{s.end();process.exit(0)});s.on('error',()=>process.exit(1));"
-                },
-                Interval = "5s",
-                Timeout = "3s",
-                Retries = 10
-            }
+            Volumes = { Storage("speech-blobs", "/data") },
+            Healthcheck = Health("CMD", "node", "-e",
+                "require('net').connect(10000,'127.0.0.1',()=>process.exit(0)).on('error',()=>process.exit(1))")
         });
-
-        var mailpitContainer = new Container("mailpit", new ContainerArgs
+        var mail = Service("mailpit", new ContainerArgs
         {
-            Name = $"{cfg.Prefix}-mailpit",
-            Image = mailpitImage.ImageId,
-            Restart = "unless-stopped",
-            Ports =
-            {
-                new ContainerPortArgs { Internal = 1025, External = cfg.MailpitSmtpPort },
-                new ContainerPortArgs { Internal = 8025, External = cfg.MailpitUiPort }
-            },
-            NetworksAdvanced =
-            {
-                new ContainerNetworksAdvancedArgs { Name = network.Name, Aliases = { "mailpit" } }
-            },
+            Image = Image("MAILPIT"), Ports = { Port(1025, settings.MailpitSmtpPort), Port(8025, settings.MailpitUiPort) },
             Healthcheck = new ContainerHealthcheckArgs
             {
                 Tests = { "CMD", "wget", "-qO-", "http://localhost:8025/livez" },
-                Interval = "5s",
-                Timeout = "3s",
-                Retries = 10
+                Interval = "5s", StartInterval = "1s", StartPeriod = "15s", Timeout = "5s", Retries = 25
             }
         });
-
-        // 4. Local Piper Neural TTS + Voice Model Pre-loader
-        Container? ttsInitContainer = null;
-        if (cfg.EnableTts)
+        var tts = Service("tts", new ContainerArgs
         {
-            var ttsImage = new RemoteImage("tts-image", new RemoteImageArgs
-            {
-                Name = "kamilkrawiec/piper-openai-tts:latest",
-                KeepLocally = true
-            });
-
-            var curlImage = new RemoteImage("curl-image", new RemoteImageArgs
-            {
-                Name = "curlimages/curl:8.12.1",
-                KeepLocally = true
-            });
-
-            var ttsContainer = new Container("tts", new ContainerArgs
-            {
-                Name = $"{cfg.Prefix}-tts",
-                Image = ttsImage.ImageId,
-                Restart = "unless-stopped",
-                Envs =
-                {
-                    cfg.TtsApiKey.Apply(k => $"API_KEY={k}")
-                },
-                Ports =
-                {
-                    new ContainerPortArgs { Internal = 5000, External = cfg.TtsPort }
-                },
-                Volumes =
-                {
-                    new ContainerVolumeArgs { VolumeName = ttsVolume.Name, ContainerPath = "/data" }
-                },
-                NetworksAdvanced =
-                {
-                    new ContainerNetworksAdvancedArgs { Name = network.Name, Aliases = { "tts" } }
-                },
-                Healthcheck = new ContainerHealthcheckArgs
-                {
-                    Tests = { "CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:5000/healthz')\"" },
-                    Interval = "10s",
-                    Timeout = "5s",
-                    Retries = 10
-                }
-            });
-
-            ttsInitContainer = new Container("tts-init", new ContainerArgs
-            {
-                Name = $"{cfg.Prefix}-tts-init",
-                Image = curlImage.ImageId,
-                MustRun = false,
-                Attach = true,
-                Logs = true,
-                Wait = false,
-                Entrypoints = { "/bin/sh", "-c" },
-                Command =
-                {
-                    "for i in $(seq 1 20); do curl -fsS http://tts:5000/healthz && break; sleep 2; done; " +
-                    "for voice in $TTS_VOICES; do " +
-                    "echo \"Pre-warming Piper TTS voice: $voice...\"; " +
-                    "curl -fsS -X POST http://tts:5000/v1/audio/speech " +
-                    "-H \"Authorization: Bearer $TTS_API_KEY\" " +
-                    "-H \"Content-Type: application/json\" " +
-                    "-d \"{\\\"model\\\":\\\"$voice\\\",\\\"voice\\\":\\\"$voice\\\",\\\"input\\\":\\\"Hola\\\",\\\"response_format\\\":\\\"mp3\\\"}\" -o /dev/null || exit 1; " +
-                    "done"
-                },
-                Envs =
-                {
-                    cfg.TtsApiKey.Apply(k => $"TTS_API_KEY={k}"),
-                    $"TTS_VOICES={cfg.TtsPreloadVoices}"
-                },
-                NetworksAdvanced =
-                {
-                    new ContainerNetworksAdvancedArgs { Name = network.Name }
-                }
-            }, new CustomResourceOptions { DependsOn = { ttsContainer } });
-        }
-
-        // 5. Local Ollama AI Chat LLM + Embedding Model Server & Model Puller
-        Container? ollamaInitContainer = null;
-        if (cfg.EnableOllama)
+            Image = Image("TTS"), Ports = { Port(5000, settings.TtsPort) },
+            Volumes = { Storage("tts-models", "/data") },
+            Envs = { settings.TtsApiKey.Apply(k => $"API_KEY={k}") },
+            Healthcheck = Health("CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/healthz')")
+        });
+        var ollama = Service("ollama", new ContainerArgs
         {
-            var ollamaImage = new RemoteImage("ollama-image", new RemoteImageArgs
-            {
-                Name = "ollama/ollama:latest",
-                KeepLocally = true
-            });
-
-            var ollamaContainer = new Container("ollama", new ContainerArgs
-            {
-                Name = $"{cfg.Prefix}-ollama",
-                Image = ollamaImage.ImageId,
-                Restart = "unless-stopped",
-                Envs = { "OLLAMA_KEEP_ALIVE=30m" },
-                Ports =
-                {
-                    new ContainerPortArgs { Internal = 11434, External = cfg.OllamaPort }
-                },
-                Volumes =
-                {
-                    new ContainerVolumeArgs { VolumeName = ollamaVolume.Name, ContainerPath = "/root/.ollama" }
-                },
-                NetworksAdvanced =
-                {
-                    new ContainerNetworksAdvancedArgs { Name = network.Name, Aliases = { "ollama" } }
-                },
-                Healthcheck = new ContainerHealthcheckArgs
-                {
-                    Tests = { "CMD", "ollama", "list" },
-                    Interval = "5s",
-                    Timeout = "5s",
-                    Retries = 20,
-                    StartPeriod = "5s"
-                }
-            });
-
-            ollamaInitContainer = new Container("ollama-init", new ContainerArgs
-            {
-                Name = $"{cfg.Prefix}-ollama-init",
-                Image = ollamaImage.ImageId,
-                MustRun = false,
-                Attach = true,
-                Logs = true,
-                Wait = false,
-                Entrypoints = { "/bin/sh", "-c" },
-                Command =
-                {
-                    "for i in $(seq 1 20); do ollama list >/dev/null 2>&1 && break; sleep 2; done; " +
-                    "ollama pull \"$CHAT_MODEL\" && " +
-                    "printf \"FROM %s\\nPARAMETER num_thread %s\\n\" \"$CHAT_MODEL\" \"$NUM_THREAD\" > /tmp/Modelfile.chat && " +
-                    "ollama create langlab-chat -f /tmp/Modelfile.chat && " +
-                    "ollama pull \"$EMBED_MODEL\" && " +
-                    "printf \"FROM %s\\nPARAMETER num_thread %s\\n\" \"$EMBED_MODEL\" \"$NUM_THREAD\" > /tmp/Modelfile.embed && " +
-                    "ollama create langlab-embed -f /tmp/Modelfile.embed && ollama list"
-                },
-                Envs =
-                {
-                    "OLLAMA_HOST=http://ollama:11434",
-                    $"CHAT_MODEL={cfg.OllamaChatModel}",
-                    $"EMBED_MODEL={cfg.OllamaEmbeddingModel}",
-                    "NUM_THREAD=6"
-                },
-                NetworksAdvanced =
-                {
-                    new ContainerNetworksAdvancedArgs { Name = network.Name }
-                }
-            }, new CustomResourceOptions { DependsOn = { ollamaContainer } });
-        }
-
-        // 6. Optional full containerized app stack (migrator -> content-importer -> LangLab API+SPA)
-        var internalSqlConn = cfg.SqlSaPassword.Apply(pwd =>
-            $"Server=sqlserver,1433;Database=LangLab;User Id=sa;Password={pwd};TrustServerCertificate=True;Encrypt=False;");
-        var hostSqlConn = cfg.SqlSaPassword.Apply(pwd =>
-            $"Server=localhost,{cfg.SqlPort};Database=LangLab;User Id=sa;Password={pwd};TrustServerCertificate=True;Encrypt=False;");
-
-        if (cfg.EnableFullApp)
+            Image = Image("OLLAMA"), Ports = { Port(11434, settings.OllamaPort) },
+            Volumes = { Storage("ollama-models", "/root/.ollama") },
+            Envs = { "OLLAMA_KEEP_ALIVE=30m" }, Healthcheck = Health("CMD", "ollama", "list")
+        });
+        var voices = Job("tts-init", new ContainerArgs
         {
-            var toolsDockerfile = Path.Combine(repoRoot, "infrastructure", "local", "Dockerfile.tools");
-            var appDockerfile = Path.Combine(repoRoot, "src", "backend", "LangLab.Api", "Dockerfile");
-
-            var migratorImage = new Image("migrator-image", new ImageArgs
+            Image = Image("CURL"), Entrypoints = { "/bin/sh", "-ec" }, Command = { PreloadVoices },
+            Envs = { settings.TtsApiKey.Apply(k => $"TTS_API_KEY={k}"), $"TTS_VOICES={settings.TtsPreloadVoices}" }
+        }, tts);
+        var models = Job("ollama-init", new ContainerArgs
+        {
+            Image = Image("OLLAMA"), Entrypoints = { "/bin/sh", "-ec" }, Command = { PrepareModels },
+            Envs =
             {
-                ImageName = $"{cfg.Prefix}-migrator:local",
-                SkipPush = true,
-                Build = new DockerBuildArgs
-                {
-                    Context = repoRoot,
-                    Dockerfile = toolsDockerfile,
-                    Target = "migrator"
-                }
-            });
-
-            var importerImage = new Image("importer-image", new ImageArgs
-            {
-                ImageName = $"{cfg.Prefix}-importer:local",
-                SkipPush = true,
-                Build = new DockerBuildArgs
-                {
-                    Context = repoRoot,
-                    Dockerfile = toolsDockerfile,
-                    Target = "importer"
-                }
-            });
-
-            var appImage = new Image("app-image", new ImageArgs
-            {
-                ImageName = $"{cfg.Prefix}-app:local",
-                SkipPush = true,
-                Build = new DockerBuildArgs
-                {
-                    Context = repoRoot,
-                    Dockerfile = appDockerfile
-                }
-            });
-
-            var migratorContainer = new Container("migrator", new ContainerArgs
-            {
-                Name = $"{cfg.Prefix}-migrator",
-                Image = migratorImage.ImageName,
-                MustRun = false,
-                Attach = true,
-                Logs = true,
-                Wait = false,
-                Entrypoints = { "/bin/bash", "-c" },
-                Command =
-                {
-                    "for i in $(seq 1 30); do dotnet /app/LangLab.Migrator.dll && exit 0; echo \"Waiting for SQL Server ($i/30)...\"; sleep 3; done; exit 1"
-                },
-                Envs =
-                {
-                    internalSqlConn.Apply(c => $"ConnectionStrings__DefaultConnection={c}"),
-                    $"BootstrapAdmin__Email={cfg.BootstrapAdminEmail}",
-                    cfg.BootstrapAdminPassword.Apply(p => $"BootstrapAdmin__Password={p}"),
-                    $"BootstrapAdmin__DisplayName={cfg.BootstrapAdminDisplayName}"
-                },
-                NetworksAdvanced =
-                {
-                    new ContainerNetworksAdvancedArgs { Name = network.Name }
-                }
-            }, new CustomResourceOptions { DependsOn = { sqlContainer } });
-
-            const string redisConnection = "ConnectionStrings__Redis=redis:6379";
-            var importerContainer = new Container("content-importer", new ContainerArgs
-            {
-                Name = $"{cfg.Prefix}-content-importer",
-                Image = importerImage.ImageName,
-                MustRun = false,
-                Attach = true,
-                Logs = true,
-                Wait = false,
-                Envs =
-                {
-                    internalSqlConn.Apply(c => $"ConnectionStrings__DefaultConnection={c}"),
-                    redisConnection
-                },
-                NetworksAdvanced =
-                {
-                    new ContainerNetworksAdvancedArgs { Name = network.Name }
-                }
-            }, new CustomResourceOptions { DependsOn = { migratorContainer, redisContainer } });
-
-            var appDeps = new InputList<Resource>
-            {
-                sqlContainer,
-                redisContainer,
-                azuriteContainer,
-                mailpitContainer,
-                importerContainer
-            };
-            if (ttsInitContainer is not null)
-            {
-                appDeps.Add(ttsInitContainer);
+                "OLLAMA_HOST=http://ollama:11434", $"CHAT_MODEL={settings.OllamaChatModel}",
+                $"EMBED_MODEL={settings.OllamaEmbeddingModel}", $"NUM_THREAD={settings.OllamaThreads}"
             }
-            if (ollamaInitContainer is not null)
+        }, ollama);
+
+        var database = settings.SqlSaPassword.Apply(p =>
+            $"ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=LangLab;User Id=sa;Password={p};TrustServerCertificate=True;Encrypt=False;");
+        var migrated = Job("migrator", new ContainerArgs
+        {
+            Image = Image("MIGRATOR"),
+            Envs =
             {
-                appDeps.Add(ollamaInitContainer);
+                database, $"BootstrapAdmin__Email={settings.BootstrapAdminEmail}",
+                settings.BootstrapAdminPassword.Apply(p => $"BootstrapAdmin__Password={p}"),
+                $"BootstrapAdmin__DisplayName={settings.BootstrapAdminDisplayName}"
             }
+        }, sql);
 
-            var appEnvs = new InputList<string>
+        var prepared = settings.ImportContent
+            ? Job("content-importer", new ContainerArgs
             {
-                "ASPNETCORE_ENVIRONMENT=Development",
-                "ASPNETCORE_URLS=http://+:8080",
-                internalSqlConn.Apply(c => $"ConnectionStrings__DefaultConnection={c}"),
-                redisConnection,
-                $"ConnectionStrings__SpeechBlobs=DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey={AzuriteAccountKey};BlobEndpoint=http://azurite:10000/devstoreaccount1;",
-                "Smtp__Host=mailpit",
-                "Smtp__Port=1025",
-                "Smtp__FromEmail=no-reply@langlab.local",
-                "Smtp__FromName=LangLab Local",
-                "Smtp__UseSsl=false",
-                "Jwt__Issuer=https://api.langlab.local",
-                "Jwt__Audience=langlab-web",
-                cfg.JwtSigningKey.Apply(k => $"Jwt__SigningKey={k}"),
-                "Jwt__AccessTokenMinutes=15",
-                "Jwt__RefreshTokenDays=14",
-                $"PublicApp__BaseUrl=http://localhost:{cfg.AppPort}",
-                "Speech__Provider=OpenAiCompatible",
-                "Speech__Endpoint=http://tts:5000/v1/audio/speech",
-                cfg.TtsApiKey.Apply(k => $"Speech__ApiKey={k}"),
-                "Speech__DefaultSpanishVoice=es_ES-davefx-medium",
-                $"Speech__PublicBlobBaseUrl=http://127.0.0.1:{cfg.AzuritePort}",
-                $"Billing__Provider={cfg.BillingProvider}",
-                $"Billing__Stripe__PublishableKey={cfg.StripePublishableKey}"
-            };
+                Image = migrated.Apply(_ => Image("IMPORTER")),
+                Envs = { database, RedisConnection, CatalogPrefix }
+            }, redis)
+            : migrated;
 
-            if (cfg.EnableOllama)
-            {
-                appEnvs.Add("AI__Provider=Ollama");
-                appEnvs.Add("AI__EmbeddingProvider=Ollama");
-                appEnvs.Add("AI__Ollama__Endpoint=http://ollama:11434/v1");
-                appEnvs.Add("Knowledge__Provider=InMemory");
-                appEnvs.Add("Knowledge__CollectionName=knowledge");
-            }
-
-            // External service secrets (Google OIDC, Google Translation, Stripe) mounted as read-only /run/secrets files via Docker uploads
-            var secretUploads = new InputList<ContainerUploadArgs>();
-            void MountSecretFile(string secretFileName, Output<string>? secretValue)
-            {
-                if (secretValue is null) return;
-                secretUploads.Add(new ContainerUploadArgs
-                {
-                    File = $"/run/secrets/{secretFileName}",
-                    Content = secretValue,
-                    Permissions = "0400"
-                });
-            }
-
-            MountSecretFile("Oidc__Google__ClientId", cfg.GoogleOidcClientId);
-            MountSecretFile("Oidc__Google__ClientSecret", cfg.GoogleOidcClientSecret);
-            if (!string.IsNullOrWhiteSpace(cfg.GoogleTranslationProject))
-            {
-                MountSecretFile("Translation__Google__Project", Output.Create(cfg.GoogleTranslationProject));
-            }
-            MountSecretFile("Translation__Google__ServiceAccountJson", cfg.GoogleTranslationServiceAccountJson);
-            MountSecretFile("Billing__Stripe__SecretKey", cfg.StripeSecretKey);
-            MountSecretFile("Billing__Stripe__WebhookSecret", cfg.StripeWebhookSecret);
-
-            _ = new Container("app", new ContainerArgs
-            {
-                Name = $"{cfg.Prefix}-app",
-                Image = appImage.ImageName,
-                Restart = "unless-stopped",
-                Envs = appEnvs,
-                Uploads = secretUploads,
-                Ports =
-                {
-                    new ContainerPortArgs { Internal = 8080, External = cfg.AppPort }
-                },
-                NetworksAdvanced =
-                {
-                    new ContainerNetworksAdvancedArgs { Name = network.Name, Aliases = { "app" } }
-                },
-                Healthcheck = new ContainerHealthcheckArgs
-                {
-                    Tests =
-                    {
-                        "CMD-SHELL",
-                        "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080 && printf \"GET /health/live HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n\" >&3 && grep -q \"200 OK\" <&3'"
-                    },
-                    Interval = "10s",
-                    Timeout = "5s",
-                    Retries = 12,
-                    StartPeriod = "15s"
-                }
-            }, new CustomResourceOptions { DependsOn = appDeps });
-        }
+        Service("app", new ContainerArgs
+        {
+            Image = Output.Tuple(prepared, voices, models).Apply(_ => Image("APP")),
+            Envs = ApplicationEnvironment(database),
+            Uploads = LocalDockerSettings.ServiceSecrets(),
+            Ports = { Port(8080, settings.AppPort) },
+            Healthcheck = Health("CMD-SHELL",
+                "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080 && printf \"GET /health/ready HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n\" >&3 && grep -q \"200 OK\" <&3'")
+        }, sql, redis, blobs, mail, tts, ollama);
 
         return new Dictionary<string, object?>
         {
-            ["networkName"] = network.Name,
-            ["appUrl"] = cfg.EnableFullApp ? $"http://localhost:{cfg.AppPort}" : "disabled (enableFullApp=false)",
-            ["healthLiveUrl"] = cfg.EnableFullApp ? $"http://localhost:{cfg.AppPort}/health/live" : "disabled",
-            ["mailpitUiUrl"] = $"http://localhost:{cfg.MailpitUiPort}",
-            ["azuriteBlobEndpoint"] = $"http://127.0.0.1:{cfg.AzuritePort}/devstoreaccount1",
-            ["ttsEndpoint"] = cfg.EnableTts ? $"http://localhost:{cfg.TtsPort}/v1/audio/speech" : "disabled",
-            ["ttsPreloadVoices"] = cfg.EnableTts ? cfg.TtsPreloadVoices : "disabled",
-            ["ollamaEndpoint"] = cfg.EnableOllama ? $"http://localhost:{cfg.OllamaPort}/v1" : "disabled",
-            ["ollamaChatModel"] = cfg.EnableOllama ? cfg.OllamaChatModel : "disabled",
-            ["ollamaEmbeddingModel"] = cfg.EnableOllama ? cfg.OllamaEmbeddingModel : "disabled",
-            ["redisConnectionString"] = $"localhost:{cfg.RedisPort}",
-            ["sqlConnectionString"] = Output.CreateSecret(hostSqlConn)
+            ["appUrl"] = $"http://localhost:{settings.AppPort}",
+            ["mailpitUiUrl"] = $"http://localhost:{settings.MailpitUiPort}",
+            ["networkName"] = network.Name
         };
     }
 
-    private static string ResolveRepositoryRoot()
-    {
-        var dir = new DirectoryInfo(Directory.GetCurrentDirectory());
-        while (dir is not null)
-        {
-            if (File.Exists(Path.Combine(dir.FullName, "docker-compose.yml")) &&
-                Directory.Exists(Path.Combine(dir.FullName, "src", "backend")))
-            {
-                return dir.FullName;
-            }
-            dir = dir.Parent;
-        }
+    private const string AzuriteAccountKey =
+        "Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==";
 
-        throw new DirectoryNotFoundException("Could not locate LangLab repository root (expected docker-compose.yml and src/backend).");
+    private const string RedisConnection = "ConnectionStrings__Redis=redis:6379";
+    private static string CatalogPrefix => $"CatalogCache__Prefix={LocalDockerSettings.Read("CatalogCache__Prefix") ?? "langlab:content:v2"}";
+
+    private InputList<string> ApplicationEnvironment(Output<string> database)
+    {
+        var env = new InputList<string>
+        {
+            "ASPNETCORE_ENVIRONMENT=Development", "ASPNETCORE_URLS=http://+:8080",
+            database, RedisConnection, CatalogPrefix,
+            $"PublicApp__BaseUrl=http://localhost:{settings.AppPort}",
+            "Smtp__Host=mailpit", "Smtp__Port=1025", "Smtp__UseSsl=false",
+            settings.JwtSigningKey.Apply(k => $"Jwt__SigningKey={k}"),
+            $"ConnectionStrings__SpeechBlobs=DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey={AzuriteAccountKey};BlobEndpoint=http://azurite:10000/devstoreaccount1;",
+            "Speech__Endpoint=http://tts:5000/v1/audio/speech", settings.TtsApiKey.Apply(k => $"Speech__ApiKey={k}"),
+            $"Speech__PublicBlobBaseUrl=http://127.0.0.1:{settings.AzuritePort}",
+            $"AI__Provider={LocalDockerSettings.Read("AI__Provider") ?? "Ollama"}",
+            $"AI__EmbeddingProvider={LocalDockerSettings.Read("AI__EmbeddingProvider") ?? "Ollama"}",
+            $"AI__Ollama__Endpoint={LocalDockerSettings.Read("AI__Ollama__Endpoint") ?? "http://ollama:11434/v1"}",
+            $"Knowledge__Provider={LocalDockerSettings.Read("Knowledge__Provider") ?? "InMemory"}",
+            $"Billing__Provider={LocalDockerSettings.Read("Billing__Provider") ?? "Disabled"}"
+        };
+        string[] optional =
+        [
+            "Smtp__FromEmail", "Smtp__FromName", "Jwt__Issuer", "Jwt__Audience", "Jwt__AccessTokenMinutes",
+            "Jwt__RefreshTokenDays", "Speech__Provider", "Speech__DefaultSpanishVoice", "Knowledge__CollectionName",
+            "AI__Timeout", "AI__Retry__MaxRetries", "AI__Retry__BaseDelayMs", "AI__Retry__MaxDelayMs", "AI__Retry__JitterFactor",
+            "AI__Ollama__Model", "AI__Ollama__EmbeddingModel", "AI__Ollama__EmbeddingDimensions",
+            "AI__OpenAI__Endpoint", "AI__OpenAI__Model", "AI__OpenAI__Region", "AI__OpenAI__EmbeddingModel", "AI__OpenAI__EmbeddingDimensions",
+            "AI__AzureAI__Endpoint", "AI__AzureAI__Model", "AI__AzureAI__Region", "AI__AzureAI__EmbeddingModel", "AI__AzureAI__EmbeddingDimensions"
+        ];
+        foreach (var key in optional)
+            if (LocalDockerSettings.Read(key) is { } value) env.Add($"{key}={value}");
+        return env;
     }
+
+    private static string Image(string key) => LocalDockerSettings.Required($"LANGLAB_IMAGE_{key}");
+
+    private ContainerVolumeArgs Storage(string name, string path)
+    {
+        var volume = settings.ExistingVolumePrefix is { } prefix
+            ? Volume.Get(name, $"{prefix}-{name}")
+            : new Volume(name, new VolumeArgs { Name = $"{settings.Prefix}-{name}" }, new CustomResourceOptions { Protect = true });
+        return new ContainerVolumeArgs { VolumeName = volume.Name, ContainerPath = path };
+    }
+
+    private static ContainerPortArgs Port(int container, int host) =>
+        new() { Internal = container, External = host, Ip = "127.0.0.1" };
+
+    private static ContainerHealthcheckArgs Health(params string[] command) =>
+        new() { Tests = command, Interval = "5s", Timeout = "5s", Retries = 25, StartPeriod = "15s" };
+
+    private Container Service(string name, ContainerArgs args, params Resource[] dependencies)
+    {
+        args.Restart = "unless-stopped";
+        args.Wait = true;
+        args.WaitTimeout = 180;
+        return Register(name, args, dependencies);
+    }
+
+    private Output<string> Job(string name, ContainerArgs args, params Resource[] dependencies)
+    {
+        args.Attach = true;
+        args.MustRun = false;
+        var job = Register(name, args, dependencies);
+        return job.ExitCode.Apply(code => code == 0 ? name : throw new InvalidOperationException($"{name} exited with code {code}."));
+    }
+
+    private Container Register(string name, ContainerArgs args, Resource[] dependencies)
+    {
+        args.Name = $"{settings.Prefix}-{name}";
+        args.NetworksAdvanced.Add(new ContainerNetworksAdvancedArgs { Name = network.Name, Aliases = { name } });
+        return new Container(name, args, new CustomResourceOptions
+        {
+            DependsOn = dependencies,
+            DeleteBeforeReplace = true,
+            AdditionalSecretOutputs = { "envs", "uploads" }
+        });
+    }
+
+    private const string PreloadVoices = """
+        for voice in $TTS_VOICES; do
+          curl -fsS http://tts:5000/v1/audio/speech -H "Authorization: Bearer $TTS_API_KEY" \
+            -H "Content-Type: application/json" \
+            -d "{\"model\":\"$voice\",\"voice\":\"$voice\",\"input\":\"Hola\",\"response_format\":\"mp3\"}" -o /dev/null
+        done
+        """;
+
+    private const string PrepareModels = """
+        prepare() {
+          ollama show "$1" >/dev/null 2>&1 || ollama pull "$1"
+          printf "FROM %s\nPARAMETER num_thread %s\n" "$1" "$NUM_THREAD" > /tmp/Modelfile
+          ollama create "$2" -f /tmp/Modelfile
+        }
+        prepare "$CHAT_MODEL" langlab-chat
+        prepare "$EMBED_MODEL" langlab-embed
+        """;
 }

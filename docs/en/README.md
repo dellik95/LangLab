@@ -9,7 +9,7 @@
 ## Documentation Map
 
 ### 1. Core Technical Guides
-- [Getting Started & Local Development](getting-started.md) — prerequisites, Docker Compose (`SQL Server`, `Redis`, `Mailpit`, `Piper TTS`), `.env`, `LangLab.Migrator`, `ContentImporter`, running API + SPA, test commands & troubleshooting.
+- [Getting Started & Local Development](getting-started.md) — prerequisites, Pulumi for Docker (`SQL Server`, `Redis`, `Mailpit`, `Piper TTS`), `.env`, `LangLab.Migrator`, `ContentImporter`, running API + SPA, test commands & troubleshooting.
 - [System Architecture Overview](architecture.md) — system context, 4 isolated domain modules, Clean Architecture layers & `NetArchTest` rules.
 - [Backend Technical Reference (.NET 11)](backend.md) — 28-project structure, `BuildingBlocks`, 4 `DbContext`s & SQL schemas, middleware/filters pipeline, complete 36-group API endpoint map, `AgentRunner` AI gateway, 2-tier TTS cache, background workers & CLI tools.
 - [Frontend Technical Reference (Angular 22.3)](frontend.md) — 3 shells with per-route lazy loading (75 chunks), HTTP interceptor chain & 401 silent refresh sequence, `extractApiError`, Signals stores, Day/Night design system, PWA & automatic offline cache (`IndexedDB`).

@@ -4,40 +4,36 @@ AI-powered multi-language learning platform (launching with Spanish `es`, with U
 
 ## Quick Start (Local Development)
 
-### Prerequisites
-- [.NET 11 SDK](https://dotnet.microsoft.com/)
-- [Node.js 22+](https://nodejs.org/) & npm
-- [Docker Desktop / Rancher Desktop](https://www.docker.com/)
+Install PowerShell 7.4+, .NET 11, Docker with Linux containers, Pulumi 3 and Node.js 24.
 
-### 1. Start Infrastructure & Apply Migrations
+### Desktop deployment
+
+For a fresh workspace, copy `.env.example` to `.env` and set your development credentials. For an existing database, follow the [volume adoption instructions](infrastructure/local/README.md) first.
+
 ```powershell
-Copy-Item .env.example .env
+# New database only
+./infrastructure/local/up.ps1 -Initialize -ImportContent
+
+# Normal updates
 ./infrastructure/local/up.ps1
 ```
-This starts **SQL Server** (`localhost,14333`, persistent volume `langlab-sql-data`), **Redis** (`localhost:63799`), and **Mailpit** (`http://localhost:8025` for local activation & password-reset emails), then applies EF Core migrations via `LangLab.Migrator`.
 
-### 2. Run Backend API (.NET 11)
+Open [LangLab](http://localhost:5080) or [Mailpit](http://localhost:8025).
+
+### Local CI
+
 ```powershell
-dotnet run --project src/backend/LangLab.Api --urls http://localhost:5080
+pwsh -File infrastructure/ci/run.ps1
 ```
-- Liveness: `GET http://localhost:5080/health/live`
-- Readiness: `GET http://localhost:5080/health/ready`
-- OpenAPI: `GET http://localhost:5080/openapi/v1.json`
 
-### 3. Run Frontend SPA (Angular + Tailwind CSS v4)
-```powershell
-cd src/frontend/langlab-web
-npm ci
-npm start
-```
-Open `http://localhost:4200` (proxies `/api`, `/health`, and `/hubs` to `http://localhost:5080`).
+Use `-Job infrastructure`, `backend`, `frontend` or `stack` for a subset. See the [CI guide](infrastructure/ci/README.md) for prerequisites and manual GitHub dispatch.
 
-### 4. Build & Test Commands
+### Individual build and test commands
 ```powershell
 # Backend (Release build + unit, contract, architecture, and SQL Testcontainers tests)
 dotnet restore src/backend/LangLab.slnx
 dotnet build src/backend/LangLab.slnx -c Release
-dotnet test src/backend/LangLab.slnx -c Release
+dotnet test src/backend/LangLab.slnx -c Release --filter "LiveProvider!=Required"
 
 # EF Core migrations (always generated via dotnet-ef tool — never hand-edited)
 dotnet tool restore

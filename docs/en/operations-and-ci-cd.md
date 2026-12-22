@@ -10,16 +10,16 @@ This document explains how **LangLab** is built, verified, containerized, and de
 
 | Workflow | Trigger | Pipeline Steps |
 |---|---|---|
-| **[`ci.yml`](../../.github/workflows/ci.yml)** | `push` & `pull_request` to `develop` and `main` | 1) **Backend (.NET 11) + Migrations**: Release build (warnings as errors), 175 unit/contract/API/architecture tests, real `LangLab.Migrator` execution against SQL Server 2022.<br>2) **Frontend (Angular 22.3) + i18n**: Node 24, `npm ci`, `npm run i18n:check`, `npm run build`, `npm test -- --watch=false`.<br>3) **Verify Docker image**: `docker/build-push-action@v7` + Buildx GHA layer cache for the unified API+SPA image. |
+| **[`ci.yml`](../../.github/workflows/ci.yml)** | Manual `workflow_dispatch` | [Local CI](../../infrastructure/ci/README.md) runs the same .NET, Pulumi, Angular, Docker and browser checks. |
 | **[`cd.yml`](../../.github/workflows/cd.yml)** | Manual `workflow_dispatch` from `main` or `develop` (`dev` / `staging` / `prod`, `up` / `preview`) | Azure OIDC login → Docker build & push (`ghcr.io` or ACR) → `pulumi preview` (read-only) or `pulumi up` (Azure Blob state) → temporary Azure SQL firewall rule (`trap cleanup EXIT`) + `LangLab.Migrator` (3 retries for Serverless resume) → post-deploy smoke checks (`/health/live`, `/health/ready`, `/api/languages`, `/`). |
 | **[`a11y.yml`](../../.github/workflows/a11y.yml)** | Manual `workflow_dispatch` | Builds Angular into `wwwroot`, starts SQL Server 2022 + `LangLab.Migrator` + live `LangLab.Api`, polls `/health/ready`, and runs Playwright WCAG 2.1 AA `axe-core` audit across public & authenticated routes. |
 
 ```mermaid
 flowchart LR
-    PR["PR -> develop"]
-    CI_BE["CI: Backend .NET 11\nBuild + 175 Tests + Migrator"]
-    CI_FE["CI: Frontend Angular 22\ni18n + Build + 53 Vitest"]
-    CI_DK["CI: Docker Buildx\nMonolith Image + GHA Cache"]
+    PR["Local CI / manual dispatch"]
+    CI_BE["CI: Backend .NET 11\nBuild + tests"]
+    CI_FE["CI: Frontend Angular 22\ni18n + Build + Vitest"]
+    CI_DK["CI: Docker\nMigrations + API + SPA + Playwright"]
     MergeDev["Merge to develop"]
     CD_Build["CD: Push Image\nghcr.io/dellik95/langlab-api"]
     CD_Pulumi["CD: Pulumi up\nAzure Container App + SQL + KV"]
@@ -28,7 +28,7 @@ flowchart LR
 
     PR --> CI_BE --> CI_DK
     PR --> CI_FE --> CI_DK
-    CI_DK --> MergeDev --> CD_Build --> CD_Pulumi --> CD_Mig --> CD_Smoke
+    CI_DK --> MergeDev --> Manual["Manual CD"] --> CD_Build --> CD_Pulumi --> CD_Mig --> CD_Smoke
 ```
 
 ---
