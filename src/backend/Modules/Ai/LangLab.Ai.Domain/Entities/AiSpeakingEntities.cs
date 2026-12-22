@@ -23,7 +23,8 @@ public sealed class SpeechAttempt
     public string Transcript { get; private set; } = string.Empty;
     public int OverallScore { get; private set; }
     public int AccuracyScore { get; private set; }
-    public int FluencyScore { get; private set; }
+    public bool HasSpeechAnalysis { get; private set; }
+    public int? FluencyScore { get; private set; }
     public string SummaryFeedback { get; private set; } = string.Empty;
     public string FeedbackJson { get; private set; } = "[]";
     public SpeechAttemptStatus Status { get; private set; }
@@ -49,7 +50,7 @@ public sealed class SpeechAttempt
         string transcript,
         int overallScore,
         int accuracyScore,
-        int fluencyScore,
+        int? fluencyScore,
         string summaryFeedback,
         string feedbackJson,
         string promptVersion,
@@ -72,7 +73,8 @@ public sealed class SpeechAttempt
             Transcript = transcript.Trim(),
             OverallScore = Math.Clamp(overallScore, 0, 100),
             AccuracyScore = Math.Clamp(accuracyScore, 0, 100),
-            FluencyScore = Math.Clamp(fluencyScore, 0, 100),
+            HasSpeechAnalysis = audioData is { Length: > 0 },
+            FluencyScore = fluencyScore.HasValue ? Math.Clamp(fluencyScore.Value, 0, 100) : null,
             SummaryFeedback = summaryFeedback.Trim(),
             FeedbackJson = string.IsNullOrWhiteSpace(feedbackJson) ? "[]" : feedbackJson,
             Status = audioData is { Length: > 0 } ? SpeechAttemptStatus.Completed : SpeechAttemptStatus.AudioDeleted,

@@ -16,7 +16,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261218092255_ProtectActiveKnowledgePositions";
+    public override string LastMigrationId => "20261222163931_TrackTranslationBudgetsAndSpeechAnalysis";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -971,8 +971,11 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
-                b.Property<int>("FluencyScore")
+                b.Property<int?>("FluencyScore")
                     .HasColumnType("int");
+
+                b.Property<bool>("HasSpeechAnalysis")
+                    .HasColumnType("bit");
 
                 b.Property<string>("InstructionLocale")
                     .IsRequired()
@@ -1204,9 +1207,14 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<Guid?>("UserId")
+                    .HasColumnType("uniqueidentifier");
+
                 b.HasKey("Id");
 
                 b.HasIndex("Provider", "StartedAtUtc");
+
+                b.HasIndex("UserId", "StartedAtUtc");
 
                 b.ToTable("TranslationAttempt", "ai");
             });

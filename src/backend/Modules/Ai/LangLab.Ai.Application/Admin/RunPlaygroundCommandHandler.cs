@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Text.Json;
 using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Application.Prompts;
+using LangLab.Ai.Application.Gateway;
 using LangLab.Ai.Application.Safety;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Entities;
@@ -14,7 +15,8 @@ public sealed class RunPlaygroundCommandHandler(
     IAdminAiRepository repository,
     IAiChatProvider provider,
     IAiContentModerator moderator,
-    PromptTemplateRenderer promptRenderer)
+    PromptTemplateRenderer promptRenderer,
+    IAiGatewayOptions options)
 {
     private const decimal UsdToEurRate = 0.92m;
 
@@ -49,7 +51,8 @@ public sealed class RunPlaygroundCommandHandler(
             ? request.SystemPromptTemplate
             : version?.SystemPromptTemplate ?? string.Empty;
         var overridesJson = request.LanguageOverridesJson ?? version?.LanguageOverridesJson ?? "{}";
-        var model = !string.IsNullOrWhiteSpace(request.Model) ? request.Model.Trim() : version?.Model ?? "gpt-4.1-nano";
+        var runtime = version is null ? null : options.Resolve(version);
+        var model = options.ResolveEffectiveModel(string.IsNullOrWhiteSpace(request.Model) ? runtime?.Model : request.Model);
         var temperature = request.Temperature ?? version?.Temperature ?? AgentGenerationLimits.DefaultTemperature;
         var maxOutputTokens = request.MaxOutputTokens ?? version?.MaxOutputTokens ?? AgentGenerationLimits.DefaultOutputTokens;
 
@@ -117,12 +120,7 @@ public sealed class RunPlaygroundCommandHandler(
         var outputModeration = await moderator.ModerateOutputAsync(response.RawContent, instructionLocale, cancellationToken);
         var leakDetected = PromptInjectionGuard.ContainsSystemPromptLeak(response.RawContent);
 
-        var inputPrice = version?.InputPricePer1kTokensUsd ?? 0.00010m;
-        var outputPrice = version?.OutputPricePer1kTokensUsd ?? 0.00040m;
-        var costUsd = Math.Round(
-            ((response.InputTokens / 1000m) * inputPrice) + ((response.OutputTokens / 1000m) * outputPrice),
-            6,
-            MidpointRounding.AwayFromZero);
+        var costUsd = runtime?.CalculateCostUsd(response.InputTokens, response.OutputTokens) ?? 0m;
         var costEur = Math.Round(costUsd * UsdToEurRate, 6, MidpointRounding.AwayFromZero);
 
         return new PlaygroundRunResultDto(

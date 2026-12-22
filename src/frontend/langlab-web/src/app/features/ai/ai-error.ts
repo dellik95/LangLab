@@ -9,6 +9,8 @@ export function aiFailure(error: unknown) {
   const name = error instanceof Error || error instanceof DOMException ? error.name : '';
   const key = name === 'AbortError' || code.includes('cancel') ? 'ai.requestCancelled'
     : name === 'TimeoutError' || code.includes('timeout') || [408, 504].includes(issue.status) ? 'ai.requestTimeout'
+    : code === 'ai.speech_unavailable' ? 'ai.speakingUnavailable'
+    : code === 'ai.speech_audio_invalid_format' ? 'ai.speakingInvalidAudio'
     : issue.kind === ApiErrorKind.RateLimited || code.includes('quota') ? 'ai.quotaReached'
     : 'common.errorGeneric';
   const detail = isApiError(error) || error instanceof HttpErrorResponse ? issue.detail.trim() : '';

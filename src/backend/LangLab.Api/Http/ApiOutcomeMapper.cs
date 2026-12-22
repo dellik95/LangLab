@@ -70,7 +70,7 @@ public static class ApiOutcomeMapper
                     ProblemDetailsConstants.BadGatewayTitle, invalid.Message, invalid.Code, traceId),
 
             UnexpectedFailure { Code: AiErrorCodes.ProviderUnavailable or AiErrorCodes.TranslationUnavailable
-                or AiErrorCodes.TranslationProviderUnavailable } unavailable =>
+                or AiErrorCodes.TranslationProviderUnavailable or AiErrorCodes.SpeechUnavailable } unavailable =>
                 CreateProblem(StatusCodes.Status503ServiceUnavailable, ProblemDetailsConstants.UnavailableType,
                     ProblemDetailsConstants.UnavailableTitle, unavailable.Message, unavailable.Code, traceId),
 

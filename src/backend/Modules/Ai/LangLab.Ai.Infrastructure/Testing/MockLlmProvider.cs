@@ -84,7 +84,7 @@ public sealed partial class MockLlmProvider : IAiChatProvider
                 : MockRoleplayResponses.BuildTurn(request.UserPrompt, sourceText, isUk),
             AiAgentKeys.WritingCoach => MockWritingResponses.Build(sourceText, isUk),
             AiAgentKeys.StudyPlanner => MockStudyPlanResponses.Build(request.UserPrompt, isUk),
-            AiAgentKeys.SpeakingCoach => MockSpeakingResponses.Build(request.UserPrompt, sourceText, isUk),
+            AiAgentKeys.SpeakingCoach => MockSpeakingResponses.Build(isUk),
             AiAgentKeys.PlacementAssessor => MockPlacementResponses.Build(request.UserPrompt, isUk),
             "course_architect" or "lesson_architect" => throw new InvalidOperationException(
                 "Для генерації курсу налаштуйте провайдер Azure OpenAI."),

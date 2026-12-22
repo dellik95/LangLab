@@ -38,7 +38,7 @@ public sealed class AiOptionsTests
         await ValidateOnStartAsync(services);
         var settings = services.GetRequiredService<IOptions<AiGatewayOptions>>().Value;
         Assert.Same(settings, services.GetRequiredService<IAiGatewayOptions>());
-        Assert.Equal(expected, services.GetRequiredService<IAiModelResolver>().ResolveDefaultModel());
+        Assert.Equal(expected, services.GetRequiredService<IAiGatewayOptions>().DefaultModel);
         Assert.Equal("embed", settings.Embeddings?.EmbeddingModel);
         Assert.Equal(300, settings.Timeout);
         Assert.Equal(1, settings.Retry.MaxRetries);

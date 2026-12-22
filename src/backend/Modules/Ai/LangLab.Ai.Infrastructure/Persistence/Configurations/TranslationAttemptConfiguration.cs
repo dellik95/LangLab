@@ -13,6 +13,7 @@ internal sealed class TranslationAttemptConfiguration : IEntityTypeConfiguration
     public void Configure(EntityTypeBuilder<TranslationAttempt> entity)
     {
         entity.HasIndex(x => new { x.Provider, x.StartedAtUtc });
+        entity.HasIndex(x => new { x.UserId, x.StartedAtUtc });
         entity.Property(x => x.Provider).HasMaxLength(ProviderMaxLength);
         entity.Property(x => x.CostUsd).HasPrecision(CostUsdPrecision, CostUsdScale);
     }

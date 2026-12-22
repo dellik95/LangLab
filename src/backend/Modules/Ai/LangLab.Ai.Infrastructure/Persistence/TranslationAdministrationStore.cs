@@ -73,6 +73,14 @@ public sealed class TranslationAdministrationStore(AiDbContext db) : ITranslatio
             return false;
         }
     }
+
     public Task DeleteGuestEntriesAsync(Guid owner, CancellationToken ct) =>
-        db.TranslationEntries.Where(x => x.UserId == owner).ExecuteDeleteAsync(ct);
+        db.Database.CreateExecutionStrategy().ExecuteAsync(async token =>
+        {
+            await using var transaction = await db.Database.BeginTransactionAsync(token);
+            await db.Set<TranslationAttempt>().Where(x => x.UserId == owner)
+                .ExecuteUpdateAsync(setters => setters.SetProperty(x => x.UserId, (Guid?)null), token);
+            await db.TranslationEntries.Where(x => x.UserId == owner).ExecuteDeleteAsync(token);
+            await transaction.CommitAsync(token);
+        }, ct);
 }

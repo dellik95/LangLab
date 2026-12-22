@@ -29,6 +29,9 @@ public static class DependencyInjection
         services.AddSingleton<IInvoicePdfRenderer, InvoicePdfRenderer>();
         services.AddOptionsWithValidateOnStart<BillingOptions, ValidateBillingOptions>()
             .Bind(configuration.GetSection(BillingOptions.SectionName));
+        services.AddOptionsWithValidateOnStart<TranslationLimits, ValidateTranslationLimits>()
+            .Bind(configuration.GetSection(TranslationLimits.SectionName));
+        services.AddSingleton(sp => sp.GetRequiredService<IOptions<TranslationLimits>>().Value);
         services.AddOptionsWithValidateOnStart<PlanTokenLimits, ValidatePlanTokenLimits>()
             .Bind(configuration.GetSection(PlanTokenLimits.SectionName));
         services.AddSingleton(sp => sp.GetRequiredService<IOptions<PlanTokenLimits>>().Value);

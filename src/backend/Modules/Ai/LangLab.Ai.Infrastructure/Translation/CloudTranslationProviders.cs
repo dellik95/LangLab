@@ -1,5 +1,4 @@
 using LangLab.Ai.Infrastructure.Options;
-using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Ai.Domain.Constants;
 using System.Diagnostics;
 using System.Net;
@@ -18,11 +17,10 @@ using Microsoft.Extensions.Options;
 
 namespace LangLab.Ai.Infrastructure.Translation;
 
-public abstract class CloudTranslationProvider(IHttpClientFactory clients, AiDbContext db, IClock clock) : ITranslationProvider
+public abstract class CloudTranslationProvider(IHttpClientFactory clients, AiDbContext db, TranslationAdmission admission) : ITranslationProvider
 {
     private const int RetryStepMilliseconds = 200;
     private const decimal CharactersPerPriceUnit = 1_000_000m;
-    private readonly TranslationAdmission admission = new(db, clock);
 
     public abstract string Name { get; }
     protected abstract Task<HttpRequestMessage?> RequestAsync(IReadOnlyList<TranslateTextRequest> inputs, TranslationProviderSettings settings, CancellationToken ct);
@@ -46,8 +44,10 @@ public abstract class CloudTranslationProvider(IHttpClientFactory clients, AiDbC
             {
                 using var message = await RequestAsync(inputs, settings, timeout.Token);
                 if (message is null) return failures;
-                attempt = await admission.ReserveAsync(Name, inputs.Sum(x => x.Text.Length), ct);
-                if (attempt is null) return failures;
+                var reservation = await admission.ReserveAsync(userId, Name, inputs.Sum(x => x.Text.Length), ct);
+                if (reservation.Value is DomainFailure denied)
+                    return inputs.Select(_ => new Outcome<AgentRunResult<TranslationAgentOutput>>(denied)).ToArray();
+                attempt = (TranslationAttempt)reservation.Value;
 
                 using var client = clients.CreateClient("translation");
                 using var response = await client.SendAsync(message, timeout.Token);
@@ -106,8 +106,8 @@ public abstract class CloudTranslationProvider(IHttpClientFactory clients, AiDbC
 
 }
 
-public sealed class AzureTranslationProvider(IHttpClientFactory clients, AiDbContext db, IClock clock, IOptions<TranslationOptions> config)
-    : CloudTranslationProvider(clients, db, clock)
+public sealed class AzureTranslationProvider(IHttpClientFactory clients, AiDbContext db, TranslationAdmission admission, IOptions<TranslationOptions> config)
+    : CloudTranslationProvider(clients, db, admission)
 {
     public override string Name => TranslationProviderNames.Azure;
 
@@ -148,8 +148,8 @@ public sealed class GoogleTranslationToken(IOptions<TranslationOptions> config) 
     }
 }
 
-public sealed class GoogleTranslationProvider(IHttpClientFactory clients, AiDbContext db, IClock clock, IOptions<TranslationOptions> config, ITokenAccess credential)
-    : CloudTranslationProvider(clients, db, clock)
+public sealed class GoogleTranslationProvider(IHttpClientFactory clients, AiDbContext db, TranslationAdmission admission, IOptions<TranslationOptions> config, ITokenAccess credential)
+    : CloudTranslationProvider(clients, db, admission)
 {
     public override string Name => TranslationProviderNames.Google;
     protected override async Task<HttpRequestMessage?> RequestAsync(IReadOnlyList<TranslateTextRequest> inputs, TranslationProviderSettings settings, CancellationToken ct)

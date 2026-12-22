@@ -52,6 +52,14 @@ function Resolve-LocalImages {
         CURL = 'curlimages/curl:8.12.1'
         OLLAMA = 'ollama/ollama:latest'
     }
+    if ($env:LANGLAB_STRIPE_LISTENER -eq 'true') {
+        if ($env:Billing__Provider -ne 'Stripe') { throw 'The listener requires Billing__Provider=Stripe.' }
+        $images.STRIPE = $stripeCliImage
+    }
+    if ($env:LANGLAB_SPEECH_ANALYSIS -ne 'false') {
+        $model = $env:LANGLAB_SPEECH_MODEL ?? 'base'
+        Set-DeployVariable LANGLAB_IMAGE_SPEECH (docker build -q --provenance=false --build-arg "MODEL=$model" infrastructure/local/speech)
+    }
     foreach ($pair in $images.GetEnumerator()) {
         if (!(docker image ls --quiet --no-trunc $pair.Value)) { docker pull $pair.Value }
         Set-DeployVariable "LANGLAB_IMAGE_$($pair.Key)" (docker image inspect --format '{{.Id}}' $pair.Value)
@@ -92,7 +100,7 @@ $EnvFile = (Resolve-Path -LiteralPath $EnvFile).Path
 Push-Location -LiteralPath $root
 try {
     foreach ($line in Get-Content -LiteralPath $EnvFile) {
-        if ($line -match '^\s*((?:LANGLAB_|AI__|Speech__|Knowledge__|Billing__|Jwt__|BootstrapAdmin__|Smtp__|CatalogCache__)\w+)\s*=(.*)$') {
+        if ($line -match '^\s*((?:LANGLAB_|AI__|Speech__|Translation__|Knowledge__|Billing__|Jwt__|BootstrapAdmin__|Smtp__|CatalogCache__)\w+)\s*=(.*)$') {
             $name = $Matches[1]
             if ($name -match '(?:Password|SigningKey|ApiKey|Api_Key|Secret|ServiceAccountJson)$') { continue }
             $value = $Matches[2].Trim()

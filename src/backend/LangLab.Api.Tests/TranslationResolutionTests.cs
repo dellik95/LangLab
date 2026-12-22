@@ -26,7 +26,7 @@ using Xunit;
 namespace LangLab.Api.Tests;
 
 [Trait(TestCategories.Category, TestCategories.Integration)]
-public sealed class TranslationResolutionTests : IAsyncLifetime
+public sealed partial class TranslationResolutionTests(Xunit.Abstractions.ITestOutputHelper output) : IAsyncLifetime
 {
     private readonly MsSqlContainer sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
     private const string Route = "/api/ai/translations";
@@ -99,9 +99,10 @@ public sealed class TranslationResolutionTests : IAsyncLifetime
 
     public Task DisposeAsync() => sql.DisposeAsync().AsTask();
 
-    private static async Task<HttpClient> LoginAsync(WebApplicationFactory<Program> app, string role)
+    private static async Task<HttpClient> LoginAsync(WebApplicationFactory<Program> app, string role, TimeSpan? timeout = null)
     {
         var client = app.CreateClient();
+        if (timeout.HasValue) client.Timeout = timeout.Value;
         using var login = await client.PostAsJsonAsync("/api/auth/login", new { email = $"{role}@translation.test", password = Password });
         login.EnsureSuccessStatusCode();
         var token = (await login.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("accessToken").GetString();
@@ -159,6 +160,9 @@ public sealed class TranslationResolutionTests : IAsyncLifetime
         using var deleted = await first.DeleteAsync(route);
         Assert.Equal(HttpStatusCode.NoContent, deleted.StatusCode);
         Assert.False(await db.TranslationEntries.AnyAsync(e => e.UserId == guest));
+        Assert.False(await db.Set<TranslationAttempt>().AnyAsync(a => a.UserId == guest));
+        Assert.Equal(2, await db.Set<TranslationAttempt>().CountAsync(a => a.UserId == null));
+        Assert.True(await db.Set<TranslationAttempt>().AnyAsync(a => a.UserId == student));
         Assert.True(await db.TranslationEntries.AnyAsync(e => e.UserId == other));
         Assert.True(await db.TranslationEntries.AnyAsync(e => e.UserId == student));
     }
@@ -214,6 +218,38 @@ public sealed class TranslationResolutionTests : IAsyncLifetime
         Assert.Equal(3, (await db.Set<TranslationAttempt>().SingleAsync(x => x.Provider == "Azure")).Characters);
         Assert.Equal(2, cloud.Calls);
         Assert.False(await db.Set<LangLab.BuildingBlocks.Infrastructure.Persistence.PendingGeneration>().AnyAsync());
+    }
+
+    [Fact]
+    public async Task Monthly_allowance_is_shared_across_providers_and_hosts_but_cache_hits_are_free()
+    {
+        cloud.GoogleAvailable = true;
+        await using var first = CreateApp().WithWebHostBuilder(b => b.UseSetting("Billing:MonthlyTranslationCharacters:Free", "3"));
+        await using var second = CreateApp().WithWebHostBuilder(b => b.UseSetting("Billing:MonthlyTranslationCharacters:Free", "3"));
+        using var a = await LoginAsync(first, "student");
+        using var b = await LoginAsync(second, "student");
+        var one = new TranslateTextRequest("en", "es", "one", "A1");
+        var two = one with { Text = "two" };
+        using var scope = first.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<AiDbContext>();
+        var providers = await db.Set<TranslationProviderSettings>().ToListAsync();
+        foreach (var provider in providers) provider.Enabled = provider.Name != TranslationProviderNames.Ai;
+        await db.SaveChangesAsync();
+
+        var replies = await Task.WhenAll(a.PostAsJsonAsync(Route, one), b.PostAsJsonAsync(Route, two));
+        Assert.Single(replies, x => x.IsSuccessStatusCode);
+        Assert.Single(replies, x => x.StatusCode == HttpStatusCode.TooManyRequests);
+        var cached = replies[0].IsSuccessStatusCode ? one : two;
+        Assert.True((await TranslateAsync(a, cached)).FromIdempotentCache);
+        var attempt = await db.Set<TranslationAttempt>().SingleAsync();
+        Assert.NotNull(attempt.UserId);
+        Assert.Equal(3, attempt.Characters);
+        Assert.Equal(1, cloud.Calls);
+        foreach (var reply in replies) reply.Dispose();
+
+        using var other = await LoginAsync(first, "admin");
+        await TranslateAsync(other, one with { Text = "six" });
+        Assert.Equal(2, cloud.Calls);
     }
 
     [Fact]

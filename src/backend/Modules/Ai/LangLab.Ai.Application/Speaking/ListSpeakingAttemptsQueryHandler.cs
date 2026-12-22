@@ -26,7 +26,7 @@ public sealed class ListSpeakingAttemptsQueryHandler(
             a.LevelCode,
             a.ExpectedText,
             a.Transcript,
-            a.OverallScore,
+            a.HasSpeechAnalysis ? a.OverallScore : null,
             a.HasActiveAudio(nowUtc),
             a.Status.ToString(),
             a.CreatedAtUtc,
