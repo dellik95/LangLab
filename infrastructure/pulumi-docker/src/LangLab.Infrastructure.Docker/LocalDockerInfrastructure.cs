@@ -63,12 +63,12 @@ internal sealed class LocalDockerInfrastructure
         });
         var voices = Job("tts-init", new ContainerArgs
         {
-            Image = Image("CURL"), Entrypoints = { "/bin/sh", "-ec" }, Command = { PreloadVoices },
+            Image = Image("CURL"), Entrypoints = { "/bin/sh", "-ec" }, Command = { PreloadVoices.ReplaceLineEndings("\n") },
             Envs = { settings.TtsApiKey.Apply(k => $"TTS_API_KEY={k}"), $"TTS_VOICES={settings.TtsPreloadVoices}" }
         }, tts);
         var models = Job("ollama-init", new ContainerArgs
         {
-            Image = Image("OLLAMA"), Entrypoints = { "/bin/sh", "-ec" }, Command = { PrepareModels },
+            Image = Image("OLLAMA"), Entrypoints = { "/bin/sh", "-ec" }, Command = { PrepareModels.ReplaceLineEndings("\n") },
             Envs =
             {
                 "OLLAMA_HOST=http://ollama:11434", $"CHAT_MODEL={settings.OllamaChatModel}",
