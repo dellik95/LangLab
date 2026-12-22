@@ -97,7 +97,7 @@ jobs:
         id: pulumi
         working-directory: infrastructure/pulumi
         env:
-          PULUMI_CONFIG_PASSPHRASE: ${{ secrets.PULUMI_CONFIG_PASSPHRASE }}
+          PULUMI_CONFIG_PASSPHRASE: ${{ inputs.environment != 'dev' && secrets.PULUMI_CONFIG_PASSPHRASE || '' }}
           PULUMI_SKIP_UPDATE_CHECK: "true"
           AZURE_STORAGE_ACCOUNT: ${{ vars.PULUMI_STATE_STORAGE_ACCOUNT }}
           ARM_USE_OIDC: "true"
@@ -119,9 +119,13 @@ jobs:
           echo "::add-mask::${STORAGE_KEY}"
           export AZURE_STORAGE_KEY="${STORAGE_KEY}"
 
-          pulumi login "azblob://${STATE_CONTAINER}?storage_account=${STATE_ACCOUNT}"
+          export PULUMI_BACKEND_URL="azblob://${STATE_CONTAINER}?storage_account=${STATE_ACCOUNT}"
 
-          if [ "${PULUMI_ACTION}" = "preview" ]; then
+          if [ "${TARGET_ENV}" = "dev" ]; then
+            unset PULUMI_CONFIG_PASSPHRASE PULUMI_CONFIG_PASSPHRASE_FILE
+            pwsh -NoProfile -File ../scripts/assert-dev-stack.ps1
+            pulumi stack select dev --non-interactive
+          elif [ "${PULUMI_ACTION}" = "preview" ]; then
             pulumi stack select "${TARGET_ENV}"
           else
             pulumi stack select "${TARGET_ENV}" --create
@@ -131,7 +135,7 @@ jobs:
           }
           # Dynamic build metadata & core secrets shared with LangLab.Migrator;
           # integration secrets (Google OIDC, Stripe, Google Translation, optional Azure OpenAI key)
-          # are stored encrypted in Pulumi.<env>.yaml and decrypted via PULUMI_CONFIG_PASSPHRASE.
+          # are encrypted by the stack provider. Dev uses the OIDC login and Azure Key Vault.
           pulumi config set langlab:containerRegistryServer "${REG}"
           pulumi config set langlab:apiImageTag "${IMAGE_TAG}"
           set_secret sqlAdminPassword "${SQL_ADMIN_PASSWORD:?Missing SQL_ADMIN_PASSWORD}"

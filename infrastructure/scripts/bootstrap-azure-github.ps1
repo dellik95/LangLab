@@ -1,3 +1,4 @@
+#requires -Version 7.4
 <#
 .SYNOPSIS
     Idempotent bootstrap script for LangLab Azure + Pulumi State + GitHub OIDC & Secrets setup.
@@ -12,7 +13,8 @@
        Storage Blob Data Contributor on the Pulumi state storage account).
     6. Creates the target GitHub Environment (dev/staging/prod) and configures repo variables,
        OIDC secrets, and cryptographically generated environment secrets.
-    7. Optionally connects an existing Azure OpenAI resource key into the environment secret.
+    7. For dev, provisions a dedicated Key Vault key alongside the state backend.
+    8. Optionally connects an existing Azure OpenAI resource key into the environment secret.
 
 .EXAMPLE
     .\infrastructure\scripts\bootstrap-azure-github.ps1 -Environment dev -AzureOpenAiResourceGroup rg-dellik95-4841 -AzureOpenAiAccountName ai-preparation-resource
@@ -201,6 +203,11 @@ az role assignment create --assignee-object-id $spObjectId --assignee-principal-
 $saId = az storage account show --name $StateStorageAccount --resource-group $StateResourceGroup --query "id" -o tsv
 az role assignment create --assignee-object-id $spObjectId --assignee-principal-type ServicePrincipal --role "Storage Blob Data Contributor" --scope $saId --output none
 
+if ($Environment -eq 'dev') {
+    & "$PSScriptRoot/initialize-dev-state-key.ps1" -StateResourceGroup $StateResourceGroup `
+        -VaultName "kv-ll-dev-$repoId" -ServicePrincipalObjectId $spObjectId
+}
+
 Write-Host "==> 7. Configuring GitHub Environment '$Environment', Variables & Secrets..." -ForegroundColor Cyan
 gh api -X PUT "repos/${repoFullName}/environments/${Environment}" --silent
 
@@ -215,19 +222,24 @@ gh secret set AZURE_TENANT_ID --body $tenantId
 gh secret set AZURE_SUBSCRIPTION_ID --body $subscriptionId
 
 $existingEnvSecrets = @(gh secret list --env $Environment --json name --jq ".[].name" 2>$null)
+if ($LASTEXITCODE) { throw "Cannot read existing environment secrets." }
 $alnum = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789"
 
 function Set-EnvSecretIfNeeded([string]$SecretName, [scriptblock]$ValueFactory) {
     if ($RotateEnvironmentSecrets -or ($existingEnvSecrets -notcontains $SecretName)) {
         $val = & $ValueFactory
-        gh secret set $SecretName --env $Environment --body $val
+        $val | gh secret set $SecretName --env $Environment
+        if ($LASTEXITCODE) { throw "Could not set $SecretName." }
         Write-Host "    Set secret [$Environment]: $SecretName"
     } else {
         Write-Host "    Kept existing secret [$Environment]: $SecretName (pass -RotateEnvironmentSecrets to overwrite)"
     }
 }
 
-Set-EnvSecretIfNeeded "PULUMI_CONFIG_PASSPHRASE" { New-RandomSecret 48 $alnum }
+# Rotate stack encryption through Pulumi, independently of application secrets.
+if ($Environment -ne 'dev' -and 'PULUMI_CONFIG_PASSPHRASE' -notin $existingEnvSecrets) {
+    Set-EnvSecretIfNeeded "PULUMI_CONFIG_PASSPHRASE" { New-RandomSecret 48 $alnum }
+}
 Set-EnvSecretIfNeeded "SQL_ADMIN_PASSWORD"       { "Ll!" + (New-RandomSecret 22 $alnum) + "9aZ" }
 Set-EnvSecretIfNeeded "JWT_SIGNING_KEY"          { New-RandomSecret 64 $alnum }
 Set-EnvSecretIfNeeded "BOOTSTRAP_ADMIN_EMAIL"    { $AdminEmail }
@@ -237,10 +249,11 @@ if (-not [string]::IsNullOrWhiteSpace($AzureOpenAiResourceGroup) -and -not [stri
     Write-Host "    Connecting Azure OpenAI key from $AzureOpenAiResourceGroup/$AzureOpenAiAccountName..."
     $aiKey = az cognitiveservices account keys list -g $AzureOpenAiResourceGroup -n $AzureOpenAiAccountName --query "key1" -o tsv
     if (-not $aiKey) { throw "Failed to retrieve Azure OpenAI key." }
-    gh secret set AZURE_OPENAI_API_KEY --env $Environment --body $aiKey
+    $aiKey | gh secret set AZURE_OPENAI_API_KEY --env $Environment
     Write-Host "    Set secret [$Environment]: AZURE_OPENAI_API_KEY"
 }
 
 Write-Host ""
 Write-Host "Bootstrap completed for environment '$Environment'!" -ForegroundColor Green
-Write-Host "Next step: run the 'CD (Azure via Pulumi)' workflow manually in GitHub Actions from 'main' or 'develop'." -ForegroundColor Green
+$source = if ($Environment -eq 'dev') { 'develop' } else { 'main or develop' }
+Write-Host "Run the manual CD workflow from $source after checking the matching stack configuration." -ForegroundColor Green

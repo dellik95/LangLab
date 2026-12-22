@@ -31,6 +31,20 @@ Provisions LangLab `dev`, `staging`, and `prod` cloud resources in **Azure `west
 
 The .NET program uses the existing `langlab-azure` project, stack YAML files, Azure Blob backend and Azure Native provider version. Before the first update of an existing stack, preview it against the current checkpoint and confirm the plan has no unexpected replacements or deletions.
 
+## Dev state encryption
+
+The `dev` stack stores state in Azure Blob Storage. A dedicated Key Vault in the state resource group protects the Pulumi data key. The dev configuration pins a key version in `secretsprovider`. Keep that version available throughout the lifetime of every checkpoint and backup encrypted with it. The application vault has a separate lifecycle.
+
+Use PowerShell 7.4+ and a personal Azure CLI login for local configuration. The operator needs access to the state backend and `Key Vault Crypto User` on the state key. The CD job uses the Azure CLI session from GitHub OIDC. Neither path requires a dev passphrase. To verify the existing stack without changing integration credentials, run from the repository root:
+
+```powershell
+./infrastructure/scripts/configure-deployment-secrets.ps1 -Environment dev -SkipGitHub -SkipGoogle -SkipStripe
+```
+
+Run dev CD from `develop` using a revision with the matching provider. The script and workflow check the existing checkpoint before writing stack settings. If the check fails, verify the subscription, state container, checkout and key access. Recover a missing vault or key version before proceeding. Never initialize over an existing stack.
+
+For key rotation, pause deployments, back up the encrypted checkpoint and matching YAML, then use [Pulumi's provider migration](https://www.pulumi.com/docs/iac/concepts/secrets/secrets-providers/#changing-the-secrets-provider-for-a-stack) with the new key version. Verify configuration decryption and resource identity before publishing the updated YAML. Retain the old provider for older checkpoints. The historical dev passphrase is needed only for recovery of pre-migration history. `-RotateEnvironmentSecrets` does not rotate stack encryption.
+
 ## Usage
 
 ```bash
@@ -72,10 +86,10 @@ Run the setup script from the repository root in PowerShell.
 
 From the `infrastructure` directory, use `.\scripts\configure-deployment-secrets.ps1 -Environment dev` instead.
 
-Use authenticated Azure CLI (`az login`), GitHub CLI (`gh auth login`), Pulumi CLI, and Stripe CLI (`stripe login`) sessions. For an existing environment, enter the current credentials exactly, including any leading or trailing spaces in passwords and the Pulumi passphrase. If Azure cannot read the configured public URL, supply `-PublicAppUrl`. The script falls back to the ingress hostname only when the lookup succeeds and the URL is unset.
+Use authenticated Azure CLI (`az login`), GitHub CLI (`gh auth login`), Pulumi CLI, and Stripe CLI (`stripe login`) sessions. For an existing environment, enter the current credentials exactly, including any leading or trailing spaces in passwords and staging/production passphrases. If Azure cannot read the configured public URL, supply `-PublicAppUrl`. The script falls back to the ingress hostname only when the lookup succeeds and the URL is unset.
 
-- **GitHub Actions** holds only the core CI/CD and migrator credentials: repository Azure OIDC secrets (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`) and environment secrets (`PULUMI_CONFIG_PASSPHRASE`, `SQL_ADMIN_PASSWORD`, `JWT_SIGNING_KEY`, `BOOTSTRAP_ADMIN_EMAIL`, `BOOTSTRAP_ADMIN_PASSWORD`).
-- **Pulumi stack config (`Pulumi.<env>.yaml`)** holds the environment-specific integration settings encrypted with `PULUMI_CONFIG_PASSPHRASE`:
+- **GitHub Actions** holds only the core CI/CD and migrator credentials: repository Azure OIDC secrets (`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`) and environment secrets (`PULUMI_CONFIG_PASSPHRASE` for staging and prod, `SQL_ADMIN_PASSWORD`, `JWT_SIGNING_KEY`, `BOOTSTRAP_ADMIN_EMAIL`, `BOOTSTRAP_ADMIN_PASSWORD`).
+- **Pulumi stack config (`Pulumi.<env>.yaml`)** holds the environment-specific integration settings encrypted by the stack secrets provider:
   - **Google OIDC:** `langlab:googleOidcClientId` and secret `langlab:googleOidcClientSecret` -> Key Vault `google-oidc-secret` -> Container App `Oidc__Google__ClientId` and `Oidc__Google__ClientSecret`. The script displays the exact callback URI (`<PublicAppUrl>/api/auth/oidc/google/callback`) to register in [Google Auth Platform](https://console.cloud.google.com/auth/clients). Local Angular development uses `http://localhost:4200/api/auth/oidc/google/callback`.
   - **Stripe Embedded Checkout** uses the optional public setting `langlab:stripePublishableKey` from the same Stripe account and mode. Omit it to keep hosted Checkout.
   - **Stripe billing:** secrets `langlab:stripeSecretKey` and `langlab:stripeWebhookSecret` -> Key Vault `stripe-secret-key` and `stripe-webhook-secret` -> Container App `Billing__Provider=Stripe`, `Billing__Stripe__SecretKey`, and `Billing__Stripe__WebhookSecret`. When Stripe CLI is authenticated, the script creates the webhook endpoint (`<PublicAppUrl>/api/billing/webhooks/stripe`) for `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `invoice.paid`, `customer.subscription.updated`, `invoice.payment_failed`, `customer.subscription.deleted`, and `charge.refunded`, and pipes the returned `whsec_...` signing secret directly into Pulumi. Enter the permanent Stripe Secret/Restricted key (`sk_test_...`/`rk_test_...` for dev/staging, `sk_live_...`/`rk_live_...` for prod) from Stripe Dashboard at the prompt. Pass `-RecreateStripeWebhook` to replace an existing endpoint and rotate its signing secret.
