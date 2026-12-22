@@ -17,13 +17,13 @@ async function setupCatalog(page: Page, empty = false) {
     if (path === '/api/me/dashboard') {
       // Cap the regression so a loop cannot flood the test runner.
       if (++calls.dashboard > 6) return route.fulfill({ status: 503, json: {} });
-      return route.fulfill({ json: { targetLanguage: 'es', rewards: {}, activeCourses: empty ? [] : [items[0]] } });
+      return route.fulfill({ json: { targetLanguage: 'es', rewards: { targetLanguage: 'es' }, activeCourses: empty ? [] : [items[0]] } });
     }
     if (path === '/api/me/profile') {
       calls.profile++;
       return route.fulfill({ json: { activeLanguageProfile: { goals: [] } } });
     }
-    if (path === '/api/me/rewards/summary') return route.fulfill({ json: { totalXp: 0 } });
+    if (path === '/api/me/rewards/summary') return route.fulfill({ json: { targetLanguage: 'es', totalXp: 0 } });
     if (path === '/api/courses') {
       calls.catalog++;
       return route.fulfill({ json: { items, page: 1, pageSize: items.length, totalCount: 13, totalPages: 2 } });

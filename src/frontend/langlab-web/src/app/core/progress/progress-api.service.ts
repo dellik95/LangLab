@@ -3,9 +3,7 @@ import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
 import { API_ROUTES } from '../constants/api-routes';
 import {
-  CompleteLessonRequest,
   DashboardDto,
-  LessonCompletionResultDto,
   LessonPositionResultDto,
   RecordLessonPositionRequest,
   RewardsSummaryDto,
@@ -46,16 +44,6 @@ export class ProgressApiService {
   ): Observable<LessonPositionResultDto> {
     return this.http.patch<LessonPositionResultDto>(
       `${API_ROUTES.meLessons}/${encodeURIComponent(lessonId)}/position`,
-      request,
-    );
-  }
-
-  completeLesson(
-    lessonId: string,
-    request: CompleteLessonRequest = {},
-  ): Observable<LessonCompletionResultDto> {
-    return this.http.post<LessonCompletionResultDto>(
-      `${API_ROUTES.meLessons}/${encodeURIComponent(lessonId)}/complete`,
       request,
     );
   }

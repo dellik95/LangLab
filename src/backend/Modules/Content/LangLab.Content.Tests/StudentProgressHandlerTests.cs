@@ -146,6 +146,144 @@ public sealed class StudentProgressHandlerTests
         Assert.Equal(30, Assert.Single(repo.Progresses).ActiveDurationSec);
     }
 
+    [Fact]
+    public async Task A_reset_rejects_online_writes_without_the_generation_and_keeps_earned_xp()
+    {
+        var lesson = BuildLessonMeta(Guid.NewGuid(), "Trainer", 1, 1);
+        var user = Guid.NewGuid();
+        var now = new FixedTimeProvider(new DateTimeOffset(2026, 5, 10, 12, 0, 0, TimeSpan.Zero));
+        var repo = new InMemoryStudentProgressRepository([lesson]);
+        var writer = new LessonProgressWriter(repo, new StudentRewards(repo, now), new LessonTestContext());
+        var reader = new StudentProgressReader(repo, now);
+        var completed = new LessonChange(lesson.LessonId, 100, true, 60, "end", "{}", "done");
+        Assert.IsType<LessonWriteResult>((await writer.SaveAsync(user, completed, default)).Value);
+        var generation = Guid.NewGuid();
+        var reset = new LessonChange(lesson.LessonId, 20, false, 0, "quiz", "{}", generation.ToString(),
+            Reset: true, ExpectedGeneration: Guid.Empty);
+        Assert.IsType<LessonWriteResult>((await writer.SaveAsync(user, reset, default)).Value);
+        Assert.IsType<LessonWriteResult>((await writer.SaveAsync(user, reset, default)).Value);
+
+        var late = await writer.SaveAsync(user, completed with { EventId = "late" }, default);
+        Assert.IsType<ConflictFailure>(Assert.IsType<DomainFailure>(late.Value).Value);
+        var position = await new RecordPositionCommandHandler(writer).HandleAsync(user, lesson.LessonId,
+            new RecordLessonPositionRequest("late", 80, EventId: "late-position"));
+        Assert.IsType<ConflictFailure>(Assert.IsType<DomainFailure>(position.Value).Value);
+        var stored = Assert.Single(repo.Progresses);
+        Assert.Equal(20, stored.ProgressPercent);
+        Assert.Equal(60, stored.ActiveDurationSec);
+        Assert.Equal(generation, stored.TrainerGeneration);
+
+        var summary = await new GetRewardsSummaryQueryHandler(reader).HandleAsync(user, DefaultPrefs);
+        var dashboard = await new GetDashboardQueryHandler(reader).HandleAsync(user, DefaultPrefs);
+        var overview = await new GetProgressOverviewQueryHandler(reader).HandleAsync(user, 1, DefaultPrefs);
+        Assert.Equal(summary, dashboard.Rewards);
+        Assert.Equal(summary, overview.Rewards);
+        Assert.Equal(0, summary.CompletedLessonsCount);
+        Assert.Equal(0, overview.OverallProgressPercent);
+        Assert.Equal(1, overview.CompletedLessonsInPeriod);
+        Assert.Equal(XpRulesV1.LessonCompletedXp, summary.TotalXp);
+
+        var finish = completed with { EventId = "finish-again", ExpectedGeneration = generation };
+        var saved = Assert.IsType<LessonWriteResult>((await writer.SaveAsync(user, finish, default)).Value);
+        Assert.True(saved.Progress.IsCompleted);
+        Assert.Equal(0, saved.Completion.XpAwarded);
+        Assert.Single(repo.XpTransactions);
+        Assert.Equal(1, (await new GetRewardsSummaryQueryHandler(reader).HandleAsync(user, DefaultPrefs)).CompletedLessonsCount);
+    }
+
+    [Fact]
+    public async Task Reset_cannot_create_a_completion_or_an_award()
+    {
+        var lesson = BuildLessonMeta(Guid.NewGuid(), "Trainer", 1, 1);
+        var repo = new InMemoryStudentProgressRepository([lesson]);
+        var writer = new LessonProgressWriter(repo, new StudentRewards(repo), new LessonTestContext());
+        var change = new LessonChange(lesson.LessonId, 100, false, 30, "end", "{}", Guid.NewGuid().ToString(),
+            Reset: true, ExpectedGeneration: Guid.Empty);
+
+        var result = await writer.SaveAsync(Guid.NewGuid(), change, default);
+
+        Assert.IsType<ValidationFailure>(Assert.IsType<DomainFailure>(result.Value).Value);
+        Assert.Empty(repo.Progresses);
+        Assert.Empty(repo.Activities);
+        Assert.Empty(repo.XpTransactions);
+    }
+
+    [Fact]
+    public async Task Skills_count_only_relevant_lessons_and_handle_malformed_sections()
+    {
+        var user = Guid.NewGuid();
+        var now = DateTimeOffset.UtcNow;
+        var grammar = BuildLessonMeta(Guid.NewGuid(), "Grammar", 1, 1) with
+        {
+            ContentJson = """{"sections":[null,{"blocks":[{"kind":"grammar-table"},{"kind":"grammar-table"}]}]}"""
+        };
+        var words = BuildLessonMeta(Guid.NewGuid(), "Words", 1, 2) with
+        {
+            ContentJson = """{"sections":[{"blocks":[{"kind":"vocabulary"}]}],"practice":{"gaps":[{}]}}"""
+        };
+        var broken = BuildLessonMeta(Guid.NewGuid(), "Invalid", 1, 3) with { ContentJson = "{" };
+        var repo = new InMemoryStudentProgressRepository([grammar, words, broken]);
+        repo.Progresses.Add(LessonProgress.Create(user, grammar.LessonId, 100, true, "{}", now));
+        repo.Progresses.Add(LessonProgress.Create(user, words.LessonId, 25, false, "{}", now));
+        repo.Progresses.Add(LessonProgress.Create(Guid.NewGuid(), words.LessonId, 100, true, "{}", now));
+        var handler = new GetProgressOverviewQueryHandler(new StudentProgressReader(repo));
+
+        var overview = await handler.HandleAsync(user, 7, DefaultPrefs);
+        var skills = overview.Skills.ToDictionary(skill => skill.SkillKey);
+        Assert.Equal(new SkillProgressDto("grammar", 100, 1, 1), skills["grammar"]);
+        Assert.Equal(new SkillProgressDto("vocabulary", 25, 0, 1), skills["vocabulary"]);
+        Assert.Equal(new SkillProgressDto("practice", 25, 0, 1), skills["practice"]);
+        Assert.Equal(new SkillProgressDto("listening", 0, 0, 0), skills["listening"]);
+        Assert.Equal(33, overview.OverallProgressPercent);
+    }
+
+    [Fact]
+    public async Task Repeated_exercise_indices_do_not_displace_valid_answers_or_earn_extra_xp()
+    {
+        var user = Guid.NewGuid();
+        var lesson = BuildLessonMeta(Guid.NewGuid(), "Lesson", 1, 1) with
+        {
+            ContentJson = """{"sections":[{}],"practice":{"gaps":[{},{}],"translations":[{},{}]}}"""
+        };
+        var repo = new InMemoryStudentProgressRepository([lesson]);
+        var writer = new LessonProgressWriter(repo, new StudentRewards(repo), new LessonTestContext());
+        const string state = """{"gapSolved":[0,0,-1,1,2],"translationSolved":[1,1,1,0]}""";
+        var change = new LessonChange(lesson.LessonId, 20, false, 0, "practice", state, "first");
+        var saved = Assert.IsType<LessonWriteResult>((await writer.SaveAsync(user, change, default)).Value);
+        var again = Assert.IsType<LessonWriteResult>((await writer.SaveAsync(user, change with { EventId = "again" }, default)).Value);
+
+        Assert.Equal(4 * XpRulesV1.LessonExerciseXp, saved.Completion.XpAwarded);
+        Assert.Equal(0, again.Completion.XpAwarded);
+        Assert.Equal(4, repo.XpTransactions.Count);
+        var dashboard = await new GetDashboardQueryHandler(new StudentProgressReader(repo)).HandleAsync(user, DefaultPrefs);
+        Assert.Equal(1, dashboard.Rewards.WeeklyActiveDays);
+        Assert.Single(dashboard.RecentActivity);
+    }
+
+    [Fact]
+    public async Task One_day_chart_keeps_weekly_activity_and_sums_seconds_before_rounding()
+    {
+        var user = Guid.NewGuid();
+        var now = new DateTimeOffset(2026, 5, 10, 12, 0, 0, TimeSpan.Zero);
+        var repo = new InMemoryStudentProgressRepository([]);
+        var language = LanguageCode.FromTrusted(DefaultPrefs.ActiveTargetLanguage);
+        foreach (var offset in new[] { -7, -1, 0 })
+        {
+            var time = now.AddDays(offset);
+            repo.Activities.Add(LearningActivity.Create(user, null, language, LearningActivityKind.LessonStudy,
+                time, DateOnly.FromDateTime(time.UtcDateTime), DefaultPrefs.Timezone, 35, Guid.NewGuid().ToString()));
+        }
+        var handler = new GetProgressOverviewQueryHandler(new StudentProgressReader(repo, new FixedTimeProvider(now)));
+        var daily = await handler.HandleAsync(user, 1, DefaultPrefs);
+        var weekly = await handler.HandleAsync(user, 7, DefaultPrefs);
+
+        Assert.Single(daily.ActivitySeries);
+        Assert.Equal(2, daily.Rewards.WeeklyActiveDays);
+        Assert.Equal(0, daily.StudyMinutesInPeriod);
+        Assert.Equal(1, weekly.StudyMinutesInPeriod);
+        Assert.Equal(daily.Rewards, weekly.Rewards);
+    }
+
     [Theory]
     [InlineData("""{"sections":[{}]}""", 0)]
     [InlineData("""
@@ -254,8 +392,8 @@ public sealed class StudentProgressHandlerTests
         var userId = Guid.CreateVersion7();
         var fakeRepo = new InMemoryStudentProgressRepository([]);
         var clock = new FixedTimeProvider(new DateTimeOffset(2026, 5, 10, 10, 0, 0, TimeSpan.Zero));
-        var getDashboardQuery = new GetDashboardQueryHandler(fakeRepo, new StudentRewards(fakeRepo, clock));
-        var getProgressOverviewQuery = new GetProgressOverviewQueryHandler(fakeRepo, new StudentRewards(fakeRepo, clock));
+        var getDashboardQuery = new GetDashboardQueryHandler(new StudentProgressReader(fakeRepo, clock));
+        var getProgressOverviewQuery = new GetProgressOverviewQueryHandler(new StudentProgressReader(fakeRepo, clock));
 
         var dashboard = await getDashboardQuery.HandleAsync(userId, DefaultPrefs);
         Assert.Null(dashboard.ContinueLearning);
@@ -286,7 +424,7 @@ public sealed class StudentProgressHandlerTests
         ]);
         var clock = new FixedTimeProvider(new DateTimeOffset(2026, 5, 10, 12, 0, 0, TimeSpan.Zero));
         var completeLessonCommand = new CompleteLessonCommandHandler(new LessonProgressWriter(fakeRepo, new StudentRewards(fakeRepo, clock), new LessonTestContext()));
-        var getDashboardQuery = new GetDashboardQueryHandler(fakeRepo, new StudentRewards(fakeRepo, clock));
+        var getDashboardQuery = new GetDashboardQueryHandler(new StudentProgressReader(fakeRepo, clock));
 
         await completeLessonCommand.HandleAsync(userId, lesson1Id, new CompleteLessonRequest(120));
         var dashboard = await getDashboardQuery.HandleAsync(userId, DefaultPrefs);
@@ -328,147 +466,5 @@ public sealed class StudentProgressHandlerTests
     private sealed class FixedTimeProvider(DateTimeOffset utcNow) : TimeProvider
     {
         public override DateTimeOffset GetUtcNow() => utcNow;
-    }
-
-    internal sealed class InMemoryStudentProgressRepository(IReadOnlyList<PublishedLessonMeta> lessons)
-        : IStudentProgressRepository
-    {
-        public List<LessonProgress> Progresses { get; } = [];
-        public List<LearningActivity> Activities { get; } = [];
-        public List<XpTransaction> XpTransactions { get; } = [];
-        public List<UserLanguageStats> Stats { get; } = [];
-
-        public Task<PublishedLessonMeta?> FindPublishedLessonMetaAsync(Guid lessonId, CancellationToken cancellationToken = default) =>
-            Task.FromResult(lessons.SingleOrDefault(l => l.LessonId == lessonId));
-
-        public Task<IReadOnlyList<PublishedLessonMeta>> GetPublishedLessonsByLanguageAsync(LanguageCode targetLanguage, CancellationToken cancellationToken = default) =>
-            Task.FromResult<IReadOnlyList<PublishedLessonMeta>>(
-                lessons.Where(l => string.Equals(l.TargetLanguage, targetLanguage.Value, StringComparison.OrdinalIgnoreCase)).ToList());
-
-        public Task<LessonProgress?> FindLessonProgressAsync(Guid userId, Guid lessonId, CancellationToken cancellationToken = default) =>
-            Task.FromResult(Progresses.SingleOrDefault(p => p.UserId == userId && p.LessonId == lessonId));
-
-        public Task<IReadOnlyList<LessonProgress>> GetUserLessonProgressesAsync(Guid userId, IReadOnlyCollection<Guid> lessonIds, CancellationToken cancellationToken = default) =>
-            Task.FromResult<IReadOnlyList<LessonProgress>>(
-                Progresses.Where(p => p.UserId == userId && lessonIds.Contains(p.LessonId)).ToList());
-
-        public Task AddLessonProgressAsync(LessonProgress progress, CancellationToken cancellationToken = default)
-        {
-            Progresses.Add(progress);
-            return Task.CompletedTask;
-        }
-
-        public Task<LearningActivity?> FindActivityAsync(Guid userId, string eventId, CancellationToken cancellationToken = default) =>
-            Task.FromResult(Activities.SingleOrDefault(a => a.UserId == userId && a.EventId == eventId));
-
-        public Task AddActivityAsync(LearningActivity activity, CancellationToken cancellationToken = default)
-        {
-            Activities.Add(activity);
-            return Task.CompletedTask;
-        }
-
-        public Task<IReadOnlyList<LearningActivity>> GetActivitiesInRangeAsync(
-            Guid userId,
-            LanguageCode targetLanguage,
-            DateOnly fromLocalDateInclusive,
-            DateOnly toLocalDateInclusive,
-            CancellationToken cancellationToken = default) =>
-            Task.FromResult<IReadOnlyList<LearningActivity>>(
-                Activities.Where(a =>
-                    a.UserId == userId &&
-                    a.TargetLanguage == targetLanguage &&
-                    a.LocalDate >= fromLocalDateInclusive &&
-                    a.LocalDate <= toLocalDateInclusive).ToList());
-
-        public Task<IReadOnlyList<LearningActivity>> GetRecentActivitiesAsync(
-            Guid userId,
-            LanguageCode targetLanguage,
-            int limit,
-            CancellationToken cancellationToken = default) =>
-            Task.FromResult<IReadOnlyList<LearningActivity>>(
-                Activities
-                    .Where(a => a.UserId == userId && a.TargetLanguage == targetLanguage)
-                    .OrderByDescending(a => a.OccurredAtUtc)
-                    .Take(limit)
-                    .ToList());
-
-        public Task<IReadOnlyList<DateOnly>> GetDistinctActivityLocalDatesInRangeAsync(
-            Guid userId,
-            LanguageCode targetLanguage,
-            DateOnly fromLocalDateInclusive,
-            DateOnly toLocalDateInclusive,
-            CancellationToken cancellationToken = default) =>
-            Task.FromResult<IReadOnlyList<DateOnly>>(
-                Activities
-                    .Where(a =>
-                        a.UserId == userId &&
-                        a.TargetLanguage == targetLanguage &&
-                        a.LocalDate >= fromLocalDateInclusive &&
-                        a.LocalDate <= toLocalDateInclusive)
-                    .Select(a => a.LocalDate)
-                    .Distinct()
-                    .ToList());
-
-        public Task<int?> GetAwardedXpAsync(Guid userId, string eventKey, CancellationToken cancellationToken = default) =>
-            Task.FromResult(XpTransactions.SingleOrDefault(t => t.UserId == userId && t.EventKey == eventKey)?.Delta);
-
-        public Task<IReadOnlySet<string>> GetExistingXpEventKeysAsync(
-            Guid userId,
-            IReadOnlyCollection<string> eventKeys,
-            CancellationToken cancellationToken = default) =>
-            Task.FromResult<IReadOnlySet<string>>(
-                XpTransactions
-                    .Where(t => t.UserId == userId && eventKeys.Contains(t.EventKey))
-                    .Select(t => t.EventKey)
-                    .ToHashSet(StringComparer.Ordinal));
-
-        public Task<DailyXp> GetDailyXpAsync(Guid userId, LanguageCode language, DateOnly date, CancellationToken ct = default)
-        {
-            var day = XpTransactions.Where(t => t.UserId == userId && t.TargetLanguage == language && t.LocalDate == date).ToList();
-            var bonus = day.Where(t => t.EventType == XpEventType.DailyGoalMet).Sum(t => t.Delta);
-            return Task.FromResult(new DailyXp(day.Sum(t => t.Delta) - bonus, bonus));
-        }
-
-        public Task AddXpTransactionAsync(XpTransaction transaction, CancellationToken cancellationToken = default)
-        {
-            XpTransactions.Add(transaction);
-            return Task.CompletedTask;
-        }
-
-        public Task<IReadOnlyList<XpTransaction>> GetXpTransactionsInRangeAsync(
-            Guid userId,
-            LanguageCode targetLanguage,
-            DateOnly fromLocalDateInclusive,
-            DateOnly toLocalDateInclusive,
-            CancellationToken cancellationToken = default) =>
-            Task.FromResult<IReadOnlyList<XpTransaction>>(
-                XpTransactions.Where(t =>
-                    t.UserId == userId &&
-                    t.TargetLanguage == targetLanguage &&
-                    t.LocalDate >= fromLocalDateInclusive &&
-                    t.LocalDate <= toLocalDateInclusive).ToList());
-
-        public Task<int> GetCompletedLessonsCountForLanguageAsync(
-            Guid userId,
-            LanguageCode targetLanguage,
-            CancellationToken cancellationToken = default)
-        {
-            var langLessonIds = lessons
-                .Where(l => string.Equals(l.TargetLanguage, targetLanguage.Value, StringComparison.OrdinalIgnoreCase))
-                .Select(l => l.LessonId)
-                .ToHashSet();
-            return Task.FromResult(Progresses.Count(p => p.UserId == userId && p.IsCompleted && langLessonIds.Contains(p.LessonId)));
-        }
-
-        public Task<UserLanguageStats?> FindUserLanguageStatsAsync(Guid userId, LanguageCode targetLanguage, CancellationToken cancellationToken = default) =>
-            Task.FromResult(Stats.SingleOrDefault(s => s.UserId == userId && s.TargetLanguage == targetLanguage));
-
-        public Task AddUserLanguageStatsAsync(UserLanguageStats stats, CancellationToken cancellationToken = default)
-        {
-            Stats.Add(stats);
-            return Task.CompletedTask;
-        }
-
-        public Task SaveChangesAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
     }
 }

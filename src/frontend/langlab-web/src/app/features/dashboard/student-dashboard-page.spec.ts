@@ -13,7 +13,7 @@ describe('student dashboard sections', () => {
   it('keeps the active rewards and course when goals, mistakes and the study plan fail', async () => {
     const failed = () => throwError(() => new Error('offline'));
     const getDashboard = vi.fn((language: string) => of({
-      targetLanguage: language, rewards: { totalXp: 230, todayPoints: 0, dailyGoalPoints: 0 },
+      targetLanguage: language, rewards: { targetLanguage: language, totalXp: 230, todayPoints: 0, dailyGoalPoints: 0 },
       continueLearning: { courseTitle: 'Course', courseSlug: 'one', lessonId: 'l', lessonTitle: 'Lesson ' + language },
       activeCourses: [], recentActivity: [], weeklyActivity: [],
     }));
@@ -21,7 +21,7 @@ describe('student dashboard sections', () => {
       provideRouter([]), { provide: StudyPlanApi, useValue: { getCurrentStudyPlan: failed } },
       { provide: MistakesApiService, useValue: { getMistakes: failed } },
       { provide: ProfileApiService, useValue: { getProfile: failed } },
-      { provide: OfflineStorageService, useValue: { isOnline: () => true, saveDashboardSnapshot: vi.fn() } },
+      { provide: OfflineStorageService, useValue: { isOnline: () => true, saveDashboardSnapshot: vi.fn().mockResolvedValue(undefined) } },
       { provide: ProgressApiService, useValue: { getDashboard } },
     ] });
     const signIn = (language: string) => TestBed.inject(SessionStore).setSession({

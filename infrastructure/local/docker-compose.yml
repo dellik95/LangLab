@@ -4,6 +4,7 @@ services:
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2022-latest
     container_name: langlab-sqlserver
+    restart: unless-stopped
     environment:
       ACCEPT_EULA: "Y"
       MSSQL_PID: "Developer"
@@ -28,6 +29,7 @@ services:
   azurite:
     image: mcr.microsoft.com/azure-storage/azurite:3.35.0
     container_name: langlab-azurite
+    restart: unless-stopped
     command: azurite-blob --blobHost 0.0.0.0 --location /data
     ports:
       - "127.0.0.1:${LANGLAB_AZURITE_PORT:-10000}:10000"
@@ -44,6 +46,7 @@ services:
   redis:
     image: redis:7-alpine
     container_name: langlab-redis
+    restart: unless-stopped
     command: ["redis-server", "--appendonly", "yes"]
     ports:
       - "${LANGLAB_REDIS_PORT:-63799}:6379"
@@ -60,6 +63,7 @@ services:
   mailpit:
     image: axllent/mailpit:latest
     container_name: langlab-mailpit
+    restart: unless-stopped
     ports:
       - "${LANGLAB_MAILPIT_SMTP_PORT:-1025}:1025"
       - "${LANGLAB_MAILPIT_UI_PORT:-8025}:8025"

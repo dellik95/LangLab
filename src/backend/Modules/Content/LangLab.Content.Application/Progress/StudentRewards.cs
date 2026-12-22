@@ -1,4 +1,3 @@
-using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Entities;
@@ -12,15 +11,14 @@ public sealed class StudentRewards(
     IStudentProgressRepository repository,
     TimeProvider? timeProvider = null)
 {
-    internal const int SecondsPerMinute = (int)TimeSpan.SecondsPerMinute;
-    internal readonly TimeProvider _timeProvider = timeProvider ?? TimeProvider.System;
+    internal DateTimeOffset UtcNow => (timeProvider ?? TimeProvider.System).GetUtcNow();
 
     internal async Task<(int Xp, int Streak)> ReadTotalsAsync(Guid userId, LanguageCode language,
         StudentLearningPreferences preferences, CancellationToken ct)
     {
         var stats = await repository.FindUserLanguageStatsAsync(userId, language, ct);
         if (stats is null) return (0, 0);
-        var today = StreakCalculator.ToLocalDate(_timeProvider.GetUtcNow(), NormalizeTimezone(preferences.Timezone));
+        var today = StreakCalculator.ToLocalDate(UtcNow, NormalizeTimezone(preferences.Timezone));
         return (stats.TotalXp, StreakCalculator.ComputeEffectiveStreak(stats.LastActivityLocalDate,
             stats.CurrentStreak, stats.StreakFreezes, today));
     }
@@ -30,7 +28,6 @@ public sealed class StudentRewards(
         Guid? lessonId,
         string targetLanguageCode,
         XpEventType xpEventType,
-        int xpAmount,
         string xpEventKey,
         string activityEventId,
         int durationSeconds,
@@ -38,7 +35,7 @@ public sealed class StudentRewards(
         CancellationToken cancellationToken,
         string? payloadHash = null)
     {
-        var nowUtc = _timeProvider.GetUtcNow();
+        var nowUtc = UtcNow;
         var timezone = NormalizeTimezone(preferences.Timezone);
         var localDate = StreakCalculator.ToLocalDate(nowUtc, timezone);
         var targetLanguage = LanguageCode.FromTrusted(NormalizeLanguage(targetLanguageCode));
@@ -58,7 +55,13 @@ public sealed class StudentRewards(
         if (!alreadyRewarded)
         {
             var today = await repository.GetDailyXpAsync(userId, targetLanguage, localDate, cancellationToken);
-            xpAwarded = xpAmount;
+            var kind = xpEventType switch
+            {
+                XpEventType.PracticeCompleted => LearningActivityKind.PracticeCompleted,
+                XpEventType.SrsSessionCompleted => LearningActivityKind.SrsSessionCompleted,
+                _ => throw new ArgumentOutOfRangeException(nameof(xpEventType))
+            };
+            xpAwarded = XpRulesV1.ActivityXp(kind);
             var xpTx = XpTransaction.Create(
                 userId,
                 targetLanguage,
@@ -81,7 +84,7 @@ public sealed class StudentRewards(
                 userId,
                 lessonId,
                 targetLanguage,
-                LearningActivityKind.PracticeCompleted,
+                kind,
                 nowUtc,
                 localDate,
                 timezone,
@@ -117,54 +120,6 @@ public sealed class StudentRewards(
             localDate);
 
         return (xpAwarded, dailyGoalBonusXp, stats.TotalXp, effectiveStreak, alreadyRewarded);
-    }
-
-    internal async Task<RewardsSummaryDto> BuildRewardsSummaryAsync(
-        Guid userId,
-        LanguageCode targetLanguage,
-        DateOnly todayLocalDate,
-        int dailyGoalPoints,
-        CancellationToken cancellationToken)
-    {
-        var stats = await repository.FindUserLanguageStatsAsync(userId, targetLanguage, cancellationToken);
-        var today = await repository.GetDailyXpAsync(userId, targetLanguage, todayLocalDate, cancellationToken);
-
-        var weekStart = todayLocalDate.AddDays(-(ContentLimits.DefaultDashboardPeriodDays - 1));
-        var weeklyActiveDates = await repository.GetDistinctActivityLocalDatesInRangeAsync(
-            userId,
-            targetLanguage,
-            weekStart,
-            todayLocalDate,
-            cancellationToken);
-
-        var effectiveStreak = stats is null
-            ? 0
-            : StreakCalculator.ComputeEffectiveStreak(
-                stats.LastActivityLocalDate,
-                stats.CurrentStreak,
-                stats.StreakFreezes,
-                todayLocalDate);
-
-        var authoritativeCompletedCount = await repository.GetCompletedLessonsCountForLanguageAsync(
-            userId,
-            targetLanguage,
-            cancellationToken);
-        var completedLessonsCount = Math.Max(stats?.CompletedLessonsCount ?? 0, authoritativeCompletedCount);
-
-        return new RewardsSummaryDto(
-            targetLanguage.Value,
-            stats?.TotalXp ?? 0,
-            effectiveStreak,
-            stats?.LongestStreak ?? 0,
-            stats?.StreakFreezes ?? 0,
-            ContentLimits.MaxStreakFreezes,
-            weeklyActiveDates.Count,
-            ContentLimits.WeeklyDaysForFreezeReward,
-            today.Total,
-            dailyGoalPoints,
-            today.GoalMet(dailyGoalPoints),
-            completedLessonsCount,
-            (stats?.TotalStudySeconds ?? 0) / SecondsPerMinute);
     }
 
     internal async Task<UserLanguageStats> GetOrCreateStatsAsync(

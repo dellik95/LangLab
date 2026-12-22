@@ -8,7 +8,7 @@ public sealed class ContentAnalyticsReader(ContentDbContext contentDb) : IConten
 {
     public async Task<LearningAnalytics> ReadAsync(DateTimeOffset currentStartOffset, DateTimeOffset prevStartOffset, LanguageCode? langCodeFilter, CancellationToken cancellationToken)
     {
-        var activitiesBase = contentDb.LearningActivities.AsNoTracking().AsQueryable();
+        var activitiesBase = contentDb.StudyActivities;
         if (langCodeFilter.HasValue)
         {
             activitiesBase = activitiesBase.Where(a => a.TargetLanguage == langCodeFilter.Value);

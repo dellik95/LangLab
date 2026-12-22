@@ -116,6 +116,8 @@ export class ProgressPage {
         return 'progress.activityLessonCompleted';
       case 'PracticeCompleted':
         return 'progress.activityPracticeCompleted';
+      case 'SrsSessionCompleted':
+        return 'progress.activitySrsSessionCompleted';
       case 'DailyGoalMet':
         return 'progress.activityDailyGoalMet';
       default:
