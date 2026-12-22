@@ -3,7 +3,7 @@
     Executes an isolated LangLab Disaster Recovery (DR) backup & restore verification drill (#93).
 .DESCRIPTION
     Supports two modes:
-      - LocalDocker (default): Takes a full backup of `LangLab` inside the local `langlab-sqlserver` container,
+      - LocalDocker (default): Takes a full backup of `LangLab` inside the local `langlab-desktop-sqlserver` container,
         restores it into an isolated `LangLab_DR_Drill` database (never touching the live database),
         runs canary data-integrity checks (identity users, languages/courses/lessons, attempts/dictionary),
         calculates actual RPO & RTO against SLO targets (RPO <= 1h, RTO <= 4h), emits a structured RecoveryRun JSON report,
@@ -18,8 +18,7 @@ param(
     [ValidateSet("LocalDocker", "AzurePitr")]
     [string]$Mode = "LocalDocker",
 
-    [string]$DockerContainer = "langlab-sqlserver",
-    [string]$SqlSaPassword = $(if ($env:LANGLAB_SQL_SA_PASSWORD) { $env:LANGLAB_SQL_SA_PASSWORD } else { "LangLab_Dev_Pass123!" }),
+    [string]$DockerContainer = "langlab-desktop-sqlserver",
     [string]$SourceDatabase = "LangLab",
     [string]$DrillDatabase = "LangLab_DR_Drill",
 
@@ -46,7 +45,7 @@ $outcome = "Passed"
 function Invoke-DockerSql {
     param([string]$Query, [string]$Database = "master")
     $sqlcmd = "/opt/mssql-tools18/bin/sqlcmd"
-    $output = docker exec $DockerContainer $sqlcmd -S localhost -U sa -P $SqlSaPassword -C -d $Database -h -1 -W -Q $Query 2>&1
+    $output = docker exec $DockerContainer sh -c 'export SQLCMDPASSWORD="$MSSQL_SA_PASSWORD"; exec "$@"' sh $sqlcmd -S localhost -U sa -b -C -d $Database -h -1 -W -Q $Query 2>&1
     if ($LASTEXITCODE -ne 0) {
         throw "sqlcmd failed on [$Database]: $output"
     }
