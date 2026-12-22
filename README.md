@@ -8,7 +8,7 @@ Install PowerShell 7.4+, .NET 11, Docker with Linux containers, Pulumi 3 and Nod
 
 ### Desktop deployment
 
-For a fresh workspace, copy `.env.example` to `.env` and set your development credentials. For an existing database, follow the [volume adoption instructions](infrastructure/local/README.md) first.
+For a fresh workspace, copy `.env.example` to `.env`. Initialization prompts for [encrypted desktop settings](infrastructure/local/README.md#desktop-secrets). For an existing database, follow the [volume adoption instructions](infrastructure/local/README.md) first.
 
 ```powershell
 # New database only
