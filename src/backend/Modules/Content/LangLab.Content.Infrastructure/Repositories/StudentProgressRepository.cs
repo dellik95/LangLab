@@ -89,7 +89,7 @@ public sealed class StudentProgressRepository(ContentDbContext dbContext) : IStu
         Guid userId, LanguageCode language, DateOnly from, DateOnly to, CancellationToken ct)
     {
         // Sum both event streams by day without multiplying rows when a single activity earns several awards.
-        var activity = dbContext.LearningActivities
+        var activity = dbContext.StudyActivities
             .Where(a => a.UserId == userId && a.TargetLanguage == language && a.LocalDate >= from && a.LocalDate <= to)
             .Select(a => new
             {
@@ -116,8 +116,7 @@ public sealed class StudentProgressRepository(ContentDbContext dbContext) : IStu
         LanguageCode targetLanguage,
         int limit,
         CancellationToken cancellationToken = default) =>
-        await dbContext.LearningActivities
-            .AsNoTracking()
+        await dbContext.StudyActivities
             .Where(a => a.UserId == userId && a.TargetLanguage == targetLanguage)
             .OrderByDescending(a => a.OccurredAtUtc)
             .ThenByDescending(a => a.Id)
@@ -130,8 +129,7 @@ public sealed class StudentProgressRepository(ContentDbContext dbContext) : IStu
         DateOnly fromLocalDateInclusive,
         DateOnly toLocalDateInclusive,
         CancellationToken cancellationToken = default) =>
-        await dbContext.LearningActivities
-            .AsNoTracking()
+        await dbContext.StudyActivities
             .Where(a =>
                 a.UserId == userId &&
                 a.TargetLanguage == targetLanguage &&

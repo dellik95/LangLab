@@ -238,6 +238,29 @@ public sealed class StudentProgressHandlerTests
     }
 
     [Fact]
+    public async Task Repeated_exercise_indices_do_not_displace_valid_answers_or_earn_extra_xp()
+    {
+        var user = Guid.NewGuid();
+        var lesson = BuildLessonMeta(Guid.NewGuid(), "Lesson", 1, 1) with
+        {
+            ContentJson = """{"sections":[{}],"practice":{"gaps":[{},{}],"translations":[{},{}]}}"""
+        };
+        var repo = new InMemoryStudentProgressRepository([lesson]);
+        var writer = new LessonProgressWriter(repo, new StudentRewards(repo), new LessonTestContext());
+        const string state = """{"gapSolved":[0,0,-1,1,2],"translationSolved":[1,1,1,0]}""";
+        var change = new LessonChange(lesson.LessonId, 20, false, 0, "practice", state, "first");
+        var saved = Assert.IsType<LessonWriteResult>((await writer.SaveAsync(user, change, default)).Value);
+        var again = Assert.IsType<LessonWriteResult>((await writer.SaveAsync(user, change with { EventId = "again" }, default)).Value);
+
+        Assert.Equal(4 * XpRulesV1.LessonExerciseXp, saved.Completion.XpAwarded);
+        Assert.Equal(0, again.Completion.XpAwarded);
+        Assert.Equal(4, repo.XpTransactions.Count);
+        var dashboard = await new GetDashboardQueryHandler(new StudentProgressReader(repo)).HandleAsync(user, DefaultPrefs);
+        Assert.Equal(1, dashboard.Rewards.WeeklyActiveDays);
+        Assert.Single(dashboard.RecentActivity);
+    }
+
+    [Fact]
     public async Task One_day_chart_keeps_weekly_activity_and_sums_seconds_before_rounding()
     {
         var user = Guid.NewGuid();

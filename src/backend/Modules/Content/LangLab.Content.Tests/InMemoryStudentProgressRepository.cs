@@ -10,6 +10,7 @@ internal sealed class InMemoryStudentProgressRepository(IReadOnlyList<PublishedL
 {
     public List<LessonProgress> Progresses { get; } = [];
     public List<LearningActivity> Activities { get; } = [];
+    private IEnumerable<LearningActivity> StudyActivities => Activities.Where(a => a.Kind != LearningActivityKind.ProgressSaved);
     public List<XpTransaction> XpTransactions { get; } = [];
     public List<UserLanguageStats> Stats { get; } = [];
 
@@ -51,7 +52,7 @@ internal sealed class InMemoryStudentProgressRepository(IReadOnlyList<PublishedL
         var days = new List<ProgressDay>();
         for (var date = from; date <= to; date = date.AddDays(1))
         {
-            var activity = Activities.Where(a => a.UserId == userId && a.TargetLanguage == language && a.LocalDate == date).ToList();
+            var activity = StudyActivities.Where(a => a.UserId == userId && a.TargetLanguage == language && a.LocalDate == date).ToList();
             var xp = await GetDailyXpAsync(userId, language, date, ct);
             if (activity.Count > 0 || xp.Total != 0)
                 days.Add(new ProgressDay(date, activity.Sum(a => a.DurationSec),
@@ -66,7 +67,7 @@ internal sealed class InMemoryStudentProgressRepository(IReadOnlyList<PublishedL
         int limit,
         CancellationToken cancellationToken = default) =>
         Task.FromResult<IReadOnlyList<LearningActivity>>(
-            Activities
+            StudyActivities
                 .Where(a => a.UserId == userId && a.TargetLanguage == targetLanguage)
                 .OrderByDescending(a => a.OccurredAtUtc)
                 .Take(limit)
@@ -79,7 +80,7 @@ internal sealed class InMemoryStudentProgressRepository(IReadOnlyList<PublishedL
         DateOnly toLocalDateInclusive,
         CancellationToken cancellationToken = default) =>
         Task.FromResult<IReadOnlyList<DateOnly>>(
-            Activities
+            StudyActivities
                 .Where(a =>
                     a.UserId == userId &&
                     a.TargetLanguage == targetLanguage &&

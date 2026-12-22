@@ -102,6 +102,14 @@ public sealed class VocabularyAndLearningPathTests
         var prefs = new StudentLearningPreferences("Europe/Kyiv", "es", 50);
         var srsDone = await completeSrsSessionCommand.HandleAsync(userA, new CompleteSrsSessionRequest("sess-1", 1, 45), prefs);
         Assert.Equal(XpRulesV1.SrsSessionCompletedXp, Assert.IsType<CompleteSrsSessionResponse>(srsDone.Value).XpAwarded);
+        var replay = await completeSrsSessionCommand.HandleAsync(userA, new CompleteSrsSessionRequest("sess-1", 1, 45), prefs);
+        Assert.Equal(0, Assert.IsType<CompleteSrsSessionResponse>(replay.Value).XpAwarded);
+
+        var dashboard = await new GetDashboardQueryHandler(new StudentProgressReader(progressRepo, clock)).HandleAsync(userA, prefs);
+        var activity = Assert.Single(dashboard.RecentActivity);
+        Assert.Equal(nameof(LearningActivityKind.SrsSessionCompleted), activity.Kind);
+        Assert.Equal(XpRulesV1.SrsSessionCompletedXp, activity.XpDelta);
+        Assert.Equal(activity.XpDelta, dashboard.Rewards.TotalXp);
     }
 
     [Fact]

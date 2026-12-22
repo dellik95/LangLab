@@ -1,7 +1,6 @@
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Entities;
-using LangLab.Content.Domain.Enums;
 
 namespace LangLab.Content.Application.Progress;
 
@@ -80,14 +79,6 @@ internal static class RewardProjections
             {
                 metaByLessonId.TryGetValue(lid, out meta);
             }
-            var xpDelta = a.Kind switch
-            {
-                LearningActivityKind.LessonCompleted => XpRulesV1.LessonCompletedXp,
-                LearningActivityKind.PracticeCompleted => XpRulesV1.PracticeCompletedXp,
-                LearningActivityKind.DailyGoalMet => XpRulesV1.DailyGoalMetXp,
-                _ => 0
-            };
-
             return new RecentActivityItemDto(
                 a.Id,
                 a.LessonId,
@@ -95,7 +86,7 @@ internal static class RewardProjections
                 meta?.CourseTitle ?? string.Empty,
                 a.Kind.ToString(),
                 Math.Max(a.DurationSec > 0 ? 1 : 0, a.DurationSec / SecondsPerMinute),
-                xpDelta,
+                XpRulesV1.ActivityXp(a.Kind),
                 a.OccurredAtUtc);
         }).ToArray();
     }

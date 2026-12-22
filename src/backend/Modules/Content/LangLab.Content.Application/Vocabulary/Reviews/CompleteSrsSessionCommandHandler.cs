@@ -28,7 +28,7 @@ public sealed class CompleteSrsSessionCommandHandler(StudentRewards rewards, ISt
         for (var attempt = 0; attempt < ContentLimits.ProgressWriteAttempts; attempt++)
         {
             var result = await rewards.StageRewardedActivityAsync(
-                userId, null, language, XpEventType.SrsSessionCompleted, XpRulesV1.SrsSessionCompletedXp,
+                userId, null, language, XpEventType.SrsSessionCompleted,
                 $"srs-session:{key}", activityId, request.DurationSeconds, preferences, cancellationToken, hash);
 
             if (result.Replayed)

@@ -28,7 +28,6 @@ public sealed class StudentRewards(
         Guid? lessonId,
         string targetLanguageCode,
         XpEventType xpEventType,
-        int xpAmount,
         string xpEventKey,
         string activityEventId,
         int durationSeconds,
@@ -56,7 +55,13 @@ public sealed class StudentRewards(
         if (!alreadyRewarded)
         {
             var today = await repository.GetDailyXpAsync(userId, targetLanguage, localDate, cancellationToken);
-            xpAwarded = xpAmount;
+            var kind = xpEventType switch
+            {
+                XpEventType.PracticeCompleted => LearningActivityKind.PracticeCompleted,
+                XpEventType.SrsSessionCompleted => LearningActivityKind.SrsSessionCompleted,
+                _ => throw new ArgumentOutOfRangeException(nameof(xpEventType))
+            };
+            xpAwarded = XpRulesV1.ActivityXp(kind);
             var xpTx = XpTransaction.Create(
                 userId,
                 targetLanguage,
@@ -79,7 +84,7 @@ public sealed class StudentRewards(
                 userId,
                 lessonId,
                 targetLanguage,
-                LearningActivityKind.PracticeCompleted,
+                kind,
                 nowUtc,
                 localDate,
                 timezone,
