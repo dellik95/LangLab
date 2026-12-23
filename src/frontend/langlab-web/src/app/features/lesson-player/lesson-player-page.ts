@@ -9,6 +9,7 @@ import { lessonData } from './lesson-data';
 import { LessonReport } from './lesson-report';
 import { LessonViewport } from './lesson-viewport';
 import {
+  detectBlockKind,
   handbookFlashcards,
   LessonProgressChangeEvent,
   LessonProgressState,
@@ -91,9 +92,28 @@ export class LessonPlayerPage {
     () => new Set(this.liveLessonState().completedSections),
   );
 
+  protected readonly navigableSections = computed(() => {
+    const hb = this.handbook();
+    if (!hb) return [];
+    return hb.sections.filter(
+      (sec) => sec.title.trim().length > 0 || sec.layout?.surface !== 'flat',
+    );
+  });
+
+  protected readonly visibleBlocks = computed(() => {
+    const hb = this.handbook();
+    if (!hb) return [];
+    return hb.sections.flatMap((sec) =>
+      sec.blocks.filter((blk) => !blk.behavior?.hiddenInStudentView),
+    );
+  });
+
   protected readonly flashcards = computed(() => {
     const hb = this.handbook();
-    return hb ? handbookFlashcards(hb) : [];
+    if (!hb) return [];
+    const gamesBlk = this.visibleBlocks().find((b) => detectBlockKind(b) === 'games');
+    if (gamesBlk && gamesBlk.games?.showFlashcards === false) return [];
+    return handbookFlashcards(hb);
   });
 
   protected readonly flashcardsCompleted = computed(() => {
@@ -102,12 +122,46 @@ export class LessonPlayerPage {
     return cards.length > 0 && cards.every((card) => studied.has(card.target));
   });
 
-  protected readonly handbookHasGames = computed(() => this.flashcards().length > 0);
+  protected readonly handbookHasGames = computed(() =>
+    this.visibleBlocks().some((b) => detectBlockKind(b) === 'games') && this.flashcards().length > 0,
+  );
 
-  protected readonly handbookHasPractice = computed(() => {
-    const p = this.handbook()?.practice;
-    return Boolean(p && (p.words.length > 0 || p.gaps.length > 0 || p.translations.length > 0));
-  });
+  protected readonly handbookHasPractice = computed(() =>
+    this.visibleBlocks().some((b) => {
+      if (detectBlockKind(b) !== 'practice' || !b.practice) return false;
+      const p = b.practice;
+      return p.words.length > 0 || p.gaps.length > 0 || p.translations.length > 0;
+    }),
+  );
+
+  protected readonly handbookQuizCount = computed(() =>
+    this.visibleBlocks().reduce(
+      (sum, b) => (detectBlockKind(b) === 'quiz' ? sum + (b.quiz?.length ?? 0) : sum),
+      0,
+    ),
+  );
+
+  protected readonly handbookHasReviewLists = computed(() =>
+    this.visibleBlocks().some(
+      (b) => detectBlockKind(b) === 'review-list' && (b.reviewList?.items.length ?? 0) > 0,
+    ),
+  );
+
+  protected readonly handbookHasMission = computed(() =>
+    this.visibleBlocks().some((b) => detectBlockKind(b) === 'mission' && Boolean(b.mission)),
+  );
+
+  protected readonly handbookHasTrueFalse = computed(() =>
+    this.visibleBlocks().some((b) => detectBlockKind(b) === 'true-false' && (b.trueFalse?.length ?? 0) > 0),
+  );
+
+  protected readonly handbookHasCategorize = computed(() =>
+    this.visibleBlocks().some((b) => detectBlockKind(b) === 'categorize' && Boolean(b.categorize)),
+  );
+
+  protected readonly handbookHasListening = computed(() =>
+    this.visibleBlocks().some((b) => detectBlockKind(b) === 'listening' && Boolean(b.listening)),
+  );
 
   protected readonly handbookQuizAnsweredCount = computed(() => {
     const answers = this.liveLessonState().quizAnswers;

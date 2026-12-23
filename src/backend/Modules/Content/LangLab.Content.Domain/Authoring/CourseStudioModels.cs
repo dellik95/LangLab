@@ -19,6 +19,10 @@ public static class LessonBlockKinds
     public const string Quiz = "quiz";
     public const string ReviewList = "review-list";
     public const string Mission = "mission";
+    public const string TrueFalse = "true-false";
+    public const string Categorize = "categorize";
+    public const string Listening = "listening";
+    public const string Accordion = "accordion";
     public const string Divider = "divider";
     public const string Custom = "custom";
 
@@ -37,6 +41,10 @@ public static class LessonBlockKinds
         Quiz,
         ReviewList,
         Mission,
+        TrueFalse,
+        Categorize,
+        Listening,
+        Accordion,
         Divider,
         Custom
     };

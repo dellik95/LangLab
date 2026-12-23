@@ -1,7 +1,11 @@
 <div
   id="handbook-mission"
-  class="scroll-mt-24 space-y-4"
-  [class]="variant() === 'banner' ? 'rounded-2xl border border-[var(--color-success)]/30 bg-gradient-to-br from-[var(--color-pastel-mint)]/50 via-[var(--color-surface-card)] to-[var(--color-surface-card)] p-5' : ''"
+  class="scroll-mt-24 rounded-3xl border p-4 sm:p-6 shadow-2xs space-y-4"
+  [class]="
+    variant() === 'banner'
+      ? 'border-[var(--color-success)]/35 bg-gradient-to-br from-[var(--color-pastel-mint)]/55 via-[var(--color-surface-card)] to-[var(--color-surface-card)]'
+      : 'border-[var(--color-border)] bg-[var(--color-surface-card)]'
+  "
 >
   <div class="flex items-center gap-3 border-b border-[var(--color-border)] pb-3">
     <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-pastel-mint)] text-[var(--color-success)]" aria-hidden="true">

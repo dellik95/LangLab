@@ -4,14 +4,14 @@ import { Component, DestroyRef, effect, inject, input, output, signal } from '@a
 import { firstValueFrom } from 'rxjs';
 import { I18nStore } from '../../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
-import { UiButton, UiField, UiIcon, UiInput, UiModal } from '../../../../shared/ui';
+import { UiButton, UiField, UiIcon, UiIconName, UiIconPicker, UiInput, UiModal } from '../../../../shared/ui';
 import { blockKindIcon } from './lesson-block-studio.helpers';
 import { BlockEditorStore } from './block-editor.store';
 import { writeBlock } from './block-document';
 
 @Component({
   selector: 'll-block-templates',
-  imports: [UiButton, UiModal, UiIcon, UiField, UiInput, TranslatePipe],
+  imports: [UiButton, UiModal, UiIcon, UiIconPicker, UiField, UiInput, TranslatePipe],
   templateUrl: './block-templates.html',
 })
 export class BlockTemplates {
@@ -25,12 +25,15 @@ export class BlockTemplates {
 
   protected readonly newTemplateName = signal('');
   protected readonly newTemplateDesc = signal('');
+  protected readonly newTemplateIcon = signal<UiIconName | null>(null);
   protected readonly busy = signal(false);
 
   constructor() {
     effect(() => {
-      this.newTemplateName.set(this.store.saveTemplateModalBlock()?.title ?? '');
+      const blk = this.store.saveTemplateModalBlock();
+      this.newTemplateName.set(blk?.title ?? '');
       this.newTemplateDesc.set('');
+      this.newTemplateIcon.set(blk ? blockKindIcon(blk.kind) : null);
     });
   }
 
@@ -44,7 +47,7 @@ export class BlockTemplates {
           name: this.newTemplateName().trim(),
           description: this.newTemplateDesc().trim() || null,
           category: blk.kind,
-          iconName: blockKindIcon(blk.kind),
+          iconName: this.newTemplateIcon() ?? blockKindIcon(blk.kind),
           targetLanguage: this.targetLanguage(),
           blockJson: JSON.stringify(writeBlock(blk)),
         }),

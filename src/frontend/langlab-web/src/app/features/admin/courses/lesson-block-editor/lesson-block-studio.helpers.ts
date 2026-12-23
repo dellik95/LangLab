@@ -3,6 +3,7 @@ import {
   detectBlockKind,
   LESSON_SCHEMA_V2,
   normalizeHandbookDocument,
+  type HandbookAccordionItem,
   type HandbookAccentTone,
   type HandbookAlphabetLetter,
   type HandbookBlock,
@@ -12,12 +13,14 @@ import {
   type HandbookBlockStyle,
   type HandbookBlockVariant,
   type HandbookCallout,
+  type HandbookCategorizeData,
   type HandbookDialogueLine,
   type HandbookDivider,
   type HandbookDocument,
   type HandbookExample,
   type HandbookGamesConfig,
   type HandbookHeroLayout,
+  type HandbookListeningData,
   type HandbookMedia,
   type HandbookMission,
   type HandbookPractice,
@@ -25,6 +28,7 @@ import {
   type HandbookReviewList,
   type HandbookSectionLayout,
   type HandbookTable,
+  type HandbookTrueFalseItem,
 } from '../../../../shared/ui/lesson-handbook/handbook.models';
 import { UiIconName } from '../../../../shared/ui';
 
@@ -99,6 +103,15 @@ export const STUDIO_BLOCK_PALETTE: readonly PaletteBlockPreset[] = [
     keywords: ['callout', 'tip', 'note', 'culture', 'warning', 'порада', 'культура', 'увага'],
   },
   {
+    kind: 'accordion',
+    category: 'core',
+    labelKey: 'builder.blockAccordion',
+    descKey: 'builder.blockAccordionDesc',
+    icon: 'list',
+    toneClass: 'bg-[var(--color-pastel-lavender)] text-[var(--color-primary)]',
+    keywords: ['accordion', 'faq', 'cheatsheet', 'expand', 'акордеон', 'шпаргалка', 'питання'],
+  },
+  {
     kind: 'dialogue',
     category: 'speech-games',
     labelKey: 'studio.blockDialogue',
@@ -135,6 +148,15 @@ export const STUDIO_BLOCK_PALETTE: readonly PaletteBlockPreset[] = [
     keywords: ['games', 'flashcards', 'match', 'sentence', 'ігри', 'картки', 'тренажер'],
   },
   {
+    kind: 'listening',
+    category: 'speech-games',
+    labelKey: 'builder.blockListening',
+    descKey: 'builder.blockListeningDesc',
+    icon: 'play',
+    toneClass: 'bg-[var(--color-primary-soft)] text-[var(--color-primary)]',
+    keywords: ['listening', 'audio', 'comprehension', 'transcript', 'аудіо', 'слухання', 'диктант'],
+  },
+  {
     kind: 'media',
     category: 'media-layout',
     labelKey: 'studio.blockMedia',
@@ -169,6 +191,24 @@ export const STUDIO_BLOCK_PALETTE: readonly PaletteBlockPreset[] = [
     icon: 'check-circle',
     toneClass: 'bg-[var(--color-accent-warm-soft)] text-[var(--color-accent-warm-text)]',
     keywords: ['quiz', 'test', 'check', 'questions', 'квіз', 'тест', 'перевірка'],
+  },
+  {
+    kind: 'true-false',
+    category: 'exercises',
+    labelKey: 'builder.blockTrueFalse',
+    descKey: 'builder.blockTrueFalseDesc',
+    icon: 'bolt',
+    toneClass: 'bg-[var(--color-warning-soft)] text-[var(--color-warning)]',
+    keywords: ['true', 'false', 'blitz', 'myth', 'правда', 'міф', 'бліц'],
+  },
+  {
+    kind: 'categorize',
+    category: 'exercises',
+    labelKey: 'builder.blockCategorize',
+    descKey: 'builder.blockCategorizeDesc',
+    icon: 'layout-grid',
+    toneClass: 'bg-[var(--color-sky-soft)] text-[var(--color-sky)]',
+    keywords: ['categorize', 'sort', 'buckets', 'group', 'сортування', 'категорії', 'групи'],
   },
   {
     kind: 'review-list',
@@ -361,6 +401,13 @@ export const VARIANT_OPTIONS_BY_KIND: Record<HandbookBlockKind, readonly Variant
     { value: 'card', labelKey: 'builder.varCard' },
     { value: 'banner', labelKey: 'builder.varBanner' },
   ],
+  'true-false': [
+    { value: 'cards', labelKey: 'builder.varCards' },
+    { value: 'grid-2', labelKey: 'builder.varGrid2' },
+  ],
+  categorize: [{ value: 'cards', labelKey: 'builder.varCards' }],
+  listening: [{ value: 'card', labelKey: 'builder.varCard' }],
+  accordion: [{ value: 'cards', labelKey: 'builder.varCards' }],
   divider: [
     { value: 'line', labelKey: 'builder.varLine' },
     { value: 'label', labelKey: 'builder.varLabel' },
@@ -417,7 +464,16 @@ export function createDefaultBlock(kind: HandbookBlockKind): HandbookBlock {
     case 'alphabet':
       return { ...base, letters: createDefaultAlphabetLetters().map((l) => ({ ...l })) };
     case 'games':
-      return { ...base, games: { showFlashcards: true, showWordMatch: true, showSentenceBuilder: true } };
+      return {
+        ...base,
+        games: {
+          showFlashcards: true,
+          showWordMatch: true,
+          showSentenceBuilder: true,
+          showListeningQuiz: true,
+          showWordScramble: true,
+        },
+      };
     case 'practice':
       return {
         ...base,
@@ -441,6 +497,38 @@ export function createDefaultBlock(kind: HandbookBlockKind): HandbookBlock {
       return {
         ...base,
         mission: { title: '', prompt: '', criteria: [''] },
+      };
+    case 'true-false':
+      return {
+        ...base,
+        trueFalse: [{ statement: '', isTrue: true, explanation: '' }],
+      };
+    case 'categorize':
+      return {
+        ...base,
+        categorize: {
+          instruction: '',
+          categories: ['A', 'B'],
+          items: [
+            { text: '', categoryIndex: 0 },
+            { text: '', categoryIndex: 1 },
+          ],
+        },
+      };
+    case 'listening':
+      return {
+        ...base,
+        listening: {
+          audioUrl: '',
+          transcript: '',
+          translation: '',
+          questions: [{ prompt: '', options: ['', '', ''], answer: 0, why: '' }],
+        },
+      };
+    case 'accordion':
+      return {
+        ...base,
+        accordion: [{ title: '', body: '', icon: 'lightbulb' }],
       };
     case 'divider':
       return { ...base, divider: { label: '' } };
@@ -507,10 +595,16 @@ export interface EditableHandbookBlock {
   tables: { headers: string[]; rows: string[][]; readingColumns?: number[] | null }[];
   examples: { target: string; translation: string; phonetics: string; ipa: string }[];
   dialogue: { speaker: string; target: string; translation: string; note: string }[];
-  callout: { tone: HandbookCallout['tone']; title: string; body: string } | null;
+  callout: { tone: HandbookCallout['tone']; icon: string | null; title: string; body: string } | null;
   media: { mediaKind: HandbookMedia['mediaKind']; url: string; caption: string; altText: string } | null;
   letters: { letter: string; name: string; word: string; translation: string; note: string }[];
-  games: { showFlashcards: boolean; showWordMatch: boolean; showSentenceBuilder: boolean } | null;
+  games: {
+    showFlashcards: boolean;
+    showWordMatch: boolean;
+    showSentenceBuilder: boolean;
+    showListeningQuiz: boolean;
+    showWordScramble: boolean;
+  } | null;
   practice: {
     words: string[];
     gaps: { prompt: string; solution: string; hint?: string | null; explanation?: string | null; accepted?: string[] | null }[];
@@ -519,6 +613,15 @@ export interface EditableHandbookBlock {
   quiz: { id?: string; prompt: string; options: string[]; answer: number; why: string }[];
   reviewList: { title: string; items: { term: string; meaning: string }[] } | null;
   mission: { title: string; prompt: string; criteria: string[] } | null;
+  trueFalse: { statement: string; isTrue: boolean; explanation: string }[];
+  categorize: { instruction: string; categories: string[]; items: { text: string; categoryIndex: number }[] } | null;
+  listening: {
+    audioUrl: string;
+    transcript: string;
+    translation: string;
+    questions: { id?: string; prompt: string; options: string[]; answer: number; why: string }[];
+  } | null;
+  accordion: { title: string; body: string; icon: string | null }[];
   divider: { label: string } | null;
 }
 
@@ -606,7 +709,12 @@ export function cloneEditableBlock(b: HandbookBlock): EditableHandbookBlock {
       note: d.note ?? '',
     })),
     callout: b.callout
-      ? { tone: b.callout.tone ?? 'tip', title: b.callout.title ?? '', body: b.callout.body ?? '' }
+      ? {
+          tone: b.callout.tone ?? 'tip',
+          icon: b.callout.icon ?? null,
+          title: b.callout.title ?? '',
+          body: b.callout.body ?? '',
+        }
       : null,
     media: b.media
       ? {
@@ -629,6 +737,8 @@ export function cloneEditableBlock(b: HandbookBlock): EditableHandbookBlock {
             showFlashcards: (b.games as HandbookGamesConfig | null)?.showFlashcards !== false,
             showWordMatch: (b.games as HandbookGamesConfig | null)?.showWordMatch !== false,
             showSentenceBuilder: (b.games as HandbookGamesConfig | null)?.showSentenceBuilder !== false,
+            showListeningQuiz: (b.games as HandbookGamesConfig | null)?.showListeningQuiz !== false,
+            showWordScramble: (b.games as HandbookGamesConfig | null)?.showWordScramble !== false,
           }
         : null,
     practice:
@@ -676,6 +786,42 @@ export function cloneEditableBlock(b: HandbookBlock): EditableHandbookBlock {
             criteria: [...((b.mission as HandbookMission | null)?.criteria ?? [])],
           }
         : null,
+    trueFalse: (b.trueFalse ?? []).map((tf: HandbookTrueFalseItem) => ({
+      statement: tf.statement ?? '',
+      isTrue: tf.isTrue !== false,
+      explanation: tf.explanation ?? '',
+    })),
+    categorize:
+      kind === 'categorize' || b.categorize
+        ? {
+            instruction: (b.categorize as HandbookCategorizeData | null)?.instruction ?? '',
+            categories: [...((b.categorize as HandbookCategorizeData | null)?.categories ?? ['A', 'B'])],
+            items: ((b.categorize as HandbookCategorizeData | null)?.items ?? []).map((it) => ({
+              text: it.text ?? '',
+              categoryIndex: it.categoryIndex ?? 0,
+            })),
+          }
+        : null,
+    listening:
+      kind === 'listening' || b.listening
+        ? {
+            audioUrl: (b.listening as HandbookListeningData | null)?.audioUrl ?? '',
+            transcript: (b.listening as HandbookListeningData | null)?.transcript ?? '',
+            translation: (b.listening as HandbookListeningData | null)?.translation ?? '',
+            questions: ((b.listening as HandbookListeningData | null)?.questions ?? []).map((q) => ({
+              id: q.id,
+              prompt: q.prompt ?? '',
+              options: [...(q.options ?? ['', '', ''])],
+              answer: q.answer ?? 0,
+              why: q.why ?? '',
+            })),
+          }
+        : null,
+    accordion: (b.accordion ?? []).map((acc: HandbookAccordionItem) => ({
+      title: acc.title ?? '',
+      body: acc.body ?? '',
+      icon: acc.icon ?? null,
+    })),
     divider:
       kind === 'divider' || b.divider
         ? { label: (b.divider as HandbookDivider | null)?.label ?? '' }

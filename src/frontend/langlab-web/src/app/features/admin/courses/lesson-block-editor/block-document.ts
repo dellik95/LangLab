@@ -68,6 +68,10 @@ export function writeBlock(block: EditableHandbookBlock): HandbookBlock {
   if (block.quiz.length > 0) out['quiz'] = block.quiz;
   if (block.reviewList) out['reviewList'] = block.reviewList;
   if (block.mission) out['mission'] = block.mission;
+  if (block.trueFalse.length > 0) out['trueFalse'] = block.trueFalse;
+  if (block.categorize) out['categorize'] = block.categorize;
+  if (block.listening) out['listening'] = block.listening;
+  if (block.accordion.length > 0) out['accordion'] = block.accordion;
   if (block.divider) out['divider'] = block.divider;
   return out as unknown as HandbookBlock;
 }

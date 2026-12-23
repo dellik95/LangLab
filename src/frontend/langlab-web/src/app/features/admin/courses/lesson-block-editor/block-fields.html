@@ -72,6 +72,10 @@
         [value]="blk.callout?.tone || 'tip'"
         (valueChange)="updateCallout('tone', $event)"
       />
+      <ll-icon-picker
+        [value]="blk.callout?.icon ?? null"
+        (valueChange)="updateCallout('icon', $event)"
+      />
       <ll-input
         size="sm"
         [value]="blk.callout?.title || ''"
@@ -370,6 +374,18 @@
         (checkedChange)="updateGamesToggle('showSentenceBuilder', $event)"
         [label]="'lesson.sentenceBuilderTitle' | t"
       />
+      <ll-checkbox
+        size="sm"
+        [checked]="blk.games?.showListeningQuiz !== false"
+        (checkedChange)="updateGamesToggle('showListeningQuiz', $event)"
+        [label]="'builder.gameListeningTitle' | t"
+      />
+      <ll-checkbox
+        size="sm"
+        [checked]="blk.games?.showWordScramble !== false"
+        (checkedChange)="updateGamesToggle('showWordScramble', $event)"
+        [label]="'builder.gameScrambleTitle' | t"
+      />
     </div>
   }
 
@@ -526,6 +542,197 @@
           [placeholder]="'editor.criteria' | t"
         />
       </ll-field>
+    </div>
+  }
+
+  <!-- True / False Blitz -->
+  @if (blk.kind === 'true-false') {
+    <div class="space-y-2">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
+          {{ 'builder.blockTrueFalse' | t }} ({{ blk.trueFalse.length }})
+        </span>
+        <ll-button size="sm" variant="secondary" (clicked)="addTrueFalseItem()">
+          <ll-icon name="plus" [size]="12" /> {{ 'editor.add' | t }}
+        </ll-button>
+      </div>
+      @for (tf of blk.trueFalse; track $index; let tfIdx = $index) {
+        <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-2.5 space-y-2">
+          <div class="flex items-center gap-1.5">
+            <div class="flex-1">
+              <ll-input size="sm" [value]="tf.statement" (valueChange)="updateTrueFalseField(tfIdx, 'statement', $event)" [placeholder]="'builder.tfStatementPlaceholder' | t" />
+            </div>
+            <ll-button size="sm" variant="ghost" (clicked)="removeTrueFalseItem(tfIdx)" [ariaLabel]="'editor.remove' | t">
+              <ll-icon name="trash" [size]="12" />
+            </ll-button>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 text-xs font-bold">
+            <button
+              type="button"
+              (click)="updateTrueFalseAnswer(tfIdx, true)"
+              class="rounded-xl border py-1.5 cursor-pointer"
+              [class]="tf.isTrue ? 'border-[var(--color-success)] bg-[var(--color-success-soft)] text-[var(--color-success)]' : 'border-[var(--color-border)] bg-[var(--color-surface-card)] text-[var(--color-text-secondary)]'"
+            >
+              ✓ {{ 'builder.tfTrue' | t }}
+            </button>
+            <button
+              type="button"
+              (click)="updateTrueFalseAnswer(tfIdx, false)"
+              class="rounded-xl border py-1.5 cursor-pointer"
+              [class]="!tf.isTrue ? 'border-[var(--color-danger)] bg-[var(--color-danger-soft)] text-[var(--color-danger)]' : 'border-[var(--color-border)] bg-[var(--color-surface-card)] text-[var(--color-text-secondary)]'"
+            >
+              ✕ {{ 'builder.tfFalse' | t }}
+            </button>
+          </div>
+          <ll-input size="sm" [value]="tf.explanation" (valueChange)="updateTrueFalseField(tfIdx, 'explanation', $event)" [placeholder]="'editor.explanation' | t" />
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Categorize / Sort -->
+  @if (blk.kind === 'categorize' && blk.categorize; as cat) {
+    <div class="space-y-3">
+      <ll-field [label]="'builder.categorizeInstruction' | t" [fieldId]="'cat-instr-' + blk.id">
+        <ll-input [inputId]="'cat-instr-' + blk.id" size="sm" [value]="cat.instruction" (valueChange)="updateCategorizeInstruction($event)" />
+      </ll-field>
+
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">{{ 'builder.categorizeBuckets' | t }}</span>
+          <ll-button size="sm" variant="secondary" (clicked)="addCategoryBucket()" [disabled]="cat.categories.length >= 4">
+            <ll-icon name="plus" [size]="12" /> {{ 'editor.add' | t }}
+          </ll-button>
+        </div>
+        @for (bucket of cat.categories; track $index; let bIdx = $index) {
+          <div class="flex items-center gap-1.5">
+            <div class="flex-1">
+              <ll-input size="sm" [value]="bucket" (valueChange)="updateCategoryBucket(bIdx, $event)" />
+            </div>
+            @if (cat.categories.length > 2) {
+              <ll-button size="sm" variant="ghost" (clicked)="removeCategoryBucket(bIdx)" [ariaLabel]="'editor.remove' | t">
+                <ll-icon name="x" [size]="12" />
+              </ll-button>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">{{ 'builder.categorizeItems' | t }} ({{ cat.items.length }})</span>
+          <ll-button size="sm" variant="secondary" (clicked)="addCategorizeItem()">
+            <ll-icon name="plus" [size]="12" /> {{ 'editor.add' | t }}
+          </ll-button>
+        </div>
+        @for (item of cat.items; track $index; let iIdx = $index) {
+          <div class="flex items-center gap-1.5">
+            <div class="flex-1">
+              <ll-input size="sm" [value]="item.text" (valueChange)="updateCategorizeItem(iIdx, $event)" [placeholder]="'editor.word' | t" />
+            </div>
+            <div class="w-28">
+              <ll-select
+                size="sm"
+                [options]="categoryOptions(cat.categories)"
+                [value]="'' + item.categoryIndex"
+                (valueChange)="updateCategorizeItemBucket(iIdx, $event)"
+              />
+            </div>
+            <ll-button size="sm" variant="ghost" (clicked)="removeCategorizeItem(iIdx)" [ariaLabel]="'editor.remove' | t">
+              <ll-icon name="trash" [size]="12" />
+            </ll-button>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- Listening Task -->
+  @if (blk.kind === 'listening' && blk.listening; as listen) {
+    <div class="space-y-3">
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between gap-1.5">
+          <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">{{ 'editor.audio' | t }}</span>
+          <div class="flex items-center gap-1">
+            <ll-button size="sm" variant="secondary" (clicked)="store.openMediaPicker(blk.id, 'library', false)">
+              <ll-icon name="image" [size]="12" /> {{ 'builder.mediaLibraryBtn' | t }}
+            </ll-button>
+            <ll-button size="sm" variant="primary" (clicked)="store.openMediaPicker(blk.id, 'upload', false)">
+              <ll-icon name="upload" [size]="12" /> {{ 'builder.mediaUploadBtn' | t }}
+            </ll-button>
+          </div>
+        </div>
+        <ll-input size="sm" [value]="listen.audioUrl" (valueChange)="updateListeningField('audioUrl', $event)" [placeholder]="'builder.listeningAudioUrlHint' | t" />
+      </div>
+
+      <ll-field [label]="'builder.listeningTranscript' | t" [fieldId]="'listen-tr-' + blk.id">
+        <ll-textarea [inputId]="'listen-tr-' + blk.id" [rows]="3" [value]="listen.transcript" (valueChange)="updateListeningField('transcript', $event)" />
+      </ll-field>
+      <ll-field [label]="'editor.translation' | t" [fieldId]="'listen-tl-' + blk.id">
+        <ll-textarea [inputId]="'listen-tl-' + blk.id" [rows]="2" [value]="listen.translation" (valueChange)="updateListeningField('translation', $event)" />
+      </ll-field>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">{{ 'editor.quiz' | t }} ({{ listen.questions.length }})</span>
+          <ll-button size="sm" variant="secondary" (clicked)="addListeningQuestion()">
+            <ll-icon name="plus" [size]="12" /> {{ 'editor.question' | t }}
+          </ll-button>
+        </div>
+        @for (q of listen.questions; track $index; let qIdx = $index) {
+          <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-2.5 space-y-1.5">
+            <div class="flex items-center gap-1.5">
+              <div class="flex-1">
+                <ll-input size="sm" [value]="q.prompt" (valueChange)="updateListeningQuestion(qIdx, 'prompt', $event)" [placeholder]="'editor.prompt' | t" />
+              </div>
+              <ll-button size="sm" variant="ghost" (clicked)="removeListeningQuestion(qIdx)" [ariaLabel]="'editor.remove' | t">
+                <ll-icon name="trash" [size]="12" />
+              </ll-button>
+            </div>
+            @for (opt of q.options; track $index; let oIdx = $index) {
+              <ll-input size="sm" [value]="opt" (valueChange)="updateListeningOption(qIdx, oIdx, $event)" [placeholder]="'editor.option' | t: { index: oIdx + 1 }" />
+            }
+            <ll-select size="sm" [options]="quizAnswerOptions(q.options)" [value]="'' + q.answer" (valueChange)="updateListeningAnswer(qIdx, $event)" />
+            <ll-input size="sm" [value]="q.why" (valueChange)="updateListeningQuestion(qIdx, 'why', $event)" [placeholder]="'editor.explanation' | t" />
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- Accordion / FAQ -->
+  @if (blk.kind === 'accordion') {
+    <div class="space-y-2">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
+          {{ 'builder.blockAccordion' | t }} ({{ blk.accordion.length }})
+        </span>
+        <ll-button size="sm" variant="secondary" (clicked)="addAccordionItem()">
+          <ll-icon name="plus" [size]="12" /> {{ 'editor.add' | t }}
+        </ll-button>
+      </div>
+      @for (acc of blk.accordion; track $index; let aIdx = $index) {
+        <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-2.5 space-y-2">
+          <div class="flex items-center gap-1.5">
+            <div class="flex-1">
+              <ll-input size="sm" [value]="acc.title" (valueChange)="updateAccordionField(aIdx, 'title', $event)" [placeholder]="'builder.accordionTitlePlaceholder' | t" />
+            </div>
+            <ll-button size="sm" variant="ghost" (clicked)="removeAccordionItem(aIdx)" [ariaLabel]="'editor.remove' | t">
+              <ll-icon name="trash" [size]="12" />
+            </ll-button>
+          </div>
+          <ll-icon-picker
+            [value]="acc.icon"
+            (valueChange)="updateAccordionField(aIdx, 'icon', $event)"
+          />
+          <ll-rich-text-editor
+            [compact]="true"
+            [value]="acc.body"
+            [ariaLabel]="'builder.blockAccordion' | t"
+            (valueChange)="updateAccordionField(aIdx, 'body', $event)"
+          />
+        </div>
+      }
     </div>
   }
 

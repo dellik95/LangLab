@@ -7,6 +7,7 @@ import {
   UiCheckbox,
   UiField,
   UiIcon,
+  UiIconPicker,
   UiInput,
   UiRichTextEditor,
   UiSelect,
@@ -24,6 +25,7 @@ import { BlockEditorStore, type BlockPartKind } from './block-editor.store';
     UiButton,
     UiCheckbox,
     UiIcon,
+    UiIconPicker,
     UiRichTextEditor,
     UiSelect,
     UiTextarea,
@@ -145,17 +147,19 @@ export class BlockFields {
   // Callout
   protected ensureCallout(): void {
     this.store.editBlock(this.block().id, (block) => {
-      block.callout ??= { tone: 'tip', title: this.i18n.translate('editor.hint'), body: '' };
+      block.callout ??= { tone: 'tip', icon: null, title: this.i18n.translate('editor.hint'), body: '' };
     });
   }
 
-  protected updateCallout(field: 'tone' | 'title' | 'body', value: string): void {
+  protected updateCallout(field: 'tone' | 'title' | 'body' | 'icon', value: string | null): void {
     this.store.editBlock(this.block().id, (block) => {
-      block.callout ??= { tone: 'tip', title: '', body: '' };
+      block.callout ??= { tone: 'tip', icon: null, title: '', body: '' };
       if (field === 'tone') {
-        block.callout = { ...block.callout, tone: value as HandbookCalloutTone };
+        block.callout = { ...block.callout, tone: (value || 'tip') as HandbookCalloutTone };
+      } else if (field === 'icon') {
+        block.callout = { ...block.callout, icon: value || null };
       } else {
-        block.callout = { ...block.callout, [field]: value };
+        block.callout = { ...block.callout, [field]: value ?? '' };
       }
     });
   }
@@ -275,11 +279,22 @@ export class BlockFields {
 
   // Games Config
   protected updateGamesToggle(
-    field: 'showFlashcards' | 'showWordMatch' | 'showSentenceBuilder',
+    field:
+      | 'showFlashcards'
+      | 'showWordMatch'
+      | 'showSentenceBuilder'
+      | 'showListeningQuiz'
+      | 'showWordScramble',
     checked: boolean,
   ): void {
     this.store.editBlock(this.block().id, (block) => {
-      block.games ??= { showFlashcards: true, showWordMatch: true, showSentenceBuilder: true };
+      block.games ??= {
+        showFlashcards: true,
+        showWordMatch: true,
+        showSentenceBuilder: true,
+        showListeningQuiz: true,
+        showWordScramble: true,
+      };
       block.games[field] = checked;
     });
   }
@@ -406,6 +421,159 @@ export class BlockFields {
         .split('\n')
         .map((c) => c.trim())
         .filter(Boolean);
+    });
+  }
+
+  // True / False Blitz
+  protected addTrueFalseItem(): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.trueFalse.push({ statement: '', isTrue: true, explanation: '' });
+    });
+  }
+
+  protected updateTrueFalseField(idx: number, field: 'statement' | 'explanation', value: string): void {
+    this.store.editBlock(this.block().id, (block) => {
+      if (block.trueFalse[idx]) block.trueFalse[idx][field] = value;
+    });
+  }
+
+  protected updateTrueFalseAnswer(idx: number, isTrue: boolean): void {
+    this.store.editBlock(this.block().id, (block) => {
+      if (block.trueFalse[idx]) block.trueFalse[idx].isTrue = isTrue;
+    });
+  }
+
+  protected removeTrueFalseItem(idx: number): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.trueFalse.splice(idx, 1);
+    });
+  }
+
+  // Categorize / Sort
+  protected updateCategorizeInstruction(value: string): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.categorize ??= { instruction: '', categories: ['A', 'B'], items: [] };
+      block.categorize.instruction = value;
+    });
+  }
+
+  protected addCategoryBucket(): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.categorize ??= { instruction: '', categories: ['A', 'B'], items: [] };
+      if (block.categorize.categories.length < 4) {
+        block.categorize.categories.push(`#${block.categorize.categories.length + 1}`);
+      }
+    });
+  }
+
+  protected updateCategoryBucket(idx: number, value: string): void {
+    this.store.editBlock(this.block().id, (block) => {
+      if (block.categorize) block.categorize.categories[idx] = value;
+    });
+  }
+
+  protected removeCategoryBucket(idx: number): void {
+    this.store.editBlock(this.block().id, (block) => {
+      if (!block.categorize || block.categorize.categories.length <= 2) return;
+      block.categorize.categories.splice(idx, 1);
+      block.categorize.items.forEach((it) => {
+        if (it.categoryIndex >= block.categorize!.categories.length) {
+          it.categoryIndex = 0;
+        }
+      });
+    });
+  }
+
+  protected categoryOptions(categories: readonly string[]): readonly UiSelectOption[] {
+    return categories.map((c, i) => ({ value: String(i), label: c || `#${i + 1}` }));
+  }
+
+  protected addCategorizeItem(): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.categorize ??= { instruction: '', categories: ['A', 'B'], items: [] };
+      block.categorize.items.push({ text: '', categoryIndex: 0 });
+    });
+  }
+
+  protected updateCategorizeItem(idx: number, text: string): void {
+    this.store.editBlock(this.block().id, (block) => {
+      if (block.categorize?.items[idx]) block.categorize.items[idx].text = text;
+    });
+  }
+
+  protected updateCategorizeItemBucket(idx: number, bucket: string): void {
+    this.store.editBlock(this.block().id, (block) => {
+      if (block.categorize?.items[idx]) {
+        block.categorize.items[idx].categoryIndex = Number.parseInt(bucket, 10) || 0;
+      }
+    });
+  }
+
+  protected removeCategorizeItem(idx: number): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.categorize?.items.splice(idx, 1);
+    });
+  }
+
+  // Listening Task
+  protected updateListeningField(field: 'audioUrl' | 'transcript' | 'translation', value: string): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.listening ??= { audioUrl: '', transcript: '', translation: '', questions: [] };
+      block.listening[field] = value;
+    });
+  }
+
+  protected addListeningQuestion(): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.listening ??= { audioUrl: '', transcript: '', translation: '', questions: [] };
+      block.listening.questions.push({ prompt: '', options: ['', '', ''], answer: 0, why: '' });
+    });
+  }
+
+  protected updateListeningQuestion(qIdx: number, field: 'prompt' | 'why', value: string): void {
+    this.store.editBlock(this.block().id, (block) => {
+      if (block.listening?.questions[qIdx]) block.listening.questions[qIdx][field] = value;
+    });
+  }
+
+  protected updateListeningOption(qIdx: number, oIdx: number, value: string): void {
+    this.store.editBlock(this.block().id, (block) => {
+      if (block.listening?.questions[qIdx]) block.listening.questions[qIdx].options[oIdx] = value;
+    });
+  }
+
+  protected updateListeningAnswer(qIdx: number, value: string): void {
+    this.store.editBlock(this.block().id, (block) => {
+      if (block.listening?.questions[qIdx]) {
+        block.listening.questions[qIdx].answer = Number.parseInt(value, 10) || 0;
+      }
+    });
+  }
+
+  protected removeListeningQuestion(qIdx: number): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.listening?.questions.splice(qIdx, 1);
+    });
+  }
+
+  // Accordion
+  protected addAccordionItem(): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.accordion.push({ title: '', body: '', icon: 'lightbulb' });
+    });
+  }
+
+  protected updateAccordionField(idx: number, field: 'title' | 'body' | 'icon', value: string | null): void {
+    this.store.editBlock(this.block().id, (block) => {
+      if (!block.accordion[idx]) return;
+      if (field === 'icon') block.accordion[idx].icon = value || null;
+      else block.accordion[idx][field] = value ?? '';
+    });
+  }
+
+  protected removeAccordionItem(idx: number): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.accordion.splice(idx, 1);
     });
   }
 

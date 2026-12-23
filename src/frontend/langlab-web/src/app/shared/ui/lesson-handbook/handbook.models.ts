@@ -35,6 +35,10 @@ export type HandbookBlockKind =
   | 'quiz'
   | 'review-list'
   | 'mission'
+  | 'true-false'
+  | 'categorize'
+  | 'listening'
+  | 'accordion'
   | 'divider'
   | 'custom';
 
@@ -124,6 +128,7 @@ export interface HandbookDialogueLine {
 
 export interface HandbookCallout {
   readonly tone: HandbookCalloutTone;
+  readonly icon?: string | null;
   readonly title: string;
   readonly body: string;
 }
@@ -139,6 +144,38 @@ export interface HandbookGamesConfig {
   readonly showFlashcards?: boolean;
   readonly showWordMatch?: boolean;
   readonly showSentenceBuilder?: boolean;
+  readonly showListeningQuiz?: boolean;
+  readonly showWordScramble?: boolean;
+}
+
+export interface HandbookTrueFalseItem {
+  readonly statement: string;
+  readonly isTrue: boolean;
+  readonly explanation?: string | null;
+}
+
+export interface HandbookCategorizeItem {
+  readonly text: string;
+  readonly categoryIndex: number;
+}
+
+export interface HandbookCategorizeData {
+  readonly instruction?: string | null;
+  readonly categories: readonly string[];
+  readonly items: readonly HandbookCategorizeItem[];
+}
+
+export interface HandbookListeningData {
+  readonly audioUrl?: string | null;
+  readonly transcript: string;
+  readonly translation?: string | null;
+  readonly questions: readonly HandbookQuizQuestion[];
+}
+
+export interface HandbookAccordionItem {
+  readonly title: string;
+  readonly body: string;
+  readonly icon?: string | null;
 }
 
 export interface HandbookDivider {
@@ -205,6 +242,10 @@ export interface HandbookBlock {
   readonly quiz?: readonly HandbookQuizQuestion[] | null;
   readonly reviewList?: HandbookReviewList | null;
   readonly mission?: HandbookMission | null;
+  readonly trueFalse?: readonly HandbookTrueFalseItem[] | null;
+  readonly categorize?: HandbookCategorizeData | null;
+  readonly listening?: HandbookListeningData | null;
+  readonly accordion?: readonly HandbookAccordionItem[] | null;
   readonly divider?: HandbookDivider | null;
 }
 
@@ -254,6 +295,10 @@ export function detectBlockKind(block: HandbookBlock): HandbookBlockKind {
   if (block.quiz && block.quiz.length > 0) return 'quiz';
   if (block.reviewList) return 'review-list';
   if (block.mission) return 'mission';
+  if (block.trueFalse && block.trueFalse.length > 0) return 'true-false';
+  if (block.categorize) return 'categorize';
+  if (block.listening) return 'listening';
+  if (block.accordion && block.accordion.length > 0) return 'accordion';
   if (block.divider) return 'divider';
   if (block.dialogue && block.dialogue.length > 0) return 'dialogue';
   if (block.callout && !(block.notes && block.notes.length > 0) && !(block.tables && block.tables.length > 0)) return 'callout';

@@ -26,6 +26,10 @@ export const ADMIN_ROUTES: Routes = [
       },
       {
         path: `${APP_ROUTES.courses}/:id`,
+        canDeactivate: [
+          (component: { confirmLeave?: () => Promise<boolean> | boolean }) =>
+            component.confirmLeave ? component.confirmLeave() : true,
+        ],
         loadComponent: () =>
           import('../../features/admin/courses/admin-course-editor-page').then(
             (m) => m.AdminCourseEditorPage,

@@ -102,6 +102,11 @@ export class BlockMedia {
       });
     } else {
       this.store.editBlock(req.target, (block) => {
+        if (block.kind === 'listening') {
+          block.listening ??= { audioUrl: '', transcript: '', translation: '', questions: [] };
+          block.listening.audioUrl = asset.publicUrl;
+          return;
+        }
         block.media = {
           mediaKind: asset.kind === 'Audio' ? 'audio' : 'image',
           url: asset.publicUrl,

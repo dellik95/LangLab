@@ -1,6 +1,6 @@
-<div class="space-y-5">
+<div class="space-y-6">
   @if (flashcards().length > 0) {
-    <div id="handbook-flashcards" class="scroll-mt-24 space-y-4">
+    <div id="handbook-flashcards" class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 sm:p-6 shadow-2xs space-y-4">
       <div class="flex items-center gap-3 border-b border-[var(--color-border)] pb-3">
         <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-base" aria-hidden="true">🃏</span>
         <div>
@@ -26,7 +26,7 @@
   }
 
   @if (hasGames()) {
-    <div id="handbook-games" class="scroll-mt-24 space-y-4">
+    <div id="handbook-games" class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 sm:p-6 shadow-2xs space-y-4">
       <div class="flex items-center gap-3 border-b border-[var(--color-border)] pb-3">
         <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-pastel-sky)] text-base" aria-hidden="true">🎮</span>
         <div>
@@ -78,6 +78,33 @@
               [previouslyCompleted]="state().sentenceGameDone ?? false"
               [targetLanguage]="targetLanguage()"
               (attemptChange)="onSentenceAttempt($event)"
+              (speakRequested)="speak($event)"
+            />
+          </div>
+        }
+
+        @if (hasListeningQuiz()) {
+          <div id="handbook-game-listening" class="scroll-mt-28 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 sm:p-5 space-y-3">
+            <h4 class="text-sm sm:text-base font-extrabold text-[var(--color-text-primary)]">
+              🎧 {{ 'builder.gameListeningTitle' | t }}
+            </h4>
+            <ll-listening-quiz
+              [cards]="allCards()"
+              [targetLanguage]="targetLanguage()"
+              [speakingText]="activeSpeakingText()"
+              (speakRequested)="speak($event)"
+            />
+          </div>
+        }
+
+        @if (hasWordScramble()) {
+          <div id="handbook-game-scramble" class="scroll-mt-28 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 sm:p-5 space-y-3">
+            <h4 class="text-sm sm:text-base font-extrabold text-[var(--color-text-primary)]">
+              🔤 {{ 'builder.gameScrambleTitle' | t }}
+            </h4>
+            <ll-word-scramble
+              [cards]="allCards()"
+              [targetLanguage]="targetLanguage()"
               (speakRequested)="speak($event)"
             />
           </div>

@@ -15,7 +15,7 @@
         <ll-badge [tone]="statusTone(c.status)" [dot]="true">{{ statusLabelKey(c.status) | t }}</ll-badge>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <ll-button size="sm" variant="secondary" (clicked)="activeTab.set('structure')">
+        <ll-button size="sm" variant="secondary" (clicked)="onTabChange('structure')">
           <ll-icon name="layers" [size]="13" />
           {{ 'admin.cmsStructureTab' | t }}
         </ll-button>
@@ -79,7 +79,7 @@
     </div>
   }
 
-  <ll-tabs [ariaLabel]="'nav.adminCourses' | t" [items]="editorTabs()" [(activeId)]="activeTab">
+  <ll-tabs [ariaLabel]="'nav.adminCourses' | t" [items]="editorTabs()" [activeId]="activeTab()" (activeIdChange)="onTabChange($event)">
 
   @if (courseResource.error()) {
     <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
@@ -98,6 +98,7 @@
           [levelCode]="course()!.levelCode"
           [moduleTitle]="target.moduleTitle"
           (saved)="onBlockEditorSaved()"
+          (dirtyChange)="lessonDirty.set($event)"
         />
       } @placeholder {
         <div class="min-h-24" aria-busy="true"></div>
@@ -380,5 +381,16 @@
     [loading]="saving()"
     (confirmed)="confirmCourseStatusChange()"
     (cancelled)="pendingCourseStatus.set(null)"
+  />
+
+  <ll-confirm-dialog
+    [open]="pendingLeaveResolver() !== null"
+    [title]="'builder.unsavedChangesTitle' | t"
+    [message]="'builder.unsavedChangesMessage' | t"
+    [confirmLabel]="'builder.leaveWithoutSaving' | t"
+    [cancelLabel]="'builder.stayOnPage' | t"
+    [destructive]="true"
+    (confirmed)="resolveLeave(true)"
+    (cancelled)="resolveLeave(false)"
   />
 </section>

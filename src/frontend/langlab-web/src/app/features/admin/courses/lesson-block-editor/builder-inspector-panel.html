@@ -361,38 +361,13 @@
           </div>
 
           <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
-                {{ 'builder.blockIcon' | t }}
-              </span>
-              @if (loc.block.style.icon) {
-                <button
-                  type="button"
-                  (click)="setBlockIcon(null)"
-                  class="text-[11px] font-semibold text-[var(--color-primary)] hover:underline cursor-pointer"
-                >
-                  {{ 'builder.clearIcon' | t }}
-                </button>
-              }
-            </div>
-            <div class="grid grid-cols-5 gap-1.5">
-              @for (ic of iconChoices; track ic) {
-                <button
-                  type="button"
-                  (click)="setBlockIcon(ic)"
-                  [attr.aria-pressed]="loc.block.style.icon === ic"
-                  [attr.aria-label]="ic"
-                  class="flex h-9 items-center justify-center rounded-xl border transition-all cursor-pointer"
-                  [class]="
-                    loc.block.style.icon === ic
-                      ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]'
-                      : 'border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-[var(--color-text-secondary)] hover:border-[var(--color-primary)]/50'
-                  "
-                >
-                  <ll-icon [name]="ic" [size]="15" />
-                </button>
-              }
-            </div>
+            <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
+              {{ 'builder.blockIcon' | t }}
+            </span>
+            <ll-icon-picker
+              [value]="loc.block.style.icon"
+              (valueChange)="setBlockIcon($event)"
+            />
           </div>
         </div>
       }

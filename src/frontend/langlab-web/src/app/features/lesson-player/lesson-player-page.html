@@ -249,7 +249,7 @@
             >
               @if (handbook(); as hb) {
                 <nav [attr.aria-label]="'lesson.sectionsMapTitle' | t" class="space-y-1 max-h-[55vh] xl:max-h-[60vh] overflow-y-auto pr-1 pt-2 xl:pt-0 border-t border-[var(--color-border)] xl:border-t-0">
-                @for (sec of hb.sections; track sec.id; let secIdx = $index) {
+                @for (sec of navigableSections(); track sec.id; let secIdx = $index) {
                   <button
                     type="button"
                     (click)="viewport.scrollToAnchor('handbook-' + sec.id)"
@@ -260,7 +260,7 @@
                     [class.text-[var(--color-text-primary)]]="viewport.activeOutlineId() !== 'handbook-' + sec.id"
                     [class.hover:bg-[var(--color-surface-canvas)]]="viewport.activeOutlineId() !== 'handbook-' + sec.id"
                   >
-                    <span class="truncate">{{ secIdx + 1 }}. {{ sec.title }}</span>
+                    <span class="truncate">{{ secIdx + 1 }}. {{ sec.title || ('editor.sectionName' | t: { index: secIdx + 1 }) }}</span>
                     @if (completedSectionIds().has(sec.id)) {
                       <span class="shrink-0 text-[11px] font-bold text-[var(--color-success)]" [attr.aria-label]="'controls.completed' | t">✓</span>
                     }
@@ -318,7 +318,7 @@
                   </button>
                 }
 
-                @if (hb.quiz.length > 0) {
+                @if (handbookQuizCount() > 0) {
                   <button
                     type="button"
                     (click)="viewport.scrollToAnchor('handbook-quiz')"
@@ -331,12 +331,12 @@
                   >
                     <span class="truncate">✅ {{ 'lesson.quizSectionTitle' | t }}</span>
                     <span class="shrink-0 text-[11px] font-semibold text-[var(--color-text-secondary)]">
-                      {{ handbookQuizAnsweredCount() }}/{{ hb.quiz.length }}
+                      {{ handbookQuizAnsweredCount() }}/{{ handbookQuizCount() }}
                     </span>
                   </button>
                 }
 
-                @if (hb.reviewLists.length > 0) {
+                @if (handbookHasReviewLists()) {
                   <button
                     type="button"
                     (click)="viewport.scrollToAnchor('handbook-review')"
@@ -351,7 +351,52 @@
                   </button>
                 }
 
-                @if (hb.mission) {
+                @if (handbookHasTrueFalse()) {
+                  <button
+                    type="button"
+                    (click)="viewport.scrollToAnchor('handbook-true-false')"
+                    class="w-full text-left flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer"
+                    [class.bg-[var(--color-primary-soft)]]="viewport.activeOutlineId() === 'handbook-true-false'"
+                    [class.text-[var(--color-primary)]]="viewport.activeOutlineId() === 'handbook-true-false'"
+                    [class.font-semibold]="viewport.activeOutlineId() === 'handbook-true-false'"
+                    [class.text-[var(--color-text-primary)]]="viewport.activeOutlineId() !== 'handbook-true-false'"
+                    [class.hover:bg-[var(--color-surface-canvas)]]="viewport.activeOutlineId() !== 'handbook-true-false'"
+                  >
+                    <span class="truncate">⚡ {{ 'builder.blockTrueFalse' | t }}</span>
+                  </button>
+                }
+
+                @if (handbookHasCategorize()) {
+                  <button
+                    type="button"
+                    (click)="viewport.scrollToAnchor('handbook-categorize')"
+                    class="w-full text-left flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer"
+                    [class.bg-[var(--color-primary-soft)]]="viewport.activeOutlineId() === 'handbook-categorize'"
+                    [class.text-[var(--color-primary)]]="viewport.activeOutlineId() === 'handbook-categorize'"
+                    [class.font-semibold]="viewport.activeOutlineId() === 'handbook-categorize'"
+                    [class.text-[var(--color-text-primary)]]="viewport.activeOutlineId() !== 'handbook-categorize'"
+                    [class.hover:bg-[var(--color-surface-canvas)]]="viewport.activeOutlineId() !== 'handbook-categorize'"
+                  >
+                    <span class="truncate">🗂 {{ 'builder.blockCategorize' | t }}</span>
+                  </button>
+                }
+
+                @if (handbookHasListening()) {
+                  <button
+                    type="button"
+                    (click)="viewport.scrollToAnchor('handbook-listening')"
+                    class="w-full text-left flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-xs transition-colors cursor-pointer"
+                    [class.bg-[var(--color-primary-soft)]]="viewport.activeOutlineId() === 'handbook-listening'"
+                    [class.text-[var(--color-primary)]]="viewport.activeOutlineId() === 'handbook-listening'"
+                    [class.font-semibold]="viewport.activeOutlineId() === 'handbook-listening'"
+                    [class.text-[var(--color-text-primary)]]="viewport.activeOutlineId() !== 'handbook-listening'"
+                    [class.hover:bg-[var(--color-surface-canvas)]]="viewport.activeOutlineId() !== 'handbook-listening'"
+                  >
+                    <span class="truncate">🎧 {{ 'builder.blockListening' | t }}</span>
+                  </button>
+                }
+
+                @if (handbookHasMission()) {
                   <button
                     type="button"
                     (click)="viewport.scrollToAnchor('handbook-mission')"

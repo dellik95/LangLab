@@ -1,6 +1,7 @@
 import { CdkDropListGroup } from '@angular/cdk/drag-drop';
 import {
   Component,
+  computed,
   DestroyRef,
   effect,
   inject,
@@ -79,6 +80,7 @@ export class LessonBlockEditorComponent {
 
   readonly saved = output<LessonCmsDetailDto>();
   readonly contentJsonChange = output<string>();
+  readonly dirtyChange = output<boolean>();
 
   protected readonly status = signal<PublicationStatusValue>('Draft');
   protected readonly changeSummary = signal('');
@@ -91,10 +93,27 @@ export class LessonBlockEditorComponent {
   });
   protected readonly lessonDetail = signal<LessonCmsDetailDto | null>(null);
 
+  readonly hasUnsavedChanges = computed(() => {
+    if (this.embeddedMode()) return false;
+    const detail = this.lessonDetail();
+    if (!detail) return false;
+    return (
+      this.store.isDirty() ||
+      this.store.title() !== detail.title ||
+      this.store.summary() !== detail.summary ||
+      this.status() !== detail.status ||
+      this.isDemoPreview() !== detail.isDemoPreview
+    );
+  });
+
   constructor() {
     this.store.onChange = (value) => {
       if (this.embeddedMode()) this.contentJsonChange.emit(value);
     };
+
+    effect(() => {
+      this.dirtyChange.emit(this.hasUnsavedChanges());
+    });
 
     effect(() => {
       this.lessonId();
