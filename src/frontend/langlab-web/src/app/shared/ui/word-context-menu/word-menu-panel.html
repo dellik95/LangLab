@@ -65,6 +65,18 @@
       }
     </div>
 
+    @if (vm.canTranslate) {
+      <button
+        type="button"
+        [attr.role]="vm.manualMode ? null : 'menuitem'"
+        (click)="translate.emit()"
+        class="w-full flex items-center justify-center gap-2 rounded-xl bg-[var(--color-primary)] px-3 py-2 text-xs font-bold text-white hover:opacity-90 transition-opacity cursor-pointer"
+      >
+        <ll-icon name="globe" [size]="14" />
+        <span>{{ 'ux.translatePhraseBtn' | t }}</span>
+      </button>
+    }
+
     @if (vm.canUseContext) {
       <button type="button" role="menuitem" (click)="toggleContext.emit()"
         class="w-full rounded-xl px-3 py-2 text-start text-xs font-semibold hover:bg-[var(--color-surface-subtle)]">

@@ -74,11 +74,20 @@ describe('App Shell Routing & Guards (#58, #68)', () => {
       fixture.detectChanges();
       return !!fixture.nativeElement.querySelector('[role="menu"] a');
     }).toBe(true);
-    const lookup = TestBed.inject(HttpTestingController).expectOne('/api/lexemes/lookup');
+    const httpTesting = TestBed.inject(HttpTestingController);
+    httpTesting.expectNone('/api/lexemes/lookup');
+    const translateBtn = Array.from(
+      fixture.nativeElement.querySelectorAll('[role="menu"] button'),
+    ).find((b) => (b as HTMLElement).textContent?.includes('Перекласти') || (b as HTMLElement).textContent?.includes('Translate')) as HTMLButtonElement | undefined;
+    expect(translateBtn).toBeTruthy();
+    translateBtn!.click();
+    fixture.detectChanges();
+    const lookup = httpTesting.expectOne('/api/lexemes/lookup');
     expect(lookup.request.body).toMatchObject({ language: 'es', term: 'perro', locale: 'uk' });
     lookup.flush({ term: 'perro', lemma: 'perro', translation: 'собака', source: 'Course' });
     await fixture.whenStable();
     fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[role="menu"]')?.textContent).toContain('собака');
     const link: HTMLAnchorElement = fixture.nativeElement.querySelector('[role="menu"] a');
     expect(link.getAttribute('href')).toBe('/app/ai/translator?text=perro&from=es&to=uk');
     link.click();

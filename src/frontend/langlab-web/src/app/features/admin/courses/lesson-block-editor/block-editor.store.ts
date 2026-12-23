@@ -8,10 +8,30 @@ import {
   type EditableHandbookSection,
 } from './lesson-block-studio.helpers';
 
+export type BlockPartKind =
+  | 'notes'
+  | 'media'
+  | 'callout'
+  | 'dialogue'
+  | 'tables'
+  | 'examples'
+  | 'letters';
+
+export interface MediaPickerRequest {
+  readonly target: string;
+  readonly tab: 'library' | 'upload';
+  readonly imageOnly: boolean;
+}
+
 export type BuilderSelection =
   | { readonly kind: 'header' }
   | { readonly kind: 'section'; readonly sectionId: string }
-  | { readonly kind: 'block'; readonly sectionId: string; readonly blockId: string };
+  | {
+      readonly kind: 'block';
+      readonly sectionId: string;
+      readonly blockId: string;
+      readonly part?: BlockPartKind | null;
+    };
 
 export type BuilderViewport = 'desktop' | 'tablet' | 'mobile';
 export type BuilderLeftTab = 'components' | 'templates' | 'outline';
@@ -46,7 +66,7 @@ export class BlockEditorStore {
   readonly inspectorTab = signal<BuilderInspectorTab>('content');
   readonly isDraggingFromLibrary = signal(false);
   readonly quickInsertAnchor = signal<QuickInsertAnchor | null>(null);
-  readonly mediaPickerTarget = signal<string | null>(null);
+  readonly mediaPickerTarget = signal<MediaPickerRequest | null>(null);
 
   private readonly tree = signal(cloneHandbookEditable(createEmptyHandbookDocument()));
   readonly doc = this.tree.asReadonly();
@@ -62,6 +82,11 @@ export class BlockEditorStore {
   readonly selectedId = computed<string | null>(() => {
     const sel = this.selection();
     return sel.kind === 'block' ? sel.blockId : null;
+  });
+
+  readonly selectedPart = computed<BlockPartKind | null>(() => {
+    const sel = this.selection();
+    return sel.kind === 'block' ? (sel.part ?? null) : null;
   });
 
   readonly selectedBlockLocation = computed<{
@@ -174,12 +199,23 @@ export class BlockEditorStore {
     this.rightPanelOpen.set(true);
   }
 
-  selectBlock(sectionId: string, blockId: string) {
+  selectBlock(sectionId: string, blockId: string, part: BlockPartKind | null = null) {
     const idx = this.doc().sections.findIndex((s) => s.id === sectionId);
     if (idx >= 0) this.activeSectionIndex.set(idx);
-    this.selection.set({ kind: 'block', sectionId, blockId });
+    this.selection.set({ kind: 'block', sectionId, blockId, part });
     this.quickInsertAnchor.set(null);
     this.rightPanelOpen.set(true);
+  }
+
+  selectBlockPart(part: BlockPartKind | null) {
+    const sel = this.selection();
+    if (sel.kind !== 'block') return;
+    this.selection.set({ ...sel, part });
+    this.rightPanelOpen.set(true);
+  }
+
+  openMediaPicker(target: string, tab: 'library' | 'upload' = 'library', imageOnly = target === '__hero__') {
+    this.mediaPickerTarget.set({ target, tab, imageOnly });
   }
 
   selectBlockById(blockId: string) {

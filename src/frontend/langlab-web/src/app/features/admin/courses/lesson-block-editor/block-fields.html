@@ -1,28 +1,30 @@
 @let blk = block();
 <div class="space-y-4">
-  @if (blk.kind === 'divider') {
-    <ll-field [label]="'builder.dividerLabel' | t" [fieldId]="'blk-title-' + blk.id">
-      <ll-input
-        [inputId]="'blk-title-' + blk.id"
-        size="sm"
-        [value]="blk.divider?.label ?? ''"
-        (valueChange)="updateDividerLabel($event)"
-        [placeholder]="'builder.dividerPlaceholder' | t"
-      />
-    </ll-field>
-  } @else {
-    <ll-field [label]="'studio.blockTitleLabel' | t" [fieldId]="'blk-title-' + blk.id">
-      <ll-input
-        [inputId]="'blk-title-' + blk.id"
-        size="sm"
-        [value]="blk.title"
-        (valueChange)="updateBlockTitle($event)"
-      />
-    </ll-field>
+  @if (activePart() === null) {
+    @if (blk.kind === 'divider') {
+      <ll-field [label]="'builder.dividerLabel' | t" [fieldId]="'blk-title-' + blk.id">
+        <ll-input
+          [inputId]="'blk-title-' + blk.id"
+          size="sm"
+          [value]="blk.divider?.label ?? ''"
+          (valueChange)="updateDividerLabel($event)"
+          [placeholder]="'builder.dividerPlaceholder' | t"
+        />
+      </ll-field>
+    } @else {
+      <ll-field [label]="'studio.blockTitleLabel' | t" [fieldId]="'blk-title-' + blk.id">
+        <ll-input
+          [inputId]="'blk-title-' + blk.id"
+          size="sm"
+          [value]="blk.title"
+          (valueChange)="updateBlockTitle($event)"
+        />
+      </ll-field>
+    }
   }
 
   <!-- Notes -->
-  @if (blk.kind === 'theory' || blk.kind === 'pronunciation' || blk.kind === 'custom' || blk.notes.length > 0) {
+  @if (showPart('notes') && (blk.kind === 'theory' || blk.kind === 'pronunciation' || blk.kind === 'custom' || blk.notes.length > 0)) {
     <div class="space-y-2">
       <div class="flex items-center justify-between">
         <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
@@ -52,7 +54,7 @@
   }
 
   <!-- Callout -->
-  @if (blk.kind === 'callout' || blk.callout) {
+  @if (showPart('callout') && (blk.kind === 'callout' || blk.callout)) {
     <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 space-y-2.5">
       <div class="flex items-center justify-between">
         <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
@@ -87,16 +89,20 @@
   }
 
   <!-- Media -->
-  @if (blk.kind === 'media' || blk.media) {
+  @if (showPart('media') && (blk.kind === 'media' || blk.media)) {
     <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 space-y-2.5">
-      <div class="flex items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center justify-between gap-1.5">
         <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
           {{ 'editor.media' | t }}
         </span>
         <div class="flex items-center gap-1">
-          <ll-button size="sm" variant="secondary" (clicked)="store.mediaPickerTarget.set(blk.id)">
+          <ll-button size="sm" variant="secondary" (clicked)="store.openMediaPicker(blk.id, 'library', false)">
             <ll-icon name="image" [size]="12" />
-            {{ 'studio.pickFromMediaLibrary' | t }}
+            {{ 'builder.mediaLibraryBtn' | t }}
+          </ll-button>
+          <ll-button size="sm" variant="primary" (clicked)="store.openMediaPicker(blk.id, 'upload', false)">
+            <ll-icon name="upload" [size]="12" />
+            {{ 'builder.mediaUploadBtn' | t }}
           </ll-button>
           @if (blk.kind !== 'media' && blk.media) {
             <ll-button size="sm" variant="ghost" (clicked)="removeMedia()" [ariaLabel]="'editor.remove' | t">
@@ -105,6 +111,19 @@
           }
         </div>
       </div>
+
+      @if (blk.media?.url; as mediaUrl) {
+        <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] overflow-hidden">
+          @if ((blk.media?.mediaKind || 'image') === 'image') {
+            <img [src]="mediaUrl" [alt]="blk.media?.altText || blk.media?.caption || blk.title" class="w-full h-32 object-cover" />
+          } @else if (blk.media?.mediaKind === 'audio') {
+            <div class="p-2.5">
+              <audio controls [src]="mediaUrl" class="w-full h-9"></audio>
+            </div>
+          }
+        </div>
+      }
+
       <ll-select
         size="sm"
         [options]="mediaKindOptions()"
@@ -133,7 +152,7 @@
   }
 
   <!-- Vocabulary / Examples -->
-  @if (blk.kind === 'vocabulary' || blk.kind === 'pronunciation' || blk.examples.length > 0) {
+  @if (showPart('examples') && (blk.kind === 'vocabulary' || blk.kind === 'pronunciation' || blk.examples.length > 0)) {
     <div class="space-y-2">
       <div class="flex items-center justify-between">
         <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
@@ -185,7 +204,7 @@
   }
 
   <!-- Dialogue -->
-  @if (blk.kind === 'dialogue' || blk.dialogue.length > 0) {
+  @if (showPart('dialogue') && (blk.kind === 'dialogue' || blk.dialogue.length > 0)) {
     <div class="space-y-2">
       <div class="flex items-center justify-between">
         <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
@@ -237,7 +256,7 @@
   }
 
   <!-- Grammar Tables -->
-  @if (blk.kind === 'grammar-table' || blk.tables.length > 0) {
+  @if (showPart('tables') && (blk.kind === 'grammar-table' || blk.tables.length > 0)) {
     <div class="space-y-2">
       <div class="flex items-center justify-between">
         <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
@@ -293,7 +312,7 @@
   }
 
   <!-- Alphabet -->
-  @if (blk.kind === 'alphabet') {
+  @if (showPart('letters') && (blk.kind === 'alphabet' || blk.letters.length > 0)) {
     <div class="space-y-2">
       <div class="flex items-center justify-between">
         <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
@@ -511,7 +530,7 @@
   }
 
   <!-- Add Extra Sub-Parts to Composite Content Blocks -->
-  @if (isCompositeEligible()) {
+  @if (activePart() === null && isCompositeEligible()) {
     <div class="pt-3 border-t border-[var(--color-border)] space-y-2">
       <p class="text-[10px] font-extrabold uppercase tracking-wider text-[var(--color-text-muted)]">
         {{ 'builder.enrichBlock' | t }}

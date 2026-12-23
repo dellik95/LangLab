@@ -29,11 +29,12 @@ export class WordMenuCoordinator {
       ? { selection, locale: this.i18n.locale(), generation: this.session.sessionGeneration() }
       : undefined;
   });
+  private readonly translateRequested = linkedSignal({ source: this.request, computation: () => false });
   private readonly contextual = linkedSignal({ source: this.request, computation: () => false });
   private readonly result = resource({
     params: () => {
       const current = this.request();
-      return current && { ...current, contextual: this.contextual() };
+      return current && this.translateRequested() ? { ...current, contextual: this.contextual() } : undefined;
     },
     loader: ({ params: { selection, contextual } }) =>
       this.lookup.lookup(selection.word, selection.targetLanguage, selection.contextSentence,
@@ -55,9 +56,11 @@ export class WordMenuCoordinator {
       && translation.toLowerCase() === lookupResult.lemma.trim().toLowerCase());
     return {
       menu, lookupResult, hasRealTranslation, lookingUp: this.result.isLoading(),
+      translated: this.translateRequested(),
+      canTranslate: !!this.request() && !this.translateRequested() && !draft.manual,
       contextual: this.contextual(),
       lookupFailed: !!this.result.error(),
-      canUseContext: !!menu && !this.result.isLoading() && !draft.manual && !draft.saving &&
+      canUseContext: !!menu && this.translateRequested() && !this.result.isLoading() && !draft.manual && !draft.saving &&
         !!menu.contextSentence.trim() && menu.contextSentence.trim() !== menu.word.trim() &&
         lookupResult?.source !== 'Lesson' && this.session.hasEntitlement(ENTITLEMENT_KEYS.aiTranslator),
       saving: draft.saving, saveError: draft.error, manualMode: draft.manual, manualTranslation: this.translation(),
@@ -72,8 +75,15 @@ export class WordMenuCoordinator {
     this.destroy.onDestroy(() => clearTimeout(this.copyTimer));
   }
 
+  translate(): void {
+    if (this.request()) this.translateRequested.set(true);
+  }
+
   toggleContext(): void {
-    if (this.view().canUseContext) this.contextual.update(value => !value);
+    if (this.view().canUseContext) {
+      this.translateRequested.set(true);
+      this.contextual.update(value => !value);
+    }
   }
 
   async add(): Promise<void> {

@@ -106,7 +106,7 @@ export class BuilderCanvas {
       case 'tablet':
         return 'max-w-[768px] mx-auto rounded-3xl border-2 border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-4 shadow-sm transition-all';
       default:
-        return 'max-w-[960px] mx-auto transition-all';
+        return 'w-full max-w-[1240px] 2xl:max-w-[1440px] mx-auto transition-all';
     }
   });
 

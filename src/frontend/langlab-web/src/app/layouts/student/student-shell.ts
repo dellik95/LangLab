@@ -110,22 +110,18 @@ export class StudentShell {
     const insideTargetLang =
       Boolean(langHost) && (langCode === activeLang || langCode.startsWith(`${activeLang}-`));
 
-    const word = this.wordContextMenu.extractWordFromEvent(event, this.document);
-    if (!word) {
-      return;
-    }
-
-    if (!insideTargetLang || !this.wordContextMenu.isTargetLanguageText(word, activeLang)) {
+    const phrase = this.wordContextMenu.extractPhraseFromEvent(event, activeLang);
+    if (!insideTargetLang || !phrase) {
       return;
     }
 
     event.preventDefault();
     const lessonMatch = this.router.url.match(/\/app\/lessons\/([^/?#]+)/);
     const contextHost = langHost ?? target.closest<HTMLElement>('p, td, li, div') ?? target;
-    const contextSentence = (contextHost.textContent ?? word).replace(/\s+/g, ' ').trim().slice(0, 240);
+    const contextSentence = (contextHost.textContent ?? phrase).replace(/\s+/g, ' ').trim().slice(0, 240);
 
     this.wordContextMenu.open({
-      word,
+      word: phrase,
       targetLanguage: activeLang,
       contextSentence,
       lessonId: lessonMatch?.[1] ?? null,

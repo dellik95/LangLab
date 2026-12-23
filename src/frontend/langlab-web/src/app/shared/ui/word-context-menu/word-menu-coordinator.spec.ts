@@ -35,16 +35,42 @@ const answer = (translation: string): LexemeLookupDto => ({
   pronunciationIpa: null, grammarNote: null, contextExample: '', source: 'Course', lexemeId: null, savedUserWordId: null,
 });
 
+it('waits for explicit translate click before calling lookup and resets on next phrase', async () => {
+  const { open, menu, replies, lookup } = setup();
+  open('Hola mundo', 'Hola mundo');
+  expect(lookup).not.toHaveBeenCalled();
+  expect(menu.view().canTranslate).toBe(true);
+  expect(menu.view().translated).toBe(false);
+
+  menu.translate();
+  TestBed.tick();
+  expect(lookup).toHaveBeenCalledTimes(1);
+  expect(menu.view().canTranslate).toBe(false);
+  replies[0](answer('Привіт світе'));
+  await expect.poll(() => menu.view().lookupResult?.translation).toBe('Привіт світе');
+
+  open('Buenos días', 'Buenos días');
+  expect(lookup).toHaveBeenCalledTimes(1);
+  expect(menu.view().canTranslate).toBe(true);
+  expect(menu.view().lookupResult).toBeNull();
+});
+
 it('ignores late responses for the same word in different contexts and after close', async () => {
   const { open, menu, replies } = setup();
   open('banco', 'El banco central');
+  menu.translate();
+  TestBed.tick();
   open('banco', 'El banco del parque');
+  menu.translate();
+  TestBed.tick();
   replies[1](answer('лавка'));
   await expect.poll(() => menu.view().lookupResult?.translation).toBe('лавка');
   replies[0](answer('банк'));
   await Promise.resolve();
   expect(menu.view().lookupResult?.translation).toBe('лавка');
   open('banco', 'En el banco');
+  menu.translate();
+  TestBed.tick();
   menu.close();
   replies[2](answer('банк'));
   TestBed.tick();
@@ -55,12 +81,16 @@ it('ignores late responses for the same word in different contexts and after clo
 it('keeps a late save out of another selection and clears the menu on account change', async () => {
   const { open, menu, replies, resolveSave, generation, authenticated, saveToDictionary, lookup } = setup();
   open('banco', 'El banco central');
+  menu.translate();
+  TestBed.tick();
   replies[0](answer('банк'));
   await expect.poll(() => menu.view().hasRealTranslation).toBe(true);
   const pending = menu.add();
   await menu.add();
   expect(saveToDictionary).toHaveBeenCalledOnce();
   open('banco', 'El banco del parque');
+  menu.translate();
+  TestBed.tick();
   resolveSave();
   await pending;
   expect(menu.view().isAlreadySaved).toBe(false);
@@ -79,6 +109,8 @@ it('keeps a late save out of another selection and clears the menu on account ch
 it('sends context only after explicit selection and resets it for the next word', async () => {
   const { open, menu, replies, lookup } = setup();
   open('banco', 'El banco central');
+  menu.translate();
+  TestBed.tick();
   replies[0](answer('банк'));
   await expect.poll(() => menu.view().canUseContext).toBe(true);
   expect(lookup).toHaveBeenLastCalledWith('banco', 'es', 'El banco central', 'demo', undefined, false);
@@ -86,6 +118,8 @@ it('sends context only after explicit selection and resets it for the next word'
   TestBed.tick();
   expect(lookup).toHaveBeenLastCalledWith('banco', 'es', 'El banco central', 'demo', undefined, true);
   open('banco', 'Un banco del parque');
+  menu.translate();
+  TestBed.tick();
   expect(lookup).toHaveBeenLastCalledWith('banco', 'es', 'Un banco del parque', 'demo', undefined, false);
   replies[2]({ ...answer('лавка'), source: 'Lesson' });
   await expect.poll(() => menu.view().lookupResult?.translation).toBe('лавка');

@@ -14,7 +14,7 @@ import {
   UiTextarea,
 } from '../../../../shared/ui';
 import { EditableHandbookBlock } from './lesson-block-studio.helpers';
-import { BlockEditorStore } from './block-editor.store';
+import { BlockEditorStore, type BlockPartKind } from './block-editor.store';
 
 @Component({
   selector: 'll-block-fields',
@@ -35,6 +35,12 @@ export class BlockFields {
   protected readonly store = inject(BlockEditorStore);
   private readonly i18n = inject(I18nStore);
   readonly block = input.required<EditableHandbookBlock>();
+  readonly activePart = input<BlockPartKind | null>(null);
+
+  protected showPart(part: BlockPartKind): boolean {
+    const active = this.activePart();
+    return active === null || active === part;
+  }
 
   protected readonly calloutToneOptions = computed<readonly UiSelectOption[]>(() => [
     { value: 'tip', label: this.i18n.translate('editor.hint') },
@@ -158,6 +164,7 @@ export class BlockFields {
     this.store.editBlock(this.block().id, (block) => {
       block.callout = null;
     });
+    if (this.activePart() === 'callout') this.store.selectBlockPart(null);
   }
 
   // Media
@@ -165,6 +172,7 @@ export class BlockFields {
     this.store.editBlock(this.block().id, (block) => {
       block.media ??= { mediaKind: 'image', url: '', caption: '', altText: '' };
     });
+    this.store.selectBlockPart('media');
   }
 
   protected updateMedia(field: 'mediaKind' | 'url' | 'caption' | 'altText', value: string): void {
@@ -182,6 +190,7 @@ export class BlockFields {
     this.store.editBlock(this.block().id, (block) => {
       block.media = null;
     });
+    if (this.activePart() === 'media') this.store.selectBlockPart(null);
   }
 
   // Tables

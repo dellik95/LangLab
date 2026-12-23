@@ -1,5 +1,5 @@
 <div
-  class="flex-1 min-w-0 overflow-y-auto rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)]/70 p-3 sm:p-5"
+  class="flex-1 min-w-0 min-h-0 overflow-y-auto overscroll-contain rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)]/70 p-3 sm:p-5"
   (click)="store.quickInsertAnchor.set(null)"
 >
   <div [class]="canvasFrameClass()">
@@ -204,6 +204,9 @@
                     >
                       <ll-icon [name]="blockKindIcon(blk.kind)" [size]="10" />
                       <span>{{ blockKindLabelKey(blk.kind) | t }}</span>
+                      @if (isBlockSelected(blk.id) && store.selectedPart(); as activePart) {
+                        <span class="opacity-80">› {{ ('builder.part_' + activePart) | t }}</span>
+                      }
                     </span>
 
                     <!-- Floating Block Action Toolbar (Top-Right) -->
@@ -289,7 +292,9 @@
                       [sectionId]="sec.id"
                       [sectionTitle]="sec.title"
                       [builderMode]="true"
+                      [selectedPart]="isBlockSelected(blk.id) ? store.selectedPart() : null"
                       (titleChange)="updateBlockTitle(blk.id, $event)"
+                      (partSelect)="store.selectBlock(sec.id, blk.id, $any($event))"
                     />
                   </div>
 

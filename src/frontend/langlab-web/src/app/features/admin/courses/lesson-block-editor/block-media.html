@@ -1,58 +1,293 @@
-<ll-modal labelledBy="block-media-picker-title" size="3xl" (dismissed)="store.mediaPickerTarget.set(null)">
+<ll-modal labelledBy="block-media-picker-title" size="3xl" (dismissed)="close()">
   <div class="space-y-4">
-    <div class="flex items-center justify-between gap-2">
-      <h3 id="block-media-picker-title" class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+    <!-- Modal Header + Mode Switcher -->
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h3
+        id="block-media-picker-title"
+        class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2"
+      >
         <ll-icon name="image" [size]="16" class="text-[var(--color-primary)]" />
         {{ 'studio.pickMediaTitle' | t }}
       </h3>
-      <ll-button size="sm" variant="ghost" (clicked)="store.mediaPickerTarget.set(null)">
-        <ll-icon name="x" [size]="14" />
-      </ll-button>
-    </div>
 
-    <ll-input
-      type="search"
-      icon="search"
-      [clearable]="true"
-      [(value)]="search"
-      [placeholder]="'common.search' | t"
-    />
-
-    @if (media.error()) {
-      <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
-      <ll-button (clicked)="media.reload()">{{ 'common.retry' | t }}</ll-button>
-    } @else if (media.isLoading()) {
-      <p role="status" class="text-sm text-[var(--color-text-secondary)] py-6 text-center">{{ 'common.loading' | t }}</p>
-    } @else {
-      <div class="grid gap-3 sm:grid-cols-3 lg:grid-cols-4 max-h-[60vh] overflow-y-auto pr-1">
-        @for (asset of filteredMedia(); track asset.id) {
+      <div class="flex items-center gap-2">
+        <div
+          class="inline-grid grid-cols-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-0.5 text-xs font-bold"
+          role="tablist"
+          [attr.aria-label]="'studio.pickMediaTitle' | t"
+        >
           <button
             type="button"
-            (click)="pickMediaAsset(asset)"
-            class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-2.5 text-left hover:border-[var(--color-primary)] transition-colors space-y-1.5 cursor-pointer"
+            role="tab"
+            [attr.aria-selected]="activeTab() === 'library'"
+            (click)="activeTab.set('library')"
+            class="inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 transition-colors cursor-pointer"
+            [class]="
+              activeTab() === 'library'
+                ? 'bg-[var(--color-primary)] text-white shadow-2xs'
+                : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
+            "
           >
-            @if (asset.kind === 'Image') {
-              <img
-                [src]="asset.publicUrl"
-                [alt]="asset.altText || asset.fileName"
-                class="w-full h-24 object-cover rounded-lg"
-              />
-            } @else {
-              <div
-                class="h-24 rounded-lg bg-[var(--color-primary-soft)] flex items-center justify-center text-[var(--color-primary)]"
+            <ll-icon name="image" [size]="13" />
+            <span>{{ 'builder.mediaTabLibrary' | t }}</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            [attr.aria-selected]="activeTab() === 'upload'"
+            (click)="activeTab.set('upload')"
+            class="inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 transition-colors cursor-pointer"
+            [class]="
+              activeTab() === 'upload'
+                ? 'bg-[var(--color-primary)] text-white shadow-2xs'
+                : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
+            "
+          >
+            <ll-icon name="upload" [size]="13" />
+            <span>{{ 'builder.mediaTabUpload' | t }}</span>
+          </button>
+        </div>
+
+        <ll-button size="sm" variant="ghost" (clicked)="close()" [ariaLabel]="'common.close' | t">
+          <ll-icon name="x" [size]="14" />
+        </ll-button>
+      </div>
+    </div>
+
+    <!-- TAB 1: MEDIA LIBRARY WITH PREVIEW PANE -->
+    @if (activeTab() === 'library') {
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex-1 min-w-[200px]">
+          <ll-input
+            type="search"
+            size="sm"
+            icon="search"
+            [clearable]="true"
+            [(value)]="search"
+            [placeholder]="'common.search' | t"
+          />
+        </div>
+        @if (!imageOnly()) {
+          <div class="flex items-center gap-1 text-xs font-bold">
+            @for (filter of ['all', 'Image', 'Audio']; track filter) {
+              <button
+                type="button"
+                (click)="kindFilter.set($any(filter))"
+                [attr.aria-pressed]="kindFilter() === filter"
+                class="rounded-xl border px-2.5 py-1.5 transition-colors cursor-pointer"
+                [class]="
+                  kindFilter() === filter
+                    ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]'
+                    : 'border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
+                "
               >
-                <ll-icon name="play" [size]="22" />
+                {{
+                  filter === 'all'
+                    ? ('builder.partAll' | t)
+                    : filter === 'Image'
+                      ? ('editor.image' | t)
+                      : ('editor.audio' | t)
+                }}
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      @if (media.error()) {
+        <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
+        <ll-button size="sm" (clicked)="media.reload()">{{ 'common.retry' | t }}</ll-button>
+      } @else if (media.isLoading()) {
+        <p role="status" class="text-sm text-[var(--color-text-secondary)] py-8 text-center">
+          {{ 'common.loading' | t }}
+        </p>
+      } @else {
+        <div class="grid gap-4 lg:grid-cols-[1fr_270px] items-start">
+          <!-- Asset Grid -->
+          <div class="grid gap-2.5 grid-cols-2 sm:grid-cols-3 max-h-[54vh] overflow-y-auto overscroll-contain pr-1">
+            @for (asset of filteredMedia(); track asset.id) {
+              @let active = previewAsset()?.id === asset.id;
+              <button
+                type="button"
+                (click)="selectPreview(asset)"
+                (dblclick)="pickMediaAsset(asset)"
+                class="rounded-xl border bg-[var(--color-surface-canvas)] p-2 text-left transition-all space-y-1.5 cursor-pointer"
+                [class]="
+                  active
+                    ? 'border-[var(--color-primary)] ring-2 ring-[var(--color-primary)]/35 bg-[var(--color-surface-card)]'
+                    : 'border-[var(--color-border)] hover:border-[var(--color-primary)]/60'
+                "
+              >
+                @if (asset.kind === 'Image') {
+                  <img
+                    [src]="asset.publicUrl"
+                    [alt]="asset.altText || asset.fileName"
+                    loading="lazy"
+                    class="w-full h-24 object-cover rounded-lg"
+                  />
+                } @else {
+                  <div class="h-24 rounded-lg bg-[var(--color-primary-soft)] flex items-center justify-center text-[var(--color-primary-on-soft)]">
+                    <ll-icon name="volume" [size]="22" />
+                  </div>
+                }
+                <div class="text-xs font-bold truncate text-[var(--color-text-primary)]">
+                  {{ asset.fileName }}
+                </div>
+                <div class="flex items-center justify-between gap-1">
+                  <ll-badge tone="neutral">{{ asset.kind }}</ll-badge>
+                  <span class="text-[10px] text-[var(--color-text-muted)]">{{ formatBytes(asset.sizeBytes) }}</span>
+                </div>
+              </button>
+            } @empty {
+              <div class="col-span-full py-10 text-center space-y-2">
+                <p class="text-xs text-[var(--color-text-muted)]">{{ 'common.noResults' | t }}</p>
+                <ll-button size="sm" variant="primary" (clicked)="activeTab.set('upload')">
+                  <ll-icon name="upload" [size]="13" />
+                  {{ 'builder.mediaTabUpload' | t }}
+                </ll-button>
               </div>
             }
-            <div class="text-xs font-bold truncate text-[var(--color-text-primary)]">
-              {{ asset.fileName }}
+          </div>
+
+          <!-- Selected Asset Preview Pane -->
+          <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 space-y-3">
+            @if (previewAsset(); as item) {
+              <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] overflow-hidden">
+                @if (item.kind === 'Image') {
+                  <img
+                    [src]="item.publicUrl"
+                    [alt]="item.altText || item.fileName"
+                    class="w-full max-h-48 object-contain bg-[var(--color-surface-canvas)]"
+                  />
+                } @else if (item.kind === 'Audio') {
+                  <div class="p-3 space-y-2">
+                    <div class="h-20 rounded-lg bg-[var(--color-primary-soft)] flex items-center justify-center text-[var(--color-primary-on-soft)]">
+                      <ll-icon name="volume" [size]="28" />
+                    </div>
+                    <audio controls [src]="item.publicUrl" class="w-full h-9"></audio>
+                  </div>
+                } @else {
+                  <div class="h-28 flex items-center justify-center text-[var(--color-primary)]">
+                    <ll-icon name="file-text" [size]="30" />
+                  </div>
+                }
+              </div>
+
+              <div class="space-y-1 text-xs">
+                <p class="font-extrabold text-[var(--color-text-primary)] break-all">{{ item.fileName }}</p>
+                <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--color-text-secondary)]">
+                  <ll-badge tone="primary">{{ item.kind }}</ll-badge>
+                  <span>{{ formatBytes(item.sizeBytes) }}</span>
+                </div>
+                @if (item.altText) {
+                  <p class="text-[11px] text-[var(--color-text-secondary)] pt-1">{{ item.altText }}</p>
+                }
+              </div>
+
+              <ll-button size="sm" variant="primary" class="w-full" (clicked)="pickMediaAsset(item)">
+                <ll-icon name="check" [size]="14" />
+                {{ 'builder.mediaSelectBtn' | t }}
+              </ll-button>
+            } @else {
+              <p class="py-10 text-center text-xs text-[var(--color-text-muted)]">
+                {{ 'builder.mediaPreviewEmpty' | t }}
+              </p>
+            }
+          </div>
+        </div>
+      }
+    }
+
+    <!-- TAB 2: DIRECT FILE UPLOAD WITH LOCAL PREVIEW -->
+    @if (activeTab() === 'upload') {
+      <div class="space-y-4">
+        @if (uploadError(); as errKey) {
+          <ll-alert tone="error" [message]="errKey | t" />
+        }
+
+        <div
+          (dragover)="onDragOver($event)"
+          (dragleave)="onDragLeave($event)"
+          (drop)="onDropFile($event)"
+          class="rounded-2xl border-2 border-dashed p-6 text-center transition-colors space-y-3"
+          [class]="
+            dragOver()
+              ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)]/35'
+              : 'border-[var(--color-border)] bg-[var(--color-surface-canvas)]'
+          "
+        >
+          @if (uploadFile(); as file) {
+            <div class="max-w-sm mx-auto space-y-3">
+              @if (uploadIsImage() && uploadPreviewUrl()) {
+                <img
+                  [src]="uploadPreviewUrl()"
+                  [alt]="uploadAltText() || file.name"
+                  class="w-full max-h-52 object-contain rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)]"
+                />
+              } @else if (uploadIsAudio() && uploadPreviewUrl()) {
+                <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-3 space-y-2">
+                  <ll-icon name="volume" [size]="24" class="text-[var(--color-primary)] mx-auto" />
+                  <audio controls [src]="uploadPreviewUrl()" class="w-full h-9"></audio>
+                </div>
+              } @else {
+                <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 flex items-center justify-center gap-2 text-xs font-bold">
+                  <ll-icon name="file-text" [size]="20" class="text-[var(--color-primary)]" />
+                  <span>{{ file.name }}</span>
+                </div>
+              }
+              <div class="flex items-center justify-between text-xs text-[var(--color-text-secondary)]">
+                <span class="font-bold text-[var(--color-text-primary)] truncate">{{ file.name }}</span>
+                <span class="shrink-0">{{ formatBytes(file.size) }}</span>
+              </div>
+              <ll-button size="sm" variant="ghost" (clicked)="clearStagedFile()">
+                <ll-icon name="trash" [size]="12" />
+                {{ 'editor.remove' | t }}
+              </ll-button>
             </div>
-            <ll-badge tone="neutral">{{ asset.kind }}</ll-badge>
-          </button>
-        } @empty {
-          <p class="text-xs text-[var(--color-text-muted)] py-6 col-span-full text-center">
-            {{ 'common.noResults' | t }}
-          </p>
+          } @else {
+            <div class="space-y-2">
+              <div class="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]">
+                <ll-icon name="upload" [size]="22" />
+              </div>
+              <p class="text-sm font-bold text-[var(--color-text-primary)]">
+                {{ 'builder.mediaDropHint' | t }}
+              </p>
+              <p class="text-xs text-[var(--color-text-muted)]">
+                {{ (imageOnly() ? 'builder.mediaAllowedImages' : 'builder.mediaAllowedAll') | t }}
+              </p>
+              <label class="inline-flex items-center gap-1.5 rounded-xl bg-[var(--color-primary)] px-4 py-2 text-xs font-bold text-white hover:opacity-90 cursor-pointer">
+                <ll-icon name="upload" [size]="13" />
+                <span>{{ 'builder.mediaChooseFile' | t }}</span>
+                <input
+                  type="file"
+                  class="sr-only"
+                  [accept]="acceptTypes()"
+                  (change)="onFileChosen($event)"
+                />
+              </label>
+            </div>
+          }
+        </div>
+
+        @if (uploadFile()) {
+          <ll-field [label]="'editor.alt' | t" fieldId="media-upload-alt">
+            <ll-input
+              inputId="media-upload-alt"
+              size="sm"
+              [(value)]="uploadAltText"
+              [placeholder]="'editor.alt' | t"
+            />
+          </ll-field>
+
+          <div class="flex items-center justify-end gap-2">
+            <ll-button size="sm" variant="secondary" (clicked)="activeTab.set('library')">
+              {{ 'common.cancel' | t }}
+            </ll-button>
+            <ll-button size="sm" variant="primary" [disabled]="uploading()" (clicked)="submitUpload()">
+              <ll-icon name="upload" [size]="13" />
+              {{ (uploading() ? 'common.loading' : 'builder.mediaUploadAndUseBtn') | t }}
+            </ll-button>
+          </div>
         }
       </div>
     }

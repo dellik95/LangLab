@@ -1,8 +1,10 @@
 import { Component, computed, inject, input, model } from '@angular/core';
 import { I18nStore } from '../../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
+import { newActionId } from '../../../../core/api/action-id';
 import type {
   HandbookAccentTone,
+  HandbookBlockKind,
   HandbookBlockVariant,
   HandbookBorderStyle,
   HandbookHeroVariant,
@@ -16,15 +18,20 @@ import {
   UiCheckbox,
   UiField,
   UiIcon,
+  UiIconName,
   UiInput,
   UiSelect,
   UiTextarea,
 } from '../../../../shared/ui';
 import type { PublicationStatusValue } from '../admin-courses-api.service';
 import type { LessonCmsDetailDto } from '../lesson-editing-api.service';
-import { BlockEditorStore, type BuilderInspectorTab } from './block-editor.store';
+import {
+  BlockEditorStore,
+  type BlockPartKind,
+  type BuilderInspectorTab,
+} from './block-editor.store';
 import { BlockFields } from './block-fields';
-import { duplicateBlock } from './block-document';
+import { duplicateBlock, insertBlock } from './block-document';
 import {
   ACCENT_SWATCHES,
   blockKindIcon,
@@ -32,6 +39,22 @@ import {
   INSPECTOR_ICON_CHOICES,
   VARIANT_OPTIONS_BY_KIND,
 } from './lesson-block-studio.helpers';
+
+interface BlockPartChip {
+  readonly part: BlockPartKind;
+  readonly icon: UiIconName;
+  readonly count?: number;
+}
+
+const PART_TO_KIND: Record<BlockPartKind, HandbookBlockKind> = {
+  notes: 'theory',
+  media: 'media',
+  callout: 'callout',
+  dialogue: 'dialogue',
+  tables: 'grammar-table',
+  examples: 'vocabulary',
+  letters: 'alphabet',
+};
 
 @Component({
   selector: 'll-builder-inspector-panel',
@@ -110,11 +133,72 @@ export class BuilderInspectorPanel {
     { value: '2xl', labelKey: 'builder.radius2xl' },
   ];
 
+  protected readonly selectedBlockParts = computed<readonly BlockPartChip[]>(() => {
+    const loc = this.store.selectedBlockLocation();
+    if (!loc) return [];
+    const b = loc.block;
+    const parts: BlockPartChip[] = [];
+    if (b.notes.length > 0) parts.push({ part: 'notes', icon: 'book-open', count: b.notes.length });
+    if (b.media) parts.push({ part: 'media', icon: 'image' });
+    if (b.callout) parts.push({ part: 'callout', icon: 'lightbulb' });
+    if (b.dialogue.length > 0) parts.push({ part: 'dialogue', icon: 'message', count: b.dialogue.length });
+    if (b.tables.length > 0) parts.push({ part: 'tables', icon: 'layers', count: b.tables.length });
+    if (b.examples.length > 0) parts.push({ part: 'examples', icon: 'sparkles', count: b.examples.length });
+    if (b.letters.length > 0) parts.push({ part: 'letters', icon: 'globe', count: b.letters.length });
+    return parts;
+  });
+
   protected readonly variantOptionsForSelected = computed(() => {
     const loc = this.store.selectedBlockLocation();
     if (!loc) return [];
-    return VARIANT_OPTIONS_BY_KIND[loc.block.kind] ?? [];
+    const part = this.store.selectedPart();
+    const effectiveKind = part ? PART_TO_KIND[part] : loc.block.kind;
+    return VARIANT_OPTIONS_BY_KIND[effectiveKind] ?? [];
   });
+
+  protected extractSelectedPartToBlock(): void {
+    const loc = this.store.selectedBlockLocation();
+    const part = this.store.selectedPart();
+    if (!loc || !part || this.selectedBlockParts().length <= 1) return;
+
+    const kind = PART_TO_KIND[part];
+    const partTitle = this.i18n.translate('builder.part_' + part);
+
+    this.store.edit((doc) => {
+      const src = doc.sections[loc.sectionIndex]?.blocks[loc.blockIndex];
+      if (!src) return;
+
+      const extracted = {
+        id: newActionId(),
+        kind,
+        title: partTitle,
+        notes: [] as string[],
+        tables: part === 'tables' ? structuredClone(src.tables) : undefined,
+        examples: part === 'examples' ? structuredClone(src.examples) : undefined,
+        dialogue: part === 'dialogue' ? structuredClone(src.dialogue) : undefined,
+        callout: part === 'callout' && src.callout ? structuredClone(src.callout) : undefined,
+        media: part === 'media' && src.media ? structuredClone(src.media) : undefined,
+        letters: part === 'letters' ? structuredClone(src.letters) : undefined,
+      };
+      if (part === 'notes') extracted.notes = [...src.notes];
+
+      if (part === 'notes') src.notes = [];
+      else if (part === 'media') src.media = null;
+      else if (part === 'callout') src.callout = null;
+      else if (part === 'dialogue') src.dialogue = [];
+      else if (part === 'tables') src.tables = [];
+      else if (part === 'examples') src.examples = [];
+      else if (part === 'letters') src.letters = [];
+
+      const created = insertBlock(doc, loc.sectionIndex, extracted, loc.blockIndex + 1);
+      this.store.selection.set({
+        kind: 'block',
+        sectionId: loc.section.id,
+        blockId: created.id,
+        part: null,
+      });
+    });
+  }
 
   // --- Block Quick Actions ---
   protected duplicateSelectedBlock(): void {

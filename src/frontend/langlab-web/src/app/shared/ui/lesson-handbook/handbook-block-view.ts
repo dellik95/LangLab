@@ -48,7 +48,9 @@ export class UiHandbookBlockView extends HandbookPart {
   readonly sectionId = input.required<string>();
   readonly sectionTitle = input<string>('');
   readonly builderMode = input(false);
+  readonly selectedPart = input<string | null>(null);
   readonly titleChange = output<string>();
+  readonly partSelect = output<string>();
 
   protected readonly kind = computed(() => detectBlockKind(this.block()));
   protected readonly layout = computed(() => this.block().layout ?? null);
@@ -232,6 +234,19 @@ export class UiHandbookBlockView extends HandbookPart {
         (b.mission && (b.mission.title || b.mission.prompt || b.mission.criteria.length > 0)),
     );
   });
+
+  protected partFrameClass(part: string): string {
+    if (!this.builderMode()) return '';
+    return this.selectedPart() === part
+      ? 'group/part relative rounded-xl ring-2 ring-[var(--color-accent-warm-text)] ring-offset-2 ring-offset-[var(--color-surface-card)] transition-all'
+      : 'group/part relative rounded-xl hover:ring-1 hover:ring-dashed hover:ring-[var(--color-accent-warm-text)]/70 transition-all cursor-pointer';
+  }
+
+  protected onSelectPart(part: string, event: Event): void {
+    if (!this.builderMode()) return;
+    event.stopPropagation();
+    this.partSelect.emit(part);
+  }
 
   protected calloutIcon(tone: string): UiIconName {
     switch (tone) {
