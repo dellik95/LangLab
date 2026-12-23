@@ -6,12 +6,10 @@ namespace LangLab.Ai.Domain.Entities;
 public sealed class TranslationProviderSettings
 {
     public required string Name { get; init; }
-    public Guid AdmissionRevision { get; private set; }
     public Guid PolicyRevision { get; private set; }
     public Guid? UpdatedBy { get; private set; }
     public DateTimeOffset? UpdatedAtUtc { get; private set; }
     public string PolicyHistoryJson { get; private set; } = "[]";
-    public void AdvanceRevision() => AdmissionRevision = Guid.CreateVersion7();
 
     public void RecordPolicyChange(Guid actor, DateTimeOffset now, object previousSnapshot)
     {

@@ -66,53 +66,53 @@ public static class TranslationRouteSelector
             var circuitOpen = openCircuits is not null && openCircuits.TryGetValue(settings.Name, out var open) && open;
             if (!settings.Enabled)
             {
-                candidates.Add(new(settings.Name, settings.Priority, false, false, circuitOpen, false, "disabled"));
+                candidates.Add(new(settings.Name, settings.Priority, false, false, circuitOpen, false, TranslationRouteReasons.Disabled));
                 continue;
             }
             if (!providerMap.TryGetValue(settings.Name, out var provider))
             {
-                candidates.Add(new(settings.Name, settings.Priority, true, false, circuitOpen, false, "not_registered"));
+                candidates.Add(new(settings.Name, settings.Priority, true, false, circuitOpen, false, TranslationRouteReasons.NotRegistered));
                 continue;
             }
             if (isGuest && settings.Name == TranslationProviderNames.Ai)
             {
-                candidates.Add(new(settings.Name, settings.Priority, true, provider.IsReady(settings), circuitOpen, false, "guest_disallowed"));
+                candidates.Add(new(settings.Name, settings.Priority, true, provider.IsReady(settings), circuitOpen, false, TranslationRouteReasons.GuestDisallowed));
                 continue;
             }
             var ready = provider.IsReady(settings);
             if (!ready)
             {
-                candidates.Add(new(settings.Name, settings.Priority, true, false, circuitOpen, false, "not_ready_or_region_blocked"));
+                candidates.Add(new(settings.Name, settings.Priority, true, false, circuitOpen, false, TranslationRouteReasons.NotReadyOrRegionBlocked));
                 continue;
             }
             if (!SupportsPair(settings, input))
             {
-                candidates.Add(new(settings.Name, settings.Priority, true, true, circuitOpen, false, "language_pair_unsupported"));
+                candidates.Add(new(settings.Name, settings.Priority, true, true, circuitOpen, false, TranslationRouteReasons.LanguagePairUnsupported));
                 continue;
             }
             if (!provider.Supports(input))
             {
-                candidates.Add(new(settings.Name, settings.Priority, true, true, circuitOpen, false, "operation_or_direction_unsupported"));
+                candidates.Add(new(settings.Name, settings.Priority, true, true, circuitOpen, false, TranslationRouteReasons.OperationOrDirectionUnsupported));
                 continue;
             }
             if (provider.CountUnits(input.Text) > provider.Limits.MaxUnitsPerBatch)
             {
-                candidates.Add(new(settings.Name, settings.Priority, true, true, circuitOpen, false, "exceeds_provider_unit_limit"));
+                candidates.Add(new(settings.Name, settings.Priority, true, true, circuitOpen, false, TranslationRouteReasons.ExceedsProviderUnitLimit));
                 continue;
             }
             if (circuitOpen)
             {
-                candidates.Add(new(settings.Name, settings.Priority, true, true, true, false, "circuit_open"));
+                candidates.Add(new(settings.Name, settings.Priority, true, true, true, false, TranslationRouteReasons.CircuitOpen));
                 continue;
             }
             if (hasEligiblePrimary && !settings.AllowFallback)
             {
-                candidates.Add(new(settings.Name, settings.Priority, true, true, false, false, "fallback_disabled"));
+                candidates.Add(new(settings.Name, settings.Priority, true, true, false, false, TranslationRouteReasons.FallbackDisabled));
                 continue;
             }
 
             hasEligiblePrimary = true;
-            candidates.Add(new(settings.Name, settings.Priority, true, true, false, true, "eligible"));
+            candidates.Add(new(settings.Name, settings.Priority, true, true, false, true, TranslationRouteReasons.Eligible));
         }
 
         return candidates;

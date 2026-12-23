@@ -30,4 +30,30 @@ public static class TranslationUnitTypes
 {
     public const string Utf16Chars = "utf16_chars";
     public const string CodePoints = "code_points";
+    public const string DefaultCurrency = "USD";
+}
+
+public static class TranslationRouteReasons
+{
+    public const string Eligible = "eligible";
+    public const string Disabled = "disabled";
+    public const string NotRegistered = "not_registered";
+    public const string GuestDisallowed = "guest_disallowed";
+    public const string NotReadyOrRegionBlocked = "not_ready_or_region_blocked";
+    public const string LanguagePairUnsupported = "language_pair_unsupported";
+    public const string OperationOrDirectionUnsupported = "operation_or_direction_unsupported";
+    public const string ExceedsProviderUnitLimit = "exceeds_provider_unit_limit";
+    public const string CircuitOpen = "circuit_open";
+    public const string FallbackDisabled = "fallback_disabled";
+}
+
+public static class TranslationQualityReasons
+{
+    public const string EmptyOrTooLong = "empty_or_too_long";
+    public const string NumbersDropped = "numbers_dropped";
+    public const string WrongExplanationLocale = "wrong_explanation_locale";
+    public const string WrongTargetLanguage = "wrong_target_language";
+    public const string AmbiguousTargetScript = "ambiguous_target_script";
+    public const string NegationMismatch = "negation_mismatch";
+    public const string UnchangedText = "unchanged_text";
 }

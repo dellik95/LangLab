@@ -19,7 +19,7 @@ public sealed class TranslationAttempt
     public int Characters { get; init; }
     public string UnitType { get; init; } = TranslationUnitTypes.Utf16Chars;
     public decimal PricePerMillionSnapshot { get; init; }
-    public string Currency { get; init; } = "USD";
+    public string Currency { get; init; } = TranslationUnitTypes.DefaultCurrency;
     public string Status { get; set; } = TranslationAttemptStatus.Reserved;
     public decimal CostUsd { get; set; }
     public int DurationMs { get; set; }

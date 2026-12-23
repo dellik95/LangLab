@@ -11,11 +11,10 @@ public sealed class ResolveTranslationBatchCommandHandler(
     ITranslationStore store,
     TranslationPolicy policy,
     TranslationGeneration translationGeneration,
-    IClock? clock = null,
+    IClock clock,
     ITranslationDelay? delay = null,
     ITranslationExecutionOptions? executionOptions = null) : IContextualTranslator
 {
-    private readonly IClock effectiveClock = clock ?? new SystemClockFallback();
     private readonly ITranslationDelay effectiveDelay = delay ?? SystemTranslationDelay.Instance;
     private readonly ITranslationExecutionOptions effectiveOptions = executionOptions ?? DefaultTranslationExecutionOptions.Instance;
 
@@ -52,7 +51,7 @@ public sealed class ResolveTranslationBatchCommandHandler(
         var valid = normalized.Select(x => x.Value).OfType<TranslationWork>().ToArray();
         var requests = valid.DistinctBy(x => x.Key).ToDictionary(x => x.Key);
         TranslationMetrics.Deduplicated.Add(valid.Length - requests.Count);
-        var batch = new TranslationBatch(userId, traceId, store, translationGeneration, effectiveClock, effectiveDelay, effectiveOptions);
+        var batch = new TranslationBatch(userId, traceId, store, translationGeneration, clock, effectiveDelay, effectiveOptions);
         await batch.ResolveAsync(requests, ct);
 
         var output = new Outcome<TranslationResultDto>[normalized.Length];
@@ -105,10 +104,5 @@ public sealed class ResolveTranslationBatchCommandHandler(
             explanationUnavailableReason is null ? dto.Examples : [],
             entry.PromptVersion, entry.Model, entry.TraceId, reused, entry.CreatedAtUtc, entry.Provider,
             operation, isFallback, entry.QualityStatus, explanationUnavailableReason);
-    }
-
-    private sealed class SystemClockFallback : IClock
-    {
-        public DateTimeOffset UtcNow => DateTimeOffset.UtcNow;
     }
 }

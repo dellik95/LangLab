@@ -171,7 +171,11 @@ internal sealed class LocalDockerInfrastructure
         [
             "Smtp__FromEmail", "Smtp__FromName", "Jwt__Issuer", "Jwt__Audience", "Jwt__AccessTokenMinutes",
             "Jwt__RefreshTokenDays", "Speech__Provider", "Speech__DefaultSpanishVoice", "Knowledge__CollectionName",
-            "Translation__MonthlyCharacterLimit", "AI__SpeechAnalysis__TimeoutSeconds",
+            "Translation__MonthlyCharacterLimit", "Translation__CacheSeconds",
+            "Translation__InteractiveNmtBudgetSeconds", "Translation__InteractiveNmtAttemptTimeoutSeconds",
+            "Translation__MaxNmtAttemptsPerProvider", "Translation__AiBudgetSeconds",
+            "Translation__TicketWaitMaxSeconds", "Translation__AttemptRecoveryCutoffSeconds",
+            "Translation__Azure__Region", "AI__SpeechAnalysis__TimeoutSeconds",
             "Billing__MonthlyTranslationCharacters__Free", "Billing__MonthlyTranslationCharacters__Pro",
             "Billing__MonthlyTranslationCharacters__Ultra", "Billing__MonthlyTranslationCharacters__Team",
             "AI__Timeout", "AI__Retry__MaxRetries", "AI__Retry__BaseDelayMs", "AI__Retry__MaxDelayMs", "AI__Retry__JitterFactor",

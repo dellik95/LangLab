@@ -32,7 +32,7 @@ public static partial class TranslationQualityValidator
     {
         var translated = translation?.Trim() ?? string.Empty;
         if (translated.Length == 0 || translated.Length > AiLimits.TranslationOutputMaxLength)
-            return new(TranslationQualityStatuses.Rejected, "empty_or_too_long");
+            return new(TranslationQualityStatuses.Rejected, TranslationQualityReasons.EmptyOrTooLong);
 
         // 1. Numeric preservation: if the source contains digits, ensure they survive translation.
         var sourceNumbers = ExtractNumbers(request.Text);
@@ -40,7 +40,7 @@ public static partial class TranslationQualityValidator
         {
             var translatedNumbers = ExtractNumbers(translated);
             if (sourceNumbers.Any(n => !translatedNumbers.Contains(n)))
-                return new(TranslationQualityStatuses.Rejected, "numbers_dropped");
+                return new(TranslationQualityStatuses.Rejected, TranslationQualityReasons.NumbersDropped);
         }
 
         // 2. Explanation locale script check for explain operations.
@@ -51,9 +51,9 @@ public static partial class TranslationQualityValidator
             if (expLetters >= MinExplanationLettersForScriptReject)
             {
                 if (request.InstructionLocale == "uk" && expCyrillic == 0)
-                    return new(TranslationQualityStatuses.Rejected, "wrong_explanation_locale");
+                    return new(TranslationQualityStatuses.Rejected, TranslationQualityReasons.WrongExplanationLocale);
                 if (request.InstructionLocale == "en" && expLatin == 0 && expCyrillic > 0)
-                    return new(TranslationQualityStatuses.Rejected, "wrong_explanation_locale");
+                    return new(TranslationQualityStatuses.Rejected, TranslationQualityReasons.WrongExplanationLocale);
             }
         }
 
@@ -66,17 +66,17 @@ public static partial class TranslationQualityValidator
         if (scriptMismatch)
         {
             if (words >= MinSentenceWordsForScriptReject && letters >= MinSentenceLettersForScriptReject)
-                return new(TranslationQualityStatuses.Rejected, "wrong_target_language");
-            return new(TranslationQualityStatuses.Uncertain, "ambiguous_target_script");
+                return new(TranslationQualityStatuses.Rejected, TranslationQualityReasons.WrongTargetLanguage);
+            return new(TranslationQualityStatuses.Uncertain, TranslationQualityReasons.AmbiguousTargetScript);
         }
 
         // 4. Negation heuristic on multi-word sentences (flags as uncertain rather than hard-rejecting idioms).
         if (HasDroppedNegation(request.Text, translated))
-            return new(TranslationQualityStatuses.Uncertain, "negation_mismatch");
+            return new(TranslationQualityStatuses.Uncertain, TranslationQualityReasons.NegationMismatch);
 
         // 5. Identical echo with letters (likely proper noun, loanword, or untranslated short term).
         if (letters >= 2 && string.Equals(request.Text.Trim(), translated, StringComparison.OrdinalIgnoreCase))
-            return new(TranslationQualityStatuses.Uncertain, "unchanged_text");
+            return new(TranslationQualityStatuses.Uncertain, TranslationQualityReasons.UnchangedText);
 
         return new(TranslationQualityStatuses.Verified);
     }
