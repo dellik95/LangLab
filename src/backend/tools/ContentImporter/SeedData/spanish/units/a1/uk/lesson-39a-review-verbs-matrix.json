@@ -1,0 +1,788 @@
+{
+  "place": "Santiago de Compostela, España",
+  "heroImage": "/images/cities/santiago.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Безпомилково розрізняти дієслова <code>ser</code>, <code>estar</code>, <code>hay</code> і <code>tener</code> (плюс погодне <code>hacer</code>) за єдиною матрицею рішень у всіх контекстах рівня A1.",
+    "Швидко відмінювати будь-яке дієслово A1 у <code>Presente de Indicativo</code> за 3-кроковим алгоритмом: правильні <code>-ar/-er/-ir</code>, дієслова-«чобітки», неправильне <code>yo</code> та <code>ir</code>.",
+    "Упевнено розрізняти зворотні дієслова (<code>me levanto, os probáis</code>) і модель <code>gustar / encantar / quedar / doler</code> із правильними реакціями (<code>Yo también</code> проти <code>A mí también</code>).",
+    "Застосовувати всі опорні дієслівні системи A1 разом у живому діалозі в мадридському кафе за нормою Іспанії (<code>vosotros</code>, <code>zumo</code>, <code>¡Vale!</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Єдина 4-дієслівна матриця рішень: SER · ESTAR · HAY · TENER",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Системне повторення дієслів A1: чотири опорні «кити» та весь Presente без жодної граматики A2.",
+        "altText": "Іспанська площа з архітектурою для повторення дієслів рівня A1"
+      },
+      "notes": [
+        "У 80% базових іспанських речень вибір першого дієслова зводиться до чотирьох опорних «китів» рівня A1: <code>ser</code> (сутність, ідентичність, професія, постійні ознаки, час і дата), <code>estar</code> (настрій, тимчасовий стан і точне розташування конкретного об’єкта або людини), <code>hay</code> (наявність чи існування неконкретного об’єкта в певному місці) і <code>tener</code> (володіння, родина, вік, зовнішність із <code>pelo/ojos</code>, тілесні відчуття <code>hambre/frío/calor</code> та симптоми <code>fiebre/tos</code>).",
+        "Дієслова <code>ser</code>, <code>estar</code> і <code>tener</code> — неправильні й відмінюються за всіма 6 особами: обов’язково зберігайте тильди в <code>estás, está, estáis, están</code> і <code>tenéis</code> (натомість жодна форма <code>ser</code>, включно з односкладовим <code>sois</code>, тильди не має!). Безособове <code>hay</code> (форма від <code>haber</code>) <mark>НІКОЛИ</mark> не змінюється: одна й та сама форма працює і для однини, і для множини (<code>Hay un banco</code> / <code>Hay dos bancos</code>), але після <code>hay</code> заборонені означені артиклі <code>el/la/los/las</code> і присвійні <code>mi/tu</code>.",
+        "Пам’ятайте ключові контрастні пари, де вибір <code>ser</code> чи <code>estar</code> змінює значення прикметника: <code>ser listo</code> (розумний) проти <code>estar listo</code> (готовий); <code>ser aburrido</code> (нудний) проти <code>estar aburrido</code> (нудьгувати); <code>ser bueno</code> (добрий, якісний) проти <code>estar bueno</code> (смачний — про їжу!); <code>ser malo</code> (поганий) проти <code>estar malo</code> (хворий, несвіжий). Для температури тримайте 3-сторонній контраст: людина → <code>tener calor/frío</code>, погода → <code>hacer calor/frío</code>, предмет або страва → <code>estar caliente/frío</code>.",
+        "В українській дієслово «бути» в теперішньому часі часто опускається («Я лікар», «Чай гарячий», «Мені 25»), а в англійській одне дієслово <code>be</code> покриває вік, голод, погоду й розташування. В іспанській дієслово ніколи не опускається і завжди точно розподіляється між <code>ser</code>, <code>estar</code>, <code>hay</code>, <code>tener</code> і погодним <code>hacer</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "SER (сутність)",
+            "ESTAR (стан / місце)",
+            "TENER (мати / вік)",
+            "HAY (наявність)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "soy",
+              "estoy",
+              "tengo",
+              "—"
+            ],
+            [
+              "tú",
+              "eres",
+              "estás",
+              "tienes",
+              "—"
+            ],
+            [
+              "él / ella / usted",
+              "es",
+              "está",
+              "tiene",
+              "hay (однина й множина)"
+            ],
+            [
+              "nosotros / nosotras",
+              "somos",
+              "estamos",
+              "tenemos",
+              "—"
+            ],
+            [
+              "vosotros / vosotras",
+              "sois",
+              "estáis",
+              "tenéis",
+              "—"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "son",
+              "están",
+              "tienen",
+              "hay (незмінне)"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "headers": [
+            "Категорія",
+            "SER",
+            "ESTAR",
+            "HAY",
+            "TENER (+ HACER)"
+          ],
+          "rows": [
+            [
+              "Ідентичність і професія",
+              "Soy Ana. Soy médica. Somos de Ucrania.",
+              "—",
+              "—",
+              "—"
+            ],
+            [
+              "Характер і зовнішність",
+              "Es alto, simpático y rubio.",
+              "—",
+              "—",
+              "Tiene el pelo corto y los ojos azules."
+            ],
+            [
+              "Стан, настрій, симптоми",
+              "—",
+              "Estoy cansado / contento / resfriado.",
+              "—",
+              "Tengo hambre / sed / frío / calor / prisa / fiebre."
+            ],
+            [
+              "Місце vs наявність",
+              "—",
+              "Конкретний об’єкт: El banco está aquí.",
+              "Неконкретний об’єкт: Hay un banco. No hay ascensor.",
+              "—"
+            ],
+            [
+              "Час, дата, вік",
+              "Son las tres. Hoy es lunes, 10 de mayo.",
+              "¿A cuántos estamos?",
+              "—",
+              "Tengo 28 años."
+            ],
+            [
+              "Погода і температура",
+              "—",
+              "Está nublado. El té está caliente.",
+              "Hay nubes / niebla / tormenta.",
+              "Погода: Hace calor / frío / sol; llueve."
+            ],
+            [
+              "Володіння, ціна, матеріал",
+              "La camisa es de algodón. Son 15 euros.",
+              "—",
+              "—",
+              "Tengo dos hermanos y una reserva."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Mi piso es pequeño pero luminoso; está cerca del metro, tiene dos dormitorios y en la calle hay una farmacia.",
+          "Моя квартира маленька, але світла; вона розташована біля метро, має дві спальні, а на вулиці є аптека.",
+          ""
+        ],
+        [
+          "Hoy hace mucho frío, pero yo no tengo frío porque estoy en casa y el té está caliente.",
+          "Сьогодні дуже холодно, але мені не холодно, бо я вдома і чай гарячий.",
+          ""
+        ],
+        [
+          "Carlos es muy listo, pero hoy no está listo para el examen porque tiene dolor de cabeza.",
+          "Карлос дуже розумний, але сьогодні він не готовий до іспиту, бо в нього болить голова.",
+          ""
+        ],
+        [
+          "Soy ucraniana, tengo veintinueve años y vivo en Valencia desde septiembre.",
+          "Я українка, мені двадцять дев’ять років, і я живу у Валенсії з вересня.",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Три найчастіші пастки 4-дієслівної матриці",
+        "body": "Ніколи не ставте <code>el/la/mi</code> після <code>hay</code> (<code>En mi barrio está el metro</code> або <code>Hay una parada de metro</code>). Для віку й тілесних відчуттів завжди вживайте <code>tener</code> (<code>Tengo 25 años y tengo hambre</code>). А для будь-якого географічного розташування — навіть постійного — виключно <code>estar</code> (<code>Madrid está en España</code>)."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Кроки 1–2 Presente: правильні дієслова, «чобіток» і неправильне YO",
+      "notes": [
+        "<code>Presente de Indicativo</code> — єдиний особовий граматичний час курсу A1, який охоплює рутину, звички, факти й розклади. <strong>Крок 1:</strong> визначте тип інфінітива (<code>-ar</code>, <code>-er</code>, <code>-ir</code>) і додайте стандартне закінчення особи. Запам’ятайте золоте правило для <code>vosotros</code>: <mark>ЗАВЖДИ</mark> пишеться тильда (<code>-áis</code>, <code>-éis</code>, <code>-ís</code>), крім односкладових форм <code>sois, vais, veis, dais</code>.",
+        "<strong>Крок 2:</strong> перевірте, чи належить дієслово до групи «чобітка». У дієсловах-«чобітках» голосна кореня змінюється в усіх особах, КРІМ <code>nosotros</code> і <code>vosotros</code>: <code>e→ie</code> (<code>querer, empezar, entender, preferir, cerrar, despertarse</code>), <code>o→ue</code> (<code>poder, dormir, volver, encontrar, costar, acostarse, probarse, doler</code>), <code>e→i</code> (<code>pedir, servir, repetir, vestirse</code>) та <code>u→ue</code> (<code>jugar</code>).",
+        "Окремо закріпіть дієслова з неправильною лише 1-ю особою однини (<code>yo</code>): <code>hacer → hago</code>, <code>salir → salgo</code>, <code>poner → pongo</code>, <code>traer → traigo</code>, <code>saber → sé</code>, <code>conocer → conozco</code>, <code>ver → veo</code>, <code>dar → doy</code>, а також повністю неправильне дієслово <code>ir</code> (<code>voy, vas, va, vamos, vais, van</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "-AR (hablar)",
+            "-ER (comer)",
+            "-IR (vivir)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "hablo",
+              "como",
+              "vivo"
+            ],
+            [
+              "tú",
+              "hablas",
+              "comes",
+              "vives"
+            ],
+            [
+              "él / ella / usted",
+              "habla",
+              "come",
+              "vive"
+            ],
+            [
+              "nosotros / nosotras",
+              "hablamos",
+              "comemos",
+              "vivimos"
+            ],
+            [
+              "vosotros / vosotras",
+              "habláis",
+              "coméis",
+              "vivís"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "hablan",
+              "comen",
+              "viven"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Особа",
+            "e→ie (querer)",
+            "o→ue (poder)",
+            "e→i (pedir)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "quiero",
+              "puedo",
+              "pido"
+            ],
+            [
+              "tú",
+              "quieres",
+              "puedes",
+              "pides"
+            ],
+            [
+              "él / ella / usted",
+              "quiere",
+              "puede",
+              "pide"
+            ],
+            [
+              "nosotros / nosotras (без зміни!)",
+              "queremos",
+              "podemos",
+              "pedimos"
+            ],
+            [
+              "vosotros / vosotras (без зміни!)",
+              "queréis",
+              "podéis",
+              "pedís"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "quieren",
+              "pueden",
+              "piden"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Група неправильних",
+            "Форма YO",
+            "Інші особи / приклад (ES)"
+          ],
+          "rows": [
+            [
+              "hacer / poner / salir / traer",
+              "hago / pongo / salgo / traigo",
+              "Решта правильні: haces, pone, salimos, traéis."
+            ],
+            [
+              "saber / conocer",
+              "sé / conozco",
+              "sabes, sabemos / conoces, conocemos."
+            ],
+            [
+              "ver / dar",
+              "veo / doy",
+              "ves, veis / das, dais (односкладові без тильди!)."
+            ],
+            [
+              "ir (повністю неправильне)",
+              "voy",
+              "vas, va, vamos, vais, van."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Nosotros empezamos a trabajar a las nueve, pero vosotros empezáis a las diez.",
+          "Ми починаємо працювати о дев’ятій, а ви починаєте о десятій.",
+          ""
+        ],
+        [
+          "Yo salgo de casa temprano, hago deporte y los viernes voy al cine con amigos.",
+          "Я виходжу з дому рано, займаюся спортом, а по п’ятницях ходжу в кіно з друзями.",
+          ""
+        ],
+        [
+          "Conozco bien el centro de Madrid, pero no sé exactamente dónde está esa librería.",
+          "Я добре знаю центр Мадрида, але не знаю точно, де розташована та книгарня.",
+          ""
+        ],
+        [
+          "¿Podéis repetir la pregunta, por favor? Nosotros no entendemos bien esta palabra.",
+          "Ви можете повторити запитання, будь ласка? Ми не дуже розуміємо це слово.",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Швидка перевірка: saber проти conocer",
+        "body": "Дієслово <code>saber</code> (<code>yo sé</code>) означає знати факт чи інформацію (<code>No sé la hora</code>) або вміти + інфінітив (<code>Sé conducir y cocinar</code>). Дієслово <code>conocer</code> (<code>yo conozco</code>) означає бути знайомим із людиною (+ особове <code>a</code>: <code>Conozco a Marta</code>) або місцем (<code>Conozco bien Valencia</code>)."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Крок 3 Presente: зворотні дієслова та модель GUSTAR / QUEDAR / DOLER",
+      "notes": [
+        "<strong>Зворотні дієслова</strong> (<code>levantarse, ducharse, vestirse, acostarse, ponerse, probarse</code>) ставлять займенник <code>me, te, se, nos, os, se</code> ПЕРЕД відмінюваним дієсловом (<code>me levanto, os probáis</code>). Багато зворотних дієслів одночасно є «чобітками» (<code>me despierto, me visto, me acuesto</code> — але <code>nos despertamos, os vestís</code>!). З частинами тіла й одягом уживається означений артикль, а не присвійне: <code>Me lavo las manos</code>, <code>Me pongo el abrigo</code>.",
+        "<strong>Модель <code>gustar / encantar / interesar / quedar / doler</code></strong> працює у зворотному напрямку: непрямий займенник (<code>me, te, le, nos, os, les</code>) вказує на людину, а дієслово стоїть у 3-й особі однини чи множини відповідно до ТІЄЇ речі, яка подобається, пасує чи болить (<code>Me gusta el café / Me gustan los viajes</code>; <code>Me queda bien esta camisa / Me quedan grandes estos zapatos</code>; <code>Me duele la cabeza / Me duelen los pies</code>). З інфінітивами <code>gustar</code> завжди в однині, навіть якщо інфінітивів два (<code>Me gusta leer y viajar</code>).",
+        "Чітко розмежовуйте реакції згоди й незгоди: зі звичайними дієсловами кажемо <code>Yo también / Yo tampoco / Yo sí / Yo no</code>, а з дієсловами моделі <code>gustar</code> — виключно <code>A mí también / A mí tampoco / A mí sí / A mí no</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "Зворотні (levantarse)",
+            "Модель gustar / quedar / doler",
+            "Згода / незгода на gustar"
+          ],
+          "rows": [
+            [
+              "yo",
+              "me levanto",
+              "(a mí) me gusta(n) / queda(n) / duele(n)",
+              "A mí también / tampoco / sí / no"
+            ],
+            [
+              "tú",
+              "te levantas",
+              "(a ti) te gusta(n) / queda(n) / duele(n)",
+              "¿Y a ti?"
+            ],
+            [
+              "él / ella / usted",
+              "se levanta",
+              "(a él/ella/Vd.) le gusta(n) / queda(n) / duele(n)",
+              "A él / ella también / tampoco"
+            ],
+            [
+              "nosotros / as",
+              "nos levantamos",
+              "(a nosotros/as) nos gusta(n) / queda(n) / duele(n)",
+              "A nosotros también / tampoco"
+            ],
+            [
+              "vosotros / as",
+              "os levantáis",
+              "(a vosotros/as) os gusta(n) / queda(n) / duele(n)",
+              "¿Y a vosotros?"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "se levantan",
+              "(a ellos/as/Vds.) les gusta(n) / queda(n) / duele(n)",
+              "A ellos también / tampoco"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me despierto a las siete, me ducho rápido y me pongo la chaqueta azul.",
+          "Я прокидаюся о сьомій, швидко приймаю душ і вдягаю синю куртку.",
+          ""
+        ],
+        [
+          "A mis padres les encantan las tapas; a mí también, pero no me gustan nada las bebidas dulces.",
+          "Мої батьки обожнюють тапас; я теж, але мені зовсім не подобаються солодкі напої.",
+          ""
+        ],
+        [
+          "Estas zapatillas me quedan un poco pequeñas, pero la camiseta me queda perfecta.",
+          "Ці кросівки мені трохи малуваті, але футболка сидить на мені ідеально.",
+          ""
+        ],
+        [
+          "Hoy me duele la cabeza y me duelen un poco los pies porque camino mucho.",
+          "Сьогодні в мене болить голова і трохи болять ноги, бо я багато ходжу пішки.",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Три помилки, яких легко уникнути в Кроці 3",
+        "body": "Ніколи не кажіть <code>Yo gusto</code> (правильно: <code>Me gusta</code>), не забувайте множину в <code>Me gustan los perros</code> і <code>Me duelen los pies</code>, і не відповідайте <code>Yo también</code> на фразу з <code>gustar</code> — лише <code>A mí también</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог у мадридському кафе: дієслова A1 у живій розмові",
+      "notes": [
+        "Прочитайте розмову Андрія й Лусії в кафе мадридського району Маласанья. Тут природно поєднано всі дієслівні опори цього уроку: 4-дієслівну матрицю (<code>estoy cansado</code>, <code>tengo trabajo</code>, <code>hace calor</code>, <code>está Marta</code>, <code>hay un problema</code>), дієслова-«чобітки» й неправильне <code>yo</code> (<code>quiero, salgo, empiezo, conozco, sé</code>), зворотні дієслова (<code>me levanto, me acuesto</code>) та модель <code>gustar / doler</code>.",
+        "Зверніть увагу на автентичну іспанську норму (es-ES): звертання на <code>vosotros</code> (<code>empezáis</code>), іспанське <code>zumo</code> замість <code>jugo</code> та реакцію <code>A mí también</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Lucía",
+          "target": "¡Hola, Andriy! ¿Qué tal estás hoy? Pareces un poco cansado.",
+          "translation": "Привіт, Андрію! Як ти сьогодні? Ти виглядаєш трохи втомленим.",
+          "note": "Стан і самопочуття → <code>estar</code> (<code>¿Qué tal estás?</code>)."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¡Hola, Lucía! Sí, estoy bastante cansado porque esta semana tengo mucho trabajo y me levanto siempre a las seis y media. Además, hoy hace un calor terrible.",
+          "translation": "Привіт, Лусіє! Так, я досить втомлений, бо цього тижня в мене багато роботи і я завжди встаю о пів на сьому. До того ж сьогодні страшенно спекотно.",
+          "note": "Матриця в дії: <code>estoy cansado</code> + <code>tengo trabajo</code> + зворотне <code>me levanto</code> + погодне <code>hace calor</code>."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Qué razón tienes! Yo quiero un zumo de naranja bien frío, y tú, ¿qué pides?",
+          "translation": "Яка ж твоя правда! Я хочу дуже холодного апельсинового соку, а ти що замовляєш?",
+          "note": "Дієслова-«чобітки»: <code>quiero</code> (e→ie) і <code>pides</code> (e→i) + іспанське <code>zumo</code>."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Pido un café con hielo y una botella de agua. Oye, ¿dónde está Marta? ¿No viene?",
+          "translation": "Я замовляю каву з льодом і пляшку води. Слухай, а де Марта? Вона не прийде?",
+          "note": "Конкретна людина → <code>está</code>; <code>pido</code> (e→i), <code>viene</code> (e→ie)."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Está en el metro de Sol. Hay un problema con la línea 1, pero llega en diez minutos. Además, le duele un poco la cabeza hoy.",
+          "translation": "Вона в метро на станції «Соль». Є проблема з 1-ю лінією, але вона прийде за десять хвилин. До того ж у неї сьогодні трохи болить голова.",
+          "note": "Контраст <code>está</code> (місце) vs <code>hay</code> (наявність) + модель <code>le duele la cabeza</code>."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¡Pobre! Por cierto, ¿a qué hora empezáis vosotros las clases de español esta semana?",
+          "translation": "Бідолашна! До речі, о котрій годині ви починаєте заняття з іспанської цього тижня?",
+          "note": "<code>empezáis</code>: особа <code>vosotros</code> НЕ змінює кореневу голосну, але має тильду <code>-áis</code>!"
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Empezamos a las seis, pero yo salgo de la oficina a las cinco y hago un poco de deporte antes. Me encanta este barrio porque conozco muchas cafeterías tranquilas.",
+          "translation": "Ми починаємо о шостій, але я виходжу з офісу о п’ятій і трохи займаюся спортом перед тим. Я обожнюю цей район, бо знаю багато затишних кав’ярень.",
+          "note": "<code>empezamos</code> (без зміни!), неправильне <code>yo</code> (<code>salgo, hago, conozco</code>) і <code>me encanta</code>."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¡A mí también me encanta Malasaña! Conozco este café, pero todavía no sé bien dónde está la biblioteca nueva.",
+          "translation": "Я теж обожнюю Маласанью! Я знаю це кафе, але ще не знаю точно, де розташована нова бібліотека.",
+          "note": "Згода на <code>encantar</code> → <code>A mí también</code>; контраст <code>conozco</code> (місце) проти <code>no sé</code> (факт)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Живі вигуки Мадрида: «¡Vale!» і «un café con hielo»",
+        "body": "В Іспанії вигук <code>¡Vale!</code> («Добре! / Домовилися!») звучить у кожному діалозі, а співчутливе <code>¡Pobre!</code> («Бідолашний/а!») миттєво підтримує друга. Влітку в мадридських кафе обов’язково спробуйте <code>un café con hielo</code> — гарячий еспресо, який переливають у склянку з льодом."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "ser / estar",
+      "hay / está",
+      "hace frío / tengo frío",
+      "ser listo / estar listo",
+      "empezamos / empiezan",
+      "salgo / hago",
+      "conocer / saber",
+      "me levanto / os levantáis",
+      "me gustan / a mí también",
+      "me duele / me duelen"
+    ],
+    "gaps": [
+      {
+        "prompt": "Mi hermana es médica, ___ veintinueve años y vive en Valencia. (вік: tener / ser)",
+        "solution": "tiene",
+        "accepted": [
+          "tiene"
+        ],
+        "hint": "Згадайте, яке дієслово завжди передає вік в іспанській мові.",
+        "explanation": "Вік в іспанській завжди виражається через <code>tener</code>, а не <code>ser</code>: <code>tiene veintinueve años</code>."
+      },
+      {
+        "prompt": "En mi barrio ___ una biblioteca moderna y está al lado del parque. (наявність: hay / está)",
+        "solution": "hay",
+        "accepted": [
+          "hay"
+        ],
+        "hint": "Ідеться про наявність неконкретного об’єкта з неозначеним артиклем <code>una</code>.",
+        "explanation": "Для наявності неконкретного об’єкта (<code>una biblioteca</code>) вживаємо незмінне <code>hay</code>, а для точного розташування вже названого — <code>está</code>."
+      },
+      {
+        "prompt": "Hoy ___ mucho frío en Madrid, pero yo no tengo frío porque llevo abrigo. (погода: hacer / estar)",
+        "solution": "hace",
+        "accepted": [
+          "hace"
+        ],
+        "hint": "Для температури повітря (погоди) працює окреме дієслово 3-стороннього контрасту.",
+        "explanation": "Погода → <code>hace frío</code>, відчуття людини → <code>tengo frío</code>, температура страви чи предмета → <code>está frío</code>."
+      },
+      {
+        "prompt": "Nosotros siempre ___ las clases a las nueve, pero ellos empiezan a las diez. (empezar — e→ie)",
+        "solution": "empezamos",
+        "accepted": [
+          "empezamos"
+        ],
+        "hint": "Перевірте правило «чобітка» для особи <code>nosotros</code>.",
+        "explanation": "Особи <code>nosotros</code> і <code>vosotros</code> лишаються поза «чобітком», тому голосна кореня не змінюється: <code>empezamos</code>."
+      },
+      {
+        "prompt": "Yo ___ bien el centro de Sevilla, pero no sé exactamente dónde está ese hotel. (conocer — yo)",
+        "solution": "conozco",
+        "accepted": [
+          "conozco"
+        ],
+        "hint": "<code>conocer</code> має неправильну форму в 1-й особі однини (<code>-zco</code>).",
+        "explanation": "Бути знайомим із місцем чи людиною — <code>conocer</code>, а його форма <code>yo</code> має суфікс <code>-zco</code>: <code>conozco</code>."
+      },
+      {
+        "prompt": "A mis padres les ___ mucho las tapas y a mí también. (gustar — множина)",
+        "solution": "gustan",
+        "accepted": [
+          "gustan"
+        ],
+        "hint": "Подивіться на число підмета <code>las tapas</code>.",
+        "explanation": "У моделі <code>gustar</code> дієслово узгоджується з тим, що подобається: множина <code>las tapas</code> вимагає <code>gustan</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Мій брат — програміст, йому 31 рік, і він живе у світлій квартирі поруч із парком.",
+        "solution": "Mi hermano es programador, tiene 31 años y vive en un piso luminoso cerca del parque.",
+        "accepted": [
+          "Mi hermano es programador, tiene 31 años y vive en un piso luminoso cerca del parque.",
+          "Mi hermano es programador, tiene treinta y un años y vive en un piso luminoso cerca del parque."
+        ],
+        "hint": "Професія без артикля (<code>es programador</code>), вік через <code>tener</code>, іспанське <code>piso</code> та <code>vive</code> (<code>-ir</code>).",
+        "explanation": "Поєднано <code>ser</code> без артикля для професії (<code>es programador</code>), <code>tener</code> для віку (<code>tiene 31 años</code>) і правильне дієслово <code>vivir</code> (<code>vive</code>)."
+      },
+      {
+        "prompt": "Сьогодні дуже спекотно, але мені не спекотно, бо я вдома і вода холодна.",
+        "solution": "Hoy hace mucho calor, pero no tengo calor porque estoy en casa y el agua está fría.",
+        "accepted": [
+          "Hoy hace mucho calor, pero no tengo calor porque estoy en casa y el agua está fría.",
+          "Hoy hace mucho calor, pero yo no tengo calor porque estoy en casa y el agua está fría."
+        ],
+        "hint": "Увесь 3-сторонній контраст температури: погода (<code>hace</code>), людина (<code>tengo</code>), вода (<code>está fría</code> — жіночий рід <code>el agua</code>!).",
+        "explanation": "Погода передається через <code>hace mucho calor</code>, відчуття людини — через <code>no tengo calor</code>, місце — через <code>estoy en casa</code>, а температура напою — через <code>el agua está fría</code>."
+      },
+      {
+        "prompt": "Ми прокидаємося о сьомій, приймаємо душ і виходимо з дому рано.",
+        "solution": "Nos despertamos a las siete, nos duchamos y salimos de casa temprano.",
+        "accepted": [
+          "Nos despertamos a las siete, nos duchamos y salimos de casa temprano.",
+          "Nosotros nos despertamos a las siete, nos duchamos y salimos de casa temprano."
+        ],
+        "hint": "Зворотні <code>despertarse</code> (поза «чобітком» у <code>nosotros</code>!) і <code>ducharse</code> + <code>salir</code> (<code>salimos</code>).",
+        "explanation": "У формі <code>nosotros</code> дієслово <code>despertarse</code> не змінює корінь (<code>nos despertamos</code>), <code>ducharse</code> дає <code>nos duchamos</code>, а <code>salir</code> має неправильність лише в <code>yo</code>, тому <code>salimos</code> — правильна форма."
+      },
+      {
+        "prompt": "Мені дуже подобаються ці кросівки, але вони завеликі на мене.",
+        "solution": "Me gustan mucho estas zapatillas, pero me quedan demasiado grandes.",
+        "accepted": [
+          "Me gustan mucho estas zapatillas, pero me quedan demasiado grandes.",
+          "Me gustan mucho estas zapatillas, pero me quedan muy grandes."
+        ],
+        "hint": "Обидва дієслова — за моделлю <code>gustar</code> у множині: <code>me gustan</code> і <code>me quedan</code>.",
+        "explanation": "Іменник <code>estas zapatillas</code> стоїть у жіночому роді множини, тому узгоджуємо <code>me gustan</code>, <code>me quedan</code> і прикметник <code>grandes</code>."
+      },
+      {
+        "prompt": "Я вмію готувати, але не знаю, де розташована та аптека.",
+        "solution": "Sé cocinar, pero no sé dónde está esa farmacia.",
+        "accepted": [
+          "Sé cocinar, pero no sé dónde está esa farmacia.",
+          "Yo sé cocinar, pero no sé dónde está esa farmacia."
+        ],
+        "hint": "Вміння + інфінітив і знання факту → <code>saber</code> (<code>sé</code> із тильдою!), а розташування → <code>está</code>.",
+        "explanation": "<code>saber</code> покриває і вміння (<code>Sé cocinar</code>), і інформацію (<code>no sé dónde está</code>); географічне розташування завжди бере <code>estar</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "4-дієслівна матриця A1 (SER · ESTAR · HAY · TENER)",
+      "items": [
+        {
+          "term": "SER (soy, eres, es, somos, sois, son)",
+          "meaning": "сутність, професія без артикля, походження, характер, час, дата, матеріал"
+        },
+        {
+          "term": "ESTAR (estoy, estás, está, estamos, estáis, están)",
+          "meaning": "настрій, тимчасовий стан і будь-яке географічне розташування конкретного об’єкта"
+        },
+        {
+          "term": "HAY (незмінне в однині й множині)",
+          "meaning": "наявність неконкретного об’єкта; НІКОЛИ не вживається з el/la/los/las чи mi/tu"
+        },
+        {
+          "term": "TENER (tengo, tienes, tiene, tenemos, tenéis, tienen)",
+          "meaning": "володіння, родина, вік (tener … años), волосся/очі, відчуття й симптоми"
+        },
+        {
+          "term": "hace frío / tengo frío / está frío",
+          "meaning": "погода (холодно) / відчуття людини (мені холодно) / температура страви чи предмета"
+        },
+        {
+          "term": "ser listo / estar listo",
+          "meaning": "бути розумним / бути готовим (аналогічно: ser/estar aburrido, bueno, malo)"
+        },
+        {
+          "term": "estar + місце vs hay + наявність",
+          "meaning": "El banco está aquí (конкретний) / Aquí hay un banco (неконкретний)"
+        }
+      ]
+    },
+    {
+      "title": "Алгоритм Presente: «чобіток», YO, зворотні й gustar",
+      "items": [
+        {
+          "term": "Правильні закінчення -ar / -er / -ir",
+          "meaning": "-o/-as/-a/-amos/-áis/-an · -o/-es/-e/-emos/-éis/-en · -o/-es/-e/-imos/-ís/-en"
+        },
+        {
+          "term": "Правило «чобітка» (e→ie, o→ue, e→i, u→ue)",
+          "meaning": "зміна кореня в усіх особах, КРІМ nosotros і vosotros (quiero, але queremos/queréis)"
+        },
+        {
+          "term": "Неправильна форма YO",
+          "meaning": "hago, pongo, salgo, traigo, sé, conozco, veo, doy"
+        },
+        {
+          "term": "Дієслово IR",
+          "meaning": "voy, vas, va, vamos, vais, van (односкладове vais без тильди!)"
+        },
+        {
+          "term": "saber (sé) vs conocer (conozco)",
+          "meaning": "факти й уміння + інфінітив / знайомство з людиною (+ a) або місцем"
+        },
+        {
+          "term": "Зворотні дієслова (me, te, se, nos, os, se)",
+          "meaning": "me levanto, os probáis; із частинами тіла й одягом — артикль (me lavo las manos)"
+        },
+        {
+          "term": "Модель gustar / quedar / doler",
+          "meaning": "me/te/le/nos/os/les + 3-тя ос. одн./мн.; реакція: A mí también / tampoco"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Заповніть обидва пропуски: «Mi hermana ___ arquitecta y ___ treinta y dos años.»",
+      "options": [
+        "está / es",
+        "es / tiene",
+        "es / está",
+        "hay / tiene"
+      ],
+      "answer": 1,
+      "why": "Професія без прикметника передається через <code>ser</code> без артикля (<code>es arquitecta</code>), а вік — виключно через <code>tener</code> (<code>tiene treinta y dos años</code>)."
+    },
+    {
+      "prompt": "Оберіть правильну пару дієслів: «En mi barrio ___ una biblioteca muy moderna y ___ al lado del parque.»",
+      "options": [
+        "está / hay",
+        "es / está",
+        "hay / está",
+        "tiene / es"
+      ],
+      "answer": 2,
+      "why": "Наявність неконкретного об’єкта (<code>una biblioteca</code>) вимагає <code>hay</code>, а точне розташування цієї вже названої бібліотеки — <code>está</code>."
+    },
+    {
+      "prompt": "Оберіть правильний варіант для погоди й відчуття людини: «Hoy ___ mucho frío en Madrid y yo ___ frío porque no llevo abrigo.»",
+      "options": [
+        "está / estoy",
+        "hace / tengo",
+        "hay / soy",
+        "hace / estoy"
+      ],
+      "answer": 1,
+      "why": "Для погоди використовуємо <code>hace frío</code>, а для фізичного відчуття людини — <code>tengo frío</code> (ніколи <code>estoy frío</code>!)."
+    },
+    {
+      "prompt": "У чому різниця між реченнями «Carlos es listo» і «Carlos está listo»?",
+      "options": [
+        "«es listo» = розумний; «está listo» = готовий",
+        "«es listo» = готовий; «está listo» = розумний",
+        "Обидва речення означають «Карлос розумний»",
+        "«está listo» вживається лише для їжі"
+      ],
+      "answer": 0,
+      "why": "Із <code>ser</code> прикметник <code>listo</code> описує постійну рису характеру («розумний»), а з <code>estar</code> — тимчасовий стан («готовий»)."
+    },
+    {
+      "prompt": "Заповніть пропуски дієсловом «empezar (e→ie)»: «Nosotros siempre ___ las clases a las nueve, pero ellos ___ a las diez.»",
+      "options": [
+        "empezamos / empiezan",
+        "empiezamos / empiezan",
+        "empezamos / empezan",
+        "empiezamos / empezan"
+      ],
+      "answer": 0,
+      "why": "За правилом «чобітка» особа <code>nosotros</code> не змінює кореневу голосну (<code>empezamos</code>), а <code>ellos</code> отримує зміну <code>e→ie</code> (<code>empiezan</code>)."
+    },
+    {
+      "prompt": "Заповніть пропуски: «A mis amigos ___ mucho los deportes de montaña, y a mí ___.»",
+      "options": [
+        "le gusta / yo también",
+        "les gusta / a mí tampoco",
+        "les gustan / a mí también",
+        "les gustan / yo también"
+      ],
+      "answer": 2,
+      "why": "<code>A mis amigos</code> вимагає <code>les</code>, підмет у множині <code>los deportes</code> вимагає <code>gustan</code>, а позитивна згода на <code>gustar</code> — <code>a mí también</code>."
+    },
+    {
+      "prompt": "Оберіть правильну пару «conocer / saber»: «___ a Marta desde septiembre, pero no ___ dónde trabaja ahora.»",
+      "options": [
+        "Sé / conozco",
+        "Conoco / sé",
+        "Sé / se",
+        "Conozco / sé"
+      ],
+      "answer": 3,
+      "why": "Знайомство з людиною передає <code>conocer</code> (<code>yo conozco</code>), а знання факту чи інформації — <code>saber</code> (<code>yo sé</code> із тильдою)."
+    }
+  ],
+  "mission": {
+    "title": "Мій день і місто через 4-дієслівну матрицю та Presente",
+    "prompt": "<p>Напишіть повідомлення (60–80 слів) новому другу з Іспанії, використовуючи ВИКЛЮЧНО дієслова в <code>Presente de Indicativo</code>. Розкажіть:</p><ol><li>хто ви, скільки вам років, яке ваше житло й що є у вашому районі (<code>ser</code>, <code>estar</code>, <code>hay</code>, <code>tener</code> + погодне <code>hacer</code>)</li><li>ваш типовий ранок (щонайменше одне зворотне дієслово, одне дієслово-«чобіток» і одне дієслово з неправильним <code>yo</code>: <code>salgo / hago / pongo</code>)</li><li>два ваших уподобання або незручності за моделлю <code>gustar / encantar / doler</code> та одне речення з <code>saber</code> або <code>conocer</code>.</li></ol>",
+    "criteria": [
+      "Правильно використано всі чотири дієслова матриці (ser, estar, hay, tener) та погодне hacer без змішування функцій.",
+      "У тексті безпомилково вжито щонайменше одне зворотне дієслово, одне дієслово-«чобіток» та одну неправильну форму yo.",
+      "Коректно побудовано щонайменше одну фразу за моделлю gustar / encantar / doler із точним узгодженням однини чи множини.",
+      "Збережено всі обов’язкові тильди (estás, está, sé, тильди у vosotros за наявності) та знаки ¿? і ¡!."
+    ]
+  }
+}

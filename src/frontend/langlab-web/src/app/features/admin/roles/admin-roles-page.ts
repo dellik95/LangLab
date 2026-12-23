@@ -13,15 +13,18 @@ import {
   UiBadge,
   UiButton,
   UiCard,
+  UiConfirmDialog,
   UiField,
   UiIcon,
   UiInput,
+  UiModal,
   UiPageHeader,
   UiSelect,
   UiSelectOption,
   UiStateBox,
 } from '../../../shared/ui';
 import {
+  AdminRoleAssignmentOverviewDto,
   AdminUsersApiService,
   GrantScopedRoleRequest,
 } from '../users/admin-users-api.service';
@@ -36,9 +39,11 @@ import {
     UiBadge,
     UiButton,
     UiCard,
+    UiConfirmDialog,
     UiField,
     UiIcon,
     UiInput,
+    UiModal,
     UiPageHeader,
     UiSelect,
     UiStateBox,
@@ -47,6 +52,10 @@ import {
     <section class="space-y-6 pb-8">
       <ll-page-header [title]="'nav.adminRoles' | t" [subtitle]="'admin.rolesSubtitle' | t">
         <ll-icon headerIcon name="shield" [size]="22" />
+        <ll-button headerActions variant="primary" (clicked)="openGrantModal()">
+          <ll-icon name="plus" [size]="16" />
+          {{ 'admin.grantScopedRoleTitle' | t }}
+        </ll-button>
       </ll-page-header>
 
       @if (rolesResource.error()) {
@@ -96,43 +105,6 @@ import {
             </table>
           </div>
         </div>
-      </ll-card>
-
-      <!-- Grant Scoped Role Form -->
-      <ll-card padding="lg">
-        <form (submit)="onGrant($event)" class="space-y-4" novalidate>
-          <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
-            <ll-icon name="plus" [size]="16" class="text-[var(--color-primary)]" />
-            {{ 'admin.grantScopedRoleTitle' | t }}
-          </h2>
-          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <ll-field [label]="'nav.adminUsers' | t" fieldId="role-user">
-              <ll-select inputId="role-user" [options]="userSelectOptions()" [(value)]="selectedUserId" />
-            </ll-field>
-
-            <ll-field [label]="'admin.roleColumn' | t" fieldId="role-code">
-              <ll-select inputId="role-code" [options]="roleSelectOptions()" [(value)]="selectedRoleCode" />
-            </ll-field>
-
-            <ll-field [label]="'admin.scopeTypeLabel' | t" fieldId="role-scope">
-              <ll-select inputId="role-scope" [options]="scopeTypeOptions()" [value]="selectedScopeType()" (valueChange)="onScopeTypeChange($event)" />
-            </ll-field>
-
-            <ll-field [label]="'admin.scopeIdLabel' | t" fieldId="role-scope-id">
-              @if (selectedScopeType() === 'Language') {
-                <ll-select inputId="role-scope-id" [options]="registry.languageOptions()" [(value)]="scopeLanguage" />
-              } @else {
-                <ll-input inputId="role-scope-id" [disabled]="selectedScopeType() === 'Global'" [(value)]="scopeIdInput" />
-              }
-            </ll-field>
-          </div>
-
-          <div class="flex justify-end">
-            <ll-button type="submit" [loading]="saving()" [disabled]="!canGrant()">
-              {{ 'admin.grantRoleBtn' | t }}
-            </ll-button>
-          </div>
-        </form>
       </ll-card>
 
       <!-- Active Staff Scoped Assignments -->
@@ -190,7 +162,7 @@ import {
                         <ll-button
                           variant="danger"
                           size="sm"
-                          [loading]="pending.has(a.assignmentId)" (clicked)="onRevoke(a.userId, a.assignmentId)"
+                          [loading]="pending.has(a.assignmentId)" (clicked)="assignmentToRevoke.set(a)"
                         >
                           {{ 'security.revokeBtn' | t }}
                         </ll-button>
@@ -203,6 +175,67 @@ import {
           }
         </div>
       </ll-card>
+
+      <!-- Grant Scoped Role Modal -->
+      @if (grantModalOpen()) {
+        <ll-modal labelledBy="grant-role-modal-title" size="xl" [busy]="saving()" (dismissed)="closeGrantModal()">
+          <form (submit)="onGrant($event)" class="space-y-4" novalidate>
+            <div class="flex items-center justify-between gap-2">
+              <h2 id="grant-role-modal-title" class="text-lg font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+                <ll-icon name="shield" [size]="18" class="text-[var(--color-primary)]" />
+                {{ 'admin.grantScopedRoleTitle' | t }}
+              </h2>
+              <ll-button variant="ghost" size="sm" [disabled]="saving()" (clicked)="closeGrantModal()">
+                <ll-icon name="x" [size]="15" />
+                {{ 'common.close' | t }}
+              </ll-button>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <ll-field [label]="'nav.adminUsers' | t" fieldId="role-user">
+                <ll-select inputId="role-user" [options]="userSelectOptions()" [(value)]="selectedUserId" />
+              </ll-field>
+
+              <ll-field [label]="'admin.roleColumn' | t" fieldId="role-code">
+                <ll-select inputId="role-code" [options]="roleSelectOptions()" [(value)]="selectedRoleCode" />
+              </ll-field>
+
+              <ll-field [label]="'admin.scopeTypeLabel' | t" fieldId="role-scope">
+                <ll-select inputId="role-scope" [options]="scopeTypeOptions()" [value]="selectedScopeType()" (valueChange)="onScopeTypeChange($event)" />
+              </ll-field>
+
+              <ll-field [label]="'admin.scopeIdLabel' | t" fieldId="role-scope-id">
+                @if (selectedScopeType() === 'Language') {
+                  <ll-select inputId="role-scope-id" [options]="registry.languageOptions()" [(value)]="scopeLanguage" />
+                } @else {
+                  <ll-input inputId="role-scope-id" [disabled]="selectedScopeType() === 'Global'" [(value)]="scopeIdInput" />
+                }
+              </ll-field>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2 border-t border-[var(--color-border)]">
+              <ll-button variant="secondary" [disabled]="saving()" (clicked)="closeGrantModal()">
+                {{ 'common.cancel' | t }}
+              </ll-button>
+              <ll-button type="submit" [loading]="saving()" [disabled]="!canGrant()">
+                {{ 'admin.grantRoleBtn' | t }}
+              </ll-button>
+            </div>
+          </form>
+        </ll-modal>
+      }
+
+      <ll-confirm-dialog
+        [open]="assignmentToRevoke() !== null"
+        [title]="'admin.confirmActionTitle' | t"
+        [message]="'editor.revokeRole' | t"
+        [confirmLabel]="'security.revokeBtn' | t"
+        [cancelLabel]="'common.cancel' | t"
+        [destructive]="true"
+        [loading]="assignmentToRevoke() !== null && pending.has(assignmentToRevoke()!.assignmentId)"
+        (confirmed)="confirmRevoke()"
+        (cancelled)="assignmentToRevoke.set(null)"
+      />
     </section>
   `,
 })
@@ -239,6 +272,8 @@ export class AdminRolesPage {
       case 'Course': return this.scopeIdInput().trim();
     }
   });
+  protected readonly grantModalOpen = signal(false);
+  protected readonly assignmentToRevoke = signal<AdminRoleAssignmentOverviewDto | null>(null);
   protected readonly error = signal<string | null>(null);
   protected readonly traceId = signal<string | null>(null);
   protected readonly notice = signal<string | null>(null);
@@ -269,6 +304,16 @@ export class AdminRolesPage {
      (this.selectedScopeType() === 'Course' && !!this.scopeId()) ||
      (this.selectedScopeType() === 'Language' && this.registry.languageOptions().some(l => l.value === this.scopeId()))));
 
+  protected openGrantModal(): void {
+    this.error.set(null);
+    this.grantModalOpen.set(true);
+  }
+
+  protected closeGrantModal(): void {
+    if (this.saving()) return;
+    this.grantModalOpen.set(false);
+  }
+
   protected onScopeTypeChange(value: string): void {
     const scope = this.overview()?.scopeTypes.find(item => item === value);
     if (scope && this.selectedScopeType() !== scope) {
@@ -292,6 +337,7 @@ export class AdminRolesPage {
           scopeId: this.scopeId(),
         }),
       );
+      this.grantModalOpen.set(false);
       this.notice.set('admin.scopedRoleGrantedNotice');
       this.rolesResource.reload();
     } catch (err: unknown) {
@@ -304,23 +350,26 @@ export class AdminRolesPage {
     }
   }
 
-  protected async onRevoke(userId: string, assignmentId: string): Promise<void> {
-    if (this.pending.has(assignmentId) || !confirm(this.i18n.translate('editor.revokeRole'))) return;
-    this.pending.start(assignmentId);
+  protected async confirmRevoke(): Promise<void> {
+    const target = this.assignmentToRevoke();
+    if (!target || this.pending.has(target.assignmentId)) return;
+    this.pending.start(target.assignmentId);
     this.traceId.set(null);
     this.error.set(null);
     this.notice.set(null);
     try {
-      await firstValueFrom(this.api.revokeScopedRole(userId, assignmentId));
+      await firstValueFrom(this.api.revokeScopedRole(target.userId, target.assignmentId));
+      this.assignmentToRevoke.set(null);
       this.notice.set('admin.scopedRoleRevokedNotice');
       this.rolesResource.reload();
     } catch (err: unknown) {
+      this.assignmentToRevoke.set(null);
       if (isApiError(err)) {
         this.error.set(err.detail);
         this.traceId.set(err.traceId);
       } else this.error.set(this.i18n.translate('common.errorGeneric'));
     } finally {
-      this.pending.finish(assignmentId);
+      this.pending.finish(target.assignmentId);
     }
   }
 }

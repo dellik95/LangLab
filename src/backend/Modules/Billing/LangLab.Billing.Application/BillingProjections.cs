@@ -10,7 +10,7 @@ internal static class BillingProjections
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
-    internal static BillingPlanDto MapPlan(BillingPlan p, PlanTokenLimits limits)
+    internal static BillingPlanDto MapPlan(BillingPlan p, PlanTokenLimits limits, TranslationLimits translations)
     {
         string[] features;
         try
@@ -23,7 +23,7 @@ internal static class BillingProjections
         }
 
         return new BillingPlanDto(p.Id, p.Code, p.Name, p.Currency, p.MonthlyPriceCents, p.AnnualPriceCents, features, p.DisplayOrder,
-            limits.MonthlyTokensPerAgent(p.Code), p.RequiresQuote);
+            limits.MonthlyTokensPerAgent(p.Code), translations.ForPlan(p.Code), p.RequiresQuote);
     }
 
     internal static SubscriptionDto MapSubscription(Subscription s) => new(

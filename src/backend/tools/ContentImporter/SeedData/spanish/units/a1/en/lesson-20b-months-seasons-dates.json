@@ -1,0 +1,727 @@
+{
+  "place": "Pamplona, España",
+  "heroImage": "/images/cities/pamplona.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Name and spell all 12 months and 4 seasons in lowercase without accent marks, remembering that <code>la primavera</code> is the only feminine season.",
+    "Use the preposition <code>en</code> without an article before months and seasons (<code>en agosto</code>, <code>en verano</code>), contrasting it clearly with days of the week (<code>el lunes</code>).",
+    "Ask and state today's date in two natural ways (<code>¿Qué fecha es hoy?</code> / <code>¿A cuántos estamos?</code> — <code>Estamos a 15 de mayo</code>).",
+    "State exact event dates, birthdays, and date ranges using <code>el 15 de mayo</code>, <code>el primero (uno) de enero</code>, and <code>del 24 de diciembre al 1 de enero</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "The 12 Months of the Year (Los meses del año)",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-time-weather-spain.webp",
+        "caption": "Months, seasons, and key dates on the Spanish calendar",
+        "altText": "Illustration of a Spanish calendar, months, and seasons in Spain"
+      },
+      "notes": [
+        "All 12 months in Spanish are <strong>masculine</strong>, are always written in <strong>lowercase</strong> (unless starting a sentence), and <strong>none of them take a written accent mark</strong>.",
+        "Unlike days of the week from Lesson 20a, saying 'in [month]' requires the preposition <code>en</code> with <mark>NO</mark> article: <code>en enero</code>, <code>en abril</code>, <code>en agosto</code> (never <code>*en el agosto</code> or <code>*el agosto</code>!). Articles appear with months only when modified by an adjective: <code>un julio muy largo</code>.",
+        "Watch out for English-to-Spanish spelling and Spain pronunciation traps: <code>enero</code> (not <code>*janero</code>), <code>febrero</code> (two <code>r</code>'s), <code>marzo</code> (<code>z</code> → <code>/θ/</code>), <code>abril</code> (with <code>b</code>), <code>mayo</code> (with <code>y</code>), <code>septiembre</code> (standard with <code>p</code> in Spain), <code>octubre</code> (with <code>u</code>), and <code>diciembre</code> (<code>ci</code> → <code>/θi/</code>). Keep <code>junio</code> (June — <code>n</code>) and <code>julio</code> (July — <code>l</code>) clearly distinct."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Month (ES)",
+            "English",
+            "IPA",
+            "Spelling / Usage Note"
+          ],
+          "rows": [
+            [
+              "enero",
+              "January",
+              "/eˈneɾo/",
+              "en enero (no article)"
+            ],
+            [
+              "febrero",
+              "February",
+              "/feˈβɾeɾo/",
+              "fe-bre-ro (lowercase)"
+            ],
+            [
+              "marzo",
+              "March",
+              "/ˈmaɾθo/",
+              "z pronounced /θ/ in Spain"
+            ],
+            [
+              "abril",
+              "April",
+              "/aˈβɾil/",
+              "spelled with b, not p"
+            ],
+            [
+              "mayo",
+              "May",
+              "/ˈmaʝo/",
+              "spelled with y"
+            ],
+            [
+              "junio",
+              "June",
+              "/ˈxunjo/",
+              "6th month (letter n)"
+            ],
+            [
+              "julio",
+              "July",
+              "/ˈxuljo/",
+              "7th month (letter l)"
+            ],
+            [
+              "agosto",
+              "August",
+              "/aˈɣosto/",
+              "peak holiday month in Spain"
+            ],
+            [
+              "septiembre",
+              "September",
+              "/sepˈtjembɾe/",
+              "start of the academic year"
+            ],
+            [
+              "octubre",
+              "October",
+              "/okˈtuβɾe/",
+              "spelled with u, not o"
+            ],
+            [
+              "noviembre",
+              "November",
+              "/noˈβjembɾe/",
+              "no written accent"
+            ],
+            [
+              "diciembre",
+              "December",
+              "/diˈθjembɾe/",
+              "ci pronounced /θi/ in Spain"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En agosto casi todos mis amigos tienen vacaciones.",
+          "In August almost all my friends are on vacation.",
+          "",
+          ""
+        ],
+        [
+          "Las clases empiezan en septiembre y terminan en junio.",
+          "Classes start in September and end in June.",
+          "",
+          ""
+        ],
+        [
+          "Mi cumpleaños es en abril.",
+          "My birthday is in April. (Month only → en abril.)",
+          "",
+          ""
+        ],
+        [
+          "En diciembre visitamos a nuestra familia.",
+          "In December we visit our family.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Golden Contrast: el lunes vs. en enero",
+        "body": "Days of the week use an article and <mark>NO</mark> <code>en</code> (<code>el martes</code>, <code>los martes</code>). Months use <code>en</code> and <mark>NO</mark> article (<code>en mayo</code>, <code>en agosto</code>). Never write <code>*en Enero</code> or <code>*en el agosto</code>!"
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "The Four Seasons (Las estaciones del año)",
+      "notes": [
+        "All 4 seasons are also written in lowercase with no accent marks. Three are <strong>masculine</strong> (<code>el verano</code>, <code>el otoño</code>, <code>el invierno</code>), and <strong>ONLY ONE</strong> is feminine: <code>la primavera</code> (spring).",
+        "To say 'in spring / summer / autumn / winter', use <code>en</code> without an article: <code>en primavera</code>, <code>en verano</code>, <code>en otoño</code>, <code>en invierno</code>.",
+        "When a season is the subject of the sentence or discussed in general, include its definite article: <code>La primavera es muy bonita</code>, <code>El otoño es mi estación favorita</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Season (ES)",
+            "Gender",
+            "English",
+            "IPA"
+          ],
+          "rows": [
+            [
+              "la primavera",
+              "feminine (only one!)",
+              "spring",
+              "/la pɾimaˈβeɾa/"
+            ],
+            [
+              "el verano",
+              "masculine",
+              "summer",
+              "/el beˈɾano/"
+            ],
+            [
+              "el otoño",
+              "masculine",
+              "autumn / fall",
+              "/el oˈtoɲo/"
+            ],
+            [
+              "el invierno",
+              "masculine",
+              "winter",
+              "/el imˈbjeɾno/"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En primavera vivo en Madrid, pero en verano viajo a Valencia.",
+          "In spring I live in Madrid, but in summer I travel to Valencia.",
+          "",
+          ""
+        ],
+        [
+          "La primavera es una estación muy bonita.",
+          "Spring is a very pretty season. (Subject of the sentence → article La!)",
+          "",
+          ""
+        ],
+        [
+          "El otoño es mi estación favorita.",
+          "Autumn is my favorite season. (el otoño is masculine!)",
+          "",
+          ""
+        ],
+        [
+          "En invierno estudio mucho y leo en casa.",
+          "In winter I study a lot and read at home.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Only la primavera Is Feminine!",
+        "body": "Remember the contrast: <code>en invierno</code> (no article, never <code>*en el invierno</code>), but <code>El invierno es largo</code> (as a subject, include the article). Only <code>la primavera</code> is feminine."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Dates, Asking the Date & Birthdays",
+      "notes": [
+        "Spanish dates follow a strict order: <strong>cardinal number + <code>de</code> + month</strong> (numeric format in Spain is DD/MM: <code>15/05 = 15 de mayo</code>). Unlike English ('July 3rd'), Spanish uses <mark>ONLY</mark> cardinal numbers for days <strong>2 through 31</strong>: <code>el dos de mayo</code>, <code>el tres de julio</code>, <code>el treinta y uno de octubre</code> (never <code>*el tercero de julio</code>!).",
+        "Only the <strong>1st of the month</strong> allows two forms: in everyday Spain Spanish, speakers most often say <code>el uno de enero</code> (cardinal), while <code>el primero de enero</code> (ordinal) is also fully correct and common in formal contexts.",
+        "To ask today's date, use <code>¿Qué fecha es hoy?</code> / <code>¿Qué día es hoy?</code> (answered with <code>ser</code> and no <code>el</code>: <code>Hoy es 15 de mayo</code>) or the super-idiomatic Spain question <code>¿A cuántos estamos?</code> (answered with <code>estar + a</code>: <code>Estamos a 15 de mayo</code>). For a specific event date (birthday, holiday, exam), always place <code>el</code> before the number: <code>Mi cumpleaños es el 8 de octubre</code>. Compare <code>en octubre</code> (in October) vs. <code>el 8 de octubre</code> (on October 8).",
+        "In 'from … to …' date ranges, <code>de + el</code> contracts to <code>del</code> and <code>a + el</code> contracts to <code>al</code>: <code>del 24 de diciembre al 1 de enero</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Question / Formula (ES)",
+            "Model Answer (ES)",
+            "English",
+            "Grammar Note"
+          ],
+          "rows": [
+            [
+              "¿Qué fecha es hoy?",
+              "Hoy es 15 de mayo.",
+              "What is today's date? — Today is May 15.",
+              "No article el after Hoy es"
+            ],
+            [
+              "¿Qué día es hoy?",
+              "Hoy es martes, 20 de marzo.",
+              "What day is it today? — Tuesday, March 20.",
+              "Day + comma + number + de + month"
+            ],
+            [
+              "¿A cuántos estamos?",
+              "Estamos a 20 de marzo.",
+              "What's the date today? — It's March 20.",
+              "Preposition a is mandatory with estar"
+            ],
+            [
+              "¿Cuándo es tu cumpleaños?",
+              "Es el 12 de noviembre.",
+              "When is your birthday? — It's on November 12.",
+              "Event dates require el"
+            ],
+            [
+              "1st of the month",
+              "Es el primero (uno) de enero.",
+              "It's January 1st.",
+              "Only the 1st allows primero"
+            ],
+            [
+              "Date range (del … al …)",
+              "Del 24 de diciembre al 1 de enero.",
+              "From December 24 to January 1.",
+              "Mandatory contractions de+el=del, a+el=al"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿A cuántos estamos hoy? — Estamos a 14 de febrero.",
+          "What's the date today? — It's February 14.",
+          "",
+          ""
+        ],
+        [
+          "Mi cumpleaños es en noviembre, el 27 de noviembre.",
+          "My birthday is in November, on November 27. (en + month vs. el + date.)",
+          "",
+          ""
+        ],
+        [
+          "El primero de enero es festivo en España y en Ucrania.",
+          "January 1st is a public holiday in Spain and in Ukraine.",
+          "",
+          ""
+        ],
+        [
+          "En mi oficina cerramos del 24 de diciembre al 1 de enero.",
+          "At my office we close from December 24 to January 1.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Use Cardinal Numbers for Days 2–31!",
+        "body": "Avoid direct English transfer like <code>*Es mayo 15</code> or <code>*el tercero de julio</code>. Always place the cardinal number first and link with <code>de</code>: <code>el tres de julio</code>, <code>el dos de diciembre</code>. Only the 1st allows <code>primero</code> (<code>el primero / el uno de mayo</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Dates, Holidays & Calendar Vocabulary",
+      "notes": [
+        "Core nouns for talking about months, dates, holidays, and birthdays. Watch two plural quirks: <code>el cumpleaños</code> stays invariable in the plural (<code>los cumpleaños</code>), while <code>las vacaciones</code> is almost always feminine plural."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish",
+            "English",
+            "IPA",
+            "Example Sentence"
+          ],
+          "rows": [
+            [
+              "el mes",
+              "month",
+              "/el mes/",
+              "Un año tiene doce meses."
+            ],
+            [
+              "el año",
+              "year",
+              "/el ˈaɲo/",
+              "Este año estudio en Madrid."
+            ],
+            [
+              "la fecha",
+              "date",
+              "/la ˈfetʃa/",
+              "¿Cuál es la fecha del examen?"
+            ],
+            [
+              "la estación",
+              "season (also: station)",
+              "/la estaˈθjon/",
+              "El verano es una estación muy larga."
+            ],
+            [
+              "el cumpleaños",
+              "birthday (invariable pl.)",
+              "/el kumpleˈaɲos/",
+              "Mi cumpleaños es el 5 de marzo."
+            ],
+            [
+              "el festivo",
+              "public holiday",
+              "/el fesˈtiβo/",
+              "El 12 de octubre es festivo en España."
+            ],
+            [
+              "las vacaciones",
+              "vacation, holidays (always pl.)",
+              "/las bakaˈθjones/",
+              "En agosto tengo vacaciones."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Month vs. Exact Date",
+        "body": "When mentioning only the month, use <code>en</code> (<code>Mi cumpleaños es en octubre</code>). As soon as you add a day number, switch to <code>el</code> with no <code>en</code> (<code>Mi cumpleaños es el 8 de octubre</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Course Dates, Public Holidays & Birthdays in Madrid",
+      "notes": [
+        "At the language academy reception in Madrid, Andriy checks the new term dates, public holidays, and summer vacation dates, then gives his birthday for the registration form.",
+        "Spot every calendar pattern: <code>¿Qué fecha es hoy? — Estamos a 28 de enero</code>, <code>el 3 de febrero</code>, <code>el 2 de mayo es festivo</code>, <code>en verano / en junio y en julio</code>, <code>del 1 de agosto al 15 de agosto</code>, and <code>el primero de mayo</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Andriy",
+          "target": "Perdone, ¿qué fecha es hoy? Siempre pierdo la cuenta en enero.",
+          "translation": "Excuse me, what is today's date? I always lose track in January.",
+          "note": "<code>¿Qué fecha es hoy?</code> — direct date question; <code>en enero</code> without article."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Hoy estamos a 28 de enero. El nuevo trimestre empieza el 3 de febrero y termina el 29 de mayo.",
+          "translation": "Today is January 28. The new term starts on February 3 and ends on May 29.",
+          "note": "<code>Estamos a 28 de enero</code> (mandatory <code>a</code>!); event dates take <code>el</code>."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¡Perfecto! ¿Hay días festivos durante el trimestre en primavera?",
+          "translation": "Perfect! Are there public holidays during the term in spring?",
+          "note": "<code>en primavera</code> — season with <code>en</code> and no article."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Sí: el primero de mayo es festivo nacional y el 2 de mayo es festivo en Madrid, así que esos días no hay clase.",
+          "translation": "Yes: May 1st is a national holiday and May 2nd is a holiday in Madrid, so there is no class on those days.",
+          "note": "The 1st allows <code>el primero de mayo</code> (or <code>el uno de mayo</code>); the 2nd uses cardinal <code>el 2 (dos) de mayo</code>."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Genial, la primavera es mi estación favorita en España. ¿Y cuándo tienen vacaciones en la academia?",
+          "translation": "Awesome, spring is my favorite season in Spain. And when do you have holidays at the academy?",
+          "note": "<code>la primavera</code> is the only feminine season; as a subject it takes <code>la</code>."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "En verano tenemos cursos especiales en junio y en julio, pero cerramos del 1 de agosto al 15 de agosto.",
+          "translation": "In summer we have special courses in June and July, but we close from August 1 to August 15.",
+          "note": "<code>en verano</code>, <code>en junio</code>, <code>en julio</code>; <code>del … al …</code> contractions for date ranges."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Qué bien, en agosto yo también tengo vacaciones. Para la ficha de inscripción: mi cumpleaños es el 14 de octubre.",
+          "translation": "How nice, in August I'm on vacation too. For the registration form: my birthday is October 14.",
+          "note": "Contrast <code>en agosto</code> (month) vs. <code>el 14 de octubre</code> (exact date)."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Anotado! El otoño también es una estación muy bonita aquí.",
+          "translation": "Noted! Autumn is also a very pretty season here.",
+          "note": "<code>El otoño</code> is masculine and takes its article as the subject."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Public Holidays (los festivos) & August in Spain",
+        "body": "Alongside Spain's national holidays (January 1, May 1, October 12, November 1, December 6), every region celebrates local <em>festivos</em>—such as May 2 in Madrid (<em>Día de la Comunidad de Madrid</em>). And August (<code>agosto</code>) is traditionally the main holiday month nationwide."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "enero",
+      "febrero",
+      "marzo",
+      "junio",
+      "julio",
+      "agosto",
+      "septiembre",
+      "diciembre",
+      "la primavera",
+      "el otoño",
+      "el cumpleaños",
+      "las vacaciones"
+    ],
+    "gaps": [
+      {
+        "prompt": "Las clases en la universidad empiezan ___ septiembre.",
+        "solution": "en",
+        "accepted": [
+          "En"
+        ],
+        "hint": "Which preposition always goes before a month (with no article)?",
+        "explanation": "Months always take the preposition <code>en</code> without an article: <code>en septiembre</code>."
+      },
+      {
+        "prompt": "El cumpleaños de mi madre es ___ 11 de abril.",
+        "solution": "el",
+        "accepted": [
+          "El"
+        ],
+        "hint": "Which article precedes the number in a specific event date?",
+        "explanation": "Specific event dates follow the formula <code>el + cardinal number + de + month</code>: <code>el 11 de abril</code>."
+      },
+      {
+        "prompt": "¿A cuántos ___ hoy? — Estamos a 12 de octubre.",
+        "solution": "estamos",
+        "accepted": [
+          "Estamos"
+        ],
+        "hint": "Check the verb used in the reply <code>Estamos a 12 de octubre</code>.",
+        "explanation": "The natural Spain question for today's date is <code>¿A cuántos estamos hoy?</code> (<code>estar</code> in <code>nosotros</code> form)."
+      },
+      {
+        "prompt": "Tenemos vacaciones ___ 1 de agosto al 15 de agosto.",
+        "solution": "del",
+        "accepted": [
+          "Del"
+        ],
+        "hint": "Dates take <code>el</code> (<code>el 1 de agosto</code>). How does <code>de + el</code> contract?",
+        "explanation": "Because specific dates take <code>el</code>, <code>de + el</code> must contract into <code>del</code>: <code>del 1 de agosto al 15 de agosto</code>."
+      },
+      {
+        "prompt": "___ primavera es una estación muy bonita.",
+        "solution": "La",
+        "accepted": [
+          "la"
+        ],
+        "hint": "Recall the gender of the only feminine season when used as the subject of a sentence.",
+        "explanation": "<code>La primavera</code> is the only feminine season and requires the article <code>La</code> as the subject."
+      },
+      {
+        "prompt": "Hoy es martes y estamos ___ 15 de mayo.",
+        "solution": "a",
+        "accepted": [
+          "A"
+        ],
+        "hint": "Which preposition is mandatory after <code>Estamos</code> before a date?",
+        "explanation": "The date formula with <code>estar</code> always requires the preposition <code>a</code>: <code>estamos a 15 de mayo</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "My birthday is on July 4th.",
+        "solution": "Mi cumpleaños es el 4 de julio.",
+        "accepted": [
+          "Mi cumpleaños es el cuatro de julio.",
+          "Mi cumpleaños es el 4 de julio",
+          "Mi cumpleaños es el cuatro de julio"
+        ],
+        "hint": "Event date formula: <code>el + cardinal number + de + lowercase month</code> (July = <code>julio</code> with <code>l</code>).",
+        "explanation": "For days 2–31, Spanish uses cardinal numbers (<code>cuatro</code> / 4) and the article <code>el</code>: <code>Mi cumpleaños es el 4 de julio.</code>"
+      },
+      {
+        "prompt": "Today is May 15. (using the estar date formula)",
+        "solution": "Estamos a 15 de mayo.",
+        "accepted": [
+          "Estamos a quince de mayo.",
+          "Hoy estamos a 15 de mayo.",
+          "Estamos a 15 de mayo"
+        ],
+        "hint": "The reply to <code>¿A cuántos estamos?</code> requires <code>estar + preposition a</code>.",
+        "explanation": "With <code>estar</code>, the date formula always requires the preposition <code>a</code>: <code>Estamos a 15 de mayo.</code>"
+      },
+      {
+        "prompt": "Spring is a very pretty season.",
+        "solution": "La primavera es una estación muy bonita.",
+        "accepted": [
+          "La primavera es una estación muy bonita"
+        ],
+        "hint": "Recall the only feminine season and match the adjective with feminine <code>la estación</code>.",
+        "explanation": "<code>La primavera</code> is the only feminine season and takes <code>La</code> as the subject: <code>La primavera es una estación muy bonita.</code>"
+      },
+      {
+        "prompt": "In August I have holidays.",
+        "solution": "En agosto tengo vacaciones.",
+        "accepted": [
+          "En agosto tengo vacaciones",
+          "Tengo vacaciones en agosto."
+        ],
+        "hint": "Use <code>en</code> without an article before a month; 'holidays/vacation' = plural <code>vacaciones</code>.",
+        "explanation": "Months take <code>en</code> with no article: <code>En agosto tengo vacaciones.</code>"
+      },
+      {
+        "prompt": "January 1st is a public holiday in Spain.",
+        "solution": "El primero de enero es festivo en España.",
+        "accepted": [
+          "El uno de enero es festivo en España.",
+          "El 1 de enero es festivo en España.",
+          "El primero de enero es festivo en España"
+        ],
+        "hint": "For the 1st of the month, both <code>El primero de enero</code> and <code>El uno de enero</code> are correct.",
+        "explanation": "Only the 1st of the month allows ordinal <code>primero</code> (alongside cardinal <code>uno</code>): <code>El primero de enero es festivo en España.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "All 12 Months & 4 Seasons",
+      "items": [
+        {
+          "term": "en enero / febrero / marzo / abril",
+          "meaning": "in January / February / March / April (en, no el)"
+        },
+        {
+          "term": "en mayo / junio / julio / agosto",
+          "meaning": "in May / June (n) / July (l) / August"
+        },
+        {
+          "term": "en septiembre / octubre / noviembre / diciembre",
+          "meaning": "in September / October / November / December"
+        },
+        {
+          "term": "la primavera (/la pɾimaˈβeɾa/)",
+          "meaning": "spring (the only feminine season!)"
+        },
+        {
+          "term": "el verano / el otoño / el invierno",
+          "meaning": "summer / autumn / winter (all three masculine)"
+        },
+        {
+          "term": "en primavera / en verano / en otoño / en invierno",
+          "meaning": "in spring / summer / autumn / winter (no article!)"
+        }
+      ]
+    },
+    {
+      "title": "Date, Holiday & Birthday Formulas",
+      "items": [
+        {
+          "term": "¿Qué fecha es hoy? — Hoy es 15 de mayo.",
+          "meaning": "What is today's date? — Today is May 15 (no el)"
+        },
+        {
+          "term": "¿A cuántos estamos? — Estamos a 15 de mayo.",
+          "meaning": "What's the date today? — It's May 15 (mandatory a!)"
+        },
+        {
+          "term": "Mi cumpleaños es el 8 de octubre.",
+          "meaning": "My birthday is on October 8 (el + number + de + month)"
+        },
+        {
+          "term": "el primero (uno) de enero",
+          "meaning": "January 1st (only the 1st allows primero)"
+        },
+        {
+          "term": "del 24 de diciembre al 1 de enero",
+          "meaning": "from December 24 to January 1 (del / al contractions)"
+        },
+        {
+          "term": "el cumpleaños / el festivo / las vacaciones",
+          "meaning": "birthday / public holiday / vacation (pl.)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Complete the sentence: 'Mi familia siempre viaja a la playa ___.' (My family always travels to the beach in August.)",
+      "options": [
+        "el agosto",
+        "en el agosto",
+        "en agosto",
+        "a agosto"
+      ],
+      "answer": 2,
+      "why": "Months always take the preposition <code>en</code> without a definite article: <code>en agosto</code>."
+    },
+    {
+      "prompt": "Complete the mini-dialogue: '¿A cuántos estamos hoy? — ___ 22 de junio.'",
+      "options": [
+        "Estamos a",
+        "Estamos en",
+        "Somos a",
+        "Hoy estamos el"
+      ],
+      "answer": 0,
+      "why": "The idiomatic date question <code>¿A cuántos estamos?</code> pairs with <code>estar + a</code>: <code>Estamos a 22 de junio.</code>"
+    },
+    {
+      "prompt": "Which is the only feminine season in Spanish? Choose the correct start for '___ es una estación muy bonita en España.'",
+      "options": [
+        "El primavera",
+        "La primavera",
+        "En primavera",
+        "La otoño"
+      ],
+      "answer": 1,
+      "why": "<code>La primavera</code> (spring) is the only feminine season, and as the subject of the sentence it requires the article <code>La</code>."
+    },
+    {
+      "prompt": "Choose the correct Spanish date: 'El cumpleaños de Carlos es ___.' (Carlos's birthday is on May 3rd.)",
+      "options": [
+        "el tercero de mayo",
+        "mayo tres",
+        "el tres de mayo",
+        "en tres de mayo"
+      ],
+      "answer": 2,
+      "why": "For days 2–31, Spanish dates strictly use cardinal numbers in the order <code>el + number + de + month</code>: <code>el tres de mayo</code>."
+    },
+    {
+      "prompt": "For which day of the month is the ordinal number primero allowed in Spanish dates?",
+      "options": [
+        "Only the 1st of the month (el primero de enero)",
+        "Days 1 through 10",
+        "Every day of the month",
+        "Never — ordinal numbers are forbidden in dates"
+      ],
+      "answer": 0,
+      "why": "Only the 1st of the month allows ordinal <code>primero</code> (alongside everyday cardinal <code>uno</code>); days 2–31 are always cardinal."
+    },
+    {
+      "prompt": "Complete the date range: 'La oficina cierra ___ 24 de diciembre ___ 1 de enero.'",
+      "options": [
+        "de / a",
+        "desde / hasta",
+        "de el / a el",
+        "del / al"
+      ],
+      "answer": 3,
+      "why": "Specific dates take <code>el</code>, so <code>de + el</code> and <code>a + el</code> must contract into <code>del</code> and <code>al</code>."
+    },
+    {
+      "prompt": "Which sentence has NO grammatical error?",
+      "options": [
+        "En el invierno vivo en Madrid.",
+        "En invierno vivo en Madrid y en verano viajo a Valencia.",
+        "La otoño es una estación tranquila.",
+        "Mi cumpleaños es en 8 de octubre."
+      ],
+      "answer": 1,
+      "why": "Seasons drop the article after <code>en</code> (<code>en invierno</code>, <code>en verano</code>). The other choices have errors: <code>el otoño</code> is masculine, and exact dates take <code>el 8 de octubre</code>."
+    }
+  ],
+  "mission": {
+    "title": "My Calendar: Important Dates & Seasons",
+    "prompt": "Write a cohesive paragraph (5–6 sentences) about important dates in your year and your favorite season, then read it aloud twice. Include today's date (<code>Hoy es…</code> or <code>Estamos a…</code>), your birthday (<code>el … de …</code>), your favorite season with its correct article, your holiday month (<code>en + month</code>), and one date range (<code>del … al …</code>).",
+    "criteria": [
+      "Today's date is stated accurately (Hoy es … without el, or Estamos a … with mandatory a).",
+      "All months and seasons are lowercase without accents, with no extra article after en (en agosto, en verano).",
+      "Birthday follows 'el + cardinal number + de + month' (or el primero/uno for the 1st) and includes a del … al … date range.",
+      "Read aloud twice with clear pronunciation of marzo /θ/, diciembre /θ/, and distinct junio vs. julio."
+    ]
+  }
+}

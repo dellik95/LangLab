@@ -1,0 +1,594 @@
+{
+  "place": "Bilbao, España",
+  "heroImage": "/images/cities/bilbao.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Accurately use prepositional pronouns (<code>mí</code>, <code>ti</code>, <code>él</code>, <code>ella</code>, <code>usted</code>, <code>nosotros/as</code>, <code>vosotros/as</code>, <code>ellos/as</code>, <code>ustedes</code>), including the fused forms <code>conmigo</code> and <code>contigo</code>, and distinguish <code>mí</code> from <code>mi</code>.",
+    "Clarify and emphasize the person in <code>gustar</code>-type sentences using <code>A mí me gusta… / A María le encanta…</code>, never dropping <code>a</code> or the indirect pronoun <code>me / te / le / nos / os / les</code>.",
+    "React instantly in conversation with the 4-way compass: <code>A mí también / tampoco / sí / no</code> (for <code>gustar</code>-type verbs) vs. <code>Yo también / tampoco / sí / no</code> (for regular verbs).",
+    "Soften disagreement naturally in Spain Spanish using the conversational filler <code>Pues…</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Prepositional Pronouns (mí, ti, conmigo, contigo) & Emphatic 'A + Person'",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-latin-plaza-chat.webp",
+        "caption": "Friends chatting warmly about tastes, cinema, and weekend plans in Bilbao.",
+        "altText": "Friends chatting warmly on a sunny city square"
+      },
+      "notes": [
+        "After prepositions (<code>a, con, de, para, sin, en…</code>), Spanish cannot use the subject pronouns <code>yo</code> and <code>tú</code>. Instead, it uses prepositional pronouns: <code>mí</code> (for <code>yo</code>, <mark>ALWAYS</mark> with a tilde!) and <code>ti</code> (for <code>tú</code>, <strong>NEVER</strong> with a tilde!). All other persons (<code>él, ella, usted, nosotros/as, vosotros/as, ellos/as, ustedes</code>) stay identical to subject pronouns. When combined with <code>con</code>, <code>mí</code> and <code>ti</code> fuse into single words: <code>conmigo</code> (with me) and <code>contigo</code> (with you); all other persons remain two words (<code>con él, con ella, con nosotros</code>).",
+        "Watch the spelling rule closely: <code>mí</code> (with tilde) means 'me' after a preposition (<code>a mí, sin mí, para mí</code>), whereas <code>mi</code> (no tilde) is possessive 'my' (<code>mi libro, mi amiga</code>). By contrast, <code>ti</code> never takes a tilde because there is no other Spanish word <code>ti</code> to distinguish it from. One classic exception among prepositions is <code>entre</code> (between), which takes subject pronouns: <code>entre tú y yo</code> (between you and me).",
+        "<p>Placing <code>A + [prepositional pronoun or name]</code> before a <code>gustar</code>-type verb serves two essential roles:</p><ol><li>emphasis or contrast (<code>A mí me encanta el teatro, pero a ti te aburre</code>)</li><li>clarifying who ambiguous <code>le</code> or <code>les</code> refers to (<code>A María le gusta el cine, pero a Carlos le interesa el arte</code>, <code>A mis padres les encanta viajar</code>).</li></ol>",
+        "Iron rule of mandatory pronoun doubling: even when <code>A mí</code> or <code>A María</code> opens the sentence, the short pronoun (<code>me / te / le / nos / os / les</code>) can <mark>NEVER</mark> be dropped! Never say <code>*María le gusta</code> (missing <code>A</code>) or <code>*A María gusta</code> (missing <code>le</code>)—always keep both: <code>A María le gusta…</code>. And <code>no</code> always sits BETWEEN <code>A + person</code> and the short pronoun: <code>A mí no me gusta el frío</code>, <code>A Laura no le interesan los videojuegos</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Subject",
+            "After Preposition",
+            "With 'con'",
+            "Emphatic 'gustar' Model"
+          ],
+          "rows": [
+            [
+              "yo",
+              "mí (with tilde!)",
+              "conmigo",
+              "A mí me gusta(n)…"
+            ],
+            [
+              "tú",
+              "ti (no tilde!)",
+              "contigo",
+              "A ti te gusta(n)…"
+            ],
+            [
+              "él / ella / usted",
+              "él / ella / usted",
+              "con él / ella / usted",
+              "A él / ella / usted / [name] le gusta(n)…"
+            ],
+            [
+              "nosotros / nosotras",
+              "nosotros / nosotras",
+              "con nosotros / nosotras",
+              "A nosotros / nosotras nos gusta(n)…"
+            ],
+            [
+              "vosotros / vosotras",
+              "vosotros / vosotras",
+              "con vosotros / vosotras",
+              "A vosotros / vosotras os gusta(n)…"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "ellos / ellas / ustedes",
+              "con ellos / ellas / ustedes",
+              "A ellos / ellas / ustedes / [names] les gusta(n)…"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Quieres ir al cine conmigo esta tarde?",
+          "Do you want to go to the cinema with me this afternoon?",
+          "",
+          "/ˈkjeɾes iɾ al ˈθine komˈmiɣo ˈesta ˈtaɾðe/"
+        ],
+        [
+          "Siempre tomo un café contigo porque eres muy simpático.",
+          "I always have coffee with you because you are very friendly.",
+          "",
+          "/ˈsjempɾe ˈtomo uŋ kaˈfe konˈtiɣo ˈpoɾke ˈeɾes muj simˈpatiko/"
+        ],
+        [
+          "A Elena le encanta la lectura, pero a sus hermanos les gusta el deporte.",
+          "Elena loves reading, whereas her brothers like sports.",
+          "",
+          "/a eˈlena le eŋˈkanta la lekˈtuɾa ˈpeɾo a sus eɾˈmanos les ˈɣusta el deˈpoɾte/"
+        ],
+        [
+          "A mí no me gusta el frío, pero a mis padres les encanta la montaña.",
+          "I don't like the cold, but my parents love the mountains.",
+          "",
+          "/a ˈmi no me ˈɣusta el ˈfɾio ˈpeɾo a mis ˈpaðɾes les eŋˈkanta la monˈtaɲa/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Check Three Essentials: conmigo, ti, and A + le",
+        "body": "Never write <code>*con mí / *con ti</code>—always fuse into <code>conmigo / contigo</code>. Always put a tilde on <code>mí</code>, <mark>NEVER</mark> on <code>ti</code> (<code>A ti te gusta</code>). And before any name with <code>gustar</code>, keep both parts together: <code>A Elena le gusta</code> (never <code>*Elena le gusta</code> or <code>*A Elena gusta</code>)."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "The 4-Way Reaction Compass: A mí también / tampoco / sí / no vs. Yo también / tampoco / sí / no",
+      "notes": [
+        "While English uses 'Me too / Me neither' regardless of the verb, Spanish strictly mirrors your partner's sentence structure in two quick steps. <strong>Step 1:</strong> check their verb. Is it a <code>gustar</code>-type verb (<code>gustar, encantar, interesar, aburrir</code>) → start with <code>A mí…</code>. Is it any regular verb (<code>leer, viajar, cocinar, caminar, escuchar, ver, estudiar, odiar…</code>) → start with <code>Yo…</code>!",
+        "<strong>Step 2:</strong> check whether their statement is positive (+) or negative (−) and whether you agree or disagree. Agree with (+) → <code>también</code>; disagree with (+) → <code>no</code>; agree with (−) → <code>tampoco</code>; disagree with (−) → <code>sí</code> (always with a tilde on <code>í</code>, because <code>si</code> without a tilde means 'if'!).",
+        "In everyday Spain Spanish, speakers naturally soften disagreement with <code>Pues…</code> ('Well…'): <code>Pues a mí no</code>, <code>¡Pues a mí sí!</code>, <code>Pues yo no</code>, <code>¡Pues yo sí!</code>. The exact same compass works for any other person: <code>A nosotros también</code>, <code>A Carlos tampoco</code> vs. <code>Nosotros también</code>, <code>Carlos tampoco</code>.",
+        "<strong>Watch two common traps:</strong> 1) Even though <code>odiar</code> (Lesson 23a) expresses strong dislike, grammatically it is a REGULAR verb (<code>yo odio</code>), so after <code>Odio madrugar</code> you respond <code>¡Yo también!</code> or <code>Pues yo no</code>, <strong>NEVER</strong> <code>A mí también</code>! 2) Never use <code>también</code> to agree with a negative statement—agreeing with a negative always requires <code>tampoco</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Partner's Statement",
+            "Agree (Same!)",
+            "Disagree (Opposite!)"
+          ],
+          "rows": [
+            [
+              "gustar (+) Positive: Me gusta mucho el cine.",
+              "¡A mí también! (Me too!)",
+              "(Pues) a mí no. (I don't.)"
+            ],
+            [
+              "gustar (−) Negative: No me gusta nada el frío.",
+              "A mí tampoco. (Me neither.)",
+              "¡(Pues) a mí sí! (Well, I do!)"
+            ],
+            [
+              "Regular verb (+): Leo mucho. / Odio madrugar.",
+              "¡Yo también! (Me too! / I do too!)",
+              "(Pues) yo no. (I don't.)"
+            ],
+            [
+              "Regular verb (−): No veo series. / No madrugo.",
+              "Yo tampoco. (Me neither.)",
+              "¡(Pues) yo sí! (Well, I do!)"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "— Me encanta viajar por España. — ¡A mí también!",
+          "— I love traveling around Spain. — Me too!",
+          "",
+          "/me eŋˈkanta bjaˈxaɾ poɾ esˈpaɲa a ˈmi tamˈbjen/"
+        ],
+        [
+          "— No me gusta nada madrugar. — Pues a mí sí, aprovecho mucho la mañana.",
+          "— I don't like waking up early at all. — Well, I do; I make great use of the morning.",
+          "",
+          "/no me ˈɣusta ˈnaða maðɾuˈɣaɾ pwes a ˈmi si/"
+        ],
+        [
+          "— Escucho mucha música en casa. — ¡Yo también!",
+          "— I listen to a lot of music at home. — Me too!",
+          "",
+          "/esˈkutʃo ˈmutʃa ˈmusika eŋ ˈkasa ʝo tamˈbjen/"
+        ],
+        [
+          "— No veo muchas series entre semana. — Yo tampoco, prefiero leer.",
+          "— I don't watch many TV series on weekdays. — Me neither, I prefer to read.",
+          "",
+          "/no ˈβeo ˈmutʃas ˈseɾjes ˈentɾe seˈmana ʝo tamˈpoko pɾeˈfjeɾo leˈeɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "The Quick Mirror Test: me → A mí, yo → Yo",
+        "body": "Look at the start of your partner's sentence: if you hear <code>me</code> (<code>Me gusta / No me interesa</code>), answer with <code>A mí</code>. If there is no <code>me</code> (<code>Leo / No madrugo / Odio</code>), answer with <code>Yo</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: At a Café in Bilbao's Old Town (Casco Viejo)",
+      "notes": [
+        "Iker and Nadia chat about their tastes and daily habits at a café in Bilbao. Track the full compass in real action: <code>¡A mí también!</code>, <code>A mí tampoco</code>, <code>¡Pues a mí sí!</code>, <code>¡Yo también!</code>, and <code>Pues yo no</code>.",
+        "Also notice <code>conmigo y con ellos</code> (fused <code>conmigo</code> right beside two-word <code>con ellos</code>) and mandatory doubling in <code>A mi hermana Ane le interesa…</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Iker",
+          "target": "Oye, Nadia, ¿a ti te gusta vivir aquí en Bilbao?",
+          "translation": "Hey, Nadia, do you like living here in Bilbao?",
+          "note": "Emphatic <code>¿a ti te gusta…?</code> — <code>ti</code> never takes a tilde!"
+        },
+        {
+          "speaker": "Nadia",
+          "target": "¡Sí, mucho! A mí me encantan el arte moderno y la naturaleza. Los fines de semana camino mucho por la montaña.",
+          "translation": "Yes, very much! I love modern art and nature. On weekends I walk a lot in the mountains.",
+          "note": "Emphatic <code>A mí me encantan</code> + plural verb with two nouns."
+        },
+        {
+          "speaker": "Iker",
+          "target": "¡A mí también me encanta la montaña! Y a mi hermana Ane le interesa mucho la fotografía: siempre hace muchas fotos.",
+          "translation": "I love the mountains too! And my sister Ane is very interested in photography: she always takes lots of photos.",
+          "note": "Agreeing with positive <code>me encanta</code> → <code>¡A mí también!</code>; clarifying 3rd person: <code>a mi hermana Ane le interesa</code>."
+        },
+        {
+          "speaker": "Nadia",
+          "target": "¡Qué bien! En cambio, a mí no me gustan nada los videojuegos.",
+          "translation": "How nice! On the other hand, I don't like video games at all.",
+          "note": "<code>No</code> sits between <code>a mí</code> and <code>me</code>: <code>a mí no me gustan nada</code>."
+        },
+        {
+          "speaker": "Iker",
+          "target": "A mí tampoco, me aburren bastante. ¿Y las películas de miedo? A mí no me gustan.",
+          "translation": "Me neither, they bore me quite a bit. What about horror movies? I don't like them.",
+          "note": "Agreeing with negative <code>no me gustan</code> → <code>A mí tampoco</code>."
+        },
+        {
+          "speaker": "Nadia",
+          "target": "¡Pues a mí sí! Veo muchas películas en casa y escucho música española todos los días.",
+          "translation": "Well, I do! I watch lots of movies at home and listen to Spanish music every day.",
+          "note": "Disagreeing with negative <code>no me gustan</code> → <code>¡Pues a mí sí!</code> (with tilde on <code>í</code>!)."
+        },
+        {
+          "speaker": "Iker",
+          "target": "¡Yo también escucho música todos los días! Pero odio madrugar los sábados.",
+          "translation": "I listen to music every day too! But I hate getting up early on Saturdays.",
+          "note": "Agreeing with positive regular verb <code>escucho</code> → <code>¡Yo también!</code>."
+        },
+        {
+          "speaker": "Nadia",
+          "target": "Pues yo no: me levanto temprano incluso el fin de semana. Oye, el viernes voy al cine con Ane y con Pablo. ¿Vienes conmigo y con ellos?",
+          "translation": "Well, I don't: I get up early even on weekends. Hey, on Friday I'm going to the cinema with Ane and Pablo. Are you coming with me and with them?",
+          "note": "Disagreeing with positive regular verb <code>odio</code> → <code>Pues yo no</code>; fused <code>conmigo</code> + two-word <code>con ellos</code>."
+        },
+        {
+          "speaker": "Iker",
+          "target": "¡Claro! Voy contigo con mucho gusto.",
+          "translation": "Of course! I'll gladly go with you.",
+          "note": "Fused <code>contigo</code> = <code>con + ti</code>."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spot All Four Compass Reactions in One Conversation",
+        "body": "<code>Me encantan</code> (+) → <code>¡A mí también!</code>; <code>no me gustan</code> (−) → <code>A mí tampoco</code> / <code>¡Pues a mí sí!</code>; <code>escucho</code> (+) → <code>¡Yo también!</code>; <code>odio</code> (+) → <code>Pues yo no</code>."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Polite Reactions in Spain: 'Pues…', 'La verdad' & 'entre tú y yo'",
+      "notes": [
+        "In Spain, a bare <code>A mí no</code> or <code>Yo sí</code> can sound a bit abrupt when you have just met someone. Native speakers routinely soften disagreement with conversational bridges like <code>Pues…</code> ('Well…') or <code>La verdad es que…</code> ('To be honest…').",
+        "Another authentic conversational phrase is <code>Entre tú y yo…</code> ('Between you and me…'). Remember that <code>entre</code> is the classic exception that keeps subject pronouns <code>tú</code> and <code>yo</code> instead of <code>ti</code> and <code>mí</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Function",
+            "Natural Spain Spanish (ES)",
+            "English Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Soft disagreement (gustar)",
+              "Pues a mí no mucho, prefiero el teatro.",
+              "Well, not really for me; I prefer theater."
+            ],
+            [
+              "Lively disagreement (− → +)",
+              "¡Pues a mí sí me encanta!",
+              "Well, I actually love it!"
+            ],
+            [
+              "Honest opinion",
+              "La verdad es que a mí el frío no me gusta nada.",
+              "To be honest, I don't like the cold at all."
+            ],
+            [
+              "Confidential remark",
+              "Entre tú y yo, esa película me aburre un poco.",
+              "Between you and me, that movie bores me a little."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Why Do Spaniards Use 'Pues…' So Often?",
+        "body": "Opening a turn with <code>pues</code> acts like a friendly verbal cushion: it buys half a second and makes contrasting opinions sound warm and relaxed rather than confrontational."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "mí / ti",
+      "conmigo / contigo",
+      "A mí me / A ti te",
+      "A [nombre] le / les",
+      "A mí también / tampoco",
+      "Pues a mí sí / no",
+      "Yo también / tampoco",
+      "Pues yo sí / no",
+      "entre tú y yo",
+      "para ti / sin mí"
+    ],
+    "gaps": [
+      {
+        "prompt": "¿Vas al cine ___ esta noche? (with me)",
+        "solution": "conmigo",
+        "accepted": [
+          "conmigo"
+        ],
+        "hint": "How do <code>con</code> and <code>mí</code> fuse in Spanish?",
+        "explanation": "<code>Con + mí</code> always fuses into the single word <code>conmigo</code>."
+      },
+      {
+        "prompt": "Siempre tomo un café ___. (with you)",
+        "solution": "contigo",
+        "accepted": [
+          "contigo"
+        ],
+        "hint": "How do <code>con</code> and <code>ti</code> fuse in Spanish?",
+        "explanation": "<code>Con + ti</code> always fuses into the single word <code>contigo</code>."
+      },
+      {
+        "prompt": "A mi madre ___ gusta mucho la fotografía.",
+        "solution": "le",
+        "accepted": [
+          "le"
+        ],
+        "hint": "Even when <code>A mi madre</code> opens the sentence, the indirect pronoun is mandatory!",
+        "explanation": "By the mandatory doubling rule, <code>A mi madre</code> always requires <code>le</code>: <code>A mi madre le gusta mucho la fotografía.</code>"
+      },
+      {
+        "prompt": "— Me encanta el teatro clásico. — ¡___ también!",
+        "solution": "A mí",
+        "accepted": [
+          "A mí",
+          "a mí"
+        ],
+        "hint": "The statement uses a <code>gustar</code>-type verb (<code>Me encanta</code>). Don't forget the tilde on <code>í</code>!",
+        "explanation": "After positive <code>Me encanta</code> (+), agreement starts with <code>A mí</code>: <code>¡A mí también!</code>"
+      },
+      {
+        "prompt": "— No me gusta nada madrugar. — A mí ___.",
+        "solution": "tampoco",
+        "accepted": [
+          "tampoco"
+        ],
+        "hint": "Agreeing with a NEGATIVE statement always requires <code>tampoco</code> (never <code>también</code>!).",
+        "explanation": "Agreeing with <code>No me gusta nada</code> (−) → <code>A mí tampoco.</code>"
+      },
+      {
+        "prompt": "— No veo series entre semana. — ¡Pues yo ___!",
+        "solution": "sí",
+        "accepted": [
+          "sí"
+        ],
+        "hint": "Disagreeing with a negative takes 'yes' with a tilde on <code>í</code>!",
+        "explanation": "Contradicting negative <code>No veo</code> (−) → <code>¡Pues yo sí!</code> (<code>sí</code> with a tilde!)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Are you going to the cinema with me on Saturday?",
+        "solution": "¿Vas al cine conmigo el sábado?",
+        "accepted": [
+          "¿Vas al cine conmigo el sábado?"
+        ],
+        "hint": "Use <code>ir</code> (<code>tú</code>), fused <code>conmigo</code>, and <code>el sábado</code> (no <code>en</code>).",
+        "explanation": "<code>Con + mí</code> fuses into <code>conmigo</code>: <code>¿Vas al cine conmigo el sábado?</code>"
+      },
+      {
+        "prompt": "Elena loves reading, but it bores Carlos.",
+        "solution": "A Elena le encanta la lectura, pero a Carlos le aburre.",
+        "accepted": [
+          "A Elena le encanta la lectura, pero a Carlos le aburre."
+        ],
+        "hint": "Keep both <code>A + name + le</code> in both halves of the sentence!",
+        "explanation": "Contrasting two people requires mandatory doubling in both clauses: <code>A Elena le…</code> and <code>a Carlos le…</code>."
+      },
+      {
+        "prompt": "My parents love trips and theater.",
+        "solution": "A mis padres les encantan los viajes y el teatro.",
+        "accepted": [
+          "A mis padres les encantan los viajes y el teatro."
+        ],
+        "hint": "Mandatory doubling <code>A mis padres les</code> + plural <code>encantan</code> + definite articles.",
+        "explanation": "<code>A mis padres</code> takes <code>les</code>, and the compound subject <code>los viajes y el teatro</code> takes plural <code>encantan</code> with <code>los</code> and <code>el</code>."
+      },
+      {
+        "prompt": "— I don't like the cold at all. — Me neither.",
+        "solution": "— No me gusta nada el frío. — A mí tampoco.",
+        "accepted": [
+          "— No me gusta nada el frío. — A mí tampoco.",
+          "No me gusta nada el frío. — A mí tampoco.",
+          "No me gusta nada el frío. A mí tampoco."
+        ],
+        "hint": "Negative <code>gustar</code> + agreement → <code>A mí tampoco</code> (tilde on <code>í</code>!).",
+        "explanation": "Agreeing with a negative <code>gustar</code> statement always takes <code>A mí tampoco</code>."
+      },
+      {
+        "prompt": "— I listen to a lot of music at home. — Me too!",
+        "solution": "— Escucho mucha música en casa. — ¡Yo también!",
+        "accepted": [
+          "— Escucho mucha música en casa. — ¡Yo también!",
+          "Escucho mucha música en casa. — ¡Yo también!",
+          "Escucho mucha música en casa. ¡Yo también!"
+        ],
+        "hint": "<code>Escuchar</code> is a positive regular verb, so agreement starts with <code>Yo</code>!",
+        "explanation": "After a positive regular verb (<code>escucho</code>), agreement is <code>¡Yo también!</code>"
+      },
+      {
+        "prompt": "— I hate waking up early. — Well, I don't.",
+        "solution": "— Odio madrugar. — Pues yo no.",
+        "accepted": [
+          "— Odio madrugar. — Pues yo no.",
+          "Odio madrugar. — Pues yo no.",
+          "Odio madrugar. Pues yo no.",
+          "— Odio levantarme temprano. — Pues yo no."
+        ],
+        "hint": "Watch the <code>odiar</code> trap: it is a regular verb (+), so disagreement is <code>Pues yo no</code>!",
+        "explanation": "<code>Odiar</code> conjugates as a regular verb (<code>yo odio</code>), so disagreement is <code>Pues yo no</code> (never <code>Pues a mí no</code>!)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Prepositional Pronouns & 'A + Person' Doubling",
+      "items": [
+        {
+          "term": "mí (tilde!) · ti (no tilde!)",
+          "meaning": "pronouns after prepositions (a mí, a ti, sin mí, para ti)"
+        },
+        {
+          "term": "mí ≠ mi",
+          "meaning": "mí (after a preposition) vs. mi (possessive 'my')"
+        },
+        {
+          "term": "conmigo · contigo",
+          "meaning": "with me · with you (mandatory fusion with 'con')"
+        },
+        {
+          "term": "con él / con ella / con nosotros / con ellos",
+          "meaning": "with him / her / us / them (always two separate words!)"
+        },
+        {
+          "term": "A mí me / A ti te / A [name] le",
+          "meaning": "emphatic & clarifying forms with 'gustar'-type verbs"
+        },
+        {
+          "term": "A nosotros nos / A vosotros os / A [names] les",
+          "meaning": "plural emphatic models with mandatory pronoun doubling"
+        },
+        {
+          "term": "entre tú y yo",
+          "meaning": "between you and me (exception after 'entre')"
+        }
+      ]
+    },
+    {
+      "title": "The 4-Way Reaction Compass",
+      "items": [
+        {
+          "term": "¡A mí también!",
+          "meaning": "agreeing with positive (+) 'gustar'-type verb — Me too!"
+        },
+        {
+          "term": "A mí tampoco.",
+          "meaning": "agreeing with negative (−) 'gustar'-type verb — Me neither."
+        },
+        {
+          "term": "(Pues) a mí no.",
+          "meaning": "disagreeing with positive (+) 'gustar'-type verb — (Well,) I don't."
+        },
+        {
+          "term": "¡(Pues) a mí sí!",
+          "meaning": "disagreeing with negative (−) 'gustar'-type verb — (Well,) I do! (tilde on í!)"
+        },
+        {
+          "term": "¡Yo también! / Yo tampoco.",
+          "meaning": "agreeing with positive (+) / negative (−) regular verb (incl. 'odiar')"
+        },
+        {
+          "term": "(Pues) yo no. / ¡(Pues) yo sí!",
+          "meaning": "disagreeing with positive (+) / negative (−) regular verb"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the right reaction (agree): '— Me encanta la fotografía. — ___'",
+      "options": [
+        "¡Yo también!",
+        "¡A mí también!",
+        "A mí tampoco.",
+        "¡Pues a mí sí!"
+      ],
+      "answer": 1,
+      "why": "<code>Me encanta</code> is a positive <code>gustar</code>-type verb (+), so agreement is <code>¡A mí también!</code>."
+    },
+    {
+      "prompt": "Choose the right reaction (agree): '— No me gusta nada el frío. — ___'",
+      "options": [
+        "A mí tampoco.",
+        "Yo tampoco.",
+        "A mí también.",
+        "Pues a mí no."
+      ],
+      "answer": 0,
+      "why": "Agreeing with a negative <code>gustar</code>-type statement always requires <code>A mí tampoco</code>."
+    },
+    {
+      "prompt": "Choose the right reaction (disagree): '— Leo todos los días por la noche. — ___'",
+      "options": [
+        "Pues a mí no.",
+        "Yo tampoco.",
+        "Pues yo no.",
+        "¡Pues yo sí!"
+      ],
+      "answer": 2,
+      "why": "<code>Leo</code> is a positive regular verb (+), so disagreement is <code>Pues yo no</code>."
+    },
+    {
+      "prompt": "Choose the right reaction (disagree): '— No madrugo los domingos. — ___'",
+      "options": [
+        "¡Pues yo sí!",
+        "¡Pues a mí sí!",
+        "Yo también.",
+        "Yo tampoco."
+      ],
+      "answer": 0,
+      "why": "<code>No madrugo</code> is a negative regular verb (−), so disagreement is <code>¡Pues yo sí!</code> (with a tilde on <code>í</code>!)."
+    },
+    {
+      "prompt": "Choose the right reaction (disagree): '— No me interesan los videojuegos. — ___'",
+      "options": [
+        "¡Pues yo sí!",
+        "¡Pues a mí sí!",
+        "A mí también.",
+        "A mí tampoco."
+      ],
+      "answer": 1,
+      "why": "<code>No me interesan</code> is a negative <code>gustar</code>-type verb (−), so disagreement is <code>¡Pues a mí sí!</code>."
+    },
+    {
+      "prompt": "Choose the right reaction (agree): '— Odio el frío del invierno. — ___'",
+      "options": [
+        "¡A mí también!",
+        "Yo tampoco.",
+        "¡Yo también!",
+        "Pues a mí sí."
+      ],
+      "answer": 2,
+      "why": "Watch the <code>odiar</code> trap: even though it expresses dislike, grammatically <code>odio</code> is a positive regular verb (+), so agreement is <code>¡Yo también!</code>."
+    },
+    {
+      "prompt": "Which sentence has NO grammatical or spelling mistakes?",
+      "options": [
+        "¿Vas con mí al cine el domingo?",
+        "A tí te gusta mucho el arte moderno.",
+        "A Ana le encanta viajar contigo.",
+        "Ana le gusta mucho la música."
+      ],
+      "answer": 2,
+      "why": "Correct forms are <code>conmigo</code> (not <code>*con mí</code>), <code>A ti</code> without a tilde (not <code>*A tí</code>), and mandatory <code>A</code> before <code>Ana</code>; the only flawless sentence is <code>A Ana le encanta viajar contigo.</code>"
+    }
+  ],
+  "mission": {
+    "title": "Mini-Dialogue Contrasting Tastes in Bilbao",
+    "prompt": "Write a short dialogue (6–8 lines) between you and a friend at a Bilbao café, then read both parts aloud. Compare your tastes in cinema, music, travel, and waking up early, and make a plan to go somewhere together this weekend.",
+    "criteria": [
+      "Used clear contrast with 'A mí me…' and 'a [name / ti] le / te…', keeping both 'a' and the short indirect pronoun.",
+      "Included at least 3 different compass reactions (e.g., ¡A mí también!, A mí tampoco, ¡Pues a mí sí!, ¡Yo también!, Pues yo no) matched accurately to the preceding verb type.",
+      "Included at least 1 accurate form of 'conmigo' or 'contigo', spelling 'mí' with a tilde and 'ti' without one.",
+      "Placed 'no' accurately in negative sentences ('A mí no me gusta…') and avoided '*con mí' and '*A tí'."
+    ]
+  }
+}

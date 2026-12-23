@@ -15,7 +15,6 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import {
   UiAlert,
   UiButton,
-  UiCard,
   UiField,
   UiIcon,
   UiInput,
@@ -39,7 +38,6 @@ interface ModuleFormModel {
   selector: 'll-course-module-form',
   imports: [
     UiAlert,
-    UiCard,
     UiButton,
     UiIcon,
     UiField,

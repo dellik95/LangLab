@@ -1,0 +1,684 @@
+{
+  "place": "Zaragoza, España",
+  "heroImage": "/images/cities/zaragoza.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Form yes/no intonation questions (<code>preguntas totales</code>) without auxiliary verbs (no <em>do / does</em>) using paired <code>¿ … ?</code> punctuation.",
+    "Choose and spell all 9 core accented question words accurately: <code>¿Qué?, ¿Quién/es?, ¿Cómo?, ¿Dónde?, ¿De dónde?, ¿Cuándo?, ¿Cuánto/a/os/as?, ¿Cuál/es?, ¿Por qué?</code>.",
+    "Inflect variable question words for number and gender (<code>¿Quién? → ¿Quiénes?</code>, <code>¿Cuál? → ¿Cuáles?</code>, <code>¿Cuánto/a/os/as?</code>) and place prepositions at the very beginning (<code>¿De dónde?</code>, <code>¿A qué?</code>).",
+    "Distinguish <code>¿Cuál es…?</code> (specific personal data) from <code>¿Qué es…?</code> (definitions) and <code>¿Por qué?</code> (2 words + tilde) from <code>porque</code> (1 word, no tilde)."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "Yes/No Intonation Questions Without Auxiliary Verbs",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Asking natural questions in Spain: rising intonation and all 9 accented question words",
+        "altText": "A Spanish plaza symbolizing lively dialogue and everyday questions"
+      },
+      "notes": [
+        "Spanish yes/no questions (<code>preguntas totales</code>) are remarkably direct: use <strong>rising intonation</strong> and mandatory paired <code>¿ … ?</code> marks — with <strong>NO</strong> auxiliary verb like English <em>do / does</em>! Compare: <code>Eres ucraniano.</code> ('You are Ukrainian.') → <code>¿Eres ucraniano?</code> ('Are you Ukrainian?').",
+        "When an explicit subject is stated (a name, <code>usted</code>, <code>vosotros</code>), it typically follows the verb in questions: <code>¿Es español Carlos?</code>, <code>¿Tiene usted pasaporte?</code>, <code>¿Tenéis clase mañana?</code>.",
+        "In short replies, use <code>Sí</code> (always with a written accent on <code>í</code>!) or <code>No</code>, naturally followed by the verb: <code>—¿Tienes diccionario? —Sí, tengo diccionario.</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Statement",
+            "Yes/No Question",
+            "English (EN)",
+            "Short Reply"
+          ],
+          "rows": [
+            [
+              "Eres estudiante.",
+              "¿Eres estudiante?",
+              "Are you a student?",
+              "Sí, soy estudiante."
+            ],
+            [
+              "Carlos es español.",
+              "¿Es español Carlos?",
+              "Is Carlos Spanish?",
+              "Sí, es español."
+            ],
+            [
+              "Usted tiene pasaporte.",
+              "¿Tiene usted pasaporte?",
+              "Do you have a passport?",
+              "Sí, tengo pasaporte."
+            ],
+            [
+              "Tenéis clase mañana.",
+              "¿Tenéis clase mañana?",
+              "Do you all have class tomorrow?",
+              "Sí, tenemos clase."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Eres de Ucrania? — Sí, soy de Ucrania.",
+          "Are you from Ukraine? — Yes, I am from Ukraine.",
+          "",
+          ""
+        ],
+        [
+          "¿Tiene usted móvil español? — Sí, tengo móvil español.",
+          "Do you have a Spanish mobile phone? — Yes, I have a Spanish mobile phone.",
+          "",
+          ""
+        ],
+        [
+          "¿Es diseñadora Marta? — Sí, es diseñadora.",
+          "Is Marta a designer? — Yes, she is a designer.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Paired ¿ … ? Marks & Accented Sí",
+        "body": "The opening inverted <code>¿</code> immediately signals a question before you even finish reading it. And always put an accent on <code>Sí</code> ('yes') to distinguish it from unaccented <code>si</code> ('if')."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "All 9 Core Question Words with Mandatory Accent Marks",
+      "notes": [
+        "Information questions (<code>preguntas parciales</code>) start with a question word that <mark>ALWAYS</mark> carries a written accent mark (tilde): <code>¿Qué?, ¿Quién/es?, ¿Cómo?, ¿Dónde?, ¿De dónde?, ¿Cuándo?, ¿Cuánto/a/os/as?, ¿Cuál/es?, ¿Por qué?</code>. Any preposition (<code>de, a</code>) <mark>MUST</mark> stand at the very beginning before the question word (<code>¿De dónde eres?</code>, <code>¿A qué te dedicas?</code> — never stranded at the end!).",
+        "Three question words inflect for number or gender: <code>¿Quién?</code> (sg.) → <code>¿Quiénes?</code> (pl.: <code>¿Quiénes son los profesores?</code>); <code>¿Cuál?</code> (sg.) → <code>¿Cuáles?</code> (pl.: <code>¿Cuáles son tus apellidos?</code>); <code>¿Cuánto / Cuánta / Cuántos / Cuántas?</code> agrees with its noun (<code>¿Cuántos años tienes?</code>, <code>¿Cuántas clases tenéis?</code>). In fixed personal-data questions (<code>¿Cuál es tu número?</code>, <code>¿Cuál es su correo?</code>), you see possessive words <code>tu/tus</code> (informal 'your') and <code>su/sus</code> (formal <code>usted</code> 'your'), whose full system is covered in Lesson 10.",
+        "<p>Master two crucial contrasts:</p><ol><li>asking 'Why?' is <code>¿Por qué?</code> (<strong>TWO</strong> words + tilde), whereas answering 'Because…' is <code>porque</code> (<strong>ONE</strong> word, no tilde!);</li><li>before <code>ser</code> when asking for specific personal data (phone, address, email, surname), Spanish uses <code>¿Cuál es…?</code>, <strong>NOT</strong> <em>*¿Qué es…?</em> (<code>¿Qué es el DNI?</code> asks for a definition, whereas <code>¿Cuál es tu número de DNI?</code> asks for a specific number).</li></ol>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Question Word (ES)",
+            "English (EN)",
+            "Example (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "¿Qué?",
+              "What? Which (+ noun)?",
+              "¿Qué es el DNI? / ¿Qué idioma es?",
+              "What is a DNI? / What language is it?"
+            ],
+            [
+              "¿Quién? / ¿Quiénes?",
+              "Who? (sg. / pl.)",
+              "¿Quién es la profesora? / ¿Quiénes son ellos?",
+              "Who is the teacher? / Who are they?"
+            ],
+            [
+              "¿Cómo?",
+              "How? (also for names)",
+              "¿Cómo te llamas? / ¿Cómo se apellida usted?",
+              "What's your name? / What's your surname?"
+            ],
+            [
+              "¿Dónde?",
+              "Where? (events with ser!)",
+              "¿Dónde es la clase? — En Academia Sol.",
+              "Where is the class held? — At Academia Sol."
+            ],
+            [
+              "¿De dónde?",
+              "Where … from?",
+              "¿De dónde sois?",
+              "Where are you all from?"
+            ],
+            [
+              "¿Cuándo?",
+              "When?",
+              "¿Cuándo es el curso? — Mañana.",
+              "When is the course? — Tomorrow."
+            ],
+            [
+              "¿Cuánto / a / os / as?",
+              "How much / How many?",
+              "¿Cuántos años tienes? / ¿Cuántas personas son?",
+              "How old are you? / How many people are they?"
+            ],
+            [
+              "¿Cuál? / ¿Cuáles?",
+              "Which? What (data before ser)",
+              "¿Cuál es tu número de móvil? / ¿Cuáles son tus apellidos?",
+              "What is your mobile number? / What are your surnames?"
+            ],
+            [
+              "¿Por qué?",
+              "Why? (2 words + tilde)",
+              "¿Por qué tienes prisa?",
+              "Why are you in a hurry?"
+            ],
+            [
+              "porque (answer)",
+              "because (1 word, no tilde)",
+              "Porque tengo clase.",
+              "Because I have class."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Cuál es tu correo electrónico? — Es olga.k@correo.es.",
+          "What is your email address? — It is olga.k@correo.es.",
+          "",
+          ""
+        ],
+        [
+          "¿Quiénes son los estudiantes de Ucrania? — Son Maksym y Olena.",
+          "Who are the students from Ukraine? — They are Maksym and Olena.",
+          "",
+          ""
+        ],
+        [
+          "¿Por qué tienes un diccionario de español? — Porque soy estudiante de español.",
+          "Why do you have a Spanish dictionary? — Because I am a Spanish student.",
+          "",
+          ""
+        ],
+        [
+          "¿Cuántas clases tenéis? — Tenemos cuatro clases.",
+          "How many classes do you all have? — We have four classes.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Notes on ¿Cuál es…? and ¿Dónde es…?",
+        "body": "Before <code>ser</code> for specific personal data, always choose <code>¿Cuál es tu dirección / correo / número?</code> (not <em>*¿Qué es…?</em>). Also note that <code>¿Dónde es…?</code> with <code>ser</code> asks where an event (class, course) takes place; physical location of people and things uses <code>estar</code> (Lesson 12)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Course & Classroom Vocabulary for Asking Questions",
+      "notes": [
+        "Learn the high-frequency classroom nouns that appear in everyday academy questions. Notice that <code>el idioma</code> (language) is <strong>masculine</strong> despite ending in <code>-a</code> (just like <code>el día, el mapa, el problema</code>), and double <code>cc</code> in <code>diccionario</code> is pronounced <code>/kθ/</code> in Spain (<code>/dik.θjoˈna.ɾjo/</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish",
+            "English",
+            "POS",
+            "Pronunciation (IPA es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el idioma",
+              "language (masc.!)",
+              "n. (m.)",
+              "/iˈðjo.ma/",
+              "¿Qué idioma es?"
+            ],
+            [
+              "la clase",
+              "class, lesson",
+              "n. (f.)",
+              "/ˈkla.se/",
+              "¿Cuántas clases tenéis?"
+            ],
+            [
+              "el curso",
+              "course",
+              "n. (m.)",
+              "/ˈkuɾ.so/",
+              "¿Cuándo es el curso?"
+            ],
+            [
+              "el diccionario",
+              "dictionary",
+              "n. (m.)",
+              "/dik.θjoˈna.ɾjo/",
+              "Tengo un diccionario español."
+            ],
+            [
+              "la pregunta",
+              "question",
+              "n. (f.)",
+              "/pɾeˈɣun.ta/",
+              "Tengo una pregunta."
+            ],
+            [
+              "la respuesta",
+              "answer",
+              "n. (f.)",
+              "/resˈpwes.ta/",
+              "¿Cuál es la respuesta?"
+            ],
+            [
+              "el horario",
+              "schedule, timetable",
+              "n. (m.)",
+              "/oˈɾa.ɾjo/",
+              "¿Cuál es el horario del curso?"
+            ],
+            [
+              "mañana",
+              "tomorrow",
+              "adv.",
+              "/maˈɲa.na/",
+              "La clase es mañana."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Qué idioma es? — Es español.",
+          "What language is it? — It is Spanish.",
+          "",
+          ""
+        ],
+        [
+          "¿Cuál es el horario del curso? — Las clases son mañana.",
+          "What is the course schedule? — The classes are tomorrow.",
+          "",
+          ""
+        ],
+        [
+          "¿Cuántas preguntas tiene la ficha? — Tiene nueve preguntas.",
+          "How many questions does the form have? — It has nine questions.",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: First-Day Questions at Reception (usted)",
+      "notes": [
+        "This conversation features all 9 accented question words plus a yes/no intonation question. Watch how <code>¿Cuál es su…?</code> asks for specific details, <code>¿Quiénes son…?</code> agrees in the plural, <code>¿Dónde es / cuándo es…?</code> uses <code>ser</code> for events, and <code>¿Por qué?</code> pairs with <code>Porque</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Buenas tardes, señor! ¿Es usted estudiante nuevo?",
+          "translation": "Good afternoon, sir! Are you a new student?",
+          "note": "Yes/no intonation question in <code>usted</code> register"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "¡Buenas tardes! Sí, soy estudiante de español.",
+          "translation": "Good afternoon! Yes, I am a Spanish student.",
+          "note": "Affirmative answer with accented <code>Sí</code>"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Perfecto. ¿Cómo se llama usted y cuáles son sus apellidos?",
+          "translation": "Perfect. What is your name and what are your surnames?",
+          "note": "<code>¿Cómo?</code> + plural <code>¿cuáles?</code>"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Me llamo Andrii y me apellido Savchenko.",
+          "translation": "My name is Andrii and my surname is Savchenko.",
+          "note": "Giving first name and surname"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿De dónde es usted y cuántos años tiene?",
+          "translation": "Where are you from and how old are you?",
+          "note": "Preposition <code>De</code> at the start + <code>¿cuántos?</code>"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Soy de Ucrania y tengo treinta y ocho años.",
+          "translation": "I am from Ukraine and I am thirty-eight years old.",
+          "note": "Origin and age"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿Cuál es su número de móvil y cuál es su correo electrónico?",
+          "translation": "What is your mobile number and what is your email address?",
+          "note": "<code>¿Cuál es…?</code> before <code>ser</code> for specific details"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Mi móvil es 651 49 16 04 y mi correo es andrii.s@correo.es. Perdón, ¿dónde es la clase y cuándo es el curso?",
+          "translation": "My mobile is 651 49 16 04 and my email is andrii.s@correo.es. Excuse me, where is the class held and when is the course?",
+          "note": "Events with <code>ser</code> + <code>¿dónde?</code> and <code>¿cuándo?</code>"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "La clase es en el piso dos y el curso es mañana.",
+          "translation": "The class is on floor two and the course is tomorrow.",
+          "note": "Clear event location and time"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "¿Quiénes son los profesores del curso y qué idioma es el diccionario de la clase?",
+          "translation": "Who are the teachers of the course and what language is the classroom dictionary?",
+          "note": "Plural <code>¿Quiénes?</code> + <code>¿qué?</code> before a noun"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Los profesores son Marta y Carlos, y el diccionario es de español. Perdón, ¿por qué tiene usted tanta prisa?",
+          "translation": "The teachers are Marta and Carlos, and the dictionary is Spanish. Excuse me, why are you in such a hurry?",
+          "note": "Question <code>¿por qué?</code> (2 words with tilde)"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Porque tengo una reunión ahora. ¡Muchas gracias y hasta mañana!",
+          "translation": "Because I have a meeting now. Thank you very much and see you tomorrow!",
+          "note": "Answer <code>Porque</code> (1 word, no tilde)"
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "All 9 Question Words Always Keep Their Accent!",
+        "body": "Whether a question word opens the sentence (<code>¿Dónde es la clase?</code>) or appears mid-question after a connector (<code>¿y cuándo es el curso?</code>), it ALWAYS keeps its written accent mark!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "¿Qué?",
+      "¿Quién?",
+      "¿Quiénes?",
+      "¿Cómo?",
+      "¿Dónde?",
+      "¿De dónde?",
+      "¿Cuándo?",
+      "¿Cuántos?",
+      "¿Cuál?",
+      "¿Cuáles?",
+      "¿Por qué?",
+      "el idioma"
+    ],
+    "gaps": [
+      {
+        "prompt": "¿___ es tu correo electrónico? (specific data before ser)",
+        "solution": "Cuál",
+        "accepted": [
+          "Cuál"
+        ],
+        "hint": "Before <code>ser</code> for an email, phone number, or address, Spanish does NOT use <code>¿Qué?</code>.",
+        "explanation": "Always ask for specific personal details before <code>ser</code> with accented <code>¿Cuál?</code>."
+      },
+      {
+        "prompt": "¿___ son los profesores del curso? (who — plural)",
+        "solution": "Quiénes",
+        "accepted": [
+          "Quiénes"
+        ],
+        "hint": "<code>son</code> and <code>los profesores</code> are plural.",
+        "explanation": "When asking about multiple people, <code>¿Quién?</code> becomes plural <code>¿Quiénes?</code>."
+      },
+      {
+        "prompt": "¿___ años tienes? (how many — masc. pl.)",
+        "solution": "Cuántos",
+        "accepted": [
+          "Cuántos"
+        ],
+        "hint": "<code>años</code> is masculine plural; keep the accent on <code>á</code>.",
+        "explanation": "The question word agrees with <code>años</code> in masculine plural: <code>¿Cuántos años tienes?</code>."
+      },
+      {
+        "prompt": "¿___ es la clase? — En Academia Sol. (where)",
+        "solution": "Dónde",
+        "accepted": [
+          "Dónde"
+        ],
+        "hint": "Question word for place/location of an event, with an accent on <code>ó</code>.",
+        "explanation": "For 'Where?', use accented <code>¿Dónde?</code>."
+      },
+      {
+        "prompt": "¿___ es el curso? — Mañana. (when)",
+        "solution": "Cuándo",
+        "accepted": [
+          "Cuándo"
+        ],
+        "hint": "Question word for time, with an accent on <code>á</code>.",
+        "explanation": "For 'When?', use accented <code>¿Cuándo?</code>."
+      },
+      {
+        "prompt": "¿___ tienes mucha prisa? — Porque tengo clase. (why)",
+        "solution": "Por qué",
+        "accepted": [
+          "Por qué"
+        ],
+        "hint": "Asking 'Why?' takes TWO separate words with an accent on <code>é</code>.",
+        "explanation": "The question 'Why?' is always two words with a tilde: <code>¿Por qué?</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "What is your email address? (informal, tú)",
+        "solution": "¿Cuál es tu correo electrónico?",
+        "accepted": [
+          "¿Cuál es tu correo electrónico?",
+          "¿Cuál es tu correo?"
+        ],
+        "hint": "Before <code>ser</code> for specific personal data, Spanish uses <code>¿Cuál?</code>, not <code>¿Qué?</code>.",
+        "explanation": "Ask for specific contact details using accented <code>¿Cuál es tu correo electrónico?</code>."
+      },
+      {
+        "prompt": "Who are the teachers of the course?",
+        "solution": "¿Quiénes son los profesores del curso?",
+        "accepted": [
+          "¿Quiénes son los profesores del curso?"
+        ],
+        "hint": "Plural people require <code>¿Quiénes?</code>, and <code>de + el</code> contracts to <code>del</code>.",
+        "explanation": "Use accented plural <code>¿Quiénes?</code> + <code>son los profesores</code> + contraction <code>del curso</code>."
+      },
+      {
+        "prompt": "Why are you in a hurry? — Because I have class.",
+        "solution": "¿Por qué tienes prisa? — Porque tengo clase.",
+        "accepted": [
+          "¿Por qué tienes prisa? — Porque tengo clase.",
+          "¿Por qué tienes prisa? Porque tengo clase.",
+          "¿Por qué tienes prisa? - Porque tengo clase."
+        ],
+        "hint": "Question = two words with a tilde (<code>¿Por qué?</code>); answer = one word with no tilde (<code>Porque</code>).",
+        "explanation": "Clear contrast: <code>¿Por qué tienes prisa?</code> (2 words + tilde) → <code>Porque tengo clase.</code> (1 word, no tilde)."
+      },
+      {
+        "prompt": "How many classes do you all have? (vosotros)",
+        "solution": "¿Cuántas clases tenéis?",
+        "accepted": [
+          "¿Cuántas clases tenéis?"
+        ],
+        "hint": "<code>la clase</code> is feminine plural → <code>¿Cuántas?</code>; remember the accent on <code>tenéis</code>.",
+        "explanation": "Feminine plural agreement: <code>¿Cuántas clases tenéis?</code>."
+      },
+      {
+        "prompt": "Where is the class held and when is the course?",
+        "solution": "¿Dónde es la clase y cuándo es el curso?",
+        "accepted": [
+          "¿Dónde es la clase y cuándo es el curso?"
+        ],
+        "hint": "Use <code>ser</code> for events, and place accent marks on both question words (<code>Dónde</code> and <code>cuándo</code>).",
+        "explanation": "Both question words keep their accents in a compound question: <code>¿Dónde es la clase y cuándo es el curso?</code>."
+      },
+      {
+        "prompt": "What are your surnames? (informal, tú)",
+        "solution": "¿Cuáles son tus apellidos?",
+        "accepted": [
+          "¿Cuáles son tus apellidos?"
+        ],
+        "hint": "Plural <code>apellidos</code> requires plural <code>¿Cuáles?</code> and <code>son tus</code>.",
+        "explanation": "Plural of <code>¿Cuál?</code> is <code>¿Cuáles?</code>: <code>¿Cuáles son tus apellidos?</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "All 9 Accented Question Words",
+      "items": [
+        {
+          "term": "¿Qué?",
+          "meaning": "What? / Which (+ noun)?"
+        },
+        {
+          "term": "¿Quién? / ¿Quiénes?",
+          "meaning": "Who? (singular / plural)"
+        },
+        {
+          "term": "¿Cómo?",
+          "meaning": "How? (also in name/surname questions)"
+        },
+        {
+          "term": "¿Dónde? / ¿De dónde?",
+          "meaning": "Where? (event with ser) / Where from?"
+        },
+        {
+          "term": "¿Cuándo?",
+          "meaning": "When?"
+        },
+        {
+          "term": "¿Cuánto / Cuánta / Cuántos / Cuántas?",
+          "meaning": "How much / How many? (agrees with noun)"
+        },
+        {
+          "term": "¿Cuál? / ¿Cuáles?",
+          "meaning": "Which? / What (before ser for personal data)"
+        },
+        {
+          "term": "¿Por qué?",
+          "meaning": "Why? (2 words + tilde)"
+        }
+      ]
+    },
+    {
+      "title": "Question Patterns, Contrasts & Study Vocabulary",
+      "items": [
+        {
+          "term": "¿Eres ucraniano? / ¿Tiene usted pasaporte?",
+          "meaning": "yes/no questions with zero auxiliary verbs"
+        },
+        {
+          "term": "¿Cuál es tu móvil? vs ¿Qué es el DNI?",
+          "meaning": "specific data (Cuál) vs definition (Qué)"
+        },
+        {
+          "term": "¿Por qué? → Porque",
+          "meaning": "question (2 words + tilde) vs answer (1 word, no tilde)"
+        },
+        {
+          "term": "el idioma",
+          "meaning": "language (masculine!)"
+        },
+        {
+          "term": "la clase / el curso / el horario",
+          "meaning": "class / course / schedule"
+        },
+        {
+          "term": "la pregunta / la respuesta / el diccionario",
+          "meaning": "question / answer / dictionary"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "¿___ es tu correo electrónico?",
+      "options": [
+        "Qué",
+        "Cuál",
+        "Quién",
+        "Dónde"
+      ],
+      "answer": 1,
+      "why": "Before <code>ser</code> when asking for specific personal data (email, phone, address), Spanish always uses <code>¿Cuál?</code>."
+    },
+    {
+      "prompt": "¿___ son los profesores de español?",
+      "options": [
+        "Quién",
+        "Cuál",
+        "Quiénes",
+        "Qué"
+      ],
+      "answer": 2,
+      "why": "Because <code>son</code> and <code>los profesores</code> are plural, the plural form <code>¿Quiénes?</code> is required."
+    },
+    {
+      "prompt": "—¿___ tienes mucha prisa? —___ tengo clase. (Choose the correct pair)",
+      "options": [
+        "Porque / Por qué",
+        "Por qué / Porque",
+        "Por qué / Por qué",
+        "Porque / Porque"
+      ],
+      "answer": 1,
+      "why": "Use two accented words (<code>Por qué</code>) for 'Why?' and one unaccented word (<code>Porque</code>) for 'Because'."
+    },
+    {
+      "prompt": "¿___ clases tenéis mañana?",
+      "options": [
+        "Cuánto",
+        "Cuántos",
+        "Cuánta",
+        "Cuántas"
+      ],
+      "answer": 3,
+      "why": "<code>la clase</code> is feminine and <code>clases</code> is plural, so <code>¿Cuántas?</code> is required."
+    },
+    {
+      "prompt": "Which question accurately asks for a definition of 'DNI' (rather than a specific number)?",
+      "options": [
+        "¿Qué es el DNI?",
+        "¿Cuál es el DNI?",
+        "¿Quién es el DNI?",
+        "¿Cómo es el DNI?"
+      ],
+      "answer": 0,
+      "why": "Use <code>¿Qué es…?</code> to ask for a definition ('What is…?'), whereas <code>¿Cuál es tu número de DNI?</code> asks for a specific number."
+    },
+    {
+      "prompt": "Where does a preposition go in a Spanish information question (e.g., 'Where are you from?')?",
+      "options": [
+        "At the end: ¿Dónde eres de?",
+        "At the very beginning before the question word: ¿De dónde eres?",
+        "After the verb: ¿Dónde de eres?",
+        "Prepositions are dropped: ¿Dónde eres?"
+      ],
+      "answer": 1,
+      "why": "In Spanish, prepositions ALWAYS stand at the beginning before the question word: <code>¿De dónde eres?</code>, <code>¿A qué te dedicas?</code>."
+    },
+    {
+      "prompt": "How do you correctly turn 'Tienes pasaporte español.' into a yes/no question?",
+      "options": [
+        "¿Es tienes pasaporte español?",
+        "¿Qué tienes pasaporte español?",
+        "¿Tienes pasaporte español?",
+        "Tienes pasaporte español?"
+      ],
+      "answer": 2,
+      "why": "Yes/no questions take no auxiliary verb and require paired <code>¿ … ?</code> marks: <code>¿Tienes pasaporte español?</code>."
+    }
+  ],
+  "mission": {
+    "title": "First-Day Mini-Interview in Zaragoza",
+    "prompt": "Imagine doing a quick get-to-know-you interview with a new classmate in Zaragoza (<code>tú</code>). Write a list of 8 questions (2 yes/no intonation questions plus 6 information questions using different accented question words, including <code>¿Cuál es…?</code>, <code>¿Quiénes…?</code>, <code>¿Cuántos / Cuántas…?</code>, and <code>¿Por qué?</code>) along with realistic short answers (using <code>porque</code> for the reason). Then read the interview aloud with clear rising intonation on the yes/no questions.",
+    "criteria": [
+      "Includes 2 accurate yes/no questions with no auxiliary verbs and paired ¿ … ? marks.",
+      "Uses at least 6 distinct question words with mandatory written accents.",
+      "Uses '¿Cuál es…?', inflected '¿Cuántos/as…?' or '¿Quiénes…?', and the '¿Por qué?' → 'Porque' pair accurately.",
+      "Places any preposition (such as '¿De dónde?' or '¿A qué?') at the very start before the question word."
+    ]
+  }
+}

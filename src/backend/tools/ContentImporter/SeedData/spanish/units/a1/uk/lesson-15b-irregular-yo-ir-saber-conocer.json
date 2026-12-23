@@ -1,0 +1,810 @@
+{
+  "place": "Burgos, España",
+  "heroImage": "/images/cities/burgos.webp",
+  "estimatedMinutes": 25,
+  "xpReward": 60,
+  "objectives": [
+    "Правильно відмінювати ключові дієслова з неправильною формою <code>yo</code> (<code>hacer</code>, <code>poner</code>, <code>salir</code>, <code>traer</code>, <code>venir</code>, <code>ver</code>, <code>dar</code>, <code>saber</code>, <code>conocer</code>).",
+    "Відмінювати повністю неправильне дієслово <code>ir</code> і будувати речення про переміщення за моделлю <code>ir a + місце</code> (<code>a casa</code>, <code>al trabajo</code>, <code>al cine</code>).",
+    "Точно розрізняти <code>saber</code> (факти, інформація, вміння + інфінітив) і <code>conocer</code> (знайомство з місцями, містами, речами, людьми).",
+    "Уникати орфографічних пасток: писати односкладові <code>vais</code>, <code>veis</code>, <code>dais</code> без тильди, а <code>sé</code> («я знаю») — обов’язково з тильдою."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Дієслова з неправильною формою YO",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Неправильна форма yo у високочастотних дієсловах і регулярні закінчення в інших особах",
+        "altText": "Ілюстрація іспанської площі для вивчення неправильних дієслів у Presente"
+      },
+      "notes": [
+        "Вісім надзвичайно частих дієслів мають особливу форму <mark>ТІЛЬКИ</mark> для <code>yo</code>, тоді як решта 5 осіб відмінюються абсолютно правильно: група на <code>-go</code> (<code>hacer → hago</code>, <code>poner → pongo</code>, <code>salir → salgo</code>, <code>traer → traigo</code>) та ще чотири базові дієслова (<code>saber → sé</code>, <code>conocer → conozco</code>, <code>ver → veo</code>, <code>dar → doy</code>).",
+        "Дієслово <code>venir</code> (приходити, приїжджати) поєднує закінчення <code>-go</code> у формі <code>yo</code> (<code>vengo</code>) зі зміною кореня <code>e → ie</code> в «чобітку» (<code>vienes</code>, <code>viene</code>, <code>vienen</code>), тоді як <code>venimos</code> і <code>venís</code> залишаються без зміни — точно за моделлю дієслова <code>tener</code> (<code>tengo</code>, <code>tienes</code>…), яке ти вже знаєш!",
+        "Зверни увагу на дві орфографічні деталі: форма <code>sé</code> (я знаю) <mark>ЗАВЖДИ</mark> пишеться з тильдою, щоб відрізнити її від займенника <code>se</code>; натомість односкладові форми <code>vosotros</code> — <code>veis</code> (<code>ver</code>) і <code>dais</code> (<code>dar</code>) — пишуться <mark>БЕЗ</mark> тильди!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Інфінітив",
+            "yo (неправильне!)",
+            "tú",
+            "él / ella / ud.",
+            "nosotros/as",
+            "vosotros/as",
+            "ellos/as / uds."
+          ],
+          "rows": [
+            [
+              "hacer (робити)",
+              "hago",
+              "haces",
+              "hace",
+              "hacemos",
+              "hacéis",
+              "hacen"
+            ],
+            [
+              "poner (класти, ставити)",
+              "pongo",
+              "pones",
+              "pone",
+              "ponemos",
+              "ponéis",
+              "ponen"
+            ],
+            [
+              "salir (виходити)",
+              "salgo",
+              "sales",
+              "sale",
+              "salimos",
+              "salís",
+              "salen"
+            ],
+            [
+              "traer (приносити)",
+              "traigo",
+              "traes",
+              "trae",
+              "traemos",
+              "traéis",
+              "traen"
+            ],
+            [
+              "venir (приходити, -go + e→ie)",
+              "vengo",
+              "vienes",
+              "viene",
+              "venimos",
+              "venís",
+              "vienen"
+            ],
+            [
+              "saber (знати факт, вміти)",
+              "sé",
+              "sabes",
+              "sabe",
+              "sabemos",
+              "sabéis",
+              "saben"
+            ],
+            [
+              "conocer (знати місце/особу)",
+              "conozco",
+              "conoces",
+              "conoce",
+              "conocemos",
+              "conocéis",
+              "conocen"
+            ],
+            [
+              "ver (бачити, дивитися)",
+              "veo",
+              "ves",
+              "ve",
+              "vemos",
+              "veis (без тильди!)",
+              "ven"
+            ],
+            [
+              "dar (давати)",
+              "doy",
+              "das",
+              "da",
+              "damos",
+              "dais (без тильди!)",
+              "dan"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En casa siempre hago la compra y pongo la mesa.",
+          "Удома я завжди роблю покупки й накриваю на стіл.",
+          "",
+          ""
+        ],
+        [
+          "A veces salgo con amigos y traigo algo para beber.",
+          "Іноді я виходжу гуляти з друзями і приношу щось попити.",
+          "",
+          ""
+        ],
+        [
+          "Yo vengo a clase temprano, ¿y tú vienes también?",
+          "Я приходжу на заняття рано, а ти теж приходиш?",
+          "",
+          ""
+        ],
+        [
+          "En mi tiempo libre veo películas en español.",
+          "У вільний час я дивлюся фільми іспанською.",
+          "",
+          ""
+        ],
+        [
+          "Siempre doy mis apuntes a mi compañera.",
+          "Я завжди даю свій конспект своїй одногрупниці.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Тильда в sé — ТАК, тильда у veis / dais — НІ!",
+        "body": "Односкладові форми <code>vosotros</code> — <code>veis</code> (<code>ver</code>) і <code>dais</code> (<code>dar</code>) — <mark>НІКОЛИ</mark> не мають тильди (не <code>*véis</code> і не <code>*dáis</code>). Натомість <code>sé</code> (<code>yo</code> від <code>saber</code>) завжди потребує тильди, а регулярні утворення на кшталт <code>*haco</code>, <code>*salo</code> чи <code>*traeo</code> є помилковими."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Повністю неправильне дієслово IR (ir a + місце)",
+      "notes": [
+        "Повністю неправильне дієслово <strong>IR</strong> (йти, їхати) має форми на <code>v-</code>: <code>voy</code>, <code>vas</code>, <code>va</code>, <code>vamos</code>, <code>vais</code>, <code>van</code>. Воно одночасно передає українське «йти» та «їхати». Як і <code>veis / dais</code>, односкладова форма <code>vais</code> пишеться <mark>БЕЗ</mark> тильди!",
+        "Перед пунктом призначення після <code>ir</code> завжди ставиться прийменник <code>a</code>: якщо місце чоловічого роду, <code>a + el</code> обов’язково зливається в <code>al</code> (<code>Voy al trabajo</code>, <code>Vamos al cine</code>, <code>Van al centro</code>); із жіночим родом залишається <code>a la</code> (<code>Ana va a la universidad</code>).",
+        "Важливий виняток: «додому» в іспанській завжди без артикля — <code>ir a casa</code> (ніколи <code>*a la casa</code>). Щоб запитати «Куди?», природно використовувати <code>¿Adónde?</code>: <code>¿Adónde vas?</code>, <code>¿Adónde vais?</code>.",
+        "Межа рівня: у цьому уроці <code>ir</code> уживається виключно для руху до місця (<code>ir a + місце</code>); конструкцію найближчого майбутнього <code>ir a + інфінітив</code> ми вивчимо пізніше в курсі."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "IR (йти / їхати)",
+            "Приклад із ir a + місце",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "yo",
+              "voy",
+              "Voy al trabajo.",
+              "Я йду / їду на роботу."
+            ],
+            [
+              "tú",
+              "vas",
+              "¿Vas a casa?",
+              "Ти йдеш додому?"
+            ],
+            [
+              "él / ella / usted",
+              "va",
+              "Ana va a la universidad.",
+              "Ана йде до університету."
+            ],
+            [
+              "nosotros / nosotras",
+              "vamos",
+              "Vamos al cine con amigos.",
+              "Ми йдемо в кіно з друзями."
+            ],
+            [
+              "vosotros / vosotras",
+              "vais (без тильди!)",
+              "¿Vais a Sevilla?",
+              "Ви їдете до Севільї?"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "van",
+              "Van a la oficina.",
+              "Вони йдуть / їдуть в офіс."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Normalmente voy al trabajo y luego vuelvo a casa.",
+          "Зазвичай я їду на роботу, а потім повертаюся додому.",
+          "",
+          ""
+        ],
+        [
+          "¿Adónde vais? — Vamos al cine con unos amigos.",
+          "Куди ви йдете? — Ми йдемо в кіно з друзями.",
+          "",
+          ""
+        ],
+        [
+          "Mi hermana siempre va a la universidad muy contenta.",
+          "Моя сестра завжди ходить до університету дуже задоволена.",
+          "",
+          ""
+        ],
+        [
+          "Mis amigos nunca van al centro en coche.",
+          "Мої друзі ніколи не їздять у центр машиною.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Формула IR A + місце: al і a casa",
+        "body": "Зливай <code>a + el</code> у <code>al</code> (<code>al trabajo</code>, <code>al cine</code>, <code>al centro</code>), а для «додому» прибирай артикль: <code>a casa</code> (не <code>*a la casa</code>). І пам’ятай: <code>vais</code> пишеться без тильди!"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Матриця контрасту SABER vs CONOCER",
+      "notes": [
+        "Обидва дієслова <code>saber</code> і <code>conocer</code> перекладаються українською як «знати», але вони <mark>НІКОЛИ</mark> не є взаємозамінними! Постав собі одне просте питання: це <strong>факт / інформація / вміння</strong> чи <strong>знайомство з місцем / людиною</strong>?",
+        "<strong>SABER</strong> (<code>sé</code>, <code>sabes</code>, <code>sabe</code>…) вживається для фактів, інформації, номерів, адрес і непрямих питань (<code>Sé tu teléfono</code>, <code>No sé dónde está el cine</code>), а також для <strong>вмінь</strong> за моделлю <code>saber + інфінітив</code> (<code>Sé cocinar</code>, <code>¿Sabes hablar español?</code>).",
+        "<strong>CONOCER</strong> (<code>conozco</code>, <code>conoces</code>, <code>conoce</code>…) означає особисте знайомство з містом, країною, кафе, книжкою (<code>Conozco bien Sevilla</code>, <code>¿Conocéis este café?</code>) або з людиною (<code>Conozco a Laura</code> — перед конкретною людиною додається прийменник <code>a</code>, який детально вивчимо в Уроці 32)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово",
+            "Форма yo",
+            "Коли вживаємо",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "saber",
+              "sé (з тильдою!)",
+              "факти, інформація, адреса, номер",
+              "No sé tu correo. / No sé dónde está el cine."
+            ],
+            [
+              "saber + інфінітив",
+              "sé + інф.",
+              "вміння, навички",
+              "Sé cocinar. / ¿Sabes hablar inglés?"
+            ],
+            [
+              "conocer",
+              "conozco",
+              "знайомство з містом, країною, кафе, книжкою",
+              "Conozco bien Sevilla. / ¿Conocéis este café?"
+            ],
+            [
+              "conocer a",
+              "conozco a",
+              "знайомство з конкретною людиною",
+              "Mis padres conocen a mi profesora."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Sé hablar ucraniano e inglés, pero no sé tu dirección.",
+          "Я вмію говорити українською та англійською, але не знаю твоєї адреси.",
+          "",
+          ""
+        ],
+        [
+          "Conozco muy bien Madrid y conozco a dos profesores allí.",
+          "Я дуже добре знаю Мадрид і знаю там двох викладачів.",
+          "",
+          ""
+        ],
+        [
+          "¿Sabes dónde está la oficina? — No, no lo sé.",
+          "Ти знаєш, де офіс? — Ні, я цього не знаю.",
+          "",
+          ""
+        ],
+        [
+          "¿Conocéis un café tranquilo en el centro?",
+          "Ви знаєте якесь спокійне кафе в центрі?",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Найчастіша помилка: вміння = SABER!",
+        "body": "Ніколи не кажи <code>*conozco cocinar</code> чи <code>*conozco hablar español</code> — для вмінь перед інфінітивом завжди ставимо <code>saber</code>: <code>Sé cocinar</code>, <code>Sé hablar español</code>. А для міст і людей завжди <code>conocer</code>: <code>Conozco Burgos</code> (не <code>*Sé Burgos</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Неправильні дієслова та базові напрямки руху",
+      "notes": [
+        "Щоб не плутати категорії, нижче подано дві окремі таблиці: 10 ключових неправильних дієслів уроку та 6 найуживаніших напрямків для конструкції <code>ir a + місце</code>.",
+        "Запам’ятай одразу 4 живі словосполучення: <code>hacer deporte</code> (займатися спортом), <code>hacer la compra</code> (робити покупки), <code>poner la mesa</code> (накривати на стіл) і <code>salir con amigos</code> (виходити гуляти з друзями)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово (форма yo)",
+            "Українська",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "hacer (yo: hago)",
+              "робити",
+              "/a.ˈθeɾ/",
+              "Hago deporte y la compra."
+            ],
+            [
+              "poner (yo: pongo)",
+              "класти, ставити",
+              "/po.ˈneɾ/",
+              "Pongo la mesa en casa."
+            ],
+            [
+              "salir (yo: salgo)",
+              "виходити",
+              "/sa.ˈliɾ/",
+              "Salgo con amigos a veces."
+            ],
+            [
+              "traer (yo: traigo)",
+              "приносити",
+              "/tɾa.ˈeɾ/",
+              "¿Traes pan y agua?"
+            ],
+            [
+              "venir (yo: vengo)",
+              "приходити, приїжджати",
+              "/be.ˈniɾ/",
+              "Vengo a casa con mi hermano."
+            ],
+            [
+              "saber (yo: sé)",
+              "знати (факт), вміти",
+              "/sa.ˈβeɾ/",
+              "No sé tu correo."
+            ],
+            [
+              "conocer (yo: conozco)",
+              "знати (місце / особу)",
+              "/ko.no.ˈθeɾ/",
+              "Conozco bien Sevilla."
+            ],
+            [
+              "ver (yo: veo)",
+              "бачити, дивитися",
+              "/beɾ/",
+              "Veo películas en español."
+            ],
+            [
+              "dar (yo: doy)",
+              "давати",
+              "/daɾ/",
+              "Doy un libro a mi amiga."
+            ],
+            [
+              "ir (voy, vas…)",
+              "йти, їхати",
+              "/iɾ/",
+              "Voy al trabajo y al cine."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Напрямок із ir a",
+            "Українська",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "a casa",
+              "додому (без артикля!)",
+              "/a ˈka.sa/",
+              "Voy a casa ahora."
+            ],
+            [
+              "al trabajo",
+              "на роботу (a + el)",
+              "/al tɾa.ˈβa.xo/",
+              "Vamos al trabajo juntos."
+            ],
+            [
+              "al cine",
+              "в кіно (a + el)",
+              "/al ˈθi.ne/",
+              "¿Vais al cine a menudo?"
+            ],
+            [
+              "a la oficina",
+              "в офіс",
+              "/a la o.fi.ˈθi.na/",
+              "Ellos van a la oficina."
+            ],
+            [
+              "a la universidad",
+              "до університету",
+              "/a la u.ni.βeɾ.si.ˈðað/",
+              "Ana va a la universidad."
+            ],
+            [
+              "al centro",
+              "в центр (a + el)",
+              "/al ˈθen.tɾo/",
+              "Salgo y voy al centro."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Чотири сталі вирази на щодень",
+        "body": "Вчи їх цілою фразою: <code>hacer deporte</code> (займатися спортом), <code>hacer la compra</code> (робити покупки), <code>poner la mesa</code> (накривати на стіл) і <code>salir con amigos</code> (виходити гуляти з друзями)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Що ти робиш у місті? (Севілья)",
+      "notes": [
+        "Ірина розмовляє зі своїми друзями Кармен і Дієго про місто, повсякденні справи та плани на вечір.",
+        "Звертай увагу на неправильні форми <code>yo</code> (<code>conozco</code>, <code>salgo</code>, <code>hago</code>, <code>pongo</code>, <code>traigo</code>, <code>vengo</code>, <code>veo</code>, <code>sé</code>), контраст <code>saber</code> проти <code>conocer</code> і формулу <code>ir a + місце</code> (<code>voy al cine</code>, <code>vais al cine</code>, <code>vamos a casa</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Diego",
+          "target": "Oye, Iryna, ¿conoces ya bien Sevilla?",
+          "translation": "Слухай, Ірино, ти вже добре знаєш Севілью?",
+          "note": "Знайомство з містом → <code>conocer</code> (<code>conoces</code>)."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Conozco el centro y Triana, pero todavía no conozco toda la ciudad. A veces salgo con amigos y voy al centro.",
+          "translation": "Я знаю центр і Тріану, але ще не знаю всього міста. Іноді я виходжу гуляти з друзями і йду в центр.",
+          "note": "<code>conozco</code>, <code>salgo</code> (неправильне <code>yo</code>), <code>voy al centro</code> (<code>a + el = al</code>)."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "¿Y qué haces normalmente después del trabajo?",
+          "translation": "А що ти зазвичай робиш після роботи?",
+          "note": "<code>hacer</code> у формі <code>tú</code> регулярне: <code>haces</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Hago deporte, hago la compra y pongo la mesa en casa. También veo películas en español y a veces voy al cine.",
+          "translation": "Я займаюся спортом, роблю покупки й накриваю на стіл удома. Також дивлюся фільми іспанською та іноді ходжу в кіно.",
+          "note": "Неправильні форми <code>yo</code>: <code>hago</code>, <code>pongo</code>, <code>veo</code>; <code>voy al cine</code>."
+        },
+        {
+          "speaker": "Diego",
+          "target": "¡Qué bien! Nosotros vamos al cine a menudo. ¿Vienes con nosotros hoy? Siempre traemos algo bueno para picar.",
+          "translation": "Як чудово! Ми часто ходимо в кіно. Ти прийдеш із нами сьогодні? Ми завжди приносимо щось смачне перекусити.",
+          "note": "<code>venir</code> у <code>tú</code> має зміну <code>e→ie</code> (<code>vienes</code>); <code>traer</code> у <code>nosotros</code> регулярне (<code>traemos</code>)."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Sí, claro! Vengo con vosotros y traigo agua y fruta. Pero no sé dónde está ese cine nuevo.",
+          "translation": "Так, звісно! Я прийду з вами і принесу воду та фрукти. Але я не знаю, де цей новий кінотеатр.",
+          "note": "<code>vengo</code>, <code>traigo</code>; факт/місцезнаходження → <code>sé</code> (обов’язково з тильдою!)."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "No pasa nada, está cerca de mi casa. ¿Y sabes cocinar comida española? Después del cine vamos a casa.",
+          "translation": "Нічого страшного, він поруч із моїм домом. А ти вмієш готувати іспанську їжу? Після кіно ми йдемо додому.",
+          "note": "Вміння → <code>saber + інфінітив</code> (<code>sabes cocinar</code>); <code>a casa</code> без артикля."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "No, no sé cocinar comida española todavía, pero conozco a una profesora muy simpática que me da recetas fáciles.",
+          "translation": "Ні, я ще не вмію готувати іспанську їжу, але знаю одну дуже симпатичну викладачку, яка дає мені прості рецепти.",
+          "note": "<code>sé cocinar</code> (вміння) vs <code>conozco a una profesora</code> (людина); <code>dar</code> → <code>da</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Соціальне життя в Іспанії",
+        "body": "Вираз <code>salir con amigos</code> — серце іспанського дозвілля: це не лише вечірки, а й звичайна прогулянка містом, похід у кіно (<code>ir al cine</code>) чи спільна вечеря вдома. У відповідь на запрошення іспанці зазвичай приносять щось до столу (<code>traigo algo</code>)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "hacer",
+      "poner",
+      "salir",
+      "traer",
+      "venir",
+      "ver",
+      "dar",
+      "saber",
+      "conocer",
+      "ir",
+      "el trabajo",
+      "el cine"
+    ],
+    "gaps": [
+      {
+        "prompt": "Yo (conocer) ___ muy bien Madrid y Sevilla.",
+        "solution": "conozco",
+        "accepted": [
+          "conozco"
+        ],
+        "hint": "Для знайомства з містами вживаємо <code>conocer</code>; форма <code>yo</code> має закінчення <code>-zco</code>.",
+        "explanation": "<code>conocer</code> має неправильну форму <code>yo</code> — <code>conozco</code> і вживається для знайомства з містами та місцями."
+      },
+      {
+        "prompt": "Yo no (saber) ___ dónde está mi móvil.",
+        "solution": "sé",
+        "accepted": [
+          "sé"
+        ],
+        "hint": "Знати факт чи місцезнаходження = <code>saber</code>; не забудь тильду в формі <code>yo</code>!",
+        "explanation": "Форма <code>yo</code> від <code>saber</code> — <code>sé</code> (обов’язково з тильдою, щоб відрізнити від займенника <code>se</code>)."
+      },
+      {
+        "prompt": "¿Tú (saber) ___ cocinar comida española?",
+        "solution": "sabes",
+        "accepted": [
+          "sabes"
+        ],
+        "hint": "Для вмінь (<code>saber + інфінітив</code>) у формі <code>tú</code> дієслово <code>saber</code> повністю правильне.",
+        "explanation": "<code>saber</code> неправильне тільки в <code>yo</code> (<code>sé</code>); у формі <code>tú</code> воно має регулярне закінчення: <code>sabes</code>."
+      },
+      {
+        "prompt": "En casa yo siempre (poner) ___ la mesa antes de cenar.",
+        "solution": "pongo",
+        "accepted": [
+          "pongo"
+        ],
+        "hint": "<code>poner</code> належить до групи дієслів на <code>-go</code> у формі <code>yo</code>.",
+        "explanation": "У формі <code>yo</code> дієслово <code>poner</code> має вигляд <code>pongo</code>: <code>pongo la mesa</code>."
+      },
+      {
+        "prompt": "¿Adónde (ir) ___ vosotros ahora?",
+        "solution": "vais",
+        "accepted": [
+          "vais"
+        ],
+        "hint": "Форма <code>vosotros</code> від <code>ir</code> односкладова — чи потрібна їй тильда?",
+        "explanation": "Односкладова форма <code>vosotros</code> від <code>ir</code> пишеться без тильди: <code>vais</code>."
+      },
+      {
+        "prompt": "Yo siempre (venir) ___ a clase muy contento.",
+        "solution": "vengo",
+        "accepted": [
+          "vengo"
+        ],
+        "hint": "<code>venir</code> у формі <code>yo</code> утворюється так само, як <code>tener → tengo</code>.",
+        "explanation": "У формі <code>yo</code> дієслово <code>venir</code> має закінчення <code>-go</code>: <code>vengo</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Зазвичай я ходжу (їжджу) на роботу.",
+        "solution": "Normalmente voy al trabajo.",
+        "accepted": [
+          "Normalmente voy al trabajo.",
+          "Voy al trabajo normalmente.",
+          "Yo normalmente voy al trabajo."
+        ],
+        "hint": "Використай <code>normalmente</code> + <code>ir (yo)</code> + злиття <code>a + el = al</code> (<code>al trabajo</code>).",
+        "explanation": "<code>ir (yo)</code> → <code>voy</code>; прийменник <code>a</code> зливається з <code>el</code> у <code>al</code>: <code>Normalmente voy al trabajo.</code>"
+      },
+      {
+        "prompt": "Іноді ми ходимо в кіно.",
+        "solution": "A veces vamos al cine.",
+        "accepted": [
+          "A veces vamos al cine.",
+          "Vamos al cine a veces.",
+          "Nosotros a veces vamos al cine."
+        ],
+        "hint": "<code>a veces</code> + <code>ir (nosotros)</code> + <code>al cine</code> (<code>a + el = al</code>).",
+        "explanation": "Для <code>nosotros</code> дієслово <code>ir</code> має форму <code>vamos</code>, а «в кіно» — <code>al cine</code>."
+      },
+      {
+        "prompt": "Ви (друзі) йдете додому чи в офіс?",
+        "solution": "¿Vais a casa o a la oficina?",
+        "accepted": [
+          "¿Vais a casa o a la oficina?",
+          "¿Vosotros vais a casa o a la oficina?"
+        ],
+        "hint": "<code>vosotros</code> від <code>ir</code> — <code>vais</code> (без тильди!); «додому» = <code>a casa</code> (без артикля).",
+        "explanation": "Односкладове <code>vais</code> пишеться без тильди; <code>a casa</code> вживається без артикля, а <code>a la oficina</code> — із <code>la</code>."
+      },
+      {
+        "prompt": "Я вмію говорити іспанською та англійською.",
+        "solution": "Sé hablar español e inglés.",
+        "accepted": [
+          "Sé hablar español e inglés.",
+          "Yo sé hablar español e inglés."
+        ],
+        "hint": "Вміння = <code>saber + інфінітив</code> (<code>sé</code> з тильдою!); перед <code>inglés</code> сполучник <code>y</code> переходить в <code>e</code>.",
+        "explanation": "Для вмінь використовуємо <code>saber + інфінітив</code>: <code>Sé hablar español e inglés.</code>"
+      },
+      {
+        "prompt": "Я займаюся спортом і виходжу гуляти з друзями.",
+        "solution": "Hago deporte y salgo con amigos.",
+        "accepted": [
+          "Hago deporte y salgo con amigos.",
+          "Yo hago deporte y salgo con amigos."
+        ],
+        "hint": "Сталі вирази з неправильною формою <code>yo</code>: <code>hacer deporte</code> і <code>salir con amigos</code>.",
+        "explanation": "<code>hacer → hago</code> і <code>salir → salgo</code> у формі <code>yo</code>: <code>Hago deporte y salgo con amigos.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Неправильна форма YO",
+      "items": [
+        {
+          "term": "hacer → hago / poner → pongo",
+          "meaning": "робити (hago deporte / la compra) / класти, ставити (pongo la mesa)"
+        },
+        {
+          "term": "salir → salgo / traer → traigo",
+          "meaning": "виходити (salgo con amigos) / приносити"
+        },
+        {
+          "term": "venir → vengo (vienes, viene, venimos, venís, vienen)",
+          "meaning": "приходити, приїжджати (як tener: -go + e→ie)"
+        },
+        {
+          "term": "ver → veo (veis) / dar → doy (dais)",
+          "meaning": "бачити, дивитися / давати (veis, dais без тильди!)"
+        }
+      ]
+    },
+    {
+      "title": "Дієслово IR та контраст SABER vs CONOCER",
+      "items": [
+        {
+          "term": "ir: voy, vas, va, vamos, vais, van",
+          "meaning": "йти, їхати (vais без тильди!)"
+        },
+        {
+          "term": "ir a casa / al trabajo / al cine",
+          "meaning": "йти додому (без артикля) / на роботу / у кіно"
+        },
+        {
+          "term": "¿Adónde vas? / ¿Adónde vais?",
+          "meaning": "Куди ти йдеш? / Куди ви йдете?"
+        },
+        {
+          "term": "saber → sé (факт або вміння + інфінітив)",
+          "meaning": "Sé tu teléfono. / Sé cocinar."
+        },
+        {
+          "term": "conocer → conozco (місце або людина з a)",
+          "meaning": "Conozco Sevilla. / Conozco a Laura."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Заповни пропуски дієсловами hacer і salir: Yo ___ deporte y ___ con amigos a menudo.",
+      "options": [
+        "haco / salo",
+        "hago / salgo",
+        "hace / sale",
+        "hago / salo"
+      ],
+      "answer": 1,
+      "why": "Обидва дієслова належать до групи <code>-go</code> у формі <code>yo</code>: <code>hacer → hago</code>, <code>salir → salgo</code>."
+    },
+    {
+      "prompt": "Обери правильні форми дієслова venir: Yo ___ a casa ahora, ¿y tú ___ también?",
+      "options": [
+        "vengo / vienes",
+        "veno / venes",
+        "vengo / venes",
+        "viengo / vienes"
+      ],
+      "answer": 0,
+      "why": "<code>venir</code> має <code>-go</code> у формі <code>yo</code> (<code>vengo</code>) та зміну <code>e→ie</code> у <code>tú</code> (<code>vienes</code>), як і <code>tener</code>."
+    },
+    {
+      "prompt": "Обери правильну форму дієслова ir для vosotros: ¿Adónde ___ vosotros?",
+      "options": [
+        "váis",
+        "vamos",
+        "vais",
+        "van"
+      ],
+      "answer": 2,
+      "why": "Форма <code>vosotros</code> від <code>ir</code> — односкладове слово <code>vais</code>, тому тильда над ним <mark>НІКОЛИ</mark> не ставиться."
+    },
+    {
+      "prompt": "Обери saber або conocer: ¿___ (tú) Sevilla?",
+      "options": [
+        "Conoces",
+        "Sabes",
+        "Conozco",
+        "Sé"
+      ],
+      "answer": 0,
+      "why": "Севілья — місто, а знайомство з місцями завжди виражається дієсловом <code>conocer</code> (для <code>tú</code> → <code>Conoces</code>)."
+    },
+    {
+      "prompt": "Обери правильне дієслово для вміння: Yo ___ hablar tres idiomas.",
+      "options": [
+        "conozco",
+        "se",
+        "sabo",
+        "sé"
+      ],
+      "answer": 3,
+      "why": "Уміння (+ інфінітив) завжди передає <code>saber</code>; форма <code>yo</code> пишеться з обов’язковою тильдою: <code>sé</code>."
+    },
+    {
+      "prompt": "Заповни пропуски в реченні з рухом до місця: Voy ___ trabajo y vuelvo ___ casa.",
+      "options": [
+        "a el / a la",
+        "a / al",
+        "al / a",
+        "al / a la"
+      ],
+      "answer": 2,
+      "why": "<code>a + el trabajo</code> зливається в <code>al trabajo</code>, а «додому» завжди вживається без артикля — <code>a casa</code>."
+    },
+    {
+      "prompt": "Яке речення НЕ містить орфографічної помилки?",
+      "options": [
+        "Vosotros véis películas y dáis buenos consejos.",
+        "Vosotros veis películas y dais buenos consejos.",
+        "Yo no se dónde está la oficina.",
+        "Yo traeo pan y agua a casa."
+      ],
+      "answer": 1,
+      "why": "Односкладові <code>veis</code> і <code>dais</code> пишуться без тильди; у решті варіантів помилки: потрібно <code>sé</code> (з тильдою) і <code>traigo</code>."
+    }
+  ],
+  "mission": {
+    "title": "Мої справи, вміння та місця в місті",
+    "prompt": "Напиши зв’язний абзац (6 речень) про свої повсякденні справи, маршрути по місту й уміння, а потім перекажи його вголос. Використай щонайменше два дієслова з неправильною формою <code>yo</code>, два речення з <code>ir a + місце</code>, одне речення із <code>sé</code> та одне з <code>conozco</code>.",
+    "criteria": [
+      "Правильно вжито щонайменше 2 форми неправильного yo (hago, pongo, salgo, traigo, vengo, veo, doy).",
+      "Використано конструкцію ir a + місце зі злиттям al (al trabajo / al cine / al centro) або з a casa без артикля (без майбутнього часу!).",
+      "Є одне коректне речення із sé (факт або вміння + інфінітив, з тильдою) та одне з conozco (місто, місце або людина з a).",
+      "Текст переказано вголос із правильною вимовою та наголосом."
+    ]
+  }
+}

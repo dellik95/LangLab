@@ -125,6 +125,7 @@ public static partial class AiEndpoints
         .RequireEntitlement(EntitlementKeys.AiPronunciation)
         .WithName("CreateAiSpeechAttempt")
         .Produces<SpeechAttemptDto>(StatusCodes.Status201Created)
+        .ProducesProblem(StatusCodes.Status503ServiceUnavailable)
         .ProducesProblem(StatusCodes.Status400BadRequest)
         .ProducesProblem(StatusCodes.Status403Forbidden)
         .ProducesProblem(StatusCodes.Status429TooManyRequests);

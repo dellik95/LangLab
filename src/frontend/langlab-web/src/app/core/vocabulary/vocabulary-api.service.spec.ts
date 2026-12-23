@@ -5,6 +5,17 @@ import { API_ROUTES } from '../constants/api-routes';
 import { VocabularyApiService } from './vocabulary-api.service';
 
 describe('VocabularyApiService', () => {
+  it('passes the selected translation locale to the dictionary', () => {
+    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
+    const http = TestBed.inject(HttpTestingController);
+    const word = { targetLanguage: 'es', lemma: 'ciudad', translation: 'city' };
+    TestBed.inject(VocabularyApiService).saveWord(word, 'en').subscribe();
+    const save = http.expectOne({ method: 'POST', url: API_ROUTES.meWords + '?locale=en' });
+    expect(save.request.body).toEqual(word);
+    save.flush(word);
+    http.verify();
+  });
+
   it('refreshes only the language returned by a successful save', () => {
     TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting()] });
     const api = TestBed.inject(VocabularyApiService);

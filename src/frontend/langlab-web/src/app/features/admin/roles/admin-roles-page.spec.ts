@@ -35,6 +35,8 @@ it('renders server permissions and only offers staff roles from the current over
   expect(rows.length).toBe(2);
   expect(rows[1].textContent).toContain('Curator');
   expect(rows[1].querySelectorAll('td')[2].textContent).toContain('✓');
+  element.querySelector<HTMLButtonElement>('ll-page-header button')!.click();
+  fixture.detectChanges();
   const form = element.querySelector('form')!;
   form.dispatchEvent(new Event('submit'));
   expect(grantScopedRole).not.toHaveBeenCalled();

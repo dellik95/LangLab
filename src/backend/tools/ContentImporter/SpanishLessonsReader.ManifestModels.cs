@@ -10,6 +10,9 @@ public sealed partial class SpanishLessonsReader
 {
     private sealed class CoursesManifestDocument
     {
+        [JsonPropertyName("mediaLibraryImages")]
+        public List<string>? MediaLibraryImages { get; init; }
+
         [JsonPropertyName("courses")]
         public List<ManifestCourseEntry>? Courses { get; init; }
     }

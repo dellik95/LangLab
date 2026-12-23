@@ -1,0 +1,720 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Відмінювати займенникове дієслово <code>dedicarse a</code> в усіх 6 особах, включно з іспанською формою <code>vosotros</code> (<code>os dedicáis</code>).",
+    "Правильно ставити запитання про роботу в різних регістрах: <code>¿A qué te dedicas?</code>, <code>¿A qué se dedica usted?</code>, <code>¿A qué os dedicáis?</code> та <code>¿A qué se dedican ustedes?</code>.",
+    "Називати сфери діяльності з обов'язковим злиттям <code>al</code> (<code>a + el</code>: <code>al diseño</code>, <code>al turismo</code>) проти жіночого роду <code>a la</code> (<code>a la informática</code>, <code>a la educación</code>).",
+    "Розрізняти <code>ser + професія</code> та <code>dedicarse a + галузь</code>, уникаючи типової помилки *Me dedico a profesor."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Відмінювання DEDICARSE A і запитання ¿A qué te dedicas?",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "На конференції та в коворкінгу в Іспанії: запитуємо про роботу на tú, usted і vosotros",
+        "altText": "Міжнародна група студентів і фахівців знайомиться в сучасному просторі"
+      },
+      "notes": [
+        "Дієслово <code>dedicarse a</code> («займатися чимось професійно, працювати у сфері») — це займенникове (зворотне) дієслово. Воно відмінюється за тією самою схемою із займенниками <code>me, te, se, nos, os, se</code> і закінченнями <code>-o, -as, -a, -amos, -áis, -an</code>, що й уже знайомі <code>llamarse</code> та <code>apellidarse</code>, але <strong>завжди вимагає прийменника <code>a</code></strong>.",
+        "В Іспанії найприродніший спосіб запитати «Чим ти займаєшся? / Ким ти працюєш?» — це <code>¿A qué te dedicas?</code> (неформально на <code>tú</code>), <code>¿A qué se dedica usted?</code> (ввічливо на <code>usted</code>), <code>¿A qué os dedicáis?</code> (до друзів чи колег на <code>vosotros</code>) або <code>¿A qué se dedican ustedes?</code> (формально до групи).",
+        "Запам'ятай дві орфографічні деталі в запитанні: по-перше, прийменник <code>A</code> завжди виноситься на самий початок перед <code>qué</code> (ніколи не *¿Qué te dedicas?); по-друге, у питальному слові <code>qué</code> та у формі <code>vosotros</code> (<code>os dedicáis</code>) обов'язково ставиться тильда."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "Займенник",
+            "Форма dedicarse a",
+            "Приклад",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "1 ос. одн.",
+              "(yo)",
+              "me dedico a",
+              "Me dedico a la informática.",
+              "Я займаюся інформатикою (ІТ)."
+            ],
+            [
+              "2 ос. одн.",
+              "(tú)",
+              "te dedicas a",
+              "¿A qué te dedicas?",
+              "Чим ти займаєшся?"
+            ],
+            [
+              "3 ос. одн.",
+              "(él / ella / usted)",
+              "se dedica a",
+              "Ella se dedica al diseño.",
+              "Вона займається дизайном."
+            ],
+            [
+              "1 ос. мн.",
+              "(nosotros / nosotras)",
+              "nos dedicamos a",
+              "Nos dedicamos a la educación.",
+              "Ми займаємося освітою."
+            ],
+            [
+              "2 ос. мн. (Іспанія)",
+              "(vosotros / vosotras)",
+              "os dedicáis a",
+              "¿A qué os dedicáis?",
+              "Чим ви займаєтеся? (до друзів)"
+            ],
+            [
+              "3 ос. мн.",
+              "(ellos / ellas / ustedes)",
+              "se dedican a",
+              "Ellos se dedican al turismo.",
+              "Вони займаються туризмом."
+            ]
+          ],
+          "readingColumns": [
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿A qué te dedicas? — Soy diseñador.",
+          "Чим ти займаєшся? — Я дизайнер.",
+          "",
+          ""
+        ],
+        [
+          "¿A qué se dedica usted, señor Ruiz? — Soy abogado.",
+          "Чим ви займаєтеся, пане Руїсе? — Я адвокат.",
+          "",
+          ""
+        ],
+        [
+          "¿A qué os dedicáis, chicos? — Nos dedicamos a la música.",
+          "Чим ви займаєтеся, друзі? — Ми займаємося музикою.",
+          "",
+          ""
+        ],
+        [
+          "¿A qué se dedican ustedes? — Nos dedicamos al turismo.",
+          "Чим ви займаєтеся? (формально) — Ми займаємося туризмом.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Перевір початок запитання й тильди",
+        "body": "Завжди починай запитання з прийменника <code>A</code> (<code>¿A qué te dedicas?</code>, ніколи не *¿Qué te dedicas?) і став тильду в <code>qué</code> та у формі <code>vosotros</code>: <code>¿A qué os dedicáis?</code>."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Сфери діяльності: al проти a la та пастка *Me dedico a profesor",
+      "notes": [
+        "На запитання <code>¿A qué te dedicas?</code> можна відповісти двома природними способами (або поєднати їх разом): назвати професію через <code>ser</code> без артикля (<code>Soy programadora</code>) або вказати сферу через <code>dedicarse a + означений артикль (el / la) + галузь</code> (<code>Me dedico a la informática</code>).",
+        "<strong>Обов'язкове злиття <code>a + el = al</code>:</strong> якщо назва галузі чоловічого роду (<code>el diseño</code>, <code>el turismo</code>, <code>el periodismo</code>, <code>el comercio</code>, <code>el deporte</code>, <code>el cine</code>), прийменник <code>a</code> та артикль <code>el</code> завжди зливаються в <code>al</code>: <code>Me dedico al diseño</code>, <code>Se dedican al turismo</code> (ніколи не *a el diseño!).",
+        "Із галузями жіночого роду (<code>la informática</code>, <code>la educación</code>, <code>la medicina</code>, <code>la arquitectura</code>, <code>la música</code>, <code>la hostelería</code>) злиття не відбувається — залишається <code>a la</code>: <code>Me dedico a la informática</code>, <code>Nos dedicamos a la educación</code>.",
+        "<strong>Критичне застереження:</strong> ніколи не став назву професії після <code>dedicarse a</code>! Сказати *Me dedico a profesor або *Me dedico a diseñador — груба помилка. Для професії завжди бери <code>ser</code> (<code>Soy profesor</code>), а для галузі — <code>dedicarse a + el/la + сфера</code> (<code>Me dedico a la educación</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація",
+            "Правильно (ES)",
+            "Типова помилка",
+            "Пояснення"
+          ],
+          "rows": [
+            [
+              "Галузь жін. роду",
+              "Me dedico a la informática.",
+              "*Me dedico a informática.",
+              "Потрібен означений артикль la"
+            ],
+            [
+              "Галузь чол. роду",
+              "Me dedico al diseño.",
+              "*Me dedico a el diseño.",
+              "Обов'язкове злиття a + el = al"
+            ],
+            [
+              "Професія vs сфера",
+              "Soy profesor. / Me dedico a la educación.",
+              "*Me dedico a profesor.",
+              "Після dedicarse a ставимо галузь, а не професію"
+            ],
+            [
+              "Запитання на tú",
+              "¿A qué te dedicas?",
+              "*¿Qué te dedicas?",
+              "Прийменник A обов'язковий перед qué"
+            ],
+            [
+              "Запитання на vosotros",
+              "¿A qué os dedicáis?",
+              "*¿A qué os dedicais?",
+              "У формі vosotros обов'язкова тильда на á"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Soy ingeniera. Me dedico a la arquitectura y al diseño.",
+          "Я інженерка. Я займаюся архітектурою й дизайном.",
+          "",
+          ""
+        ],
+        [
+          "Soy médico. Me dedico a la medicina.",
+          "Я лікар. Я займаюся медициною.",
+          "",
+          ""
+        ],
+        [
+          "Carlos es periodista. Se dedica al periodismo.",
+          "Карлос — журналіст. Він займається журналістикою.",
+          "",
+          ""
+        ],
+        [
+          "Ana es actriz. Se dedica al cine.",
+          "Ана — акторка. Вона займається кіно.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Ніколи *Me dedico a profesor і ніколи *a el!",
+        "body": "Професію називаємо через <code>ser</code> (<code>Soy profesor</code>), а сферу — через <code>dedicarse a la / al</code> (<code>Me dedico a la educación</code>, <code>Me dedico al diseño</code>). Злиття <code>a + el = al</code> є обов'язковим!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник сфер діяльності (галузей роботи)",
+      "notes": [
+        "Вивчи 12 базових сфер діяльності одразу з готовою формою <code>a la</code> (жіночий рід) або <code>al</code> (чоловічий рід), щоб без вагань відповідати на <code>¿A qué te dedicas?</code>.",
+        "Зверни увагу на вимову за нормою Іспанії: міжзубний <code>/θ/</code> у словах <code>la educación</code> (<code>/e.ðu.kaˈθjon/</code>), <code>la medicina</code> (<code>/me.ðiˈθi.na/</code>), <code>el comercio</code> (<code>/koˈmeɾ.θjo/</code>) і <code>el cine</code> (<code>/ˈθi.ne/</code>), а також німу літеру <code>h</code> у слові <code>la hostelería</code> (готельно-ресторанний бізнес)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Сфера діяльності",
+            "З dedicarse a",
+            "Переклад",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la informática",
+              "a la informática",
+              "інформатика, сфера ІТ",
+              "/iɱ.foɾˈma.ti.ka/",
+              "Me dedico a la informática."
+            ],
+            [
+              "la educación",
+              "a la educación",
+              "освіта",
+              "/e.ðu.kaˈθjon/",
+              "Nos dedicamos a la educación."
+            ],
+            [
+              "la medicina",
+              "a la medicina",
+              "медицина",
+              "/me.ðiˈθi.na/",
+              "Sofía se dedica a la medicina."
+            ],
+            [
+              "la arquitectura",
+              "a la arquitectura",
+              "архітектура",
+              "/aɾ.ki.tekˈtu.ɾa/",
+              "Clara se dedica a la arquitectura."
+            ],
+            [
+              "la música",
+              "a la música",
+              "музика",
+              "/ˈmu.si.ka/",
+              "Se dedican a la música."
+            ],
+            [
+              "la hostelería",
+              "a la hostelería",
+              "готельно-ресторанна сфера",
+              "/os.te.leˈɾi.a/",
+              "Diego se dedica a la hostelería."
+            ],
+            [
+              "el diseño",
+              "al diseño",
+              "дизайн",
+              "/diˈse.ɲo/",
+              "Me dedico al diseño."
+            ],
+            [
+              "el turismo",
+              "al turismo",
+              "туризм",
+              "/tuˈɾiz.mo/",
+              "Nos dedicamos al turismo."
+            ],
+            [
+              "el periodismo",
+              "al periodismo",
+              "журналістика",
+              "/pe.ɾjoˈðiz.mo/",
+              "Carlos se dedica al periodismo."
+            ],
+            [
+              "el comercio",
+              "al comercio",
+              "торгівля, комерція",
+              "/koˈmeɾ.θjo/",
+              "Se dedican al comercio."
+            ],
+            [
+              "el deporte",
+              "al deporte",
+              "спорт",
+              "/deˈpoɾ.te/",
+              "Elena se dedica al deporte."
+            ],
+            [
+              "el cine",
+              "al cine",
+              "кіно, кіноіндустрія",
+              "/ˈθi.ne/",
+              "Ana se dedica al cine."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me dedico a la informática y él se dedica al comercio.",
+          "Я займаюся ІТ, а він займається торгівлею.",
+          "",
+          ""
+        ],
+        [
+          "¿A qué se dedican Laura y Diego? — Se dedican a la hostelería.",
+          "Чим займаються Лаура й Дієго? — Вони працюють у ресторанно-готельній сфері.",
+          "",
+          ""
+        ],
+        [
+          "Nos dedicamos al deporte.",
+          "Ми займаємося спортом (професійно).",
+          "",
+          ""
+        ],
+        [
+          "¿Os dedicáis a la música? — Sí, nos dedicamos a la música.",
+          "Ви займаєтеся музикою? — Так, ми займаємося музикою.",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Нетворкінг на конференції в Іспанії (usted, tú, vosotros)",
+      "notes": [
+        "У першій частині рецепціоністка звертається до пана Мартіна у ввічливому регістрі <code>usted</code> (<code>¿A qué se dedica usted?</code>), а далі в залі колеги спілкуються на <code>tú</code> (<code>¿A qué te dedicas?</code>) та автентичній іспанській множині <code>vosotros</code> (<code>¿A qué os dedicáis?</code>).",
+        "Простеж чергування <code>a la</code> (<code>a la informática</code>, <code>a la educación</code>) і злиття <code>al</code> (<code>al diseño</code>, <code>al turismo</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Buenos días! ¿Cómo se llama usted?",
+          "translation": "Добрий день! Як вас звати?",
+          "note": "Ввічливий регістр <code>usted</code>"
+        },
+        {
+          "speaker": "Señor Martín",
+          "target": "¡Buenos días! Me llamo Antonio y me apellido Martín Ruiz.",
+          "translation": "Добрий день! Мене звати Антоніо, а моє прізвище Мартін Руїс.",
+          "note": "Подвійне іспанське прізвище"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Mucho gusto, señor Martín. ¿A qué se dedica usted?",
+          "translation": "Дуже приємно, пане Мартіне. Чим ви займаєтеся?",
+          "note": "Формальне запитання на <code>usted</code> (3-тя ос. одн. <code>se dedica</code>)"
+        },
+        {
+          "speaker": "Señor Martín",
+          "target": "Soy abogado. Y ellos son Sophie y Marc.",
+          "translation": "Я адвокат. А вони — Софі й Марк.",
+          "note": "Відповідь через <code>ser + професія</code> без артикля"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Buenos días, chicos! ¿A qué os dedicáis?",
+          "translation": "Добрий день, друзі! Чим ви займаєтеся?",
+          "note": "Форма <code>vosotros</code> із обов'язковою тильдою на <code>á</code>"
+        },
+        {
+          "speaker": "Sophie",
+          "target": "¡Buenos días! Nos dedicamos a la educación. Somos profesores.",
+          "translation": "Добрий день! Ми займаємося освітою. Ми викладачі.",
+          "note": "Жіноча сфера <code>a la educación</code> + професія через <code>ser</code>"
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Hola, Javier! ¿A qué te dedicas?",
+          "translation": "Привіт, Хав'єре! Чим ти займаєшся?",
+          "note": "Неформальне запитання на <code>tú</code> у коворкінг-зоні"
+        },
+        {
+          "speaker": "Javier",
+          "target": "Soy diseñador. Me dedico al diseño y al turismo. ¿Y tú? ¿A qué te dedicas?",
+          "translation": "Я дизайнер. Я займаюся дизайном і туризмом. А ти? Чим ти займаєшся?",
+          "note": "Обов'язкове злиття <code>a + el = al</code> двічі (<code>al diseño</code>, <code>al turismo</code>)"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Soy programadora. Me dedico a la informática.",
+          "translation": "Я програмістка. Я займаюся інформатикою (ІТ).",
+          "note": "Поєднання професії (<code>Soy programadora</code>) та сфери (<code>Me dedico a la informática</code>)"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Професійний нетворкінг в Іспанії",
+        "body": "На конференціях і в офіційних установах в Іспанії до старших чи незнайомих гостей спершу звертаються на <code>usted</code> (<code>¿A qué se dedica usted?</code>), а серед колег одного віку й у коворкінгах швидко переходять на <code>tú</code> та <code>vosotros</code> (<code>¿A qué os dedicáis?</code>)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "dedicarse a",
+      "me dedico",
+      "te dedicas",
+      "se dedica",
+      "nos dedicamos",
+      "os dedicáis",
+      "al diseño",
+      "al turismo",
+      "al periodismo",
+      "a la informática",
+      "a la educación",
+      "a la medicina"
+    ],
+    "gaps": [
+      {
+        "prompt": "¿A qué ___? (dedicarse, tú)",
+        "solution": "te dedicas",
+        "accepted": [
+          "te dedicas"
+        ],
+        "hint": "Підмет — <code>tú</code> (2-га особа однини займенникового дієслова).",
+        "explanation": "Для <code>tú</code> поєднуємо займенник <code>te</code> і закінчення <code>-as</code>: <code>¿A qué te dedicas?</code>"
+      },
+      {
+        "prompt": "Nosotras ___ turismo. (dedicarse + a + el)",
+        "solution": "nos dedicamos al",
+        "accepted": [
+          "nos dedicamos al"
+        ],
+        "hint": "Підмет — <code>nosotras</code>, а прийменник <code>a</code> та артикль <code>el</code> завжди зливаються.",
+        "explanation": "Для <code>nosotros/nosotras</code> форма <code>nos dedicamos</code>, а <code>a + el turismo</code> обов'язково зливається в <code>al turismo</code>."
+      },
+      {
+        "prompt": "¿A qué ___? (dedicarse, vosotros)",
+        "solution": "os dedicáis",
+        "accepted": [
+          "os dedicáis"
+        ],
+        "hint": "Підмет — <code>vosotros</code> (Іспанія); не забудь про тильду в закінченні <code>-áis</code>!",
+        "explanation": "У 2-й особі множини (<code>vosotros</code>) форма — <code>os dedicáis</code> із обов'язковою тильдою на <code>á</code>."
+      },
+      {
+        "prompt": "¿A qué ___ usted, señora Gómez? (dedicarse, usted)",
+        "solution": "se dedica",
+        "accepted": [
+          "se dedica"
+        ],
+        "hint": "Ввічливе <code>usted</code> завжди узгоджується за 3-ю особою однини.",
+        "explanation": "Для <code>él / ella / usted</code> правильна форма — <code>se dedica</code>: <code>¿A qué se dedica usted?</code>"
+      },
+      {
+        "prompt": "Yo ___ informática. (dedicarse + a + la)",
+        "solution": "me dedico a la",
+        "accepted": [
+          "me dedico a la"
+        ],
+        "hint": "Слово <code>informática</code> жіночого роду, тому потрібен артикль <code>la</code> без злиття.",
+        "explanation": "Для <code>yo</code> вживаємо <code>me dedico</code>, а перед жіночою сферою — <code>a la</code>: <code>Yo me dedico a la informática.</code>"
+      },
+      {
+        "prompt": "Ellos ___ cine. (dedicarse + a + el)",
+        "solution": "se dedican al",
+        "accepted": [
+          "se dedican al"
+        ],
+        "hint": "<code>ellos</code> = 3-тя особа множини; <code>el cine</code> чоловічого роду, тому <code>a + el</code> зливаються.",
+        "explanation": "Форма для <code>ellos</code> — <code>se dedican</code>, плюс обов'язкове злиття <code>al cine</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я займаюся дизайном.",
+        "solution": "Me dedico al diseño.",
+        "accepted": [
+          "Me dedico al diseño",
+          "Yo me dedico al diseño.",
+          "Yo me dedico al diseño"
+        ],
+        "hint": "Використай <code>dedicarse a</code> і пам'ятай про злиття <code>a + el</code> перед чоловічим <code>diseño</code>.",
+        "explanation": "<code>el diseño</code> чоловічого роду, тому <code>a + el</code> обов'язково зливається в <code>al</code>: <code>Me dedico al diseño.</code>"
+      },
+      {
+        "prompt": "Чим ви займаєтеся? (до друзів, vosotros)",
+        "solution": "¿A qué os dedicáis?",
+        "accepted": [
+          "¿A qué os dedicáis?"
+        ],
+        "hint": "Починай із прийменника <code>A</code>, не забудь обидва знаки <code>¿ ?</code> і тильди в <code>qué</code> та <code>dedicáis</code>.",
+        "explanation": "Повна формула для <code>vosotros</code> в Іспанії: <code>¿A qué os dedicáis?</code>"
+      },
+      {
+        "prompt": "Чим ви займаєтеся? (ввічливо до однієї людини, usted)",
+        "solution": "¿A qué se dedica usted?",
+        "accepted": [
+          "¿A qué se dedica usted?",
+          "¿A qué se dedica?"
+        ],
+        "hint": "Використай 3-тю особу однини (<code>se dedica</code>) і початковий прийменник <code>A</code>.",
+        "explanation": "Ввічлива форма в однині: <code>¿A qué se dedica usted?</code>"
+      },
+      {
+        "prompt": "Ми займаємося освітою.",
+        "solution": "Nos dedicamos a la educación.",
+        "accepted": [
+          "Nos dedicamos a la educación",
+          "Nosotros nos dedicamos a la educación.",
+          "Nosotras nos dedicamos a la educación."
+        ],
+        "hint": "<code>la educación</code> жіночого роду (<code>a la</code>), не забудь тильду в <code>educación</code>.",
+        "explanation": "Перед сферою жіночого роду залишаємо <code>a la</code>: <code>Nos dedicamos a la educación.</code>"
+      },
+      {
+        "prompt": "Вона займається медициною.",
+        "solution": "Ella se dedica a la medicina.",
+        "accepted": [
+          "Ella se dedica a la medicina",
+          "Se dedica a la medicina.",
+          "Se dedica a la medicina"
+        ],
+        "hint": "3-тя особа однини — <code>se dedica</code>; <code>la medicina</code> жіночого роду.",
+        "explanation": "Повна конструкція: <code>Ella se dedica a la medicina.</code>"
+      },
+      {
+        "prompt": "Я програмістка і займаюся інформатикою (ІТ).",
+        "solution": "Soy programadora y me dedico a la informática.",
+        "accepted": [
+          "Soy programadora y me dedico a la informática",
+          "Yo soy programadora y me dedico a la informática.",
+          "Yo soy programadora y me dedico a la informática"
+        ],
+        "hint": "Професія після <code>soy</code> без артикля, а сфера після <code>me dedico</code> — із <code>a la</code>.",
+        "explanation": "Контраст двох конструкцій в одному реченні: <code>Soy programadora</code> (професія) + <code>me dedico a la informática</code> (галузь)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Відмінювання й запитання з dedicarse a",
+      "items": [
+        {
+          "term": "me dedico a",
+          "meaning": "я займаюся (yo)"
+        },
+        {
+          "term": "te dedicas a",
+          "meaning": "ти займаєшся (tú)"
+        },
+        {
+          "term": "se dedica a",
+          "meaning": "він/вона займається / Ви займаєтеся (usted)"
+        },
+        {
+          "term": "nos dedicamos a",
+          "meaning": "ми займаємося (nosotros/as)"
+        },
+        {
+          "term": "os dedicáis a",
+          "meaning": "ви займаєтеся (vosotros/as, Іспанія)"
+        },
+        {
+          "term": "se dedican a",
+          "meaning": "вони/Ви займаєтеся (ellos/as, ustedes)"
+        },
+        {
+          "term": "¿A qué te dedicas?",
+          "meaning": "Чим ти займаєшся? (tú)"
+        },
+        {
+          "term": "¿A qué se dedica usted?",
+          "meaning": "Чим Ви займаєтеся? (ввічливо)"
+        },
+        {
+          "term": "¿A qué os dedicáis?",
+          "meaning": "Чим ви займаєтеся? (vosotros)"
+        }
+      ]
+    },
+    {
+      "title": "Сфери діяльності: a la проти al",
+      "items": [
+        {
+          "term": "a la informática",
+          "meaning": "інформатикою, сферою ІТ (жін.)"
+        },
+        {
+          "term": "a la educación",
+          "meaning": "освітою (жін.)"
+        },
+        {
+          "term": "a la medicina",
+          "meaning": "медициною (жін.)"
+        },
+        {
+          "term": "a la arquitectura",
+          "meaning": "архітектурою (жін.)"
+        },
+        {
+          "term": "a la hostelería",
+          "meaning": "готельно-ресторанним бізнесом (жін.)"
+        },
+        {
+          "term": "al diseño",
+          "meaning": "дизайном (a + el = al)"
+        },
+        {
+          "term": "al turismo",
+          "meaning": "туризмом (a + el = al)"
+        },
+        {
+          "term": "al periodismo",
+          "meaning": "журналістикою (a + el = al)"
+        },
+        {
+          "term": "al comercio / al cine",
+          "meaning": "торгівлею / кіно (a + el = al)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Який варіант правильно виправляє помилку в реченні «Me dedico a el turismo»?",
+      "options": [
+        "Me dedico la turismo.",
+        "Me dedico a turismo.",
+        "Me dedico al turismo.",
+        "Me dedico del turismo."
+      ],
+      "answer": 2,
+      "why": "Після <code>dedicarse a</code> ставимо означений артикль, а <code>a + el</code> завжди зливаються в <code>al</code>: <code>Me dedico al turismo.</code>"
+    },
+    {
+      "prompt": "Яке речення граматично правильне?",
+      "options": [
+        "Me dedico a profesor.",
+        "Me dedico a un profesor.",
+        "Me dedico a la educación.",
+        "Me dedico al educación."
+      ],
+      "answer": 2,
+      "why": "Після <code>dedicarse a</code> вказуємо галузь, а не професію (*Me dedico a profesor — помилка), і <code>la educación</code> жіночого роду (<code>a la educación</code>)."
+    },
+    {
+      "prompt": "Як природно запитати колегу на «ти»: «Чим ти займаєшся?»",
+      "options": [
+        "¿Qué te dedicas?",
+        "¿A qué te dedicas?",
+        "¿A qué se dedica?",
+        "¿De qué te dedicas?"
+      ],
+      "answer": 1,
+      "why": "Прийменник <code>A</code> обов'язково виноситься на початок перед <code>qué</code>, а для <code>tú</code> дієслово має форму <code>te dedicas</code>."
+    },
+    {
+      "prompt": "Як запитати двох друзів в Іспанії (vosotros): «Чим ви займаєтеся?»",
+      "options": [
+        "¿A qué os dedicais?",
+        "¿A qué nos dedicamos?",
+        "¿A qué os dedicáis?",
+        "¿A qué te dedicáis?"
+      ],
+      "answer": 2,
+      "why": "Форма <code>vosotros</code> утворюється із займенником <code>os</code> та обов'язковою тильдою в закінченні <code>-áis</code>: <code>¿A qué os dedicáis?</code>"
+    },
+    {
+      "prompt": "Señora Ruiz, ¿a qué ___ usted?",
+      "options": [
+        "te dedicas",
+        "se dedica",
+        "se dedican",
+        "me dedico"
+      ],
+      "answer": 1,
+      "why": "Ввічливе <code>usted</code> в однині завжди вимагає 3-ї особи однини: <code>se dedica</code>."
+    },
+    {
+      "prompt": "Olena ___ informática.",
+      "options": [
+        "se dedica al",
+        "se dedica a la",
+        "se dedica a",
+        "me dedico a la"
+      ],
+      "answer": 1,
+      "why": "Для <code>Olena</code> (<code>ella</code>) потрібна форма <code>se dedica</code>, а слово <code>la informática</code> жіночого роду, тому ставимо <code>a la</code>."
+    },
+    {
+      "prompt": "Обери найприроднішу відповідь на запитання «¿A qué te dedicas?» для журналіста:",
+      "options": [
+        "Me dedico a periodista.",
+        "Soy un periodista. Me dedico a el periodismo.",
+        "Soy periodista. Me dedico al periodismo.",
+        "Soy periodisto. Me dedico a la periodismo."
+      ],
+      "answer": 2,
+      "why": "Професія після <code>ser</code> без артикля (<code>Soy periodista</code>), а чоловіча галузь <code>el periodismo</code> утворює злиття <code>al</code> (<code>Me dedico al periodismo</code>)."
+    }
+  ],
+  "mission": {
+    "title": "Професійний нетворкінг на конференції в Барселоні",
+    "prompt": "Уяви, що ти знайомишся на міжнародній конференції в Барселоні. Напиши 5 зв'язних речень іспанською мовою, а потім прочитай їх уголос, використовуючи лише вивчені дієслова (<code>llamarse</code>, <code>apellidarse</code>, <code>ser</code>, <code>dedicarse a</code>). Привітайся, назви ім'я, національність і професію, вкажи свою сферу діяльності (або сферу колеги) через <code>dedicarse a la / al</code> і постав співрозмовнику запитання про роботу (на <code>tú</code>, <code>usted</code> або <code>vosotros</code>).",
+    "criteria": [
+      "Написано 5 зв'язних речень із парними знаками ¡ ! та ¿ ?, без невивчених дієслів (без tener, estar, trabajar, vivir).",
+      "У конструкції dedicarse a правильно використано a la або злиття al (ніколи *a el і ніколи *Me dedico a + професія).",
+      "Національність написана з малої літери, а проста професія після ser — без артикля un/una.",
+      "Запитання про роботу містить початковий прийменник A та правильні тильди (¿A qué te dedicas? / ¿A qué se dedica usted? / ¿A qué os dedicáis?)."
+    ]
+  }
+}

@@ -24,7 +24,7 @@ public sealed class ImportStarterPackCommandHandler(
         var locale = string.IsNullOrWhiteSpace(instructionLocale) ? DefaultLocales.Ukrainian : instructionLocale.Trim().ToLowerInvariant();
 
         var lexemes = await repository.SearchLexemesAsync(lang, query: null, limit: Math.Clamp(limit, 1, 30), cancellationToken);
-        var existingWords = await repository.GetUserWordsAsync(userId, lang, cancellationToken);
+        var existingWords = await repository.GetUserWordsAsync(userId, lang, locale, cancellationToken);
         var existingLexemeIds = existingWords
             .Where(w => w.LexemeId.HasValue)
             .Select(w => w.LexemeId!.Value)
@@ -38,14 +38,14 @@ public sealed class ImportStarterPackCommandHandler(
                 continue;
             }
 
-            var tr = lexeme.Translations.FirstOrDefault(t => string.Equals(t.InstructionLocale, locale, StringComparison.OrdinalIgnoreCase))
-                ?? lexeme.Translations.FirstOrDefault();
+            var tr = lexeme.Translations.FirstOrDefault(t => string.Equals(t.InstructionLocale, locale, StringComparison.OrdinalIgnoreCase));
+            if (tr is null) continue;
 
             var outcome = UserWord.Create(
                 userId,
                 lang,
                 lexeme.Lemma,
-                tr?.Translation ?? lexeme.Lemma,
+                tr.Translation,
                 lexeme.LessonLinks.FirstOrDefault()?.ContextExample ?? string.Empty,
                 topic: $"CEFR {lexeme.LevelCode}",
                 lexeme.LevelCode,
@@ -54,7 +54,8 @@ public sealed class ImportStarterPackCommandHandler(
                 WordSourceType.StarterPack,
                 sourceId: lexeme.LevelCode,
                 lexeme.Id,
-                nowUtc);
+                nowUtc,
+                tr.InstructionLocale);
 
             if (outcome.Value is UserWord uw)
             {

@@ -200,15 +200,11 @@ public static partial class AiAgentSeeder
         {languageOverrides}
 
         RULES:
-        1. Compare the learner's spoken transcript inside <untrusted_student_input> with EXPECTED_TEXT.
+        1. Compare transcript with expectedText from the untrusted student JSON.
         2. Write summaryFeedback and all feedbackItems[].comment / suggestion STRICTLY in {instructionLocale} (uk=Ukrainian, en=English).
-        3. Focus on actionable Spanish pronunciation segments (trilled r/rr, jota, ñ, stress marks, vowels, intonation).
+        3. Offer practice tips in the target language. You cannot hear audio. Never claim to assess sounds or provide scores.
         4. Return strictly valid JSON matching:
         {
-          "transcript": "Recognized text in {targetLanguage}",
-          "overallScore": 88,
-          "accuracyScore": 90,
-          "fluencyScore": 85,
           "summaryFeedback": "Warm, encouraging 2-sentence pronunciation coaching summary in {instructionLocale}",
           "feedbackItems": [
             {
@@ -342,11 +338,11 @@ public static partial class AiAgentSeeder
             maxOutputTokens: 1100),
         AgentVersion.Create(
             agentKey: AiAgentKeys.SpeakingCoach,
-            version: 1,
+            version: 2,
             provider: "AzureOpenAI",
             model: "gpt-4.1-nano",
-            promptVersion: "speaking-coach-v1",
-            schemaVersion: "1.0",
+            promptVersion: "speaking-coach-v2",
+            schemaVersion: "2.0",
             systemPromptTemplate: DefaultSpeakingCoachSystemPromptTemplate,
             timeoutSeconds: 30,
             inputPricePer1kTokensUsd: 0.00010m,

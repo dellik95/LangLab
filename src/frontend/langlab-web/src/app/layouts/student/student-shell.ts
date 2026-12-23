@@ -131,7 +131,7 @@ export class StudentShell {
       lessonId: lessonMatch?.[1] ?? null,
       x: event.clientX,
       y: event.clientY,
-    });
+    }, target);
   }
 
   protected onSearchInput(event: Event): void {

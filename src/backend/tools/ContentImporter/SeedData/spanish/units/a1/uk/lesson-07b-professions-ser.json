@@ -1,0 +1,758 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Правильно називати професію після <code>ser</code> без неозначеного артикля (<code>Soy programador</code>, <code>Somos profesores</code>).",
+    "Розрізняти єдиний головний виняток <code>ser + un/una + професія + оцінний прикметник</code> (<code>Sofía es una médica excelente</code>).",
+    "Утворювати жіночий рід і множину професій за трьома моделями (<code>-o/-a</code>, <code>-or/-ora</code>, незмінні <code>-ista/-e</code>) та запам'ятати 3 особливі форми (<code>actor/actriz</code>, <code>policía</code>, <code>dependiente/dependienta</code>).",
+    "Представляти свою професію та професії колег в Іспанії без граматичних кальок."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "Золоте правило SER + професія: без артикля проти un/una",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Знайомство з командою в Барселоні: як правильно називати професії з дієсловом ser",
+        "altText": "Міжнародна група студентів і фахівців знайомиться в сучасному просторі"
+      },
+      "notes": [
+        "Коли ти називаєш чиюсь професію, статус або рід занять після дієслова <code>ser</code>, неозначений артикль <code>un / una</code> <strong>НЕ вживається</strong>: <code>Soy programador</code>, <code>Sofía es médica</code>, <code>Somos profesores</code>. Для україномовних це правило інтуїтивно просте, адже збігається з «Я програміст», проте важливо не додавати зайве <code>un/una</code> під впливом англійського <em>I am a programmer</em>.",
+        "<strong>Єдиний головний виняток:</strong> артикль <code>un / una</code> (або <code>unos / unas</code> у множині) обов'язково з'являється тоді, коли професію супроводжує <strong>оцінний прикметник</strong>, що характеризує якість фахівця (<code>excelente</code>, <code>fantástico/a</code>, <code>genial</code>). Порівняй: <code>Sofía es médica</code> (просто професія — без артикля) і <code>Sofía es una médica excelente</code> (оцінка «чудова лікарка» — потрібна <code>una</code>).",
+        "Зверни увагу: нейтральне уточнення спеціалізації через <code>de + предмет</code> (наприклад, <code>Soy profesora de español</code> — «Я викладачка іспанської») <strong>не є оцінкою</strong>, тому артикль <code>un/una</code> там теж <strong>не ставиться</strong>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція",
+            "Приклад (ES)",
+            "Переклад (UK)",
+            "Пояснення"
+          ],
+          "rows": [
+            [
+              "ser + професія (чол. одн.)",
+              "Soy programador.",
+              "Я програміст.",
+              "Без артикля un"
+            ],
+            [
+              "ser + професія (жін. одн.)",
+              "Sofía es médica.",
+              "Софія — лікарка.",
+              "Без артикля una"
+            ],
+            [
+              "ser + професія (множина)",
+              "Somos profesores.",
+              "Ми викладачі.",
+              "Без артикля unos"
+            ],
+            [
+              "ser + професія + de + предмет",
+              "Soy profesora de español.",
+              "Я викладачка іспанської.",
+              "Спеціалізація без оцінки → без артикля"
+            ],
+            [
+              "ser + una + професія + прикметник",
+              "Sofía es una médica excelente.",
+              "Софія — чудова лікарка.",
+              "Є оцінний прикметник excelente → потрібна una"
+            ],
+            [
+              "ser + un + професія + прикметник",
+              "Javier es un cocinero fantástico.",
+              "Хав'єр — фантастичний кухар.",
+              "Є оцінний прикметник fantástico → потрібен un"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Soy arquitecta y Antonio es ingeniero.",
+          "Я архітекторка, а Антоніо — інженер.",
+          "",
+          ""
+        ],
+        [
+          "Elena es una profesora excelente.",
+          "Елена — чудова викладачка.",
+          "",
+          ""
+        ],
+        [
+          "Luis y Diego son camareros en Madrid.",
+          "Луїс і Дієго — офіціанти в Мадриді.",
+          "",
+          ""
+        ],
+        [
+          "No soy médico; soy enfermero.",
+          "Я не лікар; я медбрат.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Золоте правило професій із SER",
+        "body": "Немає оцінного прикметника → немає артикля (<code>Soy abogada</code>, <code>Somos ingenieros</code>). З'явився оцінний прикметник → обов'язково додай <code>un/una</code> (<code>Soy una abogada excelente</code>)."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Рід і множина професій: 3 моделі та 3 особливі випадки",
+      "notes": [
+        "Більшість іспанських професій утворюють жіночий рід і множину за трьома прозорими моделями. <strong>Модель 1 (<code>-o / -a</code>):</strong> <code>médico/médica</code>, <code>cocinero/cocinera</code>, <code>camarero/camarera</code>, <code>abogado/abogada</code>, <code>ingeniero/ingeniera</code>, <code>arquitecto/arquitecta</code>, <code>enfermero/enfermera</code>, <code>secretario/secretaria</code>.",
+        "<strong>Модель 2 (<code>-or / -ora</code>, множина <code>-ores / -oras</code>):</strong> <code>profesor/profesora</code>, <code>programador/programadora</code>, <code>diseñador/diseñadora</code>, <code>traductor/traductora</code>, <code>director/directora</code>.",
+        "<strong>Модель 3 (незмінні на <code>-ista</code> та <code>-e</code>):</strong> чоловічий і жіночий рід збігаються, змінюється лише артикль, коли він потрібен: <code>el/la periodista</code>, <code>el/la dentista</code>, <code>el/la recepcionista</code>, <code>el/la artista</code>, <code>el/la taxista</code>, <code>el/la estudiante</code>, <code>el/la cantante</code>. Запам'ятай: слів *periodisto чи *dentisto <strong>не існує</strong>!",
+        "<strong>Три особливі форми в сучасній Іспанії:</strong> <code>actor</code> має жіночу форму <code>actriz</code>; слово <code>policía</code> закінчується на <code>-a</code> для обох родів (<code>Él es policía</code>, <code>Ella es policía</code>); слово <code>dependiente</code> (продавець у магазині) у жіночому роді в Іспанії зазвичай звучить як <code>dependienta</code>. Фемінітиви <code>médica</code>, <code>abogada</code>, <code>ingeniera</code>, <code>programadora</code> є абсолютною нормою."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Модель",
+            "Чол. одн.",
+            "Жін. одн.",
+            "Множина (ч. / ж.)"
+          ],
+          "rows": [
+            [
+              "1 (-o / -a)",
+              "médico",
+              "médica",
+              "médicos / médicas"
+            ],
+            [
+              "1 (-o / -a)",
+              "ingeniero",
+              "ingeniera",
+              "ingenieros / ingenieras"
+            ],
+            [
+              "2 (-or / -ora)",
+              "profesor",
+              "profesora",
+              "profesores / profesoras"
+            ],
+            [
+              "2 (-or / -ora)",
+              "programador",
+              "programadora",
+              "programadores / programadoras"
+            ],
+            [
+              "3 (незм. -ista)",
+              "periodista",
+              "periodista",
+              "periodistas"
+            ],
+            [
+              "3 (незм. -e)",
+              "estudiante",
+              "estudiante",
+              "estudiantes"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Чоловічий рід",
+            "Жіночий рід",
+            "Переклад",
+            "Особливість"
+          ],
+          "rows": [
+            [
+              "actor",
+              "actriz",
+              "актор / акторка",
+              "Неправильна жіноча форма на -iz (мн. actrices)"
+            ],
+            [
+              "policía",
+              "policía",
+              "поліцейський / поліцейська",
+              "Незмінне на -a для обох родів (Él es policía)"
+            ],
+            [
+              "dependiente",
+              "dependienta",
+              "продавець / продавчиня",
+              "В Іспанії стандартна жіноча форма на -a"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Eres periodista? — Sí, soy periodista.",
+          "Ти журналіст? — Так, я журналіст.",
+          "",
+          ""
+        ],
+        [
+          "Penélope es actriz y Javier es actor.",
+          "Пенелопа — акторка, а Хав'єр — актор.",
+          "",
+          ""
+        ],
+        [
+          "Él es policía y ella es policía también.",
+          "Він поліцейський, і вона теж поліцейська.",
+          "",
+          ""
+        ],
+        [
+          "Laura es dependienta en una tienda en Barcelona.",
+          "Лаура — продавчиня в магазині в Барселоні.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Три часті помилки з родом професій",
+        "body": "Ніколи не утворюй *periodisto або *dentisto від слів на <code>-ista</code> (<code>Él es periodista</code>). Пам'ятай пару <code>actor / actriz</code> та незмінне <code>policía</code> для чоловіків і жінок (<code>Él es policía</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник професій із вимовою (es-ES)",
+      "notes": [
+        "Вивчи 15 базових професій разом із вимовою за нормою Іспанії: зверни увагу на міжзубний звук <code>/θ/</code> у <code>cocinero</code> (<code>/ko.θiˈne.ɾo/</code>), <code>policía</code> (<code>/po.liˈθi.a/</code>) і <code>actriz</code> (<code>/akˈtɾiθ/</code>), горловий <code>/x/</code> в <code>ingeniero</code> (<code>/iŋ.xeˈnje.ɾo/</code>) і <code>/ɲ/</code> у <code>diseñador</code>.",
+        "Для опису якості фахівця з артиклем <code>un/una</code> запам'ятай прозорі оцінні прикметники: <code>excelente</code> (чудовий/а), <code>fantástico / fantástica</code> (фантастичний/а), <code>genial</code> (класний/а, чудовий/а)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Професія (ES)",
+            "Переклад",
+            "Модель",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el profesor / la profesora",
+              "викладач / викладачка",
+              "-or / -ora",
+              "/pɾo.feˈsoɾ / pɾo.feˈso.ɾa/",
+              "Soy profesora de español."
+            ],
+            [
+              "el médico / la médica",
+              "лікар / лікарка",
+              "-o / -a",
+              "/ˈme.ði.ko / ˈme.ði.ka/",
+              "Es un médico excelente."
+            ],
+            [
+              "el programador / la programadora",
+              "програміст / програмістка",
+              "-or / -ora",
+              "/pɾo.ɣɾa.maˈðoɾ / -ˈðo.ɾa/",
+              "Soy programadora."
+            ],
+            [
+              "el ingeniero / la ingeniera",
+              "інженер / інженерка",
+              "-o / -a",
+              "/iŋ.xeˈnje.ɾo / iŋ.xeˈnje.ɾa/",
+              "Laura es ingeniera."
+            ],
+            [
+              "el arquitecto / la arquitecta",
+              "архітектор / архітекторка",
+              "-o / -a",
+              "/aɾ.kiˈtek.to / aɾ.kiˈtek.ta/",
+              "Clara es arquitecta."
+            ],
+            [
+              "el abogado / la abogada",
+              "адвокат / адвокатка",
+              "-o / -a",
+              "/a.βoˈɣa.ðo / a.βoˈɣa.ða/",
+              "¿Sois abogados?"
+            ],
+            [
+              "el cocinero / la cocinera",
+              "кухар / кухарка",
+              "-o / -a",
+              "/ko.θiˈne.ɾo / ko.θiˈne.ɾa/",
+              "Es un cocinero fantástico."
+            ],
+            [
+              "el camarero / la camarera",
+              "офіціант / офіціантка",
+              "-o / -a",
+              "/ka.maˈɾe.ɾo / ka.maˈɾe.ɾa/",
+              "Diego es camarero."
+            ],
+            [
+              "el diseñador / la diseñadora",
+              "дизайнер / дизайнерка",
+              "-or / -ora",
+              "/di.se.ɲaˈðoɾ / -ˈðo.ɾa/",
+              "Nosotras somos diseñadoras."
+            ],
+            [
+              "el enfermero / la enfermera",
+              "медбрат / медсестра",
+              "-o / -a",
+              "/eɱ.feɾˈme.ɾo / -ˈme.ɾa/",
+              "Sofía es enfermera."
+            ],
+            [
+              "el / la periodista",
+              "журналіст / журналістка",
+              "незм. -ista",
+              "/pe.ɾjoˈðis.ta/",
+              "Él es periodista."
+            ],
+            [
+              "el / la dentista",
+              "стоматолог / стоматологиня",
+              "незм. -ista",
+              "/denˈtis.ta/",
+              "Marta es dentista."
+            ],
+            [
+              "el / la estudiante",
+              "студент / студентка",
+              "незм. -e",
+              "/es.tuˈðjan.te/",
+              "Soy estudiante."
+            ],
+            [
+              "el actor / la actriz",
+              "актор / акторка",
+              "особлива",
+              "/akˈtoɾ / akˈtɾiθ/",
+              "Ana es una actriz fantástica."
+            ],
+            [
+              "el / la policía",
+              "поліцейський / поліцейська",
+              "особлива (-a)",
+              "/po.liˈθi.a/",
+              "Carlos es policía."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Soy programadora y él es diseñador.",
+          "Я програмістка, а він дизайнер.",
+          "",
+          ""
+        ],
+        [
+          "Nadia es periodista y es una periodista genial.",
+          "Надя — журналістка, і вона класна журналістка.",
+          "",
+          ""
+        ],
+        [
+          "¿Eres estudiante? — No, soy abogada.",
+          "Ти студентка? — Ні, я адвокатка.",
+          "",
+          ""
+        ],
+        [
+          "Marcos y Elena son dentistas en Valencia.",
+          "Маркос і Елена — стоматологи у Валенсії.",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Знайомство з командою в Барселоні",
+      "notes": [
+        "Простеж контраст між простою професією без артикля (<code>Soy programadora</code>, <code>Somos profesores</code>, <code>es periodista</code>) і професією з оцінним прикметником та артиклем <code>un/una</code> (<code>es un profesor excelente</code>, <code>es una actriz fantástica</code>).",
+        "Зверни увагу також на форми <code>vosotros</code> (<code>¿Sois diseñadores?</code>) і жіночу форму <code>actriz</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Javier",
+          "target": "¡Hola, Olena! ¿Eres arquitecta?",
+          "translation": "Привіт, Олено! Ти архітекторка?",
+          "note": "Проста професія після <code>ser</code> без артикля"
+        },
+        {
+          "speaker": "Olena",
+          "target": "No, no soy arquitecta. Soy programadora. Clara es arquitecta.",
+          "translation": "Ні, я не архітекторка. Я програмістка. Клара — архітекторка.",
+          "note": "Модель <code>-or / -ora</code> (<code>programadora</code>) і <code>-o / -a</code> (<code>arquitecta</code>)"
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Qué bien! Yo soy diseñador. Y ellos son Marc y Sophie. ¡Hola, chicos! ¿Sois diseñadores también?",
+          "translation": "Чудово! Я дизайнер. А вони — Марк і Софі. Привіт, друзі! Ви теж дизайнери?",
+          "note": "Звертання на <code>vosotros</code> + множина <code>diseñadores</code> без артикля"
+        },
+        {
+          "speaker": "Sophie",
+          "target": "¡Hola! No, somos profesores. Marc es profesor de español y es un profesor excelente.",
+          "translation": "Привіт! Ні, ми викладачі. Марк — викладач іспанської і він чудовий викладач.",
+          "note": "Три форми поруч: <code>profesores</code> і <code>profesor de español</code> (без артикля) проти <code>un profesor excelente</code> (з <code>un</code>)"
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Fantástico! ¿Y quién es él? ¿Es periodista?",
+          "translation": "Фантастично! А хто він? Він журналіст?",
+          "note": "Незмінна форма <code>periodista</code> для чоловіка (ніколи не *periodisto)"
+        },
+        {
+          "speaker": "Marc",
+          "target": "Sí, él es Carlos. Es periodista en Madrid. Y ella es Ana.",
+          "translation": "Так, він Карлос. Він журналіст у Мадриді. А вона — Ана.",
+          "note": "<code>Es periodista</code> без артикля"
+        },
+        {
+          "speaker": "Ana",
+          "target": "¡Hola! Soy Ana. No soy periodista; soy actriz.",
+          "translation": "Привіт! Я Ана. Я не журналістка; я акторка.",
+          "note": "Особлива жіноча форма <code>actor</code> → <code>actriz</code>"
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Ana es una actriz fantástica!",
+          "translation": "Ана — фантастична акторка!",
+          "note": "Оцінний прикметник <code>fantástica</code> вимагає артикля <code>una</code>"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Фемінітиви професій у сучасній Іспанії",
+        "body": "В Іспанії жіночі назви професій (<code>médica</code>, <code>abogada</code>, <code>ingeniera</code>, <code>arquitecta</code>, <code>programadora</code>, <code>dependienta</code>) є живою повсякденною нормою в офіційному й неформальному спілкуванні — сміливо використовуй їх у мовленні!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "programadora",
+      "médica",
+      "profesores",
+      "ingeniero",
+      "abogada",
+      "cocinero",
+      "camareros",
+      "diseñadora",
+      "periodista",
+      "estudiante",
+      "actriz",
+      "policía"
+    ],
+    "gaps": [
+      {
+        "prompt": "Yo ___ ingeniero. (дієслово ser, перевір чи потрібен артикль)",
+        "solution": "soy",
+        "accepted": [
+          "soy"
+        ],
+        "hint": "Чи є після професії <code>ingeniero</code> оцінний прикметник?",
+        "explanation": "Оцінного прикметника немає, тому ставимо лише <code>soy</code> без артикля <code>un</code> (ніколи не *soy un ingeniero)."
+      },
+      {
+        "prompt": "Marta ___ médica excelente. (ser + правильний артикль)",
+        "solution": "es una",
+        "accepted": [
+          "es una"
+        ],
+        "hint": "Зверни увагу на оцінний прикметник <code>excelente</code> після жіночого іменника <code>médica</code>.",
+        "explanation": "Оскільки професію характеризує оцінний прикметник <code>excelente</code>, після <code>es</code> обов'язково з'являється <code>una</code>: <code>Marta es una médica excelente</code>."
+      },
+      {
+        "prompt": "Carlos y Luis ___ camareros en Barcelona. (ser, перевір артикль)",
+        "solution": "son",
+        "accepted": [
+          "son"
+        ],
+        "hint": "<code>Carlos y Luis</code> = <code>ellos</code>; професія вжита без оцінного прикметника.",
+        "explanation": "3-тя особа множини від <code>ser</code> — <code>son</code>; артикль <code>unos</code> перед голою професією не потрібен."
+      },
+      {
+        "prompt": "Javier es diseñador y Paula es ___. (жін. рід моделі -or/-ora)",
+        "solution": "diseñadora",
+        "accepted": [
+          "diseñadora"
+        ],
+        "hint": "До професії на <code>-or</code> у жіночому роді додається <code>-a</code>.",
+        "explanation": "Модель <code>-or / -ora</code>: <code>diseñador</code> → <code>diseñadora</code>."
+      },
+      {
+        "prompt": "Tomás es ___. (журналіст — модель -ista)",
+        "solution": "periodista",
+        "accepted": [
+          "periodista"
+        ],
+        "hint": "Професії на <code>-ista</code> незмінні за родом.",
+        "explanation": "І для чоловіка, і для жінки правильна форма — <code>periodista</code> (форми *periodisto не існує)."
+      },
+      {
+        "prompt": "Antonio es actor y Penélope es ___. (особлива жіноча форма)",
+        "solution": "actriz",
+        "accepted": [
+          "actriz"
+        ],
+        "hint": "Яка особлива жіноча пара до іменника <code>actor</code>?",
+        "explanation": "Слово <code>actor</code> має неправильну жіночу форму <code>actriz</code>: <code>Penélope es actriz</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я програмістка, а Антоніо — інженер.",
+        "solution": "Soy programadora y Antonio es ingeniero.",
+        "accepted": [
+          "Soy programadora y Antonio es ingeniero",
+          "Yo soy programadora y Antonio es ingeniero.",
+          "Yo soy programadora y Antonio es ingeniero"
+        ],
+        "hint": "Обидві професії без оцінного прикметника, тому артиклі <code>una/un</code> не потрібні.",
+        "explanation": "<code>programadora</code> (<code>-or/-ora</code>) та <code>ingeniero</code> (<code>-o/-a</code>) вживаються після <code>ser</code> без артиклів."
+      },
+      {
+        "prompt": "Елена — чудова викладачка.",
+        "solution": "Elena es una profesora excelente.",
+        "accepted": [
+          "Elena es una profesora excelente"
+        ],
+        "hint": "Через оцінний прикметник <code>excelente</code> перед професією з'являється неозначений артикль.",
+        "explanation": "Оцінний прикметник <code>excelente</code> вимагає жіночого артикля <code>una</code>: <code>Elena es una profesora excelente.</code>"
+      },
+      {
+        "prompt": "Хав'єр — фантастичний кухар.",
+        "solution": "Javier es un cocinero fantástico.",
+        "accepted": [
+          "Javier es un cocinero fantástico"
+        ],
+        "hint": "Професія + оцінка <code>fantástico</code> → додай <code>un</code>.",
+        "explanation": "Перед <code>cocinero fantástico</code> обов'язково ставимо чоловічий артикль <code>un</code>."
+      },
+      {
+        "prompt": "Він журналіст, а вона лікарка.",
+        "solution": "Él es periodista y ella es médica.",
+        "accepted": [
+          "Él es periodista y ella es médica",
+          "Es periodista y ella es médica."
+        ],
+        "hint": "Займенник <code>él</code> пишеться з тильдою, <code>periodista</code> не змінюється на -o, а <code>médica</code> має тильду на <code>é</code>.",
+        "explanation": "<code>Él es periodista</code> (незмінне <code>-ista</code> без артикля) і <code>ella es médica</code> (<code>-o/-a</code> без артикля)."
+      },
+      {
+        "prompt": "Ми студенти. (змішана група)",
+        "solution": "Somos estudiantes.",
+        "accepted": [
+          "Somos estudiantes",
+          "Nosotros somos estudiantes.",
+          "Nosotros somos estudiantes"
+        ],
+        "hint": "Незмінне <code>estudiante</code> у множині додає <code>-s</code>, і після <code>somos</code> артикль не потрібен.",
+        "explanation": "Професія чи статус без оцінного прикметника після <code>ser</code> завжди без артикля: <code>Somos estudiantes.</code>"
+      },
+      {
+        "prompt": "Карлос — поліцейський, а Ана — акторка.",
+        "solution": "Carlos es policía y Ana es actriz.",
+        "accepted": [
+          "Carlos es policía y Ana es actriz"
+        ],
+        "hint": "Обидві професії з таблиці особливих форм; не забудь тильду в <code>policía</code>.",
+        "explanation": "<code>policía</code> незмінне для обох родів (<code>Carlos es policía</code>), а жіноча форма від <code>actor</code> — <code>actriz</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Професії за моделями (-o/-a та -or/-ora)",
+      "items": [
+        {
+          "term": "el médico / la médica",
+          "meaning": "лікар / лікарка (-o/-a)"
+        },
+        {
+          "term": "el ingeniero / la ingeniera",
+          "meaning": "інженер / інженерка (-o/-a)"
+        },
+        {
+          "term": "el arquitecto / la arquitecta",
+          "meaning": "архітектор / архітекторка (-o/-a)"
+        },
+        {
+          "term": "el abogado / la abogada",
+          "meaning": "адвокат / адвокатка (-o/-a)"
+        },
+        {
+          "term": "el cocinero / la cocinera",
+          "meaning": "кухар / кухарка (-o/-a)"
+        },
+        {
+          "term": "el camarero / la camarera",
+          "meaning": "офіціант / офіціантка (-o/-a)"
+        },
+        {
+          "term": "el profesor / la profesora",
+          "meaning": "викладач / викладачка (-or/-ora)"
+        },
+        {
+          "term": "el programador / la programadora",
+          "meaning": "програміст / програмістка (-or/-ora)"
+        },
+        {
+          "term": "el diseñador / la diseñadora",
+          "meaning": "дизайнер / дизайнерка (-or/-ora)"
+        }
+      ]
+    },
+    {
+      "title": "Незмінні, особливі форми й правило артикля",
+      "items": [
+        {
+          "term": "el / la periodista",
+          "meaning": "журналіст / журналістка (незм. -ista)"
+        },
+        {
+          "term": "el / la dentista",
+          "meaning": "стоматолог / стоматологиня (незм. -ista)"
+        },
+        {
+          "term": "el / la estudiante",
+          "meaning": "студент / студентка (незм. -e)"
+        },
+        {
+          "term": "el actor / la actriz",
+          "meaning": "актор / акторка (особлива форма)"
+        },
+        {
+          "term": "el / la policía",
+          "meaning": "поліцейський / поліцейська (особлива -a)"
+        },
+        {
+          "term": "el dependiente / la dependienta",
+          "meaning": "продавець / продавчиня (Іспанія)"
+        },
+        {
+          "term": "Soy médica (без una)",
+          "meaning": "Гола професія після ser → нульовий артикль"
+        },
+        {
+          "term": "Soy una médica excelente",
+          "meaning": "Оцінний прикметник → обов'язково un/una"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яке речення граматично правильне в іспанській мові?",
+      "options": [
+        "Soy un abogado.",
+        "Soy abogado.",
+        "Soy el abogado.",
+        "Él es un periodisto fantástico."
+      ],
+      "answer": 1,
+      "why": "Перед немодифікованою професією після <code>ser</code> артикль <code>un</code> не ставиться (<code>Soy abogado.</code>), а слово <code>periodista</code> не змінюється на *periodisto."
+    },
+    {
+      "prompt": "Sofía es ___ médica excelente.",
+      "options": [
+        "— (без артикля)",
+        "un",
+        "una",
+        "la"
+      ],
+      "answer": 2,
+      "why": "Професія супроводжується оцінним прикметником <code>excelente</code>, тому перед жіночим іменником <code>médica</code> обов'язково ставимо <code>una</code>."
+    },
+    {
+      "prompt": "Як правильно сказати «Він журналіст» іспанською?",
+      "options": [
+        "Él es periodisto.",
+        "Él es un periodista.",
+        "Él es periodista.",
+        "El es periodista."
+      ],
+      "answer": 2,
+      "why": "Займенник <code>Él</code> пишеться з тильдою, професія після <code>ser</code> уживається без артикля, а <code>periodista</code> незмінне за родом."
+    },
+    {
+      "prompt": "Яка правильна жіноча форма до слова «actor»?",
+      "options": [
+        "actora",
+        "actrisa",
+        "actriz",
+        "actra"
+      ],
+      "answer": 2,
+      "why": "Іменник <code>actor</code> належить до особливих форм і має жіночу пару <code>actriz</code>."
+    },
+    {
+      "prompt": "Carlos es ___. (поліцейський)",
+      "options": [
+        "policío",
+        "policía",
+        "un policía",
+        "policíor"
+      ],
+      "answer": 1,
+      "why": "<code>policía</code> закінчується на <code>-a</code> і для чоловіків, і для жінок, а після <code>ser</code> без оцінного прикметника вживається без артикля."
+    },
+    {
+      "prompt": "Обери правильний варіант для «Ми викладачі»:",
+      "options": [
+        "Somos unos profesores.",
+        "Somos los profesores.",
+        "Somos profesores.",
+        "Somos profesoras."
+      ],
+      "answer": 2,
+      "why": "Перед голою професією в множині артикль <code>unos</code> не потрібен, а для загальної/змішаної групи вживаємо <code>Somos profesores.</code>"
+    },
+    {
+      "prompt": "У якому реченні артикль un/una НЕ потрібен?",
+      "options": [
+        "Marc es un profesor excelente.",
+        "Ana es una actriz fantástica.",
+        "Laura es profesora de español.",
+        "Javier es un cocinero genial."
+      ],
+      "answer": 2,
+      "why": "<code>profesora de español</code> уточнює предмет, але не дає якісної оцінки, тому вживається без артикля — на відміну від оцінних <code>excelente</code>, <code>fantástica</code>, <code>genial</code>."
+    }
+  ],
+  "mission": {
+    "title": "Професійна візитівка команди в Барселоні",
+    "prompt": "Уяви, що ти представляєш себе та двох своїх колег на знайомстві в Барселоні. Напиши 4–5 речень іспанською мовою, а потім прочитай їх уголос, використовуючи лише вивчені дієслова (<code>llamarse</code>, <code>ser</code>). Назви своє ім'я й професію без артикля, опиши професію одного колеги з оцінним прикметником (<code>un/una + професія + excelente/fantástico/genial</code>) та включи щонайменше одну незмінну професію на <code>-ista/-e</code> або особливу форму (<code>actriz</code>, <code>policía</code>).",
+    "criteria": [
+      "Написано 4–5 зв'язних речень із парними знаками ¡ ! та ¿ ?, без невивчених дієслів (без dedicarse, tener, estar, trabajar, vivir).",
+      "Голі професії після ser вжиті без артикля un/una.",
+      "Є щонайменше один приклад із оцінним прикметником і правильно узгодженим артиклем un або una.",
+      "Жіночі, множинні й незмінні форми професій утворені без помилок (без *periodisto чи *actora)."
+    ]
+  }
+}

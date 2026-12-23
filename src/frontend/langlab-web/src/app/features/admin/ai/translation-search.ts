@@ -4,14 +4,14 @@ import { form, FormField, submit, validate } from '@angular/forms/signals';
 import { normalizeHttpError } from '../../../core/api/api-error.model';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { UiAlert, UiButton, UiDataTable, UiField, UiInput, UiSelect } from '../../../shared/ui';
+import { UiAlert, UiButton, UiDataTable, UiField, UiIcon, UiInput, UiModal, UiSelect } from '../../../shared/ui';
 import { AdminAiApiService, StoredTranslation, TranslationRules } from './admin-ai-api.service';
 import { fieldError } from './translation-form';
 import { TranslationEdit, TranslationHistory } from './translation-history';
 
 @Component({
   selector: 'll-translation-search',
-  imports: [FormField, TranslatePipe, TranslationHistory, UiAlert, UiButton, UiDataTable, UiField, UiInput, UiSelect],
+  imports: [FormField, TranslatePipe, TranslationHistory, UiAlert, UiButton, UiDataTable, UiField, UiIcon, UiInput, UiModal, UiSelect],
   templateUrl: './translation-search.html',
 })
 export class TranslationSearch {
@@ -97,6 +97,12 @@ export class TranslationSearch {
     if (this.selected()) this.preserveDraft();
     this.selected.set(null);
     this.query.update(query => ({ ...query, page }));
+  }
+
+  protected closeSelected(): void {
+    if (this.saving()) return;
+    this.preserveDraft();
+    this.selected.set(null);
   }
 
   protected select(row: StoredTranslation): void {

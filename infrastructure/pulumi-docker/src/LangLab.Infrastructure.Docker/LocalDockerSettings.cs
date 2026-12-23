@@ -27,6 +27,23 @@ internal sealed class LocalDockerSettings
     internal string BootstrapAdminEmail => Required("BootstrapAdmin__Email");
     internal Output<string> BootstrapAdminPassword => config.RequireSecret("bootstrapAdminPassword");
     internal string BootstrapAdminDisplayName => Read("BootstrapAdmin__DisplayName") ?? "LangLab Administrator";
+    internal bool SpeechAnalysis => bool.Parse(Read("LANGLAB_SPEECH_ANALYSIS") ?? "true");
+    internal bool StripeListener => bool.Parse(Read("LANGLAB_STRIPE_LISTENER") ?? "false");
+
+    internal InputList<ContainerUploadArgs> ListenerSecrets()
+    {
+        if (!string.Equals(Read("Billing__Provider"), "Stripe", StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("Stripe listener requires the Stripe billing provider.");
+        var key = config.RequireSecret("stripeSecretKey").Apply(value =>
+            value.StartsWith("sk_test_", StringComparison.Ordinal) || value.StartsWith("rk_test_", StringComparison.Ordinal)
+                ? value : throw new InvalidOperationException("The listener requires a Stripe Sandbox API key."));
+        return new InputList<ContainerUploadArgs>
+        {
+            new ContainerUploadArgs { File = "/run/secrets/api", Content = key, Permissions = "0400" },
+            new ContainerUploadArgs { File = "/run/secrets/signing", Content = config.RequireSecret("stripeWebhookSecret"), Permissions = "0400" }
+        };
+    }
+
     internal bool ImportContent => bool.Parse(Read("LANGLAB_IMPORT_CONTENT") ?? "false");
 
     internal static string? Read(string key) =>
@@ -49,6 +66,8 @@ internal sealed class LocalDockerSettings
         Add("googleOidcClientSecret", "Oidc__Google__ClientSecret");
         Add("googleTranslationProject", "Translation__Google__Project");
         Add("googleTranslationServiceAccountJson", "Translation__Google__ServiceAccountJson");
+        Add("azureTranslationKey", "Translation__Azure__Key");
+        Add("azureTranslationRegion", "Translation__Azure__Region");
         Add("stripePublishableKey", "Billing__Stripe__PublishableKey");
         Add("stripeSecretKey", "Billing__Stripe__SecretKey");
         Add("stripeWebhookSecret", "Billing__Stripe__WebhookSecret");

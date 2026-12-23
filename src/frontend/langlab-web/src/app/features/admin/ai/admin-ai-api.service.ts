@@ -78,6 +78,8 @@ export interface AdminAgentEvalRunDto {
 }
 
 export interface AdminAgentDetailDto {
+  readonly effectiveProvider: string;
+  readonly effectiveModel: string;
   readonly minTemperature: number;
   readonly maxTemperature: number;
   readonly defaultTemperature: number;
@@ -264,6 +266,34 @@ export interface TranslationSettings {
   pricePerMillion: number;
   region: string;
   languages: string;
+  policyRevision?: string;
+  updatedAtUtc?: string | null;
+}
+
+export interface TranslationRouteCandidate {
+  readonly provider: string;
+  readonly priority: number;
+  readonly enabled: boolean;
+  readonly ready: boolean;
+  readonly circuitOpen: boolean;
+  readonly eligible: boolean;
+  readonly reason: string;
+}
+
+export interface TranslationRoutePreview {
+  readonly operation: string;
+  readonly sourceLanguage: string;
+  readonly targetLanguage: string;
+  readonly instructionLocale: string;
+  readonly selectedPrimary: string | null;
+  readonly candidates: readonly TranslationRouteCandidate[];
+}
+
+export interface TranslationPolicyRevision {
+  readonly revision: string;
+  readonly actor: string;
+  readonly at: string;
+  readonly settings: Partial<TranslationSettings>;
 }
 
 export interface StoredTranslation {
@@ -303,6 +333,23 @@ export class AdminAiApiService {
   }
   testTranslationProvider(name: string) {
     return this.http.post(this.translations + '/providers/' + name + '/test', {});
+  }
+  translationProviderHistory(name: string) {
+    return this.http.get<TranslationPolicyRevision[]>(this.translations + '/providers/' + encodeURIComponent(name) + '/history');
+  }
+  rollbackTranslationProvider(name: string, policyRevision: string, targetRevision: string) {
+    return this.http.post<void>(this.translations + '/providers/' + encodeURIComponent(name) + '/rollback', {
+      policyRevision, targetRevision,
+    });
+  }
+  previewTranslationRoute(input: {
+    sourceLanguage: string;
+    targetLanguage: string;
+    operation: 'plain' | 'contextual' | 'explain';
+    instructionLocale?: string;
+    isGuest?: boolean;
+  }) {
+    return this.http.post<TranslationRoutePreview>(this.translations + '/route-preview', input);
   }
   listTranslations(params: Record<string, string | number>) {
     return this.http.post<{items: StoredTranslation[]; count: number}>(this.translations + '/search', params);

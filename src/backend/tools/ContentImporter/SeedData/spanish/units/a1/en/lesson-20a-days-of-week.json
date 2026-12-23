@@ -1,0 +1,610 @@
+{
+  "place": "Pamplona, España",
+  "heroImage": "/images/cities/pamplona.webp",
+  "estimatedMinutes": 15,
+  "xpReward": 50,
+  "objectives": [
+    "Name and spell all 7 days of the week in lowercase, including the mandatory accent marks on <code>miércoles</code> and <code>sábado</code>.",
+    "Distinguish a one-time event (<code>el lunes</code> — on Monday) from a recurring routine (<code>los lunes</code> — on Mondays) without ever adding <code>en</code>.",
+    "Omit the article after <code>Hoy es</code> / <code>Mañana es</code> (<code>Hoy es jueves</code>) and form plurals accurately (invariable <code>los lunes</code> vs. <code>los sábados</code>).",
+    "Describe your weekly rhythm using <code>de lunes a viernes</code>, <code>el fin de semana / los fines de semana</code>, and anchor words <code>hoy / mañana / pasado mañana</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "Days of the Week (Los días de la semana): Gender, Lowercase & Accents",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-time-weather-spain.webp",
+        "caption": "The Spanish weekly rhythm: from Monday (el lunes) to the weekend (el fin de semana)",
+        "altText": "Illustration of a Spanish calendar and sunny week in Spain"
+      },
+      "notes": [
+        "In Spanish, all 7 days of the week are <strong>masculine</strong> (<em>género masculino</em>) and are always written in <strong>lowercase</strong> unless they start a sentence. Spanish calendars always begin on Monday (<code>lunes</code>), not Sunday.",
+        "Two days require a written accent mark under the <em>esdrújula</em> stress rule (stress on the third-to-last syllable): <code>miércoles</code> and <code>sábado</code> (the accent stays in the plural: <code>los miércoles</code>, <code>los sábados</code>).",
+        "Forming plurals is very clean: five days end in unstressed <code>-s</code> (<code>lunes</code>, <code>martes</code>, <code>miércoles</code>, <code>jueves</code>, <code>viernes</code>), so <strong>the noun itself does not change</strong>—only the article changes (<code>el lunes → los lunes</code>, <code>el viernes → los viernes</code>). Two days end in <code>-o</code> (<code>sábado</code>, <code>domingo</code>), so they add <code>-s</code> (<code>los sábados</code>, <code>los domingos</code>). The phrase <code>el fin de semana</code> (the weekend, singular) becomes <code>los fines de semana</code> (on weekends, plural)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Singular (ES)",
+            "Plural (ES)",
+            "English",
+            "IPA"
+          ],
+          "rows": [
+            [
+              "el lunes",
+              "los lunes",
+              "Monday / on Mondays",
+              "/el ˈlunes/"
+            ],
+            [
+              "el martes",
+              "los martes",
+              "Tuesday / on Tuesdays",
+              "/el ˈmaɾtes/"
+            ],
+            [
+              "el miércoles",
+              "los miércoles",
+              "Wednesday / on Wednesdays",
+              "/el ˈmjeɾkoles/"
+            ],
+            [
+              "el jueves",
+              "los jueves",
+              "Thursday / on Thursdays",
+              "/el ˈxweβes/"
+            ],
+            [
+              "el viernes",
+              "los viernes",
+              "Friday / on Fridays",
+              "/el ˈbjeɾnes/"
+            ],
+            [
+              "el sábado",
+              "los sábados",
+              "Saturday / on Saturdays",
+              "/el ˈsaβaðo/"
+            ],
+            [
+              "el domingo",
+              "los domingos",
+              "Sunday / on Sundays",
+              "/el doˈmiŋɡo/"
+            ],
+            [
+              "el fin de semana",
+              "los fines de semana",
+              "the weekend / on weekends",
+              "/el fin de seˈmana/"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El miércoles tengo una reunión importante.",
+          "On Wednesday I have an important meeting. (All 7 days are masculine!)",
+          "",
+          ""
+        ],
+        [
+          "Los sábados y los domingos descanso con mi familia.",
+          "On Saturdays and Sundays I rest with my family.",
+          "",
+          ""
+        ],
+        [
+          "Los viernes cenamos juntos en casa.",
+          "On Fridays we have dinner together at home. (viernes stays unchanged in the plural.)",
+          "",
+          ""
+        ],
+        [
+          "El fin de semana camino mucho por el parque.",
+          "On the weekend I walk a lot in the park.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Masculine, Lowercase & Mandatory Accents!",
+        "body": "Never capitalize Spanish days in the middle of a sentence (<code>el lunes</code>, not <code>*el Lunes</code>), always use masculine articles (<code>el / los</code>), and never add an extra ending to days ending in <code>-s</code>: say <code>los lunes</code>, never <code>*los luneses</code>."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "el lunes vs. los lunes, Hoy es & Weekly Schedules",
+      "notes": [
+        "<strong>The biggest contrast with English:</strong> Spanish <mark>NEVER</mark> uses the preposition <code>en</code> before a day of the week! Instead, the singular article <code>el</code> expresses 'on [day]' for a single occasion (<code>El lunes empiezo el curso</code>), while the plural article <code>los</code> expresses 'on [days] / every [day]' for a recurring habit (<code>Los lunes trabajo en la oficina</code>).",
+        "However, right after <code>Hoy es</code>, <code>Mañana es</code>, or <code>Pasado mañana es</code> to simply state what day it is, <strong>omit the article completely</strong>: <code>Hoy es lunes</code>, <code>Mañana es martes</code> (never <code>*Hoy es el lunes</code>!).",
+        "For a day span ('from … to …'), use the clean article-free formula <code>de lunes a viernes</code> (<code>Trabajo de lunes a viernes</code>). When using <code>desde … hasta …</code>, keep the articles: <code>desde el lunes hasta el viernes</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Pattern (ES)",
+            "Meaning",
+            "Example",
+            "Avoid (❌)"
+          ],
+          "rows": [
+            [
+              "Hoy es + day",
+              "Stating today's day (no article!)",
+              "Hoy es miércoles.",
+              "*Hoy es el miércoles."
+            ],
+            [
+              "el + day",
+              "One-time event ('on Monday')",
+              "El lunes empiezo el curso.",
+              "*En lunes empiezo el curso."
+            ],
+            [
+              "los + day (pl.)",
+              "Recurring habit ('on Mondays / every Monday')",
+              "Los lunes trabajo en la oficina.",
+              "*En los lunes trabajo…"
+            ],
+            [
+              "de … a …",
+              "Day range without articles ('from … to …')",
+              "Trabajo de lunes a viernes.",
+              "*de el lunes a el viernes"
+            ],
+            [
+              "desde el … hasta el …",
+              "Day range with articles ('from … until …')",
+              "Estudio desde el lunes hasta el jueves.",
+              "*desde lunes hasta jueves"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Qué día es hoy? — Hoy es miércoles y mañana es jueves.",
+          "What day is it today? — Today is Wednesday and tomorrow is Thursday.",
+          "",
+          ""
+        ],
+        [
+          "El sábado como con mi familia.",
+          "On Saturday I have lunch with my family. (One-time event: el + day.)",
+          "",
+          ""
+        ],
+        [
+          "Los martes y los jueves estudio español por la tarde.",
+          "On Tuesdays and Thursdays I study Spanish in the afternoon. (Recurring habit: los + day.)",
+          "",
+          ""
+        ],
+        [
+          "¿Trabajáis los sábados? — No, trabajamos de lunes a viernes.",
+          "Do you (pl., Spain) work on Saturdays? — No, we work from Monday to Friday.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Never Put en Before a Day of the Week!",
+        "body": "Direct transfer from English 'on Monday' leads beginners to say <code>*En lunes</code>. Memorize the Spanish rule: <code>el lunes</code> = on Monday, <code>los lunes</code> = on Mondays. And right after <code>Hoy es</code>, drop the article altogether: <code>Hoy es lunes</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Weekly Rhythm & Day-Anchor Vocabulary",
+      "notes": [
+        "Calendar anchor words line up cleanly: <code>ayer</code> (yesterday — taught here strictly as a calendar vocabulary word without past-tense verbs!) ← <code>hoy</code> (today) → <code>mañana</code> (tomorrow) → <code>pasado mañana</code> (the day after tomorrow).",
+        "Every noun below is shown with its definite article so you learn gender right away."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish",
+            "English",
+            "IPA",
+            "Example Sentence"
+          ],
+          "rows": [
+            [
+              "el día",
+              "day (masculine -a exception!)",
+              "/el ˈdi.a/",
+              "¿Qué día es hoy?"
+            ],
+            [
+              "la semana",
+              "week",
+              "/la seˈmana/",
+              "Estudio español tres días a la semana."
+            ],
+            [
+              "el fin de semana",
+              "weekend",
+              "/el fin de seˈmana/",
+              "El fin de semana descanso en casa."
+            ],
+            [
+              "hoy",
+              "today",
+              "/oj/",
+              "Hoy es martes."
+            ],
+            [
+              "mañana",
+              "tomorrow",
+              "/maˈɲana/",
+              "Mañana es miércoles."
+            ],
+            [
+              "pasado mañana",
+              "the day after tomorrow",
+              "/paˈsaðo maˈɲana/",
+              "Pasado mañana es jueves."
+            ],
+            [
+              "ayer",
+              "yesterday (calendar word)",
+              "/aˈʝeɾ/",
+              "En el calendario: ayer ← hoy → mañana."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Watch Out: mañana vs. la mañana",
+        "body": "Without an article, <code>mañana</code> is the adverb 'tomorrow' (<code>Mañana es sábado</code>). With the article, <code>la mañana</code> is the noun 'morning' (<code>por la mañana</code>). The article and context always keep the two meanings crystal clear."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Weekly Schedule at a Language Academy in Pamplona",
+      "notes": [
+        "Andriy visits the reception desk of a language academy in Pamplona to ask about the weekly schedule for Spanish classes. Notice the receptionist politely uses <code>usted</code>.",
+        "Spot every pattern from this lesson: <code>Hoy es martes</code> (zero article), <code>el lunes</code> (one-time start without <code>en</code>), <code>de lunes a viernes</code> (article-free range), <code>los martes y los jueves</code>, and <code>los fines de semana</code> (recurring schedule with <code>los</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Buenos días! ¿Quiere información sobre los horarios de los cursos?",
+          "translation": "Good morning! Would you (formal) like information about the course schedules?",
+          "note": "Polite formal address with <code>usted</code> (<code>quiere</code>) at reception."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¡Hola, buenos días! Sí, quiero estudiar español aquí. ¿Qué días hay clase?",
+          "translation": "Hi, good morning! Yes, I want to study Spanish here. Which days are there classes?",
+          "note": "<code>¿Qué días hay clase?</code> — natural question about weekly class days."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "El curso intensivo es de lunes a viernes, por la mañana. También tenemos un curso los martes y los jueves por la tarde.",
+          "translation": "The intensive course is from Monday to Friday, in the morning. We also have a course on Tuesdays and Thursdays in the afternoon.",
+          "note": "<code>de lunes a viernes</code> (no articles) and <code>los martes y los jueves</code> (recurring weekly)."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Trabajo de lunes a viernes por la mañana, así que prefiero el curso de los martes y los jueves. ¿Hay clase los fines de semana?",
+          "translation": "I work from Monday to Friday in the morning, so I prefer the Tuesday and Thursday course. Are there classes on weekends?",
+          "note": "<code>los fines de semana</code> — plural of <code>el fin de semana</code>."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "No, los sábados y los domingos la academia no abre. Solo abrimos de lunes a viernes.",
+          "translation": "No, on Saturdays and Sundays the academy does not open. We only open from Monday to Friday.",
+          "note": "<code>sábado</code> and <code>domingo</code> add <code>-s</code> in the plural: <code>los sábados y los domingos</code>."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Vale, perfecto. Hoy es martes y mañana es miércoles… ¿cuándo empieza el grupo nuevo?",
+          "translation": "Okay, perfect. Today is Tuesday and tomorrow is Wednesday… when does the new group start?",
+          "note": "No article after <code>Hoy es</code> and <code>mañana es</code>!"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "El grupo nuevo empieza el lunes por la tarde. Y el jueves tenemos una sesión de conversación abierta.",
+          "translation": "The new group starts on Monday afternoon. And on Thursday we have an open conversation session.",
+          "note": "One-time event on a specific day: <code>el lunes</code>, <code>el jueves</code> (no <code>en</code>!)."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "¡Estupendo! Entonces el jueves vengo a la sesión y el lunes empiezo el curso.",
+          "translation": "Great! Then on Thursday I'll come to the session and on Monday I start the course.",
+          "note": "Clean pairing of <code>el + day</code> with present-tense verbs."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "The Weekly Rhythm in Spain",
+        "body": "The standard working week in Spain runs <code>de lunes a viernes</code>, while <code>el fin de semana</code> (especially <code>el sábado</code> and <code>el domingo</code>) is devoted to family, walks, and long lunches. Many small shops stay closed on Sundays (<code>los domingos</code>)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el lunes",
+      "el martes",
+      "el miércoles",
+      "el jueves",
+      "el viernes",
+      "el sábado",
+      "el domingo",
+      "el fin de semana",
+      "la semana",
+      "hoy",
+      "mañana",
+      "pasado mañana"
+    ],
+    "gaps": [
+      {
+        "prompt": "___ domingos siempre desayuno tarde con mi familia.",
+        "solution": "Los",
+        "accepted": [
+          "los"
+        ],
+        "hint": "Look at <code>siempre</code> and plural <code>domingos</code> — which article expresses 'on Sundays' without <code>en</code>?",
+        "explanation": "A recurring Sunday habit takes the plural definite article <code>Los</code> with no preposition <code>en</code>: <code>Los domingos</code>."
+      },
+      {
+        "prompt": "___ lunes empiezo un curso nuevo de español.",
+        "solution": "El",
+        "accepted": [
+          "el"
+        ],
+        "hint": "A one-time event ('on Monday') requires the masculine singular article without <code>en</code>.",
+        "explanation": "For a single occurrence on Monday, use <code>El</code> with no preposition <code>en</code>: <code>El lunes</code>."
+      },
+      {
+        "prompt": "La biblioteca abre de lunes ___ sábado.",
+        "solution": "a",
+        "accepted": [
+          "A"
+        ],
+        "hint": "Recall the fixed preposition pair for an article-free day range 'from … to …'.",
+        "explanation": "Article-free day spans use the fixed pair <code>de … a …</code>: <code>de lunes a sábado</code>."
+      },
+      {
+        "prompt": "¿Qué ___ es hoy? — Hoy es miércoles.",
+        "solution": "día",
+        "accepted": [
+          "Día"
+        ],
+        "hint": "The standard question 'What day is it today?' — don't forget the tilde on the noun!",
+        "explanation": "The natural question is <code>¿Qué día es hoy?</code> (<code>día</code> carries an accent on <code>í</code>)."
+      },
+      {
+        "prompt": "Los ___ y los domingos la academia no abre.",
+        "solution": "sábados",
+        "accepted": [
+          "Sábados"
+        ],
+        "hint": "Which day comes right before Sunday (<code>domingos</code>)? Don't forget the tilde and plural <code>-s</code>!",
+        "explanation": "<code>sábado</code> ends in <code>-o</code>, so it adds <code>-s</code> in the plural while keeping its tilde: <code>los sábados</code>."
+      },
+      {
+        "prompt": "Hoy es jueves y ___ es viernes.",
+        "solution": "mañana",
+        "accepted": [
+          "Mañana"
+        ],
+        "hint": "How do you say 'tomorrow' (without an article)?",
+        "explanation": "The adverb 'tomorrow' takes no article: <code>mañana</code> (<code>Hoy es jueves y mañana es viernes</code>)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Today is Wednesday and tomorrow is Thursday.",
+        "solution": "Hoy es miércoles y mañana es jueves.",
+        "accepted": [
+          "Hoy es miércoles y mañana es jueves.",
+          "Hoy es miércoles y mañana es jueves"
+        ],
+        "hint": "Drop the article after <code>Hoy es</code> and <code>mañana es</code>; keep the tilde on <code>miércoles</code>.",
+        "explanation": "After <code>Hoy es</code> / <code>mañana es</code>, days take no article and stay lowercase: <code>Hoy es miércoles y mañana es jueves.</code>"
+      },
+      {
+        "prompt": "On Thursdays I work at home.",
+        "solution": "Los jueves trabajo en casa.",
+        "accepted": [
+          "Los jueves trabajo desde casa.",
+          "Los jueves trabajo en casa",
+          "Los jueves trabajo desde casa"
+        ],
+        "hint": "Use plural article <code>los</code> (never <code>en</code>) for a recurring day; <code>jueves</code> stays unchanged in the plural.",
+        "explanation": "A recurring Thursday habit uses <code>Los jueves</code> with no <code>en</code> and an invariable noun: <code>Los jueves trabajo en casa.</code>"
+      },
+      {
+        "prompt": "On Monday I have Spanish class in the morning.",
+        "solution": "El lunes tengo clase de español por la mañana.",
+        "accepted": [
+          "El lunes tengo clase de español por la mañana"
+        ],
+        "hint": "For a one-time event on a specific day, use <code>el</code> (never <code>en</code>!) + <code>tener clase de español</code>.",
+        "explanation": "A single occurrence on Monday uses <code>El lunes</code> with no <code>en</code>: <code>El lunes tengo clase de español por la mañana.</code>"
+      },
+      {
+        "prompt": "I work from Monday to Friday.",
+        "solution": "Trabajo de lunes a viernes.",
+        "accepted": [
+          "Yo trabajo de lunes a viernes.",
+          "Trabajo de lunes a viernes"
+        ],
+        "hint": "Use the article-free day range pattern <code>de … a …</code>.",
+        "explanation": "The standard weekday range drops articles: <code>Trabajo de lunes a viernes.</code>"
+      },
+      {
+        "prompt": "On weekends I rest at home.",
+        "solution": "Los fines de semana descanso en casa.",
+        "accepted": [
+          "Los fines de semana descanso en casa",
+          "Yo descanso en casa los fines de semana."
+        ],
+        "hint": "The plural of <code>el fin de semana</code> is <code>los fines de semana</code> (no <code>en</code>!).",
+        "explanation": "Recurring weekend routines use <code>Los fines de semana</code> with no <code>en</code>: <code>Los fines de semana descanso en casa.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "All 7 Days of the Week & Weekend",
+      "items": [
+        {
+          "term": "el lunes / los lunes (/el ˈlunes/)",
+          "meaning": "Monday / on Mondays (invariable plural)"
+        },
+        {
+          "term": "el martes / los martes (/el ˈmaɾtes/)",
+          "meaning": "Tuesday / on Tuesdays (invariable plural)"
+        },
+        {
+          "term": "el miércoles / los miércoles (/el ˈmjeɾkoles/)",
+          "meaning": "Wednesday / on Wednesdays (masculine, mandatory tilde!)"
+        },
+        {
+          "term": "el jueves / los jueves (/el ˈxweβes/)",
+          "meaning": "Thursday / on Thursdays (invariable plural)"
+        },
+        {
+          "term": "el viernes / los viernes (/el ˈbjeɾnes/)",
+          "meaning": "Friday / on Fridays (masculine, invariable plural)"
+        },
+        {
+          "term": "el sábado / los sábados (/el ˈsaβaðo/)",
+          "meaning": "Saturday / on Saturdays (adds -s, mandatory tilde!)"
+        },
+        {
+          "term": "el domingo / los domingos (/el doˈmiŋɡo/)",
+          "meaning": "Sunday / on Sundays (adds -s)"
+        },
+        {
+          "term": "el fin de semana / los fines de semana",
+          "meaning": "the weekend / on weekends"
+        }
+      ]
+    },
+    {
+      "title": "Weekly Rhythm Formulas",
+      "items": [
+        {
+          "term": "¿Qué día es hoy? — Hoy es martes.",
+          "meaning": "What day is it today? — Today is Tuesday (no el!)"
+        },
+        {
+          "term": "el lunes vs. los lunes",
+          "meaning": "on Monday (one-time) vs. on Mondays (habit), never en!"
+        },
+        {
+          "term": "de lunes a viernes",
+          "meaning": "from Monday to Friday (no articles)"
+        },
+        {
+          "term": "hoy / mañana / pasado mañana",
+          "meaning": "today / tomorrow / the day after tomorrow"
+        },
+        {
+          "term": "mañana vs. la mañana",
+          "meaning": "tomorrow (no article) vs. morning (por la mañana)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the grammatically correct option: '___ tengo clase de español por la mañana.' (On Monday I have Spanish class in the morning.)",
+      "options": [
+        "En lunes",
+        "El lunes",
+        "La lunes",
+        "En el lunes"
+      ],
+      "answer": 1,
+      "why": "For a single occurrence ('on Monday'), Spanish uses the masculine article <code>el</code> with no preposition <code>en</code>: <code>El lunes</code>. All 7 days of the week are masculine."
+    },
+    {
+      "prompt": "How do you correctly say 'On Wednesdays I work in the office'?",
+      "options": [
+        "Los miércoles trabajo en la oficina.",
+        "Los miércoless trabajo en la oficina.",
+        "En los miércoles trabajo en la oficina.",
+        "Las miércoles trabajo en la oficina."
+      ],
+      "answer": 0,
+      "why": "A recurring weekly habit uses <code>los + day</code> without <code>en</code>. Because <code>miércoles</code> ends in unstressed <code>-s</code>, the noun stays invariable in the plural."
+    },
+    {
+      "prompt": "Which sentence has NO grammatical error?",
+      "options": [
+        "Hoy es el domingo y descanso en casa.",
+        "La viernes voy al cine con amigos.",
+        "Hoy es domingo y descanso en casa.",
+        "En martes estudio español."
+      ],
+      "answer": 2,
+      "why": "Omit the article after <code>Hoy es</code> (<code>Hoy es domingo</code>); <code>viernes</code> is masculine, and Spanish never puts <code>en</code> before a day of the week."
+    },
+    {
+      "prompt": "Complete the sentence: '___ y los domingos la academia no abre.' (On Saturdays and Sundays the academy does not open.)",
+      "options": [
+        "Los sábado",
+        "Las sábados",
+        "En sábados",
+        "Los sábados"
+      ],
+      "answer": 3,
+      "why": "<code>sábado</code> ends in <code>-o</code>, is masculine, and keeps its tilde in the plural: <code>Los sábados</code>."
+    },
+    {
+      "prompt": "Which sentence accurately translates 'On Saturday I go to the market'?",
+      "options": [
+        "En sábado voy al mercado.",
+        "El Sábado voy al mercado.",
+        "El sábado voy al mercado.",
+        "A sábado voy al mercado."
+      ],
+      "answer": 2,
+      "why": "Days of the week are lowercase (except at the start of a sentence) and take <code>el</code> with no preposition <code>en</code>: <code>El sábado voy al mercado.</code>"
+    },
+    {
+      "prompt": "Complete the opening hours: 'La tienda abre ___ lunes ___ viernes.'",
+      "options": [
+        "desde / a",
+        "de / a",
+        "en / hasta",
+        "del / al"
+      ],
+      "answer": 1,
+      "why": "Article-free day spans use the fixed preposition pair <code>de … a …</code>: <code>de lunes a viernes</code>."
+    }
+  ],
+  "mission": {
+    "title": "My Weekly Rhythm",
+    "prompt": "Write a short, cohesive text (5–6 sentences) in Spanish about your typical week, then read it aloud twice. State today's and tomorrow's day (<code>Hoy es…</code>, <code>Mañana es…</code>), your work or study span (<code>de … a …</code>), two recurring habits (<code>los martes</code>, <code>los jueves</code>…), one plan for a specific day (<code>el sábado…</code>), and what you do on weekends (<code>los fines de semana</code>).",
+    "criteria": [
+      "Today and tomorrow are stated without an article after Hoy es / Mañana es.",
+      "All days of the week are lowercase, accented accurately (miércoles, sábado/sábados), and never preceded by en.",
+      "Clearly contrasts a one-time event (el + day) with a recurring habit (los + day) and uses de … a ….",
+      "Read aloud twice with accurate stress on miércoles, sábado, and los fines de semana."
+    ]
+  }
+}

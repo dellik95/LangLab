@@ -1,5 +1,6 @@
 using LangLab.Ai.Application.Abstractions;
 using LangLab.Ai.Contracts;
+using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 
@@ -18,7 +19,8 @@ public sealed record PublicDemoTranslateRequest(
 public sealed class GuestTranslation(
     IContextualTranslator translator,
     IAiContentModerator moderator,
-    ITranslationAdministrationStore store)
+    ITranslationAdministrationStore store,
+    IUserSessionAccessor session)
 {
     public async Task<Outcome<TranslationResultDto>> TranslateAsync(
         Guid owner, PublicDemoTranslateRequest request, string traceId, CancellationToken ct)
@@ -28,12 +30,12 @@ public sealed class GuestTranslation(
                 $"Guest translation text must be between 1 and {PublicDemoTranslateRequest.TextLimit} characters.");
 
         var text = request.Text.Trim();
-        var locale = Normalize(request.InstructionLocale, DefaultLocales.Ukrainian);
+        var locale = Normalize(request.InstructionLocale, session.Current.UiLocale);
         var decision = await moderator.ModerateInputAsync(text, locale, ct);
         if (!decision.IsAllowed)
             return (DomainFailure)ValidationFailure.ForField("text", decision.UserFriendlyMessage ?? "Input blocked by safety moderation.");
 
-        var input = new TranslateTextRequest(Normalize(request.SourceLanguage, DefaultLocales.Ukrainian),
+        var input = new TranslateTextRequest(Normalize(request.SourceLanguage, locale),
             Normalize(request.TargetLanguage, DefaultLocales.Spanish), text, ProficiencyLevels.Cefr[0], InstructionLocale: locale);
         return await translator.TranslateAsync(owner, input, traceId, ct);
     }

@@ -35,6 +35,17 @@ async function setup(rows: StoredTranslation[] = []) {
     translationHistory: () => of([]),
     saveTranslationProvider: vi.fn<() => Observable<void>>(() => of(undefined)),
     testTranslationProvider: vi.fn(() => of(undefined)),
+    translationProviderHistory: vi.fn(() => of([
+      { revision: 'rev-1', actor: 'admin', at: '2026-12-23T09:00:00Z', settings: { priority: 1, languages: 'es,uk' } },
+    ])),
+    rollbackTranslationProvider: vi.fn(() => of(undefined)),
+    previewTranslationRoute: vi.fn(() => of({
+      operation: 'plain', sourceLanguage: 'es', targetLanguage: 'uk', instructionLocale: 'uk',
+      selectedPrimary: 'First',
+      candidates: [
+        { provider: 'First', priority: 1, enabled: true, ready: true, circuitOpen: false, eligible: true, reason: 'eligible' },
+      ],
+    })),
     addStandardTranslation: vi.fn<() => Observable<void>>(() => of(undefined)),
   };
   TestBed.configureTestingModule({ providers: [
@@ -127,6 +138,8 @@ it('attaches server validation to the submitted field and retains drafts on conf
 
 it('rejects matching languages and only clears a submitted, unchanged standard translation', async () => {
   const { api, get, enter, submit, settle } = await setup();
+  get<HTMLButtonElement>('ll-standard-translation-form button').click();
+  await settle();
   enter('#standard-text', 'Hola');
   enter('#standard-translation', 'Привіт');
   const chooseSourceAsTarget = get('#standard-targetLanguage');
@@ -178,4 +191,31 @@ it('uses the server page size, keeps the query and restores revision drafts when
   await settle();
   expect(get('#translation-edit').value).toBe('new text');
   expect(rows[0].translatedText).toBe('text');
+});
+
+it('previews translation routes without external calls and rolls back provider policy history', async () => {
+  const { api, el, settle } = await setup();
+  const previewBtn = Array.from(el.querySelectorAll<HTMLButtonElement>('button'))
+    .find(button => button.textContent?.includes('Перевірити маршрут'));
+  expect(previewBtn).toBeDefined();
+  previewBtn!.click();
+  await settle();
+  expect(api.previewTranslationRoute).toHaveBeenCalledWith({
+    sourceLanguage: 'es', targetLanguage: 'uk', operation: 'plain', isGuest: false,
+  });
+  expect(el.textContent).toContain('Основний кандидат: First');
+
+  const historyBtn = Array.from(el.querySelectorAll<HTMLButtonElement>('ll-translation-provider-form button'))
+    .find(button => button.textContent?.includes('Історія політики'));
+  expect(historyBtn).toBeDefined();
+  historyBtn!.click();
+  await settle();
+  expect(api.translationProviderHistory).toHaveBeenCalledWith('First');
+
+  const rollbackBtn = Array.from(el.querySelectorAll<HTMLButtonElement>('ll-translation-provider-form button'))
+    .find(button => button.textContent?.includes('Відкотити'));
+  expect(rollbackBtn).toBeDefined();
+  rollbackBtn!.click();
+  await settle();
+  expect(api.rollbackTranslationProvider).toHaveBeenCalledWith('First', '00000000-0000-0000-0000-000000000000', 'rev-1');
 });

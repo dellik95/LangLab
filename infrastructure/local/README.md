@@ -38,6 +38,7 @@ The `desktop` stack reads encrypted settings from `~/.langlab/pulumi/Pulumi.desk
 | Required | `sqlSaPassword`, `jwtSigningKey`, `ttsApiKey`, `bootstrapAdminPassword` |
 | Google OIDC | `googleOidcClientId`, `googleOidcClientSecret` |
 | Google Translation | `googleTranslationProject`, `googleTranslationServiceAccountJson` |
+| Azure Translation | `azureTranslationKey`, `azureTranslationRegion` |
 | Stripe | `stripePublishableKey`, `stripeSecretKey`, `stripeWebhookSecret` |
 | AI | `azureOpenAiApiKey`, `openAiApiKey`, `ollamaApiKey` |
 

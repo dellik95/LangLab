@@ -1,6 +1,7 @@
 export type TranslationLangCode = string;
 
 export interface TranslateTextRequest {
+  readonly operation?: 'plain' | 'contextual' | 'explain';
   readonly sourceLanguage: TranslationLangCode;
   readonly targetLanguage: TranslationLangCode;
   readonly text: string;
@@ -42,6 +43,10 @@ export interface TranslationResultDto {
   readonly traceId: string;
   readonly fromIdempotentCache: boolean;
   readonly createdAtUtc: string;
+  readonly operation?: 'plain' | 'contextual' | 'explain' | string;
+  readonly isFallback?: boolean;
+  readonly qualityStatus?: 'verified' | 'uncertain' | string;
+  readonly explanationUnavailableReason?: string | null;
 }
 
 export interface TranslationHistoryItemDto {
@@ -92,6 +97,10 @@ export interface AiQuotaSummaryDto {
   readonly provider: string;
   readonly region: string;
   readonly euDataResidencyEnforced: boolean;
+  readonly monthlyTranslationCharacterLimit?: number;
+  readonly usedTranslationCharacters?: number;
+  readonly remainingTranslationCharacters?: number;
+  readonly translationResetsAtUtc?: string | null;
 }
 
 // --- AI Tutor (#40 [A03]) ---
@@ -454,7 +463,7 @@ export interface SpeechAttemptSummaryDto {
   readonly levelCode: string;
   readonly expectedText: string;
   readonly transcript: string;
-  readonly overallScore: number;
+  readonly overallScore: number | null;
   readonly hasAudio: boolean;
   readonly status: string;
   readonly createdAtUtc: string;
@@ -469,9 +478,9 @@ export interface SpeechAttemptDto {
   readonly promptId: string;
   readonly expectedText: string;
   readonly transcript: string;
-  readonly overallScore: number;
-  readonly accuracyScore: number;
-  readonly fluencyScore: number;
+  readonly overallScore: number | null;
+  readonly accuracyScore: number | null;
+  readonly fluencyScore: number | null;
   readonly summaryFeedback: string;
   readonly feedbackItems: readonly PronunciationFeedbackItemDto[];
   readonly hasAudio: boolean;

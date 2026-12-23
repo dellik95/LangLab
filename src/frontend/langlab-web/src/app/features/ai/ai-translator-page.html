@@ -10,10 +10,15 @@
           @if (quota(); as q) {
             <div
               class="hidden sm:inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-text-secondary)]"
-              [title]="('ai.quotaLabel' | t) + ': ' + q.remainingTokens.toLocaleString(formatLocale())"
+              [title]="('ai.quotaLabel' | t) + ': ' + q.remainingTokens.toLocaleString(formatLocale()) + (quotaResetDate() ? ' · ' + ('ai.quotaResetsOn' | t : { date: quotaResetDate()! }) : '')"
             >
               <ll-icon name="shield" [size]="14" class="text-[var(--color-primary-on-soft)]" />
-              <span>EU · {{ compactRemainingTokens() }} tok</span>
+              <span>
+                EU · {{ compactRemainingTokens() }} tok
+                @if (compactRemainingChars(); as chars) {
+                  · {{ chars }} {{ 'ai.charsUnit' | t }}
+                }
+              </span>
             </div>
           }
           <span
@@ -63,6 +68,8 @@
       [translating]="translating()"
       [savingWord]="savingWord()"
       [savedMainPhrase]="savedMainPhrase()"
+      [canExplain]="canExplain()"
+      (explanationRequested)="onTranslate('explain')"
       (translateRequested)="onTranslate()"
       (swapRequested)="onSwapLanguages()"
       (saveMainPhraseRequested)="onSaveMainPhrase()"

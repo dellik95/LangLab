@@ -1,0 +1,742 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Inflect all 4 adjective agreement groups (<code>-o/-a</code>, <code>-e</code>, consonant, <code>-or/-ora</code>) accurately for gender and number, including mixed-gender groups.",
+    "Place descriptive adjectives after the noun (<code>un chico alto</code>, <code>el pelo corto y castaño</code>, <code>los ojos azules</code>).",
+    "Distinguish the three physical appearance models: <code>ser</code> (height, build, age), <code>tener + el pelo / los ojos</code>, and <code>llevar + gafas / barba / bigote</code> with zero article.",
+    "Describe the physical appearance of two people (a relative and a friend) in response to <code>¿Cómo es...?</code> / <code>¿Cómo son...?</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Adjective Agreement (4 Groups) & Post-Noun Placement",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-latin-plaza-chat.webp",
+        "caption": "Friends in Valencia describing the physical appearance of people they know on a sunny plaza.",
+        "altText": "Friends talking on a sunny plaza in a Spanish city"
+      },
+      "notes": [
+        "In Spanish, every adjective (<code>adjetivo</code>) must agree in gender (masculine / feminine) and number (singular / plural) with the noun or subject it describes. Unlike English, descriptive adjectives normally stand <strong>AFTER</strong> the noun: <code>un chico alto</code> (a tall boy), <code>una mujer joven</code> (a young woman), <code>los ojos verdes</code> (green eyes).",
+        "For mixed-gender groups (males and females together), Spanish always uses the masculine plural: <code>Mi padre y mi madre son altos y delgados</code>.",
+        "Spanish adjectives follow 4 clear agreement groups: <strong>Group 1</strong> (<code>-o / -a</code>, 4 forms) — <code>alto, alta, altos, altas</code>; <strong>Group 2</strong> (<code>-e</code>, 2 forms, gender-invariable) — <code>grande / grandes</code>, <code>verde / verdes</code>, <code>fuerte / fuertes</code>; <strong>Group 3</strong> (consonant, 2 forms, plural <code>+es</code>) — <code>joven / jóvenes</code>, <code>mayor / mayores</code>, <code>azul / azules</code>, <code>marrón / marrones</code>; <strong>Group 4</strong> (<code>-or / -ora</code>, 4 forms) — <code>encantador, encantadora, encantadores, encantadoras</code> (and <code>trabajador / trabajadora</code>, which you will practice actively in Lesson 11b).",
+        "Three key spelling traps: 1) in <code>joven → jóvenes</code>, adding <code>-es</code> creates an <em>esdrújula</em> (JÓ-ve-nes), so a tilde becomes mandatory; 2) in <code>marrón → marrones</code>, the tilde drops in the plural (ma-RRO-nes); 3) even though <code>mayor</code> (older, elderly) ends in <code>-or</code>, it belongs to Group 3 and <mark>NEVER</mark> takes <code>-a</code> (<code>una mujer mayor</code>, never <code>mayora</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Adjective Group",
+            "Masc. Sing.",
+            "Fem. Sing.",
+            "Masc. Pl.",
+            "Fem. Pl."
+          ],
+          "rows": [
+            [
+              "1. Ending in -o / -a",
+              "alto, rubio",
+              "alta, rubia",
+              "altos, rubios",
+              "altas, rubias"
+            ],
+            [
+              "2. Ending in -e",
+              "grande, verde, fuerte",
+              "grande, verde, fuerte",
+              "grandes, verdes, fuertes",
+              "grandes, verdes, fuertes"
+            ],
+            [
+              "3. Consonant ending",
+              "joven, mayor, azul, marrón",
+              "joven, mayor, azul, marrón",
+              "jóvenes, mayores, azules, marrones",
+              "jóvenes, mayores, azules, marrones"
+            ],
+            [
+              "4. Ending in -or / -ora",
+              "encantador, trabajador",
+              "encantadora, trabajadora",
+              "encantadores, trabajadores",
+              "encantadoras, trabajadoras"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Mi hermano es un chico alto, fuerte y moreno.",
+          "My brother is a tall, strong, dark-haired guy.",
+          "",
+          ""
+        ],
+        [
+          "Mis primos son jóvenes y altos.",
+          "My cousins are young and tall.",
+          "",
+          ""
+        ],
+        [
+          "Mi abuela es una mujer mayor y elegante.",
+          "My grandmother is an older, elegant woman.",
+          "",
+          ""
+        ],
+        [
+          "Mis hermanas tienen los ojos grandes y verdes.",
+          "My sisters have big green eyes.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Three Key Agreement Traps",
+        "body": "1) <code>joven → jóvenes</code> gains a tilde in the plural; 2) <code>marrón → marrones</code> drops its tilde in the plural; 3) <code>mayor → mayores</code> and <code>-e</code> adjectives (<code>grande, verde, fuerte</code>) never take <code>-a</code> in the feminine."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Three Appearance Models: SER, TENER & LLEVAR",
+      "notes": [
+        "To answer <code>¿Cómo es [person]?</code> (What does s/he look like?) or <code>¿Cómo son...?</code> (What do they look like?), Spanish divides physical description across three verbs. <strong>Model 1 — <code>SER + adjective</code></strong>: overall physical traits such as height, build, age, attractiveness, and general hair type (<code>Mi hermano es alto, delgado y moreno</code>; <code>Mi prima es rubia</code>).",
+        "<strong>Model 2 — <code>TENER + el pelo / los ojos + adjective(s)</code></strong>: hair and eyes. Unlike English ('has long hair and blue eyes'), Spanish REQUIRES the definite article <code>el</code> before <code>pelo</code> (masc. sg.) and <code>los</code> before <code>ojos</code> (masc. pl.), and the adjectives agree with <code>el pelo</code> or <code>los ojos</code>: <code>Mi madre tiene el pelo corto y castaño, y tiene los ojos verdes</code>. Dropping the article (<code>*tiene pelo largo</code>) is incorrect!",
+        "<strong>Model 3 — <code>LLEVAR + gafas / barba / bigote</code></strong>: glasses, a beard, or a mustache with <mark>ZERO</mark> article (<code>Mi padre lleva gafas y barba</code>, never <code>*lleva una barba</code>). In this lesson, treat <code>llevar</code> as a ready-to-use description pattern (you will master full regular <code>-ar</code> verbs in Lesson 13). While English says 'has a beard', Spain Spanish uses <code>lleva barba</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "llevar (to wear glasses / beard / mustache)",
+            "Description Example"
+          ],
+          "rows": [
+            [
+              "yo",
+              "llevo",
+              "Llevo gafas."
+            ],
+            [
+              "tú",
+              "llevas",
+              "¿Llevas gafas o barba?"
+            ],
+            [
+              "él / ella / usted",
+              "lleva",
+              "Mi tío lleva barba y bigote."
+            ],
+            [
+              "nosotros / nosotras",
+              "llevamos",
+              "Nosotros llevamos gafas."
+            ],
+            [
+              "vosotros / vosotras",
+              "lleváis",
+              "¿Vosotros lleváis gafas?"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "llevan",
+              "Mis abuelos llevan gafas."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        },
+        {
+          "headers": [
+            "What we describe",
+            "Model",
+            "Example (ES)"
+          ],
+          "rows": [
+            [
+              "Height, build, age, overall look",
+              "SER + adjective",
+              "Paula es alta, delgada y rubia."
+            ],
+            [
+              "Hair (length, texture, color)",
+              "TENER + el pelo + adjective(s)",
+              "Javier tiene el pelo corto, rizado y negro."
+            ],
+            [
+              "Eyes (color, size)",
+              "TENER + los ojos + adjective(s)",
+              "Sofía tiene los ojos grandes y marrones."
+            ],
+            [
+              "Glasses, beard, mustache",
+              "LLEVAR + gafas / barba / bigote (zero article)",
+              "Mi padre lleva gafas y barba."
+            ]
+          ],
+          "readingColumns": [
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Cómo es tu hermano? — Es alto, delgado y moreno.",
+          "What does your brother look like? — He is tall, slim, and dark-haired.",
+          "",
+          ""
+        ],
+        [
+          "Mi abuelo tiene el pelo blanco, los ojos azules y lleva bigote.",
+          "My grandfather has white hair, blue eyes, and a mustache.",
+          "",
+          ""
+        ],
+        [
+          "¿Vosotras lleváis gafas? — Yo sí llevo gafas, pero mi hermana no.",
+          "Do you (f. pl.) wear glasses? — I do wear glasses, but my sister doesn't.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Golden Article Rule in Physical Descriptions",
+        "body": "With <code>tener</code>, definite articles are <strong>MANDATORY</strong> before <code>pelo</code> and <code>ojos</code> (<code>tiene el pelo largo</code>, <code>tiene los ojos azules</code>). With <code>llevar</code>, use <strong>ZERO</strong> article before <code>gafas, barba, bigote</code> (<code>lleva gafas y barba</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Physical Appearance Vocabulary: Build, Age, Hair, Eyes & Details",
+      "notes": [
+        "This vocabulary is organized into two clean tables: Table 1 covers height, build, age, and overall look (used with <code>ser</code>); Table 2 covers hair, eyes, and facial accessories (used with <code>tener</code> and <code>llevar</code>).",
+        "Two ways to talk about hair color: use <code>ser</code> (<code>Es rubia / Es moreno</code>) OR <code>tener el pelo</code> (<code>Tiene el pelo rubio / castaño / negro / blanco</code>). For brown hair, <code>tiene el pelo castaño</code> is the most natural choice in Spain.",
+        "For polite descriptions in Spain, speakers prefer the softened diminutive <code>gordito / gordita</code> (chubby, plump) rather than blunt <code>gordo</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Español",
+            "English",
+            "Agreement Group",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "alto / alta",
+              "tall",
+              "1 (-o/-a)",
+              "[ˈalto / ˈalta]",
+              "Mi padre es alto."
+            ],
+            [
+              "bajo / baja",
+              "short (height)",
+              "1 (-o/-a)",
+              "[ˈbaxo / ˈbaxa]",
+              "Mi abuela es baja."
+            ],
+            [
+              "delgado / delgada",
+              "slim, thin",
+              "1 (-o/-a)",
+              "[delˈɣaðo / -ða]",
+              "Tu hermana es alta y delgada."
+            ],
+            [
+              "gordito / gordita",
+              "chubby, plump (polite)",
+              "1 (-o/-a)",
+              "[ɡoɾˈðito / -ta]",
+              "Mi sobrino es gordito."
+            ],
+            [
+              "fuerte (pl. fuertes)",
+              "strong, athletic",
+              "2 (-e)",
+              "[ˈfweɾte / ˈfweɾtes]",
+              "Mi primo es alto y fuerte."
+            ],
+            [
+              "joven (pl. jóvenes)",
+              "young",
+              "3 (consonant)",
+              "[ˈxoβen / ˈxoβenes]",
+              "Mis profesores son jóvenes."
+            ],
+            [
+              "mayor (pl. mayores)",
+              "older, elderly",
+              "3 (consonant)",
+              "[maˈʝoɾ / maˈʝoɾes]",
+              "Mi abuelo es una persona mayor."
+            ],
+            [
+              "guapo / guapa",
+              "handsome, pretty, good-looking",
+              "1 (-o/-a)",
+              "[ˈɡwapo / ˈɡwapa]",
+              "Tu novia es guapa."
+            ],
+            [
+              "rubio / rubia",
+              "blond / blonde",
+              "1 (-o/-a)",
+              "[ˈruβjo / ˈruβja]",
+              "Mi prima es rubia."
+            ],
+            [
+              "moreno / morena",
+              "dark-haired; tanned",
+              "1 (-o/-a)",
+              "[moˈɾeno / -na]",
+              "Carlos es moreno y alto."
+            ],
+            [
+              "castaño / castaña",
+              "chestnut brown (hair/eyes)",
+              "1 (-o/-a)",
+              "[kasˈtaɲo / -ɲa]",
+              "Tengo el pelo castaño."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        },
+        {
+          "headers": [
+            "Hair, Eyes & Details",
+            "English",
+            "Pattern",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el pelo largo / corto",
+              "long / short hair",
+              "tener + el pelo",
+              "[el ˈpelo ˈlaɾɣo / ˈkoɾto]",
+              "Elena tiene el pelo largo."
+            ],
+            [
+              "el pelo liso / rizado",
+              "straight / curly hair",
+              "tener + el pelo",
+              "[el ˈpelo ˈliso / riˈθaðo]",
+              "Javier tiene el pelo corto y rizado."
+            ],
+            [
+              "el pelo negro / blanco",
+              "black / white (grey) hair",
+              "tener + el pelo",
+              "[ˈneɣɾo / ˈblaŋko]",
+              "Mi abuela tiene el pelo blanco."
+            ],
+            [
+              "los ojos azules / verdes",
+              "blue / green eyes",
+              "tener + los ojos",
+              "[los ˈoxos aˈθules / ˈbeɾðes]",
+              "Tengo los ojos verdes."
+            ],
+            [
+              "los ojos marrones / negros",
+              "brown / black eyes",
+              "tener + los ojos",
+              "[maˈrones / ˈneɣɾos]",
+              "Mis hijos tienen los ojos marrones."
+            ],
+            [
+              "los ojos grandes / pequeños",
+              "big / small eyes",
+              "tener + los ojos",
+              "[ˈɡɾandes / peˈkeɲos]",
+              "Lucía tiene los ojos grandes."
+            ],
+            [
+              "gafas (las gafas)",
+              "glasses",
+              "llevar + gafas",
+              "[ˈɡafas]",
+              "Mi madre lleva gafas."
+            ],
+            [
+              "barba / bigote",
+              "beard / mustache",
+              "llevar + barba / bigote",
+              "[ˈbaɾβa / biˈɣote]",
+              "Mi hermano lleva barba, pero no lleva bigote."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Next Up in Lesson 11b",
+        "body": "In this lesson you focus strictly on <strong>physical appearance</strong> (<code>guapo/a</code>, <code>alto/a</code>, <code>el pelo</code>, <code>los ojos</code>, <code>gafas</code>). In Lesson 11b, you will add personality traits and degree modifiers (<code>muy</code>, <code>bastante</code>, <code>un poco</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: ¿Cómo es tu nuevo compañero? (What Does Your New Colleague Look Like?)",
+      "notes": [
+        "Two friends, Marta and Daryna, are chatting in Valencia. Daryna asks Marta what her new office colleague and his twin sister (<code>hermana gemela</code>) look like.",
+        "Spot all three appearance models in natural speech: <code>es alto y delgado</code>, <code>tiene el pelo corto y rizado</code>, <code>tiene los ojos marrones</code> (no tilde in plural!), and <code>lleva gafas y barba</code> (zero article)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Daryna",
+          "target": "¡Hola, Marta! ¿Quién es tu nuevo compañero de oficina?",
+          "translation": "Hi, Marta! Who is your new office colleague?",
+          "note": "<code>tu</code> without tilde before a noun"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Se llama Adrián. Es de Alicante y tiene veintinueve años.",
+          "translation": "His name is Adrián. He's from Alicante and he's twenty-nine years old.",
+          "note": "review of L05 and L08"
+        },
+        {
+          "speaker": "Daryna",
+          "target": "¿Y cómo es? ¿Es alto?",
+          "translation": "And what does he look like? Is he tall?",
+          "note": "<code>¿Cómo es?</code> asks about appearance"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sí, es alto, delgado y joven. Es moreno: tiene el pelo corto y rizado, y tiene los ojos marrones.",
+          "translation": "Yes, he's tall, slim, and young. He's dark-haired: he has short, curly hair and brown eyes.",
+          "note": "<code>ser</code> and <code>tener + el pelo / los ojos</code> models"
+        },
+        {
+          "speaker": "Daryna",
+          "target": "¿Lleva gafas o barba?",
+          "translation": "Does he wear glasses or have a beard?",
+          "note": "<code>llevar</code> with zero article"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sí, lleva gafas y barba, pero no lleva bigote.",
+          "translation": "Yes, he wears glasses and has a beard, but he doesn't have a mustache.",
+          "note": "negative <code>no lleva bigote</code> with zero article"
+        },
+        {
+          "speaker": "Daryna",
+          "target": "¡Ah! ¿Y tiene hermanos?",
+          "translation": "Oh! And does he have siblings?",
+          "note": "inclusive plural <code>hermanos</code>"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sí, tiene una hermana gemela, Lucía. Ellos son jóvenes y altos, y tienen los ojos grandes y marrones. Lucía tiene el pelo largo y rizado, pero no lleva gafas.",
+          "translation": "Yes, he has a twin sister, Lucía. They are young and tall, and they have big brown eyes. Lucía has long, curly hair, but she doesn't wear glasses.",
+          "note": "mixed-gender group: <code>jóvenes y altos</code>; plural agreement <code>grandes y marrones</code>"
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Dialogue Check",
+        "body": "Notice how the mixed-gender pair (Adrián and Lucía) takes masculine plural in <code>Ellos son jóvenes y altos</code>, and <code>joven</code> adds its mandatory tilde in <code>jóvenes</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "alto / bajo",
+      "delgado / gordito",
+      "fuerte / fuertes",
+      "joven / jóvenes",
+      "mayor / mayores",
+      "guapo / guapa",
+      "rubio / moreno / castaño",
+      "el pelo largo / corto",
+      "el pelo liso / rizado",
+      "los ojos azules / verdes / marrones",
+      "llevar gafas / barba / bigote",
+      "¿Cómo es...? / ¿Cómo son...?"
+    ],
+    "gaps": [
+      {
+        "prompt": "Nosotros tenemos los ojos ___ (marrón).",
+        "solution": "marrones",
+        "accepted": [
+          "marrones"
+        ],
+        "hint": "Agree <code>marrón</code> with plural <code>los ojos</code> and check whether the tilde stays or drops.",
+        "explanation": "<code>marrón</code> ends in a consonant, so it adds <code>-es</code> and drops its tilde in the plural → <code>marrones</code>."
+      },
+      {
+        "prompt": "¿Vosotros ___ (llevar) gafas?",
+        "solution": "lleváis",
+        "accepted": [
+          "lleváis"
+        ],
+        "hint": "Conjugate <code>llevar</code> for <code>vosotros</code> (remember the tilde on <code>á</code>!).",
+        "explanation": "In Spain, the <code>vosotros</code> form of <code>llevar</code> is <code>lleváis</code> with a mandatory tilde on <code>á</code>."
+      },
+      {
+        "prompt": "Mis hermanos, Diego y Lucía, son ___ (alto) y delgados.",
+        "solution": "altos",
+        "accepted": [
+          "altos"
+        ],
+        "hint": "Which plural gender does Spanish use for a mixed-gender group?",
+        "explanation": "A mixed-gender group (<code>Diego y Lucía</code>) always takes the masculine plural → <code>altos</code>."
+      },
+      {
+        "prompt": "Mis primos son ___ (joven) y tienen el pelo castaño.",
+        "solution": "jóvenes",
+        "accepted": [
+          "jóvenes"
+        ],
+        "hint": "Make <code>joven</code> plural and check the stress (<em>esdrújula</em> word!).",
+        "explanation": "In the plural, <code>joven</code> adds <code>-es</code> and gains a mandatory tilde on the first syllable → <code>jóvenes</code>."
+      },
+      {
+        "prompt": "Mis abuelas son ___ (mayor), pero tienen el pelo largo.",
+        "solution": "mayores",
+        "accepted": [
+          "mayores"
+        ],
+        "hint": "Does the adjective <code>mayor</code> ever take <code>-a</code> in the feminine?",
+        "explanation": "<code>mayor</code> has only 2 forms (<code>mayor / mayores</code>) and never takes <code>-a</code>, even with feminine plural <code>abuelas</code> → <code>mayores</code>."
+      },
+      {
+        "prompt": "Clara es una chica alta y ___ (fuerte).",
+        "solution": "fuerte",
+        "accepted": [
+          "fuerte"
+        ],
+        "hint": "<code>fuerte</code> ends in <code>-e</code> (Group 2): does it change for feminine gender?",
+        "explanation": "Group 2 adjectives ending in <code>-e</code> are identical for masculine and feminine → <code>fuerte</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "My female cousin has long, blond hair.",
+        "solution": "Mi prima tiene el pelo largo y rubio.",
+        "accepted": [
+          "Mi prima tiene el pelo largo y rubio.",
+          "Mi prima tiene el pelo rubio y largo."
+        ],
+        "hint": "Include the mandatory definite article <code>el</code> before <code>pelo</code> and place adjectives after the noun.",
+        "explanation": "Hair descriptions follow <code>tener + el pelo + masculine singular adjectives</code> → <code>Mi prima tiene el pelo largo y rubio.</code>"
+      },
+      {
+        "prompt": "My mother has short brown hair.",
+        "solution": "Mi madre tiene el pelo corto y castaño.",
+        "accepted": [
+          "Mi madre tiene el pelo corto y castaño.",
+          "Mi madre tiene el pelo castaño y corto."
+        ],
+        "hint": "Use <code>tiene el pelo...</code> and join the two adjectives with <code>y</code>.",
+        "explanation": "<code>pelo</code> requires the definite article <code>el</code>, and <code>corto</code> and <code>castaño</code> follow the noun in masculine singular."
+      },
+      {
+        "prompt": "My uncle has a beard, but he doesn't wear glasses.",
+        "solution": "Mi tío lleva barba, pero no lleva gafas.",
+        "accepted": [
+          "Mi tío lleva barba, pero no lleva gafas.",
+          "Mi tío no lleva gafas, pero lleva barba."
+        ],
+        "hint": "Use <code>llevar</code> with ZERO article for both beard and glasses.",
+        "explanation": "Spain Spanish uses <code>llevar + barba / gafas</code> with no article: <code>Mi tío lleva barba, pero no lleva gafas.</code>"
+      },
+      {
+        "prompt": "My sister has short hair and green eyes.",
+        "solution": "Mi hermana tiene el pelo corto y los ojos verdes.",
+        "accepted": [
+          "Mi hermana tiene el pelo corto y los ojos verdes."
+        ],
+        "hint": "Include both mandatory definite articles: <code>el</code> before <code>pelo</code> and <code>los</code> before <code>ojos</code>.",
+        "explanation": "Both nouns require definite articles in Spanish: <code>tiene el pelo corto y los ojos verdes</code>."
+      },
+      {
+        "prompt": "Alba has blue eyes and Sergio has green eyes.",
+        "solution": "Alba tiene los ojos azules y Sergio tiene los ojos verdes.",
+        "accepted": [
+          "Alba tiene los ojos azules y Sergio tiene los ojos verdes."
+        ],
+        "hint": "Agree <code>azul → azules</code> and <code>verde → verdes</code> with plural <code>los ojos</code>.",
+        "explanation": "<code>azul</code> (consonant ending) adds <code>-es</code> → <code>azules</code>, and <code>verde</code> (<code>-e</code> ending) adds <code>-s</code> → <code>verdes</code> after <code>los ojos</code>."
+      },
+      {
+        "prompt": "My grandfather is an older man and has white hair.",
+        "solution": "Mi abuelo es un hombre mayor y tiene el pelo blanco.",
+        "accepted": [
+          "Mi abuelo es un hombre mayor y tiene el pelo blanco.",
+          "Mi abuelo es un señor mayor y tiene el pelo blanco."
+        ],
+        "hint": "Place <code>mayor</code> AFTER <code>un hombre</code>, and describe hair with <code>tiene el pelo blanco</code>.",
+        "explanation": "The adjective <code>mayor</code> stands after <code>un hombre</code>, and hair takes <code>tiene el pelo blanco</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Physical Appearance & 4 Agreement Groups",
+      "items": [
+        {
+          "term": "alto/a ↔ bajo/a",
+          "meaning": "tall ↔ short (Group 1: -o/-a)"
+        },
+        {
+          "term": "delgado/a ↔ gordito/a",
+          "meaning": "slim ↔ chubby/plump (polite)"
+        },
+        {
+          "term": "fuerte / grande / verde (-es)",
+          "meaning": "strong / big / green (Group 2: -e, no -a)"
+        },
+        {
+          "term": "joven (jóvenes) ↔ mayor (mayores)",
+          "meaning": "young ↔ older, elderly (Group 3: consonant)"
+        },
+        {
+          "term": "guapo/a · rubio/a · moreno/a · castaño/a",
+          "meaning": "good-looking · blond/e · dark-haired · chestnut brown"
+        },
+        {
+          "term": "un chico alto · una mujer mayor",
+          "meaning": "descriptive adjectives stand AFTER the noun"
+        }
+      ]
+    },
+    {
+      "title": "Hair, Eyes & Accessories (SER · TENER · LLEVAR)",
+      "items": [
+        {
+          "term": "ser + alto / delgado / rubio / joven",
+          "meaning": "height, build, age, and general appearance"
+        },
+        {
+          "term": "tener el pelo largo / corto / liso / rizado",
+          "meaning": "to have long / short / straight / curly hair (with el!)"
+        },
+        {
+          "term": "tener el pelo rubio / castaño / negro / blanco",
+          "meaning": "to have blond / brown / black / white hair"
+        },
+        {
+          "term": "tener los ojos azules / verdes / marrones / negros",
+          "meaning": "to have blue / green / brown / black eyes (with los!)"
+        },
+        {
+          "term": "llevar gafas / barba / bigote",
+          "meaning": "to wear glasses / have a beard / mustache (ZERO article!)"
+        },
+        {
+          "term": "¿Cómo es...? / ¿Cómo son...?",
+          "meaning": "What does s/he look like? / What do they look like?"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the correct option: Mis primos son ___ y altos. (young)",
+      "options": [
+        "joven",
+        "jovena",
+        "jóvenes",
+        "jovenes"
+      ],
+      "answer": 2,
+      "why": "The plural of <code>joven</code> is <code>jóvenes</code> with a mandatory tilde (<em>esdrújula</em> word)."
+    },
+    {
+      "prompt": "Choose the correct option: Javier ___ el pelo corto y los ojos azules.",
+      "options": [
+        "es",
+        "lleva",
+        "tiene",
+        "son"
+      ],
+      "answer": 2,
+      "why": "Hair and eyes always use <code>tener + el pelo / los ojos</code> → <code>Javier tiene el pelo corto y los ojos azules</code>."
+    },
+    {
+      "prompt": "Choose the correct option: Mi abuelo ___ gafas y bigote.",
+      "options": [
+        "es",
+        "tiene el",
+        "lleva",
+        "lleva unas"
+      ],
+      "answer": 2,
+      "why": "For glasses, beard, and mustache, Spain Spanish uses <code>llevar</code> with zero article → <code>lleva gafas y bigote</code>."
+    },
+    {
+      "prompt": "Choose the correct plural form: Mis hermanos tienen los ojos ___. (brown)",
+      "options": [
+        "marrón",
+        "marrónes",
+        "marrones",
+        "marrona"
+      ],
+      "answer": 2,
+      "why": "In the plural, <code>marrón</code> adds <code>-es</code> and drops its tilde → <code>marrones</code>."
+    },
+    {
+      "prompt": "Choose the correct word order and agreement: Mi tía es ___. (a tall woman)",
+      "options": [
+        "una alta mujer",
+        "una mujer alto",
+        "una mujer alta",
+        "mujer una alta"
+      ],
+      "answer": 2,
+      "why": "Descriptive adjectives stand AFTER the noun and match feminine <code>mujer</code> → <code>una mujer alta</code>."
+    },
+    {
+      "prompt": "Choose the correct option: Mi abuela es una mujer ___. (older)",
+      "options": [
+        "mayora",
+        "mayor",
+        "mayores",
+        "mayore"
+      ],
+      "answer": 1,
+      "why": "<code>mayor</code> belongs to Group 3 (consonant ending) with only 2 forms (<code>mayor / mayores</code>) — it never takes <code>-a</code>."
+    },
+    {
+      "prompt": "Which sentence describes hair accurately?",
+      "options": [
+        "Lucía tiene pelo largo y rizado.",
+        "Lucía es el pelo largo y rizado.",
+        "Lucía tiene el pelo largo y rizado.",
+        "Lucía lleva el pelo larga y rizada."
+      ],
+      "answer": 2,
+      "why": "The definite article <code>el</code> is mandatory before <code>pelo</code>, and adjectives agree in masculine singular: <code>tiene el pelo largo y rizado</code>."
+    }
+  ],
+  "mission": {
+    "title": "Valencia Mission: Two Physical Appearance Portraits",
+    "prompt": "Your Spanish friend in Valencia asks: <code>¿Cómo son tu amigo y un familiar tuyo?</code>. Write 2 short physical descriptions (one relative and one friend — 3–4 sentences each) and read them aloud.",
+    "criteria": [
+      "Used all 3 appearance models: ser + adjective, tener + el pelo / los ojos (with mandatory el / los), and llevar + gafas / barba / bigote (zero article, affirmative or negative).",
+      "Agreed all adjectives accurately in gender and number (including -e or consonant types: joven/jóvenes, mayor/mayores, azul/azules, marrón/marrones).",
+      "Placed descriptive adjectives after the noun (e.g., un chico alto, el pelo corto y castaño, los ojos grandes).",
+      "Used only taught verbs (ser, tener, llevar, llamarse — without estar)."
+    ]
+  }
+}

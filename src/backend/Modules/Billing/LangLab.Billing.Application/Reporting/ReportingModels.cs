@@ -11,6 +11,7 @@ public sealed record BillingPlanDto(
     IReadOnlyList<string> Features,
     int DisplayOrder,
     int MonthlyTokensPerAgent,
+    int MonthlyTranslationCharacters,
     bool RequiresQuote)
 {
     public IReadOnlyDictionary<string, bool> Entitlements =>

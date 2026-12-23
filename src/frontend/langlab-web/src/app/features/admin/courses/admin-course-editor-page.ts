@@ -17,6 +17,7 @@ import {
   UiCard,
   UiConfirmDialog,
   UiIcon,
+  UiModal,
   UiStateBox,
   UiTabItem,
   UiTabs,
@@ -50,6 +51,7 @@ import { LessonBlockEditorComponent } from './lesson-block-editor/lesson-block-e
     UiCard,
     UiConfirmDialog,
     UiIcon,
+    UiModal,
     UiStateBox,
     UiTabs,
   ],
@@ -99,6 +101,10 @@ export class AdminCourseEditorPage {
 
   protected readonly course = computed(() => this.courseResource.hasValue() ? this.courseResource.value() : null);
   protected readonly modules = computed(() => this.course()?.modules ?? []);
+  protected readonly aiTargetModule = computed(() => {
+    const id = this.aiModuleId();
+    return id ? (this.modules().find((m) => m.id === id) ?? null) : null;
+  });
 
   protected readonly statusTone = statusTone;
   protected readonly statusLabelKey = statusLabelKey;

@@ -23,7 +23,6 @@ public sealed class AgentFrameworkChatProvider : IAiChatProvider
     private readonly IAiContentModerator _moderator;
     private readonly ILangLabAiToolRegistry _toolRegistry;
     private readonly ITokenCounter _tokenCounter;
-    private readonly IAiModelResolver _modelResolver;
     private readonly AiRetryPolicy _retryPolicy;
     private readonly ILogger<AgentFrameworkChatProvider> _logger;
 
@@ -33,7 +32,6 @@ public sealed class AgentFrameworkChatProvider : IAiChatProvider
         IAiContentModerator moderator,
         ILangLabAiToolRegistry toolRegistry,
         ITokenCounter tokenCounter,
-        IAiModelResolver modelResolver,
         AiRetryPolicy retryPolicy,
         ILogger<AgentFrameworkChatProvider> logger)
     {
@@ -42,7 +40,6 @@ public sealed class AgentFrameworkChatProvider : IAiChatProvider
         _moderator = moderator;
         _toolRegistry = toolRegistry;
         _tokenCounter = tokenCounter;
-        _modelResolver = modelResolver;
         _retryPolicy = retryPolicy;
         _logger = logger;
     }
@@ -71,7 +68,7 @@ public sealed class AgentFrameworkChatProvider : IAiChatProvider
     {
         ArgumentNullException.ThrowIfNull(request);
 
-        var effectiveModel = _modelResolver.ResolveEffectiveModel(request.Model);
+        var effectiveModel = _options.ResolveEffectiveModel(request.Model);
         var outputMode = ResolveOutputMode(request);
         var outputModeLabel = outputMode.ToString();
         var enabledTools = _toolRegistry.ResolveTools(request.EnabledTools);
@@ -300,7 +297,7 @@ public sealed class AgentFrameworkChatProvider : IAiChatProvider
             effectiveModel);
     }
 
-    private static ChatClientAgentRunOptions BuildRunOptions<TOutput>(
+    private ChatClientAgentRunOptions BuildRunOptions<TOutput>(
         AiProviderRequest request,
         string effectiveModel,
         StructuredOutputMode mode)
@@ -320,6 +317,9 @@ public sealed class AgentFrameworkChatProvider : IAiChatProvider
                 _ => null
             }
         };
+
+        if (_options.IsLocalInference)
+            chatOptions.RawRepresentationFactory = _ => AiClientRegistration.OllamaCompletionOptions(request.MaxOutputTokens);
 
         return new ChatClientAgentRunOptions(chatOptions);
     }

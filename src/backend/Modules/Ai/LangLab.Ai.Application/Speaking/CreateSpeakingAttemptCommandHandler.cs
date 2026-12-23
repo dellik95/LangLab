@@ -15,6 +15,7 @@ public sealed class CreateSpeakingAttemptCommandHandler(
     IAgentRunner agentRunner,
     ISpeechAttemptRepository repository,
     IClock clock,
+    ISpeechAnalyzer analyzer,
     ILanguageRegistryReader? languageRegistry = null)
 {
     public async Task<Outcome<SpeechAttemptDto>> HandleAsync(
@@ -43,7 +44,6 @@ public sealed class CreateSpeakingAttemptCommandHandler(
         var decoded = SpeechAudioInput.Decode(request);
         if (decoded.Value is DomainFailure invalid) return invalid;
         var (audioBytes, normalizedMime) = (SpeechAudioInput)decoded.Value;
-        var hasAudioInput = audioBytes != null;
 
         var targetLang = string.IsNullOrWhiteSpace(request.TargetLanguage) ? "es" : request.TargetLanguage.Trim().ToLowerInvariant();
         var langProfile = languageRegistry is not null
@@ -69,16 +69,19 @@ public sealed class CreateSpeakingAttemptCommandHandler(
         }
 
         var nowUtc = clock.UtcNow;
-        var spokenText = !string.IsNullOrWhiteSpace(request.SpokenTranscriptHint)
-            ? request.SpokenTranscriptHint.Trim()
-            : expectedText;
-
-        var requestId = $"speaking:{userId:N}:{nowUtc.ToUnixTimeMilliseconds()}";
-        if (requestId.Length > AiLimits.RequestIdMaxLength)
+        SpeechAnalysis? analysis = null;
+        if (audioBytes is not null)
         {
-            requestId = requestId[..AiLimits.RequestIdMaxLength];
+            var recognition = await analyzer.AnalyzeAsync(audioBytes, targetLang, expectedText, cancellationToken);
+            if (recognition.Value is DomainFailure error) return error;
+            analysis = (SpeechAnalysis)recognition.Value;
         }
 
+        var spokenText = analysis?.Transcript ?? request.SpokenTranscriptHint!.Trim();
+        if (spokenText.Length > AiLimits.SpeechTranscriptMaxLength)
+            return (DomainFailure)ValidationFailure.ForField("spokenTranscriptHint", "Transcript is too long.", AiErrorCodes.TextTooLong);
+
+        var requestId = $"speaking:{Guid.NewGuid():N}";
         var promptParams = new PromptRenderParameters(
             TargetLanguage: targetLang,
             TargetVariant: targetVariant,
@@ -94,8 +97,9 @@ public sealed class CreateSpeakingAttemptCommandHandler(
                 CorrelationId: traceId,
                 PromptParameters: promptParams,
                 UserInputLabel: "LEARNER_SPOKEN_TRANSCRIPT",
-                UntrustedUserText: spokenText,
-                ExtraPromptMetadata: $"Instruction locale for all explanations: {locale}\nEXPECTED_TEXT={expectedText}\nHAS_AUDIO={hasAudioInput}\nAUDIO_BYTES={audioBytes?.Length ?? 0}",
+                UntrustedUserText: JsonSerializer.Serialize(new { expectedText, transcript = spokenText }, JsonOptions),
+                ExtraPromptMetadata: $"Reply in {locale}. Compare the transcript with expectedText in the input JSON. " +
+                    "Give text-based practice suggestions only. Never claim to hear sounds, assess accent or assign scores.",
                 EstimatedTokens: 800,
                 MaxOutputTokens: 700),
             schemaValidator: ValidateSpeakingOutput,
@@ -119,10 +123,10 @@ public sealed class CreateSpeakingAttemptCommandHandler(
             audioContentType: normalizedMime,
             audioData: audioBytes,
             consentAtUtc: nowUtc,
-            transcript: string.IsNullOrWhiteSpace(output.Transcript) ? spokenText : output.Transcript,
-            overallScore: output.OverallScore,
-            accuracyScore: output.AccuracyScore,
-            fluencyScore: output.FluencyScore,
+            transcript: spokenText,
+            overallScore: analysis?.Overall ?? 0,
+            accuracyScore: analysis?.Accuracy ?? 0,
+            fluencyScore: analysis?.Fluency,
             summaryFeedback: output.SummaryFeedback,
             feedbackJson: JsonSerializer.Serialize(output.FeedbackItems ?? [], JsonOptions),
             promptVersion: runResult.PromptVersion,

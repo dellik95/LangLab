@@ -79,9 +79,8 @@ public sealed class AgentRunner(
         var effectiveTemplate = !string.IsNullOrWhiteSpace(runtimeOverride?.SystemPromptTemplate)
             ? runtimeOverride.SystemPromptTemplate
             : agent.SystemPromptTemplate;
-        var effectiveModel = !string.IsNullOrWhiteSpace(runtimeOverride?.Model)
-            ? runtimeOverride.Model
-            : agent.Model;
+        agent = options.Resolve(agent);
+        var effectiveModel = agent.Model;
         var effectiveTools = runtimeOverride?.EnabledTools ?? AgentPrompt.ParseEnabledTools(agent.EnabledToolsJson);
         var effectiveTemperature = runtimeOverride?.Temperature ?? agent.Temperature;
         var effectiveMaxOutputTokens = runtimeOverride?.MaxOutputTokens ?? Math.Min(request.MaxOutputTokens, agent.MaxOutputTokens);

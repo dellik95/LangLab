@@ -108,7 +108,7 @@ public sealed class ContentImportEngineTests : IDisposable
     }
 
     [Fact]
-    public async Task RunAsync_CanonicalSpanishSeedDataset_ImportsCompleteA1A2B1CurriculumIdempotently()
+    public async Task RunAsync_CanonicalSpanishSeedDataset_ImportsCompleteA1CurriculumAndMediaLibraryIdempotently()
     {
         var seedPath = FindCanonicalSpanishSeedDir();
         Assert.True(Directory.Exists(seedPath), $"Expected canonical Spanish seed directory at '{seedPath}'.");
@@ -123,9 +123,10 @@ public sealed class ContentImportEngineTests : IDisposable
         var report = await engine.RunAsync(adapter, seedPath, DefaultLocales.Spanish, dryRun: false, publishImported: true);
 
         Assert.Empty(report.Errors);
-        Assert.Equal(3, report.CreatedCourses);
-        Assert.Equal(29, report.CreatedModules);
-        Assert.Equal(94, report.CreatedLessons);
+        Assert.Equal(1, report.CreatedCourses);
+        Assert.Equal(13, report.CreatedModules);
+        Assert.Equal(57, report.CreatedLessons);
+        Assert.Equal(62, report.CreatedImages);
 
         var a1 = Assert.Single(repo.Courses, c => c.Slug == ImportConstants.DefaultStarterCourseSlug);
         Assert.Equal("A1", a1.LevelCode);
@@ -133,7 +134,7 @@ public sealed class ContentImportEngineTests : IDisposable
         var a1Modules = repo.Modules.Where(m => m.CourseId == a1.Id).ToList();
         Assert.Equal(13, a1Modules.Count);
         var a1Lessons = repo.Lessons.Where(l => a1Modules.Any(m => m.Id == l.ModuleId)).ToList();
-        Assert.Equal(40, a1Lessons.Count);
+        Assert.Equal(57, a1Lessons.Count);
         Assert.Contains(a1Lessons, l => l.IsDemoPreview);
 
         // Verify complete bilingual (uk + en) A1 localization across metadata and handbook ContentJson
@@ -157,20 +158,6 @@ public sealed class ContentImportEngineTests : IDisposable
         var demoLesson = Assert.Single(a1Lessons, l => l.IsDemoPreview);
         Assert.Contains("\"letters\":", demoLesson.ContentJson);
 
-        var a2 = Assert.Single(repo.Courses, c => c.Slug == ImportConstants.DefaultEverydayCourseSlug);
-        Assert.Equal("A2", a2.LevelCode);
-        var a2Modules = repo.Modules.Where(m => m.CourseId == a2.Id).ToList();
-        Assert.Equal(8, a2Modules.Count);
-        var a2Lessons = repo.Lessons.Where(l => a2Modules.Any(m => m.Id == l.ModuleId)).ToList();
-        Assert.Equal(30, a2Lessons.Count);
-
-        var b1 = Assert.Single(repo.Courses, c => c.Slug == "spanish-fluency-b1");
-        Assert.Equal("B1", b1.LevelCode);
-        var b1Modules = repo.Modules.Where(m => m.CourseId == b1.Id).ToList();
-        Assert.Equal(8, b1Modules.Count);
-        var b1Lessons = repo.Lessons.Where(l => b1Modules.Any(m => m.Id == l.ModuleId)).ToList();
-        Assert.Equal(24, b1Lessons.Count);
-
         Assert.All(repo.Lessons, l => Assert.Contains("\"heroImageUrl\":", l.ContentJson));
         Assert.All(repo.Lessons, l => Assert.Contains("\"media\":", l.ContentJson));
 
@@ -181,7 +168,7 @@ public sealed class ContentImportEngineTests : IDisposable
         Assert.Equal(0, rerun.CreatedModules);
         Assert.Equal(0, rerun.CreatedLessons);
         Assert.Equal(0, rerun.UpdatedLessons);
-        Assert.Equal(94, rerun.SkippedLessons);
+        Assert.Equal(57, rerun.SkippedLessons);
     }
 
     [Theory]
@@ -240,7 +227,19 @@ public sealed class ContentImportEngineTests : IDisposable
         var root = FindCanonicalSpanishSeedDir();
         Assert.Empty((await engine.RunAsync(adapter, root, DefaultLocales.Spanish, false, true)).Errors);
         var source = (await adapter.ReadAsync(root, DefaultLocales.Spanish)).First();
-        var foreign = repo.Lessons.First(l => source.Modules.All(m => m.Lessons.All(s => s.SourceKey != l.SourceKey)));
+        var secondCourse = new ImportedCourseInput(
+            "sample:course:other",
+            "other-course",
+            DefaultLocales.Spanish,
+            DefaultLocales.Ukrainian,
+            DefaultLocales.CefrScale,
+            "A2",
+            "Other",
+            "Other course",
+            [new ImportedModuleInput("sample:module:other", "Other Mod", "Summary", 1,
+                [new ImportedLessonInput("sample:lesson:other", "other-lesson", "Other Lesson", "Summary", "Theory", "Examples", 1)])]);
+        Assert.Empty((await engine.RunAsync(new FixedPackage(secondCourse), "", DefaultLocales.Spanish, false, true)).Errors);
+        var foreign = repo.Lessons.Single(l => l.SourceKey == "sample:lesson:other");
         var crossCourse = new FixedPackage(source with { ArchiveSourceKeys = [foreign.SourceKey!] });
         Assert.NotEmpty((await engine.RunAsync(crossCourse, "", DefaultLocales.Spanish, false)).Errors);
         Assert.Equal(PublicationStatus.Published, foreign.Status);

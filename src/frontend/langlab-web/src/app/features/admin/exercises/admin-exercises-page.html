@@ -6,8 +6,9 @@
       <circle cx="12" cy="12" r="2" />
     </svg>
 
-    <ll-button headerActions (clicked)="showCreator.set(!showCreator())">
-      {{ showCreator() ? ('common.cancel' | t) : '+ ' + ('admin.newExercise' | t) }}
+    <ll-button headerActions variant="primary" (clicked)="openCreator()">
+      <ll-icon name="plus" [size]="16" />
+      {{ 'admin.newExercise' | t }}
     </ll-button>
   </ll-page-header>
 
@@ -16,11 +17,17 @@
   }
 
   @if (showCreator()) {
-    <ll-card padding="lg">
+    <ll-modal labelledBy="new-exercise-modal-title" size="2xl" [busy]="creating()" (dismissed)="closeCreator()">
       <form (submit)="onCreate($event)" class="space-y-5" novalidate>
-        <h2 class="text-base font-extrabold text-[var(--color-text-primary)]">
-          {{ 'admin.newExercise' | t }}
-        </h2>
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="new-exercise-modal-title" class="text-lg font-extrabold text-[var(--color-text-primary)]">
+            {{ 'admin.newExercise' | t }}
+          </h2>
+          <ll-button variant="ghost" size="sm" [disabled]="creating()" (clicked)="closeCreator()">
+            <ll-icon name="x" [size]="15" />
+            {{ 'common.close' | t }}
+          </ll-button>
+        </div>
 
         @if (createError()) {
           <ll-alert tone="error" [message]="createError()! | t" />
@@ -140,13 +147,16 @@
           </ll-field>
         </div>
 
-        <div class="flex justify-end">
+        <div class="flex justify-end gap-2 pt-2 border-t border-[var(--color-border)]">
+          <ll-button variant="secondary" [disabled]="creating()" (clicked)="closeCreator()">
+            {{ 'common.cancel' | t }}
+          </ll-button>
           <ll-button type="submit" [loading]="creating()" [disabled]="!targetLanguage()">
             {{ 'common.save' | t }}
           </ll-button>
         </div>
       </form>
-    </ll-card>
+    </ll-modal>
   }
 
   <!-- Filters -->

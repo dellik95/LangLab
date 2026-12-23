@@ -49,7 +49,18 @@
   </ll-data-table>
 }
 @for (item of selected() ? [selected()!] : []; track item.row.revision) {
-  <ll-translation-history [edit]="item" [current]="current()" (refresh)="reload()"
-                          (reconcile)="reconcile($event)" [providers]="providerOptions()" [maxLength]="rules().translationMaxLength"
-                          (changed)="changed($event)" />
+  <ll-modal labelledBy="translation-history-modal-title" size="2xl" [busy]="saving()" (dismissed)="closeSelected()">
+    <div class="flex items-center justify-between gap-2">
+      <h2 id="translation-history-modal-title" class="text-lg font-extrabold text-[var(--color-text-primary)]">
+        {{ 'translations.edit' | t }}
+      </h2>
+      <ll-button variant="ghost" size="sm" [disabled]="saving()" (clicked)="closeSelected()">
+        <ll-icon name="x" [size]="15" />
+        {{ 'common.close' | t }}
+      </ll-button>
+    </div>
+    <ll-translation-history [edit]="item" [current]="current()" (refresh)="reload()"
+                            (reconcile)="reconcile($event)" [providers]="providerOptions()" [maxLength]="rules().translationMaxLength"
+                            (changed)="changed($event)" />
+  </ll-modal>
 }

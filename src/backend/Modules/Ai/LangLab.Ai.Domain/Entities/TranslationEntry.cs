@@ -18,6 +18,8 @@ public sealed class TranslationEntry : Entity<Guid>
     public string TraceId { get; private set; } = string.Empty;
     public DateTimeOffset CreatedAtUtc { get; private set; }
 
+    public string? Operation { get; private set; }
+    public string QualityStatus { get; private set; } = "verified";
     public string? IdentityKey { get; private set; }
     public string ContentType { get; private set; } = "";
     public string Context { get; private set; } = "";
@@ -28,12 +30,14 @@ public sealed class TranslationEntry : Entity<Guid>
     public bool IsManual { get; private set; }
     public Guid Revision { get; private set; }
 
-    public void SetOrigin(string identity, string context, string provider, string model, string promptVersion)
+    public void SetOrigin(string identity, string context, string provider, string model, string promptVersion, string? operation = null, string qualityStatus = "verified")
     {
         ContentType = SourceText.Contains('\n') ? TranslationContentTypes.Block
             : SourceText.EndsWith('.') || SourceText.EndsWith('?') || SourceText.EndsWith('!') ? TranslationContentTypes.Sentence
             : SourceText.Any(char.IsWhiteSpace) ? TranslationContentTypes.Phrase : TranslationContentTypes.Word;
         IdentityKey = identity;
+        Operation = operation;
+        QualityStatus = qualityStatus;
         Context = context;
         Provider = provider;
         Model = model;
@@ -65,6 +69,7 @@ public sealed class TranslationEntry : Entity<Guid>
         PromptVersion = candidate.PromptVersion;
         TraceId = candidate.TraceId;
         IsManual = false;
+        QualityStatus = candidate.QualityStatus;
         Revision = Guid.NewGuid();
         UpdatedAtUtc = now;
     }
@@ -74,6 +79,7 @@ public sealed class TranslationEntry : Entity<Guid>
         TranslatedText = translation.Trim();
         ExplanationJson = "{}";
         IsManual = true;
+        QualityStatus = "verified";
         Revision = Guid.NewGuid();
         UpdatedAtUtc = now;
     }

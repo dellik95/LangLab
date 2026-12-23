@@ -19,6 +19,10 @@ public sealed class ModuleOptionsTests
     [InlineData("Oidc:Google:ClientId", "missing-pair", "Google")]
     [InlineData("Privacy:Retention:BatchSize", "0", "Privacy")]
     [InlineData("Billing:MonthlyTokensPerAgent:Pro", "0", "Billing")]
+    [InlineData("Billing:MonthlyTranslationCharacters:Pro", "0", "Billing")]
+    [InlineData("Translation:MonthlyCharacterLimit", "0", "Translation")]
+    [InlineData("AI:SpeechAnalysis:Endpoint", "https://example.com/audio", "SpeechAnalysis")]
+    [InlineData("AI:SpeechAnalysis:TimeoutSeconds", "0", "SpeechAnalysis")]
     [InlineData("Media:LocalStoragePath", " ", "Media")]
     [InlineData("CatalogCache:SnapshotSeconds", "0", "Cache")]
     public async Task Active_invalid_options_fail_on_start_without_disclosing_credentials(string key, string value, string detail)
@@ -45,6 +49,11 @@ public sealed class ModuleOptionsTests
                 .UseSetting("Speech:Endpoint", "invalid").UseSetting("Billing:MonthlyTokensPerAgent:Pro", "1234"));
         var services = app.Services;
         Assert.False(services.GetRequiredService<IOptions<SpeechOptions>>().Value.IsConfigured);
+        var translations = services.GetRequiredService<TranslationLimits>();
+        Assert.Equal(5000, translations.ForPlan("free"));
+        Assert.Equal(50_000, translations.ForPlan("pro"));
+        Assert.Equal(150_000, translations.ForPlan("ultra"));
+        Assert.Equal(250_000, translations.ForPlan("team"));
         var limits = services.GetRequiredService<PlanTokenLimits>();
         Assert.Same(limits, services.GetRequiredService<IOptions<PlanTokenLimits>>().Value);
         Assert.Equal(0, limits.MonthlyTokensPerAgent("free"));

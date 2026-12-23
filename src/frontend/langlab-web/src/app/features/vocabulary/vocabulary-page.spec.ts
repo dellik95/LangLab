@@ -1,3 +1,4 @@
+import { I18nStore } from '../../core/i18n/i18n.store';
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { IDENTITY_ROLES, PLAN_CODES, SessionStore } from '../../core/session/session.store';
@@ -62,6 +63,31 @@ describe('VocabularyPage', () => {
       },
     ],
   };
+
+  it('reloads translations when only the active locale changes', async () => {
+    const locales: string[] = [];
+    const api = {
+      revision: () => 0,
+      getDictionary: ({ locale }: { locale: string }) => {
+        locales.push(locale);
+        return of(sampleDict);
+      },
+    };
+    TestBed.configureTestingModule({
+      imports: [VocabularyPage],
+      providers: [{ provide: VocabularyApiService, useValue: api }],
+    });
+    const i18n = TestBed.inject(I18nStore);
+    await i18n.setLocale('uk');
+    const fixture = TestBed.createComponent(VocabularyPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    await i18n.setLocale('en');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(locales).toEqual(['uk', 'en']);
+    await i18n.setLocale('uk');
+  });
 
   it('switches to SRS flashcards tab, flips with aria-pressed and shows FSRS-5 intervals', async () => {
     const apiStub = {

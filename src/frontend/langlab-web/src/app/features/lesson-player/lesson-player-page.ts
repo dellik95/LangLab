@@ -32,6 +32,7 @@ import { UiSpeakButton } from '../../shared/ui/speak-button/ui-speak-button';
 
 @Component({
   selector: 'll-lesson-player-page',
+  host: { '[attr.data-lesson-version]': 'lesson()?.lessonVersion' },
   imports: [
     LessonReader,
     LessonReport,

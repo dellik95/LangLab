@@ -24,16 +24,17 @@ public sealed class PersonalDictionaryRepository(ContentDbContext dbContext) : I
     public Task<IReadOnlyList<UserWord>> GetUserWordsAsync(
         Guid userId,
         LanguageCode targetLanguage,
+        string locale,
         CancellationToken cancellationToken = default) =>
-        VocabularyQueries.GetUserWordsAsync(dbContext, userId, targetLanguage, cancellationToken);
+        VocabularyQueries.GetUserWordsAsync(dbContext, userId, targetLanguage, locale, cancellationToken);
 
     public Task<UserWord?> FindUserWordByIdAsync(Guid userWordId, CancellationToken cancellationToken = default) =>
         VocabularyQueries.FindUserWordByIdAsync(dbContext, userWordId, cancellationToken);
 
-    public Task<UserWord?> FindUserWordByLexemeAsync(Guid userId, Guid lexemeId, CancellationToken cancellationToken = default) =>
+    public Task<UserWord?> FindUserWordByLexemeAsync(Guid userId, Guid lexemeId, string locale, CancellationToken cancellationToken = default) =>
         dbContext.UserWords
             .Include(w => w.ReviewState)
-            .SingleOrDefaultAsync(w => w.UserId == userId && w.LexemeId == lexemeId, cancellationToken);
+            .SingleOrDefaultAsync(w => w.UserId == userId && w.LexemeId == lexemeId && w.InstructionLocale == locale, cancellationToken);
 
     public Task AddUserWordAsync(UserWord word, CancellationToken cancellationToken = default)
     {

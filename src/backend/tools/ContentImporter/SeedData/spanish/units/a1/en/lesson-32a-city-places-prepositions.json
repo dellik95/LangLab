@@ -1,0 +1,682 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Systematically apply the 9 core A1 prepositions (<code>a</code>, <code>de</code>, <code>en</code>, <code>con</code>, <code>sin</code>, <code>desde</code>, <code>hasta</code>, <code>por</code>, <code>para</code>) to navigate Spanish cities accurately.",
+    "Clearly contrast range pairs in time and space: <code>de … a …</code> (usually without articles) vs. <code>desde … hasta …</code> (usually with articles), and omit indefinite articles after <code>sin</code>.",
+    "Name and recognize 23 essential city places and public services in Spain (from <code>plaza</code> and <code>museo</code> to <code>comisaría</code>, <code>oficina de correos</code>, and <code>semáforo</code>) with exact gender and es-ES pronunciation.",
+    "Describe your neighborhood, opening hours, and city walks in the Present Tense using <code>hay</code>, <code>estar</code>, <code>ir a</code>, and <code>pasear por</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "The 9 Core A1 Prepositions & 'de … a …' vs. 'desde … hasta …'",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Exploring downtown Valencia: urban landmarks and the 9 core A1 prepositions in action.",
+        "altText": "Sunny Spanish city square with street signs and urban services"
+      },
+      "notes": [
+        "Prepositions are short, invariable linking words that express direction, static location, origin, accompaniment, absence, boundaries in time and space, purpose, and cause. In this lesson we organize all 9 core A1 prepositions (<code>a</code>, <code>de</code>, <code>en</code>, <code>con</code>, <code>sin</code>, <code>desde</code>, <code>hasta</code>, <code>por</code>, <code>para</code>) into one clean system.",
+        "Keep the three main city spatial prepositions cleanly separated: <code>en</code> marks static location (<code>Estoy en el parque</code>, <code>Vivo en el centro</code>); <code>a</code> marks movement toward a destination (<code>Voy al parque</code>, <code>Voy a la biblioteca</code>); and <code>por</code> expresses strolling or moving 'around / through' an area (<code>Paseo por el parque</code>, <code>Hay una farmacia por aquí</code>). Never pair <code>ir</code> with <code>en</code> (<code>Voy en la biblioteca</code> is wrong—always say <code>Voy a la biblioteca</code>).",
+        "Remember the mandatory contractions and special pronoun forms: <code>a + el = al</code> (<code>Voy al hospital</code>) and <code>de + el = del</code> (<code>Cerca del puente</code>); no other prepositions contract (<code>en el parque</code>, <code>desde el centro</code>, <code>hasta el museo</code>, <code>por el barrio</code>). With <code>con</code>, use <code>conmigo</code> and <code>contigo</code>; after <code>sin</code>, Spanish normally drops the indefinite article <code>un / una</code>: <code>una calle sin coches</code>, <code>salgo sin paraguas</code> (never <code>sin un paraguas</code>!).",
+        "The golden pairing rule for time and space ranges: <code>de … a …</code> is normally used <mark>WITHOUT</mark> articles before days, clock hours, or compact ranges (<code>Abierto de lunes a viernes</code>, <code>Trabajo de nueve a cinco</code>, <code>Voy de Valencia a Madrid</code>). By contrast, <code>desde … hasta …</code> is normally used <strong>WITH</strong> articles (or possessives) to highlight exact start and end boundaries (<code>Abierto desde las nueve hasta las ocho</code>, <code>Camino desde el parque hasta la estación</code>). Never mix the two pairs (avoid <code>desde lunes a viernes</code> or <code>de las nueve hasta las ocho</code>!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Preposition",
+            "Core A1 Meanings",
+            "City Example (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "a (+ el = al)",
+              "destination, exact clock time",
+              "Voy al museo a las diez.",
+              "I'm going to the museum at ten."
+            ],
+            [
+              "de (+ el = del)",
+              "origin, possession, start of range",
+              "La parada de autobús está cerca del banco.",
+              "The bus stop is near the bank."
+            ],
+            [
+              "en",
+              "static location (where?), month / season",
+              "El hospital está en la avenida principal.",
+              "The hospital is on the main avenue."
+            ],
+            [
+              "con",
+              "with whom / with what (conmigo, contigo)",
+              "Es una ciudad con muchos puentes.",
+              "It is a city with many bridges."
+            ],
+            [
+              "sin",
+              "without (drop un/una)",
+              "Es una calle peatonal sin coches.",
+              "It is a pedestrian street without cars."
+            ],
+            [
+              "desde",
+              "explicit starting point in space or time",
+              "Camino desde la plaza hasta el parque.",
+              "I walk from the square to the park."
+            ],
+            [
+              "hasta",
+              "explicit endpoint ('until / as far as')",
+              "La biblioteca abre hasta las nueve.",
+              "The library is open until nine."
+            ],
+            [
+              "por",
+              "around / through (city) + reason, price, part of day",
+              "Paseamos por el centro por la tarde.",
+              "We stroll around downtown in the afternoon."
+            ],
+            [
+              "para",
+              "recipient, purpose, intended use, deadline",
+              "Compro una guía para mi viaje.",
+              "I'm buying a guidebook for my trip."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La oficina de correos abre de lunes a viernes, desde las ocho y media hasta las dos y media.",
+          "The post office is open from Monday to Friday, from 8:30 to 2:30.",
+          "",
+          "/la ofiˈθina ðe koˈreos ˈaβɾe ðe ˈlunes a ˈβjeɾnes ˈdezðe las ˈotʃo i ˈmeðja ˈasta las ˈdos i ˈmeðja/"
+        ],
+        [
+          "Los domingos paseo por el parque sin móvil y voy al cine con mis amigos.",
+          "On Sundays I walk around the park without my phone and go to the cinema with my friends.",
+          "",
+          "/los doˈmiŋɡos paˈseo poɾ el ˈpaɾke sim ˈmoβil i ˈβoj al ˈθine kom mis aˈmiɣos/"
+        ],
+        [
+          "Desde la estación hasta el puente hay solo diez minutos caminando.",
+          "From the station to the bridge it is only a ten-minute walk.",
+          "",
+          "/ˈdezðe la estaˈθjon ˈasta el ˈpwente aj ˈsolo ˈdjeθ miˈnutos kamiˈnando/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Three Preposition Pitfalls to Avoid",
+        "body": "1) Never use <code>en</code> for movement with <code>ir</code>—always say <code>Voy al banco</code>. 2) Never mix <code>de … a …</code> with <code>desde … hasta …</code>: use <code>de lunes a viernes</code> or <code>desde las nueve hasta las ocho</code>. 3) Drop <code>un/una</code> after <code>sin</code>: <code>sin paraguas</code>, <code>sin coches</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Vocabulary (1/2): City Spaces, Culture & Leisure (12 Words)",
+      "notes": [
+        "This first vocabulary group covers urban spaces, streets, and cultural or leisure spots. Learn each noun with its definite article and European Spanish (es-ES) IPA: notice interdental <code>/θ/</code> in <code>ciudad</code>, <code>centro</code>, <code>plaza</code>, and <code>cine</code>, and <code>/x/</code> in <code>gimnasio</code>.",
+        "Pay close attention to gender: <code>la calle</code>, <code>la avenida</code>, <code>la plaza</code>, and <code>la biblioteca</code> are feminine, whereas <code>el barrio</code>, <code>el parque</code>, <code>el museo</code>, <code>el gimnasio</code>, and <code>el cine</code> are masculine (giving <code>voy al gimnasio</code> and <code>voy al cine</code>, but <code>voy a la biblioteca</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la ciudad",
+              "city",
+              "f. noun",
+              "/θjuˈðað/",
+              "Valencia es una ciudad muy luminosa."
+            ],
+            [
+              "el pueblo",
+              "town, village",
+              "m. noun",
+              "/ˈpweβlo/",
+              "Mis abuelos viven en un pueblo tranquilo."
+            ],
+            [
+              "el barrio",
+              "neighborhood, district",
+              "m. noun",
+              "/ˈbarjo/",
+              "En mi barrio hay muchas tiendas."
+            ],
+            [
+              "el centro",
+              "city center, downtown",
+              "m. noun",
+              "/ˈθentɾo/",
+              "El museo está en el centro."
+            ],
+            [
+              "la plaza",
+              "square, plaza",
+              "f. noun",
+              "/ˈplaθa/",
+              "Quedo con Ana en la plaza del Ayuntamiento."
+            ],
+            [
+              "la calle",
+              "street",
+              "f. noun",
+              "/ˈkaʎe/",
+              "La farmacia está en esta calle."
+            ],
+            [
+              "la avenida",
+              "avenue",
+              "f. noun",
+              "/aβeˈniða/",
+              "Hay un banco grande en esta avenida."
+            ],
+            [
+              "el parque",
+              "park",
+              "m. noun",
+              "/ˈpaɾke/",
+              "Corro todos los días por el parque."
+            ],
+            [
+              "el museo",
+              "museum",
+              "m. noun",
+              "/muˈseo/",
+              "Visitamos el museo el domingo por la mañana."
+            ],
+            [
+              "la biblioteca",
+              "library",
+              "f. noun",
+              "/biβljoˈteka/",
+              "Estudio español en la biblioteca."
+            ],
+            [
+              "el gimnasio",
+              "gym",
+              "m. noun",
+              "/ximˈnasjo/",
+              "Voy al gimnasio tres veces por semana."
+            ],
+            [
+              "el cine",
+              "cinema, movie theater",
+              "m. noun",
+              "/ˈθine/",
+              "El cine está enfrente del parque."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Valencia's Jardín del Turia Park",
+        "body": "Valencia's famous Turia Park runs for nearly 9 kilometers through a diverted riverbed right across the city—the ideal place to <code>pasear por el parque</code> or go for a morning run."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Vocabulary (2/2): Public Services & Transport Infrastructure (11 Words)",
+      "notes": [
+        "This second group covers everyday public services (bank, pharmacy, hospital, police station, post office) and core urban transport hubs (station, airport, stop, car park, bridge, traffic light).",
+        "Watch out for noun gender on endings that do not follow <code>-o / -a</code>: <code>el puente</code> (bridge) and <code>el semáforo</code> (traffic light) are masculine, while <code>la estación</code> (station) and <code>la parada</code> (stop) are feminine."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el banco",
+              "bank (also: bench)",
+              "m. noun",
+              "/ˈbaŋko/",
+              "El banco abre de ocho y media a dos."
+            ],
+            [
+              "la farmacia",
+              "pharmacy, chemist",
+              "f. noun",
+              "/faɾˈmaθja/",
+              "Necesito ir a la farmacia ahora."
+            ],
+            [
+              "el hospital",
+              "hospital",
+              "m. noun",
+              "/ospiˈtal/",
+              "Mi prima trabaja en el hospital."
+            ],
+            [
+              "la comisaría",
+              "police station",
+              "f. noun",
+              "/komisaˈɾia/",
+              "La comisaría está detrás de la plaza."
+            ],
+            [
+              "la oficina de correos",
+              "post office",
+              "f. phrase",
+              "/ofiˈθina ðe koˈreos/",
+              "Envío una postal desde la oficina de correos."
+            ],
+            [
+              "la estación (de tren / autobuses)",
+              "station (train / bus)",
+              "f. noun",
+              "/estaˈθjon/",
+              "La estación está cerca del centro."
+            ],
+            [
+              "el aeropuerto",
+              "airport",
+              "m. noun",
+              "/aeɾoˈpweɾto/",
+              "El aeropuerto está lejos del centro."
+            ],
+            [
+              "la parada (de autobús / metro)",
+              "stop (bus / metro)",
+              "f. noun",
+              "/paˈɾaða/",
+              "La parada está enfrente del banco."
+            ],
+            [
+              "el aparcamiento (el parking)",
+              "car park, parking lot",
+              "m. noun",
+              "/apaɾkaˈmjento/",
+              "Hay un aparcamiento debajo de la plaza."
+            ],
+            [
+              "el puente",
+              "bridge",
+              "m. noun",
+              "/ˈpwente/",
+              "El puente del parque es muy antiguo."
+            ],
+            [
+              "el semáforo",
+              "traffic light",
+              "m. noun",
+              "/seˈmafoɾo/",
+              "La farmacia está al lado del semáforo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Two Meanings of 'el banco'",
+        "body": "In Spanish, <code>el banco</code> means both a financial 'bank' and a park 'bench'. Context always makes it clear: <code>El banco abre de ocho y media a dos</code> (bank) vs. <code>Descanso en un banco del parque</code> (park bench)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: A Day in Downtown Valencia",
+      "notes": [
+        "Olena and Pablo are chatting at a café near Valencia's Estación del Norte. Watch all 9 core A1 prepositions work together naturally: <code>al gimnasio</code> (destination), <code>en el centro</code> (static place), <code>por el parque</code> (strolling), <code>sin coches / sin móvil</code> (zero article), <code>para mi madre</code> (recipient), and <code>de nueve a cinco</code> (bare range) vs. <code>desde las cuatro hasta las ocho</code> (article range)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Pablo",
+          "target": "Olena, ¿qué tal tu nuevo barrio en Valencia? ¿Está lejos del centro?",
+          "translation": "Olena, how is your new neighborhood in Valencia? Is it far from downtown?",
+          "note": "Contraction <code>de + el = del</code> in <code>lejos del centro</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Me encanta! Está muy cerca de la estación y tiene calles bonitas sin coches y un parque enorme con muchos puentes.",
+          "translation": "I love it! It's very close to the station and has lovely car-free streets and a huge park with many bridges.",
+          "note": "<code>sin coches</code> without an article + <code>con muchos puentes</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¿Qué haces hoy por la tarde? ¿Vas al gimnasio?",
+          "translation": "What are you doing this afternoon? Are you going to the gym?",
+          "note": "Part of day <code>por la tarde</code> + destination <code>ir + al gimnasio</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "No, hoy no. Voy a la oficina de correos porque necesito enviar una tarjeta postal para mi madre. La oficina del centro abre de lunes a viernes hasta las dos y media, pero hay otra cerca de la estación que abre desde las cuatro hasta las ocho.",
+          "translation": "No, not today. I'm going to the post office because I need to send a postcard for my mom. The downtown office is open Monday to Friday until 2:30, though there's another one near the station open from 4:00 to 8:00.",
+          "note": "Contrast <code>de lunes a viernes</code> vs. <code>desde las cuatro hasta las ocho</code> + <code>para mi madre</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Qué práctico! ¿Y hay farmacia o banco por tu calle?",
+          "translation": "How convenient! And is there a pharmacy or a bank along your street?",
+          "note": "<code>por tu calle</code> — 'around / along your street'."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Sí, hay una farmacia enfrente del banco y una biblioteca municipal detrás del museo. También hay una comisaría cerca de la plaza principal.",
+          "translation": "Yes, there's a pharmacy opposite the bank and a municipal library behind the museum. There's also a police station near the main square.",
+          "note": "Recycling location prepositions with <code>del</code> / <code>de la</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Qué barrio tan completo. Yo hoy trabajo de nueve a cinco, pero mañana por la mañana podemos pasear por el parque sin móvil, desde la estación hasta el puente grande.",
+          "translation": "What a well-equipped neighborhood. Today I work from nine to five, but tomorrow morning we can stroll through the park without our phones, from the station to the big bridge.",
+          "note": "<code>de nueve a cinco</code> vs. <code>desde la estación hasta el puente</code> + <code>pasear por</code> + <code>sin móvil</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Vale, perfecto! Y luego vamos al cine o a tomar un café en la plaza.",
+          "translation": "Okay, perfect! And afterward we can go to the cinema or have coffee in the square.",
+          "note": "<code>ir al cine</code> (direction) vs. <code>en la plaza</code> (static location)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Opening Hours in Spain",
+        "body": "Smaller post offices and banks in Spain often open only in the morning (<code>de lunes a viernes, de ocho y media a dos y media</code>), whereas downtown pharmacies frequently run continuously <code>desde las nueve hasta las nueve</code> or even 24/7 (<code>farmacia 24 horas</code>)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la ciudad",
+      "el barrio",
+      "la oficina de correos",
+      "la comisaría",
+      "la farmacia",
+      "la biblioteca",
+      "la estación",
+      "el puente",
+      "el semáforo",
+      "de … a …",
+      "desde … hasta …",
+      "sin (+ Ø)"
+    ],
+    "gaps": [
+      {
+        "prompt": "Los martes voy ___ gimnasio después del trabajo. (a + el)",
+        "solution": "al",
+        "accepted": [
+          "al"
+        ],
+        "hint": "Movement verb <code>ir</code> + masculine singular noun <code>el gimnasio</code>.",
+        "explanation": "Direction after <code>ir</code> requires <code>a</code>, which contracts with <code>el</code> to <code>al</code>: <code>Voy al gimnasio</code>."
+      },
+      {
+        "prompt": "La biblioteca está abierta ___ las nueve hasta las ocho de la tarde.",
+        "solution": "desde",
+        "accepted": [
+          "desde"
+        ],
+        "hint": "Notice <code>hasta</code> and the article <code>las</code>—which preposition pairs with <code>hasta</code>?",
+        "explanation": "With articles before hours (<code>las nueve</code>, <code>las ocho</code>), use the matched pair <code>desde … hasta …</code>."
+      },
+      {
+        "prompt": "El banco abre ___ lunes a viernes por la mañana.",
+        "solution": "de",
+        "accepted": [
+          "de"
+        ],
+        "hint": "The sentence has <code>a viernes</code> with no articles—which preposition starts this pair?",
+        "explanation": "With bare days of the week (no articles), use the pair <code>de … a …</code>: <code>de lunes a viernes</code>."
+      },
+      {
+        "prompt": "Los domingos paseo ___ el parque con mis amigos.",
+        "solution": "por",
+        "accepted": [
+          "por"
+        ],
+        "hint": "Which preposition means strolling 'around / through' a park?",
+        "explanation": "Movement around or through a park or neighborhood uses <code>por</code>: <code>paseo por el parque</code>."
+      },
+      {
+        "prompt": "Es una calle peatonal muy tranquila, ___ coches.",
+        "solution": "sin",
+        "accepted": [
+          "sin"
+        ],
+        "hint": "Preposition of absence ('without').",
+        "explanation": "<code>sin</code> expresses absence and omits the indefinite article: <code>sin coches</code>."
+      },
+      {
+        "prompt": "Compro una tarjeta postal ___ mi madre en la oficina de correos.",
+        "solution": "para",
+        "accepted": [
+          "para"
+        ],
+        "hint": "Preposition for a recipient ('for whom').",
+        "explanation": "The recipient of a gift or postcard always takes <code>para</code>: <code>para mi madre</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "The post office is open from Monday to Friday.",
+        "solution": "La oficina de correos abre de lunes a viernes.",
+        "accepted": [
+          "La oficina de correos abre de lunes a viernes.",
+          "La oficina de correos está abierta de lunes a viernes."
+        ],
+        "hint": "Bare days of the week (no articles) take the pair <code>de … a …</code>.",
+        "explanation": "With bare days of the week, use <code>de … a …</code>: <code>abre de lunes a viernes</code>."
+      },
+      {
+        "prompt": "I walk around the park without my phone.",
+        "solution": "Paseo por el parque sin móvil.",
+        "accepted": [
+          "Paseo por el parque sin móvil.",
+          "Yo paseo por el parque sin móvil."
+        ],
+        "hint": "Strolling around an area uses <code>pasear por</code>; drop <code>un/una</code> after <code>sin</code>.",
+        "explanation": "Movement around a park uses <code>por</code> (<code>paseo por el parque</code>), and Spanish omits indefinite articles after <code>sin</code> (<code>sin móvil</code>)."
+      },
+      {
+        "prompt": "The pharmacy is open from nine until eight in the evening.",
+        "solution": "La farmacia está abierta desde las nueve hasta las ocho de la tarde.",
+        "accepted": [
+          "La farmacia está abierta desde las nueve hasta las ocho de la tarde.",
+          "La farmacia abre desde las nueve hasta las ocho de la tarde."
+        ],
+        "hint": "With clock hours preceded by <code>las</code>, use the pair <code>desde … hasta …</code>.",
+        "explanation": "Explicit time boundaries with articles take <code>desde … hasta …</code>: <code>desde las nueve hasta las ocho</code>."
+      },
+      {
+        "prompt": "The hospital is on the main avenue, near the bridge.",
+        "solution": "El hospital está en la avenida principal, cerca del puente.",
+        "accepted": [
+          "El hospital está en la avenida principal, cerca del puente."
+        ],
+        "hint": "Static location uses <code>en</code>; <code>cerca de + el = cerca del</code>.",
+        "explanation": "Use <code>estar en</code> for static location and contract <code>de + el</code> to <code>del</code> before masculine <code>el puente</code>."
+      },
+      {
+        "prompt": "In the afternoon I go to the cinema with my friends.",
+        "solution": "Por la tarde voy al cine con mis amigos.",
+        "accepted": [
+          "Por la tarde voy al cine con mis amigos.",
+          "Voy al cine con mis amigos por la tarde."
+        ],
+        "hint": "'In the afternoon' = <code>por la tarde</code>; destination = <code>ir al cine</code>.",
+        "explanation": "Part of day uses <code>por la tarde</code>, destination takes <code>al cine</code> (<code>a + el</code>), and accompaniment uses <code>con</code>."
+      },
+      {
+        "prompt": "From the station to the square it is ten minutes.",
+        "solution": "Desde la estación hasta la plaza hay diez minutos.",
+        "accepted": [
+          "Desde la estación hasta la plaza hay diez minutos."
+        ],
+        "hint": "Spatial boundaries with articles take <code>desde … hasta …</code>.",
+        "explanation": "Spatial boundaries with definite articles (<code>la estación</code>, <code>la plaza</code>) pair cleanly with <code>desde … hasta …</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "The 9 Core A1 Prepositions & Range Pairs",
+      "items": [
+        {
+          "term": "ir a (al) · estar en · pasear por",
+          "meaning": "go to (direction) · be in (static) · stroll around / through"
+        },
+        {
+          "term": "de … a …",
+          "meaning": "range usually without articles (de lunes a viernes, de nueve a cinco)"
+        },
+        {
+          "term": "desde … hasta …",
+          "meaning": "explicit range usually with articles (desde las nueve hasta las ocho, desde el parque hasta la estación)"
+        },
+        {
+          "term": "con (conmigo / contigo) · sin (+ Ø)",
+          "meaning": "with · without (drop un/una: sin coches, sin paraguas)"
+        },
+        {
+          "term": "por · para",
+          "meaning": "around/through, part of day, reason · recipient, purpose, intended use"
+        },
+        {
+          "term": "a + el = al · de + el = del",
+          "meaning": "the only two mandatory preposition + article contractions"
+        }
+      ]
+    },
+    {
+      "title": "23 City Places & Public Services",
+      "items": [
+        {
+          "term": "la ciudad · el pueblo · el barrio · el centro",
+          "meaning": "city · town/village · neighborhood · city center"
+        },
+        {
+          "term": "la plaza · la calle · la avenida",
+          "meaning": "square · street · avenue"
+        },
+        {
+          "term": "el parque · el museo · la biblioteca · el gimnasio · el cine",
+          "meaning": "park · museum · library · gym · cinema"
+        },
+        {
+          "term": "el banco · la farmacia · el hospital",
+          "meaning": "bank (also: bench) · pharmacy · hospital"
+        },
+        {
+          "term": "la comisaría · la oficina de correos",
+          "meaning": "police station · post office"
+        },
+        {
+          "term": "la estación · el aeropuerto · la parada · el aparcamiento",
+          "meaning": "station · airport · bus/metro stop · car park"
+        },
+        {
+          "term": "el puente · el semáforo",
+          "meaning": "bridge · traffic light (both masculine!)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Fill in the blanks: 'El banco abre ___ lunes ___ viernes.'",
+      "options": [
+        "desde / a",
+        "de / hasta",
+        "de / a",
+        "en / hasta"
+      ],
+      "answer": 2,
+      "why": "With bare days of the week (no articles), use the matched pair <code>de … a …</code> (<code>de lunes a viernes</code>) without mixing it with <code>desde … hasta …</code>."
+    },
+    {
+      "prompt": "Choose the correct option: 'La farmacia abre ___ las nueve ___ las ocho de la tarde.'",
+      "options": [
+        "de / hasta",
+        "desde / hasta",
+        "desde / a",
+        "a / hasta"
+      ],
+      "answer": 1,
+      "why": "When articles precede clock hours (<code>las nueve</code>, <code>las ocho</code>), use the matched pair <code>desde … hasta …</code>."
+    },
+    {
+      "prompt": "Fill in the blanks: 'Es un barrio muy tranquilo, ___ coches y ___ muchos árboles.'",
+      "options": [
+        "sin / con",
+        "con / sin",
+        "sin unos / con",
+        "sin los / por"
+      ],
+      "answer": 0,
+      "why": "A quiet neighborhood is without cars (<code>sin coches</code>—no indefinite article!) and with many trees (<code>con muchos árboles</code>)."
+    },
+    {
+      "prompt": "Where should you go in this situation: 'Necesito enviar una carta y una tarjeta postal a Ucrania'?",
+      "options": [
+        "a la comisaría",
+        "a la biblioteca",
+        "a la oficina de correos",
+        "al aparcamiento"
+      ],
+      "answer": 2,
+      "why": "Letters and postcards (<code>carta, tarjeta postal</code>) are sent at the post office—<code>la oficina de correos</code>."
+    },
+    {
+      "prompt": "Choose the grammatically flawless sentence:",
+      "options": [
+        "Los domingos paseo a el parque sin un móvil.",
+        "Los domingos paseo en el parque sin un móvil.",
+        "Los domingos paseo por el parque sin móvil.",
+        "Los domingos voy por el parque sin el móvil."
+      ],
+      "answer": 2,
+      "why": "Strolling around the park is <code>pasear por el parque</code>, and Spanish drops indefinite articles after <code>sin</code> (<code>sin móvil</code>)."
+    },
+    {
+      "prompt": "Which pair of sentences accurately contrasts direction of movement and static location?",
+      "options": [
+        "Voy en el hospital. / Mi prima trabaja al hospital.",
+        "Voy al hospital. / Mi prima trabaja en el hospital.",
+        "Voy a el hospital. / Mi prima trabaja en el hospital.",
+        "Voy por el hospital. / Mi prima trabaja a el hospital."
+      ],
+      "answer": 1,
+      "why": "Movement after <code>ir</code> requires the contraction <code>al</code> (<code>Voy al hospital</code>), whereas static location takes <code>en</code> (<code>trabaja en el hospital</code>)."
+    }
+  ],
+  "mission": {
+    "title": "My Neighborhood & Local Opening Hours",
+    "prompt": "<p>Write a connected description of your neighborhood or favorite city (6–8 sentences), then read it aloud. Be sure to include:</p><ol><li>your city and neighborhood plus at least 5 city places from this lesson using <code>hay</code> and <code>estar</code></li><li>at least 1 range with <code>de … a …</code> (without articles) and 1 range with <code>desde … hasta …</code> (with articles)</li><li>at least 1 sentence with <code>sin</code> dropping the indefinite article (e.g. <code>sin coches</code> or <code>sin móvil</code>)</li><li>1 sentence with destination <code>ir al / a la</code> and 1 sentence with <code>pasear por</code> and <code>para</code>.</li></ol><p>Stay strictly in the Present Tense (no imperative and no <code>ir a + infinitive</code>).</p>",
+    "criteria": [
+      "Included at least 5 city places with accurate gender and articles (including al / del contractions).",
+      "Used both range pairs accurately ('de … a …' without articles and 'desde … hasta …' with articles) without mixing them.",
+      "Used 'sin' without an indefinite article and clearly distinguished 'ir a', 'estar en', and 'pasear por'.",
+      "Kept all sentences strictly in the Present Tense with no unintroduced grammar."
+    ]
+  }
+}

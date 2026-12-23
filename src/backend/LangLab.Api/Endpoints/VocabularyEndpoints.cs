@@ -43,15 +43,4 @@ public static partial class VocabularyEndpoints
         MapAdminLexemes(app);
         return app;
     }
-
-    private static string ResolveLocale(HttpContext httpContext)
-    {
-        var header = httpContext.Request.Headers.AcceptLanguage.ToString();
-        if (header.StartsWith("en", StringComparison.OrdinalIgnoreCase))
-        {
-            return "en";
-        }
-
-        return "uk";
-    }
 }
