@@ -1,11 +1,11 @@
-import { Component, computed } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { HandbookPart } from './handbook-part';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { UiBadge } from '../badge/ui-badge';
 import { UiFlashcardDeck } from '../flashcard-deck/ui-flashcard-deck';
 import { UiSentenceBuilder } from '../sentence-builder/ui-sentence-builder';
 import { UiWordMatchGame } from '../word-match-game/ui-word-match-game';
-import type { MatchAttempt, SentenceAttempt, TrainerChange } from './handbook.models';
+import type { HandbookGamesConfig, MatchAttempt, SentenceAttempt, TrainerChange } from './handbook.models';
 
 @Component({
   selector: 'll-handbook-games',
@@ -14,10 +14,27 @@ import type { MatchAttempt, SentenceAttempt, TrainerChange } from './handbook.mo
   templateUrl: './handbook-games.html',
 })
 export class HandbookGames extends HandbookPart {
-  protected readonly flashcards = computed(() => this.context().model.flashcards);
-  protected readonly matchPairs = computed(() => this.context().model.matchPairs);
-  protected readonly sentenceBuilderItems = computed(() => this.context().model.sentences);
-  protected readonly hasGames = computed(() => this.context().model.hasPairs || !!this.sentenceBuilderItems().length);
+  readonly gamesConfig = input<HandbookGamesConfig | null>(null);
+  readonly variant = input<'tabs' | 'cards'>('cards');
+  readonly heading = input<string>('');
+  readonly builderMode = input(false);
+
+  protected readonly showFlashcards = computed(() => this.gamesConfig()?.showFlashcards !== false);
+  protected readonly showWordMatch = computed(() => this.gamesConfig()?.showWordMatch !== false);
+  protected readonly showSentenceBuilder = computed(() => this.gamesConfig()?.showSentenceBuilder !== false);
+
+  protected readonly flashcards = computed(() =>
+    this.showFlashcards() ? this.context().model.flashcards : [],
+  );
+  protected readonly matchPairs = computed(() =>
+    this.showWordMatch() ? this.context().model.matchPairs : [],
+  );
+  protected readonly sentenceBuilderItems = computed(() =>
+    this.showSentenceBuilder() ? this.context().model.sentences : [],
+  );
+  protected readonly hasGames = computed(
+    () => this.matchPairs().length >= 3 || this.sentenceBuilderItems().length > 0,
+  );
 
   protected markWordStudiedFromDeck(word: string): void {
     if (this.isWordStudied(word)) return;
@@ -31,13 +48,19 @@ export class HandbookGames extends HandbookPart {
   }
 
   protected onMatchAttempt(change: TrainerChange<MatchAttempt>): void {
-    this.updateState(prev => ({ ...prev, matchAttempt: change.attempt, matchGameDone: change.completed }),
-      'handbook-games', change.reset);
+    this.updateState(
+      (prev) => ({ ...prev, matchAttempt: change.attempt, matchGameDone: change.completed }),
+      'handbook-games',
+      change.reset,
+    );
   }
 
   protected onSentenceAttempt(change: TrainerChange<SentenceAttempt>): void {
-    this.updateState(prev => ({ ...prev, sentenceAttempt: change.attempt, sentenceGameDone: change.completed }),
-      'handbook-games', change.reset);
+    this.updateState(
+      (prev) => ({ ...prev, sentenceAttempt: change.attempt, sentenceGameDone: change.completed }),
+      'handbook-games',
+      change.reset,
+    );
   }
 
   protected readonly activeSpeakingText = computed(() =>

@@ -133,9 +133,10 @@ public static partial class LessonBlocksValidator
                 && schemaEl.ValueKind == JsonValueKind.String)
             {
                 var schema = schemaEl.GetString();
-                if (!string.Equals(schema, "langlab.handbook.v1", StringComparison.OrdinalIgnoreCase))
+                if (!string.Equals(schema, "langlab.lesson.v2", StringComparison.OrdinalIgnoreCase)
+                    && !string.Equals(schema, "langlab.handbook.v1", StringComparison.OrdinalIgnoreCase))
                 {
-                    return $"Unsupported handbook schema '{schema}'. Expected 'langlab.handbook.v1'.";
+                    return $"Unsupported handbook schema '{schema}'. Expected 'langlab.lesson.v2' or 'langlab.handbook.v1'.";
                 }
             }
 

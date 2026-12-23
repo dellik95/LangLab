@@ -159,6 +159,37 @@ public sealed class CourseStudioTests
         Assert.Contains("Unsupported block kind", invalidErr);
     }
 
+    [Fact]
+    public async Task LessonBlocksValidator_AcceptsLessonV2SchemaAndPageBuilderBlockKinds()
+    {
+        var v2Json = """
+        {
+          "schema": "langlab.lesson.v2",
+          "sections": [
+            {
+              "id": "s1",
+              "label": "01",
+              "title": "Interactive Lesson",
+              "description": "Page builder layout",
+              "layout": { "columns": 2, "spacing": "normal", "surface": "card" },
+              "blocks": [
+                { "id": "b1", "kind": "theory", "title": "Intro", "notes": ["Hola"], "layout": { "variant": "card", "colSpan": 1 }, "style": { "accent": "primary" } },
+                { "id": "b2", "kind": "practice", "title": "Drill", "notes": [], "practice": { "words": ["hola"], "gaps": [], "translations": [] } },
+                { "id": "b3", "kind": "quiz", "title": "Check", "notes": [], "quiz": [] },
+                { "id": "b4", "kind": "review-list", "title": "Checklist", "notes": [], "reviewList": { "title": "Words", "items": [] } },
+                { "id": "b5", "kind": "mission", "title": "Final Task", "notes": [], "mission": { "title": "Write", "prompt": "Say hi", "criteria": [] } },
+                { "id": "b6", "kind": "games", "title": "Games", "notes": [] },
+                { "id": "b7", "kind": "divider", "title": "", "notes": [] }
+              ]
+            }
+          ]
+        }
+        """;
+
+        var error = await LessonBlocksValidator.ValidateAsync(v2Json, null!);
+        Assert.Null(error);
+    }
+
     private static void WriteZipText(ZipArchive archive, string entryPath, string content)
     {
         var entry = archive.CreateEntry(entryPath);

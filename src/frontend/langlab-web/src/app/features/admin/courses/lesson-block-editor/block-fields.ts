@@ -4,19 +4,31 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 import { HandbookCalloutTone } from '../../../../shared/ui/lesson-handbook/handbook.models';
 import {
   UiButton,
+  UiCheckbox,
   UiField,
   UiIcon,
   UiInput,
   UiRichTextEditor,
   UiSelect,
   UiSelectOption,
+  UiTextarea,
 } from '../../../../shared/ui';
 import { EditableHandbookBlock } from './lesson-block-studio.helpers';
 import { BlockEditorStore } from './block-editor.store';
 
 @Component({
   selector: 'll-block-fields',
-  imports: [UiField, UiInput, UiButton, UiIcon, UiRichTextEditor, UiSelect, TranslatePipe],
+  imports: [
+    UiField,
+    UiInput,
+    UiButton,
+    UiCheckbox,
+    UiIcon,
+    UiRichTextEditor,
+    UiSelect,
+    UiTextarea,
+    TranslatePipe,
+  ],
   templateUrl: './block-fields.html',
 })
 export class BlockFields {
@@ -37,12 +49,29 @@ export class BlockFields {
     { value: 'video', label: this.i18n.translate('editor.video') },
   ]);
 
+  protected readonly isCompositeEligible = computed(() => {
+    const k = this.block().kind;
+    return (
+      k === 'theory' ||
+      k === 'vocabulary' ||
+      k === 'grammar-table' ||
+      k === 'dialogue' ||
+      k === 'callout' ||
+      k === 'media' ||
+      k === 'pronunciation' ||
+      k === 'custom'
+    );
+  });
+
   protected updateBlockTitle(value: string): void {
     this.store.editBlock(this.block().id, (block) => {
       block.title = value;
+      if (block.reviewList) block.reviewList.title = value;
+      if (block.mission) block.mission.title = value;
     });
   }
 
+  // Notes
   protected addBlockNote(): void {
     this.store.editBlock(this.block().id, (block) => {
       block.notes.push('');
@@ -87,8 +116,7 @@ export class BlockFields {
   // Dialogue
   protected addDialogueLine(): void {
     this.store.editBlock(this.block().id, (block) => {
-      const list = block.dialogue;
-      list.push({ speaker: '', target: '', translation: '', note: '' });
+      block.dialogue.push({ speaker: '', target: '', translation: '', note: '' });
     });
   }
 
@@ -150,6 +178,12 @@ export class BlockFields {
     });
   }
 
+  protected removeMedia(): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.media = null;
+    });
+  }
+
   // Tables
   protected addTable(): void {
     this.store.editBlock(this.block().id, (block) => {
@@ -165,6 +199,12 @@ export class BlockFields {
           ],
         ],
       });
+    });
+  }
+
+  protected removeTable(tIdx: number): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.tables.splice(tIdx, 1);
     });
   }
 
@@ -198,6 +238,172 @@ export class BlockFields {
   protected removeTableRow(tIdx: number, rIdx: number): void {
     this.store.editBlock(this.block().id, (block) => {
       block.tables[tIdx].rows.splice(rIdx, 1);
+    });
+  }
+
+  // Alphabet Letters
+  protected addLetter(): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.letters.push({ letter: '', name: '', word: '', translation: '', note: '' });
+    });
+  }
+
+  protected updateLetter(
+    lIdx: number,
+    field: 'letter' | 'name' | 'word' | 'translation' | 'note',
+    value: string,
+  ): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.letters[lIdx][field] = value;
+    });
+  }
+
+  protected removeLetter(lIdx: number): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.letters.splice(lIdx, 1);
+    });
+  }
+
+  // Games Config
+  protected updateGamesToggle(
+    field: 'showFlashcards' | 'showWordMatch' | 'showSentenceBuilder',
+    checked: boolean,
+  ): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.games ??= { showFlashcards: true, showWordMatch: true, showSentenceBuilder: true };
+      block.games[field] = checked;
+    });
+  }
+
+  // Practice
+  protected updatePracticeWords(csv: string): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.practice ??= { words: [], gaps: [], translations: [] };
+      block.practice.words = csv
+        .split(',')
+        .map((w) => w.trim())
+        .filter(Boolean);
+    });
+  }
+
+  protected addGap(): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.practice ??= { words: [], gaps: [], translations: [] };
+      block.practice.gaps.push({ prompt: '', solution: '' });
+    });
+  }
+
+  protected updateGap(idx: number, field: 'prompt' | 'solution', value: string): void {
+    this.store.editBlock(this.block().id, (block) => {
+      if (block.practice?.gaps[idx]) block.practice.gaps[idx][field] = value;
+    });
+  }
+
+  protected removeGap(idx: number): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.practice?.gaps.splice(idx, 1);
+    });
+  }
+
+  protected addTranslationEx(): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.practice ??= { words: [], gaps: [], translations: [] };
+      block.practice.translations.push({ prompt: '', solution: '' });
+    });
+  }
+
+  protected updateTranslationEx(idx: number, field: 'prompt' | 'solution', value: string): void {
+    this.store.editBlock(this.block().id, (block) => {
+      if (block.practice?.translations[idx]) block.practice.translations[idx][field] = value;
+    });
+  }
+
+  protected removeTranslationEx(idx: number): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.practice?.translations.splice(idx, 1);
+    });
+  }
+
+  // Quiz
+  protected addQuizQuestion(): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.quiz.push({ prompt: '', options: ['', '', ''], answer: 0, why: '' });
+    });
+  }
+
+  protected updateQuizField(idx: number, field: 'prompt' | 'why', value: string): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.quiz[idx][field] = value;
+    });
+  }
+
+  protected updateQuizOption(qIdx: number, oIdx: number, value: string): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.quiz[qIdx].options[oIdx] = value;
+    });
+  }
+
+  protected updateQuizAnswer(qIdx: number, value: string): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.quiz[qIdx].answer = Number.parseInt(value, 10) || 0;
+    });
+  }
+
+  protected removeQuizQuestion(qIdx: number): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.quiz.splice(qIdx, 1);
+    });
+  }
+
+  protected quizAnswerOptions(options: readonly string[]): readonly UiSelectOption[] {
+    return options.map((opt, idx) => ({
+      value: String(idx),
+      label: `#${idx + 1}${opt.trim() ? ': ' + opt.trim() : ''}`,
+    }));
+  }
+
+  // Review List
+  protected addReviewItem(): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.reviewList ??= { title: block.title, items: [] };
+      block.reviewList.items.push({ term: '', meaning: '' });
+    });
+  }
+
+  protected updateReviewItem(idx: number, field: 'term' | 'meaning', value: string): void {
+    this.store.editBlock(this.block().id, (block) => {
+      if (block.reviewList?.items[idx]) block.reviewList.items[idx][field] = value;
+    });
+  }
+
+  protected removeReviewItem(idx: number): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.reviewList?.items.splice(idx, 1);
+    });
+  }
+
+  // Mission
+  protected updateMissionPrompt(value: string): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.mission ??= { title: block.title, prompt: '', criteria: [] };
+      block.mission.prompt = value;
+    });
+  }
+
+  protected updateMissionCriteria(raw: string): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.mission ??= { title: block.title, prompt: '', criteria: [] };
+      block.mission.criteria = raw
+        .split('\n')
+        .map((c) => c.trim())
+        .filter(Boolean);
+    });
+  }
+
+  // Divider
+  protected updateDividerLabel(value: string): void {
+    this.store.editBlock(this.block().id, (block) => {
+      block.divider = { label: value };
     });
   }
 }

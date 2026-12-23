@@ -1,0 +1,492 @@
+@let blk = block();
+@if (kind() === 'divider') {
+  <div class="py-2">
+    @if (variant() === 'spacer') {
+      <div class="h-6" [class.border-y]="builderMode()" [class.border-dashed]="builderMode()" [class.border-[var(--color-border)]]="builderMode()"></div>
+    } @else if (variant() === 'label' || blk.divider?.label || blk.title) {
+      <div class="flex items-center gap-3">
+        <span class="h-px flex-1 bg-[var(--color-border)]"></span>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[var(--color-text-muted)]">
+          {{ blk.divider?.label || blk.title || '•••' }}
+        </span>
+        <span class="h-px flex-1 bg-[var(--color-border)]"></span>
+      </div>
+    } @else {
+      <hr class="border-t border-[var(--color-border)]" />
+    }
+  </div>
+} @else {
+  <div [class]="wrapperClass()">
+    @if (builderMode() && isHiddenForStudents()) {
+      <div class="flex items-center gap-1.5">
+        <ll-badge tone="warning">{{ 'builder.hiddenInStudentBadge' | t }}</ll-badge>
+      </div>
+    }
+
+    <!-- Block Heading (skip auto heading for self-titled exercise blocks unless explicitly customized) -->
+    @if (
+      showTitle() &&
+      kind() !== 'quiz' &&
+      kind() !== 'practice' &&
+      kind() !== 'review-list' &&
+      kind() !== 'mission' &&
+      kind() !== 'games' &&
+      (builderMode() || (blk.title && blk.title !== sectionTitle()))
+    ) {
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0 flex-1" [class.justify-center]="layout()?.align === 'center'">
+          @if (customIcon(); as iconName) {
+            <ll-icon [name]="iconName" [size]="16" [class]="accentTextClass() + ' shrink-0'" />
+          } @else {
+            <span class="inline-block h-2 w-2 rounded-full shrink-0" [class]="accentDotClass()" aria-hidden="true"></span>
+          }
+
+          @if (builderMode()) {
+            <input
+              type="text"
+              [value]="blk.title"
+              (input)="titleChange.emit($any($event.target).value)"
+              (click)="$event.stopPropagation()"
+              [placeholder]="'studio.untitledBlock' | t"
+              [attr.aria-label]="'studio.blockTitleLabel' | t"
+              class="min-w-0 flex-1 bg-transparent text-base sm:text-lg font-bold text-[var(--color-text-primary)] rounded-md px-1 -mx-1 hover:bg-[var(--color-surface-canvas)]/70 focus:bg-[var(--color-surface-card)] focus:outline-2 focus:outline-[var(--color-primary)] transition-colors"
+            />
+          } @else {
+            <h3 class="text-base sm:text-lg font-bold text-[var(--color-text-primary)] min-w-0">
+              {{ blk.title }}
+            </h3>
+          }
+        </div>
+
+        @if (isCollapsible()) {
+          <button
+            type="button"
+            (click)="collapsed.set(!collapsed())"
+            [attr.aria-expanded]="!collapsed()"
+            class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-xs text-[var(--color-text-secondary)] hover:border-[var(--color-primary)] cursor-pointer transition-transform"
+            [class.rotate-180]="collapsed()"
+          >
+            ▾
+          </button>
+        }
+      </div>
+    }
+
+    @if (!collapsed()) {
+      <!-- Media Split Layout (split-left / split-right) -->
+      @if (blk.media?.url && (variant() === 'split-left' || variant() === 'split-right')) {
+        @let media = blk.media!;
+        <div class="grid gap-4 md:grid-cols-2 items-center">
+          <figure
+            class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] overflow-hidden"
+            [class.md:order-2]="variant() === 'split-right'"
+          >
+            @if (media.mediaKind === 'image') {
+              <img [src]="media.url" [alt]="media.altText || media.caption || blk.title" loading="lazy" decoding="async" class="w-full max-h-72 object-cover" />
+            } @else if (media.mediaKind === 'audio') {
+              <div class="p-4 flex items-center gap-3">
+                <ll-icon name="play" [size]="18" class="text-[var(--color-primary)] shrink-0" />
+                <audio controls [src]="media.url" class="w-full h-10"></audio>
+              </div>
+            } @else {
+              <div class="p-4 flex items-center justify-between gap-3">
+                <span class="text-sm font-semibold">{{ media.caption || blk.title }}</span>
+                <a [href]="media.url" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl bg-[var(--color-primary)] px-3 py-1.5 text-xs font-bold text-white">
+                  <ll-icon name="external-link" [size]="13" />
+                  {{ 'controls.open' | t }}
+                </a>
+              </div>
+            }
+            @if (media.caption) {
+              <figcaption class="px-4 py-2 text-xs text-[var(--color-text-secondary)] border-t border-[var(--color-border)]">{{ media.caption }}</figcaption>
+            }
+          </figure>
+
+          <div class="space-y-3 text-left">
+            @for (note of blk.notes; track $index) {
+              <div class="text-sm leading-relaxed text-[var(--color-text-primary)]">
+                <ll-rich-text [content]="note" />
+              </div>
+            }
+          </div>
+        </div>
+      } @else {
+        <!-- Theory / Notes -->
+        @if (blk.notes.length > 0) {
+          @if (variant() === 'minimal') {
+            <div class="space-y-2 text-sm leading-relaxed text-[var(--color-text-primary)]">
+              @for (note of blk.notes; track $index) {
+                <ll-rich-text [content]="note" />
+              }
+            </div>
+          } @else if (variant() === 'two-column') {
+            <div class="grid gap-3 md:grid-cols-2">
+              @for (note of blk.notes; track $index) {
+                <div class="rounded-2xl border border-[var(--color-primary)]/20 bg-[var(--color-pastel-lavender)] px-4 py-3.5 text-sm leading-relaxed text-[var(--color-text-primary)]">
+                  <ll-rich-text [content]="note" />
+                </div>
+              }
+            </div>
+          } @else {
+            <div class="rounded-2xl px-4 py-3.5 text-sm leading-relaxed border bg-[var(--color-pastel-lavender)] border-[var(--color-primary)]/20 text-left">
+              <div class="flex items-start gap-2.5">
+                <ll-icon [name]="customIcon() ?? 'book-open'" [size]="17" [class]="accentTextClass() + ' mt-0.5 shrink-0'" />
+                <div class="space-y-2.5 min-w-0 flex-1 text-[var(--color-text-primary)]">
+                  @for (note of blk.notes; track $index) {
+                    <ll-rich-text [content]="note" />
+                  }
+                </div>
+              </div>
+            </div>
+          }
+        }
+
+        <!-- Media (top / banner) -->
+        @if (blk.media; as media) {
+          @if (media.url) {
+            <figure class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] overflow-hidden">
+              @if (media.mediaKind === 'image') {
+                <img
+                  [src]="media.url"
+                  [alt]="media.altText || media.caption || blk.title"
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full object-cover"
+                  [class]="variant() === 'banner' ? 'max-h-56' : 'max-h-80'"
+                />
+              } @else if (media.mediaKind === 'audio') {
+                <div class="p-4 flex items-center gap-3">
+                  <ll-icon name="play" [size]="18" class="text-[var(--color-primary)] shrink-0" />
+                  <audio controls [src]="media.url" class="w-full h-10"></audio>
+                </div>
+              } @else {
+                <div class="p-4 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5 text-sm font-semibold text-[var(--color-text-primary)]">
+                    <ll-icon name="play" [size]="18" class="text-[var(--color-primary)]" />
+                    <span>{{ media.caption || blk.title }}</span>
+                  </div>
+                  <a
+                    [href]="media.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-xl bg-[var(--color-primary)] px-3 py-1.5 text-xs font-bold text-white"
+                  >
+                    <ll-icon name="external-link" [size]="13" />
+                    {{ 'controls.open' | t }}
+                  </a>
+                </div>
+              }
+              @if (media.caption) {
+                <figcaption class="px-4 py-2.5 text-xs text-[var(--color-text-secondary)] border-t border-[var(--color-border)]">
+                  {{ media.caption }}
+                </figcaption>
+              }
+            </figure>
+          }
+        }
+      }
+
+      <!-- Callout / Tip / Culture / Warning / Grammar Box -->
+      @if (blk.callout; as callout) {
+        <div class="p-4 flex items-start gap-3 text-left" [class]="calloutClasses(callout.tone)">
+          <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-surface-card)]/90 text-[var(--color-primary)] shadow-2xs">
+            <ll-icon [name]="calloutIcon(callout.tone)" [size]="18" />
+          </span>
+          <div class="space-y-1 min-w-0 flex-1">
+            @if (callout.title) {
+              <div class="text-sm font-extrabold text-[var(--color-text-primary)]">{{ callout.title }}</div>
+            }
+            <div class="text-xs sm:text-sm text-[var(--color-text-secondary)] leading-relaxed">
+              <ll-rich-text [content]="callout.body" />
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- Interactive Dialogue / Roleplay Script -->
+      @if (blk.dialogue && blk.dialogue.length > 0) {
+        @if (variant() === 'script-list' || variant() === 'compact') {
+          <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] divide-y divide-[var(--color-border)] text-left">
+            @for (line of blk.dialogue; track $index) {
+              <div class="flex items-start justify-between gap-3" [class]="variant() === 'compact' ? 'px-3 py-2' : 'px-4 py-3'">
+                <div class="min-w-0 flex-1 space-y-0.5">
+                  <div class="flex flex-wrap items-baseline gap-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-[var(--color-primary)]">{{ line.speaker }}:</span>
+                    <span class="text-sm font-bold text-[var(--color-text-primary)]">
+                      @if (interactiveWords()) {
+                        <ll-interactive-text [text]="line.target" [targetLanguage]="targetLanguage()" [lessonId]="lessonId()" />
+                      } @else {
+                        {{ line.target }}
+                      }
+                    </span>
+                  </div>
+                  @if (showTranslations() && line.translation) {
+                    <p class="text-xs text-[var(--color-text-secondary)]">{{ line.translation }}</p>
+                  }
+                  @if (line.note) {
+                    <div class="text-[11px] italic text-[var(--color-primary)]">
+                      <ll-rich-text [content]="line.note" [inline]="true" />
+                    </div>
+                  }
+                </div>
+                @if (showAudio() && speechSupported() && line.target) {
+                  <button
+                    type="button"
+                    (click)="speak(line.target)"
+                    [attr.aria-pressed]="isSpeaking(line.target)"
+                    [attr.aria-label]="('lesson.listen' | t) + ': ' + line.target"
+                    class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] text-[var(--color-primary)] hover:bg-[var(--color-primary-soft)] cursor-pointer"
+                  >
+                    <ll-icon [name]="isSpeaking(line.target) ? 'square' : 'play'" [size]="11" />
+                  </button>
+                }
+              </div>
+            }
+          </div>
+        } @else {
+          <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-4 space-y-3 text-left">
+            @for (line of blk.dialogue; track $index; let dIdx = $index) {
+              <div class="flex items-start gap-3" [class]="dIdx % 2 === 1 ? 'flex-row-reverse text-right' : ''">
+                <span
+                  class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-extrabold"
+                  [class]="
+                    dIdx % 2 === 1
+                      ? 'bg-[var(--color-accent-warm-soft)] text-[var(--color-accent-warm-text)]'
+                      : 'bg-[var(--color-primary-soft)] text-[var(--color-primary)]'
+                  "
+                  [attr.title]="line.speaker"
+                >
+                  {{ speakerInitials(line.speaker) }}
+                </span>
+
+                <div
+                  class="max-w-[82%] rounded-2xl border px-4 py-3 space-y-1 shadow-2xs"
+                  [class]="
+                    dIdx % 2 === 1
+                      ? 'border-[var(--color-border)] bg-[var(--color-surface-card)]'
+                      : 'border-[var(--color-primary)]/20 bg-[var(--color-pastel-lavender)]'
+                  "
+                >
+                  <div
+                    class="flex items-center gap-2 text-[11px] font-bold text-[var(--color-text-secondary)]"
+                    [class]="dIdx % 2 === 1 ? 'justify-end' : 'justify-between'"
+                  >
+                    <span>{{ line.speaker }}</span>
+                    @if (showAudio() && speechSupported() && line.target) {
+                      <button
+                        type="button"
+                        (click)="speak(line.target)"
+                        [attr.aria-pressed]="isSpeaking(line.target)"
+                        [attr.aria-label]="('lesson.listen' | t) + ': ' + line.target"
+                        class="inline-flex h-6 w-6 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] text-[var(--color-primary)] hover:bg-[var(--color-primary-soft)] cursor-pointer"
+                      >
+                        <ll-icon [name]="isSpeaking(line.target) ? 'x' : 'play'" [size]="11" />
+                      </button>
+                    }
+                  </div>
+
+                  <div class="text-sm sm:text-base font-bold text-[var(--color-text-primary)]">
+                    @if (interactiveWords()) {
+                      <ll-interactive-text [text]="line.target" [targetLanguage]="targetLanguage()" [lessonId]="lessonId()" />
+                    } @else {
+                      {{ line.target }}
+                    }
+                  </div>
+                  @if (showTranslations() && line.translation) {
+                    <p class="text-xs text-[var(--color-text-secondary)]">{{ line.translation }}</p>
+                  }
+                  @if (line.note) {
+                    <div class="text-[11px] italic text-[var(--color-primary)] pt-0.5">
+                      <ll-rich-text [content]="line.note" [inline]="true" />
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        }
+      }
+
+      <!-- Grammar Tables -->
+      @if (blk.tables && blk.tables.length > 0) {
+        @for (tbl of blk.tables; track $index) {
+          @if (variant() === 'cards') {
+            <div class="grid gap-2.5 sm:grid-cols-2 text-left">
+              @for (row of tbl.rows; track $index) {
+                <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3.5 space-y-1.5">
+                  @for (cell of row; track $index; let cIdx = $index) {
+                    <div class="flex items-baseline justify-between gap-2 text-xs sm:text-sm">
+                      @if (tbl.headers[cIdx]) {
+                        <span class="font-bold uppercase tracking-wider text-[10px] text-[var(--color-text-muted)] shrink-0">{{ tbl.headers[cIdx] }}</span>
+                      }
+                      <span [class.font-bold]="cIdx === 0" [class.text-[var(--color-primary)]]="cIdx === 0">{{ cell }}</span>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          } @else {
+            <div class="overflow-x-auto max-w-full rounded-2xl border border-[var(--color-border)] text-left">
+              <table class="w-full text-left text-sm border-collapse">
+                <caption class="sr-only">{{ blk.title || sectionTitle() }}</caption>
+                @if (tbl.headers && tbl.headers.length > 0) {
+                  <thead class="bg-[var(--color-surface-canvas)] text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)] border-b border-[var(--color-border)]">
+                    <tr>
+                      @for (head of tbl.headers; track $index) {
+                        <th scope="col" [class]="variant() === 'compact' ? 'px-2.5 py-2 whitespace-nowrap' : 'px-3.5 py-3 whitespace-nowrap'">{{ head }}</th>
+                      }
+                    </tr>
+                  </thead>
+                }
+                <tbody class="divide-y divide-[var(--color-border)] bg-[var(--color-surface-card)]">
+                  @for (row of tbl.rows; track $index; let rIdx = $index) {
+                    <tr class="hover:bg-[var(--color-surface-canvas)]/60" [class.bg-[var(--color-surface-canvas)]/35]="variant() !== 'compact' && rIdx % 2 === 1">
+                      @for (cell of row; track $index; let cIdx = $index) {
+                        <td
+                          class="align-middle break-normal"
+                          [class]="variant() === 'compact' ? 'px-2.5 py-1.5 text-xs' : 'px-3.5 py-2.5'"
+                          [class.font-bold]="cIdx === 0"
+                          [class.text-[var(--color-primary)]]="cIdx === 0"
+                          [class.whitespace-nowrap]="cIdx === 0 && cell.length <= 24"
+                        >
+                          @if (readingText(cell, tbl, cIdx); as term) {
+                            <div class="flex items-center justify-between gap-2" [class.whitespace-nowrap]="cell.length <= 28">
+                              <span class="break-normal">
+                                @if (interactiveWords()) {
+                                  <ll-interactive-text [text]="term" [targetLanguage]="targetLanguage()" [lessonId]="lessonId()" />
+                                } @else {
+                                  {{ term }}
+                                }{{ cell.slice(cell.indexOf(term) + term.length) }}
+                              </span>
+                              @if (showAudio() && speechSupported()) {
+                                <button
+                                  type="button"
+                                  (click)="speak(term)"
+                                  [attr.aria-pressed]="isSpeaking(term)"
+                                  [attr.aria-label]="isSpeaking(term) ? ('lesson.stopAudio' | t) : (('lesson.listen' | t) + ': ' + term)"
+                                  class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-colors cursor-pointer"
+                                  [class.border-[var(--color-danger)]/50]="isSpeaking(term)"
+                                  [class.bg-[var(--color-danger-soft)]]="isSpeaking(term)"
+                                  [class.text-[var(--color-danger)]]="isSpeaking(term)"
+                                  [class.border-[var(--color-border)]]="!isSpeaking(term)"
+                                  [class.bg-[var(--color-surface-canvas)]]="!isSpeaking(term)"
+                                  [class.text-[var(--color-text-secondary)]]="!isSpeaking(term)"
+                                  [class.hover:bg-[var(--color-primary-soft)]]="!isSpeaking(term)"
+                                  [class.hover:text-[var(--color-primary)]]="!isSpeaking(term)"
+                                >
+                                  <ll-icon [name]="isSpeaking(term) ? 'square' : 'volume'" [size]="13" />
+                                </button>
+                              }
+                            </div>
+                          } @else {
+                            {{ cell }}
+                          }
+                        </td>
+                      }
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        }
+      }
+
+      <!-- Vocabulary / Examples -->
+      @if (blk.examples && blk.examples.length > 0) {
+        <ll-handbook-examples
+          [context]="context()"
+          [examples]="blk.examples"
+          [sectionId]="sectionId()"
+          [variant]="examplesVariant()"
+          [showPhoneticsOverride]="behavior()?.showPhonetics"
+          [showTranslations]="showTranslations()"
+          [revealTranslationsOnClick]="revealTranslations()"
+          [showAudio]="showAudio()"
+          [interactiveWords]="interactiveWords()"
+          (action)="action.emit($event)"
+        />
+      }
+
+      <!-- Alphabet Explorer Block -->
+      @if (blk.letters && blk.letters.length > 0) {
+        <ll-handbook-alphabet
+          [context]="context()"
+          [letters]="blk.letters"
+          [variant]="alphabetVariant()"
+          [showAudio]="showAudio()"
+          [interactiveWords]="interactiveWords()"
+        />
+      }
+
+      <!-- Games Block -->
+      @if (kind() === 'games') {
+        <ll-handbook-games
+          [context]="context()"
+          [gamesConfig]="blk.games ?? null"
+          [variant]="gamesVariant()"
+          [heading]="blk.title"
+          [builderMode]="builderMode()"
+          (action)="action.emit($event)"
+        />
+      }
+
+      <!-- Practice Suite Block -->
+      @if (kind() === 'practice' && blk.practice; as practice) {
+        <ll-handbook-practice
+          [context]="context()"
+          [practice]="practice"
+          [gapOffset]="offsets().gapOffset"
+          [translationOffset]="offsets().translationOffset"
+          [variant]="practiceVariant()"
+          [showAudio]="showAudio()"
+          [heading]="blk.title"
+          (action)="action.emit($event)"
+        />
+      }
+
+      <!-- Quiz Block -->
+      @if (kind() === 'quiz' && blk.quiz && blk.quiz.length > 0) {
+        <ll-handbook-quiz-block
+          [context]="context()"
+          [questions]="blk.quiz"
+          [questionOffset]="offsets().quizOffset"
+          [variant]="quizVariant()"
+          [heading]="blk.title"
+          (action)="action.emit($event)"
+        />
+      }
+
+      <!-- Review Checklist Block -->
+      @if (kind() === 'review-list' && blk.reviewList; as rl) {
+        <ll-handbook-review-list-block
+          [context]="context()"
+          [reviewList]="rl"
+          [listIndex]="offsets().reviewListIndex"
+          [variant]="reviewListVariant()"
+          [showAudio]="showAudio()"
+          [interactiveWords]="interactiveWords()"
+          (action)="action.emit($event)"
+        />
+      }
+
+      <!-- Mission Block -->
+      @if (kind() === 'mission' && blk.mission; as mission) {
+        <ll-handbook-mission-block
+          [context]="context()"
+          [mission]="mission"
+          [criteriaOffset]="offsets().missionCriteriaOffset"
+          [variant]="missionVariant()"
+          (action)="action.emit($event)"
+        />
+      }
+
+      <!-- Builder Mode Empty Block Placeholder -->
+      @if (builderMode() && !hasAnyContent()) {
+        <div class="rounded-xl border border-dashed border-[var(--color-border)] bg-[var(--color-surface-canvas)]/70 px-4 py-5 text-center text-xs text-[var(--color-text-muted)]">
+          {{ 'builder.emptyBlockPlaceholder' | t: { kind: kind() } }}
+        </div>
+      }
+    }
+  </div>
+}

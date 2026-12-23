@@ -1,65 +1,94 @@
 import { BlockEditorStore } from './block-editor.store';
-import { duplicateBlock, insertBlock, moveBlock } from './block-document';
+import { duplicateBlock, duplicateSection, insertBlock, insertBlocks, moveBlock } from './block-document';
+import { BUILT_IN_STARTER_TEMPLATES, createDefaultBlock } from './lesson-block-studio.helpers';
+import { LESSON_SCHEMA_V2 } from '../../../../shared/ui/lesson-handbook/handbook.models';
 
-const extension = { id: 'foreign', kind: 'interactive-map', title: 'Map', coordinates: [1, 2] };
-const legacy = JSON.stringify({
-  schema: 'legacy',
-  vendor: { data: 1 },
-  localizations: { uk: { location: 'Місто' } },
+const v1Seed = JSON.stringify({
+  schema: 'langlab.handbook.v1',
+  location: 'Madrid',
+  localizations: { uk: { location: 'Мадрид' } },
   sections: [
     {
-      id: 's',
+      id: 's1',
       title: 'First',
-      blocks: [{ id: 'intro', title: 'Original', notes: ['Text'] }, extension],
+      letters: [{ letter: 'A', name: 'a', word: 'amigo', translation: 'друг', note: '' }],
+      blocks: [{ id: 'intro', title: 'Original', notes: ['Text'] }],
     },
-    { id: 's', blocks: [{ id: 'intro', title: 'Two', notes: [] }] },
+    { id: 's1', title: 'Duplicate id', blocks: [{ id: 'intro', title: 'Two', notes: [] }] },
   ],
+  quiz: [{ prompt: 'Q1', options: ['A', 'B'], answer: 0, why: 'Because' }],
 });
 
-describe('BlockEditorStore', () => {
-  it('preserves older documents, extensions, translations and incomplete input on consecutive edits', () => {
+describe('BlockEditorStore (langlab.lesson.v2 Page Builder)', () => {
+  it('lifts v1 documents to v2 blocks, deduplicates ids, and supports undo/redo history', () => {
     const store = new BlockEditorStore();
-    store.load(legacy, '');
-    expect(store.contentJson()).toBe(legacy);
-    store.edit((doc) => doc.sections[0].blocks[0].notes.push(''));
-    store.edit((doc) => (doc.sections[0].blocks[0].title = 'New'));
-    expect(store.doc().sections[0].blocks[0].notes).toEqual(['Text', '']);
-    const data = JSON.parse(store.contentJson());
-    expect(data.sections[0].blocks[1]).toEqual(extension);
-    expect(data).toMatchObject({
-      schema: 'legacy',
-      vendor: { data: 1 },
-      localizations: { uk: { location: 'Місто' } },
+    store.load(v1Seed, '');
+    expect(store.invalid()).toBe(false);
+    expect(store.doc().schema).toBe(LESSON_SCHEMA_V2);
+
+    // Lifted alphabet block + quiz block + deduplicated section/block ids
+    const allBlocks = store.doc().sections.flatMap((s) => s.blocks);
+    expect(allBlocks.some((b) => b.kind === 'alphabet')).toBe(true);
+    expect(allBlocks.some((b) => b.kind === 'quiz')).toBe(true);
+    const ids = store.doc().sections.flatMap((s) => [s.id, ...s.blocks.map((b) => b.id)]);
+    expect(new Set(ids).size).toBe(ids.length);
+
+    // Edit block layout/style/behavior & verify undo/redo
+    const targetId = store.doc().sections[0].blocks[1].id;
+    store.editBlock(targetId, (b) => {
+      b.title = 'Updated Title';
+      b.layout.variant = 'two-column';
+      b.style.accent = 'warm';
+      b.behavior.collapsible = true;
     });
-    store.reset();
-    expect(store.contentJson()).toBe(legacy);
+    expect(store.canUndo()).toBe(true);
+    expect(store.doc().sections[0].blocks[1].title).toBe('Updated Title');
+    expect(store.doc().sections[0].blocks[1].layout.variant).toBe('two-column');
+    expect(store.doc().sections[0].blocks[1].style.accent).toBe('warm');
+    expect(store.doc().sections[0].blocks[1].behavior.collapsible).toBe(true);
+
+    store.undo();
+    expect(store.doc().sections[0].blocks[1].title).toBe('Original');
+    expect(store.canRedo()).toBe(true);
+
+    store.redo();
+    expect(store.doc().sections[0].blocks[1].title).toBe('Updated Title');
+
+    const serialized = JSON.parse(store.contentJson());
+    expect(serialized.schema).toBe(LESSON_SCHEMA_V2);
+    expect(serialized.localizations).toEqual({ uk: { location: 'Мадрид' } });
   });
 
-  it('follows the same selection after a move and never reuses ids for copies or templates', () => {
+  it('tracks selection across moves, duplicates, multi-block templates, and section copies', () => {
     const store = new BlockEditorStore();
-    store.load(legacy, '');
+    store.load(v1Seed, '');
+    const firstBlockId = store.doc().sections[0].blocks[0].id;
+    store.selectBlock(store.doc().sections[0].id, firstBlockId);
+
     store.edit((doc) => {
       moveBlock(doc, 0, 0, 1, 1);
-      const copy = duplicateBlock(doc, 1, 1, 'Another');
-      copy.notes.push('New');
-      insertBlock(doc, 1, { id: 'intro', title: 'Template', notes: [] });
+      duplicateBlock(doc, 1, 1, 'Copy');
+      insertBlock(doc, 1, createDefaultBlock('callout'), 0);
+      insertBlocks(doc, 0, BUILT_IN_STARTER_TEMPLATES[0].createBlocks());
+      duplicateSection(doc, 0, 'Section Copy');
     });
-    const sections = store.doc().sections;
-    expect(sections[1].blocks[1].notes).toEqual(['Text']);
-    expect(sections[1].blocks[1].id).toBe(store.selectedId());
-    const ids = sections.flatMap((s) => [s.id, ...s.blocks.map((b) => b.id)]);
+
+    const ids = store.doc().sections.flatMap((s) => [s.id, ...s.blocks.map((b) => b.id)]);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(sections[1].blocks.at(-1)?.title).toBe('Template');
+    expect(store.selectedId()).toBe(firstBlockId);
+    expect(store.selectedBlockLocation()?.block.id).toBe(firstBlockId);
   });
 
-  it('keeps malformed JSON visible and refuses to replace it with a blank document', () => {
+  it('flags malformed JSON safely without crashing and allows clean initialization', () => {
     const store = new BlockEditorStore();
-    store.load(legacy, '');
-    store.raw('{');
+    store.load('{', 'Fresh Lesson');
+    expect(store.invalid()).toBe(true);
     store.edit((doc) => doc.sections.pop());
     expect(store.invalid()).toBe(true);
-    expect(store.contentJson()).toBe('{');
-    store.raw(legacy);
+
+    store.initializeClean('Clean Start');
     expect(store.invalid()).toBe(false);
+    expect(store.doc().sections.length).toBe(1);
+    expect(store.doc().sections[0].title).toBe('Clean Start');
   });
 });

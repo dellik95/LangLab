@@ -35,14 +35,20 @@ export class BlockMedia {
   protected pickMediaAsset(asset: MediaAssetDto) {
     const id = this.store.mediaPickerTarget();
     if (!id) return;
-    this.store.editBlock(id, (block) => {
-      block.media = {
-        mediaKind: asset.kind === 'Audio' ? 'audio' : 'image',
-        url: asset.publicUrl,
-        caption: asset.altText || asset.fileName,
-        altText: asset.altText || asset.fileName,
-      };
-    });
+    if (id === '__hero__') {
+      this.store.edit((doc) => {
+        doc.heroImageUrl = asset.publicUrl;
+      });
+    } else {
+      this.store.editBlock(id, (block) => {
+        block.media = {
+          mediaKind: asset.kind === 'Audio' ? 'audio' : 'image',
+          url: asset.publicUrl,
+          caption: asset.altText || asset.fileName,
+          altText: asset.altText || asset.fileName,
+        };
+      });
+    }
     this.store.mediaPickerTarget.set(null);
   }
 }

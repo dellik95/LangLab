@@ -16,37 +16,50 @@
     </div>
   </div>
 
-
   <div class="grid gap-3 md:grid-cols-2">
-    @for (item of items(); track item.id ?? item; let idx = $index) {
-      @let correct = solved().includes(idx);
-      @let invalid = wrong().has(idx);
-      <div [id]="'handbook-' + (kind() === 'gaps' ? 'gap-' : 'translation-') + idx"
+    @for (item of items(); track item.id ?? $index; let idx = $index) {
+      @let gIdx = offset() + idx;
+      @let correct = solved().includes(gIdx);
+      @let invalid = wrong().has(gIdx);
+      <div
+        [id]="'handbook-' + (kind() === 'gaps' ? 'gap-' : 'translation-') + gIdx"
         class="scroll-mt-28 min-w-0 rounded-2xl border p-4 space-y-3"
         [class.border-[var(--color-success)]]="correct"
         [class.bg-[var(--color-success-soft)]/30]="correct"
         [class.border-[var(--color-danger)]]="invalid"
-        [class.border-[var(--color-border)]]="!correct && !invalid">
+        [class.border-[var(--color-border)]]="!correct && !invalid"
+      >
         <p class="text-sm font-semibold text-[var(--color-text-primary)]">
           {{ idx + 1 }}.
           @if (kind() === 'gaps') {
             <ll-interactive-text [text]="item.prompt" [targetLanguage]="targetLanguage()" [lessonId]="lessonId()" />
-          } @else { {{ item.prompt }} }
+          } @else {
+            {{ item.prompt }}
+          }
         </p>
-        <input type="text" [attr.lang]="targetLanguage()" spellcheck="false"
-          [value]="answers()[idx] ?? ''" (focus)="active.set(idx)"
-          (input)="change(idx, $any($event.target).value)" (keydown.enter)="check($event)"
+        <input
+          type="text"
+          [attr.lang]="targetLanguage()"
+          spellcheck="false"
+          [value]="answers()[gIdx] ?? ''"
+          (focus)="active.set(idx)"
+          (input)="change(idx, $any($event.target).value)"
+          (keydown.enter)="check($event)"
           [placeholder]="(kind() === 'gaps' ? 'lesson.answerPlaceholder' : 'lesson.translatePlaceholder') | t"
-          [attr.aria-label]="item.prompt" [attr.aria-invalid]="invalid"
+          [attr.aria-label]="item.prompt"
+          [attr.aria-invalid]="invalid"
           [attr.aria-describedby]="feedbackId(idx)"
-          class="w-full min-w-0 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm" />
+          class="w-full min-w-0 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
+        />
         <div [id]="feedbackId(idx)" class="text-xs space-y-1">
-          @if (correct || revealed().has(idx)) {
+          @if (correct || revealed().has(gIdx)) {
             <p class="font-bold" [class.text-[var(--color-success)]]="correct">
               {{ correct ? '✓' : '💡' }}
               <ll-interactive-text [text]="item.solution" [targetLanguage]="targetLanguage()" [lessonId]="lessonId()" />
             </p>
-            @if (item.explanation) { <ll-rich-text [content]="item.explanation" /> }
+            @if (item.explanation) {
+              <ll-rich-text [content]="item.explanation" />
+            }
           } @else {
             @if (invalid) {
               <div class="font-semibold text-[var(--color-danger)]">
@@ -57,8 +70,13 @@
                 }
               </div>
             }
-            <button type="button" class="font-bold text-[var(--color-primary)] hover:underline cursor-pointer"
-              (click)="reveal(idx)">{{ 'lesson.showSolution' | t }}</button>
+            <button
+              type="button"
+              class="font-bold text-[var(--color-primary)] hover:underline cursor-pointer"
+              (click)="reveal(idx)"
+            >
+              {{ 'lesson.showSolution' | t }}
+            </button>
           }
         </div>
       </div>
@@ -68,7 +86,7 @@
     <ll-button [disabled]="!canCheck()" (clicked)="check()">{{ 'lesson.checkAnswer' | t }}</ll-button>
     <p role="status" class="text-sm font-semibold">
       @if (checked()) {
-        {{ 'lesson.checkedCount' | t: { correct: solved().length, total: items().length, wrong: wrong().size } }}
+        {{ 'lesson.checkedCount' | t: { correct: solvedInBlockCount(), total: items().length, wrong: wrong().size } }}
       }
     </p>
   </div>

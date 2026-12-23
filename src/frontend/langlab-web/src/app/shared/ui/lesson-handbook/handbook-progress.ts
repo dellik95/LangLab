@@ -1,5 +1,15 @@
-import { handbookFlashcards, normalizeAnswer, type HandbookDocument, type HandbookPromptExercise,
-  type LessonProgressChangeEvent, type LessonProgressState } from './handbook.models';
+import {
+  detectBlockKind,
+  handbookFlashcards,
+  normalizeAnswer,
+  normalizeHandbookDocument,
+  type HandbookDocument,
+  type HandbookMission,
+  type HandbookPromptExercise,
+  type HandbookQuizQuestion,
+  type LessonProgressChangeEvent,
+  type LessonProgressState,
+} from './handbook.models';
 import type { SentenceBuilderItem } from '../sentence-builder/ui-sentence-builder';
 
 const PRACTICE_CREDIT_LIMIT = 6;
@@ -8,13 +18,24 @@ const MAX_PAIRS = 5;
 const MAX_SENTENCES = 3;
 const MIN_PAIRS = 3;
 
-export function prepareHandbook(hb: HandbookDocument) {
+export interface BlockExerciseOffsets {
+  readonly gapOffset: number;
+  readonly translationOffset: number;
+  readonly quizOffset: number;
+  readonly reviewListIndex: number;
+  readonly missionCriteriaOffset: number;
+}
+
+export function prepareHandbook(rawHb: HandbookDocument) {
+  const hb = normalizeHandbookDocument(rawHb);
   const flashcards = handbookFlashcards(hb);
-  const matchPairs = flashcards.filter(c => c.target.length <= 42 && c.translation.length <= 54)
-    .slice(0, MAX_PAIRS).map((c, idx) => ({ id: idx + 1, target: c.target, translation: c.translation }));
+  const matchPairs = flashcards
+    .filter((c) => c.target.length <= 42 && c.translation.length <= 54)
+    .slice(0, MAX_PAIRS)
+    .map((c, idx) => ({ id: idx + 1, target: c.target, translation: c.translation }));
+
   const candidates: SentenceBuilderItem[] = [];
   const seen = new Set<string>();
-
   const tryAdd = (prompt: string, sentence: string) => {
     const words = sentence.trim().split(/\s+/).filter((w) => w.length > 0);
     if (words.length < 3 || words.length > 7 || !prompt.trim()) return;
@@ -24,8 +45,49 @@ export function prepareHandbook(hb: HandbookDocument) {
     candidates.push({ prompt: prompt.trim(), sentence: sentence.trim() });
   };
 
-  for (const tr of hb.practice?.translations ?? []) {
-    tryAdd(tr.prompt, tr.solution);
+  const blockOffsets = new Map<string, BlockExerciseOffsets>();
+  const allGaps: HandbookPromptExercise[] = [];
+  const allTranslations: HandbookPromptExercise[] = [];
+  const allQuiz: HandbookQuizQuestion[] = [];
+  const allMissions: HandbookMission[] = [];
+  let reviewListCount = 0;
+  let missionCriteriaCount = 0;
+  let hasGamesBlock = false;
+  let gamesAllowMatch = true;
+  let gamesAllowSentence = true;
+
+  for (const sec of hb.sections) {
+    for (const blk of sec.blocks) {
+      if (blk.behavior?.hiddenInStudentView) continue;
+      const id = blk.id ?? '';
+      const kind = detectBlockKind(blk);
+      blockOffsets.set(id, {
+        gapOffset: allGaps.length,
+        translationOffset: allTranslations.length,
+        quizOffset: allQuiz.length,
+        reviewListIndex: reviewListCount,
+        missionCriteriaOffset: missionCriteriaCount,
+      });
+
+      if (kind === 'games') {
+        hasGamesBlock = true;
+        gamesAllowMatch = blk.games?.showWordMatch !== false;
+        gamesAllowSentence = blk.games?.showSentenceBuilder !== false;
+      } else if (kind === 'practice' && blk.practice) {
+        allGaps.push(...(blk.practice.gaps ?? []));
+        allTranslations.push(...(blk.practice.translations ?? []));
+        for (const tr of blk.practice.translations ?? []) {
+          tryAdd(tr.prompt, tr.solution);
+        }
+      } else if (kind === 'quiz' && blk.quiz) {
+        allQuiz.push(...blk.quiz);
+      } else if (kind === 'review-list' && blk.reviewList) {
+        reviewListCount++;
+      } else if (kind === 'mission' && blk.mission) {
+        allMissions.push(blk.mission);
+        missionCriteriaCount += blk.mission.criteria.length;
+      }
+    }
   }
 
   if (candidates.length < MAX_SENTENCES) {
@@ -34,42 +96,82 @@ export function prepareHandbook(hb: HandbookDocument) {
     }
   }
 
-  const sentences = candidates.slice(0, MAX_SENTENCES);
-  const hasPairs = matchPairs.length >= MIN_PAIRS;
-  const sectionIds = new Set(hb.sections.map(section => section.id));
-  const gaps = hb.practice?.gaps.length ?? 0;
-  const translations = hb.practice?.translations.length ?? 0;
-  const total = Math.max(1, sectionIds.size + Number(hasPairs) + Number(!!sentences.length) +
-    Math.min(gaps, PRACTICE_CREDIT_LIMIT) + Math.min(translations, PRACTICE_CREDIT_LIMIT) +
-    hb.quiz.length + Number(!!hb.mission));
-  return { hb, flashcards, matchPairs, sentences, hasPairs, sectionIds, gaps, translations, total };
+  const sentences = hasGamesBlock && gamesAllowSentence ? candidates.slice(0, MAX_SENTENCES) : [];
+  const hasPairs = hasGamesBlock && gamesAllowMatch && matchPairs.length >= MIN_PAIRS;
+  const sectionIds = new Set(
+    hb.sections
+      .filter((section) => section.layout?.surface !== 'flat' || section.title.trim().length > 0)
+      .map((section) => section.id),
+  );
+  const gaps = allGaps.length;
+  const translations = allTranslations.length;
+  const hasMission = allMissions.length > 0;
+  const total = Math.max(
+    1,
+    sectionIds.size +
+      Number(hasPairs) +
+      Number(!!sentences.length) +
+      Math.min(gaps, PRACTICE_CREDIT_LIMIT) +
+      Math.min(translations, PRACTICE_CREDIT_LIMIT) +
+      allQuiz.length +
+      Number(hasMission),
+  );
+
+  return {
+    hb,
+    flashcards,
+    matchPairs,
+    sentences,
+    hasPairs,
+    sectionIds,
+    gaps,
+    translations,
+    quiz: allQuiz,
+    hasMission,
+    blockOffsets,
+    total,
+  };
 }
 
 export type PreparedHandbook = ReturnType<typeof prepareHandbook>;
-export type HandbookAction = { kind: 'complete' } | {
-  kind: 'attempt' | 'reset';
-  anchor?: string;
-  update: (previous: LessonProgressState) => LessonProgressState;
-};
-export interface HandbookSession { state: LessonProgressState; completed: boolean }
+export type HandbookAction =
+  | { kind: 'complete' }
+  | {
+      kind: 'attempt' | 'reset';
+      anchor?: string;
+      update: (previous: LessonProgressState) => LessonProgressState;
+    };
+export interface HandbookSession {
+  state: LessonProgressState;
+  completed: boolean;
+}
 
 export function score(model: PreparedHandbook, { state, completed }: HandbookSession) {
-  const { hb, sectionIds, gaps, translations, total } = model;
-  const quiz = { answered: 0, correct: 0, total: hb.quiz.length };
-  hb.quiz.forEach((question, i) => {
+  const { sectionIds, gaps, translations, quiz: allQuiz, hasMission, total } = model;
+  const quiz = { answered: 0, correct: 0, total: allQuiz.length };
+  allQuiz.forEach((question, i) => {
     const answer = state.quizAnswers[i];
     if (answer === undefined || answer >= question.options.length) return;
     quiz.answered++;
     if (answer === question.answer) quiz.correct++;
   });
   const credit = (items: readonly number[], length: number) =>
-    Math.min(PRACTICE_CREDIT_LIMIT, items.filter(i => i < length).length);
-  let done = state.completedSections.filter(id => sectionIds.has(id)).length + quiz.answered +
-    credit(state.gapSolved, gaps) + credit(state.translationSolved, translations);
+    Math.min(PRACTICE_CREDIT_LIMIT, items.filter((i) => i < length).length);
+  let done =
+    state.completedSections.filter((id) => sectionIds.has(id)).length +
+    quiz.answered +
+    credit(state.gapSolved, gaps) +
+    credit(state.translationSolved, translations);
   if (model.hasPairs && state.matchGameDone) done++;
   if (model.sentences.length && state.sentenceGameDone) done++;
-  if (hb.mission && (state.missionText.trim().length >= MISSION_MIN_LENGTH || state.missionCriteria.length)) done++;
-  return { done, total, quiz, percent: completed ? 100 : Math.min(100, Math.round(done / total * 100)) };
+  if (hasMission && (state.missionText.trim().length >= MISSION_MIN_LENGTH || state.missionCriteria.length))
+    done++;
+  return {
+    done,
+    total,
+    quiz,
+    percent: completed ? 100 : Math.min(100, Math.round((done / total) * 100)),
+  };
 }
 
 export function findNextIncompleteExerciseAnchor(
@@ -77,68 +179,84 @@ export function findNextIncompleteExerciseAnchor(
   state: LessonProgressState,
   afterAnchor?: string | null,
 ): string | null {
-  const { hb } = model;
   const slots: Array<{ anchor: string; done: boolean }> = [];
+  const solvedGaps = new Set(state.gapSolved);
+  const solvedTr = new Set(state.translationSolved);
+  let missionAdded = false;
 
-  if (model.hasPairs) {
-    slots.push({ anchor: 'handbook-game-match', done: Boolean(state.matchGameDone) });
-  }
-  if (model.sentences.length > 0) {
-    slots.push({ anchor: 'handbook-game-sentence', done: Boolean(state.sentenceGameDone) });
-  }
-  if (model.gaps > 0) {
-    const solvedGaps = new Set(state.gapSolved);
-    for (let i = 0; i < model.gaps; i++) {
-      slots.push({ anchor: `handbook-gap-${i}`, done: solvedGaps.has(i) });
+  // Walk blocks in exact page order so "next exercise" follows the Canvas layout!
+  for (const sec of model.hb.sections) {
+    for (const blk of sec.blocks) {
+      if (blk.behavior?.hiddenInStudentView) continue;
+      const kind = detectBlockKind(blk);
+      const offsets = model.blockOffsets.get(blk.id ?? '');
+      if (kind === 'games') {
+        if (model.hasPairs) {
+          slots.push({ anchor: 'handbook-game-match', done: Boolean(state.matchGameDone) });
+        }
+        if (model.sentences.length > 0) {
+          slots.push({ anchor: 'handbook-game-sentence', done: Boolean(state.sentenceGameDone) });
+        }
+      } else if (kind === 'practice' && blk.practice && offsets) {
+        for (let i = 0; i < (blk.practice.gaps?.length ?? 0); i++) {
+          const idx = offsets.gapOffset + i;
+          slots.push({ anchor: `handbook-gap-${idx}`, done: solvedGaps.has(idx) });
+        }
+        for (let i = 0; i < (blk.practice.translations?.length ?? 0); i++) {
+          const idx = offsets.translationOffset + i;
+          slots.push({ anchor: `handbook-translation-${idx}`, done: solvedTr.has(idx) });
+        }
+      } else if (kind === 'quiz' && blk.quiz && offsets) {
+        for (let i = 0; i < blk.quiz.length; i++) {
+          const idx = offsets.quizOffset + i;
+          const answer = state.quizAnswers[idx];
+          const answered = answer !== undefined && answer < blk.quiz[i].options.length;
+          slots.push({ anchor: `handbook-quiz-${idx}`, done: answered });
+        }
+      } else if (kind === 'mission' && blk.mission && !missionAdded) {
+        missionAdded = true;
+        const missionDone =
+          state.missionText.trim().length >= MISSION_MIN_LENGTH || state.missionCriteria.length > 0;
+        slots.push({ anchor: 'handbook-mission', done: missionDone });
+      }
     }
-  }
-  if (model.translations > 0) {
-    const solvedTr = new Set(state.translationSolved);
-    for (let i = 0; i < model.translations; i++) {
-      slots.push({ anchor: `handbook-translation-${i}`, done: solvedTr.has(i) });
-    }
-  }
-  for (let i = 0; i < hb.quiz.length; i++) {
-    const answer = state.quizAnswers[i];
-    const answered = answer !== undefined && answer < hb.quiz[i].options.length;
-    slots.push({ anchor: `handbook-quiz-${i}`, done: answered });
-  }
-  if (hb.mission) {
-    const missionDone = state.missionText.trim().length >= MISSION_MIN_LENGTH || state.missionCriteria.length > 0;
-    slots.push({ anchor: 'handbook-mission', done: missionDone });
   }
 
   if (afterAnchor) {
-    const currentIdx = slots.findIndex(slot => slot.anchor === afterAnchor);
+    const currentIdx = slots.findIndex((slot) => slot.anchor === afterAnchor);
     if (currentIdx >= 0) {
-      const nextAfter = slots.slice(currentIdx + 1).find(slot => !slot.done);
+      const nextAfter = slots.slice(currentIdx + 1).find((slot) => !slot.done);
       if (nextAfter) return nextAfter.anchor;
     } else if (afterAnchor === 'handbook-practice-gaps') {
-      const nextGap = slots.find(slot => !slot.done && slot.anchor.startsWith('handbook-gap-'));
+      const nextGap = slots.find((slot) => !slot.done && slot.anchor.startsWith('handbook-gap-'));
       if (nextGap) return nextGap.anchor;
       const firstAfterGaps = slots.find(
-        slot => !slot.done && !slot.anchor.startsWith('handbook-game-') && !slot.anchor.startsWith('handbook-gap-'),
+        (slot) =>
+          !slot.done && !slot.anchor.startsWith('handbook-game-') && !slot.anchor.startsWith('handbook-gap-'),
       );
       if (firstAfterGaps) return firstAfterGaps.anchor;
     } else if (afterAnchor === 'handbook-practice-translations') {
-      const nextTr = slots.find(slot => !slot.done && slot.anchor.startsWith('handbook-translation-'));
+      const nextTr = slots.find((slot) => !slot.done && slot.anchor.startsWith('handbook-translation-'));
       if (nextTr) return nextTr.anchor;
       const firstAfterTr = slots.find(
-        slot => !slot.done && (slot.anchor.startsWith('handbook-quiz-') || slot.anchor === 'handbook-mission'),
+        (slot) => !slot.done && (slot.anchor.startsWith('handbook-quiz-') || slot.anchor === 'handbook-mission'),
       );
       if (firstAfterTr) return firstAfterTr.anchor;
     }
   }
 
-  return slots.find(slot => !slot.done)?.anchor ?? null;
+  return slots.find((slot) => !slot.done)?.anchor ?? null;
 }
 
 export function transition(model: PreparedHandbook, previous: HandbookSession, action: HandbookAction) {
   const reset = action.kind === 'reset';
-  const next = action.kind === 'complete'
-    ? { ...previous.state, completedSections: [...model.sectionIds] } : action.update(previous.state);
+  const next =
+    action.kind === 'complete'
+      ? { ...previous.state, completedSections: [...model.sectionIds] }
+      : action.update(previous.state);
   const afterAnchor = action.kind === 'attempt' ? action.anchor : null;
-  const nextExerciseAnchor = action.kind === 'complete' ? null : findNextIncompleteExerciseAnchor(model, next, afterAnchor);
+  const nextExerciseAnchor =
+    action.kind === 'complete' ? null : findNextIncompleteExerciseAnchor(model, next, afterAnchor);
   const resolvedAnchor = reset
     ? (action.anchor ?? nextExerciseAnchor)
     : (nextExerciseAnchor ?? (action.kind !== 'complete' ? action.anchor : null));
@@ -147,20 +265,30 @@ export function transition(model: PreparedHandbook, previous: HandbookSession, a
   const percent = score(model, session).percent;
   session.completed ||= !reset && percent === 100;
   const event: LessonProgressChangeEvent = {
-    resetTrainer: reset, progressPercent: percent, isCompleted: session.completed,
-    stateJson: JSON.stringify(state), lastSectionId: state.lastAnchorId ?? null,
+    resetTrainer: reset,
+    progressPercent: percent,
+    isCompleted: session.completed,
+    stateJson: JSON.stringify(state),
+    lastSectionId: state.lastAnchorId ?? null,
   };
   return { session, event };
 }
 
-export function checkAnswers(items: readonly HandbookPromptExercise[], answers: Readonly<Record<string, string>>) {
+export function checkAnswers(
+  items: readonly HandbookPromptExercise[],
+  answers: Readonly<Record<string, string>>,
+  offset = 0,
+) {
   const solved: number[] = [];
   const wrong: number[] = [];
   items.forEach((item, index) => {
-    const answer = normalizeAnswer(answers[index] ?? '');
+    const globalIndex = offset + index;
+    const answer = normalizeAnswer(answers[globalIndex] ?? '');
     if (!answer) return;
-    const correct = [item.solution, ...item.accepted ?? []].some(value => normalizeAnswer(value) === answer);
-    (correct ? solved : wrong).push(index);
+    const correct = [item.solution, ...(item.accepted ?? [])].some(
+      (value) => normalizeAnswer(value) === answer,
+    );
+    (correct ? solved : wrong).push(globalIndex);
   });
   return { solved, wrong };
 }

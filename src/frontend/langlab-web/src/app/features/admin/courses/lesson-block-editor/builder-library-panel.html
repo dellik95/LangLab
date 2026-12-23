@@ -1,0 +1,273 @@
+<aside
+  class="flex flex-col h-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] shadow-2xs overflow-hidden"
+  [attr.aria-label]="'builder.libraryTitle' | t"
+>
+  <!-- Segmented Library Tabs -->
+  <div class="p-3 border-b border-[var(--color-border)] space-y-2.5 shrink-0">
+    <div
+      class="grid grid-cols-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-0.5 text-[11px] font-bold"
+      role="tablist"
+      [attr.aria-label]="'builder.libraryTitle' | t"
+    >
+      <button
+        type="button"
+        role="tab"
+        [attr.aria-selected]="store.leftTab() === 'components'"
+        (click)="store.leftTab.set('components')"
+        class="rounded-lg py-1.5 px-1 transition-colors cursor-pointer truncate"
+        [class]="
+          store.leftTab() === 'components'
+            ? 'bg-[var(--color-primary)] text-white shadow-2xs'
+            : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
+        "
+      >
+        {{ 'builder.tabComponents' | t }}
+      </button>
+      <button
+        type="button"
+        role="tab"
+        [attr.aria-selected]="store.leftTab() === 'templates'"
+        (click)="store.leftTab.set('templates')"
+        class="rounded-lg py-1.5 px-1 transition-colors cursor-pointer truncate"
+        [class]="
+          store.leftTab() === 'templates'
+            ? 'bg-[var(--color-primary)] text-white shadow-2xs'
+            : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
+        "
+      >
+        {{ 'builder.tabTemplates' | t }}
+      </button>
+      <button
+        type="button"
+        role="tab"
+        [attr.aria-selected]="store.leftTab() === 'outline'"
+        (click)="store.leftTab.set('outline')"
+        class="rounded-lg py-1.5 px-1 transition-colors cursor-pointer truncate"
+        [class]="
+          store.leftTab() === 'outline'
+            ? 'bg-[var(--color-primary)] text-white shadow-2xs'
+            : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
+        "
+      >
+        {{ 'builder.tabOutline' | t }}
+      </button>
+    </div>
+
+    @if (store.leftTab() !== 'outline') {
+      <ll-input
+        size="sm"
+        [value]="search()"
+        (valueChange)="search.set($event)"
+        [placeholder]="'builder.searchPlaceholder' | t"
+        [ariaLabel]="'builder.searchPlaceholder' | t"
+      />
+    }
+  </div>
+
+  <!-- Scrollable Library Body -->
+  <div class="flex-1 overflow-y-auto p-3 space-y-4">
+    <!-- TAB 1: COMPONENTS -->
+    @if (store.leftTab() === 'components') {
+      <div
+        id="studio-palette-list"
+        cdkDropList
+        [cdkDropListConnectedTo]="store.sectionDropListIds()"
+        [cdkDropListSortingDisabled]="true"
+        class="space-y-4"
+      >
+        @for (group of categorizedComponents(); track group.id) {
+          <div class="space-y-2">
+            <h3 class="px-1 text-[10px] font-extrabold uppercase tracking-wider text-[var(--color-text-muted)]">
+              {{ group.labelKey | t }}
+            </h3>
+            <div class="space-y-1.5">
+              @for (item of group.items; track item.kind) {
+                <button
+                  type="button"
+                  cdkDrag
+                  [cdkDragData]="dragDataForKind(item.kind)"
+                  (cdkDragStarted)="store.isDraggingFromLibrary.set(true)"
+                  (cdkDragEnded)="store.isDraggingFromLibrary.set(false)"
+                  (click)="insertKind.emit(item.kind)"
+                  class="group w-full flex items-center gap-2.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)]/70 px-2.5 py-2 text-left hover:border-[var(--color-primary)] hover:bg-[var(--color-surface-card)] hover:shadow-2xs transition-all cursor-grab active:cursor-grabbing"
+                >
+                  <span
+                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+                    [class]="item.toneClass"
+                  >
+                    <ll-icon [name]="item.icon" [size]="15" />
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-xs font-bold text-[var(--color-text-primary)] truncate">
+                      {{ item.labelKey | t }}
+                    </span>
+                    <span class="block text-[10px] text-[var(--color-text-muted)] truncate">
+                      {{ item.descKey | t }}
+                    </span>
+                  </span>
+                  <ll-icon
+                    name="grip-vertical"
+                    [size]="13"
+                    class="shrink-0 text-[var(--color-text-muted)] opacity-50 group-hover:opacity-100"
+                  />
+                </button>
+              }
+            </div>
+          </div>
+        } @empty {
+          <p class="py-8 text-center text-xs text-[var(--color-text-muted)]">
+            {{ 'common.noResults' | t }}
+          </p>
+        }
+      </div>
+    }
+
+    <!-- TAB 2: TEMPLATES (Starter + Custom Saved) -->
+    @if (store.leftTab() === 'templates') {
+      <div
+        id="studio-templates-list"
+        cdkDropList
+        [cdkDropListConnectedTo]="store.sectionDropListIds()"
+        [cdkDropListSortingDisabled]="true"
+        class="space-y-4"
+      >
+        <div class="space-y-2">
+          <h3 class="px-1 text-[10px] font-extrabold uppercase tracking-wider text-[var(--color-text-muted)]">
+            {{ 'builder.starterTemplates' | t }}
+          </h3>
+          @for (tpl of filteredStarters(); track tpl.id) {
+            <button
+              type="button"
+              cdkDrag
+              [cdkDragData]="dragDataForStarter(tpl)"
+              (cdkDragStarted)="store.isDraggingFromLibrary.set(true)"
+              (cdkDragEnded)="store.isDraggingFromLibrary.set(false)"
+              (click)="insertStarter.emit(tpl)"
+              class="group w-full flex items-start gap-2.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)]/70 px-3 py-2.5 text-left hover:border-[var(--color-primary)] hover:bg-[var(--color-surface-card)] transition-all cursor-grab active:cursor-grabbing"
+            >
+              <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]">
+                <ll-icon [name]="tpl.icon" [size]="15" />
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block text-xs font-bold text-[var(--color-text-primary)]">
+                  {{ tpl.labelKey | t }}
+                </span>
+                <span class="block text-[10px] text-[var(--color-text-muted)] leading-snug mt-0.5">
+                  {{ tpl.descKey | t }}
+                </span>
+              </span>
+            </button>
+          }
+        </div>
+
+        <div class="space-y-2 pt-2 border-t border-[var(--color-border)]">
+          <h3 class="px-1 text-[10px] font-extrabold uppercase tracking-wider text-[var(--color-text-muted)]">
+            {{ 'builder.savedTemplates' | t }}
+          </h3>
+          @if (customTemplates.error()) {
+            <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
+            <ll-button size="sm" (clicked)="customTemplates.reload()">{{ 'common.retry' | t }}</ll-button>
+          } @else if (customTemplates.isLoading()) {
+            <p role="status" class="text-xs text-[var(--color-text-muted)] py-3 text-center">
+              {{ 'common.loading' | t }}
+            </p>
+          } @else {
+            @for (tpl of filteredCustomTemplates(); track tpl.id) {
+              <div
+                cdkDrag
+                [cdkDragData]="dragDataForCustom(tpl)"
+                (cdkDragStarted)="store.isDraggingFromLibrary.set(true)"
+                (cdkDragEnded)="store.isDraggingFromLibrary.set(false)"
+                class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)]/70 p-2.5 space-y-2 hover:border-[var(--color-primary)] transition-colors cursor-grab"
+              >
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold text-[var(--color-text-primary)] truncate">{{ tpl.name }}</p>
+                    @if (tpl.description) {
+                      <p class="text-[10px] text-[var(--color-text-muted)] truncate">{{ tpl.description }}</p>
+                    }
+                  </div>
+                  <ll-badge tone="neutral">{{ tpl.category }}</ll-badge>
+                </div>
+                <div class="flex items-center justify-end gap-1">
+                  <ll-button size="sm" variant="primary" (clicked)="onInsertCustom(tpl)">
+                    <ll-icon name="plus" [size]="12" />
+                    {{ 'studio.insertTemplateBtn' | t }}
+                  </ll-button>
+                  <ll-button
+                    size="sm"
+                    variant="ghost"
+                    [disabled]="deletingId() === tpl.id"
+                    (clicked)="deleteCustomTemplate(tpl.id)"
+                    [ariaLabel]="'editor.remove' | t"
+                  >
+                    <ll-icon name="trash" [size]="12" />
+                  </ll-button>
+                </div>
+              </div>
+            } @empty {
+              <p class="py-4 text-center text-[11px] text-[var(--color-text-muted)]">
+                {{ 'studio.noCustomTemplates' | t }}
+              </p>
+            }
+          }
+        </div>
+      </div>
+    }
+
+    <!-- TAB 3: OUTLINE TREE -->
+    @if (store.leftTab() === 'outline') {
+      <nav [attr.aria-label]="'builder.tabOutline' | t" class="space-y-2 text-xs">
+        <button
+          type="button"
+          (click)="selectOutlineHeader()"
+          class="w-full flex items-center gap-2 rounded-xl px-2.5 py-2 font-bold text-left transition-colors cursor-pointer"
+          [class]="
+            store.selection().kind === 'header'
+              ? 'bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]'
+              : 'text-[var(--color-text-primary)] hover:bg-[var(--color-surface-canvas)]'
+          "
+        >
+          <ll-icon name="home" [size]="14" />
+          <span class="truncate">{{ 'builder.lessonHeader' | t }}</span>
+        </button>
+
+        @for (sec of store.doc().sections; track sec.id; let sIdx = $index) {
+          <div class="space-y-1">
+            <button
+              type="button"
+              (click)="selectOutlineSection(sec.id)"
+              class="w-full flex items-center gap-2 rounded-xl px-2.5 py-1.5 font-bold text-left transition-colors cursor-pointer"
+              [class]="
+                store.selection().kind === 'section' && store.selectedSectionLocation()?.section?.id === sec.id
+                  ? 'bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]'
+                  : 'text-[var(--color-text-primary)] hover:bg-[var(--color-surface-canvas)]'
+              "
+            >
+              <ll-badge tone="primary">S{{ sIdx + 1 }}</ll-badge>
+              <span class="truncate">{{ sec.title || ('editor.sectionName' | t: { index: sIdx + 1 }) }}</span>
+            </button>
+
+            <div class="pl-4 space-y-0.5 border-l border-[var(--color-border)] ml-3">
+              @for (blk of sec.blocks; track blk.id) {
+                <button
+                  type="button"
+                  (click)="selectOutlineBlock(sec.id, blk.id)"
+                  class="w-full flex items-center gap-2 rounded-lg px-2 py-1.5 text-left transition-colors cursor-pointer"
+                  [class]="
+                    store.selectedId() === blk.id
+                      ? 'bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)] font-bold'
+                      : 'text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-canvas)] hover:text-[var(--color-text-primary)]'
+                  "
+                >
+                  <ll-icon [name]="blockKindIcon(blk.kind)" [size]="13" class="shrink-0" />
+                  <span class="truncate">{{ blk.title || (blockKindLabelKey(blk.kind) | t) }}</span>
+                </button>
+              }
+            </div>
+          </div>
+        }
+      </nav>
+    }
+  </div>
+</aside>

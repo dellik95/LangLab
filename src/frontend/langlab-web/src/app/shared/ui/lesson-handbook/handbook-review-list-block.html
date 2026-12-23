@@ -1,0 +1,50 @@
+<div id="handbook-review" class="scroll-mt-24 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-4 space-y-3">
+  <h3 class="text-sm sm:text-base font-extrabold text-[var(--color-primary)] flex items-center gap-2">
+    <ll-icon name="file-text" [size]="16" />
+    <span>{{ reviewList().title || ('lesson.reviewChecklistsTitle' | t) }}</span>
+  </h3>
+  <ul [class]="variant() === 'two-column' ? 'grid gap-2.5 md:grid-cols-2' : 'space-y-2'">
+    @for (item of reviewList().items; track $index; let iIdx = $index) {
+      @let key = listIndex() + ':' + iIdx;
+      <li class="flex items-center justify-between gap-2 rounded-xl border border-[var(--color-border)]/70 bg-[var(--color-surface-card)] px-3 py-2">
+        <ll-checkbox
+          size="sm"
+          [checked]="isChecklistItemDone(key)"
+          (checkedChange)="toggleChecklistItem(key)"
+        >
+          <span
+            class="text-xs sm:text-sm"
+            [class.line-through]="isChecklistItemDone(key)"
+            [class.opacity-60]="isChecklistItemDone(key)"
+          >
+            <strong class="text-[var(--color-text-primary)]">
+              @if (interactiveWords()) {
+                <ll-interactive-text
+                  [text]="item.term"
+                  [targetLanguage]="targetLanguage()"
+                  [lessonId]="lessonId()"
+                />
+              } @else {
+                {{ item.term }}
+              }
+            </strong>
+            @if (item.meaning) {
+              <span class="text-[var(--color-text-secondary)]"> — {{ item.meaning }}</span>
+            }
+          </span>
+        </ll-checkbox>
+        @if (showAudio() && speechSupported()) {
+          <button
+            type="button"
+            (click)="speak(item.term)"
+            [attr.aria-pressed]="isSpeaking(item.term)"
+            [attr.aria-label]="('lesson.listen' | t) + ': ' + item.term"
+            class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] hover:bg-[var(--color-primary-soft)] cursor-pointer transition-colors"
+          >
+            <ll-icon [name]="isSpeaking(item.term) ? 'square' : 'volume'" [size]="12" />
+          </button>
+        }
+      </li>
+    }
+  </ul>
+</div>

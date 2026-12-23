@@ -1,100 +1,39 @@
-<!-- Custom Saved Block Templates Modal -->
-@if (store.showTemplatesDrawer()) {
-  <ll-modal labelledBy="block-templates-modal-title" size="2xl" (dismissed)="store.showTemplatesDrawer.set(false)">
-    <div class="space-y-4">
-      <div class="flex items-center justify-between gap-2">
-        <h3
-          id="block-templates-modal-title"
-          class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2"
-        >
-          <ll-icon name="folder" [size]="16" class="text-[var(--color-primary)]" />
-          {{ 'studio.customTemplatesTitle' | t }}
-        </h3>
-        <ll-button size="sm" variant="ghost" (clicked)="store.showTemplatesDrawer.set(false)">
-          <ll-icon name="x" [size]="14" />
-        </ll-button>
-      </div>
-
-      @if (templatesResource.error()) {
-        <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
-        <ll-button (clicked)="templatesResource.reload()">{{ 'common.retry' | t }}</ll-button>
-      } @else if (templatesResource.isLoading()) {
-        <p role="status" class="text-sm text-[var(--color-text-secondary)] py-6 text-center">{{ 'common.loading' | t }}</p>
-      } @else {
-        <div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3 max-h-[60vh] overflow-y-auto pr-1">
-          @for (tpl of templatesResource.value() ?? []; track tpl.id) {
-            <div
-              class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 flex flex-col justify-between gap-2"
-            >
-              <div class="space-y-1">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-bold text-xs text-[var(--color-text-primary)] truncate">{{
-                    tpl.name
-                  }}</span>
-                  <ll-badge tone="neutral">{{ tpl.category }}</ll-badge>
-                </div>
-                @if (tpl.description) {
-                  <p class="text-[11px] text-[var(--color-text-secondary)] line-clamp-2">
-                    {{ tpl.description }}
-                  </p>
-                }
-              </div>
-              <div class="flex items-center justify-between gap-1.5 pt-1">
-                <ll-button size="sm" variant="primary" (clicked)="insertFromCustomTemplate(tpl)">
-                  <ll-icon name="plus" [size]="12" />
-                  {{ 'studio.insertTemplateBtn' | t }}
-                </ll-button>
-                <ll-button
-                  size="sm"
-                  variant="ghost"
-                  [loading]="deleting() === tpl.id"
-                  (clicked)="deleteCustomTemplate(tpl.id)"
-                >
-                  <ll-icon name="trash" [size]="13" />
-                </ll-button>
-              </div>
-            </div>
-          } @empty {
-            <p class="text-xs text-[var(--color-text-muted)] py-6 col-span-full text-center">
-              {{ 'studio.noCustomTemplates' | t }}
-            </p>
-          }
-        </div>
-      }
-    </div>
-  </ll-modal>
-}
-
-<!-- Save Block As Custom Template Modal -->
 @if (store.saveTemplateModalBlock()) {
-  <ll-modal labelledBy="save-block-template-modal-title" size="xl" [busy]="busy()" (dismissed)="store.saveTemplateModalBlock.set(null)">
+  <ll-modal
+    labelledBy="save-tpl-title"
+    (dismissed)="store.saveTemplateModalBlock.set(null)"
+  >
     <div class="space-y-4">
       <div class="flex items-center justify-between gap-2">
-        <h3 id="save-block-template-modal-title" class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
-          <ll-icon name="layers" [size]="16" class="text-[var(--color-primary)]" />
+        <h3 id="save-tpl-title" class="text-base font-extrabold text-[var(--color-text-primary)]">
           {{ 'studio.saveTemplateTitle' | t }}
         </h3>
-        <ll-button size="sm" variant="ghost" [disabled]="busy()" (clicked)="store.saveTemplateModalBlock.set(null)">
+        <ll-button size="sm" variant="ghost" (clicked)="store.saveTemplateModalBlock.set(null)" [ariaLabel]="'common.close' | t">
           <ll-icon name="x" [size]="14" />
         </ll-button>
       </div>
-      <div class="grid gap-3 sm:grid-cols-2">
-        <ll-field [label]="'studio.templateNameLabel' | t" fieldId="tpl-name">
-          <ll-input inputId="tpl-name" [(value)]="newTemplateName" />
-        </ll-field>
-        <ll-field [label]="'studio.templateDescLabel' | t" fieldId="tpl-desc">
-          <ll-input inputId="tpl-desc" [(value)]="newTemplateDesc" />
-        </ll-field>
-      </div>
-      <div class="flex justify-end gap-2 pt-2 border-t border-[var(--color-border)]">
-        <ll-button size="sm" variant="secondary" [disabled]="busy()" (clicked)="store.saveTemplateModalBlock.set(null)">
+      <ll-field [label]="'studio.templateNameLabel' | t" fieldId="tpl-name-input">
+        <ll-input
+          inputId="tpl-name-input"
+          [value]="newTemplateName()"
+          (valueChange)="newTemplateName.set($event)"
+          [placeholder]="'studio.templateNameLabel' | t"
+        />
+      </ll-field>
+      <ll-field [label]="'studio.templateDescLabel' | t" fieldId="tpl-desc-input">
+        <ll-input
+          inputId="tpl-desc-input"
+          [value]="newTemplateDesc()"
+          (valueChange)="newTemplateDesc.set($event)"
+        />
+      </ll-field>
+      <div class="flex justify-end gap-2">
+        <ll-button variant="secondary" (clicked)="store.saveTemplateModalBlock.set(null)">
           {{ 'common.cancel' | t }}
         </ll-button>
         <ll-button
-          size="sm"
           variant="primary"
-          [loading]="busy()"
-          [disabled]="!newTemplateName().trim()"
+          [disabled]="busy() || !newTemplateName().trim()"
           (clicked)="confirmSaveTemplate()"
         >
           <ll-icon name="check" [size]="14" />
