@@ -66,29 +66,20 @@ LangLab підтримує **Stripe Embedded Checkout** на `/pricing` і пе�
 
 ### 2.3. Підключення секретів і Webhooks
 
-Ціну Team узгоджують окремо. Вкажіть адресу для звернень у `Billing__TeamContactEmail` (типово `teams@langlab.eu`). Checkout приймає Pro та Ultra. Щомісячні квоти окремого агента задають `Ai__DefaultMonthlyTokenLimit` для Pro, `Ai__UltraMonthlyTokenLimit` для Ultra та `Ai__TeamMonthlyTokenLimit` для власника Team. Учасники зберігають власні квоти. Див. [правила тарифів](architecture/README.md#plan-policy).
+Ціну Team узгоджують окремо. Вкажіть адресу для звернень у `Billing__TeamContactEmail` (типово `teams@langlab.eu`). Checkout приймає Pro та Ultra. Квота токенів кожного агента задається в `Billing:MonthlyTokensPerAgent`. Власник Team використовує квоту Team, кожен учасник має свій тариф.
 
 #### Локально (Pulumi Docker + Stripe CLI)
 
-Укажіть `Billing__Provider=Stripe` у локальному `.env`. Для Sandbox використовуйте лише тестові ключі.
+Для пересилання подій задай у локальному `.env` параметри `Billing__Provider=Stripe` і `LANGLAB_STRIPE_LISTENER=true`. Введи тестові ключі одного Sandbox у захищені поля. Якщо вони вже є в Pulumi, виконай лише останні дві команди.
 
-1. Авторизуйся у Stripe CLI: `stripe login`
-2. Запиши ключі в локальні секрети (автоматично зчитує `whsec_...` зі Stripe CLI):
-   ```powershell
-   ./infrastructure/scripts/configure-local-secrets.ps1 -Name stripeSecretKey
-   ./infrastructure/scripts/configure-local-secrets.ps1 -Name stripePublishableKey
-   ./infrastructure/scripts/configure-local-secrets.ps1 -UseStripeCli
-   ./deploy.ps1 desktop -Apply
-   ```
-3. Запусти локальне пересилання подій. У PowerShell візьми весь список `--events` в одинарні лапки, щоб CLI отримав один аргумент.
-   ```powershell
-   stripe listen `
-     --events 'checkout.session.completed,checkout.session.async_payment_succeeded,invoice.paid,invoice.payment_failed,customer.subscription.updated,customer.subscription.deleted,charge.refunded' `
-     --forward-to http://localhost:5080/api/billing/webhooks/stripe
-   ```
-4. Перевірка:
-   - `GET http://localhost:5080/api/billing/status` → `{"provider":"stripe","paymentsEnabled":true}`
-   - `stripe trigger checkout.session.completed` → у логах `stripe listen` має бути `[200] POST http://localhost:5080/api/billing/webhooks/stripe`.
+```powershell
+./infrastructure/scripts/configure-local-secrets.ps1 -Name stripeSecretKey
+./infrastructure/scripts/configure-local-secrets.ps1 -Name stripePublishableKey
+./infrastructure/scripts/configure-local-secrets.ps1 -UseStripeCli
+./deploy.ps1 desktop -Apply
+```
+
+Контейнер звіряє ключ підпису з Pulumi й пересилає сім підтримуваних подій до `http://app:8080/api/billing/webhooks/stripe`. Не запускай одночасно другий слухач. Після зміни Sandbox повтори синхронізацію через `-UseStripeCli`. При `LANGLAB_STRIPE_LISTENER=false` цей контейнер не запускається.
 
 #### У хмарі (Azure Dev / Staging / Prod через Pulumi)
 ```powershell
@@ -171,6 +162,10 @@ LangLab використовує **Cloud Translation API v3** виключно �
 
 ---
 
+### Квота хмарних перекладів
+
+`Billing:MonthlyTranslationCharacters` задає ліміт символів за тарифом, `Translation:MonthlyCharacterLimit` обмежує весь стек. Облік ведеться за календарний місяць UTC. Резервування перед кожним HTTP-запитом охоплює повтори й перемикання провайдера. Кеш та локальна модель не витрачають ці символи. Для AI діють окремі права й ліміти токенів.
+
 ## 5. AI, Embeddings, VectorStore та RAG
 
 Архітектура AI побудована на **`.NET 11`**, **`Microsoft.Extensions.AI`**, **`Microsoft.Agents.AI 1.29.0`**, **`CommunityToolkit.VectorData`** (`AzureCosmosDB` + `InMemory`) і **`Microsoft.ML.Tokenizers`** (`o200k_base`):
@@ -206,3 +201,11 @@ AI-перекладач передає [JSON Schema до Ollama](https://docs.ol
 POST http://localhost:5080/api/admin/ai/knowledge/reindex
 GET  http://localhost:5080/api/admin/ai/knowledge/stats
 ```
+
+## 6. Локальний аналіз мовлення й перевірка моделей
+
+Для `desktop` образ із моделлю Whisper збирається локально. Параметри `LANGLAB_SPEECH_MODEL`, `LANGLAB_SPEECH_THREADS` і `LANGLAB_SPEECH_MAX_SECONDS` задають модель, кількість потоків і максимальну тривалість запису. З `LANGLAB_SPEECH_ANALYSIS=false` доступна текстова практика. Аудіозапит без розпізнавача повертає 503.
+
+Після перевірки згоди API надсилає запис у приватний контейнер без відкритого порту. Whisper розпізнає його без підказки. eSpeak NG перетворює обидва тексти на фонеми для порівняння. Точність відображає подібність фонем, плавність враховує паузи між словами. Загальна оцінка зменшує точність пропорційно паузам, максимум удвічі. Для одного слова використовується лише точність. Це наближення, яке залежить від розпізнавання і не вимірює артикуляцію окремих звуків. AI отримує текст для порад. API зберігає аудіо до 30 днів або до видалення користувачем.
+
+Щоб порівняти встановлені моделі, задай `LANGLAB_LOCAL_OLLAMA_MODEL` та виконай `dotnet test src/backend/LangLab.Api.Tests --filter FullyQualifiedName~Evaluate_local_translator --logger "console;verbosity=detailed"` для кожної. Тест використовує локальний Ollama, ізольовану SQL і вісім сталих фраз. Успішна структурована відповідь та збіг ключового слова рахуються окремо.

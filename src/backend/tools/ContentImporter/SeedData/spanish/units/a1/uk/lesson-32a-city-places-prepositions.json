@@ -1,0 +1,682 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Системно застосовувати 9 головних прийменників рівня A1 (<code>a</code>, <code>de</code>, <code>en</code>, <code>con</code>, <code>sin</code>, <code>desde</code>, <code>hasta</code>, <code>por</code>, <code>para</code>) для орієнтації в іспанському місті.",
+    "Точно розрізняти пари меж у часі й просторі: <code>de … a …</code> (зазвичай без артиклів) проти <code>desde … hasta …</code> (зазвичай з артиклями), а також уникати артикля після <code>sin</code>.",
+    "Називати й упізнавати 23 ключові міські об’єкти та заклади Іспанії (від <code>plaza</code> і <code>museo</code> до <code>comisaría</code>, <code>oficina de correos</code> і <code>semáforo</code>) з точним родом і вимовою es-ES.",
+    "Описувати свій район, графік роботи закладів і прогулянку містом у Presente через <code>hay</code>, <code>estar</code>, <code>ir a</code> і <code>pasear por</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "9 головних прийменників A1 та контраст «de … a …» проти «desde … hasta …»",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Прогулянка історичним центром Валенсії: міські заклади та система 9 головних прийменників A1.",
+        "altText": "Сонячна іспанська площа з вказівниками вулиць і міською інфраструктурою"
+      },
+      "notes": [
+        "Прийменники — це короткі незмінні службові слова, які показують напрямок, місце, походження, супровід, відсутність, межі часу й простору, мету та причину. У цьому уроці ми зводимо всі 9 базових прийменників рівня A1 (<code>a</code>, <code>de</code>, <code>en</code>, <code>con</code>, <code>sin</code>, <code>desde</code>, <code>hasta</code>, <code>por</code>, <code>para</code>) в єдину чітку систему.",
+        "Три головні просторові прийменники міста мають чітко різні ролі: <code>en</code> позначає статичне місцезнаходження «де?» (<code>Estoy en el parque</code>, <code>Vivo en el centro</code>); <code>a</code> позначає напрямок руху «куди?» (<code>Voy al parque</code>, <code>Voy a la biblioteca</code>); <code>por</code> передає прогулянку або рух «по / через / поблизу» без однієї жорсткої точки (<code>Paseo por el parque</code>, <code>Hay una farmacia por aquí</code>). Ніколи не кажіть <code>Voy en la biblioteca</code> — після <code>ir</code> завжди стоїть <code>a</code>!",
+        "Пам’ятайте обов’язкові злиття та особливі форми: <code>a + el = al</code> (<code>Voy al hospital</code>) і <code>de + el = del</code> (<code>Cerca del puente</code>); інші прийменники не зливаються (<code>en el parque</code>, <code>desde el centro</code>, <code>hasta el museo</code>, <code>por el barrio</code>). Після <code>con</code> діють форми <code>conmigo</code> і <code>contigo</code>, а після <code>sin</code> неозначений артикль <code>un / una</code> зазвичай опускається: <code>una calle sin coches</code>, <code>salgo sin paraguas</code> (ніколи <code>sin un paraguas</code>!).",
+        "Золоте правило пар меж у часі й просторі: <code>de … a …</code> зазвичай уживається <mark>БЕЗ</mark> артикля перед днями тижня, годинами чи короткими інтервалами (<code>Abierto de lunes a viernes</code>, <code>Trabajo de nueve a cinco</code>, <code>Voy de Valencia a Madrid</code>). Натомість <code>desde … hasta …</code> зазвичай іде <strong>З</strong> артиклем (або присвійним словом) перед годинами, датами й міськими орієнтирами, підкреслюючи точний відрізок «від … аж до …» (<code>Abierto desde las nueve hasta las ocho</code>, <code>Camino desde el parque hasta la estación</code>). Ніколи не змішуйте ці пари (помилка: <code>desde lunes a viernes</code> або <code>de las nueve hasta las ocho</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Прийменник",
+            "Основні значення A1",
+            "Міський приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "a (+ el = al)",
+              "напрямок руху, точний час",
+              "Voy al museo a las diez.",
+              "Я йду до музею о десятій."
+            ],
+            [
+              "de (+ el = del)",
+              "походження, належність, початок інтервалу",
+              "La parada de autobús está cerca del banco.",
+              "Автобусна зупинка біля банку."
+            ],
+            [
+              "en",
+              "статичне місце (де?), місяць / пора року",
+              "El hospital está en la avenida principal.",
+              "Лікарня на головному проспекті."
+            ],
+            [
+              "con",
+              "супровід / наявність (conmigo, contigo)",
+              "Es una ciudad con muchos puentes.",
+              "Це місто з багатьма мостами."
+            ],
+            [
+              "sin",
+              "відсутність (без артикля un/una)",
+              "Es una calle peatonal sin coches.",
+              "Це пішохідна вулиця без машин."
+            ],
+            [
+              "desde",
+              "точна початкова точка в просторі чи часі",
+              "Camino desde la plaza hasta el parque.",
+              "Я йду від площі до парку."
+            ],
+            [
+              "hasta",
+              "кінцева межа («до / аж до»)",
+              "La biblioteca abre hasta las nueve.",
+              "Бібліотека працює до дев’ятої."
+            ],
+            [
+              "por",
+              "по / через / поблизу + причина, ціна, частина доби",
+              "Paseamos por el centro por la tarde.",
+              "Ми гуляємо центром пополудні."
+            ],
+            [
+              "para",
+              "отримувач, мета, призначення, дедлайн",
+              "Compro una guía para mi viaje.",
+              "Я купую путівник для своєї подорожі."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La oficina de correos abre de lunes a viernes, desde las ocho y media hasta las dos y media.",
+          "Поштове відділення працює з понеділка по п’ятницю, з пів на дев’яту до пів на третю.",
+          "",
+          "/la ofiˈθina ðe koˈreos ˈaβɾe ðe ˈlunes a ˈβjeɾnes ˈdezðe las ˈotʃo i ˈmeðja ˈasta las ˈdos i ˈmeðja/"
+        ],
+        [
+          "Los domingos paseo por el parque sin móvil y voy al cine con mis amigos.",
+          "Щонеділі я гуляю парком без телефона і ходжу в кіно зі своїми друзями.",
+          "",
+          "/los doˈmiŋɡos paˈseo poɾ el ˈpaɾke sim ˈmoβil i ˈβoj al ˈθine kom mis aˈmiɣos/"
+        ],
+        [
+          "Desde la estación hasta el puente hay solo diez minutos caminando.",
+          "Від вокзалу до мосту лише десять хвилин пішки.",
+          "",
+          "/ˈdezðe la estaˈθjon ˈasta el ˈpwente aj ˈsolo ˈdjeθ miˈnutos kamiˈnando/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Три типові пастки з прийменниками",
+        "body": "1) Не кажіть <code>Voy en el banco</code> — для руху завжди <code>Voy al banco</code>. 2) Не змішуйте пари <code>de … a …</code> і <code>desde … hasta …</code>: правильно <code>de lunes a viernes</code> або <code>desde las nueve hasta las ocho</code>. 3) Після <code>sin</code> опускайте неозначений артикль: <code>sin paraguas</code>, <code>sin coches</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник (1/2): Міський простір, культура та дозвілля (12 слів)",
+      "notes": [
+        "Перша група міської лексики охоплює простори міста, вулиці та місця відпочинку й культури. Вивчайте кожне слово одразу з означеним артиклем і вимовою es-ES: зверніть увагу на звук <code>/θ/</code> у <code>ciudad</code>, <code>centro</code>, <code>plaza</code>, <code>cine</code> та на звук <code>/x/</code> у <code>gimnasio</code>.",
+        "Запам’ятайте рід: <code>la calle</code>, <code>la avenida</code>, <code>la plaza</code>, <code>la biblioteca</code> — жіночого роду; <code>el barrio</code>, <code>el parque</code>, <code>el museo</code>, <code>el gimnasio</code>, <code>el cine</code> — чоловічого роду (тому <code>voy al gimnasio</code>, <code>voy al cine</code>, але <code>voy a la biblioteca</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la ciudad",
+              "місто",
+              "ім. ж. р.",
+              "/θjuˈðað/",
+              "Valencia es una ciudad muy luminosa."
+            ],
+            [
+              "el pueblo",
+              "містечко, село",
+              "ім. ч. р.",
+              "/ˈpweβlo/",
+              "Mis abuelos viven en un pueblo tranquilo."
+            ],
+            [
+              "el barrio",
+              "район, квартал",
+              "ім. ч. р.",
+              "/ˈbarjo/",
+              "En mi barrio hay muchas tiendas."
+            ],
+            [
+              "el centro",
+              "центр (міста)",
+              "ім. ч. р.",
+              "/ˈθentɾo/",
+              "El museo está en el centro."
+            ],
+            [
+              "la plaza",
+              "площа, майдан",
+              "ім. ж. р.",
+              "/ˈplaθa/",
+              "Quedo con Ana en la plaza del Ayuntamiento."
+            ],
+            [
+              "la calle",
+              "вулиця",
+              "ім. ж. р.",
+              "/ˈkaʎe/",
+              "La farmacia está en esta calle."
+            ],
+            [
+              "la avenida",
+              "проспект",
+              "ім. ж. р.",
+              "/aβeˈniða/",
+              "Hay un banco grande en esta avenida."
+            ],
+            [
+              "el parque",
+              "парк",
+              "ім. ч. р.",
+              "/ˈpaɾke/",
+              "Corro todos los días por el parque."
+            ],
+            [
+              "el museo",
+              "музей",
+              "ім. ч. р.",
+              "/muˈseo/",
+              "Visitamos el museo el domingo por la mañana."
+            ],
+            [
+              "la biblioteca",
+              "бібліотека",
+              "ім. ж. р.",
+              "/biβljoˈteka/",
+              "Estudio español en la biblioteca."
+            ],
+            [
+              "el gimnasio",
+              "спортзал, тренажерний зал",
+              "ім. ч. р.",
+              "/ximˈnasjo/",
+              "Voy al gimnasio tres veces por semana."
+            ],
+            [
+              "el cine",
+              "кінотеатр",
+              "ім. ч. р.",
+              "/ˈθine/",
+              "El cine está enfrente del parque."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Парк Jardín del Turia у Валенсії",
+        "body": "Парк Турія у Валенсії прокладений у колишньому руслі річки й тягнеться майже на 9 кілометрів через усе місто — ідеальне місце, щоб <code>pasear por el parque</code> або бігати щоранку."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник (2/2): Міські служби та транспортна інфраструктура (11 слів)",
+      "notes": [
+        "Друга група — щоденні міські служби (банк, аптека, лікарня, поліція, пошта) та ключові об’єкти транспортної інфраструктури (вокзал, аеропорт, зупинка, паркінг, міст, світлофор).",
+        "Особливу увагу зверніть на рід слів із нетиповими закінченнями: <code>el puente</code> (міст) і <code>el semáforo</code> (світлофор) — чоловічого роду, а <code>la estación</code> (вокзал) і <code>la parada</code> (зупинка) — жіночого роду."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el banco",
+              "банк (також: лавка)",
+              "ім. ч. р.",
+              "/ˈbaŋko/",
+              "El banco abre de ocho y media a dos."
+            ],
+            [
+              "la farmacia",
+              "аптека",
+              "ім. ж. р.",
+              "/faɾˈmaθja/",
+              "Necesito ir a la farmacia ahora."
+            ],
+            [
+              "el hospital",
+              "лікарня",
+              "ім. ч. р.",
+              "/ospiˈtal/",
+              "Mi prima trabaja en el hospital."
+            ],
+            [
+              "la comisaría",
+              "поліцейський відділок",
+              "ім. ж. р.",
+              "/komisaˈɾia/",
+              "La comisaría está detrás de la plaza."
+            ],
+            [
+              "la oficina de correos",
+              "поштове відділення",
+              "вираз ж. р.",
+              "/ofiˈθina ðe koˈreos/",
+              "Envío una postal desde la oficina de correos."
+            ],
+            [
+              "la estación (de tren / autobuses)",
+              "вокзал, станція",
+              "ім. ж. р.",
+              "/estaˈθjon/",
+              "La estación está cerca del centro."
+            ],
+            [
+              "el aeropuerto",
+              "аеропорт",
+              "ім. ч. р.",
+              "/aeɾoˈpweɾto/",
+              "El aeropuerto está lejos del centro."
+            ],
+            [
+              "la parada (de autobús / metro)",
+              "зупинка",
+              "ім. ж. р.",
+              "/paˈɾaða/",
+              "La parada está enfrente del banco."
+            ],
+            [
+              "el aparcamiento (el parking)",
+              "паркінг, автостоянка",
+              "ім. ч. р.",
+              "/apaɾkaˈmjento/",
+              "Hay un aparcamiento debajo de la plaza."
+            ],
+            [
+              "el puente",
+              "міст",
+              "ім. ч. р.",
+              "/ˈpwente/",
+              "El puente del parque es muy antiguo."
+            ],
+            [
+              "el semáforo",
+              "світлофор",
+              "ім. ч. р.",
+              "/seˈmafoɾo/",
+              "La farmacia está al lado del semáforo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Подвійне значення слова «el banco»",
+        "body": "В іспанській мові <code>el banco</code> означає і «банк» (фінансову установу), і «лавку» в парку чи на площі. Контекст завжди підкаже точне значення: <code>El banco abre de ocho y media a dos</code> (банк) vs <code>Descanso en un banco del parque</code> (лавка)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Плани на день у центрі Валенсії",
+      "notes": [
+        "Олена й Пабло розмовляють у кав’ярні біля вокзалу Estación del Norte у Валенсії. Простежте, як природно поєднуються всі 9 прийменників A1: <code>al gimnasio</code> (напрямок), <code>en el centro</code> (місце), <code>por el parque</code> (прогулянка), <code>sin coches / sin móvil</code> (без артикля), <code>para mi madre</code> (отримувач), <code>de nueve a cinco</code> (без артиклів) проти <code>desde las cuatro hasta las ocho</code> (з артиклями)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Pablo",
+          "target": "Olena, ¿qué tal tu nuevo barrio en Valencia? ¿Está lejos del centro?",
+          "translation": "Олено, як твій новий район у Валенсії? Він далеко від центру?",
+          "note": "Злиття <code>de + el = del</code> у <code>lejos del centro</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Me encanta! Está muy cerca de la estación y tiene calles bonitas sin coches y un parque enorme con muchos puentes.",
+          "translation": "Я в захваті! Він дуже близько до вокзалу, там є гарні вулиці без машин і величезний парк із багатьма мостами.",
+          "note": "<code>sin coches</code> без артикля + <code>con muchos puentes</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¿Qué haces hoy por la tarde? ¿Vas al gimnasio?",
+          "translation": "Що ти робиш сьогодні пополудні? Йдеш у спортзал?",
+          "note": "Частина доби <code>por la tarde</code> + напрямок <code>ir + al gimnasio</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "No, hoy no. Voy a la oficina de correos porque necesito enviar una tarjeta postal para mi madre. La oficina del centro abre de lunes a viernes hasta las dos y media, pero hay otra cerca de la estación que abre desde las cuatro hasta las ocho.",
+          "translation": "Ні, сьогодні ні. Я йду на пошту, бо мені потрібно відправити листівку для моєї мами. Відділення в центрі працює з понеділка по п’ятницю до пів на третю, але є ще одне біля вокзалу, яке працює з четвертої до восьмої.",
+          "note": "Контраст <code>de lunes a viernes</code> vs <code>desde las cuatro hasta las ocho</code> + <code>para mi madre</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Qué práctico! ¿Y hay farmacia o banco por tu calle?",
+          "translation": "Як зручно! А на твоїй вулиці є аптека чи банк?",
+          "note": "<code>por tu calle</code> — «поблизу / на твоїй вулиці»."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Sí, hay una farmacia enfrente del banco y una biblioteca municipal detrás del museo. También hay una comisaría cerca de la plaza principal.",
+          "translation": "Так, є аптека навпроти банку й міська бібліотека за музеєм. Також є поліцейський відділок біля головної площі.",
+          "note": "Повторення локаторів із <code>del</code> / <code>de la</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Qué barrio tan completo. Yo hoy trabajo de nueve a cinco, pero mañana por la mañana podemos pasear por el parque sin móvil, desde la estación hasta el puente grande.",
+          "translation": "Який зручний район. Сьогодні я працюю з дев’ятої до п’ятої, але завтра вранці ми можемо прогулятися парком без телефонів, від вокзалу до великого мосту.",
+          "note": "<code>de nueve a cinco</code> vs <code>desde la estación hasta el puente</code> + <code>pasear por</code> + <code>sin móvil</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Vale, perfecto! Y luego vamos al cine o a tomar un café en la plaza.",
+          "translation": "Гаразд, чудово! А потім підемо в кіно або випити кави на площі.",
+          "note": "<code>ir al cine</code> (напрямок) vs <code>en la plaza</code> (місце)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Графік роботи закладів в Іспанії",
+        "body": "Невеликі поштові відділення, банки й магазини в Іспанії часто працюють у ранковий блок (<code>de lunes a viernes, de ocho y media a dos y media</code>), тоді як аптеки в центрі нерідко відкриті без перерви <code>desde las nueve hasta las nueve</code> або цілодобово (<code>farmacia 24 horas</code>)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la ciudad",
+      "el barrio",
+      "la oficina de correos",
+      "la comisaría",
+      "la farmacia",
+      "la biblioteca",
+      "la estación",
+      "el puente",
+      "el semáforo",
+      "de … a …",
+      "desde … hasta …",
+      "sin (+ Ø)"
+    ],
+    "gaps": [
+      {
+        "prompt": "Los martes voy ___ gimnasio después del trabajo. (a + el)",
+        "solution": "al",
+        "accepted": [
+          "al"
+        ],
+        "hint": "Дієслово руху <code>ir</code> + іменник чоловічого роду <code>el gimnasio</code>.",
+        "explanation": "Після <code>ir</code> для напрямку завжди ставиться <code>a</code>, яке зливається з <code>el</code> у <code>al</code>: <code>Voy al gimnasio</code>."
+      },
+      {
+        "prompt": "La biblioteca está abierta ___ las nueve hasta las ocho de la tarde.",
+        "solution": "desde",
+        "accepted": [
+          "desde"
+        ],
+        "hint": "У реченні вже є <code>hasta</code> й артикль <code>las</code> — яка пара до <code>hasta</code>?",
+        "explanation": "Перед годинами з артиклями (<code>las nueve</code>, <code>las ocho</code>) вживаємо цілісну пару <code>desde … hasta …</code>."
+      },
+      {
+        "prompt": "El banco abre ___ lunes a viernes por la mañana.",
+        "solution": "de",
+        "accepted": [
+          "de"
+        ],
+        "hint": "У реченні стоїть <code>a viernes</code> без артикля — який прийменник відкриває цю пару?",
+        "explanation": "З днями тижня без артиклів використовуємо пару <code>de … a …</code>: <code>de lunes a viernes</code>."
+      },
+      {
+        "prompt": "Los domingos paseo ___ el parque con mis amigos.",
+        "solution": "por",
+        "accepted": [
+          "por"
+        ],
+        "hint": "Який прийменник передає прогулянку «по / через» простір?",
+        "explanation": "Рух і прогулянка по території парку чи міста завжди передається через <code>por</code>: <code>paseo por el parque</code>."
+      },
+      {
+        "prompt": "Es una calle peatonal muy tranquila, ___ coches.",
+        "solution": "sin",
+        "accepted": [
+          "sin"
+        ],
+        "hint": "Прийменник відсутності («без»).",
+        "explanation": "<code>sin</code> передає відсутність чогось і вживається без неозначеного артикля: <code>sin coches</code>."
+      },
+      {
+        "prompt": "Compro una tarjeta postal ___ mi madre en la oficina de correos.",
+        "solution": "para",
+        "accepted": [
+          "para"
+        ],
+        "hint": "Прийменник отримувача («для кого»).",
+        "explanation": "Отримувача подарунка чи листівки в іспанській завжди позначає прийменник <code>para</code>: <code>para mi madre</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Поштове відділення працює з понеділка по п’ятницю.",
+        "solution": "La oficina de correos abre de lunes a viernes.",
+        "accepted": [
+          "La oficina de correos abre de lunes a viernes.",
+          "La oficina de correos está abierta de lunes a viernes."
+        ],
+        "hint": "Дні тижня без артиклів потребують пари <code>de … a …</code>.",
+        "explanation": "З днями тижня без артикля використовуємо пару <code>de … a …</code>: <code>abre de lunes a viernes</code>."
+      },
+      {
+        "prompt": "Я гуляю парком без телефона.",
+        "solution": "Paseo por el parque sin móvil.",
+        "accepted": [
+          "Paseo por el parque sin móvil.",
+          "Yo paseo por el parque sin móvil."
+        ],
+        "hint": "«гуляти по парку» = <code>pasear por</code>; після <code>sin</code> не ставимо артикль <code>un</code>.",
+        "explanation": "Прогулянка простором передається через <code>por</code> (<code>paseo por el parque</code>), а після <code>sin</code> опускаємо артикль (<code>sin móvil</code>)."
+      },
+      {
+        "prompt": "Аптека відкрита з дев’ятої до восьмої вечора.",
+        "solution": "La farmacia está abierta desde las nueve hasta las ocho de la tarde.",
+        "accepted": [
+          "La farmacia está abierta desde las nueve hasta las ocho de la tarde.",
+          "La farmacia abre desde las nueve hasta las ocho de la tarde."
+        ],
+        "hint": "Перед годинами з артиклем <code>las</code> використайте пару <code>desde … hasta …</code>.",
+        "explanation": "Точні межі з артиклями потребують пари <code>desde … hasta …</code>: <code>desde las nueve hasta las ocho</code>."
+      },
+      {
+        "prompt": "Лікарня на головному проспекті, біля мосту.",
+        "solution": "El hospital está en la avenida principal, cerca del puente.",
+        "accepted": [
+          "El hospital está en la avenida principal, cerca del puente."
+        ],
+        "hint": "Статичне місце = <code>en</code>; <code>cerca de + el = cerca del</code>.",
+        "explanation": "Для статичної локації вживаємо <code>estar en</code>, а перед чоловічим <code>el puente</code> робимо злиття <code>del</code>."
+      },
+      {
+        "prompt": "Пополудні я йду в кіно зі своїми друзями.",
+        "solution": "Por la tarde voy al cine con mis amigos.",
+        "accepted": [
+          "Por la tarde voy al cine con mis amigos.",
+          "Voy al cine con mis amigos por la tarde."
+        ],
+        "hint": "«пополудні» = <code>por la tarde</code>; напрямок = <code>ir al cine</code>.",
+        "explanation": "Частина доби вимагає <code>por la tarde</code>, рух до кінотеатру — <code>al cine</code> (<code>a + el</code>), супровід — <code>con</code>."
+      },
+      {
+        "prompt": "Від вокзалу до площі десять хвилин.",
+        "solution": "Desde la estación hasta la plaza hay diez minutos.",
+        "accepted": [
+          "Desde la estación hasta la plaza hay diez minutos."
+        ],
+        "hint": "Межі простору з артиклями: <code>desde … hasta …</code>.",
+        "explanation": "Просторові межі з означеними артиклями (<code>la estación</code>, <code>la plaza</code>) поєднуються парою <code>desde … hasta …</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "9 головних прийменників A1 та пари меж",
+      "items": [
+        {
+          "term": "ir a (al) · estar en · pasear por",
+          "meaning": "рух кудись · статичне місце де · прогулянка по / через"
+        },
+        {
+          "term": "de … a …",
+          "meaning": "інтервал зазвичай без артиклів (de lunes a viernes, de nueve a cinco)"
+        },
+        {
+          "term": "desde … hasta …",
+          "meaning": "точні межі зазвичай з артиклями (desde las nueve hasta las ocho, desde el parque hasta la estación)"
+        },
+        {
+          "term": "con (conmigo / contigo) · sin (+ Ø)",
+          "meaning": "з ким/чим · без чого (без артикля un/una: sin coches, sin paraguas)"
+        },
+        {
+          "term": "por · para",
+          "meaning": "по/через, частина доби, причина · отримувач, мета, призначення"
+        },
+        {
+          "term": "a + el = al · de + el = del",
+          "meaning": "єдині два обов’язкові злиття прийменників з артиклем el"
+        }
+      ]
+    },
+    {
+      "title": "23 міські об’єкти та заклади",
+      "items": [
+        {
+          "term": "la ciudad · el pueblo · el barrio · el centro",
+          "meaning": "місто · містечко/село · район · центр міста"
+        },
+        {
+          "term": "la plaza · la calle · la avenida",
+          "meaning": "площа · вулиця · проспект"
+        },
+        {
+          "term": "el parque · el museo · la biblioteca · el gimnasio · el cine",
+          "meaning": "парк · музей · бібліотека · спортзал · кінотеатр"
+        },
+        {
+          "term": "el banco · la farmacia · el hospital",
+          "meaning": "банк (також лавка) · аптека · лікарня"
+        },
+        {
+          "term": "la comisaría · la oficina de correos",
+          "meaning": "поліцейський відділок · поштове відділення"
+        },
+        {
+          "term": "la estación · el aeropuerto · la parada · el aparcamiento",
+          "meaning": "вокзал/станція · аеропорт · зупинка · паркінг"
+        },
+        {
+          "term": "el puente · el semáforo",
+          "meaning": "міст · світлофор (обидва чоловічого роду!)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Заповніть пропуски: «El banco abre ___ lunes ___ viernes.»",
+      "options": [
+        "desde / a",
+        "de / hasta",
+        "de / a",
+        "en / hasta"
+      ],
+      "answer": 2,
+      "why": "З днями тижня без артиклів використовуємо цілісну пару <code>de … a …</code> (<code>de lunes a viernes</code>), не змішуючи її з <code>desde … hasta …</code>."
+    },
+    {
+      "prompt": "Оберіть правильний варіант: «La farmacia abre ___ las nueve ___ las ocho de la tarde.»",
+      "options": [
+        "de / hasta",
+        "desde / hasta",
+        "desde / a",
+        "a / hasta"
+      ],
+      "answer": 1,
+      "why": "Перед годинами з артиклями (<code>las nueve</code>, <code>las ocho</code>) вживається пара <code>desde … hasta …</code>."
+    },
+    {
+      "prompt": "Заповніть пропуски: «Es un barrio muy tranquilo, ___ coches y ___ muchos árboles.»",
+      "options": [
+        "sin / con",
+        "con / sin",
+        "sin unos / con",
+        "sin los / por"
+      ],
+      "answer": 0,
+      "why": "«Тихий район» — без машин (<code>sin coches</code>, без неозначеного артикля!) і з багатьма деревами (<code>con muchos árboles</code>)."
+    },
+    {
+      "prompt": "Куди ви звернетеся в ситуації: «Necesito enviar una carta y una tarjeta postal a Ucrania»?",
+      "options": [
+        "a la comisaría",
+        "a la biblioteca",
+        "a la oficina de correos",
+        "al aparcamiento"
+      ],
+      "answer": 2,
+      "why": "Листи й листівки (<code>carta, tarjeta postal</code>) відправляють на пошті — <code>la oficina de correos</code>."
+    },
+    {
+      "prompt": "Оберіть граматично БЕЗДОГАННЕ речення:",
+      "options": [
+        "Los domingos paseo a el parque sin un móvil.",
+        "Los domingos paseo en el parque sin un móvil.",
+        "Los domingos paseo por el parque sin móvil.",
+        "Los domingos voy por el parque sin el móvil."
+      ],
+      "answer": 2,
+      "why": "Гуляти парком = <code>pasear por el parque</code>, а після <code>sin</code> неозначений артикль опускається (<code>sin móvil</code>)."
+    },
+    {
+      "prompt": "Яка пара речень правильно розрізняє напрямок руху та статичне місце?",
+      "options": [
+        "Voy en el hospital. / Mi prima trabaja al hospital.",
+        "Voy al hospital. / Mi prima trabaja en el hospital.",
+        "Voy a el hospital. / Mi prima trabaja en el hospital.",
+        "Voy por el hospital. / Mi prima trabaja a el hospital."
+      ],
+      "answer": 1,
+      "why": "Напрямок після <code>ir</code> вимагає злиття <code>al</code> (<code>Voy al hospital</code>), а статичне місце — <code>en</code> (<code>trabaja en el hospital</code>)."
+    }
+  ],
+  "mission": {
+    "title": "Мій район і графік роботи міських закладів",
+    "prompt": "<p>Напишіть зв’язний опис свого району або улюбленого міста (6–8 речень), а потім прочитайте його вголос. Обов’язково включіть:</p><ol><li>назву міста й району та щонайменше 5 міських об’єктів із цього уроку через <code>hay</code> і <code>estar</code></li><li>щонайменше 1 інтервал із <code>de … a …</code> (без артиклів) та 1 інтервал із <code>desde … hasta …</code> (з артиклями)</li><li>щонайменше 1 речення з <code>sin</code> без неозначеного артикля (наприклад, <code>sin coches</code> або <code>sin móvil</code>)</li><li>1 речення з напрямком <code>ir al / a la</code> та 1 речення з прогулянкою <code>pasear por</code> і <code>para</code>.</li></ol><p>Працюйте суворо в Presente (без імператива й без <code>ir a + infinitivo</code>).</p>",
+    "criteria": [
+      "Вжито щонайменше 5 міських об’єктів із правильним родом та артиклями (зокрема злиття al / del).",
+      "Правильно використано обидві пари меж («de … a …» без артиклів і «desde … hasta …» з артиклями) без змішування.",
+      "Є речення з «sin» без неозначеного артикля та правильне розрізнення «ir a», «estar en» і «pasear por».",
+      "Усі речення написані суворо в Presente без невивчених граматичних форм."
+    ]
+  }
+}

@@ -7,6 +7,7 @@ param(
     [Parameter(Mandatory, ParameterSetName='Set')]
     [ValidateSet('sqlSaPassword','jwtSigningKey','ttsApiKey','bootstrapAdminPassword',
         'googleOidcClientId','googleOidcClientSecret','googleTranslationProject','googleTranslationServiceAccountJson',
+        'azureTranslationKey','azureTranslationRegion',
         'stripePublishableKey','stripeSecretKey','stripeWebhookSecret','azureOpenAiApiKey','openAiApiKey','ollamaApiKey', IgnoreCase=$false)]
     [string] $Name,
     [Parameter(ParameterSetName='Set')][string] $FromFile,
@@ -36,7 +37,11 @@ Invoke-DesktopStack -Create:$Initialize -Run {
             if ($key -notin $configured) { Read-DesktopSecret $key }
         }
     } elseif ($UseStripeCli) {
-        $value = (stripe listen --print-secret | Out-String).Trim()
+        $key = pulumi config get stripeSecretKey @options
+        if ($key -cnotmatch '^(sk|rk)_test_\S+$') { throw 'The listener requires a Stripe Sandbox API key.' }
+        # Pass the key via stdin only. Capture the signing secret directly into Pulumi.
+        $command = 'export STRIPE_API_KEY="$(tr -d "\\r\\n")" && exec stripe listen --device-name langlab-desktop --print-secret'
+        $value = ($key | docker run --rm -i --entrypoint /bin/sh $stripeCliImage -ec $command | Out-String).Trim()
         if ($value -notmatch '^whsec_\S+$') { throw 'Stripe CLI did not return a webhook signing secret.' }
         Save-DesktopSecret stripeWebhookSecret $value
     } elseif ($Remove) {

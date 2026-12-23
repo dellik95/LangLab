@@ -1,12 +1,11 @@
 @if (errorMessage(); as message) {
   <ll-alert tone="error" [message]="message" [traceId]="traceId()" />
 }
-<ll-card>
-  <form class="space-y-4" (submit)="saveModule($event)" novalidate>
-    <div class="flex items-center justify-between gap-2">
-      <h2 class="text-lg font-semibold">
-        {{ (editingModule() ? 'common.edit' : 'admin.addModule') | t }}
-      </h2>
+<form class="space-y-4" (submit)="saveModule($event)" novalidate>
+  <div class="flex items-center justify-between gap-2">
+    <h2 id="module-form-modal-title" class="text-lg font-semibold">
+      {{ (editingModule() ? 'common.edit' : 'admin.addModule') | t }}
+    </h2>
       <ll-button variant="ghost" size="sm" [disabled]="saving()" (clicked)="cancelled.emit()">
         <ll-icon name="x" [size]="15" />
         {{ 'common.close' | t }}
@@ -53,6 +52,5 @@
       <ll-button type="submit" variant="primary" [loading]="saving()">
         {{ 'common.save' | t }}
       </ll-button>
-    </div>
-  </form>
-</ll-card>
+  </div>
+</form>

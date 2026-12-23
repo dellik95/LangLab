@@ -13,6 +13,7 @@ public sealed class GetDictionaryQueryHandler(
     public async Task<DictionaryResponseDto> HandleAsync(
         Guid userId,
         string targetLanguageCode,
+        string instructionLocale,
         string? search = null,
         string? topic = null,
         string? levelCode = null,
@@ -22,7 +23,7 @@ public sealed class GetDictionaryQueryHandler(
     {
         var nowUtc = _timeProvider.GetUtcNow();
         var lang = LanguageCode.FromTrusted(NormalizeLanguage(targetLanguageCode));
-        var allWords = await repository.GetUserWordsAsync(userId, lang, cancellationToken);
+        var allWords = await repository.GetUserWordsAsync(userId, lang, instructionLocale, cancellationToken);
 
         var dueCount = 0;
         var masteredCount = 0;

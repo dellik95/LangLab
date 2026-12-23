@@ -1,0 +1,533 @@
+{
+  "place": "Córdoba, España",
+  "heroImage": "/images/cities/cordoba.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Визначати наголошений склад у будь-якому іспанському слові без тильди за двома золотими правилами наголосу (<code>llanas</code> та <code>agudas</code>).",
+    "Розуміти, коли обов’язково ставиться графічна тильда (<code>´</code>) — зокрема в усіх словах <code>esdrújulas</code> (<code>teléfono, música, médico</code>) та в парі <code>sí / si</code>.",
+    "Правильно ставити парні знаки пунктуації <code>¿ ?</code> та <code>¡ !</code> без зайвих пробілів, включно з початком запитання всередині речення та вивісками ВЕЛИКИМИ ЛІТЕРАМИ.",
+    "Впевнено читати вголос іспанські вивіски й короткі репліки в кафе з точним наголосом та інтонацією."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "Два золоті правила наголосу (слова без тильди)",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-tapas-bar.webp",
+        "caption": "Вивіски й меню в Іспанії допомагають за секунду тренувати два золоті правила наголосу",
+        "altText": "Іспанський тапас-бар із традиційними стравами та вивісками"
+      },
+      "notes": [
+        "На відміну від української, де наголос вільний і його доводиться запам’ятовувати для кожного слова окремо, іспанський наголос на <strong>100% передбачуваний</strong>. <strong>Перевірка №0</strong> найпростіша: якщо над голосною стоїть графічна риска — тильда (<code>á, é, í, ó, ú</code>), не думайте про жодні інші правила: наголос падає точно на цей склад.",
+        "Якщо тильди в слові <strong>немає</strong>, працюють усього два прості правила: <strong>Правило 1 (<code>llanas</code>):</strong> якщо слово закінчується на голосну (<code>a, e, i, o, u</code>), <code>-n</code> або <code>-s</code>, наголос падає на <strong>передостанній</strong> склад (<code>CA-sa</code>, <code>CI-ne</code>, <code>za-PA-to</code>, <code>JUE-ves</code>, <code>CO-che</code>, <code>CA-lle</code>).",
+        "<strong>Правило 2 (<code>agudas</code>):</strong> якщо слово без тильди закінчується на будь-яку <strong>іншу приголосну</strong> (крім <code>n</code> і <code>s</code> — наприклад, <code>d, l, r, z, j</code>), наголос падає на <strong>останній</strong> склад (<code>ho-TEL</code>, <code>ciu-DAD</code>, <code>hos-pi-TAL</code>, <code>pa-PEL</code>, <code>re-LOJ</code>). Особливо стежте за знайомими словами на кшталт <code>hospital</code> чи <code>hotel</code> — в іспанській вони завжди наголошуються на останньому складі!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Правило (без тильди)",
+            "Закінчення слова",
+            "Наголошений склад",
+            "Приклади (ES)"
+          ],
+          "rows": [
+            [
+              "Правило 1 (Llana)",
+              "Голосна (a, e, i, o, u), -n або -s",
+              "Передостанній склад",
+              "CA-sa, CI-ne, za-PA-to, JUE-ves, CA-lle"
+            ],
+            [
+              "Правило 2 (Aguda)",
+              "Інша приголосна (d, l, r, z, j…)",
+              "Останній склад",
+              "ho-TEL, ciu-DAD, hos-pi-TAL, pa-PEL, re-LOJ"
+            ]
+          ],
+          "readingColumns": [
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "CA-sa · za-PA-to · JUE-ves",
+          "Правило 1: кінець на голосну або -s без тильди → передостанній склад",
+          "",
+          "/ˈkasa/ · /θaˈpato/ · /ˈxwebes/"
+        ],
+        [
+          "CI-ne · CO-che · CA-lle",
+          "Правило 1: кінець на голосну -e без тильди → передостанній склад",
+          "",
+          "/ˈθine/ · /ˈkotʃe/ · /ˈkaʝe/"
+        ],
+        [
+          "ho-TEL · ciu-DAD · hos-pi-TAL",
+          "Правило 2: кінець на -l / -d без тильди → останній склад",
+          "",
+          "/oˈtel/ · /θjuˈdad/ · /ospiˈtal/"
+        ],
+        [
+          "pa-PEL · re-LOJ · fa-VOR",
+          "Правило 2: кінець на -l / -j / -r без тильди → останній склад",
+          "",
+          "/paˈpel/ · /reˈlox/ · /faˈβoɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Алгоритм наголосу за 1 секунду",
+        "body": "<ol><li>Бачиш тильду <code>´</code> → бий точно туди!</li><li>Тильди немає, кінець на голосну, <code>n</code> або <code>s</code> → передостанній склад.</li><li>Тильди немає, кінець на іншу приголосну → останній склад.</li></ol>"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Коли ставиться тильда (´): Agudas, Llanas, Esdrújulas і sí vs si",
+      "notes": [
+        "Коли живе звучання слова <strong>порушує</strong> Правило 1 або Правило 2, іспанська орфографія чесно підказує наголос тильдою (<code>´</code>). Тому <code>agudas</code> (наголос на останньому складі) отримують тильду, коли закінчуються на голосну, <code>-n</code> або <code>-s</code> (<code>ca-FÉ</code>, <code>ja-MÓN</code>, <code>me-NÚ</code>), а <code>llanas</code> (передостанній склад) — коли закінчуються на приголосну, крім <code>n</code> і <code>s</code> (<code>LÁ-piz</code>, <code>ÁR-bol</code>).",
+        "Третя група — слова <strong><code>esdrújulas</code></strong> (наголос на третьому складі з кінця). Вони пишуться з тильдою <mark>ЗАВЖДИ</mark>, у 100% випадків без жодних винятків: <code>te-LÉ-fo-no</code>, <code>MÚ-si-ca</code>, <code>MÉ-di-co</code>, <code>CLÍ-ni-co</code>!",
+        "Окремий випадок — <strong>розрізнювальна тильда</strong> (<code>tilde diacrítica</code>): у кількох односкладових словах вона не змінює наголос, а розрізняє значення — наприклад, <code>sí</code> («так») проти <code>si</code> («якщо»); далі в курсі ви зустрінете також <code>tú / tu</code> та <code>él / el</code>. Тильда <mark>ОБОВ’ЯЗКОВА</mark> навіть у словах, написаних ВЕЛИКИМИ ЛІТЕРАМИ (<code>TELÉFONO</code>, <code>MÚSICA</code>, <code>CLÍNICO</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Тип слова (ES)",
+            "Позиція наголосу",
+            "Коли ставиться тильда (´)",
+            "Приклади"
+          ],
+          "rows": [
+            [
+              "Aguda",
+              "Останній склад",
+              "Коли закінчується на голосну, -n або -s",
+              "Без тильди: ho-TEL, ciu-DAD · З тильдою: ca-FÉ, ja-MÓN, me-NÚ"
+            ],
+            [
+              "Llana (Grave)",
+              "Передостанній склад",
+              "Коли закінчується на приголосну (крім n, s)",
+              "Без тильди: CA-sa, za-PA-to · З тильдою: ÁR-bol, LÁ-piz"
+            ],
+            [
+              "Esdrújula",
+              "Третій склад з кінця",
+              "ЗАВЖДИ (у 100% випадків!)",
+              "te-LÉ-fo-no, MÚ-si-ca, MÉ-di-co, CLÍ-ni-co"
+            ]
+          ],
+          "readingColumns": [
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "ca-FÉ · ja-MÓN · me-NÚ",
+          "Agudas на голосну або -n → тильда обов’язкова",
+          "",
+          "/kaˈfe/ · /xaˈmon/ · /meˈnu/"
+        ],
+        [
+          "LÁ-piz · ÁR-bol",
+          "Llanas на -z / -l → тильда обов’язкова",
+          "",
+          "/ˈlapiθ/ · /ˈaɾbol/"
+        ],
+        [
+          "te-LÉ-fo-no · MÚ-si-ca · MÉ-di-co",
+          "Esdrújulas (3-й склад з кінця) → тильда завжди!",
+          "",
+          "/teˈlefono/ · /ˈmusika/ · /ˈmediko/"
+        ],
+        [
+          "Sí, café. (vs si)",
+          "Розрізнювальна тильда: sí = «так», si = «якщо»",
+          "",
+          "/ˈsi kaˈfe/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Тильда — не прикраса, а частина правопису",
+        "body": "Написати <code>telefono</code>, <code>musica</code> чи <code>cafe</code> без тильди — повноцінна орфографічна помилка. І не забувайте зберігати всі тильди навіть у заголовках ВЕЛИКИМИ ЛІТЕРАМИ: <code>TELÉFONO</code>, <code>MÚSICA</code>, <code>HOSPITAL CLÍNICO</code>."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Парні знаки пунктуації ¿ ? та ¡ !",
+      "notes": [
+        "В іспанській мові знаки питання та оклику <mark>ЗАВЖДИ</mark> парні: перевернутий знак <code>¿</code> або <code>¡</code> обов’язково відкриває запитання чи вигук, а звичайний <code>?</code> або <code>!</code> його закриває. Оскільки іспанське запитання часто має точно такий самий порядок слів, як і розповідне речення, відкриваючий знак заздалегідь попереджає читача, із якою інтонацією почати фразу!",
+        "Відкриваючий знак (<code>¿</code> / <code>¡</code>) пишеться <strong>злито</strong> з першим словом (без пробілу після нього), а закриваючий (<code>?</code> / <code>!</code>) — злито з останнім словом (без пробілу перед ним): <code>¿Café o zumo?</code>, <code>¡Silencio, por favor!</code>. Якщо запитання починається посередині речення (наприклад, після вітання), знак <code>¿</code> ставиться точно там, де починається саме запитання: <code>Hola, ¿café o zumo?</code>.",
+        "Навіть на вивісках і афішах ВЕЛИКИМИ ЛІТЕРАМИ парні знаки зберігаються разом із тильдами: <code>HOSPITAL CLÍNICO — ¡SILENCIO, POR FAVOR!</code>. Хоча в швидких неформальних чатах носії іноді опускають відкриваючий знак, у літературній нормі, навчанні та на іспитах (DELE/CEFR) обидва знаки суворо обов’язкові."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Правильно (ES)",
+            "Помилка",
+            "Пояснення правила"
+          ],
+          "rows": [
+            [
+              "¿Café o zumo?",
+              "Café o zumo?",
+              "Обов’язковий відкриваючий знак ¿"
+            ],
+            [
+              "¡Silencio, por favor!",
+              "¡ Silencio, por favor!",
+              "Без пробілу після відкриваючого ¡"
+            ],
+            [
+              "Hola, ¿cine o gimnasio?",
+              "¿Hola, cine o gimnasio?",
+              "¿ відкриває саме ту частину, де починається запитання"
+            ],
+            [
+              "TELÉFONO · MÚSICA",
+              "TELEFONO · MUSICA",
+              "Тильди обов’язкові навіть у ВЕЛИКИХ ЛІТЕРАХ"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Café o zumo?",
+          "Кава чи сік?",
+          "",
+          "/kaˈfe o ˈθumo/"
+        ],
+        [
+          "¡Silencio, por favor!",
+          "Тихо, будь ласка!",
+          "",
+          "/siˈlenθjo poɾ faˈβoɾ/"
+        ],
+        [
+          "Hola, ¿cine o gimnasio?",
+          "Привіт, кіно чи спортзал?",
+          "",
+          "/ˈola ˈθine o ximˈnasjo/"
+        ],
+        [
+          "¡Hola! ¡Gracias!",
+          "Привіт! Дякую!",
+          "",
+          "/ˈola ˈɡɾaθjas/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Жодних пробілів після ¿ та ¡",
+        "body": "Пишіть парні знаки щільно до слів: <code>¿Café?</code>, <code>¡Gracias!</code> (ніколи <code>¿ Café?</code>). А після звертання чи вітання відкривайте <code>¿</code> точно перед запитанням: <code>Hola, ¿café o zumo?</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Сцена в кафе та міські вивіски Іспанії (наголос + ¿ ? / ¡ !)",
+      "notes": [
+        "Прочитайте вголос короткий обмін репліками в мадридському кафе та три автентичні вивіски. Усі слова ви вже вмієте читати за правилами приголосних з Уроку 02a — тепер сфокусуйтеся на точному наголосі, тильдах і висхідній/окличній інтонації.",
+        "Зверніть увагу на обов’язкові тильди у великих літерах (<code>CLÍNICO</code>, <code>MÚSICA</code>, <code>TELÉFONO</code>) та контраст <code>ho-TEL / hos-pi-TAL / ciu-DAD</code> (Правило 2) проти <code>JUE-ves / za-PA-to</code> (Правило 1)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Camarero",
+          "target": "¡Hola! ¿Café o zumo?",
+          "translation": "Привіт! Кава чи сік?",
+          "note": "Парні <code>¡ !</code> і <code>¿ ?</code>; тильда в <code>ca-FÉ</code> (aguda на голосну); Правило 1 у <code>ZU-mo</code>."
+        },
+        {
+          "speaker": "Cliente",
+          "target": "Zumo de naranja, por favor.",
+          "translation": "Апельсиновий сік, будь ласка.",
+          "note": "Правило 1 у <code>na-RAN-ja</code> (голосна) і Правило 2 у <code>fa-VOR</code> (кінець на <code>-r</code>)."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "¿Jamón y queso?",
+          "translation": "Хамон і сир?",
+          "note": "Тильда в <code>ja-MÓN</code> (aguda на <code>-n</code>); Правило 1 у <code>QUE-so</code>."
+        },
+        {
+          "speaker": "Cliente",
+          "target": "Sí, jamón y queso. ¡Gracias!",
+          "translation": "Так, хамон і сир. Дякую!",
+          "note": "<code>Sí</code> («так») обов’язково з тильдою; <code>GRA-cias</code> — Правило 1 (<code>-s</code>)."
+        },
+        {
+          "speaker": "Вивіска 1",
+          "target": "HOTEL SOL — RECEPCIÓN · HOSPITAL CLÍNICO — ¡SILENCIO, POR FAVOR!",
+          "translation": "ГОТЕЛЬ «СОЛЬ» — РЕЦЕПЦІЯ · КЛІНІЧНА ЛІКАРНЯ — ТИХО, БУДЬ ЛАСКА!",
+          "note": "<code>ho-TEL</code> і <code>hos-pi-TAL</code> (Правило 2), <code>re-cep-CIÓN</code> (тильда), <code>CLÍ-ni-co</code> (<code>esdrújula</code> у ВЕЛИКИХ ЛІТЕРАХ)."
+        },
+        {
+          "speaker": "Вивіска 2",
+          "target": "CINE IDEAL — MÚSICA Y TEATRO · GIMNASIO PLAYA — JUEVES: YOGA",
+          "translation": "КІНОТЕАТР «ІДЕАЛЬ» — МУЗИКА І ТЕАТР · СПОРТЗАЛ «ПЛАЯ» — ЧЕТВЕР: ЙОГА",
+          "note": "<code>MÚ-si-ca</code> (<code>esdrújula</code>), <code>i-de-AL</code> (Правило 2), <code>JUE-ves</code> (Правило 1 на <code>-s</code>)."
+        },
+        {
+          "speaker": "Вивіска 3",
+          "target": "CIUDAD DE MADRID — TELÉFONO DE EMERGENCIA: 112",
+          "translation": "МІСТО МАДРИД — ТЕЛЕФОН ЕКСТРЕНИХ СЛУЖБ: 112",
+          "note": "<code>ciu-DAD</code> і <code>Ma-DRID</code> (Правило 2 на <code>-d</code>), <code>te-LÉ-fo-no</code> (<code>esdrújula</code>)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Номер 112 і тильди на вивісках Іспанії",
+        "body": "В Іспанії єдиний екстрений номер — <strong>112</strong> (стандарт усього ЄС). На кожній офіційній табличці з написом <code>TELÉFONO DE EMERGENCIA</code> або <code>HOSPITAL CLÍNICO</code> тильди над великими літерами завжди збережені."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "hotel",
+      "ciudad",
+      "hospital",
+      "jueves",
+      "zapato",
+      "café",
+      "lápiz",
+      "árbol",
+      "teléfono",
+      "música"
+    ],
+    "gaps": [
+      {
+        "prompt": "Поділи на склади й виділи НАГОЛОШЕНИЙ склад ВЕЛИКИМИ ЛІТЕРАМИ (Правило 2, кінець на -l): hotel → ___",
+        "solution": "ho-TEL",
+        "hint": "Тильди немає, а слово закінчується на приголосну <code>-l</code> (не <code>n</code> і не <code>s</code>).",
+        "explanation": "За Правилом 2 слово без тильди на <code>-l</code> має наголос на останньому складі (<code>aguda</code>): <code>ho-TEL</code> (<code>/oˈtel/</code>)."
+      },
+      {
+        "prompt": "Поділи на склади й виділи НАГОЛОШЕНИЙ склад ВЕЛИКИМИ ЛІТЕРАМИ (Правило 1, кінець на -s): jueves → ___",
+        "solution": "JUE-ves",
+        "hint": "<code>ue</code> утворює один склад (<code>jue-</code>), а слово закінчується на <code>-s</code> без тильди.",
+        "explanation": "За Правилом 1 слово без тильди на <code>-s</code> має наголос на передостанньому складі (<code>llana</code>): <code>JUE-ves</code> (<code>/ˈxwebes/</code>)."
+      },
+      {
+        "prompt": "Поділи на склади й виділи НАГОЛОШЕНИЙ склад ВЕЛИКИМИ ЛІТЕРАМИ (Правило 2, кінець на -d): ciudad → ___",
+        "solution": "ciu-DAD",
+        "hint": "Тильди немає; подивись на останню приголосну <code>-d</code>.",
+        "explanation": "Слово закінчується на <code>-d</code> (не голосна, не <code>n</code> і не <code>s</code>), тому за Правилом 2 наголошений останній склад: <code>ciu-DAD</code> (<code>/θjuˈdad/</code>)."
+      },
+      {
+        "prompt": "Поділи на склади й виділи НАГОЛОШЕНИЙ склад ВЕЛИКИМИ ЛІТЕРАМИ (перевір тильду ´): lápiz → ___",
+        "solution": "LÁ-piz",
+        "hint": "Знак наголосу <code>´</code> над <code>á</code> прямо показує наголошений склад.",
+        "explanation": "<code>LÁ-piz</code> (<code>/ˈlapiθ/</code>) — слово <code>llana</code> на <code>-z</code>, тому тильда обов’язкова й одразу вказує на перший склад."
+      },
+      {
+        "prompt": "Поділи на склади й виділи НАГОЛОШЕНИЙ склад ВЕЛИКИМИ ЛІТЕРАМИ (слово esdrújula): médico → ___",
+        "solution": "MÉ-di-co",
+        "hint": "Три склади, тильда стоїть на третьому складі з кінця.",
+        "explanation": "Усі слова <code>esdrújulas</code> мають наголос на 3-му складі з кінця і завжди пишуться з тильдою: <code>MÉ-di-co</code> (<code>/ˈmediko/</code>)."
+      },
+      {
+        "prompt": "Поділи на склади й виділи НАГОЛОШЕНИЙ склад ВЕЛИКИМИ ЛІТЕРАМИ (aguda з тильдою): café → ___",
+        "solution": "ca-FÉ",
+        "hint": "Над <code>é</code> стоїть тильда, бо слово закінчується на голосну, але наголос падає на останній склад.",
+        "explanation": "<code>ca-FÉ</code> (<code>/kaˈfe/</code>) — слово <code>aguda</code> на голосну, тому тильда обов’язково маркує останній склад."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Кава чи сік? (обов’язкові парні знаки ¿ ? і тильда!)",
+        "solution": "¿Café o zumo?",
+        "hint": "Додай відкриваючий знак <code>¿</code> без пробілу та тильду в <code>café</code>.",
+        "explanation": "<code>¿Café o zumo?</code> тренує парні знаки <code>¿ ?</code> та обов’язкову тильду в <code>ca-FÉ</code>."
+      },
+      {
+        "prompt": "Тихо, будь ласка! (з парними знаками ¡ ! без зайвих пробілів)",
+        "solution": "¡Silencio, por favor!",
+        "hint": "Відкриваючий <code>¡</code> пишеться злито зі словом <code>Silencio</code>.",
+        "explanation": "<code>¡Silencio, por favor!</code> поєднує щільні парні знаки <code>¡ !</code> та наголос <code>fa-VOR</code> (Правило 2)."
+      },
+      {
+        "prompt": "Привіт, кіно чи спортзал? (знак ¿ там, де починається запитання)",
+        "solution": "Hola, ¿cine o gimnasio?",
+        "hint": "Слово <code>Hola</code> не є частиною запитання, тому <code>¿</code> ставимо перед <code>cine</code>.",
+        "explanation": "У реченні <code>Hola, ¿cine o gimnasio?</code> відкриваючий знак <code>¿</code> стоїть точно там, де починається запитання."
+      },
+      {
+        "prompt": "Телефон і музика (обидва слова — esdrújulas із тильдами!)",
+        "solution": "Teléfono y música",
+        "accepted": [
+          "teléfono y música",
+          "Teléfono y música."
+        ],
+        "hint": "Постав обов’язкові тильди в обох словах (<code>é</code> та <code>ú</code>).",
+        "explanation": "<code>te-LÉ-fo-no</code> та <code>MÚ-si-ca</code> — слова <code>esdrújulas</code>, тому тильди обов’язкові на 100%."
+      },
+      {
+        "prompt": "Так, кава. Дякую! (з тильдами та парними ¡ !)",
+        "solution": "Sí, café. ¡Gracias!",
+        "accepted": [
+          "Sí, café, ¡gracias!"
+        ],
+        "hint": "<code>Sí</code> («так») і <code>café</code> мають тильди, а <code>¡Gracias!</code> бере парні знаки оклику.",
+        "explanation": "<code>Sí</code> із розрізнювальною тильдою означає «так», <code>café</code> — <code>aguda</code> з тильдою, а <code>¡Gracias!</code> оформлюється парними <code>¡ !</code>."
+      },
+      {
+        "prompt": "Олівець і дерево (обидва слова — llanas із тильдами!)",
+        "solution": "Lápiz y árbol",
+        "accepted": [
+          "lápiz y árbol",
+          "Lápiz y árbol."
+        ],
+        "hint": "Обидва слова закінчуються на приголосну (<code>-z</code>, <code>-l</code>), але мають наголос на першому складі.",
+        "explanation": "<code>LÁ-piz</code> і <code>ÁR-bol</code> — слова <code>llanas</code> на приголосну (не <code>n/s</code>), тому обидва потребують тильди."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Два правила наголосу та слова з тильдою",
+      "items": [
+        {
+          "term": "Правило 1 (llana без тильди): голосна / -n / -s",
+          "meaning": "передостанній склад: CA-sa, za-PA-to, JUE-ves, CA-lle"
+        },
+        {
+          "term": "Правило 2 (aguda без тильди): інша приголосна",
+          "meaning": "останній склад: ho-TEL, ciu-DAD, hos-pi-TAL, re-LOJ"
+        },
+        {
+          "term": "Aguda з тильдою: ca-FÉ · ja-MÓN · me-NÚ",
+          "meaning": "останній склад + кінець на голосну, -n або -s"
+        },
+        {
+          "term": "Llana з тильдою: LÁ-piz · ÁR-bol",
+          "meaning": "передостанній склад + кінець на приголосну (не n, s)"
+        },
+        {
+          "term": "Esdrújula (тильда ЗАВЖДИ!): te-LÉ-fo-no · MÚ-si-ca · MÉ-di-co · CLÍ-ni-co",
+          "meaning": "наголос на 3-му складі з кінця — 100% із тильдою"
+        },
+        {
+          "term": "sí (із тильдою) vs si (без тильди)",
+          "meaning": "так vs якщо (tilde diacrítica)"
+        }
+      ]
+    },
+    {
+      "title": "Парні знаки ¿ ? і ¡ ! та вивіски",
+      "items": [
+        {
+          "term": "¿Café o zumo?",
+          "meaning": "обов’язкова пара ¿ ? без пробілів усередині"
+        },
+        {
+          "term": "¡Silencio, por favor!",
+          "meaning": "обов’язкова пара ¡ ! без пробілу після ¡"
+        },
+        {
+          "term": "Hola, ¿cine o gimnasio?",
+          "meaning": "знак ¿ відкривається точно перед запитанням"
+        },
+        {
+          "term": "HOSPITAL CLÍNICO · TELÉFONO · MÚSICA",
+          "meaning": "тильди обов’язкові навіть у ВЕЛИКИХ ЛІТЕРАХ"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "На який склад падає наголос у слові hospital і за яким правилом?",
+      "options": [
+        "hos-pi-TAL (останній склад) — за Правилом 2, бо слово без тильди закінчується на -l",
+        "hos-PI-tal (передостанній склад) — за Правилом 1",
+        "HOS-pi-tal (перший склад) — як в англійській мові",
+        "Наголос вільний і залежить від контексту"
+      ],
+      "answer": 0,
+      "why": "Слово <code>hospital</code> не має тильди й закінчується на приголосну <code>-l</code> (не <code>n</code> і не <code>s</code>), тому за Правилом 2 наголос падає на останній склад: <code>hos-pi-TAL</code>."
+    },
+    {
+      "prompt": "На який склад падає наголос у слові zapato?",
+      "options": [
+        "ZA-pa-to (перший склад)",
+        "za-PA-to (передостанній склад) — за Правилом 1, бо закінчується на голосну -o",
+        "za-pa-TO (останній склад)",
+        "Без тильди визначити неможливо"
+      ],
+      "answer": 1,
+      "why": "Слово <code>zapato</code> без тильди закінчується на голосну <code>-o</code>, тому за Правилом 1 наголошений передостанній склад: <code>za-PA-to</code>."
+    },
+    {
+      "prompt": "Чому слова teléfono, música і médico обов’язково пишуться з тильдою (´)?",
+      "options": [
+        "Бо вони закінчуються на голосну",
+        "Бо тильда в іспанській ставиться лише в іменниках",
+        "Бо в них є позиційні приголосні",
+        "Бо це слова esdrújulas (наголос на 3-му складі з кінця), які завжди потребують тильди"
+      ],
+      "answer": 3,
+      "why": "Усі слова з наголосом на третьому складі з кінця (<code>esdrújulas</code>) в іспанській орфографії пишуться з тильдою без винятків."
+    },
+    {
+      "prompt": "Чому слова lápiz і árbol мають тильду на першому складі?",
+      "options": [
+        "Бо всі слова з двох складів мають тильду",
+        "Бо це llanas (передостанній склад), які закінчуються на приголосну, крім n і s (-z, -l)",
+        "Бо вони закінчуються на голосну",
+        "Бо в них є німа літера"
+      ],
+      "answer": 1,
+      "why": "За Правилом 2 слова на <code>-z</code> і <code>-l</code> мали б наголос на останньому складі. Щоб показати наголос на передостанньому (<code>LÁ-piz</code>, <code>ÁR-bol</code>), ставиться тильда."
+    },
+    {
+      "prompt": "У чому різниця між словами sí та si?",
+      "options": [
+        "Обидва означають «так», різниці немає",
+        "sí означає «якщо», а si означає «так»",
+        "sí (із тильдою) означає «так», а si (без тильди) — «якщо»",
+        "sí вживається лише на початку речення"
+      ],
+      "answer": 2,
+      "why": "Це <code>tilde diacrítica</code>: <code>sí</code> з тильдою означає «так», а <code>si</code> без тильди — сполучник «якщо»."
+    },
+    {
+      "prompt": "Як правильно оформити пунктуацію у фразі «Привіт, кіно чи спортзал?»?",
+      "options": [
+        "¿Hola, cine o gimnasio?",
+        "Hola, ¿ cine o gimnasio ?",
+        "Hola, ¿cine o gimnasio?",
+        "Hola, cine o gimnasio?"
+      ],
+      "answer": 2,
+      "why": "Відкриваючий знак <code>¿</code> ставиться без пробілу точно там, де починається саме запитання: <code>Hola, ¿cine o gimnasio?</code>."
+    },
+    {
+      "prompt": "Чи потрібно ставити тильди в словах, написаних ВЕЛИКИМИ ЛІТЕРАМИ (наприклад, на вивісках)?",
+      "options": [
+        "Так, тильди обов’язкові навіть у великих літерах (TELÉFONO, MÚSICA, CLÍNICO)",
+        "Ні, у великих літерах тильди завжди опускають",
+        "Тільки в назвах міст",
+        "Тільки якщо немає знаків ¿ ? або ¡ !"
+      ],
+      "answer": 0,
+      "why": "За правилами іспанської орфографії (RAE) великі літери <strong>завжди</strong> зберігають тильди: <code>TELÉFONO</code>, <code>MÚSICA</code>, <code>HOSPITAL CLÍNICO</code>."
+    }
+  ],
+  "mission": {
+    "title": "Інтонація та наголос: 6 вивісок і фраз у Мадриді",
+    "prompt": "<p>Прочитай уголос і запиши себе на диктофон, чітко виділяючи наголошений склад і питальну/окличну інтонацію:</p><ol><li><code>¡Hola! ¿Café o zumo?</code> (<code>ca-FÉ</code>, висхідна інтонація)</li><li><code>Sí, café. ¡Gracias!</code> (<code>Sí</code> з тильдою, оклична інтонація)</li><li><code>Hola, ¿cine o gimnasio?</code> (пауза після <code>Hola</code>, запитання з <code>¿cine</code>)</li><li><code>HOTEL SOL — HOSPITAL CLÍNICO — ¡SILENCIO, POR FAVOR!</code> (<code>ho-TEL</code>, <code>hos-pi-TAL</code>, <code>CLÍ-ni-co</code>)</li><li><code>CIUDAD DE MADRID — TELÉFONO: 112</code> (<code>ciu-DAD</code>, <code>te-LÉ-fo-no</code>)</li><li><code>Lápiz · Árbol · Música · Médico · Jueves · Zapato</code> (контраст усіх 3 класів наголосу).</li></ol>",
+    "criteria": [
+      "Усі слова Правила 2 чітко наголошені на останньому складі (ho-TEL, hos-pi-TAL, ciu-DAD, fa-VOR).",
+      "Усі слова Правила 1 чітко наголошені на передостанньому складі (JUE-ves, za-PA-to, CI-ne).",
+      "Усі слова з тильдою — включно з esdrújulas (CLÍ-ni-co, te-LÉ-fo-no, MÚ-si-ca, MÉ-di-co) та LÁ-piz / ÁR-bol / ca-FÉ — вимовлені з точним наголосом.",
+      "Питання ¿ ? звучать із чітким підйомом інтонації, а вигуки ¡ ! — природно й виразно."
+    ]
+  }
+}

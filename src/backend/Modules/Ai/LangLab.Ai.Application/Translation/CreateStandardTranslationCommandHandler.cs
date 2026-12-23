@@ -1,5 +1,6 @@
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Ai.Domain.Entities;
+using LangLab.Ai.Contracts;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using static LangLab.Ai.Application.Translation.TranslationAdministrationFailures;
 
@@ -14,12 +15,12 @@ public sealed class CreateStandardTranslationCommandHandler(
     {
         if (TranslationAdminValidator.InvalidStandard(input)) return Invalid();
         var text = input.Text.Trim().Normalize();
-        var key = TranslationIdentity.Create(text, input.SourceLanguage, input.TargetLanguage, input.InstructionLocale, input.LevelCode, "");
+        var key = TranslationIdentity.Standard(text, input.SourceLanguage, input.TargetLanguage, input.InstructionLocale);
         if (await store.FindAsync(Guid.Empty, key, ct) != null) return Conflict();
         var now = clock.UtcNow;
         var entry = TranslationEntry.Create(Guid.Empty, Guid.NewGuid().ToString("N"), input.SourceLanguage, input.TargetLanguage,
             input.InstructionLocale, input.LevelCode, text, input.Translation, "{}", traceId, now);
-        entry.SetOrigin(key, "", "Manual", "", "");
+        entry.SetOrigin(key, "", "Manual", "", "", TranslationOperations.Plain);
         entry.Edit(input.Translation, now);
         admin.Add(entry);
         if (!await admin.TrySaveAsync(new(actor, "create-standard", entry.Id.ToString(), traceId), ct)) return Conflict();

@@ -11,6 +11,6 @@ public interface ILexemeCatalogRepository
     Task<bool> LessonExistsAsync(Guid lessonId, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<(LessonLexeme Link, Lexeme Lexeme)>> GetLessonLexemesAsync(Guid lessonId, CancellationToken cancellationToken = default);
     Task ReplaceLessonLexemesAsync(Guid lessonId, IReadOnlyList<(Guid LexemeId, string ContextExample)> items, CancellationToken cancellationToken = default);
-    Task<IReadOnlyList<UserWord>> GetUserWordsAsync(Guid userId, LanguageCode targetLanguage, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<UserWord>> GetUserWordsAsync(Guid userId, LanguageCode targetLanguage, string locale, CancellationToken cancellationToken = default);
     Task SaveChangesAsync(CancellationToken cancellationToken = default);
 }

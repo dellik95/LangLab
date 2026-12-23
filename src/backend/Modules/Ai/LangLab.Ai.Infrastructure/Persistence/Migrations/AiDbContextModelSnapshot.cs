@@ -16,7 +16,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261218092255_ProtectActiveKnowledgePositions";
+    public override string LastMigrationId => "20261223102944_SetGoogleFreeTierMonthlyLimit";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -971,8 +971,11 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
-                b.Property<int>("FluencyScore")
+                b.Property<int?>("FluencyScore")
                     .HasColumnType("int");
+
+                b.Property<bool>("HasSpeechAnalysis")
+                    .HasColumnType("bit");
 
                 b.Property<string>("InstructionLocale")
                     .IsRequired()
@@ -1176,37 +1179,120 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("StudyPlanItems", "ai");
             });
 
+        modelBuilder.Entity("LangLab.Ai.Domain.Entities.TranslationAdmissionState", b =>
+            {
+                b.Property<string>("Name")
+                    .HasMaxLength(32)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(32)");
+
+                b.Property<DateTimeOffset?>("LastProbeAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid>("Revision")
+                    .IsConcurrencyToken()
+                    .HasColumnType("uniqueidentifier");
+
+                b.HasKey("Name");
+
+                b.ToTable("TranslationAdmissionStates", "ai");
+
+                b.HasData(
+                    new
+                    {
+                        Name = "Azure",
+                        Revision = new Guid("00000000-0000-0000-0000-000000000000")
+                    },
+                    new
+                    {
+                        Name = "Google",
+                        Revision = new Guid("00000000-0000-0000-0000-000000000000")
+                    });
+            });
+
         modelBuilder.Entity("LangLab.Ai.Domain.Entities.TranslationAttempt", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("uniqueidentifier");
 
+                b.Property<int?>("BatchItemIndex")
+                    .HasColumnType("int");
+
                 b.Property<int>("Characters")
                     .HasColumnType("int");
+
+                b.Property<string>("CommandRequestId")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(128)");
 
                 b.Property<decimal>("CostUsd")
                     .HasPrecision(18, 8)
                     .HasColumnType("decimal(18,8)");
 
+                b.Property<string>("Currency")
+                    .IsRequired()
+                    .HasMaxLength(8)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(8)");
+
+                b.Property<DateTimeOffset?>("DispatchedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
                 b.Property<int>("DurationMs")
                     .HasColumnType("int");
+
+                b.Property<DateTimeOffset?>("FinalizedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<string>("Operation")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(32)");
+
+                b.Property<decimal>("PricePerMillionSnapshot")
+                    .HasPrecision(12, 4)
+                    .HasColumnType("decimal(12,4)");
 
                 b.Property<string>("Provider")
                     .IsRequired()
                     .HasMaxLength(32)
                     .HasColumnType("nvarchar(32)");
 
+                b.Property<string>("Region")
+                    .IsRequired()
+                    .HasMaxLength(40)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(40)");
+
                 b.Property<DateTimeOffset>("StartedAtUtc")
                     .HasColumnType("datetimeoffset");
 
                 b.Property<string>("Status")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasMaxLength(32)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(32)");
+
+                b.Property<string>("UnitType")
+                    .IsRequired()
+                    .HasMaxLength(24)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(24)");
+
+                b.Property<Guid?>("UserId")
+                    .HasColumnType("uniqueidentifier");
 
                 b.HasKey("Id");
 
                 b.HasIndex("Provider", "StartedAtUtc");
+
+                b.HasIndex("Status", "StartedAtUtc");
+
+                b.HasIndex("UserId", "StartedAtUtc");
 
                 b.ToTable("TranslationAttempt", "ai");
             });
@@ -1264,6 +1350,11 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
+                b.Property<string>("Operation")
+                    .HasMaxLength(32)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(32)");
+
                 b.Property<string>("PromptVersion")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
@@ -1271,6 +1362,14 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Provider")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("QualityStatus")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(24)
+                    .IsUnicode(false)
+                    .HasColumnType("varchar(24)")
+                    .HasDefaultValue("verified");
 
                 b.Property<string>("RequestId")
                     .IsRequired()
@@ -1330,10 +1429,6 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Name")
                     .HasColumnType("nvarchar(450)");
 
-                b.Property<Guid>("AdmissionRevision")
-                    .IsConcurrencyToken()
-                    .HasColumnType("uniqueidentifier");
-
                 b.Property<bool>("AllowFallback")
                     .HasColumnType("bit");
 
@@ -1357,6 +1452,16 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                 b.Property<long>("MonthlyCharacterLimit")
                     .HasColumnType("bigint");
 
+                b.Property<string>("PolicyHistoryJson")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("nvarchar(max)")
+                    .HasDefaultValue("[]");
+
+                b.Property<Guid>("PolicyRevision")
+                    .IsConcurrencyToken()
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<decimal>("PricePerMillion")
                     .HasPrecision(12, 4)
                     .HasColumnType("decimal(12,4)");
@@ -1377,6 +1482,12 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                 b.Property<int>("TimeoutSeconds")
                     .HasColumnType("int");
 
+                b.Property<DateTimeOffset?>("UpdatedAtUtc")
+                    .HasColumnType("datetimeoffset");
+
+                b.Property<Guid?>("UpdatedBy")
+                    .HasColumnType("uniqueidentifier");
+
                 b.HasKey("Name");
 
                 b.ToTable("TranslationProviderSettings", "ai");
@@ -1385,7 +1496,6 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     new
                     {
                         Name = "Azure",
-                        AdmissionRevision = new Guid("00000000-0000-0000-0000-000000000000"),
                         AllowFallback = true,
                         CircuitFailures = 5,
                         CircuitSeconds = 30,
@@ -1393,6 +1503,8 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                         Endpoint = "",
                         Languages = "uk,en,es",
                         MonthlyCharacterLimit = 2000000L,
+                        PolicyHistoryJson = "[]",
+                        PolicyRevision = new Guid("00000000-0000-0000-0000-000000000000"),
                         PricePerMillion = 0m,
                         Priority = 1,
                         Region = "",
@@ -1403,14 +1515,15 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     new
                     {
                         Name = "Google",
-                        AdmissionRevision = new Guid("00000000-0000-0000-0000-000000000000"),
                         AllowFallback = true,
                         CircuitFailures = 5,
                         CircuitSeconds = 30,
                         Enabled = true,
                         Endpoint = "",
                         Languages = "uk,en,es",
-                        MonthlyCharacterLimit = 0L,
+                        MonthlyCharacterLimit = 450000L,
+                        PolicyHistoryJson = "[]",
+                        PolicyRevision = new Guid("00000000-0000-0000-0000-000000000000"),
                         PricePerMillion = 0m,
                         Priority = 2,
                         Region = "",
@@ -1421,7 +1534,6 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     new
                     {
                         Name = "AI",
-                        AdmissionRevision = new Guid("00000000-0000-0000-0000-000000000000"),
                         AllowFallback = true,
                         CircuitFailures = 5,
                         CircuitSeconds = 30,
@@ -1429,6 +1541,8 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                         Endpoint = "",
                         Languages = "uk,en,es",
                         MonthlyCharacterLimit = 0L,
+                        PolicyHistoryJson = "[]",
+                        PolicyRevision = new Guid("00000000-0000-0000-0000-000000000000"),
                         PricePerMillion = 0m,
                         Priority = 3,
                         Region = "",

@@ -15,7 +15,7 @@ internal static class AgentPrompt
         RenderedPrompt renderedPrompt, IUserLearningContextReader? learningContextReader, CancellationToken cancellationToken)
     {
         var effectiveMetadata = request.ExtraPromptMetadata;
-        if (learningContextReader is not null && request.UserId != Guid.Empty)
+        if (learningContextReader is not null && request.UserId != Guid.Empty && request.AgentKey != AiAgentKeys.Translator)
         {
             var learnerCtx = await learningContextReader.GetAsync(
                 request.UserId,

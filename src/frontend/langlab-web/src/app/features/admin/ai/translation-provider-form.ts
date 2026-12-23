@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { Component, computed, inject, input, OnInit, output, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { form, FormField, validate } from '@angular/forms/signals';
@@ -10,7 +11,7 @@ import {
 } from './admin-ai-api.service';
 import { fieldError, TranslationAction, TranslationFeedback } from './translation-form';
 
-type Draft = Omit<TranslationSettings, ProviderNumberField | 'name'> & Record<ProviderNumberField, string>;
+type Draft = Omit<TranslationSettings, ProviderNumberField | 'name' | 'policyRevision' | 'updatedAtUtc'> & Record<ProviderNumberField, string>;
 
 function draftKeys(draft: Draft): (keyof Draft)[] {
   return Object.keys(draft) as (keyof Draft)[];
@@ -29,7 +30,7 @@ function toDraft(provider: TranslationSettings): Draft {
 
 @Component({
   selector: 'll-translation-provider-form',
-  imports: [FormField, TranslatePipe, UiField, UiInput, UiCheckbox, UiButton, TranslationFeedback],
+  imports: [DatePipe, FormField, TranslatePipe, UiField, UiInput, UiCheckbox, UiButton, TranslationFeedback],
   templateUrl: './translation-provider-form.html',
 })
 export class TranslationProviderForm implements OnInit {
@@ -37,10 +38,17 @@ export class TranslationProviderForm implements OnInit {
   readonly rules = input.required<TranslationRules>();
   readonly saved = output<TranslationSettings>();
   readonly tested = output<void>();
+  readonly rolledBack = output<void>();
   private readonly api = inject(AdminAiApiService);
   private readonly i18n = inject(I18nStore);
   protected readonly saveAction = new TranslationAction();
   protected readonly testAction = new TranslationAction();
+  protected readonly rollbackAction = new TranslationAction();
+  protected readonly showHistory = signal(false);
+  protected readonly policyHistory = rxResource({
+    params: () => this.showHistory() ? this.provider().name : undefined,
+    stream: ({ params }) => this.api.translationProviderHistory(params),
+  });
   protected readonly fieldError = fieldError;
   protected readonly conflict = computed(() => this.saveAction.problem()?.status === 409);
   protected readonly latest = rxResource({
@@ -133,6 +141,21 @@ export class TranslationProviderForm implements OnInit {
   protected async test(): Promise<void> {
     if (await this.testAction.run(() => this.api.testTranslationProvider(this.provider().name), 'translations.tested')) {
       this.tested.emit();
+    }
+  }
+
+  protected toggleHistory(): void {
+    this.showHistory.update(v => !v);
+  }
+
+  protected async rollback(targetRevision: string): Promise<void> {
+    const rev = this.provider().policyRevision ?? '00000000-0000-0000-0000-000000000000';
+    if (await this.rollbackAction.run(
+      () => this.api.rollbackTranslationProvider(this.provider().name, rev, targetRevision),
+      'translations.rolledBack',
+    )) {
+      this.policyHistory.reload();
+      this.rolledBack.emit();
     }
   }
 }

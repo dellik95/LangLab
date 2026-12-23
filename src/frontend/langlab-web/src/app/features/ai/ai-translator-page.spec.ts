@@ -6,6 +6,7 @@ import { TranslationApi } from '../../core/ai/translation-api.service';
 import { AiQuotaSummaryDto, TranslationResultDto } from '../../core/ai/ai.models';
 import { ApiError, ApiErrorKind } from '../../core/api/api-error.model';
 import { VocabularyApiService } from '../../core/vocabulary/vocabulary-api.service';
+import { SessionStore } from '../../core/session/session.store';
 import { AiTranslatorPage } from './ai-translator-page';
 
 describe('AiTranslatorPage', () => {
@@ -49,12 +50,44 @@ describe('AiTranslatorPage', () => {
     createdAtUtc: '2026-12-01T18:00:00Z',
   };
 
+  it.each([
+    { sourceLanguage: 'es', targetLanguage: 'en', sourceText: 'ciudad', translation: 'city' },
+    { sourceLanguage: 'en', targetLanguage: 'es', sourceText: 'city', translation: 'ciudad' },
+  ])('saves the gloss locale for $sourceLanguage → $targetLanguage independently of explanations', async pair => {
+    const saveWord = vi.fn(() => of({}));
+    TestBed.configureTestingModule({
+      imports: [AiTranslatorPage],
+      providers: [
+        provideRouter([]),
+        { provide: SessionStore, useValue: {
+          learningContext: () => ({ language: 'es' }), sessionGeneration: () => 1,
+          user: () => ({ activeTargetLanguage: 'es' }), isAuthenticated: () => true, hasEntitlement: () => true,
+        } },
+        { provide: TranslationApi, useValue: { getHistory: () => of([]) } },
+        { provide: AiUsageApi, useValue: { getQuota: () => of(sampleQuota) } },
+        { provide: VocabularyApiService, useValue: { saveWord } },
+      ],
+    });
+    const fixture = TestBed.createComponent(AiTranslatorPage);
+    fixture.detectChanges();
+    const page = fixture.componentInstance;
+    page['result'].set({ ...sampleResult, ...pair, instructionLocale: 'uk' });
+    await page['onSaveMainPhrase']();
+    expect(saveWord).toHaveBeenCalledWith(
+      expect.objectContaining({ targetLanguage: 'es', lemma: 'ciudad', translation: 'city' }), 'en',
+    );
+    await page['onSaveExpression']({ expression: 'la ciudad', translation: 'місто', usageHint: null });
+    expect(saveWord).toHaveBeenLastCalledWith(expect.objectContaining({ translation: 'місто' }), 'uk');
+  });
+
   it('translates phrase, renders lang attribute & explanation, swaps languages, and blocks empty calls', async () => {
     let translateCalls = 0;
+    let operation = '';
     const aiStub = {
       getQuota: () => of(sampleQuota),
       getHistory: () => of([]),
-      translate: () => {
+      translate: (request: { operation: string }) => {
+        operation = request.operation;
         translateCalls++;
         return of(sampleResult);
       },
@@ -92,6 +125,7 @@ describe('AiTranslatorPage', () => {
     fixture.detectChanges();
 
     expect(translateCalls).toBe(1);
+    expect(operation).toBe('plain');
     const outputEl = fixture.nativeElement.querySelector('p[lang="es"]') as HTMLElement | null;
     expect(outputEl?.textContent).toContain('¡Hola! ¿Cómo estás?');
     expect(fixture.nativeElement.textContent as string).toContain('Неформальне вітання іспанською.');
@@ -139,5 +173,73 @@ describe('AiTranslatorPage', () => {
 
     expect(textarea.value).toBe('Збережений текст');
     expect(fixture.nativeElement.textContent as string).toContain('45');
+  });
+
+  it('discards stale in-flight translation responses when the learner edits text and renders fallback/partial badges', async () => {
+    const pending = new (await import('rxjs')).Subject<TranslationResultDto>();
+    const quotaWithChars: AiQuotaSummaryDto = {
+      ...sampleQuota,
+      monthlyTranslationCharacterLimit: 50000,
+      usedTranslationCharacters: 2500,
+      remainingTranslationCharacters: 47500,
+      translationResetsAtUtc: '2027-01-01T00:00:00Z',
+    };
+    const aiStub = {
+      getQuota: () => of(quotaWithChars),
+      getHistory: () => of([]),
+      translate: () => pending.asObservable(),
+    };
+
+    TestBed.configureTestingModule({
+      imports: [AiTranslatorPage],
+      providers: [
+        provideRouter([]),
+        { provide: TranslationApi, useValue: aiStub },
+        { provide: AiUsageApi, useValue: aiStub },
+        { provide: VocabularyApiService, useValue: {} },
+      ],
+    });
+
+    const fixture = TestBed.createComponent(AiTranslatorPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent as string).toContain('47.5k');
+
+    const textarea = fixture.nativeElement.querySelector('textarea') as HTMLTextAreaElement;
+    textarea.value = 'Перший запит';
+    textarea.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    const translateBtn = fixture.nativeElement.querySelector('ll-button button') as HTMLButtonElement;
+    translateBtn.click();
+    fixture.detectChanges();
+
+    // User changes input while the first request is still in flight
+    textarea.value = 'Новий текст';
+    textarea.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    pending.next(sampleResult);
+    pending.complete();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    // Stale response must NOT be published
+    expect(fixture.componentInstance['result']()).toBeNull();
+
+    // Setting a degraded/fallback result displays status badges cleanly
+    fixture.componentInstance['result'].set({
+      ...sampleResult,
+      isFallback: true,
+      qualityStatus: 'uncertain',
+      explanationUnavailableReason: 'ai.provider_unavailable',
+    });
+    fixture.detectChanges();
+    const text = fixture.nativeElement.textContent as string;
+    expect(text).toContain('Резервний маршрут');
+    expect(text).toContain('Потребує перевірки');
+    expect(text).toContain('AI-пояснення тимчасово недоступне');
   });
 });

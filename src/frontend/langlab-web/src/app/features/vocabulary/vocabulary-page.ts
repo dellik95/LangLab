@@ -35,6 +35,7 @@ export class VocabularyPage {
   private readonly i18n = inject(I18nStore);
 
   private readonly scope = computed(() => ({ language: this.activeLanguage(), session: this.sessionStore.sessionGeneration() }));
+  private readonly localizedScope = computed(() => ({ ...this.scope(), locale: this.i18n.locale() }));
   private readonly revision = computed(() => this.vocabApi.revision(this.activeLanguage()));
   protected readonly activeTab = linkedSignal({ source: this.scope, computation: (): string => 'dictionary' });
   protected readonly refreshTick = signal(0);
@@ -54,12 +55,12 @@ export class VocabularyPage {
 
   protected readonly dictionaryResource = rxResource({
     params: () => ({
-      language: this.activeLanguage(),
+      ...this.localizedScope(),
       q: this.searchQuery().trim() || null,
       level: this.levelFilter(),
       status: this.statusFilter(),
       favoritesOnly: this.favoritesOnly(),
-      tick: this.refreshTick(), revision: this.revision(), session: this.sessionStore.sessionGeneration(),
+      tick: this.refreshTick(), revision: this.revision(),
     }),
     stream: ({ params }) => this.vocabApi.getDictionary(params),
   });
@@ -68,8 +69,8 @@ export class VocabularyPage {
     params: () =>
       this.activeTab() === 'flashcards' && this.sessionStore.hasSrsFlashcards()
         ? {
-            language: this.activeLanguage(),
-            tick: this.refreshTick(), revision: this.revision(), session: this.sessionStore.sessionGeneration(),
+            ...this.localizedScope(),
+            tick: this.refreshTick(), revision: this.revision(),
           }
         : undefined,
     stream: ({ params }) => this.vocabApi.getDueReviews(params.language),
@@ -77,7 +78,7 @@ export class VocabularyPage {
 
   protected readonly curatedLexemesResource = rxResource({
     params: () => this.activeTab() === 'lists'
-      ? { language: this.activeLanguage(), tick: this.refreshTick(), revision: this.revision(), session: this.sessionStore.sessionGeneration() } : undefined,
+      ? { ...this.localizedScope(), tick: this.refreshTick(), revision: this.revision() } : undefined,
     stream: ({ params }) => this.vocabApi.getCuratedLexemes(params.language),
   });
 

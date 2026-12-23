@@ -1,7 +1,7 @@
 @if (errorMessage(); as message) { <ll-alert tone="error" [message]="message" /> }
 <form class="space-y-4" (submit)="onSubmit($event)" novalidate>
   <div class="flex items-center justify-between gap-2">
-    <h2 class="text-lg font-semibold">
+    <h2 id="course-details-modal-title" class="text-lg font-semibold">
       {{ (editingCourse() ? 'admin.editCourse' : 'admin.newCourse') | t }}
     </h2>
     <ll-button variant="ghost" size="sm" (clicked)="cancelled.emit()">

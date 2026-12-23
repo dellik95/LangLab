@@ -16,6 +16,10 @@ public sealed class UserWord : Entity<Guid>, ILanguageScoped
     public LanguageCode TargetLanguage { get; private set; }
     public Guid? LexemeId { get; private set; }
     public string Lemma { get; private set; } = string.Empty;
+    public static string LookupKey(string lemma) => lemma.Trim().Trim('¡', '¿', '.', ',', '!', '?', ';', ':', '"', '\'', '«', '»', '(', ')', '[', ']').Normalize().ToLowerInvariant();
+
+    public string? NormalizedLemma { get; private set; }
+    public string? InstructionLocale { get; private set; }
     public string Translation { get; private set; } = string.Empty;
     public string Example { get; private set; } = string.Empty;
     public string Topic { get; private set; } = string.Empty;
@@ -46,7 +50,8 @@ public sealed class UserWord : Entity<Guid>, ILanguageScoped
         WordSourceType sourceType,
         string? sourceId,
         Guid? lexemeId,
-        DateTimeOffset nowUtc)
+        DateTimeOffset nowUtc,
+        string? instructionLocale = null)
     {
         var trimmedLemma = lemma?.Trim() ?? string.Empty;
         var trimmedTr = translation?.Trim() ?? string.Empty;
@@ -69,7 +74,9 @@ public sealed class UserWord : Entity<Guid>, ILanguageScoped
             TargetLanguage = targetLanguage,
             LexemeId = lexemeId,
             Lemma = trimmedLemma,
+            NormalizedLemma = LookupKey(trimmedLemma),
             Translation = trimmedTr,
+            InstructionLocale = instructionLocale,
             Example = (example ?? string.Empty).Trim(),
             Topic = string.IsNullOrWhiteSpace(topic) ? string.Empty : topic.Trim(),
             LevelCode = string.IsNullOrWhiteSpace(levelCode) ? "A1" : levelCode.Trim().ToUpperInvariant(),
@@ -92,11 +99,14 @@ public sealed class UserWord : Entity<Guid>, ILanguageScoped
         string? topic,
         string? levelCode,
         bool? isFavorite,
-        DateTimeOffset nowUtc)
+        DateTimeOffset nowUtc,
+        string? instructionLocale = null)
     {
         if (!string.IsNullOrWhiteSpace(translation))
         {
             Translation = translation.Trim();
+            InstructionLocale ??= instructionLocale;
+            NormalizedLemma ??= LookupKey(Lemma);
         }
 
         if (example is not null)

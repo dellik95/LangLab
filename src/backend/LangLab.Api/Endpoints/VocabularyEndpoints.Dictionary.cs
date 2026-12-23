@@ -30,6 +30,7 @@ public static partial class VocabularyEndpoints
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
             GetDictionaryQueryHandler handler,
+            IUserSessionAccessor session,
             CancellationToken ct) =>
         {
             if (currentUser.UserId is not { } userId)
@@ -41,6 +42,7 @@ public static partial class VocabularyEndpoints
             var response = await handler.HandleAsync(
                 userId,
                 context.ActiveTargetLanguage,
+                session.Current.UiLocale,
                 q,
                 topic,
                 level,
@@ -59,6 +61,7 @@ public static partial class VocabularyEndpoints
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
             SaveWordCommandHandler handler,
+            IUserSessionAccessor session,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -68,7 +71,7 @@ public static partial class VocabularyEndpoints
             }
 
             var context = await contextReader.GetAsync(userId, request.TargetLanguage, ct);
-            var locale = ResolveLocale(httpContext);
+            var locale = session.Current.UiLocale;
             var outcome = await handler.HandleAsync(userId, request, context.ActiveTargetLanguage, locale, ct);
             return outcome.ToHttpResult(httpContext, dto => Results.Created($"/api/me/words/{dto.Id}", dto));
         })
@@ -83,6 +86,7 @@ public static partial class VocabularyEndpoints
             ICurrentUser currentUser,
             IUserLearningContextReader contextReader,
             ImportStarterPackCommandHandler handler,
+            IUserSessionAccessor session,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -92,7 +96,7 @@ public static partial class VocabularyEndpoints
             }
 
             var context = await contextReader.GetAsync(userId, language, ct);
-            var locale = ResolveLocale(httpContext);
+            var locale = session.Current.UiLocale;
             var added = await handler.HandleAsync(userId, context.ActiveTargetLanguage, locale, limit: 10, ct);
             return Results.Ok(new { added });
         })
@@ -105,6 +109,7 @@ public static partial class VocabularyEndpoints
             PatchUserWordRequest request,
             ICurrentUser currentUser,
             PatchWordCommandHandler handler,
+            IUserSessionAccessor session,
             HttpContext httpContext,
             CancellationToken ct) =>
         {
@@ -113,7 +118,7 @@ public static partial class VocabularyEndpoints
                 return Results.Unauthorized();
             }
 
-            var outcome = await handler.HandleAsync(userId, id, request, ct);
+            var outcome = await handler.HandleAsync(userId, id, request, ct, session.Current.UiLocale);
             return outcome.ToHttpResult(httpContext, Results.Ok);
         })
         .RequireAuthorization(AuthorizationPolicies.AuthenticatedUser)

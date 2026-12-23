@@ -30,6 +30,10 @@ public static class DependencyInjection
         services.AddScoped<IPlacementAssessor, OnboardingPlacementAssessor>();
         services.AddScoped<GetTranslationProvidersQueryHandler>();
         services.AddScoped<SetTranslationProviderCommandHandler>();
+        services.AddScoped<GetTranslationProviderHistoryQueryHandler>();
+        services.AddScoped<RollbackTranslationProviderCommandHandler>();
+        services.AddScoped<PreviewTranslationRouteQueryHandler>();
+        services.AddSingleton<ITranslationDelay>(SystemTranslationDelay.Instance);
         services.AddScoped<CreateStandardTranslationCommandHandler>();
         services.AddScoped<TranslationRevisionEditor>();
         services.AddScoped<EditTranslationCommandHandler>();
@@ -49,6 +53,7 @@ public static class DependencyInjection
         services.AddScoped<GetTranslationHistoryQueryHandler>();
         services.AddScoped<DeleteHistoryItemCommandHandler>();
         services.AddScoped<GetAiQuotaQueryHandler>();
+        services.AddScoped<TranslationPolicy>();
         services.AddScoped<TranslationGeneration>();
         services.AddScoped<IContextualTranslator>(sp => sp.GetRequiredService<ResolveTranslationBatchCommandHandler>());
         services.AddScoped<ListConversationsQueryHandler>();

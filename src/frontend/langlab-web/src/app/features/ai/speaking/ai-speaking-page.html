@@ -29,7 +29,9 @@
                   </p>
                   <div class="flex items-center justify-between text-[11px] text-[var(--color-text-secondary)] mt-0.5">
                     <span>{{ item.levelCode }} · {{ item.hasAudio ? '🎙️' : '📝' }}</span>
-                    <span class="font-bold text-[var(--color-primary-on-soft)]">{{ item.overallScore }}/100</span>
+                    @if (item.overallScore != null) {
+                      <span class="font-bold text-[var(--color-primary-on-soft)]">{{ item.overallScore }}/100</span>
+                    }
                   </div>
                 </button>
               </li>
@@ -277,19 +279,26 @@
               </div>
 
               <div class="flex flex-wrap items-center gap-2">
-                <ll-badge tone="primary">{{ 'ai.writingScoreOverall' | t }}: {{ attempt.overallScore }}/100</ll-badge>
-                <ll-badge tone="success">{{ 'ai.speakingAccuracy' | t }}: {{ attempt.accuracyScore }}</ll-badge>
-                <ll-badge tone="neutral">{{ 'ai.speakingFluency' | t }}: {{ attempt.fluencyScore }}</ll-badge>
+                @if (attempt.overallScore != null) {
+                  <ll-badge tone="primary">{{ 'ai.writingScoreOverall' | t }}: {{ attempt.overallScore }}/100</ll-badge>
+                  <ll-badge tone="success">{{ 'ai.speakingAccuracy' | t }}: {{ attempt.accuracyScore }}</ll-badge>
+                  @if (attempt.fluencyScore != null) {
+                    <ll-badge tone="neutral">{{ 'ai.speakingFluency' | t }}: {{ attempt.fluencyScore }}</ll-badge>
+                  }
+                }
               </div>
             </div>
 
             <div class="rounded-2xl bg-[var(--color-surface-subtle)] p-4 space-y-1.5">
               <span class="block text-[11px] font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
-                {{ 'ai.speakingTranscriptLabel' | t }}
+                {{ (attempt.overallScore != null ? 'ai.speakingTranscriptLabel' : 'ai.speakingUnscored') | t }}
               </span>
               <p [attr.lang]="language()" class="text-base font-bold text-[var(--color-text-primary)]">
                 {{ attempt.transcript }}
               </p>
+              @if (attempt.overallScore != null) {
+                <p class="text-sm text-[var(--color-text-secondary)]">{{ 'ai.speakingEstimate' | t }}</p>
+              }
               <p class="text-sm text-[var(--color-text-secondary)] leading-relaxed pt-1">
                 {{ attempt.summaryFeedback }}
               </p>

@@ -1,0 +1,686 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Accurately agree all three Spanish color groups in gender and number (<code>-o/-a</code>, <code>-e</code>/consonant including <code>marrón → marrones</code>, and invariable <code>naranja, rosa, violeta</code>) and place them after the noun.",
+    "Name essential European Spanish clothing items (<code>los vaqueros</code>, <code>el jersey / los jerséis</code>) and state fabrics with <code>de algodón / de lana</code>.",
+    "Name core footwear and accessories (<code>las zapatillas</code>, <code>las botas</code>, <code>el bolso</code>, <code>las gafas de sol</code>) and describe outfits naturally in Spanish."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "The Three Color Groups & Agreement Rules (Table 1)",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-clothes-shopping.webp",
+        "caption": "Boutique window display in Barcelona: describing the colors of clothes, footwear, and accessories in Spanish",
+        "altText": "Racks of colorful clothes inside a modern Spanish boutique"
+      },
+      "notes": [
+        "Spanish colors are adjectives placed <strong>AFTER</strong> the noun (<code>una camiseta roja</code>, <code>unos zapatos negros</code>) or after the verb <code>ser</code> (<code>Esta falda es verde</code>). Based on their endings, all core colors divide neatly into three agreement groups.",
+        "<strong>Group 1 — 4-form colors</strong> (ending in <code>-o</code>): change for both gender (<code>-o/-a</code>) and number (<code>-os/-as</code>): <code>rojo/roja/rojos/rojas</code>, <code>negro/negra/negros/negras</code>, <code>blanco/blanca/blancos/blancas</code>, <code>amarillo/amarilla/amarillos/amarillas</code>. <strong>Group 2 — 2-form colors</strong> (ending in <code>-e</code> or a consonant): share one form for masculine and feminine, changing only for plural (<code>+ -s</code> after <code>-e</code>, <code>+ -es</code> after a consonant): <code>verde → verdes</code>, <code>azul → azules</code>, <code>gris → grises</code>, <code>marrón → marrones</code> (notice the written accent drops in plural <code>marrones</code> because stress naturally falls on the second-to-last syllable!).",
+        "<strong>Group 3 — invariable colors</strong> (named after fruits and flowers): <code>naranja</code> (orange), <code>rosa</code> (pink), <code>violeta</code> (purple/violet). They <mark>NEVER</mark> change for gender (<code>un bolso rosa</code>, <code>una camiseta rosa</code>, <code>un jersey naranja</code>, <code>una bufanda naranja</code>) and in standard A1 usage remain invariable in the plural too (<code>unos zapatos rosa</code>, <code>unas zapatillas naranja</code>). Masculine forms like <code>*roso</code> or <code>*naranjo</code> are 100% wrong — in fact, <code>un naranjo</code> means 'an orange tree'! Compound two-word shades also stay invariable: <code>una camisa azul claro</code>, <code>unos vaqueros azul oscuro</code>.",
+        "Watch out for English word order and false endings: never put colors before the noun (<code>*una roja camiseta</code> → <code>una camiseta roja</code>), never add <code>-a</code> to consonant colors (<code>*una camisa azula</code> → <code>una camisa azul</code>), never invent <code>*roso / *naranjo</code> (<code>un jersey rosa</code>), and drop the tilde in plural <code>marrones</code> (never <code>*marrónes</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Group",
+            "Color (EN)",
+            "Masc. Sg.",
+            "Fem. Sg.",
+            "Masc. Pl.",
+            "Fem. Pl.",
+            "IPA (es-ES)"
+          ],
+          "rows": [
+            [
+              "1 (4 forms)",
+              "red",
+              "rojo",
+              "roja",
+              "rojos",
+              "rojas",
+              "/ˈro.xo/"
+            ],
+            [
+              "1 (4 forms)",
+              "black",
+              "negro",
+              "negra",
+              "negros",
+              "negras",
+              "/ˈne.ɣɾo/"
+            ],
+            [
+              "1 (4 forms)",
+              "white",
+              "blanco",
+              "blanca",
+              "blancos",
+              "blancas",
+              "/ˈblaŋ.ko/"
+            ],
+            [
+              "1 (4 forms)",
+              "yellow",
+              "amarillo",
+              "amarilla",
+              "amarillos",
+              "amarillas",
+              "/a.maˈɾi.ʝo/"
+            ],
+            [
+              "2 (2 forms)",
+              "blue",
+              "azul",
+              "azul",
+              "azules",
+              "azules",
+              "/aˈθul/"
+            ],
+            [
+              "2 (2 forms)",
+              "green",
+              "verde",
+              "verde",
+              "verdes",
+              "verdes",
+              "/ˈbeɾ.ðe/"
+            ],
+            [
+              "2 (2 forms)",
+              "gray",
+              "gris",
+              "gris",
+              "grises",
+              "grises",
+              "/ɡɾis/"
+            ],
+            [
+              "2 (2 forms)",
+              "brown",
+              "marrón",
+              "marrón",
+              "marrones",
+              "marrones",
+              "/maˈron/"
+            ],
+            [
+              "3 (invariable)",
+              "orange",
+              "naranja",
+              "naranja",
+              "naranja",
+              "naranja",
+              "/naˈɾaŋ.xa/"
+            ],
+            [
+              "3 (invariable)",
+              "pink",
+              "rosa",
+              "rosa",
+              "rosa",
+              "rosa",
+              "/ˈro.sa/"
+            ],
+            [
+              "3 (invariable)",
+              "purple / violet",
+              "violeta",
+              "violeta",
+              "violeta",
+              "violeta",
+              "/bjoˈle.ta/"
+            ]
+          ],
+          "readingColumns": [
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Busco una chaqueta negra y unos pantalones grises.",
+          "I am looking for a black jacket and gray trousers.",
+          "",
+          ""
+        ],
+        [
+          "Estas botas marrones son muy cómodas.",
+          "These brown boots are very comfortable.",
+          "",
+          ""
+        ],
+        [
+          "Mi hermana tiene un vestido rosa y unas zapatillas naranja.",
+          "My sister has a pink dress and orange sneakers.",
+          "",
+          ""
+        ],
+        [
+          "Hoy llevo una camisa azul claro y unos vaqueros azul oscuro.",
+          "Today I am wearing a light-blue shirt and dark-blue jeans.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Three Color Traps to Watch Out For",
+        "body": "1) Consonant-ending colors <mark>NEVER</mark> add <code>-a</code>: always <code>una camisa azul</code> (not <code>*azula</code>). 2) Plural <code>marrón</code> drops its tilde: <code>marrones</code> (not <code>*marrónes</code>). 3) <code>rosa, naranja, violeta</code> never become <code>*roso / *naranjo</code> — always <code>un jersey naranja</code>, <code>un bolso rosa</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Clothes in Spain (Table 2)",
+      "notes": [
+        "Learn every garment together with its definite article so you always get color agreement right (<code>el vestido rojo</code>, but <code>la falda roja</code>). Note European Spanish (es-ES) standard vocabulary: jeans are <code>los vaqueros</code>, and a sweater is <code>el jersey</code> (plural with tilde: <code>los jerséis</code>!).",
+        "To state the fabric or material of a garment, use <code>de</code> with <strong>zero article</strong>: <code>una camiseta de algodón</code> (a cotton T-shirt), <code>un jersey de lana</code> (a wool sweater)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Clothing Item (ES)",
+            "English",
+            "Gender / Number",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la camiseta",
+              "T-shirt",
+              "f. sg.",
+              "/ka.miˈse.ta/",
+              "Llevo una camiseta blanca de algodón."
+            ],
+            [
+              "la camisa",
+              "shirt (button-down)",
+              "f. sg.",
+              "/kaˈmi.sa/",
+              "Esta camisa azul es muy elegante."
+            ],
+            [
+              "el pantalón / los pantalones",
+              "trousers / pants",
+              "m.",
+              "/pan.taˈlon/",
+              "Tengo unos pantalones grises muy cómodos."
+            ],
+            [
+              "los vaqueros",
+              "jeans (Spain)",
+              "m. pl.",
+              "/baˈke.ɾos/",
+              "Siempre llevo vaqueros los fines de semana."
+            ],
+            [
+              "el vestido",
+              "dress",
+              "m. sg.",
+              "/besˈti.ðo/",
+              "Ana lleva un vestido rojo precioso."
+            ],
+            [
+              "la falda",
+              "skirt",
+              "f. sg.",
+              "/ˈfal.da/",
+              "Busco una falda negra de otoño."
+            ],
+            [
+              "el jersey (pl. los jerséis)",
+              "sweater / jumper",
+              "m. sg.",
+              "/xeɾˈsej/",
+              "Estos jerséis verdes son de lana."
+            ],
+            [
+              "la sudadera",
+              "sweatshirt / hoodie",
+              "f. sg.",
+              "/su.ðaˈðe.ɾa/",
+              "Mi hermano tiene una sudadera amarilla."
+            ],
+            [
+              "la chaqueta",
+              "jacket",
+              "f. sg.",
+              "/tʃaˈke.ta/",
+              "Me gusta mucho esta chaqueta rosa."
+            ],
+            [
+              "el abrigo",
+              "coat",
+              "m. sg.",
+              "/aˈβɾi.ɣo/",
+              "En invierno necesito un abrigo marrón."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me encantan estos jerséis de lana en gris y naranja.",
+          "I love these wool sweaters in gray and orange.",
+          "",
+          ""
+        ],
+        [
+          "Prefiero las camisas blancas de algodón para trabajar.",
+          "I prefer white cotton shirts for work.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Spain Standard: vaqueros & el jersey → los jerséis",
+        "body": "In Spain, jeans are <code>los vaqueros</code> (vs Latin American <code>los jeans</code>), and a sweater is <code>el jersey</code> (<code>/xeɾˈsej/</code>), whose plural changes <code>-y</code> to <code>-is</code> with a tilde: <code>los jerséis</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Footwear & Accessories (Table 3)",
+      "notes": [
+        "This dedicated table covers footwear and everyday accessories. Paired items (<code>los zapatos, las zapatillas, las botas, los calcetines, las gafas de sol</code>) are almost always <strong>plural</strong>, so their color adjectives take plural forms too (except invariable Group 3!).",
+        "Practice the Spain interdental sound <code>/θ/</code> in <code>los zapatos</code> (<code>/θaˈpa.tos/</code>), <code>las zapatillas</code> (<code>/θa.paˈti.ʝas/</code>), and <code>los calcetines</code> (<code>/kal.θeˈti.nes/</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Footwear / Accessory (ES)",
+            "English",
+            "Gender / Number",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "los zapatos",
+              "shoes",
+              "m. pl.",
+              "/θaˈpa.tos/",
+              "Estos zapatos negros son muy elegantes."
+            ],
+            [
+              "las zapatillas",
+              "sneakers / trainers (Spain)",
+              "f. pl.",
+              "/θa.paˈti.ʝas/",
+              "Me encantan estas zapatillas blancas."
+            ],
+            [
+              "las botas",
+              "boots",
+              "f. pl.",
+              "/ˈbo.tas/",
+              "Busco unas botas marrones para el invierno."
+            ],
+            [
+              "los calcetines",
+              "socks",
+              "m. pl.",
+              "/kal.θeˈti.nes/",
+              "Compro unos calcetines grises de algodón."
+            ],
+            [
+              "el bolso",
+              "handbag / shoulder bag",
+              "m. sg.",
+              "/ˈbol.so/",
+              "Mi madre tiene un bolso rosa muy bonito."
+            ],
+            [
+              "las gafas de sol",
+              "sunglasses",
+              "f. pl.",
+              "/ˈɡa.fas ðe sol/",
+              "En verano siempre llevo gafas de sol."
+            ],
+            [
+              "la bufanda",
+              "scarf",
+              "f. sg.",
+              "/buˈfan.da/",
+              "Esta bufanda amarilla es de lana."
+            ],
+            [
+              "el gorro",
+              "beanie / winter hat",
+              "m. sg.",
+              "/ˈɡo.ro/",
+              "En enero necesito un gorro violeta."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Prefieres las zapatillas blancas o las botas marrones?",
+          "Do you prefer the white sneakers or the brown boots?",
+          "",
+          ""
+        ],
+        [
+          "Esta bufanda verde y este bolso negro son preciosos.",
+          "This green scarf and this black bag are gorgeous.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spain Standard: las zapatillas",
+        "body": "In Spain, sneakers/trainers are most commonly <code>las zapatillas</code> (feminine plural → <code>unas zapatillas blancas / grises / naranja</code>), rather than Latin American <code>los tenis</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Window Shopping in Eixample, Barcelona",
+      "notes": [
+        "Iryna and her Spanish friend Carla are strolling through Barcelona's Eixample district, looking at a boutique window and discussing clothes, footwear, accessories, and colors. Track all three color groups in natural speech."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Carla",
+          "target": "¡Mira este escaparate, Iryna! Qué ropa tan bonita tienen aquí.",
+          "translation": "Look at this shop window, Iryna! What lovely clothes they have here.",
+          "note": "<code>la ropa</code> (clothes) is a collective feminine singular noun."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Es verdad! Me gusta mucho ese jersey verde de lana y la falda negra.",
+          "translation": "That's true! I really like that green wool sweater and the black skirt.",
+          "note": "<code>verde</code> (2-form), <code>negra</code> (4-form, f.), material <code>de lana</code>."
+        },
+        {
+          "speaker": "Carla",
+          "target": "A mí me encantan esos jerséis naranja y la camisa azul claro.",
+          "translation": "I love those orange sweaters and the light-blue shirt.",
+          "note": "Plural <code>jerséis</code> + invariable <code>naranja</code> + compound shade <code>azul claro</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¿Te gustan estas botas marrones o prefieres las zapatillas blancas?",
+          "translation": "Do you like these brown boots or do you prefer the white sneakers?",
+          "note": "<code>las botas marrones</code> (no tilde!) vs <code>las zapatillas blancas</code>."
+        },
+        {
+          "speaker": "Carla",
+          "target": "Para caminar por Barcelona prefiero las zapatillas blancas, pero las botas marrones son muy elegantes.",
+          "translation": "For walking around Barcelona I prefer the white sneakers, but the brown boots are very elegant.",
+          "note": "All adjectives agree in feminine plural."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Y mira ese bolso rosa y la bufanda gris. Hoy llevo una camiseta blanca de algodón y unos vaqueros azul oscuro.",
+          "translation": "And look at that pink handbag and the gray scarf. Today I'm wearing a white cotton T-shirt and dark-blue jeans.",
+          "note": "Invariable <code>rosa</code> with masculine <code>el bolso</code> + <code>los vaqueros</code> (es-ES)."
+        },
+        {
+          "speaker": "Carla",
+          "target": "¡Llevas un estilo genial! Vamos a entrar a ver los abrigos grises y los vestidos violeta.",
+          "translation": "You have great style! Let's go inside to see the gray coats and the purple dresses.",
+          "note": "<code>abrigos grises</code> (Group 2 pl.) + <code>vestidos violeta</code> (Group 3 invariable)."
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "All 3 Color Groups Checked in One Dialogue",
+        "body": "Group 1: <code>falda negra, zapatillas blancas</code>. Group 2: <code>jersey verde, botas marrones, abrigos grises</code>. Group 3: <code>bolso rosa, jerséis naranja, vestidos violeta</code> — and zero <code>*roso</code> or <code>*marrónes</code>!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la camiseta / la camisa",
+      "los pantalones / los vaqueros",
+      "el vestido / la falda",
+      "el jersey (los jerséis)",
+      "la chaqueta / el abrigo",
+      "los zapatos / las zapatillas / las botas",
+      "los calcetines / la bufanda",
+      "el bolso / las gafas de sol",
+      "de algodón / de lana",
+      "rojo / negro / blanco / amarillo",
+      "azul / verde / gris / marrón (marrones)",
+      "naranja / rosa / violeta"
+    ],
+    "gaps": [
+      {
+        "prompt": "Busco una camisa ___ y unos pantalones grises para la oficina. (blue — azul)",
+        "solution": "azul",
+        "hint": "<code>azul</code> ends in a consonant (Group 2): does it add <code>-a</code> in the feminine?",
+        "explanation": "2-form consonant colors never add <code>-a</code> in the feminine: <code>una camisa azul</code> (never <code>*azula</code>)."
+      },
+      {
+        "prompt": "Me encantan estas botas ___ de invierno. (brown — marrón)",
+        "solution": "marrones",
+        "hint": "Plural of <code>marrón</code> (+ <code>-es</code>): double-check whether the tilde stays!",
+        "explanation": "In the plural <code>marrón → marrones</code>, the accent mark disappears because stress naturally falls on the second-to-last syllable."
+      },
+      {
+        "prompt": "Mi hermano tiene un jersey ___ de lana muy moderno. (orange — naranja)",
+        "solution": "naranja",
+        "hint": "<code>naranja</code> is an invariable color (Group 3). Does <code>-a</code> ever change to <code>-o</code>?",
+        "explanation": "<code>naranja</code> never changes for gender: <code>un jersey naranja</code> (<code>un naranjo</code> actually means 'an orange tree'!)."
+      },
+      {
+        "prompt": "En verano siempre llevo unas zapatillas ___ muy cómodas. (white — blanco)",
+        "solution": "blancas",
+        "hint": "<code>las zapatillas</code> is feminine plural; <code>blanco</code> belongs to Group 1 (4 forms).",
+        "explanation": "4-form color <code>blanco</code> agrees with feminine plural <code>zapatillas</code> → <code>blancas</code>."
+      },
+      {
+        "prompt": "En esta tienda tienen unos abrigos ___ preciosos. (gray — gris)",
+        "solution": "grises",
+        "hint": "<code>los abrigos</code> is plural; <code>gris</code> ends in a consonant (<code>+ -es</code>).",
+        "explanation": "Consonant-ending color <code>gris</code> adds <code>-es</code> in the plural → <code>grises</code>."
+      },
+      {
+        "prompt": "Mi madre compra un bolso ___ y una bufanda amarilla. (pink — rosa)",
+        "solution": "rosa",
+        "hint": "<code>rosa</code> belongs to invariable Group 3: one form for both genders.",
+        "explanation": "Invariable <code>rosa</code> never takes <code>-o</code>: always <code>un bolso rosa</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Today I am wearing a white T-shirt and a pink jacket.",
+        "solution": "Hoy llevo una camiseta blanca y una chaqueta rosa.",
+        "accepted": [
+          "Hoy llevo una camiseta blanca y una chaqueta rosa"
+        ],
+        "hint": "Place colors after the noun: <code>camiseta blanca</code> (f.) and invariable <code>chaqueta rosa</code>.",
+        "explanation": "<code>Hoy llevo una camiseta blanca y una chaqueta rosa.</code> — Spanish noun + color word order."
+      },
+      {
+        "prompt": "I am looking for black jeans and gray socks.",
+        "solution": "Busco unos vaqueros negros y unos calcetines grises.",
+        "accepted": [
+          "Busco unos vaqueros negros y unos calcetines grises",
+          "Busco vaqueros negros y calcetines grises."
+        ],
+        "hint": "In Spain, jeans are <code>los vaqueros</code> (m. pl.); plural of <code>gris</code> is <code>grises</code>.",
+        "explanation": "<code>unos vaqueros negros</code> (Group 1 m. pl.) and <code>unos calcetines grises</code> (Group 2 pl.)."
+      },
+      {
+        "prompt": "These brown boots are very nice and comfortable.",
+        "solution": "Estas botas marrones son muy bonitas y cómodas.",
+        "accepted": [
+          "Estas botas marrones son muy bonitas y cómodas"
+        ],
+        "hint": "Plural of <code>marrón</code> drops the accent (<code>marrones</code>); agree the adjectives in feminine plural.",
+        "explanation": "<code>Estas botas marrones son muy bonitas y cómodas.</code> — <code>marrones</code> without tilde."
+      },
+      {
+        "prompt": "My sister has a green dress and an orange handbag.",
+        "solution": "Mi hermana tiene un vestido verde y un bolso naranja.",
+        "accepted": [
+          "Mi hermana tiene un vestido verde y un bolso naranja"
+        ],
+        "hint": "<code>el vestido</code> and <code>el bolso</code> are both masculine! <code>naranja</code> stays invariable.",
+        "explanation": "<code>un vestido verde</code> (masculine!) and <code>un bolso naranja</code> (invariable Group 3 color)."
+      },
+      {
+        "prompt": "I like these wool sweaters in blue and black.",
+        "solution": "Me gustan estos jerséis de lana en azul y negro.",
+        "accepted": [
+          "Me gustan estos jerséis de lana en azul y negro",
+          "Me gustan estos jerséis de lana azules y negros."
+        ],
+        "hint": "Plural of <code>el jersey</code> is <code>los jerséis</code> (with tilde!); fabric uses <code>de lana</code> with zero article.",
+        "explanation": "<code>estos jerséis de lana</code> — authentic Spanish plural with tilde and <code>de</code> for material."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "The 3 Color Agreement Groups",
+      "items": [
+        {
+          "term": "rojo/a/os/as · negro/a · blanco/a · amarillo/a",
+          "meaning": "Group 1 (4 forms): change for gender & number, placed after the noun"
+        },
+        {
+          "term": "azul/es · verde/s · gris/es · marrón/marrones",
+          "meaning": "Group 2 (2 forms): gender-neutral, plural only; marrones drops the tilde!"
+        },
+        {
+          "term": "naranja · rosa · violeta",
+          "meaning": "Group 3 (invariable): un bolso rosa, un jersey naranja, vestidos violeta"
+        },
+        {
+          "term": "azul claro · azul oscuro",
+          "meaning": "two-word compound shades remain invariable (una camisa azul claro)"
+        }
+      ]
+    },
+    {
+      "title": "Clothes, Footwear & Accessories (Spain)",
+      "items": [
+        {
+          "term": "la camiseta · la camisa · la sudadera",
+          "meaning": "T-shirt · button-down shirt · sweatshirt / hoodie"
+        },
+        {
+          "term": "los pantalones · los vaqueros",
+          "meaning": "trousers / pants · jeans (Spain standard)"
+        },
+        {
+          "term": "el vestido · la falda",
+          "meaning": "dress (m.!) · skirt"
+        },
+        {
+          "term": "el jersey (los jerséis) · la chaqueta · el abrigo",
+          "meaning": "sweater / jumper · jacket · coat"
+        },
+        {
+          "term": "los zapatos · las zapatillas · las botas",
+          "meaning": "shoes · sneakers / trainers (es-ES) · boots"
+        },
+        {
+          "term": "los calcetines · el bolso · las gafas de sol · la bufanda · el gorro",
+          "meaning": "socks · handbag · sunglasses · scarf · beanie"
+        },
+        {
+          "term": "de algodón · de lana",
+          "meaning": "cotton · wool (material with de + zero article)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the only correct option: 'Elena lleva una camisa ___ y unos vaqueros ___.'",
+      "options": [
+        "azula / negros",
+        "azul / negros",
+        "azules / negro",
+        "azula / negro"
+      ],
+      "answer": 1,
+      "why": "<code>azul</code> is a 2-form consonant-ending color, so feminine singular stays <code>azul</code> (<code>una camisa azul</code>); <code>vaqueros</code> is m. pl. → <code>negros</code>."
+    },
+    {
+      "prompt": "Choose the right plural color form: 'Me gustan mucho estas botas ___.'",
+      "options": [
+        "marrón",
+        "marrónes",
+        "marrones",
+        "marronas"
+      ],
+      "answer": 2,
+      "why": "<code>estas botas</code> is plural; consonant endings add <code>-es</code> and the tilde disappears: <code>marrones</code>."
+    },
+    {
+      "prompt": "Choose the correct invariable color form: 'Mi padre tiene un jersey ___ muy bonito.'",
+      "options": [
+        "naranja",
+        "naranjo",
+        "naranjos",
+        "naranjas"
+      ],
+      "answer": 0,
+      "why": "<code>naranja</code> is gender-invariable (<code>un jersey naranja</code>) and never changes <code>-a</code> to <code>-o</code>; <code>un naranjo</code> means 'an orange tree'."
+    },
+    {
+      "prompt": "Which is the correct European Spanish plural of el jersey (sweater)?",
+      "options": [
+        "los jerseys",
+        "los jerseyes",
+        "los jerséis",
+        "las jerséis"
+      ],
+      "answer": 2,
+      "why": "Masculine <code>el jersey</code> forms its Spain standard plural as <code>los jerséis</code> (changing <code>-y</code> to <code>-is</code> with a tilde)."
+    },
+    {
+      "prompt": "Which pair matches European Spanish (es-ES) standard vocabulary for 'jeans' and 'sneakers'?",
+      "options": [
+        "los jeans / los tenis",
+        "los vaqueros / las zapatillas",
+        "las vaqueras / los zapatillos",
+        "los pantalones / las botas"
+      ],
+      "answer": 1,
+      "why": "In Spain, jeans are <code>los vaqueros</code> (m. pl.) and sneakers/trainers are <code>las zapatillas</code> (f. pl.)."
+    },
+    {
+      "prompt": "Choose the accurate Spanish translation of 'a white cotton T-shirt':",
+      "options": [
+        "una blanca camiseta de el algodón",
+        "una camiseta blanco de algodón",
+        "una camiseta blanca de algodón",
+        "un camiseta blanca de algodón"
+      ],
+      "answer": 2,
+      "why": "<code>la camiseta</code> is feminine, the color follows the noun (<code>blanca</code>), and material takes <code>de</code> with zero article (<code>de algodón</code>)."
+    }
+  ],
+  "mission": {
+    "title": "My Favorite Outfit & Wardrobe Colors",
+    "prompt": "Write a short description (6–7 sentences) and read it aloud: describe what clothes, footwear, and accessories you usually wear in summer and in winter, your favorite clothing colors, and what fabrics (cotton or wool) your favorite pieces are made of.",
+    "criteria": [
+      "Names at least 4 clothing items and 3 footwear or accessory items from the two dedicated vocabulary tables (including es-ES terms like vaqueros, zapatillas, or jersey).",
+      "Uses colors from all 3 agreement groups (-o/-a, -e/consonant including marrones/grises/azules, and invariable naranja/rosa/violeta), placing every color AFTER its noun.",
+      "States at least one fabric using de + zero article (de algodón or de lana)."
+    ]
+  }
+}

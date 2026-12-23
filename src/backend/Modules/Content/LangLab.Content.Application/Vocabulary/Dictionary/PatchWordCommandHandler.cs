@@ -14,7 +14,8 @@ public sealed class PatchWordCommandHandler(
         Guid userId,
         Guid userWordId,
         PatchUserWordRequest request,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        string? instructionLocale = null)
     {
         var word = await repository.FindUserWordByIdAsync(userWordId, cancellationToken);
         if (word is null)
@@ -34,7 +35,8 @@ public sealed class PatchWordCommandHandler(
             request.Topic,
             request.LevelCode,
             request.IsFavorite,
-            nowUtc);
+            nowUtc,
+            instructionLocale);
         await repository.SaveChangesAsync(cancellationToken);
 
         return MapUserWordDto(word, nowUtc);

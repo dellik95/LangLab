@@ -146,6 +146,11 @@ public sealed class AgentFrameworkChatProviderHardeningTests
         Assert.Equal("Hola", nativeRes.TypedOutput!.Translation);
         var nativeFormat = Assert.IsType<ChatResponseFormatJson>(capturingClient.LastOptions?.ResponseFormat);
         Assert.NotNull(nativeFormat.Schema);
+        Assert.Equal(nativeReq.MaxOutputTokens, capturingClient.LastOptions?.MaxOutputTokens);
+        var local = Assert.IsType<OpenAI.Chat.ChatCompletionOptions>(capturingClient.LastOptions!.RawRepresentationFactory!(capturingClient));
+        var payload = System.ClientModel.Primitives.ModelReaderWriter.Write(local).ToString();
+        using var wire = System.Text.Json.JsonDocument.Parse(payload);
+        Assert.Equal(nativeReq.MaxOutputTokens, wire.RootElement.GetProperty("max_tokens").GetInt32());
 
         // Mode 2: JSON Object works via M.E.AI ChatResponseFormat.Json (no Schema)
         var jsonObjReq = BuildRequest(requireJsonObject: true, requireNativeSchema: false);
@@ -246,20 +251,20 @@ public sealed class AgentFrameworkChatProviderHardeningTests
         Assert.Equal("langlab-chat", countingTokenCounter.LastModelName);
 
         // ModelResolver honors AllowRequestModelOverride
-        var lockedResolver = new AiModelResolver(Microsoft.Extensions.Options.Options.Create(new AiGatewayOptions
+        var lockedResolver = new AiGatewayOptions
         {
             Provider = "AzureAI",
             AzureAI = new AiProviderOptions { Model = "prod-gpt-4.1" },
             AllowRequestModelOverride = false
-        }));
+        };
         Assert.Equal("prod-gpt-4.1", lockedResolver.ResolveEffectiveModel("custom-model"));
 
-        var overrideResolver = new AiModelResolver(Microsoft.Extensions.Options.Options.Create(new AiGatewayOptions
+        var overrideResolver = new AiGatewayOptions
         {
             Provider = "Ollama",
             Ollama = new AiProviderOptions { Model = "default-local" },
             AllowRequestModelOverride = true
-        }));
+        };
         Assert.Equal("custom-local", overrideResolver.ResolveEffectiveModel("custom-local"));
     }
 
@@ -369,7 +374,6 @@ public sealed class AgentFrameworkChatProviderHardeningTests
             new RuleBasedAiContentModerator(),
             new LangLabAiToolRegistry(),
             tokenCounter ?? new TiktokenTokenCounter(),
-            new AiModelResolver(opts),
             new AiRetryPolicy(opts),
             NullLogger<AgentFrameworkChatProvider>.Instance);
     }

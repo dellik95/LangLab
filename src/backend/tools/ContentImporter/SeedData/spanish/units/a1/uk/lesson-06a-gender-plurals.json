@@ -1,0 +1,731 @@
+{
+  "place": "Segovia, España",
+  "heroImage": "/images/cities/segovia.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Визначати чоловічий і жіночий рід іспанських іменників за продуктивними закінченнями (<code>-o/-a</code>, <code>-ción/-sión/-dad/-tad</code>, <code>-or/-ora</code>, спільне <code>-e</code>).",
+    "Безпомилково вживати ключові винятки A1: чоловічі <code>el día, el mapa, el problema, el idioma, el sofá</code> та жіночі <code>la mano, la foto, la moto, la persona</code>.",
+    "Правильно утворювати множину іменників за трьома моделями (<code>-s</code>, <code>-es</code>, <code>-z → -ces</code>), включно зі змішаними групами людей (<code>los amigos, los profesores</code>).",
+    "Коректно оновлювати тильди у множині (<code>la estación → las estaciones</code>, <code>el país → los países</code>, <code>el lápiz → los lápices</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "Рід іменників (el género) та ключові винятки A1",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Кожен іспанський іменник — предмет, місце чи людина — має чоловічий (el) або жіночий (la) рід",
+        "altText": "Іспанська площа зі знаками, книгами та міською архітектурою"
+      },
+      "notes": [
+        "В іспанській мові кожен іменник належить до одного з двох граматичних родів: <strong>чоловічого</strong> (<code>masculino</code>, маркер <code>el</code>) або <strong>жіночого</strong> (<code>femenino</code>, маркер <code>la</code>). Середнього роду для іменників в іспанській немає! Найкраща звичка з першого дня — вчити кожен новий іменник одразу з його маркером <code>el</code> або <code>la</code> (детальну систему артиклів <code>el/la</code> проти <code>un/una</code> розглянемо вже в наступному уроці).",
+        "<strong>Продуктивні закономірності:</strong> зазвичай ЧОЛОВІЧОГО роду слова на <code>-o</code> (<code>el libro, el amigo, el teléfono</code>), на <code>-or</code> (<code>el profesor</code>) та чимало іменників на приголосний чи <code>-e</code> (<code>el hotel, el país, el café, el lápiz</code>). Зазвичай ЖІНОЧОГО роду слова на <code>-a</code> (<code>la mesa, la amiga, la casa</code>), майже на 100% слова із суфіксами <code>-ción, -sión, -dad, -tad</code> (<code>la estación, la televisión, la ciudad, la universidad</code>), а також окремі слова на приголосний чи <code>-e</code> (<code>la calle, la luz, la clase</code>). Для людей діють пари <code>-o/-a</code> (<code>el amigo / la amiga</code>), <code>-or/-ora</code> (<code>el profesor / la profesora</code>) або спільна форма на <code>-e</code> (<code>el estudiante / la estudiante</code>).",
+        "<strong>Ключові винятки A1:</strong> ЧОЛОВІЧОГО роду попри закінчення <code>-a / -á</code> — <code>el día</code> (день), <code>el mapa</code> (мапа), <code>el problema</code> (проблема), <code>el idioma</code> (мова — слова грецького походження на <code>-ma</code> зазвичай чоловічі!), <code>el sofá</code> (диван). ЖІНОЧОГО роду попри закінчення <code>-o</code> — <code>la mano</code> (рука, кисть), <code>la foto</code> (скорочення від <code>la fotografía</code>) та <code>la moto</code> (скорочення від <code>la motocicleta</code>). Слово <code>la persona</code> («людина, особа») <mark>ЗАВЖДИ</mark> жіночого роду, навіть якщо йдеться про чоловіка!",
+        "<em>Типова помилка україномовних:</em> переносити рід українського слова на іспанське. Роди часто не збігаються: <code>el libro</code> — чоловічий (не жіночий, як «книга»), <code>la mesa</code> — жіночий (не «стіл»), <code>la ciudad</code> — жіночий (не середнє «місто»), а <code>el problema</code> і <code>el mapa</code> — чоловічі! Завжди орієнтуйтеся на іспанський маркер <code>el / la</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ознака",
+            "Рід",
+            "Приклади (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "-o",
+              "Чоловічий (m.)",
+              "el libro, el amigo, el teléfono",
+              "книга, друг, телефон"
+            ],
+            [
+              "-a",
+              "Жіночий (f.)",
+              "la mesa, la amiga, la casa",
+              "стіл, подруга, дім"
+            ],
+            [
+              "-ción / -sión",
+              "Жіночий (f.)",
+              "la estación, la televisión",
+              "станція (вокзал), телебачення"
+            ],
+            [
+              "-dad / -tad",
+              "Жіночий (f.)",
+              "la ciudad, la universidad",
+              "місто, університет"
+            ],
+            [
+              "-or / -ora",
+              "Чол. / Жін.",
+              "el profesor / la profesora",
+              "викладач / викладачка"
+            ],
+            [
+              "-e (люди)",
+              "За маркером el / la",
+              "el estudiante / la estudiante",
+              "студент / студентка"
+            ],
+            [
+              "Приголосний / -e",
+              "Вчити з el / la",
+              "el hotel, el país, el lápiz · la calle, la luz, la clase",
+              "готель, країна, олівець · вулиця, світло, клас"
+            ]
+          ],
+          "readingColumns": [
+            2
+          ]
+        },
+        {
+          "headers": [
+            "Ключовий виняток",
+            "Рід",
+            "Однина · Множина (ES)",
+            "Чому важливо запам’ятати"
+          ],
+          "rows": [
+            [
+              "el día",
+              "Чоловічий (m.)",
+              "el día · los días",
+              "Закінчення -a, але чоловічий (¡Buenos días!)"
+            ],
+            [
+              "el mapa",
+              "Чоловічий (m.)",
+              "el mapa · los mapas",
+              "Не «la mapa»! Завжди «el mapa»"
+            ],
+            [
+              "el problema · el idioma",
+              "Чоловічий (m.)",
+              "el problema · los idiomas",
+              "Грецькі слова на -ma — чоловічого роду"
+            ],
+            [
+              "el sofá",
+              "Чоловічий (m.)",
+              "el sofá · los sofás",
+              "Закінчення на наголошене -á"
+            ],
+            [
+              "la mano",
+              "Жіночий (f.)",
+              "la mano · las manos",
+              "Закінчення -o, але жіночий рід!"
+            ],
+            [
+              "la foto · la moto",
+              "Жіночий (f.)",
+              "la foto · las fotos · la moto · las motos",
+              "Скорочення від la fotografía / la motocicleta"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La ciudad es Madrid y el país es España.",
+          "Місто — Мадрид, а країна — Іспанія. (-dad → f.)",
+          "",
+          "/la θjuˈðað es maˈðɾið i el paˈis es esˈpa.ɲa/"
+        ],
+        [
+          "El problema es el idioma.",
+          "Проблема — це мова. (Обидва на -ma — чоловічі!)",
+          "",
+          "/el pɾoˈβle.ma es el iˈðjo.ma/"
+        ],
+        [
+          "Es el mapa de Madrid y es la foto de Sevilla.",
+          "Це мапа Мадрида і фото Севільї. (el mapa vs la foto)",
+          "",
+          "/es el ˈma.pa ðe maˈðɾið i es la ˈfo.to ðe seˈβi.ʝa/"
+        ],
+        [
+          "Ella es la estudiante de Italia y él es el profesor.",
+          "Вона — студентка з Італії, а він — викладач.",
+          "",
+          "/ˈe.ʝa es la es.tuˈðjan.te ðe iˈta.lja i el es el pɾo.feˈsoɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Золотий набір винятків A1",
+        "body": "Запам’ятайте одразу блоком: чоловічий рід — <code>el día, el mapa, el problema, el idioma, el sofá</code>; жіночий рід — <code>la mano, la foto, la moto, la persona</code>. І ніколи не вгадуйте іспанський рід за українським перекладом!"
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Множина іменників (el número): правила -s, -es та -z → -ces",
+      "notes": [
+        "Щоб поставити іспанський іменник у множину, змінюємо <strong>і саме слово</strong> (за одним із трьох чітких правил), <strong>і його маркер роду</strong> перед ним: <code>el → los</code>, <code>la → las</code>. На відміну від української з багатьма відмінками, іспанська множина надзвичайно регулярна.",
+        "<strong>Правило 1 (+ <code>-s</code>):</strong> якщо слово закінчується на голосний (<code>-a, -e, -i, -o, -u</code> або наголошені <code>-á, -é, -ó</code>), додаємо <code>-s</code>: <code>el libro → los libros</code>, <code>la mesa → las mesas</code>, <code>el día → los días</code>, <code>la foto → las fotos</code>, <code>la moto → las motos</code>, <code>el café → los cafés</code>, <code>el sofá → los sofás</code>, <code>la calle → las calles</code>. <strong>Правило 2 (+ <code>-es</code>):</strong> якщо слово закінчується на приголосний (крім <code>-z</code>), додаємо <code>-es</code>: <code>el hotel → los hoteles</code>, <code>la ciudad → las ciudades</code>, <code>el profesor → los profesores</code>.",
+        "<strong>Увага на тильди при додаванні <code>-es</code></strong> (за правилами наголосу Уроку 02b!): у словах на <code>-ción / -sión</code> тильда <mark>ЗНИКАЄ</mark> — <code>la estación → las estaciones</code>, бо <code>estaciones</code> закінчується на <code>-s</code> і за Правилом 1 природно наголошує передостанній склад <code>-cio-</code>! Натомість у <code>el país → los países</code> тильда на <code>í</code> <mark>ЗБЕРІГАЄТЬСЯ</mark>, бо вона розділяє голосні <code>a-í</code>.",
+        "<strong>Правило 3 (<code>-z → -ces</code>):</strong> якщо слово закінчується на <code>-z</code>, буква <code>z</code> переходить у <code>c</code> і додається <code>-es</code>: <code>el lápiz → los lápices</code> (тильда на <code>á</code> зберігається!), <code>la luz → las luces</code>, <code>la voz → las voces</code>. В іспанській орфографії ніколи не пишуть <code>-zes</code> (<em>*lápizes, *luzes — помилка!</em>). А для змішаних груп людей (чоловіки + жінки) вживаємо чоловічу множину: <code>los amigos, los profesores, los estudiantes</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Тип закінчення",
+            "Правило",
+            "Однина (ES)",
+            "Множина (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Голосний (-a,-e,-o,-á,-é)",
+              "+ -s",
+              "el mapa · el café · la foto",
+              "los mapas · los cafés · las fotos",
+              "мапи · кави · фотографії"
+            ],
+            [
+              "Приголосний (крім -z)",
+              "+ -es",
+              "el hotel · la ciudad · el país",
+              "los hoteles · las ciudades · los países",
+              "готелі · міста · країни"
+            ],
+            [
+              "-ción / -sión",
+              "+ -es (тильда зникає!)",
+              "la estación",
+              "las estaciones",
+              "станції, вокзали"
+            ],
+            [
+              "-z",
+              "-z → -ces",
+              "el lápiz · la luz",
+              "los lápices · las luces",
+              "олівці · вогні (світло)"
+            ]
+          ],
+          "readingColumns": [
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Son los libros y los lápices.",
+          "Це книги та олівці. (-s та -z → -ces)",
+          "",
+          "/son los ˈli.βɾos i los ˈla.pi.θes/"
+        ],
+        [
+          "Las estaciones y las calles de Valencia.",
+          "Станції та вулиці Валенсії. (estaciones без тильди!)",
+          "",
+          "/las es.taˈθjo.nes i las ˈka.ʝes de βaˈlen.θja/"
+        ],
+        [
+          "España y Polonia son países de Europa.",
+          "Іспанія й Польща — країни Європи. (países зберігає тильду!)",
+          "",
+          "/esˈpa.ɲa i poˈlo.nja son paˈi.ses de euˈɾo.pa/"
+        ],
+        [
+          "Las manos, las motos y las luces.",
+          "Руки, мотоцикли та вогні.",
+          "",
+          "/las ˈma.nos las ˈmo.tos i las ˈlu.θes/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Орфографічна пастка: -z → -ces і зникнення тильди",
+        "body": "Ніколи не пишіть <code>los hotels</code>, <code>las estaciónes</code> чи <code>los lápizes</code>. Правильні форми: <code>los hoteles</code> (<code>+ -es</code>), <code>las estaciones</code> (без тильди!) та <code>los lápices</code> (<code>-z → -ces</code> із тильдою на <code>á</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: базові іменники за родом і множиною",
+      "notes": [
+        "Словник розділено на дві чисті таблиці: <strong>Таблиця 1</strong> — регулярні іменники й назви людей; <strong>Таблиця 2</strong> — винятки роду та іменники на <code>-z</code>.",
+        "Прочитайте кожен рядок уголос парами «однина → множина», контролюючи міжзубне <code>/θ/</code> у <code>ciudad, estación, lápiz, luz</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Однина (ES)",
+            "Множина (ES)",
+            "Українською (UK)",
+            "Модель + IPA"
+          ],
+          "rows": [
+            [
+              "el amigo / la amiga",
+              "los amigos / las amigas",
+              "друг / подруга",
+              "-o / -a · /el aˈmi.ɣo/"
+            ],
+            [
+              "el libro / la mesa",
+              "los libros / las mesas",
+              "книга / стіл",
+              "+ -s · /el ˈli.βɾo/ · /la ˈme.sa/"
+            ],
+            [
+              "la ciudad / el país",
+              "las ciudades / los países",
+              "місто / країна",
+              "+ -es (países із í!) · /la θjuˈðað/"
+            ],
+            [
+              "la calle / el hotel",
+              "las calles / los hoteles",
+              "вулиця / готель",
+              "-s / -es · /la ˈka.ʝe/ · /el oˈtel/"
+            ],
+            [
+              "el café / el teléfono",
+              "los cafés / los teléfonos",
+              "кава, кафе / телефон",
+              "+ -s · /el kaˈfe/ · /el teˈle.fo.no/"
+            ],
+            [
+              "el profesor / la profesora",
+              "los profesores / las profesoras",
+              "викладач / викладачка",
+              "-or / -ora · /el pɾo.feˈsoɾ/"
+            ],
+            [
+              "el / la estudiante",
+              "los / las estudiantes",
+              "студент / студентка",
+              "спільна форма -e · /es.tuˈðjan.te/"
+            ],
+            [
+              "la estación / la universidad",
+              "las estaciones / las universidades",
+              "станція, вокзал / університет",
+              "-ción без тильди в мн.! · /es.taˈθjon/"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        },
+        {
+          "headers": [
+            "Однина (ES)",
+            "Множина (ES)",
+            "Українською (UK)",
+            "Виняток / правило + IPA"
+          ],
+          "rows": [
+            [
+              "el día",
+              "los días",
+              "день",
+              "m. попри -a · /el ˈdi.a/"
+            ],
+            [
+              "el mapa",
+              "los mapas",
+              "мапа",
+              "m. попри -a · /el ˈma.pa/"
+            ],
+            [
+              "el problema / el idioma",
+              "los problemas / los idiomas",
+              "проблема / мова",
+              "m. (грецькі на -ma) · /el pɾoˈβle.ma/"
+            ],
+            [
+              "el sofá",
+              "los sofás",
+              "диван",
+              "m. (-á) · /el soˈfa/"
+            ],
+            [
+              "la mano / la foto / la moto",
+              "las manos / las fotos / las motos",
+              "рука / фото / мотоцикл",
+              "f. попри -o · /la ˈma.no/ · /la ˈfo.to/"
+            ],
+            [
+              "el lápiz / la luz",
+              "los lápices / las luces",
+              "олівець / світло (вогні)",
+              "-z → -ces · /el ˈla.piθ/ · /la luθ/"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Лайфхак: вчіть іменники одразу з el / la",
+        "body": "Ніколи не записуйте у словничок просто <code>mapa</code>, <code>foto</code> чи <code>moto</code>. Записуйте <code>el mapa</code>, <code>la foto</code>, <code>la moto</code> — і ваш мозок автоматично переноситиме правильний рід у множину (<code>los mapas, las fotos, las motos</code>) та в усі наступні уроки!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Що на столі в класі іспанської?",
+      "notes": [
+        "Прочитайте коротку сцену в мовній школі в Мадриді. Тут використано лише вже вивчене дієслово <code>ser</code> (Урок 05) та іменники в однині й множині цього уроку — без жодної невивченої граматики.",
+        "Зверніть увагу на винятки роду (<code>el mapa, la foto, el problema, el idioma</code>), множину <code>-z → -ces</code> (<code>los lápices</code>) та зникнення тильди в <code>las estaciones</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Javier",
+          "target": "¡Buenos días! Yo soy Javier y ella es Carmen. Somos los profesores de la clase.",
+          "translation": "Доброго ранку! Я Хав’єр, а вона — Кармен. Ми — викладачі класу.",
+          "note": "<code>¡Buenos días!</code> (<code>el día</code> — чол. рід); <code>los profesores</code> — змішана множина (чоловік + жінка)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Hola! Yo soy Olena y ella es Sofía. Somos las estudiantes de Ucrania y Polonia.",
+          "translation": "Привіт! Я Олена, а вона — Софія. Ми — студентки з України та Польщі.",
+          "note": "<code>las estudiantes</code> — обидві жінки, тому жіноча множина <code>las</code>."
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Bienvenidas! Mira: son los libros y los lápices de la clase.",
+          "translation": "Ласкаво просимо! Дивись: це книги та олівці класу.",
+          "note": "<code>los libros</code> (<code>+ -s</code>) і <code>los lápices</code> (<code>-z → -ces</code>, тильда на <code>á</code> зберігається)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¿Y el mapa? ¿Es el mapa de Madrid?",
+          "translation": "А мапа? Це мапа Мадрида?",
+          "note": "Виняток чоловічого роду: <code>el mapa</code> (ніколи <em>*la mapa</em>!)."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Sí, es el mapa de Madrid: las calles, los hoteles y las estaciones.",
+          "translation": "Так, це мапа Мадрида: вулиці, готелі та станції (вокзали).",
+          "note": "<code>los hoteles</code> (<code>+ -es</code>) і <code>las estaciones</code> (<code>-ción → -ciones</code> без тильди!)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Qué bien! ¿Y la foto? ¿Es Sevilla?",
+          "translation": "Як чудово! А фото? Це Севілья?",
+          "note": "Виняток жіночого роду: <code>la foto</code> (від <code>la fotografía</code>)."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Sí, son las fotos de Sevilla y Valencia. Son ciudades de España.",
+          "translation": "Так, це фото Севільї та Валенсії. Це міста Іспанії.",
+          "note": "<code>las fotos</code> (жін. мн.) та <code>ciudades</code> (<code>-dad → -dades</code>)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "El idioma español es muy bonito. ¡El problema no es el idioma!",
+          "translation": "Іспанська мова дуже гарна. Проблема — не мова!",
+          "note": "Обидва грецькі іменники на <code>-ma</code> — чоловічого роду: <code>el idioma</code>, <code>el problema</code>."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Змішана множина в іспанській",
+        "body": "Хав’єр і Кармен — чоловік і жінка, тому разом вони <code>los profesores</code> (чоловіча множина). А Олена і Софія — дві жінки, тому разом вони <code>las estudiantes</code> (жіноча множина)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el día",
+      "el mapa",
+      "el problema",
+      "el idioma",
+      "el sofá",
+      "la mano",
+      "la foto",
+      "la moto",
+      "los hoteles",
+      "las estaciones",
+      "los países",
+      "los lápices"
+    ],
+    "gaps": [
+      {
+        "prompt": "Обери правильний маркер роду (el або la): Es ___ mapa de Madrid.",
+        "solution": "el",
+        "accepted": [
+          "el"
+        ],
+        "hint": "<code>mapa</code> — ключовий виняток чоловічого роду попри закінчення <code>-a</code>.",
+        "explanation": "Слово <code>el mapa</code> завжди чоловічого роду (<code>los mapas</code>) — ніколи <em>*la mapa</em>."
+      },
+      {
+        "prompt": "Обери правильний маркер роду (el або la): Es ___ foto de Sevilla.",
+        "solution": "la",
+        "accepted": [
+          "la"
+        ],
+        "hint": "<code>foto</code> — скорочення від жіночого слова <code>la fotografía</code>.",
+        "explanation": "<code>la foto</code> (як і <code>la moto</code>) — виняток жіночого роду попри закінчення <code>-o</code>."
+      },
+      {
+        "prompt": "Утвори множину іменника (приголосний → + -es): el hotel → los ___",
+        "solution": "hoteles",
+        "accepted": [
+          "hoteles"
+        ],
+        "hint": "Слово закінчується на приголосний <code>-l</code>, тому додаємо <code>-es</code>.",
+        "explanation": "За Правилом 2 іменники на приголосний (крім <code>-z</code>) отримують <code>-es</code>: <code>el hotel → los hoteles</code>."
+      },
+      {
+        "prompt": "Утвори множину іменника (-ción → + -es, перевір тильду!): la estación → las ___",
+        "solution": "estaciones",
+        "accepted": [
+          "estaciones"
+        ],
+        "hint": "У множині на <code>-ciones</code> тильда над <code>o</code> зникає!",
+        "explanation": "<code>la estación → las estaciones</code>: слово закінчується на <code>-s</code> із наголосом на передостанньому складі <code>-cio-</code>, тому тильда більше не потрібна."
+      },
+      {
+        "prompt": "Утвори множину іменника (-z → -ces, перевір тильду!): el lápiz → los ___",
+        "solution": "lápices",
+        "accepted": [
+          "lápices"
+        ],
+        "hint": "Заміни <code>-z</code> на <code>-ces</code> і збережи тильду на <code>á</code>.",
+        "explanation": "За Правилом 3 <code>-z</code> завжди переходить у <code>-ces</code>: <code>el lápiz → los lápices</code> (тильда на <code>á</code> зберігається)."
+      },
+      {
+        "prompt": "Утвори множину іменника (перевір тильду на í!): el país → los ___",
+        "solution": "países",
+        "accepted": [
+          "países"
+        ],
+        "hint": "Додай <code>-es</code> і збережи тильду на <code>í</code>, яка розділяє <code>a-í</code>.",
+        "explanation": "У слові <code>el país → los países</code> тильда на <code>í</code> зберігається в множині."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Мапа і фото",
+        "solution": "El mapa y la foto",
+        "accepted": [
+          "el mapa y la foto",
+          "El mapa y la foto."
+        ],
+        "hint": "Два ключові винятки: чоловіче <code>el mapa</code> та жіноче <code>la foto</code>.",
+        "explanation": "<code>El mapa y la foto</code> контрастує чоловічий виняток на <code>-a</code> з жіночим винятком на <code>-o</code>."
+      },
+      {
+        "prompt": "Проблема і мова",
+        "solution": "El problema y el idioma",
+        "accepted": [
+          "el problema y el idioma",
+          "El problema y el idioma."
+        ],
+        "hint": "Обидва слова — грецького походження на <code>-ma</code> (чоловічий рід!).",
+        "explanation": "<code>El problema</code> і <code>el idioma</code> — обидва чоловічого роду попри закінчення <code>-a</code>."
+      },
+      {
+        "prompt": "Руки та мотоцикли",
+        "solution": "Las manos y las motos",
+        "accepted": [
+          "las manos y las motos",
+          "Las manos y las motos."
+        ],
+        "hint": "Обидва слова — жіночі винятки на <code>-o</code> (<code>la mano</code>, <code>la moto</code>) у множині.",
+        "explanation": "У множині обидва жіночі винятки зберігають жіночий маркер <code>las</code> і додають <code>-s</code>: <code>Las manos y las motos</code>."
+      },
+      {
+        "prompt": "Готелі та міста",
+        "solution": "Los hoteles y las ciudades",
+        "accepted": [
+          "los hoteles y las ciudades",
+          "Los hoteles y las ciudades."
+        ],
+        "hint": "Обидва закінчуються на приголосний → додаємо <code>-es</code>; <code>ciudad</code> (<code>-dad</code>) жіночого роду.",
+        "explanation": "<code>el hotel → los hoteles</code> (m.) і <code>la ciudad → las ciudades</code> (f., суфікс <code>-dad</code>)."
+      },
+      {
+        "prompt": "Олівці та вогні (світло)",
+        "solution": "Los lápices y las luces",
+        "accepted": [
+          "los lápices y las luces",
+          "Los lápices y las luces."
+        ],
+        "hint": "Обидва іменники на <code>-z</code> (<code>el lápiz</code>, <code>la luz</code>) змінюють <code>-z → -ces</code>.",
+        "explanation": "<code>el lápiz → los lápices</code> (з тильдою на <code>á</code>) і <code>la luz → las luces</code> (жіночий рід)."
+      },
+      {
+        "prompt": "Станції та вулиці Мадрида.",
+        "solution": "Las estaciones y las calles de Madrid.",
+        "accepted": [
+          "Las estaciones y las calles de Madrid",
+          "las estaciones y las calles de Madrid."
+        ],
+        "hint": "<code>la estación → las estaciones</code> (без тильди!) і <code>la calle → las calles</code>.",
+        "explanation": "<code>estaciones</code> втрачає тильду в множині, а обидва слова жіночого роду беруть <code>las</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Моделі роду та ключові винятки A1",
+      "items": [
+        {
+          "term": "-o (m.) / -a (f.)",
+          "meaning": "базова модель: el libro, el amigo · la mesa, la amiga"
+        },
+        {
+          "term": "-ción / -sión / -dad / -tad (f.)",
+          "meaning": "жіночі суфікси: la estación, la televisión, la ciudad, la universidad"
+        },
+        {
+          "term": "-or / -ora · спільне -e",
+          "meaning": "el profesor / la profesora · el / la estudiante"
+        },
+        {
+          "term": "el día · el mapa · el sofá",
+          "meaning": "чоловічий рід попри -a / -á (день, мапа, диван)"
+        },
+        {
+          "term": "el problema · el idioma",
+          "meaning": "чоловічий рід — грецькі слова на -ma (проблема, мова)"
+        },
+        {
+          "term": "la mano · la foto · la moto",
+          "meaning": "жіночий рід попри -o (рука, фото, мотоцикл)"
+        },
+        {
+          "term": "la persona",
+          "meaning": "людина, особа (завжди жіночий рід!)"
+        }
+      ]
+    },
+    {
+      "title": "Три правила множини (-s, -es, -z → -ces)",
+      "items": [
+        {
+          "term": "el libro → los libros · la foto → las fotos",
+          "meaning": "голосний → + -s"
+        },
+        {
+          "term": "el hotel → los hoteles · la ciudad → las ciudades",
+          "meaning": "приголосний → + -es"
+        },
+        {
+          "term": "la estación → las estaciones",
+          "meaning": "-ción → -ciones (тильда ЗНИКАЄ!)"
+        },
+        {
+          "term": "el país → los países",
+          "meaning": "+ -es (тильда на í ЗБЕРІГАЄТЬСЯ!)"
+        },
+        {
+          "term": "el lápiz → los lápices · la luz → las luces",
+          "meaning": "-z → -ces (ніколи -zes!)"
+        },
+        {
+          "term": "los profesores · los amigos",
+          "meaning": "змішані групи людей беруть чоловічу множину"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильний рід для слова «problema»:",
+      "options": [
+        "la problema",
+        "el problema",
+        "las problema",
+        "los problema"
+      ],
+      "answer": 1,
+      "why": "<code>el problema</code> — відомий виняток чоловічого роду (грецьке слово на <code>-ma</code>) попри закінчення <code>-a</code>."
+    },
+    {
+      "prompt": "Оберіть правильний рід для слова «mano»:",
+      "options": [
+        "el mano",
+        "los mano",
+        "la mano",
+        "las mano"
+      ],
+      "answer": 2,
+      "why": "<code>la mano</code> — ключовий виняток жіночого роду попри закінчення <code>-o</code> (множина: <code>las manos</code>)."
+    },
+    {
+      "prompt": "Яке слово в іспанській мові ЖІНОЧОГО роду (суфікс -dad)?",
+      "options": [
+        "el país",
+        "el mapa",
+        "la ciudad",
+        "el sofá"
+      ],
+      "answer": 2,
+      "why": "Іменники із суфіксом <code>-dad</code> (<code>la ciudad, la universidad</code>) — жіночого роду; решта варіантів — чоловічі."
+    },
+    {
+      "prompt": "Чому слова «la foto» та «la moto» жіночого роду, хоча закінчуються на -o?",
+      "options": [
+        "Бо всі слова з 4 літер — жіночого роду",
+        "Бо це скорочення від жіночих іменників la fotografía та la motocicleta",
+        "Бо в іспанській рід предметів завжди вільний",
+        "Бо вони походять із грецької на -ma"
+      ],
+      "answer": 1,
+      "why": "Скорочені іменники зберігають рід повної форми: <code>la fotografía → la foto</code>, <code>la motocicleta → la moto</code>."
+    },
+    {
+      "prompt": "Оберіть правильну множину слова «el lápiz»:",
+      "options": [
+        "los lápizs",
+        "los lápizes",
+        "los lápices",
+        "las lápices"
+      ],
+      "answer": 2,
+      "why": "Іменники на <code>-z</code> утворюють множину через <code>-ces</code> зі збереженням тильди на <code>á</code> та чоловічого маркера: <code>los lápices</code>."
+    },
+    {
+      "prompt": "Оберіть правильну множину слова «la estación»:",
+      "options": [
+        "las estacións",
+        "las estaciónes",
+        "las estaciones",
+        "los estaciones"
+      ],
+      "answer": 2,
+      "why": "Після приголосного <code>-n</code> додаємо <code>-es</code>, і за правилами наголосу тильда зникає: <code>las estaciones</code>."
+    },
+    {
+      "prompt": "Оберіть правильну множину слова «el país»:",
+      "options": [
+        "los países",
+        "los paíss",
+        "los paises",
+        "las países"
+      ],
+      "answer": 0,
+      "why": "До <code>el país</code> додаємо <code>-es</code> і зберігаємо тильду на <code>í</code>: <code>los países</code>."
+    }
+  ],
+  "mission": {
+    "title": "Інвентар класу іспанської: 6 пар однина → множина",
+    "prompt": "<p>Склади короткий інвентар класу та міста іспанською (і прочитай уголос!), написавши <strong>6 пар «однина → множина»</strong> із правильним родом:</p><ol><li>одне регулярне слово на <code>-o</code> і одне на <code>-a</code> (наприклад, <code>el libro → los libros</code>)</li><li>один чоловічий виняток на <code>-a / -ma</code> (<code>el mapa</code>, <code>el día</code>, <code>el problema</code> або <code>el idioma</code>)</li><li>один жіночий виняток на <code>-o</code> (<code>la mano</code>, <code>la foto</code> або <code>la moto</code>)</li><li>одне слово на приголосний із правилом <code>+ -es</code> (<code>el hotel</code>, <code>la ciudad</code> або <code>el país</code>)</li><li>одне слово на <code>-ción</code> зі зникненням тильди (<code>la estación → las estaciones</code>)</li><li>одне слово на <code>-z</code> із правилом <code>-z → -ces</code> (<code>el lápiz</code> або <code>la luz</code>).</li></ol>",
+    "criteria": [
+      "Усі 6 пар мають точний граматичний рід (el / la в однині та los / las у множині).",
+      "Ключові винятки (el mapa / el problema / el día / la foto / la moto / la mano) вжито без помилок роду.",
+      "Усі три моделі множини (-s, -es, -z → -ces) застосовано правильно.",
+      "Тильди в множині оформлено безпомилково (las estaciones без тильди; los países і los lápices із тильдою)."
+    ]
+  }
+}

@@ -34,7 +34,7 @@ internal static class HandbookLookup
         {
             foreach (var item in items)
             {
-                if (term.Equals(Text(item, source), StringComparison.OrdinalIgnoreCase)
+                if (term.Equals(Text(item, source)?.Trim().Normalize(), StringComparison.OrdinalIgnoreCase)
                     && Text(item, destination) is { Length: > 0 } translation)
                     return new Card(translation, Text(item, "ipa"));
             }

@@ -1,0 +1,594 @@
+{
+  "place": "Bilbao, España",
+  "heroImage": "/images/cities/bilbao.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Правильно вживати займенники після прийменників (<code>mí</code>, <code>ti</code>, <code>él</code>, <code>ella</code>, <code>usted</code>, <code>nosotros/as</code>, <code>vosotros/as</code>, <code>ellos/as</code>, <code>ustedes</code>), включно зі злитими формами <code>conmigo</code> і <code>contigo</code>, та розрізняти <code>mí</code> і <code>mi</code>.",
+    "Уточнювати й підсилювати особу в конструкціях типу <code>gustar</code> за моделлю <code>A mí me gusta… / A María le encanta…</code>, завжди зберігаючи і прийменник <code>a</code>, і короткий займенник <code>me / te / le / nos / os / les</code>.",
+    "Миттєво реагувати в діалозі за 4-стороннім компасом: <code>A mí también / tampoco / sí / no</code> (після дієслів типу <code>gustar</code>) проти <code>Yo también / tampoco / sí / no</code> (після звичайних дієслів).",
+    "Природно пом’якшувати незгоду в розмові за допомогою іспанської розмовної частки <code>Pues…</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Прийменникові займенники (mí, ti, conmigo, contigo) та підсилення «A + особа»",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-latin-plaza-chat.webp",
+        "caption": "Жива розмова друзів про смаки, кіно й спільні плани в Більбао.",
+        "altText": "Друзі жваво спілкуються на міській площі"
+      },
+      "notes": [
+        "Після прийменників (<code>a, con, de, para, sin, en…</code>) в іспанській мові не можна вживати особові займенники <code>yo</code> і <code>tú</code>. Замість них використовуються спеціальні прийменникові форми: <code>mí</code> (для <code>yo</code>, <mark>ОБОВ’ЯЗКОВО</mark> з тильдою!) і <code>ti</code> (для <code>tú</code>, завжди <strong>БЕЗ</strong> тильди!). Усі інші особи (<code>él, ella, usted, nosotros/as, vosotros/as, ellos/as, ustedes</code>) збігаються з особовими займенниками. А з прийменником <code>con</code> форми <code>mí</code> й <code>ti</code> зливаються в єдині слова <code>conmigo</code> (зі мною) і <code>contigo</code> (з тобою); решта лишаються двома словами (<code>con él, con ella, con nosotros</code>).",
+        "Запам’ятайте важливу орфографічну різницю: <code>mí</code> з тильдою означає «мене / мені» після прийменника (<code>a mí, sin mí, para mí</code>), тоді як <code>mi</code> без тильди — присвійне «мій / моя» (<code>mi libro, mi amiga</code>). Слово <code>ti</code> ніколи не має тильди, бо в іспанській немає іншого слова <code>ti</code>, з яким його можна переплутати. Єдиний базовий виняток серед прийменників — <code>entre</code> («між»): кажемо <code>entre tú y yo</code> («між тобою і мною»).",
+        "<p>Конструкція <code>A + [прийменниковий займенник або ім’я]</code> перед дієсловом типу <code>gustar</code> виконує дві функції:</p><ol><li>підсилення чи контраст (<code>A mí me encanta el teatro, pero a ti te aburre</code>)</li><li>уточнення багатозначних <code>le</code> та <code>les</code> (<code>A María le gusta el cine, pero a Carlos le interesa el arte</code>, <code>A mis padres les encanta viajar</code>).</li></ol>",
+        "Залізне правило обов’язкового дублювання: навіть коли речення починається з <code>A mí</code> чи <code>A María</code>, короткий займенник (<code>me / te / le / nos / os / les</code>) <mark>НІКОЛИ</mark> не зникає! Помилково казати <code>*María le gusta</code> (забуто <code>A</code>) або <code>*A María gusta</code> (забуто <code>le</code>). Правильно лише разом: <code>A María le gusta…</code>. А заперечення <code>no</code> завжди стоїть МІЖ <code>A + особа</code> і коротким займенником: <code>A mí no me gusta el frío</code>, <code>A Laura no le interesan los videojuegos</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Підмет",
+            "Після прийменника",
+            "З прийменником con",
+            "Повна модель із gustar"
+          ],
+          "rows": [
+            [
+              "yo",
+              "mí (з тильдою!)",
+              "conmigo",
+              "A mí me gusta(n)…"
+            ],
+            [
+              "tú",
+              "ti (без тильди!)",
+              "contigo",
+              "A ti te gusta(n)…"
+            ],
+            [
+              "él / ella / usted",
+              "él / ella / usted",
+              "con él / ella / usted",
+              "A él / ella / usted / [ім’я] le gusta(n)…"
+            ],
+            [
+              "nosotros / nosotras",
+              "nosotros / nosotras",
+              "con nosotros / nosotras",
+              "A nosotros / nosotras nos gusta(n)…"
+            ],
+            [
+              "vosotros / vosotras",
+              "vosotros / vosotras",
+              "con vosotros / vosotras",
+              "A vosotros / vosotras os gusta(n)…"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "ellos / ellas / ustedes",
+              "con ellos / ellas / ustedes",
+              "A ellos / ellas / ustedes / [імена] les gusta(n)…"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Quieres ir al cine conmigo esta tarde?",
+          "Хочеш піти в кіно зі мною сьогодні ввечері?",
+          "",
+          "/ˈkjeɾes iɾ al ˈθine komˈmiɣo ˈesta ˈtaɾðe/"
+        ],
+        [
+          "Siempre tomo un café contigo porque eres muy simpático.",
+          "Я завжди п’ю каву з тобою, бо ти дуже приємний.",
+          "",
+          "/ˈsjempɾe ˈtomo uŋ kaˈfe konˈtiɣo ˈpoɾke ˈeɾes muj simˈpatiko/"
+        ],
+        [
+          "A Elena le encanta la lectura, pero a sus hermanos les gusta el deporte.",
+          "Олена обожнює читання, а її братам подобається спорт.",
+          "",
+          "/a eˈlena le eŋˈkanta la lekˈtuɾa ˈpeɾo a sus eɾˈmanos les ˈɣusta el deˈpoɾte/"
+        ],
+        [
+          "A mí no me gusta el frío, pero a mis padres les encanta la montaña.",
+          "Мені не подобається холод, але мої батьки обожнюють гори.",
+          "",
+          "/a ˈmi no me ˈɣusta el ˈfɾio ˈpeɾo a mis ˈpaðɾes les eŋˈkanta la monˈtaɲa/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Перевірте три головні деталі: conmigo, ti, A + le",
+        "body": "Ніколи не пишіть <code>*con mí / *con ti</code> — тільки <code>conmigo / contigo</code>. У <code>mí</code> завжди ставимо тильду, а в <code>ti</code> — <mark>НІКОЛИ</mark> (<code>A ti te gusta</code>). І перед іменем завжди тримайте обидві частини разом: <code>A Elena le gusta</code> (ніколи <code>*Elena le gusta</code> чи <code>*A Elena gusta</code>)."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Компас реакцій: A mí también / tampoco / sí / no проти Yo también / tampoco / sí / no",
+      "notes": [
+        "Щоб природно й миттєво реагувати на репліки співрозмовника («І я теж!», «Я теж ні», «А я ні», «А я так!»), виконуйте два швидкі кроки. <strong>Крок 1:</strong> подивіться на дієслово в репліці співрозмовника. Якщо це дієслово типу <code>gustar</code> (<code>gustar, encantar, interesar, aburrir</code>) → починайте з <code>A mí…</code>. Якщо це будь-яке звичайне дієслово (<code>leer, viajar, cocinar, caminar, escuchar, ver, estudiar, odiar…</code>) → починайте з <code>Yo…</code>!",
+        "<strong>Крок 2:</strong> визначте знак репліки (+ чи −) і вашу позицію (згода чи незгода). Згода зі ствердженням (+) → <code>también</code>; незгода зі ствердженням (+) → <code>no</code>; згода із запереченням (−) → <code>tampoco</code>; незгода із запереченням (−) → <code>sí</code> (обов’язково з тильдою над <code>í</code>, бо <code>si</code> без тильди — «якщо»!).",
+        "У живому мовленні Іспанії перед незгодою дуже часто додають м’яке розмовне слово <code>Pues…</code> («Ну… / А…»): <code>Pues a mí no</code>, <code>¡Pues a mí sí!</code>, <code>Pues yo no</code>, <code>¡Pues yo sí!</code>. Та сама логіка працює і для інших осіб: <code>A nosotros también</code>, <code>A Carlos tampoco</code> проти <code>Nosotros también</code>, <code>Carlos tampoco</code>.",
+        "<strong>Увага на дві типові пастки:</strong> 1) дієслово <code>odiar</code> (Урок 23a) хоч і виражає антипатію, граматично є ЗВИЧАЙНИМ дієсловом (<code>yo odio</code>), тому на <code>Odio madrugar</code> відповідаємо <code>¡Yo también!</code> або <code>Pues yo no</code>, а <strong>НЕ</strong> <code>A mí también</code>! 2) Ніколи не вживайте <code>también</code> у відповідь на заперечення і не калькіруйте <code>*Yo también no</code> — згода із запереченням завжди передається словом <code>tampoco</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Репліка співрозмовника",
+            "Згода (у мене так само)",
+            "Незгода (у мене інакше)"
+          ],
+          "rows": [
+            [
+              "gustar (+) Ствердження: Me gusta mucho el cine.",
+              "¡A mí también! (І мені теж!)",
+              "(Pues) a mí no. (А мені ні.)"
+            ],
+            [
+              "gustar (−) Заперечення: No me gusta nada el frío.",
+              "A mí tampoco. (І мені теж ні.)",
+              "¡(Pues) a mí sí! (А мені так!)"
+            ],
+            [
+              "Звичайне дієслово (+): Leo mucho. / Odio madrugar.",
+              "¡Yo también! (Я теж!)",
+              "(Pues) yo no. (А я ні.)"
+            ],
+            [
+              "Звичайне дієслово (−): No veo series. / No madrugo.",
+              "Yo tampoco. (Я теж ні.)",
+              "¡(Pues) yo sí! (А я так!)"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "— Me encanta viajar por España. — ¡A mí también!",
+          "— Я обожнюю подорожувати Іспанією. — І я теж!",
+          "",
+          "/me eŋˈkanta bjaˈxaɾ poɾ esˈpaɲa a ˈmi tamˈbjen/"
+        ],
+        [
+          "— No me gusta nada madrugar. — Pues a mí sí, aprovecho mucho la mañana.",
+          "— Мені зовсім не подобається вставати рано. — А мені подобається, я дуже продуктивно використовую ранок.",
+          "",
+          "/no me ˈɣusta ˈnaða maðɾuˈɣaɾ pwes a ˈmi si/"
+        ],
+        [
+          "— Escucho mucha música en casa. — ¡Yo también!",
+          "— Я слухаю багато музики вдома. — Я теж!",
+          "",
+          "/esˈkutʃo ˈmutʃa ˈmusika eŋ ˈkasa ʝo tamˈbjen/"
+        ],
+        [
+          "— No veo muchas series entre semana. — Yo tampoco, prefiero leer.",
+          "— Я не дивлюся багато серіалів у будні. — Я теж ні, я надаю перевагу читанню.",
+          "",
+          "/no ˈβeo ˈmutʃas ˈseɾjes ˈentɾe seˈmana ʝo tamˈpoko pɾeˈfjeɾo leˈeɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Золоте дзеркало: me → A mí, yo → Yo",
+        "body": "Подивіться на перші два слова співрозмовника: якщо там є <code>me</code> (<code>Me gusta / No me interesa</code>), ваша відповідь обов’язково починається з <code>A mí</code>. Якщо <code>me</code> немає (<code>Leo / No madrugo / Odio</code>), ваша відповідь починається з <code>Yo</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: У кав’ярні Старого міста Більбао (Casco Viejo)",
+      "notes": [
+        "Ікер і Надія обговорюють свої вподобання та звички в кав’ярні Більбао. Простежте в діалозі повний набір реакцій компаса: <code>¡A mí también!</code>, <code>A mí tampoco</code>, <code>¡Pues a mí sí!</code>, <code>¡Yo también!</code> і <code>Pues yo no</code>.",
+        "Також зверніть увагу на контраст <code>conmigo y con ellos</code> (злите <code>conmigo</code> поруч із роздільним <code>con ellos</code>) та обов’язкове дублювання в <code>A mi hermana Ane le interesa…</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Iker",
+          "target": "Oye, Nadia, ¿a ti te gusta vivir aquí en Bilbao?",
+          "translation": "Слухай, Надіє, а тобі подобається жити тут, у Більбао?",
+          "note": "Підсилення <code>¿a ti te gusta…?</code> — у <code>ti</code> ніколи немає тильди!"
+        },
+        {
+          "speaker": "Nadia",
+          "target": "¡Sí, mucho! A mí me encantan el arte moderno y la naturaleza. Los fines de semana camino mucho por la montaña.",
+          "translation": "Так, дуже! Я обожнюю сучасне мистецтво й природу. На вихідних я багато ходжу в горах.",
+          "note": "Підсилення <code>A mí me encantan</code> + множина з двома іменниками."
+        },
+        {
+          "speaker": "Iker",
+          "target": "¡A mí también me encanta la montaña! Y a mi hermana Ane le interesa mucho la fotografía: siempre hace muchas fotos.",
+          "translation": "Я теж обожнюю гори! А мою сестру Ане дуже цікавить фотографія: вона завжди робить багато фото.",
+          "note": "Згода з <code>me encanta</code> (+) → <code>¡A mí también!</code>; уточнення 3-ї особи: <code>a mi hermana Ane le interesa</code>."
+        },
+        {
+          "speaker": "Nadia",
+          "target": "¡Qué bien! En cambio, a mí no me gustan nada los videojuegos.",
+          "translation": "Як чудово! Натомість мені зовсім не подобаються відеоігри.",
+          "note": "Частка <code>no</code> стоїть між <code>a mí</code> та <code>me</code>: <code>a mí no me gustan nada</code>."
+        },
+        {
+          "speaker": "Iker",
+          "target": "A mí tampoco, me aburren bastante. ¿Y las películas de miedo? A mí no me gustan.",
+          "translation": "І мені теж ні, вони мені досить набридають. А фільми жахів? Мені вони не подобаються.",
+          "note": "Згода з <code>no me gustan</code> (−) → <code>A mí tampoco</code>."
+        },
+        {
+          "speaker": "Nadia",
+          "target": "¡Pues a mí sí! Veo muchas películas en casa y escucho música española todos los días.",
+          "translation": "А мені подобаються! Я дивлюся багато фільмів удома й щодня слухаю іспанську музику.",
+          "note": "Незгода з <code>no me gustan</code> (−) → <code>¡Pues a mí sí!</code> (із тильдою на <code>í</code>!)."
+        },
+        {
+          "speaker": "Iker",
+          "target": "¡Yo también escucho música todos los días! Pero odio madrugar los sábados.",
+          "translation": "Я теж щодня слухаю музику! Але я ненавиджу вставати рано по суботах.",
+          "note": "Згода зі звичайним дієсловом <code>escucho</code> (+) → <code>¡Yo también!</code>."
+        },
+        {
+          "speaker": "Nadia",
+          "target": "Pues yo no: me levanto temprano incluso el fin de semana. Oye, el viernes voy al cine con Ane y con Pablo. ¿Vienes conmigo y con ellos?",
+          "translation": "Ну а я ні: я прокидаюся рано навіть у вихідні. Слухай, у п’ятницю я йду в кіно з Ане й Пабло. Підеш зі мною і з ними?",
+          "note": "Незгода зі звичайним дієсловом <code>odio</code> (+) → <code>Pues yo no</code>; злите <code>conmigo</code> + роздільне <code>con ellos</code>."
+        },
+        {
+          "speaker": "Iker",
+          "target": "¡Claro! Voy contigo con mucho gusto.",
+          "translation": "Звісно! Піду з тобою із задоволенням.",
+          "note": "Злите <code>contigo</code> = <code>con + ti</code>."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Простежте всі 4 типи реакцій у діалозі",
+        "body": "<code>Me encantan</code> (+) → <code>¡A mí también!</code>; <code>no me gustan</code> (−) → <code>A mí tampoco</code> / <code>¡Pues a mí sí!</code>; <code>escucho</code> (+) → <code>¡Yo también!</code>; <code>odio</code> (+) → <code>Pues yo no</code>."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Ввічливі реакції в Іспанії: «Pues…», «La verdad» та «entre tú y yo»",
+      "notes": [
+        "У розмовах в Іспанії пряма коротка відповідь <code>A mí no</code> або <code>Yo sí</code> може звучати трохи різко, якщо ви щойно познайомилися. Іспанці природно пом’якшують незгоду вставними словами <code>Pues…</code> («Ну… / А…») або <code>La verdad es que…</code> («Чесно кажучи…»).",
+        "І ще один живий вираз для довірливої бесіди: <code>Entre tú y yo…</code> («Між нами кажучи… / Між тобою і мною…»). Саме після <code>entre</code> в іспанській зберігаються форми <code>tú</code> і <code>yo</code>, а не <code>ti</code> й <code>mí</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Функція",
+            "Природна фраза в Іспанії (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "М’яка незгода (gustar)",
+              "Pues a mí no mucho, prefiero el teatro.",
+              "Ну а мені не дуже, я надаю перевагу театру."
+            ],
+            [
+              "Жвава незгода (− → +)",
+              "¡Pues a mí sí me encanta!",
+              "Ну а я якраз обожнюю!"
+            ],
+            [
+              "Щира думка",
+              "La verdad es que a mí el frío no me gusta nada.",
+              "Чесно кажучи, мені холод зовсім не подобається."
+            ],
+            [
+              "Секрет / довірливий тон",
+              "Entre tú y yo, esa película me aburre un poco.",
+              "Між нами кажучи, цей фільм мені трохи набридає."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Чому іспанці так часто кажуть «Pues…»?",
+        "body": "Слово <code>pues</code> на початку репліки виконує роль дружнього містка: воно дає паузу на секунду й робить контраст думок легким і доброзичливим — навіть коли смаки співрозмовників повністю різні."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "mí / ti",
+      "conmigo / contigo",
+      "A mí me / A ti te",
+      "A [nombre] le / les",
+      "A mí también / tampoco",
+      "Pues a mí sí / no",
+      "Yo también / tampoco",
+      "Pues yo sí / no",
+      "entre tú y yo",
+      "para ti / sin mí"
+    ],
+    "gaps": [
+      {
+        "prompt": "¿Vas al cine ___ esta noche? (зі мною)",
+        "solution": "conmigo",
+        "accepted": [
+          "conmigo"
+        ],
+        "hint": "Як зливаються прийменник <code>con</code> і займенник <code>mí</code>?",
+        "explanation": "<code>Con + mí</code> в іспанській завжди зливається в одне слово <code>conmigo</code>."
+      },
+      {
+        "prompt": "Siempre tomo un café ___. (з тобою)",
+        "solution": "contigo",
+        "accepted": [
+          "contigo"
+        ],
+        "hint": "Як зливаються прийменник <code>con</code> і займенник <code>ti</code>?",
+        "explanation": "<code>Con + ti</code> в іспанській завжди зливається в одне слово <code>contigo</code>."
+      },
+      {
+        "prompt": "A mi madre ___ gusta mucho la fotografía.",
+        "solution": "le",
+        "accepted": [
+          "le"
+        ],
+        "hint": "Навіть коли на початку є <code>A mi madre</code>, короткий непрямий займенник обов’язковий!",
+        "explanation": "За правилом обов’язкового дублювання після <code>A mi madre</code> завжди ставимо займенник <code>le</code>: <code>A mi madre le gusta mucho la fotografía.</code>"
+      },
+      {
+        "prompt": "— Me encanta el teatro clásico. — ¡___ también!",
+        "solution": "A mí",
+        "accepted": [
+          "A mí",
+          "a mí"
+        ],
+        "hint": "Репліка містить дієслово типу <code>gustar</code> (<code>Me encanta</code>). Не забудьте тильду на <code>í</code>!",
+        "explanation": "Після <code>Me encanta</code> (+) згода починається з <code>A mí</code>: <code>¡A mí también!</code>"
+      },
+      {
+        "prompt": "— No me gusta nada madrugar. — A mí ___.",
+        "solution": "tampoco",
+        "accepted": [
+          "tampoco"
+        ],
+        "hint": "Згода із ЗАПЕРЕЧЕННЯМ завжди передається словом <code>tampoco</code> (не <code>también</code>!).",
+        "explanation": "Згода з <code>No me gusta nada</code> (−) → <code>A mí tampoco.</code>"
+      },
+      {
+        "prompt": "— No veo series entre semana. — ¡Pues yo ___!",
+        "solution": "sí",
+        "accepted": [
+          "sí"
+        ],
+        "hint": "Незгода із запереченням — «так» із тильдою над <code>í</code>!",
+        "explanation": "Протиставлення запереченню <code>No veo</code> (−) → <code>¡Pues yo sí!</code> (<code>sí</code> із тильдою!)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Підеш у кіно зі мною в суботу?",
+        "solution": "¿Vas al cine conmigo el sábado?",
+        "accepted": [
+          "¿Vas al cine conmigo el sábado?"
+        ],
+        "hint": "Використайте <code>ir</code> (<code>tú</code>), злите <code>conmigo</code> та <code>el sábado</code> (без <code>en</code>).",
+        "explanation": "<code>Con + mí</code> дає <code>conmigo</code>: <code>¿Vas al cine conmigo el sábado?</code>"
+      },
+      {
+        "prompt": "Олена обожнює читання, але Карлосу воно набридає.",
+        "solution": "A Elena le encanta la lectura, pero a Carlos le aburre.",
+        "accepted": [
+          "A Elena le encanta la lectura, pero a Carlos le aburre."
+        ],
+        "hint": "Не забудьте обидві частини <code>A + ім’я + le</code> в обох частинах речення!",
+        "explanation": "Контраст двох осіб вимагає <code>A Elena le…</code> та <code>a Carlos le…</code>."
+      },
+      {
+        "prompt": "Мої батьки обожнюють подорожі й театр.",
+        "solution": "A mis padres les encantan los viajes y el teatro.",
+        "accepted": [
+          "A mis padres les encantan los viajes y el teatro."
+        ],
+        "hint": "Обов’язкове дублювання <code>A mis padres les</code> + множина <code>encantan</code> + означені артиклі.",
+        "explanation": "<code>A mis padres</code> вимагає <code>les</code>, а підмет <code>los viajes y el teatro</code> — множини <code>encantan</code> з артиклями <code>los</code> і <code>el</code>."
+      },
+      {
+        "prompt": "— Мені зовсім не подобається холод. — Мені теж ні.",
+        "solution": "— No me gusta nada el frío. — A mí tampoco.",
+        "accepted": [
+          "— No me gusta nada el frío. — A mí tampoco.",
+          "No me gusta nada el frío. — A mí tampoco.",
+          "No me gusta nada el frío. A mí tampoco."
+        ],
+        "hint": "Заперечне <code>gustar</code> + згода → <code>A mí tampoco</code> (тильда на <code>í</code>!).",
+        "explanation": "Згода із заперечним <code>gustar</code>-реченням завжди формується як <code>A mí tampoco</code>."
+      },
+      {
+        "prompt": "— Я слухаю багато музики вдома. — Я теж!",
+        "solution": "— Escucho mucha música en casa. — ¡Yo también!",
+        "accepted": [
+          "— Escucho mucha música en casa. — ¡Yo también!",
+          "Escucho mucha música en casa. — ¡Yo también!",
+          "Escucho mucha música en casa. ¡Yo también!"
+        ],
+        "hint": "<code>Escuchar</code> — звичайне дієслово (+), тому згода починається з <code>Yo</code>!",
+        "explanation": "Після звичайного стверджувального дієслова <code>escucho</code> згода звучить як <code>¡Yo también!</code>"
+      },
+      {
+        "prompt": "— Я ненавиджу вставати рано. — Ну а я ні.",
+        "solution": "— Odio madrugar. — Pues yo no.",
+        "accepted": [
+          "— Odio madrugar. — Pues yo no.",
+          "Odio madrugar. — Pues yo no.",
+          "Odio madrugar. Pues yo no.",
+          "— Odio levantarme temprano. — Pues yo no."
+        ],
+        "hint": "Пастка <code>odiar</code>: це звичайне дієслово (+), тому незгода — <code>Pues yo no</code>!",
+        "explanation": "<code>Odiar</code> відмінюється як звичайне дієслово (<code>yo odio</code>), тож незгода — <code>Pues yo no</code> (не <code>Pues a mí no</code>!)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Прийменникові займенники та дублювання «A + особа»",
+      "items": [
+        {
+          "term": "mí (тильда!) · ti (без тильди!)",
+          "meaning": "форми після прийменників (a mí, a ti, sin mí, para ti)"
+        },
+        {
+          "term": "mí ≠ mi",
+          "meaning": "mí (після прийменника) проти mi (присвійне «мій / моя»)"
+        },
+        {
+          "term": "conmigo · contigo",
+          "meaning": "зі мною · з тобою (обов’язкове злиття з «con»)"
+        },
+        {
+          "term": "con él / con ella / con nosotros / con ellos",
+          "meaning": "з ним / з нею / з нами / з ними (завжди окремо!)"
+        },
+        {
+          "term": "A mí me / A ti te / A [ім’я] le",
+          "meaning": "підсилення й уточнення в конструкціях типу «gustar»"
+        },
+        {
+          "term": "A nosotros nos / A vosotros os / A [імена] les",
+          "meaning": "множинні моделі з обов’язковим дублюванням займенника"
+        },
+        {
+          "term": "entre tú y yo",
+          "meaning": "між тобою і мною (виняток після «entre»)"
+        }
+      ]
+    },
+    {
+      "title": "Компас реакцій (4 напрями)",
+      "items": [
+        {
+          "term": "¡A mí también!",
+          "meaning": "згода з gustar (+) — І мені теж!"
+        },
+        {
+          "term": "A mí tampoco.",
+          "meaning": "згода з gustar (−) — І мені теж ні."
+        },
+        {
+          "term": "(Pues) a mí no.",
+          "meaning": "незгода з gustar (+) — (Ну) а мені ні."
+        },
+        {
+          "term": "¡(Pues) a mí sí!",
+          "meaning": "незгода з gustar (−) — (Ну) а мені так! (тильда на í!)"
+        },
+        {
+          "term": "¡Yo también! / Yo tampoco.",
+          "meaning": "згода зі звичайним дієсловом (+) / (−), включно з «odiar»"
+        },
+        {
+          "term": "(Pues) yo no. / ¡(Pues) yo sí!",
+          "meaning": "незгода зі звичайним дієсловом (+) / (−)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильну реакцію (згода): «— Me encanta la fotografía. — ___»",
+      "options": [
+        "¡Yo también!",
+        "¡A mí también!",
+        "A mí tampoco.",
+        "¡Pues a mí sí!"
+      ],
+      "answer": 1,
+      "why": "<code>Me encanta</code> — дієслово типу <code>gustar</code> у ствердженні (+), тому згода звучить <code>¡A mí también!</code>."
+    },
+    {
+      "prompt": "Оберіть правильну реакцію (згода): «— No me gusta nada el frío. — ___»",
+      "options": [
+        "A mí tampoco.",
+        "Yo tampoco.",
+        "A mí también.",
+        "Pues a mí no."
+      ],
+      "answer": 0,
+      "why": "Заперечне <code>gustar</code>-речення + згода завжди вимагає <code>A mí tampoco</code>."
+    },
+    {
+      "prompt": "Оберіть правильну реакцію (незгода): «— Leo todos los días por la noche. — ___»",
+      "options": [
+        "Pues a mí no.",
+        "Yo tampoco.",
+        "Pues yo no.",
+        "¡Pues yo sí!"
+      ],
+      "answer": 2,
+      "why": "<code>Leo</code> — звичайне стверджувальне дієслово (+), тому незгода — <code>Pues yo no</code>."
+    },
+    {
+      "prompt": "Оберіть правильну реакцію (незгода): «— No madrugo los domingos. — ___»",
+      "options": [
+        "¡Pues yo sí!",
+        "¡Pues a mí sí!",
+        "Yo también.",
+        "Yo tampoco."
+      ],
+      "answer": 0,
+      "why": "<code>No madrugo</code> — звичайне заперечне дієслово (−), тому незгода — <code>¡Pues yo sí!</code> (із тильдою на <code>í</code>!)."
+    },
+    {
+      "prompt": "Оберіть правильну реакцію (незгода): «— No me interesan los videojuegos. — ___»",
+      "options": [
+        "¡Pues yo sí!",
+        "¡Pues a mí sí!",
+        "A mí también.",
+        "A mí tampoco."
+      ],
+      "answer": 1,
+      "why": "<code>No me interesan</code> — дієслово типу <code>gustar</code> (−), тому незгода — <code>¡Pues a mí sí!</code>."
+    },
+    {
+      "prompt": "Оберіть правильну реакцію (згода): «— Odio el frío del invierno. — ___»",
+      "options": [
+        "¡A mí también!",
+        "Yo tampoco.",
+        "¡Yo también!",
+        "Pues a mí sí."
+      ],
+      "answer": 2,
+      "why": "Пастка <code>odiar</code>: хоч слово виражає ставлення, граматично <code>odio</code> — звичайне дієслово (+), тому згода — <code>¡Yo también!</code>."
+    },
+    {
+      "prompt": "Яке речення написане БЕЗ жодної граматичної чи орфографічної помилки?",
+      "options": [
+        "¿Vas con mí al cine el domingo?",
+        "A tí te gusta mucho el arte moderno.",
+        "A Ana le encanta viajar contigo.",
+        "Ana le gusta mucho la música."
+      ],
+      "answer": 2,
+      "why": "Правильно: <code>conmigo</code> (не <code>*con mí</code>), <code>A ti</code> без тильди (не <code>*A tí</code>), обов’язкове <code>A</code> перед <code>Ana</code>; єдине бездоганне речення — <code>A Ana le encanta viajar contigo.</code>"
+    }
+  ],
+  "mission": {
+    "title": "Міні-діалог контрасту смаків у Більбао",
+    "prompt": "Напиши короткий діалог (6–8 реплік) між тобою та другом чи подругою в кав’ярні Більбао, а потім прочитай обидві ролі вголос. Порівняйте ваші смаки в кіно, музиці, подорожах і ранковому підйомі та домовтеся піти кудись разом на вихідних.",
+    "criteria": [
+      "Використано контраст «A mí me…» та «a [ім’я / ti] le / te…» зі збереженням і прийменника «a», і короткого займенника.",
+      "Включено щонайменше 3 різні реакції з компаса (наприклад: ¡A mí también!, A mí tampoco, ¡Pues a mí sí!, ¡Yo también!, Pues yo no), точно узгоджені з типом попереднього дієслова.",
+      "Використано щонайменше 1 форму «conmigo» або «contigo» (із правильним правописом «mí» з тильдою і «ti» без тильди).",
+      "Позиція «no» в заперечних конструкціях правильна («A mí no me gusta…»), без помилок «*con mí» чи «*A tí»."
+    ]
+  }
+}

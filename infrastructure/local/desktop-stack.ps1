@@ -1,4 +1,6 @@
 # Shared by deployment and secret management. Scope the backend and passphrase to this invocation.
+$stripeCliImage = 'stripe/stripe-cli:v1.30.0'
+
 function Invoke-DesktopStack([scriptblock] $Run, [switch] $Create) {
     $stack = 'desktop'
     $state = Join-Path $HOME '.langlab/pulumi'

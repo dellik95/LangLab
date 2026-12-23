@@ -1,0 +1,758 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "State professions accurately after <code>ser</code> with zero indefinite article (<code>Soy programador</code>, <code>Somos profesores</code>).",
+    "Distinguish the key exception <code>ser + un/una + profession + evaluative adjective</code> (<code>Sofía es una médica excelente</code>).",
+    "Form feminine and plural professions across three regular models (<code>-o/-a</code>, <code>-or/-ora</code>, invariable <code>-ista/-e</code>) plus 3 special Spain forms (<code>actor/actriz</code>, <code>policía</code>, <code>dependiente/dependienta</code>).",
+    "Introduce your profession and your colleagues' jobs naturally in Spain without English article interference."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "The Golden Rule of SER + Profession: Zero Article vs un/una",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Meeting the team in Barcelona: how to state professions cleanly with ser",
+        "altText": "An international group of students and professionals introducing themselves in a modern space"
+      },
+      "notes": [
+        "When stating someone's profession, status, or occupation after the verb <code>ser</code>, Spanish <strong>OMITS</strong> the indefinite article <code>un / una</code>: <code>Soy programador</code>, <code>Sofía es médica</code>, <code>Somos profesores</code>. For English speakers, dropping the article (<em>I am a programmer</em> → <code>Soy programador</code>) is one of the highest-priority habits in A1 Spanish.",
+        "<strong>The one essential exception:</strong> the indefinite article <code>un / una</code> (or <code>unos / unas</code> in the plural) DOES appear when the profession is modified by an <strong>evaluative adjective</strong> describing quality (<code>excelente</code>, <code>fantástico/a</code>, <code>genial</code>). Compare <code>Sofía es médica</code> (plain profession → zero article) with <code>Sofía es una médica excelente</code> (qualified by <code>excelente</code> → requires <code>una</code>).",
+        "Notice that a neutral specialization introduced by <code>de + subject</code> (such as <code>Soy profesora de español</code> — 'I am a Spanish teacher') is <strong>not an evaluation</strong>, so it still takes <strong>zero article</strong>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Structure",
+            "Example (ES)",
+            "English (EN)",
+            "Rule Note"
+          ],
+          "rows": [
+            [
+              "ser + profession (masc. sg.)",
+              "Soy programador.",
+              "I am a programmer.",
+              "Zero article (no un)"
+            ],
+            [
+              "ser + profession (fem. sg.)",
+              "Sofía es médica.",
+              "Sofía is a doctor.",
+              "Zero article (no una)"
+            ],
+            [
+              "ser + profession (plural)",
+              "Somos profesores.",
+              "We are teachers.",
+              "Zero article (no unos)"
+            ],
+            [
+              "ser + profession + de + subject",
+              "Soy profesora de español.",
+              "I am a Spanish teacher.",
+              "Neutral specialization → zero article"
+            ],
+            [
+              "ser + una + profession + adjective",
+              "Sofía es una médica excelente.",
+              "Sofía is an excellent doctor.",
+              "Evaluative adjective excelente triggers una"
+            ],
+            [
+              "ser + un + profession + adjective",
+              "Javier es un cocinero fantástico.",
+              "Javier is a fantastic chef.",
+              "Evaluative adjective fantástico triggers un"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Soy arquitecta y Antonio es ingeniero.",
+          "I am an architect and Antonio is an engineer.",
+          "",
+          ""
+        ],
+        [
+          "Elena es una profesora excelente.",
+          "Elena is an excellent teacher.",
+          "",
+          ""
+        ],
+        [
+          "Luis y Diego son camareros en Madrid.",
+          "Luis and Diego are waiters in Madrid.",
+          "",
+          ""
+        ],
+        [
+          "No soy médico; soy enfermero.",
+          "I am not a doctor; I am a nurse.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "The Golden Rule of Professions with SER",
+        "body": "No evaluative adjective → zero article (<code>Soy abogada</code>, <code>Somos ingenieros</code>). Add an evaluative adjective → add <code>un/una</code> (<code>Soy una abogada excelente</code>)."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Gender & Plurals of Professions: 3 Models & 3 Special Cases",
+      "notes": [
+        "Most Spanish professions form feminine and plural shapes through three clear models. <strong>Model 1 (<code>-o / -a</code>):</strong> <code>médico/médica</code>, <code>cocinero/cocinera</code>, <code>camarero/camarera</code>, <code>abogado/abogada</code>, <code>ingeniero/ingeniera</code>, <code>arquitecto/arquitecta</code>, <code>enfermero/enfermera</code>, <code>secretario/secretaria</code>.",
+        "<strong>Model 2 (<code>-or / -ora</code>, plural <code>-ores / -oras</code>):</strong> <code>profesor/profesora</code>, <code>programador/programadora</code>, <code>diseñador/diseñadora</code>, <code>traductor/traductora</code>, <code>director/directora</code>.",
+        "<strong>Model 3 (invariable <code>-ista</code> and <code>-e</code>):</strong> masculine and feminine forms are identical; only the article changes when an article is needed: <code>el/la periodista</code>, <code>el/la dentista</code>, <code>el/la recepcionista</code>, <code>el/la artista</code>, <code>el/la taxista</code>, <code>el/la estudiante</code>, <code>el/la cantante</code>. Never write *periodisto or *dentisto!",
+        "<strong>Three special cases in contemporary Spain:</strong> <code>actor</code> takes the feminine form <code>actriz</code>; <code>policía</code> ends in <code>-a</code> for both men and women (<code>Él es policía</code>, <code>Ella es policía</code>); and <code>dependiente</code> (shop assistant) normally takes <code>dependienta</code> for women in Spain. Feminine job titles like <code>médica</code>, <code>abogada</code>, <code>ingeniera</code>, and <code>programadora</code> are completely standard."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Model",
+            "Masc. sg.",
+            "Fem. sg.",
+            "Plural (m. / f.)"
+          ],
+          "rows": [
+            [
+              "1 (-o / -a)",
+              "médico",
+              "médica",
+              "médicos / médicas"
+            ],
+            [
+              "1 (-o / -a)",
+              "ingeniero",
+              "ingeniera",
+              "ingenieros / ingenieras"
+            ],
+            [
+              "2 (-or / -ora)",
+              "profesor",
+              "profesora",
+              "profesores / profesoras"
+            ],
+            [
+              "2 (-or / -ora)",
+              "programador",
+              "programadora",
+              "programadores / programadoras"
+            ],
+            [
+              "3 (inv. -ista)",
+              "periodista",
+              "periodista",
+              "periodistas"
+            ],
+            [
+              "3 (inv. -e)",
+              "estudiante",
+              "estudiante",
+              "estudiantes"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Masculine",
+            "Feminine",
+            "English",
+            "Special Rule"
+          ],
+          "rows": [
+            [
+              "actor",
+              "actriz",
+              "actor / actress",
+              "Irregular feminine ending in -iz (pl. actrices)"
+            ],
+            [
+              "policía",
+              "policía",
+              "police officer",
+              "Invariable -a for both genders (Él es policía)"
+            ],
+            [
+              "dependiente",
+              "dependienta",
+              "shop assistant",
+              "Standard feminine form in Spain ends in -a"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Eres periodista? — Sí, soy periodista.",
+          "Are you a journalist? — Yes, I am a journalist.",
+          "",
+          ""
+        ],
+        [
+          "Penélope es actriz y Javier es actor.",
+          "Penélope is an actress and Javier is an actor.",
+          "",
+          ""
+        ],
+        [
+          "Él es policía y ella es policía también.",
+          "He is a police officer and she is a police officer too.",
+          "",
+          ""
+        ],
+        [
+          "Laura es dependienta en una tienda en Barcelona.",
+          "Laura is a shop assistant in a shop in Barcelona.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Three Common Gender Traps",
+        "body": "Never invent *periodisto or *dentisto from <code>-ista</code> nouns (<code>Él es periodista</code>). Remember the irregular pair <code>actor / actriz</code> and gender-invariable <code>policía</code> for both men and women (<code>Él es policía</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Professions Vocabulary with Pronunciation (es-ES)",
+      "notes": [
+        "Learn 15 core professions with European Spanish pronunciation: listen for interdental <code>/θ/</code> in <code>cocinero</code> (<code>/ko.θiˈne.ɾo/</code>), <code>policía</code> (<code>/po.liˈθi.a/</code>), and <code>actriz</code> (<code>/akˈtɾiθ/</code>), strong <code>/x/</code> in <code>ingeniero</code> (<code>/iŋ.xeˈnje.ɾo/</code>), and <code>/ɲ/</code> in <code>diseñador</code>.",
+        "For qualified professions using <code>un/una</code>, keep these transparent evaluative adjectives handy: <code>excelente</code> (excellent), <code>fantástico / fantástica</code> (fantastic), and <code>genial</code> (great / brilliant)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Profession (ES)",
+            "English",
+            "Pattern",
+            "Pronunciation (IPA es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el profesor / la profesora",
+              "teacher, professor",
+              "-or / -ora",
+              "/pɾo.feˈsoɾ / pɾo.feˈso.ɾa/",
+              "Soy profesora de español."
+            ],
+            [
+              "el médico / la médica",
+              "doctor",
+              "-o / -a",
+              "/ˈme.ði.ko / ˈme.ði.ka/",
+              "Es un médico excelente."
+            ],
+            [
+              "el programador / la programadora",
+              "programmer, developer",
+              "-or / -ora",
+              "/pɾo.ɣɾa.maˈðoɾ / -ˈðo.ɾa/",
+              "Soy programadora."
+            ],
+            [
+              "el ingeniero / la ingeniera",
+              "engineer",
+              "-o / -a",
+              "/iŋ.xeˈnje.ɾo / iŋ.xeˈnje.ɾa/",
+              "Laura es ingeniera."
+            ],
+            [
+              "el arquitecto / la arquitecta",
+              "architect",
+              "-o / -a",
+              "/aɾ.kiˈtek.to / aɾ.kiˈtek.ta/",
+              "Clara es arquitecta."
+            ],
+            [
+              "el abogado / la abogada",
+              "lawyer",
+              "-o / -a",
+              "/a.βoˈɣa.ðo / a.βoˈɣa.ða/",
+              "¿Sois abogados?"
+            ],
+            [
+              "el cocinero / la cocinera",
+              "chef, cook",
+              "-o / -a",
+              "/ko.θiˈne.ɾo / ko.θiˈne.ɾa/",
+              "Es un cocinero fantástico."
+            ],
+            [
+              "el camarero / la camarera",
+              "waiter / waitress",
+              "-o / -a",
+              "/ka.maˈɾe.ɾo / ka.maˈɾe.ɾa/",
+              "Diego es camarero."
+            ],
+            [
+              "el diseñador / la diseñadora",
+              "designer",
+              "-or / -ora",
+              "/di.se.ɲaˈðoɾ / -ˈðo.ɾa/",
+              "Nosotras somos diseñadoras."
+            ],
+            [
+              "el enfermero / la enfermera",
+              "nurse",
+              "-o / -a",
+              "/eɱ.feɾˈme.ɾo / -ˈme.ɾa/",
+              "Sofía es enfermera."
+            ],
+            [
+              "el / la periodista",
+              "journalist",
+              "inv. -ista",
+              "/pe.ɾjoˈðis.ta/",
+              "Él es periodista."
+            ],
+            [
+              "el / la dentista",
+              "dentist",
+              "inv. -ista",
+              "/denˈtis.ta/",
+              "Marta es dentista."
+            ],
+            [
+              "el / la estudiante",
+              "student",
+              "inv. -e",
+              "/es.tuˈðjan.te/",
+              "Soy estudiante."
+            ],
+            [
+              "el actor / la actriz",
+              "actor / actress",
+              "special",
+              "/akˈtoɾ / akˈtɾiθ/",
+              "Ana es una actriz fantástica."
+            ],
+            [
+              "el / la policía",
+              "police officer",
+              "special (-a)",
+              "/po.liˈθi.a/",
+              "Carlos es policía."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Soy programadora y él es diseñador.",
+          "I am a programmer and he is a designer.",
+          "",
+          ""
+        ],
+        [
+          "Nadia es periodista y es una periodista genial.",
+          "Nadia is a journalist and she is a great journalist.",
+          "",
+          ""
+        ],
+        [
+          "¿Eres estudiante? — No, soy abogada.",
+          "Are you a student? — No, I am a lawyer.",
+          "",
+          ""
+        ],
+        [
+          "Marcos y Elena son dentistas en Valencia.",
+          "Marcos and Elena are dentists in Valencia.",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Meeting the Team in Barcelona",
+      "notes": [
+        "Spot the contrast between plain professions with zero article (<code>Soy programadora</code>, <code>Somos profesores</code>, <code>es periodista</code>) and professions modified by an evaluative adjective requiring <code>un/una</code> (<code>es un profesor excelente</code>, <code>es una actriz fantástica</code>).",
+        "Notice Spain's <code>vosotros</code> (<code>¿Sois diseñadores?</code>) and the irregular feminine <code>actriz</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Javier",
+          "target": "¡Hola, Olena! ¿Eres arquitecta?",
+          "translation": "Hi, Olena! Are you an architect?",
+          "note": "Plain profession after <code>ser</code> with zero article"
+        },
+        {
+          "speaker": "Olena",
+          "target": "No, no soy arquitecta. Soy programadora. Clara es arquitecta.",
+          "translation": "No, I'm not an architect. I'm a programmer. Clara is an architect.",
+          "note": "Model <code>-or / -ora</code> (<code>programadora</code>) and <code>-o / -a</code> (<code>arquitecta</code>)"
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Qué bien! Yo soy diseñador. Y ellos son Marc y Sophie. ¡Hola, chicos! ¿Sois diseñadores también?",
+          "translation": "Great! I'm a designer. And they are Marc and Sophie. Hi, guys! Are you designers too?",
+          "note": "Spain's <code>vosotros</code> + plural <code>diseñadores</code> with zero article"
+        },
+        {
+          "speaker": "Sophie",
+          "target": "¡Hola! No, somos profesores. Marc es profesor de español y es un profesor excelente.",
+          "translation": "Hi! No, we're teachers. Marc is a Spanish teacher and he's an excellent teacher.",
+          "note": "Three forms side by side: <code>profesores</code> and <code>profesor de español</code> (no article) vs <code>un profesor excelente</code> (with <code>un</code>)"
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Fantástico! ¿Y quién es él? ¿Es periodista?",
+          "translation": "Fantastic! And who is he? Is he a journalist?",
+          "note": "Invariable <code>periodista</code> for a man (never *periodisto)"
+        },
+        {
+          "speaker": "Marc",
+          "target": "Sí, él es Carlos. Es periodista en Madrid. Y ella es Ana.",
+          "translation": "Yes, he is Carlos. He's a journalist in Madrid. And she is Ana.",
+          "note": "<code>Es periodista</code> with zero article"
+        },
+        {
+          "speaker": "Ana",
+          "target": "¡Hola! Soy Ana. No soy periodista; soy actriz.",
+          "translation": "Hi! I'm Ana. I'm not a journalist; I'm an actress.",
+          "note": "Special feminine form <code>actor</code> → <code>actriz</code>"
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Ana es una actriz fantástica!",
+          "translation": "Ana is a fantastic actress!",
+          "note": "Evaluative adjective <code>fantástica</code> triggers <code>una</code>"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Feminine Job Titles in Modern Spain",
+        "body": "In contemporary Spain, feminine profession nouns (<code>médica</code>, <code>abogada</code>, <code>ingeniera</code>, <code>arquitecta</code>, <code>programadora</code>, <code>dependienta</code>) are completely standard in both everyday and formal speech—use them confidently!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "programadora",
+      "médica",
+      "profesores",
+      "ingeniero",
+      "abogada",
+      "cocinero",
+      "camareros",
+      "diseñadora",
+      "periodista",
+      "estudiante",
+      "actriz",
+      "policía"
+    ],
+    "gaps": [
+      {
+        "prompt": "Yo ___ ingeniero. (ser — decide whether an article is needed)",
+        "solution": "soy",
+        "accepted": [
+          "soy"
+        ],
+        "hint": "Is there an evaluative adjective modifying <code>ingeniero</code>?",
+        "explanation": "There is no evaluative adjective, so use <code>soy</code> with zero article (never *soy un ingeniero)."
+      },
+      {
+        "prompt": "Marta ___ médica excelente. (ser + appropriate article)",
+        "solution": "es una",
+        "accepted": [
+          "es una"
+        ],
+        "hint": "Notice the evaluative adjective <code>excelente</code> modifying feminine <code>médica</code>.",
+        "explanation": "Because the profession is modified by <code>excelente</code>, the feminine indefinite article <code>una</code> is required: <code>Marta es una médica excelente</code>."
+      },
+      {
+        "prompt": "Carlos y Luis ___ camareros en Barcelona. (ser — check the article rule)",
+        "solution": "son",
+        "accepted": [
+          "son"
+        ],
+        "hint": "<code>Carlos y Luis</code> = <code>ellos</code>; the profession has no evaluative adjective.",
+        "explanation": "3rd-person plural of <code>ser</code> is <code>son</code>, and unmodified plural professions take zero article."
+      },
+      {
+        "prompt": "Javier es diseñador y Paula es ___. (feminine of -or/-ora)",
+        "solution": "diseñadora",
+        "accepted": [
+          "diseñadora"
+        ],
+        "hint": "Professions ending in <code>-or</code> add <code>-a</code> for feminine.",
+        "explanation": "Model <code>-or / -ora</code>: <code>diseñador</code> → <code>diseñadora</code>."
+      },
+      {
+        "prompt": "Tomás es ___. (journalist — -ista model)",
+        "solution": "periodista",
+        "accepted": [
+          "periodista"
+        ],
+        "hint": "Professions ending in <code>-ista</code> are gender-invariable.",
+        "explanation": "Both men and women use <code>periodista</code> (*periodisto does not exist)."
+      },
+      {
+        "prompt": "Antonio es actor y Penélope es ___. (special feminine form)",
+        "solution": "actriz",
+        "accepted": [
+          "actriz"
+        ],
+        "hint": "What is the irregular feminine counterpart of <code>actor</code>?",
+        "explanation": "The noun <code>actor</code> has the irregular feminine form <code>actriz</code>: <code>Penélope es actriz</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I am a programmer (f.) and Antonio is an engineer.",
+        "solution": "Soy programadora y Antonio es ingeniero.",
+        "accepted": [
+          "Soy programadora y Antonio es ingeniero",
+          "Yo soy programadora y Antonio es ingeniero.",
+          "Yo soy programadora y Antonio es ingeniero"
+        ],
+        "hint": "Neither profession has an evaluative adjective, so omit <code>una/un</code>.",
+        "explanation": "<code>programadora</code> (<code>-or/-ora</code>) and <code>ingeniero</code> (<code>-o/-a</code>) follow <code>ser</code> with zero article."
+      },
+      {
+        "prompt": "Elena is an excellent teacher (f.).",
+        "solution": "Elena es una profesora excelente.",
+        "accepted": [
+          "Elena es una profesora excelente"
+        ],
+        "hint": "Because <code>excelente</code> evaluates the profession, add an indefinite article.",
+        "explanation": "The evaluative adjective <code>excelente</code> triggers feminine <code>una</code>: <code>Elena es una profesora excelente.</code>"
+      },
+      {
+        "prompt": "Javier is a fantastic chef.",
+        "solution": "Javier es un cocinero fantástico.",
+        "accepted": [
+          "Javier es un cocinero fantástico"
+        ],
+        "hint": "Profession + evaluative adjective <code>fantástico</code> → add <code>un</code>.",
+        "explanation": "Place masculine <code>un</code> before <code>cocinero fantástico</code>."
+      },
+      {
+        "prompt": "He is a journalist and she is a doctor.",
+        "solution": "Él es periodista y ella es médica.",
+        "accepted": [
+          "Él es periodista y ella es médica",
+          "Es periodista y ella es médica."
+        ],
+        "hint": "Pronoun <code>él</code> carries an accent mark, <code>periodista</code> never changes to -o, and <code>médica</code> keeps the accent on <code>é</code>.",
+        "explanation": "<code>Él es periodista</code> (invariable <code>-ista</code>, zero article) and <code>ella es médica</code> (<code>-o/-a</code>, zero article)."
+      },
+      {
+        "prompt": "We are students. (mixed group)",
+        "solution": "Somos estudiantes.",
+        "accepted": [
+          "Somos estudiantes",
+          "Nosotros somos estudiantes.",
+          "Nosotros somos estudiantes"
+        ],
+        "hint": "Invariable <code>estudiante</code> adds <code>-s</code> in the plural, and takes zero article after <code>somos</code>.",
+        "explanation": "Unmodified professions or statuses after <code>ser</code> take no article: <code>Somos estudiantes.</code>"
+      },
+      {
+        "prompt": "Carlos is a police officer and Ana is an actress.",
+        "solution": "Carlos es policía y Ana es actriz.",
+        "accepted": [
+          "Carlos es policía y Ana es actriz"
+        ],
+        "hint": "Both come from the special forms table; keep the tilde on <code>policía</code>.",
+        "explanation": "<code>policía</code> is invariable for both genders (<code>Carlos es policía</code>), and the feminine of <code>actor</code> is <code>actriz</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Professions by Model (-o/-a and -or/-ora)",
+      "items": [
+        {
+          "term": "el médico / la médica",
+          "meaning": "doctor (-o/-a)"
+        },
+        {
+          "term": "el ingeniero / la ingeniera",
+          "meaning": "engineer (-o/-a)"
+        },
+        {
+          "term": "el arquitecto / la arquitecta",
+          "meaning": "architect (-o/-a)"
+        },
+        {
+          "term": "el abogado / la abogada",
+          "meaning": "lawyer (-o/-a)"
+        },
+        {
+          "term": "el cocinero / la cocinera",
+          "meaning": "chef, cook (-o/-a)"
+        },
+        {
+          "term": "el camarero / la camarera",
+          "meaning": "waiter / waitress (-o/-a)"
+        },
+        {
+          "term": "el profesor / la profesora",
+          "meaning": "teacher, professor (-or/-ora)"
+        },
+        {
+          "term": "el programador / la programadora",
+          "meaning": "programmer (-or/-ora)"
+        },
+        {
+          "term": "el diseñador / la diseñadora",
+          "meaning": "designer (-or/-ora)"
+        }
+      ]
+    },
+    {
+      "title": "Invariable, Special Forms & Article Rule",
+      "items": [
+        {
+          "term": "el / la periodista",
+          "meaning": "journalist (inv. -ista)"
+        },
+        {
+          "term": "el / la dentista",
+          "meaning": "dentist (inv. -ista)"
+        },
+        {
+          "term": "el / la estudiante",
+          "meaning": "student (inv. -e)"
+        },
+        {
+          "term": "el actor / la actriz",
+          "meaning": "actor / actress (special form)"
+        },
+        {
+          "term": "el / la policía",
+          "meaning": "police officer (special -a)"
+        },
+        {
+          "term": "el dependiente / la dependienta",
+          "meaning": "shop assistant (Spain)"
+        },
+        {
+          "term": "Soy médica (no una)",
+          "meaning": "Plain profession after ser → zero article"
+        },
+        {
+          "term": "Soy una médica excelente",
+          "meaning": "Evaluative adjective → requires un/una"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which sentence is grammatically correct in Spanish?",
+      "options": [
+        "Soy un abogado.",
+        "Soy abogado.",
+        "Soy el abogado.",
+        "Él es un periodisto fantástico."
+      ],
+      "answer": 1,
+      "why": "Unmodified professions after <code>ser</code> take zero article (<code>Soy abogado.</code>), and <code>periodista</code> never becomes *periodisto."
+    },
+    {
+      "prompt": "Sofía es ___ médica excelente.",
+      "options": [
+        "— (no article)",
+        "un",
+        "una",
+        "la"
+      ],
+      "answer": 2,
+      "why": "The profession is modified by the evaluative adjective <code>excelente</code>, so feminine <code>médica</code> requires <code>una</code>."
+    },
+    {
+      "prompt": "How do you say 'He is a journalist' in Spanish?",
+      "options": [
+        "Él es periodisto.",
+        "Él es un periodista.",
+        "Él es periodista.",
+        "El es periodista."
+      ],
+      "answer": 2,
+      "why": "Pronoun <code>Él</code> needs an accent mark, plain professions after <code>ser</code> omit the article, and <code>periodista</code> is invariable."
+    },
+    {
+      "prompt": "What is the feminine counterpart of 'actor'?",
+      "options": [
+        "actora",
+        "actrisa",
+        "actriz",
+        "actra"
+      ],
+      "answer": 2,
+      "why": "<code>actor</code> is a special-case profession whose feminine form is <code>actriz</code>."
+    },
+    {
+      "prompt": "Carlos es ___. (police officer)",
+      "options": [
+        "policío",
+        "policía",
+        "un policía",
+        "policíor"
+      ],
+      "answer": 1,
+      "why": "<code>policía</code> ends in <code>-a</code> for both men and women, and takes zero article after <code>ser</code> when unmodified."
+    },
+    {
+      "prompt": "Choose the right translation for 'We are teachers' (mixed group):",
+      "options": [
+        "Somos unos profesores.",
+        "Somos los profesores.",
+        "Somos profesores.",
+        "Somos profesoras."
+      ],
+      "answer": 2,
+      "why": "Unmodified plural professions omit <code>unos</code>, and a general or mixed group takes masculine plural: <code>Somos profesores.</code>"
+    },
+    {
+      "prompt": "In which sentence is un/una NOT needed?",
+      "options": [
+        "Marc es un profesor excelente.",
+        "Ana es una actriz fantástica.",
+        "Laura es profesora de español.",
+        "Javier es un cocinero genial."
+      ],
+      "answer": 2,
+      "why": "<code>profesora de español</code> specifies a subject without giving a quality judgment, so it takes zero article—unlike evaluative <code>excelente</code>, <code>fantástica</code>, and <code>genial</code>."
+    }
+  ],
+  "mission": {
+    "title": "Team Profession Intro in Barcelona",
+    "prompt": "Imagine you are introducing yourself and two colleagues at a networking event in Barcelona. Write 4–5 sentences in Spanish, then read them aloud using ONLY taught verbs (<code>llamarse</code>, <code>ser</code>). State your name and profession with zero article, describe one colleague's profession with an evaluative adjective (<code>un/una + profession + excelente/fantástico/genial</code>), and include at least one invariable <code>-ista/-e</code> noun or special form (<code>actriz</code>, <code>policía</code>).",
+    "criteria": [
+      "Contains 4–5 coherent sentences with paired ¡ ! and ¿ ? punctuation and zero untaught verbs (no dedicarse, tener, estar, trabajar, vivir).",
+      "Plain professions after ser appear with zero indefinite article.",
+      "Includes at least one profession with an evaluative adjective and matching un or una.",
+      "Feminine, plural, and invariable forms are error-free (no *periodisto or *actora)."
+    ]
+  }
+}

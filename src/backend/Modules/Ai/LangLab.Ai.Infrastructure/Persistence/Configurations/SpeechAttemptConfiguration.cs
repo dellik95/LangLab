@@ -10,7 +10,6 @@ internal sealed class SpeechAttemptConfiguration : IEntityTypeConfiguration<Spee
     private const int PromptIdMaxLength = 64;
     private const int ExpectedTextMaxLength = 500;
     private const int AudioContentTypeMaxLength = 64;
-    private const int TranscriptMaxLength = 1000;
     private const int StatusMaxLength = 24;
     private const string TableName = "SpeechAttempts";
 
@@ -24,7 +23,7 @@ internal sealed class SpeechAttemptConfiguration : IEntityTypeConfiguration<Spee
         entity.Property(x => x.PromptId).HasMaxLength(PromptIdMaxLength).IsRequired();
         entity.Property(x => x.ExpectedText).HasMaxLength(ExpectedTextMaxLength).IsRequired();
         entity.Property(x => x.AudioContentType).HasMaxLength(AudioContentTypeMaxLength);
-        entity.Property(x => x.Transcript).HasMaxLength(TranscriptMaxLength).IsRequired();
+        entity.Property(x => x.Transcript).HasMaxLength(AiLimits.SpeechTranscriptMaxLength).IsRequired();
         entity.Property(x => x.SummaryFeedback).IsRequired();
         entity.Property(x => x.FeedbackJson).IsRequired();
         entity.Property(x => x.Status).HasConversion<string>().HasMaxLength(StatusMaxLength).IsRequired();

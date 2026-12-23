@@ -1,0 +1,793 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Утворювати й узгоджувати 18 базових національностей за родом і числом у трьох чітких групах: <code>-o/-a</code>, приголосний + <code>-a</code> та незмінні <code>-e/-a/-í</code>.",
+    "Завжди писати національності в іспанській мові з малої літери та правильно скидати тильду в похідних формах (<code>inglés</code> → <code>inglesa</code>, <code>alemán</code> → <code>alemanes</code>).",
+    "Застосовувати чоловічу множину для змішаних груп людей (<code>Carlos y Marta son españoles</code>) і поєднувати <code>ser de + країна</code> з <code>ser + національність</code>.",
+    "Представляти себе та міжнародних друзів на знайомстві в Іспанії у звертанні на <code>tú</code> й <code>vosotros</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Групи 1 і 2: моделі -o/-a та приголосний + -a (зі скиданням тильди)",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Міжнародне знайомство в Барселоні: звідки учасники та якої вони національності",
+        "altText": "Міжнародна група студентів і фахівців знайомиться в сучасному просторі"
+      },
+      "notes": [
+        "В іспанській мові національності (<code>nacionalidades</code> або <code>gentilicios</code>) граматично поводяться як прикметники, тому вони завжди узгоджуються за родом (чоловічий або жіночий) і числом (однина або множина) з людиною чи групою людей. На відміну від назв країн (<code>España</code>, <code>Ucrania</code>), національності <strong>завжди пишуться з малої літери</strong> (<code>español</code>, <code>ucraniana</code>) і вживаються після <code>ser</code> без артикля.",
+        "<strong>Група 1 (закінчення на <code>-o</code>, 4 форми):</strong> у жіночому роді <code>-o</code> змінюється на <code>-a</code>, а в множині додається <code>-s</code>: <code>ucraniano</code> → <code>ucraniana</code> → <code>ucranianos</code> → <code>ucranianas</code>.",
+        "<strong>Група 2 (закінчення на приголосний <code>-l</code>, <code>-n</code>, <code>-s</code>, 4 форми):</strong> у жіночому роді додається <code>-a</code> (<code>español</code> → <code>española</code>), у чоловічій множині — <code>-es</code>, у жіночій множині — <code>-as</code>.",
+        "<strong>Золоте правило наголосу для Групи 2:</strong> якщо форма чоловічого роду однини має тильду на <code>-és</code> або <code>-án</code> (<code>inglés</code>, <code>francés</code>, <code>alemán</code>, <code>portugués</code>, <code>japonés</code>), то в жіночому роді та в обох формах множини <strong>тильда зникає</strong>: <code>inglesa</code>, <code>ingleses</code>, <code>inglesas</code>; <code>alemana</code>, <code>alemanes</code>, <code>alemanas</code>. Слово закінчується на голосний або <code>-s</code> із наголосом на передостанньому складі (правильна <em>llana</em>), тому тильда більше не потрібна."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Країна (Група 1: -o/-a)",
+            "Чол. одн.",
+            "Жін. одн.",
+            "Множина (ч. / ж.)",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "Ucrania",
+              "ucraniano",
+              "ucraniana",
+              "ucranianos / ucranianas",
+              "українець / українка"
+            ],
+            [
+              "Italia",
+              "italiano",
+              "italiana",
+              "italianos / italianas",
+              "італієць / італійка"
+            ],
+            [
+              "Polonia",
+              "polaco",
+              "polaca",
+              "polacos / polacas",
+              "поляк / полька"
+            ],
+            [
+              "México",
+              "mexicano",
+              "mexicana",
+              "mexicanos / mexicanas",
+              "мексиканець / мексиканка"
+            ],
+            [
+              "Argentina",
+              "argentino",
+              "argentina",
+              "argentinos / argentinas",
+              "аргентинець / аргентинка"
+            ],
+            [
+              "Colombia",
+              "colombiano",
+              "colombiana",
+              "colombianos / colombianas",
+              "колумбієць / колумбійка"
+            ],
+            [
+              "Brasil",
+              "brasileño",
+              "brasileña",
+              "brasileños / brasileñas",
+              "бразилець / бразилійка"
+            ],
+            [
+              "Suiza",
+              "suizo",
+              "suiza",
+              "suizos / suizas",
+              "швейцарець / швейцарка"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Країна (Група 2: приг. + -a)",
+            "Чол. одн.",
+            "Жін. одн.",
+            "Множина (ч. / ж.)",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "España",
+              "español",
+              "española",
+              "españoles / españolas",
+              "іспанець / іспанка"
+            ],
+            [
+              "Inglaterra / Reino Unido",
+              "inglés",
+              "inglesa",
+              "ingleses / inglesas",
+              "англієць / англійка"
+            ],
+            [
+              "Francia",
+              "francés",
+              "francesa",
+              "franceses / francesas",
+              "француз / француженка"
+            ],
+            [
+              "Alemania",
+              "alemán",
+              "alemana",
+              "alemanes / alemanas",
+              "німець / німкеня"
+            ],
+            [
+              "Portugal",
+              "portugués",
+              "portuguesa",
+              "portugueses / portuguesas",
+              "португалець / португалка"
+            ],
+            [
+              "Japón",
+              "japonés",
+              "japonesa",
+              "japoneses / japonesas",
+              "японець / японка"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Soy ucraniano y Marta es española.",
+          "Я українець, а Марта — іспанка.",
+          "",
+          ""
+        ],
+        [
+          "Hans es alemán y Clara es alemana.",
+          "Ганс — німець, а Клара — німкеня.",
+          "",
+          ""
+        ],
+        [
+          "Claire es francesa y Paul es inglés.",
+          "Клер — француженка, а Пол — англієць.",
+          "",
+          ""
+        ],
+        [
+          "Sofía y Paula son españolas.",
+          "Софія і Паула — іспанки.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Стережися тильди й великої літери!",
+        "body": "Пиши національності лише з малої літери (<code>Soy español</code>, ніколи не *Soy Español) і скидай тильду щойно додаєш <code>-a</code> або <code>-es</code>: <code>inglés</code> → <code>inglesa</code>, <code>ingleses</code>; <code>alemán</code> → <code>alemana</code>, <code>alemanes</code>; <code>francés</code> → <code>francesa</code>, <code>franceses</code>."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Група 3: незмінні за родом (-e, -a, -í) і змішані групи",
+      "notes": [
+        "<strong>Група 3 (незмінні за родом закінчення <code>-e</code>, <code>-a</code>, <code>-í</code>, лише 2 форми):</strong> чоловічий і жіночий рід в однині повністю збігаються: <code>Él es estadounidense</code> / <code>Ella es estadounidense</code>; <code>Él es belga</code> / <code>Ella es belga</code>.",
+        "У множині слова на <code>-e</code> та <code>-a</code> додають <code>-s</code> (<code>estadounidenses</code>, <code>canadienses</code>, <code>belgas</code>), а слова на наголошений <code>-í</code> у стандартній іспанській Іспанії додають <code>-es</code> (<code>marroquí</code> → <code>marroquíes</code>).",
+        "<strong>Змішана група людей:</strong> якщо в групі є і чоловіки, і жінки (навіть один чоловік і кілька жінок), в іспанській вживається чоловіча множина: <code>Carlos y Marta son españoles</code>, <code>Lukas y Hannah son alemanes</code>. Жіноча множина (<code>españolas</code>, <code>ucranianas</code>) використовується лише тоді, коли всі учасниці — жінки.",
+        "<strong>Типові пастки:</strong> форми *estadounidensa не існує (завжди <code>estadounidense</code>), так само як не існує *belgo (завжди <code>belga</code>). Для громадян США в Іспанії найточніше казати <code>estadounidense</code>, оскільки <code>americano/a</code> часто позначає мешканця всього Американського континенту."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Країна (Група 3)",
+            "Однина (ч. і ж.)",
+            "Множина (ч. і ж.)",
+            "Переклад"
+          ],
+          "rows": [
+            [
+              "Estados Unidos",
+              "estadounidense",
+              "estadounidenses",
+              "американець / американка (США)"
+            ],
+            [
+              "Canadá",
+              "canadiense",
+              "canadienses",
+              "канадець / канадка"
+            ],
+            [
+              "Bélgica",
+              "belga",
+              "belgas",
+              "бельгієць / бельгійка"
+            ],
+            [
+              "Marruecos",
+              "marroquí",
+              "marroquíes",
+              "марокканець / марокканка"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Tom es belga y Sophie es belga también.",
+          "Том — бельгієць, і Софі теж бельгійка.",
+          "",
+          ""
+        ],
+        [
+          "Sarah es de Estados Unidos. Ella es estadounidense.",
+          "Сара зі США. Вона американка.",
+          "",
+          ""
+        ],
+        [
+          "Nadia y Karim son marroquíes.",
+          "Надя і Карім — марокканці.",
+          "",
+          ""
+        ],
+        [
+          "Carlos y Marta son españoles.",
+          "Карлос і Марта — іспанці.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Перевірка для змішаної групи та незмінних форм",
+        "body": "Бачиш чоловіче й жіноче ім'я разом (<code>Lukas y Greta</code>) → обирай чоловічу множину (<code>alemanes</code>). Бачиш закінчення <code>-e</code> або <code>-a</code> в Групі 3 → не змінюй рід в однині: <code>Él es belga</code>, <code>Ella es estadounidense</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Вимова (es-ES) і ключові національності в реченнях",
+      "notes": [
+        "Зверни увагу на характерні звуки іспанської Іспанії: міжзубний <code>/θ/</code> у <code>francés</code> (<code>/fɾanˈθes/</code>) і <code>suizo</code> (<code>/ˈswi.θo/</code>), палаталізований <code>/ɲ/</code> у <code>español</code> (<code>/es.paˈɲol/</code>) і <code>brasileño</code>, а також горловий <code>/x/</code> у <code>japonés</code> (<code>/xa.poˈnes/</code>) і <code>mexicano</code> (<code>/me.xiˈka.no/</code> — літера <code>x</code> у цьому слові читається як <code>j</code>!).",
+        "Конструкції <code>ser de + країна</code> (<code>Soy de Ucrania</code>) і <code>ser + національність</code> (<code>Soy ucraniano / ucraniana</code>) абсолютно рівноцінні й часто стоять поруч для уточнення міста: <code>Soy ucraniana, de Kyiv</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Національність",
+            "Переклад",
+            "Група",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "ucraniano / ucraniana",
+              "українець / українка",
+              "1 (-o/-a)",
+              "/u.kɾaˈnja.no / u.kɾaˈnja.na/",
+              "Somos ucranianos."
+            ],
+            [
+              "italiano / italiana",
+              "італієць / італійка",
+              "1 (-o/-a)",
+              "/i.taˈlja.no / i.taˈlja.na/",
+              "Marco es italiano."
+            ],
+            [
+              "polaco / polaca",
+              "поляк / полька",
+              "1 (-o/-a)",
+              "/poˈla.ko / poˈla.ka/",
+              "Anna es polaca."
+            ],
+            [
+              "mexicano / mexicana",
+              "мексиканець / мексиканка",
+              "1 (-o/-a)",
+              "/me.xiˈka.no / me.xiˈka.na/",
+              "Diego es mexicano."
+            ],
+            [
+              "suizo / suiza",
+              "швейцарець / швейцарка",
+              "1 (-o/-a)",
+              "/ˈswi.θo / ˈswi.θa/",
+              "Lukas es suizo."
+            ],
+            [
+              "español / española",
+              "іспанець / іспанка",
+              "2 (приг. + -a)",
+              "/es.paˈɲol / es.paˈɲo.la/",
+              "Marta es española."
+            ],
+            [
+              "inglés / inglesa",
+              "англієць / англійка",
+              "2 (приг. + -a)",
+              "/iŋˈɡles / iŋˈɡle.sa/",
+              "Emily es inglesa."
+            ],
+            [
+              "francés / francesa",
+              "француз / француженка",
+              "2 (приг. + -a)",
+              "/fɾanˈθes / fɾanˈθe.sa/",
+              "Ellos son franceses."
+            ],
+            [
+              "alemán / alemana",
+              "німець / німкеня",
+              "2 (приг. + -a)",
+              "/a.leˈman / a.leˈma.na/",
+              "¿Eres alemán?"
+            ],
+            [
+              "japonés / japonesa",
+              "японець / японка",
+              "2 (приг. + -a)",
+              "/xa.poˈnes / xa.poˈne.sa/",
+              "Yuki es japonesa."
+            ],
+            [
+              "estadounidense",
+              "американець / американка (США)",
+              "3 (незм. -e)",
+              "/es.ta.ðow.niˈðen.se/",
+              "Ella es estadounidense."
+            ],
+            [
+              "belga",
+              "бельгієць / бельгійка",
+              "3 (незм. -a)",
+              "/ˈbel.ɣa/",
+              "¿Sois belgas?"
+            ],
+            [
+              "marroquí (мн. marroquíes)",
+              "марокканець / марокканка",
+              "3 (незм. -í)",
+              "/ma.roˈki / ma.roˈki.es/",
+              "Son marroquíes."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿De dónde eres? — Soy de Polonia, soy polaca.",
+          "Звідки ти? — Я з Польщі, я полька.",
+          "",
+          ""
+        ],
+        [
+          "¿Sois franceses? — No, somos belgas.",
+          "Ви французи? — Ні, ми бельгійці.",
+          "",
+          ""
+        ],
+        [
+          "Kenji es de Japón. Es japonés.",
+          "Кендзі з Японії. Він японець.",
+          "",
+          ""
+        ],
+        [
+          "Elena y María son de Argentina. Son argentinas.",
+          "Елена і Марія з Аргентини. Вони аргентинки.",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Міжнародна зустріч у Барселоні",
+      "notes": [
+        "Простеж, як у живій розмові в Барселоні учасники поєднують <code>ser de + місто/країна</code> із національностями з малої літери та формами <code>vosotros</code> (<code>¿Sois franceses?</code>).",
+        "Зверни увагу на скидання тильди у репліці Клари (<code>alemana</code>) та незмінну форму <code>belgas</code> у відповіді Марка й Софі."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Olena",
+          "target": "¡Hola! ¿Qué tal? Soy Olena.",
+          "translation": "Привіт! Як справи? Я Олена.",
+          "note": "Неформальне привітання на зустрічі"
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Hola, Olena! Muy bien, gracias. Me llamo Javier. Encantado.",
+          "translation": "Привіт, Олено! Дуже добре, дякую. Мене звати Хав'єр. Дуже приємно.",
+          "note": "Чоловіча форма <code>encantado</code>"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Igualmente. ¿Eres de Barcelona?",
+          "translation": "Мені теж. Ти з Барселони?",
+          "note": "Походження через <code>ser de</code>"
+        },
+        {
+          "speaker": "Javier",
+          "target": "No, soy de Valencia, soy español. ¿Y tú? ¿De dónde eres?",
+          "translation": "Ні, я з Валенсії, я іспанець. А ти? Звідки ти?",
+          "note": "Місто з великої літери (<code>Valencia</code>), національність — із малої (<code>español</code>)"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Soy de Ucrania, de Kyiv. Soy ucraniana. ¡Y ella es Clara!",
+          "translation": "Я з України, з Києва. Я українка. А вона — Клара!",
+          "note": "Жіноча форма Групи 1: <code>ucraniana</code>"
+        },
+        {
+          "speaker": "Clara",
+          "target": "¡Hola, Javier! Soy Clara. Soy de Alemania, soy alemana.",
+          "translation": "Привіт, Хав'єре! Я Клара. Я з Німеччини, я німкеня.",
+          "note": "Група 2: <code>alemán</code> → <code>alemana</code> (тильда зникає!)"
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Encantado, Clara! Y ellos son Sophie y Marc. ¡Hola, chicos! ¿Sois franceses?",
+          "translation": "Дуже приємно, Кларо! А вони — Софі й Марк. Привіт, друзі! Ви французи?",
+          "note": "Звертання на <code>vosotros</code> (<code>sois</code>) + змішана множина <code>franceses</code> без тильди"
+        },
+        {
+          "speaker": "Marc",
+          "target": "¡Hola! No, no somos franceses. Somos de Bélgica, somos belgas.",
+          "translation": "Привіт! Ні, ми не французи. Ми з Бельгії, ми бельгійці.",
+          "note": "Група 3: незмінна форма <code>belga</code> → множина <code>belgas</code>"
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Qué bien! Clara es alemana, Javier es español, Sophie y Marc son belgas y yo soy ucraniana.",
+          "translation": "Як чудово! Клара — німкеня, Хав'єр — іспанець, Софі й Марк — бельгійці, а я — українка.",
+          "note": "Підсумок усіх трьох груп національностей в одному реченні"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Як говорять про походження в Іспанії",
+        "body": "В Іспанії на запитання <code>¿De dónde eres?</code> часто називають і місто, і країну або національність (<code>Soy de Valencia, soy español</code>). Для громадян США природно й точно казати <code>estadounidense</code>, а не <code>americano/a</code>, щоб уникнути двозначності з країнами Латинської Америки."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "ucraniano",
+      "ucraniana",
+      "española",
+      "inglesa",
+      "franceses",
+      "alemanes",
+      "italiana",
+      "polacos",
+      "japonés",
+      "estadounidense",
+      "belga",
+      "marroquíes"
+    ],
+    "gaps": [
+      {
+        "prompt": "Anna es de Polonia. Ella es ___. (національність, жін. одн.)",
+        "solution": "polaca",
+        "accepted": [
+          "polaca"
+        ],
+        "hint": "Група 1 (<code>polaco</code>): у жіночому роді <code>-o</code> змінюється на <code>-a</code>, пишемо з малої літери.",
+        "explanation": "Для жінки з Польщі правильна форма — <code>polaca</code> (мала літера, закінчення <code>-a</code>)."
+      },
+      {
+        "prompt": "Marie es de Francia. Ella es ___. (перевір тильду!)",
+        "solution": "francesa",
+        "accepted": [
+          "francesa"
+        ],
+        "hint": "Чоловіча форма — <code>francés</code> (Група 2). Що стається з тильдою після додавання <code>-a</code>?",
+        "explanation": "У Групі 2 додаємо <code>-a</code>, а тильда з <code>francés</code> зникає: <code>francesa</code>."
+      },
+      {
+        "prompt": "Lukas y Hannah son de Alemania. Ellos son ___. (змішана група)",
+        "solution": "alemanes",
+        "accepted": [
+          "alemanes"
+        ],
+        "hint": "Змішана група потребує чоловічої множини на <code>-es</code>, а тильда з <code>alemán</code> зникає.",
+        "explanation": "Для змішаної групи використовуємо чоловічу множину без тильди: <code>alemanes</code>."
+      },
+      {
+        "prompt": "Sarah es de Estados Unidos. Ella es ___. (Група 3)",
+        "solution": "estadounidense",
+        "accepted": [
+          "estadounidense"
+        ],
+        "hint": "Національності на <code>-e</code> не змінюються за родом.",
+        "explanation": "Слово <code>estadounidense</code> однакове для чоловіків і жінок; форми *estadounidensa не існує."
+      },
+      {
+        "prompt": "Tom es de Bélgica. Él es ___. (Група 3)",
+        "solution": "belga",
+        "accepted": [
+          "belga"
+        ],
+        "hint": "Слово для бельгійця закінчується на <code>-a</code> в обох родах.",
+        "explanation": "<code>belga</code> належить до незмінних національностей Групи 3: <code>Él es belga</code> (ніколи не *belgo)."
+      },
+      {
+        "prompt": "Nadia y Karim son de Marruecos. Son ___. (множина на -í)",
+        "solution": "marroquíes",
+        "accepted": [
+          "marroquíes"
+        ],
+        "hint": "У стандартній іспанській Іспанії слова на наголошений <code>-í</code> утворюють множину за допомогою <code>-es</code>.",
+        "explanation": "Однина — <code>marroquí</code>, а стандартна множина в Іспанії — <code>marroquíes</code> (зі збереженням тильди на <code>í</code>)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я українець, а Марта — іспанка.",
+        "solution": "Soy ucraniano y Marta es española.",
+        "accepted": [
+          "Soy ucraniano y Marta es española",
+          "Yo soy ucraniano y Marta es española.",
+          "Yo soy ucraniano y Marta es española"
+        ],
+        "hint": "Обидві національності пиши з малої літери: Група 1 (<code>ucraniano</code>) і Група 2 (<code>español</code> → <code>española</code>).",
+        "explanation": "Уживаємо <code>ser</code> без артикля та узгоджуємо рід: <code>Soy ucraniano y Marta es española.</code>"
+      },
+      {
+        "prompt": "Клер — француженка, а Пол — англієць.",
+        "solution": "Claire es francesa y Paul es inglés.",
+        "accepted": [
+          "Claire es francesa y Paul es inglés"
+        ],
+        "hint": "Перевір тильди: у жіночій формі <code>francesa</code> тильда зникає, а в чоловічій однині <code>inglés</code> — залишається.",
+        "explanation": "<code>francesa</code> пишеться без тильди, тоді як чоловіча однина <code>inglés</code> зберігає тильду на <code>é</code>."
+      },
+      {
+        "prompt": "Лукас і Ганна — німці.",
+        "solution": "Lukas y Hannah son alemanes.",
+        "accepted": [
+          "Lukas y Hannah son alemanes"
+        ],
+        "hint": "Змішана група вимагає чоловічої множини, а тильда з <code>alemán</code> зникає.",
+        "explanation": "Чоловіча множина без тильди та з малої літери: <code>Lukas y Hannah son alemanes.</code>"
+      },
+      {
+        "prompt": "Ви французи? — Ні, ми бельгійці. (до друзів, vosotros)",
+        "solution": "¿Sois franceses? — No, somos belgas.",
+        "accepted": [
+          "¿Sois franceses? - No, somos belgas.",
+          "¿Sois franceses? No, somos belgas.",
+          "¿Sois franceses? No, somos belgas"
+        ],
+        "hint": "Для <code>vosotros</code> дієслово <code>ser</code> має форму <code>sois</code>; не забудь прибрати тильду у <code>franceses</code>.",
+        "explanation": "<code>¿Sois franceses?</code> (тильда зникає в множині) — <code>No, somos belgas.</code> (множина на <code>-s</code>)."
+      },
+      {
+        "prompt": "Томас і Софія — американці (зі США).",
+        "solution": "Tomás y Sofía son estadounidenses.",
+        "accepted": [
+          "Tomás y Sofía son estadounidenses",
+          "Tomas y Sofia son estadounidenses.",
+          "Tomas y Sofia son estadounidenses"
+        ],
+        "hint": "Використай незмінну за родом національність <code>estadounidense</code> у множині.",
+        "explanation": "До <code>estadounidense</code> додаємо <code>-s</code>: <code>Tomás y Sofía son estadounidenses.</code>"
+      },
+      {
+        "prompt": "Софія і Паула — іспанки.",
+        "solution": "Sofía y Paula son españolas.",
+        "accepted": [
+          "Sofía y Paula son españolas",
+          "Sofia y Paula son españolas.",
+          "Sofia y Paula son españolas"
+        ],
+        "hint": "Обидві учасниці — жінки, тому обирай жіночу множину з малої літери.",
+        "explanation": "Група лише з жінок вимагає жіночої множини: <code>Sofía y Paula son españolas.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Групи 1 і 2: -o/-a та приголосний + -a",
+      "items": [
+        {
+          "term": "ucraniano / ucraniana",
+          "meaning": "українець / українка (-o/-a)"
+        },
+        {
+          "term": "italiano / italiana",
+          "meaning": "італієць / італійка (-o/-a)"
+        },
+        {
+          "term": "polaco / polaca",
+          "meaning": "поляк / полька (-o/-a)"
+        },
+        {
+          "term": "mexicano / mexicana",
+          "meaning": "мексиканець / мексиканка (-o/-a, x = /x/)"
+        },
+        {
+          "term": "brasileño / brasileña",
+          "meaning": "бразилець / бразилійка (-o/-a)"
+        },
+        {
+          "term": "español / española / españoles",
+          "meaning": "іспанець / іспанка (приг. + -a)"
+        },
+        {
+          "term": "inglés / inglesa / ingleses",
+          "meaning": "англієць / англійка (тильда зникає!)"
+        },
+        {
+          "term": "francés / francesa / franceses",
+          "meaning": "француз / француженка (тильда зникає!)"
+        },
+        {
+          "term": "alemán / alemana / alemanes",
+          "meaning": "німець / німкеня (тильда зникає!)"
+        },
+        {
+          "term": "japonés / japonesa / japoneses",
+          "meaning": "японець / японка (тильда зникає!)"
+        }
+      ]
+    },
+    {
+      "title": "Група 3 (незмінні) та ключові правила",
+      "items": [
+        {
+          "term": "estadounidense / estadounidenses",
+          "meaning": "американець / американка США (незм. -e)"
+        },
+        {
+          "term": "canadiense / canadienses",
+          "meaning": "канадець / канадка (незм. -e)"
+        },
+        {
+          "term": "belga / belgas",
+          "meaning": "бельгієць / бельгійка (незм. -a)"
+        },
+        {
+          "term": "marroquí / marroquíes",
+          "meaning": "марокканець / марокканка (незм. -í, мн. -íes)"
+        },
+        {
+          "term": "Soy español / Soy ucraniana",
+          "meaning": "Завжди з малої літери й без артикля"
+        },
+        {
+          "term": "Carlos y Marta son españoles",
+          "meaning": "Змішана група → чоловіча множина"
+        },
+        {
+          "term": "¿De dónde sois?",
+          "meaning": "Звідки ви? (до друзів, vosotros)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Marie es de Francia. Ella es ___.",
+      "options": [
+        "francés",
+        "francesa",
+        "francésa",
+        "Francesa"
+      ],
+      "answer": 1,
+      "why": "У Групі 2 (<code>francés</code>) у жіночому роді додаємо <code>-a</code>, скидаємо тильду й пишемо слово з малої літери: <code>francesa</code>."
+    },
+    {
+      "prompt": "Lukas y Greta son de Alemania. Ellos son ___.",
+      "options": [
+        "alemánes",
+        "alemanas",
+        "alemanes",
+        "alemanos"
+      ],
+      "answer": 2,
+      "why": "Змішана група потребує чоловічої множини на <code>-es</code>, а тильда з <code>alemán</code> зникає: <code>alemanes</code>."
+    },
+    {
+      "prompt": "Tom es de Bélgica. Él es ___.",
+      "options": [
+        "belgo",
+        "belga",
+        "belgas",
+        "bélgico"
+      ],
+      "answer": 1,
+      "why": "<code>belga</code> належить до незмінних за родом національностей на <code>-a</code>: для чоловіка й жінки форма однакова — <code>belga</code>."
+    },
+    {
+      "prompt": "Sofía y Paula son de España. Ellas son ___.",
+      "options": [
+        "españoles",
+        "española",
+        "Españolas",
+        "españolas"
+      ],
+      "answer": 3,
+      "why": "Для групи лише з жінок потрібна жіноча множина з малої літери: <code>españolas</code>."
+    },
+    {
+      "prompt": "Sarah es de Estados Unidos. Ella es ___.",
+      "options": [
+        "estadounidense",
+        "estadounidensa",
+        "Estadounidense",
+        "estadounidenses"
+      ],
+      "answer": 0,
+      "why": "Національності на <code>-e</code> незмінні за родом і пишуться з малої літери: <code>estadounidense</code> (форми *estadounidensa не існує)."
+    },
+    {
+      "prompt": "Nadia y Karim son de Marruecos. Ellos son ___.",
+      "options": [
+        "marroquís",
+        "marroquíes",
+        "marrocanos",
+        "Marroquíes"
+      ],
+      "answer": 1,
+      "why": "У стандартній іспанській Іспанії слова на наголошений <code>-í</code> утворюють множину через <code>-es</code> і пишуться з малої літери: <code>marroquíes</code>."
+    },
+    {
+      "prompt": "Яке речення написано повністю без орфографічних і граматичних помилок?",
+      "options": [
+        "Kenji es Japonés y Yuki es japonésa.",
+        "Kenji es japonés y Yuki es japonesa.",
+        "Kenji es japones y Yuki es japonesa.",
+        "Kenji es japonés y Yuki es Japonesa."
+      ],
+      "answer": 1,
+      "why": "Чоловіча однина <code>japonés</code> зберігає тильду, жіноча форма <code>japonesa</code> скидає тильду, а обидві національності пишуться з малої літери."
+    }
+  ],
+  "mission": {
+    "title": "Знайомство на міжнародній зустрічі в Барселоні",
+    "prompt": "Уяви, що ти на міжнародній зустрічі в Барселоні й знайомиш нового співрозмовника зі своєю компанією. Напиши 4–5 речень іспанською мовою, а потім прочитай їх уголос, використовуючи лише вивчені дієслова (<code>llamarse</code>, <code>apellidarse</code>, <code>ser</code>). Привітайся, назви своє ім'я, місто або країну й національність, а також представ двох друзів різних національностей (наприклад, змішану пару або друга з Групи 2 чи Групи 3) і запитай, звідки співрозмовник.",
+    "criteria": [
+      "Написано 4–5 зв'язних речень із парними знаками ¡ ! та ¿ ?, без невивчених дієслів (без tener, estar, trabajar, vivir).",
+      "Усі національності написані з малої літери й без артикля після ser.",
+      "Правильно узгоджено рід і число (зокрема скинуто тильду в похідних формах на кшталт francesa / alemanes та вжито чоловічу множину для змішаної групи).",
+      "У тексті є щонайменше одне запитання про походження або національність (¿De dónde eres? / ¿Eres...? / ¿Sois...?)."
+    ]
+  }
+}

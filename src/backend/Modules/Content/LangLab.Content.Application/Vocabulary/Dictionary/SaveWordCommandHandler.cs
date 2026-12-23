@@ -39,7 +39,7 @@ public sealed class SaveWordCommandHandler(
         if (lexemeId is { } lid)
         {
             // Idempotent save from a Lexeme (lesson or starter list)
-            var existing = await repository.FindUserWordByLexemeAsync(userId, lid, cancellationToken);
+            var existing = await repository.FindUserWordByLexemeAsync(userId, lid, locale, cancellationToken);
             if (existing is not null)
             {
                 return MapUserWordDto(existing, nowUtc);
@@ -51,12 +51,11 @@ public sealed class SaveWordCommandHandler(
                 return (DomainFailure)new NotFoundFailure(ContentErrorCodes.LexemeNotFound, "Lexeme not found.");
             }
 
-            var tr = lexeme.Translations.FirstOrDefault(t => string.Equals(t.InstructionLocale, locale, StringComparison.OrdinalIgnoreCase))
-                ?? lexeme.Translations.FirstOrDefault();
+            var tr = lexeme.Translations.FirstOrDefault(t => string.Equals(t.InstructionLocale, locale, StringComparison.OrdinalIgnoreCase));
 
             langCode = lexeme.TargetLanguage.Value;
             lemma = lexeme.Lemma;
-            translation = string.IsNullOrWhiteSpace(request.Translation) ? (tr?.Translation ?? lexeme.Lemma) : request.Translation;
+            translation = string.IsNullOrWhiteSpace(request.Translation) ? (tr?.Translation ?? string.Empty) : request.Translation;
             example = string.IsNullOrWhiteSpace(request.Example)
                 ? lexeme.LessonLinks.FirstOrDefault()?.ContextExample ?? string.Empty
                 : request.Example;
@@ -87,7 +86,8 @@ public sealed class SaveWordCommandHandler(
             sourceType,
             request.SourceId,
             lexemeId,
-            nowUtc);
+            nowUtc,
+            locale);
 
         if (createOutcome.Value is DomainFailure failure)
         {

@@ -1,0 +1,533 @@
+{
+  "place": "Córdoba, España",
+  "heroImage": "/images/cities/cordoba.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Identify the stressed syllable in any unaccented Spanish word using the two golden stress rules (<code>llanas</code> vs. <code>agudas</code>).",
+    "Understand when a written accent mark (<code>tilde ´</code>) is mandatory — including all <code>esdrújulas</code> (<code>teléfono, música, médico</code>) and the pair <code>sí / si</code>.",
+    "Use Spanish paired punctuation marks <code>¿ ?</code> and <code>¡ !</code> accurately without extra spaces, including mid-sentence questions and ALL-CAPS signs.",
+    "Read authentic Spanish signs and café exchanges aloud with natural stress and rising/exclamatory intonation."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "The Two Golden Stress Rules (Words Without a Tilde)",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-tapas-bar.webp",
+        "caption": "Signs and menus across Spain let you test the two golden stress rules in one second",
+        "altText": "Spanish tapas bar counter with traditional dishes and chalkboard signs"
+      },
+      "notes": [
+        "Unlike English — where stress shifts unpredictably (<em>PHOtograph, phoTOgraphy, photoGRAPHic</em>) — Spanish word stress is <strong>100% predictable</strong>. <strong>Check #0</strong> comes first: if a vowel carries a written acute accent mark — the tilde (<code>á, é, í, ó, ú</code>) — stop looking further and stress that exact syllable.",
+        "When a word has <strong>no</strong> written tilde, just two simple rules cover every case. <strong>Rule 1 (<code>llanas</code>):</strong> if the word ends in a vowel (<code>a, e, i, o, u</code>), <code>-n</code>, or <code>-s</code>, stress falls on the <strong>second-to-last</strong> syllable (<code>CA-sa</code>, <code>CI-ne</code>, <code>za-PA-to</code>, <code>JUE-ves</code>, <code>CO-che</code>, <code>CA-lle</code>).",
+        "<strong>Rule 2 (<code>agudas</code>):</strong> if an unaccented word ends in any <strong>other consonant</strong> (anything except <code>n</code> or <code>s</code> — such as <code>d, l, r, z, j</code>), stress falls on the <strong>last</strong> syllable (<code>ho-TEL</code>, <code>ciu-DAD</code>, <code>hos-pi-TAL</code>, <code>pa-PEL</code>, <code>re-LOJ</code>). Watch out for familiar cognates like <code>hospital</code> — in Spanish it is always <code>hos-pi-TAL</code>, never 'HOS-pi-tal'!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Rule (No Tilde)",
+            "Word Ending",
+            "Stressed Syllable",
+            "Examples (ES)"
+          ],
+          "rows": [
+            [
+              "Rule 1 (Llana)",
+              "Vowel (a, e, i, o, u), -n, or -s",
+              "Second-to-last syllable",
+              "CA-sa, CI-ne, za-PA-to, JUE-ves, CA-lle"
+            ],
+            [
+              "Rule 2 (Aguda)",
+              "Any other consonant (d, l, r, z, j…)",
+              "Last syllable",
+              "ho-TEL, ciu-DAD, hos-pi-TAL, pa-PEL, re-LOJ"
+            ]
+          ],
+          "readingColumns": [
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "CA-sa · za-PA-to · JUE-ves",
+          "Rule 1: ends in a vowel or -s with no tilde → second-to-last syllable",
+          "",
+          "/ˈkasa/ · /θaˈpato/ · /ˈxwebes/"
+        ],
+        [
+          "CI-ne · CO-che · CA-lle",
+          "Rule 1: ends in vowel -e with no tilde → second-to-last syllable",
+          "",
+          "/ˈθine/ · /ˈkotʃe/ · /ˈkaʝe/"
+        ],
+        [
+          "ho-TEL · ciu-DAD · hos-pi-TAL",
+          "Rule 2: ends in -l / -d with no tilde → last syllable",
+          "",
+          "/oˈtel/ · /θjuˈdad/ · /ospiˈtal/"
+        ],
+        [
+          "pa-PEL · re-LOJ · fa-VOR",
+          "Rule 2: ends in -l / -j / -r with no tilde → last syllable",
+          "",
+          "/paˈpel/ · /reˈlox/ · /faˈβoɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "The 1-Second Stress Recipe",
+        "body": "<ol><li>See a tilde <code>´</code> → stress that syllable!</li><li>No tilde, ends in vowel, <code>n</code>, or <code>s</code> → second-to-last syllable.</li><li>No tilde, ends in any other consonant → last syllable.</li></ol>"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "When a Tilde (´) Is Written: Agudas, Llanas, Esdrújulas & sí vs si",
+      "notes": [
+        "Whenever a word's spoken stress <strong>breaks</strong> Rule 1 or Rule 2, Spanish spelling faithfully signals it with a tilde (<code>´</code>). Thus <code>agudas</code> (stressed on the last syllable) take a tilde when ending in a vowel, <code>-n</code>, or <code>-s</code> (<code>ca-FÉ</code>, <code>ja-MÓN</code>, <code>me-NÚ</code>), while <code>llanas</code> (second-to-last syllable) take a tilde when ending in a consonant other than <code>n</code> or <code>s</code> (<code>LÁ-piz</code>, <code>ÁR-bol</code>).",
+        "The third class — <strong><code>esdrújulas</code></strong> (stressed on the third-to-last syllable) — carry a written tilde <mark>ALWAYS</mark>, 100% of the time with zero exceptions: <code>te-LÉ-fo-no</code>, <code>MÚ-si-ca</code>, <code>MÉ-di-co</code>, <code>CLÍ-ni-co</code>!",
+        "Special case — <strong><code>tilde diacrítica</code></strong>: a few one-syllable words use a tilde not to shift stress, but to distinguish two different meanings — such as <code>sí</code> ('yes') vs. <code>si</code> ('if'); later you will meet <code>tú / tu</code> and <code>él / el</code>. Written accents remain <mark>MANDATORY</mark> even in ALL CAPS (<code>TELÉFONO</code>, <code>MÚSICA</code>, <code>CLÍNICO</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Word Type (ES)",
+            "Stress Position",
+            "When a Tilde (´) Is Written",
+            "Examples"
+          ],
+          "rows": [
+            [
+              "Aguda",
+              "Last syllable",
+              "When ending in vowel, -n, or -s",
+              "No tilde: ho-TEL, ciu-DAD · With tilde: ca-FÉ, ja-MÓN, me-NÚ"
+            ],
+            [
+              "Llana (Grave)",
+              "Second-to-last syllable",
+              "When ending in a consonant (other than n, s)",
+              "No tilde: CA-sa, za-PA-to · With tilde: ÁR-bol, LÁ-piz"
+            ],
+            [
+              "Esdrújula",
+              "Third-to-last syllable",
+              "ALWAYS (100% of the time!)",
+              "te-LÉ-fo-no, MÚ-si-ca, MÉ-di-co, CLÍ-ni-co"
+            ]
+          ],
+          "readingColumns": [
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "ca-FÉ · ja-MÓN · me-NÚ",
+          "Agudas ending in vowel or -n → mandatory tilde",
+          "",
+          "/kaˈfe/ · /xaˈmon/ · /meˈnu/"
+        ],
+        [
+          "LÁ-piz · ÁR-bol",
+          "Llanas ending in -z / -l → mandatory tilde",
+          "",
+          "/ˈlapiθ/ · /ˈaɾbol/"
+        ],
+        [
+          "te-LÉ-fo-no · MÚ-si-ca · MÉ-di-co",
+          "Esdrújulas (third-to-last) → ALWAYS carry a tilde!",
+          "",
+          "/teˈlefono/ · /ˈmusika/ · /ˈmediko/"
+        ],
+        [
+          "Sí, café. (vs si)",
+          "Diacritic tilde: sí = 'yes', si = 'if'",
+          "",
+          "/ˈsi kaˈfe/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Tildes Are Spelling, Never Decoration",
+        "body": "Writing <code>telefono</code>, <code>musica</code>, or <code>cafe</code> without an accent mark is a genuine spelling error in Spanish. Always keep tildes on capital letters too: <code>TELÉFONO</code>, <code>MÚSICA</code>, <code>HOSPITAL CLÍNICO</code>."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Paired Punctuation Marks ¿ ? & ¡ !",
+      "notes": [
+        "In Spanish, question marks and exclamation marks <mark>ALWAYS</mark> come in pairs: an inverted <code>¿</code> or <code>¡</code> opens the question or exclamation, and a standard <code>?</code> or <code>!</code> closes it. Because Spanish questions often have the exact same word order as statements (with no English <em>do/does</em> helper), the opening mark alerts you from the very first word to adjust your intonation!",
+        "Attach the opening mark (<code>¿</code> / <code>¡</code>) <strong>directly</strong> to the first word with no space after it, and attach the closing mark (<code>?</code> / <code>!</code>) directly to the final word with no space before it: <code>¿Café o zumo?</code>, <code>¡Silencio, por favor!</code>. If a question begins mid-sentence — for example after a greeting — place <code>¿</code> right where the question actually starts: <code>Hola, ¿café o zumo?</code>.",
+        "Even on signs and posters written in ALL CAPS, paired marks and tildes remain strictly mandatory: <code>HOSPITAL CLÍNICO — ¡SILENCIO, POR FAVOR!</code>. Although casual text messages sometimes omit opening marks for speed, standard Spanish, coursework, and exams (DELE/CEFR) require both marks every time."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Correct (ES)",
+            "Incorrect",
+            "Rule Explanation"
+          ],
+          "rows": [
+            [
+              "¿Café o zumo?",
+              "Café o zumo?",
+              "Opening ¿ is strictly mandatory"
+            ],
+            [
+              "¡Silencio, por favor!",
+              "¡ Silencio, por favor!",
+              "Never leave a space after opening ¡"
+            ],
+            [
+              "Hola, ¿cine o gimnasio?",
+              "¿Hola, cine o gimnasio?",
+              "Place ¿ right where the question begins"
+            ],
+            [
+              "TELÉFONO · MÚSICA",
+              "TELEFONO · MUSICA",
+              "Written accents are mandatory even in ALL CAPS"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Café o zumo?",
+          "Coffee or juice?",
+          "",
+          "/kaˈfe o ˈθumo/"
+        ],
+        [
+          "¡Silencio, por favor!",
+          "Silence, please!",
+          "",
+          "/siˈlenθjo poɾ faˈβoɾ/"
+        ],
+        [
+          "Hola, ¿cine o gimnasio?",
+          "Hello, cinema or gym?",
+          "",
+          "/ˈola ˈθine o ximˈnasjo/"
+        ],
+        [
+          "¡Hola! ¡Gracias!",
+          "Hello! Thank you!",
+          "",
+          "/ˈola ˈɡɾaθjas/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "No Spaces Inside ¿ ? or ¡ !",
+        "body": "Keep opening and closing marks tight against the words: <code>¿Café?</code>, <code>¡Gracias!</code> (never <code>¿ Café?</code>). After a greeting or name, open <code>¿</code> right where the question starts: <code>Hola, ¿café o zumo?</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Madrid Café Exchange & Spanish City Signs (Stress + ¿ ? / ¡ !)",
+      "notes": [
+        "Read aloud this brief Madrid café exchange and three authentic public signs. You already mastered all consonant sounds in Lesson 02a — now focus on exact word stress, tildes, and rising/exclamatory intonation.",
+        "Spot the mandatory ALL-CAPS tildes (<code>CLÍNICO</code>, <code>MÚSICA</code>, <code>TELÉFONO</code>) and contrast <code>ho-TEL / hos-pi-TAL / ciu-DAD</code> (Rule 2) with <code>JUE-ves / za-PA-to</code> (Rule 1)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Camarero",
+          "target": "¡Hola! ¿Café o zumo?",
+          "translation": "Hello! Coffee or juice?",
+          "note": "Paired <code>¡ !</code> and <code>¿ ?</code>; tilde on <code>ca-FÉ</code> (aguda ending in vowel); Rule 1 in <code>ZU-mo</code>."
+        },
+        {
+          "speaker": "Cliente",
+          "target": "Zumo de naranja, por favor.",
+          "translation": "Orange juice, please.",
+          "note": "Rule 1 in <code>na-RAN-ja</code> (vowel ending) and Rule 2 in <code>fa-VOR</code> (ending in <code>-r</code>)."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "¿Jamón y queso?",
+          "translation": "Ham and cheese?",
+          "note": "Tilde on <code>ja-MÓN</code> (aguda ending in <code>-n</code>); Rule 1 in <code>QUE-so</code>."
+        },
+        {
+          "speaker": "Cliente",
+          "target": "Sí, jamón y queso. ¡Gracias!",
+          "translation": "Yes, ham and cheese. Thank you!",
+          "note": "<code>Sí</code> ('yes') requires a tilde; <code>GRA-cias</code> follows Rule 1 (<code>-s</code>)."
+        },
+        {
+          "speaker": "Sign 1",
+          "target": "HOTEL SOL — RECEPCIÓN · HOSPITAL CLÍNICO — ¡SILENCIO, POR FAVOR!",
+          "translation": "HOTEL SOL — RECEPTION · CLINICAL HOSPITAL — SILENCE, PLEASE!",
+          "note": "<code>ho-TEL</code> and <code>hos-pi-TAL</code> (Rule 2), <code>re-cep-CIÓN</code> (tilde), <code>CLÍ-ni-co</code> (<code>esdrújula</code> in ALL CAPS)."
+        },
+        {
+          "speaker": "Sign 2",
+          "target": "CINE IDEAL — MÚSICA Y TEATRO · GIMNASIO PLAYA — JUEVES: YOGA",
+          "translation": "CINE IDEAL — MUSIC & THEATER · PLAYA GYM — THURSDAY: YOGA",
+          "note": "<code>MÚ-si-ca</code> (<code>esdrújula</code>), <code>i-de-AL</code> (Rule 2), <code>JUE-ves</code> (Rule 1 ending in <code>-s</code>)."
+        },
+        {
+          "speaker": "Sign 3",
+          "target": "CIUDAD DE MADRID — TELÉFONO DE EMERGENCIA: 112",
+          "translation": "CITY OF MADRID — EMERGENCY PHONE: 112",
+          "note": "<code>ciu-DAD</code> and <code>Ma-DRID</code> (Rule 2 ending in <code>-d</code>), <code>te-LÉ-fo-no</code> (<code>esdrújula</code>)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Spain's 112 Emergency Sign & ALL-CAPS Tildes",
+        "body": "Spain's universal emergency number is <strong>112</strong> (standard across the EU). On every official sign reading <code>TELÉFONO DE EMERGENCIA</code> or <code>HOSPITAL CLÍNICO</code>, written accents on capital letters are always preserved."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "hotel",
+      "ciudad",
+      "hospital",
+      "jueves",
+      "zapato",
+      "café",
+      "lápiz",
+      "árbol",
+      "teléfono",
+      "música"
+    ],
+    "gaps": [
+      {
+        "prompt": "Split into syllables and write the STRESSED syllable in ALL CAPS (Rule 2, ends in -l): hotel → ___",
+        "solution": "ho-TEL",
+        "hint": "No tilde, and the word ends in the consonant <code>-l</code> (neither <code>n</code> nor <code>s</code>).",
+        "explanation": "By Rule 2, an unaccented word ending in <code>-l</code> stresses the last syllable (<code>aguda</code>): <code>ho-TEL</code> (<code>/oˈtel/</code>)."
+      },
+      {
+        "prompt": "Split into syllables and write the STRESSED syllable in ALL CAPS (Rule 1, ends in -s): jueves → ___",
+        "solution": "JUE-ves",
+        "hint": "<code>ue</code> forms one syllable (<code>jue-</code>), and the word ends in <code>-s</code> with no tilde.",
+        "explanation": "By Rule 1, an unaccented word ending in <code>-s</code> stresses the second-to-last syllable (<code>llana</code>): <code>JUE-ves</code> (<code>/ˈxwebes/</code>)."
+      },
+      {
+        "prompt": "Split into syllables and write the STRESSED syllable in ALL CAPS (Rule 2, ends in -d): ciudad → ___",
+        "solution": "ciu-DAD",
+        "hint": "No tilde; check the final consonant <code>-d</code>.",
+        "explanation": "Ending in <code>-d</code> (not vowel, <code>n</code>, or <code>s</code>) triggers Rule 2 — stress falls on the last syllable: <code>ciu-DAD</code> (<code>/θjuˈdad/</code>)."
+      },
+      {
+        "prompt": "Split into syllables and write the STRESSED syllable in ALL CAPS (check the tilde ´): lápiz → ___",
+        "solution": "LÁ-piz",
+        "hint": "The written accent <code>´</code> over <code>á</code> directly marks the stressed syllable.",
+        "explanation": "<code>LÁ-piz</code> (<code>/ˈlapiθ/</code>) is a <code>llana</code> ending in <code>-z</code>, so the tilde is mandatory and immediately points to the first syllable."
+      },
+      {
+        "prompt": "Split into syllables and write the STRESSED syllable in ALL CAPS (esdrújula word): médico → ___",
+        "solution": "MÉ-di-co",
+        "hint": "Three syllables with a written tilde on the third-to-last syllable.",
+        "explanation": "All <code>esdrújulas</code> are stressed on the third-to-last syllable and always carry a tilde: <code>MÉ-di-co</code> (<code>/ˈmediko/</code>)."
+      },
+      {
+        "prompt": "Split into syllables and write the STRESSED syllable in ALL CAPS (aguda with tilde): café → ___",
+        "solution": "ca-FÉ",
+        "hint": "The tilde on <code>é</code> marks final-syllable stress on a word ending in a vowel.",
+        "explanation": "<code>ca-FÉ</code> (<code>/kaˈfe/</code>) is an <code>aguda</code> ending in a vowel, so the tilde explicitly marks the last syllable."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Coffee or juice? (include paired ¿ ? and the written accent!)",
+        "solution": "¿Café o zumo?",
+        "hint": "Add opening <code>¿</code> with no space and the tilde on <code>café</code>.",
+        "explanation": "<code>¿Café o zumo?</code> drills paired <code>¿ ?</code> and the mandatory tilde in <code>ca-FÉ</code>."
+      },
+      {
+        "prompt": "Silence, please! (with paired ¡ ! and no extra spaces)",
+        "solution": "¡Silencio, por favor!",
+        "hint": "Attach the opening <code>¡</code> directly to <code>Silencio</code> with no space.",
+        "explanation": "<code>¡Silencio, por favor!</code> practices tight paired <code>¡ !</code> and Rule 2 stress on <code>fa-VOR</code>."
+      },
+      {
+        "prompt": "Hello, cinema or gym? (place ¿ right where the question starts)",
+        "solution": "Hola, ¿cine o gimnasio?",
+        "hint": "<code>Hola</code> is a greeting, not part of the question, so place <code>¿</code> right before <code>cine</code>.",
+        "explanation": "In <code>Hola, ¿cine o gimnasio?</code>, the opening <code>¿</code> sits right where the question actually begins."
+      },
+      {
+        "prompt": "Telephone and music (both are esdrújulas with mandatory tildes!)",
+        "solution": "Teléfono y música",
+        "accepted": [
+          "teléfono y música",
+          "Teléfono y música."
+        ],
+        "hint": "Include mandatory tildes on both words (<code>é</code> and <code>ú</code>).",
+        "explanation": "<code>te-LÉ-fo-no</code> and <code>MÚ-si-ca</code> are <code>esdrújulas</code>, so both tildes are 100% required."
+      },
+      {
+        "prompt": "Yes, coffee. Thank you! (with tildes and paired ¡ !)",
+        "solution": "Sí, café. ¡Gracias!",
+        "accepted": [
+          "Sí, café, ¡gracias!"
+        ],
+        "hint": "<code>Sí</code> ('yes') and <code>café</code> need tildes, and <code>¡Gracias!</code> takes paired exclamation marks.",
+        "explanation": "<code>Sí</code> with a diacritic tilde means 'yes', <code>café</code> is an accented <code>aguda</code>, and <code>¡Gracias!</code> uses paired <code>¡ !</code>."
+      },
+      {
+        "prompt": "Pencil and tree (both are llanas with mandatory tildes!)",
+        "solution": "Lápiz y árbol",
+        "accepted": [
+          "lápiz y árbol",
+          "Lápiz y árbol."
+        ],
+        "hint": "Both words end in a consonant (<code>-z</code>, <code>-l</code>) yet stress the first syllable.",
+        "explanation": "<code>LÁ-piz</code> and <code>ÁR-bol</code> are <code>llanas</code> ending in a consonant other than <code>n/s</code>, so both require a tilde."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Two Stress Rules & Accented Words",
+      "items": [
+        {
+          "term": "Rule 1 (unaccented llana): vowel / -n / -s",
+          "meaning": "second-to-last syllable: CA-sa, za-PA-to, JUE-ves, CA-lle"
+        },
+        {
+          "term": "Rule 2 (unaccented aguda): other consonant",
+          "meaning": "last syllable: ho-TEL, ciu-DAD, hos-pi-TAL, re-LOJ"
+        },
+        {
+          "term": "Accented aguda: ca-FÉ · ja-MÓN · me-NÚ",
+          "meaning": "last syllable + ends in vowel, -n, or -s"
+        },
+        {
+          "term": "Accented llana: LÁ-piz · ÁR-bol",
+          "meaning": "second-to-last syllable + ends in consonant (not n, s)"
+        },
+        {
+          "term": "Esdrújula (ALWAYS accented!): te-LÉ-fo-no · MÚ-si-ca · MÉ-di-co · CLÍ-ni-co",
+          "meaning": "third-to-last syllable — 100% require a tilde"
+        },
+        {
+          "term": "sí (with tilde) vs si (no tilde)",
+          "meaning": "yes vs if (tilde diacrítica)"
+        }
+      ]
+    },
+    {
+      "title": "Paired ¿ ? / ¡ ! Marks & Signs",
+      "items": [
+        {
+          "term": "¿Café o zumo?",
+          "meaning": "mandatory paired ¿ ? with no interior spaces"
+        },
+        {
+          "term": "¡Silencio, por favor!",
+          "meaning": "mandatory paired ¡ ! with no space after ¡"
+        },
+        {
+          "term": "Hola, ¿cine o gimnasio?",
+          "meaning": "open ¿ right where the question starts"
+        },
+        {
+          "term": "HOSPITAL CLÍNICO · TELÉFONO · MÚSICA",
+          "meaning": "written accents remain mandatory even in ALL CAPS"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which syllable is stressed in hospital, and by which rule?",
+      "options": [
+        "hos-pi-TAL (last syllable) — by Rule 2, because it has no tilde and ends in -l",
+        "hos-PI-tal (second-to-last syllable) — by Rule 1",
+        "HOS-pi-tal (first syllable) — just like in English",
+        "Stress is optional and depends on context"
+      ],
+      "answer": 0,
+      "why": "With no tilde and a final consonant <code>-l</code> (neither <code>n</code> nor <code>s</code>), Rule 2 places stress on the last syllable: <code>hos-pi-TAL</code>."
+    },
+    {
+      "prompt": "Which syllable is stressed in zapato?",
+      "options": [
+        "ZA-pa-to (first syllable)",
+        "za-PA-to (second-to-last syllable) — by Rule 1, because it ends in vowel -o",
+        "za-pa-TO (last syllable)",
+        "Impossible to tell without a tilde"
+      ],
+      "answer": 1,
+      "why": "<code>zapato</code> has no tilde and ends in the vowel <code>-o</code>, so Rule 1 stresses the second-to-last syllable: <code>za-PA-to</code>."
+    },
+    {
+      "prompt": "Why must teléfono, música, and médico always be written with a tilde (´)?",
+      "options": [
+        "Because they end in a vowel",
+        "Because only nouns carry tildes in Spanish",
+        "Because they contain position-dependent consonants",
+        "Because they are esdrújulas (stressed on the third-to-last syllable), which always require a tilde"
+      ],
+      "answer": 3,
+      "why": "Every Spanish word stressed on the third-to-last syllable (<code>esdrújula</code>) carries a written tilde without exception."
+    },
+    {
+      "prompt": "Why do lápiz and árbol carry a tilde on the first syllable?",
+      "options": [
+        "Because every two-syllable Spanish word needs a tilde",
+        "Because they are llanas (second-to-last stress) ending in a consonant other than n or s (-z, -l)",
+        "Because they end in a vowel",
+        "Because they contain a silent letter"
+      ],
+      "answer": 1,
+      "why": "By Rule 2, words ending in <code>-z</code> or <code>-l</code> would normally stress the last syllable. The tilde signals second-to-last stress: <code>LÁ-piz</code>, <code>ÁR-bol</code>."
+    },
+    {
+      "prompt": "What is the difference between sí and si?",
+      "options": [
+        "Both mean 'yes' with no difference",
+        "sí means 'if', while si means 'yes'",
+        "sí (with tilde) means 'yes', while si (no tilde) means 'if'",
+        "sí is only used at the beginning of a sentence"
+      ],
+      "answer": 2,
+      "why": "This is a <code>tilde diacrítica</code>: accented <code>sí</code> means 'yes', while unaccented <code>si</code> means 'if'."
+    },
+    {
+      "prompt": "Which sentence punctuates 'Hello, cinema or gym?' correctly in Spanish?",
+      "options": [
+        "¿Hola, cine o gimnasio?",
+        "Hola, ¿ cine o gimnasio ?",
+        "Hola, ¿cine o gimnasio?",
+        "Hola, cine o gimnasio?"
+      ],
+      "answer": 2,
+      "why": "Attach opening <code>¿</code> directly where the question starts (no space): <code>Hola, ¿cine o gimnasio?</code>."
+    },
+    {
+      "prompt": "Are written accents (tildes) required on Spanish words written in ALL CAPS (e.g., on street signs)?",
+      "options": [
+        "Yes, tildes are strictly mandatory even in ALL CAPS (TELÉFONO, MÚSICA, CLÍNICO)",
+        "No, Spanish drops tildes on capital letters",
+        "Only on city names",
+        "Only when ¿ ? or ¡ ! marks are absent"
+      ],
+      "answer": 0,
+      "why": "Standard Spanish spelling rules (RAE) <strong>always</strong> require tildes on capital letters too: <code>TELÉFONO</code>, <code>MÚSICA</code>, <code>HOSPITAL CLÍNICO</code>."
+    }
+  ],
+  "mission": {
+    "title": "Stress & Intonation Check: 6 Madrid Signs & Café Lines",
+    "prompt": "<p>Read aloud and record yourself saying these 6 lines with crisp word stress and natural question/exclamation intonation:</p><ol><li><code>¡Hola! ¿Café o zumo?</code> (<code>ca-FÉ</code>, rising question intonation)</li><li><code>Sí, café. ¡Gracias!</code> (accented <code>Sí</code>, expressive exclamation)</li><li><code>Hola, ¿cine o gimnasio?</code> (brief pause after <code>Hola</code>, question starts at <code>¿cine</code>)</li><li><code>HOTEL SOL — HOSPITAL CLÍNICO — ¡SILENCIO, POR FAVOR!</code> (<code>ho-TEL</code>, <code>hos-pi-TAL</code>, <code>CLÍ-ni-co</code>)</li><li><code>CIUDAD DE MADRID — TELÉFONO: 112</code> (<code>ciu-DAD</code>, <code>te-LÉ-fo-no</code>)</li><li><code>Lápiz · Árbol · Música · Médico · Jueves · Zapato</code> (contrasting all 3 stress classes).</li></ol>",
+    "criteria": [
+      "All Rule 2 words clearly stress the final syllable (ho-TEL, hos-pi-TAL, ciu-DAD, fa-VOR).",
+      "All Rule 1 words clearly stress the second-to-last syllable (JUE-ves, za-PA-to, CI-ne).",
+      "All accented words — including esdrújulas (CLÍ-ni-co, te-LÉ-fo-no, MÚ-si-ca, MÉ-di-co) and LÁ-piz / ÁR-bol / ca-FÉ — land on the exact stressed syllable.",
+      "Questions with ¿ ? have natural rising intonation, and exclamations with ¡ ! sound clear and lively."
+    ]
+  }
+}

@@ -1,0 +1,781 @@
+{
+  "place": "Alicante, España",
+  "heroImage": "/images/cities/alicante.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Navigate Spain's 5 traditional daily meals (<code>desayuno, almuerzo, comida, merienda, cena</code>) and their authentic timetable.",
+    "Accurately conjugate across all 6 persons (including <code>vosotros</code>) the meal verbs <code>desayunar</code>, <code>comer</code>, <code>merendar (e→ie)</code>, <code>cenar</code>, and all-purpose <code>tomar</code>.",
+    "Name essential European Spanish foods, drinks, and pantry staples with accurate grammatical gender and Spain standard vocabulary (<code>el zumo</code>, <code>las patatas</code>, <code>el jamón</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "culture",
+      "title": "Spain's 5 Daily Meals & Everyday Eating Rhythm",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-paella-kitchen.webp",
+        "caption": "Traditional Mediterranean cooking in Spain: olive oil, fresh vegetables, rice, and everyday staples",
+        "altText": "Spanish kitchen counter with fresh vegetables, rice, and ingredients for cooking"
+      },
+      "notes": [
+        "Spain runs on a distinctive 5-meal daily timetable shifted significantly later than in the UK, the US, or Ukraine. The main, largest meal of the day is lunch (<code>la comida</code>) around 2:00–3:30 PM, while dinner (<code>la cena</code>) is late and typically lighter around 9:00–10:00 PM.",
+        "<p>Spain's 5 traditional daily meals:</p><ol><li><code>el desayuno</code> (~7:30–9:00 AM) — a light breakfast (<code>café con leche</code>, <code>zumo de naranja</code>, <code>pan con tomate y aceite de oliva</code>).</li><li><code>el almuerzo</code> / <code>la media mañana</code> (~11:00–11:30 AM) — a mid-morning coffee, fruit, or small sandwich on a work or study break.</li><li><code>la comida</code> (~2:00–3:30 PM) — the main meal of the day (<code>arroz</code>, <code>pasta</code>, <code>pollo</code>, <code>pescado</code>, <code>ensalada</code>).</li><li><code>la merienda</code> (~5:30–7:00 PM) — an afternoon snack bridging the long gap until dinner (<code>fruta</code>, <code>té</code>, <code>café</code>, <code>pan con queso</code>).</li><li><code>la cena</code> (~9:00–10:00 PM) — a lighter late evening meal (<code>ensalada</code>, <code>huevos</code>, <code>pescado</code>, <code>fruta</code>).</li></ol>",
+        "<strong>Key Spain regional nuance:</strong> across Madrid, Barcelona, Seville, and Alicante, the main 2:00 PM lunch is <code>la comida</code> (verb <code>comer</code>), while <code>el almuerzo</code> refers to the 11:00 AM mid-morning snack (especially iconic in Valencia). In Latin America, <code>almorzar</code> is used for lunch instead."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Meal (ES)",
+            "Typical Time",
+            "Verb",
+            "Typical Food in Spain"
+          ],
+          "rows": [
+            [
+              "el desayuno",
+              "~7:30 – 9:00 AM",
+              "desayunar",
+              "café con leche, zumo de naranja, pan con tomate y aceite"
+            ],
+            [
+              "el almuerzo / la media mañana",
+              "~11:00 – 11:30 AM",
+              "tomar algo",
+              "quick coffee, small sandwich, or fruit on a break"
+            ],
+            [
+              "la comida",
+              "~2:00 – 3:30 PM",
+              "comer",
+              "main meal of the day: arroz, pasta, pollo, pescado, ensalada"
+            ],
+            [
+              "la merienda",
+              "~5:30 – 7:00 PM",
+              "merendar (e→ie)",
+              "light afternoon snack: una manzana, un plátano, té, pan con queso"
+            ],
+            [
+              "la cena",
+              "~9:00 – 10:00 PM",
+              "cenar",
+              "lighter late dinner: ensalada, pescado, huevos, fruta"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En España muchas familias comen a las dos y media de la tarde.",
+          "In Spain many families have lunch at 2:30 PM.",
+          "",
+          ""
+        ],
+        [
+          "A las once de la mañana tomamos un café en la pausa.",
+          "At eleven in the morning we have a coffee on our break.",
+          "",
+          ""
+        ],
+        [
+          "Los fines de semana cenamos tarde, a las diez de la noche.",
+          "On weekends we have dinner late, at ten at night.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Why la merienda Matters in Spain",
+        "body": "With roughly seven hours between a 2:30 PM lunch and a 9:30 PM dinner, <code>la merienda</code> around 6:00 PM is essential in Spain — people enjoy a piece of fruit, yogurt, or a coffee or tea."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Meal Verbs: desayunar, comer, merendar (e→ie), cenar & tomar",
+      "notes": [
+        "Each major meal in Spanish has its own dedicated single-word verb: <code>desayunar</code> (to have breakfast), <code>comer</code> (to have lunch — as well as 'to eat' in general), <code>merendar</code> (to have an afternoon snack), and <code>cenar</code> (to have dinner). Each can stand alone (<code>Desayuno a las ocho</code>) or take the food directly after it (<code>Desayuno pan con tomate y café con leche</code>).",
+        "In the Presente, <code>desayunar</code>, <code>cenar</code>, and all-purpose <code>tomar</code> ('to have / eat / drink') are regular <code>-ar</code> verbs, <code>comer</code> is a regular <code>-er</code> verb, and <code>merendar</code> has an <strong>e→ie</strong> boot stem change: <code>meriendo, meriendas, merienda, meriendan</code>, while <code>nosotros merendamos</code> and <code>vosotros merendáis</code> do <mark>NOT</mark> change stem!",
+        "Keep the written tilde in all Spain <code>vosotros</code> forms: <code>desayunáis</code>, <code>coméis</code>, <code>merendáis</code>, <code>cenáis</code>, <code>tomáis</code>. And never translate English 'have breakfast' with <code>tener</code> (<code>*Tengo desayuno</code> is wrong!) — simply use <code>desayunar</code> (or <code>tomar el desayuno</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "desayunar (-ar)",
+            "comer (-er)",
+            "merendar (e→ie)",
+            "cenar (-ar)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "desayuno",
+              "como",
+              "meriendo",
+              "ceno"
+            ],
+            [
+              "tú",
+              "desayunas",
+              "comes",
+              "meriendas",
+              "cenas"
+            ],
+            [
+              "él / ella / usted",
+              "desayuna",
+              "come",
+              "merienda",
+              "cena"
+            ],
+            [
+              "nosotros / nosotras",
+              "desayunamos",
+              "comemos",
+              "merendamos",
+              "cenamos"
+            ],
+            [
+              "vosotros / vosotras",
+              "desayunáis",
+              "coméis",
+              "merendáis",
+              "cenáis"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "desayunan",
+              "comen",
+              "meriendan",
+              "cenan"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿A qué hora desayunas los lunes? — Desayuno a las ocho.",
+          "What time do you have breakfast on Mondays? — I have breakfast at eight.",
+          "",
+          ""
+        ],
+        [
+          "¿A qué hora merendáis vosotros? — Merendamos a las seis, normalmente fruta.",
+          "What time do you (pl., Spain) have an afternoon snack? — We have a snack at six, usually fruit.",
+          "",
+          ""
+        ],
+        [
+          "Por la tarde siempre tomo un té y un plátano.",
+          "In the afternoon I always have a tea and a banana.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "The Boot Pattern in merendar + Versatile tomar",
+        "body": "In <code>merendar</code>, the stem changes in 4 forms (<code>yo meriendo</code>, <code>tú meriendas</code>, <code>ella merienda</code>, <code>ellos meriendan</code>), but <strong>NOT</strong> in <code>nosotros merendamos</code> or <code>vosotros merendáis</code>. And <code>tomar</code> naturally covers both eating and drinking: <code>Tomo un café</code>, <code>Tomo una manzana</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Food Items (Table 1)",
+      "notes": [
+        "Always memorize each food noun together with its definite article so its grammatical gender becomes automatic. Pay special attention to nouns whose ending does not make gender obvious: <code>la carne</code> (meat — f.!), <code>el pescado</code> (fish as food — m.!), <code>las patatas</code> (potatoes — f. pl.), and <code>la fruta</code> (collective singular f.).",
+        "Practice authentic Spain pronunciation aloud: crisp interdental <code>/θ/</code> in <code>el arroz</code> (<code>/el aˈroθ/</code>) and <code>la manzana</code> (<code>/la manˈθana/</code>), strong guttural <code>/x/</code> in <code>el jamón</code> (<code>/el xaˈmon/</code>) and <code>la naranja</code> (<code>/la naˈɾaŋxa/</code>), and completely silent <code>h</code> in <code>el huevo</code> (<code>/el ˈweβo/</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Food Item (ES)",
+            "IPA (es-ES)",
+            "English",
+            "Gender & Note"
+          ],
+          "rows": [
+            [
+              "el pan",
+              "/el pan/",
+              "bread",
+              "m."
+            ],
+            [
+              "el queso",
+              "/el ˈkeso/",
+              "cheese",
+              "m."
+            ],
+            [
+              "el huevo",
+              "/el ˈweβo/",
+              "egg",
+              "m. (silent h)"
+            ],
+            [
+              "la carne",
+              "/la ˈkaɾne/",
+              "meat",
+              "f.!"
+            ],
+            [
+              "el pollo",
+              "/el ˈpoʎo/",
+              "chicken",
+              "m."
+            ],
+            [
+              "el pescado",
+              "/el pesˈkaðo/",
+              "fish (as food)",
+              "m.!"
+            ],
+            [
+              "el jamón",
+              "/el xaˈmon/",
+              "cured ham",
+              "m."
+            ],
+            [
+              "el arroz",
+              "/el aˈroθ/",
+              "rice",
+              "m."
+            ],
+            [
+              "la pasta",
+              "/la ˈpasta/",
+              "pasta",
+              "f."
+            ],
+            [
+              "las patatas (la patata)",
+              "/las paˈtatas/",
+              "potatoes",
+              "f. (Spain standard)"
+            ],
+            [
+              "el tomate",
+              "/el toˈmate/",
+              "tomato",
+              "m."
+            ],
+            [
+              "la ensalada",
+              "/la ensaˈlaða/",
+              "salad",
+              "f."
+            ],
+            [
+              "las verduras",
+              "/las beɾˈðuɾas/",
+              "vegetables",
+              "f. pl."
+            ],
+            [
+              "la fruta",
+              "/la ˈfɾuta/",
+              "fruit (collective)",
+              "f. sg."
+            ],
+            [
+              "la manzana",
+              "/la manˈθana/",
+              "apple",
+              "f."
+            ],
+            [
+              "la naranja",
+              "/la naˈɾaŋxa/",
+              "orange",
+              "f."
+            ],
+            [
+              "el plátano",
+              "/el ˈplatano/",
+              "banana",
+              "m."
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En nuestra casa comemos arroz, pollo, pescado y verduras.",
+          "In our home we eat rice, chicken, fish, and vegetables.",
+          "",
+          ""
+        ],
+        [
+          "Por la tarde meriendo una manzana o un plátano.",
+          "In the afternoon I have an apple or a banana as an afternoon snack.",
+          "",
+          ""
+        ],
+        [
+          "Me encantan las patatas y el queso, pero odio el pescado.",
+          "I love potatoes and cheese, but I hate fish.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spain Standard: las patatas",
+        "body": "Across Spain, potatoes are always <code>las patatas</code> (rather than Latin American <code>las papas</code>). And double-check gender: <code>el pescado</code> is masculine, whereas <code>la carne</code> is feminine."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Drinks & Pantry Staples (Table 2)",
+      "notes": [
+        "This dedicated table covers everyday drinks and kitchen staples on a Spanish table. Pay close attention to tricky genders: <code>la leche</code> (milk — f.!), <code>el aceite de oliva</code> (olive oil — m.!), <code>la sal</code> (salt — f.), and <code>el azúcar</code> (sugar — learn as m. at A1).",
+        "The noun <code>el agua</code> (water) is feminine even though it uses <code>el</code> in the singular (you will master that special rule in the very next lesson). In <code>el té</code> (tea), the written accent is mandatory — it distinguishes the drink from the pronoun <code>te</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Drink / Staple (ES)",
+            "IPA (es-ES)",
+            "English",
+            "Gender & Note"
+          ],
+          "rows": [
+            [
+              "el agua",
+              "/el ˈaɣwa/",
+              "water",
+              "f. (special article el in sg.)"
+            ],
+            [
+              "la leche",
+              "/la ˈletʃe/",
+              "milk",
+              "f.!"
+            ],
+            [
+              "el café con leche",
+              "/el kaˈfe kon ˈletʃe/",
+              "coffee with milk",
+              "m."
+            ],
+            [
+              "el café solo",
+              "/el kaˈfe ˈsolo/",
+              "black coffee / espresso",
+              "m."
+            ],
+            [
+              "el té",
+              "/el te/",
+              "tea",
+              "m. (tilde distinguishes it from te!)"
+            ],
+            [
+              "el zumo (de naranja)",
+              "/el ˈθumo/",
+              "(orange) juice",
+              "m., Spain standard (es-ES)"
+            ],
+            [
+              "el vino",
+              "/el ˈbino/",
+              "wine",
+              "m."
+            ],
+            [
+              "la cerveza",
+              "/la θeɾˈβeθa/",
+              "beer",
+              "f."
+            ],
+            [
+              "el refresco",
+              "/el reˈfɾesko/",
+              "soft drink",
+              "m."
+            ],
+            [
+              "el aceite de oliva",
+              "/el aˈθejte ðe oˈliβa/",
+              "olive oil",
+              "m.!"
+            ],
+            [
+              "la sal",
+              "/la sal/",
+              "salt",
+              "f."
+            ],
+            [
+              "el azúcar",
+              "/el aˈθukaɾ/",
+              "sugar",
+              "m. at A1"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Por la mañana desayuno un café con leche y un zumo de naranja.",
+          "In the morning I have a coffee with milk and an orange juice for breakfast.",
+          "",
+          ""
+        ],
+        [
+          "En España el pan con tomate y aceite de oliva es muy típico.",
+          "In Spain bread with tomato and olive oil is very typical.",
+          "",
+          ""
+        ],
+        [
+          "¿Prefieres el té o el café solo?",
+          "Do you prefer tea or black coffee?",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spain Standard: el zumo (/el ˈθumo/)",
+        "body": "In Spanish cafés and supermarkets you will always see <code>zumo de naranja natural</code> (fresh-squeezed orange juice), rather than Latin American <code>jugo</code>. Keep the crisp interdental <code>/θ/</code> in <code>zumo</code>, <code>cerveza</code>, <code>aceite</code>, and <code>azúcar</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Breakfast & Meal Times in a Shared Flat in Alicante",
+      "notes": [
+        "Sofía (from Spain) and Maksym (a student from Ukraine) are having breakfast in their kitchen at 8:15 AM and talking about when and what people eat across the day in Spain. Track the verbs <code>desayunar, comer, merendar, cenar, tomar</code> and Spain's <code>vosotros</code> forms."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sofía",
+          "target": "¡Buenos días, Maksym! ¿Qué desayunas hoy?",
+          "translation": "Good morning, Maksym! What are you having for breakfast today?",
+          "note": "<code>desayunar</code> takes the food item directly with no preposition."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡Buenos días, Sofía! Tomo un café solo y dos huevos. ¿Y tú?",
+          "translation": "Good morning, Sofía! I'm having a black coffee and two eggs. And you?",
+          "note": "All-purpose verb <code>tomar</code> for food and drinks."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Yo desayuno pan con tomate, aceite de oliva y un zumo de naranja. ¡Me encanta este desayuno!",
+          "translation": "I'm having bread with tomato, olive oil, and an orange juice. I love this breakfast!",
+          "note": "Classic Spanish breakfast; <code>zumo</code> is the es-ES standard."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Oye, ¿a qué hora comes tú normalmente?",
+          "translation": "Hey, what time do you normally have lunch?",
+          "note": "Here <code>comer</code> specifically means 'to have lunch'."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "En Ucrania como a la una, pero aquí tengo clase hasta las dos.",
+          "translation": "In Ukraine I have lunch at one, but here I have class until two.",
+          "note": "Clock-time review: <code>a la una</code> (sg.) vs <code>hasta las dos</code> (pl.)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Claro, en España la comida es a las dos o a las dos y media: comemos arroz, pasta, pollo o pescado con ensalada.",
+          "translation": "Of course, in Spain lunch is at two or two thirty: we eat rice, pasta, chicken, or fish with salad.",
+          "note": "<code>la comida</code> is the main meal of the day."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Y después, a las seis, merendamos algo: una manzana, un plátano o un té. ¿Tú meriendas?",
+          "translation": "And afterwards, at six, we have an afternoon snack: an apple, a banana, or a tea. Do you have an afternoon snack?",
+          "note": "Contrast <code>merendamos</code> (<code>nosotros</code>, no stem change) vs <code>meriendas</code> (<code>tú</code>, e→ie)."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡Ahora sí! Porque aquí cenáis muy tarde, a las nueve y media o a las diez, ¿verdad?",
+          "translation": "Now I do! Because here you (pl.) have dinner very late, at nine thirty or ten, right?",
+          "note": "Authentic Spain <code>vosotros</code> form with tilde: <code>cenáis</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Sí! Aquí tenemos cinco comidas al día: desayuno, almuerzo a media mañana, comida, merienda y cena.",
+          "translation": "Yes! Here we have five meals a day: breakfast, mid-morning snack, lunch, afternoon snack, and dinner.",
+          "note": "All 5 meals of the Spanish day in one clear sentence."
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Grammar Spotlight in the Dialogue",
+        "body": "Notice the live pair <code>merendamos</code> (no stem change) vs <code>meriendas</code> (e→ie stem change), plus <code>vosotros cenáis</code>. In Spain, <code>¿A qué hora comes?</code> almost always means 'What time do you have lunch?'."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el desayuno / desayunar",
+      "el almuerzo / la media mañana",
+      "la comida / comer",
+      "la merienda / merendar",
+      "la cena / cenar",
+      "tomar",
+      "el zumo de naranja",
+      "las patatas",
+      "el jamón",
+      "el pescado / la carne",
+      "el aceite de oliva",
+      "el café con leche / el té"
+    ],
+    "gaps": [
+      {
+        "prompt": "Por la mañana yo ___ café con leche y pan con tomate a las ocho. (desayunar)",
+        "solution": "desayuno",
+        "hint": "Regular <code>-ar</code> verb in the 1st person singular (<code>yo</code>).",
+        "explanation": "<code>desayunar</code> is a regular <code>-ar</code> verb: <code>yo desayuno</code>."
+      },
+      {
+        "prompt": "Yo siempre ___ una manzana o un plátano a las seis de la tarde. (merendar)",
+        "solution": "meriendo",
+        "hint": "<code>merendar</code> has an <code>e→ie</code> stem change inside the boot.",
+        "explanation": "In the 1st person singular (<code>yo</code>), the stem <code>merend-</code> changes to <code>meriend-</code> → <code>meriendo</code>."
+      },
+      {
+        "prompt": "¿A qué hora ___ vosotros normalmente en España? (merendar)",
+        "solution": "merendáis",
+        "hint": "Recall the boot rule: does <code>vosotros</code> change stem? Don't forget the tilde!",
+        "explanation": "In <code>vosotros</code>, the stem stays unchanged and the ending <code>-áis</code> carries a tilde: <code>merendáis</code>."
+      },
+      {
+        "prompt": "En Valencia mis amigos ___ muy tarde los sábados, a las diez de la noche. (cenar)",
+        "solution": "cenan",
+        "hint": "Regular <code>-ar</code> verb <code>cenar</code> in the 3rd person plural (<code>ellos</code>).",
+        "explanation": "For <code>mis amigos</code> (<code>ellos</code>), regular <code>cenar</code> conjugates as <code>cenan</code>."
+      },
+      {
+        "prompt": "¿Vosotros ___ pescado y ensalada en la comida? (comer)",
+        "solution": "coméis",
+        "hint": "Regular <code>-er</code> verb in the <code>vosotros</code> form (with a tilde!).",
+        "explanation": "For <code>vosotros</code>, regular <code>-er</code> verbs end in <code>-éis</code>: <code>coméis</code>."
+      },
+      {
+        "prompt": "A las once de la mañana nosotros ___ un zumo de naranja en el bar. (tomar)",
+        "solution": "tomamos",
+        "hint": "Regular <code>-ar</code> verb <code>tomar</code> in the <code>nosotros</code> form.",
+        "explanation": "For <code>nosotros</code>, <code>tomar</code> takes the regular ending <code>-amos</code> → <code>tomamos</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "In the morning I have coffee with milk and bread with tomato for breakfast.",
+        "solution": "Por la mañana desayuno café con leche y pan con tomate.",
+        "accepted": [
+          "Por la mañana desayuno café con leche y pan con tomate",
+          "Por la mañana desayuno un café con leche y pan con tomate."
+        ],
+        "hint": "Use the single-word verb <code>desayunar</code> (<code>yo desayuno</code>).",
+        "explanation": "<code>Desayunar</code> directly takes the food items: <code>Por la mañana desayuno café con leche y pan con tomate.</code>"
+      },
+      {
+        "prompt": "In Spain we have lunch at two thirty and have dinner at nine thirty.",
+        "solution": "En España comemos a las dos y media y cenamos a las nueve y media.",
+        "accepted": [
+          "En España comemos a las dos y media y cenamos a las nueve y media"
+        ],
+        "hint": "In Spain, 'to have lunch' is <code>comer</code> (<code>comemos</code>) and 'to have dinner' is <code>cenar</code> (<code>cenamos</code>).",
+        "explanation": "<code>comemos a las dos y media</code> (2:30 PM) and <code>cenamos a las nueve y media</code> (9:30 PM) reflect Spain's authentic schedule."
+      },
+      {
+        "prompt": "In the afternoon I have an apple or a banana as an afternoon snack.",
+        "solution": "Por la tarde meriendo una manzana o un plátano.",
+        "accepted": [
+          "Por la tarde meriendo una manzana o un plátano"
+        ],
+        "hint": "Use <code>merendar (e→ie)</code> in the <code>yo</code> form: <code>meriendo</code>.",
+        "explanation": "<code>meriendo</code> (<code>e→ie</code> stem change) + <code>una manzana o un plátano</code>."
+      },
+      {
+        "prompt": "I love potatoes and cheese, but I don't like fish.",
+        "solution": "Me encantan las patatas y el queso, pero no me gusta el pescado.",
+        "accepted": [
+          "Me encantan las patatas y el queso, pero no me gusta el pescado",
+          "Me encantan las patatas y el queso pero no me gusta el pescado."
+        ],
+        "hint": "Spain standard for potatoes is <code>las patatas</code>; <code>el pescado</code> is masculine!",
+        "explanation": "Notice Spain's <code>las patatas</code> and the masculine nouns <code>el queso</code> and <code>el pescado</code>."
+      },
+      {
+        "prompt": "What time do you (pl., Spain) have dinner on Saturday?",
+        "solution": "¿A qué hora cenáis el sábado?",
+        "accepted": [
+          "¿A qué hora cenáis vosotros el sábado?",
+          "¿A qué hora cenáis los sábados?"
+        ],
+        "hint": "For <code>vosotros</code>, <code>cenar</code> takes a tilde: <code>cenáis</code>; days of the week use <code>el</code>.",
+        "explanation": "<code>¿A qué hora cenáis el sábado?</code> — tilde in <code>cenáis</code> and article <code>el</code> before the day of the week."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "5 Daily Meals & Meal Verbs",
+      "items": [
+        {
+          "term": "el desayuno / desayunar",
+          "meaning": "breakfast (~7:30–9:00 AM) / to have breakfast"
+        },
+        {
+          "term": "el almuerzo / la media mañana",
+          "meaning": "mid-morning snack (~11:00–11:30 AM)"
+        },
+        {
+          "term": "la comida / comer",
+          "meaning": "main lunch (~2:00–3:30 PM) / to have lunch, to eat"
+        },
+        {
+          "term": "la merienda / merendar (e→ie)",
+          "meaning": "afternoon snack (~5:30–7:00 PM) / to have an afternoon snack (meriendo, merendáis)"
+        },
+        {
+          "term": "la cena / cenar",
+          "meaning": "dinner (~9:00–10:00 PM) / to have dinner"
+        },
+        {
+          "term": "tomar",
+          "meaning": "to have / eat / drink (all-purpose verb in Spain)"
+        }
+      ]
+    },
+    {
+      "title": "Core Spanish Foods & Drinks",
+      "items": [
+        {
+          "term": "el pan · el queso · el huevo · el jamón",
+          "meaning": "bread · cheese · egg (silent h) · cured ham"
+        },
+        {
+          "term": "la carne · el pollo · el pescado",
+          "meaning": "meat (f.) · chicken · fish as food (m.!)"
+        },
+        {
+          "term": "el arroz · la pasta · las patatas",
+          "meaning": "rice · pasta · potatoes (es-ES)"
+        },
+        {
+          "term": "el tomate · la ensalada · las verduras · la fruta",
+          "meaning": "tomato · salad · vegetables · fruit (collective f. sg.)"
+        },
+        {
+          "term": "la manzana · la naranja · el plátano",
+          "meaning": "apple · orange · banana"
+        },
+        {
+          "term": "el agua · la leche · el café con leche · el té",
+          "meaning": "water · milk (f.!) · coffee with milk · tea (with tilde!)"
+        },
+        {
+          "term": "el zumo · el vino · la cerveza · el refresco",
+          "meaning": "juice (es-ES) · wine · beer · soft drink"
+        },
+        {
+          "term": "el aceite de oliva · la sal · el azúcar",
+          "meaning": "olive oil (m.) · salt (f.) · sugar (m. at A1)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "When do Spaniards typically eat la comida (the main, largest meal of the day)?",
+      "options": [
+        "Around 8:00–9:00 AM",
+        "Around 11:00–11:30 AM",
+        "Around 2:00–3:30 PM",
+        "Around 9:00–10:00 PM"
+      ],
+      "answer": 2,
+      "why": "In Spain, <code>la comida</code> is the main lunch around 2:00–3:30 PM; ~11:00 AM is <code>el almuerzo / la media mañana</code>, and 9:00–10:00 PM is <code>la cena</code>."
+    },
+    {
+      "prompt": "Which pair of forms for merendar is correct for yo and vosotros?",
+      "options": [
+        "merendo / merendáis",
+        "meriendo / merendáis",
+        "meriendo / meriendáis",
+        "merendo / meriendáis"
+      ],
+      "answer": 1,
+      "why": "<code>merendar</code> has an <code>e→ie</code> boot stem change: <code>yo meriendo</code> (changed), while <code>vosotros merendáis</code> keeps the base stem and adds a tilde."
+    },
+    {
+      "prompt": "Which pair matches European Spanish (es-ES) standard vocabulary for 'juice' and 'potatoes'?",
+      "options": [
+        "el jugo / las papas",
+        "el zumo / las patatas",
+        "la zuma / los patatos",
+        "el zumo / las papas"
+      ],
+      "answer": 1,
+      "why": "In Spain, juice is always <code>el zumo</code> (<code>/el ˈθumo/</code>) and potatoes are <code>las patatas</code>."
+    },
+    {
+      "prompt": "Choose the row where the grammatical gender of all three foods is CORRECT:",
+      "options": [
+        "el leche, el carne, la pescado",
+        "la leche, la carne, el pescado",
+        "la leche, el carne, la pescado",
+        "el leche, la carne, el pescado"
+      ],
+      "answer": 1,
+      "why": "Remember: <code>la leche</code> (f.), <code>la carne</code> (f.), and <code>el pescado</code> (fish as food — m.!)."
+    },
+    {
+      "prompt": "How do you naturally say 'I have breakfast at eight' in Spanish?",
+      "options": [
+        "Tengo desayuno a las ocho.",
+        "Como el desayuno a las ocho.",
+        "Desayuno a las ocho.",
+        "Hago el desayuno a las ocho."
+      ],
+      "answer": 2,
+      "why": "Spanish uses the dedicated single-word verb <code>desayunar</code> instead of translating 'have' with <code>tener</code>: <code>Desayuno a las ocho.</code>"
+    },
+    {
+      "prompt": "Why does the noun el té (tea) carry a written accent mark (tilde)?",
+      "options": [
+        "Because the word ends in a vowel",
+        "To distinguish the drink 'tea' from the pronoun te ('you / to you')",
+        "Because it is a feminine noun",
+        "Because stress falls on the second syllable"
+      ],
+      "answer": 1,
+      "why": "The tilde on one-syllable <code>el té</code> (tea) is a diacritical accent distinguishing it from the pronoun <code>te</code>."
+    }
+  ],
+  "mission": {
+    "title": "My Day in 5 Meals",
+    "prompt": "Write a short paragraph (6–7 sentences) and read it aloud for your new flatmate in Alicante: tell them what time and what you eat for breakfast, lunch, afternoon snack, and dinner, mention foods and drinks you love, and compare your routine with Spain's 5-meal schedule.",
+    "criteria": [
+      "Mentions at least 3 daily meals with exact clock times and accurate verb forms (desayuno, como, meriendo, ceno, or tomo).",
+      "Uses at least 8 foods and drinks from the two vocabulary tables with accurate gender (including el zumo, las patatas, la leche, or el pescado).",
+      "Includes at least one sentence comparing your own meal timetable with Spain's schedule (e.g., late dinner or la merienda)."
+    ]
+  }
+}

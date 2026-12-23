@@ -1,0 +1,724 @@
+{
+  "place": "Logroño, España",
+  "heroImage": "/images/cities/logrono.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Упевнено відмінювати правильні дієслова 2-ї (<code>-er</code>) та 3-ї (<code>-ir</code>) дієвідмін в усіх шести особах теперішнього часу.",
+    "Чітко розрізняти закінчення всіх трьох правильних дієвідмін (<code>-ar</code>, <code>-er</code>, <code>-ir</code>), особливо у формах <code>nosotros/as</code> та <code>vosotros/as</code>.",
+    "Активно використовувати 14 високочастотних дієслів на <code>-er</code> та <code>-ir</code> для опису житла, харчування, навчання, читання та листування.",
+    "Уживати живу лексику Іспанії (<code>el piso</code>, <code>el zumo</code>, <code>el ordenador</code>, <code>el té</code>) та писати коротке повідомлення про свій побут."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Правильні дієслова на -ER та -IR: порівняння всіх трьох дієвідмін",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Повна система правильного теперішнього часу: дієслова на -AR, -ER та -IR поруч",
+        "altText": "Ілюстрація іспанської площі для вивчення правильних дієслів -ER та -IR"
+      },
+      "notes": [
+        "Поруч із дієсловами на <code>-ar</code> з Уроку 13 в іспанській мові є ще дві групи правильних дієслів у <code>Presente de Indicativo</code>: 2-га дієвідміна (<code>-er</code>: <code>comer, beber, leer, aprender</code>) і 3-тя дієвідміна (<code>-ir</code>: <code>vivir, escribir, abrir, recibir</code>). Чудова новина в тому, що закінчення <code>-er</code> та <code>-ir</code> збігаються у 4 із 6 осіб!",
+        "Алгоритм відмінювання той самий: відкинь <code>-er</code> або <code>-ir</code> від інфінітива, щоб отримати основу (<code>com-</code>, <code>beb-</code>, <code>viv-</code>, <code>escrib-</code>), і додай особове закінчення. Для <code>-er</code> це <code>-o, -es, -e, -emos, -éis, -en</code>. Для <code>-ir</code> це <code>-o, -es, -e, -imos, -ís, -en</code> — різниця виникає <mark>ЛИШЕ</mark> в <code>nosotros</code> (<code>-emos</code> проти <code>-imos</code>) та <code>vosotros</code> (<code>-éis</code> проти <code>-ís</code>). У <code>vosotros</code> тильда обов’язкова: <code>coméis, leéis, vivís, escribís</code>.",
+        "Зверни увагу на три деталі живої іспанської Іспанії: 1) дієслова з основою на <code>-e</code> (<code>leer → le-</code>, <code>creer → cre-</code>) зберігають подвійне <code>ee</code> перед закінченням (<code>lees, lee, leemos, leéis, leen</code>); 2) в Іспанії <code>comer</code> означає і «їсти», і «обідати» (<code>Comemos en casa</code>); 3) у нормі Іспанії квартиру називають <code>el piso</code>, сік — <code>el zumo</code>, а комп’ютер — <code>el ordenador</code>.",
+        "Остерігайся типової помилки — ставити голосну <code>i</code> в усіх формах дієслів на <code>-ir</code> (неправильно: <code>*tú vivis, *él vivi, *ellos vivin</code> → правильно: <code>tú vives, él vive, ellos viven</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "1-ша: -AR (hablar)",
+            "2-га: -ER (comer)",
+            "3-тя: -IR (vivir)",
+            "Порівняння -er та -ir"
+          ],
+          "rows": [
+            [
+              "yo",
+              "hablo",
+              "como",
+              "vivo",
+              "однаково (-o)"
+            ],
+            [
+              "tú",
+              "hablas",
+              "comes",
+              "vives",
+              "однаково (-es)"
+            ],
+            [
+              "él / ella / usted",
+              "habla",
+              "come",
+              "vive",
+              "однаково (-e)"
+            ],
+            [
+              "nosotros / nosotras",
+              "hablamos",
+              "comemos",
+              "vivimos",
+              "різні: -emos проти -imos"
+            ],
+            [
+              "vosotros / vosotras",
+              "habláis",
+              "coméis",
+              "vivís",
+              "різні: -éis проти -ís (тильда!)"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "hablan",
+              "comen",
+              "viven",
+              "однаково (-en)"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Vivo en un piso pequeño en Barcelona y escribo correos en inglés.",
+          "Я живу в маленькій квартирі в Барселоні й пишу листи англійською.",
+          "",
+          ""
+        ],
+        [
+          "Normalmente comemos en casa y bebemos agua o zumo.",
+          "Зазвичай ми обідаємо вдома й п’ємо воду або сік.",
+          "",
+          ""
+        ],
+        [
+          "¿Vosotros leéis libros en español o escribís correos?",
+          "Ви (друзі) читаєте книжки іспанською чи пишете листи?",
+          "",
+          ""
+        ],
+        [
+          "Nosotros aprendemos español y comprendemos casi todo.",
+          "Ми вивчаємо іспанську й розуміємо майже все.",
+          "",
+          ""
+        ],
+        [
+          "Mi padre vende libros en el centro de la ciudad.",
+          "Мій тато продає книжки в центрі міста.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Де з’являється «i» у дієслів на -IR?",
+        "body": "<mark>ТІЛЬКИ</mark> у формах <code>nosotros</code> (<code>-imos</code>: <code>vivimos, escribimos</code>) та <code>vosotros</code> (<code>-ís</code> із тильдою: <code>vivís, escribís</code>)! В усіх інших особах закінчення <code>-ir</code> збігаються з <code>-er</code>: <code>vives, vive, viven</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "14 базових дієслів на -ER / -IR та побутові іменники Іспанії",
+      "notes": [
+        "У Таблиці 1 зібрано 14 повністю правильних дієслів (8 на <code>-er</code> і 6 на <code>-ir</code>), які разом із дієсловами на <code>-ar</code> відкривають повсякденне спілкування про житло, їжу, навчання й роботу.",
+        "У Таблиці 2 — 9 опорних іменників побуту в Іспанії. Зверни увагу на тильду в слові <code>el té</code> (чай) — вона відрізняє іменник <code>té</code> від займенника <code>te</code> (<code>¿Cómo te llamas?</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово",
+            "Група",
+            "Українська",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "comer",
+              "-er",
+              "їсти; обідати",
+              "/ko.ˈmeɾ/",
+              "Comemos comida casera en casa."
+            ],
+            [
+              "beber",
+              "-er",
+              "пити",
+              "/be.ˈβeɾ/",
+              "Bebo agua y zumo."
+            ],
+            [
+              "leer",
+              "-er",
+              "читати",
+              "/le.ˈeɾ/",
+              "¿Qué libros lees normalmente?"
+            ],
+            [
+              "aprender",
+              "-er",
+              "вчитися, засвоювати",
+              "/a.pɾen.ˈdeɾ/",
+              "Aprendemos español en Barcelona."
+            ],
+            [
+              "comprender",
+              "-er",
+              "розуміти",
+              "/kom.pɾen.ˈdeɾ/",
+              "¿Comprendéis bien el español?"
+            ],
+            [
+              "creer",
+              "-er",
+              "вважати, думати, вірити",
+              "/kɾe.ˈeɾ/",
+              "Creo que vives en Valencia."
+            ],
+            [
+              "vender",
+              "-er",
+              "продавати",
+              "/ben.ˈdeɾ/",
+              "Venden pan muy bueno aquí."
+            ],
+            [
+              "correr",
+              "-er",
+              "бігати, бігти",
+              "/ko.ˈreɾ/",
+              "Corro a veces con mi hermano."
+            ],
+            [
+              "vivir",
+              "-ir",
+              "жити, мешкати",
+              "/bi.ˈβiɾ/",
+              "¿Dónde vivís vosotros?"
+            ],
+            [
+              "escribir",
+              "-ir",
+              "писати",
+              "/es.kɾi.ˈβiɾ/",
+              "Escribo un correo a mi madre."
+            ],
+            [
+              "abrir",
+              "-ir",
+              "відкривати",
+              "/a.ˈβɾiɾ/",
+              "Abro el libro y estudio."
+            ],
+            [
+              "recibir",
+              "-ir",
+              "отримувати",
+              "/re.θi.ˈβiɾ/",
+              "Recibo mensajes de mis amigos."
+            ],
+            [
+              "subir",
+              "-ir",
+              "підніматися; завантажувати",
+              "/su.ˈβiɾ/",
+              "Subimos al piso con la compra."
+            ],
+            [
+              "decidir",
+              "-ir",
+              "вирішувати",
+              "/de.θi.ˈðiɾ/",
+              "Nosotros decidimos la comida."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        },
+        {
+          "headers": [
+            "Іменник побуту",
+            "Українська",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el libro",
+              "книга, книжка",
+              "/el ˈli.βɾo/",
+              "Leo un libro muy interesante."
+            ],
+            [
+              "el correo",
+              "електронна пошта, лист",
+              "/el ko.ˈre.o/",
+              "Escribo un correo al trabajo."
+            ],
+            [
+              "el mensaje",
+              "повідомлення",
+              "/el men.ˈsa.xe/",
+              "Recibo un mensaje de Ana."
+            ],
+            [
+              "la comida",
+              "їжа; обід",
+              "/la ko.ˈmi.ða/",
+              "La comida española es muy buena."
+            ],
+            [
+              "el pan",
+              "хліб",
+              "/el pan/",
+              "Compro pan y café."
+            ],
+            [
+              "el té",
+              "чай",
+              "/el te/",
+              "Siempre bebo té por la tarde."
+            ],
+            [
+              "el zumo (es-ES)",
+              "сік",
+              "/el ˈθu.mo/",
+              "Desayunamos pan y zumo."
+            ],
+            [
+              "el piso (es-ES)",
+              "квартира; поверх",
+              "/el ˈpi.so/",
+              "Vivimos en un piso en el Eixample."
+            ],
+            [
+              "la ciudad",
+              "місто",
+              "/la θju.ˈðað/",
+              "Barcelona es una ciudad bonita."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанські маркери норми Іспанії",
+        "body": "Запам’ятай четвірку живої іспанської в Іспанії: <code>el piso</code> (квартира), <code>el zumo</code> (сік), <code>el ordenador</code> (комп’ютер) та <code>el té</code> (чай — обов’язково з тильдою, щоб не плутати із займенником <code>te</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Нові сусіди по квартирі в Ешампле (Барселона)",
+      "notes": [
+        "Данило з України щойно переїхав у спільну квартиру (<code>piso compartido</code>) в Барселоні та знайомиться зі щоденним побутом нових сусідів — Нурії й Марка.",
+        "Стеж у діалозі за контрастом усіх трьох груп у формі <code>vosotros</code> — <code>vivís</code> (<code>-ir</code>), <code>coméis</code> (<code>-er</code>), <code>habláis</code> (<code>-ar</code>) — та за правильним відмінюванням <code>leer, escribir, comprender, recibir</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Núria",
+          "target": "¡Hola, Danylo! ¿Qué tal tu día en el piso?",
+          "translation": "Привіт, Даниле! Як твій день у квартирі?",
+          "note": "<code>el piso</code> — квартира (es-ES)"
+        },
+        {
+          "speaker": "Danylo",
+          "target": "¡Muy bien, gracias! El piso es muy tranquilo y la ciudad es bonita. ¿Vosotros vivís aquí desde hace tiempo?",
+          "translation": "Дуже добре, дякую! Квартира дуже тиха, а місто гарне. Ви вже давно тут живете?",
+          "note": "<code>vivís</code> (<code>-ir</code>, <code>vosotros</code> із тильдою)"
+        },
+        {
+          "speaker": "Marc",
+          "target": "Sí, vivimos aquí desde el año pasado. Oye, ¿tú comes en casa normalmente?",
+          "translation": "Так, ми живемо тут із минулого року. Слухай, а ти зазвичай обідаєш удома?",
+          "note": "<code>vivimos</code> (<code>-imos</code>); <code>comer</code> = обідати"
+        },
+        {
+          "speaker": "Danylo",
+          "target": "Casi siempre como en casa porque trabajo con el ordenador. ¿Vosotros coméis en la universidad?",
+          "translation": "Майже завжди обідаю вдома, бо працюю за комп’ютером. Ви обідаєте в університеті?",
+          "note": "<code>el ordenador</code> (es-ES); <code>coméis</code> (<code>-er</code>, <code>vosotros</code> із тильдою)"
+        },
+        {
+          "speaker": "Núria",
+          "target": "Sí, Marc y yo estudiamos y comemos allí normalmente. Yo siempre bebo té o agua, y Marc bebe zumo.",
+          "translation": "Так, ми з Марком зазвичай учимося й обідаємо там. Я завжди п’ю чай або воду, а Марк п’є сік.",
+          "note": "<code>comemos</code> (<code>-emos</code>); <code>el té</code>; <code>el zumo</code>"
+        },
+        {
+          "speaker": "Danylo",
+          "target": "Yo no bebo café en la oficina, pero en casa siempre tomo un café y como pan.",
+          "translation": "Я не п’ю каву в офісі, але вдома завжди п’ю каву і їм хліб.",
+          "note": "просте заперечення <code>no bebo</code>"
+        },
+        {
+          "speaker": "Marc",
+          "target": "¡Muy bien! ¿Y lees libros en español?",
+          "translation": "Дуже добре! А ти читаєш книжки іспанською?",
+          "note": "<code>leer → lees</code> (подвійне <code>ee</code>)"
+        },
+        {
+          "speaker": "Danylo",
+          "target": "Sí, leo un libro sencillo y escribo mensajes a mis amigos españoles. Ya comprendo casi todo, pero a veces vosotros habláis muy rápido.",
+          "translation": "Так, я читаю просту книжку й пишу повідомлення своїм іспанським друзям. Я вже розумію майже все, але іноді ви говорите дуже швидко.",
+          "note": "<code>leo, escribo, comprendo</code>; <code>habláis</code> (<code>-ar</code>, <code>vosotros</code>)"
+        },
+        {
+          "speaker": "Núria",
+          "target": "Tranquilo, nosotros hablamos más despacio. ¿Y tú recibes muchos correos del trabajo?",
+          "translation": "Спокійно, ми говоритимемо повільніше. А ти отримуєш багато листів із роботи?",
+          "note": "<code>recibes</code> (<code>-ir</code> у <code>tú</code> має закінчення <code>-es</code>)"
+        },
+        {
+          "speaker": "Danylo",
+          "target": "Sí, abro el ordenador por la mañana y recibo muchos mensajes, pero decido mi horario en casa.",
+          "translation": "Так, я відкриваю комп’ютер уранці й отримую багато повідомлень, але свій графік удома вирішую сам.",
+          "note": "<code>abro, recibo, decido</code> — 3 дієслова на <code>-ir</code> у формі <code>yo</code>"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Життя в piso compartido в Іспанії",
+        "body": "Студенти й молоді спеціалісти в Іспанії часто винаймають кімнату у спільній квартирі (<code>piso compartido</code>) і ділять обід (<code>la comida</code>) або покупки (<code>la compra</code>) із сусідами."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Повідомлення додому: усі три дієвідміни в одному тексті",
+      "notes": [
+        "Подивися, як у короткому повідомленні Данила мамі гармонійно поєднуються всі три групи правильних дієслів: <code>-ar</code> (<code>desayuno, trabajo, hablamos</code>), <code>-er</code> (<code>bebo, leo, comemos, aprendo, corro</code>) та <code>-ir</code> (<code>vivo, escribo, recibo, subimos, decidimos</code>).",
+        "У наступному Уроці 14b ми додамо до цих дієслів іспанське подвійне заперечення (<code>no ... nada / nadie / nunca</code>)."
+      ],
+      "examples": [
+        [
+          "¡Hola, mamá! Todo muy bien en Barcelona. Vivo en un piso muy bonito con dos estudiantes españoles.",
+          "Привіт, мамо! У Барселоні все дуже добре. Я живу в дуже гарній квартирі з двома іспанськими студентами.",
+          "",
+          ""
+        ],
+        [
+          "Normalmente desayuno pan y zumo, y bebo agua o café. En casa trabajo con el ordenador, escribo correos, leo documentos y recibo mensajes de clientes.",
+          "Зазвичай я снідаю хлібом і соком і п’ю воду або каву. Удома я працюю за комп’ютером, пишу листи, читаю документи й отримую повідомлення від клієнтів.",
+          "",
+          ""
+        ],
+        [
+          "Por la tarde casi siempre comemos comida casera en el piso. Nosotros decidimos el menú y subimos la compra juntos.",
+          "Удень ми майже завжди їмо домашню їжу у квартирі. Ми разом вирішуємо меню й піднімаємо покупки нагору.",
+          "",
+          ""
+        ],
+        [
+          "A veces corro con Marc por la ciudad, aprendo mucho español y ya comprendo casi todo cuando hablamos.",
+          "Іноді я бігаю з Марком містом, вчу багато іспанської й уже розумію майже все, коли ми розмовляємо.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Усі 3 правильні дієвідміни готові!",
+        "body": "Ти вже знаєш усі три групи правильних дієслів у теперішньому часі: <code>-ar</code>, <code>-er</code> та <code>-ir</code>. В Уроці 14b ти навчишся будувати з ними іспанське подвійне заперечення."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "comer",
+      "beber",
+      "leer",
+      "aprender",
+      "comprender",
+      "creer",
+      "vender",
+      "correr",
+      "vivir",
+      "escribir",
+      "abrir",
+      "recibir"
+    ],
+    "gaps": [
+      {
+        "prompt": "Mi hermana y yo (comer) ___ pan con zumo.",
+        "solution": "comemos",
+        "accepted": [
+          "comemos"
+        ],
+        "hint": "<code>Mi hermana y yo</code> = <code>nosotros</code>; <code>comer</code> — дієслово на <code>-er</code>.",
+        "explanation": "Для <code>nosotros</code> дієслова на <code>-er</code> мають закінчення <code>-emos</code>: <code>com- + -emos = comemos</code>."
+      },
+      {
+        "prompt": "¿Dónde (vivir, vosotros) ___ en España?",
+        "solution": "vivís",
+        "accepted": [
+          "vivís"
+        ],
+        "hint": "<code>vivir</code> — дієслово на <code>-ir</code>, форма <code>vosotros</code> потребує <code>-ís</code> із тильдою.",
+        "explanation": "Для <code>vosotros</code> дієслова на <code>-ir</code> закінчуються на <code>-ís</code> з обов’язковою тильдою: <code>vivís</code> (не <code>*vivéis</code>!)."
+      },
+      {
+        "prompt": "Carlos (abrir) ___ su libro de español.",
+        "solution": "abre",
+        "accepted": [
+          "abre"
+        ],
+        "hint": "<code>Carlos</code> = <code>él</code>; дієслова на <code>-ir</code> у 3-й ос. одн. мають таке саме закінчення, як <code>-er</code> (<code>-e</code>).",
+        "explanation": "У 3-й особі однини дієслова на <code>-ir</code> беруть закінчення <code>-e</code>: <code>abr- + -e = abre</code>."
+      },
+      {
+        "prompt": "Mis amigos (leer) ___ libros en español.",
+        "solution": "leen",
+        "accepted": [
+          "leen"
+        ],
+        "hint": "<code>Mis amigos</code> = <code>ellos</code>; основа <code>le-</code> зберігає своє <code>e</code> перед закінченням <code>-en</code>.",
+        "explanation": "Основа <code>le-</code> + <code>-en</code> утворює подвійне <code>ee</code>: <code>leen</code>."
+      },
+      {
+        "prompt": "¿Tú (comprender) ___ el problema?",
+        "solution": "comprendes",
+        "accepted": [
+          "comprendes"
+        ],
+        "hint": "<code>tú</code> + <code>comprender</code> (<code>-er</code>) → закінчення <code>-es</code>.",
+        "explanation": "Основа <code>comprend-</code> + <code>-es</code> для <code>tú</code> дає <code>comprendes</code>."
+      },
+      {
+        "prompt": "(Nosotros, decidir) ___ la comida en casa.",
+        "solution": "Decidimos",
+        "accepted": [
+          "Decidimos",
+          "decidimos"
+        ],
+        "hint": "<code>nosotros</code> + <code>decidir</code> (<code>-ir</code>) → закінчення <code>-imos</code>.",
+        "explanation": "Для <code>nosotros</code> дієслова на <code>-ir</code> беруть закінчення <code>-imos</code>: <code>Decidimos</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Ми живемо в маленькій квартирі в Барселоні.",
+        "solution": "Vivimos en un piso pequeño en Barcelona.",
+        "accepted": [
+          "Vivimos en un piso pequeño en Barcelona.",
+          "Nosotros vivimos en un piso pequeño en Barcelona."
+        ],
+        "hint": "<code>vivir</code> (<code>-ir</code>) у формі <code>nosotros</code> має закінчення <code>-imos</code>; квартира в Іспанії — <code>el piso</code>.",
+        "explanation": "<code>vivir</code> для <code>nosotros</code> → <code>vivimos</code>, а прикметник <code>pequeño</code> стоїть після <code>un piso</code>."
+      },
+      {
+        "prompt": "Ви (друзі) обідаєте вдома чи в університеті?",
+        "solution": "¿Vosotros coméis en casa o en la universidad?",
+        "accepted": [
+          "¿Vosotros coméis en casa o en la universidad?",
+          "¿Coméis en casa o en la universidad?"
+        ],
+        "hint": "Поставте <code>comer</code> (<code>-er</code>) у форму <code>vosotros</code> із тильдою на <code>é</code>.",
+        "explanation": "Для <code>vosotros</code> дієслова на <code>-er</code> закінчуються на <code>-éis</code>: <code>coméis</code>."
+      },
+      {
+        "prompt": "Я читаю книжки іспанською й пишу листи англійською.",
+        "solution": "Leo libros en español y escribo correos en inglés.",
+        "accepted": [
+          "Leo libros en español y escribo correos en inglés.",
+          "Yo leo libros en español y escribo correos en inglés."
+        ],
+        "hint": "Обидва дієслова (<code>leer</code> та <code>escribir</code>) у формі <code>yo</code> мають закінчення <code>-o</code>.",
+        "explanation": "Для <code>yo</code> і <code>-er</code>, і <code>-ir</code> отримують <code>-o</code>: <code>leo</code> та <code>escribo</code>."
+      },
+      {
+        "prompt": "Мій брат п’є воду й сік, але не п’є чай.",
+        "solution": "Mi hermano bebe agua y zumo, pero no bebe té.",
+        "accepted": [
+          "Mi hermano bebe agua y zumo, pero no bebe té."
+        ],
+        "hint": "Сік в Іспанії — <code>zumo</code>, чай пишеться з тильдою (<code>té</code>), а <code>beber</code> для <code>él</code> — <code>bebe</code>.",
+        "explanation": "У 3-й ос. одн. <code>beber</code> → <code>bebe</code>; просте заперечення <code>no bebe té</code>."
+      },
+      {
+        "prompt": "Ми вивчаємо іспанську і розуміємо майже все.",
+        "solution": "Aprendemos español y comprendemos casi todo.",
+        "accepted": [
+          "Aprendemos español y comprendemos casi todo.",
+          "Nosotros aprendemos español y comprendemos casi todo."
+        ],
+        "hint": "І <code>aprender</code>, і <code>comprender</code> належать до групи <code>-er</code> (<code>-emos</code> для <code>nosotros</code>).",
+        "explanation": "Обидва дієслова на <code>-er</code> у формі <code>nosotros</code> беруть закінчення <code>-emos</code>: <code>aprendemos</code> і <code>comprendemos</code>."
+      },
+      {
+        "prompt": "Ти відкриваєш книжку й отримуєш повідомлення від своїх друзів.",
+        "solution": "Abres el libro y recibes mensajes de tus amigos.",
+        "accepted": [
+          "Abres el libro y recibes mensajes de tus amigos.",
+          "Tú abres el libro y recibes mensajes de tus amigos."
+        ],
+        "hint": "У формі <code>tú</code> дієслова на <code>-ir</code> (<code>abrir, recibir</code>) беруть закінчення <code>-es</code>, а не <code>-is</code>!",
+        "explanation": "Для <code>tú</code> дієслова на <code>-ir</code> закінчуються на <code>-es</code>: <code>abres</code> і <code>recibes</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "14 правильних дієслів на -ER та -IR",
+      "items": [
+        {
+          "term": "comer / beber",
+          "meaning": "їсти (обідати) / пити (-er)"
+        },
+        {
+          "term": "leer / creer",
+          "meaning": "читати / вважати, вірити (-er, подвійне ee)"
+        },
+        {
+          "term": "aprender / comprender",
+          "meaning": "вчитися, засвоювати / розуміти (-er)"
+        },
+        {
+          "term": "vender / correr",
+          "meaning": "продавати / бігати (-er)"
+        },
+        {
+          "term": "vivir / escribir",
+          "meaning": "жити / писати (-ir)"
+        },
+        {
+          "term": "abrir / recibir",
+          "meaning": "відкривати / отримувати (-ir)"
+        },
+        {
+          "term": "subir / decidir",
+          "meaning": "підніматися / вирішувати (-ir)"
+        }
+      ]
+    },
+    {
+      "title": "Закінчення Presente та слова Іспанії",
+      "items": [
+        {
+          "term": "-o, -es, -e, -emos, -éis, -en",
+          "meaning": "закінчення правильних дієслів на -er"
+        },
+        {
+          "term": "-o, -es, -e, -imos, -ís, -en",
+          "meaning": "закінчення правильних дієслів на -ir"
+        },
+        {
+          "term": "nosotros: -amos / -emos / -imos",
+          "meaning": "трійка закінчень трьох дієвідмін"
+        },
+        {
+          "term": "vosotros: -áis / -éis / -ís",
+          "meaning": "трійка закінчень із обов’язковою тильдою"
+        },
+        {
+          "term": "el piso / el zumo / el ordenador",
+          "meaning": "квартира / сік / комп’ютер (норма Іспанії)"
+        },
+        {
+          "term": "el té / el pan / la comida / el correo",
+          "meaning": "чай (із тильдою!) / хліб / їжа, обід / ел. лист"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Обери правильну форму дієслова vivir: Nosotros ___ en un piso en el centro de Barcelona.",
+      "options": [
+        "vivemos",
+        "vivimos",
+        "viven",
+        "vivís"
+      ],
+      "answer": 1,
+      "why": "<code>vivir</code> — дієслово на <code>-ir</code>, тому у формі <code>nosotros</code> воно має закінчення <code>-imos</code> (<code>vivimos</code>), а не <code>-emos</code>."
+    },
+    {
+      "prompt": "Обери правильну форму дієслова leer для vosotros: ¿Vosotros ___ libros en español a menudo?",
+      "options": [
+        "leemos",
+        "lees",
+        "leéis",
+        "leís"
+      ],
+      "answer": 2,
+      "why": "Основа <code>le-</code> + закінчення <code>-éis</code> для <code>-er</code> дає <code>leéis</code> (подвійне <code>ee</code> й обов’язкова тильда)."
+    },
+    {
+      "prompt": "Обери правильну форму дієслова escribir: Mi hermano ___ correos en inglés normalmente.",
+      "options": [
+        "escribi",
+        "escriba",
+        "escribe",
+        "escriben"
+      ],
+      "answer": 2,
+      "why": "Для <code>él</code> (3-тя ос. одн.) дієслова на <code>-ir</code> мають закінчення <code>-e</code> (<code>escribe</code>), а не <code>-i</code> і не <code>-a</code>."
+    },
+    {
+      "prompt": "Заповни пропуск дієсловом beber: ¿Tú ___ té o zumo?",
+      "options": [
+        "bebes",
+        "bebas",
+        "bebe",
+        "bebéis"
+      ],
+      "answer": 0,
+      "why": "Для <code>tú</code> правильні дієслова на <code>-er</code> завжди мають закінчення <code>-es</code> (<code>bebes</code>)."
+    },
+    {
+      "prompt": "Обери правильну форму дієслова recibir: ¿Vosotros ___ mensajes de vuestros amigos?",
+      "options": [
+        "recibéis",
+        "recibimos",
+        "recibís",
+        "reciben"
+      ],
+      "answer": 2,
+      "why": "<code>recibir</code> — дієслово на <code>-ir</code>, тому у <code>vosotros</code> потрібне закінчення <code>-ís</code> із тильдою (<code>recibís</code>)."
+    },
+    {
+      "prompt": "Обери правильну форму дієслова creer: Yo ___ que Barcelona es una ciudad muy bonita.",
+      "options": [
+        "creo",
+        "cree",
+        "crees",
+        "creamos"
+      ],
+      "answer": 0,
+      "why": "Усі три дієвідміни мають однакове закінчення <code>-o</code> для <code>yo</code>: <code>cre- + -o = creo</code>."
+    },
+    {
+      "prompt": "У яких двох особах відрізняються закінчення правильних дієслів на -er та -ir?",
+      "options": [
+        "yo y tú",
+        "él/ella y ellos/ellas",
+        "tú y vosotros/as",
+        "nosotros/as y vosotros/as"
+      ],
+      "answer": 3,
+      "why": "Дієслова <code>-er</code> та <code>-ir</code> збігаються в 4 особах (<code>-o, -es, -e, -en</code>) і відрізняються лише в <code>nosotros</code> (<code>-emos / -imos</code>) та <code>vosotros</code> (<code>-éis / -ís</code>)."
+    }
+  ],
+  "mission": {
+    "title": "Повідомлення додому: мій звичайний день в Іспанії",
+    "prompt": "Напиши коротке повідомлення другу чи мамі (5–6 речень) за зразком Данила: де ти живеш, що вивчаєш, що зазвичай їси й п’єш, що читаєш і кому пишеш повідомлення чи листи.",
+    "criteria": [
+      "Використано щонайменше по 2 правильні дієслова з кожної групи (-ar, -er, -ir) із точними закінченнями.",
+      "Ужито хоча б 2 різні особи (наприклад, yo та nosotros/as або él/ella).",
+      "Правильно використано іспанські слова побуту (el piso, el zumo, el té, el ordenador, el correo).",
+      "У формах -ir для tú / él / ellos немає помилкового «i» (правильно: vives, escribe, abren)."
+    ]
+  }
+}

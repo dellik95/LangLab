@@ -58,7 +58,7 @@ public static class TranslationAdminValidator
     public static bool InvalidStandard(StandardTranslation input) =>
         string.IsNullOrWhiteSpace(input.Text) || input.Text.Length > AiLimits.TranslationTextMaxLength || string.IsNullOrWhiteSpace(input.Translation) ||
                 input.Translation.Length > AiLimits.TranslationOutputMaxLength || !TranslationGeneration.IsLanguageCode(input.SourceLanguage) ||
-                !TranslationGeneration.IsLanguageCode(input.TargetLanguage) || input.TargetLanguage == input.SourceLanguage || input.InstructionLocale is not ("uk" or "en") ||
+                !TranslationGeneration.IsLanguageCode(input.TargetLanguage) || input.TargetLanguage == input.SourceLanguage || !DefaultLocales.InstructionLocales.Contains(input.InstructionLocale) ||
                 !ProficiencyLevels.Cefr.Contains(input.LevelCode);
 
     public static bool ValidEdit(string? text) => !string.IsNullOrWhiteSpace(text) && text.Length <= AiLimits.TranslationOutputMaxLength;

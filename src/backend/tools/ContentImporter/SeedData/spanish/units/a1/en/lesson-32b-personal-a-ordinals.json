@@ -1,0 +1,578 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Apply the personal <code>a</code> (<em>a personal</em>) accurately before a specific person as a direct object (<code>Visito a mi abuela</code>, <code>Conozco a Carlos</code>, <code>Espero al profesor</code>) and in questions with <code>¿A quién…?</code>.",
+    "Omit personal <code>a</code> before cities, buildings, and things, before non-specific people, and after the key exceptions <code>tener</code> and <code>hay</code> (<code>Tengo dos hermanos</code>, <code>Hay mucha gente</code>).",
+    "Agree ordinal numbers 1st–5th (<code>primero/a</code> – <code>quinto/a</code>) in gender and number and apply mandatory <code>primer / tercer</code> apocope before masculine singular nouns.",
+    "Name floors, streets, stops, and landmarks confidently in Spain (including contrasting <code>la planta baja</code> with <code>el primer piso</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "The Personal 'a' (a personal) Before a Specific Person",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Meeting friends and naming street landmarks in Valencia: personal 'a' and ordinal numbers in everyday Spanish.",
+        "altText": "Sunny Spanish city square with street signs and urban services"
+      },
+      "notes": [
+        "Spanish has a signature mandatory rule with no direct equivalent in English: whenever the direct object of a verb is a specific person, you <mark>MUST</mark> insert the personal <code>a</code> (<em>a personal</em>) right before that person. It is not translated into English—it simply signals that the direct object is a specific human being: <code>Visito a mi abuela</code>, <code>Conozco a Carlos</code>, <code>Veo a mi profesora en la plaza</code>.",
+        "Use the personal <code>a</code> after transitive verbs such as <code>visitar</code>, <code>conocer</code>, <code>ver</code>, <code>buscar</code>, <code>llamar</code>, <code>esperar</code>, <code>invitar</code>, <code>escuchar</code>, <code>ayudar</code>, and <code>querer</code> (to love someone) whenever the object is a named person, relative, friend, or identified person—and also before <code>alguien / nadie</code> and the question <code>¿A quién…?</code>: <code>Busco al médico del hospital</code> (<code>a + el = al</code>!), <code>¿Ves a alguien en la parada? — No veo a nadie.</code>, <code>¿A quién esperas en la estación?</code>.",
+        "<p>DO <strong>NOT</strong> use the personal <code>a</code>:</p><ol><li>before places, buildings, and things (<code>Visito el museo</code>, <code>Conozco Valencia</code>, <code>Busco la farmacia</code>)</li><li>after <code>tener</code> (in its normal meaning of having relatives/friends) and impersonal <code>hay</code>—the #1 A1 exception (<code>Tengo dos hermanos</code>, <code>Tengo una amiga en Valencia</code>, <code>Hay mucha gente en la plaza</code>)</li><li>before a non-specific, hypothetical person (<code>Busco un médico</code> = any doctor, vs. <code>Busco al médico García</code> = the specific doctor).</li></ol>",
+        "Do not confuse the personal <code>a</code> with the directional <code>a</code>! Compare: <code>Voy a Valencia</code> (movement destination after <code>ir</code>), <code>Visito Valencia</code> (direct object is a city, so no <code>a</code>), and <code>Visito a Elena en Valencia</code> (direct object is a specific person, so personal <code>a</code> is mandatory). For a beloved family pet, Spaniards typically use personal <code>a</code> (<code>Llevo a mi perro al parque</code>), but omit it for wild or random animals (<code>Veo muchos pájaros</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Verb",
+            "Things or Places (no 'a')",
+            "Specific Person (a / al)",
+            "Exception tener / hay (no 'a')"
+          ],
+          "rows": [
+            [
+              "visitar",
+              "Visito el museo.",
+              "Visito a mi abuela.",
+              "—"
+            ],
+            [
+              "conocer",
+              "Conozco Valencia.",
+              "Conozco a Carlos.",
+              "—"
+            ],
+            [
+              "ver",
+              "Veo el puente.",
+              "Veo al profesor.",
+              "—"
+            ],
+            [
+              "buscar",
+              "Busco la farmacia.",
+              "Busco a mi hermana.",
+              "—"
+            ],
+            [
+              "esperar",
+              "Espero el autobús.",
+              "Espero a mis amigos.",
+              "—"
+            ],
+            [
+              "llamar",
+              "Llamo un taxi.",
+              "Llamo a mi madre.",
+              "—"
+            ],
+            [
+              "tener / hay",
+              "Tengo un mapa.",
+              "—",
+              "Tengo dos hermanos. / Hay mucha gente."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Conozco muy bien Valencia y también conozco a mucha gente del barrio.",
+          "I know Valencia very well and I also know many people from the neighborhood.",
+          "",
+          "/koˈnoθko muj ˈβjem baˈlenθja i tamˈbjeŋ koˈnoθko a ˈmutʃa ˈxente ðel ˈbarjo/"
+        ],
+        [
+          "Los sábados visito a mi abuela y luego visito el museo del centro.",
+          "On Saturdays I visit my grandmother and then I visit the downtown museum.",
+          "",
+          "/los ˈsaβaðos biˈsito a mi aˈβwela i ˈlweɣo βiˈsito el muˈseo ðel ˈθentɾo/"
+        ],
+        [
+          "Tengo dos hermanos en Madrid, pero hoy espero a mi primo en la estación.",
+          "I have two brothers in Madrid, but today I'm waiting for my cousin at the station.",
+          "",
+          "/ˈteŋɡo ˈðos eɾˈmanos em maˈðɾið ˈpeɾo oj esˈpeɾo a mi ˈpɾimo en la estaˈθjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "The #1 Exception: NO Personal 'a' with tener or hay!",
+        "body": "Even when talking about relatives or friends, never insert <code>a</code> after <code>tener</code> or <code>hay</code>: say <code>Tengo dos hermanos</code> (never <code>Tengo a dos hermanos</code>) and <code>Hay mucha gente en la plaza</code>. Meanwhile, before masculine singular <code>el + person</code>, always contract <code>a + el</code> to <code>al</code>: <code>Espero al profesor</code>."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Ordinal Numbers 1st–5th & primer / tercer Apocope",
+      "notes": [
+        "Ordinal numbers (<em>números ordinales</em>) indicate order or position in streets, stops, and buildings: first street (<code>la primera calle</code>), third traffic light (<code>el tercer semáforo</code>), second stop (<code>la segunda parada</code>), fourth floor (<code>el cuarto piso</code>). In Spanish they behave like adjectives—agreeing in gender and number (<code>-o / -a / -os / -as</code>)—and normally stand <strong>BEFORE</strong> the noun.",
+        "The key rule is mandatory apocope (dropping final <code>-o</code>) for <code>primero</code> and <code>tercero</code> before a masculine singular noun: <code>primero → primer</code> (<code>el primer puente</code>, <code>el primer semáforo</code>, <code>el primer piso</code>) and <code>tercero → tercer</code> (<code>el tercer puente</code>, <code>el tercer semáforo</code>, <code>el tercer piso</code>). This mirrors the pattern you already know from <code>uno → un</code> and <code>bueno → buen</code>.",
+        "<p>When apocope does <mark>NOT</mark> happen:</p><ol><li>with feminine nouns, always use the full form—<code>la primera calle</code>, <code>la tercera parada</code> (never <code>la primer calle</code> or <code>la tercer parada</code>!)</li><li>in the plural—<code>los primeros días</code>, <code>los terceros pisos</code></li><li>standalone without a following noun—<code>Vivo en el primero / en el tercero</code> ('I live on the first / third floor').</li></ol><p>Remember also that <code>segundo</code>, <code>cuarto</code>, and <code>quinto</code> never shorten!</p>",
+        "On Spanish street signs and elevator panels, ordinals are abbreviated with raised superscripts: <code>1.º / 1º</code> (masc. <code>primero</code>), <code>1.ª / 1ª</code> (fem. <code>primera</code>), <code>3.º / 3º</code> (<code>tercero</code>), <code>3.ª / 3ª</code> (<code>tercera</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "No.",
+            "Masc. Sg. (before noun)",
+            "Masc. Sg. (standalone)",
+            "Fem. Sg.",
+            "Plural",
+            "Example (ES)"
+          ],
+          "rows": [
+            [
+              "1.º / 1.ª",
+              "primer",
+              "primero",
+              "primera",
+              "primeros / primeras",
+              "el primer puente / la primera calle"
+            ],
+            [
+              "2.º / 2.ª",
+              "segundo",
+              "segundo",
+              "segunda",
+              "segundos / segundas",
+              "el segundo semáforo / la segunda parada"
+            ],
+            [
+              "3.º / 3.ª",
+              "tercer",
+              "tercero",
+              "tercera",
+              "terceros / terceras",
+              "el tercer piso / la tercera plaza"
+            ],
+            [
+              "4.º / 4.ª",
+              "cuarto",
+              "cuarto",
+              "cuarta",
+              "cuartos / cuartas",
+              "el cuarto banco / la cuarta planta"
+            ],
+            [
+              "5.º / 5.ª",
+              "quinto",
+              "quinto",
+              "quinta",
+              "quintos / quintas",
+              "el quinto edificio / la quinta calle"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La farmacia está en la primera calle y el aparcamiento está cerca del tercer semáforo.",
+          "The pharmacy is on the first street and the car park is near the third traffic light.",
+          "",
+          "/la faɾˈmaθja esˈta en la pɾiˈmeɾa ˈkaʎe i el apaɾkaˈmjento esˈta ˈθeɾka ðel teɾˈθeɾ seˈmafoɾo/"
+        ],
+        [
+          "Mi oficina está en la cuarta planta, pero la biblioteca está en el primer piso.",
+          "My office is on the fourth floor, while the library is on the first floor.",
+          "",
+          "/mi ofiˈθina esˈta en la ˈkwaɾta ˈplanta ˈpeɾo la βiβljoˈteka esˈta en el pɾiˈmeɾ ˈpiso/"
+        ],
+        [
+          "¿En qué piso vives? — Vivo en el tercero.",
+          "Which floor do you live on? — I live on the third.",
+          "",
+          "/eŋ ke ˈpiso ˈβiβes ˈbiβo en el teɾˈθeɾo/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Floor Numbering in Spain",
+        "body": "In Spain, the street-level floor is <code>la planta baja</code> (elevator button <code>0</code> or <code>PB</code>), so <code>el primer piso / la primera planta</code> is one level ABOVE street level (US 2nd floor / UK 1st floor)!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Meeting Friends & Navigating Valencia",
+      "notes": [
+        "Olena and Pablo chat about meeting their friend Marcos and visiting his grandmother. Watch the personal <code>a</code> in action before specific people (<code>espero a mi amigo Marcos</code>, <code>¿Conoces a Marcos?</code>, <code>conozco a su hermana Lucía</code>, <code>visitamos a la abuela de Marcos</code>) contrasted with zero <code>a</code> before places and after <code>tener</code> (<code>¿conoces el centro?</code>, <code>visitamos el museo</code>, <code>Ellos tienen dos perros</code>), plus apocope in <code>el tercer piso</code> and <code>el primer puente</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Pablo",
+          "target": "Olena, ¿conoces ya bien el centro de Valencia?",
+          "translation": "Olena, do you know downtown Valencia well already?",
+          "note": "<code>el centro</code> is a place, so no personal <code>a</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Sí, bastante bien. Hoy a las cinco espero a mi amigo Marcos delante del cine, en la segunda calle. ¿Conoces a Marcos?",
+          "translation": "Yes, pretty well. Today at five I'm waiting for my friend Marcos in front of the cinema, on the second street. Do you know Marcos?",
+          "note": "Personal <code>a</code> (<code>espero a mi amigo</code>, <code>¿Conoces a Marcos?</code>) + <code>la segunda calle</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Sí, claro! Conozco a Marcos y también conozco a su hermana Lucía. Ellos tienen dos perros muy simpáticos.",
+          "translation": "Yes, of course! I know Marcos and I also know his sister Lucía. They have two very friendly dogs.",
+          "note": "<code>conozco a…</code> (person) vs. <code>tienen dos perros</code> (<code>tener</code> takes no <code>a</code>)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Exacto! Primero visitamos el museo del barrio y luego visitamos a la abuela de Marcos. Ella vive en el tercer piso, enfrente de la farmacia.",
+          "translation": "Exactly! First we visit the neighborhood museum and then we visit Marcos's grandmother. She lives on the third floor, opposite the pharmacy.",
+          "note": "Contrast <code>visitamos el museo</code> vs. <code>visitamos a la abuela</code> + apocope <code>el tercer piso</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¿Y tú en qué piso vives ahora?",
+          "translation": "And which floor do you live on now?",
+          "note": "Asking about floor level: <code>¿en qué piso…?</code>"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Vivo en el primero, justo encima de la planta baja. Mi edificio está al lado del primer semáforo de la avenida.",
+          "translation": "I live on the first floor, right above the ground floor. My building is next to the first traffic light on the avenue.",
+          "note": "Standalone <code>en el primero</code> (no apocope) vs. <code>del primer semáforo</code> (apocope!)."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Qué buena zona! Si quieres, mañana por la mañana podemos pasear por el parque desde el primer puente hasta el cuarto y luego llamamos a Lucía.",
+          "translation": "What a great area! If you want, tomorrow morning we can walk through the park from the first bridge to the fourth and then call Lucía.",
+          "note": "Apocope <code>el primer puente</code>, standalone <code>el cuarto</code> + personal <code>llamamos a Lucía</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Vale, perfecto! ¿A quién más invitamos?",
+          "translation": "Okay, perfect! Who else shall we invite?",
+          "note": "Question word <code>¿A quién…?</code> always keeps the personal <code>a</code>."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Questions with '¿A quién…?'",
+        "body": "Whenever you ask 'whom?' as a direct object (<code>¿A quién esperas?</code>, <code>¿A quién ves?</code>, <code>¿A quién llamas?</code>), place the personal <code>a</code> right in front of <code>quién</code>!"
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "City Guide: Exploring the El Carmen Neighborhood in Valencia",
+      "notes": [
+        "Read this short neighborhood guide to El Carmen—the historic heart of Valencia. Spot ordinals with and without apocope (<code>en la primera calle</code>, <code>al lado del tercer semáforo</code>, <code>en la quinta calle</code>, <code>viven en el segundo o en el tercero</code>) alongside the personal <code>a</code> contrast (<code>hay una farmacia</code> and <code>hay mucha gente</code> without <code>a</code> vs. <code>conocen a sus vecinos</code> and <code>visitan a su familia</code> with personal <code>a</code>)."
+      ],
+      "examples": [
+        [
+          "En la primera calle de El Carmen hay una farmacia abierta todo el día y un banco antiguo. Al lado del tercer semáforo está la parada de autobús para ir a la estación.",
+          "On the first street of El Carmen there is a pharmacy open all day and an old bank. Next to the third traffic light is the bus stop to go to the station.",
+          "",
+          "/en la pɾiˈmeɾa ˈkaʎe ðe el ˈkaɾmen aj ˈuna faɾˈmaθja aˈβjeɾta ˈtoðo el ˈdia i um ˈbaŋko anˈtiɣwo/"
+        ],
+        [
+          "También hay una comisaría cerca de la plaza principal y un aparcamiento público en la quinta calle. Muchos vecinos viven en el segundo o en el tercero.",
+          "There is also a police station near the main square and a public car park on the fifth street. Many residents live on the second or third floor.",
+          "",
+          "/tamˈbjen aj ˈuna komisaˈɾia ˈθeɾka ðe la ˈplaθa pɾinθiˈpal i un apaɾkaˈmjento ˈpuβliko en la ˈkinta ˈkaʎe/"
+        ],
+        [
+          "En este barrio siempre hay mucha gente simpática: casi todos conocen a sus vecinos y los domingos visitan a su familia.",
+          "In this neighborhood there are always lots of friendly people: almost everyone knows their neighbors and on Sundays they visit their family.",
+          "",
+          "/en ˈeste ˈbarjo ˈsjempɾe aj ˈmutʃa ˈxente simˈpatika ˈkasi ˈtoðos koˈnoθen a sus beˈθinos i los doˈmiŋɡos biˈsitan a su faˈmilja/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Neighborhood Life in Spain",
+        "body": "In historic Spanish districts like Valencia's El Carmen, many residential buildings are 4 to 5 stories tall, and neighbors know each other by name (<code>conocen a sus vecinos</code>) and regularly meet down in the square."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "visitar a",
+      "conocer a",
+      "esperar a",
+      "ver al",
+      "¿A quién…?",
+      "tener / hay (sin a)",
+      "primer / primero / primera",
+      "segundo / segunda",
+      "tercer / tercero / tercera",
+      "cuarto / cuarta",
+      "quinto / quinta",
+      "la planta baja"
+    ],
+    "gaps": [
+      {
+        "prompt": "Todos los domingos visito ___ mi abuela en su pueblo.",
+        "solution": "a",
+        "accepted": [
+          "a"
+        ],
+        "hint": "<code>mi abuela</code> is a specific person after <code>visitar</code>.",
+        "explanation": "Transitive <code>visitar</code> + a specific person requires the personal <code>a</code>: <code>visito a mi abuela</code>."
+      },
+      {
+        "prompt": "En la estación espero ___ profesor de español. (a + el)",
+        "solution": "al",
+        "accepted": [
+          "al"
+        ],
+        "hint": "Specific person <code>el profesor</code> after <code>esperar</code>: personal <code>a</code> + <code>el</code>.",
+        "explanation": "<code>esperar</code> + specific person <code>el profesor</code> → personal <code>a</code> contracts with <code>el</code> to <code>al</code>."
+      },
+      {
+        "prompt": "¿___ quién llamas por teléfono ahora?",
+        "solution": "A",
+        "accepted": [
+          "A",
+          "a"
+        ],
+        "hint": "Question word <code>quién</code> as a direct object keeps the personal <code>a</code> at the start.",
+        "explanation": "Before <code>quién</code> with transitive verbs (<code>llamar</code>, <code>esperar</code>, <code>ver</code>), personal <code>a</code> is mandatory: <code>¿A quién llamas?</code>"
+      },
+      {
+        "prompt": "La farmacia está después del ___ semáforo. (1st)",
+        "solution": "primer",
+        "accepted": [
+          "primer"
+        ],
+        "hint": "<code>semáforo</code> is masculine singular directly after the ordinal.",
+        "explanation": "Before a masculine singular noun, <code>primero</code> obligatorily shortens to <code>primer</code>."
+      },
+      {
+        "prompt": "La biblioteca está en la ___ calle a la derecha. (3rd)",
+        "solution": "tercera",
+        "accepted": [
+          "tercera"
+        ],
+        "hint": "<code>la calle</code> is feminine! Does apocope apply?",
+        "explanation": "Feminine nouns NEVER take apocope: always <code>tercera</code> (<code>la tercera calle</code>), never <code>tercer calle</code>."
+      },
+      {
+        "prompt": "¿En qué piso vives? — Vivo en el ___. (3rd, standalone)",
+        "solution": "tercero",
+        "accepted": [
+          "tercero"
+        ],
+        "hint": "There is no noun <code>piso</code> after the ordinal—does it shorten?",
+        "explanation": "When an ordinal stands alone without a following noun, apocope does not apply: <code>Vivo en el tercero</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I know Carlos, but I don't know his neighborhood.",
+        "solution": "Conozco a Carlos, pero no conozco su barrio.",
+        "accepted": [
+          "Conozco a Carlos, pero no conozco su barrio.",
+          "Yo conozco a Carlos, pero no conozco su barrio."
+        ],
+        "hint": "Contrast: a specific person (<code>Carlos</code>) needs personal <code>a</code>, while a place (<code>su barrio</code>) does not!",
+        "explanation": "Insert personal <code>a</code> before a specific person (<code>Conozco a Carlos</code>) and omit it before a place (<code>no conozco su barrio</code>)."
+      },
+      {
+        "prompt": "I have two brothers in Valencia.",
+        "solution": "Tengo dos hermanos en Valencia.",
+        "accepted": [
+          "Tengo dos hermanos en Valencia.",
+          "Yo tengo dos hermanos en Valencia."
+        ],
+        "hint": "Remember the key exception for <code>tener</code> and personal <code>a</code>!",
+        "explanation": "<code>tener</code> never takes the personal <code>a</code> for having relatives or friends: <code>Tengo dos hermanos en Valencia.</code>"
+      },
+      {
+        "prompt": "The car park is near the third bridge.",
+        "solution": "El aparcamiento está cerca del tercer puente.",
+        "accepted": [
+          "El aparcamiento está cerca del tercer puente.",
+          "El parking está cerca del tercer puente."
+        ],
+        "hint": "<code>cerca de + el = del</code>, and <code>el puente</code> is masculine singular (apocope!).",
+        "explanation": "Contract <code>de + el</code> to <code>del</code> and apply mandatory <code>tercer</code> apocope before masculine singular <code>puente</code>."
+      },
+      {
+        "prompt": "I live on the third floor. (short form without the word piso)",
+        "solution": "Vivo en el tercero.",
+        "accepted": [
+          "Vivo en el tercero.",
+          "Yo vivo en el tercero."
+        ],
+        "hint": "When the ordinal stands alone without a following noun, keep the full form!",
+        "explanation": "Without a following noun, apocope does not apply: <code>Vivo en el tercero.</code>"
+      },
+      {
+        "prompt": "I'm waiting for my friends in front of the cinema.",
+        "solution": "Espero a mis amigos delante del cine.",
+        "accepted": [
+          "Espero a mis amigos delante del cine.",
+          "Yo espero a mis amigos delante del cine."
+        ],
+        "hint": "<code>mis amigos</code> are specific people after <code>esperar</code>; remember <code>del cine</code>.",
+        "explanation": "Specific people after <code>esperar</code> require the personal <code>a</code>: <code>Espero a mis amigos delante del cine.</code>"
+      },
+      {
+        "prompt": "The pharmacy is on the first street.",
+        "solution": "La farmacia está en la primera calle.",
+        "accepted": [
+          "La farmacia está en la primera calle."
+        ],
+        "hint": "<code>la calle</code> is feminine, so apocope does not apply!",
+        "explanation": "Before a feminine noun, always use the full form <code>primera</code>: <code>en la primera calle</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Personal 'a' (a personal) & Exceptions",
+      "items": [
+        {
+          "term": "visitar a / conocer a / ver a / esperar a / buscar a / llamar a",
+          "meaning": "personal 'a' before a specific person (name, relative, friend)"
+        },
+        {
+          "term": "a + el = al (+ person)",
+          "meaning": "mandatory contraction: Veo al profesor. / Busco al médico."
+        },
+        {
+          "term": "¿A quién…? · a alguien · a nadie",
+          "meaning": "whom? · someone · nobody (personal 'a' stays!)"
+        },
+        {
+          "term": "tener / hay + Ø (no personal 'a')",
+          "meaning": "key A1 exception: Tengo dos hermanos. / Hay mucha gente."
+        },
+        {
+          "term": "things, cities, buildings → NO 'a'",
+          "meaning": "Visito el museo. / Conozco Valencia. / Busco la farmacia."
+        }
+      ]
+    },
+    {
+      "title": "Ordinal Numbers 1st–5th & Floors",
+      "items": [
+        {
+          "term": "primer / primero / primera",
+          "meaning": "1st (primer apocope only before masc. sg. noun: el primer puente)"
+        },
+        {
+          "term": "segundo / segunda",
+          "meaning": "2nd (never shortens)"
+        },
+        {
+          "term": "tercer / tercero / tercera",
+          "meaning": "3rd (tercer apocope only before masc. sg. noun: el tercer semáforo)"
+        },
+        {
+          "term": "cuarto / cuarta · quinto / quinta",
+          "meaning": "4th · 5th (never shorten)"
+        },
+        {
+          "term": "la planta baja (0 / PB) · en el primero / tercero",
+          "meaning": "ground floor · on the 1st / 3rd floor (standalone without apocope!)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the sentence that applies the personal 'a' rule accurately:",
+      "options": [
+        "Tengo a dos hermanos y visito mi abuela.",
+        "Tengo dos hermanos y visito a mi abuela.",
+        "Tengo dos hermanos y visito a el museo.",
+        "Tengo a dos hermanos y conozco a Valencia."
+      ],
+      "answer": 1,
+      "why": "<code>tener</code> NEVER takes the personal <code>a</code> (<code>Tengo dos hermanos</code>), while <code>visitar</code> + a specific person requires it (<code>visito a mi abuela</code>)."
+    },
+    {
+      "prompt": "Fill in the blank: 'En la estación espero ___ profesor de español.'",
+      "options": [
+        "el",
+        "a el",
+        "al",
+        "del"
+      ],
+      "answer": 2,
+      "why": "Before specific person <code>el profesor</code>, insert personal <code>a</code> and contract <code>a + el</code> to <code>al</code>: <code>espero al profesor</code>."
+    },
+    {
+      "prompt": "Choose the sentence that accurately contrasts a city with a person:",
+      "options": [
+        "Conozco a Valencia, pero no conozco Elena.",
+        "Conozco Valencia, pero no conozco a Elena.",
+        "Conozco a Valencia, pero no conozco a Elena.",
+        "Conozco Valencia, pero no conozco Elena."
+      ],
+      "answer": 1,
+      "why": "<code>Valencia</code> is a city, so omit <code>a</code> (<code>Conozco Valencia</code>); <code>Elena</code> is a specific person, so personal <code>a</code> is required (<code>no conozco a Elena</code>)."
+    },
+    {
+      "prompt": "Fill in the blanks: 'El aparcamiento está cerca del ___ (3rd) puente y la parada está en la ___ (1st) calle.'",
+      "options": [
+        "tercero / primer",
+        "tercer / primer",
+        "tercero / primera",
+        "tercer / primera"
+      ],
+      "answer": 3,
+      "why": "Before masculine singular <code>puente</code>, apocope gives <code>tercer</code>; before feminine <code>calle</code>, apocope does not apply, giving <code>primera</code>."
+    },
+    {
+      "prompt": "How do you answer '¿En qué piso vives?' briefly (without repeating 'piso') for the 1st floor?",
+      "options": [
+        "Vivo en el primer.",
+        "Vivo en el primero.",
+        "Vivo en la primer.",
+        "Vivo en primero."
+      ],
+      "answer": 1,
+      "why": "When an ordinal stands alone without a following noun, apocope does not occur: <code>Vivo en el primero</code>."
+    },
+    {
+      "prompt": "Choose the accurate Spanish question for 'Who are you waiting for in the square?'",
+      "options": [
+        "¿Quién esperas en la plaza?",
+        "¿De quién esperas en la plaza?",
+        "¿A quién esperas en la plaza?",
+        "¿Al quién esperas en la plaza?"
+      ],
+      "answer": 2,
+      "why": "A human direct object in a question always keeps personal <code>a</code> before <code>quién</code>: <code>¿A quién esperas en la plaza?</code>"
+    },
+    {
+      "prompt": "You step into an elevator at street level in Spain. What is that floor called, and where does button '1' go?",
+      "options": [
+        "Street level is el primer piso; button 1 is el segundo piso.",
+        "Street level is la planta baja; button 1 is el primer piso (one level up).",
+        "Street level is la primera planta; button 1 is la segunda planta.",
+        "Street level is el tercer piso; button 1 is la planta baja."
+      ],
+      "answer": 1,
+      "why": "In Spain, the street-level floor (button 0 / PB) is <code>la planta baja</code>, while <code>el primer piso</code> (button 1) is one level above street level."
+    }
+  ],
+  "mission": {
+    "title": "People & Street Landmarks in My City",
+    "prompt": "<p>Write a short paragraph (6–8 sentences) about people you know or visit in your city and where key places and apartments are located, then read it aloud. Be sure to include:</p><ol><li>2 sentences with personal <code>a</code> / <code>al</code> before a specific person (<code>visitar a</code>, <code>conocer a</code>, <code>esperar a / al</code>, <code>llamar a</code>)</li><li>2 contrasting sentences WITHOUT personal <code>a</code>: one with <code>tener</code> or <code>hay</code>, and one with a city or building (e.g. <code>visito el museo</code>)</li><li>at least 1 apocope with <code>primer</code> or <code>tercer</code> before a masculine singular noun (e.g. <code>el primer semáforo</code>, <code>el tercer puente</code>)</li><li>1 feminine ordinal (<code>la primera / segunda / tercera calle</code>) and 1 standalone floor ordinal (<code>Vivo en el primero / segundo / tercero</code>).</li></ol><p>Stay strictly in the Present Tense.</p>",
+    "criteria": [
+      "Used personal 'a' / 'al' accurately in at least 2 sentences before specific people.",
+      "Omitted personal 'a' after 'tener' / 'hay' and before cities, buildings, or things.",
+      "Applied 'primer' or 'tercer' apocope before a masculine singular noun while keeping full forms for feminine nouns and standalone floors (en el primero / tercero).",
+      "Wrote natural Spanish strictly in the Present Tense."
+    ]
+  }
+}

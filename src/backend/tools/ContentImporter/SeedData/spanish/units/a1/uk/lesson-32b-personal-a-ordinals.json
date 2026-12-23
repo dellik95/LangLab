@@ -1,0 +1,578 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Безпомилково ставити особове <code>a</code> (<em>a personal</em>) перед прямим додатком — конкретною людиною (<code>Visito a mi abuela</code>, <code>Conozco a Carlos</code>, <code>Espero al profesor</code>) та в запитаннях <code>¿A quién…?</code>.",
+    "НЕ ставити особове <code>a</code> перед містами, будівлями й речами, перед неконкретною людиною, а також після дієслів-винятків <code>tener</code> та <code>hay</code> (<code>Tengo dos hermanos</code>, <code>Hay mucha gente</code>).",
+    "Правильно узгоджувати порядкові числівники 1.º–5.º (<code>primero/a</code> — <code>quinto/a</code>) за родом і числом та застосовувати обов’язкову апокопу <code>primer / tercer</code> перед іменниками чоловічого роду в однині.",
+    "Впевнено називати поверхи, вулиці, зупинки й орієнтири в Іспанії (зокрема розрізняти <code>la planta baja</code> та <code>el primer piso</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "Особове «a» (a personal) перед конкретною людиною",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Зустрічі з друзями та орієнтири вулиць у Валенсії: особове «a» і порядкові числівники в живій мові.",
+        "altText": "Сонячна іспанська площа з вказівниками вулиць і міською інфраструктурою"
+      },
+      "notes": [
+        "В іспанській мові діє унікальне й обов’язкове правило, якого немає в українській: коли прямим додатком (кого? що?) після перехідного дієслова є конкретна жива людина, перед нею ставиться особове <code>a</code> (<em>a personal</em>). Воно не перекладається окремим словом, а граматично показує, що об’єкт дії — людина: <code>Visito a mi abuela</code>, <code>Conozco a Carlos</code>, <code>Veo a mi profesora en la plaza</code>.",
+        "Особове <code>a</code> обов’язково вживається після дієслів <code>visitar</code>, <code>conocer</code>, <code>ver</code>, <code>buscar</code>, <code>llamar</code>, <code>esperar</code>, <code>invitar</code>, <code>escuchar</code>, <code>ayudar</code>, <code>querer</code> (любити когось), коли далі стоїть ім’я, родич, знайомий, конкретна особа з артиклем чи присвійним словом, а також <code>alguien / nadie</code> і питальне <code>¿A quién…?</code>: <code>Busco al médico del hospital</code> (<code>a + el = al</code>!), <code>¿Ves a alguien en la parada? — No veo a nadie.</code>, <code>¿A quién esperas en la estación?</code>.",
+        "<p>Особове <code>a</code> <mark>НІКОЛИ</mark> не ставиться:</p><ol><li>перед містами, будівлями й речами (<code>Visito el museo</code>, <code>Conozco Valencia</code>, <code>Busco la farmacia</code>)</li><li>після дієслова <code>tener</code> у значенні «мати родичів / друзів» і після безособового <code>hay</code> — це головний виняток рівня A1 (<code>Tengo dos hermanos</code>, <code>Tengo una amiga en Valencia</code>, <code>Hay mucha gente en la plaza</code>)</li><li>перед неконкретною, гіпотетичною людиною (<code>Busco un médico</code> = будь-якого лікаря, на відміну від <code>Busco al médico García</code> = конкретного лікаря).</li></ol>",
+        "Не плутайте особове <code>a</code> з напрямком руху <code>a</code>! Порівняйте три речення: <code>Voy a Valencia</code> (напрямок після <code>ir</code> — до міста), <code>Visito Valencia</code> (прямий додаток — місто, без <code>a</code>), <code>Visito a Elena en Valencia</code> (прямий додаток — конкретна людина, тому обов’язкове особове <code>a</code>). Для улюбленого домашнього собаки чи кота як члена родини іспанці зазвичай теж ставлять <code>a</code> (<code>Llevo a mi perro al parque</code>), але для звичайних тварин — ні (<code>Veo muchos pájaros</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово",
+            "З речами чи місцями (без «a»)",
+            "З конкретною людиною (a / al)",
+            "Виняток tener / hay (без «a»)"
+          ],
+          "rows": [
+            [
+              "visitar",
+              "Visito el museo.",
+              "Visito a mi abuela.",
+              "—"
+            ],
+            [
+              "conocer",
+              "Conozco Valencia.",
+              "Conozco a Carlos.",
+              "—"
+            ],
+            [
+              "ver",
+              "Veo el puente.",
+              "Veo al profesor.",
+              "—"
+            ],
+            [
+              "buscar",
+              "Busco la farmacia.",
+              "Busco a mi hermana.",
+              "—"
+            ],
+            [
+              "esperar",
+              "Espero el autobús.",
+              "Espero a mis amigos.",
+              "—"
+            ],
+            [
+              "llamar",
+              "Llamo un taxi.",
+              "Llamo a mi madre.",
+              "—"
+            ],
+            [
+              "tener / hay",
+              "Tengo un mapa.",
+              "—",
+              "Tengo dos hermanos. / Hay mucha gente."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Conozco muy bien Valencia y también conozco a mucha gente del barrio.",
+          "Я дуже добре знаю Валенсію і також знаю багатьох людей із району.",
+          "",
+          "/koˈnoθko muj ˈβjem baˈlenθja i tamˈbjeŋ koˈnoθko a ˈmutʃa ˈxente ðel ˈbarjo/"
+        ],
+        [
+          "Los sábados visito a mi abuela y luego visito el museo del centro.",
+          "По суботах я відвідую свою бабусю, а потім відвідую музей у центрі.",
+          "",
+          "/los ˈsaβaðos biˈsito a mi aˈβwela i ˈlweɣo βiˈsito el muˈseo ðel ˈθentɾo/"
+        ],
+        [
+          "Tengo dos hermanos en Madrid, pero hoy espero a mi primo en la estación.",
+          "У мене є два брати в Мадриді, але сьогодні я чекаю свого двоюрідного брата на вокзалі.",
+          "",
+          "/ˈteŋɡo ˈðos eɾˈmanos em maˈðɾið ˈpeɾo oj esˈpeɾo a mi ˈpɾimo en la estaˈθjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Золотий виняток: tener і hay БЕЗ особового «a»!",
+        "body": "Навіть перед конкретними родичами чи друзями після <code>tener</code> і <code>hay</code> особове <code>a</code> заборонене: <code>Tengo dos hermanos</code> (не <code>Tengo a dos hermanos</code>), <code>Hay mucha gente en la plaza</code>. Зате перед <code>el + людина</code> після <code>ver / esperar / conocer</code> не забудьте злиття: <code>Espero al profesor</code>."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Порядкові числівники 1.º–5.º та апокопа primer / tercer",
+      "notes": [
+        "Порядкові числівники (<em>números ordinales</em>) називають порядок об’єктів у місті й будівлях: перша вулиця (<code>la primera calle</code>), третій світлофор (<code>el tercer semáforo</code>), друга зупинка (<code>la segunda parada</code>), четвертий поверх (<code>el cuarto piso</code>). В іспанській вони працюють як прикметники: узгоджуються з іменником у роді й числі (<code>-o / -a / -os / -as</code>) і зазвичай стоять <strong>ПЕРЕД</strong> іменником.",
+        "Головна особливість — обов’язкова апокопа (відсікання кінцевого <code>-o</code>) у <code>primero</code> і <code>tercero</code> перед іменником чоловічого роду в однині: <code>primero → primer</code> (<code>el primer puente</code>, <code>el primer semáforo</code>, <code>el primer piso</code>) і <code>tercero → tercer</code> (<code>el tercer puente</code>, <code>el tercer semáforo</code>, <code>el tercer piso</code>). Це та сама закономірність, яку ви вже бачили в <code>uno → un</code> і <code>bueno → buen</code>.",
+        "<p>Коли апокопи <mark>НЕМАЄ</mark>:</p><ol><li>перед іменниками жіночого роду завжди повна форма — <code>la primera calle</code>, <code>la tercera parada</code> (ніколи <code>la primer calle</code> чи <code>la tercer parada</code>!)</li><li>у множині — <code>los primeros días</code>, <code>los terceros pisos</code></li><li>коли числівник стоїть самостійно без іменника після нього — <code>Vivo en el primero / en el tercero</code> (Я живу на першому / на третьому поверсі).</li></ol><p>Числівники <code>segundo</code>, <code>cuarto</code> і <code>quinto</code> ніколи не скорочуються!</p>",
+        "На іспанських вивісках і в ліфтах порядкові записують скорочено: <code>1.º / 1º</code> (чол. р.: <code>primero</code>), <code>1.ª / 1ª</code> (жін. р.: <code>primera</code>), <code>3.º / 3º</code> (<code>tercero</code>), <code>3.ª / 3ª</code> (<code>tercera</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "№",
+            "Чол. р. одн. (перед іменником)",
+            "Чол. р. одн. (самостійно)",
+            "Жін. р. одн.",
+            "Множина",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "1.º / 1.ª",
+              "primer",
+              "primero",
+              "primera",
+              "primeros / primeras",
+              "el primer puente / la primera calle"
+            ],
+            [
+              "2.º / 2.ª",
+              "segundo",
+              "segundo",
+              "segunda",
+              "segundos / segundas",
+              "el segundo semáforo / la segunda parada"
+            ],
+            [
+              "3.º / 3.ª",
+              "tercer",
+              "tercero",
+              "tercera",
+              "terceros / terceras",
+              "el tercer piso / la tercera plaza"
+            ],
+            [
+              "4.º / 4.ª",
+              "cuarto",
+              "cuarto",
+              "cuarta",
+              "cuartos / cuartas",
+              "el cuarto banco / la cuarta planta"
+            ],
+            [
+              "5.º / 5.ª",
+              "quinto",
+              "quinto",
+              "quinta",
+              "quintos / quintas",
+              "el quinto edificio / la quinta calle"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La farmacia está en la primera calle y el aparcamiento está cerca del tercer semáforo.",
+          "Аптека знаходиться на першій вулиці, а паркінг — біля третього світлофора.",
+          "",
+          "/la faɾˈmaθja esˈta en la pɾiˈmeɾa ˈkaʎe i el apaɾkaˈmjento esˈta ˈθeɾka ðel teɾˈθeɾ seˈmafoɾo/"
+        ],
+        [
+          "Mi oficina está en la cuarta planta, pero la biblioteca está en el primer piso.",
+          "Мій офіс на четвертому поверсі, а бібліотека — на першому поверсі.",
+          "",
+          "/mi ofiˈθina esˈta en la ˈkwaɾta ˈplanta ˈpeɾo la βiβljoˈteka esˈta en el pɾiˈmeɾ ˈpiso/"
+        ],
+        [
+          "¿En qué piso vives? — Vivo en el tercero.",
+          "На якому поверсі ти живеш? — Я живу на третьому.",
+          "",
+          "/eŋ ke ˈpiso ˈβiβes ˈbiβo en el teɾˈθeɾo/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Нумерація поверхів в Іспанії",
+        "body": "В Іспанії наземний поверх (рівень вулиці) називається <code>la planta baja</code> (у ліфті <code>0</code> або <code>PB</code>), а <code>el primer piso / la primera planta</code> — це вже наступний рівень над землею!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Зустріч із друзями та прогулянка Валенсією",
+      "notes": [
+        "Олена й Пабло обговорюють зустріч із другом Маркосом і візит до його бабусі. Зверніть увагу на живий контраст особового <code>a</code> перед конкретними людьми (<code>espero a mi amigo Marcos</code>, <code>¿Conoces a Marcos?</code>, <code>conozco a su hermana Lucía</code>, <code>visitamos a la abuela de Marcos</code>) проти його відсутності перед місцями й після <code>tener</code> (<code>¿conoces el centro?</code>, <code>visitamos el museo</code>, <code>Ellos tienen dos perros</code>), а також на апокопу <code>el tercer piso</code> і <code>el primer puente</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Pablo",
+          "target": "Olena, ¿conoces ya bien el centro de Valencia?",
+          "translation": "Олено, ти вже добре знаєш центр Валенсії?",
+          "note": "<code>el centro</code> — місце, тому без особового <code>a</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Sí, bastante bien. Hoy a las cinco espero a mi amigo Marcos delante del cine, en la segunda calle. ¿Conoces a Marcos?",
+          "translation": "Так, досить добре. Сьогодні о п’ятій я чекаю свого друга Маркоса перед кінотеатром, на другій вулиці. Ти знаєш Маркоса?",
+          "note": "Особове <code>a</code> (<code>espero a mi amigo</code>, <code>¿Conoces a Marcos?</code>) + <code>la segunda calle</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Sí, claro! Conozco a Marcos y también conozco a su hermana Lucía. Ellos tienen dos perros muy simpáticos.",
+          "translation": "Так, звісно! Я знаю Маркоса і також знаю його сестру Лусію. У них є два дуже милі собаки.",
+          "note": "<code>conozco a…</code> (людина) проти <code>tienen dos perros</code> (<code>tener</code> без <code>a</code>)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Exacto! Primero visitamos el museo del barrio y luego visitamos a la abuela de Marcos. Ella vive en el tercer piso, enfrente de la farmacia.",
+          "translation": "Точно! Спочатку ми відвідуємо музей району, а потім відвідуємо бабусю Маркоса. Вона живе на третьому поверсі, навпроти аптеки.",
+          "note": "Контраст <code>visitamos el museo</code> vs <code>visitamos a la abuela</code> + апокопа <code>el tercer piso</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¿Y tú en qué piso vives ahora?",
+          "translation": "А ти на якому поверсі зараз живеш?",
+          "note": "Питання про поверх: <code>¿en qué piso…?</code>"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Vivo en el primero, justo encima de la planta baja. Mi edificio está al lado del primer semáforo de la avenida.",
+          "translation": "Я живу на першому, прямо над наземним поверхом. Мій будинок поруч із першим світлофором проспекту.",
+          "note": "Самостійне <code>en el primero</code> (без апокопи) проти <code>del primer semáforo</code> (апокопа!)."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Qué buena zona! Si quieres, mañana por la mañana podemos pasear por el parque desde el primer puente hasta el cuarto y luego llamamos a Lucía.",
+          "translation": "Який чудовий район! Якщо хочеш, завтра вранці ми можемо прогулятися парком від першого мосту до четвертого, а потім подзвонимо Лусії.",
+          "note": "Апокопа <code>el primer puente</code>, самостійне <code>el cuarto</code> + особове <code>llamamos a Lucía</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Vale, perfecto! ¿A quién más invitamos?",
+          "translation": "Гаразд, чудово! Кого ще запросимо?",
+          "note": "Питальне <code>¿A quién…?</code> завжди зберігає особове <code>a</code>."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Запитання «¿A quién…?»",
+        "body": "Коли ви питаєте «кого?» як прямий додаток (<code>¿A quién esperas?</code>, <code>¿A quién ves?</code>, <code>¿A quién llamas?</code>), особове <code>a</code> ставиться перед самим питальним словом <code>quién</code>!"
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Міський гід: прогулянка районом El Carmen у Валенсії",
+      "notes": [
+        "Прочитайте короткий міський путівник історичним районом El Carmen у Валенсії. Зверніть увагу на порядкові з апокопою й без неї (<code>en la primera calle</code>, <code>al lado del tercer semáforo</code>, <code>en la quinta calle</code>, <code>viven en el segundo o en el tercero</code>) та контраст особового <code>a</code> (<code>hay una farmacia</code>, <code>hay mucha gente</code> без <code>a</code> проти <code>conocen a sus vecinos</code> і <code>visitan a su familia</code> з особовим <code>a</code>)."
+      ],
+      "examples": [
+        [
+          "En la primera calle de El Carmen hay una farmacia abierta todo el día y un banco antiguo. Al lado del tercer semáforo está la parada de autobús para ir a la estación.",
+          "На першій вулиці Ель-Кармен є аптека, відкрита цілий день, і старовинний банк. Поруч із третім світлофором знаходиться автобусна зупинка, щоб поїхати на вокзал.",
+          "",
+          "/en la pɾiˈmeɾa ˈkaʎe ðe el ˈkaɾmen aj ˈuna faɾˈmaθja aˈβjeɾta ˈtoðo el ˈdia i um ˈbaŋko anˈtiɣwo/"
+        ],
+        [
+          "También hay una comisaría cerca de la plaza principal y un aparcamiento público en la quinta calle. Muchos vecinos viven en el segundo o en el tercero.",
+          "Також є поліцейський відділок біля головної площі та громадський паркінг на п’ятій вулиці. Багато мешканців живуть на другому чи третьому поверсі.",
+          "",
+          "/tamˈbjen aj ˈuna komisaˈɾia ˈθeɾka ðe la ˈplaθa pɾinθiˈpal i un apaɾkaˈmjento ˈpuβliko en la ˈkinta ˈkaʎe/"
+        ],
+        [
+          "En este barrio siempre hay mucha gente simpática: casi todos conocen a sus vecinos y los domingos visitan a su familia.",
+          "У цьому районі завжди багато приємних людей: майже всі знають своїх сусідів і щонеділі відвідують свою родину.",
+          "",
+          "/en ˈeste ˈbarjo ˈsjempɾe aj ˈmutʃa ˈxente simˈpatika ˈkasi ˈtoðos koˈnoθen a sus beˈθinos i los doˈmiŋɡos biˈsitan a su faˈmilja/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Життя кварталу в Іспанії",
+        "body": "В історичних районах Іспанії (таких як El Carmen у Валенсії) багато невеликих 4–5-поверхових будинків, де сусіди знають одне одного по іменах (<code>conocen a sus vecinos</code>) і часто зустрічаються внизу на площі."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "visitar a",
+      "conocer a",
+      "esperar a",
+      "ver al",
+      "¿A quién…?",
+      "tener / hay (sin a)",
+      "primer / primero / primera",
+      "segundo / segunda",
+      "tercer / tercero / tercera",
+      "cuarto / cuarta",
+      "quinto / quinta",
+      "la planta baja"
+    ],
+    "gaps": [
+      {
+        "prompt": "Todos los domingos visito ___ mi abuela en su pueblo.",
+        "solution": "a",
+        "accepted": [
+          "a"
+        ],
+        "hint": "<code>mi abuela</code> — конкретна людина після дієслова <code>visitar</code>.",
+        "explanation": "Перехідне дієслово <code>visitar</code> + конкретна людина вимагає обов’язкового особового <code>a</code>: <code>visito a mi abuela</code>."
+      },
+      {
+        "prompt": "En la estación espero ___ profesor de español. (a + el)",
+        "solution": "al",
+        "accepted": [
+          "al"
+        ],
+        "hint": "Конкретна людина <code>el profesor</code> після <code>esperar</code>: особове <code>a</code> + <code>el</code>.",
+        "explanation": "<code>esperar</code> + конкретна людина <code>el profesor</code> → особове <code>a</code> зливається з <code>el</code> у <code>al</code>."
+      },
+      {
+        "prompt": "¿___ quién llamas por teléfono ahora?",
+        "solution": "A",
+        "accepted": [
+          "A",
+          "a"
+        ],
+        "hint": "Питальне слово <code>quién</code> як прямий додаток зберігає особове <code>a</code> на початку запитання.",
+        "explanation": "Перед <code>quién</code> після перехідних дієслів (<code>llamar</code>, <code>esperar</code>, <code>ver</code>) завжди ставиться особове <code>a</code>: <code>¿A quién llamas?</code>"
+      },
+      {
+        "prompt": "La farmacia está después del ___ semáforo. (1.º)",
+        "solution": "primer",
+        "accepted": [
+          "primer"
+        ],
+        "hint": "<code>semáforo</code> — чоловічий рід однини одразу після порядкового числівника.",
+        "explanation": "Перед іменником чоловічого роду в однині <code>primero</code> обов’язково скорочується до <code>primer</code>."
+      },
+      {
+        "prompt": "La biblioteca está en la ___ calle a la derecha. (3.ª)",
+        "solution": "tercera",
+        "accepted": [
+          "tercera"
+        ],
+        "hint": "<code>la calle</code> — жіночий рід! Чи діє там апокопа?",
+        "explanation": "У жіночому роді апокопи немає: завжди <code>tercera</code> (<code>la tercera calle</code>), ніколи <code>tercer calle</code>."
+      },
+      {
+        "prompt": "¿En qué piso vives? — Vivo en el ___. (3.º, самостійно)",
+        "solution": "tercero",
+        "accepted": [
+          "tercero"
+        ],
+        "hint": "Після числівника немає іменника <code>piso</code> — чи скорочується він?",
+        "explanation": "Коли порядковий стоїть самостійно без іменника після нього, апокопи немає: <code>Vivo en el tercero</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я знаю Карлоса, але не знаю його району.",
+        "solution": "Conozco a Carlos, pero no conozco su barrio.",
+        "accepted": [
+          "Conozco a Carlos, pero no conozco su barrio.",
+          "Yo conozco a Carlos, pero no conozco su barrio."
+        ],
+        "hint": "Контраст: людина (<code>Carlos</code>) потребує особового <code>a</code>, а місце (<code>su barrio</code>) — ні!",
+        "explanation": "Перед конкретною людиною ставимо особове <code>a</code> (<code>Conozco a Carlos</code>), а перед місцем — ні (<code>no conozco su barrio</code>)."
+      },
+      {
+        "prompt": "У мене є два брати у Валенсії.",
+        "solution": "Tengo dos hermanos en Valencia.",
+        "accepted": [
+          "Tengo dos hermanos en Valencia.",
+          "Yo tengo dos hermanos en Valencia."
+        ],
+        "hint": "Пам’ятайте головний виняток дієслова <code>tener</code> щодо особового <code>a</code>!",
+        "explanation": "Після дієслова <code>tener</code> особове <code>a</code> ніколи не ставиться: <code>Tengo dos hermanos en Valencia.</code>"
+      },
+      {
+        "prompt": "Паркінг біля третього мосту.",
+        "solution": "El aparcamiento está cerca del tercer puente.",
+        "accepted": [
+          "El aparcamiento está cerca del tercer puente.",
+          "El parking está cerca del tercer puente."
+        ],
+        "hint": "<code>cerca de + el = del</code>, а <code>el puente</code> — чоловічого роду (апокопа!).",
+        "explanation": "Злиття <code>del</code> і обов’язкова апокопа <code>tercer</code> перед іменником чоловічого роду в однині <code>puente</code>."
+      },
+      {
+        "prompt": "Я живу на третьому поверсі. (коротко, без слова piso)",
+        "solution": "Vivo en el tercero.",
+        "accepted": [
+          "Vivo en el tercero.",
+          "Yo vivo en el tercero."
+        ],
+        "hint": "Коли порядковий стоїть самостійно без іменника, апокопи немає!",
+        "explanation": "Без іменника після числівника зберігається повна форма <code>tercero</code>: <code>Vivo en el tercero.</code>"
+      },
+      {
+        "prompt": "Я чекаю своїх друзів перед кінотеатром.",
+        "solution": "Espero a mis amigos delante del cine.",
+        "accepted": [
+          "Espero a mis amigos delante del cine.",
+          "Yo espero a mis amigos delante del cine."
+        ],
+        "hint": "<code>mis amigos</code> — конкретні люди після <code>esperar</code>; не забудьте <code>del cine</code>.",
+        "explanation": "Конкретні люди після <code>esperar</code> вимагають особового <code>a</code>: <code>Espero a mis amigos delante del cine.</code>"
+      },
+      {
+        "prompt": "Аптека на першій вулиці.",
+        "solution": "La farmacia está en la primera calle.",
+        "accepted": [
+          "La farmacia está en la primera calle."
+        ],
+        "hint": "<code>la calle</code> — жіночого роду, тому апокопи немає!",
+        "explanation": "Перед іменником жіночого роду завжди вживається повна форма <code>primera</code>: <code>en la primera calle</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Особове «a» (a personal) та винятки",
+      "items": [
+        {
+          "term": "visitar a / conocer a / ver a / esperar a / buscar a / llamar a",
+          "meaning": "особове «a» перед конкретною людиною (ім’ям, родичем, другом)"
+        },
+        {
+          "term": "a + el = al (+ людина)",
+          "meaning": "обов’язкове злиття: Veo al profesor. / Busco al médico."
+        },
+        {
+          "term": "¿A quién…? · a alguien · a nadie",
+          "meaning": "кого? · когось · нікого (особове «a» зберігається!)"
+        },
+        {
+          "term": "tener / hay + Ø (без особового «a»)",
+          "meaning": "головний виняток A1: Tengo dos hermanos. / Hay mucha gente."
+        },
+        {
+          "term": "речі, міста, будівлі → БЕЗ «a»",
+          "meaning": "Visito el museo. / Conozco Valencia. / Busco la farmacia."
+        }
+      ]
+    },
+    {
+      "title": "Порядкові числівники 1.º–5.º і поверхи",
+      "items": [
+        {
+          "term": "primer / primero / primera",
+          "meaning": "1-й / 1-ша (апокопа primer лише перед чол. р. одн.: el primer puente)"
+        },
+        {
+          "term": "segundo / segunda",
+          "meaning": "2-й / 2-га (ніколи не скорочується)"
+        },
+        {
+          "term": "tercer / tercero / tercera",
+          "meaning": "3-й / 3-тя (апокопа tercer лише перед чол. р. одн.: el tercer semáforo)"
+        },
+        {
+          "term": "cuarto / cuarta · quinto / quinta",
+          "meaning": "4-й / 4-та · 5-й / 5-та (ніколи не скорочуються)"
+        },
+        {
+          "term": "la planta baja (0 / PB) · en el primero / tercero",
+          "meaning": "наземний поверх · на 1-му / 3-му (самостійно без апокопи!)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильне речення з урахуванням правила особового «a»:",
+      "options": [
+        "Tengo a dos hermanos y visito mi abuela.",
+        "Tengo dos hermanos y visito a mi abuela.",
+        "Tengo dos hermanos y visito a el museo.",
+        "Tengo a dos hermanos y conozco a Valencia."
+      ],
+      "answer": 1,
+      "why": "Після <code>tener</code> особове <code>a</code> НЕ ставиться (<code>Tengo dos hermanos</code>), а перед конкретною людиною після <code>visitar</code> воно обов’язкове (<code>visito a mi abuela</code>)."
+    },
+    {
+      "prompt": "Заповніть пропуск: «En la estación espero ___ profesor de español.»",
+      "options": [
+        "el",
+        "a el",
+        "al",
+        "del"
+      ],
+      "answer": 2,
+      "why": "Перед конкретною людиною <code>el profesor</code> ставимо особове <code>a</code>, яке зливається з <code>el</code> у <code>al</code>: <code>espero al profesor</code>."
+    },
+    {
+      "prompt": "Оберіть речення, де правильно розрізнено місто і людину:",
+      "options": [
+        "Conozco a Valencia, pero no conozco Elena.",
+        "Conozco Valencia, pero no conozco a Elena.",
+        "Conozco a Valencia, pero no conozco a Elena.",
+        "Conozco Valencia, pero no conozco Elena."
+      ],
+      "answer": 1,
+      "why": "Місто <code>Valencia</code> — не людина, тому без <code>a</code> (<code>Conozco Valencia</code>); <code>Elena</code> — конкретна людина, тому обов’язкове особове <code>a</code> (<code>no conozco a Elena</code>)."
+    },
+    {
+      "prompt": "Заповніть пропуски: «El aparcamiento está cerca del ___ (3.º) puente y la parada está en la ___ (1.ª) calle.»",
+      "options": [
+        "tercero / primer",
+        "tercer / primer",
+        "tercero / primera",
+        "tercer / primera"
+      ],
+      "answer": 3,
+      "why": "Перед <code>puente</code> (чол. р. одн.) потрібна апокопа <code>tercer</code>, а перед <code>calle</code> (жін. р.) апокопи немає — <code>primera</code>."
+    },
+    {
+      "prompt": "Як правильно відповісти коротко (без слова «piso») на запитання «¿En qué piso vives?» (1-й поверх)?",
+      "options": [
+        "Vivo en el primer.",
+        "Vivo en el primero.",
+        "Vivo en la primer.",
+        "Vivo en primero."
+      ],
+      "answer": 1,
+      "why": "Коли порядковий числівник стоїть самостійно без іменника після нього, апокопа не діє: <code>Vivo en el primero</code>."
+    },
+    {
+      "prompt": "Оберіть правильне запитання «Кого ти чекаєш на площі?»:",
+      "options": [
+        "¿Quién esperas en la plaza?",
+        "¿De quién esperas en la plaza?",
+        "¿A quién esperas en la plaza?",
+        "¿Al quién esperas en la plaza?"
+      ],
+      "answer": 2,
+      "why": "Прямий додаток-людина у запитанні завжди потребує особового <code>a</code> перед <code>quién</code>: <code>¿A quién esperas en la plaza?</code>"
+    },
+    {
+      "prompt": "Ви заходите в ліфт іспанського будинку на рівні вулиці. Як називається цей поверх і куди веде кнопка «1»?",
+      "options": [
+        "Рівень вулиці — el primer piso; кнопка 1 — el segundo piso.",
+        "Рівень вулиці — la planta baja; кнопка 1 — el primer piso (на один рівень вище).",
+        "Рівень вулиці — la primera planta; кнопка 1 — la segunda planta.",
+        "Рівень вулиці — el tercer piso; кнопка 1 — la planta baja."
+      ],
+      "answer": 1,
+      "why": "В Іспанії наземний поверх (кнопка 0 / PB) — це <code>la planta baja</code>, а <code>el primer piso</code> (кнопка 1) — на один рівень вище над землею."
+    }
+  ],
+  "mission": {
+    "title": "Люди й орієнтири мого міста",
+    "prompt": "<p>Напишіть коротку розповідь (6–8 речень) про знайомих, родичів і точні орієнтири у вашому місті, а потім прочитайте її вголос. Обов’язково включіть:</p><ol><li>2 речення з особовим <code>a</code> / <code>al</code> перед конкретною людиною (<code>visitar a</code>, <code>conocer a</code>, <code>esperar a / al</code>, <code>llamar a</code>)</li><li>2 речення-контрасти БЕЗ особового <code>a</code>: одне з <code>tener</code> або <code>hay</code> і одне з місцем чи будівлею (наприклад, <code>visito el museo</code>)</li><li>щонайменше 1 апокопу <code>primer</code> або <code>tercer</code> перед іменником чоловічого роду в однині (наприклад, <code>el primer semáforo</code>, <code>el tercer puente</code>)</li><li>1 порядковий жіночого роду (<code>la primera / segunda / tercera calle</code>) і 1 самостійний порядковий для поверху (<code>Vivo en el primero / segundo / tercero</code>).</li></ol><p>Працюйте суворо в Presente.</p>",
+    "criteria": [
+      "Правильно вжито особове «a» / «al» щонайменше у 2 реченнях перед конкретними людьми.",
+      "Опущено особове «a» після «tener» / «hay» та перед містами, будівлями або речами.",
+      "Застосовано апокопу «primer» або «tercer» перед іменником чоловічого роду в однині, збережено повну форму в жіночому роді та в самостійному вживанні (en el primero / tercero).",
+      "Усі речення написані природною іспанською в Presente."
+    ]
+  }
+}

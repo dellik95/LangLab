@@ -3,6 +3,7 @@ using Microsoft.Data.SqlClient;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Ai.Application.Translation;
 using LangLab.Ai.Domain.Entities;
+using LangLab.Ai.Contracts;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
 using LangLab.Ai.Infrastructure.Options;
@@ -16,18 +17,28 @@ public sealed class TranslationStore(AiDbContext db, IMemoryCache cache, IOption
     private static string CacheKey(Guid owner, string key) => $"translation:{owner:N}:{key}";
 
     // A small revision probe also enforces cross-instance invalidation and account erasure.
-    public async Task<TranslationEntry?> FindAsync(Guid owner, string key, CancellationToken ct)
+    public async Task<TranslationEntry?> FindAsync(Guid owner, string key, CancellationToken ct, string? standardKey = null)
     {
         var cacheKey = CacheKey(owner, key);
-        if (cache.TryGetValue(cacheKey, out TranslationEntry? cached) && cached is not null &&
-            await db.TranslationEntries.AnyAsync(x => x.Id == cached.Id && x.Revision == cached.Revision &&
-                (x.UserId == owner || x.UserId == Guid.Empty), ct))
+        var eligible = db.TranslationEntries.AsNoTracking().Where(x =>
+            (x.UserId == owner && x.IdentityKey == key) ||
+            (standardKey != null && x.UserId == Guid.Empty && x.IdentityKey == standardKey &&
+                (x.IsManual || x.Operation == TranslationOperations.Plain)))
+            .OrderByDescending(x => x.IsManual).ThenByDescending(x => x.UserId == Guid.Empty);
+        if (cache.TryGetValue(cacheKey, out TranslationEntry? cached) && cached is not null)
         {
-            TranslationMetrics.Lookup("cache", cached);
-            return cached;
+            // Probe the winning row, not just the previously cached row. Another host may have
+            // published a standard translation without changing the existing private revision.
+            var winner = await eligible.Select(x => new { x.Id, x.Revision }).FirstOrDefaultAsync(ct);
+            if (winner?.Id == cached.Id && winner.Revision == cached.Revision)
+            {
+                TranslationMetrics.Lookup("cache", cached);
+                return cached;
+            }
+            cache.Remove(cacheKey);
+            if (winner is null) return null;
         }
-        var entry = await db.TranslationEntries.AsNoTracking().Where(x => x.IdentityKey == key && (x.UserId == owner || x.UserId == Guid.Empty))
-            .OrderByDescending(x => x.UserId == owner).FirstOrDefaultAsync(ct);
+        var entry = await eligible.FirstOrDefaultAsync(ct);
         if (entry is not null)
         {
             Remember(owner, key, entry);
@@ -38,6 +49,12 @@ public sealed class TranslationStore(AiDbContext db, IMemoryCache cache, IOption
 
     public void Remember(Guid owner, string key, TranslationEntry entry) =>
         cache.Set(CacheKey(owner, key), entry, TimeSpan.FromSeconds(config.Value.CacheSeconds));
+
+    public Task<TranslationEntry?> FindByRequestIdAsync(Guid owner, string requestId, CancellationToken ct) =>
+        db.TranslationEntries.AsNoTracking()
+            .Where(x => x.UserId == owner && x.RequestId == requestId)
+            .OrderByDescending(x => x.CreatedAtUtc)
+            .FirstOrDefaultAsync(ct);
 
     public Task<List<TranslationProviderSettings>> GetProvidersAsync(CancellationToken ct) =>
         db.Set<TranslationProviderSettings>().AsNoTracking().ToListAsync(ct);

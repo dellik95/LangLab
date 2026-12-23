@@ -116,6 +116,9 @@
             }
           }
         </div>
+        @if (plan.monthlyTranslationCharacters > 0) {
+          <p>{{ (plan.requiresQuote ? 'pricing.ownerTranslationQuota' : 'pricing.translationQuota') | t: { count: quotaFormat().format(plan.monthlyTranslationCharacters) } }}</p>
+        }
         @if (plan.monthlyTokensPerAgent > 0) {
           <p class="rounded-xl bg-[var(--color-primary-soft)] p-3 text-sm font-bold text-[var(--color-primary-on-soft)]">
             {{ (plan.requiresQuote ? 'pricing.ownerQuota' : 'pricing.agentQuota') | t: { count: quotaFormat().format(plan.monthlyTokensPerAgent) } }}

@@ -1,11 +1,11 @@
-<ll-card>
+<ll-modal labelledBy="block-ai-gen-title" size="2xl" [busy]="aiBusy()" (dismissed)="store.showAiGenerator.set(false)">
   <div class="space-y-4">
     <div class="flex items-center justify-between gap-2">
-      <h3 class="text-sm font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+      <h3 id="block-ai-gen-title" class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
         <ll-icon name="sparkles" [size]="16" class="text-[var(--color-primary)]" />
         {{ 'studio.aiLessonDrawerTitle' | t }}
       </h3>
-      <ll-button size="sm" variant="ghost" (clicked)="store.showAiGenerator.set(false)">
+      <ll-button size="sm" variant="ghost" [disabled]="aiBusy()" (clicked)="store.showAiGenerator.set(false)">
         <ll-icon name="x" [size]="14" />
       </ll-button>
     </div>
@@ -74,4 +74,4 @@
       </ll-button>
     </div>
   </div>
-</ll-card>
+</ll-modal>

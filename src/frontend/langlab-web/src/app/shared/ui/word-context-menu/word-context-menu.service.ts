@@ -50,13 +50,15 @@ export class WordContextMenuService {
   private readonly selection = inject(WordMenuSelection);
   readonly state = this.selection.state;
 
-  open(next: WordContextMenuState): void {
+  open(next: WordContextMenuState, origin?: Element): void {
     const cleaned = this.cleanWord(next.word);
     if (!cleaned) {
       return;
     }
+    const version = Number(origin?.closest<HTMLElement>('[data-lesson-version]')?.dataset['lessonVersion']);
     this.state.set({
       ...next,
+      lessonVersion: next.lessonId && Number.isSafeInteger(version) && version > 0 ? version : next.lessonVersion,
       word: cleaned,
     });
   }

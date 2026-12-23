@@ -1,0 +1,709 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Clearly distinguish in meaning and conjugate across all 6 persons (including <code>vosotros</code>) the verbs <code>llevar</code> (to wear), <code>ponerse</code> (to put on, irreg. <code>me pongo</code>), and <code>probarse</code> (to try on, <code>o→ue</code>).",
+    "Reliably distinguish <code>la talla</code> (clothing size) from <code>el número</code> (shoe size in Spain) and ask natural questions about the fitting room (<code>el probador</code>).",
+    "Evaluate how clothes and shoes fit using <code>quedar</code> on the <code>gustar</code> model (<code>me queda / me quedan</code>) together with invariable <code>demasiado</code> and agreeing fit adjectives."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Three Clothing Actions: llevar, ponerse & probarse (o→ue)",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-clothes-shopping.webp",
+        "caption": "Trying on clothes at a boutique in Barcelona: separating wearing, putting on, and trying on",
+        "altText": "Racks of colorful clothes inside a modern Spanish boutique"
+      },
+      "notes": [
+        "Spanish cleanly separates three clothing and footwear actions. <code>llevar</code> means 'to wear / have on right now' — it is a regular <code>-ar</code> verb and <strong>NOT</strong> reflexive: <code>Hoy llevo vaqueros y una camisa blanca</code>.",
+        "<code>ponerse</code> means 'to put an item onto your body' (the moment of dressing) — a reflexive verb with the irregular <code>yo</code> form <code>me pongo</code> (<code>Cuando hace frío, me pongo el abrigo</code>). <code>probarse</code> means 'to try on in a store' — a reflexive <strong>o→ue</strong> boot verb, so <code>nosotros</code> and <code>vosotros</code> keep <code>o</code>: <code>me pruebo</code>, but <code>nos probamos</code> and <code>os probáis</code>!",
+        "<strong>Reflexive pronoun placement with modal verbs</strong> (<code>poder, querer, necesitar</code>): the pronoun can sit before the conjugated verb OR attach to the end of the infinitive — both are 100% natural and equivalent: <code>¿Me puedo probar esta falda?</code> = <code>¿Puedo probarme esta falda?</code>, <code>¿Queréis probaros estas botas?</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "llevar (to wear)",
+            "ponerse (to put on)",
+            "probarse (o→ue, to try on)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "llevo",
+              "me pongo (irreg.)",
+              "me pruebo"
+            ],
+            [
+              "tú",
+              "llevas",
+              "te pones",
+              "te pruebas"
+            ],
+            [
+              "él / ella / usted",
+              "lleva",
+              "se pone",
+              "se prueba"
+            ],
+            [
+              "nosotros / nosotras",
+              "llevamos",
+              "nos ponemos",
+              "nos probamos (no stem change!)"
+            ],
+            [
+              "vosotros / vosotras",
+              "lleváis",
+              "os ponéis",
+              "os probáis (no stem change!)"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "llevan",
+              "se ponen",
+              "se prueban"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En verano siempre llevo gafas de sol y una camiseta de algodón.",
+          "In summer I always wear sunglasses and a cotton T-shirt.",
+          "",
+          ""
+        ],
+        [
+          "Hace viento hoy: nos ponemos la chaqueta y la bufanda.",
+          "It is windy today: we put on our jacket and scarf.",
+          "",
+          ""
+        ],
+        [
+          "Perdón, ¿puedo probarme estas zapatillas?",
+          "Excuse me, may I try on these sneakers?",
+          "",
+          ""
+        ],
+        [
+          "¿Os probáis estas botas negras en la tienda?",
+          "Are you all (Spain) trying on these black boots in the shop?",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Check Two Classic Traps: me pongo & os probáis",
+        "body": "In <code>ponerse</code>, the <code>yo</code> form is irregular — <code>me pongo</code> (never <code>*me pono</code>). And in <code>probarse</code>, <code>nos probamos</code> and <code>os probáis</code> sit outside the boot and do <strong>NOT</strong> change <code>o</code> to <code>ue</code>!"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Sizes in Spain: la talla (Clothes) vs. el número (Shoes) & el probador",
+      "notes": [
+        "English uses the single word 'size' for everything, whereas Spain Spanish strictly splits clothing and footwear. <code>la talla</code> is exclusively <strong>CLOTHING</strong> size (<code>talla XS, S, M, L, XL</code> or <code>talla 38, 40, 42</code>), while <code>el número</code> is exclusively <strong>SHOE</strong> size (<code>número 37, 39, 42, 43</code>).",
+        "To state your size in a Spanish shop, use <code>usar</code>, <code>llevar</code>, or <code>tener</code>: <code>Uso la talla M en camisetas, pero tengo el número 42 en zapatos</code>. To ask a clerk for a specific size, say <code>en la talla …</code> or <code>en el número …</code> (also <code>de la talla … / del número …</code>).",
+        "The fitting room is <code>el probador</code> (plural <code>los probadores</code>). Your go-to question in any Spanish store is: <code>Perdón, ¿dónde está el probador?</code> or <code>¿Dónde están los probadores?</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Word / Phrase (ES)",
+            "IPA (es-ES)",
+            "English",
+            "Store Example"
+          ],
+          "rows": [
+            [
+              "la talla",
+              "/la ˈta.ʝa/",
+              "CLOTHING size (S, M, L, 38, 40)",
+              "Uso la talla M. ¿Tienes esta chaqueta en la talla S?"
+            ],
+            [
+              "el número",
+              "/el ˈnu.me.ɾo/",
+              "SHOE size in Spain (37, 39, 42)",
+              "Tengo el número 40. Busco unas botas del número 41."
+            ],
+            [
+              "el probador (los probadores)",
+              "/el pɾo.βaˈðoɾ/",
+              "fitting room (fitting rooms)",
+              "Perdón, ¿dónde está el probador?"
+            ],
+            [
+              "¿Me puedo probar…?",
+              "/me ˈpwe.ðo pɾoˈβaɾ/",
+              "May I try on…?",
+              "¿Me puedo probar este jersey en la talla M?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Normalmente uso la talla M en jerséis y la talla 38 en pantalones.",
+          "I normally wear size M in sweaters and size 38 in trousers.",
+          "",
+          ""
+        ],
+        [
+          "Perdón, ¿tienes estas zapatillas en el número 39?",
+          "Excuse me, do you have these sneakers in size 39?",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "La talla (Clothes) vs. El número (Shoes)",
+        "body": "In Spain, never ask for footwear with <code>talla</code>: for T-shirts, jackets, dresses, and jeans always use <code>la talla</code>, and for shoes, sneakers, and boots always use <code>el número</code>!"
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Evaluating Fit: quedar (Like gustar) & Invariable demasiado",
+      "notes": [
+        "To say how clothes or shoes fit or look on someone, Spanish uses <code>quedar</code> on the exact same grammatical pattern as <code>gustar</code>: the garment (<code>esta chaqueta</code>, <code>estos zapatos</code>) is the subject, and the person is expressed by an indirect object pronoun (<code>me, te, le, nos, os, les</code>). Singular items take <code>queda</code> (<code>Esta falda me queda perfecta</code>), while plural items take <code>quedan</code> (<code>Estos vaqueros me quedan grandes</code>).",
+        "Separate adverbs from adjectives after <code>quedar</code>: adverbs <code>bien</code> (well), <code>mal</code> (badly), <code>fatal</code> (terribly), and colloquial <code>genial</code> (great) are <strong>invariable</strong> (<code>Estos zapatos me quedan bien</code>). By contrast, adjectives <code>grande, pequeño, largo, corto, ancho, estrecho, perfecto</code> <mark>MUST</mark> agree in gender and number with the garment (<code>Esta camisa me queda pequeña</code>, <code>Estas botas me quedan estrechas</code>).",
+        "<strong>The golden rule for <code>demasiado</code> ('too'):</strong> directly before an adjective, <code>demasiado</code> is an adverb and <mark>NEVER</mark> changes — it <mark>ALWAYS</mark> ends in <code>-o</code>! Say <code>Esta falda me queda demasiado corta</code> (<strong>NOT</strong> <code>*demasiada corta</code>!) and <code>Estos zapatos me quedan demasiado grandes</code> (<strong>NOT</strong> <code>*demasiados grandes</code>!).",
+        "Keep the three A1 meanings of <code>quedar</code> separate: <code>Me queda bien esta camisa</code> (fits / suits — <code>gustar</code> pattern), <code>Me quedo en casa</code> (I stay home — reflexive <code>quedarse</code>), and <code>Quedo con Marta a las cinco</code> (I meet up with Marta)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "Pronoun",
+            "+ Singular item (la camisa, el abrigo)",
+            "+ Plural item (los zapatos, las botas)"
+          ],
+          "rows": [
+            [
+              "(A mí)",
+              "me",
+              "queda bien / mal / grande / pequeño(-a)",
+              "quedan bien / mal / grandes / pequeños(-as)"
+            ],
+            [
+              "(A ti)",
+              "te",
+              "queda bien / mal / largo(-a) / corto(-a)",
+              "quedan bien / mal / largos(-as) / cortos(-as)"
+            ],
+            [
+              "(A él / ella / usted / Ana)",
+              "le",
+              "queda bien / mal / ancho(-a) / estrecho(-a)",
+              "quedan bien / mal / anchos(-as) / estrechos(-as)"
+            ],
+            [
+              "(A nosotros / nosotras)",
+              "nos",
+              "queda genial / perfecto(-a)",
+              "quedan genial / perfectos(-as)"
+            ],
+            [
+              "(A vosotros / vosotras)",
+              "os",
+              "queda demasiado grande / pequeño(-a)",
+              "quedan demasiado grandes / pequeños(-as)"
+            ],
+            [
+              "(A ellos / ellas / ustedes)",
+              "les",
+              "queda un poco largo(-a)",
+              "quedan un poco largos(-as)"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Fit Evaluation (ES)",
+            "English",
+            "Agrees with garment?",
+            "Example"
+          ],
+          "rows": [
+            [
+              "bien / mal / genial / fatal",
+              "well / badly / great / terrible",
+              "No (invariable adverbs)",
+              "Estos vaqueros me quedan muy bien."
+            ],
+            [
+              "grande / pequeño(-a)",
+              "big / small",
+              "Yes (gender & number)",
+              "Esta chaqueta me queda pequeña."
+            ],
+            [
+              "largo(-a) / corto(-a)",
+              "long / short",
+              "Yes (gender & number)",
+              "Estos pantalones me quedan largos."
+            ],
+            [
+              "ancho(-a) / estrecho(-a)",
+              "loose / tight",
+              "Yes (gender & number)",
+              "Las botas me quedan estrechas."
+            ],
+            [
+              "perfecto(-a)",
+              "perfect",
+              "Yes (gender & number)",
+              "La falda negra me queda perfecta."
+            ],
+            [
+              "demasiado + adjective",
+              "too + adjective",
+              "demasiado NEVER changes!",
+              "Me queda demasiado corta."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Este abrigo verde te queda muy bien, Elena.",
+          "This green coat looks really good on you, Elena.",
+          "",
+          ""
+        ],
+        [
+          "A mí estos vaqueros me quedan demasiado estrechos.",
+          "These jeans are too tight on me.",
+          "",
+          ""
+        ],
+        [
+          "Esta chaqueta amarilla me queda demasiado pequeña.",
+          "This yellow jacket is too small on me.",
+          "",
+          ""
+        ],
+        [
+          "¿Cómo os quedan las camisetas de la talla L?",
+          "How do the size L T-shirts fit you all (Spain)?",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Check demasiado Before Adjectives",
+        "body": "Before an adjective, <code>demasiado</code> <mark>ALWAYS</mark> ends in <code>-o</code>, while only the fit adjective agrees with the garment: <code>Esta falda me queda demasiado pequeña</code> (f. sg.) and <code>Estos calcetines me quedan demasiado cortos</code> (m. pl.)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 1: In the Fitting Room of a Clothing Boutique (la talla & quedar)",
+      "notes": [
+        "Iryna tries on a wool sweater and a black skirt at a boutique in Barcelona. Track <code>uso la talla M</code>, <code>¿Dónde está el probador?</code>, <code>¿Cómo te quedan?</code>, and the contrast <code>me queda demasiado grande</code> vs <code>me queda perfecta</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dependienta",
+          "target": "¡Hola, buenas tardes! ¿Buscas algo especial?",
+          "translation": "Hi, good afternoon! Are you looking for something special?",
+          "note": "Friendly <code>tú</code> greeting typical in modern Barcelona boutiques."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Hola! Sí, busco un jersey verde de lana y una falda negra. Normalmente uso la talla M.",
+          "translation": "Hi! Yes, I'm looking for a green wool sweater and a black skirt. I normally wear size M.",
+          "note": "<code>usar la talla M</code> — clothing size."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¿Me puedo probar este jersey y esta falda? ¿Dónde está el probador?",
+          "translation": "May I try on this sweater and this skirt? Where is the fitting room?",
+          "note": "Modal <code>poder</code> + reflexive <code>probarse</code> (<code>¿Me puedo probar…?</code> = <code>¿Puedo probarme…?</code>)."
+        },
+        {
+          "speaker": "Dependienta",
+          "target": "Claro, los probadores están allí, al lado de la ventana.",
+          "translation": "Of course, the fitting rooms are over there, next to the window.",
+          "note": "<code>estar</code> for the location of the fitting rooms."
+        },
+        {
+          "speaker": "Dependienta",
+          "target": "¿Cómo te quedan?",
+          "translation": "How do they fit you? (Five minutes later)",
+          "note": "Plural <code>quedan</code> because she is asking about two items together."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Pues el jersey verde me queda demasiado grande. ¿Tienes este jersey en la talla S?",
+          "translation": "Well, the green sweater is too big on me. Do you have this sweater in size S?",
+          "note": "Singular <code>queda</code> + invariable <code>demasiado</code> + <code>grande</code>."
+        },
+        {
+          "speaker": "Dependienta",
+          "target": "Sí, aquí está la talla S. ¿Y la falda negra?",
+          "translation": "Yes, here is size S. And the black skirt?",
+          "note": "Handing over another clothing size (<code>la talla S</code>)."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "La falda negra me queda perfecta, ni larga ni corta. ¡Me encanta!",
+          "translation": "The black skirt fits me perfectly, neither too long nor too short. I love it!",
+          "note": "<code>perfecta, larga, corta</code> all agree in feminine singular with <code>la falda</code>."
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Your Go-To Fitting Room Exchange",
+        "body": "Shop assistants across Spain ask <code>¿Cómo te queda?</code> (singular) or <code>¿Cómo te quedan?</code> (plural). Answer naturally with <code>Me queda perfecto/a</code>, <code>Me queda un poco largo/a</code>, or <code>Me queda demasiado grande / pequeño/a</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue 2: At a Shoe Shop with a Friend (el número & vosotros)",
+      "notes": [
+        "Taras and his Spanish friend Marc try on footwear at a shoe shop, speaking with a clerk who addresses them with Spain's <code>vosotros</code>. Track <code>¿Queréis probaros…?</code>, <code>en el número 43 / 42</code>, <code>¿Cómo os quedan?</code>, and <code>me quedan un poco estrechas</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dependiente",
+          "target": "Buenas tardes, chicos. ¿Queréis probaros algún modelo?",
+          "translation": "Good afternoon, guys. Would you both like to try on any model?",
+          "note": "Spain <code>vosotros</code> address: <code>queréis</code> + reflexive infinitive <code>probaros</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Sí, por favor. Quiero probarme estas botas marrones en el número 43.",
+          "translation": "Yes, please. I want to try on these brown boots in size 43.",
+          "note": "Footwear always uses <code>el número</code> (<code>en el número 43</code>)."
+        },
+        {
+          "speaker": "Marc",
+          "target": "Y yo quiero probarme estas zapatillas blancas en el número 42.",
+          "translation": "And I want to try on these white sneakers in size 42.",
+          "note": "<code>probarme</code> attached to the infinitive after <code>quiero</code>."
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "Aquí tenéis. ¿Cómo os quedan?",
+          "translation": "Here you go. How do they fit you both?",
+          "note": "Indirect object pronoun <code>os</code> (<code>vosotros</code>) + plural <code>quedan</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Las botas marrones me quedan un poco estrechas. ¿Tienes el número 44?",
+          "translation": "The brown boots are a bit tight on me. Do you have size 44?",
+          "note": "Plural <code>quedan</code> + feminine plural <code>estrechas</code> (matching <code>las botas</code>)."
+        },
+        {
+          "speaker": "Marc",
+          "target": "Pues a mí estas zapatillas blancas me quedan genial. ¡Son supercómodas!",
+          "translation": "Well, these white sneakers fit me great! They are super comfortable!",
+          "note": "<code>a mí … me quedan</code> + invariable adverbial <code>genial</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Vosotros in Spanish Shops",
+        "body": "When you shop with a friend or group in Spain, clerks naturally address you with <code>vosotros</code>: <code>¿Queréis probaros algo?</code>, <code>¿Cómo os quedan?</code>. Remember that in the present tense <code>os probáis</code> keeps its stem <code>o</code>!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "llevar",
+      "ponerse (me pongo)",
+      "probarse (me pruebo / os probáis)",
+      "la talla (S, M, L, 38)",
+      "el número (39, 41, 43)",
+      "el probador",
+      "me queda / me quedan",
+      "¿Cómo te queda / quedan?",
+      "demasiado + adjective",
+      "grande / pequeño",
+      "largo / corto",
+      "ancho / estrecho"
+    ],
+    "gaps": [
+      {
+        "prompt": "Hoy hace mucho sol y yo ___ las gafas de sol cuando salgo de casa. (ponerse)",
+        "solution": "me pongo",
+        "accepted": [
+          "me pongo"
+        ],
+        "hint": "Putting sunglasses on (<code>ponerse</code>) has an irregular <code>yo</code> form.",
+        "explanation": "<code>ponerse</code> is reflexive and has the irregular <code>yo</code> form <code>me pongo</code>."
+      },
+      {
+        "prompt": "En el probador, mi hermana ___ un vestido rojo y una falda negra. (probarse)",
+        "solution": "se prueba",
+        "accepted": [
+          "se prueba"
+        ],
+        "hint": "In a fitting room you try clothes on (<code>probarse</code>, <code>o→ue</code> stem change in 3rd sg.).",
+        "explanation": "<code>mi hermana</code> (<code>ella</code>) + reflexive <code>probarse (o→ue)</code> → <code>se prueba</code>."
+      },
+      {
+        "prompt": "¿Vosotros ___ siempre los zapatos en la tienda? (probarse)",
+        "solution": "os probáis",
+        "accepted": [
+          "os probáis"
+        ],
+        "hint": "Recall the boot rule for <code>vosotros</code>: does <code>o→ue</code> change? Don't forget the accent!",
+        "explanation": "In <code>vosotros</code>, <code>probarse</code> keeps its stem <code>o</code> and takes an accent on <code>-áis</code> → <code>os probáis</code>."
+      },
+      {
+        "prompt": "Esta chaqueta verde ___ demasiado estrecha. (a mí / quedar)",
+        "solution": "me queda",
+        "accepted": [
+          "me queda"
+        ],
+        "hint": "<code>esta chaqueta verde</code> is singular, and <code>a mí</code> takes the pronoun <code>me</code>.",
+        "explanation": "<code>a mí</code> takes <code>me</code>, and one singular garment (<code>esta chaqueta</code>) takes singular <code>queda</code>."
+      },
+      {
+        "prompt": "Estas botas marrones le quedan ___ grandes a Sofía. (too)",
+        "solution": "demasiado",
+        "accepted": [
+          "demasiado"
+        ],
+        "hint": "Does 'too' change before an adjective (<code>grandes</code>)?",
+        "explanation": "Before an adjective, <code>demasiado</code> is an adverb and always stays invariable (<code>-o</code>)."
+      },
+      {
+        "prompt": "Los jerséis de la talla M nos ___ perfectos. (quedar)",
+        "solution": "quedan",
+        "accepted": [
+          "quedan"
+        ],
+        "hint": "Check the number of the subject <code>los jerséis</code> (plural).",
+        "explanation": "Plural garments (<code>los jerséis</code>) require the plural form of <code>quedar</code> → <code>quedan</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I am looking for brown boots in size 40.",
+        "solution": "Busco unas botas marrones del número 40.",
+        "accepted": [
+          "Busco unas botas marrones del número 40.",
+          "Busco unas botas marrones en el número 40.",
+          "Busco unas botas marrones del número cuarenta.",
+          "Busco unas botas marrones del número 40"
+        ],
+        "hint": "Spain shoe size always uses <code>el número</code> (<code>de + el = del</code>).",
+        "explanation": "<code>Busco unas botas marrones del número 40.</code> — <code>marrones</code> without tilde and <code>el número</code> for footwear."
+      },
+      {
+        "prompt": "This black skirt is too short on me.",
+        "solution": "Esta falda negra me queda demasiado corta.",
+        "accepted": [
+          "Esta falda negra me queda demasiado corta.",
+          "Esta falda negra me queda demasiado corta"
+        ],
+        "hint": "<code>la falda</code> is feminine singular → <code>queda</code>, invariable <code>demasiado</code>, and agreed <code>corta</code>.",
+        "explanation": "<code>Esta falda negra me queda demasiado corta.</code> — singular <code>queda</code>, invariable <code>demasiado</code>, feminine <code>corta</code>."
+      },
+      {
+        "prompt": "These blue jeans fit you very well!",
+        "solution": "¡Estos vaqueros azules te quedan muy bien!",
+        "accepted": [
+          "¡Estos vaqueros azules te quedan muy bien!",
+          "Estos vaqueros azules te quedan muy bien.",
+          "Estos vaqueros azules te quedan muy bien!"
+        ],
+        "hint": "<code>los vaqueros</code> is masculine plural → <code>estos vaqueros azules</code> + <code>te quedan</code> + invariable <code>muy bien</code>.",
+        "explanation": "<code>Estos vaqueros azules te quedan muy bien.</code> — plural <code>azules</code> and <code>quedan</code> match <code>vaqueros</code>."
+      },
+      {
+        "prompt": "When it is cold, I put on a wool sweater and my gray coat.",
+        "solution": "Cuando hace frío, me pongo un jersey de lana y mi abrigo gris.",
+        "accepted": [
+          "Cuando hace frío, me pongo un jersey de lana y mi abrigo gris.",
+          "Cuando hace frío me pongo un jersey de lana y mi abrigo gris.",
+          "Cuando hace frío, me pongo un jersey de lana y mi abrigo gris"
+        ],
+        "hint": "'To put on' = <code>ponerse</code> (<code>me pongo</code>); material uses <code>de</code> (<code>de lana</code>).",
+        "explanation": "<code>Cuando hace frío, me pongo un jersey de lana y mi abrigo gris.</code> — irregular <code>me pongo</code> + <code>de lana</code>."
+      },
+      {
+        "prompt": "May I try on this green jacket in size M?",
+        "solution": "¿Me puedo probar esta chaqueta verde en la talla M?",
+        "accepted": [
+          "¿Puedo probarme esta chaqueta verde en la talla M?",
+          "¿Me puedo probar esta chaqueta verde de la talla M?",
+          "¿Puedo probarme esta chaqueta verde de la talla M?"
+        ],
+        "hint": "Both <code>¿Me puedo probar…?</code> and <code>¿Puedo probarme…?</code> work; for clothes use <code>la talla</code>!",
+        "explanation": "Both reflexive pronoun positions are correct, and a jacket takes clothing size <code>la talla</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Clothing Verbs & Sizes in Spain",
+      "items": [
+        {
+          "term": "llevar",
+          "meaning": "to wear / have on (regular, NOT reflexive: llevo, lleváis)"
+        },
+        {
+          "term": "ponerse (me pongo)",
+          "meaning": "to put on (reflexive, irregular yo form: me pongo)"
+        },
+        {
+          "term": "probarse (o→ue)",
+          "meaning": "to try on (me pruebo, but nos probamos, os probáis with no stem change!)"
+        },
+        {
+          "term": "¿Me puedo probar…? = ¿Puedo probarme…?",
+          "meaning": "May I try on…? (two equivalent pronoun positions)"
+        },
+        {
+          "term": "la talla (S, M, L, 38) vs el número (39, 41, 43)",
+          "meaning": "CLOTHING size vs SHOE size in Spain"
+        },
+        {
+          "term": "el probador / los probadores",
+          "meaning": "fitting room / fitting rooms"
+        }
+      ]
+    },
+    {
+      "title": "The quedar Pattern & Fit Vocabulary",
+      "items": [
+        {
+          "term": "me / te / le / nos / os / les + queda",
+          "meaning": "fits / suits (for ONE singular garment: la falda me queda…)"
+        },
+        {
+          "term": "me / te / le / nos / os / les + quedan",
+          "meaning": "fit / suit (for PLURAL items: los vaqueros me quedan…)"
+        },
+        {
+          "term": "bien · mal · genial · fatal",
+          "meaning": "invariable fit adverbs"
+        },
+        {
+          "term": "grande / pequeño · largo / corto · ancho / estrecho · perfecto",
+          "meaning": "fit adjectives — MUST agree in gender & number with the garment!"
+        },
+        {
+          "term": "demasiado + adjective",
+          "meaning": "too — ALWAYS invariable -o (demasiado corta, demasiado grandes)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the right word for shoe size in Spain: 'Perdón, ¿tienes estas zapatillas en el ___ 39?'",
+      "options": [
+        "talla",
+        "probador",
+        "tamaño",
+        "número"
+      ],
+      "answer": 3,
+      "why": "In Spain, footwear (<code>zapatillas, zapatos, botas</code>) always uses <code>el número</code>, while <code>la talla</code> is strictly for clothing."
+    },
+    {
+      "prompt": "Choose the grammatically correct sentence with ponerse and probarse:",
+      "options": [
+        "Cuando hace frío me pono el abrigo y nosotros nos pruebamos estos jerséis.",
+        "Cuando hace frío me pongo el abrigo y vosotros os pruebáis estos jerséis.",
+        "Cuando hace frío me pongo el abrigo y vosotros os probáis estos jerséis.",
+        "Cuando hace frío pongo el abrigo y vosotros probáis estos jerséis."
+      ],
+      "answer": 2,
+      "why": "<code>ponerse</code> has the irregular <code>yo</code> form <code>me pongo</code>, and <code>probarse</code> in <code>vosotros</code> keeps its stem <code>o</code> without changing to <code>ue</code>: <code>os probáis</code>."
+    },
+    {
+      "prompt": "Choose the right fit evaluation: 'Esta falda negra me queda ___.'",
+      "options": [
+        "demasiada corta",
+        "demasiado corto",
+        "demasiada corto",
+        "demasiado corta"
+      ],
+      "answer": 3,
+      "why": "Before an adjective, <code>demasiado</code> is always invariable (<code>-o</code>), while the fit adjective agrees with feminine <code>la falda</code> → <code>demasiado corta</code>."
+    },
+    {
+      "prompt": "Choose the grammatically correct sentence about jeans:",
+      "options": [
+        "Estos vaqueros azules me quedan muy bien.",
+        "Estos vaqueros azules me queda muy bien.",
+        "Estos azules vaqueros me quedan muy bien.",
+        "Estos vaqueros azul me quedan muy bien."
+      ],
+      "answer": 0,
+      "why": "<code>estos vaqueros azules</code> is plural, the color follows the noun in plural (<code>azules</code>), and <code>quedar</code> takes the plural form <code>quedan</code>."
+    },
+    {
+      "prompt": "Which verb completes 'Today I am wearing a white shirt and black trousers' accurately?",
+      "options": [
+        "Me llevo una camisa blanca y unos pantalones negros.",
+        "Llevo una camisa blanca y unos pantalones negros.",
+        "Me pruebo una camisa blanca y unos pantalones negros.",
+        "Quedo una camisa blanca y unos pantalones negros."
+      ],
+      "answer": 1,
+      "why": "To describe what someone is already wearing, Spanish uses non-reflexive <code>llevar</code>: <code>Llevo una camisa blanca…</code>"
+    },
+    {
+      "prompt": "A shop clerk in Spain asks two friends 'How do these boots fit you both?'. Choose the accurate sentence:",
+      "options": [
+        "¿Cómo te quedan estas botas?",
+        "¿Cómo os queda estas botas?",
+        "¿Cómo os quedan estas botas?",
+        "¿Cómo nos quedan estas botas?"
+      ],
+      "answer": 2,
+      "why": "Addressing two friends in Spain uses <code>vosotros</code> (pronoun <code>os</code>), and plural subject <code>estas botas</code> requires <code>quedan</code>."
+    },
+    {
+      "prompt": "Which pair of modal sentences with poder and probarse are BOTH correct?",
+      "options": [
+        "¿Me puedo probar…? and ¿Puedo probarme…?",
+        "¿Puedo me probar…? and ¿Probarme puedo…?",
+        "¿Me puedo probarme…? and ¿Puedo probar…?",
+        "¿Te puedo probar…? and ¿Puedo probarse…?"
+      ],
+      "answer": 0,
+      "why": "The reflexive pronoun goes either before the conjugated modal verb (<code>¿Me puedo probar…?</code>) or attached to the infinitive (<code>¿Puedo probarme…?</code>), never doubled."
+    }
+  ],
+  "mission": {
+    "title": "Trying On Clothes & Shoes in Barcelona",
+    "prompt": "Write a cohesive paragraph (6–8 sentences) and read it aloud: describe what you are wearing today (<code>llevar</code>), what you put on in cold or hot weather (<code>ponerse</code>), state your clothing size (<code>la talla</code>) and shoe size (<code>el número</code>), and narrate trying on two items — one that fits poorly (using <code>demasiado</code>) and one that fits perfectly.",
+    "criteria": [
+      "Accurately uses all three verbs: non-reflexive llevar, ponerse (me pongo), and probarse (me pruebo or ¿puedo probarme…?).",
+      "Clearly distinguishes la talla (clothing size) from el número (shoe size).",
+      "Evaluates the fit of at least two items with quedar (queda/quedan) — one using invariable demasiado + agreeing adjective (e.g., me queda demasiado grande) and one positive fit evaluation (me queda perfecto/a or me quedan muy bien)."
+    ]
+  }
+}

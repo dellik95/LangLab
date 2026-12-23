@@ -1,0 +1,675 @@
+{
+  "place": "Córdoba, España",
+  "heroImage": "/images/cities/cordoba.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Accurately pronounce Spain's <code>C / Z / QU</code> pattern: interdental <code>/θ/</code> in <code>ce, ci, za, zo, zu, -z</code> vs. crisp <code>/k/</code> in <code>ca, co, cu, que, qui</code> with silent <code>u</code>.",
+    "Clearly distinguish soft <code>G</code> (<code>/g/</code>: <code>ga, go, gu, gue, gui</code>), strong <code>G / J</code> (<code>/x/</code>: <code>ge, gi, ja–ju</code>), and the diaeresis <code>ü</code> (<code>güe, güi</code>).",
+    "Apply the rules for silent <code>H</code>, identical bilabial <code>B / V</code>, and digraphs/letters <code>CH</code>, <code>LL / Y</code>, <code>R / RR</code>, and <code>X</code>.",
+    "Read authentic Spanish tapas-bar menus and street signs aloud with confident European Spanish consonant pronunciation."
+  ],
+  "blocks": [
+    {
+      "kind": "pronunciation",
+      "title": "Position-Dependent Consonants in Spain: C / Z / QU & G / J / GU / GÜ",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-tapas-bar.webp",
+        "caption": "Chalkboards and menus at Spanish tapas bars are the ideal playground for consonant reading rules",
+        "altText": "Spanish tapas bar counter with traditional dishes and chalkboard signs"
+      },
+      "notes": [
+        "Most Spanish consonants have one steady, predictable sound (<code>f, l, m, n, ñ, p, s, t</code>). However, a compact group of letters (<code>c, z, q, g, j</code>) changes pronunciation depending on the following vowel. These rules are remarkably systematic: once mastered, you can read signs, menus, and new words accurately on sight across Spain.",
+        "<strong>Group 1 — C, Z, and QU (Spain's <code>distinción</code>):</strong> in standard European Spanish, <code>c</code> before <code>e, i</code> (<code>ce, ci</code>) and <code>z</code> before <code>a, o, u</code> or at the end of a word (<code>za, zo, zu, -z</code>) produce a voiceless interdental <code>/θ/</code> — place your tongue tip lightly between your teeth, just like <em>th</em> in <em>think</em>: <code>cine</code> <code>/ˈθine/</code>, <code>zapato</code> <code>/θaˈpato/</code>, <code>zumo</code> <code>/ˈθumo/</code>, <code>lápiz</code> <code>/ˈlapiθ/</code>. Meanwhile, <code>c</code> before <code>a, o, u</code> or a consonant (<code>ca, co, cu</code>) and <code>qu</code> before <code>e, i</code> (<code>que, qui</code>) always produce a crisp, unaspirated <code>/k/</code>: <code>casa</code> <code>/ˈkasa/</code>, <code>coche</code> <code>/ˈkotʃe/</code>, <code>queso</code> <code>/ˈkeso/</code>. In <code>que</code> and <code>qui</code>, the <code>u</code> is <mark>ALWAYS</mark> silent!",
+        "<strong>Group 2 — G, J, GU, and GÜ:</strong> soft <code>g</code> (<em>sonido suave</em> <code>/g/</code>, like hard English <em>g</em> in <em>go</em>) occurs in <code>ga, go, gu</code> (<code>gato, goma, gusto</code>) and <code>gue, gui</code> (<code>guitarra</code> <code>/ɡiˈtara/</code>, <code>guerra</code> <code>/ˈɡera/</code>) — here the <code>u</code> is silent and exists only to keep <code>/g/</code> soft before <code>e/i</code>. When two dots — the diaeresis (<code>ü</code>, <code>diéresis</code>) — appear in <code>güe, güi</code>, the <code>u</code> <mark>MUST</mark> be pronounced (<code>/ɡwe, ɡwi/</code>): <code>pingüino</code> <code>/piŋˈɡwino/</code>, <code>bilingüe</code> <code>/biˈliŋɡwe/</code>. By contrast, strong <code>/x/</code> (raspy like Scottish <em>loch</em> or German <em>Bach</em>) is always produced by <code>ge, gi</code> (<code>gente</code> <code>/ˈxente/</code>, <code>gimnasio</code> <code>/ximˈnasjo/</code>) and <code>j</code> before every vowel (<code>jamón</code> <code>/xaˈmon/</code>, <code>jueves</code> <code>/ˈxwebes/</code>).",
+        "<em>Regional note:</em> across Latin America, the Canary Islands, and parts of Andalusia, speakers use <code>seseo</code>, pronouncing <code>ce, ci</code>, and <code>z</code> as <code>/s/</code> instead of <code>/θ/</code>. In central and northern Spain (Madrid, Barcelona, Valencia, Salamanca), <code>distinción</code> (<code>/θ/</code>) is the standard. Avoid the top English-speaker traps: never pronounce <code>u</code> in <code>queso</code> ('kweh-so') or <code>guitarra</code> ('gwee-ta-rra'), and never pronounce <code>ge/gi</code> or <code>j</code> like English <em>j</em> (<code>/dʒ/</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Sound (IPA)",
+            "C / Z / QU Pattern",
+            "Examples (Spain)",
+            "Key Rule"
+          ],
+          "rows": [
+            [
+              "/θ/ (like 'th' in 'think')",
+              "za, zo, zu, -z · ce, ci",
+              "zapato, zumo, lápiz · cine, centro",
+              "Spain's distinción"
+            ],
+            [
+              "/k/ (unaspirated 'k')",
+              "ca, co, cu · que, qui",
+              "casa, coche, cultura · queso, quiosco",
+              "u is SILENT in que, qui!"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        },
+        {
+          "headers": [
+            "Sound (IPA)",
+            "G / J / GU / GÜ Pattern",
+            "Examples (Spain)",
+            "Key Rule"
+          ],
+          "rows": [
+            [
+              "/g/ (hard 'g' in 'go')",
+              "ga, go, gu · gue, gui",
+              "gato, goma, gusto · guitarra, guerra",
+              "u is SILENT in gue, gui!"
+            ],
+            [
+              "/ɡw/ ('gw')",
+              "güe, güi",
+              "pingüino, bilingüe",
+              "Diaeresis ü = pronounce u!"
+            ],
+            [
+              "/x/ (strong raspy 'h')",
+              "ge, gi · ja, je, ji, jo, ju",
+              "gente, gimnasio · jamón, jueves",
+              "Strong sound (sonido fuerte)"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "zumo",
+          "juice (Spain standard, interdental /θ/)",
+          "",
+          "/ˈθumo/"
+        ],
+        [
+          "cine",
+          "cinema (ci produces interdental /θ/)",
+          "",
+          "/ˈθine/"
+        ],
+        [
+          "queso",
+          "cheese (u in que is completely silent!)",
+          "",
+          "/ˈkeso/"
+        ],
+        [
+          "guitarra",
+          "guitar (soft /g/, silent u, trilled rr)",
+          "",
+          "/ɡiˈtara/"
+        ],
+        [
+          "pingüino",
+          "penguin (diaeresis ü makes u pronounced)",
+          "",
+          "/piŋˈɡwino/"
+        ],
+        [
+          "gente / jamón",
+          "people / cured ham (ge and j always give strong /x/)",
+          "",
+          "/ˈxente/ · /xaˈmon/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Anchor Pair: gato vs gente",
+        "body": "Never mix up soft <code>g</code> and strong <code>g</code>: <code>ga, go, gu, gue, gui</code> produce soft <code>/g/</code> (<code>gato, guitarra</code>), whereas <code>ge</code> and <code>gi</code> produce strong raspy <code>/x/</code> (<code>gente, gimnasio</code>) — just like <code>j</code>. The <code>u</code> after <code>g</code> or <code>q</code> before <code>e/i</code> is always silent unless marked with two dots (<code>ü</code>)."
+      }
+    },
+    {
+      "kind": "pronunciation",
+      "title": "Silent H, Identical B / V & Digraphs CH, LL / Y, R / RR, X",
+      "notes": [
+        "<strong>Silent <code>H</code> (<code>hache muda</code>):</strong> the letter <code>h</code> is <mark>ALWAYS</mark> 100% silent at the beginning or inside a word (unless paired with <code>c</code> in the digraph <code>ch</code>). Never breathe out an English <em>h</em> in <code>hola</code> (<code>/ˈola/</code>), <code>hotel</code> (<code>/oˈtel/</code>), <code>hora</code> (<code>/ˈoɾa/</code>), or <code>hospital</code> (<code>/ospiˈtal/</code>).",
+        "<strong>Identical <code>B</code> and <code>V</code>:</strong> in Spanish, <code>b</code> and <code>v</code> are pronounced 100% identically as a bilabial <code>/b/</code> — crisp <code>[b]</code> after a pause or <code>m/n</code>, and soft <code>[β]</code> with lips barely touching between vowels. Never bite your lower lip like English <em>v</em>! That means <code>vino</code> (<code>/ˈbino/</code>) and <code>bien</code> (<code>/ˈbjen/</code>) start with the exact same sound.",
+        "<strong>Digraphs <code>CH</code> and <code>LL / Y</code>:</strong> the digraph <code>ch</code> is always crisp <code>/tʃ/</code> (like <em>ch</em> in <em>chair</em>): <code>coche</code> <code>/ˈkotʃe/</code>, <code>chico</code> <code>/ˈtʃiko/</code>, <code>leche</code> <code>/ˈletʃe/</code>. In modern Spain, <code>ll</code> and consonantal <code>y</code> usually sound identical (<code>yeísmo</code>) as a soft palatal <code>/ʝ/</code> (like a firm English <em>y</em> in <em>yes</em>): <code>calle</code> <code>/ˈkaʝe/</code>, <code>playa</code> <code>/ˈplaʝa/</code>. Standalone <code>y</code> ('and') and word-final <code>y</code> (<code>hoy</code>) are pronounced as the vowel <code>/i/</code>.",
+        "<strong>Minimal pair <code>R / RR</code> and letter <code>X</code>:</strong> single <code>r</code> vs. double <code>rr</code> distinguishes meaning: <code>pero</code> ('but', <code>/ˈpeɾo/</code> — a single quick tap <code>/ɾ/</code>, like the <em>tt</em> in American English <em>butter</em>) vs. <code>perro</code> ('dog', <code>/ˈpero/</code> — a strong rolled trill <code>/r/</code>). Use the rolled <code>/r/</code> for double <code>rr</code> between vowels (<code>perro, guitarra</code>), initial <code>r</code> (<code>radio</code> <code>/ˈradjo/</code>), and single <code>r</code> after <code>l, n, s</code> (<code>Enrique</code>). The letter <code>x</code> is normally <code>/ks/</code> (<code>taxi, examen</code>), with the historic exception of <code>México</code> (<code>/ˈmexiko/</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Single Letter",
+            "Sound (IPA)",
+            "Examples",
+            "Memory Cue"
+          ],
+          "rows": [
+            [
+              "h (except ch)",
+              "Ø (silent)",
+              "hola, hotel, hora, hospital",
+              "100% silent!"
+            ],
+            [
+              "b and v",
+              "/b/ ([b] / [β])",
+              "bar, vino, móvil, bien",
+              "Pronounced identically (both lips, never teeth!)"
+            ],
+            [
+              "x",
+              "/ks/",
+              "taxi, examen",
+              "Exception: México (/ˈmexiko/)"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        },
+        {
+          "headers": [
+            "Digraph / R Sound",
+            "Sound (IPA)",
+            "Examples",
+            "Memory Cue"
+          ],
+          "rows": [
+            [
+              "ch",
+              "/tʃ/ ('ch')",
+              "coche, chico, noche, leche",
+              "Always like 'ch' in 'chair'"
+            ],
+            [
+              "ll, y (before vowel)",
+              "/ʝ/ (firm 'y')",
+              "calle, lluvia, playa",
+              "Modern yeísmo; standalone y = /i/"
+            ],
+            [
+              "r (between vowels)",
+              "/ɾ/ (single tap)",
+              "pero, hora, naranja",
+              "Quick tap like 'tt' in 'butter'"
+            ],
+            [
+              "rr · initial r- · after l/n/s",
+              "/r/ (rolled trill)",
+              "perro, guitarra, radio",
+              "Strong rolled trill"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "hotel / hospital",
+          "hotel / hospital (h is 100% silent)",
+          "",
+          "/oˈtel/ · /ospiˈtal/"
+        ],
+        [
+          "vino / bien",
+          "wine / well (v sounds identical to b)",
+          "",
+          "/ˈbino/ · /ˈbjen/"
+        ],
+        [
+          "coche / leche",
+          "car / milk (ch = /tʃ/)",
+          "",
+          "/ˈkotʃe/ · /ˈletʃe/"
+        ],
+        [
+          "calle / playa",
+          "street / beach (ll and y = /ʝ/)",
+          "",
+          "/ˈkaʝe/ · /ˈplaʝa/"
+        ],
+        [
+          "pero / perro",
+          "but / dog (single tap /ɾ/ vs rolled /r/)",
+          "",
+          "/ˈpeɾo/ · /ˈpero/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Your English-Speaker Advantage",
+        "body": "Spain's interdental <code>/θ/</code> (<code>cine, zumo</code>) is effortless for English speakers — it is the exact <em>th</em> sound of <em>think</em>! Focus extra attention on keeping <code>h</code> completely silent, keeping <code>b/v</code> identical, tapping vs. rolling <code>r/rr</code>, and making <code>ge/gi/j</code> raspy (<code>/x/</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Anchor Words for Consonant Practice",
+      "notes": [
+        "These 12 anchor words cover every tricky Spanish consonant pattern. Read both tables aloud, paying close attention to each highlighted sound.",
+        "Table 1 drills position-dependent letters (<code>c/z/qu</code> and <code>g/j/gu/gü</code>); Table 2 drills silent <code>h</code>, identical <code>b/v</code>, and digraphs."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Word (ES)",
+            "English (EN)",
+            "IPA",
+            "Target Rule"
+          ],
+          "rows": [
+            [
+              "cine",
+              "cinema",
+              "/ˈθine/",
+              "ci → interdental /θ/"
+            ],
+            [
+              "zumo",
+              "juice (Spain)",
+              "/ˈθumo/",
+              "z → interdental /θ/"
+            ],
+            [
+              "queso",
+              "cheese",
+              "/ˈkeso/",
+              "qu → /k/, silent u"
+            ],
+            [
+              "guitarra",
+              "guitar",
+              "/ɡiˈtara/",
+              "gui → /ɡi/ (silent u), rr → /r/"
+            ],
+            [
+              "pingüino",
+              "penguin",
+              "/piŋˈɡwino/",
+              "diaeresis ü → u pronounced (/ɡwi/)"
+            ],
+            [
+              "gente · jamón",
+              "people · cured ham",
+              "/ˈxente/ · /xaˈmon/",
+              "ge and j → strong /x/"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        },
+        {
+          "headers": [
+            "Word (ES)",
+            "English (EN)",
+            "IPA",
+            "Target Rule"
+          ],
+          "rows": [
+            [
+              "hotel · hospital",
+              "hotel · hospital",
+              "/oˈtel/ · /ospiˈtal/",
+              "h is 100% silent"
+            ],
+            [
+              "vino · móvil",
+              "wine · mobile phone",
+              "/ˈbino/ · /ˈmobil/",
+              "v sounds identical to b (/b/)"
+            ],
+            [
+              "coche · leche",
+              "car · milk",
+              "/ˈkotʃe/ · /ˈletʃe/",
+              "ch → crisp /tʃ/"
+            ],
+            [
+              "calle · playa",
+              "street · beach",
+              "/ˈkaʝe/ · /ˈplaʝa/",
+              "ll and y → soft /ʝ/"
+            ],
+            [
+              "pero · perro",
+              "but · dog",
+              "/ˈpeɾo/ · /ˈpero/",
+              "r (/ɾ/ tap) vs rr (/r/ trill)"
+            ],
+            [
+              "taxi · naranja",
+              "taxi · orange",
+              "/ˈtaksi/ · /naˈɾaŋxa/",
+              "x → /ks/ · r (/ɾ/) + j (/x/)"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Minimal-Pair Self-Check",
+        "body": "Say these three contrast pairs aloud in a row: <code>gato</code> (<code>/g/</code>) — <code>gente</code> (<code>/x/</code>), <code>guitarra</code> (silent <code>u</code>) — <code>pingüino</code> (pronounced <code>ü</code>), and <code>pero</code> (tap <code>/ɾ/</code>) — <code>perro</code> (trill <code>/r/</code>). Clear contrast means you have mastered the rules!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Tapas Bar Chalkboard & a Walk Down Calle Mayor",
+      "notes": [
+        "Read aloud this short bar exchange on <em>Calle Mayor</em> in Madrid alongside a street sign. Focus purely on consonant pronunciation — zero untaught verb forms appear here.",
+        "Track each target consonant: <code>Central</code> (<code>/θ/</code>), <code>Calle</code> (<code>/ʝ/</code>), <code>leche</code> (<code>/tʃ/</code>), <code>zumo de naranja</code> (<code>/θ/</code> + <code>/ɾ/</code> + <code>/x/</code>), <code>queso</code> (silent <code>u</code>), <code>vino</code> (<code>/b/</code>), and <code>hotel</code> (silent <code>h</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Bar Board",
+          "target": "BAR CENTRAL — CALLE MAYOR. Café con leche · Zumo de naranja · Jamón y queso · Vino.",
+          "translation": "BAR CENTRAL — MAYOR STREET. Coffee with milk · Orange juice · Cured ham and cheese · Wine.",
+          "note": "<code>Central</code> (<code>/θenˈtɾal/</code>), <code>Calle</code> (<code>/ˈkaʝe/</code>), <code>leche</code> (<code>/ˈletʃe/</code>), <code>vino</code> (<code>/ˈbino/</code>)."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Hola. Café con leche, zumo de naranja, jamón y queso.",
+          "translation": "Hello. Coffee with milk, orange juice, cured ham and cheese.",
+          "note": "Silent <code>h</code> in <code>Hola</code>; interdental <code>/θ/</code> in <code>zumo</code>; strong <code>/x/</code> in <code>naranja</code> and <code>jamón</code>."
+        },
+        {
+          "speaker": "Cliente",
+          "target": "Zumo de naranja, por favor.",
+          "translation": "Orange juice, please.",
+          "note": "<code>naranja</code> (<code>/naˈɾaŋxa/</code>): single tap <code>r</code> (<code>/ɾ/</code>) and strong <code>j</code> (<code>/x/</code>)."
+        },
+        {
+          "speaker": "Cliente",
+          "target": "Y jamón y queso, por favor.",
+          "translation": "And ham and cheese, please.",
+          "note": "Standalone <code>y</code> is pronounced as vowel <code>/i/</code>; in <code>queso</code>, <code>u</code> is silent (<code>/ˈkeso/</code>)."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Muy bien. Gracias.",
+          "translation": "Very good. Thank you.",
+          "note": "Final <code>y</code> in <code>muy</code> = <code>/i/</code>; <code>ci</code> in <code>gracias</code> = interdental <code>/θj/</code>."
+        },
+        {
+          "speaker": "Street Sign",
+          "target": "HOTEL SOL · CINE IDEAL · GIMNASIO PLAYA · TAXI",
+          "translation": "HOTEL SOL · CINE IDEAL · PLAYA GYM · TAXI",
+          "note": "Silent <code>h</code> (<code>hotel</code>), <code>ci</code> = <code>/θ/</code> vs. <code>gi</code> = <code>/x/</code>, <code>y</code> = <code>/ʝ/</code> (<code>playa</code>), <code>x</code> = <code>/ks/</code> (<code>taxi</code>)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Spain Vocabulary: zumo & coche",
+        "body": "Across Spain, orange juice on every menu is <code>zumo de naranja</code> (rather than Latin American <code>jugo</code>), and a car is <code>coche</code> (rather than <code>carro</code> or <code>auto</code>) — ideal everyday staples for practicing <code>/θ/</code> and <code>/tʃ/</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "cine",
+      "zumo",
+      "queso",
+      "guitarra",
+      "pingüino",
+      "gente",
+      "jamón",
+      "hotel",
+      "calle",
+      "perro"
+    ],
+    "gaps": [
+      {
+        "prompt": "Write 'penguin' with the mandatory diaeresis so the u is pronounced: El ___",
+        "solution": "pingüino",
+        "hint": "Add two dots (<code>ü</code>) over the <code>u</code> in <code>gui</code>.",
+        "explanation": "Without the diaeresis, <code>u</code> in <code>gui</code> would be silent. The two dots in <code>pingüino</code> (<code>/piŋˈɡwino/</code>) tell you to pronounce <code>u</code>."
+      },
+      {
+        "prompt": "Write 'cheese' (pronounced /ˈkeso/, with a silent u after q): El ___",
+        "solution": "queso",
+        "hint": "The <code>/k/</code> sound before <code>e</code> is spelled <code>que</code> (with silent <code>u</code>).",
+        "explanation": "Before <code>e</code>, <code>/k/</code> is always spelled <code>qu</code> with silent <code>u</code>: <code>queso</code> (<code>/ˈkeso/</code>)."
+      },
+      {
+        "prompt": "Write 'dog' (with double rolled rr, contrasting with pero 'but'): El ___",
+        "solution": "perro",
+        "hint": "A strong rolled <code>/r/</code> between vowels is always spelled <code>rr</code>.",
+        "explanation": "Minimal pair: <code>pero</code> ('but', single tap <code>/ɾ/</code>) vs. <code>perro</code> ('dog', rolled trill <code>/r/</code>)."
+      },
+      {
+        "prompt": "Write 'hotel' (pronounced /oˈtel/, starting with a silent letter): El ___",
+        "solution": "hotel",
+        "hint": "Spanish <code>h</code> (<code>hache muda</code>) is written at the start even though it makes no sound.",
+        "explanation": "<code>hotel</code> begins with silent <code>h</code> and is pronounced <code>/oˈtel/</code>."
+      },
+      {
+        "prompt": "Write Spain's word for 'juice' (starting with interdental z /θ/): El ___",
+        "solution": "zumo",
+        "hint": "In Spain, 'juice' begins with <code>z</code> before <code>u</code> (<code>zu-</code>).",
+        "explanation": "In Spain, 'juice' is <code>zumo</code> (<code>/ˈθumo/</code>), with interdental <code>z</code>."
+      },
+      {
+        "prompt": "Write 'guitar' (soft g + silent u + double rr): La ___",
+        "solution": "guitarra",
+        "hint": "Soft <code>/g/</code> before <code>i</code> needs silent <code>u</code> (<code>gui-</code>), followed by double <code>rr</code>.",
+        "explanation": "<code>guitarra</code> (<code>/ɡiˈtara/</code>) combines two rules: silent <code>u</code> in <code>gui</code> and rolled <code>rr</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Cured ham and cheese",
+        "solution": "Jamón y queso",
+        "accepted": [
+          "jamón y queso",
+          "Jamón y queso."
+        ],
+        "hint": "Strong <code>j</code> in <code>jamón</code>, connector <code>y</code>, and silent <code>u</code> in <code>queso</code>.",
+        "explanation": "<code>Jamón y queso</code> (<code>/xaˈmon i ˈkeso/</code>) combines strong <code>j</code> (<code>/x/</code>), vowel <code>y</code> (<code>/i/</code>), and silent <code>u</code> in <code>que</code>."
+      },
+      {
+        "prompt": "Guitar and penguin",
+        "solution": "Guitarra y pingüino",
+        "accepted": [
+          "guitarra y pingüino",
+          "Guitarra y pingüino."
+        ],
+        "hint": "Silent <code>u</code> + double <code>rr</code> in <code>guitarra</code>, and pronounced <code>ü</code> in <code>pingüino</code>.",
+        "explanation": "A classic contrast pair: silent <code>u</code> in <code>guitarra</code> (<code>/ɡiˈtara/</code>) vs. pronounced <code>ü</code> in <code>pingüino</code> (<code>/piŋˈɡwino/</code>)."
+      },
+      {
+        "prompt": "Cinema and gym",
+        "solution": "Cine y gimnasio",
+        "accepted": [
+          "cine y gimnasio",
+          "Cine y gimnasio."
+        ],
+        "hint": "Interdental <code>ci</code> in <code>cine</code> vs. strong <code>gi</code> in <code>gimnasio</code>.",
+        "explanation": "<code>Cine y gimnasio</code> (<code>/ˈθine i ximˈnasjo/</code>) contrasts <code>ci</code> (<code>/θ/</code>) with <code>gi</code> (<code>/x/</code>)."
+      },
+      {
+        "prompt": "Orange juice, please.",
+        "solution": "Zumo de naranja, por favor.",
+        "accepted": [
+          "Zumo de naranja, por favor",
+          "zumo de naranja, por favor."
+        ],
+        "hint": "Spain's <code>zumo</code> + <code>de naranja</code> (<code>r</code> and <code>j</code>) + <code>por favor</code>.",
+        "explanation": "<code>Zumo de naranja, por favor.</code> drills interdental <code>z</code> (<code>/θ/</code>), single tap <code>r</code> (<code>/ɾ/</code>), strong <code>j</code> (<code>/x/</code>), and bilabial <code>v</code>."
+      },
+      {
+        "prompt": "Street and beach",
+        "solution": "Calle y playa",
+        "accepted": [
+          "calle y playa",
+          "Calle y playa."
+        ],
+        "hint": "Digraph <code>ll</code> in <code>calle</code> and consonantal <code>y</code> in <code>playa</code>.",
+        "explanation": "Under modern <code>yeísmo</code>, both <code>ll</code> in <code>calle</code> and <code>y</code> in <code>playa</code> sound like <code>/ʝ/</code>, while standalone <code>y</code> sounds like <code>/i/</code>."
+      },
+      {
+        "prompt": "Hotel and car",
+        "solution": "Hotel y coche",
+        "accepted": [
+          "hotel y coche",
+          "Hotel y coche."
+        ],
+        "hint": "Silent <code>h</code> in <code>hotel</code> and Spain's word <code>coche</code> with digraph <code>ch</code>.",
+        "explanation": "<code>Hotel y coche</code> (<code>/oˈtel i ˈkotʃe/</code>) combines silent <code>h</code>, <code>co</code> = <code>/k/</code>, and <code>ch</code> = <code>/tʃ/</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "C / Z / QU & G / J / GU / GÜ (Spain Standard)",
+      "items": [
+        {
+          "term": "ce, ci · za, zo, zu, -z → /θ/",
+          "meaning": "interdental 'th': cine, centro, zapato, zumo, lápiz"
+        },
+        {
+          "term": "ca, co, cu · que, qui → /k/",
+          "meaning": "crisp 'k' (u in que/qui is silent): casa, coche, queso"
+        },
+        {
+          "term": "ga, go, gu · gue, gui → /g/",
+          "meaning": "soft 'g' (u in gue/gui is silent): gato, guitarra, guerra"
+        },
+        {
+          "term": "güe, güi → /ɡwe, ɡwi/",
+          "meaning": "diaeresis ü makes u pronounced: pingüino, bilingüe"
+        },
+        {
+          "term": "ge, gi · ja, je, ji, jo, ju → /x/",
+          "meaning": "strong raspy 'h': gente, gimnasio, jamón, jueves"
+        }
+      ]
+    },
+    {
+      "title": "Silent H, B / V, Digraphs & R / RR Minimal Pair",
+      "items": [
+        {
+          "term": "h (hache muda) → Ø",
+          "meaning": "always silent (except ch): hola, hotel, hora, hospital"
+        },
+        {
+          "term": "b and v → /b/ ([b] / [β])",
+          "meaning": "100% identical bilabial sound: bar, vino, móvil, bien"
+        },
+        {
+          "term": "ch → /tʃ/",
+          "meaning": "crisp 'ch': coche, chico, noche, leche"
+        },
+        {
+          "term": "ll, y (before vowel) → /ʝ/",
+          "meaning": "yeísmo (calle, playa); standalone y / hoy → /i/"
+        },
+        {
+          "term": "pero (/ˈpeɾo/) vs perro (/ˈpero/)",
+          "meaning": "but (single tap /ɾ/) vs dog (rolled trill /r/)"
+        },
+        {
+          "term": "x → /ks/ (exception: México /ˈmexiko/)",
+          "meaning": "taxi, examen"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "How is the letter z in zumo pronounced in standard European Spanish (Spain)?",
+      "options": [
+        "Voiced /z/ (like 'zoo')",
+        "Voiceless interdental /θ/ (like 'th' in 'think')",
+        "Crisp /k/",
+        "Completely silent"
+      ],
+      "answer": 1,
+      "why": "Under Spain's <code>distinción</code>, <code>z</code> (and <code>c</code> before <code>e/i</code>) always produces voiceless interdental <code>/θ/</code>: <code>zumo</code> = <code>/ˈθumo/</code>."
+    },
+    {
+      "prompt": "What sound does the letter g make in gente?",
+      "options": [
+        "Soft /g/, as in gato",
+        "English /dʒ/, as in 'gentle'",
+        "Strong raspy /x/ (like 'ch' in Scottish 'loch')",
+        "Crisp /k/"
+      ],
+      "answer": 2,
+      "why": "Before <code>e</code> or <code>i</code> (<code>ge, gi</code>), <code>g</code> always produces the strong raspy <code>/x/</code> sound (<code>gente</code> = <code>/ˈxente/</code>), identical to <code>j</code>."
+    },
+    {
+      "prompt": "How is the letter u pronounced in guitarra?",
+      "options": [
+        "Pronounced /u/ ('goo-ee-ta-rra')",
+        "Pronounced /w/ ('gwee-ta-rra')",
+        "Completely silent (/ɡiˈtara/)",
+        "Pronounced /o/"
+      ],
+      "answer": 2,
+      "why": "In <code>gue</code> and <code>gui</code> without two dots, the <code>u</code> is silent — its sole job is to keep <code>g</code> soft (<code>/g/</code>) before <code>e</code> or <code>i</code>."
+    },
+    {
+      "prompt": "What is the role of the two dots (diaeresis ü) in pingüino?",
+      "options": [
+        "They show that u is silent, as in guitarra",
+        "They signal that u must be pronounced as /w/ (/piŋˈɡwino/)",
+        "They turn g into strong /x/",
+        "They double the n sound"
+      ],
+      "answer": 1,
+      "why": "The diaeresis (<code>ü</code>) in <code>güe</code> and <code>güi</code> explicitly tells you to pronounce the <code>u</code>: <code>pingüino</code> = <code>/piŋˈɡwino/</code>."
+    },
+    {
+      "prompt": "How is the initial h in hospital pronounced in Spanish?",
+      "options": [
+        "As strong /x/",
+        "As English /h/",
+        "Completely silent (/ospiˈtal/)",
+        "As /tʃ/"
+      ],
+      "answer": 2,
+      "why": "By the <code>hache muda</code> rule, Spanish <code>h</code> is always 100% silent on its own (except in the digraph <code>ch</code>)."
+    },
+    {
+      "prompt": "How is the letter v in vino pronounced in standard Spanish?",
+      "options": [
+        "As English labiodental /v/ (like 'vine')",
+        "As the exact same bilabial /b/ sound as the letter b (/ˈbino/)",
+        "As /f/",
+        "As /w/"
+      ],
+      "answer": 1,
+      "why": "In Spanish, <code>b</code> and <code>v</code> share the exact same bilabial <code>/b/</code> sound; standard Spanish has no English labiodental <code>/v/</code>."
+    },
+    {
+      "prompt": "What is the pronunciation difference between pero ('but') and perro ('dog')?",
+      "options": [
+        "pero uses a single quick tap /ɾ/, while perro uses a strong rolled trill /r/",
+        "Both words are pronounced identically",
+        "The r in pero is silent, while rr sounds like /l/",
+        "The e in perro is not pronounced"
+      ],
+      "answer": 0,
+      "why": "Between vowels, single <code>r</code> is a quick single tap (<code>/ɾ/</code>) while double <code>rr</code> is a rolled trill (<code>/r/</code>), changing word meaning."
+    }
+  ],
+  "mission": {
+    "title": "Consonant Voice Check: 5 Signs & a Tapas Bar Order",
+    "prompt": "<p>Read aloud and record yourself saying these 5 lines using Spain's standard consonant rules:</p><ol><li><code>Hola · Hotel Sol · Hospital</code> (100% silent <code>h</code>)</li><li><code>Bar Central · Calle Mayor · Cine Ideal</code> (<code>/θ/</code> in <code>Central/Cine</code>, <code>/ʝ/</code> in <code>Calle</code>)</li><li><code>Zumo de naranja, jamón y queso, por favor.</code> (<code>/θ/</code>, <code>/x/</code>, silent <code>u</code>)</li><li><code>Gato · Gente · Guitarra · Pingüino</code> (soft <code>/g/</code> vs. <code>/x/</code>, silent <code>u</code> vs. <code>ü</code>)</li><li><code>Vino · Coche · Playa · Pero · Perro · Taxi</code> (<code>b=v</code>, <code>ch</code>, <code>y</code>, <code>r/rr</code>, <code>x</code>).</li></ol>",
+    "criteria": [
+      "The letter h stays 100% silent in Hola, Hotel, and Hospital.",
+      "Spain's interdental /θ/ is clear in Central, Cine, and zumo, and strong /x/ is crisp in naranja, jamón, and gente.",
+      "The u stays silent in queso and guitarra yet is clearly pronounced in pingüino.",
+      "b and v in Bar / Vino sound bilabial, and pero vs perro clearly contrasts single tap /ɾ/ with rolled trill /r/."
+    ]
+  }
+}

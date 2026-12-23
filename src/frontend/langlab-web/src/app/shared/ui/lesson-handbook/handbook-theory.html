@@ -217,14 +217,14 @@
 
             @if (block.tables && block.tables.length > 0) {
               @for (tbl of block.tables; track tbl) {
-                <div class="overflow-x-auto rounded-2xl border border-[var(--color-border)]">
+                <div class="overflow-x-auto max-w-full rounded-2xl border border-[var(--color-border)]">
                   <table class="w-full text-left text-sm border-collapse">
                     <caption class="sr-only">{{ block.title || sec.title }}</caption>
                     @if (tbl.headers && tbl.headers.length > 0) {
                       <thead class="bg-[var(--color-surface-canvas)] text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)] border-b border-[var(--color-border)]">
                         <tr>
                           @for (head of tbl.headers; track $index) {
-                            <th scope="col" class="px-4 py-3">{{ head }}</th>
+                            <th scope="col" class="px-3.5 py-3 whitespace-nowrap">{{ head }}</th>
                           }
                         </tr>
                       </thead>
@@ -233,10 +233,15 @@
                       @for (row of tbl.rows; track row) {
                         <tr class="hover:bg-[var(--color-surface-canvas)]/60">
                           @for (cell of row; track $index; let cIdx = $index) {
-                            <td class="px-4 py-2.5 align-middle" [class.font-bold]="cIdx === 0" [class.text-[var(--color-primary)]]="cIdx === 0">
+                            <td
+                              class="px-3.5 py-2.5 align-middle break-normal"
+                              [class.font-bold]="cIdx === 0"
+                              [class.text-[var(--color-primary)]]="cIdx === 0"
+                              [class.whitespace-nowrap]="cIdx === 0 && cell.length <= 24"
+                            >
                               @if (readingText(cell, tbl, cIdx); as term) {
-                                <div class="flex items-center justify-between gap-2">
-                                  <span><ll-interactive-text
+                                <div class="flex items-center justify-between gap-2" [class.whitespace-nowrap]="cell.length <= 28">
+                                  <span class="break-normal"><ll-interactive-text
                                     [text]="term"
                                     [targetLanguage]="targetLanguage()"
                                     [lessonId]="lessonId()"

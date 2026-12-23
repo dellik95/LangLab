@@ -1,0 +1,684 @@
+{
+  "place": "Zaragoza, España",
+  "heroImage": "/images/cities/zaragoza.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Утворювати інтонаційні запитання «так/ні» (<code>preguntas totales</code>) без жодних допоміжних дієслів і з правильними парними знаками <code>¿ … ?</code>.",
+    "Безпомилково обирати й писати з тильдою всі 9 базових питальних слів: <code>¿Qué?, ¿Quién/es?, ¿Cómo?, ¿Dónde?, ¿De dónde?, ¿Cuándo?, ¿Cuánto/a/os/as?, ¿Cuál/es?, ¿Por qué?</code>.",
+    "Узгоджувати змінні питальні слова за числом і родом (<code>¿Quién? → ¿Quiénes?</code>, <code>¿Cuál? → ¿Cuáles?</code>, <code>¿Cuánto/a/os/as?</code>) та виносити прийменник на початок запитання (<code>¿De dónde?</code>, <code>¿A qué?</code>).",
+    "Розрізняти <code>¿Cuál es…?</code> (конкретні дані) проти <code>¿Qué es…?</code> (визначення) та <code>¿Por qué?</code> (2 слова з тильдою) проти <code>porque</code> (1 слово без тильди)."
+  ],
+  "blocks": [
+    {
+      "kind": "theory",
+      "title": "Інтонаційні запитання «так/ні» без допоміжних дієслів",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Побудова запитань в Іспанії: висхідна інтонація та 9 питальних слів із тильдою",
+        "altText": "Іспанська площа як символ живого діалогу та запитань"
+      },
+      "notes": [
+        "В іспанській мові запитання «так/ні» (<code>preguntas totales</code>) утворюються максимально просто: <strong>висхідною інтонацією</strong> та обов'язковими парними знаками <code>¿ … ?</code> — без жодних допоміжних дієслів на кшталт англійського <em>do / does</em>! Порівняй: <code>Eres ucraniano.</code> («Ти українець.») → <code>¿Eres ucraniano?</code> («Ти українець?»).",
+        "Якщо підмет названо явно (ім'я, <code>usted</code>, <code>vosotros</code>), у запитанні він найчастіше стоїть <strong>після дієслова</strong>: <code>¿Es español Carlos?</code>, <code>¿Tiene usted pasaporte?</code>, <code>¿Tenéis clase mañana?</code>.",
+        "У коротких відповідях на такі запитання вживаємо <code>Sí</code> (обов'язково з тильдою на <code>í</code>!) або <code>No</code>, після чого природно повторюємо дієслово: <code>—¿Tienes diccionario? —Sí, tengo diccionario.</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ствердне речення",
+            "Запитання «так/ні»",
+            "Переклад (UK)",
+            "Коротка відповідь"
+          ],
+          "rows": [
+            [
+              "Eres estudiante.",
+              "¿Eres estudiante?",
+              "Ти студент(ка)?",
+              "Sí, soy estudiante."
+            ],
+            [
+              "Carlos es español.",
+              "¿Es español Carlos?",
+              "Карлос іспанець?",
+              "Sí, es español."
+            ],
+            [
+              "Usted tiene pasaporte.",
+              "¿Tiene usted pasaporte?",
+              "У вас є паспорт?",
+              "Sí, tengo pasaporte."
+            ],
+            [
+              "Tenéis clase mañana.",
+              "¿Tenéis clase mañana?",
+              "У вас завтра є заняття?",
+              "Sí, tenemos clase."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Eres de Ucrania? — Sí, soy de Ucrania.",
+          "Ти з України? — Так, я з України.",
+          "",
+          ""
+        ],
+        [
+          "¿Tiene usted móvil español? — Sí, tengo móvil español.",
+          "У вас є іспанський мобільний? — Так, у мене є іспанський мобільний.",
+          "",
+          ""
+        ],
+        [
+          "¿Es diseñadora Marta? — Sí, es diseñadora.",
+          "Марта дизайнерка? — Так, вона дизайнерка.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Парні знаки ¿ … ? і тильда в Sí",
+        "body": "В іспанській мові відкривальний знак <code>¿</code> одразу підказує читачеві, що речення питальне. І не забувай тильду в слові <code>Sí</code> («так»), щоб відрізняти його від <code>si</code> («якщо»)."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "Усі 9 питальних слів із обов'язковою тильдою",
+      "notes": [
+        "Спеціальні запитання (<code>preguntas parciales</code>) починаються з питального слова, яке в іспанській мові <mark>ЗАВЖДИ</mark> має графічний наголос (тильду): <code>¿Qué?, ¿Quién/es?, ¿Cómo?, ¿Dónde?, ¿De dónde?, ¿Cuándo?, ¿Cuánto/a/os/as?, ¿Cuál/es?, ¿Por qué?</code>. Якщо є прийменник (<code>de, a</code>), він завжди виноситься на самий початок перед питальним словом (<code>¿De dónde eres?</code>, <code>¿A qué te dedicas?</code>).",
+        "Три питальні слова змінюються за числом або родом: <code>¿Quién?</code> (однина) → <code>¿Quiénes?</code> (множина: <code>¿Quiénes son los profesores?</code>); <code>¿Cuál?</code> (однина) → <code>¿Cuáles?</code> (множина: <code>¿Cuáles son tus apellidos?</code>); <code>¿Cuánto / Cuánta / Cuántos / Cuántas?</code> узгоджується з іменником (<code>¿Cuántos años tienes?</code>, <code>¿Cuántas clases tenéis?</code>). У сталих анкетних формулах (<code>¿Cuál es tu número?</code>, <code>¿Cuál es su correo?</code>) ти бачиш присвійні слова <code>tu/tus</code> («твій/твої») і <code>su/sus</code> («ваш/ваші» на <code>usted</code>), повну систему яких ми розберемо в Уроці 10.",
+        "<p>Запам'ятай дві критичні відмінності:</p><ol><li>запитання «Чому?» — це <code>¿Por qué?</code> (<strong>ДВА</strong> слова з тильдою), а відповідь «тому що» — <code>porque</code> (<strong>ОДНЕ</strong> слово без тильди!);</li><li>перед дієсловом <code>ser</code> для конкретних анкетних даних (телефон, адреса, e-mail, прізвище) вживається <code>¿Cuál es…?</code>, а <strong>НЕ</strong> <em>*¿Qué es…?</em> (<code>¿Qué es el DNI?</code> запитує визначення, а <code>¿Cuál es tu número de DNI?</code> — конкретне значення).</li></ol>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Питальне слово (ES)",
+            "Українська (UK)",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "¿Qué?",
+              "Що? Який (+ іменник)?",
+              "¿Qué es el DNI? / ¿Qué idioma es?",
+              "Що таке DNI? / Яка це мова?"
+            ],
+            [
+              "¿Quién? / ¿Quiénes?",
+              "Хто? (одн. / мн.)",
+              "¿Quién es la profesora? / ¿Quiénes son ellos?",
+              "Хто викладачка? / Хто вони?"
+            ],
+            [
+              "¿Cómo?",
+              "Як? (також в іменах)",
+              "¿Cómo te llamas? / ¿Cómo se apellida usted?",
+              "Як тебе звати? / Яке ваше прізвище?"
+            ],
+            [
+              "¿Dónde?",
+              "Де? (для події з ser!)",
+              "¿Dónde es la clase? — En Academia Sol.",
+              "Де відбувається заняття? — В Academia Sol."
+            ],
+            [
+              "¿De dónde?",
+              "Звідки?",
+              "¿De dónde sois?",
+              "Звідки ви (множина)?"
+            ],
+            [
+              "¿Cuándo?",
+              "Коли?",
+              "¿Cuándo es el curso? — Mañana.",
+              "Коли курс? — Завтра."
+            ],
+            [
+              "¿Cuánto / a / os / as?",
+              "Скільки?",
+              "¿Cuántos años tienes? / ¿Cuántas personas son?",
+              "Скільки тобі років? / Скільки це людей?"
+            ],
+            [
+              "¿Cuál? / ¿Cuáles?",
+              "Який / Котрий? (дані перед ser)",
+              "¿Cuál es tu número de móvil? / ¿Cuáles son tus apellidos?",
+              "Який твій номер мобільного? / Які твої прізвища?"
+            ],
+            [
+              "¿Por qué?",
+              "Чому? (2 слова + тильда)",
+              "¿Por qué tienes prisa?",
+              "Чому ти поспішаєш?"
+            ],
+            [
+              "porque (відповідь)",
+              "тому що (1 слово, без тильди)",
+              "Porque tengo clase.",
+              "Тому що в мене заняття."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Cuál es tu correo electrónico? — Es olga.k@correo.es.",
+          "Яка твоя електронна пошта? — olga.k@correo.es.",
+          "",
+          ""
+        ],
+        [
+          "¿Quiénes son los estudiantes de Ucrania? — Son Maksym y Olena.",
+          "Хто студенти з України? — Це Максим і Олена.",
+          "",
+          ""
+        ],
+        [
+          "¿Por qué tienes un diccionario de español? — Porque soy estudiante de español.",
+          "Чому в тебе є іспанський словник? — Тому що я студент(ка) іспанської.",
+          "",
+          ""
+        ],
+        [
+          "¿Cuántas clases tenéis? — Tenemos cuatro clases.",
+          "Скільки у вас занять? — У нас чотири заняття.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Про ¿Cuál es…? та ¿Dónde es…?",
+        "body": "Перед <code>ser</code> для конкретних даних завжди обирай <code>¿Cuál es tu dirección / correo / número?</code> (не <em>*¿Qué es…?</em>). Конструкція <code>¿Dónde es…?</code> із дієсловом <code>ser</code> вживається для місця проведення події (заняття, курсу); для фізичного розташування людей і речей іспанська використовує <code>estar</code> (Урок 12)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Навчальна лексика для запитань на курсі іспанської",
+      "notes": [
+        "Запам'ятай іменники навчального середовища, з якими найчастіше будуються запитання. Зверни увагу, що <code>el idioma</code> (мова) — <strong>чоловічого роду</strong>, попри закінчення на <code>-a</code> (як <code>el día, el mapa, el problema</code>), а в слові <code>diccionario</code> подвійне <code>cc</code> вимовляється як <code>/kθ/</code> (<code>/dik.θjoˈna.ɾjo/</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською",
+            "Переклад",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el idioma",
+              "мова (іноземна, чол. рід!)",
+              "ім. (ч.)",
+              "/iˈðjo.ma/",
+              "¿Qué idioma es?"
+            ],
+            [
+              "la clase",
+              "заняття, урок; клас",
+              "ім. (ж.)",
+              "/ˈkla.se/",
+              "¿Cuántas clases tenéis?"
+            ],
+            [
+              "el curso",
+              "курс",
+              "ім. (ч.)",
+              "/ˈkuɾ.so/",
+              "¿Cuándo es el curso?"
+            ],
+            [
+              "el diccionario",
+              "словник",
+              "ім. (ч.)",
+              "/dik.θjoˈna.ɾjo/",
+              "Tengo un diccionario español."
+            ],
+            [
+              "la pregunta",
+              "запитання",
+              "ім. (ж.)",
+              "/pɾeˈɣun.ta/",
+              "Tengo una pregunta."
+            ],
+            [
+              "la respuesta",
+              "відповідь",
+              "ім. (ж.)",
+              "/resˈpwes.ta/",
+              "¿Cuál es la respuesta?"
+            ],
+            [
+              "el horario",
+              "розклад",
+              "ім. (ч.)",
+              "/oˈɾa.ɾjo/",
+              "¿Cuál es el horario del curso?"
+            ],
+            [
+              "mañana",
+              "завтра",
+              "присл.",
+              "/maˈɲa.na/",
+              "La clase es mañana."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Qué idioma es? — Es español.",
+          "Яка це мова? — Це іспанська.",
+          "",
+          ""
+        ],
+        [
+          "¿Cuál es el horario del curso? — Las clases son mañana.",
+          "Який розклад курсу? — Заняття завтра.",
+          "",
+          ""
+        ],
+        [
+          "¿Cuántas preguntas tiene la ficha? — Tiene nueve preguntas.",
+          "Скільки запитань в анкеті? — У ній дев'ять запитань.",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Запитання на рецепції в перший день курсу (usted)",
+      "notes": [
+        "У цьому діалозі звучать усі 9 питальних слів із тильдою та інтонаційне запитання «так/ні». Зверни увагу на вживання <code>¿Cuál es su…?</code> для анкетних даних, множину <code>¿Quiénes son…?</code>, подію з <code>ser</code> (<code>¿Dónde es la clase y cuándo es el curso?</code>) та пару <code>¿Por qué? → Porque</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Buenas tardes, señor! ¿Es usted estudiante nuevo?",
+          "translation": "Добрий вечір, пане! Ви новий студент?",
+          "note": "Інтонаційне запитання «так/ні» на <code>usted</code>"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "¡Buenas tardes! Sí, soy estudiante de español.",
+          "translation": "Добрий вечір! Так, я студент іспанської.",
+          "note": "Ствердна відповідь із <code>Sí</code>"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Perfecto. ¿Cómo se llama usted y cuáles son sus apellidos?",
+          "translation": "Чудово. Як вас звати і які ваші прізвища?",
+          "note": "<code>¿Cómo?</code> + множина <code>¿cuáles?</code>"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Me llamo Andrii y me apellido Savchenko.",
+          "translation": "Мене звати Андрій, а моє прізвище Савченко.",
+          "note": "Представлення імені та прізвища"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿De dónde es usted y cuántos años tiene?",
+          "translation": "Звідки ви і скільки вам років?",
+          "note": "Прийменник <code>De</code> на початку + <code>¿cuántos?</code>"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Soy de Ucrania y tengo treinta y ocho años.",
+          "translation": "Я з України і мені тридцять вісім років.",
+          "note": "Походження та вік"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "¿Cuál es su número de móvil y cuál es su correo electrónico?",
+          "translation": "Який ваш номер мобільного і яка ваша електронна пошта?",
+          "note": "<code>¿Cuál es…?</code> перед <code>ser</code> для конкретних даних"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Mi móvil es 651 49 16 04 y mi correo es andrii.s@correo.es. Perdón, ¿dónde es la clase y cuándo es el curso?",
+          "translation": "Мій мобільний — 651 49 16 04, а пошта — andrii.s@correo.es. Вибачте, де відбувається заняття і коли курс?",
+          "note": "Подія з <code>ser</code> + <code>¿dónde?</code> і <code>¿cuándo?</code>"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "La clase es en el piso dos y el curso es mañana.",
+          "translation": "Заняття на другому поверсі, а курс завтра.",
+          "note": "Чітка інформація про місце й час події"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "¿Quiénes son los profesores del curso y qué idioma es el diccionario de la clase?",
+          "translation": "Хто викладачі курсу і якою мовою словник у класі?",
+          "note": "Множина <code>¿Quiénes?</code> + <code>¿qué?</code> перед іменником"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Los profesores son Marta y Carlos, y el diccionario es de español. Perdón, ¿por qué tiene usted tanta prisa?",
+          "translation": "Викладачі — Марта й Карлос, а словник іспанської мови. Вибачте, чому ви так поспішаєте?",
+          "note": "Запитання <code>¿por qué?</code> (2 слова з тильдою)"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Porque tengo una reunión ahora. ¡Muchas gracias y hasta mañana!",
+          "translation": "Тому що в мене зараз зустріч. Дуже дякую і до завтра!",
+          "note": "Відповідь <code>Porque</code> (1 слово без тильди)"
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Усі 9 питальних слів — завжди з тильдою!",
+        "body": "Чи стоять вони на початку речення (<code>¿Dónde es la clase?</code>), чи в середині після сполучника (<code>¿y cuándo es el curso?</code>) — кожне питальне слово завжди зберігає свій графічний наголос!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "¿Qué?",
+      "¿Quién?",
+      "¿Quiénes?",
+      "¿Cómo?",
+      "¿Dónde?",
+      "¿De dónde?",
+      "¿Cuándo?",
+      "¿Cuántos?",
+      "¿Cuál?",
+      "¿Cuáles?",
+      "¿Por qué?",
+      "el idioma"
+    ],
+    "gaps": [
+      {
+        "prompt": "¿___ es tu correo electrónico? (конкретні дані перед ser)",
+        "solution": "Cuál",
+        "accepted": [
+          "Cuál"
+        ],
+        "hint": "Перед <code>ser</code> для електронної пошти, номера телефону чи адреси вживається не <code>¿Qué?</code>.",
+        "explanation": "Для запиту конкретних персональних даних перед <code>ser</code> завжди вживається <code>¿Cuál?</code> із тильдою на <code>á</code>."
+      },
+      {
+        "prompt": "¿___ son los profesores del curso? (хто — множина)",
+        "solution": "Quiénes",
+        "accepted": [
+          "Quiénes"
+        ],
+        "hint": "<code>son</code> і <code>los profesores</code> стоять у множині.",
+        "explanation": "Коли йдеться про кількох людей, <code>¿Quién?</code> змінюється на форму множини <code>¿Quiénes?</code>."
+      },
+      {
+        "prompt": "¿___ años tienes? (скільки — чоловічий рід, множина)",
+        "solution": "Cuántos",
+        "accepted": [
+          "Cuántos"
+        ],
+        "hint": "<code>años</code> — іменник чоловічого роду в множині; не забудь тильду на <code>á</code>.",
+        "explanation": "Питальне слово узгоджується з <code>años</code> у чоловічому роді та множині: <code>¿Cuántos años tienes?</code>."
+      },
+      {
+        "prompt": "¿___ es la clase? — En Academia Sol. (де)",
+        "solution": "Dónde",
+        "accepted": [
+          "Dónde"
+        ],
+        "hint": "Запитання про місце проведення події (заняття) з тильдою на <code>ó</code>.",
+        "explanation": "Для запитання «Де?» вживається <code>¿Dónde?</code> із тильдою."
+      },
+      {
+        "prompt": "¿___ es el curso? — Mañana. (коли)",
+        "solution": "Cuándo",
+        "accepted": [
+          "Cuándo"
+        ],
+        "hint": "Запитання про час із тильдою на <code>á</code>.",
+        "explanation": "Для запитання «Коли?» вживається <code>¿Cuándo?</code> із тильдою."
+      },
+      {
+        "prompt": "¿___ tienes mucha prisa? — Porque tengo clase. (чому)",
+        "solution": "Por qué",
+        "accepted": [
+          "Por qué"
+        ],
+        "hint": "У запитанні про причину пишуться ДВА слова з тильдою на <code>é</code>.",
+        "explanation": "Запитання «Чому?» завжди пишеться окремо і з тильдою: <code>¿Por qué?</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Яка твоя електронна пошта? (неформально, tú)",
+        "solution": "¿Cuál es tu correo electrónico?",
+        "accepted": [
+          "¿Cuál es tu correo electrónico?",
+          "¿Cuál es tu correo?"
+        ],
+        "hint": "Перед <code>ser</code> для конкретних даних вживається <code>¿Cuál?</code>, а не <code>¿Qué?</code>.",
+        "explanation": "Для запиту конкретних контактних даних використовуй <code>¿Cuál es tu correo electrónico?</code> із тильдою в <code>Cuál</code>."
+      },
+      {
+        "prompt": "Хто викладачі курсу?",
+        "solution": "¿Quiénes son los profesores del curso?",
+        "accepted": [
+          "¿Quiénes son los profesores del curso?"
+        ],
+        "hint": "Підмет у множині вимагає <code>¿Quiénes?</code>, а <code>de + el</code> зливається в <code>del</code>.",
+        "explanation": "Множина <code>¿Quiénes?</code> із тильдою + <code>son los profesores</code> + злиття <code>del curso</code>."
+      },
+      {
+        "prompt": "Чому ти поспішаєш? — Тому що в мене заняття.",
+        "solution": "¿Por qué tienes prisa? — Porque tengo clase.",
+        "accepted": [
+          "¿Por qué tienes prisa? — Porque tengo clase.",
+          "¿Por qué tienes prisa? Porque tengo clase.",
+          "¿Por qué tienes prisa? - Porque tengo clase."
+        ],
+        "hint": "У запитанні — два слова з тильдою (<code>¿Por qué?</code>), у відповіді — одне слово без тильди (<code>Porque</code>).",
+        "explanation": "Чіткий контраст: <code>¿Por qué tienes prisa?</code> (2 слова + тильда) → <code>Porque tengo clase.</code> (1 слово без тильди)."
+      },
+      {
+        "prompt": "Скільки у вас занять? (vosotros)",
+        "solution": "¿Cuántas clases tenéis?",
+        "accepted": [
+          "¿Cuántas clases tenéis?"
+        ],
+        "hint": "<code>la clase</code> — жіночий рід, множина → <code>¿Cuántas?</code>; не забудь тильду в <code>tenéis</code>.",
+        "explanation": "Узгодження в жіночій множині: <code>¿Cuántas clases tenéis?</code>."
+      },
+      {
+        "prompt": "Де відбувається заняття і коли курс?",
+        "solution": "¿Dónde es la clase y cuándo es el curso?",
+        "accepted": [
+          "¿Dónde es la clase y cuándo es el curso?"
+        ],
+        "hint": "Для подій вживай <code>ser</code>, і постав тильду в обох питальних словах (<code>Dónde</code> і <code>cuándo</code>).",
+        "explanation": "Обидва питальні слова зберігають тильду в одному запитанні: <code>¿Dónde es la clase y cuándo es el curso?</code>."
+      },
+      {
+        "prompt": "Які твої прізвища? (неформально, tú)",
+        "solution": "¿Cuáles son tus apellidos?",
+        "accepted": [
+          "¿Cuáles son tus apellidos?"
+        ],
+        "hint": "<code>apellidos</code> у множині вимагає форми множини <code>¿Cuáles?</code> і <code>son tus</code>.",
+        "explanation": "Множина від <code>¿Cuál?</code> — <code>¿Cuáles?</code>: <code>¿Cuáles son tus apellidos?</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Усі 9 питальних слів із тильдою",
+      "items": [
+        {
+          "term": "¿Qué?",
+          "meaning": "Що? / Який (+ іменник)?"
+        },
+        {
+          "term": "¿Quién? / ¿Quiénes?",
+          "meaning": "Хто? (однина / множина)"
+        },
+        {
+          "term": "¿Cómo?",
+          "meaning": "Як? (і в питаннях про ім'я/прізвище)"
+        },
+        {
+          "term": "¿Dónde? / ¿De dónde?",
+          "meaning": "Де? (подія з ser) / Звідки?"
+        },
+        {
+          "term": "¿Cuándo?",
+          "meaning": "Коли?"
+        },
+        {
+          "term": "¿Cuánto / Cuánta / Cuántos / Cuántas?",
+          "meaning": "Скільки? (узгоджується з іменником)"
+        },
+        {
+          "term": "¿Cuál? / ¿Cuáles?",
+          "meaning": "Який / Котрий? (перед ser для анкетних даних)"
+        },
+        {
+          "term": "¿Por qué?",
+          "meaning": "Чому? (2 слова + тильда)"
+        }
+      ]
+    },
+    {
+      "title": "Типи питань, контрасти й навчальна лексика",
+      "items": [
+        {
+          "term": "¿Eres ucraniano? / ¿Tiene usted pasaporte?",
+          "meaning": "питання «так/ні» без допоміжних дієслів"
+        },
+        {
+          "term": "¿Cuál es tu móvil? vs ¿Qué es el DNI?",
+          "meaning": "конкретні дані (Cuál) проти визначення (Qué)"
+        },
+        {
+          "term": "¿Por qué? → Porque",
+          "meaning": "запитання (2 слова + тильда) vs відповідь (1 слово без тильди)"
+        },
+        {
+          "term": "el idioma",
+          "meaning": "мова (іноземна, чоловічий рід!)"
+        },
+        {
+          "term": "la clase / el curso / el horario",
+          "meaning": "заняття / курс / розклад"
+        },
+        {
+          "term": "la pregunta / la respuesta / el diccionario",
+          "meaning": "запитання / відповідь / словник"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "¿___ es tu correo electrónico?",
+      "options": [
+        "Qué",
+        "Cuál",
+        "Quién",
+        "Dónde"
+      ],
+      "answer": 1,
+      "why": "Перед дієсловом <code>ser</code> для запиту конкретних персональних даних (e-mail, телефон, адреса) завжди вживається <code>¿Cuál?</code>."
+    },
+    {
+      "prompt": "¿___ son los profesores de español?",
+      "options": [
+        "Quién",
+        "Cuál",
+        "Quiénes",
+        "Qué"
+      ],
+      "answer": 2,
+      "why": "Оскільки <code>son</code> і <code>los profesores</code> стоять у множині, потрібна форма множини <code>¿Quiénes?</code>."
+    },
+    {
+      "prompt": "—¿___ tienes mucha prisa? —___ tengo clase. (Обери правильну пару)",
+      "options": [
+        "Porque / Por qué",
+        "Por qué / Porque",
+        "Por qué / Por qué",
+        "Porque / Porque"
+      ],
+      "answer": 1,
+      "why": "У запитанні «Чому?» завжди пишемо два слова з тильдою (<code>Por qué</code>), а у відповіді «Тому що» — одне слово без тильди (<code>Porque</code>)."
+    },
+    {
+      "prompt": "¿___ clases tenéis mañana?",
+      "options": [
+        "Cuánto",
+        "Cuántos",
+        "Cuánta",
+        "Cuántas"
+      ],
+      "answer": 3,
+      "why": "Іменник <code>la clase</code> жіночого роду, а <code>clases</code> — у множині, тому потрібна форма <code>¿Cuántas?</code>."
+    },
+    {
+      "prompt": "Яке запитання правильно запитує про визначення поняття «DNI» (а не про конкретний номер)?",
+      "options": [
+        "¿Qué es el DNI?",
+        "¿Cuál es el DNI?",
+        "¿Quién es el DNI?",
+        "¿Cómo es el DNI?"
+      ],
+      "answer": 0,
+      "why": "Для визначення поняття («Що таке…?») вживається <code>¿Qué es…?</code>, тоді як <code>¿Cuál es tu número de DNI?</code> запитує конкретний номер."
+    },
+    {
+      "prompt": "Де стоїть прийменник у спеціальному запитанні іспанською (наприклад, «Звідки ти?»)?",
+      "options": [
+        "У кінці речення: ¿Dónde eres de?",
+        "На самому початку перед питальним словом: ¿De dónde eres?",
+        "Після дієслова: ¿Dónde de eres?",
+        "Прийменник у запитаннях опускається: ¿Dónde eres?"
+      ],
+      "answer": 1,
+      "why": "В іспанській мові прийменник завжди виноситься на початок перед питальним словом: <code>¿De dónde eres?</code>, <code>¿A qué te dedicas?</code>."
+    },
+    {
+      "prompt": "Як правильно утворити запитання «так/ні» від речення «Tienes pasaporte español.»?",
+      "options": [
+        "¿Es tienes pasaporte español?",
+        "¿Qué tienes pasaporte español?",
+        "¿Tienes pasaporte español?",
+        "Tienes pasaporte español?"
+      ],
+      "answer": 2,
+      "why": "Запитання «так/ні» утворюється без допоміжних дієслів і обов'язково береться у парні знаки <code>¿ … ?</code>: <code>¿Tienes pasaporte español?</code>."
+    }
+  ],
+  "mission": {
+    "title": "Мініінтерв'ю на першому занятті в Сарагосі",
+    "prompt": "Уяви, що ти береш коротке інтерв'ю у нового одногрупника в Сарагосі (на <code>tú</code>). Склади список із 8 запитань (2 інтонаційні запитання «так/ні» та 6 спеціальних запитань із різними питальними словами з тильдою, включно з <code>¿Cuál es…?</code>, <code>¿Quiénes…?</code>, <code>¿Cuántos / Cuántas…?</code> та <code>¿Por qué?</code>) і запиши короткі реалістичні відповіді (із <code>porque</code> для питання про причину). Потім прочитай інтерв'ю вголос із висхідною інтонацією у питаннях «так/ні».",
+    "criteria": [
+      "Є 2 коректні запитання «так/ні» без допоміжних дієслів і з парними знаками ¿ … ?.",
+      "Використано щонайменше 6 різних питальних слів із обов'язковими тильдами.",
+      "Правильно вжито «¿Cuál es…?», узгоджене «¿Cuántos/as…?» або «¿Quiénes…?» і пару «¿Por qué?» → «Porque».",
+      "Усі прийменники (якщо є, наприклад «¿De dónde?» чи «¿A qué?») стоять на початку запитання перед питальним словом."
+    ]
+  }
+}

@@ -1,0 +1,686 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Правильно узгоджувати за родом і числом усі три групи іспанських кольорів (<code>-o/-a</code>, <code>-e</code>/приголосний із <code>marrón → marrones</code> та незмінні <code>naranja, rosa, violeta</code>) і ставити їх після іменника.",
+    "Називати базові предмети одягу в нормі Іспанії (<code>los vaqueros</code>, <code>el jersey / los jerséis</code>) та зазначати матеріал через <code>de algodón / de lana</code>.",
+    "Називати основне взуття й аксесуари (<code>las zapatillas</code>, <code>las botas</code>, <code>el bolso</code>, <code>las gafas de sol</code>) та описувати свій образ іспанською."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Три групи кольорів і правила їх узгодження (Таблиця 1)",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-clothes-shopping.webp",
+        "caption": "Вітрини бутіка в Барселоні: описуємо кольори одягу, взуття й аксесуарів іспанською",
+        "altText": "Вішаки з різнокольоровим одягом у сучасному іспанському магазині"
+      },
+      "notes": [
+        "Кольори в іспанській мові — це прикметники, які ставляться <strong>ПІСЛЯ</strong> іменника (<code>una camiseta roja</code>, <code>unos zapatos negros</code>) або після дієслова <code>ser</code> (<code>Esta falda es verde</code>). За типом закінчення всі базові кольори чітко поділяються на три групи.",
+        "<strong>Група 1 — чотириформи</strong> (закінчуються на <code>-o</code>): змінюються і за родом (<code>-o/-a</code>), і за числом (<code>-os/-as</code>): <code>rojo/roja/rojos/rojas</code>, <code>negro/negra/negros/negras</code>, <code>blanco/blanca/blancos/blancas</code>, <code>amarillo/amarilla/amarillos/amarillas</code>. <strong>Група 2 — двоформи</strong> (закінчуються на <code>-e</code> або приголосний): мають однакову форму для чоловічого й жіночого роду та змінюються лише в множині (<code>+ -s</code> після <code>-e</code>, <code>+ -es</code> після приголосного): <code>verde → verdes</code>, <code>azul → azules</code>, <code>gris → grises</code>, <code>marrón → marrones</code> (у множині <code>marrones</code> тильда зникає, бо наголос природно переходить на передостанній склад!).",
+        "<strong>Група 3 — незмінні кольори</strong> (походять від назв плодів і квітів): <code>naranja</code> (помаранчевий), <code>rosa</code> (рожевий), <code>violeta</code> (фіолетовий). Вони <mark>НІКОЛИ</mark> не змінюються за родом (<code>un bolso rosa</code>, <code>una camiseta rosa</code>, <code>un jersey naranja</code>, <code>una bufanda naranja</code>) і в базовій нормі A1 лишаються незмінними й у множині (<code>unos zapatos rosa</code>, <code>unas zapatillas naranja</code>). Форми <code>*roso</code> або <code>*naranjo</code> грубо помилкові — слово <code>un naranjo</code> взагалі означає «апельсинове дерево»! Складні відтінки з двох слів теж не змінюються: <code>una camisa azul claro</code>, <code>unos vaqueros azul oscuro</code>.",
+        "Уникайте перенесення українського порядку слів і закінчень: не кажіть <code>*una roja camiseta</code> (правильно: <code>una camiseta roja</code>), <code>*una camisa azula</code> (правильно: <code>una camisa azul</code>), <code>*un jersey roso</code> (правильно: <code>un jersey rosa</code>) чи <code>*unos zapatos marrónes</code> (правильно: <code>unos zapatos marrones</code> без тильди)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Група",
+            "Колір (UK)",
+            "Чол. одн.",
+            "Жін. одн.",
+            "Чол. мн.",
+            "Жін. мн.",
+            "Вимова (IPA)"
+          ],
+          "rows": [
+            [
+              "1 (4 форми)",
+              "червоний",
+              "rojo",
+              "roja",
+              "rojos",
+              "rojas",
+              "/ˈro.xo/"
+            ],
+            [
+              "1 (4 форми)",
+              "чорний",
+              "negro",
+              "negra",
+              "negros",
+              "negras",
+              "/ˈne.ɣɾo/"
+            ],
+            [
+              "1 (4 форми)",
+              "білий",
+              "blanco",
+              "blanca",
+              "blancos",
+              "blancas",
+              "/ˈblaŋ.ko/"
+            ],
+            [
+              "1 (4 форми)",
+              "жовтий",
+              "amarillo",
+              "amarilla",
+              "amarillos",
+              "amarillas",
+              "/a.maˈɾi.ʝo/"
+            ],
+            [
+              "2 (2 форми)",
+              "синій, блакитний",
+              "azul",
+              "azul",
+              "azules",
+              "azules",
+              "/aˈθul/"
+            ],
+            [
+              "2 (2 форми)",
+              "зелений",
+              "verde",
+              "verde",
+              "verdes",
+              "verdes",
+              "/ˈbeɾ.ðe/"
+            ],
+            [
+              "2 (2 форми)",
+              "сірий",
+              "gris",
+              "gris",
+              "grises",
+              "grises",
+              "/ɡɾis/"
+            ],
+            [
+              "2 (2 форми)",
+              "коричневий",
+              "marrón",
+              "marrón",
+              "marrones",
+              "marrones",
+              "/maˈron/"
+            ],
+            [
+              "3 (незмінні)",
+              "помаранчевий",
+              "naranja",
+              "naranja",
+              "naranja",
+              "naranja",
+              "/naˈɾaŋ.xa/"
+            ],
+            [
+              "3 (незмінні)",
+              "рожевий",
+              "rosa",
+              "rosa",
+              "rosa",
+              "rosa",
+              "/ˈro.sa/"
+            ],
+            [
+              "3 (незмінні)",
+              "фіолетовий",
+              "violeta",
+              "violeta",
+              "violeta",
+              "violeta",
+              "/bjoˈle.ta/"
+            ]
+          ],
+          "readingColumns": [
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Busco una chaqueta negra y unos pantalones grises.",
+          "Я шукаю чорну куртку й сірі штани.",
+          "",
+          ""
+        ],
+        [
+          "Estas botas marrones son muy cómodas.",
+          "Ці коричневі черевики дуже зручні.",
+          "",
+          ""
+        ],
+        [
+          "Mi hermana tiene un vestido rosa y unas zapatillas naranja.",
+          "У моєї сестри є рожева сукня та помаранчеві кросівки.",
+          "",
+          ""
+        ],
+        [
+          "Hoy llevo una camisa azul claro y unos vaqueros azul oscuro.",
+          "Сьогодні на мені світло-синя сорочка й темно-сині джинси.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Три головні пастки кольорів",
+        "body": "1) Кольори на приголосний <strong>НЕ</strong> додають <code>-a</code>: тільки <code>una camisa azul</code> (не <code>*azula</code>). 2) У множині <code>marrón</code> втрачає тильду: <code>marrones</code> (не <code>*marrónes</code>). 3) <code>rosa, naranja, violeta</code> ніколи не стають <code>*roso / *naranjo</code> — тільки <code>un jersey naranja</code>, <code>un bolso rosa</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Одяг в Іспанії (Таблиця 2)",
+      "notes": [
+        "Запам’ятовуйте кожен предмет одягу одразу з означеним артиклем — це підкаже вам точну форму кольору (<code>el vestido rojo</code>, але <code>la falda roja</code>). Зверніть увагу на лексику Іспанії (es-ES): джинси — <code>los vaqueros</code>, светр — <code>el jersey</code> (у множині з тильдою: <code>los jerséis</code>!).",
+        "Щоб назвати тканину або матеріал одягу, вживайте прийменник <code>de</code> <strong>без артикля</strong>: <code>una camiseta de algodón</code> (бавовняна футболка), <code>un jersey de lana</code> (вовняний светр)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Одяг (ES)",
+            "Переклад (UK)",
+            "Рід / число",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la camiseta",
+              "футболка",
+              "ж. р. одн.",
+              "/ka.miˈse.ta/",
+              "Llevo una camiseta blanca de algodón."
+            ],
+            [
+              "la camisa",
+              "сорочка",
+              "ж. р. одн.",
+              "/kaˈmi.sa/",
+              "Esta camisa azul es muy elegante."
+            ],
+            [
+              "el pantalón / los pantalones",
+              "штани",
+              "ч. р.",
+              "/pan.taˈlon/",
+              "Tengo unos pantalones grises muy cómodos."
+            ],
+            [
+              "los vaqueros",
+              "джинси (Іспанія)",
+              "ч. р. мн.",
+              "/baˈke.ɾos/",
+              "Siempre llevo vaqueros los fines de semana."
+            ],
+            [
+              "el vestido",
+              "сукня",
+              "ч. р. одн.",
+              "/besˈti.ðo/",
+              "Ana lleva un vestido rojo precioso."
+            ],
+            [
+              "la falda",
+              "спідниця",
+              "ж. р. одн.",
+              "/ˈfal.da/",
+              "Busco una falda negra de otoño."
+            ],
+            [
+              "el jersey (мн. los jerséis)",
+              "светр, джемпер",
+              "ч. р. одн.",
+              "/xeɾˈsej/",
+              "Estos jerséis verdes son de lana."
+            ],
+            [
+              "la sudadera",
+              "світшот, худі",
+              "ж. р. одн.",
+              "/su.ðaˈðe.ɾa/",
+              "Mi hermano tiene una sudadera amarilla."
+            ],
+            [
+              "la chaqueta",
+              "куртка, піджак",
+              "ж. р. одн.",
+              "/tʃaˈke.ta/",
+              "Me gusta mucho esta chaqueta rosa."
+            ],
+            [
+              "el abrigo",
+              "пальто",
+              "ч. р. одн.",
+              "/aˈβɾi.ɣo/",
+              "En invierno necesito un abrigo marrón."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me encantan estos jerséis de lana en gris y naranja.",
+          "Я обожнюю ці вовняні светри в сірому та помаранчевому кольорах.",
+          "",
+          ""
+        ],
+        [
+          "Prefiero las camisas blancas de algodón para trabajar.",
+          "Для роботи я надаю перевагу білим бавовняним сорочкам.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Норма Іспанії: vaqueros та el jersey → los jerséis",
+        "body": "В Іспанії джинси називають <code>los vaqueros</code> (у Латинській Америці частіше <code>los jeans</code>), а светр — <code>el jersey</code> (<code>/xeɾˈsej/</code>), який у множині змінює <code>-y</code> на <code>-is</code> із тильдою: <code>los jerséis</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Взуття та аксесуари (Таблиця 3)",
+      "notes": [
+        "У цій окремій таблиці зібрано взуття й найуживаніші аксесуари. Парні речі (<code>los zapatos, las zapatillas, las botas, los calcetines, las gafas de sol</code>) майже завжди вживаються у <strong>множині</strong>, тому й кольори після них стоять у множині (крім незмінної Групи 3!).",
+        "Тренуйте міжзубний звук <code>/θ/</code> у словах <code>los zapatos</code> (<code>/θaˈpa.tos/</code>), <code>las zapatillas</code> (<code>/θa.paˈti.ʝas/</code>) і <code>los calcetines</code> (<code>/kal.θeˈti.nes/</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Взуття / аксесуар (ES)",
+            "Переклад (UK)",
+            "Рід / число",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "los zapatos",
+              "туфлі, взуття",
+              "ч. р. мн.",
+              "/θaˈpa.tos/",
+              "Estos zapatos negros son muy elegantes."
+            ],
+            [
+              "las zapatillas",
+              "кросівки, кеди (Іспанія)",
+              "ж. р. мн.",
+              "/θa.paˈti.ʝas/",
+              "Me encantan estas zapatillas blancas."
+            ],
+            [
+              "las botas",
+              "черевики, чоботи",
+              "ж. р. мн.",
+              "/ˈbo.tas/",
+              "Busco unas botas marrones para el invierno."
+            ],
+            [
+              "los calcetines",
+              "шкарпетки",
+              "ч. р. мн.",
+              "/kal.θeˈti.nes/",
+              "Compro unos calcetines grises de algodón."
+            ],
+            [
+              "el bolso",
+              "сумка (жіноча / на плече)",
+              "ч. р. одн.",
+              "/ˈbol.so/",
+              "Mi madre tiene un bolso rosa muy bonito."
+            ],
+            [
+              "las gafas de sol",
+              "сонцезахисні окуляри",
+              "ж. р. мн.",
+              "/ˈɡa.fas ðe sol/",
+              "En verano siempre llevo gafas de sol."
+            ],
+            [
+              "la bufanda",
+              "шарф",
+              "ж. р. одн.",
+              "/buˈfan.da/",
+              "Esta bufanda amarilla es de lana."
+            ],
+            [
+              "el gorro",
+              "шапка (тепла)",
+              "ч. р. одн.",
+              "/ˈɡo.ro/",
+              "En enero necesito un gorro violeta."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Prefieres las zapatillas blancas o las botas marrones?",
+          "Ти надаєш перевагу білим кросівкам чи коричневим черевикам?",
+          "",
+          ""
+        ],
+        [
+          "Esta bufanda verde y este bolso negro son preciosos.",
+          "Цей зелений шарф і ця чорна сумка чудові.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанська Іспанії: las zapatillas",
+        "body": "В Іспанії для кросівок найчастіше кажуть <code>las zapatillas</code> (жіночого роду множини → <code>unas zapatillas blancas / grises / naranja</code>), на відміну від латиноамериканського <code>los tenis</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Біля вітрини бутіка в Барселоні",
+      "notes": [
+        "Ірина та її іспанська подруга Карла гуляють районом Ешампле в Барселоні, роздивляються вітрину магазину й обговорюють одяг, взуття, аксесуари та кольори. Простежте за всіма трьома групами кольорів у живій мові."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Carla",
+          "target": "¡Mira este escaparate, Iryna! Qué ropa tan bonita tienen aquí.",
+          "translation": "Подивися на цю вітрину, Ірино! Який гарний одяг у них тут.",
+          "note": "<code>la ropa</code> (одяг) — збірний іменник жіночого роду однини."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Es verdad! Me gusta mucho ese jersey verde de lana y la falda negra.",
+          "translation": "І справді! Мені дуже подобається той зелений вовняний светр і чорна спідниця.",
+          "note": "<code>verde</code> (2-формний), <code>negra</code> (4-формний, ж. р.), матеріал <code>de lana</code>."
+        },
+        {
+          "speaker": "Carla",
+          "target": "A mí me encantan esos jerséis naranja y la camisa azul claro.",
+          "translation": "А я обожнюю ті помаранчеві светри й світло-синю сорочку.",
+          "note": "Множина <code>jerséis</code> + незмінне <code>naranja</code> + складний відтінок <code>azul claro</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¿Te gustan estas botas marrones o prefieres las zapatillas blancas?",
+          "translation": "Тобі подобаються ці коричневі черевики чи ти надаєш перевагу білим кросівкам?",
+          "note": "<code>las botas marrones</code> (без тильди!) проти <code>las zapatillas blancas</code>."
+        },
+        {
+          "speaker": "Carla",
+          "target": "Para caminar por Barcelona prefiero las zapatillas blancas, pero las botas marrones son muy elegantes.",
+          "translation": "Для прогулянок Барселоною я надаю перевагу білим кросівкам, але коричневі черевики дуже елегантні.",
+          "note": "Усі прикметники узгоджені в жіночому роді множини."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Y mira ese bolso rosa y la bufanda gris. Hoy llevo una camiseta blanca de algodón y unos vaqueros azul oscuro.",
+          "translation": "А подивися на ту рожеву сумку й сірий шарф. Сьогодні на мені біла бавовняна футболка й темно-сині джинси.",
+          "note": "Незмінне <code>rosa</code> з чоловічим родом <code>el bolso</code> + <code>los vaqueros</code> (es-ES)."
+        },
+        {
+          "speaker": "Carla",
+          "target": "¡Llevas un estilo genial! Vamos a entrar a ver los abrigos grises y los vestidos violeta.",
+          "translation": "У тебе чудовий стиль! Ходімо зайдемо подивитися сірі пальта та фіолетові сукні.",
+          "note": "<code>abrigos grises</code> (Група 2, мн.) + <code>vestidos violeta</code> (Група 3, незмінний)."
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Перевірка всіх 3 груп кольорів у діалозі",
+        "body": "Група 1: <code>falda negra, zapatillas blancas</code>. Група 2: <code>jersey verde, botas marrones, abrigos grises</code>. Група 3: <code>bolso rosa, jerséis naranja, vestidos violeta</code> — і жодного <code>*roso</code> чи <code>*marrónes</code>!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la camiseta / la camisa",
+      "los pantalones / los vaqueros",
+      "el vestido / la falda",
+      "el jersey (los jerséis)",
+      "la chaqueta / el abrigo",
+      "los zapatos / las zapatillas / las botas",
+      "los calcetines / la bufanda",
+      "el bolso / las gafas de sol",
+      "de algodón / de lana",
+      "rojo / negro / blanco / amarillo",
+      "azul / verde / gris / marrón (marrones)",
+      "naranja / rosa / violeta"
+    ],
+    "gaps": [
+      {
+        "prompt": "Busco una camisa ___ y unos pantalones grises para la oficina. (синя — azul)",
+        "solution": "azul",
+        "hint": "Колір <code>azul</code> закінчується на приголосний (Група 2): чи додає він <code>-a</code> у жіночому роді?",
+        "explanation": "Двоформні кольори на приголосний не додають <code>-a</code> у жіночому роді: <code>una camisa azul</code> (ніколи <code>*azula</code>)."
+      },
+      {
+        "prompt": "Me encantan estas botas ___ de invierno. (коричневі — marrón)",
+        "solution": "marrones",
+        "hint": "Множина від <code>marrón</code> (+ <code>-es</code>): уважно перевірте, чи залишається тильда!",
+        "explanation": "У множині <code>marrón → marrones</code> тильда зникає, бо наголос природно падає на передостанній склад."
+      },
+      {
+        "prompt": "Mi hermano tiene un jersey ___ de lana muy moderno. (помаранчевий — naranja)",
+        "solution": "naranja",
+        "hint": "<code>naranja</code> — незмінний колір (Група 3). Чи змінює він <code>-a</code> на <code>-o</code>?",
+        "explanation": "<code>naranja</code> ніколи не змінюється за родом: <code>un jersey naranja</code> (а <code>un naranjo</code> — це апельсинове дерево!)."
+      },
+      {
+        "prompt": "En verano siempre llevo unas zapatillas ___ muy cómodas. (білі — blanco)",
+        "solution": "blancas",
+        "hint": "<code>las zapatillas</code> — жіночого роду множини; <code>blanco</code> належить до Групи 1 (4 форми).",
+        "explanation": "Чотириформний колір <code>blanco</code> узгоджується з жіночою множиною <code>zapatillas</code> → <code>blancas</code>."
+      },
+      {
+        "prompt": "En esta tienda tienen unos abrigos ___ preciosos. (сірі — gris)",
+        "solution": "grises",
+        "hint": "<code>los abrigos</code> — множина; слово <code>gris</code> закінчується на приголосний (<code>+ -es</code>).",
+        "explanation": "Колір на приголосний <code>gris</code> у множині отримує закінчення <code>-es</code> → <code>grises</code>."
+      },
+      {
+        "prompt": "Mi madre compra un bolso ___ y una bufanda amarilla. (рожевий — rosa)",
+        "solution": "rosa",
+        "hint": "<code>rosa</code> належить до незмінної Групи 3: форма однакова для обох родів.",
+        "explanation": "Незмінний колір <code>rosa</code> не має форми на <code>-o</code>: тільки <code>un bolso rosa</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Сьогодні на мені біла футболка й рожева куртка.",
+        "solution": "Hoy llevo una camiseta blanca y una chaqueta rosa.",
+        "accepted": [
+          "Hoy llevo una camiseta blanca y una chaqueta rosa"
+        ],
+        "hint": "Кольори ставте після іменника: <code>camiseta blanca</code> (ж. р.) і незмінне <code>chaqueta rosa</code>.",
+        "explanation": "<code>Hoy llevo una camiseta blanca y una chaqueta rosa.</code> — порядок слів «іменник + колір»."
+      },
+      {
+        "prompt": "Я шукаю чорні джинси та сірі шкарпетки.",
+        "solution": "Busco unos vaqueros negros y unos calcetines grises.",
+        "accepted": [
+          "Busco unos vaqueros negros y unos calcetines grises",
+          "Busco vaqueros negros y calcetines grises."
+        ],
+        "hint": "В Іспанії джинси — <code>los vaqueros</code> (ч. мн.); множина від <code>gris</code> — <code>grises</code>.",
+        "explanation": "<code>unos vaqueros negros</code> (Група 1, ч. мн.) і <code>unos calcetines grises</code> (Група 2, мн.)."
+      },
+      {
+        "prompt": "Ці коричневі черевики дуже гарні й зручні.",
+        "solution": "Estas botas marrones son muy bonitas y cómodas.",
+        "accepted": [
+          "Estas botas marrones son muy bonitas y cómodas"
+        ],
+        "hint": "Множина від <code>marrón</code> втрачає тильду (<code>marrones</code>); прикметники узгоджені в жіночій множині.",
+        "explanation": "<code>Estas botas marrones son muy bonitas y cómodas.</code> — <code>marrones</code> без тильди."
+      },
+      {
+        "prompt": "У моєї сестри є зелена сукня й помаранчева сумка.",
+        "solution": "Mi hermana tiene un vestido verde y un bolso naranja.",
+        "accepted": [
+          "Mi hermana tiene un vestido verde y un bolso naranja"
+        ],
+        "hint": "<code>el vestido</code> та <code>el bolso</code> — обидва чоловічого роду! <code>naranja</code> не змінюється.",
+        "explanation": "<code>un vestido verde</code> (ч. р.!) і <code>un bolso naranja</code> (незмінний колір Групи 3)."
+      },
+      {
+        "prompt": "Мені подобаються ці вовняні светри в синьому та чорному кольорах.",
+        "solution": "Me gustan estos jerséis de lana en azul y negro.",
+        "accepted": [
+          "Me gustan estos jerséis de lana en azul y negro",
+          "Me gustan estos jerséis de lana azules y negros."
+        ],
+        "hint": "Множина від <code>el jersey</code> — <code>los jerséis</code> (з тильдою!); матеріал — <code>de lana</code> без артикля.",
+        "explanation": "<code>estos jerséis de lana</code> — правильна іспанська множина з тильдою і <code>de</code> для матеріалу."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Три групи кольорів",
+      "items": [
+        {
+          "term": "rojo/a/os/as · negro/a · blanco/a · amarillo/a",
+          "meaning": "Група 1 (4 форми): змінюються за родом і числом, стоять після іменника"
+        },
+        {
+          "term": "azul/es · verde/s · gris/es · marrón/marrones",
+          "meaning": "Група 2 (2 форми): спільний рід, лише множина; у marrones тильда зникає!"
+        },
+        {
+          "term": "naranja · rosa · violeta",
+          "meaning": "Група 3 (незмінні): un bolso rosa, un jersey naranja, vestidos violeta"
+        },
+        {
+          "term": "azul claro · azul oscuro",
+          "meaning": "складні відтінки з 2 слів залишаються незмінними (una camisa azul claro)"
+        }
+      ]
+    },
+    {
+      "title": "Одяг, взуття й аксесуари (Іспанія)",
+      "items": [
+        {
+          "term": "la camiseta · la camisa · la sudadera",
+          "meaning": "футболка · сорочка · світшот / худі"
+        },
+        {
+          "term": "los pantalones · los vaqueros",
+          "meaning": "штани · джинси (стандарт Іспанії)"
+        },
+        {
+          "term": "el vestido · la falda",
+          "meaning": "сукня (ч. р.!) · спідниця"
+        },
+        {
+          "term": "el jersey (los jerséis) · la chaqueta · el abrigo",
+          "meaning": "светр · куртка / піджак · пальто"
+        },
+        {
+          "term": "los zapatos · las zapatillas · las botas",
+          "meaning": "туфлі · кросівки (es-ES) · черевики / чоботи"
+        },
+        {
+          "term": "los calcetines · el bolso · las gafas de sol · la bufanda · el gorro",
+          "meaning": "шкарпетки · сумка · сонцезахисні окуляри · шарф · шапка"
+        },
+        {
+          "term": "de algodón · de lana",
+          "meaning": "бавовняний · вовняний (матеріал через de без артикля)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть єдиний правильний варіант: «Elena lleva una camisa ___ y unos vaqueros ___.»",
+      "options": [
+        "azula / negros",
+        "azul / negros",
+        "azules / negro",
+        "azula / negro"
+      ],
+      "answer": 1,
+      "why": "<code>azul</code> — 2-формний колір на приголосний, тому в жіночому роді однини залишається <code>azul</code> (<code>una camisa azul</code>); <code>vaqueros</code> — ч. мн. → <code>negros</code>."
+    },
+    {
+      "prompt": "Оберіть правильну форму кольору для множини: «Me gustan mucho estas botas ___.»",
+      "options": [
+        "marrón",
+        "marrónes",
+        "marrones",
+        "marronas"
+      ],
+      "answer": 2,
+      "why": "<code>estas botas</code> — множина; після приголосного додаємо <code>-es</code>, а тильда зникає: <code>marrones</code>."
+    },
+    {
+      "prompt": "Оберіть правильний варіант із незмінним кольором: «Mi padre tiene un jersey ___ muy bonito.»",
+      "options": [
+        "naranja",
+        "naranjo",
+        "naranjos",
+        "naranjas"
+      ],
+      "answer": 0,
+      "why": "<code>naranja</code> належить до незмінних кольорів: він ніколи не змінює <code>-a</code> на <code>-o</code> (<code>un jersey naranja</code>); <code>un naranjo</code> означає «апельсинове дерево»."
+    },
+    {
+      "prompt": "Яка форма множини іспанського слова el jersey (светр) є правильною?",
+      "options": [
+        "los jerseys",
+        "los jerseyes",
+        "los jerséis",
+        "las jerséis"
+      ],
+      "answer": 2,
+      "why": "Слово чоловічого роду <code>el jersey</code> у нормі Іспанії утворює множину <code>los jerséis</code> (із заміною <code>-y</code> на <code>-is</code> і тильдою)."
+    },
+    {
+      "prompt": "Яка пара слів відповідає стандарту Іспанії (es-ES) для «джинси» та «кросівки»?",
+      "options": [
+        "los jeans / los tenis",
+        "los vaqueros / las zapatillas",
+        "las vaqueras / los zapatillos",
+        "los pantalones / las botas"
+      ],
+      "answer": 1,
+      "why": "В Іспанії джинси називають <code>los vaqueros</code> (ч. мн.), а кросівки — <code>las zapatillas</code> (ж. мн.)."
+    },
+    {
+      "prompt": "Оберіть правильний переклад фрази «біла бавовняна футболка»:",
+      "options": [
+        "una blanca camiseta de el algodón",
+        "una camiseta blanco de algodón",
+        "una camiseta blanca de algodón",
+        "un camiseta blanca de algodón"
+      ],
+      "answer": 2,
+      "why": "<code>la camiseta</code> — жіночого роду, колір стоїть після іменника (<code>blanca</code>), а матеріал передається через <code>de</code> без артикля (<code>de algodón</code>)."
+    }
+  ],
+  "mission": {
+    "title": "Мій улюблений образ і кольори в гардеробі",
+    "prompt": "Напиши короткий опис (6–7 речень) і прочитай його вголос: розкажи, який одяг, взуття й аксесуари ти зазвичай носиш улітку та взимку, які твої улюблені кольори в одязі та з яких матеріалів (бавовна чи вовна) твої речі.",
+    "criteria": [
+      "Названо мінімум 4 предмети одягу та 3 предмети взуття або аксесуарів із двох окремих таблиць уроку (включно з es-ES словами на кшталт vaqueros, zapatillas або jersey).",
+      "Використано кольори з усіх 3 груп (-o/-a, -e/приголосний включно з marrones/grises/azules і незмінний naranja/rosa/violeta), усі кольори стоять ПІСЛЯ іменника.",
+      "Правильно зазначено хоча б один матеріал через конструкцію de без артикля (de algodón або de lana)."
+    ]
+  }
+}

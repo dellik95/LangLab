@@ -63,11 +63,12 @@ internal static class VocabularyQueries
     internal static async Task<IReadOnlyList<UserWord>> GetUserWordsAsync(ContentDbContext dbContext,
         Guid userId,
         LanguageCode targetLanguage,
+        string locale,
         CancellationToken cancellationToken = default) =>
         await dbContext.UserWords
             .AsNoTracking()
             .Include(w => w.ReviewState)
-            .Where(w => w.UserId == userId && w.TargetLanguage == targetLanguage)
+            .Where(w => w.UserId == userId && w.TargetLanguage == targetLanguage && w.InstructionLocale == locale)
             .OrderByDescending(w => w.CreatedAtUtc)
             .ToListAsync(cancellationToken);
 

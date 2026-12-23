@@ -1,0 +1,810 @@
+{
+  "place": "Burgos, España",
+  "heroImage": "/images/cities/burgos.webp",
+  "estimatedMinutes": 25,
+  "xpReward": 60,
+  "objectives": [
+    "Conjugate high-frequency irregular-<code>yo</code> verbs (<code>hacer</code>, <code>poner</code>, <code>salir</code>, <code>traer</code>, <code>venir</code>, <code>ver</code>, <code>dar</code>, <code>saber</code>, <code>conocer</code>) accurately across all 6 persons.",
+    "Conjugate the fully irregular verb <code>ir</code> and express destinations with <code>ir a + place</code> (<code>a casa</code>, <code>al trabajo</code>, <code>al cine</code>).",
+    "Distinguish <code>saber</code> (facts, information, skills + infinitive) from <code>conocer</code> (familiarity with places, cities, things, and people).",
+    "Avoid spelling traps: write monosyllabic <code>vais</code>, <code>veis</code>, <code>dais</code> without a tilde, and <code>sé</code> ('I know') with a mandatory tilde."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Irregular YO Verbs",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Irregular yo forms in high-frequency verbs with regular endings in the remaining persons",
+        "altText": "Illustration of a Spanish plaza illustrating irregular present-tense verbs"
+      },
+      "notes": [
+        "Eight ultra-frequent verbs have a special form <mark>ONLY</mark> in <code>yo</code>, while their other five forms stay completely regular: the <code>-go</code> group (<code>hacer → hago</code>, <code>poner → pongo</code>, <code>salir → salgo</code>, <code>traer → traigo</code>) plus four more core verbs (<code>saber → sé</code>, <code>conocer → conozco</code>, <code>ver → veo</code>, <code>dar → doy</code>).",
+        "The verb <code>venir</code> (to come) combines an irregular <code>-go</code> ending in <code>yo</code> (<code>vengo</code>) with an <code>e → ie</code> boot stem change (<code>vienes</code>, <code>viene</code>, <code>vienen</code>), while <code>venimos</code> and <code>venís</code> stay unchanged—the exact same pattern as <code>tener</code> (<code>tengo</code>, <code>tienes</code>…) from Lesson 8!",
+        "Watch two spelling rules: <code>sé</code> (I know) <mark>ALWAYS</mark> takes a tilde to separate it from the pronoun <code>se</code>; meanwhile, monosyllabic <code>vosotros</code> forms—<code>veis</code> (<code>ver</code>) and <code>dais</code> (<code>dar</code>)—take <mark>NO</mark> tilde!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Infinitive",
+            "yo (irregular!)",
+            "tú",
+            "él / ella / ud.",
+            "nosotros/as",
+            "vosotros/as",
+            "ellos/as / uds."
+          ],
+          "rows": [
+            [
+              "hacer (to do, make)",
+              "hago",
+              "haces",
+              "hace",
+              "hacemos",
+              "hacéis",
+              "hacen"
+            ],
+            [
+              "poner (to put, set)",
+              "pongo",
+              "pones",
+              "pone",
+              "ponemos",
+              "ponéis",
+              "ponen"
+            ],
+            [
+              "salir (to go out)",
+              "salgo",
+              "sales",
+              "sale",
+              "salimos",
+              "salís",
+              "salen"
+            ],
+            [
+              "traer (to bring)",
+              "traigo",
+              "traes",
+              "trae",
+              "traemos",
+              "traéis",
+              "traen"
+            ],
+            [
+              "venir (to come, -go + e→ie)",
+              "vengo",
+              "vienes",
+              "viene",
+              "venimos",
+              "venís",
+              "vienen"
+            ],
+            [
+              "saber (to know fact/skill)",
+              "sé",
+              "sabes",
+              "sabe",
+              "sabemos",
+              "sabéis",
+              "saben"
+            ],
+            [
+              "conocer (to know place/person)",
+              "conozco",
+              "conoces",
+              "conoce",
+              "conocemos",
+              "conocéis",
+              "conocen"
+            ],
+            [
+              "ver (to see, watch)",
+              "veo",
+              "ves",
+              "ve",
+              "vemos",
+              "veis (no tilde!)",
+              "ven"
+            ],
+            [
+              "dar (to give)",
+              "doy",
+              "das",
+              "da",
+              "damos",
+              "dais (no tilde!)",
+              "dan"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En casa siempre hago la compra y pongo la mesa.",
+          "At home I always do the grocery shopping and set the table.",
+          "",
+          ""
+        ],
+        [
+          "A veces salgo con amigos y traigo algo para beber.",
+          "Sometimes I go out with friends and bring something to drink.",
+          "",
+          ""
+        ],
+        [
+          "Yo vengo a clase temprano, ¿y tú vienes también?",
+          "I come to class early, and do you come early too?",
+          "",
+          ""
+        ],
+        [
+          "En mi tiempo libre veo películas en español.",
+          "In my free time I watch movies in Spanish.",
+          "",
+          ""
+        ],
+        [
+          "Siempre doy mis apuntes a mi compañera.",
+          "I always give my notes to my classmate.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Tilde on sé — YES, Tilde on veis / dais — NO!",
+        "body": "One-syllable <code>vosotros</code> forms—<code>veis</code> (<code>ver</code>) and <code>dais</code> (<code>dar</code>)—<mark>NEVER</mark> carry a tilde (never <code>*véis</code> or <code>*dáis</code>). By contrast, <code>sé</code> (<code>yo</code> of <code>saber</code>) always requires a tilde, and invented regular forms like <code>*haco</code>, <code>*salo</code>, or <code>*traeo</code> are incorrect."
+      }
+    },
+    {
+      "kind": "grammar-table",
+      "title": "The Irregular Verb IR (ir a + Place)",
+      "notes": [
+        "The completely irregular verb <strong>IR</strong> (to go) uses unique <code>v-</code> forms: <code>voy</code>, <code>vas</code>, <code>va</code>, <code>vamos</code>, <code>vais</code>, <code>van</code>. Just like <code>veis / dais</code>, monosyllabic <code>vais</code> carries <mark>NO</mark> tilde!",
+        "Before a destination, always pair <code>ir</code> with the preposition <code>a</code>: before masculine singular nouns, <code>a + el</code> contracts to <code>al</code> (<code>Voy al trabajo</code>, <code>Vamos al cine</code>, <code>Van al centro</code>); before feminine nouns, keep <code>a la</code> (<code>Ana va a la universidad</code>).",
+        "Key exception: 'to go home' always drops the article—<code>ir a casa</code> (never <code>*a la casa</code>). To ask 'Where to?', use <code>¿Adónde?</code>: <code>¿Adónde vas?</code>, <code>¿Adónde vais?</code>.",
+        "Course boundary: in this lesson, <code>ir</code> is used strictly for movement to a place (<code>ir a + place</code>); near-future <code>ir a + infinitive</code> comes later in the course."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "IR (to go)",
+            "Example with ir a + place",
+            "English"
+          ],
+          "rows": [
+            [
+              "yo",
+              "voy",
+              "Voy al trabajo.",
+              "I go to work."
+            ],
+            [
+              "tú",
+              "vas",
+              "¿Vas a casa?",
+              "Are you going home?"
+            ],
+            [
+              "él / ella / usted",
+              "va",
+              "Ana va a la universidad.",
+              "Ana goes to the university."
+            ],
+            [
+              "nosotros / nosotras",
+              "vamos",
+              "Vamos al cine con amigos.",
+              "We go to the cinema with friends."
+            ],
+            [
+              "vosotros / vosotras",
+              "vais (no tilde!)",
+              "¿Vais a Sevilla?",
+              "Are you (all) going to Seville?"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "van",
+              "Van a la oficina.",
+              "They go to the office."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Normalmente voy al trabajo y luego vuelvo a casa.",
+          "I usually go to work and then return home.",
+          "",
+          ""
+        ],
+        [
+          "¿Adónde vais? — Vamos al cine con unos amigos.",
+          "Where are you (all) going? — We're going to the cinema with some friends.",
+          "",
+          ""
+        ],
+        [
+          "Mi hermana siempre va a la universidad muy contenta.",
+          "My sister always goes to the university very happy.",
+          "",
+          ""
+        ],
+        [
+          "Mis amigos nunca van al centro en coche.",
+          "My friends never go to the center by car.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "The IR A + Place Formula: al & a casa",
+        "body": "Contract <code>a + el</code> into <code>al</code> (<code>al trabajo</code>, <code>al cine</code>, <code>al centro</code>), and drop the article for 'home': <code>a casa</code> (never <code>*a la casa</code>). And remember: <code>vais</code> takes no tilde!"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "SABER vs. CONOCER Contrast Matrix",
+      "notes": [
+        "Both <code>saber</code> and <code>conocer</code> translate to 'to know' in English, yet they are <mark>NEVER</mark> interchangeable! Ask one quick question: is it a <strong>fact / piece of information / skill</strong>, or <strong>familiarity with a place / person</strong>?",
+        "Use <strong>SABER</strong> (<code>sé</code>, <code>sabes</code>, <code>sabe</code>…) for facts, information, phone numbers, addresses, and embedded questions (<code>Sé tu teléfono</code>, <code>No sé dónde está el cine</code>), plus <strong>skills</strong> with <code>saber + infinitive</code> (<code>Sé cocinar</code>, <code>¿Sabes hablar español?</code>).",
+        "Use <strong>CONOCER</strong> (<code>conozco</code>, <code>conoces</code>, <code>conoce</code>…) for familiarity with a city, country, café, or book (<code>Conozco bien Sevilla</code>, <code>¿Conocéis este café?</code>) or a person (<code>Conozco a Laura</code>—before a specific person Spanish adds <code>a</code>, which we will study in full in Lesson 32)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Verb",
+            "yo Form",
+            "When to Use",
+            "Example"
+          ],
+          "rows": [
+            [
+              "saber",
+              "sé (with tilde!)",
+              "facts, information, address, phone number",
+              "No sé tu correo. / No sé dónde está el cine."
+            ],
+            [
+              "saber + infinitive",
+              "sé + inf.",
+              "skills, knowing how to do something",
+              "Sé cocinar. / ¿Sabes hablar inglés?"
+            ],
+            [
+              "conocer",
+              "conozco",
+              "familiarity with a city, country, café, book",
+              "Conozco bien Sevilla. / ¿Conocéis este café?"
+            ],
+            [
+              "conocer a",
+              "conozco a",
+              "knowing / being acquainted with a person",
+              "Mis padres conocen a mi profesora."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Sé hablar ucraniano e inglés, pero no sé tu dirección.",
+          "I know how to speak Ukrainian and English, but I don't know your address.",
+          "",
+          ""
+        ],
+        [
+          "Conozco muy bien Madrid y conozco a dos profesores allí.",
+          "I know Madrid very well and I know two teachers there.",
+          "",
+          ""
+        ],
+        [
+          "¿Sabes dónde está la oficina? — No, no lo sé.",
+          "Do you know where the office is? — No, I don't know.",
+          "",
+          ""
+        ],
+        [
+          "¿Conocéis un café tranquilo en el centro?",
+          "Do you (all) know a quiet café in the center?",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Top Trap: Skills Always Use SABER!",
+        "body": "Never say <code>*conozco cocinar</code> or <code>*conozco hablar español</code>—skills before an infinitive always take <code>saber</code>: <code>Sé cocinar</code>, <code>Sé hablar español</code>. Cities and people always take <code>conocer</code>: <code>Conozco Burgos</code> (never <code>*Sé Burgos</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Irregular Verbs & Everyday Destinations",
+      "notes": [
+        "To keep categories cleanly separated, below are two dedicated tables: the 10 core irregular verbs of this lesson and 6 essential destinations for <code>ir a + place</code>.",
+        "Memorize four high-frequency collocations whole: <code>hacer deporte</code> (to do sport), <code>hacer la compra</code> (to do the grocery shopping), <code>poner la mesa</code> (to set the table), and <code>salir con amigos</code> (to go out with friends)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Verb (yo Form)",
+            "English",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "hacer (yo: hago)",
+              "to do, to make",
+              "/a.ˈθeɾ/",
+              "Hago deporte y la compra."
+            ],
+            [
+              "poner (yo: pongo)",
+              "to put, to set",
+              "/po.ˈneɾ/",
+              "Pongo la mesa en casa."
+            ],
+            [
+              "salir (yo: salgo)",
+              "to go out, to leave",
+              "/sa.ˈliɾ/",
+              "Salgo con amigos a veces."
+            ],
+            [
+              "traer (yo: traigo)",
+              "to bring",
+              "/tɾa.ˈeɾ/",
+              "¿Traes pan y agua?"
+            ],
+            [
+              "venir (yo: vengo)",
+              "to come",
+              "/be.ˈniɾ/",
+              "Vengo a casa con mi hermano."
+            ],
+            [
+              "saber (yo: sé)",
+              "to know (fact/skill)",
+              "/sa.ˈβeɾ/",
+              "No sé tu correo."
+            ],
+            [
+              "conocer (yo: conozco)",
+              "to know (place/person)",
+              "/ko.no.ˈθeɾ/",
+              "Conozco bien Sevilla."
+            ],
+            [
+              "ver (yo: veo)",
+              "to see, to watch",
+              "/beɾ/",
+              "Veo películas en español."
+            ],
+            [
+              "dar (yo: doy)",
+              "to give",
+              "/daɾ/",
+              "Doy un libro a mi amiga."
+            ],
+            [
+              "ir (voy, vas…)",
+              "to go",
+              "/iɾ/",
+              "Voy al trabajo y al cine."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Destination with ir a",
+            "English",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "a casa",
+              "home (no article!)",
+              "/a ˈka.sa/",
+              "Voy a casa ahora."
+            ],
+            [
+              "al trabajo",
+              "to work (a + el)",
+              "/al tɾa.ˈβa.xo/",
+              "Vamos al trabajo juntos."
+            ],
+            [
+              "al cine",
+              "to the cinema (a + el)",
+              "/al ˈθi.ne/",
+              "¿Vais al cine a menudo?"
+            ],
+            [
+              "a la oficina",
+              "to the office",
+              "/a la o.fi.ˈθi.na/",
+              "Ellos van a la oficina."
+            ],
+            [
+              "a la universidad",
+              "to the university",
+              "/a la u.ni.βeɾ.si.ˈðað/",
+              "Ana va a la universidad."
+            ],
+            [
+              "al centro",
+              "to the center (a + el)",
+              "/al ˈθen.tɾo/",
+              "Salgo y voy al centro."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Four Everyday Phrases Worth Learning Whole",
+        "body": "Memorize these as chunks: <code>hacer deporte</code> (to do sport), <code>hacer la compra</code> (to do the shopping), <code>poner la mesa</code> (to set the table), and <code>salir con amigos</code> (to go out with friends)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: What Do You Do Around Town? (Seville)",
+      "notes": [
+        "Iryna chats with her friends Carmen and Diego about getting to know the city, daily tasks, and evening plans.",
+        "Spot the irregular <code>yo</code> forms (<code>conozco</code>, <code>salgo</code>, <code>hago</code>, <code>pongo</code>, <code>traigo</code>, <code>vengo</code>, <code>veo</code>, <code>sé</code>), the <code>saber</code> vs. <code>conocer</code> contrast, and <code>ir a + place</code> (<code>voy al cine</code>, <code>vais al cine</code>, <code>vamos a casa</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Diego",
+          "target": "Oye, Iryna, ¿conoces ya bien Sevilla?",
+          "translation": "Hey, Iryna, do you already know Seville well?",
+          "note": "Familiarity with a city → <code>conocer</code> (<code>conoces</code>)."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Conozco el centro y Triana, pero todavía no conozco toda la ciudad. A veces salgo con amigos y voy al centro.",
+          "translation": "I know the center and Triana, but I don't know the whole city yet. Sometimes I go out with friends and go to the center.",
+          "note": "<code>conozco</code>, <code>salgo</code> (irregular <code>yo</code>), <code>voy al centro</code> (<code>a + el = al</code>)."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "¿Y qué haces normalmente después del trabajo?",
+          "translation": "And what do you usually do after work?",
+          "note": "<code>hacer</code> is regular in <code>tú</code>: <code>haces</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Hago deporte, hago la compra y pongo la mesa en casa. También veo películas en español y a veces voy al cine.",
+          "translation": "I do sport, do the shopping, and set the table at home. I also watch movies in Spanish and sometimes go to the cinema.",
+          "note": "Irregular <code>yo</code> forms: <code>hago</code>, <code>pongo</code>, <code>veo</code>; <code>voy al cine</code>."
+        },
+        {
+          "speaker": "Diego",
+          "target": "¡Qué bien! Nosotros vamos al cine a menudo. ¿Vienes con nosotros hoy? Siempre traemos algo bueno para picar.",
+          "translation": "How nice! We go to the cinema often. Are you coming with us today? We always bring something nice to snack on.",
+          "note": "<code>venir</code> shifts <code>e→ie</code> in <code>tú</code> (<code>vienes</code>); <code>traer</code> is regular in <code>nosotros</code> (<code>traemos</code>)."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Sí, claro! Vengo con vosotros y traigo agua y fruta. Pero no sé dónde está ese cine nuevo.",
+          "translation": "Yes, of course! I'm coming with you and bringing water and fruit. But I don't know where that new cinema is.",
+          "note": "<code>vengo</code>, <code>traigo</code>; fact/location → <code>sé</code> (mandatory tilde!)."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "No pasa nada, está cerca de mi casa. ¿Y sabes cocinar comida española? Después del cine vamos a casa.",
+          "translation": "No problem, it's near my place. And do you know how to cook Spanish food? After the cinema we're going home.",
+          "note": "Skill → <code>saber + infinitive</code> (<code>sabes cocinar</code>); <code>a casa</code> without article."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "No, no sé cocinar comida española todavía, pero conozco a una profesora muy simpática que me da recetas fáciles.",
+          "translation": "No, I don't know how to cook Spanish food yet, but I know a very kind teacher who gives me easy recipes.",
+          "note": "<code>sé cocinar</code> (skill) vs. <code>conozco a una profesora</code> (person); <code>dar</code> → <code>da</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Socializing in Spain",
+        "body": "The phrase <code>salir con amigos</code> is at the heart of Spanish social life—it can mean a casual walk around town, going to the cinema (<code>ir al cine</code>), or having dinner at a friend's place, where guests often bring a small snack or drink (<code>traigo algo</code>)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "hacer",
+      "poner",
+      "salir",
+      "traer",
+      "venir",
+      "ver",
+      "dar",
+      "saber",
+      "conocer",
+      "ir",
+      "el trabajo",
+      "el cine"
+    ],
+    "gaps": [
+      {
+        "prompt": "Yo (conocer) ___ muy bien Madrid y Sevilla.",
+        "solution": "conozco",
+        "accepted": [
+          "conozco"
+        ],
+        "hint": "Familiarity with cities uses <code>conocer</code>; its <code>yo</code> form ends in <code>-zco</code>.",
+        "explanation": "<code>conocer</code> takes the irregular <code>yo</code> form <code>conozco</code> and is used for knowing cities and places."
+      },
+      {
+        "prompt": "Yo no (saber) ___ dónde está mi móvil.",
+        "solution": "sé",
+        "accepted": [
+          "sé"
+        ],
+        "hint": "Knowing a fact or location = <code>saber</code>; don't forget the tilde on <code>yo</code>!",
+        "explanation": "The <code>yo</code> form of <code>saber</code> is <code>sé</code> (mandatory tilde to distinguish it from the pronoun <code>se</code>)."
+      },
+      {
+        "prompt": "¿Tú (saber) ___ cocinar comida española?",
+        "solution": "sabes",
+        "accepted": [
+          "sabes"
+        ],
+        "hint": "Skills use <code>saber + infinitive</code>; in the <code>tú</code> form, <code>saber</code> is completely regular.",
+        "explanation": "<code>saber</code> is irregular only in <code>yo</code> (<code>sé</code>); in <code>tú</code> it takes the regular ending: <code>sabes</code>."
+      },
+      {
+        "prompt": "En casa yo siempre (poner) ___ la mesa antes de cenar.",
+        "solution": "pongo",
+        "accepted": [
+          "pongo"
+        ],
+        "hint": "<code>poner</code> belongs to the irregular <code>-go</code> group in <code>yo</code>.",
+        "explanation": "In the <code>yo</code> form, <code>poner</code> becomes <code>pongo</code>: <code>pongo la mesa</code>."
+      },
+      {
+        "prompt": "¿Adónde (ir) ___ vosotros ahora?",
+        "solution": "vais",
+        "accepted": [
+          "vais"
+        ],
+        "hint": "The <code>vosotros</code> form of <code>ir</code> is one syllable—does it take a tilde?",
+        "explanation": "Monosyllabic <code>vais</code> (the <code>vosotros</code> form of <code>ir</code>) never carries a tilde."
+      },
+      {
+        "prompt": "Yo siempre (venir) ___ a clase muy contento.",
+        "solution": "vengo",
+        "accepted": [
+          "vengo"
+        ],
+        "hint": "<code>venir</code> forms its <code>yo</code> just like <code>tener → tengo</code>.",
+        "explanation": "In the <code>yo</code> form, <code>venir</code> takes the <code>-go</code> ending: <code>vengo</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I usually go to work.",
+        "solution": "Normalmente voy al trabajo.",
+        "accepted": [
+          "Normalmente voy al trabajo.",
+          "Voy al trabajo normalmente.",
+          "Yo normalmente voy al trabajo."
+        ],
+        "hint": "Use <code>normalmente</code> + <code>ir (yo)</code> + contraction <code>a + el = al</code> (<code>al trabajo</code>).",
+        "explanation": "<code>ir (yo)</code> → <code>voy</code>, and <code>a + el</code> always contracts to <code>al</code>: <code>Normalmente voy al trabajo.</code>"
+      },
+      {
+        "prompt": "Sometimes we go to the cinema.",
+        "solution": "A veces vamos al cine.",
+        "accepted": [
+          "A veces vamos al cine.",
+          "Vamos al cine a veces.",
+          "Nosotros a veces vamos al cine."
+        ],
+        "hint": "<code>a veces</code> + <code>ir (nosotros)</code> + <code>al cine</code> (<code>a + el = al</code>).",
+        "explanation": "For <code>nosotros</code>, <code>ir</code> is <code>vamos</code>, and 'to the cinema' contracts to <code>al cine</code>."
+      },
+      {
+        "prompt": "Are you (plural informal) going home or to the office?",
+        "solution": "¿Vais a casa o a la oficina?",
+        "accepted": [
+          "¿Vais a casa o a la oficina?",
+          "¿Vosotros vais a casa o a la oficina?"
+        ],
+        "hint": "<code>vosotros</code> of <code>ir</code> is <code>vais</code> (no tilde!); 'home' = <code>a casa</code> (no article).",
+        "explanation": "Monosyllabic <code>vais</code> carries no tilde; <code>a casa</code> drops the article, while <code>a la oficina</code> keeps <code>la</code>."
+      },
+      {
+        "prompt": "I know how to speak Spanish and English.",
+        "solution": "Sé hablar español e inglés.",
+        "accepted": [
+          "Sé hablar español e inglés.",
+          "Yo sé hablar español e inglés."
+        ],
+        "hint": "Skill = <code>saber + infinitive</code> (<code>sé</code> with tilde!); before <code>inglés</code>, <code>y</code> changes to <code>e</code>.",
+        "explanation": "Skills take <code>saber + infinitive</code>: <code>Sé hablar español e inglés.</code>"
+      },
+      {
+        "prompt": "I do sport and go out with friends.",
+        "solution": "Hago deporte y salgo con amigos.",
+        "accepted": [
+          "Hago deporte y salgo con amigos.",
+          "Yo hago deporte y salgo con amigos."
+        ],
+        "hint": "Fixed expressions with irregular <code>yo</code> forms: <code>hacer deporte</code> and <code>salir con amigos</code>.",
+        "explanation": "<code>hacer → hago</code> and <code>salir → salgo</code> in <code>yo</code>: <code>Hago deporte y salgo con amigos.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Irregular YO Verbs",
+      "items": [
+        {
+          "term": "hacer → hago / poner → pongo",
+          "meaning": "to do (hago deporte / la compra) / to put, set (pongo la mesa)"
+        },
+        {
+          "term": "salir → salgo / traer → traigo",
+          "meaning": "to go out (salgo con amigos) / to bring"
+        },
+        {
+          "term": "venir → vengo (vienes, viene, venimos, venís, vienen)",
+          "meaning": "to come (just like tener: -go + e→ie)"
+        },
+        {
+          "term": "ver → veo (veis) / dar → doy (dais)",
+          "meaning": "to see, watch / to give (veis, dais take no tilde!)"
+        }
+      ]
+    },
+    {
+      "title": "The Verb IR & SABER vs. CONOCER",
+      "items": [
+        {
+          "term": "ir: voy, vas, va, vamos, vais, van",
+          "meaning": "to go (vais carries no tilde!)"
+        },
+        {
+          "term": "ir a casa / al trabajo / al cine",
+          "meaning": "to go home (no article) / to work / to the cinema"
+        },
+        {
+          "term": "¿Adónde vas? / ¿Adónde vais?",
+          "meaning": "Where are you going? (sg. / pl.)"
+        },
+        {
+          "term": "saber → sé (fact or skill + infinitive)",
+          "meaning": "Sé tu teléfono. / Sé cocinar."
+        },
+        {
+          "term": "conocer → conozco (place or person with a)",
+          "meaning": "Conozco Sevilla. / Conozco a Laura."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Fill in the blanks with hacer and salir: Yo ___ deporte y ___ con amigos a menudo.",
+      "options": [
+        "haco / salo",
+        "hago / salgo",
+        "hace / sale",
+        "hago / salo"
+      ],
+      "answer": 1,
+      "why": "Both verbs belong to the irregular <code>-go</code> group in <code>yo</code>: <code>hacer → hago</code>, <code>salir → salgo</code>."
+    },
+    {
+      "prompt": "Choose the correct forms of venir: Yo ___ a casa ahora, ¿y tú ___ también?",
+      "options": [
+        "vengo / vienes",
+        "veno / venes",
+        "vengo / venes",
+        "viengo / vienes"
+      ],
+      "answer": 0,
+      "why": "<code>venir</code> takes <code>-go</code> in <code>yo</code> (<code>vengo</code>) and shifts <code>e→ie</code> in <code>tú</code> (<code>vienes</code>), just like <code>tener</code>."
+    },
+    {
+      "prompt": "Choose the correct vosotros form of ir: ¿Adónde ___ vosotros?",
+      "options": [
+        "váis",
+        "vamos",
+        "vais",
+        "van"
+      ],
+      "answer": 2,
+      "why": "The <code>vosotros</code> form of <code>ir</code> is monosyllabic <code>vais</code>, which <mark>NEVER</mark> carries an accent mark."
+    },
+    {
+      "prompt": "Choose saber or conocer: ¿___ (tú) Sevilla?",
+      "options": [
+        "Conoces",
+        "Sabes",
+        "Conozco",
+        "Sé"
+      ],
+      "answer": 0,
+      "why": "Seville is a city, and familiarity with places always takes <code>conocer</code> (for <code>tú</code> → <code>Conoces</code>)."
+    },
+    {
+      "prompt": "Choose the right verb for a skill: Yo ___ hablar tres idiomas.",
+      "options": [
+        "conozco",
+        "se",
+        "sabo",
+        "sé"
+      ],
+      "answer": 3,
+      "why": "Skills (+ infinitive) always use <code>saber</code>, and its <code>yo</code> form takes a mandatory tilde: <code>sé</code>."
+    },
+    {
+      "prompt": "Complete the destinations with ir and volver: Voy ___ trabajo y vuelvo ___ casa.",
+      "options": [
+        "a el / a la",
+        "a / al",
+        "al / a",
+        "al / a la"
+      ],
+      "answer": 2,
+      "why": "<code>a + el trabajo</code> contracts to <code>al trabajo</code>, while 'home' drops the article: <code>a casa</code>."
+    },
+    {
+      "prompt": "Which sentence has NO spelling error?",
+      "options": [
+        "Vosotros véis películas y dáis buenos consejos.",
+        "Vosotros veis películas y dais buenos consejos.",
+        "Yo no se dónde está la oficina.",
+        "Yo traeo pan y agua a casa."
+      ],
+      "answer": 1,
+      "why": "Monosyllabic <code>veis</code> and <code>dais</code> carry no tilde; the other choices contain errors (<code>sé</code> needs a tilde, and <code>traer</code> → <code>traigo</code>)."
+    }
+  ],
+  "mission": {
+    "title": "My Routines, Skills & Places Around Town",
+    "prompt": "Write a cohesive paragraph (6 sentences) about your everyday routines, places you go, and skills, then retell it aloud. Include at least two irregular-<code>yo</code> verbs, two <code>ir a + place</code> sentences, one sentence with <code>sé</code>, and one with <code>conozco</code>.",
+    "criteria": [
+      "Uses at least 2 irregular yo forms accurately (hago, pongo, salgo, traigo, vengo, veo, doy).",
+      "Uses ir a + place with al contraction (al trabajo / al cine / al centro) or article-free a casa (no future tense!).",
+      "Includes one accurate sentence with sé (fact or skill + infinitive, with tilde) and one with conozco (city, place, or person with a).",
+      "Retold aloud with clear pronunciation and word stress."
+    ]
+  }
+}

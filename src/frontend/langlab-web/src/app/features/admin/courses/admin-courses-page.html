@@ -37,9 +37,9 @@
   }
 
   @if (showCreateForm()) {
-    <ll-card>
+    <ll-modal labelledBy="course-details-modal-title" size="2xl" (dismissed)="closeForm()">
       <ll-course-details-form (cancelled)="closeForm()" (saved)="closeForm(); coursesResource.reload()" />
-    </ll-card>
+    </ll-modal>
   }
 
   <div class="space-y-3">

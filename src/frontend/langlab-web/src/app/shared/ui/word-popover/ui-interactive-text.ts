@@ -58,6 +58,6 @@ export class UiInteractiveText {
       lessonId: this.lessonId(),
       x: event instanceof MouseEvent ? event.clientX : rect.left,
       y: event instanceof MouseEvent ? event.clientY : rect.bottom,
-    });
+    }, element);
   }
 }

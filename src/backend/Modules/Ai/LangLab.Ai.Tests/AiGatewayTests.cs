@@ -202,6 +202,27 @@ public sealed class AiGatewayTests
             EstimatedTokens: estimatedTokens);
 
     [Fact]
+    public async Task Local_inference_uses_effective_model_and_tokens_without_charging_the_agent_template_price()
+    {
+        var (db, runner, _, options) = await CreateHarnessAsync();
+        options.Provider = "Ollama";
+        options.Ollama.Model = "local-chat";
+        options.Ollama.Region = options.Region;
+        var request = BuildRequest(Guid.NewGuid(), "local-run");
+        var outcome = await runner.RunStructuredAsync<TranslationAgentOutput>(request, _ => true);
+        var result = Assert.IsType<AgentRunResult<TranslationAgentOutput>>(outcome.Value);
+        Assert.Equal("local-chat", result.Model);
+        var log = await db.AiExecutionLogs.SingleAsync();
+        Assert.Equal(result.Model, log.Model);
+        Assert.Equal(0m, log.CostUsd);
+        var quota = await db.AiQuotas.SingleAsync();
+        Assert.True(quota.UsedTokens > 0);
+        Assert.Equal(0m, quota.SpentUsd);
+        Assert.NotEqual(result.Model, (await db.AgentVersions.SingleAsync(a => a.IsActive && a.AgentKey == request.AgentKey)).Model);
+        await db.DisposeAsync();
+    }
+
+    [Fact]
     public async Task RunStructuredAsync_Succeeds_LogsUsageWithoutRawText_AndCommitsQuota()
     {
         var (db, runner, provider, _) = await CreateHarnessAsync();
@@ -218,7 +239,7 @@ public sealed class AiGatewayTests
 
         var log = await db.AiExecutionLogs.SingleAsync();
         Assert.Equal(AiExecutionStatus.Succeeded, log.Status);
-        Assert.Equal("gpt-4.1-nano", log.Model);
+        Assert.Equal("Mock", log.Model);
         Assert.True(log.InputTokens > 0 && log.OutputTokens > 0);
         Assert.Equal("trace-req-ok-1", log.TraceId);
 

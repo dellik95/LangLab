@@ -1,8 +1,10 @@
+using LangLab.Ai.Application.Abstractions;
+using LangLab.Ai.Application.Gateway;
 using LangLab.Ai.Domain.Enums;
 
 namespace LangLab.Ai.Application.Admin;
 
-public sealed class ListAgentsQueryHandler(IAdminAiRepository repository)
+public sealed class ListAgentsQueryHandler(IAdminAiRepository repository, IAiGatewayOptions options)
 {
     public async Task<IReadOnlyList<AdminAiAgentSummaryDto>> HandleAsync(CancellationToken cancellationToken = default)
     {
@@ -15,7 +17,7 @@ public sealed class ListAgentsQueryHandler(IAdminAiRepository repository)
         foreach (var group in grouped)
         {
             var versions = group.OrderByDescending(v => v.Version).ToList();
-            var active = versions.FirstOrDefault(v => v.IsActive) ?? versions.First();
+            var active = options.Resolve(versions.FirstOrDefault(v => v.IsActive) ?? versions.First());
             var latestDraft = versions.FirstOrDefault(v => v.Status == AgentVersionStatus.Draft);
             var hasRollbackTarget = versions.Any(v => !v.IsActive && v.Status != AgentVersionStatus.Draft);
 

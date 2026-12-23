@@ -16,7 +16,7 @@ function setup() {
   const lookup = vi.fn(() => new Promise<LexemeLookupDto>(resolve => replies.push(resolve)));
   const saveToDictionary = vi.fn(() => save);
   TestBed.configureTestingModule({ providers: [
-    { provide: SessionStore, useValue: { isAuthenticated: authenticated, sessionGeneration: generation } },
+    { provide: SessionStore, useValue: { isAuthenticated: authenticated, sessionGeneration: generation, hasEntitlement: () => true } },
     { provide: SpeechService, useValue: { supported: signal(false), isSpeakingText: () => false } },
     { provide: VocabularyApiService, useValue: {} },
     { provide: WordLookupService, useValue: { lookup, saveToDictionary } },
@@ -74,4 +74,20 @@ it('keeps a late save out of another selection and clears the menu on account ch
   expect(lookup).toHaveBeenCalledTimes(2);
   expect(menu.view().lookupResult).toBeNull();
   expect(menu.view().manualMode).toBe(false);
+});
+
+it('sends context only after explicit selection and resets it for the next word', async () => {
+  const { open, menu, replies, lookup } = setup();
+  open('banco', 'El banco central');
+  replies[0](answer('банк'));
+  await expect.poll(() => menu.view().canUseContext).toBe(true);
+  expect(lookup).toHaveBeenLastCalledWith('banco', 'es', 'El banco central', 'demo', undefined, false);
+  menu.toggleContext();
+  TestBed.tick();
+  expect(lookup).toHaveBeenLastCalledWith('banco', 'es', 'El banco central', 'demo', undefined, true);
+  open('banco', 'Un banco del parque');
+  expect(lookup).toHaveBeenLastCalledWith('banco', 'es', 'Un banco del parque', 'demo', undefined, false);
+  replies[2]({ ...answer('лавка'), source: 'Lesson' });
+  await expect.poll(() => menu.view().lookupResult?.translation).toBe('лавка');
+  expect(menu.view().canUseContext).toBe(false);
 });

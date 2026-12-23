@@ -76,6 +76,7 @@ public static class AiErrorCodes
     public const string ProviderRateLimited = "ai.provider_rate_limited";
     public const string ProviderUnavailable = "ai.provider_unavailable";
     public const string NonEuRegionRejected = "ai.non_eu_region_rejected";
+    public const string TranslationQuotaExceeded = "translation_quota_exceeded";
     public const string TranslationUnavailable = "translation_unavailable";
     public const string TranslationProviderUnavailable = "translation_provider_unavailable";
     public const string TranslationNotFound = "ai.translation_not_found";
@@ -98,6 +99,7 @@ public static class AiErrorCodes
     public const string SpeechAttemptForbidden = "ai.speech_attempt_forbidden";
     public const string SpeechAudioInvalidFormat = "ai.speech_audio_invalid_format";
     public const string SpeechAudioTooLarge = "ai.speech_audio_too_large";
+    public const string SpeechUnavailable = "ai.speech_unavailable";
     public const string SpeechConsentRequired = "ai.speech_consent_required";
     public const string SpeechAudioDeleted = "ai.speech_audio_deleted";
     public const string ReportValidationFailed = "ai.report_validation_failed";
@@ -150,6 +152,7 @@ public static class AiLimits
     public const int WritingTextMaxLength = 4000;
     public const int WritingTypeMaxLength = 32;
     public const int ScenarioIdMaxLength = 64;
+    public const int SpeechTranscriptMaxLength = 1000;
     public const int SpeechMaxAudioBytes = 5 * 1024 * 1024; // 5 MB
     public const int SpeechRetentionDays = 30;
     public const int ReportReasonMaxLength = 500;

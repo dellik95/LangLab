@@ -1,4 +1,6 @@
 using LangLab.Billing.Contracts;
+using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.Content.Contracts;
 using LangLab.Identity.Contracts.Authorization;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -23,10 +25,25 @@ public sealed partial class ContextualTranslatorAndEvalTests
     [GeneratedRegex(@"[\u0400-\u04FF]")]
     private static partial Regex CyrillicRegex();
 
+    private sealed class Registry : ILanguageRegistryReader, IUserSessionAccessor
+    {
+        public UserSessionContext Current => UserSessionContext.AnonymousDefault;
+        public LanguageProfileDto Spanish { get; set; } = new("es", "es-ES", "Español",
+            new Dictionary<string, string>(), true, "CEFR", "ltr", "", [], "", "", "es");
+
+        public Task<IReadOnlyList<LanguageProfileDto>> GetActiveLanguagesAsync(CancellationToken cancellationToken = default)
+            => Task.FromResult<IReadOnlyList<LanguageProfileDto>>([Spanish]);
+        public Task<LanguageProfileDto?> FindActiveByCodeAsync(string code, CancellationToken cancellationToken = default)
+            => Task.FromResult(code == "es" ? Spanish : null);
+    }
+
     private sealed record TranslationActions(
         IContextualTranslator Translate,
         GetTranslationHistoryQueryHandler GetHistory,
-        DeleteHistoryItemCommandHandler DeleteHistoryItem);
+        DeleteHistoryItemCommandHandler DeleteHistoryItem,
+        AiGatewayOptions Options,
+        TestEntitlements Access,
+        Registry Registry);
 
     private static async Task<(TranslationActions Handler, MockLlmProvider Provider, AiDbContext Db)> CreateTranslatorAsync()
     {
@@ -60,10 +77,14 @@ public sealed partial class ContextualTranslatorAndEvalTests
 
         var store = new TranslationStore(db, new Microsoft.Extensions.Caching.Memory.MemoryCache(new Microsoft.Extensions.Caching.Memory.MemoryCacheOptions()),
             Microsoft.Extensions.Options.Options.Create(new TranslationOptions()));
+        var registry = new Registry();
+        var access = new TestEntitlements();
+        var policy = new TranslationPolicy(registry, access, repo, options, registry);
+        var generation = new TranslationGeneration([new AiTranslationProvider(runner, access, clock)], store, clock, policy);
         var handler = new TranslationActions(
-            new ResolveTranslationBatchCommandHandler(store, new TranslationGeneration([new AiTranslationProvider(runner, new TestEntitlements())], store, clock)),
+            new ResolveTranslationBatchCommandHandler(store, policy, generation, clock),
             new GetTranslationHistoryQueryHandler(repo),
-            new DeleteHistoryItemCommandHandler(repo));
+            new DeleteHistoryItemCommandHandler(repo), options, access, registry);
         return (handler, provider, db);
     }
 
@@ -76,7 +97,7 @@ public sealed partial class ContextualTranslatorAndEvalTests
 
         var ukToEs = await handler.Translate.TranslateAsync(
             alice,
-            new TranslateTextRequest("uk", "es", "Я зазвичай снідаю о 8-й годині, а потім йду на заняття.", "A1", RequestId: "t-1"),
+            new TranslateTextRequest("uk", "es", "Я зазвичай снідаю о 8-й годині, а потім йду на заняття.", "A1", RequestId: "t-1", Operation: TranslationOperations.Explain),
             "trace-t-1");
 
         var res1 = Assert.IsType<TranslationResultDto>(ukToEs.Value);
@@ -87,7 +108,7 @@ public sealed partial class ContextualTranslatorAndEvalTests
 
         var esToUk = await handler.Translate.TranslateAsync(
             alice,
-            new TranslateTextRequest("es", "uk", "Quiero reservar una habitación para dos personas del 10 al 15 de julio.", "A2", RequestId: "t-2"),
+            new TranslateTextRequest("es", "uk", "Quiero reservar una habitación para dos personas del 10 al 15 de julio.", "A2", RequestId: "t-2", Operation: TranslationOperations.Explain),
             "trace-t-2");
 
         var res2 = Assert.IsType<TranslationResultDto>(esToUk.Value);
@@ -110,7 +131,7 @@ public sealed partial class ContextualTranslatorAndEvalTests
     {
         var (handler, provider, db) = await CreateTranslatorAsync();
         var user = Guid.NewGuid();
-        var request = new TranslateTextRequest("es", "en", "  café  ");
+        var request = new TranslateTextRequest("es", "en", "  café  ", Operation: TranslationOperations.Explain);
         var first = Assert.IsType<TranslationResultDto>((await handler.Translate.TranslateAsync(user, request, "first")).Value);
         var config = await db.Set<LangLab.Ai.Domain.Entities.TranslationProviderSettings>().SingleAsync(p => p.Name == "AI");
         config.Enabled = false;
@@ -125,15 +146,78 @@ public sealed partial class ContextualTranslatorAndEvalTests
     }
 
     [Fact]
-    public async Task PublishedLessonGeneration_IsShared_AndDoesNotExposePrivateEntries()
+    public async Task Changing_the_registered_target_variant_invalidates_AI_output()
+    {
+        var (handler, provider, _) = await CreateTranslatorAsync();
+        var user = Guid.NewGuid();
+        var request = new TranslateTextRequest("en", "es", "Good morning", Operation: TranslationOperations.Explain);
+        async Task<Guid> Resolve() => Assert.IsType<TranslationResultDto>(
+            (await handler.Translate.TranslateAsync(user, request, "variant")).Value).EntryId;
+
+        var first = await Resolve();
+        handler.Registry.Spanish = handler.Registry.Spanish with { DefaultVariant = "es-MX" };
+        var changed = await Resolve();
+        Assert.NotEqual(first, changed);
+        Assert.Equal(changed, await Resolve());
+        Assert.Equal(2, provider.CallCount);
+    }
+
+    [Fact]
+    public async Task Lesson_and_prompt_revisions_isolate_private_AI_entries_and_check_access_on_reuse()
     {
         var (handler, provider, db) = await CreateTranslatorAsync();
-        var request = new TranslateTextRequest("en", "es", "Good morning", "A1");
-        var first = await handler.Translate.TranslateAsync(Guid.NewGuid(), request, "lesson", publishedLessonText: true);
-        var other = await handler.Translate.TranslateAsync(Guid.NewGuid(), request, "other");
-        Assert.Equal(Assert.IsType<TranslationResultDto>(first.Value).EntryId, Assert.IsType<TranslationResultDto>(other.Value).EntryId);
-        Assert.Equal(Guid.Empty, (await db.TranslationEntries.SingleAsync()).UserId);
-        Assert.Equal(1, provider.CallCount);
+        var user = Guid.NewGuid();
+        var request = new TranslateTextRequest("en", "es", "Good morning", "A1", Operation: TranslationOperations.Explain);
+        var lesson = new LessonTranslationScope(Guid.NewGuid(), 1, Guid.NewGuid());
+        async Task<Guid> Resolve(Guid owner, LessonTranslationScope scope) =>
+            Assert.IsType<TranslationResultDto>((await handler.Translate.TranslateAsync(owner, request, "test", lesson: scope)).Value).EntryId;
+        var first = await Resolve(user, lesson);
+        Assert.Equal(first, await Resolve(user, lesson));
+        Assert.NotEqual(first, await Resolve(Guid.NewGuid(), lesson));
+        Assert.NotEqual(first, await Resolve(user, lesson with { Version = 2 }));
+        Assert.NotEqual(first, await Resolve(user, lesson with { RevisionId = Guid.NewGuid() }));
+        var agent = await db.Set<LangLab.Ai.Domain.Entities.AgentVersion>().SingleAsync(a => a.IsActive && a.AgentKey == AiAgentKeys.Translator);
+        handler.Options.Agents[AiAgentKeys.Translator] = new AgentOverrideConfig { SystemPromptTemplate = agent.SystemPromptTemplate + " Use short examples." };
+        Assert.NotEqual(first, await Resolve(user, lesson));
+        handler.Access.Plan = "free";
+        var denied = await handler.Translate.TranslateAsync(user, request, "denied", lesson: lesson);
+        Assert.IsType<ForbiddenFailure>(Assert.IsType<DomainFailure>(denied.Value).Value);
+        Assert.False(await db.TranslationEntries.AnyAsync(e => e.UserId == Guid.Empty));
+        Assert.Equal(5, provider.CallCount);
+    }
+
+    [Theory]
+    [InlineData("plain", null)]
+    [InlineData("plain", "El banco central")]
+    [InlineData("contextual", null)]
+    [InlineData("unknown", null)]
+    public async Task Invalid_or_basic_request_never_runs_AI(string operation, string? context)
+    {
+        var (handler, provider, db) = await CreateTranslatorAsync();
+        var input = new TranslateTextRequest("es", "uk", "banco", Context: context, Operation: operation);
+        var outcome = await handler.Translate.TranslateAsync(Guid.NewGuid(), input, "no-ai");
+        Assert.IsType<DomainFailure>(outcome.Value);
+        Assert.Equal(0, provider.CallCount);
+        Assert.Empty(await db.TranslationEntries.ToArrayAsync());
+    }
+
+    [Fact]
+    public async Task Contextual_and_explanation_results_are_distinct_for_the_same_word()
+    {
+        var (handler, provider, _) = await CreateTranslatorAsync();
+        var user = Guid.NewGuid();
+        var input = new TranslateTextRequest("es", "uk", "banco", Context: "Me senté en un banco del parque.",
+            Operation: TranslationOperations.Contextual);
+        async Task<TranslationResultDto> Resolve(TranslateTextRequest request) =>
+            Assert.IsType<TranslationResultDto>((await handler.Translate.TranslateAsync(user, request, "context")).Value);
+        var bench = await Resolve(input);
+        Assert.Empty(bench.Explanation);
+        Assert.Equal(bench.EntryId, (await Resolve(input)).EntryId);
+        Assert.NotEqual(bench.EntryId, (await Resolve(input with { Context = "Deposité dinero en el banco." })).EntryId);
+        var explanation = await Resolve(input with { Operation = TranslationOperations.Explain });
+        Assert.NotEmpty(explanation.Explanation);
+        Assert.NotEqual(bench.EntryId, explanation.EntryId);
+        Assert.Equal(3, provider.CallCount);
     }
 
     [Fact]
@@ -177,7 +261,7 @@ public sealed partial class ContextualTranslatorAndEvalTests
                     item.Text,
                     item.LevelCode,
                     InstructionLocale: item.InstructionLocale,
-                    RequestId: $"eval-{item.Id}"),
+                    RequestId: $"eval-{item.Id}", Operation: TranslationOperations.Explain),
                 $"eval-trace-{item.Id}");
 
             if (outcome.Value is not TranslationResultDto dto)

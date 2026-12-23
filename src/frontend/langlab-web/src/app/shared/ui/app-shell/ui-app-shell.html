@@ -143,7 +143,7 @@
     <main #mainContent id="main-content" tabindex="-1" class="min-w-0 flex-1 lg:overflow-y-auto">
       <div
         class="p-4 sm:p-6 lg:p-8 w-full min-w-0"
-        [class.max-w-6xl]="sidebarTone() !== 'admin'"
+        [class.max-w-[1600px]]="sidebarTone() !== 'admin'"
         [class.mx-auto]="sidebarTone() !== 'admin'"
         [class.pb-24]="hasMobileBottomNav()"
         [class.lg:pb-10]="hasMobileBottomNav()"

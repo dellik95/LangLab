@@ -1,0 +1,570 @@
+{
+  "place": "Logroño, España",
+  "heroImage": "/images/cities/logrono.webp",
+  "estimatedMinutes": 15,
+  "xpReward": 50,
+  "objectives": [
+    "Build mandatory Spanish double negation accurately with <code>no + verb + nada / nadie / nunca / tampoco / ningún / ninguna</code>.",
+    "Use pre-verbal negative words <strong>WITHOUT</strong> <code>no</code> (<code>Nunca como pan</code>, <code>Nadie vive aquí</code>, <code>Tampoco bebo café</code>).",
+    "Apply masculine singular apocope <code>ningún</code> (with tilde!) and remember that <code>ningún / ninguna</code> are used in the singular.",
+    "Avoid English single-negation calques (<code>*No como algo</code>) and redundant pre-verbal <code>no</code> (<code>*Nadie no vive</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Spanish Double Negation (la doble negación) & 5 Core Pairs",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Spanish double negation: two clear positions around the verb",
+        "altText": "Illustration of a Spanish plaza illustrating Spanish double negation"
+      },
+      "notes": [
+        "Unlike standard English — which forbids double negatives (<em>I don’t eat anything</em>) — Spanish <strong>REQUIRES</strong> double negation whenever a negative word (<code>nada, nadie, nunca, tampoco, ningún/ninguna</code>) appears <strong>AFTER</strong> the verb. You must place <code>no</code> before the verb: <code>No como nada</code> (I don't eat anything), <code>No vive nadie aquí</code> (Nobody lives here), <code>No bebo té nunca</code> (I never drink tea).",
+        "The #1 trap for English speakers: <mark>NEVER</mark> leave affirmative words (<code>algo, alguien, algún</code>) after <code>no</code>! Wrong: <code>*No como algo</code> / <code>*No tengo algún problema</code> → Right: <code>No como nada</code> / <code>No tengo ningún problema</code>.",
+        "The table below gives you the 5 core affirmative ↔ negative pairs that power everyday A1 negative sentences."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Affirmative",
+            "Meaning",
+            "Negative",
+            "Meaning",
+            "Transformation Example"
+          ],
+          "rows": [
+            [
+              "algo",
+              "something, anything",
+              "nada",
+              "nothing, (not) anything",
+              "¿Comes algo? — No como nada."
+            ],
+            [
+              "alguien",
+              "someone, anyone",
+              "nadie",
+              "nobody, (not) anyone",
+              "¿Vive alguien aquí? — No vive nadie aquí."
+            ],
+            [
+              "siempre",
+              "always",
+              "nunca",
+              "never",
+              "Siempre bebo té. → No bebo té nunca."
+            ],
+            [
+              "también",
+              "also, too",
+              "tampoco",
+              "neither, (not) either",
+              "Yo también leo. → Yo no leo tampoco."
+            ],
+            [
+              "algún / alguna",
+              "some, any",
+              "ningún / ninguna",
+              "no, (not) any",
+              "¿Tienes algún problema? — No tengo ningún problema."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Comprendes algo? — No, no comprendo nada.",
+          "Do you understand anything? — No, I don't understand anything.",
+          "",
+          ""
+        ],
+        [
+          "No como nada de pan y no bebo café nunca.",
+          "I don't eat any bread and I never drink coffee.",
+          "",
+          ""
+        ],
+        [
+          "No recibo ningún correo del trabajo en casa.",
+          "I don't receive any work emails at home.",
+          "",
+          ""
+        ],
+        [
+          "No compro ninguna comida en esa tienda.",
+          "I don't buy any food at that shop.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Contrast with English: Never Mix no + algo!",
+        "body": "English <em>I don't read anything</em> does NOT translate literally as <code>*No leo algo</code>! Spanish always switches the pair to negative: <code>No leo nada</code>, <code>No vive nadie</code>, <code>No tengo ningún problema</code>."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "The Two-Position Rule, ningún / ninguna & Short Answers",
+      "notes": [
+        "Master the <strong>golden two-position rule</strong>. <strong>Position 1</strong> (most common in speech): <code>no + verb + negative word</code> (<code>No como nada</code>, <code>No vive nadie aquí</code>, <code>No bebo café nunca</code>). <strong>Position 2</strong>: negative word <strong>BEFORE</strong> the verb — then <code>no</code> <mark>DROPS</mark> completely! Right: <code>Nunca como pan</code>, <code>Nadie vive aquí</code>, <code>Tampoco bebo café</code>.",
+        "Never add a redundant <code>no</code> after a pre-verbal negative word: <code>*Nadie no vive</code> and <code>*Nunca no bebo</code> are strictly ungrammatical in Spanish!",
+        "Rules for <code>ningún / ninguna</code>: before a masculine singular noun, <code>ninguno</code> shortens to <code>ningún</code> with a mandatory tilde (<code>ningún libro</code>, <code>ningún problema</code> — remember <code>el problema</code> is masculine!). Before a feminine singular noun, use <code>ninguna</code> with no tilde (<code>ninguna comida</code>, <code>ninguna ciudad</code>). Spanish almost always uses the singular: right <code>No tengo ningún libro</code> (never <code>*ningunos libros</code>).",
+        "You can even stack multiple negatives after a verb (<code>No escribo nunca nada en el móvil</code>), while a one-word answer without a verb drops <code>no</code>: <code>¿Qué comes? — Nada.</code> / <code>¿Quién vive aquí? — Nadie.</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Position 1 (after verb + no)",
+            "Position 2 (before verb, NO 'no')",
+            "Common Mistake (avoid!)"
+          ],
+          "rows": [
+            [
+              "No vive nadie en mi piso.",
+              "Nadie vive en mi piso.",
+              "*Nadie no vive en mi piso."
+            ],
+            [
+              "No bebo té nunca.",
+              "Nunca bebo té.",
+              "*Nunca no bebo té."
+            ],
+            [
+              "Yo no corro tampoco.",
+              "Yo tampoco corro.",
+              "*Yo tampoco no corro."
+            ],
+            [
+              "No tengo ningún problema.",
+              "— (normally Position 1)",
+              "*No tengo algún problema."
+            ],
+            [
+              "No como nada en la oficina.",
+              "— (normally Position 1)",
+              "*No como algo en la oficina."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Nunca bebo café en la oficina y tampoco como pan por la noche.",
+          "I never drink coffee at the office and I don't eat bread at night either.",
+          "",
+          ""
+        ],
+        [
+          "Nadie cocina pan en nuestro piso.",
+          "Nobody bakes bread in our flat.",
+          "",
+          ""
+        ],
+        [
+          "No escribo nunca nada en el ordenador por la noche.",
+          "At night I never write anything on the computer.",
+          "",
+          ""
+        ],
+        [
+          "¿Qué bebes ahora? — Nada, gracias.",
+          "What are you drinking right now? — Nothing, thanks.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "The 10-Second Two-Position Formula",
+        "body": "Negative word <strong>AFTER</strong> the verb → mandatory <code>no</code> (<code>No vive nadie</code>, <code>No bebo nunca</code>). Negative word <strong>BEFORE</strong> the verb → <strong>NO</strong> <code>no</code> (<code>Nadie vive</code>, <code>Nunca bebo</code>, <code>Tampoco bebo</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Flatmate Habits & House Rules",
+      "notes": [
+        "Danylo, Núria, and Marc talk about their habits in their Barcelona flat: whether anyone else lives there, what they never eat or drink, and whether Danylo gets work mail at home.",
+        "Spot both positions switching smoothly in conversation: <code>no vive nadie más</code>, <code>nunca bebemos café</code>, <code>Yo tampoco bebo</code>, <code>no comprendo nada</code>, <code>¡No pasa nada!</code>, and <code>no recibo ningún correo</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Danylo",
+          "target": "Oye, ¿vosotros vivís aquí con algún amigo más?",
+          "translation": "Hey, do you two live here with any other friend?",
+          "note": "<code>algún</code> before masculine singular <code>amigo</code>"
+        },
+        {
+          "speaker": "Marc",
+          "target": "No, no vive nadie más aquí; solo vivimos nosotros tres.",
+          "translation": "No, nobody else lives here; just the three of us live here.",
+          "note": "Position 1: <code>no + vive + nadie</code>"
+        },
+        {
+          "speaker": "Núria",
+          "target": "Nosotros comemos en la universidad, pero nunca bebemos café allí porque no es bueno.",
+          "translation": "We eat lunch at the university, but we never drink coffee there because it's not good.",
+          "note": "Position 2: <code>nunca bebemos</code> (NO <code>no</code>!)"
+        },
+        {
+          "speaker": "Danylo",
+          "target": "Yo tampoco bebo café en la oficina, y no como nada de pan al mediodía.",
+          "translation": "I don't drink coffee at the office either, and I don't eat any bread at midday.",
+          "note": "<code>tampoco</code> before the verb (no <code>no</code>) + <code>no como nada</code>"
+        },
+        {
+          "speaker": "Marc",
+          "target": "¿Y comprendes todo cuando hablamos rápido en español?",
+          "translation": "And do you understand everything when we speak fast in Spanish?",
+          "note": "review of <code>-er</code> verb <code>comprender</code>"
+        },
+        {
+          "speaker": "Danylo",
+          "target": "Casi todo, pero a veces no comprendo nada.",
+          "translation": "Almost everything, but sometimes I don't understand anything.",
+          "note": "double negation <code>no comprendo nada</code>"
+        },
+        {
+          "speaker": "Núria",
+          "target": "¡No pasa nada! Hablamos más despacio. ¿Recibes algún correo importante aquí?",
+          "translation": "No worries! We'll speak more slowly. Do you receive any important mail here?",
+          "note": "<code>¡No pasa nada!</code> — high-frequency double-negation phrase"
+        },
+        {
+          "speaker": "Danylo",
+          "target": "No, no recibo ningún correo todavía. ¡No tengo ningún problema aquí!",
+          "translation": "No, I don't receive any mail yet. I don't have any problem here!",
+          "note": "<code>ningún correo</code> and <code>ningún problema</code> (both masc. sg.)"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Spain's Most Useful Phrase: '¡No pasa nada!'",
+        "body": "In Spain, you will hear <code>¡No pasa nada!</code> ('No worries! / It's totally fine! / No problem!') ten times a day — and it is a textbook example of Spanish double negation."
+      }
+    },
+    {
+      "kind": "culture",
+      "title": "Mini-Reading: Alba y Pau — Habits at Home",
+      "notes": [
+        "Read this short flatmate profile from Barcelona and watch how Alba and Pau alternate Position 1 (<code>no bebemos café nunca</code>, <code>no comemos nada de pan</code>, <code>no recibimos ningún correo</code>) with Position 2 without <code>no</code> (<code>Nadie cocina pan</code>, <code>Nunca abrimos el ordenador</code>, <code>tampoco cocina</code>)."
+      ],
+      "examples": [
+        [
+          "Somos Alba y Pau y vivimos en un piso pequeño en Barcelona.",
+          "We are Alba and Pau and we live in a small flat in Barcelona.",
+          "",
+          ""
+        ],
+        [
+          "No bebemos café nunca y no comemos nada de pan por la noche.",
+          "We never drink coffee and we don't eat any bread at night.",
+          "",
+          ""
+        ],
+        [
+          "Nadie cocina pan en casa, y Pau no corre nunca y tampoco cocina, pero limpia el piso siempre.",
+          "Nobody bakes bread at home, and Pau never runs and doesn't cook either, but he always cleans the flat.",
+          "",
+          ""
+        ],
+        [
+          "En casa nunca abrimos el ordenador del trabajo y no recibimos ningún correo los domingos.",
+          "At home we never open our work computer and we don't receive any emails on Sundays.",
+          "",
+          ""
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Bridge to Lesson 15a",
+        "body": "Now that you command regular verbs (<code>-ar, -er, -ir</code>) and double negation, Lesson 15a introduces stem-changing 'boot' verbs!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "algo / nada",
+      "alguien / nadie",
+      "siempre / nunca",
+      "también / tampoco",
+      "algún / ningún",
+      "alguna / ninguna",
+      "no ... nada",
+      "no ... nadie",
+      "nunca + verbo",
+      "¡No pasa nada!"
+    ],
+    "gaps": [
+      {
+        "prompt": "No como ___ (anything) en la oficina.",
+        "solution": "nada",
+        "accepted": [
+          "nada"
+        ],
+        "hint": "After <code>no</code>, <code>algo</code> must switch to its negative counterpart.",
+        "explanation": "In Spanish double negation, <code>nada</code> (never <code>*algo</code>) pairs with <code>no</code> → <code>No como nada</code>."
+      },
+      {
+        "prompt": "¿Vive alguien en ese piso? — No, no vive ___ (anyone) allí.",
+        "solution": "nadie",
+        "accepted": [
+          "nadie"
+        ],
+        "hint": "Which negative word pairs with <code>alguien</code> ('someone / anyone')?",
+        "explanation": "The negative counterpart of <code>alguien</code> is <code>nadie</code>; after the verb it pairs with <code>no</code> → <code>no vive nadie</code>."
+      },
+      {
+        "prompt": "No tengo ___ (any) problema con el español.",
+        "solution": "ningún",
+        "accepted": [
+          "ningún"
+        ],
+        "hint": "<code>el problema</code> is masculine singular! Remember the shortened form and tilde.",
+        "explanation": "Before a masculine singular noun, <code>ninguno</code> shortens to <code>ningún</code> with a tilde → <code>ningún problema</code>."
+      },
+      {
+        "prompt": "No compro ___ (any) comida en esa tienda.",
+        "solution": "ninguna",
+        "accepted": [
+          "ninguna"
+        ],
+        "hint": "<code>la comida</code> is feminine singular; does it take an accent mark?",
+        "explanation": "Before a feminine singular noun, use <code>ninguna</code> (no tilde) → <code>No compro ninguna comida</code>."
+      },
+      {
+        "prompt": "___ (Never) bebo café por la noche.",
+        "solution": "Nunca",
+        "accepted": [
+          "Nunca",
+          "nunca"
+        ],
+        "hint": "Position 2 (before the verb) — type just the single negative word WITHOUT <code>no</code>.",
+        "explanation": "Before the verb, <code>Nunca</code> stands alone without <code>no</code> → <code>Nunca bebo café</code>."
+      },
+      {
+        "prompt": "Marc no corre nunca, y yo ___ (either) corro.",
+        "solution": "tampoco",
+        "accepted": [
+          "tampoco"
+        ],
+        "hint": "Which negative word is the counterpart of <code>también</code> ('too / also')?",
+        "explanation": "For negative agreement before the verb, use <code>tampoco</code> without <code>no</code> → <code>yo tampoco corro</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I don't eat anything at the office.",
+        "solution": "No como nada en la oficina.",
+        "accepted": [
+          "No como nada en la oficina.",
+          "Yo no como nada en la oficina."
+        ],
+        "hint": "Use Spanish double negation: <code>no + como + nada</code>.",
+        "explanation": "In a negative sentence, 'anything' becomes <code>nada</code> paired with mandatory <code>no</code> before the verb."
+      },
+      {
+        "prompt": "I never drink tea (use double negation with no).",
+        "solution": "No bebo té nunca.",
+        "accepted": [
+          "No bebo té nunca.",
+          "Yo no bebo té nunca.",
+          "No bebo nunca té."
+        ],
+        "hint": "Put <code>no</code> before <code>bebo</code> and <code>nunca</code> after; keep the tilde on <code>té</code>.",
+        "explanation": "When <code>nunca</code> follows the verb, <code>no</code> is mandatory before the verb: <code>No bebo té nunca.</code>"
+      },
+      {
+        "prompt": "I don't have any problem with Spanish.",
+        "solution": "No tengo ningún problema con el español.",
+        "accepted": [
+          "No tengo ningún problema con el español.",
+          "Yo no tengo ningún problema con el español."
+        ],
+        "hint": "<code>el problema</code> is masculine singular, so use <code>ningún</code> (with tilde!) in the singular.",
+        "explanation": "Before a masculine singular noun, <code>ninguno</code> shortens to <code>ningún</code> (accented) and pairs with <code>no</code>."
+      },
+      {
+        "prompt": "Nobody lives in my flat (start with no).",
+        "solution": "No vive nadie en mi piso.",
+        "accepted": [
+          "No vive nadie en mi piso.",
+          "No vive nadie en mi piso compartido."
+        ],
+        "hint": "Use Position 1: <code>no + vive + nadie</code>; flat in Spain is <code>el piso</code>.",
+        "explanation": "After the verb, 'nobody' is <code>nadie</code> with mandatory <code>no</code> before the verb: <code>No vive nadie en mi piso.</code>"
+      },
+      {
+        "prompt": "I don't buy any food at the café.",
+        "solution": "No compro ninguna comida en el café.",
+        "accepted": [
+          "No compro ninguna comida en el café.",
+          "Yo no compro ninguna comida en el café."
+        ],
+        "hint": "<code>la comida</code> is feminine singular, so use <code>ninguna</code> (no tilde) + <code>no</code> before <code>compro</code>.",
+        "explanation": "Before feminine singular <code>la comida</code>, use <code>ninguna</code> paired with <code>no</code>."
+      },
+      {
+        "prompt": "I never eat bread and I don't drink coffee either (start with Nunca, no 'no').",
+        "solution": "Nunca como pan y tampoco bebo café.",
+        "accepted": [
+          "Nunca como pan y tampoco bebo café.",
+          "Yo nunca como pan y tampoco bebo café."
+        ],
+        "hint": "Place <code>Nunca</code> and <code>tampoco</code> BEFORE the verbs — then <code>no</code> disappears!",
+        "explanation": "In Position 2, pre-verbal <code>Nunca</code> and <code>tampoco</code> never take <code>no</code>: <code>Nunca como pan y tampoco bebo café.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "5 Double Negation Pairs",
+      "items": [
+        {
+          "term": "algo ↔ nada",
+          "meaning": "something ↔ nothing (No como nada)"
+        },
+        {
+          "term": "alguien ↔ nadie",
+          "meaning": "someone ↔ nobody (No vive nadie / Nadie vive)"
+        },
+        {
+          "term": "siempre ↔ nunca",
+          "meaning": "always ↔ never (No bebo nunca / Nunca bebo)"
+        },
+        {
+          "term": "también ↔ tampoco",
+          "meaning": "too ↔ neither (Yo tampoco bebo)"
+        },
+        {
+          "term": "algún / alguna ↔ ningún / ninguna",
+          "meaning": "some / any ↔ no / not any (singular only!)"
+        }
+      ]
+    },
+    {
+      "title": "Two-Position Rule & Everyday Phrases",
+      "items": [
+        {
+          "term": "Position 1: no + verb + nada / nadie / nunca",
+          "meaning": "negative word after verb → mandatory no"
+        },
+        {
+          "term": "Position 2: Nadie / Nunca / Tampoco + verb",
+          "meaning": "negative word before verb → NO 'no'!"
+        },
+        {
+          "term": "ningún problema · ninguna comida",
+          "meaning": "tilde only in masc. sg. ningún; plural avoided"
+        },
+        {
+          "term": "¡No pasa nada!",
+          "meaning": "No worries! / It's totally fine!"
+        },
+        {
+          "term": "¿Qué comes? — Nada.",
+          "meaning": "one-word answers without a verb drop 'no'"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which sentence with Spanish double negation is grammatically correct?",
+      "options": [
+        "No tengo algún problema.",
+        "No tengo ningún problema.",
+        "No tengo ningunos problemas.",
+        "Nadie no vive en mi piso."
+      ],
+      "answer": 1,
+      "why": "After <code>no</code>, <code>algún</code> switches to singular <code>ningún</code> (before masculine <code>problema</code>), and pre-verbal <code>Nadie</code> never takes <code>no</code>."
+    },
+    {
+      "prompt": "Fill in the blank: En la oficina no leo ___ interesante.",
+      "options": [
+        "algo",
+        "nada",
+        "alguien",
+        "siempre"
+      ],
+      "answer": 1,
+      "why": "After <code>no</code> in Spanish, <code>algo</code> must change to <code>nada</code> → <code>no leo nada</code>."
+    },
+    {
+      "prompt": "Choose the correct Position 2 option (before the verb): ___ vive en esa casa.",
+      "options": [
+        "Nadie no",
+        "No nadie",
+        "Nadie",
+        "Alguien no"
+      ],
+      "answer": 2,
+      "why": "When <code>Nadie</code> comes BEFORE the verb, <code>no</code> is omitted → <code>Nadie vive en esa casa</code>."
+    },
+    {
+      "prompt": "Choose the correct form: No recibo ___ carta en este piso.",
+      "options": [
+        "ningún",
+        "ninguna",
+        "alguna",
+        "ningunas"
+      ],
+      "answer": 1,
+      "why": "<code>la carta</code> is feminine singular, so negation requires <code>ninguna</code> (no tilde)."
+    },
+    {
+      "prompt": "Choose the right word for negative agreement: Elena no bebe té y yo ___ bebo té.",
+      "options": [
+        "también",
+        "tampoco",
+        "tampoco no",
+        "nada"
+      ],
+      "answer": 1,
+      "why": "The negative counterpart of <code>también</code> is <code>tampoco</code>; before the verb it takes no extra <code>no</code> → <code>yo tampoco bebo té</code>."
+    },
+    {
+      "prompt": "Choose the grammatically correct sentence with 'nunca':",
+      "options": [
+        "Nunca no comemos pan por la noche.",
+        "No nunca comemos pan por la noche.",
+        "Nunca comemos pan por la noche.",
+        "Comemos pan nunca por la noche."
+      ],
+      "answer": 2,
+      "why": "Before the verb, <code>Nunca</code> stands without <code>no</code> (<code>Nunca comemos pan</code>); after the verb it requires <code>no</code> (<code>No comemos pan nunca</code>)."
+    },
+    {
+      "prompt": "What does the popular Spanish phrase '¡No pasa nada!' mean?",
+      "options": [
+        "Nobody lives here!",
+        "No worries! / It's totally fine!",
+        "I never eat bread!",
+        "I don't have any letter!"
+      ],
+      "answer": 1,
+      "why": "<code>¡No pasa nada!</code> (literally 'nothing happens' → 'No worries! / It's totally fine!') is one of the most common double-negation phrases in Spain."
+    }
+  ],
+  "mission": {
+    "title": "Habits Profile: What I Never Do",
+    "prompt": "Write a short paragraph (5–6 sentences) about your habits at home and work/study following Alba and Pau's model, using both positions of Spanish negation.",
+    "criteria": [
+      "Used at least 2 Position 1 double-negation sentences (no + verb + nada / nadie / nunca / ningún / ninguna).",
+      "Used at least 2 Position 2 sentences WITHOUT 'no' (Nunca ..., Nadie ..., Tampoco ...).",
+      "Agreed ningún (accented, masc. sg.) or ninguna (fem. sg.) accurately in the singular.",
+      "Avoided English calques like '*No como algo' and redundant pre-verbal 'no' like '*Nadie no vive'."
+    ]
+  }
+}

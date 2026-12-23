@@ -5,11 +5,35 @@ import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { TaxonomyApiService } from '../../../core/content/taxonomy-api.service';
 import { ContentTranslationsApiService, TranslationFieldPairDto } from '../../../core/content/content-translations-api.service';
-import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiInput, UiSelect, UiSelectOption } from '../../../shared/ui';
+import {
+  UiAlert,
+  UiBadge,
+  UiButton,
+  UiCard,
+  UiField,
+  UiIcon,
+  UiInput,
+  UiModal,
+  UiSelect,
+  UiSelectOption,
+  UiTextarea,
+} from '../../../shared/ui';
 
 @Component({
   selector: 'll-admin-taxonomy-tab',
-  imports: [TranslatePipe, UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiInput, UiSelect],
+  imports: [
+    TranslatePipe,
+    UiAlert,
+    UiBadge,
+    UiButton,
+    UiCard,
+    UiField,
+    UiIcon,
+    UiInput,
+    UiModal,
+    UiSelect,
+    UiTextarea,
+  ],
   template: `
     <div class="space-y-6">
       @if (feedback(); as fb) {
@@ -20,14 +44,12 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiInput, UiSelect, UiSelect
       <div class="grid gap-5 lg:grid-cols-2">
         <ll-card>
           <div class="space-y-4">
-            <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
-              <ll-icon name="folder" [size]="17" class="text-[var(--color-primary)]" />
-              {{ 'm4.categoriesTitle' | t }} ({{ categories().length }})
-            </h2>
-
-            <div class="flex items-center gap-2">
-              <ll-input size="sm" [(value)]="newCategoryName" [placeholder]="'m4.categoryNamePlaceholder' | t" />
-              <ll-button size="sm" variant="primary" [loading]="busy()" [disabled]="!newCategoryName().trim()" (clicked)="createCategory()">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+                <ll-icon name="folder" [size]="17" class="text-[var(--color-primary)]" />
+                {{ 'm4.categoriesTitle' | t }} ({{ categories().length }})
+              </h2>
+              <ll-button size="sm" variant="primary" (clicked)="openCategoryModal()">
                 <ll-icon name="plus" [size]="14" />
                 {{ 'common.add' | t }}
               </ll-button>
@@ -51,14 +73,12 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiInput, UiSelect, UiSelect
 
         <ll-card>
           <div class="space-y-4">
-            <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
-              <ll-icon name="sparkles" [size]="17" class="text-[var(--color-primary)]" />
-              {{ 'm4.tagsTitle' | t }} ({{ tags().length }})
-            </h2>
-
-            <div class="flex items-center gap-2">
-              <ll-input size="sm" [(value)]="newTagName" [placeholder]="'m4.tagNamePlaceholder' | t" />
-              <ll-button size="sm" variant="primary" [loading]="busy()" [disabled]="!newTagName().trim()" (clicked)="createTag()">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+                <ll-icon name="sparkles" [size]="17" class="text-[var(--color-primary)]" />
+                {{ 'm4.tagsTitle' | t }} ({{ tags().length }})
+              </h2>
+              <ll-button size="sm" variant="primary" (clicked)="openTagModal()">
                 <ll-icon name="plus" [size]="14" />
                 {{ 'common.add' | t }}
               </ll-button>
@@ -134,7 +154,7 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiInput, UiSelect, UiSelect
         </div>
       </ll-card>
 
-      <!-- Side-by-Side Localization Editor (#85 [H02]) -->
+      <!-- Side-by-Side Localization List (Edit in Modal) -->
       <ll-card>
         <div class="space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -165,19 +185,14 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiInput, UiSelect, UiSelect
                   <p class="text-[var(--color-text-primary)] font-medium">{{ row.baseValue }}</p>
                 </div>
 
-                <div class="md:col-span-5">
-                  <ll-input
-                    size="sm"
-                    [value]="draftValue(row)"
-                    (valueChange)="setDraftValue(row, $event)"
-                    [placeholder]="row.baseValue"
-                  />
+                <div class="md:col-span-5 text-[var(--color-text-secondary)] break-words">
+                  {{ row.translatedValue || row.baseValue }}
                 </div>
 
                 <div class="md:col-span-2 flex justify-end">
-                  <ll-button size="sm" variant="secondary" (clicked)="saveTranslation(row)">
-                    <ll-icon name="check" [size]="13" />
-                    {{ 'common.save' | t }}
+                  <ll-button size="sm" variant="secondary" (clicked)="openTranslationModal(row)">
+                    <ll-icon name="edit" [size]="13" />
+                    {{ 'common.edit' | t }}
                   </ll-button>
                 </div>
               </div>
@@ -185,6 +200,100 @@ import { UiAlert, UiBadge, UiButton, UiCard, UiIcon, UiInput, UiSelect, UiSelect
           </div>
         </div>
       </ll-card>
+
+      <!-- Add Category Modal -->
+      @if (categoryModalOpen()) {
+        <ll-modal labelledBy="add-category-modal-title" [busy]="busy()" (dismissed)="categoryModalOpen.set(false)">
+          <form class="space-y-4" (submit)="createCategory($event)" novalidate>
+            <div class="flex items-center justify-between gap-2">
+              <h2 id="add-category-modal-title" class="text-lg font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+                <ll-icon name="folder" [size]="18" class="text-[var(--color-primary)]" />
+                {{ 'm4.categoriesTitle' | t }}
+              </h2>
+              <ll-button variant="ghost" size="sm" [disabled]="busy()" (clicked)="categoryModalOpen.set(false)">
+                <ll-icon name="x" [size]="15" />
+              </ll-button>
+            </div>
+            <ll-field [label]="'m4.categoryNamePlaceholder' | t" fieldId="new-cat-name" [required]="true">
+              <ll-input inputId="new-cat-name" [(value)]="newCategoryName" [placeholder]="'m4.categoryNamePlaceholder' | t" />
+            </ll-field>
+            <div class="flex justify-end gap-2 pt-2 border-t border-[var(--color-border)]">
+              <ll-button variant="secondary" [disabled]="busy()" (clicked)="categoryModalOpen.set(false)">
+                {{ 'common.cancel' | t }}
+              </ll-button>
+              <ll-button type="submit" variant="primary" [loading]="busy()" [disabled]="!newCategoryName().trim()">
+                <ll-icon name="plus" [size]="14" />
+                {{ 'common.add' | t }}
+              </ll-button>
+            </div>
+          </form>
+        </ll-modal>
+      }
+
+      <!-- Add Tag Modal -->
+      @if (tagModalOpen()) {
+        <ll-modal labelledBy="add-tag-modal-title" [busy]="busy()" (dismissed)="tagModalOpen.set(false)">
+          <form class="space-y-4" (submit)="createTag($event)" novalidate>
+            <div class="flex items-center justify-between gap-2">
+              <h2 id="add-tag-modal-title" class="text-lg font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+                <ll-icon name="sparkles" [size]="18" class="text-[var(--color-primary)]" />
+                {{ 'm4.tagsTitle' | t }}
+              </h2>
+              <ll-button variant="ghost" size="sm" [disabled]="busy()" (clicked)="tagModalOpen.set(false)">
+                <ll-icon name="x" [size]="15" />
+              </ll-button>
+            </div>
+            <ll-field [label]="'m4.tagNamePlaceholder' | t" fieldId="new-tag-name" [required]="true">
+              <ll-input inputId="new-tag-name" [(value)]="newTagName" [placeholder]="'m4.tagNamePlaceholder' | t" />
+            </ll-field>
+            <div class="flex justify-end gap-2 pt-2 border-t border-[var(--color-border)]">
+              <ll-button variant="secondary" [disabled]="busy()" (clicked)="tagModalOpen.set(false)">
+                {{ 'common.cancel' | t }}
+              </ll-button>
+              <ll-button type="submit" variant="primary" [loading]="busy()" [disabled]="!newTagName().trim()">
+                <ll-icon name="plus" [size]="14" />
+                {{ 'common.add' | t }}
+              </ll-button>
+            </div>
+          </form>
+        </ll-modal>
+      }
+
+      <!-- Edit Localization Modal -->
+      @if (editingTranslation(); as row) {
+        <ll-modal labelledBy="edit-translation-modal-title" size="xl" [busy]="busy()" (dismissed)="editingTranslation.set(null)">
+          <form class="space-y-4" (submit)="saveTranslation($event, row)" novalidate>
+            <div class="flex items-center justify-between gap-2">
+              <h2 id="edit-translation-modal-title" class="text-lg font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
+                <ll-icon name="globe" [size]="18" class="text-[var(--color-primary)]" />
+                {{ row.entityType }}.{{ row.field }} ({{ row.targetLocale.toUpperCase() }})
+              </h2>
+              <ll-button variant="ghost" size="sm" [disabled]="busy()" (clicked)="editingTranslation.set(null)">
+                <ll-icon name="x" [size]="15" />
+              </ll-button>
+            </div>
+
+            <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 text-xs space-y-1">
+              <span class="font-bold uppercase text-[var(--color-text-secondary)]">{{ row.baseLocale }}</span>
+              <p class="text-sm text-[var(--color-text-primary)]">{{ row.baseValue }}</p>
+            </div>
+
+            <ll-field [label]="row.targetLocale.toUpperCase()" fieldId="edit-loc-value">
+              <ll-textarea inputId="edit-loc-value" [rows]="4" [(value)]="editingTranslationDraft" [placeholder]="row.baseValue" />
+            </ll-field>
+
+            <div class="flex justify-end gap-2 pt-2 border-t border-[var(--color-border)]">
+              <ll-button variant="secondary" [disabled]="busy()" (clicked)="editingTranslation.set(null)">
+                {{ 'common.cancel' | t }}
+              </ll-button>
+              <ll-button type="submit" variant="primary" [loading]="busy()">
+                <ll-icon name="check" [size]="14" />
+                {{ 'common.save' | t }}
+              </ll-button>
+            </div>
+          </form>
+        </ll-modal>
+      }
     </div>
   `,
 })
@@ -194,13 +303,16 @@ export class AdminTaxonomyTabComponent {
   private readonly taxonomyApi = inject(TaxonomyApiService);
   private readonly contentTranslationsApi = inject(ContentTranslationsApiService);
 
+  protected readonly categoryModalOpen = signal(false);
+  protected readonly tagModalOpen = signal(false);
   protected readonly newCategoryName = signal('');
   protected readonly newTagName = signal('');
   protected readonly targetLocale = signal('en');
+  protected readonly editingTranslation = signal<TranslationFieldPairDto | null>(null);
+  protected readonly editingTranslationDraft = signal('');
   protected readonly busy = signal(false);
   protected readonly feedback = signal<string | null>(null);
   protected readonly feedbackTone = signal<'success' | 'error' | 'info'>('info');
-  private readonly drafts = signal<Record<string, string>>({});
 
   protected readonly localeOptions = computed(() => this.languageStore.instructionLocales().map(value => ({
     value, label: new Intl.DisplayNames([value], { type: 'language' }).of(value) ?? value,
@@ -229,26 +341,29 @@ export class AdminTaxonomyTabComponent {
     ...this.tags().map((t) => ({ value: t.id, label: `#${t.name}` })),
   ]);
 
-  protected draftKey(row: TranslationFieldPairDto): string {
-    return `${row.entityType}:${row.entityId}:${row.field}:${row.targetLocale}`;
+  protected openCategoryModal(): void {
+    this.newCategoryName.set('');
+    this.categoryModalOpen.set(true);
   }
 
-  protected draftValue(row: TranslationFieldPairDto): string {
-    const key = this.draftKey(row);
-    return key in this.drafts() ? this.drafts()[key] : row.translatedValue;
+  protected openTagModal(): void {
+    this.newTagName.set('');
+    this.tagModalOpen.set(true);
   }
 
-  protected setDraftValue(row: TranslationFieldPairDto, val: string): void {
-    const key = this.draftKey(row);
-    this.drafts.update((d) => ({ ...d, [key]: val }));
+  protected openTranslationModal(row: TranslationFieldPairDto): void {
+    this.editingTranslation.set(row);
+    this.editingTranslationDraft.set(row.translatedValue ?? '');
   }
 
-  protected async createCategory(): Promise<void> {
-    if (!this.newCategoryName().trim()) return;
+  protected async createCategory(event: Event): Promise<void> {
+    event.preventDefault();
+    if (!this.newCategoryName().trim() || this.busy()) return;
     this.busy.set(true);
     try {
       await firstValueFrom(this.taxonomyApi.createCategory({ name: this.newCategoryName().trim() }));
       this.newCategoryName.set('');
+      this.categoryModalOpen.set(false);
       this.categoriesRes.reload();
       this.feedbackTone.set('success');
       this.feedback.set(this.i18n.translate('notices.category'));
@@ -263,12 +378,14 @@ export class AdminTaxonomyTabComponent {
     this.coursesRes.reload();
   }
 
-  protected async createTag(): Promise<void> {
-    if (!this.newTagName().trim()) return;
+  protected async createTag(event: Event): Promise<void> {
+    event.preventDefault();
+    if (!this.newTagName().trim() || this.busy()) return;
     this.busy.set(true);
     try {
       await firstValueFrom(this.taxonomyApi.createTag({ name: this.newTagName().trim() }));
       this.newTagName.set('');
+      this.tagModalOpen.set(false);
       this.tagsRes.reload();
       this.feedbackTone.set('success');
       this.feedback.set(this.i18n.translate('notices.tag'));
@@ -304,19 +421,26 @@ export class AdminTaxonomyTabComponent {
     this.tagsRes.reload();
   }
 
-  protected async saveTranslation(row: TranslationFieldPairDto): Promise<void> {
-    const val = this.draftValue(row);
-    await firstValueFrom(
-      this.contentTranslationsApi.upsertTranslation({
-        entityType: row.entityType,
-        entityId: row.entityId,
-        field: row.field,
-        locale: row.targetLocale,
-        value: val,
-      }),
-    );
-    this.translationsRes.reload();
-    this.feedbackTone.set('success');
-    this.feedback.set(this.i18n.translate('notices.translation', { locale: row.targetLocale.toUpperCase() }));
+  protected async saveTranslation(event: Event, row: TranslationFieldPairDto): Promise<void> {
+    event.preventDefault();
+    if (this.busy()) return;
+    this.busy.set(true);
+    try {
+      await firstValueFrom(
+        this.contentTranslationsApi.upsertTranslation({
+          entityType: row.entityType,
+          entityId: row.entityId,
+          field: row.field,
+          locale: row.targetLocale,
+          value: this.editingTranslationDraft(),
+        }),
+      );
+      this.editingTranslation.set(null);
+      this.translationsRes.reload();
+      this.feedbackTone.set('success');
+      this.feedback.set(this.i18n.translate('notices.translation', { locale: row.targetLocale.toUpperCase() }));
+    } finally {
+      this.busy.set(false);
+    }
   }
 }

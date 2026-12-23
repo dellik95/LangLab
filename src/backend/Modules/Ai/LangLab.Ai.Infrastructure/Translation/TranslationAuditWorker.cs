@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Application.Abstractions;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -7,6 +8,8 @@ namespace LangLab.Ai.Infrastructure.Translation;
 internal sealed class TranslationAuditWorker(IServiceScopeFactory scopes, ILogger<TranslationAuditWorker> logger) : BackgroundService
 {
     private static readonly TimeSpan PollInterval = TimeSpan.FromSeconds(10);
+    private static readonly TimeSpan RecoveryInterval = TimeSpan.FromMinutes(2);
+    private DateTimeOffset lastRecoveryUtc = DateTimeOffset.MinValue;
 
     protected override async Task ExecuteAsync(CancellationToken ct)
     {
@@ -16,6 +19,13 @@ internal sealed class TranslationAuditWorker(IServiceScopeFactory scopes, ILogge
             try
             {
                 await using var scope = scopes.CreateAsyncScope();
+                var now = scope.ServiceProvider.GetRequiredService<IClock>().UtcNow;
+                if (now - lastRecoveryUtc >= RecoveryInterval)
+                {
+                    await scope.ServiceProvider.GetRequiredService<TranslationAttemptRecovery>().RunOnceAsync(ct);
+                    lastRecoveryUtc = now;
+                }
+
                 var dispatcher = scope.ServiceProvider.GetRequiredService<TranslationAuditDispatcher>();
                 var status = await dispatcher.GetStatusAsync(ct);
                 if (status.Pending == 0) continue;
