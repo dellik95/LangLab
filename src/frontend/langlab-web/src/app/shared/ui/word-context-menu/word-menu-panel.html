@@ -47,19 +47,18 @@
             {{ 'ux.enterTranslationPlaceholder' | t }}
           </p>
         }
-        <div class="flex flex-wrap items-center gap-1 pt-0.5">
-          <span class="text-[11px] text-[var(--color-text-secondary)]">
-            {{ 'ux.translationSource' | t }} {{ res.source }}
-          </span>
-          @if (res.pronunciationIpa) {
-            <span class="text-[11px] font-mono text-[var(--color-text-secondary)] mr-1">
-              {{ res.pronunciationIpa }}
-            </span>
-          }
-          @if (res.partOfSpeech) {
-            <ll-badge tone="neutral">{{ res.partOfSpeech }}</ll-badge>
-          }
-        </div>
+        @if (res.pronunciationIpa || res.partOfSpeech) {
+          <div class="flex flex-wrap items-center gap-1 pt-0.5">
+            @if (res.pronunciationIpa) {
+              <span class="text-[11px] font-mono text-[var(--color-text-secondary)] mr-1">
+                {{ res.pronunciationIpa }}
+              </span>
+            }
+            @if (res.partOfSpeech) {
+              <ll-badge tone="neutral">{{ res.partOfSpeech }}</ll-badge>
+            }
+          </div>
+        }
       } @else if (vm.lookupFailed) {
         <p role="status" class="text-xs text-[var(--color-text-secondary)]">{{ 'ux.lookupFailed' | t }}</p>
       }

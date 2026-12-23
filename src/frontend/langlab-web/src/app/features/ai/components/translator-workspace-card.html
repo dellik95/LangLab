@@ -94,20 +94,19 @@
               <span>{{ 'ai.translating' | t }}</span>
             </div>
           } @else if (result(); as res) {
-            <div class="flex flex-wrap items-center gap-1.5">
-              @if (res.provider) {
-                <ll-badge tone="neutral">{{ res.provider }}</ll-badge>
-              }
-              @if (res.fromIdempotentCache) {
-                <ll-badge tone="neutral">{{ 'ai.cachedBadge' | t }}</ll-badge>
-              }
-              @if (res.isFallback) {
-                <ll-badge tone="warm">{{ 'ai.fallbackBadge' | t }}</ll-badge>
-              }
-              @if (res.qualityStatus === 'uncertain') {
-                <ll-badge tone="warm">{{ 'ai.uncertainQualityBadge' | t }}</ll-badge>
-              }
-            </div>
+            @if (res.fromIdempotentCache || res.isFallback || res.qualityStatus === 'uncertain') {
+              <div class="flex flex-wrap items-center gap-1.5">
+                @if (res.fromIdempotentCache) {
+                  <ll-badge tone="neutral">{{ 'ai.cachedBadge' | t }}</ll-badge>
+                }
+                @if (res.isFallback) {
+                  <ll-badge tone="warm">{{ 'ai.fallbackBadge' | t }}</ll-badge>
+                }
+                @if (res.qualityStatus === 'uncertain') {
+                  <ll-badge tone="warm">{{ 'ai.uncertainQualityBadge' | t }}</ll-badge>
+                }
+              </div>
+            }
             <p
               class="text-base font-bold text-[var(--color-text-primary)] leading-relaxed whitespace-pre-wrap"
               [class.opacity-65]="isStale()"

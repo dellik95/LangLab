@@ -136,12 +136,6 @@ import { UiSpeakButton } from '../../../shared/ui/speak-button/ui-speak-button';
             <div class="flex flex-wrap items-center gap-2">
               <ll-icon name="shield" [size]="14" class="text-[var(--color-primary-on-soft)]" />
               <span>{{ 'ai.euResidencyBadge' | t }}</span>
-              <span>·</span>
-              <ll-badge tone="neutral">{{ res.provider }} {{ res.model }}</ll-badge>
-              <span>{{ res.promptVersion }}</span>
-              @if (res.fromIdempotentCache) {
-                <ll-badge tone="success">{{ 'ai.cachedBadge' | t }}</ll-badge>
-              }
             </div>
 
             @if (reportSubmitted()) {
