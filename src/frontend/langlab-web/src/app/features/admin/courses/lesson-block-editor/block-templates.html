@@ -27,6 +27,13 @@
           (valueChange)="newTemplateDesc.set($event)"
         />
       </ll-field>
+      <ll-field [label]="'builder.blockIcon' | t" fieldId="tpl-icon-input">
+        <ll-icon-picker
+          inputId="tpl-icon-input"
+          [value]="newTemplateIcon()"
+          (valueChange)="newTemplateIcon.set($event)"
+        />
+      </ll-field>
       <div class="flex justify-end gap-2">
         <ll-button variant="secondary" (clicked)="store.saveTemplateModalBlock.set(null)">
           {{ 'common.cancel' | t }}

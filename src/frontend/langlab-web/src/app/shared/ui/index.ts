@@ -18,6 +18,8 @@ export { UiField, UiFieldControl } from './field/ui-field';
 export { UiHint } from './hint/ui-hint';
 export { UiIcon } from './icon/ui-icon';
 export type { UiIconName } from './icon/ui-icon';
+export { UiIconPicker, ICON_PICKER_OPTIONS } from './icon-picker/ui-icon-picker';
+export type { IconPickerOption } from './icon-picker/ui-icon-picker';
 export { UiInput } from './input/ui-input';
 export type { UiInputType } from './input/ui-input';
 export { UiSelect } from './select/ui-select';

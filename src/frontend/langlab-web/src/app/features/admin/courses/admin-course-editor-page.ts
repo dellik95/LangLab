@@ -55,6 +55,9 @@ import { LessonBlockEditorComponent } from './lesson-block-editor/lesson-block-e
     UiStateBox,
     UiTabs,
   ],
+  host: {
+    '(window:beforeunload)': 'onBeforeUnload($event)',
+  },
   templateUrl: './admin-course-editor-page.html',
 })
 export class AdminCourseEditorPage {
@@ -79,18 +82,68 @@ export class AdminCourseEditorPage {
   protected readonly saving = signal(false);
   protected readonly errorMessage = signal<string | null>(null);
   protected readonly traceId = signal<string | null>(null);
+  protected readonly lessonDirty = signal(false);
+  protected readonly pendingLeaveResolver = signal<((allow: boolean) => void) | null>(null);
+
+  protected readonly hasUnsavedChanges = computed(
+    () =>
+      this.lessonDirty() ||
+      this.detailsOpen() ||
+      this.showModuleForm() ||
+      this.lessonParent() !== null,
+  );
 
   protected readonly editorTabs = computed<readonly UiTabItem[]>(() => [
     { id: 'structure', label: this.i18n.translate('admin.cmsStructureTab'), iconName: 'layers' },
     { id: 'blocks', label: this.i18n.translate('admin.cmsBlockEditorTab'), iconName: 'code' },
   ]);
 
-  protected openLessonBlockEditor(mod: AdminModuleDetailDto, lesson: AdminLessonDetailDto): void {
+  confirmLeave(): Promise<boolean> {
+    if (!this.hasUnsavedChanges()) return Promise.resolve(true);
+    return new Promise<boolean>((resolve) => {
+      this.pendingLeaveResolver.set(resolve);
+    });
+  }
+
+  protected resolveLeave(allow: boolean): void {
+    const resolver = this.pendingLeaveResolver();
+    this.pendingLeaveResolver.set(null);
+    if (allow) {
+      this.lessonDirty.set(false);
+      this.detailsOpen.set(false);
+      this.showModuleForm.set(false);
+      this.lessonParent.set(null);
+    }
+    resolver?.(allow);
+  }
+
+  protected onBeforeUnload(event: BeforeUnloadEvent): void {
+    if (!this.hasUnsavedChanges()) return;
+    event.preventDefault();
+    event.returnValue = '';
+  }
+
+  protected async onTabChange(nextTab: string): Promise<void> {
+    if (nextTab === this.activeTab()) return;
+    if (this.activeTab() === 'blocks' && this.lessonDirty()) {
+      const ok = await this.confirmLeave();
+      if (!ok) return;
+    }
+    this.activeTab.set(nextTab);
+  }
+
+  protected async openLessonBlockEditor(mod: AdminModuleDetailDto, lesson: AdminLessonDetailDto): Promise<void> {
+    if (this.blockEditorLesson()?.id !== lesson.id && this.lessonDirty()) {
+      const ok = await this.confirmLeave();
+      if (!ok) return;
+    }
+    this.lessonDirty.set(false);
     this.blockEditorLesson.set({ id: lesson.id, moduleTitle: mod.title });
     this.activeTab.set('blocks');
   }
 
   protected onBlockEditorSaved(): void {
+    this.lessonDirty.set(false);
     this.courseResource.reload();
   }
 

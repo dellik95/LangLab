@@ -11,18 +11,19 @@ import {
   type HandbookTable,
 } from './handbook.models';
 import { HandbookAlphabet } from './handbook-alphabet';
+import { HandbookAccordionBlock } from './handbook-accordion-block';
+import { HandbookCategorizeBlock } from './handbook-categorize-block';
 import { HandbookExamples } from './handbook-examples';
 import { HandbookGames } from './handbook-games';
+import { HandbookListeningBlock } from './handbook-listening-block';
 import { HandbookPractice } from './handbook-practice';
 import { HandbookQuizBlock } from './handbook-quiz-block';
 import { HandbookReviewListBlock } from './handbook-review-list-block';
 import { HandbookMissionBlock } from './handbook-mission-block';
+import { HandbookTrueFalseBlock } from './handbook-true-false-block';
+import { ICON_PICKER_OPTIONS } from '../icon-picker/ui-icon-picker';
 
-const VALID_ICONS = new Set<string>([
-  'book-open', 'sparkles', 'layers', 'message', 'lightbulb', 'image', 'play',
-  'globe', 'sliders', 'target', 'check-circle', 'file-text', 'rocket',
-  'alert-triangle', 'compass', 'star', 'flame', 'award', 'volume', 'info',
-]);
+const VALID_ICONS = new Set<string>(ICON_PICKER_OPTIONS.map((o) => o.value));
 
 @Component({
   selector: 'll-handbook-block-view',
@@ -33,12 +34,16 @@ const VALID_ICONS = new Set<string>([
     UiInteractiveText,
     UiRichText,
     HandbookAlphabet,
+    HandbookAccordionBlock,
+    HandbookCategorizeBlock,
     HandbookExamples,
     HandbookGames,
+    HandbookListeningBlock,
     HandbookPractice,
     HandbookQuizBlock,
     HandbookReviewListBlock,
     HandbookMissionBlock,
+    HandbookTrueFalseBlock,
   ],
   host: { class: 'block min-w-0' },
   templateUrl: './handbook-block-view.html',
@@ -212,6 +217,10 @@ export class UiHandbookBlockView extends HandbookPart {
     this.variant() === 'compact' ? 'compact' : 'grid',
   );
 
+  protected readonly trueFalseVariant = computed<'cards' | 'grid-2'>(() =>
+    this.variant() === 'grid-2' ? 'grid-2' : 'cards',
+  );
+
   protected readonly hasAnyContent = computed(() => {
     const b = this.block();
     const k = this.kind();
@@ -231,7 +240,11 @@ export class UiHandbookBlockView extends HandbookPart {
             b.practice.translations.length > 0)) ||
         (b.quiz && b.quiz.length > 0) ||
         (b.reviewList && b.reviewList.items.length > 0) ||
-        (b.mission && (b.mission.title || b.mission.prompt || b.mission.criteria.length > 0)),
+        (b.mission && (b.mission.title || b.mission.prompt || b.mission.criteria.length > 0)) ||
+        (b.trueFalse && b.trueFalse.length > 0) ||
+        (b.categorize && (b.categorize.categories.length > 0 || b.categorize.items.length > 0)) ||
+        (b.listening && (b.listening.audioUrl || b.listening.transcript || b.listening.questions.length > 0)) ||
+        (b.accordion && b.accordion.length > 0),
     );
   });
 
@@ -248,7 +261,8 @@ export class UiHandbookBlockView extends HandbookPart {
     this.partSelect.emit(part);
   }
 
-  protected calloutIcon(tone: string): UiIconName {
+  protected calloutIcon(tone: string, custom?: string | null): UiIconName {
+    if (custom && VALID_ICONS.has(custom)) return custom as UiIconName;
     switch (tone) {
       case 'culture':
         return 'globe';

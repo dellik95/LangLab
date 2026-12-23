@@ -3,13 +3,23 @@ import { HandbookPart } from './handbook-part';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { UiBadge } from '../badge/ui-badge';
 import { UiFlashcardDeck } from '../flashcard-deck/ui-flashcard-deck';
+import { UiListeningQuiz } from '../listening-quiz/ui-listening-quiz';
 import { UiSentenceBuilder } from '../sentence-builder/ui-sentence-builder';
 import { UiWordMatchGame } from '../word-match-game/ui-word-match-game';
+import { UiWordScramble } from '../word-scramble/ui-word-scramble';
 import type { HandbookGamesConfig, MatchAttempt, SentenceAttempt, TrainerChange } from './handbook.models';
 
 @Component({
   selector: 'll-handbook-games',
-  imports: [TranslatePipe, UiFlashcardDeck, UiBadge, UiWordMatchGame, UiSentenceBuilder],
+  imports: [
+    TranslatePipe,
+    UiFlashcardDeck,
+    UiBadge,
+    UiWordMatchGame,
+    UiSentenceBuilder,
+    UiListeningQuiz,
+    UiWordScramble,
+  ],
   host: { class: 'contents' },
   templateUrl: './handbook-games.html',
 })
@@ -22,18 +32,36 @@ export class HandbookGames extends HandbookPart {
   protected readonly showFlashcards = computed(() => this.gamesConfig()?.showFlashcards !== false);
   protected readonly showWordMatch = computed(() => this.gamesConfig()?.showWordMatch !== false);
   protected readonly showSentenceBuilder = computed(() => this.gamesConfig()?.showSentenceBuilder !== false);
+  protected readonly showListeningQuiz = computed(() => this.gamesConfig()?.showListeningQuiz !== false);
+  protected readonly showWordScramble = computed(() => this.gamesConfig()?.showWordScramble !== false);
 
   protected readonly flashcards = computed(() =>
     this.showFlashcards() ? this.context().model.flashcards : [],
   );
+  protected readonly allCards = computed(() => this.context().model.flashcards);
   protected readonly matchPairs = computed(() =>
     this.showWordMatch() ? this.context().model.matchPairs : [],
   );
   protected readonly sentenceBuilderItems = computed(() =>
     this.showSentenceBuilder() ? this.context().model.sentences : [],
   );
+  protected readonly hasListeningQuiz = computed(
+    () => this.showListeningQuiz() && this.speechSupported() && this.allCards().length >= 3,
+  );
+  protected readonly hasWordScramble = computed(
+    () =>
+      this.showWordScramble() &&
+      this.allCards().some((c) => {
+        const clean = c.target.trim().replace(/^[¡¿"'«»]+|[.,!?;:"'«»]+$/g, '').trim();
+        return clean.length >= 3 && clean.length <= 12 && !clean.includes(' ');
+      }),
+  );
   protected readonly hasGames = computed(
-    () => this.matchPairs().length >= 3 || this.sentenceBuilderItems().length > 0,
+    () =>
+      this.matchPairs().length >= 3 ||
+      this.sentenceBuilderItems().length > 0 ||
+      this.hasListeningQuiz() ||
+      this.hasWordScramble(),
   );
 
   protected markWordStudiedFromDeck(word: string): void {

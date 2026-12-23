@@ -31,6 +31,10 @@
       kind() !== 'review-list' &&
       kind() !== 'mission' &&
       kind() !== 'games' &&
+      kind() !== 'true-false' &&
+      kind() !== 'categorize' &&
+      kind() !== 'listening' &&
+      kind() !== 'accordion' &&
       (builderMode() || (blk.title && blk.title !== sectionTitle()))
     ) {
       <div class="flex items-center justify-between gap-2">
@@ -268,7 +272,7 @@
           }
           <div class="p-4 flex items-start gap-3 text-left" [class]="calloutClasses(callout.tone)">
             <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-surface-card)]/90 text-[var(--color-primary)] shadow-2xs">
-              <ll-icon [name]="calloutIcon(callout.tone)" [size]="18" />
+              <ll-icon [name]="calloutIcon(callout.tone, callout.icon)" [size]="18" />
             </span>
             <div class="space-y-1 min-w-0 flex-1">
               @if (callout.title) {
@@ -613,6 +617,45 @@
           [criteriaOffset]="offsets().missionCriteriaOffset"
           [variant]="missionVariant()"
           (action)="action.emit($event)"
+        />
+      }
+
+      <!-- True / False Blitz Block -->
+      @if (kind() === 'true-false' && blk.trueFalse && blk.trueFalse.length > 0) {
+        <ll-handbook-true-false-block
+          [items]="blk.trueFalse"
+          [heading]="blk.title"
+          [variant]="trueFalseVariant()"
+          [customIcon]="customIcon()"
+        />
+      }
+
+      <!-- Categorize / Sort Block -->
+      @if (kind() === 'categorize' && blk.categorize; as cat) {
+        <ll-handbook-categorize-block
+          [context]="context()"
+          [data]="cat"
+          [heading]="blk.title"
+          [customIcon]="customIcon()"
+        />
+      }
+
+      <!-- Listening Task Block -->
+      @if (kind() === 'listening' && blk.listening; as listen) {
+        <ll-handbook-listening-block
+          [context]="context()"
+          [data]="listen"
+          [heading]="blk.title"
+          [customIcon]="customIcon()"
+        />
+      }
+
+      <!-- Accordion / FAQ Block -->
+      @if (kind() === 'accordion' && blk.accordion && blk.accordion.length > 0) {
+        <ll-handbook-accordion-block
+          [items]="blk.accordion"
+          [heading]="blk.title"
+          [customIcon]="customIcon()"
         />
       }
 
