@@ -29,9 +29,6 @@ public sealed class TranslationAdmission(AiDbContext db, IClock clock, IEntitlem
     private const int MaxAttempts = 8;
     private static readonly TimeSpan RateWindow = TimeSpan.FromMinutes(1);
 
-    public Task<Outcome<TranslationAttempt>> ReserveAsync(Guid userId, string provider, int characters, CancellationToken ct) =>
-        ReserveAsync(new TranslationReservationRequest(userId, provider, characters), ct);
-
     public async Task<Outcome<TranslationAttempt>> ReserveAsync(TranslationReservationRequest request, CancellationToken ct)
     {
         var access = await entitlements.GetUserEntitlementsAsync(request.UserId, ct);
@@ -82,7 +79,7 @@ public sealed class TranslationAdmission(AiDbContext db, IClock clock, IEntitlem
                     Characters = request.Characters,
                     UnitType = request.UnitType,
                     PricePerMillionSnapshot = settings.PricePerMillion,
-                    Currency = "USD",
+                    Currency = TranslationUnitTypes.DefaultCurrency,
                     Status = TranslationAttemptStatus.Reserved
                 };
                 db.Add(attempt);

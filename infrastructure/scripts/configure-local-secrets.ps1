@@ -7,6 +7,7 @@ param(
     [Parameter(Mandatory, ParameterSetName='Set')]
     [ValidateSet('sqlSaPassword','jwtSigningKey','ttsApiKey','bootstrapAdminPassword',
         'googleOidcClientId','googleOidcClientSecret','googleTranslationProject','googleTranslationServiceAccountJson',
+        'azureTranslationKey','azureTranslationRegion',
         'stripePublishableKey','stripeSecretKey','stripeWebhookSecret','azureOpenAiApiKey','openAiApiKey','ollamaApiKey', IgnoreCase=$false)]
     [string] $Name,
     [Parameter(ParameterSetName='Set')][string] $FromFile,

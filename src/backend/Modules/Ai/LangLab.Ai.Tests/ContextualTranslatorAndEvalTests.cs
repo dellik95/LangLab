@@ -80,9 +80,9 @@ public sealed partial class ContextualTranslatorAndEvalTests
         var registry = new Registry();
         var access = new TestEntitlements();
         var policy = new TranslationPolicy(registry, access, repo, options, registry);
-        var generation = new TranslationGeneration([new AiTranslationProvider(runner, access)], store, clock, policy);
+        var generation = new TranslationGeneration([new AiTranslationProvider(runner, access, clock)], store, clock, policy);
         var handler = new TranslationActions(
-            new ResolveTranslationBatchCommandHandler(store, policy, generation),
+            new ResolveTranslationBatchCommandHandler(store, policy, generation, clock),
             new GetTranslationHistoryQueryHandler(repo),
             new DeleteHistoryItemCommandHandler(repo), options, access, registry);
         return (handler, provider, db);

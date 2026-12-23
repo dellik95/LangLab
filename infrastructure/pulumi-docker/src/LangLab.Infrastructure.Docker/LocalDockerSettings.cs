@@ -66,6 +66,8 @@ internal sealed class LocalDockerSettings
         Add("googleOidcClientSecret", "Oidc__Google__ClientSecret");
         Add("googleTranslationProject", "Translation__Google__Project");
         Add("googleTranslationServiceAccountJson", "Translation__Google__ServiceAccountJson");
+        Add("azureTranslationKey", "Translation__Azure__Key");
+        Add("azureTranslationRegion", "Translation__Azure__Region");
         Add("stripePublishableKey", "Billing__Stripe__PublishableKey");
         Add("stripeSecretKey", "Billing__Stripe__SecretKey");
         Add("stripeWebhookSecret", "Billing__Stripe__WebhookSecret");

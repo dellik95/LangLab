@@ -16,7 +16,7 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261223094513_HardenTranslationLifecycleAndPolicies";
+    public override string LastMigrationId => "20261223101338_RemoveLegacyAdmissionRevision";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -1429,9 +1429,6 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Name")
                     .HasColumnType("nvarchar(450)");
 
-                b.Property<Guid>("AdmissionRevision")
-                    .HasColumnType("uniqueidentifier");
-
                 b.Property<bool>("AllowFallback")
                     .HasColumnType("bit");
 
@@ -1499,7 +1496,6 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     new
                     {
                         Name = "Azure",
-                        AdmissionRevision = new Guid("00000000-0000-0000-0000-000000000000"),
                         AllowFallback = true,
                         CircuitFailures = 5,
                         CircuitSeconds = 30,
@@ -1519,7 +1515,6 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     new
                     {
                         Name = "Google",
-                        AdmissionRevision = new Guid("00000000-0000-0000-0000-000000000000"),
                         AllowFallback = true,
                         CircuitFailures = 5,
                         CircuitSeconds = 30,
@@ -1539,7 +1534,6 @@ partial class AiDbContextModelSnapshot : ModelSnapshot
                     new
                     {
                         Name = "AI",
-                        AdmissionRevision = new Guid("00000000-0000-0000-0000-000000000000"),
                         AllowFallback = true,
                         CircuitFailures = 5,
                         CircuitSeconds = 30,
