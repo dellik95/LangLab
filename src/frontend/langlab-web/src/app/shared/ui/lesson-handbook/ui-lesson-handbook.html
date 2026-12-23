@@ -1,11 +1,16 @@
 <article class="min-w-0 flex flex-col gap-7 [overflow-wrap:anywhere]">
   @for (current of revision(); track current) {
-    <ll-handbook-header [context]="view()" [title]="title()" [summary]="summary()" [moduleTitle]="moduleTitle()"
-      [saveStatus]="saveStatus()" (togglePhonetics)="phonetics.set(!phonetics())" />
+    <ll-handbook-header
+      [context]="view()"
+      [title]="title()"
+      [summary]="summary()"
+      [moduleTitle]="moduleTitle()"
+      [saveStatus]="saveStatus()"
+      (togglePhonetics)="phonetics.set(!phonetics())"
+    />
     <ll-handbook-theory [context]="view()" (action)="apply($event)" />
-    <ll-handbook-games [context]="view()" (action)="apply($event)" />
-    <ll-handbook-practice [context]="view()" (action)="apply($event)" />
-    <ll-handbook-assessment [context]="view()" (action)="apply($event)" />
-    <ll-handbook-summary [context]="view()" [nextLessonId]="nextLessonId()" (action)="apply($event)" />
+    @if (showSummaryBanner()) {
+      <ll-handbook-summary [context]="view()" [nextLessonId]="nextLessonId()" (action)="apply($event)" />
+    }
   }
 </article>

@@ -1,46 +1,98 @@
-<header class="rounded-3xl border border-[var(--color-border)] bg-gradient-to-br from-[var(--color-pastel-lavender)] via-[var(--color-surface-card)] to-[var(--color-surface-card)] p-3.5 sm:p-7 shadow-xs space-y-5">
-  <div class="flex flex-col md:flex-row md:items-center gap-6">
-    <div class="relative shrink-0 overflow-hidden rounded-2xl w-full md:w-52 h-40 shadow-sm border border-[var(--color-border)]">
+<header
+  class="rounded-3xl border border-[var(--color-border)] shadow-xs space-y-5"
+  [class]="
+    variant() === 'minimal'
+      ? 'bg-[var(--color-surface-card)] p-4 sm:p-6'
+      : 'bg-gradient-to-br from-[var(--color-pastel-lavender)] via-[var(--color-surface-card)] to-[var(--color-surface-card)] p-3.5 sm:p-7'
+  "
+>
+  @if (variant() === 'banner') {
+    <div class="relative overflow-hidden rounded-2xl w-full h-44 sm:h-56 border border-[var(--color-border)]">
       <img
         [ngSrc]="heroImage()"
-        width="320"
-        height="220"
+        width="960"
+        height="320"
         priority
         [alt]="title()"
         class="h-full w-full object-cover"
       />
       @if (handbook().location) {
-        <span class="absolute bottom-2.5 left-2.5 rounded-full bg-black/60 backdrop-blur-xs px-2.5 py-0.5 text-[11px] font-semibold text-white">
+        <span class="absolute bottom-3 left-3 rounded-full bg-black/60 backdrop-blur-xs px-3 py-1 text-xs font-semibold text-white">
           📍 {{ handbook().location }}
         </span>
       }
     </div>
+  }
+
+  <div class="flex flex-col md:flex-row md:items-center gap-5">
+    @if (variant() === 'split') {
+      <div
+        class="relative shrink-0 overflow-hidden rounded-2xl shadow-sm border border-[var(--color-border)]"
+        [class]="builderMode() ? 'w-full md:w-36 h-32' : 'w-full md:w-52 h-40'"
+      >
+        <img
+          [ngSrc]="heroImage()"
+          width="320"
+          height="220"
+          priority
+          [alt]="title()"
+          class="h-full w-full object-cover"
+        />
+        @if (handbook().location) {
+          <span class="absolute bottom-2.5 left-2.5 rounded-full bg-black/60 backdrop-blur-xs px-2.5 py-0.5 text-[11px] font-semibold text-white">
+            📍 {{ handbook().location }}
+          </span>
+        }
+      </div>
+    }
 
     <div class="flex-1 min-w-0 space-y-3">
       <div class="flex flex-wrap items-center gap-2">
         @if (moduleTitle()) {
           <ll-badge tone="primary">{{ moduleTitle() }}</ll-badge>
         }
+        @if (variant() === 'minimal' && handbook().location) {
+          <ll-badge tone="neutral">📍 {{ handbook().location }}</ll-badge>
+        }
         <ll-badge tone="neutral">⏱ ~{{ handbook().estimatedMinutes }} {{ 'onboarding.minutesSuffix' | t }}</ll-badge>
         <ll-badge tone="warm">⭐ +{{ handbook().xpReward }} XP</ll-badge>
       </div>
 
-      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--color-text-primary)] leading-tight">
-        {{ title() }}
-      </h1>
+      @if (builderMode()) {
+        <textarea
+          rows="2"
+          [value]="title()"
+          (input)="titleChange.emit($any($event.target).value)"
+          [placeholder]="'studio.untitledLesson' | t"
+          [attr.aria-label]="'admin.lessonTitle' | t"
+          class="w-full resize-none bg-transparent text-xl sm:text-2xl font-extrabold tracking-tight text-[var(--color-text-primary)] leading-tight rounded-lg px-1 -mx-1 hover:bg-[var(--color-surface-card)]/60 focus:bg-[var(--color-surface-card)] focus:outline-2 focus:outline-[var(--color-primary)] transition-colors"
+        ></textarea>
+        <textarea
+          rows="2"
+          [value]="summary()"
+          (input)="summaryChange.emit($any($event.target).value)"
+          [placeholder]="'admin.lessonSummary' | t"
+          [attr.aria-label]="'admin.lessonSummary' | t"
+          class="w-full resize-none bg-transparent text-sm text-[var(--color-text-secondary)] leading-relaxed rounded-lg px-1 -mx-1 hover:bg-[var(--color-surface-card)]/60 focus:bg-[var(--color-surface-card)] focus:outline-2 focus:outline-[var(--color-primary)] transition-colors"
+        ></textarea>
+      } @else {
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--color-text-primary)] leading-tight">
+          {{ title() }}
+        </h1>
 
-      @if (summary()) {
-        <p class="text-sm sm:text-base text-[var(--color-text-secondary)] leading-relaxed">
-          {{ summary() }}
-        </p>
+        @if (summary()) {
+          <p class="text-sm sm:text-base text-[var(--color-text-secondary)] leading-relaxed">
+            {{ summary() }}
+          </p>
+        }
       }
     </div>
 
     <div class="flex md:flex-col items-center md:items-end justify-between gap-2 shrink-0">
       <ll-progress-ring
         [percent]="progressPercent()"
-        [size]="82"
-        [strokeWidth]="7"
+        [size]="builderMode() ? 64 : 82"
+        [strokeWidth]="builderMode() ? 6 : 7"
         [caption]="completedActivities() + '/' + totalActivities()"
         [ariaLabel]="'lesson.progressLabel' | t"
       />
@@ -70,29 +122,31 @@
         <span></span>
       }
 
-      <button
-        type="button"
-        (click)="settingsOpen.set(!settingsOpen())"
-        [attr.aria-expanded]="settingsOpen()"
-        class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors"
-        [class.border-[var(--color-primary)]]="settingsOpen()"
-        [class.bg-[var(--color-primary-soft)]]="settingsOpen()"
-        [class.text-[var(--color-primary-on-soft)]]="settingsOpen()"
-        [class.border-[var(--color-border)]]="!settingsOpen()"
-        [class.bg-[var(--color-surface-card)]]="!settingsOpen()"
-        [class.text-[var(--color-text-secondary)]]="!settingsOpen()"
-        [class.hover:border-[var(--color-primary)]]="!settingsOpen()"
-        [class.hover:text-[var(--color-text-primary)]]="!settingsOpen()"
-      >
-        <span aria-hidden="true">⚙️</span>
-        <span>{{ 'lesson.lessonSettingsToggle' | t }}</span>
-        <span class="text-[10px] opacity-70 transition-transform" [class.rotate-180]="settingsOpen()" aria-hidden="true">▾</span>
-      </button>
+      @if (!builderMode()) {
+        <button
+          type="button"
+          (click)="settingsOpen.set(!settingsOpen())"
+          [attr.aria-expanded]="settingsOpen()"
+          class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors"
+          [class.border-[var(--color-primary)]]="settingsOpen()"
+          [class.bg-[var(--color-primary-soft)]]="settingsOpen()"
+          [class.text-[var(--color-primary-on-soft)]]="settingsOpen()"
+          [class.border-[var(--color-border)]]="!settingsOpen()"
+          [class.bg-[var(--color-surface-card)]]="!settingsOpen()"
+          [class.text-[var(--color-text-secondary)]]="!settingsOpen()"
+          [class.hover:border-[var(--color-primary)]]="!settingsOpen()"
+          [class.hover:text-[var(--color-text-primary)]]="!settingsOpen()"
+        >
+          <span aria-hidden="true">⚙️</span>
+          <span>{{ 'lesson.lessonSettingsToggle' | t }}</span>
+          <span class="text-[10px] opacity-70 transition-transform" [class.rotate-180]="settingsOpen()" aria-hidden="true">▾</span>
+        </button>
+      }
     </div>
 
     @if (handbook().objectives.length > 0) {
       <ul class="grid gap-2 sm:grid-cols-2">
-        @for (obj of handbook().objectives; track obj) {
+        @for (obj of handbook().objectives; track $index) {
           <li class="flex items-start gap-2.5 rounded-xl border border-[var(--color-border)]/80 bg-[var(--color-surface-card)]/85 px-3 py-2 text-xs leading-relaxed text-[var(--color-text-primary)]">
             <span
               class="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary-soft)] text-[10px] font-extrabold text-[var(--color-primary)]"
@@ -106,7 +160,7 @@
       </ul>
     }
 
-    @if (settingsOpen()) {
+    @if (!builderMode() && settingsOpen()) {
       <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)]/95 p-3.5 flex flex-wrap items-center gap-3">
         <ll-audio-controls />
 

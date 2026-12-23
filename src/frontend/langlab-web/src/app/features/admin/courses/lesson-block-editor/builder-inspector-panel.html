@@ -1,0 +1,676 @@
+<aside
+  class="flex flex-col h-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] shadow-2xs overflow-hidden"
+  [attr.aria-label]="'builder.inspectorTitle' | t"
+>
+  <!-- CASE 1: BLOCK SELECTED -->
+  @if (store.selectedBlockLocation(); as loc) {
+    <div class="p-3 border-b border-[var(--color-border)] space-y-2.5 shrink-0">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]">
+            <ll-icon [name]="blockKindIcon(loc.block.kind)" [size]="14" />
+          </span>
+          <div class="min-w-0">
+            <p class="text-[10px] font-bold text-[var(--color-text-muted)] truncate">
+              <button type="button" (click)="store.selectSection(loc.section.id)" class="hover:text-[var(--color-primary)] cursor-pointer">
+                S{{ loc.sectionIndex + 1 }}
+              </button>
+              › {{ blockKindLabelKey(loc.block.kind) | t }}
+            </p>
+            <p class="text-xs font-extrabold text-[var(--color-text-primary)] truncate">
+              {{ loc.block.title || (blockKindLabelKey(loc.block.kind) | t) }}
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-0.5 shrink-0">
+          <ll-button size="sm" variant="ghost" (clicked)="duplicateSelectedBlock()" [ariaLabel]="'editor.duplicate' | t">
+            <ll-icon name="copy" [size]="13" />
+          </ll-button>
+          <ll-button size="sm" variant="ghost" (clicked)="store.saveTemplateModalBlock.set(loc.block)" [ariaLabel]="'editor.template' | t">
+            <ll-icon name="layers" [size]="13" />
+          </ll-button>
+          <ll-button size="sm" variant="ghost" (clicked)="deleteSelectedBlock()" [ariaLabel]="'editor.remove' | t">
+            <ll-icon name="trash" [size]="13" />
+          </ll-button>
+        </div>
+      </div>
+
+      <!-- 4 Inspector Tabs: Content / Layout / Style / Behavior -->
+      <div
+        class="grid grid-cols-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-0.5 text-[11px] font-bold"
+        role="tablist"
+        [attr.aria-label]="'builder.inspectorTitle' | t"
+      >
+        @for (tab of inspectorTabs; track tab.id) {
+          <button
+            type="button"
+            role="tab"
+            [attr.aria-selected]="store.inspectorTab() === tab.id"
+            (click)="store.inspectorTab.set(tab.id)"
+            class="rounded-lg py-1.5 px-1 transition-colors cursor-pointer truncate"
+            [class]="
+              store.inspectorTab() === tab.id
+                ? 'bg-[var(--color-primary)] text-white shadow-2xs'
+                : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
+            "
+          >
+            {{ tab.labelKey | t }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-3.5 space-y-4">
+      <!-- TAB: CONTENT -->
+      @if (store.inspectorTab() === 'content') {
+        <ll-block-fields [block]="loc.block" />
+      }
+
+      <!-- TAB: LAYOUT -->
+      @if (store.inspectorTab() === 'layout') {
+        <div class="space-y-4">
+          @if (variantOptionsForSelected().length > 0) {
+            <div class="space-y-2">
+              <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
+                {{ 'builder.displayVariant' | t }}
+              </span>
+              <div class="grid grid-cols-2 gap-1.5">
+                @for (v of variantOptionsForSelected(); track v.value) {
+                  <button
+                    type="button"
+                    (click)="setBlockVariant(v.value)"
+                    [attr.aria-pressed]="loc.block.layout.variant === v.value"
+                    class="rounded-xl border px-3 py-2 text-xs font-bold text-left transition-all cursor-pointer"
+                    [class]="
+                      loc.block.layout.variant === v.value
+                        ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]'
+                        : 'border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-[var(--color-text-secondary)] hover:border-[var(--color-primary)]/50'
+                    "
+                  >
+                    {{ v.labelKey | t }}
+                  </button>
+                }
+              </div>
+            </div>
+          }
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
+                {{ 'builder.columnSpan' | t }}
+              </span>
+              <ll-badge tone="neutral">
+                {{ 'builder.sectionColsBadge' | t: { cols: loc.section.layout.columns } }}
+              </ll-badge>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5 text-xs font-bold">
+              @for (span of [1, 2, 3, 'full']; track span) {
+                <button
+                  type="button"
+                  (click)="setBlockColSpan($any(span))"
+                  [attr.aria-pressed]="loc.block.layout.colSpan === span"
+                  class="rounded-xl border py-2 text-center transition-all cursor-pointer"
+                  [class]="
+                    loc.block.layout.colSpan === span
+                      ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]'
+                      : 'border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-[var(--color-text-secondary)] hover:border-[var(--color-primary)]/50'
+                  "
+                >
+                  {{ span === 'full' ? ('builder.spanFull' | t) : span + ' col' }}
+                </button>
+              }
+            </div>
+            <p class="text-[10px] text-[var(--color-text-muted)]">
+              {{ 'builder.columnSpanHint' | t }}
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
+              {{ 'builder.spacing' | t }}
+            </span>
+            <div class="grid grid-cols-3 gap-1.5 text-xs font-bold">
+              @for (sp of spacingOptions; track sp.value) {
+                <button
+                  type="button"
+                  (click)="setBlockSpacing(sp.value)"
+                  [attr.aria-pressed]="loc.block.layout.spacing === sp.value"
+                  class="rounded-xl border py-1.5 text-center transition-all cursor-pointer"
+                  [class]="
+                    loc.block.layout.spacing === sp.value
+                      ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]'
+                      : 'border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-[var(--color-text-secondary)]'
+                  "
+                >
+                  {{ sp.labelKey | t }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
+              {{ 'builder.alignment' | t }}
+            </span>
+            <div class="grid grid-cols-2 gap-1.5 text-xs font-bold">
+              <button
+                type="button"
+                (click)="setBlockAlign('left')"
+                [attr.aria-pressed]="loc.block.layout.align === 'left'"
+                class="rounded-xl border py-1.5 text-center transition-all cursor-pointer"
+                [class]="
+                  loc.block.layout.align === 'left'
+                    ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]'
+                    : 'border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-[var(--color-text-secondary)]'
+                "
+              >
+                {{ 'builder.alignLeft' | t }}
+              </button>
+              <button
+                type="button"
+                (click)="setBlockAlign('center')"
+                [attr.aria-pressed]="loc.block.layout.align === 'center'"
+                class="rounded-xl border py-1.5 text-center transition-all cursor-pointer"
+                [class]="
+                  loc.block.layout.align === 'center'
+                    ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]'
+                    : 'border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-[var(--color-text-secondary)]'
+                "
+              >
+                {{ 'builder.alignCenter' | t }}
+              </button>
+            </div>
+          </div>
+
+          <ll-checkbox
+            size="sm"
+            [checked]="loc.block.layout.showTitle"
+            (checkedChange)="setBlockShowTitle($event)"
+            [label]="'builder.showBlockTitle' | t"
+          />
+        </div>
+      }
+
+      <!-- TAB: STYLE -->
+      @if (store.inspectorTab() === 'style') {
+        <div class="space-y-4">
+          <div class="space-y-2">
+            <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
+              {{ 'builder.accentTone' | t }}
+            </span>
+            <div class="grid grid-cols-5 gap-1.5">
+              @for (sw of accentSwatches; track sw.value) {
+                <button
+                  type="button"
+                  (click)="setBlockAccent(sw.value)"
+                  [attr.aria-pressed]="loc.block.style.accent === sw.value"
+                  [title]="sw.labelKey | t"
+                  class="flex flex-col items-center gap-1 rounded-xl border py-2 transition-all cursor-pointer"
+                  [class]="
+                    loc.block.style.accent === sw.value
+                      ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)]/60'
+                      : 'border-[var(--color-border)] bg-[var(--color-surface-canvas)]'
+                  "
+                >
+                  <span class="h-4 w-4 rounded-full" [class]="sw.dotClass"></span>
+                  <span class="text-[9px] font-bold text-[var(--color-text-secondary)] truncate max-w-full px-0.5">
+                    {{ sw.labelKey | t }}
+                  </span>
+                </button>
+              }
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
+              {{ 'builder.surface' | t }}
+            </span>
+            <div class="grid grid-cols-2 gap-1.5 text-xs font-bold">
+              @for (sf of surfaceOptions; track sf.value) {
+                <button
+                  type="button"
+                  (click)="setBlockSurface(sf.value)"
+                  [attr.aria-pressed]="loc.block.style.surface === sf.value"
+                  class="rounded-xl border py-1.5 px-2 text-center transition-all cursor-pointer"
+                  [class]="
+                    loc.block.style.surface === sf.value
+                      ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]'
+                      : 'border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-[var(--color-text-secondary)]'
+                  "
+                >
+                  {{ sf.labelKey | t }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
+              {{ 'builder.borderStyle' | t }}
+            </span>
+            <div class="grid grid-cols-3 gap-1.5 text-xs font-bold">
+              @for (bd of borderOptions; track bd.value) {
+                <button
+                  type="button"
+                  (click)="setBlockBorder(bd.value)"
+                  [attr.aria-pressed]="loc.block.style.border === bd.value"
+                  class="rounded-xl border py-1.5 text-center transition-all cursor-pointer"
+                  [class]="
+                    loc.block.style.border === bd.value
+                      ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]'
+                      : 'border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-[var(--color-text-secondary)]'
+                  "
+                >
+                  {{ bd.labelKey | t }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
+              {{ 'builder.cornerRadius' | t }}
+            </span>
+            <div class="grid grid-cols-3 gap-1.5 text-xs font-bold">
+              @for (rd of radiusOptions; track rd.value) {
+                <button
+                  type="button"
+                  (click)="setBlockRadius(rd.value)"
+                  [attr.aria-pressed]="loc.block.style.radius === rd.value"
+                  class="rounded-xl border py-1.5 text-center transition-all cursor-pointer"
+                  [class]="
+                    loc.block.style.radius === rd.value
+                      ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]'
+                      : 'border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-[var(--color-text-secondary)]'
+                  "
+                >
+                  {{ rd.labelKey | t }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
+                {{ 'builder.blockIcon' | t }}
+              </span>
+              @if (loc.block.style.icon) {
+                <button
+                  type="button"
+                  (click)="setBlockIcon(null)"
+                  class="text-[11px] font-semibold text-[var(--color-primary)] hover:underline cursor-pointer"
+                >
+                  {{ 'builder.clearIcon' | t }}
+                </button>
+              }
+            </div>
+            <div class="grid grid-cols-5 gap-1.5">
+              @for (ic of iconChoices; track ic) {
+                <button
+                  type="button"
+                  (click)="setBlockIcon(ic)"
+                  [attr.aria-pressed]="loc.block.style.icon === ic"
+                  [attr.aria-label]="ic"
+                  class="flex h-9 items-center justify-center rounded-xl border transition-all cursor-pointer"
+                  [class]="
+                    loc.block.style.icon === ic
+                      ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]'
+                      : 'border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-[var(--color-text-secondary)] hover:border-[var(--color-primary)]/50'
+                  "
+                >
+                  <ll-icon [name]="ic" [size]="15" />
+                </button>
+              }
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- TAB: BEHAVIOR -->
+      @if (store.inspectorTab() === 'behavior') {
+        <div class="space-y-3">
+          <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 space-y-2.5">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-[var(--color-text-muted)]">
+              {{ 'builder.behaviorDisplay' | t }}
+            </p>
+            <ll-checkbox
+              size="sm"
+              [checked]="loc.block.behavior.collapsible"
+              (checkedChange)="setBlockBehavior('collapsible', $event)"
+              [label]="'builder.behaviorCollapsible' | t"
+            />
+            @if (loc.block.behavior.collapsible) {
+              <div class="pl-5">
+                <ll-checkbox
+                  size="sm"
+                  [checked]="loc.block.behavior.defaultCollapsed"
+                  (checkedChange)="setBlockBehavior('defaultCollapsed', $event)"
+                  [label]="'builder.behaviorDefaultCollapsed' | t"
+                />
+              </div>
+            }
+            <ll-checkbox
+              size="sm"
+              [checked]="loc.block.behavior.hiddenInStudentView"
+              (checkedChange)="setBlockBehavior('hiddenInStudentView', $event)"
+              [label]="'builder.behaviorHiddenDraft' | t"
+            />
+          </div>
+
+          <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 space-y-2.5">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-[var(--color-text-muted)]">
+              {{ 'builder.behaviorLearning' | t }}
+            </p>
+            <ll-checkbox
+              size="sm"
+              [checked]="loc.block.behavior.showPhonetics"
+              (checkedChange)="setBlockBehavior('showPhonetics', $event)"
+              [label]="'builder.behaviorShowPhonetics' | t"
+            />
+            <ll-checkbox
+              size="sm"
+              [checked]="loc.block.behavior.showTranslations"
+              (checkedChange)="setBlockBehavior('showTranslations', $event)"
+              [label]="'builder.behaviorShowTranslations' | t"
+            />
+            @if (loc.block.behavior.showTranslations) {
+              <div class="pl-5">
+                <ll-checkbox
+                  size="sm"
+                  [checked]="loc.block.behavior.revealTranslationsOnClick"
+                  (checkedChange)="setBlockBehavior('revealTranslationsOnClick', $event)"
+                  [label]="'builder.behaviorRevealOnClick' | t"
+                />
+              </div>
+            }
+            <ll-checkbox
+              size="sm"
+              [checked]="loc.block.behavior.showAudio"
+              (checkedChange)="setBlockBehavior('showAudio', $event)"
+              [label]="'builder.behaviorShowAudio' | t"
+            />
+            <ll-checkbox
+              size="sm"
+              [checked]="loc.block.behavior.interactiveWords"
+              (checkedChange)="setBlockBehavior('interactiveWords', $event)"
+              [label]="'builder.behaviorInteractiveWords' | t"
+            />
+          </div>
+        </div>
+      }
+    </div>
+  } @else if (store.selectedSectionLocation(); as secLoc) {
+    <!-- CASE 2: SECTION SELECTED -->
+    <div class="p-3 border-b border-[var(--color-border)] shrink-0">
+      <div class="flex items-center gap-2">
+        <ll-badge tone="primary">S{{ secLoc.sectionIndex + 1 }}</ll-badge>
+        <div class="min-w-0">
+          <p class="text-[10px] font-bold text-[var(--color-text-muted)]">
+            <button type="button" (click)="store.selectHeader()" class="hover:text-[var(--color-primary)] cursor-pointer">
+              {{ 'builder.lessonHeader' | t }}
+            </button>
+            › {{ 'builder.sectionSettings' | t }}
+          </p>
+          <p class="text-xs font-extrabold text-[var(--color-text-primary)] truncate">
+            {{ secLoc.section.title || ('editor.sectionName' | t: { index: secLoc.sectionIndex + 1 }) }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-3.5 space-y-4">
+      <div class="grid grid-cols-3 gap-2">
+        <ll-field [label]="'builder.sectionLabel' | t" fieldId="sec-label">
+          <ll-input inputId="sec-label" size="sm" [value]="secLoc.section.label" (valueChange)="updateSectionText('label', $event)" />
+        </ll-field>
+        <div class="col-span-2">
+          <ll-field [label]="'studio.sectionTitlePlaceholder' | t" fieldId="sec-title">
+            <ll-input inputId="sec-title" size="sm" [value]="secLoc.section.title" (valueChange)="updateSectionText('title', $event)" />
+          </ll-field>
+        </div>
+      </div>
+
+      <ll-field [label]="'studio.sectionDescPlaceholder' | t" fieldId="sec-desc">
+        <ll-textarea inputId="sec-desc" [rows]="2" [value]="secLoc.section.description" (valueChange)="updateSectionText('description', $event)" />
+      </ll-field>
+
+      <div class="space-y-2 pt-2 border-t border-[var(--color-border)]">
+        <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
+          {{ 'builder.sectionColumns' | t }}
+        </span>
+        <div class="grid grid-cols-3 gap-1.5 text-xs font-bold">
+          @for (cols of [1, 2, 3]; track cols) {
+            <button
+              type="button"
+              (click)="setSectionColumns($any(cols))"
+              [attr.aria-pressed]="secLoc.section.layout.columns === cols"
+              class="rounded-xl border py-2 text-center transition-all cursor-pointer"
+              [class]="
+                secLoc.section.layout.columns === cols
+                  ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]'
+                  : 'border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-[var(--color-text-secondary)]'
+              "
+            >
+              {{ cols }} col
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
+          {{ 'builder.spacing' | t }}
+        </span>
+        <div class="grid grid-cols-3 gap-1.5 text-xs font-bold">
+          @for (sp of spacingOptions; track sp.value) {
+            <button
+              type="button"
+              (click)="setSectionSpacing(sp.value)"
+              [attr.aria-pressed]="secLoc.section.layout.spacing === sp.value"
+              class="rounded-xl border py-1.5 text-center transition-all cursor-pointer"
+              [class]="
+                secLoc.section.layout.spacing === sp.value
+                  ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]'
+                  : 'border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-[var(--color-text-secondary)]'
+              "
+            >
+              {{ sp.labelKey | t }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
+          {{ 'builder.surface' | t }}
+        </span>
+        <div class="grid grid-cols-3 gap-1.5 text-xs font-bold">
+          @for (sf of ['card', 'flat', 'highlighted']; track sf) {
+            <button
+              type="button"
+              (click)="setSectionSurface($any(sf))"
+              [attr.aria-pressed]="secLoc.section.layout.surface === sf"
+              class="rounded-xl border py-1.5 text-center transition-all cursor-pointer"
+              [class]="
+                secLoc.section.layout.surface === sf
+                  ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]'
+                  : 'border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-[var(--color-text-secondary)]'
+              "
+            >
+              {{ ('builder.secSurface_' + sf) | t }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 space-y-2.5">
+        <ll-checkbox
+          size="sm"
+          [checked]="secLoc.section.layout.showNumber"
+          (checkedChange)="setSectionToggle('showNumber', $event)"
+          [label]="'builder.showSectionNumber' | t"
+        />
+        <ll-checkbox
+          size="sm"
+          [checked]="secLoc.section.layout.collapsible"
+          (checkedChange)="setSectionToggle('collapsible', $event)"
+          [label]="'builder.behaviorCollapsible' | t"
+        />
+        @if (secLoc.section.layout.collapsible) {
+          <div class="pl-5">
+            <ll-checkbox
+              size="sm"
+              [checked]="secLoc.section.layout.defaultCollapsed"
+              (checkedChange)="setSectionToggle('defaultCollapsed', $event)"
+              [label]="'builder.behaviorDefaultCollapsed' | t"
+            />
+          </div>
+        }
+      </div>
+    </div>
+  } @else {
+    <!-- CASE 3: LESSON HEADER & PAGE SETTINGS SELECTED -->
+    <div class="p-3 border-b border-[var(--color-border)] shrink-0">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]">
+          <ll-icon name="home" [size]="14" />
+        </span>
+        <div>
+          <p class="text-[10px] font-bold text-[var(--color-text-muted)]">{{ 'builder.pageSettings' | t }}</p>
+          <p class="text-xs font-extrabold text-[var(--color-text-primary)]">{{ 'builder.lessonHeader' | t }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-3.5 space-y-4">
+      <ll-field [label]="'admin.lessonTitle' | t" fieldId="cms-lesson-title">
+        <ll-input inputId="cms-lesson-title" size="sm" [(value)]="store.title" />
+      </ll-field>
+
+      <ll-field [label]="'admin.lessonSummary' | t" fieldId="cms-lesson-summary">
+        <ll-textarea inputId="cms-lesson-summary" [rows]="2" [(value)]="store.summary" />
+      </ll-field>
+
+      <div class="space-y-2">
+        <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
+          {{ 'builder.heroVariant' | t }}
+        </span>
+        <div class="grid grid-cols-3 gap-1.5 text-xs font-bold">
+          @for (hv of heroVariants; track hv.value) {
+            <button
+              type="button"
+              (click)="setHeroVariant(hv.value)"
+              [attr.aria-pressed]="store.doc().heroLayout.variant === hv.value"
+              class="rounded-xl border py-1.5 text-center transition-all cursor-pointer"
+              [class]="
+                store.doc().heroLayout.variant === hv.value
+                  ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]'
+                  : 'border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-[var(--color-text-secondary)]'
+              "
+            >
+              {{ hv.labelKey | t }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
+            {{ 'builder.heroImage' | t }}
+          </span>
+          <ll-button size="sm" variant="secondary" (clicked)="store.mediaPickerTarget.set('__hero__')">
+            <ll-icon name="image" [size]="12" />
+            {{ 'studio.pickFromMediaLibrary' | t }}
+          </ll-button>
+        </div>
+        <ll-input
+          size="sm"
+          [value]="store.doc().heroImageUrl ?? ''"
+          (valueChange)="setHeroImageUrl($event)"
+          [placeholder]="'editor.url' | t"
+        />
+      </div>
+
+      <div class="grid grid-cols-3 gap-2">
+        <ll-field [label]="'editor.location' | t" fieldId="studio-loc">
+          <ll-input inputId="studio-loc" size="sm" [value]="store.doc().location" (valueChange)="updateDocMeta('location', $event)" />
+        </ll-field>
+        <ll-field [label]="'editor.minutes' | t" fieldId="studio-min">
+          <ll-input inputId="studio-min" size="sm" type="number" [value]="'' + store.doc().estimatedMinutes" (valueChange)="updateDocMeta('estimatedMinutes', $event)" />
+        </ll-field>
+        <ll-field [label]="'editor.xp' | t" fieldId="studio-xp">
+          <ll-input inputId="studio-xp" size="sm" type="number" [value]="'' + store.doc().xpReward" (valueChange)="updateDocMeta('xpReward', $event)" />
+        </ll-field>
+      </div>
+
+      <!-- Objectives -->
+      <div class="space-y-2 pt-2 border-t border-[var(--color-border)]">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
+            {{ 'lesson.objectivesTitle' | t }}
+          </span>
+          <ll-button size="sm" variant="secondary" (clicked)="addObjective()">
+            <ll-icon name="plus" [size]="12" /> {{ 'editor.add' | t }}
+          </ll-button>
+        </div>
+        @for (obj of store.doc().objectives; track $index; let oIdx = $index) {
+          <div class="flex items-center gap-1.5">
+            <div class="flex-1">
+              <ll-input size="sm" [value]="obj" (valueChange)="updateObjective(oIdx, $event)" />
+            </div>
+            <ll-button size="sm" variant="ghost" (clicked)="removeObjective(oIdx)" [ariaLabel]="'editor.remove' | t">
+              <ll-icon name="x" [size]="12" />
+            </ll-button>
+          </div>
+        }
+      </div>
+
+      <ll-checkbox
+        size="sm"
+        [checked]="store.doc().heroLayout.showSummaryBanner"
+        (checkedChange)="setShowSummaryBanner($event)"
+        [label]="'builder.showSummaryBanner' | t"
+      />
+
+      @if (!embeddedMode()) {
+        <div class="pt-3 border-t border-[var(--color-border)] space-y-3">
+          <ll-field [label]="'admin.cmsChangeSummary' | t" fieldId="cms-change-summary">
+            <ll-input
+              inputId="cms-change-summary"
+              size="sm"
+              [(value)]="changeSummary"
+              [placeholder]="'admin.cmsChangeSummaryPlaceholder' | t"
+            />
+          </ll-field>
+
+          <div class="grid grid-cols-2 gap-2">
+            <ll-field [label]="'admin.lessonSlug' | t" fieldId="cms-slug">
+              <ll-input inputId="cms-slug" size="sm" [value]="lessonDetail()?.slug ?? ''" [readonly]="true" />
+            </ll-field>
+            <ll-field [label]="'common.status' | t" fieldId="cms-status">
+              <ll-select
+                inputId="cms-status"
+                size="sm"
+                [options]="statusOptions()"
+                [value]="status()"
+                (valueChange)="
+                  ($event === 'Draft' || $event === 'Published' || $event === 'Archived') &&
+                    status.set($event)
+                "
+              />
+            </ll-field>
+          </div>
+
+          <ll-checkbox
+            size="sm"
+            [(checked)]="isDemoPreview"
+            [label]="'admin.cmsDemoPreviewToggle' | t"
+          />
+        </div>
+      }
+    </div>
+  }
+</aside>

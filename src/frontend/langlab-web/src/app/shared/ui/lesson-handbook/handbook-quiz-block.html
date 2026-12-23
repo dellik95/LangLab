@@ -1,0 +1,77 @@
+<div id="handbook-quiz" class="scroll-mt-24 space-y-4">
+  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border)] pb-3">
+    <div class="flex items-center gap-3">
+      <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-accent-warm-soft)] text-base" aria-hidden="true">✅</span>
+      <div>
+        <h3 class="text-lg sm:text-xl font-extrabold text-[var(--color-text-primary)]">
+          {{ heading() || ('lesson.quizSectionTitle' | t) }}
+        </h3>
+        <p class="text-xs text-[var(--color-text-secondary)]">
+          {{ 'lesson.quizSectionSubtitle' | t }}
+        </p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <ll-badge [tone]="blockScore().correct === blockScore().total && blockScore().total > 0 ? 'success' : 'primary'">
+        {{ blockScore().correct }} / {{ blockScore().total }}
+      </ll-badge>
+      @if (blockScore().answered > 0) {
+        <ll-button size="sm" variant="secondary" (clicked)="resetQuiz()">
+          {{ 'lesson.retryQuiz' | t }}
+        </ll-button>
+      }
+    </div>
+  </div>
+
+  <div [class]="variant() === 'compact' ? 'space-y-2.5' : 'space-y-4'">
+    @for (q of questions(); track q.id ?? $index; let qIdx = $index) {
+      @let globalIdx = questionOffset() + qIdx;
+      <div
+        [id]="'handbook-quiz-' + globalIdx"
+        class="scroll-mt-28 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] space-y-3"
+        [class]="variant() === 'compact' ? 'p-3' : 'p-3.5 sm:p-5'"
+      >
+        <p class="font-bold text-sm sm:text-base text-[var(--color-text-primary)]">
+          {{ qIdx + 1 }}. {{ q.prompt }}
+        </p>
+
+        <div [class]="variant() === 'compact' ? 'flex flex-wrap gap-2' : 'grid gap-2 sm:grid-cols-3'">
+          @for (opt of q.options; track $index; let oIdx = $index) {
+            <button
+              type="button"
+              (click)="selectQuizOption(qIdx, oIdx)"
+              [attr.aria-pressed]="quizChoice(qIdx) === oIdx"
+              class="text-left rounded-xl border px-3.5 py-2.5 text-sm font-semibold transition-all cursor-pointer"
+              [class.border-[var(--color-success)]]="quizChoice(qIdx) !== undefined && oIdx === q.answer"
+              [class.bg-[var(--color-success-soft)]]="quizChoice(qIdx) !== undefined && oIdx === q.answer"
+              [class.text-[var(--color-success)]]="quizChoice(qIdx) !== undefined && oIdx === q.answer"
+              [class.border-[var(--color-danger)]]="quizChoice(qIdx) === oIdx && oIdx !== q.answer"
+              [class.bg-[var(--color-danger-soft)]]="quizChoice(qIdx) === oIdx && oIdx !== q.answer"
+              [class.text-[var(--color-danger)]]="quizChoice(qIdx) === oIdx && oIdx !== q.answer"
+              [class.border-[var(--color-border)]]="quizChoice(qIdx) === undefined || (oIdx !== q.answer && quizChoice(qIdx) !== oIdx)"
+              [class.bg-[var(--color-surface-card)]]="quizChoice(qIdx) === undefined || (oIdx !== q.answer && quizChoice(qIdx) !== oIdx)"
+              [class.text-[var(--color-text-primary)]]="quizChoice(qIdx) === undefined || (oIdx !== q.answer && quizChoice(qIdx) !== oIdx)"
+              [class.hover:border-[var(--color-primary)]]="quizChoice(qIdx) === undefined"
+            >
+              <span [attr.lang]="isTargetLanguageText(opt) ? targetLanguage() : null">{{ opt }}</span>
+            </button>
+          }
+        </div>
+
+        @if (quizChoice(qIdx) !== undefined && q.why) {
+          <div
+            class="rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium"
+            [class.bg-[var(--color-success-soft)]]="quizChoice(qIdx) === q.answer"
+            [class.text-[var(--color-success)]]="quizChoice(qIdx) === q.answer"
+            [class.bg-[var(--color-accent-warm-soft)]]="quizChoice(qIdx) !== q.answer"
+            [class.text-[var(--color-accent-warm-text)]]="quizChoice(qIdx) !== q.answer"
+          >
+            <strong>{{ quizChoice(qIdx) === q.answer ? '¡Correcto!' : '💡' }}</strong>
+            <ll-rich-text [content]="q.why" [inline]="true" />
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

@@ -1,16 +1,35 @@
-<ll-card>
+<div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3.5 py-2.5 shadow-2xs">
   <div class="flex flex-wrap items-center justify-between gap-3">
-    <div class="flex flex-wrap items-center gap-2.5">
-      <span
-        class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[var(--color-primary-soft)] text-[var(--color-primary)]"
+    <!-- Left: Sidebar Toggle + Lesson Identity -->
+    <div class="flex items-center gap-2.5 min-w-0">
+      <button
+        type="button"
+        (click)="store.leftPanelOpen.set(!store.leftPanelOpen())"
+        [attr.aria-pressed]="store.leftPanelOpen()"
+        [attr.aria-label]="'builder.toggleLibrary' | t"
+        [title]="'builder.toggleLibrary' | t"
+        class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border transition-colors cursor-pointer"
+        [class]="
+          store.leftPanelOpen()
+            ? 'border-[var(--color-primary)]/40 bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]'
+            : 'border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
+        "
       >
-        <ll-icon name="layers" [size]="20" />
-      </span>
-      <div>
+        <ll-icon name="layers" [size]="15" />
+      </button>
+
+      <div class="min-w-0">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="font-extrabold text-sm text-[var(--color-text-primary)]">
+          <span class="font-extrabold text-sm text-[var(--color-text-primary)] truncate max-w-[220px] sm:max-w-[300px]">
             {{ store.title() || ('studio.untitledLesson' | t) }}
           </span>
+          @if (store.isDirty()) {
+            <span
+              class="inline-flex h-2 w-2 rounded-full bg-[var(--color-warning)]"
+              [title]="'builder.unsavedChanges' | t"
+              aria-hidden="true"
+            ></span>
+          }
           @if (!embeddedMode() && lessonDetail(); as detail) {
             <ll-badge [tone]="detail.status === 'Published' ? 'success' : 'warning'" [dot]="true">
               {{ detail.status }}
@@ -20,73 +39,76 @@
             </ll-badge>
           }
         </div>
-        <p class="text-[11px] text-[var(--color-text-secondary)]">
-          {{ 'studio.visualBuilderSubtitle' | t }}
-        </p>
       </div>
     </div>
 
-    <!-- View Mode Switcher + Quick Tools -->
+    <!-- Center: Undo/Redo + Canvas Viewport Switcher + Focus Mode -->
     <div class="flex flex-wrap items-center gap-2">
-      <div
-        class="inline-flex rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-0.5 text-xs font-semibold"
-        role="group"
-        [attr.aria-label]="'controls.preview' | t"
-      >
+      <div class="inline-flex items-center rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-0.5">
         <button
           type="button"
-          (click)="viewMode.set('split')"
-          class="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 transition-colors cursor-pointer"
-          [class]="
-            viewMode() === 'split'
-              ? 'bg-[var(--color-primary)] text-white shadow-2xs'
-              : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
-          "
+          (click)="store.undo()"
+          [disabled]="!store.canUndo()"
+          [attr.aria-label]="'builder.undo' | t"
+          [title]="'builder.undo' | t"
+          class="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] disabled:opacity-35 cursor-pointer"
         >
-          <ll-icon name="layers" [size]="13" />
-          <span>{{ 'studio.modeSplit' | t }}</span>
+          <ll-icon name="rotate-ccw" [size]="14" />
         </button>
         <button
           type="button"
-          (click)="viewMode.set('studio')"
-          class="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 transition-colors cursor-pointer"
-          [class]="
-            viewMode() === 'studio'
-              ? 'bg-[var(--color-primary)] text-white shadow-2xs'
-              : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
-          "
+          (click)="store.redo()"
+          [disabled]="!store.canRedo()"
+          [attr.aria-label]="'builder.redo' | t"
+          [title]="'builder.redo' | t"
+          class="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] disabled:opacity-35 cursor-pointer"
         >
-          <ll-icon name="edit" [size]="13" />
-          <span>{{ 'studio.modeEditor' | t }}</span>
-        </button>
-        <button
-          type="button"
-          (click)="viewMode.set('preview')"
-          class="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 transition-colors cursor-pointer"
-          [class]="
-            viewMode() === 'preview'
-              ? 'bg-[var(--color-primary)] text-white shadow-2xs'
-              : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
-          "
-        >
-          <ll-icon name="eye" [size]="13" />
-          <span>{{ 'studio.modePreview' | t }}</span>
-        </button>
-        <button
-          type="button"
-          (click)="viewMode.set('json')"
-          class="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 transition-colors cursor-pointer"
-          [class]="
-            viewMode() === 'json'
-              ? 'bg-[var(--color-primary)] text-white shadow-2xs'
-              : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
-          "
-        >
-          <ll-icon name="code" [size]="13" />
-          <span>JSON</span>
+          <ll-icon name="arrow-right" [size]="14" />
         </button>
       </div>
 
+      <div
+        class="inline-flex rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-0.5 text-xs font-semibold"
+        role="group"
+        [attr.aria-label]="'builder.viewportGroupLabel' | t"
+      >
+        @for (vp of viewports; track vp.id) {
+          <button
+            type="button"
+            (click)="store.viewport.set(vp.id)"
+            [attr.aria-pressed]="store.viewport() === vp.id"
+            class="rounded-lg px-2.5 py-1 transition-colors cursor-pointer"
+            [class]="
+              store.viewport() === vp.id
+                ? 'bg-[var(--color-primary)] text-white shadow-2xs'
+                : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
+            "
+          >
+            {{ vp.labelKey | t }}
+          </button>
+        }
+      </div>
+
+      <button
+        type="button"
+        (click)="store.focusFullscreen.set(!store.focusFullscreen())"
+        [attr.aria-pressed]="store.focusFullscreen()"
+        [attr.aria-label]="'builder.focusMode' | t"
+        [title]="'builder.focusMode' | t"
+        class="inline-flex h-8 px-2.5 items-center gap-1.5 rounded-xl border text-xs font-semibold transition-colors cursor-pointer"
+        [class]="
+          store.focusFullscreen()
+            ? 'border-[var(--color-primary)] bg-[var(--color-primary)] text-white'
+            : 'border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
+        "
+      >
+        <ll-icon [name]="store.focusFullscreen() ? 'x' : 'compass'" [size]="13" />
+        <span class="hidden md:inline">{{ 'builder.focusMode' | t }}</span>
+      </button>
+    </div>
+
+    <!-- Right: AI, Revisions, Save, Workflow, Inspector Toggle -->
+    <div class="flex flex-wrap items-center gap-1.5">
       <ll-button
         size="sm"
         variant="secondary"
@@ -96,19 +118,26 @@
         {{ 'studio.aiGenerateLessonBtn' | t }}
       </ll-button>
 
-      <ll-button
-        size="sm"
-        variant="secondary"
-        (clicked)="store.showTemplatesDrawer.set(!store.showTemplatesDrawer())"
-      >
-        <ll-icon name="folder" [size]="14" />
-        {{ 'studio.customTemplatesBtn' | t }}
-      </ll-button>
-
       @if (!embeddedMode()) {
         <ll-button size="sm" variant="secondary" (clicked)="showRevisions.set(!showRevisions())">
           <ll-icon name="clock" [size]="14" />
           {{ 'admin.cmsRevisionsBtn' | t }}
+        </ll-button>
+
+        @if (store.isDirty()) {
+          <ll-button size="sm" variant="ghost" [disabled]="busy()" (clicked)="store.reset()">
+            {{ 'editor.discardBlocks' | t }}
+          </ll-button>
+        }
+
+        <ll-button
+          size="sm"
+          variant="primary"
+          [disabled]="busy() || store.invalid()"
+          (clicked)="save.emit()"
+        >
+          <ll-icon name="check" [size]="14" />
+          {{ 'admin.cmsSaveRevision' | t }}
         </ll-button>
 
         @if (lessonDetail(); as detail) {
@@ -146,7 +175,7 @@
           @if (detail.reviewStatus !== 'Rejected') {
             <ll-button
               size="sm"
-              variant="primary"
+              variant="secondary"
               [disabled]="busy()"
               (clicked)="workflow.emit('publish')"
             >
@@ -156,22 +185,37 @@
           }
         }
       }
+
+      <button
+        type="button"
+        (click)="store.rightPanelOpen.set(!store.rightPanelOpen())"
+        [attr.aria-pressed]="store.rightPanelOpen()"
+        [attr.aria-label]="'builder.toggleInspector' | t"
+        [title]="'builder.toggleInspector' | t"
+        class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border transition-colors cursor-pointer"
+        [class]="
+          store.rightPanelOpen()
+            ? 'border-[var(--color-primary)]/40 bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]'
+            : 'border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
+        "
+      >
+        <ll-icon name="sliders" [size]="15" />
+      </button>
     </div>
   </div>
-</ll-card>
+</div>
+
 @if (!embeddedMode() && showRevisions()) {
   @if (revisions.error()) {
     <ll-alert tone="error" [message]="'common.errorGeneric' | t" />
     <ll-button (clicked)="revisions.reload()">{{ 'common.retry' | t }}</ll-button>
   } @else if (revisions.isLoading()) {
-    <p role="status">{{ 'common.loading' | t }}</p>
+    <p role="status" class="text-xs text-[var(--color-text-secondary)] px-1">{{ 'common.loading' | t }}</p>
   } @else {
     <ll-card>
       <div class="space-y-3">
         <div class="flex items-center justify-between gap-2">
-          <h3
-            class="text-sm font-extrabold text-[var(--color-text-primary)] flex items-center gap-2"
-          >
+          <h3 class="text-sm font-extrabold text-[var(--color-text-primary)] flex items-center gap-2">
             <ll-icon name="clock" [size]="16" class="text-[var(--color-primary)]" />
             {{ 'admin.cmsRevisionHistoryTitle' | t }}
           </h3>
@@ -181,27 +225,17 @@
         </div>
         <div class="space-y-2 max-h-56 overflow-y-auto">
           @for (rev of revisions.value() ?? []; track rev.id) {
-            <div
-              class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--color-border)] px-3 py-2 text-xs"
-            >
+            <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--color-border)] px-3 py-2 text-xs">
               <div>
                 <div class="flex items-center gap-2">
-                  <span class="font-bold">{{
-                    'editor.revisionNumber' | t: { number: rev.revisionNumber }
-                  }}</span>
+                  <span class="font-bold">
+                    {{ 'editor.revisionNumber' | t: { number: rev.revisionNumber } }}
+                  </span>
                   @if (rev.isPublishedSnapshot) {
                     <ll-badge tone="success">{{ 'editor.published' | t }}</ll-badge>
                   }
-                  <span class="text-[var(--color-text-secondary)]">{{
-                    rev.changeSummary || rev.title
-                  }}</span>
+                  <span class="text-[var(--color-text-secondary)]">{{ rev.changeSummary || rev.title }}</span>
                 </div>
-                @if (rev.contentJson) {
-                  <details>
-                    <summary class="cursor-pointer">{{ 'admin.cmsHandbookJsonLabel' | t }}</summary>
-                    <pre class="whitespace-pre-wrap break-all">{{ rev.contentJson }}</pre>
-                  </details>
-                }
                 <div class="text-[11px] text-[var(--color-text-muted)]">
                   {{ rev.createdAtUtc | date: 'short' : undefined : formatLocale() }}
                 </div>

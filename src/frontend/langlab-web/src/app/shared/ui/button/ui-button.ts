@@ -27,6 +27,7 @@ const SIZE_CLASSES: Readonly<Record<ButtonSize, string>> = {
       [type]="type()"
       [disabled]="disabled() || loading()"
       [attr.aria-busy]="loading()"
+      [attr.aria-label]="ariaLabel()"
       [class]="buttonClasses()"
       (click)="clicked.emit($event)"
     >
@@ -47,6 +48,7 @@ export class UiButton {
   readonly disabled = input(false);
   readonly loading = input(false);
   readonly fullWidth = input(false);
+  readonly ariaLabel = input<string | null>(null);
   readonly clicked = output<MouseEvent>();
 
   protected readonly buttonClasses = computed(() => {

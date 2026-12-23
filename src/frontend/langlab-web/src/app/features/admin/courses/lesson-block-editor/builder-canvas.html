@@ -1,0 +1,365 @@
+<div
+  class="flex-1 min-w-0 overflow-y-auto rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)]/70 p-3 sm:p-5"
+  (click)="store.quickInsertAnchor.set(null)"
+>
+  <div [class]="canvasFrameClass()">
+    <article class="min-w-0 flex flex-col gap-6 [overflow-wrap:anywhere]">
+      <!-- 1. Selectable Real Lesson Hero Header -->
+      <div
+        id="builder-canvas-header"
+        (click)="store.selectHeader()"
+        class="group relative rounded-3xl transition-all cursor-pointer"
+        [class]="
+          isHeaderSelected()
+            ? 'ring-2 ring-[var(--color-primary)] ring-offset-2 ring-offset-[var(--color-surface-canvas)]'
+            : 'hover:ring-2 hover:ring-[var(--color-primary)]/40 hover:ring-offset-2 hover:ring-offset-[var(--color-surface-canvas)]'
+        "
+      >
+        <span
+          class="pointer-events-none absolute -top-2.5 left-4 z-10 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider shadow-2xs transition-opacity"
+          [class]="
+            isHeaderSelected()
+              ? 'bg-[var(--color-primary)] text-white opacity-100'
+              : 'bg-[var(--color-surface-card)] border border-[var(--color-border)] text-[var(--color-text-secondary)] opacity-0 group-hover:opacity-100'
+          "
+        >
+          <ll-icon name="home" [size]="11" />
+          {{ 'builder.lessonHeader' | t }}
+        </span>
+
+        <ll-handbook-header
+          [context]="handbookView()"
+          [title]="store.title()"
+          [summary]="store.summary()"
+          [moduleTitle]="moduleTitle()"
+          [builderMode]="true"
+          saveStatus="idle"
+          (titleChange)="store.title.set($event)"
+          (summaryChange)="store.summary.set($event)"
+        />
+      </div>
+
+      <!-- 2. Draggable Lesson Sections (Real Student Sections & Blocks) -->
+      <div cdkDropList (cdkDropListDropped)="onDropSection($event)" class="flex flex-col gap-6">
+        @for (sec of store.doc().sections; track sec.id; let secIdx = $index) {
+          <section
+            cdkDrag
+            [id]="'builder-canvas-sec-' + sec.id"
+            (click)="store.selectSection(sec.id)"
+            [class]="sectionSurfaceClass(sec)"
+            class="group/sec relative transition-all"
+            [class.ring-2]="isSectionSelected(sec.id)"
+            [class.ring-[var(--color-primary)]]="isSectionSelected(sec.id)"
+            [class.ring-offset-2]="isSectionSelected(sec.id)"
+            [class.ring-offset-[var(--color-surface-canvas)]]="isSectionSelected(sec.id)"
+          >
+            <!-- Section Floating Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--color-border)]/60">
+              <div class="flex items-center gap-2 min-w-0 flex-1">
+                <span
+                  cdkDragHandle
+                  (click)="$event.stopPropagation()"
+                  class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-[var(--color-text-muted)] hover:text-[var(--color-primary)] cursor-grab active:cursor-grabbing"
+                  [title]="'editor.dragSection' | t"
+                >
+                  <ll-icon name="grip-vertical" [size]="14" />
+                </span>
+                @if (sec.layout.showNumber) {
+                  <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-[var(--color-primary)] text-xs font-extrabold">
+                    {{ secIdx + 1 }}
+                  </span>
+                }
+                <div class="min-w-0 flex-1 space-y-0.5">
+                  <input
+                    type="text"
+                    [value]="sec.title"
+                    (input)="updateSectionField(sec.id, 'title', $any($event.target).value)"
+                    (click)="$event.stopPropagation(); store.selectSection(sec.id)"
+                    [placeholder]="'studio.sectionTitlePlaceholder' | t"
+                    [attr.aria-label]="'studio.sectionTitlePlaceholder' | t"
+                    class="w-full bg-transparent text-lg sm:text-xl font-extrabold tracking-tight text-[var(--color-text-primary)] rounded-md px-1 -mx-1 hover:bg-[var(--color-surface-canvas)]/70 focus:bg-[var(--color-surface-card)] focus:outline-2 focus:outline-[var(--color-primary)]"
+                  />
+                  <input
+                    type="text"
+                    [value]="sec.description"
+                    (input)="updateSectionField(sec.id, 'description', $any($event.target).value)"
+                    (click)="$event.stopPropagation(); store.selectSection(sec.id)"
+                    [placeholder]="'studio.sectionDescPlaceholder' | t"
+                    [attr.aria-label]="'studio.sectionDescPlaceholder' | t"
+                    class="w-full bg-transparent text-xs sm:text-sm text-[var(--color-text-secondary)] rounded-md px-1 -mx-1 hover:bg-[var(--color-surface-canvas)]/70 focus:bg-[var(--color-surface-card)] focus:outline-2 focus:outline-[var(--color-primary)]"
+                  />
+                </div>
+              </div>
+
+              <!-- Section Quick Actions -->
+              <div class="flex items-center gap-1 shrink-0" (click)="$event.stopPropagation()">
+                @if (sec.layout.columns > 1) {
+                  <ll-badge tone="neutral">{{ sec.layout.columns }} col</ll-badge>
+                }
+                <button
+                  type="button"
+                  (click)="moveSectionBy(secIdx, -1, $event)"
+                  [disabled]="secIdx === 0"
+                  [attr.aria-label]="'editor.up' | t"
+                  [title]="'editor.up' | t"
+                  class="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] disabled:opacity-30 cursor-pointer"
+                >
+                  <ll-icon name="arrow-up" [size]="12" />
+                </button>
+                <button
+                  type="button"
+                  (click)="moveSectionBy(secIdx, 1, $event)"
+                  [disabled]="secIdx === store.doc().sections.length - 1"
+                  [attr.aria-label]="'editor.down' | t"
+                  [title]="'editor.down' | t"
+                  class="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] disabled:opacity-30 cursor-pointer"
+                >
+                  <ll-icon name="arrow-down" [size]="12" />
+                </button>
+                <button
+                  type="button"
+                  (click)="duplicateSectionAt(secIdx, $event)"
+                  [attr.aria-label]="'editor.duplicate' | t"
+                  [title]="'editor.duplicate' | t"
+                  class="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] cursor-pointer"
+                >
+                  <ll-icon name="copy" [size]="12" />
+                </button>
+                @if (store.doc().sections.length > 1) {
+                  <button
+                    type="button"
+                    (click)="removeSectionAt(secIdx, $event)"
+                    [attr.aria-label]="'editor.remove' | t"
+                    [title]="'editor.remove' | t"
+                    class="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-[var(--color-text-secondary)] hover:text-[var(--color-danger)] cursor-pointer"
+                  >
+                    <ll-icon name="trash" [size]="12" />
+                  </button>
+                }
+              </div>
+            </div>
+
+            <!-- Blocks Interactive Drop Zone (Exact Student Grid!) -->
+            <div
+              [id]="'studio-sec-drop-' + sec.id"
+              cdkDropList
+              [cdkDropListData]="sec.blocks"
+              [cdkDropListConnectedTo]="store.sectionDropListIds()"
+              (cdkDropListDropped)="onDropBlock(secIdx, $event)"
+              [class]="sectionBlocksGridClass(sec)"
+              class="min-h-[72px] rounded-2xl transition-colors"
+              [class.ring-2]="store.isDraggingFromLibrary()"
+              [class.ring-dashed]="store.isDraggingFromLibrary()"
+              [class.ring-[var(--color-primary)]/50]="store.isDraggingFromLibrary()"
+              [class.bg-[var(--color-primary-soft)]/20]="store.isDraggingFromLibrary()"
+              [class.p-2]="store.isDraggingFromLibrary()"
+            >
+              @for (blk of sec.blocks; track blk.id; let blkIdx = $index) {
+                <div
+                  cdkDrag
+                  [id]="'builder-canvas-blk-' + blk.id"
+                  [class]="blockGridSpanClass(blk, sec.layout.columns)"
+                  class="space-y-1.5"
+                >
+                  <!-- Top Insertion Slot before first block -->
+                  @if (blkIdx === 0) {
+                    <div class="group/slot relative flex items-center justify-center h-3 -my-1">
+                      <span class="h-0.5 w-full rounded-full bg-transparent group-hover/slot:bg-[var(--color-primary)]/40 transition-colors"></span>
+                      <button
+                        type="button"
+                        (click)="toggleQuickInsert(secIdx, 0, $event)"
+                        [attr.aria-label]="'builder.insertHere' | t"
+                        [title]="'builder.insertHere' | t"
+                        class="absolute inline-flex h-5 w-5 items-center justify-center rounded-full border border-[var(--color-primary)]/40 bg-[var(--color-surface-card)] text-[var(--color-primary)] shadow-2xs opacity-0 group-hover/slot:opacity-100 focus:opacity-100 hover:bg-[var(--color-primary)] hover:text-white transition-all cursor-pointer"
+                      >
+                        <ll-icon name="plus" [size]="11" />
+                      </button>
+                    </div>
+                    @if (isInsertOpen(secIdx, 0)) {
+                      <ll-builder-insert-popover
+                        (pick)="onQuickPick(secIdx, 0, $event)"
+                        (closed)="store.quickInsertAnchor.set(null)"
+                      />
+                    }
+                  }
+
+                  <!-- Selectable Canvas Block wrapping the real UiHandbookBlockView -->
+                  <div
+                    (click)="$event.stopPropagation(); store.selectBlock(sec.id, blk.id)"
+                    class="group/blk relative rounded-2xl p-2 -m-1 transition-all cursor-pointer"
+                    [class]="
+                      isBlockSelected(blk.id)
+                        ? 'ring-2 ring-[var(--color-primary)] bg-[var(--color-primary-soft)]/10'
+                        : 'hover:ring-1 hover:ring-dashed hover:ring-[var(--color-primary)]/50'
+                    "
+                  >
+                    <!-- Floating Block Pill (Top-Left) -->
+                    <span
+                      class="pointer-events-none absolute -top-2.5 left-3 z-10 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold shadow-2xs transition-opacity"
+                      [class]="
+                        isBlockSelected(blk.id)
+                          ? 'bg-[var(--color-primary)] text-white opacity-100'
+                          : 'bg-[var(--color-surface-card)] border border-[var(--color-border)] text-[var(--color-text-secondary)] opacity-0 group-hover/blk:opacity-100'
+                      "
+                    >
+                      <ll-icon [name]="blockKindIcon(blk.kind)" [size]="10" />
+                      <span>{{ blockKindLabelKey(blk.kind) | t }}</span>
+                    </span>
+
+                    <!-- Floating Block Action Toolbar (Top-Right) -->
+                    <div
+                      (click)="$event.stopPropagation()"
+                      class="absolute -top-3 right-2 z-20 inline-flex items-center gap-0.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-1 py-0.5 shadow-sm transition-opacity"
+                      [class]="
+                        isBlockSelected(blk.id)
+                          ? 'opacity-100'
+                          : 'opacity-0 group-hover/blk:opacity-100 focus-within:opacity-100'
+                      "
+                    >
+                      <span
+                        cdkDragHandle
+                        class="inline-flex h-6 w-6 items-center justify-center rounded-lg text-[var(--color-text-muted)] hover:text-[var(--color-primary)] cursor-grab active:cursor-grabbing"
+                        [title]="'builder.dragBlock' | t"
+                      >
+                        <ll-icon name="grip-vertical" [size]="12" />
+                      </span>
+                      <button
+                        type="button"
+                        (click)="moveBlockBy(secIdx, blkIdx, -1, $event)"
+                        [disabled]="blkIdx === 0"
+                        [attr.aria-label]="'editor.up' | t"
+                        [title]="'editor.up' | t"
+                        class="inline-flex h-6 w-6 items-center justify-center rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] disabled:opacity-30 cursor-pointer"
+                      >
+                        <ll-icon name="arrow-up" [size]="12" />
+                      </button>
+                      <button
+                        type="button"
+                        (click)="moveBlockBy(secIdx, blkIdx, 1, $event)"
+                        [disabled]="blkIdx === sec.blocks.length - 1"
+                        [attr.aria-label]="'editor.down' | t"
+                        [title]="'editor.down' | t"
+                        class="inline-flex h-6 w-6 items-center justify-center rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] disabled:opacity-30 cursor-pointer"
+                      >
+                        <ll-icon name="arrow-down" [size]="12" />
+                      </button>
+                      @if (sec.layout.columns > 1) {
+                        <button
+                          type="button"
+                          (click)="cycleBlockColSpan(sec, blk, $event)"
+                          [title]="'builder.cycleWidth' | t"
+                          class="inline-flex h-6 px-1.5 items-center justify-center rounded-lg text-[10px] font-extrabold text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] cursor-pointer"
+                        >
+                          {{ blk.layout.colSpan === 'full' ? '100%' : blk.layout.colSpan + '/' + sec.layout.columns }}
+                        </button>
+                      }
+                      <button
+                        type="button"
+                        (click)="duplicateBlockAt(secIdx, blkIdx, $event)"
+                        [attr.aria-label]="'editor.duplicate' | t"
+                        [title]="'editor.duplicate' | t"
+                        class="inline-flex h-6 w-6 items-center justify-center rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] cursor-pointer"
+                      >
+                        <ll-icon name="copy" [size]="12" />
+                      </button>
+                      <button
+                        type="button"
+                        (click)="saveBlockAsTemplate(blk, $event)"
+                        [attr.aria-label]="'editor.template' | t"
+                        [title]="'editor.template' | t"
+                        class="inline-flex h-6 w-6 items-center justify-center rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] cursor-pointer"
+                      >
+                        <ll-icon name="layers" [size]="12" />
+                      </button>
+                      <button
+                        type="button"
+                        (click)="removeBlockAt(secIdx, blkIdx, $event)"
+                        [attr.aria-label]="'editor.remove' | t"
+                        [title]="'editor.remove' | t"
+                        class="inline-flex h-6 w-6 items-center justify-center rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-danger)] cursor-pointer"
+                      >
+                        <ll-icon name="trash" [size]="12" />
+                      </button>
+                    </div>
+
+                    <!-- Real Student Block View (1:1 visual parity!) -->
+                    <ll-handbook-block-view
+                      [context]="handbookView()"
+                      [block]="blk"
+                      [sectionId]="sec.id"
+                      [sectionTitle]="sec.title"
+                      [builderMode]="true"
+                      (titleChange)="updateBlockTitle(blk.id, $event)"
+                    />
+                  </div>
+
+                  <!-- Between-block / After-block Insertion Slot -->
+                  <div class="group/slot relative flex items-center justify-center h-4 pt-1">
+                    <span class="h-0.5 w-full rounded-full bg-transparent group-hover/slot:bg-[var(--color-primary)]/45 transition-colors"></span>
+                    <button
+                      type="button"
+                      (click)="toggleQuickInsert(secIdx, blkIdx + 1, $event)"
+                      [attr.aria-label]="'builder.insertHere' | t"
+                      [title]="'builder.insertHere' | t"
+                      class="absolute inline-flex h-5 w-5 items-center justify-center rounded-full border border-[var(--color-primary)]/40 bg-[var(--color-surface-card)] text-[var(--color-primary)] shadow-2xs opacity-0 group-hover/slot:opacity-100 focus:opacity-100 hover:bg-[var(--color-primary)] hover:text-white transition-all cursor-pointer"
+                    >
+                      <ll-icon name="plus" [size]="11" />
+                    </button>
+                  </div>
+                  @if (isInsertOpen(secIdx, blkIdx + 1)) {
+                    <ll-builder-insert-popover
+                      (pick)="onQuickPick(secIdx, blkIdx + 1, $event)"
+                      (closed)="store.quickInsertAnchor.set(null)"
+                    />
+                  }
+                </div>
+              } @empty {
+                <div
+                  class="col-span-full flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-[var(--color-border)] bg-[var(--color-surface-canvas)]/60 py-8 px-4 text-center"
+                >
+                  <p class="text-xs text-[var(--color-text-muted)]">
+                    {{ 'studio.emptySectionDropHint' | t }}
+                  </p>
+                  <ll-button size="sm" variant="secondary" (clicked)="toggleQuickInsert(secIdx, 0, $event)">
+                    <ll-icon name="plus" [size]="13" />
+                    {{ 'builder.addFirstBlock' | t }}
+                  </ll-button>
+                  @if (isInsertOpen(secIdx, 0)) {
+                    <div class="w-full max-w-md pt-2">
+                      <ll-builder-insert-popover
+                        (pick)="onQuickPick(secIdx, 0, $event)"
+                        (closed)="store.quickInsertAnchor.set(null)"
+                      />
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          </section>
+        }
+      </div>
+
+      <!-- Add Section Bar -->
+      <div class="flex justify-center">
+        <button
+          type="button"
+          (click)="addSection()"
+          class="w-full rounded-2xl border-2 border-dashed border-[var(--color-border)] bg-[var(--color-surface-card)]/60 py-3.5 text-xs font-bold text-[var(--color-text-secondary)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] hover:bg-[var(--color-primary-soft)]/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <ll-icon name="plus" [size]="15" />
+          <span>{{ 'admin.cmsAddSection' | t }}</span>
+        </button>
+      </div>
+
+      <!-- 3. Lesson Completion Banner Preview -->
+      @if (store.doc().heroLayout.showSummaryBanner) {
+        <div
+          (click)="store.selectHeader()"
+          class="opacity-90 hover:opacity-100 transition-opacity cursor-pointer"
+        >
+          <ll-handbook-summary [context]="handbookView()" />
+        </div>
+      }
+    </article>
+  </div>
+</div>

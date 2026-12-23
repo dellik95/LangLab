@@ -1,14 +1,13 @@
 import { LessonCmsDetailDto } from '../lesson-editing-api.service';
 import { LessonRevisionsApiService } from '../lesson-revisions-api.service';
 import { DatePipe } from '@angular/common';
-import { Component, inject, input, output, signal, model } from '@angular/core';
+import { Component, inject, input, output, signal } from '@angular/core';
 import { I18nStore } from '../../../../core/i18n/i18n.store';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 import { UiAlert, UiBadge, UiButton, UiCard, UiIcon } from '../../../../shared/ui';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { BlockEditorStore } from './block-editor.store';
+import { BlockEditorStore, type BuilderViewport } from './block-editor.store';
 
-export type StudioViewMode = 'split' | 'studio' | 'preview' | 'json';
 export type WorkflowAction = 'submit' | 'approve' | 'reject' | 'publish';
 
 @Component({
@@ -23,9 +22,10 @@ export class BlockToolbar {
   readonly embeddedMode = input.required<boolean>();
   readonly busy = input.required<boolean>();
   readonly lessonDetail = input.required<LessonCmsDetailDto | null>();
-  readonly viewMode = model.required<StudioViewMode>();
   readonly workflow = output<WorkflowAction>();
+  readonly save = output<void>();
   readonly restore = output<string>();
+
   protected readonly showRevisions = signal(false);
   private readonly api = inject(LessonRevisionsApiService);
   protected readonly revisions = rxResource({
@@ -33,6 +33,13 @@ export class BlockToolbar {
       this.showRevisions() && !this.embeddedMode() ? (this.lessonDetail() ?? undefined) : undefined,
     stream: ({ params }) => this.api.getLessonRevisions(params.id),
   });
+
+  protected readonly viewports: readonly { readonly id: BuilderViewport; readonly labelKey: string }[] = [
+    { id: 'desktop', labelKey: 'builder.viewportDesktop' },
+    { id: 'tablet', labelKey: 'builder.viewportTablet' },
+    { id: 'mobile', labelKey: 'builder.viewportMobile' },
+  ];
+
   protected reviewTone(status: string): 'success' | 'warning' | 'danger' | 'neutral' {
     switch (status) {
       case 'Approved':

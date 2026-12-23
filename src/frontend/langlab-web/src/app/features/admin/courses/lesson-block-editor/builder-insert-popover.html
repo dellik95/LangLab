@@ -1,0 +1,56 @@
+<div
+  class="rounded-2xl border border-[var(--color-primary)]/40 bg-[var(--color-surface-card)] p-3 shadow-lg space-y-3"
+  role="dialog"
+  [attr.aria-label]="'builder.insertBlockTitle' | t"
+  (click)="$event.stopPropagation()"
+>
+  <div class="flex items-center justify-between gap-2">
+    <div class="flex-1">
+      <ll-input
+        size="sm"
+        [value]="search()"
+        (valueChange)="search.set($event)"
+        [placeholder]="'builder.searchPlaceholder' | t"
+        [ariaLabel]="'builder.searchPlaceholder' | t"
+      />
+    </div>
+    <button
+      type="button"
+      (click)="closed.emit()"
+      [attr.aria-label]="'common.close' | t"
+      class="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] cursor-pointer"
+    >
+      <ll-icon name="x" [size]="13" />
+    </button>
+  </div>
+
+  <div class="space-y-3 max-h-64 overflow-y-auto pr-1">
+    @for (group of groups(); track group.id) {
+      <div class="space-y-1.5">
+        <p class="text-[10px] font-extrabold uppercase tracking-wider text-[var(--color-text-muted)]">
+          {{ group.labelKey | t }}
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+          @for (item of group.items; track item.kind) {
+            <button
+              type="button"
+              (click)="pick.emit(item.kind)"
+              class="flex items-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] px-2.5 py-2 text-left hover:border-[var(--color-primary)] hover:bg-[var(--color-surface-card)] transition-colors cursor-pointer"
+            >
+              <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md" [class]="item.toneClass">
+                <ll-icon [name]="item.icon" [size]="13" />
+              </span>
+              <span class="text-xs font-bold text-[var(--color-text-primary)] truncate">
+                {{ item.labelKey | t }}
+              </span>
+            </button>
+          }
+        </div>
+      </div>
+    } @empty {
+      <p class="py-4 text-center text-xs text-[var(--color-text-muted)]">
+        {{ 'common.noResults' | t }}
+      </p>
+    }
+  </div>
+</div>

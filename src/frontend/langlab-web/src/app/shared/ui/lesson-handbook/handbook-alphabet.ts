@@ -13,6 +13,12 @@ import type { HandbookAlphabetLetter } from './handbook.models';
 })
 export class HandbookAlphabet extends HandbookPart {
   readonly letters = input.required<readonly HandbookAlphabetLetter[]>();
+  readonly variant = input<'grid' | 'compact'>('grid');
+  readonly showAudio = input(true);
+  readonly interactiveWords = input(true);
+
   protected readonly selectedLetterIndex = signal(0);
-  protected readonly selectedLetter = computed(() => this.letters()[this.selectedLetterIndex()] ?? null);
+  protected readonly selectedLetter = computed(
+    () => this.letters()[this.selectedLetterIndex()] ?? this.letters()[0] ?? null,
+  );
 }

@@ -103,9 +103,11 @@ export class BlockGenerator {
       }
       if (!this.store.title().trim()) this.store.title.set(res.title);
       if (!this.store.summary().trim()) this.store.summary.set(res.summary);
-      this.store.theoryText.set(res.theoryText);
-      this.store.examplesText.set(res.examplesText);
-      this.store.raw(res.contentJson);
+      if (!this.store.replaceFromJson(res.contentJson, res.title)) {
+        this.store.feedbackTone.set('error');
+        this.store.feedback.set(this.i18n.translate('editor.invalidDocument'));
+        return;
+      }
       this.store.showAiGenerator.set(false);
       this.store.feedbackTone.set('success');
       this.store.feedback.set(this.i18n.translate('editor.generated', { model: res.modelName }));

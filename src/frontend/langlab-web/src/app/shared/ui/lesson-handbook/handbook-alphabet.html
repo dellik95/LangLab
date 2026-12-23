@@ -1,10 +1,11 @@
 <div class="space-y-4">
-  <div class="flex flex-wrap gap-2">
-    @for (ltr of letters(); track ltr.letter; let ltrIdx = $index) {
+  <div [class]="variant() === 'compact' ? 'flex flex-wrap gap-1.5' : 'flex flex-wrap gap-2'">
+    @for (ltr of letters(); track $index; let ltrIdx = $index) {
       <button
         type="button"
         (click)="selectedLetterIndex.set(ltrIdx)"
-        class="h-11 min-w-11 px-3 rounded-xl border font-extrabold text-sm transition-all cursor-pointer"
+        class="rounded-xl border font-extrabold transition-all cursor-pointer"
+        [class]="variant() === 'compact' ? 'h-9 min-w-9 px-2.5 text-xs' : 'h-11 min-w-11 px-3 text-sm'"
         [class.border-[var(--color-primary)]]="selectedLetterIndex() === ltrIdx"
         [class.bg-[var(--color-primary)]]="selectedLetterIndex() === ltrIdx"
         [class.text-white]="selectedLetterIndex() === ltrIdx"
@@ -14,16 +15,16 @@
         [class.text-[var(--color-text-primary)]]="selectedLetterIndex() !== ltrIdx"
         [class.hover:border-[var(--color-primary)]]="selectedLetterIndex() !== ltrIdx"
       >
-        {{ ltr.letter }}
+        {{ ltr.letter || '?' }}
       </button>
     }
   </div>
 
   @if (selectedLetter(); as activeLtr) {
-    <div class="rounded-2xl border border-[var(--color-primary)]/25 bg-[var(--color-pastel-lavender)] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="rounded-2xl border border-[var(--color-primary)]/25 bg-[var(--color-pastel-lavender)] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div class="flex items-center gap-4">
-        <div class="h-16 w-16 shrink-0 rounded-2xl bg-[var(--color-primary)] text-white flex items-center justify-center text-3xl font-extrabold shadow-xs">
-          {{ activeLtr.letter }}
+        <div class="h-14 w-14 sm:h-16 sm:w-16 shrink-0 rounded-2xl bg-[var(--color-primary)] text-white flex items-center justify-center text-2xl sm:text-3xl font-extrabold shadow-xs">
+          {{ activeLtr.letter || '?' }}
         </div>
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2">
@@ -31,12 +32,16 @@
               {{ activeLtr.name }}
             </span>
             <span aria-hidden="true">·</span>
-            <ll-interactive-text
-              [text]="activeLtr.word"
-              [targetLanguage]="targetLanguage()"
-              [lessonId]="lessonId()"
-              class="text-lg font-extrabold text-[var(--color-text-primary)]"
-            />
+            @if (interactiveWords()) {
+              <ll-interactive-text
+                [text]="activeLtr.word"
+                [targetLanguage]="targetLanguage()"
+                [lessonId]="lessonId()"
+                class="text-lg font-extrabold text-[var(--color-text-primary)]"
+              />
+            } @else {
+              <span class="text-lg font-extrabold text-[var(--color-text-primary)]">{{ activeLtr.word }}</span>
+            }
             <span class="text-sm text-[var(--color-text-secondary)]">— {{ activeLtr.translation }}</span>
           </div>
           @if (activeLtr.note) {
@@ -45,7 +50,7 @@
         </div>
       </div>
 
-      @if (speechSupported()) {
+      @if (showAudio() && speechSupported() && activeLtr.word) {
         <button
           type="button"
           (click)="speak(activeLtr.word)"

@@ -1,94 +1,94 @@
-<!-- 4. Interactive Flashcards Deck (Картки для запам'ятовування) -->
-@if (flashcards().length > 0) {
-  <section
-    id="handbook-flashcards"
-    class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-3.5 sm:p-7 shadow-2xs space-y-5"
-  >
-    <div class="flex items-center gap-3 border-b border-[var(--color-border)] pb-4">
-      <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-lg" aria-hidden="true">🃏</span>
-      <div>
-        <h2 class="text-xl leading-tight text-pretty sm:text-2xl font-extrabold text-[var(--color-text-primary)]">
-          {{ 'lesson.flashcardsTitle' | t }}
-        </h2>
-        <p class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
-          {{ 'lesson.flashcardsSubtitle' | t }}
-        </p>
+<div class="space-y-5">
+  @if (flashcards().length > 0) {
+    <div id="handbook-flashcards" class="scroll-mt-24 space-y-4">
+      <div class="flex items-center gap-3 border-b border-[var(--color-border)] pb-3">
+        <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-base" aria-hidden="true">🃏</span>
+        <div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-[var(--color-text-primary)]">
+            {{ heading() || ('lesson.flashcardsTitle' | t) }}
+          </h3>
+          <p class="text-xs text-[var(--color-text-secondary)]">
+            {{ 'lesson.flashcardsSubtitle' | t }}
+          </p>
+        </div>
+      </div>
+
+      <ll-flashcard-deck
+        [cards]="flashcards()"
+        [targetLanguage]="targetLanguage()"
+        [showPhonetics]="showPhonetics()"
+        [studiedWords]="state().studiedWords"
+        [speakingText]="activeSpeakingText()"
+        (wordStudied)="markWordStudiedFromDeck($event)"
+        (speakRequested)="speak($event)"
+      />
+    </div>
+  }
+
+  @if (hasGames()) {
+    <div id="handbook-games" class="scroll-mt-24 space-y-4">
+      <div class="flex items-center gap-3 border-b border-[var(--color-border)] pb-3">
+        <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-pastel-sky)] text-base" aria-hidden="true">🎮</span>
+        <div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-[var(--color-text-primary)]">
+            {{ 'lesson.gamesSectionTitle' | t }}
+          </h3>
+          <p class="text-xs text-[var(--color-text-secondary)]">
+            {{ 'lesson.gamesSectionSubtitle' | t }}
+          </p>
+        </div>
+      </div>
+
+      <div [class]="variant() === 'tabs' ? 'grid gap-4 lg:grid-cols-2' : 'space-y-4'">
+        @if (matchPairs().length >= 3) {
+          <div id="handbook-game-match" class="scroll-mt-28 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-sm sm:text-base font-extrabold text-[var(--color-text-primary)]">
+                🔗 {{ 'lesson.matchGameTitle' | t }}
+              </h4>
+              @if (state().matchGameDone) {
+                <ll-badge tone="success" [dot]="true">{{ 'lesson.sectionDone' | t }}</ll-badge>
+              }
+            </div>
+            <ll-word-match-game
+              [pairs]="matchPairs()"
+              [savedAttempt]="state().matchAttempt"
+              [previouslyCompleted]="state().matchGameDone ?? false"
+              [targetLanguage]="targetLanguage()"
+              [speakingText]="activeSpeakingText()"
+              (attemptChange)="onMatchAttempt($event)"
+              (speakRequested)="speak($event)"
+            />
+          </div>
+        }
+
+        @if (sentenceBuilderItems().length > 0) {
+          <div id="handbook-game-sentence" class="scroll-mt-28 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-sm sm:text-base font-extrabold text-[var(--color-text-primary)]">
+                🧩 {{ 'lesson.sentenceBuilderTitle' | t }}
+              </h4>
+              @if (state().sentenceGameDone) {
+                <ll-badge tone="success" [dot]="true">{{ 'lesson.sectionDone' | t }}</ll-badge>
+              }
+            </div>
+            <ll-sentence-builder
+              [items]="sentenceBuilderItems()"
+              [savedAttempt]="state().sentenceAttempt"
+              [previouslyCompleted]="state().sentenceGameDone ?? false"
+              [targetLanguage]="targetLanguage()"
+              (attemptChange)="onSentenceAttempt($event)"
+              (speakRequested)="speak($event)"
+            />
+          </div>
+        }
       </div>
     </div>
+  }
 
-    <ll-flashcard-deck
-      [cards]="flashcards()"
-      [targetLanguage]="targetLanguage()"
-      [showPhonetics]="showPhonetics()"
-      [studiedWords]="state().studiedWords"
-      [speakingText]="activeSpeakingText()"
-      (wordStudied)="markWordStudiedFromDeck($event)"
-      (speakRequested)="speak($event)"
-    />
-  </section>
-}
-
-<!-- 5. Interactive Mini-Games: Match the Pairs + Sentence Builder -->
-@if (hasGames()) {
-  <section
-    id="handbook-games"
-    class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-3.5 sm:p-7 shadow-2xs space-y-6"
-  >
-    <div class="flex items-center gap-3 border-b border-[var(--color-border)] pb-4">
-      <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-pastel-sky)] text-lg" aria-hidden="true">🎮</span>
-      <div>
-        <h2 class="text-xl leading-tight text-pretty sm:text-2xl font-extrabold text-[var(--color-text-primary)]">
-          {{ 'lesson.gamesSectionTitle' | t }}
-        </h2>
-        <p class="text-xs sm:text-sm text-[var(--color-text-secondary)]">
-          {{ 'lesson.gamesSectionSubtitle' | t }}
-        </p>
-      </div>
+  @if (builderMode() && flashcards().length === 0 && !hasGames()) {
+    <div class="rounded-2xl border border-dashed border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-5 text-center text-xs text-[var(--color-text-secondary)]">
+      🎮 {{ 'builder.emptyGamesHint' | t }}
     </div>
-
-    <div class="space-y-6">
-      @if (matchPairs().length >= 3) {
-        <div id="handbook-game-match" class="scroll-mt-28 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-2.5 sm:p-5 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-base font-extrabold text-[var(--color-text-primary)]">
-              🔗 {{ 'lesson.matchGameTitle' | t }}
-            </h3>
-            @if (state().matchGameDone) {
-              <ll-badge tone="success" [dot]="true">{{ 'lesson.sectionDone' | t }}</ll-badge>
-            }
-          </div>
-          <ll-word-match-game
-            [pairs]="matchPairs()"
-            [savedAttempt]="state().matchAttempt"
-            [previouslyCompleted]="state().matchGameDone ?? false"
-            [targetLanguage]="targetLanguage()"
-            [speakingText]="activeSpeakingText()"
-            (attemptChange)="onMatchAttempt($event)"
-            (speakRequested)="speak($event)"
-          />
-        </div>
-      }
-
-      @if (sentenceBuilderItems().length > 0) {
-        <div id="handbook-game-sentence" class="scroll-mt-28 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-2.5 sm:p-5 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-base font-extrabold text-[var(--color-text-primary)]">
-              🧩 {{ 'lesson.sentenceBuilderTitle' | t }}
-            </h3>
-            @if (state().sentenceGameDone) {
-              <ll-badge tone="success" [dot]="true">{{ 'lesson.sectionDone' | t }}</ll-badge>
-            }
-          </div>
-          <ll-sentence-builder
-            [items]="sentenceBuilderItems()"
-            [savedAttempt]="state().sentenceAttempt"
-            [previouslyCompleted]="state().sentenceGameDone ?? false"
-            [targetLanguage]="targetLanguage()"
-            (attemptChange)="onSentenceAttempt($event)"
-            (speakRequested)="speak($event)"
-          />
-        </div>
-      }
-    </div>
-  </section>
-}
+  }
+</div>

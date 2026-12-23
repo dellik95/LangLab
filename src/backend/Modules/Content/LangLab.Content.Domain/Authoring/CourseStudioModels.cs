@@ -14,6 +14,12 @@ public static class LessonBlockKinds
     public const string Media = "media";
     public const string Pronunciation = "pronunciation";
     public const string Alphabet = "alphabet";
+    public const string Games = "games";
+    public const string Practice = "practice";
+    public const string Quiz = "quiz";
+    public const string ReviewList = "review-list";
+    public const string Mission = "mission";
+    public const string Divider = "divider";
     public const string Custom = "custom";
 
     public static readonly IReadOnlySet<string> Allowed = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
@@ -26,6 +32,12 @@ public static class LessonBlockKinds
         Media,
         Pronunciation,
         Alphabet,
+        Games,
+        Practice,
+        Quiz,
+        ReviewList,
+        Mission,
+        Divider,
         Custom
     };
 }

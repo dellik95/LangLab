@@ -16,50 +16,87 @@ import { checkAnswers } from './handbook-progress';
 })
 export class HandbookPrompts extends HandbookPart {
   private readonly languageRegistry = inject(LanguageRegistryStore);
-  protected readonly specialChars = computed(() => this.languageRegistry.findByCode(this.targetLanguage()).specialChars);
+  protected readonly specialChars = computed(
+    () => this.languageRegistry.findByCode(this.targetLanguage()).specialChars,
+  );
   readonly kind = input.required<'gaps' | 'translations'>();
   readonly items = input.required<readonly HandbookPromptExercise[]>();
+  readonly offset = input(0);
+
   protected readonly active = signal(0);
   protected readonly checked = signal(false);
   protected readonly wrong = signal(new Set<number>());
   protected readonly revealed = signal(new Set<number>());
-  protected readonly answers = computed(() => this.kind() === 'gaps' ? this.state().gapInputs : this.state().translationInputs);
-  protected readonly solved = computed(() => this.kind() === 'gaps' ? this.state().gapSolved : this.state().translationSolved);
-  protected readonly canCheck = computed(() => this.items().some((_, i) => !!this.answers()[i]?.trim()));
+  protected readonly answers = computed(() =>
+    this.kind() === 'gaps' ? this.state().gapInputs : this.state().translationInputs,
+  );
+  protected readonly solved = computed(() =>
+    this.kind() === 'gaps' ? this.state().gapSolved : this.state().translationSolved,
+  );
+  protected readonly solvedInBlockCount = computed(() => {
+    const start = this.offset();
+    const end = start + this.items().length;
+    return this.solved().filter((i) => i >= start && i < end).length;
+  });
+  protected readonly canCheck = computed(() =>
+    this.items().some((_, i) => !!this.answers()[this.offset() + i]?.trim()),
+  );
 
-  protected feedbackId(index: number) {
-    return 'feedback-' + this.lessonId() + '-' + this.kind() + '-' + index;
+  protected feedbackId(localIndex: number) {
+    return 'feedback-' + this.lessonId() + '-' + this.kind() + '-' + (this.offset() + localIndex);
   }
 
-  protected reveal(index: number) {
-    this.revealed.update(current => new Set(current).add(index));
+  protected reveal(localIndex: number) {
+    this.revealed.update((current) => new Set(current).add(this.offset() + localIndex));
   }
 
   protected insert(char: string) {
     const index = this.active();
-    this.change(index, (this.answers()[index] ?? '') + char);
+    this.change(index, (this.answers()[this.offset() + index] ?? '') + char);
   }
 
-  protected change(index: number, value: string) {
+  protected change(localIndex: number, value: string) {
+    const globalIndex = this.offset() + localIndex;
     this.checked.set(false);
-    this.wrong.update(current => new Set([...current].filter(i => i !== index)));
-    this.revealed.update(current => new Set([...current].filter(i => i !== index)));
+    this.wrong.update((current) => new Set([...current].filter((i) => i !== globalIndex)));
+    this.revealed.update((current) => new Set([...current].filter((i) => i !== globalIndex)));
     const gaps = this.kind() === 'gaps';
-    const anchor = gaps ? `handbook-gap-${index}` : `handbook-translation-${index}`;
-    this.updateState(prev => gaps
-      ? { ...prev, gapInputs: { ...prev.gapInputs, [index]: value }, gapSolved: prev.gapSolved.filter(i => i !== index) }
-      : { ...prev, translationInputs: { ...prev.translationInputs, [index]: value },
-          translationSolved: prev.translationSolved.filter(i => i !== index) }, anchor);
+    const anchor = gaps ? `handbook-gap-${globalIndex}` : `handbook-translation-${globalIndex}`;
+    this.updateState(
+      (prev) =>
+        gaps
+          ? {
+              ...prev,
+              gapInputs: { ...prev.gapInputs, [globalIndex]: value },
+              gapSolved: prev.gapSolved.filter((i) => i !== globalIndex),
+            }
+          : {
+              ...prev,
+              translationInputs: { ...prev.translationInputs, [globalIndex]: value },
+              translationSolved: prev.translationSolved.filter((i) => i !== globalIndex),
+            },
+      anchor,
+    );
   }
 
   protected check(event?: Event) {
-    if ((event instanceof KeyboardEvent && (event.isComposing || event.repeat)) || !this.canCheck()) return;
+    if ((event instanceof KeyboardEvent && (event.isComposing || event.repeat)) || !this.canCheck())
+      return;
     event?.preventDefault();
-    const { solved, wrong } = checkAnswers(this.items(), this.answers());
+    const start = this.offset();
+    const end = start + this.items().length;
+    const { solved, wrong } = checkAnswers(this.items(), this.answers(), start);
     this.wrong.set(new Set(wrong));
     this.checked.set(true);
     const gaps = this.kind() === 'gaps';
     const anchor = gaps ? 'handbook-practice-gaps' : 'handbook-practice-translations';
-    this.updateState(prev => gaps ? { ...prev, gapSolved: solved } : { ...prev, translationSolved: solved }, anchor);
+    this.updateState((prev) => {
+      if (gaps) {
+        const outside = prev.gapSolved.filter((i) => i < start || i >= end);
+        return { ...prev, gapSolved: [...outside, ...solved] };
+      }
+      const outside = prev.translationSolved.filter((i) => i < start || i >= end);
+      return { ...prev, translationSolved: [...outside, ...solved] };
+    }, anchor);
   }
 }

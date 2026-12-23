@@ -67,12 +67,19 @@ test('lesson revisions keep the second editor draft on conflict', async ({ page,
     slug: 'intro', title: 'Editor test lesson', summary: 'Introduction', theoryText: 'Theory', examplesText: 'Example',
   });
   const other = await page.context().newPage();
-  const title = (tab: typeof page) => tab.locator('ll-block-fields input[id^="blk-title-"]');
+  const title = (tab: typeof page) => tab.locator('ll-builder-inspector-panel ll-block-fields input[id^="blk-title-"]');
   for (const tab of [page, other]) {
     await tab.goto('/admin/courses/' + course);
     await tab.getByRole('button', { name: 'Editor test lesson', exact: true }).click();
+    await expect(tab.locator('ll-builder-library-panel')).toBeVisible();
+    await expect(tab.locator('ll-builder-canvas')).toBeVisible();
+    await expect(tab.locator('ll-builder-inspector-panel')).toBeVisible();
+    await expect(tab.locator('#cms-raw-json')).toHaveCount(0);
     await title(tab).fill(tab === page ? 'First' : 'Second');
   }
+  await page.locator('ll-builder-inspector-panel').getByRole('tab', { name: 'Layout' }).click();
+  await page.locator('ll-builder-inspector-panel').getByRole('button', { name: '2 колонки' }).click();
+  await page.locator('ll-builder-inspector-panel').getByRole('tab', { name: 'Контент' }).click();
   for (const tab of [page, other]) {
     const saved = tab.waitForResponse(response => response.url().endsWith('/lessons/' + lesson + '/blocks'));
     await tab.getByRole('button', { name: 'Зберегти ревізію' }).click();
