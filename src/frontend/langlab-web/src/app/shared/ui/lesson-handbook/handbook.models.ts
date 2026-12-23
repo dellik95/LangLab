@@ -245,7 +245,9 @@ export interface HandbookDocument {
 }
 
 export function detectBlockKind(block: HandbookBlock): HandbookBlockKind {
-  if (block.kind) return block.kind;
+  if (block.kind && !(block.kind === 'alphabet' && !(block.letters && block.letters.length > 0))) {
+    return block.kind;
+  }
   if (block.letters && block.letters.length > 0) return 'alphabet';
   if (block.games) return 'games';
   if (block.practice) return 'practice';
@@ -254,10 +256,10 @@ export function detectBlockKind(block: HandbookBlock): HandbookBlockKind {
   if (block.mission) return 'mission';
   if (block.divider) return 'divider';
   if (block.dialogue && block.dialogue.length > 0) return 'dialogue';
-  if (block.callout) return 'callout';
-  if (block.media) return 'media';
-  if (block.tables && block.tables.length > 0) return 'grammar-table';
-  if (block.examples && block.examples.length > 0) return 'vocabulary';
+  if (block.callout && !(block.notes && block.notes.length > 0) && !(block.tables && block.tables.length > 0)) return 'callout';
+  if (block.media && !(block.notes && block.notes.length > 0) && !(block.tables && block.tables.length > 0)) return 'media';
+  if (block.tables && block.tables.length > 0 && !(block.notes && block.notes.length > 0)) return 'grammar-table';
+  if (block.examples && block.examples.length > 0 && !(block.notes && block.notes.length > 0)) return 'vocabulary';
   return 'theory';
 }
 
@@ -325,6 +327,7 @@ export function normalizeHandbookDocument(doc: Partial<HandbookDocument>): Handb
         id: `${secId}-alphabet`,
         kind: 'alphabet',
         title: '',
+        layout: { showTitle: false },
         notes: [],
         letters: sec.letters,
       });

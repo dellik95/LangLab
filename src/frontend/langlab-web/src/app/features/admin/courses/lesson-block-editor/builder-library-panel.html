@@ -1,5 +1,5 @@
 <aside
-  class="flex flex-col h-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] shadow-2xs overflow-hidden"
+  class="flex flex-col flex-1 min-h-0 h-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] shadow-2xs overflow-hidden"
   [attr.aria-label]="'builder.libraryTitle' | t"
 >
   <!-- Segmented Library Tabs -->
@@ -65,7 +65,7 @@
   </div>
 
   <!-- Scrollable Library Body -->
-  <div class="flex-1 overflow-y-auto p-3 space-y-4">
+  <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain p-3 space-y-4">
     <!-- TAB 1: COMPONENTS -->
     @if (store.leftTab() === 'components') {
       <div

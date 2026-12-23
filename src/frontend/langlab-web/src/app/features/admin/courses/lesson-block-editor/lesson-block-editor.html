@@ -1,10 +1,9 @@
 <div
   cdkDropListGroup
-  class="flex flex-col gap-3"
   [class]="
     store.focusFullscreen()
-      ? 'fixed inset-0 z-50 bg-[var(--color-surface-canvas)] p-3 h-screen'
-      : 'min-h-[76vh]'
+      ? 'flex flex-col gap-3 fixed inset-0 z-50 bg-[var(--color-surface-canvas)] p-3 h-screen overflow-hidden'
+      : 'flex flex-col gap-3 min-h-0'
   "
 >
   @if (store.feedback(); as fb) {
@@ -48,18 +47,24 @@
       <ll-block-templates [targetLanguage]="targetLanguage()" (templateSaved)="onTemplateSaved()" />
     }
     @if (store.mediaPickerTarget()) {
-      <ll-block-media />
+      <ll-block-media [targetLanguage]="targetLanguage()" />
     }
 
-    <!-- 3-Panel Visual Page Builder Workspace: Library | Interactive Canvas | Contextual Inspector -->
+    <!-- 3-Panel Visual Page Builder Workspace: Independent Scroll Containers & Ultrawide Adaptive -->
     <div
-      class="flex-1 min-h-0 flex flex-col xl:flex-row gap-3"
-      [class]="store.focusFullscreen() ? 'overflow-hidden' : 'xl:h-[calc(100vh-12rem)]'"
+      [class]="
+        store.focusFullscreen()
+          ? 'flex-1 min-h-0 flex flex-col xl:flex-row gap-3 overflow-hidden'
+          : embeddedMode()
+            ? 'flex flex-col xl:flex-row gap-3 xl:h-[78vh] xl:max-h-[78vh] xl:overflow-hidden'
+            : 'flex flex-col xl:flex-row gap-3 xl:h-[calc(100vh-14.5rem)] xl:max-h-[calc(100vh-14.5rem)] xl:min-h-[520px] xl:overflow-hidden'
+      "
     >
-      <!-- LEFT PANEL: Component & Template Library -->
+      <!-- LEFT PANEL: Component & Template Library (Independent Scroll) -->
       @if (store.leftPanelOpen()) {
-        <div class="w-full xl:w-[248px] shrink-0 xl:h-full max-h-[340px] xl:max-h-none">
+        <div class="w-full xl:w-[264px] 2xl:w-[300px] shrink-0 xl:h-full xl:min-h-0 xl:overflow-hidden max-h-[360px] xl:max-h-none flex flex-col">
           <ll-builder-library-panel
+            class="flex-1 min-h-0 flex flex-col"
             [targetLanguage]="targetLanguage()"
             (insertKind)="insertKind($event)"
             (insertStarter)="insertStarterTemplate($event)"
@@ -69,19 +74,20 @@
         </div>
       }
 
-      <!-- CENTER PANEL: Real-Page Interactive Drag & Drop Canvas -->
+      <!-- CENTER PANEL: Real-Page Interactive Drag & Drop Canvas (Independent Scroll) -->
       <ll-builder-canvas
-        class="flex-1 min-w-0 flex flex-col xl:h-full"
+        class="flex-1 min-w-0 min-h-0 flex flex-col xl:h-full xl:overflow-hidden"
         [lessonId]="lessonId()"
         [targetLanguage]="targetLanguage()"
         [moduleTitle]="moduleTitle()"
         (insertKindAt)="insertKind($event.kind, $event.section, $event.index)"
       />
 
-      <!-- RIGHT PANEL: Contextual Property Inspector -->
+      <!-- RIGHT PANEL: Contextual Property Inspector (Independent Scroll) -->
       @if (store.rightPanelOpen()) {
-        <div class="w-full xl:w-[312px] shrink-0 xl:h-full max-h-[420px] xl:max-h-none">
+        <div class="w-full xl:w-[360px] 2xl:w-[420px] shrink-0 xl:h-full xl:min-h-0 xl:overflow-hidden max-h-[440px] xl:max-h-none flex flex-col">
           <ll-builder-inspector-panel
+            class="flex-1 min-h-0 flex flex-col"
             [embeddedMode]="embeddedMode()"
             [lessonDetail]="lessonDetail()"
             [(status)]="status"

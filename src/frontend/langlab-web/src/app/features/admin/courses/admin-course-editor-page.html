@@ -1,59 +1,83 @@
-<section class="space-y-6">
-  <div class="flex flex-wrap items-center justify-between gap-4">
-    <div class="space-y-1">
-      <a
-        routerLink="/admin/courses"
-        class="inline-flex items-center gap-1 text-sm text-[var(--color-primary)] hover:underline"
-      >
-        <ll-icon name="chevron-left" [size]="15" />
-        {{ 'admin.coursesTitle' | t }}
-      </a>
-      @if (course(); as c) {
-        <div class="flex flex-wrap items-center gap-3">
-          <h1 class="text-2xl font-bold text-[var(--color-text-primary)]">{{ c.title }}</h1>
-          <ll-badge tone="primary">{{ c.levelCode }}</ll-badge>
-          @if (c.program) {
-            <ll-badge tone="warm">
-              <ll-icon name="compass" [size]="11" />
-              <span>{{ c.program }}</span>
-            </ll-badge>
-          }
-          <ll-badge [tone]="statusTone(c.status)" [dot]="true">{{ statusLabelKey(c.status) | t }}</ll-badge>
-        </div>
-        <p class="text-sm text-[var(--color-text-secondary)]">/{{ c.slug }} · {{ c.summary }}</p>
-      }
-    </div>
-
-    <div class="flex flex-wrap items-center gap-2">
-      @if (course(); as c) {
-        <ll-button variant="secondary" (clicked)="detailsOpen.set(true)">
-          <ll-icon name="edit" [size]="15" />
-          {{ 'admin.editCourse' | t }}
+<section [class]="activeTab() === 'blocks' ? 'space-y-3' : 'space-y-6'">
+  @if (activeTab() === 'blocks' && course(); as c) {
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2 min-w-0">
+        <a
+          routerLink="/admin/courses"
+          class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-primary)] hover:underline shrink-0"
+        >
+          <ll-icon name="chevron-left" [size]="14" />
+          {{ 'admin.coursesTitle' | t }}
+        </a>
+        <span class="text-[var(--color-text-muted)]" aria-hidden="true">/</span>
+        <h1 class="text-base font-extrabold text-[var(--color-text-primary)] truncate">{{ c.title }}</h1>
+        <ll-badge tone="primary">{{ c.levelCode }}</ll-badge>
+        <ll-badge [tone]="statusTone(c.status)" [dot]="true">{{ statusLabelKey(c.status) | t }}</ll-badge>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <ll-button size="sm" variant="secondary" (clicked)="activeTab.set('structure')">
+          <ll-icon name="layers" [size]="13" />
+          {{ 'admin.cmsStructureTab' | t }}
         </ll-button>
-        @if (c.status !== 'Published') {
-          <ll-button variant="primary" (clicked)="pendingCourseStatus.set('Published')">
-            <ll-icon name="rocket" [size]="15" />
-            {{ 'admin.publish' | t }}
-          </ll-button>
-        }
-        @if (c.status === 'Published') {
-          <ll-button variant="secondary" (clicked)="pendingCourseStatus.set('Draft')">
-            {{ 'admin.toDraft' | t }}
-          </ll-button>
-        }
-        @if (c.status !== 'Archived') {
-          <ll-button variant="danger" (clicked)="pendingCourseStatus.set('Archived')">
-            <ll-icon name="archive" [size]="15" />
-            {{ 'admin.archive' | t }}
-          </ll-button>
-        }
-      }
-      <ll-button variant="primary" (clicked)="openCreateModule()">
-        <ll-icon name="plus" [size]="15" />
-        {{ 'admin.addModule' | t }}
-      </ll-button>
+      </div>
     </div>
-  </div>
+  } @else {
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div class="space-y-1">
+        <a
+          routerLink="/admin/courses"
+          class="inline-flex items-center gap-1 text-sm text-[var(--color-primary)] hover:underline"
+        >
+          <ll-icon name="chevron-left" [size]="15" />
+          {{ 'admin.coursesTitle' | t }}
+        </a>
+        @if (course(); as c) {
+          <div class="flex flex-wrap items-center gap-3">
+            <h1 class="text-2xl font-bold text-[var(--color-text-primary)]">{{ c.title }}</h1>
+            <ll-badge tone="primary">{{ c.levelCode }}</ll-badge>
+            @if (c.program) {
+              <ll-badge tone="warm">
+                <ll-icon name="compass" [size]="11" />
+                <span>{{ c.program }}</span>
+              </ll-badge>
+            }
+            <ll-badge [tone]="statusTone(c.status)" [dot]="true">{{ statusLabelKey(c.status) | t }}</ll-badge>
+          </div>
+          <p class="text-sm text-[var(--color-text-secondary)]">/{{ c.slug }} · {{ c.summary }}</p>
+        }
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        @if (course(); as c) {
+          <ll-button variant="secondary" (clicked)="detailsOpen.set(true)">
+            <ll-icon name="edit" [size]="15" />
+            {{ 'admin.editCourse' | t }}
+          </ll-button>
+          @if (c.status !== 'Published') {
+            <ll-button variant="primary" (clicked)="pendingCourseStatus.set('Published')">
+              <ll-icon name="rocket" [size]="15" />
+              {{ 'admin.publish' | t }}
+            </ll-button>
+          }
+          @if (c.status === 'Published') {
+            <ll-button variant="secondary" (clicked)="pendingCourseStatus.set('Draft')">
+              {{ 'admin.toDraft' | t }}
+            </ll-button>
+          }
+          @if (c.status !== 'Archived') {
+            <ll-button variant="danger" (clicked)="pendingCourseStatus.set('Archived')">
+              <ll-icon name="archive" [size]="15" />
+              {{ 'admin.archive' | t }}
+            </ll-button>
+          }
+        }
+        <ll-button variant="primary" (clicked)="openCreateModule()">
+          <ll-icon name="plus" [size]="15" />
+          {{ 'admin.addModule' | t }}
+        </ll-button>
+      </div>
+    </div>
+  }
 
   <ll-tabs [ariaLabel]="'nav.adminCourses' | t" [items]="editorTabs()" [(activeId)]="activeTab">
 

@@ -1,5 +1,5 @@
 <aside
-  class="flex flex-col h-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] shadow-2xs overflow-hidden"
+  class="flex flex-col flex-1 min-h-0 h-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] shadow-2xs overflow-hidden"
   [attr.aria-label]="'builder.inspectorTitle' | t"
 >
   <!-- CASE 1: BLOCK SELECTED -->
@@ -15,10 +15,20 @@
               <button type="button" (click)="store.selectSection(loc.section.id)" class="hover:text-[var(--color-primary)] cursor-pointer">
                 S{{ loc.sectionIndex + 1 }}
               </button>
-              › {{ blockKindLabelKey(loc.block.kind) | t }}
+              ›
+              <button type="button" (click)="store.selectBlockPart(null)" class="hover:text-[var(--color-primary)] cursor-pointer">
+                {{ blockKindLabelKey(loc.block.kind) | t }}
+              </button>
+              @if (store.selectedPart(); as part) {
+                <span> › {{ ('builder.part_' + part) | t }}</span>
+              }
             </p>
             <p class="text-xs font-extrabold text-[var(--color-text-primary)] truncate">
-              {{ loc.block.title || (blockKindLabelKey(loc.block.kind) | t) }}
+              @if (store.selectedPart(); as part) {
+                {{ ('builder.part_' + part) | t }}
+              } @else {
+                {{ loc.block.title || (blockKindLabelKey(loc.block.kind) | t) }}
+              }
             </p>
           </div>
         </div>
@@ -35,6 +45,42 @@
           </ll-button>
         </div>
       </div>
+
+      <!-- Nested Child Elements Switcher (allows inspecting child text, image, table, dialogue, etc.) -->
+      @if (selectedBlockParts().length > 0) {
+        <div class="flex flex-wrap items-center gap-1 pt-0.5">
+          <button
+            type="button"
+            (click)="store.selectBlockPart(null)"
+            class="inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[10px] font-bold transition-colors cursor-pointer"
+            [class]="
+              store.selectedPart() === null
+                ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)] text-[var(--color-primary-on-soft)]'
+                : 'border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
+            "
+          >
+            {{ 'builder.partAll' | t }}
+          </button>
+          @for (chip of selectedBlockParts(); track chip.part) {
+            <button
+              type="button"
+              (click)="store.selectBlockPart(chip.part)"
+              class="inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[10px] font-bold transition-colors cursor-pointer"
+              [class]="
+                store.selectedPart() === chip.part
+                  ? 'border-[var(--color-accent-warm-text)] bg-[var(--color-accent-warm-soft)] text-[var(--color-accent-warm-text)]'
+                  : 'border-[var(--color-border)] bg-[var(--color-surface-canvas)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
+              "
+            >
+              <ll-icon [name]="chip.icon" [size]="11" />
+              <span>{{ ('builder.part_' + chip.part) | t }}</span>
+              @if (chip.count && chip.count > 1) {
+                <span class="opacity-70">({{ chip.count }})</span>
+              }
+            </button>
+          }
+        </div>
+      }
 
       <!-- 4 Inspector Tabs: Content / Layout / Style / Behavior -->
       <div
@@ -61,10 +107,33 @@
       </div>
     </div>
 
-    <div class="flex-1 overflow-y-auto p-3.5 space-y-4">
+    <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain p-3.5 space-y-4">
+      @if (store.selectedPart(); as activePart) {
+        <div class="flex items-center justify-between gap-2 rounded-xl border border-[var(--color-accent-warm-text)]/30 bg-[var(--color-accent-warm-soft)]/35 px-2.5 py-2 text-[11px]">
+          <button
+            type="button"
+            (click)="store.selectBlockPart(null)"
+            class="inline-flex items-center gap-1 font-bold text-[var(--color-text-primary)] hover:text-[var(--color-primary)] cursor-pointer"
+          >
+            <ll-icon name="chevron-left" [size]="13" />
+            {{ 'builder.backToBlock' | t }}
+          </button>
+          @if (selectedBlockParts().length > 1) {
+            <button
+              type="button"
+              (click)="extractSelectedPartToBlock()"
+              class="inline-flex items-center gap-1 font-bold text-[var(--color-primary-on-soft)] hover:underline cursor-pointer"
+            >
+              <ll-icon name="external-link" [size]="11" />
+              {{ 'builder.extractPartToBlock' | t }}
+            </button>
+          }
+        </div>
+      }
+
       <!-- TAB: CONTENT -->
       @if (store.inspectorTab() === 'content') {
-        <ll-block-fields [block]="loc.block" />
+        <ll-block-fields [block]="loc.block" [activePart]="store.selectedPart()" />
       }
 
       <!-- TAB: LAYOUT -->
@@ -420,7 +489,7 @@
       </div>
     </div>
 
-    <div class="flex-1 overflow-y-auto p-3.5 space-y-4">
+    <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain p-3.5 space-y-4">
       <div class="grid grid-cols-3 gap-2">
         <ll-field [label]="'builder.sectionLabel' | t" fieldId="sec-label">
           <ll-input inputId="sec-label" size="sm" [value]="secLoc.section.label" (valueChange)="updateSectionText('label', $event)" />
@@ -544,7 +613,7 @@
       </div>
     </div>
 
-    <div class="flex-1 overflow-y-auto p-3.5 space-y-4">
+    <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain p-3.5 space-y-4">
       <ll-field [label]="'admin.lessonTitle' | t" fieldId="cms-lesson-title">
         <ll-input inputId="cms-lesson-title" size="sm" [(value)]="store.title" />
       </ll-field>
@@ -576,16 +645,35 @@
         </div>
       </div>
 
-      <div class="space-y-1.5">
-        <div class="flex items-center justify-between">
+      <div class="space-y-2">
+        <div class="flex items-center justify-between gap-2">
           <span class="text-[11px] font-bold uppercase text-[var(--color-text-secondary)]">
             {{ 'builder.heroImage' | t }}
           </span>
-          <ll-button size="sm" variant="secondary" (clicked)="store.mediaPickerTarget.set('__hero__')">
-            <ll-icon name="image" [size]="12" />
-            {{ 'studio.pickFromMediaLibrary' | t }}
-          </ll-button>
+          <div class="flex items-center gap-1">
+            <ll-button size="sm" variant="secondary" (clicked)="store.openMediaPicker('__hero__', 'library', true)">
+              <ll-icon name="image" [size]="12" />
+              {{ 'builder.mediaLibraryBtn' | t }}
+            </ll-button>
+            <ll-button size="sm" variant="primary" (clicked)="store.openMediaPicker('__hero__', 'upload', true)">
+              <ll-icon name="upload" [size]="12" />
+              {{ 'builder.mediaUploadBtn' | t }}
+            </ll-button>
+          </div>
         </div>
+        @if (store.doc().heroImageUrl; as heroImg) {
+          <div class="relative rounded-xl border border-[var(--color-border)] overflow-hidden bg-[var(--color-surface-canvas)]">
+            <img [src]="heroImg" [alt]="store.title()" class="w-full h-28 object-cover" />
+            <button
+              type="button"
+              (click)="setHeroImageUrl('')"
+              [attr.aria-label]="'editor.remove' | t"
+              class="absolute top-1.5 right-1.5 inline-flex h-6 w-6 items-center justify-center rounded-lg bg-[var(--color-surface-card)]/90 text-[var(--color-text-secondary)] hover:text-[var(--color-danger)] shadow-2xs cursor-pointer"
+            >
+              <ll-icon name="x" [size]="12" />
+            </button>
+          </div>
+        }
         <ll-input
           size="sm"
           [value]="store.doc().heroImageUrl ?? ''"
