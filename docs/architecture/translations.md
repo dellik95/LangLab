@@ -2,8 +2,6 @@
 
 ## Архітектурне рішення
 
-Див. [контракт операцій і матрицю перевірок](translation-improvement-plan.md) та план наступних змін.
-
 Точні навчальні пари, локалізовані лексеми та власні слова належать Content. За промаху Content звертається до контракту Ai, який також обслуговує перекладач студента та гостьове демо. Усі зовнішні звернення проходять через серверну політику.
 
 ### Зберігання та доступ
@@ -27,7 +25,7 @@
 
 - `POST /api/ai/translations` отримує один переклад. `POST /api/ai/translations/batch` приймає до 50 запитів та повертає в початковому порядку результат або код помилки кожного елемента. Межа тексту — 4000 символів UTF-16, контексту — 300. Операція за замовчуванням — `plain`. Для перекладу з контекстом передайте `contextual` та `context`. Для пояснень — `explain`.
 - `GET /api/me/translations` та `DELETE /api/me/translations/{id}` працюють із власними записами. Словниковий `POST /api/lexemes/lookup` приймає термін, мову, контекст, локаль і `lessonId` у JSON. Текст не потрапляє до URL. Плеєр передає `lessonVersion`. Кнопка перекладу з контекстом додає `useAiContext=true`. Звичайний пошук не надсилає речення провайдеру.
-- Відкрийте **Адмінка → AI → Переклади**. На вкладці можна змінювати порядок, доступність, мови, регіон, повтори, тайм-аут, ліміти, circuit breaker та USD за мільйон символів. Налаштування зчитуються із SQL при кожній новій генерації. Для AI модель, prompt, ціна й політики виконання належать наявній вкладці агентів.
+- Відкрийте **Адмінка → AI → Переклади**. На вкладці можна змінювати порядок, доступність, мови, регіон, повтори, тайм-аут, ліміти, circuit breaker та USD за мільйон символів, попередньо переглядати маршрут без зовнішніх викликів (`POST /api/admin/ai/translations/route-preview`), а також переглядати історію політик (`GET .../history`) і відкочувати зміни (`POST .../rollback`). Налаштування зчитуються із SQL при кожній новій генерації; ревізія політик (`PolicyRevision`) відокремлена від технічного стану допуску (`TranslationAdmissionState`). Для AI модель, prompt, ціна й політики виконання належать наявній вкладці агентів.
 - Кнопка тестування виконує короткий пробний переклад активним провайдером та враховується в його квоті. Дані підключення обмежені офіційними EU endpoints. Секрети надходять тільки до backend.
 - Пошук за оригіналом або перекладом підтримує фільтри мови, провайдера, видимості, типу тексту та дат, серверне сортування і сторінки по 25 рядків. Адміністративна зміна вимагає поточної ревізії. Конфлікт повертає HTTP 409. Аудит записує актора, операцію, ідентифікатор і trace ID без тексту перекладу.
 - `/api/admin/ai/translations/usage` агрегує спроби Azure і Google, символи, статуси, середню затримку та оцінені витрати. AI-токени та витрати доступні в наявних логах і звітах gateway. Лічильники `LangLab.Translation` відстежують запити, влучання кешу/БД, fallback, дублікати й оцінену економію. Економія спирається на ціну початкової генерації. Стани провайдерів відображає System Health.
@@ -38,8 +36,8 @@
 |---|---|
 | `langlab:enableTranslator` | Pulumi створює Azure Cognitive Services `TextTranslation` із фіксованим SKU F0. За замовчуванням акаунт створює dev. У Azure CLI перевірено F0 у westeurope. |
 | `langlab:sharedTranslator` | Для іншого стеку задайте обʼєкт з полями `name`, `resourceGroup`, `region` наявного F0. Споживач і власник ділять реальну квоту Azure. Локальні ліміти встановіть відповідно до частки середовища. |
-| `Translation__Azure__Key`, `Translation__Azure__Region` | Pulumi отримує ключ акаунта, зберігає в Key Vault та передає Container App посилання на секрет через керовану ідентичність. Початковий локальний ліміт — 2 млн символів на місяць. |
-| `langlab:googleTranslationProject` | ID проєкту з увімкненим Cloud Translation Advanced. У Container App відповідає `Translation__Google__Project`. Для EU використовується `translate-eu.googleapis.com`, типовий регіон — `europe-west1`. |
+| `Translation__Azure__Key`, `Translation__Azure__Region` | Pulumi отримує ключ акаунта, зберігає в Key Vault та передає Container App посилання на секрет через керовану ідентичність (локально — через `azureTranslationKey` / `azureTranslationRegion` у стеку `desktop`). Дефолтний регіон у `appsettings.json` — `westeurope`, початковий ліміт — 2 млн символів на місяць (F0). |
+| `langlab:googleTranslationProject` | ID проєкту з увімкненим Cloud Translation Advanced. У Container App відповідає `Translation__Google__Project`. Для EU використовується `translate-eu.googleapis.com`, дефолтний регіон — `europe-west1`, початковий ліміт — 450 тис. символів на місяць (із запасом 50 тис. до безкоштовної межі 500 тис.). |
 | `langlab:googleTranslationServiceAccountJson` | Секрет із JSON сервісного акаунта. Пошук Application Default Credentials дозволено лише при явному `Translation__Google__UseApplicationDefaultCredentials=true`. |
 | `AI__Provider`, `AI__AzureAI__Endpoint`, `AI__AzureAI__Model`, `AI__AzureAI__Region` | Наявний шлях Azure OpenAI. Підтримує Managed Identity та наявний секрет `AI__AzureAI__ApiKey`. Виклики можуть тарифікуватися незалежно від F0 Translator. |
 | `Translation__CacheSeconds` | TTL кешу в памʼяті від 1 до 86400 секунд. Типове значення 600. |
