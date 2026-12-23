@@ -43,6 +43,10 @@ export interface TranslationResultDto {
   readonly traceId: string;
   readonly fromIdempotentCache: boolean;
   readonly createdAtUtc: string;
+  readonly operation?: 'plain' | 'contextual' | 'explain' | string;
+  readonly isFallback?: boolean;
+  readonly qualityStatus?: 'verified' | 'uncertain' | string;
+  readonly explanationUnavailableReason?: string | null;
 }
 
 export interface TranslationHistoryItemDto {
@@ -93,6 +97,10 @@ export interface AiQuotaSummaryDto {
   readonly provider: string;
   readonly region: string;
   readonly euDataResidencyEnforced: boolean;
+  readonly monthlyTranslationCharacterLimit?: number;
+  readonly usedTranslationCharacters?: number;
+  readonly remainingTranslationCharacters?: number;
+  readonly translationResetsAtUtc?: string | null;
 }
 
 // --- AI Tutor (#40 [A03]) ---

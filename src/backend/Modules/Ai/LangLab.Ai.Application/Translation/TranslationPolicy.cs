@@ -11,7 +11,13 @@ using LangLab.Identity.Contracts.Authorization;
 
 namespace LangLab.Ai.Application.Translation;
 
-internal sealed record TranslationWork(PreparedTranslation Prepared, string Key, string? StandardKey)
+internal sealed record TranslationWork(
+    PreparedTranslation Prepared,
+    string Key,
+    string? StandardKey,
+    string PlainKey,
+    string PlainStandardKey,
+    bool HasExplicitRequestId)
 {
     public TranslateTextRequest Input => Prepared.Request;
 }
@@ -54,10 +60,17 @@ public sealed class TranslationPolicy(
 
             var standard = TranslationIdentity.Standard(request.Text, request.SourceLanguage, request.TargetLanguage,
                 request.InstructionLocale!);
-            var key = TranslationIdentity.Create("translation-v2", request.Operation, standard, request.Context!, plain ? "" : request.LevelCode!,
-                lesson?.LessonId.ToString("N") ?? "", lesson?.Version.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "",
-                lesson?.RevisionId?.ToString("N") ?? "", fingerprint ?? "");
-            results[index] = new TranslationWork(prepared, key, plain ? standard : null);
+            var lessonIdText = lesson?.LessonId.ToString("N") ?? "";
+            var lessonVersionText = lesson?.Version.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "";
+            var lessonRevText = lesson?.RevisionId?.ToString("N") ?? "";
+            var plainKey = TranslationIdentity.Create("translation-v2", TranslationOperations.Plain, standard, "", "",
+                lessonIdText, lessonVersionText, lessonRevText, "");
+            var key = plain
+                ? plainKey
+                : TranslationIdentity.Create("translation-v2", request.Operation, standard, request.Context!, request.LevelCode!,
+                    lessonIdText, lessonVersionText, lessonRevText, fingerprint ?? "");
+            var hasExplicitRequestId = !string.IsNullOrWhiteSpace(inputs[index].RequestId);
+            results[index] = new TranslationWork(prepared, key, plain ? standard : null, plainKey, standard, hasExplicitRequestId);
         }
         return results;
     }

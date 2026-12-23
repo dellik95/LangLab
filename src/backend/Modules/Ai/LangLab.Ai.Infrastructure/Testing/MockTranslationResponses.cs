@@ -131,12 +131,25 @@ internal static class MockTranslationResponses
                 ]);
         }
 
+        // Unwrap contextual JSON envelope {"sourceText":"...","situation":"..."} if supplied by AiTranslationProvider
+        var displaySource = sourceText;
+        if (sourceText.StartsWith('{') && sourceText.Contains("\"sourceText\""))
+        {
+            try
+            {
+                using var doc = System.Text.Json.JsonDocument.Parse(sourceText);
+                if (doc.RootElement.TryGetProperty("sourceText", out var inner) && inner.GetString() is { Length: > 0 } unwrapped)
+                    displaySource = unwrapped;
+            }
+            catch (System.Text.Json.JsonException) { }
+        }
+
         // Generic deterministic fallback (safe even for prompt injection inputs!)
         var fallbackTranslation = targetLang == "es"
-            ? $"[ES] {sourceText}"
+            ? $"[ES] {displaySource}"
             : targetLang == "uk"
-                ? $"[UK] {sourceText}"
-                : $"[EN] {sourceText}";
+                ? $"[UK] Переклад: {displaySource}"
+                : $"[EN] {displaySource}";
 
         var explanation = isUk
             ? $"Переклад виконано з урахуванням навчального контексту ({sourceLang.ToUpperInvariant()} → {targetLang.ToUpperInvariant()}). Звертайте увагу на узгодження роду, числа та вибір дієслів."

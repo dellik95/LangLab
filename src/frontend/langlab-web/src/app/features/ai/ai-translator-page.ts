@@ -106,6 +106,24 @@ export class AiTranslatorPage implements OnInit {
     return tokens >= 1000 ? `${(tokens / 1000).toFixed(1)}k` : String(tokens);
   });
 
+  protected readonly compactRemainingChars = computed(() => {
+    const chars = this.quota()?.remainingTranslationCharacters;
+    if (chars === undefined || chars === null) return null;
+    return chars >= 1000 ? `${(chars / 1000).toFixed(1)}k` : String(chars);
+  });
+
+  protected readonly quotaResetDate = computed(() => {
+    const iso = this.quota()?.translationResetsAtUtc;
+    if (!iso) return null;
+    try {
+      return new Intl.DateTimeFormat(this.formatLocale(), { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
+    } catch {
+      return iso.slice(0, 10);
+    }
+  });
+
+  private requestSeq = 0;
+
   protected readonly samplePrompts = computed(() =>
     this.session.learningContext()?.language !== 'es' ? [] : this.i18n.locale() === 'en'
       ? [
@@ -181,8 +199,14 @@ export class AiTranslatorPage implements OnInit {
     this.reportSubmitted.set(false);
 
     const query = this.query();
+    const seq = ++this.requestSeq;
     const isCurrent = this.context.begin();
-    const current = () => isCurrent() && query === this.query();
+    const current = () =>
+      this.requestSeq === seq &&
+      isCurrent() &&
+      query.text === this.sourceText().trim() &&
+      query.pair.from === this.sourceLanguage() &&
+      query.pair.to === this.targetLanguage();
     const requestId = newActionId();
 
     try {

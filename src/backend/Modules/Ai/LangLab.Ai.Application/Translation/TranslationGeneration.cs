@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Text.Json;
 using LangLab.Ai.Application.Gateway;
 using LangLab.Ai.Contracts;
@@ -8,23 +9,26 @@ using LangLab.BuildingBlocks.Domain.Outcomes;
 
 namespace LangLab.Ai.Application.Translation;
 
+internal sealed record GeneratedTranslation(TranslationWork Work, Outcome<TranslationEntry> Outcome, bool IsFallback);
+
 public sealed class TranslationGeneration(
     IEnumerable<ITranslationProvider> providers,
     ITranslationStore store,
     IClock clock,
-    TranslationPolicy policy)
+    TranslationPolicy policy,
+    ITranslationExecutionOptions? executionOptions = null)
 {
+    private readonly ITranslationExecutionOptions options = executionOptions ?? DefaultTranslationExecutionOptions.Instance;
+
     public async Task<Outcome<TranslationEntry>> GenerateAsync(Guid userId, TranslateTextRequest normalized,
         string correlationId, string? selectedProvider, CancellationToken cancellationToken)
     {
         var prepared = (await policy.PrepareAsync(userId, [normalized], null, cancellationToken))[0];
         if (prepared.Value is DomainFailure error) return error;
-        await foreach (var (_, outcome) in GenerateMissingAsync(userId, [(TranslationWork)prepared.Value!], correlationId, selectedProvider, cancellationToken))
-            return outcome;
+        await foreach (var item in GenerateMissingAsync(userId, [(TranslationWork)prepared.Value!], correlationId, selectedProvider, cancellationToken, isAdminProbe: selectedProvider is not null))
+            return item.Outcome;
         throw new InvalidOperationException("Missing translation outcome");
     }
-
-    private const int ProviderBatchSize = 10;
 
     internal const string LanguagePattern = "^[a-z]{2,3}(-[a-z0-9]{2,8})?$";
     public static bool IsLanguageCode(string? code) =>
@@ -36,70 +40,122 @@ public sealed class TranslationGeneration(
         PropertyNameCaseInsensitive = true
     };
 
-    internal async IAsyncEnumerable<(TranslationWork, Outcome<TranslationEntry>)> GenerateMissingAsync(Guid userId,
+    internal async IAsyncEnumerable<GeneratedTranslation> GenerateMissingAsync(Guid userId,
         IReadOnlyList<TranslationWork> requests, string traceId, string? selectedProvider,
-        [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken ct)
+        [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken ct,
+        bool isAdminProbe = false,
+        TranslationTimeBudget? sharedBudget = null)
     {
         DomainFailure unavailable = new UnexpectedFailure(AiErrorCodes.TranslationUnavailable, "Translation providers are unavailable.");
+        var hasAi = requests.Any(x => x.Input.Operation != TranslationOperations.Plain);
+        var budget = sharedBudget ?? TranslationTimeBudget.Start(clock,
+            TimeSpan.FromSeconds(hasAi ? options.AiBudgetSeconds : options.InteractiveNmtBudgetSeconds));
+
         var attempted = new HashSet<string>();
         var pending = requests.ToDictionary(x => x.Key, _ => unavailable);
         var configured = await store.GetProvidersAsync(ct);
+
         foreach (var settings in configured.Where(p => p.Enabled && (selectedProvider == null || p.Name == selectedProvider))
                      .OrderBy(p => p.Priority).ThenBy(p => p.Name))
         {
+            if (pending.Count == 0) break;
+            if (budget.IsExpired(clock))
+            {
+                foreach (var key in pending.Keys.ToArray())
+                    pending[key] = new UnexpectedFailure(AiErrorCodes.ProviderTimeout, "Translation deadline exceeded.");
+                break;
+            }
+
             var provider = providers.FirstOrDefault(p => p.Name == settings.Name);
-            if (provider is null || !provider.IsReady(settings)) continue;
-            var groups = requests.Where(x => pending.ContainsKey(x.Key) && SupportsPair(settings, x.Input)
+            if (provider is null || !provider.IsReady(settings))
+            {
+                if (provider is not null) TranslationMetrics.RecordPreSendRejection("not_ready", hasAi ? TranslationOperations.Explain : TranslationOperations.Plain);
+                continue;
+            }
+
+            var groups = requests.Where(x => pending.ContainsKey(x.Key) && TranslationRouteSelector.SupportsPair(settings, x.Input)
                 && (settings.AllowFallback || !attempted.Contains(x.Key)) && provider.Supports(x.Input))
                 .GroupBy(x => (x.Input.SourceLanguage, x.Input.TargetLanguage, x.Input.Operation));
-            foreach (var batch in groups.SelectMany(group => group.Chunk(ProviderBatchSize)))
+
+            foreach (var group in groups)
             {
-                ct.ThrowIfCancellationRequested();
-                foreach (var input in batch)
-                    if (!attempted.Add(input.Key)) TranslationMetrics.Fallback.Add(1, new KeyValuePair<string, object?>("provider", provider.Name));
-                var outcomes = await provider.GenerateBatchAsync(userId, batch.Select(x => x.Prepared).ToArray(), traceId, settings, ct);
-                ct.ThrowIfCancellationRequested();
-                for (var index = 0; index < batch.Length; index++)
+                var chunks = TranslationBatchChunker.Chunk(group.ToArray(), provider);
+                foreach (var batch in chunks)
                 {
-                    var input = batch[index];
-                    var key = input.Key;
-                    if (outcomes[index].Value is AgentRunResult<TranslationAgentOutput> success)
+                    ct.ThrowIfCancellationRequested();
+                    if (budget.IsExpired(clock))
                     {
-                        pending.Remove(key);
-                        yield return (input, BuildEntry(userId, input, success));
+                        foreach (var item in batch)
+                            pending[item.Key] = new UnexpectedFailure(AiErrorCodes.ProviderTimeout, "Translation deadline exceeded.");
+                        break;
                     }
-                    else if (outcomes[index].Value is DomainFailure failure)
+
+                    var fallbackFlags = new bool[batch.Length];
+                    for (var i = 0; i < batch.Length; i++)
                     {
-                        if (failure.Value is ValidationFailure or ForbiddenFailure or TooManyRequestsFailure)
+                        var isFallback = !attempted.Add(batch[i].Key);
+                        fallbackFlags[i] = isFallback;
+                        if (isFallback)
+                            TranslationMetrics.Fallback.Add(1, new KeyValuePair<string, object?>("provider", provider.Name));
+                    }
+
+                    var timer = Stopwatch.StartNew();
+                    var context = new TranslationExecutionContext(
+                        budget.DeadlineUtc,
+                        isAdminProbe,
+                        isAdminProbe ? TranslationOperations.AdminProbe : null);
+                    var outcomes = await provider.GenerateBatchAsync(userId, batch.Select(x => x.Prepared).ToArray(), traceId, settings, ct, context);
+                    ct.ThrowIfCancellationRequested();
+
+                    for (var index = 0; index < batch.Length; index++)
+                    {
+                        var input = batch[index];
+                        var key = input.Key;
+                        if (outcomes[index].Value is AgentRunResult<TranslationAgentOutput> success)
                         {
+                            var quality = TranslationQualityValidator.Assess(input.Input, success.Output.Translation, success.Output.Explanation);
+                            if (quality.IsRejected)
+                            {
+                                pending[key] = new UnexpectedFailure(AiErrorCodes.SchemaValidationFailed,
+                                    $"Provider output failed quality validation ({quality.Reason}).");
+                                TranslationMetrics.RecordAttempt(provider.Name, input.Input.Operation, TranslationAttemptStatus.InvalidResponse, success.CostUsd, timer.Elapsed.TotalMilliseconds);
+                                continue;
+                            }
+
                             pending.Remove(key);
-                            yield return (input, failure);
+                            yield return new(input, BuildEntry(userId, input, success, quality.Status), fallbackFlags[index]);
                         }
-                        else
-                            pending[key] = failure;
+                        else if (outcomes[index].Value is DomainFailure failure)
+                        {
+                            if (failure.Value is ValidationFailure or ForbiddenFailure ||
+                                (failure.Value is TooManyRequestsFailure && failure.GetCode() == AiErrorCodes.TranslationQuotaExceeded))
+                            {
+                                pending.Remove(key);
+                                yield return new(input, failure, fallbackFlags[index]);
+                            }
+                            else
+                            {
+                                pending[key] = failure;
+                            }
+                        }
                     }
                 }
             }
         }
+
         foreach (var input in requests)
-            if (pending.TryGetValue(input.Key, out var failure))
-            {
-                var supported = configured.Any(p => (selectedProvider == null || p.Name == selectedProvider) &&
-                    SupportsPair(p, input.Input) && (p.Name == TranslationProviderNames.Ai
-                        ? input.Input.Operation != TranslationOperations.Plain
-                        : providers.Any(provider => provider.Name == p.Name && provider.Supports(input.Input))));
-                yield return (input, supported ? failure : new DomainFailure(ValidationFailure.ForField("languagePair",
-                    "No configured provider supports this language pair.", AiErrorCodes.InvalidLanguagePair)));
-            }
+        {
+            if (!pending.TryGetValue(input.Key, out var failure)) continue;
+            var supported = configured.Any(p => (selectedProvider == null || p.Name == selectedProvider) &&
+                TranslationRouteSelector.SupportsPair(p, input.Input) && (p.Name == TranslationProviderNames.Ai
+                    ? input.Input.Operation != TranslationOperations.Plain
+                    : providers.Any(provider => provider.Name == p.Name && provider.Supports(input.Input))));
+            yield return new(input, supported ? failure : new DomainFailure(ValidationFailure.ForField("languagePair",
+                "No configured provider supports this language pair.", AiErrorCodes.InvalidLanguagePair)), attempted.Contains(input.Key));
+        }
     }
 
-    private static bool SupportsPair(TranslationProviderSettings settings, TranslateTextRequest input)
-    {
-        var languages = settings.Languages.Split(',', StringSplitOptions.TrimEntries);
-        return languages.Contains(input.SourceLanguage) && languages.Contains(input.TargetLanguage);
-    }
-
-    private TranslationEntry BuildEntry(Guid userId, TranslationWork work, AgentRunResult<TranslationAgentOutput> result)
+    private TranslationEntry BuildEntry(Guid userId, TranslationWork work, AgentRunResult<TranslationAgentOutput> result, string qualityStatus)
     {
         var normalized = work.Input;
         var sourceLang = normalized.SourceLanguage;
@@ -121,7 +177,7 @@ public sealed class TranslationGeneration(
             : "{}";
         var entry = TranslationEntry.Create(userId, normalized.RequestId!, sourceLang, targetLang, normalized.InstructionLocale!,
             normalized.LevelCode!, normalized.Text, output.Translation, payload, result.TraceId, clock.UtcNow);
-        entry.SetOrigin(work.Key, normalized.Context ?? "", result.Provider, result.Model, result.PromptVersion, normalized.Operation);
+        entry.SetOrigin(work.Key, normalized.Context ?? "", result.Provider, result.Model, result.PromptVersion, normalized.Operation, qualityStatus);
         entry.SetCost(result.CostUsd);
         return entry;
     }

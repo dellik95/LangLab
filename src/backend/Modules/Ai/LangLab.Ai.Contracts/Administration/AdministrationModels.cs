@@ -25,4 +25,8 @@ public sealed record AiQuotaSummaryDto(
     decimal SpentUsd,
     string Provider,
     string Region,
-    bool EuDataResidencyEnforced);
+    bool EuDataResidencyEnforced,
+    int MonthlyTranslationCharacterLimit = 0,
+    long UsedTranslationCharacters = 0,
+    long RemainingTranslationCharacters = 0,
+    DateTimeOffset? TranslationResetsAtUtc = null);

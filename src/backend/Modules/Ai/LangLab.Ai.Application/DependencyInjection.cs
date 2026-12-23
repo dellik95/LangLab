@@ -30,6 +30,10 @@ public static class DependencyInjection
         services.AddScoped<IPlacementAssessor, OnboardingPlacementAssessor>();
         services.AddScoped<GetTranslationProvidersQueryHandler>();
         services.AddScoped<SetTranslationProviderCommandHandler>();
+        services.AddScoped<GetTranslationProviderHistoryQueryHandler>();
+        services.AddScoped<RollbackTranslationProviderCommandHandler>();
+        services.AddScoped<PreviewTranslationRouteQueryHandler>();
+        services.AddSingleton<ITranslationDelay>(SystemTranslationDelay.Instance);
         services.AddScoped<CreateStandardTranslationCommandHandler>();
         services.AddScoped<TranslationRevisionEditor>();
         services.AddScoped<EditTranslationCommandHandler>();

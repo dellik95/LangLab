@@ -58,7 +58,10 @@ public static class DependencyInjection
 
         services.AddOptionsWithValidateOnStart<TranslationOptions, ValidateTranslationOptions>()
             .Bind(configuration.GetSection(TranslationOptions.SectionName));
+        services.AddSingleton<ITranslationExecutionOptions>(sp => sp.GetRequiredService<IOptions<TranslationOptions>>().Value);
         services.AddScoped<TranslationAdmission>();
+        services.AddScoped<ITranslationUsageReader>(sp => sp.GetRequiredService<TranslationAdmission>());
+        services.AddScoped<TranslationAttemptRecovery>();
         services.AddScoped<ITranslationStore, TranslationStore>();
         services.AddScoped<ITranslationProvider, AzureTranslationProvider>();
         services.AddSingleton<Google.Apis.Auth.OAuth2.ITokenAccess, GoogleTranslationToken>();

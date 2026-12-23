@@ -8,7 +8,7 @@
       <h2 class="font-bold mb-3">{{ 'translations.providers' | t }}</h2>
       @for (provider of providers(); track provider.name) {
         <ll-translation-provider-form [provider]="provider" [rules]="rules"
-          (saved)="updateProvider($event)" (tested)="usage.reload()" />
+          (saved)="updateProvider($event)" (tested)="usage.reload()" (rolledBack)="reloadProviders()" />
       }
       @if (usageError(); as error) {
         <ll-alert tone="error" [message]="'translations.failed' | t" [traceId]="error.traceId" />
@@ -31,6 +31,73 @@
               }
             </tbody>
           </table>
+        </div>
+      }
+    </ll-card>
+    <ll-card>
+      <h2 class="font-bold mb-3">{{ 'translations.routePreviewTitle' | t }}</h2>
+      <div class="flex flex-wrap items-end gap-3">
+        <label class="text-sm space-y-1">
+          <span class="block font-semibold">{{ 'translations.source' | t }}</span>
+          <select class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
+            [value]="previewSource()" (change)="previewSource.set($any($event.target).value)">
+            <option value="es">es</option>
+            <option value="uk">uk</option>
+            <option value="en">en</option>
+          </select>
+        </label>
+        <label class="text-sm space-y-1">
+          <span class="block font-semibold">{{ 'translations.target' | t }}</span>
+          <select class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
+            [value]="previewTarget()" (change)="previewTarget.set($any($event.target).value)">
+            <option value="uk">uk</option>
+            <option value="en">en</option>
+            <option value="es">es</option>
+          </select>
+        </label>
+        <label class="text-sm space-y-1">
+          <span class="block font-semibold">{{ 'translations.operation' | t }}</span>
+          <select class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
+            [value]="previewOperation()" (change)="previewOperation.set($any($event.target).value)">
+            <option value="plain">plain</option>
+            <option value="contextual">contextual</option>
+            <option value="explain">explain</option>
+          </select>
+        </label>
+        <label class="inline-flex items-center gap-2 text-sm pb-2">
+          <input type="checkbox" [checked]="previewGuest()" (change)="previewGuest.set($any($event.target).checked)" />
+          <span>{{ 'translations.previewGuest' | t }}</span>
+        </label>
+        <ll-button variant="secondary" [loading]="previewLoading()" (clicked)="runRoutePreview()">
+          {{ 'translations.previewRouteBtn' | t }}
+        </ll-button>
+      </div>
+      @if (previewError(); as err) {
+        <div class="mt-3"><ll-alert tone="error" [message]="err" /></div>
+      }
+      @if (previewResult(); as preview) {
+        <div class="mt-4 space-y-2 text-sm">
+          <p class="font-semibold">
+            {{ 'translations.selectedPrimary' | t }}: {{ preview.selectedPrimary ?? '—' }}
+          </p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead><tr>
+                <th scope="col">{{ 'translations.provider' | t }}</th>
+                <th scope="col">{{ 'translations.priority' | t }}</th>
+                <th scope="col">{{ 'translations.status' | t }}</th>
+              </tr></thead>
+              <tbody>
+                @for (row of preview.candidates; track row.provider) {
+                  <tr class="text-center">
+                    <td>{{ row.provider }}</td>
+                    <td>{{ row.priority }}</td>
+                    <td>{{ row.eligible ? 'eligible' : row.reason }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
         </div>
       }
     </ll-card>
