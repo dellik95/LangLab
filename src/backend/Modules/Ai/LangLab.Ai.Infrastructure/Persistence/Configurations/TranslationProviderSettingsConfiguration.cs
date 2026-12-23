@@ -13,6 +13,7 @@ internal sealed class TranslationProviderSettingsConfiguration : IEntityTypeConf
     private const string GoogleProvider = "Google";
     private const string AiProvider = "AI";
     private const int AzureMonthlyCharacterLimit = 2_000_000;
+    private const int GoogleMonthlyCharacterLimit = 450_000;
     private const int AzurePriority = 1;
     private const int GooglePriority = 2;
     private const int AiPriority = 3;
@@ -25,7 +26,7 @@ internal sealed class TranslationProviderSettingsConfiguration : IEntityTypeConf
         entity.Property(x => x.PricePerMillion).HasPrecision(PricePerMillionPrecision, AiLimits.TranslationPriceScale);
         entity.HasData(
             new TranslationProviderSettings { Name = AzureProvider, Priority = AzurePriority, MonthlyCharacterLimit = AzureMonthlyCharacterLimit },
-            new TranslationProviderSettings { Name = GoogleProvider, Priority = GooglePriority },
+            new TranslationProviderSettings { Name = GoogleProvider, Priority = GooglePriority, MonthlyCharacterLimit = GoogleMonthlyCharacterLimit },
             new TranslationProviderSettings { Name = AiProvider, Priority = AiPriority });
     }
 }

@@ -154,6 +154,8 @@ public sealed class GenerationRecoveryTests
         var provider = await ai.Set<TranslationProviderSettings>().SingleAsync(p => p.Name == "Azure");
         Assert.Equal(existingLimit, provider.MonthlyCharacterLimit);
         Assert.Equal(Guid.Empty, provider.PolicyRevision);
+        var google = await ai.Set<TranslationProviderSettings>().SingleAsync(p => p.Name == "Google");
+        Assert.Equal(450_000, google.MonthlyCharacterLimit);
         var admissionState = await ai.TranslationAdmissionStates.SingleAsync(s => s.Name == "Azure");
         Assert.Equal(Guid.Empty, admissionState.Revision);
 
