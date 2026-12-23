@@ -20,6 +20,9 @@ public sealed class TranslationDeliveryTests
         var policy = new TranslationEndpoints();
         Assert.True(policy.IsAllowed(name, ""));
         Assert.True(policy.IsAllowed(name, expected));
+        Assert.False(policy.IsAllowed(name, expected, "global"));
+        Assert.False(policy.IsAllowed(name, expected, "eastus"));
+        Assert.True(policy.IsAllowed(name, expected, name == "Google" ? "europe-west1" : "westeurope"));
         Assert.Equal(expected, TranslationEndpoints.Resolve(name, ""));
         Assert.Equal(expected, TranslationEndpoints.Resolve(name, expected));
         foreach (var other in new[] { expected + ".invalid", expected + "/path", "https://other.invalid" })

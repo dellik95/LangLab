@@ -56,6 +56,7 @@ public static class DefaultLocales
 {
     public const string Ukrainian = "uk";
     public const string English = "en";
+    public static IReadOnlyList<string> InstructionLocales { get; } = Array.AsReadOnly<string>([Ukrainian, English]);
     public const string Spanish = "es";
     public const string SpanishSpain = "es-ES";
     public const string CefrScale = "CEFR";

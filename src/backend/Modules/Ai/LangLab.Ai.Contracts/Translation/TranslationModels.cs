@@ -1,5 +1,15 @@
 namespace LangLab.Ai.Contracts;
 
+public static class TranslationOperations
+{
+    public const string Plain = "plain";
+    public const string Contextual = "contextual";
+    public const string Explain = "explain";
+}
+
+// Only Content supplies this scope after reading the published lesson.
+public sealed record LessonTranslationScope(Guid LessonId, int Version, Guid? RevisionId);
+
 public sealed record TranslateTextRequest(
     string SourceLanguage,
     string TargetLanguage,
@@ -7,7 +17,8 @@ public sealed record TranslateTextRequest(
     string? LevelCode = null,
     string? Context = null,
     string? InstructionLocale = null,
-    string? RequestId = null)
+    string? RequestId = null,
+    string Operation = TranslationOperations.Plain)
 {
     public static bool IsValidBatch(IReadOnlyList<TranslateTextRequest> requests) =>
         requests.Count is >= 1 and <= 50 && requests.All(item => item is not null);

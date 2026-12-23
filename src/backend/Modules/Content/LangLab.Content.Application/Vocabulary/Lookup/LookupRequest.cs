@@ -1,6 +1,7 @@
 namespace LangLab.Content.Application.Vocabulary.Lookup;
 
-public sealed record LookupRequest(string? Language, string? Term, string? Context, Guid? LessonId, string? Locale)
+public sealed record LookupRequest(string? Language, string? Term, string? Context, Guid? LessonId, string? Locale,
+    int? LessonVersion = null, bool UseAiContext = false)
 {
     public const string InvalidTermCode = "vocabulary.invalid_lookup_term";
 

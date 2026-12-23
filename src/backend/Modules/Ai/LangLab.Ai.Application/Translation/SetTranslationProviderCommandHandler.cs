@@ -9,8 +9,8 @@ public sealed class SetTranslationProviderCommandHandler(ITranslationAdministrat
     public async Task<CommandOutcome> HandleAsync(string name, TranslationProviderUpdate input, Guid actor, string traceId, CancellationToken ct)
     {
         if (TranslationAdminValidator.InvalidProvider(name, input)) return Invalid();
-        if (!endpoints.IsAllowed(name, input.Endpoint))
-            return (DomainFailure)ValidationFailure.ForField("endpoint", "Unsupported translation endpoint.");
+        if (!endpoints.IsAllowed(name, input.Endpoint, input.Region))
+            return (DomainFailure)ValidationFailure.ForField("endpoint", "Unsupported translation endpoint or region.");
         var result = await admin.UpdateProviderAsync(input, ct);
         if (result == ProviderUpdateResult.Missing) return Missing();
         if (result == ProviderUpdateResult.Conflict) return Conflict();

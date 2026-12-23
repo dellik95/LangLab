@@ -7,6 +7,7 @@ export interface WordContextMenuState {
   readonly targetLanguage: string;
   readonly contextSentence: string;
   readonly lessonId: string | null;
+  readonly lessonVersion?: number;
   readonly x: number;
   readonly y: number;
 }

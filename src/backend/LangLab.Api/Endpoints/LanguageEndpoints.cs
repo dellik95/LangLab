@@ -58,7 +58,7 @@ public static class LanguageEndpoints
                 OnboardingConstants.SuggestedInterests,
                 OnboardingConstants.AllowedDailyGoalPoints,
                 IdentityLimits.DefaultDailyGoalPoints,
-                [DefaultLocales.Ukrainian, DefaultLocales.English])))
+                DefaultLocales.InstructionLocales)))
             .WithName("GetLearningOptions")
             .WithTags(ApiTags.Languages)
             .AllowAnonymous();

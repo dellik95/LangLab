@@ -22,6 +22,8 @@ internal sealed class UserWordConfiguration : IEntityTypeConfiguration<UserWord>
             .HasMaxLength(ContentLimits.LanguageCodeMaxLength)
             .IsRequired();
         entity.Property(x => x.Lemma).HasMaxLength(VocabularyLimits.LemmaMaxLength).IsRequired();
+        entity.Property(x => x.NormalizedLemma).HasMaxLength(VocabularyLimits.LemmaMaxLength).UseCollation("Latin1_General_100_BIN2");
+        entity.Property(x => x.InstructionLocale).HasMaxLength(ContentLimits.LanguageCodeMaxLength);
         entity.Property(x => x.Translation).HasMaxLength(VocabularyLimits.TranslationMaxLength).IsRequired();
         entity.Property(x => x.Example).HasMaxLength(VocabularyLimits.ExampleMaxLength).IsRequired();
         entity.Property(x => x.Topic).HasMaxLength(VocabularyLimits.TopicMaxLength).IsRequired();
@@ -32,7 +34,8 @@ internal sealed class UserWordConfiguration : IEntityTypeConfiguration<UserWord>
         entity.Property(x => x.SourceId).HasMaxLength(VocabularyLimits.SourceIdMaxLength);
 
         entity.HasIndex(x => new { x.UserId, x.TargetLanguage, x.CreatedAtUtc });
-        entity.HasIndex(x => new { x.UserId, x.LexemeId })
+        entity.HasIndex(x => new { x.UserId, x.TargetLanguage, x.InstructionLocale, x.NormalizedLemma });
+        entity.HasIndex(x => new { x.UserId, x.LexemeId, x.InstructionLocale })
             .IsUnique()
             .HasFilter(IndexFilter);
 

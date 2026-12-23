@@ -79,6 +79,7 @@ public static partial class AiEndpoints
             CancellationToken ct)
         {
             var userId = httpContext.GetRequiredUserId();
+            httpContext.Response.Headers.CacheControl = "private, no-store";
             var headerIdempotencyKey = httpContext.Request.Headers[ApiHeaders.IdempotencyKey].FirstOrDefault();
             var effectiveRequest = string.IsNullOrWhiteSpace(request.RequestId) && !string.IsNullOrWhiteSpace(headerIdempotencyKey)
                 ? request with { RequestId = headerIdempotencyKey.Trim() }
@@ -104,6 +105,7 @@ public static partial class AiEndpoints
         group.MapPost(TranslationsRoute + "/batch", async (TranslateTextRequest[] inputs, IUserLearningContextReader context,
             ResolveTranslationBatchCommandHandler handler, HttpContext http, CancellationToken ct) =>
         {
+            http.Response.Headers.CacheControl = "private, no-store";
             if (!TranslateTextRequest.IsValidBatch(inputs)) return ApiOutcomeMapper.InvalidRequest(http, "Invalid translation batch.");
             var owner = http.GetRequiredUserId();
             if (inputs.Any(x => string.IsNullOrWhiteSpace(x.LevelCode)))
@@ -123,6 +125,7 @@ public static partial class AiEndpoints
             HttpContext httpContext,
             CancellationToken ct) =>
         {
+            httpContext.Response.Headers.CacheControl = "private, no-store";
             var history = await handler.HandleAsync(httpContext.GetRequiredUserId(), limit ?? 20, ct);
             return Results.Ok(history);
         })

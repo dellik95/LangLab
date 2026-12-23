@@ -23,6 +23,7 @@ internal sealed class TranslationEntryConfiguration : IEntityTypeConfiguration<T
         entity.Property(x => x.InstructionLocale).HasMaxLength(AiLimits.LanguageCodeMaxLength).IsRequired();
         entity.Property(x => x.LevelCode).HasMaxLength(AiLimits.LevelCodeMaxLength).IsRequired();
         entity.HasIndex(x => new { x.UserId, x.IdentityKey }).IsUnique();
+        entity.Property(x => x.Operation).HasMaxLength(32).IsUnicode(false);
         entity.Property(x => x.IdentityKey).HasMaxLength(DatabaseConfiguration.Sha256HexLength).IsUnicode(false);
         entity.Property(x => x.GenerationCostUsd).HasPrecision(GenerationCostUsdPrecision, GenerationCostUsdScale);
         entity.Property(x => x.Revision).IsConcurrencyToken();

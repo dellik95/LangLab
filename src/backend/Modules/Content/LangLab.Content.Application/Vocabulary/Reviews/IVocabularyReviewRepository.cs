@@ -5,7 +5,7 @@ namespace LangLab.Content.Application.Vocabulary.Reviews;
 
 public interface IVocabularyReviewRepository
 {
-    Task<IReadOnlyList<UserWord>> GetUserWordsAsync(Guid userId, LanguageCode targetLanguage, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<UserWord>> GetUserWordsAsync(Guid userId, LanguageCode targetLanguage, string locale, CancellationToken cancellationToken = default);
     Task<UserWord?> FindUserWordByIdAsync(Guid userWordId, CancellationToken cancellationToken = default);
     Task<WordReviewEvent?> FindReviewEventByRequestIdAsync(Guid userId, string requestId, CancellationToken cancellationToken = default);
     Task AddReviewEventAsync(WordReviewEvent reviewEvent, CancellationToken cancellationToken = default);

@@ -1,5 +1,6 @@
 using LangLab.Ai.Application.Translation;
 using LangLab.Ai.Contracts;
+using LangLab.Ai.Domain.Constants;
 using LangLab.Api.Constants;
 using LangLab.Api.Http;
 using LangLab.Identity.Contracts;
@@ -30,7 +31,8 @@ public static class TranslationAdministration
             HttpContext http, CancellationToken ct) => (await handler.HandleAsync(name, input, http.GetRequiredUserId(), ApiOutcomeMapper.ResolveTraceId(http), ct)).ToHttpResult(http, Results.NoContent));
         group.MapPost("/providers/{name}/test", async (string name, HttpContext http, TranslationGeneration generator, CancellationToken ct) =>
         {
-            var request = new TranslateTextRequest("en", "es", "Good morning", "A1", "", "en", Guid.NewGuid().ToString("N"));
+            var request = new TranslateTextRequest("en", "es", "Good morning", InstructionLocale: "en",
+                Operation: name == TranslationProviderNames.Ai ? TranslationOperations.Explain : TranslationOperations.Plain);
             var result = await generator.GenerateAsync(http.GetRequiredUserId(), request, ApiOutcomeMapper.ResolveTraceId(http), name, ct);
             return result.ToHttpResult(http, _ => Results.Ok(new { connected = true }));
         });

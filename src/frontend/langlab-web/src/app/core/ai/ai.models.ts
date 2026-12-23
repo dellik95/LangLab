@@ -1,6 +1,7 @@
 export type TranslationLangCode = string;
 
 export interface TranslateTextRequest {
+  readonly operation?: 'plain' | 'contextual' | 'explain';
   readonly sourceLanguage: TranslationLangCode;
   readonly targetLanguage: TranslationLangCode;
   readonly text: string;

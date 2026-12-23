@@ -27,6 +27,7 @@ export class WordMenuPanel {
   readonly speak = output<void>();
   readonly copy = output<void>();
   readonly add = output<void>();
+  readonly toggleContext = output<void>();
 
   protected readonly position = computed(() => {
     const m = this.view().menu;

@@ -23,6 +23,8 @@ export class TranslatorWorkspaceCard {
   readonly savingWord = input(false);
   readonly savedMainPhrase = input(false);
 
+  readonly canExplain = input(false);
+  readonly explanationRequested = output<void>();
   readonly translateRequested = output<void>();
   readonly swapRequested = output<void>();
   readonly saveMainPhraseRequested = output<void>();

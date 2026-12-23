@@ -34,6 +34,28 @@ public sealed class VocabularyAndLearningPathTests
     }
 
     [Fact]
+    public async Task Dictionary_and_review_queue_use_the_selected_locale_for_the_same_lexeme()
+    {
+        var user = Guid.NewGuid();
+        var repo = new InMemoryVocabularyRepo([]);
+        var catalog = new CreateAdminLexemeCommandHandler(repo, LanguageNormalizerRegistry.CreateDefault());
+        var lexeme = Assert.IsType<AdminLexemeDto>((await catalog.HandleAsync(
+            new CreateAdminLexemeRequest("es", "ciudad", "noun", "A1", "місто", "city"))).Value);
+        var save = new SaveWordCommandHandler(repo);
+        var list = new GetDictionaryQueryHandler(repo);
+        var queue = new GetDueReviewsQueryHandler(repo);
+        foreach (var locale in new[] { "uk", "en", "uk" })
+        {
+            var word = Assert.IsType<UserWordDto>((await save.HandleAsync(user, new(LexemeId: lexeme.Id), "es", locale)).Value);
+            var expected = locale == "uk" ? "місто" : "city";
+            Assert.Equal(expected, word.Translation);
+            Assert.Equal(expected, Assert.Single((await list.HandleAsync(user, "es", locale)).Items).Translation);
+            Assert.Equal(expected, Assert.Single((await queue.HandleAsync(user, "es", locale)).Cards).Translation);
+        }
+        Assert.Equal(2, repo.UserWords.Count);
+    }
+
+    [Fact]
     public async Task VocabularyAndFsrs5_ExcludesFutureCardsIsIdempotentAndEnforcesOwnership()
     {
         var userA = Guid.CreateVersion7();
@@ -74,7 +96,7 @@ public sealed class VocabularyAndLearningPathTests
         Assert.IsType<ForbiddenFailure>(forbiddenDelete.Value);
 
         // Due queue contains word1 right now
-        var dueBefore = await getDueReviewsQuery.HandleAsync(userA, "es");
+        var dueBefore = await getDueReviewsQuery.HandleAsync(userA, "es", "uk");
         Assert.Single(dueBefore.Cards);
 
         var missingRequestId = await rateCardCommand.HandleAsync(userA, word1.Id, new RateReviewCardRequest(" ", SrsRating.Easy));
@@ -95,7 +117,7 @@ public sealed class VocabularyAndLearningPathTests
         Assert.Equal(SrsRating.Easy, ratedDup.Rating);
 
         // Future DueAt card no longer appears in today's due queue
-        var dueAfter = await getDueReviewsQuery.HandleAsync(userA, "es");
+        var dueAfter = await getDueReviewsQuery.HandleAsync(userA, "es", "uk");
         Assert.Empty(dueAfter.Cards);
 
         // Complete SRS session -> awards +10 XP idempotently
@@ -194,12 +216,12 @@ public sealed class VocabularyAndLearningPathTests
             Task.FromResult<IReadOnlyDictionary<Guid, int>>(new Dictionary<Guid, int>());
         public Task ReplaceLessonLexemesAsync(Guid lessonId, IReadOnlyList<(Guid LexemeId, string ContextExample)> items, CancellationToken ct = default) => Task.CompletedTask;
 
-        public Task<IReadOnlyList<UserWord>> GetUserWordsAsync(Guid userId, LanguageCode lang, CancellationToken ct = default) =>
-            Task.FromResult<IReadOnlyList<UserWord>>(UserWords.Where(w => w.UserId == userId && w.TargetLanguage == lang).ToList());
+        public Task<IReadOnlyList<UserWord>> GetUserWordsAsync(Guid userId, LanguageCode lang, string locale, CancellationToken ct = default) =>
+            Task.FromResult<IReadOnlyList<UserWord>>(UserWords.Where(w => w.UserId == userId && w.TargetLanguage == lang && w.InstructionLocale == locale).ToList());
         public Task<UserWord?> FindUserWordByIdAsync(Guid id, CancellationToken ct = default) =>
             Task.FromResult(UserWords.SingleOrDefault(w => w.Id == id));
-        public Task<UserWord?> FindUserWordByLexemeAsync(Guid userId, Guid lexemeId, CancellationToken ct = default) =>
-            Task.FromResult(UserWords.SingleOrDefault(w => w.UserId == userId && w.LexemeId == lexemeId));
+        public Task<UserWord?> FindUserWordByLexemeAsync(Guid userId, Guid lexemeId, string locale, CancellationToken ct = default) =>
+            Task.FromResult(UserWords.SingleOrDefault(w => w.UserId == userId && w.LexemeId == lexemeId && w.InstructionLocale == locale));
         public Task AddUserWordAsync(UserWord word, CancellationToken ct = default) { UserWords.Add(word); return Task.CompletedTask; }
         public Task RemoveUserWordAsync(UserWord word, CancellationToken ct = default) { UserWords.Remove(word); return Task.CompletedTask; }
         public Task<WordReviewEvent?> FindReviewEventByRequestIdAsync(Guid userId, string requestId, CancellationToken ct = default) =>

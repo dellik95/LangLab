@@ -2,7 +2,7 @@ import { newActionId } from '../../core/api/action-id';
 import { aiContext } from './ai-tool';
 import { AiUsageApi } from '../../core/ai/ai-usage-api.service';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { SessionStore } from '../../core/session/session.store';
+import { ENTITLEMENT_KEYS, SessionStore } from '../../core/session/session.store';
 import { Component, computed, inject, linkedSignal, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -50,6 +50,7 @@ export class AiTranslatorPage implements OnInit {
 
   private readonly learningLanguage = computed(() => this.session.learningContext()?.language ?? '');
   private readonly context = aiContext(this.learningLanguage);
+  protected readonly canExplain = computed(() => this.session.hasEntitlement(ENTITLEMENT_KEYS.aiTranslator));
   protected readonly activeTab = signal<string>('translator');
   protected readonly sourceLanguage = linkedSignal<TranslationLangCode>(() => this.context.key().locale);
   protected readonly targetLanguage = linkedSignal<TranslationLangCode>(() => this.context.key().language);
@@ -163,7 +164,8 @@ export class AiTranslatorPage implements OnInit {
     this.retryAfterSeconds.set(null);
   }
 
-  protected async onTranslate(): Promise<void> {
+  protected async onTranslate(operation: 'plain' | 'explain' = 'plain'): Promise<void> {
+    if (operation === 'explain' && !this.canExplain()) return;
     const text = this.sourceText().trim();
     if (!text || this.translating()) {
       return;
@@ -187,6 +189,7 @@ export class AiTranslatorPage implements OnInit {
       // CEFR level is resolved automatically on the server from the learner's active language profile
       const response = await firstValueFrom(
         this.aiApi.translate({
+          operation,
           sourceLanguage: this.sourceLanguage(),
           targetLanguage: this.targetLanguage(),
           text,
@@ -224,14 +227,17 @@ export class AiTranslatorPage implements OnInit {
 
     const language = this.learningLanguage();
     if (!language || (language !== res.targetLanguage && language !== res.sourceLanguage)) return;
-    const term = res.targetLanguage === language ? res.translation : res.sourceText;
-    const translatedGloss = res.targetLanguage === this.learningLanguage() ? res.sourceText : res.translation;
+    // The chosen pair may differ from the UI locale, including when reopening history.
+    const learningTarget = res.targetLanguage === language;
+    const term = learningTarget ? res.translation : res.sourceText;
+    const translatedGloss = learningTarget ? res.sourceText : res.translation;
+    const glossLocale = learningTarget ? res.sourceLanguage : res.targetLanguage;
 
     this.savingWord.set(true);
     try {
       await firstValueFrom(
         this.vocabApi.saveWord({
-          targetLanguage: this.learningLanguage(),
+          targetLanguage: language,
           lemma: term.slice(0, 120),
           translation: translatedGloss.slice(0, 200),
           example: res.examples[0] ?? term.slice(0, 240),
@@ -240,12 +246,13 @@ export class AiTranslatorPage implements OnInit {
           partOfSpeech: 'phrase',
           sourceType: 'AiTranslator',
           sourceId: res.entryId,
-        }),
+        }, glossLocale),
       );
+      if (this.result() !== res) return;
       this.savedMainPhrase.set(true);
       this.infoBanner.set(this.i18n.translate('ai.savedToVocabNotice'));
     } catch {
-      this.errorMessage.set(this.i18n.translate('common.errorGeneric'));
+      if (this.result() === res) this.errorMessage.set(this.i18n.translate('common.errorGeneric'));
     } finally {
       this.savingWord.set(false);
     }
@@ -267,14 +274,15 @@ export class AiTranslatorPage implements OnInit {
           partOfSpeech: 'phrase',
           sourceType: 'AiTranslator',
           sourceId: res.entryId,
-        }),
+        }, res.instructionLocale),
       );
+      if (this.result() !== res) return;
       const next = new Set(this.savedExpressions());
       next.add(expr.expression);
       this.savedExpressions.set(next);
       this.infoBanner.set(this.i18n.translate('ai.savedToVocabNotice'));
     } catch {
-      this.errorMessage.set(this.i18n.translate('common.errorGeneric'));
+      if (this.result() === res) this.errorMessage.set(this.i18n.translate('common.errorGeneric'));
     }
   }
 
