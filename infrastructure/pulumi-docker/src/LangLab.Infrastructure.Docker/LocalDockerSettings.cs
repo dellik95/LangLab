@@ -15,12 +15,8 @@ internal sealed class LocalDockerSettings
     internal int MailpitSmtpPort { get; } = Port("LANGLAB_MAILPIT_SMTP_PORT", 1025);
     internal int MailpitUiPort { get; } = Port("LANGLAB_MAILPIT_UI_PORT", 8025);
     internal int TtsPort { get; } = Port("LANGLAB_TTS_PORT", 5055);
-    internal int OllamaPort { get; } = Port("LANGLAB_OLLAMA_PORT", 11434);
     internal int AppPort { get; } = Port("LANGLAB_API_PORT", 5080);
-    internal string OllamaChatModel => Read("LANGLAB_OLLAMA_CHAT_MODEL") ?? "hf.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M";
-    internal string OllamaEmbeddingModel => Read("LANGLAB_OLLAMA_EMBEDDING_MODEL") ?? "hf.co/nomic-ai/nomic-embed-text-v1.5-GGUF:Q4_K_M";
     internal string TtsPreloadVoices => Read("LANGLAB_TTS_PRELOAD_VOICES") ?? "es_ES-davefx-medium es_ES-sharvard-medium";
-    internal string OllamaThreads => Read("LANGLAB_OLLAMA_NUM_THREAD") ?? "6";
     internal Output<string> SqlSaPassword => config.RequireSecret("sqlSaPassword");
     internal Output<string> JwtSigningKey => config.RequireSecret("jwtSigningKey");
     internal Output<string> TtsApiKey => config.RequireSecret("ttsApiKey");
