@@ -19,9 +19,10 @@ public sealed class TranslationOptions : ITranslationExecutionOptions
 
 public sealed class AzureTranslationOptions
 {
+    public const string DefaultEuRegion = "westeurope";
     public string[] Directions { get; set; } = [];
     public string? Key { get; set; }
-    public string? Region { get; set; }
+    public string? Region { get; set; } = DefaultEuRegion;
 }
 
 public sealed class GoogleTranslationOptions
