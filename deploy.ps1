@@ -50,7 +50,6 @@ function Resolve-LocalImages {
         MAILPIT = 'axllent/mailpit:latest'
         TTS = 'kamilkrawiec/piper-openai-tts:latest'
         CURL = 'curlimages/curl:8.12.1'
-        OLLAMA = 'ollama/ollama:latest'
     }
     if ($env:LANGLAB_STRIPE_LISTENER -eq 'true') {
         if ($env:Billing__Provider -ne 'Stripe') { throw 'The listener requires Billing__Provider=Stripe.' }
@@ -84,7 +83,7 @@ function Assert-StorageAvailable {
         }
     }
     if (!$env:LANGLAB_EXISTING_VOLUME_PREFIX) { return }
-    foreach ($suffix in 'sql-data','redis-data','speech-blobs','tts-models','ollama-models') {
+    foreach ($suffix in 'sql-data','redis-data','speech-blobs','tts-models') {
         $name = "$env:LANGLAB_EXISTING_VOLUME_PREFIX-$suffix"
         docker volume inspect $name | Out-Null
         $users = docker ps --filter "volume=$name" --format '{{.Names}}'

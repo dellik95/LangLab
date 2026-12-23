@@ -55,26 +55,11 @@ internal sealed class LocalDockerInfrastructure
             Envs = { settings.TtsApiKey.Apply(k => $"API_KEY={k}") },
             Healthcheck = Health("CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/healthz')")
         });
-        var ollama = Service("ollama", new ContainerArgs
-        {
-            Image = Image("OLLAMA"), Ports = { Port(11434, settings.OllamaPort) },
-            Volumes = { Storage("ollama-models", "/root/.ollama") },
-            Envs = { "OLLAMA_KEEP_ALIVE=30m" }, Healthcheck = Health("CMD", "ollama", "list")
-        });
         var voices = Job("tts-init", new ContainerArgs
         {
             Image = Image("CURL"), Entrypoints = { "/bin/sh", "-ec" }, Command = { PreloadVoices.ReplaceLineEndings("\n") },
             Envs = { settings.TtsApiKey.Apply(k => $"TTS_API_KEY={k}"), $"TTS_VOICES={settings.TtsPreloadVoices}" }
         }, tts);
-        var models = Job("ollama-init", new ContainerArgs
-        {
-            Image = Image("OLLAMA"), Entrypoints = { "/bin/sh", "-ec" }, Command = { PrepareModels.ReplaceLineEndings("\n") },
-            Envs =
-            {
-                "OLLAMA_HOST=http://ollama:11434", $"CHAT_MODEL={settings.OllamaChatModel}",
-                $"EMBED_MODEL={settings.OllamaEmbeddingModel}", $"NUM_THREAD={settings.OllamaThreads}"
-            }
-        }, ollama);
 
         var database = settings.SqlSaPassword.Apply(p =>
             $"ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=LangLab;User Id=sa;Password={p};TrustServerCertificate=True;Encrypt=False;");
@@ -97,7 +82,7 @@ internal sealed class LocalDockerInfrastructure
             }, redis)
             : migrated;
 
-        var dependencies = new List<Resource> { sql, redis, blobs, mail, tts, ollama };
+        var dependencies = new List<Resource> { sql, redis, blobs, mail, tts };
         if (settings.SpeechAnalysis)
         {
             dependencies.Add(Service("speech-analysis", new ContainerArgs
@@ -114,7 +99,7 @@ internal sealed class LocalDockerInfrastructure
 
         var app = Service("app", new ContainerArgs
         {
-            Image = Output.Tuple(prepared, voices, models).Apply(_ => Image("APP")),
+            Image = Output.Tuple(prepared, voices).Apply(_ => Image("APP")),
             Envs = ApplicationEnvironment(database),
             Uploads = settings.ServiceSecrets(),
             Ports = { Port(8080, settings.AppPort) },
@@ -162,7 +147,7 @@ internal sealed class LocalDockerInfrastructure
             $"Speech__PublicBlobBaseUrl=http://127.0.0.1:{settings.AzuritePort}",
             $"AI__Provider={settings.ChatProvider}",
             $"AI__EmbeddingProvider={settings.EmbeddingProvider}",
-            $"AI__Ollama__Endpoint={LocalDockerSettings.Read("AI__Ollama__Endpoint") ?? "http://ollama:11434/v1"}",
+            $"AI__Ollama__Endpoint={ResolveOllamaEndpoint()}",
             $"Knowledge__Provider={LocalDockerSettings.Read("Knowledge__Provider") ?? "InMemory"}",
             $"Billing__Provider={LocalDockerSettings.Read("Billing__Provider") ?? "Disabled"}"
         };
@@ -186,6 +171,24 @@ internal sealed class LocalDockerInfrastructure
         foreach (var key in optional)
             if (LocalDockerSettings.Read(key) is { } value) env.Add($"{key}={value}");
         return env;
+    }
+
+    private static string ResolveOllamaEndpoint()
+    {
+        var configured = LocalDockerSettings.Read("AI__Ollama__Endpoint");
+        if (string.IsNullOrWhiteSpace(configured))
+        {
+            return "http://host.docker.internal:11434/v1";
+        }
+
+        if (Uri.TryCreate(configured, UriKind.Absolute, out var uri) &&
+            (uri.Host.Equals("localhost", StringComparison.OrdinalIgnoreCase) || uri.Host == "127.0.0.1"))
+        {
+            var builder = new UriBuilder(uri) { Host = "host.docker.internal" };
+            return builder.Uri.ToString().TrimEnd('/');
+        }
+
+        return configured;
     }
 
     private static string Image(string key) => LocalDockerSettings.Required($"LANGLAB_IMAGE_{key}");
@@ -252,15 +255,5 @@ internal sealed class LocalDockerInfrastructure
             -H "Content-Type: application/json" \
             -d "{\"model\":\"$voice\",\"voice\":\"$voice\",\"input\":\"Hola\",\"response_format\":\"mp3\"}" -o /dev/null
         done
-        """;
-
-    private const string PrepareModels = """
-        prepare() {
-          ollama show "$1" >/dev/null 2>&1 || ollama pull "$1"
-          printf "FROM %s\nPARAMETER num_thread %s\n" "$1" "$NUM_THREAD" > /tmp/Modelfile
-          ollama create "$2" -f /tmp/Modelfile
-        }
-        prepare "$CHAT_MODEL" langlab-chat
-        prepare "$EMBED_MODEL" langlab-embed
         """;
 }
