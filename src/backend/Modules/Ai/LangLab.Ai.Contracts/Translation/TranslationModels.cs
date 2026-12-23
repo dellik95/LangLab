@@ -5,6 +5,14 @@ public static class TranslationOperations
     public const string Plain = "plain";
     public const string Contextual = "contextual";
     public const string Explain = "explain";
+    public const string AdminProbe = "admin_probe";
+}
+
+public static class TranslationQualityStatuses
+{
+    public const string Verified = "verified";
+    public const string Uncertain = "uncertain";
+    public const string Rejected = "rejected";
 }
 
 // Only Content supplies this scope after reading the published lesson.
@@ -53,7 +61,11 @@ public sealed record TranslationResultDto(
     string TraceId,
     bool FromIdempotentCache,
     DateTimeOffset CreatedAtUtc,
-    string Provider);
+    string Provider,
+    string Operation = TranslationOperations.Plain,
+    bool IsFallback = false,
+    string QualityStatus = TranslationQualityStatuses.Verified,
+    string? ExplanationUnavailableReason = null);
 
 public sealed record TranslationHistoryItemDto(
     Guid Id,

@@ -4,14 +4,19 @@ using LangLab.Ai.Contracts;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Entities;
 using LangLab.Identity.Contracts.Authorization;
+using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 
 namespace LangLab.Ai.Application.Translation;
 
-public sealed class AiTranslationProvider(IAgentRunner agentRunner, IEntitlementChecker entitlements) : ITranslationProvider
+public sealed class AiTranslationProvider(
+    IAgentRunner agentRunner,
+    IEntitlementChecker entitlements,
+    IClock? clock = null) : ITranslationProvider
 {
     public string Name => TranslationProviderNames.Ai;
+    public TranslationProviderLimits Limits { get; } = new(1, AiLimits.TranslationTextMaxLength, TranslationUnitTypes.Utf16Chars);
 
     public bool IsReady(TranslationProviderSettings settings) =>
         string.IsNullOrEmpty(settings.Endpoint) && string.IsNullOrEmpty(settings.Region);
@@ -20,19 +25,32 @@ public sealed class AiTranslationProvider(IAgentRunner agentRunner, IEntitlement
         input.Operation is TranslationOperations.Contextual or TranslationOperations.Explain;
 
     public async Task<IReadOnlyList<Outcome<AgentRunResult<TranslationAgentOutput>>>> GenerateBatchAsync(
-        Guid userId, IReadOnlyList<PreparedTranslation> inputs, string traceId, TranslationProviderSettings settings, CancellationToken ct)
+        Guid userId, IReadOnlyList<PreparedTranslation> inputs, string traceId, TranslationProviderSettings settings,
+        CancellationToken ct, TranslationExecutionContext? context = null)
     {
         var results = new List<Outcome<AgentRunResult<TranslationAgentOutput>>>();
         foreach (var input in inputs)
         {
             ct.ThrowIfCancellationRequested();
-            results.Add(await GenerateAsync(userId, input, traceId, ct));
+            if (context is not null && clock is not null && clock.UtcNow >= context.DeadlineUtc)
+            {
+                results.Add((DomainFailure)new UnexpectedFailure(AiErrorCodes.ProviderTimeout, "AI translation deadline exceeded."));
+                continue;
+            }
+
+            using var linked = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            if (context is not null && clock is not null)
+            {
+                var remaining = context.DeadlineUtc - clock.UtcNow;
+                if (remaining > TimeSpan.Zero) linked.CancelAfter(remaining);
+            }
+            results.Add(await GenerateAsync(userId, input, traceId, context?.IsAdminProbe == true, linked.Token));
         }
         return results;
     }
 
     private async Task<Outcome<AgentRunResult<TranslationAgentOutput>>> GenerateAsync(
-        Guid userId, PreparedTranslation input, string correlationId, CancellationToken cancellationToken)
+        Guid userId, PreparedTranslation input, string correlationId, bool isAdminProbe, CancellationToken cancellationToken)
     {
         var access = await entitlements.CheckAsync(userId, EntitlementKeys.AiTranslator, cancellationToken);
         if (!access.IsAllowed)
@@ -44,7 +62,16 @@ public sealed class AiTranslationProvider(IAgentRunner agentRunner, IEntitlement
         var instructionLocale = request.InstructionLocale!;
         var levelCode = request.LevelCode!;
         var text = request.Text;
-        var requestId = Guid.NewGuid().ToString("N");
+        // Stable idempotency key per logical command/retry so a retried AI translation does not double-charge.
+        var requestId = isAdminProbe
+            ? Guid.NewGuid().ToString("N")
+            : (!string.IsNullOrWhiteSpace(request.RequestId)
+                ? $"tr:{request.RequestId}"
+                : TranslationIdentity.Create("ai-run", userId.ToString("N"), request.Operation, sourceLang, targetLang,
+                    instructionLocale, levelCode, text, request.Context ?? ""));
+        if (requestId.Length > AiLimits.RequestIdMaxLength)
+            requestId = TranslationIdentity.Create(requestId);
+
         var metadata = $"Direction: {sourceLang} -> {targetLang}. " +
             $"Translate from {LanguageName(sourceLang)} into {LanguageName(targetLang)}. " +
             $"The translation field must contain only the natural equivalent in {LanguageName(targetLang)}. " +

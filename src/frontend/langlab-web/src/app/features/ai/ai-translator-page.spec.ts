@@ -174,4 +174,72 @@ describe('AiTranslatorPage', () => {
     expect(textarea.value).toBe('Збережений текст');
     expect(fixture.nativeElement.textContent as string).toContain('45');
   });
+
+  it('discards stale in-flight translation responses when the learner edits text and renders fallback/partial badges', async () => {
+    const pending = new (await import('rxjs')).Subject<TranslationResultDto>();
+    const quotaWithChars: AiQuotaSummaryDto = {
+      ...sampleQuota,
+      monthlyTranslationCharacterLimit: 50000,
+      usedTranslationCharacters: 2500,
+      remainingTranslationCharacters: 47500,
+      translationResetsAtUtc: '2027-01-01T00:00:00Z',
+    };
+    const aiStub = {
+      getQuota: () => of(quotaWithChars),
+      getHistory: () => of([]),
+      translate: () => pending.asObservable(),
+    };
+
+    TestBed.configureTestingModule({
+      imports: [AiTranslatorPage],
+      providers: [
+        provideRouter([]),
+        { provide: TranslationApi, useValue: aiStub },
+        { provide: AiUsageApi, useValue: aiStub },
+        { provide: VocabularyApiService, useValue: {} },
+      ],
+    });
+
+    const fixture = TestBed.createComponent(AiTranslatorPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent as string).toContain('47.5k');
+
+    const textarea = fixture.nativeElement.querySelector('textarea') as HTMLTextAreaElement;
+    textarea.value = 'Перший запит';
+    textarea.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    const translateBtn = fixture.nativeElement.querySelector('ll-button button') as HTMLButtonElement;
+    translateBtn.click();
+    fixture.detectChanges();
+
+    // User changes input while the first request is still in flight
+    textarea.value = 'Новий текст';
+    textarea.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    pending.next(sampleResult);
+    pending.complete();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    // Stale response must NOT be published
+    expect(fixture.componentInstance['result']()).toBeNull();
+
+    // Setting a degraded/fallback result displays status badges cleanly
+    fixture.componentInstance['result'].set({
+      ...sampleResult,
+      isFallback: true,
+      qualityStatus: 'uncertain',
+      explanationUnavailableReason: 'ai.provider_unavailable',
+    });
+    fixture.detectChanges();
+    const text = fixture.nativeElement.textContent as string;
+    expect(text).toContain('Резервний маршрут');
+    expect(text).toContain('Потребує перевірки');
+    expect(text).toContain('AI-пояснення тимчасово недоступне');
+  });
 });

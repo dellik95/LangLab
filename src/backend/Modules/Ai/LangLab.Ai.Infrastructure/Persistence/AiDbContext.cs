@@ -16,6 +16,7 @@ public sealed class AiDbContext(DbContextOptions<AiDbContext> options) : DbConte
     public DbSet<UsageReservation> UsageReservations => Set<UsageReservation>();
     public DbSet<AiExecutionLog> AiExecutionLogs => Set<AiExecutionLog>();
     public DbSet<TranslationEntry> TranslationEntries => Set<TranslationEntry>();
+    public DbSet<TranslationAdmissionState> TranslationAdmissionStates => Set<TranslationAdmissionState>();
     public DbSet<AiSafetyReport> AiSafetyReports => Set<AiSafetyReport>();
     public DbSet<AiConversation> AiConversations => Set<AiConversation>();
     public DbSet<AiMessage> AiMessages => Set<AiMessage>();
@@ -43,6 +44,7 @@ public sealed class AiDbContext(DbContextOptions<AiDbContext> options) : DbConte
         modelBuilder.ApplyConfiguration(new TranslationAttemptConfiguration());
         modelBuilder.ApplyConfiguration(new TranslationGenerationConfiguration());
         modelBuilder.ApplyConfiguration(new TranslationProviderSettingsConfiguration());
+        modelBuilder.ApplyConfiguration(new TranslationAdmissionStateConfiguration());
         modelBuilder.ApplyConfiguration(new TranslationEntryConfiguration());
         modelBuilder.ApplyConfiguration(new AiSafetyReportConfiguration());
         modelBuilder.ApplyConfiguration(new AiConversationConfiguration());

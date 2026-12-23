@@ -54,8 +54,9 @@ public sealed partial class TranslationResolutionTests(Xunit.Abstractions.ITestO
                     translations = inputs.GetProperty("contents").EnumerateArray().Select(x => new { translatedText = "Google " + x.GetString() }) }) };
             }
             if (!AzureAvailable) return new HttpResponseMessage(HttpStatusCode.TooManyRequests);
+            var prefix = message.RequestUri!.Query.Contains("to=uk", StringComparison.OrdinalIgnoreCase) ? "УКР " : "ES ";
             return new HttpResponseMessage(HttpStatusCode.OK) { Content = JsonContent.Create(inputs.EnumerateArray().Select(x =>
-                new { translations = new[] { new { text = x.GetProperty("text").GetString() == EmptyAzureResultFor ? "" : "ES " + x.GetProperty("text").GetString() } } })) };
+                new { translations = new[] { new { text = x.GetProperty("text").GetString() == EmptyAzureResultFor ? "" : prefix + x.GetProperty("text").GetString() } } })) };
         }
     }
 
@@ -515,5 +516,88 @@ public sealed partial class TranslationResolutionTests(Xunit.Abstractions.ITestO
         }
         Assert.Equal(2, await identity.AuditEntries.CountAsync(x => x.Action == LangLab.Identity.Domain.Enums.AuditAction.TranslationChangeCommitted));
         Assert.Equal(2, await identity.ProcessedMessages.CountAsync(x => x.HandlerName == "TranslationChangeAudit"));
+    }
+
+    [Fact]
+    public async Task Quota_endpoint_reports_translation_characters_cache_hit_survives_exhaustion_and_requestId_conflict_returns_409()
+    {
+        await using var app = CreateApp().WithWebHostBuilder(b => b.UseSetting("Billing:MonthlyTranslationCharacters:free", "20"));
+        using var student = await LoginAsync(app, "student");
+
+        var firstReq = new TranslateTextRequest("en", "es", "good morning", "A1", RequestId: "fixed-key-1");
+        var first = await TranslateAsync(student, firstReq);
+        Assert.Equal("plain", first.Operation);
+        Assert.False(first.IsFallback);
+
+        var quota = await student.GetFromJsonAsync<AiQuotaSummaryDto>("/api/ai/quota?agentKey=translator");
+        Assert.NotNull(quota);
+        Assert.Equal(20, quota!.MonthlyTranslationCharacterLimit);
+        Assert.Equal("good morning".Length, quota.UsedTranslationCharacters);
+        Assert.Equal(20 - "good morning".Length, quota.RemainingTranslationCharacters);
+        Assert.NotNull(quota.TranslationResetsAtUtc);
+
+        // Same RequestId with a DIFFERENT payload must return 409 Conflict without calling the cloud provider
+        var callsBeforeConflict = cloud.Calls;
+        using var conflict = await student.PostAsJsonAsync(Route, firstReq with { Text = "different" });
+        Assert.Equal(HttpStatusCode.Conflict, conflict.StatusCode);
+        Assert.Equal(callsBeforeConflict, cloud.Calls);
+
+        // Exceed remaining quota with a new text -> 429 with Retry-After, while cached text still hits without error
+        using var exhausted = await student.PostAsJsonAsync(Route, new TranslateTextRequest("en", "es", "exceeding quota text", "A1"));
+        Assert.Equal(HttpStatusCode.TooManyRequests, exhausted.StatusCode);
+        Assert.True(exhausted.Headers.Contains("Retry-After"));
+
+        var cached = await TranslateAsync(student, firstReq);
+        Assert.Equal(first.EntryId, cached.EntryId);
+        Assert.True(cached.FromIdempotentCache);
+        Assert.Equal(callsBeforeConflict, cloud.Calls);
+    }
+
+    [Fact]
+    public async Task Route_preview_runs_without_external_calls_live_traffic_never_conflicts_with_policy_edits_and_rollback_restores_settings()
+    {
+        cloud.GoogleAvailable = true;
+        await using var app = CreateApp();
+        using var admin = await LoginAsync(app, "admin");
+        using var student = await LoginAsync(app, "student");
+
+        // 1. Route preview executes zero external calls and orders eligible candidates
+        using var previewResp = await admin.PostAsJsonAsync(Admin + "/route-preview",
+            new { sourceLanguage = "es", targetLanguage = "uk", operation = "plain", isGuest = false });
+        previewResp.EnsureSuccessStatusCode();
+        var preview = await previewResp.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.Equal("Azure", preview.GetProperty("selectedPrimary").GetString());
+        Assert.Equal(0, cloud.Calls);
+
+        // 2. Load Azure policy settings, then run live translations (advancing TranslationAdmissionState)
+        var settings = (await admin.GetFromJsonAsync<List<System.Text.Json.Nodes.JsonObject>>(Admin + "/providers"))!;
+        var azure = settings.Single(x => x["name"]!.GetValue<string>() == "Azure");
+        var initialTimeout = azure["timeoutSeconds"]!.GetValue<int>();
+
+        _ = await TranslateAsync(student, new TranslateTextRequest("en", "es", "policy test phrase", "A1"));
+        Assert.Equal(1, cloud.Calls);
+
+        // 3. Policy save still succeeds despite live traffic advancing admission state (no spurious 409)
+        azure["original"] = azure.DeepClone();
+        azure["timeoutSeconds"] = initialTimeout + 5;
+        (await admin.PutAsJsonAsync(Admin + "/providers/Azure", azure)).EnsureSuccessStatusCode();
+
+        // 4. Stale second editor receives 409 Conflict
+        using var staleSave = await admin.PutAsJsonAsync(Admin + "/providers/Azure", azure);
+        Assert.Equal(HttpStatusCode.Conflict, staleSave.StatusCode);
+
+        // 5. History records the previous revision and rollback restores it
+        var updatedList = (await admin.GetFromJsonAsync<List<System.Text.Json.Nodes.JsonObject>>(Admin + "/providers"))!;
+        var currentPolicyRev = updatedList.Single(x => x["name"]!.GetValue<string>() == "Azure")["policyRevision"]!.GetValue<Guid>();
+        var history = await admin.GetFromJsonAsync<JsonElement>(Admin + "/providers/Azure/history");
+        Assert.True(history.GetArrayLength() >= 1);
+        var targetRev = history[0].GetProperty("revision").GetGuid();
+
+        using var rollback = await admin.PostAsJsonAsync(Admin + "/providers/Azure/rollback",
+            new { policyRevision = currentPolicyRev, targetRevision = targetRev });
+        rollback.EnsureSuccessStatusCode();
+
+        var afterRollback = (await admin.GetFromJsonAsync<List<System.Text.Json.Nodes.JsonObject>>(Admin + "/providers"))!;
+        Assert.Equal(initialTimeout, afterRollback.Single(x => x["name"]!.GetValue<string>() == "Azure")["timeoutSeconds"]!.GetValue<int>());
     }
 }

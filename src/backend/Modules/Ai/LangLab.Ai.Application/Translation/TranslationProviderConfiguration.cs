@@ -18,6 +18,8 @@ public record TranslationProviderConfiguration
     public string Region { get; init; } = "";
     public long MonthlyCharacterLimit { get; init; }
     public decimal PricePerMillion { get; init; }
+    public Guid PolicyRevision { get; init; }
+    public DateTimeOffset? UpdatedAtUtc { get; init; }
 
     public static TranslationProviderConfiguration From(TranslationProviderSettings settings) => new()
     {
@@ -34,8 +36,18 @@ public record TranslationProviderConfiguration
         Languages = settings.Languages,
         Region = settings.Region,
         MonthlyCharacterLimit = settings.MonthlyCharacterLimit,
-        PricePerMillion = settings.PricePerMillion
+        PricePerMillion = settings.PricePerMillion,
+        PolicyRevision = settings.PolicyRevision,
+        UpdatedAtUtc = settings.UpdatedAtUtc
     };
+
+    public bool SettingsEqual(TranslationProviderConfiguration other) =>
+        Name == other.Name && Enabled == other.Enabled && AllowFallback == other.AllowFallback &&
+        Endpoint == other.Endpoint && Priority == other.Priority && TimeoutSeconds == other.TimeoutSeconds &&
+        RetryCount == other.RetryCount && RequestsPerMinute == other.RequestsPerMinute &&
+        CircuitFailures == other.CircuitFailures && CircuitSeconds == other.CircuitSeconds &&
+        Languages == other.Languages && Region == other.Region &&
+        MonthlyCharacterLimit == other.MonthlyCharacterLimit && PricePerMillion == other.PricePerMillion;
 }
 
 public sealed record TranslationProviderUpdate : TranslationProviderConfiguration

@@ -50,6 +50,12 @@ public sealed class TranslationStore(AiDbContext db, IMemoryCache cache, IOption
     public void Remember(Guid owner, string key, TranslationEntry entry) =>
         cache.Set(CacheKey(owner, key), entry, TimeSpan.FromSeconds(config.Value.CacheSeconds));
 
+    public Task<TranslationEntry?> FindByRequestIdAsync(Guid owner, string requestId, CancellationToken ct) =>
+        db.TranslationEntries.AsNoTracking()
+            .Where(x => x.UserId == owner && x.RequestId == requestId)
+            .OrderByDescending(x => x.CreatedAtUtc)
+            .FirstOrDefaultAsync(ct);
+
     public Task<List<TranslationProviderSettings>> GetProvidersAsync(CancellationToken ct) =>
         db.Set<TranslationProviderSettings>().AsNoTracking().ToListAsync(ct);
 

@@ -1,11 +1,11 @@
-import { Component, computed, inject, linkedSignal } from '@angular/core';
+import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { forkJoin } from 'rxjs';
+import { firstValueFrom, forkJoin } from 'rxjs';
 import { normalizeHttpError } from '../../../core/api/api-error.model';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
 import { UiAlert, UiButton, UiCard } from '../../../shared/ui';
-import { AdminAiApiService, TranslationSettings } from './admin-ai-api.service';
+import { AdminAiApiService, TranslationRoutePreview, TranslationSettings } from './admin-ai-api.service';
 import { StandardTranslationForm } from './standard-translation-form';
 import { TranslationProviderForm } from './translation-provider-form';
 import { TranslationSearch } from './translation-search';
@@ -33,8 +33,38 @@ export class TranslationManagement {
     this.settings.error() ? normalizeHttpError(this.settings.error()) : null);
   protected readonly usageError = computed(() => this.usage.error() ? normalizeHttpError(this.usage.error()) : null);
 
+  protected readonly previewSource = signal('es');
+  protected readonly previewTarget = signal('uk');
+  protected readonly previewOperation = signal<'plain' | 'contextual' | 'explain'>('plain');
+  protected readonly previewGuest = signal(false);
+  protected readonly previewLoading = signal(false);
+  protected readonly previewResult = signal<TranslationRoutePreview | null>(null);
+  protected readonly previewError = signal<string | null>(null);
+
   protected updateProvider(provider: TranslationSettings): void {
     this.providers.update(rows => rows.map(row => row.name === provider.name ? provider : row).sort(byPriority));
+  }
+
+  protected reloadProviders(): void {
+    this.settings.reload();
+  }
+
+  protected async runRoutePreview(): Promise<void> {
+    this.previewLoading.set(true);
+    this.previewError.set(null);
+    try {
+      const result = await firstValueFrom(this.api.previewTranslationRoute({
+        sourceLanguage: this.previewSource(),
+        targetLanguage: this.previewTarget(),
+        operation: this.previewOperation(),
+        isGuest: this.previewGuest(),
+      }));
+      this.previewResult.set(result);
+    } catch (error: unknown) {
+      this.previewError.set(normalizeHttpError(error).detail || 'translations.failed');
+    } finally {
+      this.previewLoading.set(false);
+    }
   }
 
   protected retry(): void {

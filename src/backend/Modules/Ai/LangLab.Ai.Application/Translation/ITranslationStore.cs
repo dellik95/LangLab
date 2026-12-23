@@ -19,6 +19,7 @@ public interface ITranslationStore
 {
     void Remember(Guid owner, string key, TranslationEntry entry);
     Task<TranslationEntry?> FindAsync(Guid owner, string key, CancellationToken ct, string? standardKey = null);
+    Task<TranslationEntry?> FindByRequestIdAsync(Guid owner, string requestId, CancellationToken ct) => Task.FromResult<TranslationEntry?>(null);
     Task<GenerationTicket?> TryStartAsync(Guid owner, string key, CancellationToken ct);
     Task<bool> TryPublishAsync(GenerationTicket ticket, TranslationEntry entry, CancellationToken ct);
     Task AbandonAsync(GenerationTicket ticket);

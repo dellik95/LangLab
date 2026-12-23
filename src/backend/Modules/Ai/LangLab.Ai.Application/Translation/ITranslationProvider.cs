@@ -11,8 +11,11 @@ public sealed record PreparedTranslation(TranslateTextRequest Request, string Ta
 public interface ITranslationProvider
 {
     string Name { get; }
+    TranslationProviderLimits Limits => TranslationProviderLimits.Default;
+    int CountUnits(string text) => text.Length;
     bool IsReady(TranslationProviderSettings settings);
     bool Supports(TranslateTextRequest input);
     Task<IReadOnlyList<Outcome<AgentRunResult<TranslationAgentOutput>>>> GenerateBatchAsync(
-        Guid userId, IReadOnlyList<PreparedTranslation> inputs, string traceId, TranslationProviderSettings settings, CancellationToken ct);
+        Guid userId, IReadOnlyList<PreparedTranslation> inputs, string traceId, TranslationProviderSettings settings,
+        CancellationToken ct, TranslationExecutionContext? context = null);
 }

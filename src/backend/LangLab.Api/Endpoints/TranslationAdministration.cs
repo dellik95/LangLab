@@ -16,7 +16,9 @@ public static class TranslationAdministration
         {
             var http = ctx.HttpContext;
             http.Response.Headers.CacheControl = "private, no-store";
-            if (!HttpMethods.IsGet(http.Request.Method) && http.Request.Path != "/api/admin/ai/translations/search")
+            if (!HttpMethods.IsGet(http.Request.Method) &&
+                http.Request.Path != "/api/admin/ai/translations/search" &&
+                http.Request.Path != "/api/admin/ai/translations/route-preview")
             {
                 var audit = http.RequestServices.GetRequiredService<IIdentityOperations>();
                 await audit.AuditTranslationAsync(http.GetRequiredUserId(), http.Request.Method, http.Request.Path.Value,
@@ -29,6 +31,14 @@ public static class TranslationAdministration
         group.MapGet("/providers", (GetTranslationProvidersQueryHandler handler, CancellationToken ct) => handler.HandleAsync(ct));
         group.MapPut("/providers/{name}", async (string name, TranslationProviderUpdate input, SetTranslationProviderCommandHandler handler,
             HttpContext http, CancellationToken ct) => (await handler.HandleAsync(name, input, http.GetRequiredUserId(), ApiOutcomeMapper.ResolveTraceId(http), ct)).ToHttpResult(http, Results.NoContent));
+        group.MapGet("/providers/{name}/history", async (string name, GetTranslationProviderHistoryQueryHandler handler, CancellationToken ct) =>
+            await handler.HandleAsync(name, ct) is { } history ? Results.Content(history, "application/json") : Results.NotFound());
+        group.MapPost("/providers/{name}/rollback", async (string name, TranslationPolicyRollbackRequest input, RollbackTranslationProviderCommandHandler handler,
+            HttpContext http, CancellationToken ct) =>
+            (await handler.HandleAsync(name, input, http.GetRequiredUserId(), ApiOutcomeMapper.ResolveTraceId(http), ct)).ToHttpResult(http, Results.NoContent));
+        group.MapPost("/route-preview", async (TranslationRoutePreviewRequest input, PreviewTranslationRouteQueryHandler handler,
+            HttpContext http, CancellationToken ct) =>
+            (await handler.HandleAsync(input, ct)).ToHttpResult(http, Results.Ok));
         group.MapPost("/providers/{name}/test", async (string name, HttpContext http, TranslationGeneration generator, CancellationToken ct) =>
         {
             var request = new TranslateTextRequest("en", "es", "Good morning", InstructionLocale: "en",

@@ -28,8 +28,28 @@
     <div class="flex flex-wrap gap-2">
       <ll-button type="submit" [loading]="saveAction.pending()" [disabled]="conflict()">{{ 'translations.save' | t }}</ll-button>
       <ll-button variant="secondary" [loading]="testAction.pending()" (clicked)="test()">{{ 'translations.test' | t }}</ll-button>
+      <ll-button variant="secondary" (clicked)="toggleHistory()">{{ 'translations.policyHistory' | t }}</ll-button>
     </div>
     <ll-translation-feedback [action]="saveAction" />
+    @if (showHistory()) {
+      <div class="mt-3 rounded-xl border border-[var(--color-border)] p-3 text-sm space-y-2">
+        @if (policyHistory.isLoading()) {
+          <p role="status">{{ 'common.loading' | t }}</p>
+        } @else if (policyHistory.hasValue() && policyHistory.value().length) {
+          @for (entry of policyHistory.value(); track entry.revision + entry.at) {
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-border)] pb-1.5 last:border-b-0">
+              <span>{{ entry.at | date:'short' }} · {{ entry.settings.priority }} · {{ entry.settings.languages }}</span>
+              <ll-button variant="secondary" [loading]="rollbackAction.pending()" (clicked)="rollback(entry.revision)">
+                {{ 'translations.rollback' | t }}
+              </ll-button>
+            </div>
+          }
+        } @else {
+          <p class="text-[var(--color-text-secondary)]">{{ 'translations.noPolicyHistory' | t }}</p>
+        }
+        <ll-translation-feedback [action]="rollbackAction" />
+      </div>
+    }
     @if (conflict()) {
       @if (current(); as updated) {
         <ul class="my-2 text-sm">

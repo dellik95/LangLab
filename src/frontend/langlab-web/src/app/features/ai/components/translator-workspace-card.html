@@ -94,6 +94,20 @@
               <span>{{ 'ai.translating' | t }}</span>
             </div>
           } @else if (result(); as res) {
+            <div class="flex flex-wrap items-center gap-1.5">
+              @if (res.provider) {
+                <ll-badge tone="neutral">{{ res.provider }}</ll-badge>
+              }
+              @if (res.fromIdempotentCache) {
+                <ll-badge tone="neutral">{{ 'ai.cachedBadge' | t }}</ll-badge>
+              }
+              @if (res.isFallback) {
+                <ll-badge tone="warm">{{ 'ai.fallbackBadge' | t }}</ll-badge>
+              }
+              @if (res.qualityStatus === 'uncertain') {
+                <ll-badge tone="warm">{{ 'ai.uncertainQualityBadge' | t }}</ll-badge>
+              }
+            </div>
             <p
               class="text-base font-bold text-[var(--color-text-primary)] leading-relaxed whitespace-pre-wrap"
               [class.opacity-65]="isStale()"
@@ -101,6 +115,11 @@
             >
               {{ res.translation }}
             </p>
+            @if (res.explanationUnavailableReason) {
+              <p role="status" class="text-xs font-medium text-[var(--color-text-secondary)]">
+                {{ 'ai.explanationUnavailableNotice' | t }}
+              </p>
+            }
           } @else {
             <p class="text-sm text-[var(--color-text-secondary)] py-1 leading-relaxed">
               {{ 'ai.outputPlaceholder' | t }}

@@ -1,10 +1,18 @@
+using LangLab.Ai.Application.Translation;
+
 namespace LangLab.Ai.Infrastructure.Options;
 
-public sealed class TranslationOptions
+public sealed class TranslationOptions : ITranslationExecutionOptions
 {
     public const string SectionName = "Translation";
     public long MonthlyCharacterLimit { get; set; } = 500_000;
     public int CacheSeconds { get; set; } = 600;
+    public int InteractiveNmtBudgetSeconds { get; set; } = 10;
+    public int InteractiveNmtAttemptTimeoutSeconds { get; set; } = 4;
+    public int MaxNmtAttemptsPerProvider { get; set; } = 2;
+    public int AiBudgetSeconds { get; set; } = 30;
+    public int TicketWaitMaxSeconds { get; set; } = 6;
+    public int AttemptRecoveryCutoffSeconds { get; set; } = 120;
     public AzureTranslationOptions Azure { get; set; } = new();
     public GoogleTranslationOptions Google { get; set; } = new();
 }

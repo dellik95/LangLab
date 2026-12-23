@@ -13,7 +13,9 @@ internal sealed class TestEntitlements : IEntitlementChecker
             Plan, PlanCodes.GetDisplayName(Plan), entitlementKey, PlanEntitlementMatrix.GetRequiredPlanDisplayName(entitlementKey)));
 
     public Task<UserEntitlementSnapshot> GetUserEntitlementsAsync(Guid userId, CancellationToken cancellationToken = default) =>
-        throw new NotSupportedException();
+        Task.FromResult(new UserEntitlementSnapshot(
+            userId, Plan, PlanCodes.GetDisplayName(Plan),
+            PlanEntitlementMatrix.ResolveEntitlements(Plan)));
 
     public Task InvalidateCacheAsync(Guid userId) => Task.CompletedTask;
 }

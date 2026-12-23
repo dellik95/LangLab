@@ -45,16 +45,94 @@ public sealed class TranslationAdministrationStore(AiDbContext db) : ITranslatio
     public Task<string?> GetHistoryAsync(Guid id, CancellationToken ct) =>
         db.TranslationEntries.Where(x => x.Id == id).Select(x => x.ChangeHistoryJson).FirstOrDefaultAsync(ct);
 
-    public async Task<ProviderUpdateResult> UpdateProviderAsync(TranslationProviderUpdate input, CancellationToken ct)
+    public Task<string?> GetProviderHistoryAsync(string name, CancellationToken ct) =>
+        db.Set<TranslationProviderSettings>().AsNoTracking()
+            .Where(x => x.Name == name)
+            .Select(x => x.PolicyHistoryJson)
+            .FirstOrDefaultAsync(ct);
+
+    public async Task<ProviderUpdateResult> UpdateProviderAsync(TranslationProviderUpdate input, Guid actor, DateTimeOffset nowUtc, CancellationToken ct)
     {
         var config = await db.Set<TranslationProviderSettings>().FindAsync([input.Name], ct);
         if (config is null) return ProviderUpdateResult.Missing;
-        // AdmissionRevision also advances on ordinary translation requests. Compare only editable settings
-        // since the initial read, then let EF check AdmissionRevision for concurrent writes during this save.
-        if (input.Original is { } original && original != TranslationProviderConfiguration.From(config))
+        var current = TranslationProviderConfiguration.From(config);
+        if (input.PolicyRevision != Guid.Empty && input.PolicyRevision != config.PolicyRevision)
             return ProviderUpdateResult.Conflict;
-        db.Entry(config).CurrentValues.SetValues(input);
-        config.AdvanceRevision();
+        if (input.Original is { } original && !original.SettingsEqual(current))
+            return ProviderUpdateResult.Conflict;
+
+        config.RecordPolicyChange(actor, nowUtc, new
+        {
+            current.Name, current.Enabled, current.AllowFallback, current.Endpoint, current.Priority,
+            current.TimeoutSeconds, current.RetryCount, current.RequestsPerMinute,
+            current.CircuitFailures, current.CircuitSeconds, current.Languages,
+            current.Region, current.MonthlyCharacterLimit, current.PricePerMillion
+        });
+        config.Enabled = input.Enabled;
+        config.AllowFallback = input.AllowFallback;
+        config.Endpoint = input.Endpoint;
+        config.Priority = input.Priority;
+        config.TimeoutSeconds = input.TimeoutSeconds;
+        config.RetryCount = input.RetryCount;
+        config.RequestsPerMinute = input.RequestsPerMinute;
+        config.CircuitFailures = input.CircuitFailures;
+        config.CircuitSeconds = input.CircuitSeconds;
+        config.Languages = input.Languages;
+        config.Region = input.Region;
+        config.MonthlyCharacterLimit = input.MonthlyCharacterLimit;
+        config.PricePerMillion = input.PricePerMillion;
+        return ProviderUpdateResult.Updated;
+    }
+
+    public async Task<ProviderUpdateResult> RollbackProviderAsync(string name, Guid expectedPolicyRevision, Guid targetRevision,
+        Guid actor, DateTimeOffset nowUtc, Func<string, string, bool> isEndpointAllowed, CancellationToken ct)
+    {
+        var config = await db.Set<TranslationProviderSettings>().FindAsync([name], ct);
+        if (config is null) return ProviderUpdateResult.Missing;
+        if (expectedPolicyRevision != Guid.Empty && expectedPolicyRevision != config.PolicyRevision)
+            return ProviderUpdateResult.Conflict;
+
+        using var doc = JsonDocument.Parse(string.IsNullOrWhiteSpace(config.PolicyHistoryJson) ? "[]" : config.PolicyHistoryJson);
+        JsonElement? matched = null;
+        foreach (var item in doc.RootElement.EnumerateArray())
+        {
+            if (item.TryGetProperty("revision", out var revProp) && revProp.TryGetGuid(out var rev) && rev == targetRevision &&
+                item.TryGetProperty("settings", out var settingsEl))
+            {
+                matched = settingsEl;
+                break;
+            }
+        }
+        if (matched is not { } snap) return ProviderUpdateResult.Invalid;
+
+        var snapshot = JsonSerializer.Deserialize<ProviderPolicySnapshot>(snap.GetRawText(),
+            new JsonSerializerOptions(JsonSerializerDefaults.Web) { PropertyNameCaseInsensitive = true });
+        if (snapshot is null) return ProviderUpdateResult.Invalid;
+        var candidate = snapshot.ToConfiguration(name);
+        if (TranslationAdminValidator.InvalidProvider(name, candidate) || !isEndpointAllowed(candidate.Endpoint, candidate.Region))
+            return ProviderUpdateResult.Invalid;
+
+        var current = TranslationProviderConfiguration.From(config);
+        config.RecordPolicyChange(actor, nowUtc, new
+        {
+            current.Name, current.Enabled, current.AllowFallback, current.Endpoint, current.Priority,
+            current.TimeoutSeconds, current.RetryCount, current.RequestsPerMinute,
+            current.CircuitFailures, current.CircuitSeconds, current.Languages,
+            current.Region, current.MonthlyCharacterLimit, current.PricePerMillion
+        });
+        config.Enabled = candidate.Enabled;
+        config.AllowFallback = candidate.AllowFallback;
+        config.Endpoint = candidate.Endpoint;
+        config.Priority = candidate.Priority;
+        config.TimeoutSeconds = candidate.TimeoutSeconds;
+        config.RetryCount = candidate.RetryCount;
+        config.RequestsPerMinute = candidate.RequestsPerMinute;
+        config.CircuitFailures = candidate.CircuitFailures;
+        config.CircuitSeconds = candidate.CircuitSeconds;
+        config.Languages = candidate.Languages;
+        config.Region = candidate.Region;
+        config.MonthlyCharacterLimit = candidate.MonthlyCharacterLimit;
+        config.PricePerMillion = candidate.PricePerMillion;
         return ProviderUpdateResult.Updated;
     }
 
@@ -83,4 +161,38 @@ public sealed class TranslationAdministrationStore(AiDbContext db) : ITranslatio
             await db.TranslationEntries.Where(x => x.UserId == owner).ExecuteDeleteAsync(token);
             await transaction.CommitAsync(token);
         }, ct);
+
+    private sealed record ProviderPolicySnapshot(
+        bool Enabled,
+        bool AllowFallback,
+        string Endpoint,
+        int Priority,
+        int TimeoutSeconds,
+        int RetryCount,
+        int RequestsPerMinute,
+        int CircuitFailures,
+        int CircuitSeconds,
+        string Languages,
+        string Region,
+        long MonthlyCharacterLimit,
+        decimal PricePerMillion)
+    {
+        public TranslationProviderConfiguration ToConfiguration(string name) => new()
+        {
+            Name = name,
+            Enabled = Enabled,
+            AllowFallback = AllowFallback,
+            Endpoint = Endpoint ?? "",
+            Priority = Priority,
+            TimeoutSeconds = TimeoutSeconds,
+            RetryCount = RetryCount,
+            RequestsPerMinute = RequestsPerMinute,
+            CircuitFailures = CircuitFailures,
+            CircuitSeconds = CircuitSeconds,
+            Languages = Languages ?? "uk,en,es",
+            Region = Region ?? "",
+            MonthlyCharacterLimit = MonthlyCharacterLimit,
+            PricePerMillion = PricePerMillion
+        };
+    }
 }

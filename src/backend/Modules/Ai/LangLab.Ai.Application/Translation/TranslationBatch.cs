@@ -1,3 +1,4 @@
+using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Entities;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Outcomes;
@@ -5,34 +6,68 @@ using LangLab.BuildingBlocks.Domain.Outcomes;
 namespace LangLab.Ai.Application.Translation;
 
 /// <summary>Tracks one request. A replica processes its own inputs before waiting for other results.</summary>
-internal sealed class TranslationBatch(Guid owner, string traceId,
-    ITranslationStore store, TranslationGeneration generation)
+internal sealed class TranslationBatch(
+    Guid owner,
+    string traceId,
+    ITranslationStore store,
+    TranslationGeneration generation,
+    IClock clock,
+    ITranslationDelay delayProvider,
+    ITranslationExecutionOptions options)
 {
     private readonly Dictionary<string, Outcome<TranslationEntry>> resolved = [];
     private readonly HashSet<string> reused = [];
+    private readonly HashSet<string> fallbacks = [];
     private readonly Dictionary<string, GenerationTicket> owned = [];
 
     public Outcome<TranslationEntry> Result(string key) => resolved[key];
     public bool WasReused(string key) => !reused.Add(key);
+    public bool WasFallback(string key) => fallbacks.Contains(key);
 
     public async Task ResolveAsync(Dictionary<string, TranslationWork> remaining, CancellationToken ct)
     {
+        var waitStarted = clock.UtcNow;
+        var hasAi = remaining.Values.Any(x => x.Input.Operation != LangLab.Ai.Contracts.TranslationOperations.Plain);
+        var overallBudget = TranslationTimeBudget.Start(clock,
+            TimeSpan.FromSeconds(hasAi ? options.AiBudgetSeconds : options.InteractiveNmtBudgetSeconds));
+        var waitBudget = TranslationTimeBudget.Start(clock, TimeSpan.FromSeconds(options.TicketWaitMaxSeconds));
+
         var delay = GenerationTicket.InitialProbeDelay;
+        var waited = false;
         while (remaining.Count > 0)
         {
             try
             {
                 await ReadOrStartAsync(remaining, ct);
                 var inputs = remaining.Where(pair => owned.ContainsKey(pair.Key)).Select(pair => pair.Value).ToArray();
-                if (inputs.Length > 0) await GenerateAsync(inputs, remaining, ct);
+                if (inputs.Length > 0) await GenerateAsync(inputs, remaining, overallBudget, ct);
             }
             finally
             {
                 foreach (var ticket in owned.Values) await store.AbandonAsync(ticket);
                 owned.Clear();
             }
-            if (remaining.Count == 0) return;
-            await Task.Delay(delay, ct);
+            if (remaining.Count == 0)
+            {
+                if (waited) TranslationMetrics.RecordTicketWait((clock.UtcNow - waitStarted).TotalMilliseconds);
+                return;
+            }
+            if (waitBudget.IsExpired(clock) || overallBudget.IsExpired(clock))
+            {
+                if (waited) TranslationMetrics.RecordTicketWait((clock.UtcNow - waitStarted).TotalMilliseconds);
+                DomainFailure timeout = new UnexpectedFailure(AiErrorCodes.ProviderTimeout, "Timed out waiting for an in-flight translation.");
+                foreach (var key in remaining.Keys.ToArray())
+                {
+                    resolved[key] = timeout;
+                    remaining.Remove(key);
+                }
+                return;
+            }
+
+            var waitStep = waitBudget.ClampTimeout(delay, clock);
+            if (waitStep <= TimeSpan.Zero) continue;
+            waited = true;
+            await delayProvider.DelayAsync(waitStep, ct);
             delay = GenerationTicket.NextProbeDelay(delay);
         }
     }
@@ -58,10 +93,12 @@ internal sealed class TranslationBatch(Guid owner, string traceId,
     }
 
     private async Task GenerateAsync(TranslationWork[] inputs,
-        Dictionary<string, TranslationWork> remaining, CancellationToken ct)
+        Dictionary<string, TranslationWork> remaining, TranslationTimeBudget budget, CancellationToken ct)
     {
-        await foreach (var (input, outcome) in generation.GenerateMissingAsync(owner, inputs, traceId, null, ct))
+        await foreach (var generated in generation.GenerateMissingAsync(owner, inputs, traceId, null, ct, sharedBudget: budget))
         {
+            var input = generated.Work;
+            var outcome = generated.Outcome;
             var key = input.Key;
             if (outcome.Value is TranslationEntry entry)
             {
@@ -76,6 +113,7 @@ internal sealed class TranslationBatch(Guid owner, string traceId,
                 if (!await store.TryPublishAsync(owned[key], entry, ct)) continue;
                 owned.Remove(key);
                 store.Remember(owner, key, entry);
+                if (generated.IsFallback) fallbacks.Add(key);
             }
             resolved[key] = outcome;
             remaining.Remove(key);

@@ -20,7 +20,8 @@ internal sealed class TranslationProviderSettingsConfiguration : IEntityTypeConf
     public void Configure(EntityTypeBuilder<TranslationProviderSettings> entity)
     {
         entity.HasKey(x => x.Name);
-        entity.Property(x => x.AdmissionRevision).IsConcurrencyToken();
+        entity.Property(x => x.PolicyRevision).IsConcurrencyToken();
+        entity.Property(x => x.PolicyHistoryJson).HasDefaultValue("[]");
         entity.Property(x => x.PricePerMillion).HasPrecision(PricePerMillionPrecision, AiLimits.TranslationPriceScale);
         entity.HasData(
             new TranslationProviderSettings { Name = AzureProvider, Priority = AzurePriority, MonthlyCharacterLimit = AzureMonthlyCharacterLimit },
