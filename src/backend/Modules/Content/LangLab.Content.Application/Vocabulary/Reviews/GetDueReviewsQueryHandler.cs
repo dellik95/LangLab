@@ -15,6 +15,7 @@ public sealed class GetDueReviewsQueryHandler(
     public async Task<DueReviewsQueueDto> HandleAsync(
         Guid userId,
         string targetLanguageCode,
+        string instructionLocale,
         int? limit = null,
         CancellationToken cancellationToken = default)
     {
@@ -22,7 +23,7 @@ public sealed class GetDueReviewsQueryHandler(
         var lang = LanguageCode.FromTrusted(NormalizeLanguage(targetLanguageCode));
         var take = Math.Clamp(limit ?? VocabularyLimits.DefaultDueQueueLimit, 1, VocabularyLimits.MaxDueQueueLimit);
 
-        var allWords = await repository.GetUserWordsAsync(userId, lang, cancellationToken);
+        var allWords = await repository.GetUserWordsAsync(userId, lang, instructionLocale, cancellationToken);
         var dueWords = allWords
             .Where(w => (w.ReviewState?.DueAtUtc ?? nowUtc) <= nowUtc)
             .OrderBy(w => w.ReviewState?.DueAtUtc ?? nowUtc)

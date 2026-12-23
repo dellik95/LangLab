@@ -101,8 +101,9 @@ public sealed class LearningPathRepository(ContentDbContext dbContext) : ILearni
     public Task<IReadOnlyList<UserWord>> GetUserWordsAsync(
         Guid userId,
         LanguageCode targetLanguage,
+        string locale,
         CancellationToken cancellationToken = default) =>
-        VocabularyQueries.GetUserWordsAsync(dbContext, userId, targetLanguage, cancellationToken);
+        VocabularyQueries.GetUserWordsAsync(dbContext, userId, targetLanguage, locale, cancellationToken);
 
     public Task SaveChangesAsync(CancellationToken cancellationToken = default) =>
         dbContext.SaveChangesAsync(cancellationToken);

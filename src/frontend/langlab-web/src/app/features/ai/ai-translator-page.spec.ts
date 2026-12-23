@@ -6,6 +6,7 @@ import { TranslationApi } from '../../core/ai/translation-api.service';
 import { AiQuotaSummaryDto, TranslationResultDto } from '../../core/ai/ai.models';
 import { ApiError, ApiErrorKind } from '../../core/api/api-error.model';
 import { VocabularyApiService } from '../../core/vocabulary/vocabulary-api.service';
+import { SessionStore } from '../../core/session/session.store';
 import { AiTranslatorPage } from './ai-translator-page';
 
 describe('AiTranslatorPage', () => {
@@ -49,12 +50,44 @@ describe('AiTranslatorPage', () => {
     createdAtUtc: '2026-12-01T18:00:00Z',
   };
 
+  it.each([
+    { sourceLanguage: 'es', targetLanguage: 'en', sourceText: 'ciudad', translation: 'city' },
+    { sourceLanguage: 'en', targetLanguage: 'es', sourceText: 'city', translation: 'ciudad' },
+  ])('saves the gloss locale for $sourceLanguage → $targetLanguage independently of explanations', async pair => {
+    const saveWord = vi.fn(() => of({}));
+    TestBed.configureTestingModule({
+      imports: [AiTranslatorPage],
+      providers: [
+        provideRouter([]),
+        { provide: SessionStore, useValue: {
+          learningContext: () => ({ language: 'es' }), sessionGeneration: () => 1,
+          user: () => ({ activeTargetLanguage: 'es' }), isAuthenticated: () => true, hasEntitlement: () => true,
+        } },
+        { provide: TranslationApi, useValue: { getHistory: () => of([]) } },
+        { provide: AiUsageApi, useValue: { getQuota: () => of(sampleQuota) } },
+        { provide: VocabularyApiService, useValue: { saveWord } },
+      ],
+    });
+    const fixture = TestBed.createComponent(AiTranslatorPage);
+    fixture.detectChanges();
+    const page = fixture.componentInstance;
+    page['result'].set({ ...sampleResult, ...pair, instructionLocale: 'uk' });
+    await page['onSaveMainPhrase']();
+    expect(saveWord).toHaveBeenCalledWith(
+      expect.objectContaining({ targetLanguage: 'es', lemma: 'ciudad', translation: 'city' }), 'en',
+    );
+    await page['onSaveExpression']({ expression: 'la ciudad', translation: 'місто', usageHint: null });
+    expect(saveWord).toHaveBeenLastCalledWith(expect.objectContaining({ translation: 'місто' }), 'uk');
+  });
+
   it('translates phrase, renders lang attribute & explanation, swaps languages, and blocks empty calls', async () => {
     let translateCalls = 0;
+    let operation = '';
     const aiStub = {
       getQuota: () => of(sampleQuota),
       getHistory: () => of([]),
-      translate: () => {
+      translate: (request: { operation: string }) => {
+        operation = request.operation;
         translateCalls++;
         return of(sampleResult);
       },
@@ -92,6 +125,7 @@ describe('AiTranslatorPage', () => {
     fixture.detectChanges();
 
     expect(translateCalls).toBe(1);
+    expect(operation).toBe('plain');
     const outputEl = fixture.nativeElement.querySelector('p[lang="es"]') as HTMLElement | null;
     expect(outputEl?.textContent).toContain('¡Hola! ¿Cómo estás?');
     expect(fixture.nativeElement.textContent as string).toContain('Неформальне вітання іспанською.');

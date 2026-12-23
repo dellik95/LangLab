@@ -31,11 +31,14 @@ export class WordLookupService {
     targetLanguage: string,
     contextSentence?: string | null,
     lessonId?: string | null,
+    lessonVersion?: number,
+    useAiContext = false,
   ): Promise<LexemeLookupDto> {
     const cleaned = term.trim();
     const locale = this.i18n.locale();
     return firstValueFrom(this.http.post<LexemeLookupDto>(API_ROUTES.lexemeLookup, {
-      language: targetLanguage, term: cleaned, locale, context: contextSentence?.trim(), lessonId,
+      language: targetLanguage, term: cleaned, locale, lessonId, lessonVersion, useAiContext,
+      context: useAiContext ? contextSentence?.trim() : undefined,
     }));
   }
 

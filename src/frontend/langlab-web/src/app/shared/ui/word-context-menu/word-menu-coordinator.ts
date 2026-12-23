@@ -2,7 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { computed, DestroyRef, inject, linkedSignal, resource } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { I18nStore } from '../../../core/i18n/i18n.store';
-import { SessionStore } from '../../../core/session/session.store';
+import { ENTITLEMENT_KEYS, SessionStore } from '../../../core/session/session.store';
 import { SpeechService } from '../../../core/speech/speech.service';
 import { VocabularyApiService } from '../../../core/vocabulary/vocabulary-api.service';
 import { WordLookupService } from '../../../core/vocabulary/word-lookup.service';
@@ -29,10 +29,15 @@ export class WordMenuCoordinator {
       ? { selection, locale: this.i18n.locale(), generation: this.session.sessionGeneration() }
       : undefined;
   });
+  private readonly contextual = linkedSignal({ source: this.request, computation: () => false });
   private readonly result = resource({
-    params: this.request,
-    loader: ({ params: { selection } }) =>
-      this.lookup.lookup(selection.word, selection.targetLanguage, selection.contextSentence, selection.lessonId),
+    params: () => {
+      const current = this.request();
+      return current && { ...current, contextual: this.contextual() };
+    },
+    loader: ({ params: { selection, contextual } }) =>
+      this.lookup.lookup(selection.word, selection.targetLanguage, selection.contextSentence,
+        selection.lessonId, selection.lessonVersion, contextual),
   });
   private readonly draft = linkedSignal({
     source: this.request, computation: () => ({ saving: false, saved: false, error: false, manual: false }),
@@ -50,6 +55,11 @@ export class WordMenuCoordinator {
       && translation.toLowerCase() === lookupResult.lemma.trim().toLowerCase());
     return {
       menu, lookupResult, hasRealTranslation, lookingUp: this.result.isLoading(),
+      contextual: this.contextual(),
+      lookupFailed: !!this.result.error(),
+      canUseContext: !!menu && !this.result.isLoading() && !draft.manual && !draft.saving &&
+        !!menu.contextSentence.trim() && menu.contextSentence.trim() !== menu.word.trim() &&
+        lookupResult?.source !== 'Lesson' && this.session.hasEntitlement(ENTITLEMENT_KEYS.aiTranslator),
       saving: draft.saving, saveError: draft.error, manualMode: draft.manual, manualTranslation: this.translation(),
       isAlreadySaved: draft.saved || !!lookupResult?.savedUserWordId,
       authenticated: !!this.request(), speechSupported: this.speech.supported(), copied: this.copied(),
@@ -60,6 +70,10 @@ export class WordMenuCoordinator {
 
   constructor() {
     this.destroy.onDestroy(() => clearTimeout(this.copyTimer));
+  }
+
+  toggleContext(): void {
+    if (this.view().canUseContext) this.contextual.update(value => !value);
   }
 
   async add(): Promise<void> {

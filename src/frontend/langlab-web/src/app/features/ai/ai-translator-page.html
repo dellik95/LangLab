@@ -63,6 +63,8 @@
       [translating]="translating()"
       [savingWord]="savingWord()"
       [savedMainPhrase]="savedMainPhrase()"
+      [canExplain]="canExplain()"
+      (explanationRequested)="onTranslate('explain')"
       (translateRequested)="onTranslate()"
       (swapRequested)="onSwapLanguages()"
       (saveMainPhraseRequested)="onSaveMainPhrase()"

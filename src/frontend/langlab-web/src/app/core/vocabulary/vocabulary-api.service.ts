@@ -67,8 +67,9 @@ export class VocabularyApiService {
     return this.http.get<DictionaryResponseDto>(API_ROUTES.meWords, { params });
   }
 
-  saveWord(request: SaveUserWordRequest): Observable<UserWordDto> {
-    return this.http.post<UserWordDto>(API_ROUTES.meWords, request).pipe(
+  saveWord(request: SaveUserWordRequest, locale?: string): Observable<UserWordDto> {
+    const params = locale ? { locale } : undefined;
+    return this.http.post<UserWordDto>(API_ROUTES.meWords, request, { params }).pipe(
       tap(word => this.revisions.update(values => new Map(values).set(
         word.targetLanguage, (values.get(word.targetLanguage) ?? 0) + 1,
       ))),

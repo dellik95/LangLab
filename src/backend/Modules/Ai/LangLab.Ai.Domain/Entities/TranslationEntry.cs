@@ -18,6 +18,7 @@ public sealed class TranslationEntry : Entity<Guid>
     public string TraceId { get; private set; } = string.Empty;
     public DateTimeOffset CreatedAtUtc { get; private set; }
 
+    public string? Operation { get; private set; }
     public string? IdentityKey { get; private set; }
     public string ContentType { get; private set; } = "";
     public string Context { get; private set; } = "";
@@ -28,12 +29,13 @@ public sealed class TranslationEntry : Entity<Guid>
     public bool IsManual { get; private set; }
     public Guid Revision { get; private set; }
 
-    public void SetOrigin(string identity, string context, string provider, string model, string promptVersion)
+    public void SetOrigin(string identity, string context, string provider, string model, string promptVersion, string? operation = null)
     {
         ContentType = SourceText.Contains('\n') ? TranslationContentTypes.Block
             : SourceText.EndsWith('.') || SourceText.EndsWith('?') || SourceText.EndsWith('!') ? TranslationContentTypes.Sentence
             : SourceText.Any(char.IsWhiteSpace) ? TranslationContentTypes.Phrase : TranslationContentTypes.Word;
         IdentityKey = identity;
+        Operation = operation;
         Context = context;
         Provider = provider;
         Model = model;

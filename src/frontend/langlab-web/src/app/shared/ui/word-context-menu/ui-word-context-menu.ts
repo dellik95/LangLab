@@ -7,7 +7,7 @@ import { WordMenuPanel } from './word-menu-panel';
   imports: [WordMenuPanel],
   template: `
     <ll-word-menu-panel [view]="menu.view()" (dismissed)="menu.close()"
-      (add)="menu.add()" (save)="menu.saveManual()" (cancel)="menu.cancelManual()"
+      (toggleContext)="menu.toggleContext()" (add)="menu.add()" (save)="menu.saveManual()" (cancel)="menu.cancelManual()"
       (translationChange)="menu.translation.set($event)" (copy)="menu.copy()" (speak)="menu.speak()" />
   `,
 })

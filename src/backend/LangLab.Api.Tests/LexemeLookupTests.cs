@@ -6,6 +6,7 @@ using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;
 using LangLab.Content.Application.Vocabulary.Lexemes;
 using LangLab.Content.Application.Vocabulary.Lookup;
+using LangLab.Content.Application.Vocabulary.PersonalDictionary;
 using LangLab.Content.Infrastructure.Persistence;
 using LangLab.Identity.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -47,6 +48,22 @@ public sealed class LexemeLookupTests
         Assert.Equal(LookupRequest.InvalidTermCode, Assert.IsType<DomainFailure>(invalid.Value).GetCode());
         var local = await lookup.HandleAsync(user, new("es", "casa", null, null, null), "uk", "local", default);
         Assert.Equal("будинок", Assert.IsType<LexemeLookupDto>(local.Value).Translation);
+        Assert.Equal("house", Assert.IsType<LexemeLookupDto>((await lookup.HandleAsync(user,
+            new("es", "CASA", null, null, null), "en", "en", default)).Value).Translation);
+        var dictionary = services.GetRequiredService<SaveWordCommandHandler>();
+        var id = ((AdminLexemeDto)created.Value!).Id;
+        foreach (var locale in new[] { "uk", "en" })
+        {
+            Assert.IsType<UserWordDto>((await dictionary.HandleAsync(user, new(LexemeId: id), "es", locale)).Value);
+            foreach (var (word, translated) in new[] { ("sí", locale == "uk" ? "так" : "yes"), ("si", locale == "uk" ? "якщо" : "if") })
+            {
+                Assert.IsType<UserWordDto>((await dictionary.HandleAsync(user, new(Lemma: word, Translation: translated), "es", locale)).Value);
+                var result = await lookup.HandleAsync(user, new("es", word, null, null, locale), "en", "personal", default);
+                Assert.Equal(translated, Assert.IsType<LexemeLookupDto>(result.Value).Translation);
+            }
+        }
+        var ukAgain = await lookup.HandleAsync(user, new("es", "SÍ", null, null, "uk"), "en", "uk", default);
+        Assert.Equal("так", Assert.IsType<LexemeLookupDto>(ukAgain.Value).Translation);
         Assert.Empty(translator.Requests);
 
         var missing = await lookup.HandleAsync(user, new("es", "desconocido", null, null, "en"), "uk", "miss", default);
@@ -97,21 +114,26 @@ public sealed class LexemeLookupTests
             lookup.HandleAsync(user, new(language, term, term, lesson.Id, locale), "uk", "lookup", default);
 
         Assert.IsType<DomainFailure>((await Lookup(phrase, "uk")).Value);
-        Assert.Single(translator.Requests);
+        Assert.Empty(translator.Requests);
+        var priorVersion = lesson.Version;
         lesson.Update(lesson.Title, "", "", "", 1, PublicationStatus.Published, lesson.Version);
         await db.SaveChangesAsync();
 
+        var stale = await lookup.HandleAsync(user, new("es", phrase, null, lesson.Id, "uk", priorVersion), "uk", "stale", default);
+        Assert.IsType<ConflictFailure>(Assert.IsType<DomainFailure>(stale.Value).Value);
+        Assert.IsType<DomainFailure>((await Lookup(phrase, "xx")).Value);
         var card = Assert.IsType<LexemeLookupDto>((await Lookup(phrase, "uk")).Value);
         Assert.Equal((uk, "Lesson", "phrase", "ke tal"), (card.Translation, card.Source, card.PartOfSpeech, card.PronunciationIpa));
         Assert.Equal(en, Assert.IsType<LexemeLookupDto>((await Lookup(phrase, "en")).Value).Translation);
         Assert.Equal("вітання", Assert.IsType<LexemeLookupDto>((await Lookup("saludo", "uk")).Value).Translation);
         Assert.Equal("літак", Assert.IsType<LexemeLookupDto>((await Lookup("avión", "uk")).Value).Translation);
-        Assert.Single(translator.Requests);
+        Assert.Empty(translator.Requests);
 
         Assert.IsType<DomainFailure>((await Lookup("saludo", "en")).Value);
         Assert.IsType<DomainFailure>((await Lookup(phrase, "uk", "fr")).Value);
         Assert.IsType<DomainFailure>((await Lookup("respuesta", "uk")).Value);
-        Assert.Equal(4, translator.Requests.Count);
+        Assert.Equal(2, translator.Requests.Count);
+        Assert.All(translator.Requests, call => Assert.True(call.Item4));
     }
 
     private sealed class UnavailableTranslator : IContextualTranslator
@@ -119,9 +141,9 @@ public sealed class LexemeLookupTests
         public List<(string, string, string, bool)> Requests { get; } = [];
 
         public Task<Outcome<TranslationResultDto>> TranslateAsync(Guid userId, TranslateTextRequest request,
-            string correlationId, CancellationToken cancellationToken = default, bool publishedLessonText = false)
+            string correlationId, CancellationToken cancellationToken = default, LessonTranslationScope? lesson = null)
         {
-            Requests.Add((request.Text, request.SourceLanguage, request.TargetLanguage, publishedLessonText));
+            Requests.Add((request.Text, request.SourceLanguage, request.TargetLanguage, lesson is not null));
             DomainFailure unavailable = new UnexpectedFailure("translator.unavailable", "Unavailable");
             return Task.FromResult<Outcome<TranslationResultDto>>(unavailable);
         }

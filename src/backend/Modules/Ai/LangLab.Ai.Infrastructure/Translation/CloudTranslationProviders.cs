@@ -26,11 +26,21 @@ public abstract class CloudTranslationProvider(IHttpClientFactory clients, AiDbC
     protected abstract Task<HttpRequestMessage?> RequestAsync(IReadOnlyList<TranslateTextRequest> inputs, TranslationProviderSettings settings, CancellationToken ct);
     protected abstract JsonElement Translations(JsonElement body);
     protected abstract string? ReadText(JsonElement item);
-    public bool Supports(TranslateTextRequest input) => string.IsNullOrEmpty(input.Context);
+    protected abstract IReadOnlyList<string> Directions { get; }
+    protected abstract bool Configured { get; }
+
+    public bool IsReady(TranslationProviderSettings settings) =>
+        Configured && TranslationEndpoints.Matches(Name, settings.Endpoint) &&
+        TranslationEndpoints.RegionAllowed(Name, settings.Region);
+
+    public bool Supports(TranslateTextRequest input) =>
+        input.Operation == TranslationOperations.Plain && string.IsNullOrEmpty(input.Context) &&
+        (Directions.Count == 0 || Directions.Contains($"{input.SourceLanguage}>{input.TargetLanguage}"));
 
     public async Task<IReadOnlyList<Outcome<AgentRunResult<TranslationAgentOutput>>>> GenerateBatchAsync(
-        Guid userId, IReadOnlyList<TranslateTextRequest> inputs, string traceId, TranslationProviderSettings settings, CancellationToken ct)
+        Guid userId, IReadOnlyList<PreparedTranslation> batch, string traceId, TranslationProviderSettings settings, CancellationToken ct)
     {
+        IReadOnlyList<TranslateTextRequest> inputs = batch.Select(item => item.Request).ToArray();
         DomainFailure unavailable = new UnexpectedFailure(AiErrorCodes.TranslationProviderUnavailable, $"{Name} could not translate this input.");
         var failures = inputs.Select(_ => new Outcome<AgentRunResult<TranslationAgentOutput>>(unavailable)).ToArray();
 
@@ -110,6 +120,9 @@ public sealed class AzureTranslationProvider(IHttpClientFactory clients, AiDbCon
     : CloudTranslationProvider(clients, db, admission)
 {
     public override string Name => TranslationProviderNames.Azure;
+    protected override IReadOnlyList<string> Directions => config.Value.Azure.Directions;
+    protected override bool Configured => !string.IsNullOrWhiteSpace(config.Value.Azure.Key) &&
+        TranslationEndpoints.RegionAllowed(Name, config.Value.Azure.Region);
 
     protected override Task<HttpRequestMessage?> RequestAsync(IReadOnlyList<TranslateTextRequest> inputs, TranslationProviderSettings settings, CancellationToken ct)
     {
@@ -152,6 +165,10 @@ public sealed class GoogleTranslationProvider(IHttpClientFactory clients, AiDbCo
     : CloudTranslationProvider(clients, db, admission)
 {
     public override string Name => TranslationProviderNames.Google;
+    protected override IReadOnlyList<string> Directions => config.Value.Google.Directions;
+    protected override bool Configured => !string.IsNullOrWhiteSpace(config.Value.Google.Project) &&
+        config.Value.Google.Location == GoogleTranslationOptions.EuLocation &&
+        (config.Value.Google.UseApplicationDefaultCredentials || !string.IsNullOrWhiteSpace(config.Value.Google.ServiceAccountJson));
     protected override async Task<HttpRequestMessage?> RequestAsync(IReadOnlyList<TranslateTextRequest> inputs, TranslationProviderSettings settings, CancellationToken ct)
     {
         var project = config.Value.Google.Project;

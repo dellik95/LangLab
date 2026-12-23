@@ -16,15 +16,14 @@ public sealed class GetCuratedLexemesQueryHandler(ILexemeCatalogRepository repos
         var lang = LanguageCode.FromTrusted(NormalizeLanguage(targetLanguageCode));
         var locale = string.IsNullOrWhiteSpace(instructionLocale) ? DefaultLocales.Ukrainian : instructionLocale.Trim().ToLowerInvariant();
         var lexemes = await repository.SearchLexemesAsync(lang, search, limit: 50, cancellationToken);
-        var userWords = await repository.GetUserWordsAsync(userId, lang, cancellationToken);
+        var userWords = await repository.GetUserWordsAsync(userId, lang, locale, cancellationToken);
         var savedByLexeme = userWords
             .Where(w => w.LexemeId.HasValue)
             .ToDictionary(w => w.LexemeId!.Value, w => w.Id);
 
         return lexemes.Select((lex, idx) =>
         {
-            var tr = lex.Translations.FirstOrDefault(t => string.Equals(t.InstructionLocale, locale, StringComparison.OrdinalIgnoreCase))
-                ?? lex.Translations.FirstOrDefault();
+            var tr = lex.Translations.FirstOrDefault(t => string.Equals(t.InstructionLocale, locale, StringComparison.OrdinalIgnoreCase));
             savedByLexeme.TryGetValue(lex.Id, out var savedId);
 
             return new LessonLexemeItemDto(

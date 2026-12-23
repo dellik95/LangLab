@@ -16,7 +16,7 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261220161342_VersionPlacementAndPractice";
+    public override string LastMigrationId => "20261222210753_TrackDictionaryTranslationLocale";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -2140,6 +2140,10 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(600)
                     .HasColumnType("nvarchar(600)");
 
+                b.Property<string>("InstructionLocale")
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
                 b.Property<bool>("IsFavorite")
                     .HasColumnType("bit");
 
@@ -2155,6 +2159,11 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<Guid?>("LexemeId")
                     .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("NormalizedLemma")
+                    .HasMaxLength(160)
+                    .HasColumnType("nvarchar(160)")
+                    .UseCollation("Latin1_General_100_BIN2");
 
                 b.Property<string>("PartOfSpeech")
                     .IsRequired()
@@ -2199,11 +2208,13 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("LexemeId");
 
-                b.HasIndex("UserId", "LexemeId")
+                b.HasIndex("UserId", "LexemeId", "InstructionLocale")
                     .IsUnique()
                     .HasFilter("[LexemeId] IS NOT NULL");
 
                 b.HasIndex("UserId", "TargetLanguage", "CreatedAtUtc");
+
+                b.HasIndex("UserId", "TargetLanguage", "InstructionLocale", "NormalizedLemma");
 
                 b.ToTable("UserWords", "content");
             });

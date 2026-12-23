@@ -48,6 +48,9 @@
           </p>
         }
         <div class="flex flex-wrap items-center gap-1 pt-0.5">
+          <span class="text-[11px] text-[var(--color-text-secondary)]">
+            {{ 'ux.translationSource' | t }} {{ res.source }}
+          </span>
           @if (res.pronunciationIpa) {
             <span class="text-[11px] font-mono text-[var(--color-text-secondary)] mr-1">
               {{ res.pronunciationIpa }}
@@ -57,8 +60,17 @@
             <ll-badge tone="neutral">{{ res.partOfSpeech }}</ll-badge>
           }
         </div>
+      } @else if (vm.lookupFailed) {
+        <p role="status" class="text-xs text-[var(--color-text-secondary)]">{{ 'ux.lookupFailed' | t }}</p>
       }
     </div>
+
+    @if (vm.canUseContext) {
+      <button type="button" role="menuitem" (click)="toggleContext.emit()"
+        class="w-full rounded-xl px-3 py-2 text-start text-xs font-semibold hover:bg-[var(--color-surface-subtle)]">
+        {{ (vm.contextual ? 'ux.withoutContext' : 'ux.withAiContext') | t }}
+      </button>
+    }
 
     <!-- Primary Action: Add to Dictionary -->
     @if (vm.isAlreadySaved) {

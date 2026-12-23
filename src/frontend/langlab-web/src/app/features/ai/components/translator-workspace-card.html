@@ -150,12 +150,17 @@
       <span class="text-xs text-[var(--color-text-secondary)]">
         {{ 'ai.shortcutHint' | t }}
       </span>
+      @if (canExplain()) {
+        <ll-button variant="secondary" [disabled]="!canTranslate()" (clicked)="explanationRequested.emit()">
+          <ll-icon name="sparkles" [size]="15" />
+          <span>{{ 'ai.explainWithAi' | t }}</span>
+        </ll-button>
+      }
       <ll-button
         variant="primary"
         [disabled]="!canTranslate()"
         (clicked)="translateRequested.emit()"
       >
-        <ll-icon name="sparkles" [size]="15" />
         <span>{{ translating() ? ('ai.translating' | t) : ('ai.translateBtn' | t) }}</span>
       </ll-button>
     </div>

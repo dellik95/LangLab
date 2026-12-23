@@ -11,13 +11,17 @@ public sealed class TranslationOptions
 
 public sealed class AzureTranslationOptions
 {
+    public string[] Directions { get; set; } = [];
     public string? Key { get; set; }
     public string? Region { get; set; }
 }
 
 public sealed class GoogleTranslationOptions
 {
+    public const string EuLocation = "europe-west1";
+    public string[] Directions { get; set; } = [];
+    public bool UseApplicationDefaultCredentials { get; set; }
     public string? Project { get; set; }
     public string? ServiceAccountJson { get; set; }
-    public string Location { get; set; } = "europe-west1";
+    public string Location { get; set; } = EuLocation;
 }

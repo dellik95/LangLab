@@ -19,21 +19,21 @@ public sealed class LexemeLookupRepository(ContentDbContext dbContext) : ILexeme
          select new PublishedLookupLesson(lesson, course.InstructionLocale, course.LevelCode))
         .SingleOrDefaultAsync(cancellationToken);
 
-    public Task<IReadOnlyList<Lexeme>> SearchLexemesAsync(
-        LanguageCode targetLanguage,
-        string? query,
-        int limit,
-        CancellationToken cancellationToken = default) =>
-        VocabularyQueries.SearchLexemesAsync(dbContext, targetLanguage, query, limit, cancellationToken);
+    public Task<Lexeme?> FindLexemeAsync(LanguageCode language, string normalizedTerm, string locale, Guid? lessonId, CancellationToken ct) =>
+        dbContext.Lexemes.AsNoTracking()
+            .Where(x => x.TargetLanguage == language && x.NormalizedLemma == normalizedTerm &&
+                x.Translations.Any(t => t.InstructionLocale == locale))
+            .OrderByDescending(x => x.LessonLinks.Any(link => link.LessonId == lessonId))
+            .ThenBy(x => x.Id)
+            .Include(x => x.Translations.Where(t => t.InstructionLocale == locale))
+            .Include(x => x.LessonLinks.Where(link => link.LessonId == lessonId))
+            .AsSplitQuery()
+            .FirstOrDefaultAsync(ct);
 
-    public Task<IReadOnlyList<(LessonLexeme Link, Lexeme Lexeme)>> GetLessonLexemesAsync(
-        Guid lessonId,
-        CancellationToken cancellationToken = default) =>
-        VocabularyQueries.GetLessonLexemesAsync(dbContext, lessonId, cancellationToken);
-
-    public Task<IReadOnlyList<UserWord>> GetUserWordsAsync(
-        Guid userId,
-        LanguageCode targetLanguage,
-        CancellationToken cancellationToken = default) =>
-        VocabularyQueries.GetUserWordsAsync(dbContext, userId, targetLanguage, cancellationToken);
+    public Task<UserWord?> FindWordAsync(Guid userId, LanguageCode language, string normalizedTerm, string locale, CancellationToken ct) =>
+        dbContext.UserWords.AsNoTracking()
+            .Where(x => x.UserId == userId && x.TargetLanguage == language &&
+                x.InstructionLocale == locale && x.NormalizedLemma == normalizedTerm)
+            .OrderByDescending(x => x.UpdatedAtUtc).ThenBy(x => x.Id)
+            .FirstOrDefaultAsync(ct);
 }

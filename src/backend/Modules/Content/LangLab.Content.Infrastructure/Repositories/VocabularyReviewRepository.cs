@@ -13,8 +13,9 @@ public sealed class VocabularyReviewRepository(ContentDbContext dbContext) : IVo
     public Task<IReadOnlyList<UserWord>> GetUserWordsAsync(
         Guid userId,
         LanguageCode targetLanguage,
+        string locale,
         CancellationToken cancellationToken = default) =>
-        VocabularyQueries.GetUserWordsAsync(dbContext, userId, targetLanguage, cancellationToken);
+        VocabularyQueries.GetUserWordsAsync(dbContext, userId, targetLanguage, locale, cancellationToken);
 
     public Task<UserWord?> FindUserWordByIdAsync(Guid userWordId, CancellationToken cancellationToken = default) =>
         VocabularyQueries.FindUserWordByIdAsync(dbContext, userWordId, cancellationToken);

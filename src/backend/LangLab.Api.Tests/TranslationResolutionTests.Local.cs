@@ -57,7 +57,7 @@ public sealed partial class TranslationResolutionTests
             var locale = item.From == "en" || item.To == "en" ? "en" : "uk";
             var timer = Stopwatch.StartNew();
             using var response = await client.PostAsJsonAsync(Route,
-                new TranslateTextRequest(item.From, item.To, item.Text, "A1", item.Context, locale));
+                new TranslateTextRequest(item.From, item.To, item.Text, "A1", item.Context, locale, Operation: TranslationOperations.Explain));
             if (!response.IsSuccessStatusCode)
             {
                 output.WriteLine($"{item.Text} HTTP {(int)response.StatusCode}");

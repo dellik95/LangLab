@@ -13,8 +13,14 @@ public sealed class AiTranslationProvider(IAgentRunner agentRunner, IEntitlement
 {
     public string Name => TranslationProviderNames.Ai;
 
+    public bool IsReady(TranslationProviderSettings settings) =>
+        string.IsNullOrEmpty(settings.Endpoint) && string.IsNullOrEmpty(settings.Region);
+
+    public bool Supports(TranslateTextRequest input) =>
+        input.Operation is TranslationOperations.Contextual or TranslationOperations.Explain;
+
     public async Task<IReadOnlyList<Outcome<AgentRunResult<TranslationAgentOutput>>>> GenerateBatchAsync(
-        Guid userId, IReadOnlyList<TranslateTextRequest> inputs, string traceId, TranslationProviderSettings settings, CancellationToken ct)
+        Guid userId, IReadOnlyList<PreparedTranslation> inputs, string traceId, TranslationProviderSettings settings, CancellationToken ct)
     {
         var results = new List<Outcome<AgentRunResult<TranslationAgentOutput>>>();
         foreach (var input in inputs)
@@ -26,12 +32,13 @@ public sealed class AiTranslationProvider(IAgentRunner agentRunner, IEntitlement
     }
 
     private async Task<Outcome<AgentRunResult<TranslationAgentOutput>>> GenerateAsync(
-        Guid userId, TranslateTextRequest request, string correlationId, CancellationToken cancellationToken)
+        Guid userId, PreparedTranslation input, string correlationId, CancellationToken cancellationToken)
     {
         var access = await entitlements.CheckAsync(userId, EntitlementKeys.AiTranslator, cancellationToken);
         if (!access.IsAllowed)
             return new DomainFailure(new ForbiddenFailure(EntitlementKeys.EntitlementRequiredErrorCode, $"AI translation requires {access.RequiredPlan}."));
 
+        var request = input.Request;
         var sourceLang = request.SourceLanguage;
         var targetLang = request.TargetLanguage;
         var instructionLocale = request.InstructionLocale!;
@@ -45,6 +52,8 @@ public sealed class AiTranslationProvider(IAgentRunner agentRunner, IEntitlement
             "Keep explanation and usageNote to one short sentence each. " +
             "For grammarBreakdown, relatedExpressions and examples use at most one short item per array. " +
             "Use empty arrays when not needed. Never repeat an item.";
+        if (request.Operation == TranslationOperations.Contextual)
+            metadata += " Only a contextual translation was requested. Return empty explanation, usageNote and arrays.";
         if (!string.IsNullOrWhiteSpace(request.Context))
         {
             text = System.Text.Json.JsonSerializer.Serialize(new { sourceText = text, situation = request.Context });
@@ -59,9 +68,9 @@ public sealed class AiTranslationProvider(IAgentRunner agentRunner, IEntitlement
                 correlationId,
                 new PromptRenderParameters(
                     TargetLanguage: targetLang,
-                    TargetVariant: targetLang == "es" ? "es-ES" : targetLang,
+                    TargetVariant: input.TargetVariant,
                     InstructionLocale: instructionLocale,
-                    LevelScale: "CEFR",
+                    LevelScale: input.LevelScale,
                     LevelCode: levelCode),
                 UserInputLabel: "Text to translate",
                 UntrustedUserText: text,
@@ -69,7 +78,8 @@ public sealed class AiTranslationProvider(IAgentRunner agentRunner, IEntitlement
                 EstimatedTokens: Math.Clamp(text.Length * 4 + 350, 400, 1800),
                 MaxOutputTokens: 700,
                 RequireNativeSchema: true),
-            output => !string.IsNullOrWhiteSpace(output.Translation) && output.Translation.Length <= AiLimits.TranslationOutputMaxLength && !string.IsNullOrWhiteSpace(output.Explanation),
+            output => !string.IsNullOrWhiteSpace(output.Translation) && output.Translation.Length <= AiLimits.TranslationOutputMaxLength &&
+                (request.Operation == TranslationOperations.Contextual || !string.IsNullOrWhiteSpace(output.Explanation)),
             cancellationToken);
     }
 

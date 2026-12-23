@@ -14,6 +14,19 @@ test('admin publishes, finds and edits a shared translation', async ({ page }) =
   await expect(add.locator('ll-translation-feedback').getByRole('status')).toContainText('Навчальний переклад додано');
   await add.getByRole('button', { name: 'Закрити' }).click();
   await expect(add).toBeHidden();
+
+  const learner = await page.context().newPage();
+  const translation = learner.waitForResponse(response =>
+    response.url().endsWith('/api/ai/translations') && response.request().method() === 'POST');
+  await learner.goto('/app/ai/translator?' + new URLSearchParams({ text, from: 'es', to: 'uk' }));
+  const response = await translation;
+  expect(response.request().postDataJSON()).toMatchObject({
+    sourceLanguage: 'es', targetLanguage: 'uk', instructionLocale: 'uk', operation: 'plain',
+  });
+  expect(await response.json()).toMatchObject({ provider: 'Manual', translation: 'Перший переклад' });
+  await expect(learner.locator('ll-translator-workspace-card p[lang="uk"]')).toContainText('Перший переклад');
+  await learner.close();
+
   await page.getByLabel('Пошук', {exact: true}).fill(text);
   await page.getByRole('button', {name: 'Знайти'}).click();
   await page.getByRole('button', {name: new RegExp(text)}).click();
@@ -44,7 +57,6 @@ test('admin publishes, finds and edits a shared translation', async ({ page }) =
   await other.getByRole('button', { name: new RegExp(text) }).click();
   await expect(draft).toHaveValue('Інша редакція');
   await other.close();
-
 
   const remove = page.getByRole('button', { name: 'Видалити', exact: true });
   const dialog = page.getByRole('dialog', { name: 'Видалити', exact: true });

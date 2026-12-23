@@ -24,11 +24,12 @@ public sealed class GetLessonVocabularyQueryHandler(ILearningPathRepository repo
             return Array.Empty<LessonLexemeItemDto>();
         }
 
+        var locale = string.IsNullOrWhiteSpace(instructionLocale) ? DefaultLocales.Ukrainian : instructionLocale.Trim().ToLowerInvariant();
         var savedByLexeme = new Dictionary<Guid, Guid>();
         if (userId is { } uid)
         {
             var lang = links[0].Lexeme.TargetLanguage;
-            var userWords = await repository.GetUserWordsAsync(uid, lang, cancellationToken);
+            var userWords = await repository.GetUserWordsAsync(uid, lang, locale, cancellationToken);
             foreach (var uw in userWords)
             {
                 if (uw.LexemeId is { } lid)
@@ -38,13 +39,11 @@ public sealed class GetLessonVocabularyQueryHandler(ILearningPathRepository repo
             }
         }
 
-        var locale = string.IsNullOrWhiteSpace(instructionLocale) ? DefaultLocales.Ukrainian : instructionLocale.Trim().ToLowerInvariant();
         var items = links
             .OrderBy(x => x.Link.Position)
             .Select(x =>
             {
-                var tr = x.Lexeme.Translations.FirstOrDefault(t => string.Equals(t.InstructionLocale, locale, StringComparison.OrdinalIgnoreCase))
-                    ?? x.Lexeme.Translations.FirstOrDefault();
+                var tr = x.Lexeme.Translations.FirstOrDefault(t => string.Equals(t.InstructionLocale, locale, StringComparison.OrdinalIgnoreCase));
                 savedByLexeme.TryGetValue(x.Lexeme.Id, out var savedId);
 
                 return new LessonLexemeItemDto(
