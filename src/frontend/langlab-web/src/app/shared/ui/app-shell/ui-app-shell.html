@@ -1,4 +1,4 @@
-<div class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col lg:flex-row ll-cabinet-canvas text-[var(--color-text-primary)]">
+<div class="relative min-h-screen lg:h-screen lg:overflow-hidden flex flex-col lg:flex-row ll-cabinet-canvas text-[var(--color-text-primary)]">
   <a
     href="#main-content"
     (click)="$event.preventDefault(); mainContent.focus()"
@@ -140,7 +140,7 @@
       </div>
     </header>
 
-    <main #mainContent id="main-content" tabindex="-1" class="min-w-0 flex-1 lg:overflow-y-auto">
+    <main #mainContent id="main-content" tabindex="-1" class="relative min-w-0 flex-1 lg:overflow-y-auto">
       <div
         class="p-4 sm:p-6 lg:p-8 w-full min-w-0"
         [class.max-w-[1600px]]="sidebarTone() !== 'admin'"
