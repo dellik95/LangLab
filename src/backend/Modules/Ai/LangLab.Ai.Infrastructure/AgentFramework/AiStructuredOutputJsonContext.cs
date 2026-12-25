@@ -1,15 +1,15 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Text.Json.Serialization.Metadata;
-using LangLab.Ai.Application.ExerciseGenerator;
-using LangLab.Ai.Application.Roleplay.Summary;
-using LangLab.Ai.Application.Roleplay.Turns;
-using LangLab.Ai.Application.Speaking;
-using LangLab.Ai.Application.StudyPlanner;
-using LangLab.Ai.Application.Translation;
-using LangLab.Ai.Application.Tutor;
-using LangLab.Ai.Application.Writing;
-using LangLab.Content.Contracts;
+using LangLab.Ai.Application.Features.ExerciseGenerator;
+using LangLab.Ai.Application.Features.Roleplay.Summary;
+using LangLab.Ai.Application.Features.Roleplay.Turns;
+using LangLab.Ai.Application.Features.Speaking;
+using LangLab.Ai.Application.Features.StudyPlanner;
+using LangLab.Ai.Application.Features.Tutor;
+using LangLab.Ai.Application.Features.Writing;
+using LangLab.Ai.Contracts;
+using LangLab.Placement.Contracts;
 
 namespace LangLab.Ai.Infrastructure.AgentFramework;
 
@@ -20,7 +20,7 @@ namespace LangLab.Ai.Infrastructure.AgentFramework;
 [JsonSourceGenerationOptions(
     PropertyNamingPolicy = JsonKnownNamingPolicy.CamelCase,
     PropertyNameCaseInsensitive = true)]
-[JsonSerializable(typeof(TranslationAgentOutput))]
+[JsonSerializable(typeof(AiTranslationAgentOutput))]
 [JsonSerializable(typeof(TutorAgentOutput))]
 [JsonSerializable(typeof(ExerciseGeneratorAgentOutput))]
 [JsonSerializable(typeof(PlacementFeedback))]

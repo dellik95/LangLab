@@ -1,0 +1,790 @@
+{
+  "place": "Bilbao, España",
+  "heroImage": "/images/cities/bilbao.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 60,
+  "objectives": [
+    "Утворювати <strong>Futuro Simple</strong> для всіх правильних дієслів (<code>-ar</code>, <code>-er</code>, <code>-ir</code>) за допомогою єдиного набору закінчень <code>-é, -ás, -á, -emos, -éis, -án</code>, що додаються прямо до цілого інфінітива (і пам’ятати, що <code>-emos</code> пишеться БЕЗ тильди!).",
+    "Упевнено відмінювати 12 базових неправильних основ майбутнього часу в трьох логічних групах (<code>tendr-, pondr-, saldr-, vendr-, valdr-</code>; <code>podr-, sabr-, cabr-, querr-, habr-</code>; <code>har-, dir-</code>), а також безособову форму <code>habrá</code>.",
+    "Чітко розрізняти A1-конструкцію <code>ir a + infinitivo</code> (найближчі конкретні наміри й очевидні наслідки) та <code>Futuro Simple</code> (віддалені плани, обіцянки, рішення в момент мовлення й прогнози).",
+    "Вільно використовувати часові маркери майбутнього (<code>mañana</code>, <code>la semana que viene</code>, <code>el mes próximo</code>, <code>dentro de…</code>) у розповіді про подорожі й плани в Іспанії."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Futuro Simple: єдині закінчення на інфінітив + 12 неправильних основ",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-future-train-city.webp",
+        "caption": "Сучасний потяг і міський горизонт: плануємо подорожі та майбутнє в Іспанії з Futuro Simple.",
+        "altText": "Швидкісний потяг на тлі сучасного іспанського міста"
+      },
+      "notes": [
+        "Хороша новина на старті A2: <strong>Futuro Simple</strong> — один із найлегших часів іспанської мови! Вам не потрібно відрізати закінчення <code>-ar / -er / -ir</code> і вчити три різні таблиці. Ви берете <strong>цілий інфінітив</strong> (<code>hablar</code>, <code>comer</code>, <code>vivir</code>) і приклеюєте до нього один-єдиний набір закінчень: <code>-é, -ás, -á, -emos, -éis, -án</code>.",
+        "Зверніть особливу увагу на тильди: <strong>п’ять із шести форм мають наголошений знак тильди</strong> (<code>hablaré, hablarás, hablará, hablaréis, hablarán</code>), і лише форма <code>nosotros</code> (<code>-emos</code>) пишеться <mark>БЕЗ</mark> тильди (<code>hablaremos, comeremos, viviremos</code> — ніколи <code>*hablarémos</code>!). Причина проста: слова, що закінчуються на <code>-s</code>, і так мають природний наголос на передостанньому складі.",
+        "У всій іспанській мові існує лише <strong>12 базових неправильних дієслів</strong> у Futuro Simple, і навіть вони беруть абсолютно ті самі закінчення <code>-é, -ás, -á, -emos, -éis, -án</code> — змінюється тільки основа! Найзручніше запам’ятати їх трьома сімействами: <strong>Група 1 (вставка <code>-dr-</code> замість голосної):</strong> <code>tener → tendr-</code>, <code>poner → pondr-</code>, <code>salir → saldr-</code>, <code>venir → vendr-</code>, <code>valer → valdr-</code>.",
+        "<strong>Група 2 (випадає <code>-e-</code>):</strong> <code>poder → podr-</code>, <code>saber → sabr-</code>, <code>caber → cabr-</code>, <code>querer → querr-</code> (подвійне <code>rr</code>!), <code>haber → habr-</code> (безособове «буде / будуть» = <code>habrá</code>). <strong>Група 3 (коротка основа):</strong> <code>hacer → har-</code>, <code>decir → dir-</code>. І приємний бонус: похідні дієслова успадковують ту саму основу (<code>mantener → mantendré</code>, <code>suponer → supondré</code>, <code>deshacer → desharé</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "Закінчення",
+            "HABLAR (-ar)",
+            "COMER (-er)",
+            "VIVIR (-ir)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "-é",
+              "hablaré",
+              "comeré",
+              "viviré"
+            ],
+            [
+              "tú",
+              "-ás",
+              "hablarás",
+              "comerás",
+              "vivirás"
+            ],
+            [
+              "él / ella / usted",
+              "-á",
+              "hablará",
+              "comerá",
+              "vivirá"
+            ],
+            [
+              "nosotros / nosotras",
+              "-emos (без тильди!)",
+              "hablaremos",
+              "comeremos",
+              "viviremos"
+            ],
+            [
+              "vosotros / vosotras",
+              "-éis",
+              "hablaréis",
+              "comeréis",
+              "viviréis"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "-án",
+              "hablarán",
+              "comerán",
+              "vivirán"
+            ]
+          ],
+          "readingColumns": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "headers": [
+            "Група",
+            "Інфінітив",
+            "Основа Futuro",
+            "Форма yo / nosotros",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "1. Вставка -dr-",
+              "tener",
+              "tendr-",
+              "tendré / tendremos",
+              "матиму / матимемо"
+            ],
+            [
+              "1. Вставка -dr-",
+              "poner",
+              "pondr-",
+              "pondré / pondremos",
+              "покладу / поставимо"
+            ],
+            [
+              "1. Вставка -dr-",
+              "salir",
+              "saldr-",
+              "saldré / saldremos",
+              "вийду / виїдемо"
+            ],
+            [
+              "1. Вставка -dr-",
+              "venir",
+              "vendr-",
+              "vendré / vendremos",
+              "прийду / приїдемо"
+            ],
+            [
+              "1. Вставка -dr-",
+              "valer",
+              "valdr-",
+              "valdré / valdremos",
+              "коштуватиме / буде варте"
+            ],
+            [
+              "2. Випадає -e-",
+              "poder",
+              "podr-",
+              "podré / podremos",
+              "зможу / зможемо"
+            ],
+            [
+              "2. Випадає -e-",
+              "saber",
+              "sabr-",
+              "sabré / sabremos",
+              "знатиму / дізнаємося"
+            ],
+            [
+              "2. Випадає -e-",
+              "caber",
+              "cabr-",
+              "cabré / cabremos",
+              "уміститься / умістимося"
+            ],
+            [
+              "2. Випадає -e-",
+              "querer",
+              "querr-",
+              "querré / querremos",
+              "захочу / захочемо"
+            ],
+            [
+              "2. Випадає -e-",
+              "haber (hay)",
+              "habr-",
+              "habrá (безособ.)",
+              "буде / будуть (наявність)"
+            ],
+            [
+              "3. Коротка основа",
+              "hacer",
+              "har-",
+              "haré / haremos",
+              "зроблю / зробимо"
+            ],
+            [
+              "3. Коротка основа",
+              "decir",
+              "dir-",
+              "diré / diremos",
+              "скажу / скажемо"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El año que viene viajaremos al País Vasco y visitaremos el Museo Guggenheim en Bilbao.",
+          "Наступного року ми поїдемо до Країни Басків і відвідаємо Музей Гуггенхайма в Більбао.",
+          "",
+          "/el ˈaɲo ke ˈβjene βjaxaˈɾemos al paˈis ˈβasko i βisitaˈɾemos el muˈseo ɣuɣenˈxajm em bilˈβao/"
+        ],
+        [
+          "Mañana saldré temprano de casa y te diré a qué hora llegaremos.",
+          "Завтра я вийду рано з дому і скажу тобі, о котрій годині ми приїдемо.",
+          "",
+          "/maˈɲana salˈdɾe temˈpɾano ðe ˈkasa i te ðiˈɾe a ke ˈoɾa ʎeɣaˈɾemos/"
+        ],
+        [
+          "No te preocupes: en el maletero cabrán todas vuestras maletas y habrá espacio de sobra.",
+          "Не хвилюйся: у багажнику помістяться всі ваші валізи, і місця буде з запасом.",
+          "",
+          "/no te pɾeokuˈpes en el maleˈteɾo kaˈβɾan ˈtoðas ˈβwestɾas maˈletas i aˈβɾa esˈpaθjo ðe ˈsoβɾa/"
+        ],
+        [
+          "¿Vosotros tendréis tiempo libre el sábado o haréis una excursión por la ría?",
+          "У вас (друзів) буде вільний час у суботу чи ви поїдете на екскурсію вздовж річки?",
+          "",
+          "/boˈsotɾos tenˈdɾejs ˈtjempo ˈliβɾe el ˈsaβaðo o aˈɾejs ˈuna ekskuɾˈsjon poɾ la ˈria/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Історичний секрет закінчень Futuro Simple",
+        "body": "Закінчення <code>-é, -ás, -á, -emos, -éis, -án</code> — це колишні форми Presente дієслова <code>haber</code> (<code>he, has, ha, hemos, habéis, han</code>), які століття тому зрослися з інфінітивом! Ось чому вони однакові для всіх трьох дієвідмін, а <code>nosotros</code> дає <code>-emos</code> без тильди."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Futuro Simple проти «ir a + infinitivo» та часові маркери майбутнього",
+      "notes": [
+        "Ще з рівня A1 ви вмієте говорити про майбутнє через конструкцію <code>ir a + infinitivo</code> (<code>Voy a cenar pintxos esta noche</code>). Навіщо тоді іспанцям <strong>Futuro Simple</strong>? У живій мові Іспанії ці дві форми розподіляють ролі: <code>ir a + infinitivo</code> — це вже вирішені найближчі плани, чіткий намір на сьогодні-завтра або те, що ось-ось станеться на ваших очах (<code>Mira esas nubes: va a llover</code>).",
+        "<strong>Futuro Simple</strong> звучить природніше для більш віддаленого майбутнього, відкритих планів і мрій (<code>En 2030 viviré cerca del mar</code>), спонтанних рішень у момент розмови (<code>¿No tienes paraguas? Te prestaré el mío</code>), обіцянок і рішучих запевнень (<code>Te prometo que vendré</code>) та прогнозів (<code>Mañana hará frío en Bilbao</code>).",
+        "Зверніть увагу на безособове дієслово <code>haber</code>: у Presente ми кажемо <code>hay</code> («є / існує»), а у Futuro Simple існує лише ОДНА форма однини — <code>habrá</code>, як для однини, так і для множини (<code>Habrá un concierto</code> / <code>Habrá muchos turistas</code> — ніколи <code>*habrán muchos turistas</code>!).",
+        "Щоб легко формулювати часові рамки, комбінуйте Futuro Simple з іспанськими маркерами: <code>mañana</code> (завтра), <code>pasado mañana</code> (післязавтра), <code>la semana que viene / el próximo mes</code> (наступного тижня / місяця), <code>dentro de dos días / un año</code> («через два дні / рік» — запам’ятайте саме <code>dentro de</code>, а не <code>*en dos días</code> для «через»!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Контекст",
+            "ir a + infinitivo (A1)",
+            "Futuro Simple (A2)",
+            "Коментар (UK)"
+          ],
+          "rows": [
+            [
+              "Уже запланований вечір",
+              "Esta noche vamos a cenar en el Casco Viejo.",
+              "— (рідше)",
+              "Конкретний план на сьогодні = ir a + inf."
+            ],
+            [
+              "Віддалена мета / мрія",
+              "— (менш типово)",
+              "Dentro de tres años hablaré español con fluidez.",
+              "Віддалена перспектива = Futuro Simple."
+            ],
+            [
+              "Обіцянка / запевнення",
+              "—",
+              "Te prometo que te escribiré desde Bilbao.",
+              "Обіцянки класично звучать у Futuro."
+            ],
+            [
+              "Спонтанне рішення зараз",
+              "—",
+              "¿Hace fresco? Me pondré la chaqueta.",
+              "Рішення в момент мовлення = Futuro."
+            ],
+            [
+              "Прогноз погоди / подій",
+              "Mira el cielo: va a llover ahora mismo.",
+              "El domingo lloverá y hará viento en la costa.",
+              "Очевидне «ось-ось» vs прогноз = ir a vs Futuro."
+            ],
+            [
+              "Наявність у майбутньому",
+              "Va a haber mucha gente.",
+              "Habrá mucha gente en el festival.",
+              "Обидві форми лише в однині (ніколи habrán!)."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Dentro de dos semanas iremos a Bilbao en tren; primero vamos a reservar un hotel cerca de la ría.",
+          "Через два тижні ми поїдемо до Більбао потягом; спершу ми збираємося забронювати готель біля річки.",
+          "",
+          "/ˈdentɾo ðe ˈðos seˈmanas iˈɾemos a βilˈβao en ˈtɾen pɾiˈmeɾo ˈβamos a reseɾˈβaɾ un oˈtel ˈθeɾka ðe la ˈria/"
+        ],
+        [
+          "El próximo sábado habrá una exposición nueva en el Guggenheim y vendrán artistas de toda Europa.",
+          "Наступної суботи в Гуггенхаймі буде нова виставка, і приїдуть митці з усієї Європи.",
+          "",
+          "/el ˈpɾoksimo ˈsaβaðo aˈβɾa ˈuna eksposiˈθjon ˈnweβa en el ɣuɣenˈxajm i βenˈdɾan aɾˈtistas de ˈtoða ewˈɾopa/"
+        ],
+        [
+          "¿Todavía no sabes el horario? No pasa nada, lo sabremos mañana por la mañana.",
+          "Ти досі не знаєш розкладу? Нічого страшного, ми дізнаємося завтра вранці.",
+          "",
+          "/toðaˈβia no ˈsaβes el oˈɾaɾjo no ˈpasa ˈnaða lo saˈβɾemos maˈɲana poɾ la maˈɲana/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Три найчастіші пастки Futuro Simple",
+        "body": "1) Не ставте тильду в <code>nosotros</code>: правильно <code>iremos, tendremos, haremos</code> (без акценту). 2) Не ставте <code>habrá</code> у множину: правильно <code>Habrá cien personas</code> (ніколи <code>*Habrán</code>). 3) Для «через + час» вживайте <code>dentro de</code>: <code>dentro de cinco minutos</code>, <code>dentro de un mes</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів про плани, подорожі та майбутнє",
+      "notes": [
+        "Запам’ятайте 15 корисних іспанських слів і виразів, які щодня поєднуються з Futuro Simple у розмовах про плани, погоду, роботу й мандрівки Іспанією.",
+        "Зверніть увагу на баскське слово <code>el pintxo</code> (пінчо — міні-закуска на шпажці, візитівка Більбао й Сан-Себастьяна), яке вимовляється <code>/ˈpintʃo/</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "pasado mañana",
+              "післязавтра",
+              "присл. вираз",
+              "/paˈsaðo maˈɲana/",
+              "Pasado mañana saldremos hacia Bilbao."
+            ],
+            [
+              "dentro de (+ час)",
+              "через (певний час)",
+              "прийм. вираз",
+              "/ˈdentɾo ðe/",
+              "El tren llegará dentro de veinte minutos."
+            ],
+            [
+              "el año que viene",
+              "наступного року",
+              "присл. вираз",
+              "/el ˈaɲo ke ˈβjene/",
+              "El año que viene aprenderé euskera."
+            ],
+            [
+              "el próximo mes",
+              "наступного місяця",
+              "присл. вираз",
+              "/el ˈpɾoksimo ˈmes/",
+              "El próximo mes empezaremos un proyecto nuevo."
+            ],
+            [
+              "pronto",
+              "скоро, незабаром",
+              "присл.",
+              "/ˈpɾonto/",
+              "Pronto sabremos los resultados del examen."
+            ],
+            [
+              "más adelante",
+              "пізніше, згодом",
+              "присл. вираз",
+              "/ˈmas aðeˈlante/",
+              "Más adelante decidiremos dónde vivir."
+            ],
+            [
+              "prometer",
+              "обіцяти",
+              "дієсл. (-er)",
+              "/pɾomeˈteɾ/",
+              "Te prometo que vendré a tu cumpleaños."
+            ],
+            [
+              "decidir",
+              "вирішувати",
+              "дієсл. (-ir)",
+              "/deθiˈðiɾ/",
+              "Mañana decidiremos la ruta exacta."
+            ],
+            [
+              "caber (cabr-)",
+              "уміщатися",
+              "дієсл. (-er)",
+              "/kaˈβeɾ/",
+              "¿Cabrán cuatro personas en este coche?"
+            ],
+            [
+              "valer (valdr-)",
+              "коштувати; бути вартим",
+              "дієсл. (-er)",
+              "/baˈleɾ/",
+              "El viaje valdrá mucho la pena."
+            ],
+            [
+              "valer la pena",
+              "бути вартим того",
+              "вираз",
+              "/baˈleɾ la ˈpena/",
+              "La visita al Guggenheim valdrá la pena."
+            ],
+            [
+              "el pronóstico (del tiempo)",
+              "прогноз (погоди)",
+              "ім. ч. р.",
+              "/pɾoˈnostiko/",
+              "Según el pronóstico, mañana hará sol."
+            ],
+            [
+              "la exposición",
+              "виставка",
+              "ім. ж. р.",
+              "/eksposiˈθjon/",
+              "Habrá una exposición de arte moderno."
+            ],
+            [
+              "la ría",
+              "річкове гирло, естуарій",
+              "ім. ж. р.",
+              "/ˈria/",
+              "Pasearemos por la ría de Bilbao al atardecer."
+            ],
+            [
+              "el pintxo",
+              "пінчо (баскська закуска)",
+              "ім. ч. р.",
+              "/ˈpintʃo/",
+              "Por la noche probaremos pintxos en el Casco Viejo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Ідіома на мільйон: «valdrá la pena»",
+        "body": "Дієслово <code>valer</code> (основа <code>valdr-</code>) найчастіше зустрічається у виразі <code>valer la pena</code> («бути вартим зусиль / часу»): <code>El viaje es largo, pero valdrá la pena</code> (Подорож довга, але вона буде того варта)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Плануємо вікенд у Більбао",
+      "notes": [
+        "Олена та її іспанський друг Ікер сидять у кафе біля річки Нервіон у Більбао й обговорюють план на вихідні з друзями, які приїжджають із Мадрида. Зверніть увагу на поєднання правильних і неправильних форм Futuro Simple (<code>saldrán, llegarán, vendrán, haremos, habrá, pondremos, cabremos, valdrá</code>) та контраст із <code>ir a + infinitivo</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Iker",
+          "target": "Oye, Olena, ¿a qué hora vendrán mañana Marta y Pablo desde Madrid?",
+          "translation": "Слухай, Олено, о котрій годині завтра приїдуть Марта й Пабло з Мадрида?",
+          "note": "Неправильна основа <code>venir → vendr-</code> (<code>vendrán</code>)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Saldrán en tren a las ocho de la mañana, así que llegarán a Bilbao alrededor de la una.",
+          "translation": "Вони виїдуть потягом о восьмій ранку, тож прибудуть до Більбао приблизно о першій.",
+          "note": "Неправильне <code>salir → saldrán</code> + правильне <code>llegarán</code>."
+        },
+        {
+          "speaker": "Iker",
+          "target": "Genial. Esta tarde voy a reservar una mesa para cenar, y mañana por la mañana iremos juntos al Museo Guggenheim.",
+          "translation": "Чудово. Сьогодні вдень я збираюся забронювати столик на вечерю, а завтра вранці ми разом підемо до Музею Гуггенхайма.",
+          "note": "Контраст: близький план <code>voy a reservar</code> vs завтрашній маршрут <code>iremos</code> (без тильди!)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¿Crees que habrá mucha cola en la entrada?",
+          "translation": "Думаєш, на вході буде велика черга?",
+          "note": "Безособове <code>habrá</code> («буде / будуть»)."
+        },
+        {
+          "speaker": "Iker",
+          "target": "Seguramente habrá bastante gente, pero compraremos las entradas por internet y entraremos rápido.",
+          "translation": "Напевно буде чимало людей, але ми купимо квитки через інтернет і зайдемо швидко.",
+          "note": "Правильні форми <code>nosotros</code> без тильди: <code>compraremos</code>, <code>entraremos</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Perfecto. ¿Y vosotros qué haréis por la tarde? ¿Pasearemos por la ría y el Casco Viejo?",
+          "translation": "Ідеально. А ви що робитимете по обіді? Ми прогуляємося вздовж річки та Старого міста?",
+          "note": "Неправильна коротка основа <code>hacer → haréis</code> (<code>vosotros</code> із тильдою!)."
+        },
+        {
+          "speaker": "Iker",
+          "target": "Sí, y por la noche probaremos los mejores pintxos de las Siete Calles. Ya verás, ¡les encantará!",
+          "translation": "Так, а ввечері скуштуємо найкращі пінчос на Семи Вулицях. Побачиш, їм страшенно сподобається!",
+          "note": "Іспанський розмовний вираз <code>Ya verás</code> («Ось побачиш»)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¿Tendremos que llevar paraguas? En Bilbao el tiempo cambia rápido.",
+          "translation": "Нам доведеться взяти парасольки? У Більбао погода змінюється швидко.",
+          "note": "<code>tener que</code> у майбутньому: <code>tendremos que</code>."
+        },
+        {
+          "speaker": "Iker",
+          "target": "Según el pronóstico, mañana no lloverá, pero refrescará por la noche. Yo me pondré una chaqueta fina.",
+          "translation": "За прогнозом, завтра дощу не буде, але ввечері похолоднішає. Я одягну легку куртку.",
+          "note": "Спонтанне рішення з неправильною основою <code>poner → me pondré</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Te prometo que haremos cien fotos! Seguro que este fin de semana valdrá la pena.",
+          "translation": "Обіцяю, що ми зробимо сотню фото! Певно, ці вихідні будуть того варті.",
+          "note": "Обіцянка + <code>valer → valdrá la pena</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Більбао: титановий Гуггенхайм і традиція «ir de pintxos»",
+        "body": "Більбао (баск. <em>Bilbo</em>) колись був індустріальним портом, а після відкриття футуристичного Музею Гуггенхайма (1997) перетворився на одну з головних культурних столиць Європи. Увечері місцеві вирушають у <code>Casco Viejo</code> (Старе місто, відоме як <code>Las Siete Calles</code>) на <code>pintxos</code> — вишукані баскські закуски на барній стійці."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "hablaré / hablaremos",
+      "tendré",
+      "pondré",
+      "saldré",
+      "vendré",
+      "valdrá la pena",
+      "podré",
+      "sabré",
+      "cabrán",
+      "habrá",
+      "haré / diré",
+      "dentro de"
+    ],
+    "gaps": [
+      {
+        "prompt": "El año que viene nosotros ___ a Bilbao para visitar el Guggenheim. (viajar)",
+        "solution": "viajaremos",
+        "accepted": [
+          "viajaremos"
+        ],
+        "hint": "Правильне дієслово у <code>nosotros</code>: інфінітив + <code>-emos</code> БЕЗ тильди!",
+        "explanation": "У Futuro Simple для <code>nosotros</code> додаємо <code>-emos</code> прямо до інфінітива без тильди: <code>viajaremos</code>."
+      },
+      {
+        "prompt": "Mañana yo ___ muy temprano para coger el primer tren. (salir)",
+        "solution": "saldré",
+        "accepted": [
+          "saldré"
+        ],
+        "hint": "<code>salir</code> належить до групи з <code>-dr-</code> (<code>saldr-</code>) + закінчення <code>-é</code>.",
+        "explanation": "Неправильна основа <code>salir → saldr-</code>, у <code>yo</code> отримуємо <code>saldré</code>."
+      },
+      {
+        "prompt": "No te preocupes: en el festival ___ música en directo y mucha comida. (haber)",
+        "solution": "habrá",
+        "accepted": [
+          "habrá"
+        ],
+        "hint": "Майбутня форма безособового <code>hay</code> (завжди в однині!).",
+        "explanation": "Безособове <code>haber</code> у Futuro Simple має єдину форму <code>habrá</code> (ніколи <code>*habrán</code>)."
+      },
+      {
+        "prompt": "¿Vosotros ___ tiempo libre el domingo por la tarde? (tener)",
+        "solution": "tendréis",
+        "accepted": [
+          "tendréis"
+        ],
+        "hint": "Основа <code>tener → tendr-</code> + закінчення <code>vosotros</code> із тильдою <code>-éis</code>.",
+        "explanation": "Поєднуємо неправильну основу <code>tendr-</code> із закінченням <code>-éis</code>: <code>tendréis</code>."
+      },
+      {
+        "prompt": "Si nos preguntas mañana, te ___ la respuesta exacta. (decir, nosotros)",
+        "solution": "diremos",
+        "accepted": [
+          "diremos"
+        ],
+        "hint": "Коротка неправильна основа <code>decir → dir-</code> + <code>-emos</code> без тильди.",
+        "explanation": "<code>decir</code> має коротку основу <code>dir-</code>; у <code>nosotros</code> — <code>diremos</code>."
+      },
+      {
+        "prompt": "Pronto yo ___ conducir bien y compraré un coche pequeño. (saber)",
+        "solution": "sabré",
+        "accepted": [
+          "sabré"
+        ],
+        "hint": "Група з випадінням <code>-e-</code>: <code>saber → sabr-</code> + <code>-é</code>.",
+        "explanation": "У дієслова <code>saber</code> випадає <code>-e-</code>, утворюючи основу <code>sabr-</code>: <code>yo sabré</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Наступного року ми житимемо в Іспанії та говоритимемо іспанською щодня.",
+        "solution": "El año que viene viviremos en España y hablaremos español todos los días.",
+        "accepted": [
+          "El año que viene viviremos en España y hablaremos español todos los días.",
+          "El próximo año viviremos en España y hablaremos español todos los días.",
+          "El año que viene viviremos en España y hablaremos español cada día."
+        ],
+        "hint": "Обидва дієслова правильні у <code>nosotros</code> (без тильди!): <code>viviremos</code>, <code>hablaremos</code>.",
+        "explanation": "Додаємо <code>-emos</code> до цілих інфінітивів: <code>viviremos</code> і <code>hablaremos</code>."
+      },
+      {
+        "prompt": "Я обіцяю тобі, що завтра я зроблю всю роботу.",
+        "solution": "Te prometo que mañana haré todo el trabajo.",
+        "accepted": [
+          "Te prometo que mañana haré todo el trabajo.",
+          "Te prometo que haré todo el trabajo mañana."
+        ],
+        "hint": "Неправильна коротка основа <code>hacer → har-</code> + <code>-é</code>.",
+        "explanation": "Обіцянка вимагає Futuro Simple: <code>hacer → haré</code>."
+      },
+      {
+        "prompt": "Через два дні мої друзі приїдуть до Більбао потягом.",
+        "solution": "Dentro de dos días mis amigos vendrán a Bilbao en tren.",
+        "accepted": [
+          "Dentro de dos días mis amigos vendrán a Bilbao en tren.",
+          "Mis amigos vendrán a Bilbao en tren dentro de dos días."
+        ],
+        "hint": "«Через» = <code>dentro de</code>; <code>venir → vendr-</code> + <code>-án</code>.",
+        "explanation": "Маркер <code>dentro de dos días</code> + неправильна форма <code>vendrán</code>."
+      },
+      {
+        "prompt": "У суботу на виставці буде багато людей.",
+        "solution": "El sábado habrá mucha gente en la exposición.",
+        "accepted": [
+          "El sábado habrá mucha gente en la exposición.",
+          "El sábado habrá muchas personas en la exposición."
+        ],
+        "hint": "Майбутній час від <code>hay</code> — <code>habrá</code>.",
+        "explanation": "Безособове <code>habrá</code> передає «буде / будуть» у значенні наявності."
+      },
+      {
+        "prompt": "Чи зможете ви (друзі) допомогти нам післязавтра?",
+        "solution": "¿Podréis ayudarnos pasado mañana?",
+        "accepted": [
+          "¿Podréis ayudarnos pasado mañana?",
+          "¿Vosotros podréis ayudarnos pasado mañana?",
+          "¿Nos podréis ayudar pasado mañana?"
+        ],
+        "hint": "<code>poder → podr-</code> + <code>-éis</code>; «післязавтра» = <code>pasado mañana</code>.",
+        "explanation": "У формі <code>vosotros</code> дієслово <code>poder</code> дає <code>podréis</code>."
+      },
+      {
+        "prompt": "Подорож буде того варта, і ми ніколи її не забудемо.",
+        "solution": "El viaje valdrá la pena y nunca lo olvidaremos.",
+        "accepted": [
+          "El viaje valdrá la pena y nunca lo olvidaremos.",
+          "El viaje valdrá la pena y jamás lo olvidaremos."
+        ],
+        "hint": "<code>valer la pena → valdrá la pena</code>; <code>olvidar → olvidaremos</code>.",
+        "explanation": "Неправильна основа <code>valdr-</code> (<code>valdrá</code>) і правильна форма <code>olvidaremos</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Правильні закінчення та 12 неправильних основ Futuro",
+      "items": [
+        {
+          "term": "-é, -ás, -á, -emos, -éis, -án",
+          "meaning": "єдині закінчення прямо на інфінітив (-emos БЕЗ тильди!)"
+        },
+        {
+          "term": "tendr-, pondr-, saldr-, vendr-, valdr-",
+          "meaning": "Група 1 (-dr-): tener, poner, salir, venir, valer"
+        },
+        {
+          "term": "podr-, sabr-, cabr-, querr-, habr-",
+          "meaning": "Група 2 (без -e-): poder, saber, caber, querer, haber"
+        },
+        {
+          "term": "har- (hacer), dir- (decir)",
+          "meaning": "Група 3 (коротка основа)"
+        },
+        {
+          "term": "habrá",
+          "meaning": "буде / будуть (майбутнє від hay, завжди в однині!)"
+        },
+        {
+          "term": "mantener → mantendré / suponer → supondré",
+          "meaning": "похідні дієслова успадковують неправильну основу"
+        }
+      ]
+    },
+    {
+      "title": "Контраст із «ir a + inf» і маркери майбутнього",
+      "items": [
+        {
+          "term": "ir a + infinitivo",
+          "meaning": "найближчий конкретний план або те, що ось-ось станеться"
+        },
+        {
+          "term": "Futuro Simple",
+          "meaning": "віддалені плани, обіцянки, спонтанні рішення, прогнози"
+        },
+        {
+          "term": "dentro de (+ час)",
+          "meaning": "через (два дні / місяць / рік)"
+        },
+        {
+          "term": "pasado mañana · pronto · más adelante",
+          "meaning": "післязавтра · скоро · пізніше"
+        },
+        {
+          "term": "el año que viene / el próximo mes",
+          "meaning": "наступного року / наступного місяця"
+        },
+        {
+          "term": "valdrá la pena · Ya verás",
+          "meaning": "це буде того варте · Ось побачиш"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яка форма 1-ї особи множини (<code>nosotros</code>) у Futuro Simple написана ПРАВИЛЬНО?",
+      "options": [
+        "hablarémos",
+        "hablaremos",
+        "hablamos",
+        "hablaremosé"
+      ],
+      "answer": 1,
+      "why": "У Futuro Simple п’ять форм мають тильду, але закінчення <code>-emos</code> для <code>nosotros</code> завжди пишеться БЕЗ тильди: <code>hablaremos</code>."
+    },
+    {
+      "prompt": "Оберіть рядок, де ВСІ три неправильні основи Futuro Simple правильні:",
+      "options": [
+        "teneré / poniré / haceré",
+        "tendré / pondré / haré",
+        "tenré / podré / hacré",
+        "tendré / ponré / diré"
+      ],
+      "answer": 1,
+      "why": "Правильні неправильні основи: <code>tener → tendr-</code>, <code>poner → pondr-</code>, <code>hacer → har-</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «El sábado ___ más de dos mil personas en el concierto de Bilbao.»",
+      "options": [
+        "habrán",
+        "estarán",
+        "habrá",
+        "hay"
+      ],
+      "answer": 2,
+      "why": "Безособове <code>haber</code> у майбутньому завжди стоїть в однині <code>habrá</code>, навіть перед множиною."
+    },
+    {
+      "prompt": "Як правильно сказати іспанською «Ми поїдемо до Іспанії через три місяці»?",
+      "options": [
+        "Iremos a España dentro de tres meses.",
+        "Iremos a España hace tres meses.",
+        "Irémos a España en tres meses.",
+        "Vamos a ir España dentro tres meses."
+      ],
+      "answer": 0,
+      "why": "«Через + час» передається виразом <code>dentro de</code>, а <code>iremos</code> пишеться без тильди."
+    },
+    {
+      "prompt": "Заповніть пропуск: «¿Tú ___ el secreto o se lo ___ a tus amigos?» (saber / decir)",
+      "options": [
+        "saberás / decirás",
+        "sabrás / dirás",
+        "sabrías / dirías",
+        "sabras / diras"
+      ],
+      "answer": 1,
+      "why": "<code>saber → sabr-</code> і <code>decir → dir-</code>; у формі <code>tú</code> додаємо закінчення <code>-ás</code> із тильдою: <code>sabrás / dirás</code>."
+    },
+    {
+      "prompt": "Який варіант найприродніший для опису очевидної дії просто зараз («Поглянь на чорні хмари: ось-ось піде дощ»)?",
+      "options": [
+        "Mira esas nubes negras: lloverá el año que viene.",
+        "Mira esas nubes negras: va a llover ahora mismo.",
+        "Mira esas nubes negras: llueve dentro de un mes.",
+        "Mira esas nubes negras: habrá llovido."
+      ],
+      "answer": 1,
+      "why": "Для очевидних подій, що ось-ось стануться на очах мовця, іспанська віддає перевагу <code>ir a + infinitivo</code> (<code>va a llover</code>)."
+    }
+  ],
+  "mission": {
+    "title": "Мій лист у майбутнє: плани на рік і подорож до Більбао",
+    "prompt": "<p>Напишіть короткий текст «Мої плани на найближчий рік» (7–9 речень), поєднуючи <code>Futuro Simple</code> і <code>ir a + infinitivo</code>:</p><ol><li><strong>Найближчий план (2 речення):</strong> опишіть, що ви точно збираєтеся зробити цього тижня, використовуючи <code>ir a + infinitivo</code>.</li><li><strong>Віддалені плани й обіцянки (3–4 речення):</strong> напишіть, що ви робитимете <code>el próximo mes</code>, <code>dentro de seis meses</code> і <code>el año que viene</code>, використавши щонайменше 3 правильні дієслова (включно з формою <code>nosotros</code> без тильди!).</li><li><strong>Подорож із неправильними основами (3 речення):</strong> сплануйте уявну поїздку до Більбао, використавши мінімум 4 неправильні форми Futuro з різних груп (наприклад, <code>saldré, vendrán, tendremos, habrá, haremos, valdrá la pena</code>).</li></ol>",
+    "criteria": [
+      "Правильно вжито закінчення Futuro Simple з тильдами (і БЕЗ тильди у формі nosotros).",
+      "Безпомилково використано щонайменше 4 неправильні основи (наприклад, tendr-, saldr-, vendr-, podr-, har-, dir-, habrá).",
+      "Чітко показано різницю між найближчим планом (ir a + infinitivo) і віддаленими планами чи обіцянками (Futuro Simple).",
+      "У тексті є щонайменше 2 часові маркери майбутнього (dentro de…, el año que viene, pasado mañana, el próximo mes)."
+    ]
+  }
+}

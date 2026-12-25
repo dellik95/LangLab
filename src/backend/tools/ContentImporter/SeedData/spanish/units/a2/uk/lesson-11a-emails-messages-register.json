@@ -1,0 +1,642 @@
+{
+  "place": "Salamanca, España",
+  "heroImage": "/images/cities/salamanca.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Чітко розрізняти неформальний регістр (<code>tú</code> у WhatsApp і дружніх листах) та офіційний діловий регістр (<code>usted</code> в імейлах до університету, роботодавця чи адміністрації).",
+    "Упевнено відкривати й завершувати офіційні іспанські листи з правильною пунктуацією (двокрапка після звертання!): <code>Estimado/a Sr./Sra.…:</code>, <code>Un cordial saludo,</code>, <code>Atentamente,</code>.",
+    "Вільно використовувати ключові фрази ділового листування (<code>Le escribo para solicitar información sobre…</code>, <code>Adjunto le envío…</code>, <code>Quedo a la espera de su respuesta</code>).",
+    "Природно переписуватися в іспанському WhatsApp із друзями в Саламанці (<code>¡Hola! ¿Qué tal?</code>, <code>¿Quedamos luego?</code>, <code>Un abrazo / Un beso / ¡Hablamos!</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Два регістри іспанського письма: офіційний email (usted) проти дружнього WhatsApp (tú)",
+      "notes": [
+        "В іспаномовній культурі перехід між <code>tú</code> і <code>usted</code> на письмі має суворі, але прозорі правила. Із друзями, одногрупниками й колегами в месенджерах пишуть на <code>tú</code>, а в першому листі до університету, мовної школи, готелю, банку чи відділу кадрів — на <strong><code>usted</code></strong> (займенники <code>le / su / suyo</code> та 3-тя особа дієслова: <code>Le escribo…</code>, <code>su respuesta</code>).",
+        "Зверніть увагу на <strong>золоте правило іспанської пунктуації</strong>: після привітання в офіційному чи дружньому листі в Іспанії ставлять <mark>двокрапку (:)</mark>, а не кому! Наприклад: <code>Estimada Sra. López:</code> або <code>Querida Marta:</code> — і наступний рядок починається з великої літери. (А в короткому повідомленні у WhatsApp допустимий знак оклику: <code>¡Hola, Marta!</code>).",
+        "В офіційному листуванні ніколи не змішуйте регістри в одному повідомленні! Якщо ви почали з <code>Estimado Sr. Ruiz:</code>, то далі пишіть <code>Le escribo…</code>, <code>le adjunto…</code> і <code>su respuesta</code> — не перестрибуйте раптово на <code>te escribo</code> чи <code>tu respuesta</code>.",
+        "Для прикріпленого файлу в імейлі вживають <code>Adjunto le envío…</code> (буквально «Прикріпленим надсилаю вам…») або <code>Le adjunto mi currículum / la solicitud</code>. А ввічлива фінальна формула очікування — <code>Quedo a la espera de su respuesta</code> («Залишаюся в очікуванні вашої відповіді»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Частина повідомлення",
+            "Неформальний стиль (WhatsApp / tú)",
+            "Офіційний email (usted)",
+            "Функція (UK)"
+          ],
+          "rows": [
+            [
+              "Вітання",
+              "¡Hola, Carlos! ¿Qué tal?",
+              "Estimado Sr. Gómez: / Estimada Sra. Ruiz:",
+              "Початок контакту"
+            ],
+            [
+              "Мета листа",
+              "Te escribo para preguntarte…",
+              "Le escribo para solicitar información sobre…",
+              "Пояснити причину"
+            ],
+            [
+              "Файл / документ",
+              "Te paso la foto / el archivo por aquí.",
+              "Adjunto le envío el documento en PDF.",
+              "Надіслати вкладення"
+            ],
+            [
+              "Пропозиція / прохання",
+              "¿Quedamos luego en la Plaza Mayor?",
+              "¿Podría confirmarme las fechas del curso?",
+              "Домовитися / уточнити"
+            ],
+            [
+              "Завершення",
+              "¡Avísame cuando puedas! ¡Hablamos!",
+              "Quedo a la espera de su respuesta.",
+              "Сигнал очікування"
+            ],
+            [
+              "Підпис",
+              "Un abrazo / Un beso,",
+              "Un cordial saludo, / Atentamente,",
+              "Ввічливе прощання"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Estimada Sra. Navarro: Le escribo para solicitar información sobre el curso intensivo de español en Salamanca.",
+          "Шановна пані Наварро! Пишу вам, щоб запросити інформацію про інтенсивний курс іспанської в Саламанці.",
+          "",
+          "/estiˈmaða seˈɲoɾa naˈβaro le esˈkɾiβo ˈpaɾa soliθiˈtaɾ imfoɾmaˈθjon ˈsoβɾe el ˈkuɾso intenˈsiβo ðe espaˈɲol en salaˈmaŋka/"
+        ],
+        [
+          "Adjunto le envío el formulario de matrícula y una copia de mi pasaporte. Quedo a la espera de su respuesta.",
+          "У вкладенні надсилаю вам бланк реєстрації та копію паспорта. Залишаюся в очікуванні вашої відповіді.",
+          "",
+          "/aðˈxunto le emˈbio el foɾmuˈlaɾjo ðe maˈtɾikula i ˈuna ˈkopja ðe mi pasaˈpoɾte ˈkeðo a la esˈpeɾa ðe su resˈpwesta/"
+        ],
+        [
+          "¡Hola, Lucía! ¿Qué tal? ¿Quedamos luego a las siete para tomar algo? ¡Un beso!",
+          "Привіт, Лусіє! Як справи? Зустрінемося пізніше о сьомій випити чогось? Цілую!",
+          "",
+          "/ˈola luˈθia ˈke ˈtal keˈðamos ˈlweɣo a las ˈsjete ˈpaɾa toˈmaɾ ˈalɣo um ˈbeso/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Правило двокрапки (:) замість коми!",
+        "body": "В англійській після <code>Dear Mr. Smith,</code> ставлять кому, а в українській — знак оклику. В іспанській після звертання в листі <strong>ЗАВЖДИ ставлять двокрапку</strong>: <code>Estimado Sr. Morales:</code> або <code>Hola, Sofía:</code>. Зате після фінального підпису ставлять кому: <code>Un cordial saludo,</code> (а на наступному рядку — ваше ім’я)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Саламанка: перемикання між дружніми повідомленнями й офіційними листами.",
+        "altText": "Навчання та письмове спілкування іспанською"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Етикет електронної пошти та WhatsApp у сучасній Іспанії",
+      "notes": [
+        "Якщо ви не знаєте імені адресата в установі (наприклад, пишете на загальну адресу <code>test@example.com</code> університету чи мовної школи), відкривайте лист універсальною формулою <code>Estimados señores:</code> або <code>A quien corresponda:</code> («Тому, кого це стосується:»).",
+        "Іспанська тема листа (<code>Asunto</code>) має бути короткою й інформативною: <code>Solicitud de información — Curso A2</code> або <code>Consulta sobre alojamiento en Salamanca</code>. У тілі листа завжди подякуйте заздалегідь: <code>Muchas gracias de antemano</code> («Заздалегідь дуже дякую»).",
+        "У дружньому іспанському WhatsApp часто трапляються живі формули, без яких листування здається «сухим»: <code>¿Quedamos luego?</code> («Зустрінемося пізніше?»), <code>¡Genial! / ¡Vale!</code> («Супер! / Гаразд!»), <code>¡Hablamos!</code> («Спишемося / Поговоримо!»), <code>Un abrazo</code> (тепле дружнє прощання для всіх) і <code>Un beso / Besos</code> (дуже поширене в Іспанії між близькими друзями та родичами — і не має романтичного підтексту!).",
+        "В Іспанії також популярний напівформальний стиль для колег або знайомих, із якими вже на <code>tú</code>, але контекст робочий: <code>Hola, Elena:</code> → <code>Te envío el archivo…</code> → <code>Muchas gracias y un saludo,</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Елемент листа",
+            "Приклад оформлення (ES)",
+            "Коментар (UK)"
+          ],
+          "rows": [
+            [
+              "Para (Кому)",
+              "test@example.com",
+              "Приклад адреси секретаріату школи"
+            ],
+            [
+              "Asunto (Тема)",
+              "Solicitud de información — Curso de verano",
+              "Чітко й без крапки в кінці"
+            ],
+            [
+              "Звертання (без імені)",
+              "Estimados señores:",
+              "Двокрапка, формальний регістр"
+            ],
+            [
+              "Подяка наперед",
+              "Muchas gracias de antemano por su atención.",
+              "Класична іспанська ввічливість"
+            ],
+            [
+              "Напівформальний підпис",
+              "Un saludo, / Saludos,",
+              "Ідеально для колег і робочих чатів"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Estimados señores: les escribo a test@example.com porque deseo inscribirme en el examen DELE A2.",
+          "Шановні панове! Пишу вам на test@example.com, оскільки хочу зареєструватися на іспит DELE A2.",
+          "",
+          "/estiˈmaðos seˈɲoɾes les esˈkɾiβo a test aˈroβa eksample ˈpunto ˈkom ˈpoɾke ðeˈseo inskɾiˈβiɾme en el ekˈsamen ˈdele a ˈðos/"
+        ],
+        [
+          "Hola, Pablo: te mando el documento revisado. ¡Cualquier duda, me dices! Un saludo,",
+          "Привіт, Пабло! Надсилаю тобі перевірений документ. Якщо будуть питання — кажи! Вітання,",
+          "",
+          "/ˈola ˈpaβlo te ˈmando el dokuˈmento reβiˈsaðo kwalˈkjeɾ ˈðuða me ˈðiθes un saˈluðo/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Як іспанською читати email-адресу вголос?",
+        "body": "В Іспанії знак <code>@</code> називається <strong><code>arroba</code></strong>, крапка — <strong><code>punto</code></strong>, дефіс — <strong><code>guion</code></strong>, а нижнє підкреслення — <strong><code>guion bajo</code></strong>. Тож адресу <code>test@example.com</code> іспанець продиктує як: <em>test arroba example punto com</em>!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 формул і слів цифрової комунікації",
+      "notes": [
+        "Запам’ятайте ці 15 виразів, щоб безпомилково перемикатися між WhatsApp і діловим email (і впевнено виконати письмове завдання DELE A2!).",
+        "Зверніть увагу на дієслово <code>quedar</code> — в Іспанії це головне слово для «домовитися про зустріч» (<code>¿Quedamos a las seis?</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el asunto",
+              "тема листа",
+              "ім. ч. р.",
+              "/aˈsunto/",
+              "Escribe un asunto claro en el correo."
+            ],
+            [
+              "el correo electrónico",
+              "електронна пошта / імейл",
+              "ім. ч. р.",
+              "/koˈreo elekˈtɾoniko/",
+              "Te envío el contrato por correo electrónico."
+            ],
+            [
+              "Estimado/a Sr./Sra.",
+              "Шановний(-а) пане / пані",
+              "формула",
+              "/estiˈmaðo seˈɲoɾ/",
+              "Estimada Sra. Pérez: le escribo hoy…"
+            ],
+            [
+              "solicitar información",
+              "запросити інформацію",
+              "вираз",
+              "/soliθiˈtaɾ imfoɾmaˈθjon/",
+              "Le escribo para solicitar información."
+            ],
+            [
+              "adjunto / adjuntar",
+              "у вкладенні / прикріплювати файл",
+              "прикм. / дієсл.",
+              "/aðˈxunto/ · /aðxunˈtaɾ/",
+              "Adjunto le envío mi solicitud firmada."
+            ],
+            [
+              "el archivo",
+              "файл",
+              "ім. ч. р.",
+              "/aɾˈtʃiβo/",
+              "No puedo abrir el archivo adjunto."
+            ],
+            [
+              "quedar a la espera",
+              "залишатися в очікуванні",
+              "вираз",
+              "/keˈðaɾ a la esˈpeɾa/",
+              "Quedo a la espera de su respuesta."
+            ],
+            [
+              "de antemano",
+              "заздалегідь",
+              "присл. вираз",
+              "/de anteˈmano/",
+              "Muchas gracias de antemano."
+            ],
+            [
+              "un cordial saludo",
+              "щирі вітання / з повагою",
+              "формула",
+              "/uŋ koɾˈðjal saˈluðo/",
+              "Un cordial saludo, Olena Koval."
+            ],
+            [
+              "atentamente",
+              "з повагою (дуже офіційно)",
+              "присл.",
+              "/atentaˈmente/",
+              "Atentamente, el equipo de secretaría."
+            ],
+            [
+              "quedar (con alguien)",
+              "домовлятися про зустріч",
+              "дієсл.",
+              "/keˈðaɾ/",
+              "¿Quedamos luego en la Plaza Mayor?"
+            ],
+            [
+              "un abrazo",
+              "обіймаю (дружній підпис)",
+              "формула",
+              "/un aˈβɾaθo/",
+              "¡Nos vemos el sábado! Un abrazo."
+            ],
+            [
+              "un beso",
+              "цілую (теплий підпис друзям)",
+              "формула",
+              "/um ˈbeso/",
+              "Cuídate mucho, ¡un beso grande!"
+            ],
+            [
+              "¡hablamos!",
+              "спишемося! / на зв’язку!",
+              "вигук",
+              "/aˈβlamos/",
+              "Ahora entro a clase, ¡luego hablamos!"
+            ],
+            [
+              "la arroba (@)",
+              "символ «собачка» в email",
+              "ім. ж. р.",
+              "/aˈroβa/",
+              "Mi correo es test arroba example punto com."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Два значення дієслова «quedar» у цьому уроці!",
+        "body": "Не плутайте: <code>¿Quedamos luego?</code> = «Зустрінемося пізніше?» (дружнє), тоді як <code>Quedo a la espera de su respuesta</code> = «Залишаюся в очікуванні вашої відповіді» (офіційний імейл)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: В університетському місті Саламанка — пишемо офіційний лист і плануємо вечір у WhatsApp",
+      "notes": [
+        "Софія навчається в Саламанці й просить свого іспанського друга Дієго перевірити офіційний лист до секретаріату університету, перш ніж вони підуть на тапас на Plaza Mayor."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sofía",
+          "target": "Oye, Diego, ¿me puedes echar un vistazo a este correo formal antes de enviarlo a la Universidad de Salamanca?",
+          "translation": "Слухай, Дієго, можеш глянути на цей офіційний лист перед тим, як я надішлю його в Університет Саламанки?",
+          "note": "Розмовне <code>echar un vistazo</code> («глянути одним оком»)."
+        },
+        {
+          "speaker": "Diego",
+          "target": "¡Claro! A ver… «Estimada Sra. Martín: Le escribo para solicitar información sobre los cursos de verano.» Muy bien, y con dos puntos, perfecto.",
+          "translation": "Звісно! Ану… «Шановна пані Мартін! Пишу вам, щоб запросити інформацію про літні курси.» Дуже добре, і з двокрапкою, ідеально.",
+          "note": "Дієго хвалить правильну іспанську двокрапку після звертання!"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Mira el segundo párrafo: «Adjunto le envío mi formulario de inscripción en PDF. Quedo a la espera de su respuesta.» ¿Suena natural?",
+          "translation": "Подивись другий абзац: «У вкладенні надсилаю вам бланк реєстрації в PDF. Залишаюся в очікуванні вашої відповіді.» Звучить природно?",
+          "note": "Бездоганна ділова формула рівня A2–B1."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Suena genial. Solo añade «Muchas gracias de antemano» y cierra con «Un cordial saludo,» antes de tu nombre.",
+          "translation": "Звучить чудово. Тільки додай «Заздалегідь дуже дякую» і заверши формулою «Un cordial saludo,» перед своїм ім’ям.",
+          "note": "Класична комбінація <code>Muchas gracias de antemano</code> + <code>Un cordial saludo,</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Hecho. Lo mando ahora a test@example.com… ¡Enviado!",
+          "translation": "Готово. Надсилаю зараз на test@example.com… Надіслано!",
+          "note": "Приклад адреси в уроці."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Oye, me acaba de escribir Marta por WhatsApp: «¡Hola chicos! ¿Qué tal? ¿Quedamos luego a las ocho en la Plaza Mayor?»",
+          "translation": "Слухай, мені щойно написала Марта у WhatsApp: «Привіт, друзі! Як справи? Зустрінемося пізніше о восьмій на Пласа-Майор?»",
+          "note": "Контраст із теплим, невимушеним стилем WhatsApp."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Qué bien! Dile que sí, que llevamos todo el día estudiando y nos merecemos unas tapas.",
+          "translation": "Як класно! Скажи їй, що так, адже ми цілий день училися і заслужили на тапас.",
+          "note": "<code>llevamos todo el día estudiando</code> — жива конструкція тривалості."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Le pongo: «¡Vale, perfecto! A las ocho debajo del reloj. ¡Un abrazo y luego hablamos!»",
+          "translation": "Пишу їй: «Гаразд, чудово! О восьмій під годинником. Обіймаю і до зв’язку!»",
+          "note": "У Саламанці «під годинником на Plaza Mayor» (<code>debajo del reloj</code>) — найвідоміше місце зустрічі."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Саламанка — столиця іспанської мови",
+        "body": "Університет Саламанки (заснований у 1218 році) — найстаріший університет Іспанії й один із головних світових центрів вивчення іспанської. Знаменита <code>Plaza Mayor</code> Саламанки з золотистого пісковику щовечора стає місцем зустрічі студентів — традиційно «під годинником» (<code>debajo del reloj</code>)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "Estimado/a Sr./Sra.",
+      "Le escribo para…",
+      "solicitar información",
+      "Adjunto le envío",
+      "Quedo a la espera",
+      "Un cordial saludo",
+      "de antemano",
+      "el asunto",
+      "¡Hola! ¿Qué tal?",
+      "¿Quedamos luego?",
+      "Un abrazo",
+      "¡Hablamos!"
+    ],
+    "gaps": [
+      {
+        "prompt": "___ Sra. Delgado: le escribo para consultar el horario de clases. (Шановна, ж. р.)",
+        "solution": "Estimada",
+        "accepted": [
+          "Estimada"
+        ],
+        "hint": "Офіційне звертання, узгоджене з <code>Sra.</code> (жіночий рід).",
+        "explanation": "Перед <code>Sra.</code> вживаємо форму жіночого роду: <code>Estimada Sra. Delgado:</code>."
+      },
+      {
+        "prompt": "Le escribo ___ información sobre el alquiler de la habitación. (щоб запросити)",
+        "solution": "para solicitar",
+        "accepted": [
+          "para solicitar"
+        ],
+        "hint": "Прийменник мети <code>para</code> + офіційне дієслово «запитувати / подавати запит».",
+        "explanation": "Стандартна офіційна формула: <code>Le escribo para solicitar información…</code>"
+      },
+      {
+        "prompt": "___ le envío el archivo con mi currículum actualizado. (У вкладенні)",
+        "solution": "Adjunto",
+        "accepted": [
+          "Adjunto"
+        ],
+        "hint": "Ключове слово на початку речення, коли ви прикріплюєте файл до листа.",
+        "explanation": "<code>Adjunto le envío…</code> = «У вкладенні надсилаю вам…»."
+      },
+      {
+        "prompt": "¡Hola, Marcos! ¿___ luego para cenar en el centro? (quedar, nosotros)",
+        "solution": "Quedamos",
+        "accepted": [
+          "Quedamos"
+        ],
+        "hint": "1-ша особа множини Presente дієслова <code>quedar</code> («домовитися про зустріч»).",
+        "explanation": "<code>¿Quedamos luego…?</code> — найприродніше іспанське запрошення зустрітися."
+      },
+      {
+        "prompt": "Muchas gracias de antemano. Quedo a la ___ de su respuesta.",
+        "solution": "espera",
+        "accepted": [
+          "espera"
+        ],
+        "hint": "Іменник зі сталої формули «залишаюся в очікуванні».",
+        "explanation": "Офіційне завершення листа: <code>Quedo a la espera de su respuesta.</code>"
+      },
+      {
+        "prompt": "Un ___, / María Torres (офіційний підпис листа)",
+        "solution": "cordial saludo",
+        "accepted": [
+          "cordial saludo"
+        ],
+        "hint": "Два слова після <code>Un</code> у ввічливому підписі email.",
+        "explanation": "<code>Un cordial saludo,</code> — універсальний офіційний підпис в іспанських імейлах."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Шановний пане Гарсіє! Пишу вам, щоб запросити інформацію про курс.",
+        "solution": "Estimado Sr. García: le escribo para solicitar información sobre el curso.",
+        "accepted": [
+          "Estimado Sr. García: le escribo para solicitar información sobre el curso.",
+          "Estimado Sr. García: Le escribo para solicitar información sobre el curso."
+        ],
+        "hint": "<code>Estimado Sr. García:</code> (з двокрапкою!) + <code>le escribo para solicitar información sobre el curso</code>.",
+        "explanation": "<code>Estimado Sr. García: le escribo para solicitar información sobre el curso.</code>"
+      },
+      {
+        "prompt": "У вкладенні надсилаю вам своє резюме у форматі PDF.",
+        "solution": "Adjunto le envío mi currículum en formato PDF.",
+        "accepted": [
+          "Adjunto le envío mi currículum en formato PDF.",
+          "Adjunto le envío mi CV en formato PDF."
+        ],
+        "hint": "<code>Adjunto le envío</code> + <code>mi currículum en formato PDF</code>.",
+        "explanation": "<code>Adjunto le envío mi currículum en formato PDF.</code>"
+      },
+      {
+        "prompt": "Залишаюся в очікуванні вашої відповіді. З повагою (Щирі вітання).",
+        "solution": "Quedo a la espera de su respuesta. Un cordial saludo.",
+        "accepted": [
+          "Quedo a la espera de su respuesta. Un cordial saludo."
+        ],
+        "hint": "Дві золоті фінальні формули офіційного імейлу.",
+        "explanation": "<code>Quedo a la espera de su respuesta. Un cordial saludo.</code>"
+      },
+      {
+        "prompt": "Привіт, Ано! Як справи? Зустрінемося пізніше випити кави?",
+        "solution": "¡Hola, Ana! ¿Qué tal? ¿Quedamos luego para tomar un café?",
+        "accepted": [
+          "¡Hola, Ana! ¿Qué tal? ¿Quedamos luego para tomar un café?"
+        ],
+        "hint": "Дружнє привітання + <code>¿Quedamos luego para tomar un café?</code>.",
+        "explanation": "<code>¡Hola, Ana! ¿Qué tal? ¿Quedamos luego para tomar un café?</code>"
+      },
+      {
+        "prompt": "Напиши мені (повідом), коли приїдеш до Саламанки. Обіймаю!",
+        "solution": "Avísame cuando llegues a Salamanca. ¡Un abrazo!",
+        "accepted": [
+          "Avísame cuando llegues a Salamanca. ¡Un abrazo!",
+          "Avísame cuando llegues a Salamanca. Un abrazo."
+        ],
+        "hint": "<code>Avísame cuando llegues a Salamanca.</code> + <code>¡Un abrazo!</code>.",
+        "explanation": "<code>Avísame cuando llegues a Salamanca. ¡Un abrazo!</code>"
+      },
+      {
+        "prompt": "Сьогодні не можу піти, спишемося завтра по обіді!",
+        "solution": "No puedo ir hoy, ¡hablamos mañana por la tarde!",
+        "accepted": [
+          "No puedo ir hoy, ¡hablamos mañana por la tarde!",
+          "Hoy no puedo ir, ¡hablamos mañana por la tarde!"
+        ],
+        "hint": "Використайте розмовне <code>¡hablamos mañana por la tarde!</code>.",
+        "explanation": "<code>No puedo ir hoy, ¡hablamos mañana por la tarde!</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Офіційний email (usted)",
+      "items": [
+        {
+          "term": "Estimado Sr. / Estimada Sra. / Estimados señores:",
+          "meaning": "Шановний пане / пані / панове (завжди двокрапка!)"
+        },
+        {
+          "term": "Le escribo para solicitar información sobre…",
+          "meaning": "Пишу вам, щоб запросити інформацію про…"
+        },
+        {
+          "term": "Adjunto le envío el archivo / el currículum.",
+          "meaning": "У вкладенні надсилаю вам файл / резюме."
+        },
+        {
+          "term": "Muchas gracias de antemano.",
+          "meaning": "Заздалегідь дуже дякую."
+        },
+        {
+          "term": "Quedo a la espera de su respuesta.",
+          "meaning": "Залишаюся в очікуванні вашої відповіді."
+        },
+        {
+          "term": "Un cordial saludo, / Atentamente,",
+          "meaning": "Щирі вітання / З повагою (кома перед підписом!)"
+        }
+      ]
+    },
+    {
+      "title": "Дружній WhatsApp (tú) і корисні деталі",
+      "items": [
+        {
+          "term": "¡Hola! ¿Qué tal? / ¿Cómo estás?",
+          "meaning": "Привіт! Як справи?"
+        },
+        {
+          "term": "¿Quedamos luego / esta tarde?",
+          "meaning": "Зустрінемося пізніше / сьогодні ввечері?"
+        },
+        {
+          "term": "¡Vale, genial! / ¡Avísame!",
+          "meaning": "Гаразд, супер! / Повідом мені!"
+        },
+        {
+          "term": "¡Hablamos! / ¡Nos vemos!",
+          "meaning": "Спишемося! / Побачимося!"
+        },
+        {
+          "term": "Un abrazo / Un beso,",
+          "meaning": "Обіймаю / Цілую (нейтрально-дружні в Іспанії)"
+        },
+        {
+          "term": "el asunto · la arroba (@) · punto (.)",
+          "meaning": "тема листа · «собачка» · крапка в адресі"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Який розділовий знак ставиться в іспанській мові після офіційного звертання «Estimado Sr. Vega»?",
+      "options": [
+        "Кома (,)",
+        "Крапка (.)",
+        "Двокрапка (:)",
+        "Крапка з комою (;)"
+      ],
+      "answer": 2,
+      "why": "За нормами RAE в іспанських листах після звертання завжди ставиться двокрапка: <code>Estimado Sr. Vega:</code>."
+    },
+    {
+      "prompt": "Оберіть лист, у якому НЕ ЗМІШАНО формальний і неформальний регістри:",
+      "options": [
+        "Estimado Sr. Ruiz: te escribo para solicitar tu respuesta. Un beso,",
+        "Estimado Sr. Ruiz: le escribo para solicitar información. Quedo a la espera de su respuesta. Un cordial saludo,",
+        "¡Hola, Sr. Ruiz! Le adjunto tu currículum. ¡Hablamos!",
+        "Estimada Sra. Paz: ¿quedamos luego? Atentamente,"
+      ],
+      "answer": 1,
+      "why": "У варіанті B послідовно витримано регістр <code>usted</code> від початку до кінця: <code>Estimado</code>, <code>le</code>, <code>su</code>, <code>Un cordial saludo</code>."
+    },
+    {
+      "prompt": "Як іспанською правильно продиктувати email-адресу «test@example.com»?",
+      "options": [
+        "test arroba example punto com",
+        "test correo example coma com",
+        "test asunto example guion com",
+        "test adjunto example punto com"
+      ],
+      "answer": 0,
+      "why": "Символ <code>@</code> іспанською — <code>arroba</code>, а крапка — <code>punto</code>."
+    },
+    {
+      "prompt": "Що означає фраза «¿Quedamos luego a las siete en la Plaza Mayor?» у повідомленні від друга?",
+      "options": [
+        "Чи ти залишаєшся на роботі до сьомої?",
+        "Чи ти чекаєш моєї офіційної відповіді о сьомій?",
+        "Де ти зупинився на Пласа-Майор?",
+        "Зустрінемося пізніше о сьомій на Пласа-Майор?"
+      ],
+      "answer": 3,
+      "why": "У розмовній іспанській <code>quedar</code> означає «домовитися про зустріч»."
+    },
+    {
+      "prompt": "Якою фразою найкраще повідомити в офіційному імейлі, що ви прикріпили файл?",
+      "options": [
+        "Aquí va una cosa, mírala.",
+        "Te mando el tema por WhatsApp.",
+        "Adjunto le envío el documento solicitado.",
+        "Quedo a la espera del archivo."
+      ],
+      "answer": 2,
+      "why": "<code>Adjunto le envío…</code> — стандартна й бездоганна ділова формула для вкладень."
+    },
+    {
+      "prompt": "Який підпис ДОРЕЧНИЙ у дружньому WhatsApp-повідомленні, але НЕДОРЕЧНИЙ у першому офіційному листі до директора компанії?",
+      "options": [
+        "Un cordial saludo,",
+        "Un beso grande, ¡hablamos!",
+        "Atentamente,",
+        "Reciba un cordial saludo,"
+      ],
+      "answer": 1,
+      "why": "<code>Un beso grande, ¡hablamos!</code> — суто дружній неформальний стиль; у діловому листі обирайте <code>Un cordial saludo</code> або <code>Atentamente</code>."
+    }
+  ],
+  "mission": {
+    "title": "Два повідомлення в Саламанці: офіційний email і дружній WhatsApp",
+    "prompt": "<p>Потренуйтеся миттєво перемикати регістр і напишіть два короткі тексти на ту саму тему (ваша поїздка на курс іспанської в Саламанку):</p><ol><li><strong>Офіційний email (5–6 речень, <code>usted</code>):</strong> напишіть секретаріату школи на адресу <code>test@example.com</code>. Вкажіть тему (<code>Asunto</code>), звертання з двокрапкою (<code>Estimados señores:</code>), мету (<code>Le/Les escribo para solicitar información…</code>), згадайте вкладення (<code>Adjunto les envío…</code>) та завершіть формулами <code>Quedo a la espera de su respuesta</code> і <code>Un cordial saludo,</code>.</li><li><strong>Повідомлення другу у WhatsApp (4–5 речень, <code>tú</code>):</strong> розкажіть, що їдете до Саламанки, запропонуйте зустрітися (<code>¿Quedamos luego / el sábado?</code>) і попрощайтеся через <code>Un abrazo / Un beso / ¡Hablamos!</code>.</li></ol>",
+    "criteria": [
+      "Офіційний лист послідовно витримано в регістрі usted (без змішування з tú/te/tu) і з іспанською двокрапкою після звертання.",
+      "В офіційному листі вжито щонайменше 3 ділові формули (solicitar información, adjunto le/les envío, quedo a la espera, un cordial saludo).",
+      "У WhatsApp-повідомленні використано живий дружній стиль (¡Hola! ¿Qué tal?, ¿Quedamos…?, Un abrazo / ¡Hablamos!).",
+      "Обидва тексти чіткі, логічні й не містять орфографічних помилок у тильдах чи знаках запитання/оклику."
+    ]
+  }
+}

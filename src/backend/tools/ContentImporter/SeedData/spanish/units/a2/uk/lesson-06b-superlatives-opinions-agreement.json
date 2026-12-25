@@ -1,0 +1,689 @@
+{
+  "place": "Huesca, España",
+  "heroImage": "/images/cities/huesca.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Будувати відносний найвищий ступінь (<code>el / la / los / las + (імен.) + más / menos + прикм. + de</code>) і завжди вживати прийменник <code>de</code> замість <code>en</code> (<code>la ciudad más bonita de España</code>).",
+    "Утворювати емоційний абсолютний найвищий ступінь на <code>-ísimo/a/os/as</code> із точними орфографічними змінами (<code>rico → riquísimo</code>, <code>largo → larguísimo</code>, <code>feliz → felicísimo</code>).",
+    "Висловлювати власну думку, погоджуватися й увічливо не погоджуватися в іспанському мовленні рівня A2 (<code>creo que, pienso que, me parece que, en mi opinión, estoy de acuerdo, tienes razón, depende, no creo, ¡qué va!</code>).",
+    "Обговорювати маршрути Піренеями й місцеві десерти за кавою в Уесці."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Найвищий ступінь: відносний («el más… de») та абсолютний («-ísimo»)",
+      "notes": [
+        "<strong>Відносний найвищий ступінь</strong> виділяє один об’єкт як «най-» у групі: <code>el / la / los / las + (іменник) + más / menos + прикметник + <strong>de</strong></code>. Запам’ятайте залізне правило іспанської: після найвищого ступеня перед місцем чи групою <mark>ЗАВЖДИ стоїть <code>de</code></mark>, а ніколи <code>en</code>: <code>Huesca es una de las ciudades más tranquilas <strong>de</strong> España</code>, <code>El Aneto es el pico más alto <strong>de</strong> los Pirineos</code>!",
+        "Неправильні форми з Уроку 6a працюють тут так само, без слова <code>más</code>: <code>el mejor restaurante de Huesca</code>, <code>la peor idea del mundo</code>, <code>mi hermano mayor</code>.",
+        "<strong>Абсолютний найвищий ступінь</strong> («надзвичайно / страшенно…») утворюється додаванням <code>-ísimo / -ísima / -ísimos / -ísimas</code> (узгоджується за родом і числом!). Якщо прикметник закінчується на голосний, цей голосний зникає: <code>guapo → guapísimo</code>, <code>cara → carísima</code>, <code>fácil → facilísimo</code>.",
+        "Увага на <mark>три орфографічні правила</mark> перед <code>-ísimo</code>, щоб зберегти правильну вимову: <code>-co/-ca → -quísimo/a</code> (<code>rico → riquísimo</code>, <code>poco → poquísimo</code>), <code>-go/-ga → -guísimo/a</code> (<code>largo → larguísimo</code>), <code>-z → -císimo/a</code> (<code>feliz → felicísimo</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Модель найвищого ступеня",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "el / la + імен. + más / menos + прикм. + de",
+              "Es la ciudad más bonita de España.",
+              "Це найгарніше місто в Іспанії."
+            ],
+            [
+              "el / la + mejor / peor + імен. + de",
+              "Es el mejor pastel de la pastelería.",
+              "Це найкраще тістечко в кондитерській."
+            ],
+            [
+              "los / las + más + прикм. + de",
+              "Son las montañas más altas de Aragón.",
+              "Це найвищі гори в Арагоні."
+            ],
+            [
+              "uno / una de los / las más… de",
+              "Ordesa es uno de los parques más bonitos de Europa.",
+              "Ордеса — один із найгарніших парків у Європі."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        },
+        {
+          "headers": [
+            "Прикметник",
+            "Правило",
+            "Абсолютний ступінь (-ísimo)",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "bonito / a",
+              "відкидаємо голосний + -ísimo/a",
+              "bonitísimo / a",
+              "Ese pueblo es bonitísimo."
+            ],
+            [
+              "fácil",
+              "після приголосного + -ísimo/a",
+              "facilísimo / a",
+              "El sendero es facilísimo."
+            ],
+            [
+              "rico / a",
+              "c → qu (щоб зберегти /k/!)",
+              "riquísimo / a",
+              "¡Este pastel está riquísimo!"
+            ],
+            [
+              "largo / a",
+              "g → gu (щоб зберегти /g/!)",
+              "larguísimo / a",
+              "La excursión fue larguísima."
+            ],
+            [
+              "feliz",
+              "z → c (перед i!)",
+              "felicísimo / a",
+              "Estoy felicísimo de vivir aquí."
+            ]
+          ],
+          "readingColumns": [
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El Pirineo aragonés es, para mí, la zona más espectacular de España.",
+          "Арагонські Піренеї — на мою думку, найвражаючий регіон Іспанії.",
+          "",
+          "/el piɾiˈneo aɾaɣoˈnes es ˈpaɾa ˈmi la ˈθona ˈmas espektakuˈlaɾ ðe esˈpaɲa/"
+        ],
+        [
+          "¡Prueba este pastel ruso de Huesca, está riquísimo!",
+          "Скуштуй це тістечко «пастель русо» з Уески, воно неймовірно смачне!",
+          "",
+          "/ˈpɾweβa ˈeste pasˈtel ˈruso ðe ˈweska esˈta riˈkisimo/"
+        ],
+        [
+          "Hoy hemos hecho una caminata larguísima, pero facilísima.",
+          "Сьогодні ми здійснили дуже довгу, але надзвичайно легку прогулянку.",
+          "",
+          "/ˈoj ˈemos ˈetʃo ˈuna kamiˈnata laɾˈɣisima ˈpeɾo faθiˈlisima/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Увага: «el más alto DE España», а НЕ «*en España»!",
+        "body": "В українській ми кажемо «найвища гора <em>в</em> Іспанії», тому легко помилково сказати <code>*en España</code>. В іспанській після найвищого ступеня завжди ставимо <code><strong>de</strong></code>: <code>el pico más alto <strong>de</strong> España</code>, <code>el mejor bar <strong>del</strong> barrio</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-latin-plaza-chat.webp",
+        "caption": "Дискусія в Уесці: найвищий ступінь та аргументоване висловлення думки.",
+        "altText": "Друзі обмінюються думками на іспанській площі"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Висловлення думки, згоди та ввічливої незгоди в Іспанії",
+      "notes": [
+        "Щоб природно висловити свою думку в іспанському діалозі, використовуйте п’ять базових опор: <code>creo que…</code> (я вважаю, що…), <code>pienso que…</code> (я думаю, що…), <code>me parece que…</code> (мені здається, що…), <code>en mi opinión…</code> (на мою думку…) та <code>para mí…</code> (як на мене…). У ствердному реченні після всіх цих фраз дієслово стоїть у звичайному дійсному способі (Indicativo)!",
+        "Щоб підтримати співрозмовника, іспанці кажуть <code>estoy de acuerdo (contigo)</code> («я згоден/згодна з тобою» — <mark>завжди з <code>estar</code></mark>, ніколи <code>*soy de acuerdo</code>!) і <code>tienes razón</code> («ти маєш рацію» — <mark>завжди з <code>tener</code></mark>, ніколи <code>*eres razón</code>!). Посилити згоду можна фразами <code>¡Totalmente!</code> та <code>¡Claro que sí!</code>.",
+        "Коли ситуація неоднозначна, ідеально працює слово <code>depende</code> («залежить» / «дивлячись від чого»): <code>Depende del tiempo</code>, <code>Depende de la época del año</code>.",
+        "Щоб ввічливо або живо не погодитися на рівні A2 (без складного Subjuntivo!), використовуйте короткі самостійні реакції <code>No creo.</code> («Не думаю.»), <code>Yo creo que no.</code> («Я думаю, що ні.»), м’яке протиставлення <code>Pues a mí me parece que…</code> («А мені здається, що…») та улюблений іспанський вигук дружньої незгоди <mark><code>¡Qué va!</code></mark> («Та ну! / Зовсім ні!»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Намір у розмові",
+            "Фрази іспанською (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Висловити думку",
+              "Creo que… / Pienso que… / Me parece que…",
+              "Я вважаю / думаю / мені здається, що…"
+            ],
+            [
+              "Особиста позиція",
+              "En mi opinión… / Para mí…",
+              "На мою думку… / Як на мене…"
+            ],
+            [
+              "Повна згода",
+              "Estoy de acuerdo (contigo). / Tienes razón.",
+              "Я згоден(на) (з тобою). / Ти маєш рацію."
+            ],
+            [
+              "Енергійна згода",
+              "¡Totalmente! / ¡Claro que sí! / ¡Exacto!",
+              "Повністю! / Звісно, так! / Точно!"
+            ],
+            [
+              "Нейтральна позиція",
+              "Depende (de…). / No estoy seguro/a.",
+              "Залежить (від…). / Я не впевнений(а)."
+            ],
+            [
+              "Ввічлива незгода",
+              "Yo creo que no. / No creo. / Pues yo pienso que…",
+              "Я думаю, що ні. / Не думаю. / А я вважаю, що…"
+            ],
+            [
+              "Дружня жива незгода",
+              "¡Qué va! / ¡Para nada!",
+              "Та ну, що ти! / Зовсім ні!"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En mi opinión, el otoño es la mejor época para visitar Huesca. — Estoy totalmente de acuerdo contigo.",
+          "На мою думку, осінь — найкраща пора для відвідин Уески. — Я повністю з тобою згоден(на).",
+          "",
+          "/em mi opiˈnjon el oˈtoɲo ez la meˈxoɾ ˈepoka ˈpaɾa βisiˈtaɾ ˈweska esˈtoj totalˈmente ðe aˈkweɾðo konˈtiɣo/"
+        ],
+        [
+          "¿Crees que esta ruta es demasiado difícil para principiantes? — ¡Qué va! Es facilísima.",
+          "Ти вважаєш, що цей маршрут надто складний для початківців? — Та ну! Він надзвичайно легкий.",
+          "",
+          "/ˈkɾees ke ˈesta ˈruta ez ðemaˈsjaðo ðiˈfiθil ˈpaɾa pɾinθiˈpjantes ˈke ˈβa es faθiˈlisima/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанський хіт «¡Qué va!»",
+        "body": "В Іспанії <code>¡Qué va!</code> — надзвичайно живий і дружній спосіб сказати «Та ну! / Де там! / Зовсім ні!». Наприклад: <code>¿Te ha costado muy caro? — ¡Qué va, baratísimo!</code> (Тобі це дорого обійшлося? — Та ну, за копійки!)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для суперлативів, думок і гір Уески",
+      "notes": [
+        "Запам’ятайте готові емоційні форми на <code>-ísimo</code> (завжди з тильдою на <code>í</code>!) та ключові фрази для живих дискусій іспанською.",
+        "Зверніть увагу на звук <code>/θ/</code> у <code>razón</code>, <code>facilísimo</code> та <code>felicísimo</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "riquísimo / a",
+              "надзвичайно смачний(а) (від rico)",
+              "прикм.",
+              "/riˈkisimo/",
+              "Las tapas de este bar están riquísimas."
+            ],
+            [
+              "larguísimo / a",
+              "дуже довгий(а) (від largo)",
+              "прикм.",
+              "/laɾˈɣisimo/",
+              "Hicimos una ruta larguísima por el valle."
+            ],
+            [
+              "facilísimo / a",
+              "надзвичайно легкий(а)",
+              "прикм.",
+              "/faθiˈlisimo/",
+              "Este ejercicio me parece facilísimo."
+            ],
+            [
+              "altísimo / a",
+              "надзвичайно високий(а)",
+              "прикм.",
+              "/alˈtisimo/",
+              "Los picos de los Pirineos son altísimos."
+            ],
+            [
+              "baratísimo / a",
+              "дуже дешевий(а)",
+              "прикм.",
+              "/baɾaˈtisimo/",
+              "El menú del día aquí es baratísimo."
+            ],
+            [
+              "felicísimo / a",
+              "неймовірно щасливий(а) (від feliz)",
+              "прикм.",
+              "/feliˈθisimo/",
+              "Estamos felicísimos con este viaje."
+            ],
+            [
+              "buenísimo / a",
+              "прекрасний(а), чудовий(а)",
+              "прикм.",
+              "/bweˈnisimo/",
+              "El queso del Pirineo está buenísimo."
+            ],
+            [
+              "creer que",
+              "вважати, думати, що",
+              "дієсл. вираз",
+              "/kɾeˈeɾ ke/",
+              "Creo que Huesca es una ciudad preciosa."
+            ],
+            [
+              "en mi opinión",
+              "на мою думку",
+              "вираз",
+              "/em mi opiˈnjon/",
+              "En mi opinión, el tren es más cómodo."
+            ],
+            [
+              "estar de acuerdo",
+              "бути згодним(ою)",
+              "дієсл. вираз",
+              "/esˈtaɾ ðe aˈkweɾðo/",
+              "Estoy completamente de acuerdo contigo."
+            ],
+            [
+              "tener razón",
+              "мати рацію",
+              "дієсл. вираз",
+              "/teˈneɾ raˈθon/",
+              "Tienes toda la razón, hace frío."
+            ],
+            [
+              "depende (de)",
+              "залежить (від)",
+              "дієсл. вираз",
+              "/deˈpende/",
+              "¿Vamos a pie? — Depende del tiempo."
+            ],
+            [
+              "¡qué va!",
+              "та ну! / зовсім ні!",
+              "вигук",
+              "/ˈke ˈβa/",
+              "¿Estás cansado? — ¡Qué va, nada!"
+            ],
+            [
+              "los Pirineos",
+              "Піренеї (гори на півночі Іспанії)",
+              "ім. ч. р. мн.",
+              "/los piɾiˈneos/",
+              "Huesca es la puerta de los Pirineos."
+            ],
+            [
+              "el senderismo",
+              "піший туризм, хайкінг",
+              "ім. ч. р.",
+              "/sendeˈɾizmo/",
+              "Me encanta hacer senderismo en otoño."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Тильда в «-ísimo» — ЗАВЖДИ обов’язкова!",
+        "body": "Усі слова на <code>-ísimo / -ísima / -ísimos / -ísimas</code> мають наголос на третьому складі з кінця (<code>esdrújulas</code>), тому <mark>ЗАВЖДИ</mark> пишуться з тильдою над першим <code>í</code>: <code>altísimo</code>, <code>riquísima</code>, <code>larguísimos</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Кава з десертом в Уесці та суперечка про найкращий маршрут у Піренеях",
+      "notes": [
+        "Ірене й Томас відпочивають у старовинній кондитерській Уески після прогулянки й обговорюють, куди поїхати в Піренеї на вихідних. Простежте за відносними й абсолютними суперлативами (<code>el más bonito de</code>, <code>riquísimo</code>, <code>larguísima</code>) та живими формулами думки й згоди/незгоди."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Irene",
+          "target": "Mmm, Tomás, tienes que probar este pastel ruso de Huesca: ¡está riquísimo!",
+          "translation": "Ммм, Томасе, ти мусиш скуштувати це тістечко «пастель русо» з Уески: воно неймовірно смачне!",
+          "note": "Абсолютний ступінь <code>rico → riquísimo</code> (<code>c → qu</code>!)."
+        },
+        {
+          "speaker": "Tomás",
+          "target": "Tienes razón, está buenísimo. Para mí, esta pastelería es la mejor de toda la ciudad.",
+          "translation": "Ти маєш рацію, воно чудове. Як на мене, ця кондитерська — найкраща в усьому місті.",
+          "note": "<code>Tienes razón</code> + <code>Para mí</code> + відносний ступінь <code>la mejor de</code>."
+        },
+        {
+          "speaker": "Irene",
+          "target": "Estoy de acuerdo contigo. Oye, ¿al final a qué ruta de senderismo vamos el domingo?",
+          "translation": "Я з тобою згодна. Слухай, то на який піший маршрут ми врешті підемо в неділю?",
+          "note": "Згода <code>Estoy de acuerdo contigo</code>."
+        },
+        {
+          "speaker": "Tomás",
+          "target": "En mi opinión, el valle de Ordesa es el sitio más bonito de los Pirineos. Podemos hacer la ruta hasta la cascada de la Cola de Caballo.",
+          "translation": "На мою думку, долина Ордеса — найгарніше місце в Піренеях. Можемо пройти маршрут до водоспаду Кола-де-Кабальйо.",
+          "note": "<code>En mi opinión</code> + <code>el sitio más bonito de los Pirineos</code> (завжди <code>de</code>!)."
+        },
+        {
+          "speaker": "Irene",
+          "target": "Me parece una idea genial, pero esa excursión es larguísima, ¿no? Son casi dieciocho kilómetros.",
+          "translation": "Це здається мені чудовою ідеєю, але ж та екскурсія страшенно довга, правда? Це майже вісімнадцять кілометрів.",
+          "note": "<code>larga → larguísima</code> (<code>g → gu</code> + жіночий рід!)."
+        },
+        {
+          "speaker": "Tomás",
+          "target": "¡Qué va! Es larga, sí, pero el camino es casi plano y facilísimo. Además, las vistas son altísimas y espectaculares.",
+          "translation": "Та ну! Вона довга, так, але стежка майже рівна і надзвичайно легка. До того ж краєвиди височезні й захопливі.",
+          "note": "Жива дружня незгода <code>¡Qué va!</code> + <code>facilísimo</code>."
+        },
+        {
+          "speaker": "Irene",
+          "target": "Bueno, depende del tiempo. ¿Crees que va a llover en la montaña?",
+          "translation": "Ну, залежить від погоди. Як ти думаєш, у горах буде дощ?",
+          "note": "<code>depende de</code> + запитання про думку <code>¿Crees que…?</code>"
+        },
+        {
+          "speaker": "Tomás",
+          "target": "No creo. Esta mañana miré el pronóstico y dan sol todo el fin de semana. Pienso que vamos a disfrutar muchísimo.",
+          "translation": "Не думаю. Сьогодні вранці я дивився прогноз, і обіцяють сонце на всі вихідні. Я думаю, що ми отримаємо величезне задоволення.",
+          "note": "Лаконічне <code>No creo</code> + <code>Pienso que + Indicativo</code>."
+        },
+        {
+          "speaker": "Irene",
+          "target": "¡Genial, entonces trato hecho! Voy a volver a casa felicísima con cien fotos.",
+          "translation": "Супер, тоді домовилися! Я повернуся додому неймовірно щасливою зі сотнею фотографій.",
+          "note": "<code>feliz → felicísima</code> (<code>z → c</code>!)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Уеска, Ордеса та легендарний «pastel ruso»",
+        "body": "Уеска в Арагоні — головна брама до <code>Parque Nacional de Ordesa y Monte Perdido</code> у Піренеях. А в історичних кондитерських міста (як-от знаменита <em>Pastelería Ascaso</em>) уже понад століття печуть повітряний мигдально-горіховий десерт <code>el pastel ruso</code> — один із найвідоміших солодких символів регіону!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el / la más… de",
+      "el mejor / el peor de",
+      "riquísimo / a",
+      "larguísimo / a",
+      "facilísimo / a",
+      "felicísimo / a",
+      "creo que / pienso que",
+      "me parece que",
+      "en mi opinión",
+      "estoy de acuerdo",
+      "tienes razón",
+      "depende / ¡qué va!"
+    ],
+    "gaps": [
+      {
+        "prompt": "Ordesa es el parque nacional más impresionante ___ España.",
+        "solution": "de",
+        "accepted": [
+          "de"
+        ],
+        "hint": "Який прийменник ЗАВЖДИ стоїть після відносного найвищого ступеня (ніколи <code>en</code>!)?",
+        "explanation": "Після найвищого ступеня в іспанській завжди ставимо <code>de</code>: <code>más impresionante de España</code>."
+      },
+      {
+        "prompt": "Este pastel típico de Huesca está ___ . (rico, -ísimo)",
+        "solution": "riquísimo",
+        "accepted": [
+          "riquísimo"
+        ],
+        "hint": "Увага на орфографічну зміну <code>c → qu</code> та обов’язкову тильду на <code>í</code>!",
+        "explanation": "Щоб зберегти звук <code>/k/</code> перед <code>i</code>, <code>rico</code> переходить у <code>riquísimo</code>."
+      },
+      {
+        "prompt": "La ruta hasta el refugio fue ___ , caminamos seis horas. (larga, -ísima)",
+        "solution": "larguísima",
+        "accepted": [
+          "larguísima"
+        ],
+        "hint": "Орфографічна зміна <code>g → gu</code> + жіночий рід (<code>la ruta</code>) + тильда!",
+        "explanation": "Щоб зберегти твердий звук <code>/g/</code> перед <code>i</code>, <code>larga</code> дає <code>larguísima</code>."
+      },
+      {
+        "prompt": "___ mi opinión, el norte de Aragón es el lugar más tranquilo del país.",
+        "solution": "En",
+        "accepted": [
+          "En",
+          "en"
+        ],
+        "hint": "Прийменник у сталому виразі «На мою думку…».",
+        "explanation": "«На мою думку» іспанською завжди <code>En mi opinión</code>."
+      },
+      {
+        "prompt": "Sí, ___ toda la razón: en octubre los colores del bosque son preciosos. (tener, tú)",
+        "solution": "tienes",
+        "accepted": [
+          "tienes"
+        ],
+        "hint": "«Мати рацію» іспанською — завжди дієслово <code>tener</code> (2-га ос. одн. <code>tú</code>).",
+        "explanation": "Ідіома <code>tener razón</code> у <code>tú</code> дає <code>tienes (toda la) razón</code>."
+      },
+      {
+        "prompt": "¿Crees que va a nevar mañana en Huesca? — ___ , hace demasiado calor. (Не думаю)",
+        "solution": "No creo",
+        "accepted": [
+          "No creo",
+          "Yo creo que no",
+          "¡Qué va!",
+          "Qué va"
+        ],
+        "hint": "Коротка самостійна відповідь незгоди на основі дієслова <code>creer</code>.",
+        "explanation": "Лаконічне й дуже природне <code>No creo</code> (або <code>¡Qué va!</code>) передає незгоду без складних підрядних речень."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Це найгарніше місто в Іспанії.",
+        "solution": "Es la ciudad más bonita de España.",
+        "accepted": [
+          "Es la ciudad más bonita de España."
+        ],
+        "hint": "<code>la ciudad más bonita de España</code> — пам’ятайте про прийменник <code>de</code>!",
+        "explanation": "Відносний найвищий ступінь завжди поєднується з прийменником <code>de</code>: <code>de España</code>."
+      },
+      {
+        "prompt": "Це тістечко з Уески надзвичайно смачне.",
+        "solution": "Este pastel de Huesca está riquísimo.",
+        "accepted": [
+          "Este pastel de Huesca está riquísimo.",
+          "Este pastel de Huesca es riquísimo."
+        ],
+        "hint": "Для смаку їжі використовуйте <code>está</code> + <code>riquísimo</code> (<code>c → qu</code>!).",
+        "explanation": "Смак конкретної страви передаємо через <code>estar</code> + <code>riquísimo</code>."
+      },
+      {
+        "prompt": "Екскурсія Піренеями була надзвичайно довгою.",
+        "solution": "La excursión por los Pirineos fue larguísima.",
+        "accepted": [
+          "La excursión por los Pirineos fue larguísima."
+        ],
+        "hint": "<code>la excursión</code> (ж. р.) + <code>fue</code> + <code>larguísima</code> (<code>g → gu</code>!).",
+        "explanation": "<code>larga → larguísima</code> зберігає <code>/g/</code> і узгоджується з жіночим родом <code>la excursión</code>."
+      },
+      {
+        "prompt": "На мою думку, Уеска — найкраще місце для пішого туризму.",
+        "solution": "En mi opinión, Huesca es el mejor sitio para hacer senderismo.",
+        "accepted": [
+          "En mi opinión, Huesca es el mejor sitio para hacer senderismo.",
+          "En mi opinión, Huesca es el mejor lugar para hacer senderismo."
+        ],
+        "hint": "<code>En mi opinión</code> + <code>el mejor sitio/lugar</code> + <code>para hacer senderismo</code>.",
+        "explanation": "<code>En mi opinión</code> вводить думку, а <code>el mejor sitio</code> — неправильний найвищий ступінь."
+      },
+      {
+        "prompt": "Я згоден(на) з тобою, ти маєш рацію.",
+        "solution": "Estoy de acuerdo contigo, tienes razón.",
+        "accepted": [
+          "Estoy de acuerdo contigo, tienes razón.",
+          "Estoy de acuerdo contigo; tienes razón."
+        ],
+        "hint": "Обов’язково <code>estoy de acuerdo contigo</code> (не <code>soy</code>!) і <code>tienes razón</code>!",
+        "explanation": "Дві опорні формули згоди: <code>estar de acuerdo contigo</code> та <code>tener razón</code>."
+      },
+      {
+        "prompt": "Залежить від погоди, але я вважаю, що в неділю буде сонячно.",
+        "solution": "Depende del tiempo, pero creo que el domingo va a hacer sol.",
+        "accepted": [
+          "Depende del tiempo, pero creo que el domingo va a hacer sol.",
+          "Depende del tiempo, pero pienso que el domingo va a hacer sol.",
+          "Depende del tiempo, pero creo que el domingo hace sol."
+        ],
+        "hint": "<code>Depende del tiempo</code> + <code>creo que</code> + дійсний спосіб (<code>va a hacer sol</code>).",
+        "explanation": "Ствердне <code>creo que</code> вимагає звичайного Indicativo: <code>va a hacer sol</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Відносний та абсолютний найвищий ступінь",
+      "items": [
+        {
+          "term": "el / la / los / las + (імен.) + más / menos + прикм. + DE",
+          "meaning": "відносний найвищий ступінь (la ciudad más bonita de España — ніколи *en!)"
+        },
+        {
+          "term": "el mejor / el peor / el mayor / el menor + de",
+          "meaning": "неправильні форми найвищого ступеня (el mejor bar del barrio)"
+        },
+        {
+          "term": "-ísimo / -ísima / -ísimos / -ísimas",
+          "meaning": "абсолютний ступінь «надзвичайно» (завжди з тильдою на í!)"
+        },
+        {
+          "term": "rico → riquísimo · poco → poquísimo",
+          "meaning": "орфографія c → qu перед -ísimo"
+        },
+        {
+          "term": "largo → larguísimo · amargo → amarguísimo",
+          "meaning": "орфографія g → gu перед -ísimo"
+        },
+        {
+          "term": "feliz → felicísimo",
+          "meaning": "орфографія z → c перед -ísimo"
+        }
+      ]
+    },
+    {
+      "title": "Думка, згода й увічлива незгода",
+      "items": [
+        {
+          "term": "Creo que… · Pienso que… · Me parece que…",
+          "meaning": "Я вважаю / думаю / мені здається, що… (+ Indicativo!)"
+        },
+        {
+          "term": "En mi opinión… · Para mí…",
+          "meaning": "На мою думку… · Як на мене…"
+        },
+        {
+          "term": "Estoy de acuerdo (contigo)",
+          "meaning": "Я згоден(на) (з тобою) — завжди з estar!"
+        },
+        {
+          "term": "Tienes (toda la) razón",
+          "meaning": "Ти маєш (повну) рацію — завжди з tener!"
+        },
+        {
+          "term": "Depende (de…)",
+          "meaning": "Залежить (від…)"
+        },
+        {
+          "term": "No creo. · Yo creo que no. · ¡Qué va!",
+          "meaning": "Не думаю. · Я думаю, що ні. · Та ну, зовсім ні!"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Заповніть пропуск: «El Aneto es el pico más alto ___ los Pirineos.»",
+      "options": [
+        "en",
+        "de",
+        "por",
+        "que"
+      ],
+      "answer": 1,
+      "why": "Після відносного найвищого ступеня перед місцем чи групою завжди стоїть <code>de</code>: <code>más alto de los Pirineos</code>."
+    },
+    {
+      "prompt": "Оберіть правильну форму абсолютного ступеня від «rico» («надзвичайно смачний»):",
+      "options": [
+        "ricísimo",
+        "riquisimo",
+        "ricuísimo",
+        "riquísimo"
+      ],
+      "answer": 3,
+      "why": "Літера <code>c</code> переходить у <code>qu</code> перед <code>i</code>, а тильда на <code>í</code> обов’язкова: <code>riquísimo</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск для іменника жіночого роду: «La caminata hasta la cascada fue ___ .» (larga)",
+      "options": [
+        "larguísima",
+        "largísima",
+        "larguisima",
+        "larguísimo"
+      ],
+      "answer": 0,
+      "why": "<code>g → gu</code> для збереження звуку <code>/g/</code>, тильда на <code>í</code> та узгодження з ж. р. <code>la caminata</code>: <code>larguísima</code>."
+    },
+    {
+      "prompt": "Ваш іспанський друг питає: «¿Es muy difícil esa ruta?» — а насправді вона зовсім легка. Який вигук звучить найприродніше в Іспанії?",
+      "options": [
+        "¡Tienes razón!",
+        "¡Estoy de acuerdo!",
+        "¡Qué va!",
+        "¡En mi opinión!"
+      ],
+      "answer": 2,
+      "why": "<code>¡Qué va!</code> — живий іспанський вигук дружньої незгоди («Та ну! / Зовсім ні!»)."
+    },
+    {
+      "prompt": "Оберіть граматично ПРАВИЛЬНУ фразу для висловлення згоди:",
+      "options": [
+        "Soy de acuerdo contigo.",
+        "Estoy de acuerdo contigo.",
+        "Tengo de acuerdo contigo.",
+        "Estoy acuerdo contigo."
+      ],
+      "answer": 1,
+      "why": "Згода завжди виражається через <code>estar de acuerdo (con…)</code>: <code>Estoy de acuerdo contigo</code>."
+    },
+    {
+      "prompt": "Як правильно сказати «Ти маєш рацію» іспанською?",
+      "options": [
+        "Tienes razón.",
+        "Eres razón.",
+        "Estás razón.",
+        "Haces razón."
+      ],
+      "answer": 0,
+      "why": "«Мати рацію» іспанською — сталий вираз із дієсловом <code>tener</code>: <code>Tienes razón</code>."
+    }
+  ],
+  "mission": {
+    "title": "Топ-рекомендації по Іспанії: суперлативи й жива дискусія",
+    "prompt": "<p>Складіть короткий діалог або рекомендацію про улюблені місця та страви Іспанії (6–8 речень), поєднавши суперлативи з формулами думки й згоди:</p><ol><li><strong>Відносні та абсолютні суперлативи (3–4 речення):</strong> назвіть «найкраще / найгарніше» місце чи страву за моделлю <code>el / la … más … de</code> (обов’язково з <code>de</code>!) і додайте щонайменше два слова на <code>-ísimo/a</code> (зокрема одне з орфографічною зміною на кшталт <code>riquísimo</code>, <code>larguísimo</code> чи <code>felicísimo</code>).</li><li><strong>Думка, згода й незгода (3–4 речення):</strong> вживіть принаймні по одному виразу з кожної групи: думка (<code>creo que / me parece que / en mi opinión</code>), згода (<code>estoy de acuerdo / tienes razón</code>) та м’яка чи жива незгода (<code>depende / no creo / ¡qué va!</code>) — усе в дійсному способі (Indicativo).</li></ol>",
+    "criteria": [
+      "У відносному найвищому ступені використано прийменник de (а не en) і правильні артиклі.",
+      "Правильно утворено мінімум два абсолютні суперлативи на -ísimo/a з тильдою та орфографічною зміною (riquísimo / larguísimo / felicísimo).",
+      "Коректно вжито вирази думки й згоди («estoy de acuerdo», «tienes razón», без «*soy de acuerdo» чи «*eres razón»).",
+      "Усі дієслова після ствердних фраз думки вжито в Indicativo, а незгоду оформлено природно (depende / no creo / ¡qué va!)."
+    ]
+  }
+}

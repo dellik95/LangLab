@@ -1,0 +1,667 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 55,
+  "objectives": [
+    "Упевнено замовляти каву в іспанських кав’ярнях (<code>café solo, cortado, con leche, americano, descafeinado, con hielo, leche de avena</code>) без зайвого перекладу.",
+    "Вживати типові іспанські формули біля барної стійки: <code>¿Me pones…?</code>, <code>Para tomar aquí</code> і <code>Para llevar</code>, а також ввічливий <code>Imperfecto</code> (<code>Quería un cortado</code>).",
+    "Правильно поєднувати непрямі й прямі займенники (<code>me / nos</code>) з дієсловом <code>poner</code> та вживати <code>Pretérito Perfecto</code> у розмові про сьогоднішній ранок.",
+    "Розуміти живу іспанську культуру кави в Мадриді: вибір температури молока (<code>leche templada / caliente / fría</code>) і чашки (<code>en taza / en vaso</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Як замовити каву по-іспанськи: «¿Me pones…?» + ввічливе «Quería…»",
+      "notes": [
+        "У кав’ярнях і барах Іспанії рідко кажуть дослівне <code>Quiero un café</code> — це звучить надто різко. Натомість іспанці використовують дієслово <code>poner</code> («поставити / налити / подати») із непрямим займенником <code>me</code> або <code>nos</code>: <code>¿Me pones un café con leche?</code> («Наллєш мені каву з молоком?» — на «ти», стандарт у більшості кафе) або <code>¿Me pone un cortado, por favor?</code> (на <code>usted</code>).",
+        "Другий рівень ввічливості рівня A2 — <code>Pretérito Imperfecto de cortesía</code>: <code>Quería un café solo</code> («Я б хотів/хотіла еспресо»). Хоча форма <code>quería</code> — це минулий час, у барах і магазинах вона означає максимально м’яке прохання в теперішньому часі.",
+        "Зверніть увагу на конструкцію з <code>para</code>: коли вас питають, чи ви питимете на місці чи візьмете з собою, відповідайте <code>Para tomar aquí</code> (тут) або <code>Para llevar</code> (із собою). Якщо ви хочете вказати, що вже випили каву сьогодні вранці, у Мадриді обов’язково вживайте <code>Pretérito Perfecto</code>: <code>Hoy ya he tomado dos cafés</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Формула замовлення (ES)",
+            "Стиль / контекст",
+            "Переклад (UK)",
+            "Приклад у кав’ярні (ES)"
+          ],
+          "rows": [
+            [
+              "¿Me pones + напій?",
+              "Природно, на «tú» (стандарт)",
+              "Наллєш мені…?",
+              "¿Me pones un cortado con leche templada?"
+            ],
+            [
+              "¿Me pone + напій, por favor?",
+              "Ввічливо, на «usted»",
+              "Наллєте мені…, будь ласка?",
+              "¿Me pone un descafeinado de máquina, por favor?"
+            ],
+            [
+              "¿Nos pones + напої?",
+              "Для компанії (ми)",
+              "Наллєш нам…?",
+              "¿Nos pones dos cafés con leche y un americano?"
+            ],
+            [
+              "Quería + напій (Imperfecto)",
+              "Ввічливе прохання (A2)",
+              "Я б хотів(ла)…",
+              "Hola, quería un café con hielo para llevar."
+            ],
+            [
+              "Para tomar aquí / para llevar",
+              "У залі чи з собою",
+              "Тут / із собою",
+              "Un café con leche de avena para llevar, por favor."
+            ],
+            [
+              "¿De máquina o de sobre?",
+              "Питання про descafeinado",
+              "З кавомашини чи розчинна?",
+              "Un descafeinado de máquina con leche fría, gracias."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, ¿me pones un café con leche de avena para tomar aquí?",
+          "Доброго ранку, наллєш мені каву з вівсяним молоком тут?",
+          "",
+          "/ˈbwenos ˈðias | me ˈpones uŋ kaˈfe kon ˈletʃe ðe aˈβena ˈpaɾa toˈmaɾ aˈki/"
+        ],
+        [
+          "Quería un cortado con leche templada y un vaso de agua, por favor.",
+          "Я б хотів(ла) кортадо з теплим молоком і склянку води, будь ласка.",
+          "",
+          "/keˈɾia uŋ koɾˈtaðo kon ˈletʃe temˈplaða i um ˈbaso ðe ˈaɣwa poɾ faˈβoɾ/"
+        ],
+        [
+          "Esta mañana ya he tomado un café solo, así que ahora prefiero un descafeinado.",
+          "Сьогодні вранці я вже випив(ла) еспресо, тож зараз віддаю перевагу каві без кофеїну.",
+          "",
+          "/ˈesta maˈɲana ˈʝa ˈe toˈmaðo uŋ kaˈfe ˈsolo aˈsi ke aˈoɾa pɾeˈfjeɾo un deskafejˈnaðo/"
+        ],
+        [
+          "¿Vosotros queréis el café con hielo o caliente?",
+          "Ви (друзі) хочете каву з льодом чи гарячу?",
+          "",
+          "/boˈsotɾos keˈɾejs el kaˈfe kon ˈʝelo o kaˈljente/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Обережно: «espresso» чи «café solo»?",
+        "body": "В Іспанії слово <code>espresso</code> зрозуміють, але місцеві майже завжди кажуть <code>un café solo</code>. А якщо ви замовите <code>un descafeinado</code>, бариста обов’язково запитає: <code>¿De máquina o de sobre?</code> — «З кавомашини (мелена, смачніша) чи з пакетика (розчинна)?»."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-cafe-greetings.webp",
+        "caption": "Ранкова кава в районі Маласанья, Мадрид: замовляємо біля стійки як місцеві.",
+        "altText": "Ілюстрація іспанської кав’ярні з кавою та випічкою"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Іспанська карта кави: пропорції молока, лід і температура",
+      "notes": [
+        "В Іспанії кожна пропорція кави й молока має власну точну назву. <code>Café solo</code> — чистий еспресо. <code>Cortado</code> — еспресо, «перерізаний» краплею теплого молока (приблизно 80% кави, 20% молока). <code>Café con leche</code> — класика сніданку (50/50). <code>Café americano</code> — еспресо, розбавлений гарячою водою, м’якший на смак.",
+        "Влітку абсолютний хіт в Іспанії — <code>café con hielo</code>. Не дивуйтеся подачі: вам принесуть гарячий <code>café solo</code> (або <code>con leche</code>) у маленькій чашці та окрему склянку з великим кубиком льоду. Спочатку додайте цукор (<code>azúcar</code>) або підсолоджувач (<code>sacarina</code>) у гарячу каву, розмішайте й лише потім вилийте її на лід!",
+        "Багато іспанців уточнюють температуру молока, бо в барах молоко часто подають дуже гарячим (<code>muy caliente</code>). Сміливо кажіть <code>con leche templada</code> (із теплим, не обпікаючим молоком) або <code>con leche fría</code> (із холодним молоком). Серед рослинних альтернатив найпопулярніша — <code>leche de avena</code> (вівсяне молоко) та <code>sin lactosa</code> (без лактози).",
+        "Щоб оцінити смак кави на рівні A2, використовуйте <code>estar</code> + прикметник: <code>Este café está riquísimo</code> (ця кава неймовірно смачна) або <code>Está un poco frío</code> (вона трохи холодна)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Назва в Іспанії (ES)",
+            "Склад і подача",
+            "Коли замовляють"
+          ],
+          "rows": [
+            [
+              "café solo",
+              "100% еспресо, маленька чашка",
+              "Після обіду або для швидкого заряду енергії"
+            ],
+            [
+              "cortado",
+              "Еспресо + трохи молока (у маленькій чашці або склянці)",
+              "У будь-яку годину дня, дуже популярний після їжі"
+            ],
+            [
+              "café con leche",
+              "50% кави + 50% молока",
+              "Класика сніданку (до 12:00)"
+            ],
+            [
+              "café americano",
+              "Еспресо + гаряча вода (більший об’єм)",
+              "Для тих, хто любить менш концентровану каву"
+            ],
+            [
+              "café con hielo",
+              "Гаряча кава + окрема склянка з льодом",
+              "У спеку, навесні й улітку на терасі"
+            ],
+            [
+              "descafeinado (de máquina / de sobre)",
+              "Кава без кофеїну (еспресо-машина або пакетик)",
+              "Увечері або після обіду"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me encanta el café con hielo cuando hace calor en Madrid.",
+          "Я обожнюю каву з льодом, коли в Мадриді спекотно.",
+          "",
+          "/me eŋˈkanta el kaˈfe kon ˈʝelo ˈkwando ˈaθe kaˈloɾ em maˈðɾið/"
+        ],
+        [
+          "¿Tenéis leche de avena o leche sin lactosa?",
+          "У вас є вівсяне молоко або молоко без лактози?",
+          "",
+          "/teˈnejs ˈletʃe ðe aˈβena o ˈletʃe sin lakˈtosa/"
+        ],
+        [
+          "El café con leche está muy bueno, pero la taza quema un poco.",
+          "Кава з молоком дуже смачна, але чашка трохи обпікає.",
+          "",
+          "/el kaˈfe kon ˈletʃe esˈta muj ˈbweno ˈpeɾo la ˈtaθa ˈkema um ˈpoko/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Маленький лайфхак для склянки (en vaso)",
+        "body": "Чимало іспанців замовляють <code>un café con leche en vaso</code> (у склянці замість порцелянової чашки <code>en taza</code>) — так кава швидше охолоджується і, як жартують місцеві, «смакує зовсім інакше»!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів і виразів для іспанської кав’ярні",
+      "notes": [
+        "Ці 15 позицій покривають 95% замовлень у будь-якому барі чи спешелті-кав’ярні Мадрида, Барселони або Севільї.",
+        "Звертайте увагу на іспанську вимову <code>/θ/</code> у словах <code>taza</code> і <code>azúcar</code> та на наголос у <code>café</code> й <code>descafeinado</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el café solo",
+              "еспресо (чорна кава)",
+              "ім. ч.р.",
+              "/el kaˈfe ˈsolo/",
+              "¿Me pones un café solo, por favor?"
+            ],
+            [
+              "el cortado",
+              "кортадо (еспресо з краплею молока)",
+              "ім. ч.р.",
+              "/el koɾˈtaðo/",
+              "Después de comer siempre pido un cortado."
+            ],
+            [
+              "el café con leche",
+              "кава з молоком",
+              "ім. ч.р.",
+              "/el kaˈfe kon ˈletʃe/",
+              "Hoy he tomado un café con leche en la barra."
+            ],
+            [
+              "el café americano",
+              "американо",
+              "ім. ч.р.",
+              "/el kaˈfe ameɾiˈkano/",
+              "Mi amigo prefiere un café americano largo."
+            ],
+            [
+              "el descafeinado",
+              "кава без кофеїну",
+              "ім. ч.р.",
+              "/el deskafejˈnaðo/",
+              "Quería un descafeinado de máquina."
+            ],
+            [
+              "el café con hielo",
+              "кава з льодом",
+              "ім. ч.р.",
+              "/el kaˈfe kon ˈʝelo/",
+              "En verano pido el café con hielo."
+            ],
+            [
+              "la leche de avena",
+              "вівсяне молоко",
+              "ім. ж.р.",
+              "/la ˈletʃe ðe aˈβena/",
+              "¿Tenéis leche de avena para el café?"
+            ],
+            [
+              "la leche templada",
+              "тепле молоко (не обпікаюче)",
+              "ім. ж.р.",
+              "/la ˈletʃe temˈplaða/",
+              "Lo quiero con leche templada, por favor."
+            ],
+            [
+              "la taza",
+              "чашка",
+              "ім. ж.р.",
+              "/la ˈtaθa/",
+              "Prefiero el cortado en taza pequeña."
+            ],
+            [
+              "el vaso",
+              "склянка",
+              "ім. ч.р.",
+              "/el ˈbaso/",
+              "¿Me pones un vaso de agua también?"
+            ],
+            [
+              "el azúcar",
+              "цукор",
+              "ім. ч.р.",
+              "/el aˈθukaɾ/",
+              "Yo tomo el café solo sin azúcar."
+            ],
+            [
+              "para tomar aquí",
+              "тут (на місці)",
+              "вираз",
+              "/ˈpaɾa toˈmaɾ aˈki/",
+              "Es para tomar aquí, en la terraza."
+            ],
+            [
+              "para llevar",
+              "із собою",
+              "вираз",
+              "/ˈpaɾa ʎeˈβaɾ/",
+              "Quería un café americano para llevar."
+            ],
+            [
+              "de máquina",
+              "з кавомашини (мелена)",
+              "вираз",
+              "/de ˈmakina/",
+              "El descafeinado lo prefiero de máquina."
+            ],
+            [
+              "poner (¿me pones…?)",
+              "налити / подати (в барі)",
+              "дієсл. (-er)",
+              "/poˈneɾ/",
+              "¿Nos pones dos cafés con leche?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Рід слова «azúcar»",
+        "body": "Слово <code>azúcar</code> вживається з артиклем чоловічого роду <code>el azúcar</code>, хоча з прикметником у жіночому роді також трапляється <code>azúcar moreno</code> (тростинний цукор) або <code>azúcar blanco</code>. Якщо п’єте без цукру, кажіть коротко: <code>Sin azúcar, gracias</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Ранкова кава в кав’ярні району Маласанья, Мадрид",
+      "notes": [
+        "Олена та її друг Давид зайшли в затишну кав’ярню біля Plaza del Dos de Mayo в Мадриді. Зверніть увагу на живі фрази біля стійки: <code>¿Me pones…?</code>, <code>Quería…</code>, <code>de máquina</code>, <code>para tomar aquí / para llevar</code> і <code>Pretérito Perfecto</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Camarero",
+          "target": "¡Buenos días, chicos! ¿Qué os pongo hoy?",
+          "translation": "Доброго ранку, друзі! Що вам сьогодні налити?",
+          "note": "Форма <code>os</code> (для <code>vosotros</code>) + <code>poner</code> — класичне привітання баристи в Іспанії."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Hola, buenos días. Yo quería un café con leche de avena, por favor. ¿Tenéis?",
+          "translation": "Привіт, доброго ранку. Я б хотіла каву з вівсяним молоком, будь ласка. У вас є?",
+          "note": "Ввічливий <code>Imperfecto</code> (<code>quería</code>) + <code>¿Tenéis?</code> (<code>vosotros</code> — звернення до закладу)."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Sí, claro, tenemos leche de avena y sin lactosa. ¿Cómo quieres la leche: muy caliente, templada o fría?",
+          "translation": "Так, звісно, у нас є вівсяне молоко й без лактози. Як ти хочеш молоко: дуже гаряче, тепле чи холодне?",
+          "note": "Бариста уточнює температуру молока — дуже типове питання в Мадриді."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Con leche templada y en taza, por favor. Y sin azúcar.",
+          "translation": "З теплим молоком і в чашці, будь ласка. І без цукру.",
+          "note": "<code>en taza</code> (у чашці) і <code>sin azúcar</code> (без цукру)."
+        },
+        {
+          "speaker": "David",
+          "target": "Esta mañana ya he tomado un café solo en casa, así que ahora ¿me pones un descafeinado con hielo?",
+          "translation": "Сьогодні вранці я вже випив еспресо вдома, тож зараз наллєш мені каву без кофеїну з льодом?",
+          "note": "<code>Esta mañana ya he tomado</code> (<code>Pretérito Perfecto</code>) + <code>¿me pones…?</code>"
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Perfecto. El descafeinado, ¿lo prefieres de máquina o de sobre?",
+          "translation": "Чудово. Каву без кофеїну ти хочеш із кавомашини чи розчинну в пакетику?",
+          "note": "Прямий займенник <code>lo</code> замінює <code>el descafeinado</code>."
+        },
+        {
+          "speaker": "David",
+          "target": "De máquina, por favor. Y también quería un cortado y un café americano para llevar, para unos compañeros de la oficina.",
+          "translation": "З кавомашини, будь ласка. І ще я б хотів кортадо та американо із собою, для колег в офісі.",
+          "note": "Контраст <code>para llevar</code> (із собою) і <code>para tomar aquí</code>."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Oído cocina: el café con leche de avena y el descafeinado con hielo son para tomar aquí, y el cortado y el americano para llevar.",
+          "translation": "Прийнято: кава з вівсяним молоком і без кофеїну з льодом — тут, а кортадо й американо — із собою.",
+          "note": "<code>¡Oído cocina!</code> — живий іспанський вираз офіціантів («Прийнято!»)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Exacto. ¿Y nos pones un vaso de agua fría también, por favor?",
+          "translation": "Саме так. І наллєш нам також склянку холодної води, будь ласка?",
+          "note": "<code>¿Nos pones…?</code> — прохання для нас двох."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Кавова культура Мадрида: від традиційного бару до Маласаньї",
+        "body": "У Мадриді співіснують два світи: класичні <code>cafeterías de toda la vida</code>, де за 1,80 € ви отримаєте миттєвий <code>cortado</code> біля металевої стійки, і сучасні спешелті-кав’ярні в районах <code>Malasaña</code>, <code>Chueca</code> та <code>Lavapiés</code>, де готують <code>café de especialidad</code> із <code>leche de avena</code>. В обох місцях звертання на <code>tú</code> і фраза <code>¿Me pones…?</code> звучать абсолютно природно."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el café solo",
+      "el cortado",
+      "el café con leche",
+      "el café americano",
+      "el descafeinado",
+      "el café con hielo",
+      "la leche de avena",
+      "la leche templada",
+      "la taza / el vaso",
+      "el azúcar",
+      "para tomar aquí / para llevar",
+      "¿Me pones…?"
+    ],
+    "gaps": [
+      {
+        "prompt": "Buenos días, ¿___ un café con leche de avena, por favor? (tú, poner + me)",
+        "solution": "me pones",
+        "accepted": [
+          "me pones"
+        ],
+        "hint": "Непрямий займенник <code>me</code> + форма <code>tú</code> від дієслова <code>poner</code>.",
+        "explanation": "Найприродніша формула біля стійки в Іспанії — <code>¿me pones…?</code> («наллєш мені…?»)."
+      },
+      {
+        "prompt": "Hola, ___ un cortado con leche templada en taza. (yo, querer — Imperfecto ввічливості)",
+        "solution": "quería",
+        "accepted": [
+          "quería"
+        ],
+        "hint": "Форма <code>Imperfecto</code> від <code>querer</code> для <code>yo</code> (із тильдою на <code>í</code>).",
+        "explanation": "<code>Quería</code> (Imperfecto de cortesía) звучить значно ввічливіше за пряме <code>quiero</code>."
+      },
+      {
+        "prompt": "Hace mucho calor hoy, así que prefiero un café ___.",
+        "solution": "con hielo",
+        "accepted": [
+          "con hielo",
+          "solo con hielo"
+        ],
+        "hint": "Кава з льодом іспанською — <code>café con ___</code> (німа <code>h</code>!).",
+        "explanation": "У спеку в Іспанії замовляють <code>café con hielo</code> — гарячий еспресо плюс окрема склянка з льодом."
+      },
+      {
+        "prompt": "El descafeinado, ¿lo prefieres ___ o de sobre?",
+        "solution": "de máquina",
+        "accepted": [
+          "de máquina"
+        ],
+        "hint": "З кавомашини = <code>de ___</code> (не забудьте тильду на <code>á</code>).",
+        "explanation": "Стандартний вибір для <code>descafeinado</code> в Іспанії: <code>de máquina</code> (мелена з кавомашини) або <code>de sobre</code> (розчинна)."
+      },
+      {
+        "prompt": "No tengo tiempo para sentarme: el café americano es ___, por favor.",
+        "solution": "para llevar",
+        "accepted": [
+          "para llevar"
+        ],
+        "hint": "Із собою = <code>para ___</code> (дієслово <code>llevar</code>).",
+        "explanation": "<code>Para llevar</code> означає «із собою», на відміну від <code>para tomar aquí</code> («тут»)."
+      },
+      {
+        "prompt": "Esta mañana ya ___ un café solo sin azúcar en casa. (yo, tomar — Pretérito Perfecto)",
+        "solution": "he tomado",
+        "accepted": [
+          "he tomado"
+        ],
+        "hint": "<code>esta mañana</code> → <code>Pretérito Perfecto</code>: <code>he</code> + дієприкметник від <code>tomar</code>.",
+        "explanation": "Сьогоднішній ранок — відкритий період часу, тому в Іспанії вживаємо <code>he tomado</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Наллєш мені каву з вівсяним молоком тут, будь ласка?",
+        "solution": "¿Me pones un café con leche de avena para tomar aquí, por favor?",
+        "accepted": [
+          "¿Me pones un café con leche de avena para tomar aquí, por favor?",
+          "¿Me pones un café con leche de avena para tomar aquí?"
+        ],
+        "hint": "<code>¿Me pones…</code> + <code>un café con leche de avena</code> + <code>para tomar aquí, por favor?</code>",
+        "explanation": "Класичне замовлення біля стійки: <code>¿Me pones…?</code> + тип кави + <code>para tomar aquí</code>."
+      },
+      {
+        "prompt": "Я б хотів(ла) кортадо з теплим молоком у чашці.",
+        "solution": "Quería un cortado con leche templada en taza.",
+        "accepted": [
+          "Quería un cortado con leche templada en taza.",
+          "Quería un cortado con leche templada en taza, por favor."
+        ],
+        "hint": "Ввічливе <code>Quería</code> + <code>un cortado</code> + <code>con leche templada</code> + <code>en taza</code>.",
+        "explanation": "<code>Imperfecto</code> ввічливості <code>quería</code> ідеально підходить для замовлення в кав’ярні."
+      },
+      {
+        "prompt": "Сьогодні вранці я вже випив(ла) еспресо без цукру.",
+        "solution": "Esta mañana ya he tomado un café solo sin azúcar.",
+        "accepted": [
+          "Esta mañana ya he tomado un café solo sin azúcar.",
+          "Hoy por la mañana ya he tomado un café solo sin azúcar."
+        ],
+        "hint": "<code>Esta mañana</code> + <code>ya he tomado</code> + <code>un café solo sin azúcar</code>.",
+        "explanation": "Для події сьогодні вранці використовуємо <code>Pretérito Perfecto</code> (<code>he tomado</code>), а еспресо = <code>café solo</code>."
+      },
+      {
+        "prompt": "Я віддаю перевагу каві без кофеїну з кавомашини з льодом.",
+        "solution": "Prefiero un descafeinado de máquina con hielo.",
+        "accepted": [
+          "Prefiero un descafeinado de máquina con hielo.",
+          "Yo prefiero un descafeinado de máquina con hielo."
+        ],
+        "hint": "<code>Prefiero</code> + <code>un descafeinado de máquina</code> + <code>con hielo</code>.",
+        "explanation": "<code>Prefiero</code> (від <code>preferir</code>, e→ie) + точна іспанська формула <code>descafeinado de máquina con hielo</code>."
+      },
+      {
+        "prompt": "Наллєш нам американо із собою і склянку води?",
+        "solution": "¿Nos pones un café americano para llevar y un vaso de agua?",
+        "accepted": [
+          "¿Nos pones un café americano para llevar y un vaso de agua?",
+          "¿Nos pones un americano para llevar y un vaso de agua?"
+        ],
+        "hint": "<code>¿Nos pones…</code> + <code>un café americano para llevar</code> + <code>y un vaso de agua?</code>",
+        "explanation": "Для двох осіб використовуємо <code>¿Nos pones…?</code>, а склянка води — <code>un vaso de agua</code>."
+      },
+      {
+        "prompt": "У вас є вівсяне молоко? — Так, у нас є вівсяне молоко.",
+        "solution": "¿Tenéis leche de avena? —Sí, tenemos leche de avena.",
+        "accepted": [
+          "¿Tenéis leche de avena? —Sí, tenemos leche de avena.",
+          "¿Tenéis leche de avena? Sí, tenemos leche de avena."
+        ],
+        "hint": "В Іспанії до персоналу закладу звертаються на <code>vosotros</code>: <code>¿Tenéis…?</code>",
+        "explanation": "Питання про асортимент закладу в Іспанії ставлять у <code>vosotros</code> (<code>¿Tenéis…?</code>), а бариста відповідає <code>tenemos</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Основні види кави в Іспанії",
+      "items": [
+        {
+          "term": "el café solo",
+          "meaning": "чистий еспресо без молока"
+        },
+        {
+          "term": "el cortado",
+          "meaning": "еспресо з краплею молока"
+        },
+        {
+          "term": "el café con leche",
+          "meaning": "класична кава з молоком (50/50)"
+        },
+        {
+          "term": "el café americano",
+          "meaning": "еспресо з гарячою водою"
+        },
+        {
+          "term": "el descafeinado (de máquina / de sobre)",
+          "meaning": "кава без кофеїну (з кавомашини / розчинна)"
+        },
+        {
+          "term": "el café con hielo",
+          "meaning": "гаряча кава + окрема склянка з льодом"
+        }
+      ]
+    },
+    {
+      "title": "Фрази біля стійки та уточнення",
+      "items": [
+        {
+          "term": "¿Me pones…? / ¿Nos pones…?",
+          "meaning": "Наллєш мені…? / Наллєш нам…?"
+        },
+        {
+          "term": "Quería + напій",
+          "meaning": "Я б хотів(ла)… (Imperfecto ввічливості)"
+        },
+        {
+          "term": "para tomar aquí / para llevar",
+          "meaning": "тут (на місці) / із собою"
+        },
+        {
+          "term": "leche de avena / leche templada",
+          "meaning": "вівсяне молоко / тепле молоко"
+        },
+        {
+          "term": "en taza / en vaso",
+          "meaning": "у чашці / у склянці"
+        },
+        {
+          "term": "sin azúcar / con un poco de azúcar",
+          "meaning": "без цукру / з дрібкою цукру"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яка фраза звучить НАЙПРИРОДНІШЕ в іспанській кав’ярні, коли ви замовляєте каву біля стійки?",
+      "options": [
+        "Dame un café con leche ahora.",
+        "¿Me pones un café con leche, por favor?",
+        "Yo bebo un café con leche ahora.",
+        "¿Haces tú un café con leche?"
+      ],
+      "answer": 1,
+      "why": "У барах і кав’ярнях Іспанії стандартна ввічлива формула — <code>¿Me pones…, por favor?</code> (або <code>Quería…</code>). <code>Dame</code> звучить надто різко."
+    },
+    {
+      "prompt": "Що таке «un cortado» в іспанській кавовій традиції?",
+      "options": [
+        "Велика чашка чорної кави з гарячою водою",
+        "Еспресо з великою кількістю холодного молока і льоду",
+        "Еспресо з невеликою кількістю молока",
+        "Розчинна кава без кофеїну з пакетика"
+      ],
+      "answer": 2,
+      "why": "<code>Cortado</code> буквально означає «перерізаний» — це <code>café solo</code>, пом’якшений краплею молока."
+    },
+    {
+      "prompt": "Бариста запитує вас після замовлення «descafeinado»: «¿De máquina o de sobre?». Що ви відповісте, якщо хочете свіжозварену мелену каву?",
+      "options": [
+        "De máquina, por favor.",
+        "De sobre, por favor.",
+        "Para llevar, gracias.",
+        "En vaso de agua, por favor."
+      ],
+      "answer": 0,
+      "why": "<code>De máquina</code> означає каву без кофеїну, приготовану в еспресо-машині, тоді як <code>de sobre</code> — розчинна кава з пакетика."
+    },
+    {
+      "prompt": "Як ввічливо сказати, що ви хочете молоко не надто гарячим, а приємно теплим?",
+      "options": [
+        "Con leche muy fría",
+        "Con leche templada",
+        "Con leche de sobre",
+        "Con hielo caliente"
+      ],
+      "answer": 1,
+      "why": "<code>Templado/a</code> означає «теплий, кімнатної або приємної температури» — ідеально, щоб не обпектися."
+    },
+    {
+      "prompt": "Оберіть правильну відповідь баристі на питання «¿Para tomar aquí o para llevar?», якщо ви поспішаєте в офіс:",
+      "options": [
+        "Para tomar aquí, en taza.",
+        "Para poner aquí, gracias.",
+        "Para llevar, por favor.",
+        "Para beber en la barra."
+      ],
+      "answer": 2,
+      "why": "Коли ви берете каву із собою, завжди відповідайте <code>Para llevar, por favor</code>."
+    },
+    {
+      "prompt": "Яке речення граматично ПРАВИЛЬНЕ для розповіді про каву, яку ви випили сьогодні вранці в Мадриді?",
+      "options": [
+        "Esta mañana he tomado un café solo sin azúcar.",
+        "Esta mañana tomo ayer un café solo.",
+        "Esta mañana he tomada un café solo.",
+        "Esta mañana pongo un café solo."
+      ],
+      "answer": 0,
+      "why": "Із маркером відкритого часу <code>esta mañana</code> в Іспанії вживаємо <code>Pretérito Perfecto</code> із незмінним дієприкметником: <code>he tomado</code>."
+    }
+  ],
+  "mission": {
+    "title": "Замовлення кави в Маласаньї (Мадрид)",
+    "prompt": "<p>Уявіть, що ви зайшли до кав’ярні в Мадриді разом із другом. Складіть короткий діалог (6–8 реплік) із баристою:</p><ol><li><strong>Привітання й замовлення для себе:</strong> використайте <code>¿Me pones…?</code> або ввічливе <code>Quería…</code>, вкажіть тип кави (<code>café con leche</code>, <code>cortado</code> або <code>americano</code>), вид/температуру молока (<code>leche de avena</code> / <code>leche templada</code>) та чашку чи склянку (<code>en taza / en vaso</code>).</li><li><strong>Замовлення для друга:</strong> додайте <code>descafeinado de máquina</code> або <code>café con hielo</code> і поясніть за допомогою <code>Pretérito Perfecto</code>, чому саме його (наприклад, <code>Hoy ya he tomado…</code>).</li><li><strong>Уточнення подачі:</strong> вкажіть, що частина замовлення <code>para tomar aquí</code>, а частина — <code>para llevar</code>, і попросіть <code>un vaso de agua</code>.</li></ol>",
+    "criteria": [
+      "Використано природні іспанські формули замовлення («¿Me pones…?», «¿Nos pones…?», «Quería…»).",
+      "Точно названо щонайменше три види іспанської кави та деталі подачі (температура молока, цукор, чашка/склянка).",
+      "Коректно вжито «para tomar aquí» та «para llevar» і форму «vosotros» («¿Tenéis…?»).",
+      "Включено щонайменше одне граматично правильне речення у «Pretérito Perfecto» про сьогоднішній ранок."
+    ]
+  }
+}

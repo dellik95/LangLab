@@ -1,0 +1,661 @@
+{
+  "place": "Málaga, España",
+  "heroImage": "/images/cities/malaga.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Report colleagues' comments, questions, and meeting decisions using indirect speech (<code>Estilo Indirecto</code>): <code>Me ha dicho que…, Comenta que…, Preguntó si…, Dijo que + Imperfecto</code>.",
+    "Run smooth remote meetings in Spanish using core expressions: <code>teletrabajo, videollamada, compartir pantalla, silenciar el micrófono, se corta la conexión, acta de reunión</code>.",
+    "Respond naturally to technical glitches (<code>fallo técnico, eco, enlace, cámara</code>) and wrap up action items (<code>resumir los acuerdos</code>).",
+    "Distinguish when reported verbs keep their original tense (<code>dice / ha dicho que…</code>) versus when they backshift (<code>dijo / preguntó…</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Indirect Speech Basics (Estilo Indirecto) for Calls & Meeting Notes",
+      "notes": [
+        "In remote work (<code>teletrabajo</code>), you constantly relay what teammates said or asked during a call or in chat. That is <mark>indirect speech (<code>Estilo Indirecto</code>)</mark>.",
+        "Rule 1 — Present / Recent reporting: when the reporting verb is in the <code>Presente</code> or <code>Pretérito Perfecto</code> (<code>dice que, comenta que, me ha dicho que, ha preguntado si</code>), <mark>the verb tense does NOT shift</mark>—only person and possessives adjust: «Tengo problemas con el audio» → <code>Laura me ha dicho que tiene problemas con el audio</code>.",
+        "Rule 2 — Past reporting: when the reporting verb is in the <code>Indefinido</code> or <code>Imperfecto</code> (<code>dijo que, comentó que, preguntó si</code>), present shifts to <code>Imperfecto</code> and future shifts to <code>Condicional</code>: «Comparto la pantalla ahora» → <code>Dijo que compartía la pantalla</code>; «Enviaré el acta» → <code>Dijo que enviaría el acta</code>.",
+        "To report yes/no questions, ALWAYS introduce them with <mark><code>si</code></mark> (never <code>que</code>!): «¿Se oye bien?» → <code>Preguntó si se oía bien</code>. Information questions (<code>qué, cuándo, dónde</code>) keep their question word and written accent: <code>Preguntó dónde estaba el enlace</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Direct Speech (ES)",
+            "Recent Report (ha dicho / dice)",
+            "Past Report (dijo / preguntó)",
+            "Shift Rule (EN)"
+          ],
+          "rows": [
+            [
+              "«Se corta la conexión.»",
+              "Me ha dicho que se corta la conexión.",
+              "Dijo que se cortaba la conexión.",
+              "Presente → Imperfecto"
+            ],
+            [
+              "«Ya he subido el enlace.»",
+              "Dice que ya ha subido el enlace.",
+              "Dijo que ya había subido el enlace.",
+              "Perfecto → Pluscuamperfecto"
+            ],
+            [
+              "«Enviaré el acta de reunión.»",
+              "Ha dicho que enviará el acta de reunión.",
+              "Dijo que enviaría el acta de reunión.",
+              "Futuro → Condicional"
+            ],
+            [
+              "«¿Veis mi pantalla?»",
+              "Ha preguntado si vemos su pantalla.",
+              "Preguntó si veíamos su pantalla.",
+              "Yes/No question → si"
+            ],
+            [
+              "«¿Cuándo empieza la llamada?»",
+              "Pregunta cuándo empieza la llamada.",
+              "Preguntó cuándo empezaba la llamada.",
+              "Wh-word keeps tilde"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Ana me ha dicho que trabaja en modelo híbrido y que hoy hace teletrabajo desde Málaga.",
+          "Ana told me that she works in a hybrid setup and is working remotely from Málaga today.",
+          "",
+          "/ˈana me ˈa ˈðitʃo ke tɾaˈβaxa en moˈðelo ˈiβɾiðo i ke ˈoj ˈaθe teletɾaˈβaxo ˈdesðe ˈmalaɣa/"
+        ],
+        [
+          "El director preguntó si todos teníamos el enlace de la videollamada.",
+          "The director asked whether we all had the video-call link.",
+          "",
+          "/el diɾekˈtoɾ pɾeɣunˈto si ˈtoðos teˈniamos el enˈlaθe ðe la βiðeoʎaˈmaða/"
+        ],
+        [
+          "Carlos dijo que compartiría pantalla en cuanto resolviera el fallo técnico.",
+          "Carlos said he would share his screen as soon as he fixed the technical glitch.",
+          "",
+          "/ˈkaɾlos ˈdixo ke kompaɾtiˈɾia panˈtaʎa en ˈkwanto resolˈβjeɾa el ˈfaʎo ˈtekniko/"
+        ],
+        [
+          "Me han preguntado quién toma notas para redactar el acta de reunión.",
+          "They asked me who is taking notes to write up the meeting minutes.",
+          "",
+          "/me ˈam pɾeɣunˈtaðo ˈkjen ˈtoma ˈnotas ˈpaɾa reðakˈtaɾ el ˈakta ðe rewˈnjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Heads Up: «el acta» Is a FEMININE Noun!",
+        "body": "Because <code>acta</code> (meeting minutes) begins with a stressed <code>a-</code>, it takes the singular article <code>el</code> for smooth pronunciation (<code>el acta de reunión</code>), but adjectives and the plural stay <mark>feminine</mark>: <code>el acta aprobada</code>, <code>las actas de reunión</code> (just like <code>el agua fría</code> and <code>el área técnica</code>)!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-daily-routine.webp",
+        "caption": "Remote work and video calls from Málaga: clear communication and reporting team decisions.",
+        "altText": "Illustration for remote work and video calls lesson"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Spanish Video-Call Etiquette: Glitches, Muting & Wrap-Ups",
+      "notes": [
+        "To stay poised during any <code>videollamada</code>, keep these everyday Spanish lines ready: <code>¿Me oís bien?</code> ('Can you all hear me okay?' — <code>vosotros</code>!), <code>Perdona, tienes el micrófono silenciado</code>, <code>Se te corta un poco la conexión</code> ('Your connection is breaking up a bit'), <code>Se oye un poco de eco</code> ('There's a slight echo').",
+        "When presenting slides or a board, say: <code>Voy a compartir pantalla, avisadme cuando la veáis</code> ('I'm going to share my screen, let me know when you see it') or <code>Anotemos las ideas en la pizarra virtual</code>.",
+        "In Spain's hybrid workplaces (<code>modelo híbrido</code>), good practice is to close every call with a quick recap: <code>Antes de colgar, vamos a resumir los acuerdos</code> ('Before hanging up, let's summarize our agreements') and share <code>el acta de reunión</code> in the team channel.",
+        "Anchor your recaps with crisp B1 signposts: <code>en resumen</code> (in summary), <code>mientras tanto</code> (meanwhile), <code>no obstante</code> (however), and <code>por consiguiente</code> (consequently)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Call Situation",
+            "Natural Spain Phrase (ES)",
+            "Meaning (EN)"
+          ],
+          "rows": [
+            [
+              "Audio/screen check (team)",
+              "¿Me oís bien todos? ¿Veis mi pantalla?",
+              "Can you all hear me? Can you see my screen?"
+            ],
+            [
+              "Muted mic",
+              "Perdona, tienes el micrófono silenciado.",
+              "Sorry, your microphone is muted."
+            ],
+            [
+              "Lagging connection",
+              "Se te corta un poco la conexión; prueba a apagar la cámara.",
+              "You're breaking up a bit; try turning off your camera."
+            ],
+            [
+              "Audio echo",
+              "Hay un poco de eco; ¿podéis silenciar el micrófono los que no habláis?",
+              "There's some echo; could those not speaking mute their mics?"
+            ],
+            [
+              "Closing recap",
+              "He tomado notas y ahora os paso el acta de reunión.",
+              "I took notes and I'll send you all the meeting minutes now."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Como se cortaba la conexión, decidimos apagar la cámara y continuar solo con audio.",
+          "Since the connection was breaking up, we decided to turn off the camera and continue on audio only.",
+          "",
+          "/ˈkomo se koɾˈtaβa la konekˈsjon | deθiˈðimos apaˈɣaɾ la ˈkamaɾa i kontiˈnwaɾ ˈsolo kon ˈawðjo/"
+        ],
+        [
+          "¿Podéis silenciar el micrófono mientras comparto pantalla para evitar el eco?",
+          "Could you all mute your microphones while I share my screen to avoid echo?",
+          "",
+          "/poˈðejs silenˈθjaɾ el miˈkɾofono ˈmjentɾas komˈpaɾto panˈtaʎa ˈpaɾa eβiˈtaɾ el ˈeko/"
+        ],
+        [
+          "En resumen, ya hemos cerrado los puntos clave y mañana enviaremos el acta de reunión.",
+          "In summary, we've already wrapped up the key points and tomorrow we'll send the meeting minutes.",
+          "",
+          "/en reˈsumen | ˈʝa ˈemos θeˈraðo los ˈpuntos ˈklaβe i maˈɲana embjaˈɾemos el ˈakta ðe rewˈnjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spain's Everyday Verb for 'Send Over': «pasar»",
+        "body": "In Spanish team chats and calls, people constantly use casual <code>pasar</code> instead of formal <code>enviar</code>: <code>¿Me pasas el enlace?</code> ('Can you drop me the link?'), <code>Ahora os paso el acta por el chat</code> ('I'll send you all the minutes in the chat right now')."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Terms for Remote Work & Video Calls",
+      "notes": [
+        "Learn these 15 core terms and phrases for daily online meetings across Spanish and international teams.",
+        "Watch the European Spanish <code>/θ/</code> in <code>enlace, silenciar, pizarra</code> and the stressed syllables in <code>micrófono, cámara, híbrido, técnico</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el teletrabajo",
+              "remote work / working from home",
+              "noun (m.)",
+              "/el teletɾaˈβaxo/",
+              "Hago teletrabajo tres días a la semana desde Málaga."
+            ],
+            [
+              "la videollamada",
+              "video call",
+              "noun (f.)",
+              "/la βiðeoʎaˈmaða/",
+              "A las once tenemos una videollamada con el equipo."
+            ],
+            [
+              "compartir pantalla",
+              "to share one's screen",
+              "verb phrase",
+              "/kompaɾˈtiɾ panˈtaʎa/",
+              "Voy a compartir pantalla para mostraros el informe."
+            ],
+            [
+              "silenciar el micrófono",
+              "to mute the microphone",
+              "verb phrase",
+              "/silenˈθjaɾ el miˈkɾofono/",
+              "Por favor, recordad silenciar el micrófono al entrar."
+            ],
+            [
+              "se corta la conexión",
+              "the connection is breaking up",
+              "verb phrase",
+              "/se ˈkoɾta la konekˈsjon/",
+              "Perdona, se corta la conexión y no te oigo bien."
+            ],
+            [
+              "el acta de reunión",
+              "meeting minutes",
+              "noun phrase (f., el)",
+              "/el ˈakta ðe rewˈnjon/",
+              "Marta redactó el acta de reunión en diez minutos."
+            ],
+            [
+              "la cámara",
+              "webcam / camera",
+              "noun (f.)",
+              "/la ˈkamaɾa/",
+              "Si va lento el wifi, apaga un momento la cámara."
+            ],
+            [
+              "el enlace",
+              "link (URL)",
+              "noun (m.)",
+              "/el enˈlaθe/",
+              "¿Me puedes pasar el enlace de la sala virtual?"
+            ],
+            [
+              "el audio / el eco",
+              "audio / echo",
+              "noun (m.)",
+              "/el ˈawðjo/ · /el ˈeko/",
+              "El audio tiene algo de eco cuando hablas sin auriculares."
+            ],
+            [
+              "el modelo híbrido",
+              "hybrid work model",
+              "noun phrase (m.)",
+              "/el moˈðelo ˈiβɾiðo/",
+              "En nuestra oficina trabajamos en modelo híbrido."
+            ],
+            [
+              "conectarse",
+              "to log in / join a call",
+              "verb (refl.)",
+              "/konekˈtaɾse/",
+              "Me conecto en dos minutos, estoy reiniciando el ordenador."
+            ],
+            [
+              "tomar notas",
+              "to take notes",
+              "verb phrase",
+              "/toˈmaɾ ˈnotas/",
+              "Yo puedo tomar notas durante la sesión."
+            ],
+            [
+              "la pizarra virtual",
+              "virtual whiteboard",
+              "noun phrase (f.)",
+              "/la piˈθara βiɾˈtwal/",
+              "Escribamos las propuestas en la pizarra virtual."
+            ],
+            [
+              "el fallo técnico",
+              "technical glitch / issue",
+              "noun phrase (m.)",
+              "/el ˈfaʎo ˈtekniko/",
+              "Disculpad el retraso, he tenido un fallo técnico."
+            ],
+            [
+              "resumir los acuerdos",
+              "to summarize agreements",
+              "verb phrase",
+              "/resuˈmiɾ los aˈkweɾðos/",
+              "Al final de cada llamada conviene resumir los acuerdos."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Handy Call Pair: «conectarse» & «colgar»",
+        "body": "On Spanish work calls, 'to join/connect' is <code>conectarse</code> (<code>¿Ya estáis todos conectados?</code>), and 'to hang up / leave the call' is <code>colgar</code> (<code>Antes de colgar, confirmemos la fecha</code>) or <code>salir de la llamada</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Weekly Remote Team Sync from a Coworking Hub in Málaga",
+      "notes": [
+        "Sofía works in a hybrid model from Málaga (home to Málaga TechPark) and leads a weekly sync with colleagues Jorge and Nuria. Notice the indirect speech and call-management phrases."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sofía",
+          "target": "¡Hola, equipo! ¿Me oís bien? Ya veo que casi todos os habéis conectado a la videollamada.",
+          "translation": "Hi, team! Can you all hear me okay? I can see almost everyone has joined the video call.",
+          "note": "<code>vosotros</code> forms: <code>¿Me oís bien?</code> + <code>os habéis conectado</code> + <code>videollamada</code>."
+        },
+        {
+          "speaker": "Jorge",
+          "target": "Hola, Sofía. Sí, el audio llega perfecto; no obstante, Nuria me ha dicho que tenía un fallo técnico con el enlace y que se conecta en dos minutos.",
+          "translation": "Hi, Sofía. Yes, the audio is crystal clear; however, Nuria told me she had a technical glitch with the link and will join in two minutes.",
+          "note": "Indirect speech <code>me ha dicho que…</code> + <code>audio, fallo técnico, enlace</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Vale, genial. Por cierto, hoy hago teletrabajo desde Málaga porque en nuestro modelo híbrido los viernes trabajamos desde casa.",
+          "translation": "Okay, great. By the way, I'm working remotely from Málaga today because under our hybrid model we work from home on Fridays.",
+          "note": "<code>teletrabajo</code> + <code>modelo híbrido</code>."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "¡Perdonad el retraso! Ya estoy aquí. Oye, se oye un poco de eco: ¿podéis silenciar el micrófono los que no habláis?",
+          "translation": "Sorry for the delay! I'm here now. Hey, there's a bit of an echo: could those of you not speaking mute your mics?",
+          "note": "<code>eco</code> + <code>silenciar el micrófono</code>."
+        },
+        {
+          "speaker": "Jorge",
+          "target": "Hecho, ya lo he silenciado. Antes de empezar, el cliente preguntó ayer si podríamos revisar el prototipo en la pizarra virtual.",
+          "translation": "Done, I've muted it. Before we start, the client asked yesterday whether we could review the prototype on the virtual whiteboard.",
+          "note": "Past reported question <code>preguntó ayer si podríamos…</code> + <code>pizarra virtual</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Claro! Voy a compartir pantalla ahora mismo. Avisadme cuando la veáis.",
+          "translation": "Of course! I'll share my screen right now. Let me know when you can see it.",
+          "note": "<code>compartir pantalla</code>."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "Sofía, perdona, se corta un poco la conexión y se congela la imagen. Si apagas la cámara, seguro que mejora el audio.",
+          "translation": "Sofía, sorry, your connection is breaking up a bit and the video is freezing. If you turn off your camera, the audio will surely improve.",
+          "note": "<code>se corta la conexión</code> + <code>cámara</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Tienes razón, la apago ahora. Mientras tanto, ¿quién puede tomar notas para redactar el acta de reunión?",
+          "translation": "You're right, turning it off now. Meanwhile, who can take notes to write up the meeting minutes?",
+          "note": "<code>tomar notas</code> + <code>el acta de reunión</code>."
+        },
+        {
+          "speaker": "Jorge",
+          "target": "Me encargo yo. Al final de la llamada vamos a resumir los acuerdos y os paso el acta por el chat en cinco minutos.",
+          "translation": "I'll handle it. At the end of the call we'll summarize the agreements and I'll drop the minutes in the chat within five minutes.",
+          "note": "<code>resumir los acuerdos</code> + <code>os paso el acta</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Málaga: Andalusia's Tech Hub & Spain's Remote-Work Culture",
+        "body": "Anchored by <code>Málaga TechPark</code> and major European engineering centers, Málaga has become one of Europe's top hubs for <code>teletrabajo</code> and hybrid teams. Spain regulates remote work through its <code>Ley de Trabajo a Distancia</code>, which formally protects employees' right to <code>desconexión digital</code> (switching off after working hours)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el teletrabajo",
+      "la videollamada",
+      "compartir pantalla",
+      "silenciar el micrófono",
+      "se corta la conexión",
+      "el acta de reunión",
+      "el enlace",
+      "la cámara / el eco",
+      "el modelo híbrido",
+      "el fallo técnico",
+      "me ha dicho que…",
+      "preguntó si…"
+    ],
+    "gaps": [
+      {
+        "prompt": "Marta me ha dicho ___ hoy hace teletrabajo desde casa. (indirect-speech conjunction)",
+        "solution": "que",
+        "accepted": [
+          "que"
+        ],
+        "hint": "Statements reported after <code>decir</code> always take <code>___</code>.",
+        "explanation": "Reported statements use the conjunction <code>que</code>: <code>me ha dicho que…</code>"
+      },
+      {
+        "prompt": "El jefe preguntó ___ todos teníamos el enlace de la videollamada. (conjunction for yes/no question)",
+        "solution": "si",
+        "accepted": [
+          "si"
+        ],
+        "hint": "Indirect yes/no questions ('whether/if') always use <code>___</code> (no tilde!).",
+        "explanation": "<code>Preguntó si…</code> = 'Asked whether/if…' (never use <code>que</code> here!)."
+      },
+      {
+        "prompt": "Ayer Carlos dijo que no ___ compartir pantalla por un fallo técnico. (poder — Imperfecto)",
+        "solution": "podía",
+        "accepted": [
+          "podía"
+        ],
+        "hint": "After past <code>dijo que</code>, present <code>puedo</code> backshifts to <code>Imperfecto</code>.",
+        "explanation": "Indirect-speech backshift: <code>No puedo</code> → <code>Dijo que no podía</code>."
+      },
+      {
+        "prompt": "Nuria prometió que ___ el acta de reunión después de la llamada. (enviar — Condicional)",
+        "solution": "enviaría",
+        "accepted": [
+          "enviaría"
+        ],
+        "hint": "After past <code>prometió que</code>, future <code>enviaré</code> shifts to <code>Condicional</code>.",
+        "explanation": "Backshift rule: <code>Enviaré</code> → <code>Prometió que enviaría</code>."
+      },
+      {
+        "prompt": "Perdona, se ___ la conexión; prueba a apagar la cámara un momento. (cortar — 3rd pers. sg.)",
+        "solution": "corta",
+        "accepted": [
+          "corta"
+        ],
+        "hint": "Fixed phrase for a choppy internet connection: <code>se ___ la conexión</code>.",
+        "explanation": "<code>Se corta la conexión</code> literally means 'the connection is cutting out.'"
+      },
+      {
+        "prompt": "Hay mucho eco; ¿podéis ___ el micrófono mientras revisamos la pizarra virtual? (infinitive)",
+        "solution": "silenciar",
+        "accepted": [
+          "silenciar"
+        ],
+        "hint": "Verb for 'to mute': <code>___ el micrófono</code>.",
+        "explanation": "<code>Silenciar el micrófono</code> is the crisp Spanish equivalent of 'to mute the mic.'"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "She told me that today she is working remotely in a hybrid model.",
+        "solution": "Me ha dicho que hoy hace teletrabajo en modelo híbrido.",
+        "accepted": [
+          "Me ha dicho que hoy hace teletrabajo en modelo híbrido.",
+          "Ella me ha dicho que hoy hace teletrabajo en modelo híbrido.",
+          "Me dijo que hoy hacía teletrabajo en modelo híbrido."
+        ],
+        "hint": "<code>Me ha dicho que</code> + <code>hoy hace teletrabajo</code> + <code>en modelo híbrido</code>.",
+        "explanation": "With recent <code>me ha dicho que</code>, the embedded verb stays in the <code>Presente</code>."
+      },
+      {
+        "prompt": "The director asked whether we could already see the screen.",
+        "solution": "El director preguntó si ya veíamos la pantalla.",
+        "accepted": [
+          "El director preguntó si ya veíamos la pantalla.",
+          "El director ha preguntado si ya vemos la pantalla."
+        ],
+        "hint": "<code>preguntó si</code> + <code>Imperfecto</code> (<code>veíamos</code>).",
+        "explanation": "After past <code>preguntó</code>, present <code>vemos</code> backshifts to <code>veíamos</code>."
+      },
+      {
+        "prompt": "Sorry, your connection is breaking up; turn off your camera, please.",
+        "solution": "Perdona, se te corta la conexión; apaga la cámara, por favor.",
+        "accepted": [
+          "Perdona, se te corta la conexión; apaga la cámara, por favor.",
+          "Perdona, se corta la conexión; apaga la cámara, por favor."
+        ],
+        "hint": "<code>se (te) corta la conexión</code> + <code>apaga la cámara</code>.",
+        "explanation": "Natural, concise Spanish phrasing for call troubleshooting."
+      },
+      {
+        "prompt": "I am going to share my screen to review the virtual whiteboard.",
+        "solution": "Voy a compartir pantalla para revisar la pizarra virtual.",
+        "accepted": [
+          "Voy a compartir pantalla para revisar la pizarra virtual.",
+          "Compartiré pantalla para revisar la pizarra virtual.",
+          "Voy a compartir pantalla para que podamos revisar la pizarra virtual."
+        ],
+        "hint": "<code>compartir pantalla</code> + <code>pizarra virtual</code>.",
+        "explanation": "Key vocabulary for collaborative remote sessions."
+      },
+      {
+        "prompt": "He said he was taking notes and would send the meeting minutes.",
+        "solution": "Dijo que tomaba notas y que enviaría el acta de reunión.",
+        "accepted": [
+          "Dijo que tomaba notas y que enviaría el acta de reunión.",
+          "Dijo que estaba tomando notas y que enviaría el acta de reunión.",
+          "Ha dicho que toma notas y que enviará el acta de reunión."
+        ],
+        "hint": "<code>Dijo que</code> + <code>Imperfecto</code> (<code>tomaba</code>) + <code>Condicional</code> (<code>enviaría</code>) + <code>el acta de reunión</code>.",
+        "explanation": "Classic past-reporting tense backshift across two clauses."
+      },
+      {
+        "prompt": "Before ending the video call, let's summarize the agreements.",
+        "solution": "Antes de terminar la videollamada, vamos a resumir los acuerdos.",
+        "accepted": [
+          "Antes de terminar la videollamada, vamos a resumir los acuerdos.",
+          "Antes de colgar la videollamada, vamos a resumir los acuerdos.",
+          "Antes de terminar la videollamada, resumamos los acuerdos."
+        ],
+        "hint": "<code>videollamada</code> + <code>resumir los acuerdos</code>.",
+        "explanation": "A strong closing habit for any remote Spanish work meeting."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Indirect Speech Rules (Estilo Indirecto)",
+      "items": [
+        {
+          "term": "Dice / Ha dicho que + (no tense shift)",
+          "meaning": "recent/present report (only pronouns & person change)"
+        },
+        {
+          "term": "Dijo que + Imperfecto (← Presente)",
+          "meaning": "past report of a present-tense statement"
+        },
+        {
+          "term": "Dijo que + Condicional (← Futuro)",
+          "meaning": "past report of a future promise or plan"
+        },
+        {
+          "term": "Preguntó si + …",
+          "meaning": "reporting a yes/no question using si"
+        },
+        {
+          "term": "Preguntó qué / cuándo / dónde…",
+          "meaning": "reporting a wh-question (keeps written accent)"
+        },
+        {
+          "term": "En resumen / Mientras tanto",
+          "meaning": "in summary / meanwhile"
+        }
+      ]
+    },
+    {
+      "title": "Remote Work & Video-Call Vocabulary",
+      "items": [
+        {
+          "term": "el teletrabajo · el modelo híbrido",
+          "meaning": "remote work · hybrid model"
+        },
+        {
+          "term": "la videollamada · conectarse · el enlace",
+          "meaning": "video call · to join/connect · link"
+        },
+        {
+          "term": "compartir pantalla · la pizarra virtual",
+          "meaning": "to share screen · virtual whiteboard"
+        },
+        {
+          "term": "silenciar el micrófono · apagar la cámara",
+          "meaning": "to mute mic · to turn off camera"
+        },
+        {
+          "term": "se corta la conexión · el fallo técnico · el eco",
+          "meaning": "connection breaks up · tech glitch · echo"
+        },
+        {
+          "term": "tomar notas · el acta de reunión · resumir los acuerdos",
+          "meaning": "to take notes · meeting minutes · summarize agreements"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "How do you CORRECTLY report the question «¿Tienes el enlace?» after past «Preguntó»?",
+      "options": [
+        "Preguntó que tengo el enlace.",
+        "Preguntó si tenía el enlace.",
+        "Preguntó que tenía el enlace.",
+        "Preguntó si tendré el enlace."
+      ],
+      "answer": 1,
+      "why": "Yes/no questions take <code>si</code> (never <code>que</code>), and after past <code>preguntó</code>, present <code>tienes</code> shifts to <code>Imperfecto</code>: <code>tenía</code>."
+    },
+    {
+      "prompt": "Pick the accurate past report for «Enviaré el acta mañana» after «Elena dijo…»:",
+      "options": [
+        "Elena dijo que envía el acta mañana.",
+        "Elena dijo que enviaría el acta al día siguiente.",
+        "Elena dijo si enviaba el acta mañana.",
+        "Elena dijo que envió el acta mañana."
+      ],
+      "answer": 1,
+      "why": "After a past reporting verb (<code>dijo</code>), the future tense (<code>enviaré</code>) backshifts to the <code>Condicional</code>: <code>enviaría</code>."
+    },
+    {
+      "prompt": "What happens to the embedded verb tense after «Me ha dicho que…»?",
+      "options": [
+        "It always shifts to Pluscuamperfecto.",
+        "It normally keeps its original tense (only person/pronouns adjust).",
+        "It always switches to Subjuntivo.",
+        "It becomes an infinitive."
+      ],
+      "answer": 1,
+      "why": "After <code>dice que</code> or <code>ha dicho que</code>, the tense stays unchanged: <code>Estoy en Málaga → Ha dicho que está en Málaga</code>."
+    },
+    {
+      "prompt": "Which phrase has the CORRECT article and adjective agreement for «acta»?",
+      "options": [
+        "el acta aprobado",
+        "la acta aprobada",
+        "el acta aprobada",
+        "los actas aprobados"
+      ],
+      "answer": 2,
+      "why": "<code>Acta</code> is feminine, takes <code>el</code> in the singular only before its stressed <code>a-</code>, and keeps feminine adjective agreement: <code>el acta aprobada</code>."
+    },
+    {
+      "prompt": "Which line would a Spanish teammate say when your voice is cutting out on a call?",
+      "options": [
+        "Se te corta un poco la conexión.",
+        "Tienes el acta silenciada.",
+        "Compartes el fallo técnico.",
+        "Tomas notas en el eco."
+      ],
+      "answer": 0,
+      "why": "<code>Se (te) corta la conexión</code> is the natural Spanish phrase for a choppy internet connection."
+    },
+    {
+      "prompt": "How do you politely ask your team (Spain, vosotros) to mute their microphones?",
+      "options": [
+        "¿Podéis silenciar el micrófono, por favor?",
+        "¿Pueden silenciando el micrófono?",
+        "¿Habéis silenciado la pantalla?",
+        "¿Podéis compartir el eco?"
+      ],
+      "answer": 0,
+      "why": "In Spain, addressing teammates takes <code>vosotros</code>: <code>¿Podéis silenciar el micrófono, por favor?</code>"
+    }
+  ],
+  "mission": {
+    "title": "Meeting Recap (Acta de Reunión) for a Remote Team in Málaga",
+    "prompt": "<p>Write a concise recap message (<code>acta de reunión</code>, 7–9 sentences) in your team chat for a colleague who missed the morning video call:</p><ol><li><strong>Context (2 sentences):</strong> note that the team joined the <code>videollamada</code> under <code>teletrabajo / modelo híbrido</code> and briefly mention a small <code>fallo técnico</code> (e.g., <code>se cortaba la conexión</code> or <code>eco</code>).</li><li><strong>Reported updates (3–4 sentences):</strong> include at least 3 <code>Estilo Indirecto</code> patterns—<code>me ha dicho que…</code>, <code>dijo que + Imperfecto / Condicional</code>, and <code>preguntó si…</code>.</li><li><strong>Collaboration tools (1–2 sentences):</strong> mention screen sharing (<code>compartir pantalla</code>), using the <code>pizarra virtual</code>, and taking notes (<code>tomar notas</code>).</li><li><strong>Wrap-up (1 sentence):</strong> summarize the decisions (<code>resumir los acuerdos</code>) and share the <code>enlace</code>.</li></ol>",
+    "criteria": [
+      "Correctly uses both recent ('ha dicho que') and past ('dijo que + Imperfecto/Condicional') indirect speech.",
+      "Properly reports a question using 'preguntó si…' or a wh-word with its accent.",
+      "Incorporates at least 7 lesson terms (videollamada, teletrabajo, compartir pantalla, silenciar el micrófono, acta de reunión, enlace, etc.).",
+      "Maintains clear B1 meeting-recap structure (en resumen, no obstante, mientras tanto)."
+    ]
+  }
+}

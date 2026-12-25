@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-using LangLab.Content.Application.Import;
+using LangLab.Content.Application.Features.Curriculum.Import;
 
 namespace LangLab.Content.Infrastructure.Import;
 

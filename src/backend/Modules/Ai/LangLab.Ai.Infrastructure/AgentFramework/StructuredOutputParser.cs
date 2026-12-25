@@ -1,5 +1,5 @@
 using System.Text.Json;
-using LangLab.Ai.Application.Abstractions;
+using LangLab.Ai.Application.Common.Abstractions;
 
 namespace LangLab.Ai.Infrastructure.AgentFramework;
 

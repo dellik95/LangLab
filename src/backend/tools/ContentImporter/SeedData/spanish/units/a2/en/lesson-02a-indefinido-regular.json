@@ -1,0 +1,678 @@
+{
+  "place": "León, España",
+  "heroImage": "/images/cities/leon.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 60,
+  "objectives": [
+    "Accurately conjugate regular <code>-ar</code> verbs (<code>-é, -aste, -ó, -amos, -asteis, -aron</code>) and <code>-er / -ir</code> verbs (<code>-í, -iste, -ió, -imos, -isteis, -ieron</code>) in the <code>Pretérito Indefinido</code>.",
+    "Always write and stress the mandatory accent marks on 1st- and 3rd-person singular (<code>hablé / habló</code>, <code>comí / comió</code>) to avoid confusing <code>hablo</code> ('I speak') with <code>habló</code> ('he/she spoke').",
+    "Recognize the <code>nosotros</code> overlap with Presente for <code>-ar</code> and <code>-ir</code> verbs (<code>hablamos, vivimos</code>) and distinguish it via time markers and the <code>-er</code> contrast (<code>comemos → comimos</code>).",
+    "Use completed past time markers (<code>ayer, anoche, el lunes pasado, la semana pasada, en 2022, hace tres días</code>) to narrate finished events and trips."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Pretérito Indefinido: Regular Verbs (-ar & -er / -ir)",
+      "notes": [
+        "The <code>Pretérito Indefinido</code> (also called <code>Pretérito Perfecto Simple</code>) is Spanish's core simple past tense for <mark>completed actions in a closed past timeframe</mark> (yesterday, last week, in 2022). Unlike the Pretérito Perfecto, it is a single-word tense—and best of all, <code>-er</code> and <code>-ir</code> verbs share the EXACT same endings (<code>-í, -iste, -ió, -imos, -isteis, -ieron</code>)!",
+        "The critical tilde rule: in all regular verbs, 1st-person singular (<code>yo</code>) and 3rd-person singular (<code>él/ella/usted</code>) are stressed on the FINAL syllable and <mark>ALWAYS</mark> carry a written accent: <code>hablé, habló</code>, <code>comí, comió</code>, <code>viví, vivió</code>. Drop one tilde and you change both the tense and the person: <code>hablo</code> ('I speak', Present) vs. <code>habló</code> ('he/she spoke', Indefinido)!",
+        "Avoid two classic spelling traps: 1) <code>tú</code> forms <mark>NEVER</mark> end in <code>-s</code>: always write <code>hablaste, comiste, viviste</code> (never <code>hablastes</code> or <code>comistes</code>!); 2) <code>vosotros</code> forms (<code>-asteis, -isteis</code>) take <mark>NO</mark> tilde (<code>hablasteis, comisteis</code>).",
+        "Notice the <code>nosotros</code> overlap: for <code>-ar</code> (<code>hablamos</code>) and <code>-ir</code> (<code>vivimos</code>), the Indefinido looks identical to the Present Tense! Context and time markers make the meaning unmistakable (<code>Todos los días hablamos</code> vs. <code>Ayer hablamos</code>). Meanwhile, <code>-er</code> verbs clearly shift from <code>-emos</code> to <code>-imos</code>: <code>comemos</code> (Present) vs. <code>comimos</code> (Indefinido)!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "-AR: HABLAR",
+            "-ER: COMER",
+            "-IR: VIVIR",
+            "Stress & Key Tip"
+          ],
+          "rows": [
+            [
+              "yo",
+              "hablé",
+              "comí",
+              "viví",
+              "Mandatory tilde on final syllable! (/aˈβle/, /koˈmi/)"
+            ],
+            [
+              "tú",
+              "hablaste",
+              "comiste",
+              "viviste",
+              "NO final '-s'! (/aˈβlaste/, /koˈmiste/)"
+            ],
+            [
+              "él / ella / usted",
+              "habló",
+              "comió",
+              "vivió",
+              "Mandatory tilde! (/aˈβlo/, /koˈmjo/)"
+            ],
+            [
+              "nosotros / nosotras",
+              "hablamos",
+              "comimos",
+              "vivimos",
+              "-ar/-ir match Presente; -er changes to -imos!"
+            ],
+            [
+              "vosotros / vosotras",
+              "hablasteis",
+              "comisteis",
+              "vivisteis",
+              "NO tilde! (/aˈβlastejs/, /koˈmistejs/)"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "hablaron",
+              "comieron",
+              "vivieron",
+              "/aˈβlaɾon/, /koˈmjeɾon/, /biˈβjeɾon/"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Ayer viajé a León en tren y visité la catedral gótica por la tarde.",
+          "Yesterday I traveled to León by train and visited the Gothic cathedral in the afternoon.",
+          "",
+          "/aˈʝeɾ βjaˈxe a leˈon en ˈtɾen i βisiˈte la kateˈðɾal ˈɣotika poɾ la ˈtaɾðe/"
+        ],
+        [
+          "Anoche cenamos tapas riquísimas en el Barrio Húmedo y bebimos vino de la región.",
+          "Last night we had delicious tapas for dinner in the Barrio Húmedo and drank local wine.",
+          "",
+          "/aˈnotʃe θeˈnamos ˈtapas riˈkisimas en el ˈβarjo ˈumeðo i βeˈβimos ˈβino ðe la reˈxjon/"
+        ],
+        [
+          "¿A qué hora salisteis vosotros del concierto el sábado pasado?",
+          "What time did you all leave the concert last Saturday?",
+          "",
+          "/a ˈke ˈoɾa saˈlistejs boˈsotɾos del konˈθjeɾto el ˈsaβaðo paˈsaðo/"
+        ],
+        [
+          "En 2022 mis primos vivieron seis meses en Salamanca y aprendieron muchísimo español.",
+          "In 2022 my cousins lived in Salamanca for six months and learned tons of Spanish.",
+          "",
+          "/en ˈdos ˈmil βejntiˈðos mis ˈpɾimos biˈβjeɾon ˈsejs ˈmeses en salaˈmaŋka i apɾenˈdjeɾon muˈtʃisimo espaˈɲol/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "The Tilde Changes Everything: 'hablo' ≠ 'habló'!",
+        "body": "Compare: <code>Yo compro el billete</code> ('I buy the ticket') vs. <code>Él compró el billete</code> ('He bought the ticket'); <code>Yo paso por allí</code> ('I pass by there') vs. <code>Algo pasó ayer</code> ('Something happened yesterday'). Always write and pronounce the final stress in <code>yo</code> (-é/-í) and <code>él/ella</code> (-ó/-ió)!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-vintage-memories.webp",
+        "caption": "Last weekend in León: completed past actions in Pretérito Indefinido.",
+        "altText": "Illustration of completed past stories in León"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Closed Past Time: Indefinido Time Markers & Action Sequences",
+      "notes": [
+        "Use the <code>Pretérito Indefinido</code> whenever the moment or timeframe in the past is <mark>completely closed and detached from the present</mark>. Think of it as a completed snapshot: yesterday is over, last week is over, 2022 is over.",
+        "Core closed-past markers include: <code>ayer</code> (yesterday), <code>anteayer</code> (the day before yesterday), <code>anoche</code> (last night), <code>el lunes pasado / el fin de semana pasado / la semana pasada / el mes pasado / el año pasado</code> (last…), specific dates and years (<code>en 2022</code>, <code>el 12 de octubre</code>), and <code>hace + days/months/years</code> (<code>hace tres días</code>, <code>hace un mes</code>, <code>hace dos años</code>).",
+        "Contrast directly with Module 1 (Spain's norm): <code>Esta semana he trabajado mucho</code> (week still open → Perfecto) vs. <code>La semana pasada trabajé mucho</code> (week closed → Indefinido); <code>Hoy he comido paella</code> vs. <code>Ayer comí paella</code>.",
+        "The <code>Pretérito Indefinido</code> is also the workhorse tense for <mark>chains of consecutive finished actions</mark> in storytelling: <code>Llegué al hotel, dejé la maleta, subí a la habitación, descansé diez minutos y salí a pasear por León.</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Closed-Past Marker",
+            "Meaning (EN)",
+            "Example in Indefinido (ES)"
+          ],
+          "rows": [
+            [
+              "ayer / anteayer",
+              "yesterday / the day before yesterday",
+              "Ayer compré un mapa del centro histórico."
+            ],
+            [
+              "anoche",
+              "last night",
+              "Anoche cenamos en un bar de tapas."
+            ],
+            [
+              "el lunes pasado / la semana pasada",
+              "last Monday / last week",
+              "El lunes pasado terminé el curso de A1."
+            ],
+            [
+              "el mes pasado / el año pasado",
+              "last month / last year",
+              "El año pasado viajamos por el norte de España."
+            ],
+            [
+              "en 2022 / el 5 de mayo",
+              "in 2022 / on May 5th",
+              "En 2022 abrieron ese museo de arte contemporáneo."
+            ],
+            [
+              "hace tres días / hace un mes",
+              "three days ago / a month ago",
+              "Hace tres días recibí tu postal desde León."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El sábado pasado subimos a la torre, sacamos fotos y luego comimos cocido leonés.",
+          "Last Saturday we climbed the tower, took photos, and then ate León-style cocido.",
+          "",
+          "/el ˈsaβaðo paˈsaðo suˈβimos a la ˈtore saˈkamos ˈfotos i ˈlweɣo koˈmimos koˈθiðo leoˈnes/"
+        ],
+        [
+          "Hace dos semanas Marta vendió su bici vieja y compró una nueva.",
+          "Two weeks ago Marta sold her old bike and bought a new one.",
+          "",
+          "/ˈaθe ˈðos seˈmanas ˈmaɾta βenˈdjo su ˈβiθi ˈβjexa i komˈpɾo ˈuna ˈnweβa/"
+        ],
+        [
+          "Anoche volví tarde a casa, pero descansé muy bien.",
+          "Last night I got home late, but I rested really well.",
+          "",
+          "/aˈnotʃe βolˈβi ˈtaɾðe a ˈkasa ˈpeɾo deskanˈse ˈmuj ˈβjen/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Good News About 'volver' & Stem-Changers in Indefinido!",
+        "body": "Here is a huge relief: <code>-ar</code> and <code>-er</code> verbs that stem-change in the Present Tense (<code>volver → vuelvo</code>, <code>pensar → pienso</code>, <code>encontrar → encuentro</code>) are <mark>100% REGULAR</mark> in the <code>Pretérito Indefinido</code>: <code>volví, volviste, volvió</code>; <code>pensé, pensó</code>; <code>encontré, encontró</code>!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Past Time Markers & Regular Storytelling Verbs",
+      "notes": [
+        "Learn 7 essential closed-past markers and 8 regular verbs so you can narrate your last weekend or trip right away.",
+        "Remember gender agreement with <code>pasado / pasada</code>: masculine <code>el lunes pasado, el mes pasado, el año pasado</code> vs. feminine <code>la semana pasada</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "ayer",
+              "yesterday",
+              "adverb",
+              "/aˈʝeɾ/",
+              "Ayer hablé con mis padres por teléfono."
+            ],
+            [
+              "anteayer",
+              "the day before yesterday",
+              "adverb",
+              "/anteaˈʝeɾ/",
+              "Anteayer llovió toda la tarde en León."
+            ],
+            [
+              "anoche",
+              "last night",
+              "adverb",
+              "/aˈnotʃe/",
+              "Anoche cenamos en una terraza preciosa."
+            ],
+            [
+              "el lunes pasado",
+              "last Monday",
+              "adv. phrase",
+              "/el ˈlunes paˈsaðo/",
+              "El lunes pasado volví a la oficina."
+            ],
+            [
+              "la semana pasada",
+              "last week",
+              "adv. phrase",
+              "/la seˈmana paˈsaða/",
+              "La semana pasada visitamos la catedral."
+            ],
+            [
+              "el año pasado",
+              "last year",
+              "adv. phrase",
+              "/el ˈaɲo paˈsaðo/",
+              "El año pasado viajé solo por Galicia."
+            ],
+            [
+              "hace tres días",
+              "three days ago",
+              "adv. phrase",
+              "/ˈaθe ˈtɾes ˈðias/",
+              "Hace tres días compré las entradas."
+            ],
+            [
+              "viajar (viajé / viajó)",
+              "to travel",
+              "verb (-ar)",
+              "/bjaˈxaɾ/",
+              "En agosto viajaron en coche por el norte."
+            ],
+            [
+              "comprar (compré / compró)",
+              "to buy",
+              "verb (-ar)",
+              "/komˈpɾaɾ/",
+              "Compré cecina y queso en el mercado."
+            ],
+            [
+              "visitar (visité / visitó)",
+              "to visit",
+              "verb (-ar)",
+              "/bisiˈtaɾ/",
+              "¿Visitasteis el museo MUSAC en León?"
+            ],
+            [
+              "cenar (cené / cenó)",
+              "to have dinner",
+              "verb (-ar)",
+              "/θeˈnaɾ/",
+              "Anoche cené pescado a la plancha."
+            ],
+            [
+              "beber (bebí / bebió)",
+              "to drink",
+              "verb (-er)",
+              "/beˈβeɾ/",
+              "Bebimos un vino tinto del Bierzo."
+            ],
+            [
+              "comer (comí / comió)",
+              "to eat, have lunch",
+              "verb (-er)",
+              "/koˈmeɾ/",
+              "El domingo comimos en casa de mi abuela."
+            ],
+            [
+              "salir (salí / salió)",
+              "to go out, leave, depart",
+              "verb (-ir)",
+              "/saˈliɾ/",
+              "El tren salió puntual a las nueve."
+            ],
+            [
+              "subir (subí / subió)",
+              "to go up, climb, board",
+              "verb (-ir)",
+              "/suˈβiɾ/",
+              "Subí al tren en el último minuto."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "A Taste of León: 'la cecina' & Tapas Culture",
+        "body": "In León, tapas are an institution: across the lively <code>Barrio Húmedo</code> and <code>Barrio Romántico</code>, ordering a small beer (<code>un corto</code>) or a glass of <code>El Bierzo</code> wine comes with a free tapa of León's signature cured beef (<code>cecina de León</code>), spicy <code>morcilla</code>, or artisan cheese!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Weekend Highlights from León & the Barrio Húmedo",
+      "notes": [
+        "Iryna just got back from a weekend trip to León and is telling her friend Pablo all about it. Watch the crisp <code>Pretérito Indefinido</code> endings, accented <code>-é / -ó / -í / -ió</code> forms, and closed-past markers."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Pablo",
+          "target": "¡Hola, Iryna! ¿Qué tal el fin de semana pasado en León? ¿Viajaste en tren o en coche?",
+          "translation": "Hi, Iryna! How was last weekend in León? Did you travel by train or by car?",
+          "note": "Closed marker <code>el fin de semana pasado</code> + <code>tú: viajaste</code> (no -s!)."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Hola, Pablo! Viajé en AVE desde Madrid con mi amiga Sofía. Salimos el viernes por la tarde y llegamos a León en dos horas.",
+          "translation": "Hi, Pablo! I traveled by AVE from Madrid with my friend Sofía. We left Friday afternoon and got to León in two hours.",
+          "note": "<code>Viajé</code> (tilde!) + <code>salimos</code> (matches Presente, clearly past by context!)."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Qué rápido! ¿Y qué visitasteis el sábado?",
+          "translation": "So fast! And what did you all visit on Saturday?",
+          "note": "<code>vosotros: visitasteis</code> (no tilde!)."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Por la mañana visitamos la Catedral de León. ¡Entré y me quedé sin palabras! La luz de las vidrieras iluminó toda la nave.",
+          "translation": "In the morning we visited León Cathedral. I walked in and was speechless! The light from the stained glass lit up the entire nave.",
+          "note": "<code>Entré</code> and <code>iluminó</code> — crisp final stress on 1st and 3rd singular."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Es una de las catedrales más bonitas de Europa. ¿Y comisteis bien? Seguro que pasasteis por el Barrio Húmedo.",
+          "translation": "It's one of the most beautiful cathedrals in Europe. And did you all eat well? I bet you stopped by the Barrio Húmedo.",
+          "note": "<code>comisteis</code> and <code>pasasteis</code> — <code>vosotros</code> for <code>-er</code> and <code>-ar</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Claro! El sábado por la noche cenamos en tres bares diferentes: probamos la cecina, bebimos vino del Bierzo y hablamos con unos peregrinos del Camino de Santiago.",
+          "translation": "Of course! Saturday night we had dinner across three different bars: we tried cecina, drank Bierzo wine, and chatted with some Camino de Santiago pilgrims.",
+          "note": "Action sequence in <code>nosotros</code>: <code>cenamos, probamos, bebimos, hablamos</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Qué planazo! ¿Y ayer domingo compraste algo típico antes de volver?",
+          "translation": "What an awesome trip! And yesterday on Sunday did you buy anything local before coming back?",
+          "note": "<code>ayer domingo</code> + <code>compraste</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Sí, compré cecina para mi familia y una guía del Camino de Santiago. Luego subimos al tren de las seis y volvimos a Madrid anoche.",
+          "translation": "Yes, I bought cecina for my family and a Camino de Santiago guidebook. Then we boarded the six o'clock train and got back to Madrid last night.",
+          "note": "<code>volver</code> is regular in Indefinido: <code>volvimos</code>; <code>anoche</code> = closed past."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Me despertaste las ganas de volver a León. ¡La última vez que visité esa ciudad fue hace cuatro años!",
+          "translation": "You've made me want to go back to León. The last time I visited that city was four years ago!",
+          "note": "<code>hace cuatro años</code> + <code>visité</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "León: The 'Pulchra Leonina' & the Camino de Santiago",
+        "body": "León's 13th-century Gothic cathedral is nicknamed <code>Pulchra Leonina</code> ('the Beautiful Leonese'): nearly 1,800 square meters of medieval stained glass turn its interior into a glowing kaleidoscope of light. León is also a beloved milestone stop along the famous <code>Camino de Santiago</code> pilgrimage route."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "hablé / habló",
+      "comí / comió",
+      "viví / vivió",
+      "hablaste / comiste",
+      "hablasteis / comisteis",
+      "hablaron / vivieron",
+      "ayer",
+      "anteayer",
+      "anoche",
+      "la semana pasada",
+      "el año pasado",
+      "hace tres días"
+    ],
+    "gaps": [
+      {
+        "prompt": "El mes pasado ___ a León en tren desde Madrid. (yo, viajar)",
+        "solution": "viajé",
+        "accepted": [
+          "viajé"
+        ],
+        "hint": "1st-person singular of a regular <code>-ar</code> verb takes <code>-é</code> with a mandatory tilde!",
+        "explanation": "<code>yo</code> of regular <code>-ar</code> verb <code>viajar</code> is <code>viajé</code>."
+      },
+      {
+        "prompt": "¿Dónde ___ ayer con tus amigos? (tú, comer)",
+        "solution": "comiste",
+        "accepted": [
+          "comiste"
+        ],
+        "hint": "2nd-person singular (<code>tú</code>) for <code>-er</code> ends in <code>-iste</code>—with NO final '-s'!",
+        "explanation": "The exact <code>tú</code> form of <code>comer</code> is <code>comiste</code> (never <code>comistes</code>)."
+      },
+      {
+        "prompt": "La semana pasada Marta ___ la catedral de León. (ella, visitar)",
+        "solution": "visitó",
+        "accepted": [
+          "visitó"
+        ],
+        "hint": "3rd-person singular of an <code>-ar</code> verb ends in <code>-ó</code> with a mandatory tilde!",
+        "explanation": "<code>ella</code> of <code>visitar</code> is <code>visitó</code> (without the tilde, <code>visito</code> means 'I visit'!)."
+      },
+      {
+        "prompt": "Anoche nosotros ___ tapas en el Barrio Húmedo. (nosotros, cenar)",
+        "solution": "cenamos",
+        "accepted": [
+          "cenamos"
+        ],
+        "hint": "In <code>nosotros</code>, <code>-ar</code> verbs end in <code>-amos</code> (same spelling as Presente!).",
+        "explanation": "<code>Anoche</code> signals the closed past, and <code>nosotros</code> of <code>cenar</code> is <code>cenamos</code>."
+      },
+      {
+        "prompt": "¿A qué hora ___ vosotros del hotel ayer? (vosotros, salir)",
+        "solution": "salisteis",
+        "accepted": [
+          "salisteis"
+        ],
+        "hint": "<code>vosotros</code> for <code>-er/-ir</code> verbs ends in <code>-isteis</code>—with NO tilde!",
+        "explanation": "The exact <code>vosotros</code> Indefinido form of <code>salir</code> is <code>salisteis</code>."
+      },
+      {
+        "prompt": "En 2022 mis primos ___ un año entero en España. (ellos, vivir)",
+        "solution": "vivieron",
+        "accepted": [
+          "vivieron"
+        ],
+        "hint": "3rd-person plural for <code>-er/-ir</code> verbs ends in <code>-ieron</code>.",
+        "explanation": "<code>ellos</code> of <code>vivir</code> in Indefinido is <code>vivieron</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Yesterday I bought two train tickets to León.",
+        "solution": "Ayer compré dos billetes de tren para León.",
+        "accepted": [
+          "Ayer compré dos billetes de tren para León.",
+          "Ayer compré dos billetes de tren a León.",
+          "Ayer yo compré dos billetes de tren para León."
+        ],
+        "hint": "<code>Ayer</code> + <code>compré</code> (with tilde!) + <code>dos billetes de tren para León</code>.",
+        "explanation": "<code>Ayer</code> triggers Indefinido: <code>yo → compré</code>."
+      },
+      {
+        "prompt": "Last night we had tapas for dinner in the Barrio Húmedo.",
+        "solution": "Anoche cenamos tapas en el Barrio Húmedo.",
+        "accepted": [
+          "Anoche cenamos tapas en el Barrio Húmedo.",
+          "Anoche nosotros cenamos tapas en el Barrio Húmedo."
+        ],
+        "hint": "<code>Anoche</code> + <code>cenamos tapas en el Barrio Húmedo</code>.",
+        "explanation": "<code>Anoche</code> refers to a closed past evening; <code>nosotros → cenamos</code>."
+      },
+      {
+        "prompt": "What time did you (singular informal) leave the hotel yesterday?",
+        "solution": "¿A qué hora saliste del hotel ayer?",
+        "accepted": [
+          "¿A qué hora saliste del hotel ayer?",
+          "¿A qué hora saliste ayer del hotel?"
+        ],
+        "hint": "<code>¿A qué hora…?</code> + <code>saliste</code> (no '-s'!) + <code>del hotel ayer</code>.",
+        "explanation": "<code>tú</code> of <code>salir</code> is <code>saliste</code>, plus the contraction <code>de + el = del</code>."
+      },
+      {
+        "prompt": "Last week Marta visited the cathedral of León.",
+        "solution": "La semana pasada Marta visitó la catedral de León.",
+        "accepted": [
+          "La semana pasada Marta visitó la catedral de León.",
+          "Marta visitó la catedral de León la semana pasada."
+        ],
+        "hint": "<code>La semana pasada</code> (feminine!) + <code>visitó</code> (with tilde!).",
+        "explanation": "<code>La semana pasada</code> + <code>visitó</code> (3rd-person singular with mandatory accent)."
+      },
+      {
+        "prompt": "In 2022 they lived in Spain for one year.",
+        "solution": "En 2022 vivieron un año en España.",
+        "accepted": [
+          "En 2022 vivieron un año en España.",
+          "En 2022 ellos vivieron un año en España."
+        ],
+        "hint": "<code>En 2022</code> + <code>vivieron</code> (3rd-person plural of <code>vivir</code>).",
+        "explanation": "A specific finished year (<code>en 2022</code>) calls for Indefinido: <code>vivieron</code>."
+      },
+      {
+        "prompt": "Did you all (Spain, vosotros) drink local wine last Saturday?",
+        "solution": "¿Vosotros bebisteis vino de la región el sábado pasado?",
+        "accepted": [
+          "¿Vosotros bebisteis vino de la región el sábado pasado?",
+          "¿Bebisteis vino de la región el sábado pasado?",
+          "¿Bebisteis vosotros vino de la región el sábado pasado?"
+        ],
+        "hint": "<code>vosotros</code> of <code>beber</code> = <code>bebisteis</code> (no tilde!) + <code>el sábado pasado</code>.",
+        "explanation": "In Indefinido, <code>vosotros</code> for <code>-er</code> verbs takes <code>-isteis</code>: <code>bebisteis</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Regular Indefinido Endings",
+      "items": [
+        {
+          "term": "-ar: -é, -aste, -ó, -amos, -asteis, -aron",
+          "meaning": "hablé, hablaste, habló, hablamos, hablasteis, hablaron"
+        },
+        {
+          "term": "-er / -ir: -í, -iste, -ió, -imos, -isteis, -ieron",
+          "meaning": "comí, comiste, comió, comimos, comisteis, comieron"
+        },
+        {
+          "term": "Tildes on 1st & 3rd singular",
+          "meaning": "hablo (I speak) ≠ habló (he/she spoke); compro ≠ compró"
+        },
+        {
+          "term": "tú: NO final '-s'",
+          "meaning": "hablaste, comiste, viviste (never hablastes!)"
+        },
+        {
+          "term": "vosotros: NO tilde",
+          "meaning": "hablasteis, comisteis, vivisteis"
+        },
+        {
+          "term": "nosotros: overlap vs. shift",
+          "meaning": "hablamos/vivimos (= Presente), but comemos → comimos!"
+        }
+      ]
+    },
+    {
+      "title": "Closed-Past Time Markers (Indefinido)",
+      "items": [
+        {
+          "term": "ayer · anteayer · anoche",
+          "meaning": "yesterday · day before yesterday · last night"
+        },
+        {
+          "term": "el lunes pasado · el fin de semana pasado",
+          "meaning": "last Monday · last weekend"
+        },
+        {
+          "term": "la semana pasada · el mes pasado · el año pasado",
+          "meaning": "last week · last month · last year"
+        },
+        {
+          "term": "en 2022 · el 15 de mayo",
+          "meaning": "in 2022 · on May 15th (specific past dates)"
+        },
+        {
+          "term": "hace tres días · hace dos semanas · hace un año",
+          "meaning": "three days ago · two weeks ago · a year ago"
+        },
+        {
+          "term": "volver → volví, volviste, volvió",
+          "meaning": "Presente -ar/-er stem-changers are 100% regular in Indefinido!"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "What is the exact difference between «hablo» and «habló»?",
+      "options": [
+        "hablo = he spoke (Indefinido), habló = I speak (Presente)",
+        "hablo = I speak (Presente), habló = he/she spoke (Indefinido)",
+        "Both mean the same thing; the accent mark is optional",
+        "hablo = we speak, habló = they spoke"
+      ],
+      "answer": 1,
+      "why": "The accent in <code>habló</code> is essential: <code>hablo</code> is <code>yo</code> in Presente, while <code>habló</code> is <code>él/ella/usted</code> in Pretérito Indefinido."
+    },
+    {
+      "prompt": "Fill in the blank: «¿Dónde ___ tú anoche?» (cenar)",
+      "options": [
+        "cenastes",
+        "cenaste",
+        "cenó",
+        "cenasteis"
+      ],
+      "answer": 1,
+      "why": "The <code>tú</code> Indefinido ending for <code>-ar</code> verbs is <code>-aste</code> with NO final '-s': <code>cenaste</code>."
+    },
+    {
+      "prompt": "Which «nosotros» form CHANGES from Presente to Indefinido?",
+      "options": [
+        "hablamos",
+        "vivimos",
+        "comimos",
+        "viajamos"
+      ],
+      "answer": 2,
+      "why": "<code>-ar</code> (<code>hablamos, viajamos</code>) and <code>-ir</code> (<code>vivimos</code>) match Presente, whereas <code>-er</code> shifts from <code>comemos</code> to <code>comimos</code>!"
+    },
+    {
+      "prompt": "Fill in the blank: «¿A qué hora ___ vosotros de la catedral el sábado pasado?» (salir)",
+      "options": [
+        "salisteis",
+        "salísteis",
+        "salieron",
+        "saliste"
+      ],
+      "answer": 0,
+      "why": "For <code>vosotros</code> of <code>-er/-ir</code> verbs, the ending <code>-isteis</code> takes NO tilde: <code>salisteis</code>."
+    },
+    {
+      "prompt": "Which time marker unmistakably calls for the Pretérito Indefinido (closed past)?",
+      "options": [
+        "esta semana",
+        "hoy por la mañana",
+        "todavía no",
+        "la semana pasada"
+      ],
+      "answer": 3,
+      "why": "<code>La semana pasada</code> is a completely finished past period; the other options belong to open time (<code>Pretérito Perfecto</code>)."
+    },
+    {
+      "prompt": "Fill in the blank: «Ayer mi hermana ___ muy tarde del viaje.» (volver)",
+      "options": [
+        "vuelvió",
+        "volvió",
+        "volvio",
+        "volvó"
+      ],
+      "answer": 1,
+      "why": "<code>-er</code> verbs do NOT stem-change in Indefinido (<code>volv-</code>), and 3rd singular takes accented <code>-ió</code>: <code>volvió</code>."
+    }
+  ],
+  "mission": {
+    "title": "My Last Weekend in the Pretérito Indefinido",
+    "prompt": "<p>Write a short narrative about your last weekend or recent trip (7–8 sentences) in the <code>Pretérito Indefinido</code> using regular <code>-ar</code>, <code>-er</code>, and <code>-ir</code> verbs:</p><ol><li><strong>When & where you went (2 sentences):</strong> open with a closed-past marker (<code>el fin de semana pasado</code>, <code>ayer</code>, <code>el sábado pasado</code>, or <code>hace dos semanas</code>).</li><li><strong>Sequence of completed actions (3–4 sentences):</strong> narrate a chain of events in <code>yo</code> and <code>nosotros</code> (e.g., <code>viajé, visitamos, comimos, bebimos, compré, volví</code>).</li><li><strong>Someone else + a question (2 sentences):</strong> include one 3rd-person sentence (<code>-ó / -ió / -aron / -ieron</code>) and one question in <code>tú</code> (<code>-aste / -iste</code>) or <code>vosotros</code> (<code>-asteis / -isteis</code>).</li></ol>",
+    "criteria": [
+      "Every 1st- and 3rd-person singular regular verb carries its mandatory tilde (-é, -ó, -í, -ió).",
+      "'tú' forms (-aste / -iste) have no final '-s', and 'vosotros' forms (-asteis / -isteis) have no tilde.",
+      "Uses at least three closed-past time markers (ayer, anoche, la semana pasada, hace…, etc.).",
+      "Mixes regular verbs across all three conjugations (-ar, -er, -ir), including '-imos' for '-er' in 'nosotros'."
+    ]
+  }
+}

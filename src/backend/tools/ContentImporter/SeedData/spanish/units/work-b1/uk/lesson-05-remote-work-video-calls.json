@@ -1,0 +1,661 @@
+{
+  "place": "Málaga, España",
+  "heroImage": "/images/cities/malaga.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Передавати слова, запитання та підсумки колег із відеодзвінків за правилами непрямої мови (<code>Estilo Indirecto</code>): <code>Me ha dicho que…, Comenta que…, Preguntó si…, Dijo que + Imperfecto</code>.",
+    "Упевнено вести робочі онлайн-зустрічі іспанською: <code>teletrabajo, videollamada, compartir pantalla, silenciar el micrófono, se corta la conexión, acta de reunión</code>.",
+    "Швидко реагувати на технічні збої (<code>fallo técnico, eco, enlace, cámara</code>) та фіксувати домовленості (<code>resumir los acuerdos</code>).",
+    "Розрізняти, коли дієслово в непрямій мові зберігає час (<code>dice / ha dicho que…</code>), а коли зсувається в минулий (<code>dijo / preguntó…</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Основи непрямої мови (Estilo Indirecto) для робочих дзвінків і протоколів",
+      "notes": [
+        "У віддаленій роботі (<code>teletrabajo</code>) ви постійно переказуєте колегам, хто що сказав або запитав під час відеодзвінка чи в чаті. Це і є <mark>непряма мова (<code>Estilo Indirecto</code>)</mark>.",
+        "Правило №1 — актуальний переказ: якщо ввідне дієслово стоїть у <code>Presente</code> або <code>Pretérito Perfecto</code> (<code>dice que, comenta que, me ha dicho que, ha preguntado si</code>), <mark>час у підрядному реченні НЕ змінюється</mark> — змінюються лише особа і присвійні займенники: «Tengo problemas con el audio» → <code>Laura me ha dicho que tiene problemas con el audio</code>.",
+        "Правило №2 — переказ із минулого: якщо ввідне дієслово стоїть у <code>Indefinido</code> або <code>Imperfecto</code> (<code>dijo que, comentó que, preguntó si</code>), теперішній час прямої мови зсувається в <code>Imperfecto</code>, а майбутній — у <code>Condicional</code>: «Comparto la pantalla ahora» → <code>Dijo que compartía la pantalla</code>; «Enviaré el acta» → <code>Dijo que enviaría el acta</code>.",
+        "Для переказу загальних питань («так/ні») завжди ставте сполучник <mark><code>si</code></mark> (ніколи <code>que</code>!): «¿Se oye bien?» → <code>Preguntó si se oía bien</code>. Для питань із питальним словом (<code>qué, cuándo, dónde</code>) зберігайте його з тильдою: <code>Preguntó dónde estaba el enlace</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Пряма мова (ES)",
+            "Актуальний переказ (ha dicho / dice)",
+            "Минулий переказ (dijo / preguntó)",
+            "Примітка (UK)"
+          ],
+          "rows": [
+            [
+              "«Se corta la conexión.»",
+              "Me ha dicho que se corta la conexión.",
+              "Dijo que se cortaba la conexión.",
+              "Presente → Imperfecto"
+            ],
+            [
+              "«Ya he subido el enlace.»",
+              "Dice que ya ha subido el enlace.",
+              "Dijo que ya había subido el enlace.",
+              "Perfecto → Pluscuamperfecto"
+            ],
+            [
+              "«Enviaré el acta de reunión.»",
+              "Ha dicho que enviará el acta de reunión.",
+              "Dijo que enviaría el acta de reunión.",
+              "Futuro → Condicional"
+            ],
+            [
+              "«¿Veis mi pantalla?»",
+              "Ha preguntado si vemos su pantalla.",
+              "Preguntó si veíamos su pantalla.",
+              "Питання так/ні → si"
+            ],
+            [
+              "«¿Cuándo empieza la llamada?»",
+              "Pregunta cuándo empieza la llamada.",
+              "Preguntó cuándo empezaba la llamada.",
+              "Питальне слово зберігає тильду"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Ana me ha dicho que trabaja en modelo híbrido y que hoy hace teletrabajo desde Málaga.",
+          "Ана сказала мені, що працює в гібридному форматі й сьогодні працює віддалено з Малаги.",
+          "",
+          "/ˈana me ˈa ˈðitʃo ke tɾaˈβaxa en moˈðelo ˈiβɾiðo i ke ˈoj ˈaθe teletɾaˈβaxo ˈdesðe ˈmalaɣa/"
+        ],
+        [
+          "El director preguntó si todos teníamos el enlace de la videollamada.",
+          "Директор запитав, чи всі ми маємо посилання на відеодзвінок.",
+          "",
+          "/el diɾekˈtoɾ pɾeɣunˈto si ˈtoðos teˈniamos el enˈlaθe ðe la βiðeoʎaˈmaða/"
+        ],
+        [
+          "Carlos dijo que compartiría pantalla en cuanto resolviera el fallo técnico.",
+          "Карлос сказав, що поділиться екраном, щойно усуне технічний збій.",
+          "",
+          "/ˈkaɾlos ˈdixo ke kompaɾtiˈɾia panˈtaʎa en ˈkwanto resolˈβjeɾa el ˈfaʎo ˈtekniko/"
+        ],
+        [
+          "Me han preguntado quién toma notas para redactar el acta de reunión.",
+          "Мене запитали, хто веде нотатки, щоб скласти протокол зустрічі.",
+          "",
+          "/me ˈam pɾeɣunˈtaðo ˈkjen ˈtoma ˈnotas ˈpaɾa reðakˈtaɾ el ˈakta ðe rewˈnjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Увага: «el acta» — іменник ЖІНОЧОГО роду!",
+        "body": "Слово <code>acta</code> (протокол зустрічі) починається з наголошеного <code>a-</code>, тому в однині отримує артикль <code>el</code> для милозвучності (<code>el acta de reunión</code>), але прикметники й множина залишаються <mark>жіночого роду</mark>: <code>el acta aprobada</code>, <code>las actas de reunión</code> (як <code>el agua fría</code> і <code>el área técnica</code>)!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-daily-routine.webp",
+        "caption": "Віддалена робота й відеодзвінки в Малазі: чітка комунікація та переказ рішень команди.",
+        "altText": "Ілюстрація до уроку про віддалену роботу та відеодзвінки"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Жива етика відеодзвінків в Іспанії: технічні збої, мікрофон і підсумки",
+      "notes": [
+        "Щоб не розгубитися під час <code>videollamada</code>, тримайте під рукою готові природні іспанські репліки: <code>¿Me oís bien?</code> (Ви мене добре чуєте? — форма <code>vosotros</code>!), <code>Perdona, tienes el micrófono silenciado / en mute</code>, <code>Se te corta un poco la conexión</code> (У тебе трохи переривається зв’язок), <code>Se oye un poco de eco</code> (Чути невелике відлуння).",
+        "Коли демонструєте презентацію чи дошку, кажіть: <code>Voy a compartir pantalla, avisadme cuando la veáis</code> («Я зараз поділюся екраном, скажіть мені, коли побачите його») або <code>Anotemos las ideas en la pizarra virtual</code>.",
+        "В іспанському гібридному середовищі (<code>modelo híbrido</code>) гарним тоном вважається завершувати кожен дзвінок коротким підсумком: <code>Antes de colgar, vamos a resumir los acuerdos</code> («Перш ніж покласти слухавку / завершити дзвінок, підсумуймо домовленості») і надіслати <code>el acta de reunión</code> у спільний канал.",
+        "Використовуйте перехідні зв’язки B1 у протоколах і повідомленнях: <code>en resumen</code> (підсумовуючи), <code>mientras tanto</code> (тим часом), <code>no obstante</code> (однак), <code>por consiguiente</code> (відповідно / отже)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація на дзвінку",
+            "Типова фраза в Іспанії (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Перевірка звуку (команді)",
+              "¿Me oís bien todos? ¿Veis mi pantalla?",
+              "Ви всі мене добре чуєте? Бачите мій екран?"
+            ],
+            [
+              "Вимкнений мікрофон",
+              "Perdona, tienes el micrófono silenciado.",
+              "Вибач, у тебе вимкнений мікрофон."
+            ],
+            [
+              "Поганий інтернет",
+              "Se te corta un poco la conexión; prueba a apagar la cámara.",
+              "У тебе трохи рветься зв’язок; спробуй вимкнути камеру."
+            ],
+            [
+              "Відлуння в аудіо",
+              "Hay un poco de eco; ¿podéis silenciar el micrófono los que no habláis?",
+              "Є трохи відлуння; чи можете вимкнути мікрофон ті, хто не говорить?"
+            ],
+            [
+              "Фінальний підсумок",
+              "He tomado notas y ahora os paso el acta de reunión.",
+              "Я зробив(ла) нотатки й зараз скину вам протокол зустрічі."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Como se cortaba la conexión, decidimos apagar la cámara y continuar solo con audio.",
+          "Оскільки зв’язок переривався, ми вирішили вимкнути камеру й продовжити лише з аудіо.",
+          "",
+          "/ˈkomo se koɾˈtaβa la konekˈsjon | deθiˈðimos apaˈɣaɾ la ˈkamaɾa i kontiˈnwaɾ ˈsolo kon ˈawðjo/"
+        ],
+        [
+          "¿Podéis silenciar el micrófono mientras comparto pantalla para evitar el eco?",
+          "Чи можете ви вимкнути мікрофон, поки я ділюся екраном, щоб уникнути відлуння?",
+          "",
+          "/poˈðejs silenˈθjaɾ el miˈkɾofono ˈmjentɾas komˈpaɾto panˈtaʎa ˈpaɾa eβiˈtaɾ el ˈeko/"
+        ],
+        [
+          "En resumen, ya hemos cerrado los puntos clave y mañana enviaremos el acta de reunión.",
+          "Підсумовуючи, ми вже закрили ключові пункти й завтра надішлемо протокол зустрічі.",
+          "",
+          "/en reˈsumen | ˈʝa ˈemos θeˈraðo los ˈpuntos ˈklaβe i maˈɲana embjaˈɾemos el ˈakta ðe rewˈnjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанське дієслово «pasar» = «скинути / надіслати»",
+        "body": "У робочих чатах і на дзвінках в Іспанії замість формального <code>enviar</code> постійно вживають живе <code>pasar</code>: <code>¿Me pasas el enlace?</code> («Скинеш мені посилання?»), <code>Ahora os paso el acta por el chat</code> («Зараз скину вам протокол у чат»)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для віддаленої роботи й відеодзвінків",
+      "notes": [
+        "Вивчіть 15 базових термінів і фраз для щоденних онлайн-нарад в іспанських та міжнародних командах.",
+        "Звертайте увагу на вимову <code>/θ/</code> у <code>enlace, silenciar, pizarra</code> та на наголос у <code>micrófono, cámara, híbrido, técnico</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el teletrabajo",
+              "віддалена робота",
+              "ім. чол.",
+              "/el teletɾaˈβaxo/",
+              "Hago teletrabajo tres días a la semana desde Málaga."
+            ],
+            [
+              "la videollamada",
+              "відеодзвінок",
+              "ім. жін.",
+              "/la βiðeoʎaˈmaða/",
+              "A las once tenemos una videollamada con el equipo."
+            ],
+            [
+              "compartir pantalla",
+              "поділитися екраном",
+              "дієсл. фр.",
+              "/kompaɾˈtiɾ panˈtaʎa/",
+              "Voy a compartir pantalla para mostraros el informe."
+            ],
+            [
+              "silenciar el micrófono",
+              "вимкнути мікрофон",
+              "дієсл. фр.",
+              "/silenˈθjaɾ el miˈkɾofono/",
+              "Por favor, recordad silenciar el micrófono al entrar."
+            ],
+            [
+              "se corta la conexión",
+              "переривається зв’язок",
+              "дієсл. фр.",
+              "/se ˈkoɾta la konekˈsjon/",
+              "Perdona, se corta la conexión y no te oigo bien."
+            ],
+            [
+              "el acta de reunión",
+              "протокол зустрічі",
+              "ім. фр. жін. (el)",
+              "/el ˈakta ðe rewˈnjon/",
+              "Marta redactó el acta de reunión en diez minutos."
+            ],
+            [
+              "la cámara",
+              "вебкамера",
+              "ім. жін.",
+              "/la ˈkamaɾa/",
+              "Si va lento el wifi, apaga un momento la cámara."
+            ],
+            [
+              "el enlace",
+              "посилання (лінк)",
+              "ім. чол.",
+              "/el enˈlaθe/",
+              "¿Me puedes pasar el enlace de la sala virtual?"
+            ],
+            [
+              "el audio / el eco",
+              "звук (аудіо) / відлуння",
+              "ім. чол.",
+              "/el ˈawðjo/ · /el ˈeko/",
+              "El audio tiene algo de eco cuando hablas sin auriculares."
+            ],
+            [
+              "el modelo híbrido",
+              "гібридний формат роботи",
+              "ім. фр. чол.",
+              "/el moˈðelo ˈiβɾiðo/",
+              "En nuestra oficina trabajamos en modelo híbrido."
+            ],
+            [
+              "conectarse",
+              "підключитися (до дзвінка)",
+              "дієсл. звор.",
+              "/konekˈtaɾse/",
+              "Me conecto en dos minutos, estoy reiniciando el ordenador."
+            ],
+            [
+              "tomar notas",
+              "вести нотатки",
+              "дієсл. фр.",
+              "/toˈmaɾ ˈnotas/",
+              "Yo puedo tomar notas durante la sesión."
+            ],
+            [
+              "la pizarra virtual",
+              "віртуальна дошка",
+              "ім. фр. жін.",
+              "/la piˈθara βiɾˈtwal/",
+              "Escribamos las propuestas en la pizarra virtual."
+            ],
+            [
+              "el fallo técnico",
+              "технічний збій",
+              "ім. фр. чол.",
+              "/el ˈfaʎo ˈtekniko/",
+              "Disculpad el retraso, he tenido un fallo técnico."
+            ],
+            [
+              "resumir los acuerdos",
+              "підсумувати домовленості",
+              "дієсл. фр.",
+              "/resuˈmiɾ los aˈkweɾðos/",
+              "Al final de cada llamada conviene resumir los acuerdos."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Корисна пара: «conectarse» і «colgar»",
+        "body": "В іспанських дзвінках «підключитися» — це <code>conectarse</code> (<code>¿Ya estáis todos conectados?</code>), а «завершити дзвінок» — <code>colgar</code> (<code>Antes de colgar, confirmemos la fecha</code>) або <code>salir de la llamada</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Щотижнева командна відеозустріч із коворкінгу в Малазі",
+      "notes": [
+        "Софія працює в гібридному форматі з Малаги (технологічний кластер Málaga TechPark) і проводить щотижневий онлайн-синк із колегами Хорхе та Нурією. Зверніть увагу на непряму мову й технічні фрази."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sofía",
+          "target": "¡Hola, equipo! ¿Me oís bien? Ya veo que casi todos os habéis conectado a la videollamada.",
+          "translation": "Привіт, командо! Ви мене добре чуєте? Я вже бачу, що майже всі ви підключилися до відеодзвінка.",
+          "note": "Форма <code>vosotros</code>: <code>¿Me oís bien?</code> + <code>os habéis conectado</code> + <code>videollamada</code>."
+        },
+        {
+          "speaker": "Jorge",
+          "target": "Hola, Sofía. Sí, el audio llega perfecto; no obstante, Nuria me ha dicho que tenía un fallo técnico con el enlace y que se conecta en dos minutos.",
+          "translation": "Привіт, Софіє. Так, аудіо доходить ідеально; проте Нурія сказала мені, що мала технічний збій із посиланням і що підключиться за дві хвилини.",
+          "note": "Непряма мова <code>me ha dicho que…</code> + <code>audio, fallo técnico, enlace</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Vale, genial. Por cierto, hoy hago teletrabajo desde Málaga porque en nuestro modelo híbrido los viernes trabajamos desde casa.",
+          "translation": "Добре, чудово. До речі, сьогодні я працюю віддалено з Малаги, бо в нашому гібридному форматі по п’ятницях ми працюємо з дому.",
+          "note": "<code>teletrabajo</code> + <code>modelo híbrido</code>."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "¡Perdonad el retraso! Ya estoy aquí. Oye, se oye un poco de eco: ¿podéis silenciar el micrófono los que no habláis?",
+          "translation": "Вибачте за запізнення! Я вже тут. Слухайте, чути трохи відлуння: чи можете вимкнути мікрофон ті, хто не говорить?",
+          "note": "<code>eco</code> + <code>silenciar el micrófono</code>."
+        },
+        {
+          "speaker": "Jorge",
+          "target": "Hecho, ya lo he silenciado. Antes de empezar, el cliente preguntó ayer si podríamos revisar el prototipo en la pizarra virtual.",
+          "translation": "Готово, я вже його вимкнув. Перш ніж почнемо, клієнт учора запитав, чи зможемо ми переглянути прототип на віртуальній дошці.",
+          "note": "Минулий переказ питання <code>preguntó ayer si podríamos…</code> + <code>pizarra virtual</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Claro! Voy a compartir pantalla ahora mismo. Avisadme cuando la veáis.",
+          "translation": "Звісно! Я зараз поділюся екраном. Повідомте мене, коли побачите його.",
+          "note": "<code>compartir pantalla</code>."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "Sofía, perdona, se corta un poco la conexión y se congela la imagen. Si apagas la cámara, seguro que mejora el audio.",
+          "translation": "Софіє, вибач, трохи переривається зв’язок і підвисає зображення. Якщо вимкнеш камеру, звук точно покращиться.",
+          "note": "<code>se corta la conexión</code> + <code>cámara</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Tienes razón, la apago ahora. Mientras tanto, ¿quién puede tomar notas para redactar el acta de reunión?",
+          "translation": "Маєш рацію, зараз вимикаю. Тим часом, хто може вести нотатки, щоб скласти протокол зустрічі?",
+          "note": "<code>tomar notas</code> + <code>el acta de reunión</code>."
+        },
+        {
+          "speaker": "Jorge",
+          "target": "Me encargo yo. Al final de la llamada vamos a resumir los acuerdos y os paso el acta por el chat en cinco minutos.",
+          "translation": "Я візьму це на себе. Наприкінці дзвінка ми підсумуємо домовленості, і я скину вам протокол у чат за п’ять хвилин.",
+          "note": "<code>resumir los acuerdos</code> + <code>os paso el acta</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Малага — «Кремнієва долина» Андалусії та столиця віддаленої роботи",
+        "body": "Малага з її <code>Málaga TechPark</code> і центром кібербезпеки Google перетворилася на один із головних європейських магнітів для <code>teletrabajo</code> й гібридних команд. В Іспанії віддалена робота офіційно врегульована законом (<code>Ley de Trabajo a Distancia</code>), який закріплює право на <code>desconexión digital</code> (цифровий відпочинок поза робочим графіком)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el teletrabajo",
+      "la videollamada",
+      "compartir pantalla",
+      "silenciar el micrófono",
+      "se corta la conexión",
+      "el acta de reunión",
+      "el enlace",
+      "la cámara / el eco",
+      "el modelo híbrido",
+      "el fallo técnico",
+      "me ha dicho que…",
+      "preguntó si…"
+    ],
+    "gaps": [
+      {
+        "prompt": "Marta me ha dicho ___ hoy hace teletrabajo desde casa. (сполучник непрямої мови)",
+        "solution": "que",
+        "accepted": [
+          "que"
+        ],
+        "hint": "Для передачі ствердного речення після <code>decir</code> завжди ставимо <code>___</code>.",
+        "explanation": "Ствердна непряма мова вводиться сполучником <code>que</code>: <code>me ha dicho que…</code>"
+      },
+      {
+        "prompt": "El jefe preguntó ___ todos teníamos el enlace de la videollamada. (сполучник для питання «чи»)",
+        "solution": "si",
+        "accepted": [
+          "si"
+        ],
+        "hint": "Для загального питання «так/ні» в непрямій мові вживаємо <code>___</code> (без тильди!).",
+        "explanation": "<code>Preguntó si…</code> = «Запитав, чи…» (ніколи не ставте <code>que</code> після <code>preguntar</code> у такому питанні!)."
+      },
+      {
+        "prompt": "Ayer Carlos dijo que no ___ compartir pantalla por un fallo técnico. (poder — Imperfecto)",
+        "solution": "podía",
+        "accepted": [
+          "podía"
+        ],
+        "hint": "Після минулого <code>dijo que</code> теперішнє <code>puedo</code> зсувається в <code>Imperfecto</code>.",
+        "explanation": "Узгодження часів у непрямій мові: <code>No puedo</code> → <code>Dijo que no podía</code>."
+      },
+      {
+        "prompt": "Nuria prometió que ___ el acta de reunión después de la llamada. (enviar — Condicional)",
+        "solution": "enviaría",
+        "accepted": [
+          "enviaría"
+        ],
+        "hint": "Після минулого <code>prometió que</code> майбутнє <code>enviaré</code> переходить у <code>Condicional</code>.",
+        "explanation": "Зсув часу: <code>Enviaré</code> → <code>Prometió que enviaría</code>."
+      },
+      {
+        "prompt": "Perdona, se ___ la conexión; prueba a apagar la cámara un momento. (cortar — 3-тя ос. одн.)",
+        "solution": "corta",
+        "accepted": [
+          "corta"
+        ],
+        "hint": "Стійкий вираз для нестабільного інтернету: <code>se ___ la conexión</code>.",
+        "explanation": "<code>Se corta la conexión</code> буквально означає «зв’язок обривається / переривається»."
+      },
+      {
+        "prompt": "Hay mucho eco; ¿podéis ___ el micrófono mientras revisamos la pizarra virtual? (інфінітив)",
+        "solution": "silenciar",
+        "accepted": [
+          "silenciar"
+        ],
+        "hint": "Дієслово «вимкнути звук мікрофона»: <code>___ el micrófono</code>.",
+        "explanation": "<code>Silenciar el micrófono</code> — точний іспанський відповідник «to mute the mic»."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Вона сказала мені, що сьогодні працює віддалено в гібридному форматі.",
+        "solution": "Me ha dicho que hoy hace teletrabajo en modelo híbrido.",
+        "accepted": [
+          "Me ha dicho que hoy hace teletrabajo en modelo híbrido.",
+          "Ella me ha dicho que hoy hace teletrabajo en modelo híbrido.",
+          "Me dijo que hoy hacía teletrabajo en modelo híbrido."
+        ],
+        "hint": "<code>Me ha dicho que</code> + <code>hoy hace teletrabajo</code> + <code>en modelo híbrido</code>.",
+        "explanation": "При ввідному <code>me ha dicho que</code> час зберігається в <code>Presente</code>."
+      },
+      {
+        "prompt": "Директор запитав, чи ми вже бачимо екран.",
+        "solution": "El director preguntó si ya veíamos la pantalla.",
+        "accepted": [
+          "El director preguntó si ya veíamos la pantalla.",
+          "El director ha preguntado si ya vemos la pantalla."
+        ],
+        "hint": "<code>preguntó si</code> + <code>Imperfecto</code> (<code>veíamos</code>).",
+        "explanation": "Після <code>preguntó</code> (Indefinido) <code>vemos</code> зсувається у <code>veíamos</code>."
+      },
+      {
+        "prompt": "Вибач, у тебе переривається зв’язок; вимкни камеру, будь ласка.",
+        "solution": "Perdona, se te corta la conexión; apaga la cámara, por favor.",
+        "accepted": [
+          "Perdona, se te corta la conexión; apaga la cámara, por favor.",
+          "Perdona, se corta la conexión; apaga la cámara, por favor."
+        ],
+        "hint": "<code>se (te) corta la conexión</code> + <code>apaga la cámara</code>.",
+        "explanation": "Жива іспанська реакція на технічні перешкоди під час дзвінка."
+      },
+      {
+        "prompt": "Я поділюся екраном, щоб ми могли переглянути віртуальну дошку.",
+        "solution": "Voy a compartir pantalla para revisar la pizarra virtual.",
+        "accepted": [
+          "Voy a compartir pantalla para revisar la pizarra virtual.",
+          "Compartiré pantalla para revisar la pizarra virtual.",
+          "Voy a compartir pantalla para que podamos revisar la pizarra virtual."
+        ],
+        "hint": "<code>compartir pantalla</code> + <code>pizarra virtual</code>.",
+        "explanation": "Точна ділова лексика для онлайн-сесій."
+      },
+      {
+        "prompt": "Він сказав, що веде нотатки й надішле протокол зустрічі.",
+        "solution": "Dijo que tomaba notas y que enviaría el acta de reunión.",
+        "accepted": [
+          "Dijo que tomaba notas y que enviaría el acta de reunión.",
+          "Dijo que estaba tomando notas y que enviaría el acta de reunión.",
+          "Ha dicho que toma notas y que enviará el acta de reunión."
+        ],
+        "hint": "<code>Dijo que</code> + <code>Imperfecto</code> (<code>tomaba</code>) + <code>Condicional</code> (<code>enviaría</code>) + <code>el acta de reunión</code>.",
+        "explanation": "Класичне узгодження часів у непрямій мові з минулим ввідним дієсловом."
+      },
+      {
+        "prompt": "Перш ніж завершити відеодзвінок, давайте підсумуємо домовленості.",
+        "solution": "Antes de terminar la videollamada, vamos a resumir los acuerdos.",
+        "accepted": [
+          "Antes de terminar la videollamada, vamos a resumir los acuerdos.",
+          "Antes de colgar la videollamada, vamos a resumir los acuerdos.",
+          "Antes de terminar la videollamada, resumamos los acuerdos."
+        ],
+        "hint": "<code>videollamada</code> + <code>resumir los acuerdos</code>.",
+        "explanation": "Гарна робоча звичка завершувати кожен онлайн-мітинг підсумком."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Правила непрямої мови (Estilo Indirecto)",
+      "items": [
+        {
+          "term": "Dice / Ha dicho que + (час НЕ змінюється)",
+          "meaning": "актуальний переказ слів (змінюється лише особа)"
+        },
+        {
+          "term": "Dijo que + Imperfecto (← Presente)",
+          "meaning": "минулий переказ теперішньої дії"
+        },
+        {
+          "term": "Dijo que + Condicional (← Futuro)",
+          "meaning": "минулий переказ обіцянки/майбутньої дії"
+        },
+        {
+          "term": "Preguntó si + …",
+          "meaning": "переказ загального питання (так/ні) через si"
+        },
+        {
+          "term": "Preguntó qué / cuándo / dónde…",
+          "meaning": "переказ спеціального питання зі збереженням тильди"
+        },
+        {
+          "term": "En resumen / Mientras tanto",
+          "meaning": "підсумовуючи / тим часом"
+        }
+      ]
+    },
+    {
+      "title": "Лексика віддаленої роботи й відеодзвінків",
+      "items": [
+        {
+          "term": "el teletrabajo · el modelo híbrido",
+          "meaning": "віддалена робота · гібридний формат"
+        },
+        {
+          "term": "la videollamada · conectarse · el enlace",
+          "meaning": "відеодзвінок · підключитися · посилання"
+        },
+        {
+          "term": "compartir pantalla · la pizarra virtual",
+          "meaning": "поділитися екраном · віртуальна дошка"
+        },
+        {
+          "term": "silenciar el micrófono · apagar la cámara",
+          "meaning": "вимкнути мікрофон · вимкнути камеру"
+        },
+        {
+          "term": "se corta la conexión · el fallo técnico · el eco",
+          "meaning": "рветься зв’язок · техзбій · відлуння"
+        },
+        {
+          "term": "tomar notas · el acta de reunión · resumir los acuerdos",
+          "meaning": "вести нотатки · протокол зустрічі · підсумувати угоди"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як ПРАВИЛЬНО переказати питання «¿Tienes el enlace?» після минулого дієслова «Preguntó»?",
+      "options": [
+        "Preguntó que tengo el enlace.",
+        "Preguntó si tenía el enlace.",
+        "Preguntó que tenía el enlace.",
+        "Preguntó si tendré el enlace."
+      ],
+      "answer": 1,
+      "why": "Загальні питання вводяться сполучником <code>si</code> (ніколи <code>que</code>), а після <code>preguntó</code> теперішнє <code>tienes</code> переходить в <code>Imperfecto</code>: <code>tenía</code>."
+    },
+    {
+      "prompt": "Оберіть правильний переказ фрази «Enviaré el acta mañana» після «Elena dijo…»:",
+      "options": [
+        "Elena dijo que envía el acta mañana.",
+        "Elena dijo que enviaría el acta al día siguiente.",
+        "Elena dijo si enviaba el acta mañana.",
+        "Elena dijo que envió el acta mañana."
+      ],
+      "answer": 1,
+      "why": "Після минулого ввідного дієслова (<code>dijo</code>) майбутній час (<code>enviaré</code>) зсувається у <code>Condicional</code>: <code>enviaría</code>."
+    },
+    {
+      "prompt": "Що відбувається з часом дієслова, коли ввідна фраза — «Me ha dicho que…»?",
+      "options": [
+        "Час завжди стає Pluscuamperfecto.",
+        "Час у підрядному реченні зазвичай НЕ змінюється (міняється лише особа).",
+        "Обов’язково вживається Subjuntivo.",
+        "Потрібно ставити інфінітив."
+      ],
+      "answer": 1,
+      "why": "Після <code>dice que</code> та <code>ha dicho que</code> час оригінальної репліки зберігається: <code>Estoy en Málaga → Ha dicho que está en Málaga</code>."
+    },
+    {
+      "prompt": "Який варіант ПРАВИЛЬНО узгоджує артикль і прикметник зі словом «acta»?",
+      "options": [
+        "el acta aprobado",
+        "la acta aprobada",
+        "el acta aprobada",
+        "los actas aprobados"
+      ],
+      "answer": 2,
+      "why": "<code>Acta</code> — іменник жіночого роду, який в однині бере артикль <code>el</code> через наголошене початкове <code>a-</code>, але прикметник лишається жіночим: <code>el acta aprobada</code>."
+    },
+    {
+      "prompt": "Яку фразу скаже іспанський колега, коли у вас зависає голос під час дзвінка?",
+      "options": [
+        "Se te corta un poco la conexión.",
+        "Tienes el acta silenciada.",
+        "Compartes el fallo técnico.",
+        "Tomas notas en el eco."
+      ],
+      "answer": 0,
+      "why": "<code>Se (te) corta la conexión</code> — природний вираз для переривчастого інтернет-зв’язку."
+    },
+    {
+      "prompt": "Як іспанською ввічливо попросити команду (vosotros) вимкнути мікрофони?",
+      "options": [
+        "¿Podéis silenciar el micrófono, por favor?",
+        "¿Pueden silenciando el micrófono?",
+        "¿Habéis silenciado la pantalla?",
+        "¿Podéis compartir el eco?"
+      ],
+      "answer": 0,
+      "why": "В Іспанії до колег у команді звертаються на <code>vosotros</code>: <code>¿Podéis silenciar el micrófono, por favor?</code>"
+    }
+  ],
+  "mission": {
+    "title": "Протокол зустрічі (acta de reunión) для віддаленої команди в Малазі",
+    "prompt": "<p>Складіть коротке повідомлення-підсумок (<code>acta de reunión</code>, 7–9 речень) у командний чат для колеги, який пропустив ранковий відеодзвінок:</p><ol><li><strong>Контекст (2 речення):</strong> поясніть, що команда підключилася до <code>videollamada</code> в рамках <code>teletrabajo / modelo híbrido</code> і коротко згадайте невеликий <code>fallo técnico</code> (наприклад, <code>se cortaba la conexión</code> або <code>eco</code>).</li><li><strong>Переказ тез колег (3–4 речення):</strong> використайте щонайменше 3 моделі <code>Estilo Indirecto</code> — <code>me ha dicho que…</code>, <code>dijo que + Imperfecto / Condicional</code> та <code>preguntó si…</code>.</li><li><strong>Інструменти й нотатки (1–2 речення):</strong> згадайте, що ви ділилися екраном (<code>compartir pantalla</code>), працювали на <code>pizarra virtual</code> і вели нотатки (<code>tomar notas</code>).</li><li><strong>Фінал (1 речення):</strong> підсумуйте домовленості (<code>resumir los acuerdos</code>) і прикріпіть <code>enlace</code>.</li></ol>",
+    "criteria": [
+      "Правильно застосовано обидва режими непрямої мови (актуальний «ha dicho que» та минулий «dijo que + Imperfecto/Condicional»).",
+      "Коректно передано запитання через «preguntó si…» або питальне слово з тильдою.",
+      "Залучено щонайменше 7 слів уроку (videollamada, teletrabajo, compartir pantalla, silenciar el micrófono, acta de reunión, enlace тощо).",
+      "Дотримано чіткої структури ділового підсумку рівня B1 (en resumen, no obstante, mientras tanto)."
+    ]
+  }
+}

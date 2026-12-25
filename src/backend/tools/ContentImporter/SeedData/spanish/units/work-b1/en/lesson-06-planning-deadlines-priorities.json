@@ -1,0 +1,671 @@
+{
+  "place": "Sevilla, España",
+  "heroImage": "/images/cities/sevilla.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 65,
+  "objectives": [
+    "Use the <code>Presente de Subjuntivo</code> confidently after time conjunctions for future milestones and deadlines: <code>cuando, en cuanto, hasta que, antes de que</code> (<code>Cuando terminemos esta fase…, Antes de que acabe la semana…</code>).",
+    "Master 15 project-planning and sprint terms: <code>plazo de entrega, prioridad, retrasarse, adelantar, asignar una tarea, dar seguimiento, cumplir los objetivos</code>.",
+    "Distinguish <code>cuando + Indicativo</code> (habitual/repeated actions) from <code>cuando + Subjuntivo</code> (upcoming project steps).",
+    "Communicate task status, risks (<code>cuello de botella</code>), and milestones (<code>hitos</code>) clearly in team stand-ups."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Presente de Subjuntivo Intro for Planning: cuando, en cuanto, antes de que",
+      "notes": [
+        "To plan sprints, project phases, and deadlines at CEFR B1, you need one of Spanish's highest-impact grammar tools: <mark><code>Presente de Subjuntivo</code> in future-facing time clauses</mark>!",
+        "How do you build the <code>Presente de Subjuntivo</code>? Follow the 'vowel swap' rule: start from the present <code>yo</code> form, drop <code>-o</code>, then add <code>-e-</code> endings to <code>-ar</code> verbs (<code>-e, -es, -e, -emos, -éis, -en</code>) and <code>-a-</code> endings to <code>-er / -ir</code> verbs (<code>-a, -as, -a, -amos, -áis, -an</code>): <code>terminar → terminemos</code>, <code>recibir → recibamos</code>, <code>cumplir → cumplamos</code>, <code>tener (tengo) → tengamos</code>.",
+        "Golden rule for <code>cuando</code> (when), <code>en cuanto</code> (as soon as), and <code>hasta que</code> (until): whenever the event lies <mark>in the future</mark>, use <code>Subjuntivo</code> (<code>Cuando terminemos esta fase, pasaremos a pruebas</code>). When describing a routine habit or general fact, keep <code>Indicativo</code> (<code>Cuando terminamos una fase, hacemos retrospectiva</code>).",
+        "Meanwhile, <mark><code>antes de que</code></mark> ('before' with two different subjects) <mark>ALWAYS</mark> triggers <code>Subjuntivo</code>: <code>Debemos cerrar el diseño antes de que empiece el sprint</code>. When both clauses share the same subject, use <code>antes de + infinitive</code>: <code>Revisemos la tarea antes de enviarla</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Verb",
+            "yo (Subj.)",
+            "él / ella (Subj.)",
+            "nosotros (Subj.)",
+            "vosotros (Subj.)",
+            "Project Plan Example (ES)"
+          ],
+          "rows": [
+            [
+              "terminar (-ar → -e-)",
+              "termine",
+              "termine",
+              "terminemos",
+              "terminéis",
+              "Cuando terminemos esta fase, avisaremos al cliente."
+            ],
+            [
+              "adelantar (-ar → -e-)",
+              "adelante",
+              "adelante",
+              "adelantemos",
+              "adelantéis",
+              "En cuanto adelantemos la entrega, ganaremos margen."
+            ],
+            [
+              "empezar (e→ie, z→c)",
+              "empiece",
+              "empiece",
+              "empecemos",
+              "empecéis",
+              "Antes de que empiece el lunes, asigna las tareas."
+            ],
+            [
+              "recibir (-ir → -a-)",
+              "reciba",
+              "reciba",
+              "recibamos",
+              "recibáis",
+              "En cuanto recibamos el visto bueno, publicamos."
+            ],
+            [
+              "cumplir (-ir → -a-)",
+              "cumpla",
+              "cumpla",
+              "cumplamos",
+              "cumpláis",
+              "No pararemos hasta que cumplamos los objetivos."
+            ],
+            [
+              "tener (teng- → -a-)",
+              "tenga",
+              "tenga",
+              "tengamos",
+              "tengáis",
+              "Cuando tengáis el calendario listo, compartidlo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            3,
+            5
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Cuando terminemos esta fase del proyecto, daremos seguimiento al nuevo hito.",
+          "When we finish this phase of the project, we will track the next milestone.",
+          "",
+          "/ˈkwando teɾmiˈnemos ˈesta ˈfase ðel pɾoˈʝekto | daˈɾemos seɣiˈmjento al ˈnweβo ˈito/"
+        ],
+        [
+          "Necesitamos resolver este cuello de botella antes de que venza el plazo de entrega.",
+          "We need to resolve this bottleneck before the delivery deadline expires.",
+          "",
+          "/neθesiˈtamos resolˈβeɾ ˈeste ˈkweʎo ðe βoˈteʎa ˈantes ðe ke ˈβenθa el ˈplaθo ðe enˈtɾeɣa/"
+        ],
+        [
+          "En cuanto recibamos el visto bueno de Sevilla, adelantaremos el lanzamiento.",
+          "As soon as we get sign-off from Seville, we will bring the launch forward.",
+          "",
+          "/en ˈkwanto reθiˈβamos el ˈβisto ˈβweno ðe seˈβiʎa | aðelantaˈɾemos el lanθaˈmjento/"
+        ],
+        [
+          "Seguiremos revisando las prioridades hasta que cumplamos todos los objetivos del trimestre.",
+          "We will keep reviewing priorities until we meet all the quarter's objectives.",
+          "",
+          "/seɣiˈɾemos reβiˈsando las pɾjoɾiˈðaðes ˈasta ke kumˈplamos ˈtoðos los oβxeˈtiβos ðel tɾiˈmestɾe/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Critical Rule: NEVER Use Future Tense After «cuando»!",
+        "body": "Learners often want to pair <code>cuando</code> with the future tense—<mark>NEVER say <code>Cuando terminaremos…</code></mark>! Whenever <code>cuando / en cuanto / hasta que</code> refers to an upcoming event, Spanish strictly requires the <code>Presente de Subjuntivo</code>: <code>Cuando terminemos…</code>"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-weekend-plans.webp",
+        "caption": "Planning sprints, deadlines, and priorities at a project hub in Seville.",
+        "altText": "Illustration for task planning and deadlines lesson in Seville"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Managing Priorities, Risks & Project Status",
+      "notes": [
+        "In Spanish project management, crisp status phrases keep everyone aligned: <code>ir al día</code> (to be on track), <code>ir adelantado/a</code> (to be ahead of schedule), <code>ir con retraso</code> / <code>retrasarse</code> (to run behind / be delayed), and <code>adelantar una entrega</code> (to move a delivery forward).",
+        "For ownership and execution, rely on high-frequency collocations: <code>asignar una tarea a alguien</code> (to assign a task), <code>dar seguimiento a un tema</code> (to follow up on / track an item), <code>marcar prioridades</code> (to set priorities), and <code>cumplir los objetivos</code> / <code>cumplir el plazo de entrega</code> (to hit goals / meet the deadline).",
+        "When progress stalls, Spanish teams flag <code>un cuello de botella</code> (a bottleneck) or wait on <code>el visto bueno</code> (formal approval / sign-off from leadership or the client).",
+        "Contrast the two moods with <code>cuando</code>: routine habit → <code>Cuando surge una tarea urgente, ajustamos el calendario</code> (Indicativo); specific future trigger → <code>Cuando surja un retraso, avísame enseguida</code> (Subjuntivo)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Time Conjunction",
+            "Indicativo (habit / fact)",
+            "Subjuntivo (future plan)"
+          ],
+          "rows": [
+            [
+              "cuando",
+              "Cuando vamos con retraso, reasignamos tareas.",
+              "Cuando terminemos el informe, te lo paso."
+            ],
+            [
+              "en cuanto",
+              "En cuanto llega un correo urgente, respondo.",
+              "En cuanto recibamos el visto bueno, empezamos."
+            ],
+            [
+              "hasta que",
+              "Trabajamos hasta que acaba la jornada.",
+              "No cerraremos la fase hasta que esté validada."
+            ],
+            [
+              "antes de que",
+              "(always Subjuntivo!)",
+              "Planifiquemos el calendario antes de que empiece mayo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Esta tarea es urgente; por lo tanto, tiene prioridad absoluta en el calendario de esta semana.",
+          "This task is urgent; therefore, it has top priority on this week's schedule.",
+          "",
+          "/ˈesta taˈɾea ˈes uɾˈxente | poɾ lo ˈtanto ˈtjene pɾjoɾiˈðað aβsoˈluta en el kalenˈdaɾjo ðe ˈesta seˈmana/"
+        ],
+        [
+          "Aunque vamos un poco con retraso en diseño, todavía podemos cumplir el plazo de entrega.",
+          "Although we are running slightly behind on design, we can still meet the deadline.",
+          "",
+          "/ˈawnke ˈβamos um ˈpoko kon reˈtɾaso en diˈseɲo | toðaˈβia poˈðemos kumˈpliɾ el ˈplaθo ðe enˈtɾeɣa/"
+        ],
+        [
+          "Voy a asignar una tarea de seguimiento para eliminar ese cuello de botella cuanto antes.",
+          "I'm going to assign a follow-up task to clear that bottleneck as soon as possible.",
+          "",
+          "/ˈboj a asiɣˈnaɾ ˈuna taˈɾea ðe seɣiˈmjento ˈpaɾa elimiˈnaɾ ˈese ˈkweʎo ðe βoˈteʎa ˈkwanto ˈantes/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spanish Approval Idiom: «dar el visto bueno»",
+        "body": "Giving or getting sign-off in Spanish is <code>dar / recibir el visto bueno</code> (abbreviated <code>V.º B.º</code> in formal documents): <code>En cuanto el cliente nos dé el visto bueno, lanzamos la campaña</code> ('As soon as the client gives us the green light, we launch the campaign')."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Core Terms for Sprints, Planning & Deadlines",
+      "notes": [
+        "Master these 15 high-frequency project-management terms used in daily Spanish stand-ups and planning calls.",
+        "Watch the European Spanish <code>/θ/</code> in <code>plazo, retrasarse</code> and the silent <code>h</code> in <code>el hito</code> (/el ˈito/ — 'milestone')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el plazo de entrega",
+              "delivery deadline",
+              "noun phrase (m.)",
+              "/el ˈplaθo ðe enˈtɾeɣa/",
+              "El plazo de entrega termina el viernes a las cinco."
+            ],
+            [
+              "la prioridad",
+              "priority",
+              "noun (f.)",
+              "/la pɾjoɾiˈðað/",
+              "¿Cuál es la prioridad número uno de este sprint?"
+            ],
+            [
+              "retrasarse",
+              "to be delayed / fall behind",
+              "verb (refl.)",
+              "/retɾaˈsaɾse/",
+              "Si se retrasa el proveedor, ajustaremos el plan."
+            ],
+            [
+              "adelantar",
+              "to bring forward / advance",
+              "verb (-ar)",
+              "/aðelanˈtaɾ/",
+              "Podemos adelantar la revisión al miércoles."
+            ],
+            [
+              "asignar una tarea",
+              "to assign a task",
+              "verb phrase",
+              "/asiɣˈnaɾ ˈuna taˈɾea/",
+              "Ya he asignado esa tarea al equipo técnico."
+            ],
+            [
+              "dar seguimiento",
+              "to follow up / track progress",
+              "verb phrase",
+              "/ˈdaɾ seɣiˈmjento/",
+              "Cada martes damos seguimiento a los indicadores."
+            ],
+            [
+              "cumplir los objetivos",
+              "to meet objectives / goals",
+              "verb phrase",
+              "/kumˈpliɾ los oβxeˈtiβos/",
+              "Hemos trabajado muy bien para cumplir los objetivos."
+            ],
+            [
+              "el calendario",
+              "schedule / timeline / calendar",
+              "noun (m.)",
+              "/el kalenˈdaɾjo/",
+              "Hemos actualizado el calendario en la intranet."
+            ],
+            [
+              "la fase del proyecto",
+              "project phase / stage",
+              "noun phrase (f.)",
+              "/la ˈfase ðel pɾoˈʝekto/",
+              "Cuando terminemos esta fase del proyecto, haremos pruebas."
+            ],
+            [
+              "el visto bueno",
+              "approval / sign-off",
+              "noun phrase (m.)",
+              "/el ˈβisto ˈβweno/",
+              "Esperamos el visto bueno de dirección."
+            ],
+            [
+              "urgente",
+              "urgent",
+              "adjective",
+              "/uɾˈxente/",
+              "Hay un ajuste urgente antes del lanzamiento."
+            ],
+            [
+              "el cuello de botella",
+              "bottleneck",
+              "noun phrase (m.)",
+              "/el ˈkweʎo ðe βoˈteʎa/",
+              "Hemos detectado un cuello de botella en validación."
+            ],
+            [
+              "planificar",
+              "to plan",
+              "verb (-ar)",
+              "/planifiˈkaɾ/",
+              "Conviene planificar el trimestre con margen."
+            ],
+            [
+              "el hito",
+              "milestone",
+              "noun (m.)",
+              "/el ˈito/",
+              "Superamos el primer hito dos días antes."
+            ],
+            [
+              "ir con retraso / ir al día",
+              "to be behind / to be on track",
+              "verb phrase",
+              "/ˈiɾ kon reˈtɾaso/ · /ˈiɾ al ˈdia/",
+              "En desarrollo vamos al día, pero en pruebas vamos con retraso."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spelling Changes in Subjuntivo: -car → qu, -gar → gu, -zar → c",
+        "body": "To preserve pronunciation before <code>e</code> in <code>Presente de Subjuntivo</code>, <code>-car</code> verbs switch to <code>qu</code> (<code>planificar → planifique, planifiquemos</code>), <code>-gar</code> to <code>gu</code> (<code>llegar → llegue</code>), and <code>-zar</code> to <code>c</code> (<code>empezar → empiece, empecemos</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Sprint Planning at the Cartuja Tech Cluster (Seville)",
+      "notes": [
+        "Andrii manages a project at Seville's Isla de la Cartuja technology park. Together with colleague Beatriz, he aligns deadlines and priorities for the upcoming phase."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Andrii",
+          "target": "Buenos días, Beatriz. Vamos a planificar el calendario de esta semana para cumplir los objetivos antes de que acabe el mes.",
+          "translation": "Good morning, Beatriz. Let's plan this week's schedule to hit our objectives before the month ends.",
+          "note": "<code>planificar, calendario, cumplir los objetivos</code> + <code>antes de que acabe</code> (Subjuntivo)."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Perfecto. En la primera fase del proyecto vamos al día; sin embargo, la parte de documentación va con retraso porque hubo una incidencia urgente.",
+          "translation": "Perfect. In the first phase of the project we're on track; however, documentation is running behind because there was an urgent issue.",
+          "note": "<code>fase del proyecto, ir al día, ir con retraso, urgente</code>."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Entiendo. ¿Cuál es ahora el principal cuello de botella para llegar al plazo de entrega del viernes?",
+          "translation": "Got it. What is the main bottleneck right now for hitting Friday's delivery deadline?",
+          "note": "<code>cuello de botella</code> + <code>plazo de entrega</code>."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Todavía dependemos del visto bueno de calidad. En cuanto recibamos su confirmación, podremos cerrar el primer hito.",
+          "translation": "We're still depending on sign-off from QA. As soon as we receive their confirmation, we'll be able to close the first milestone.",
+          "note": "<code>En cuanto recibamos</code> (Subjuntivo!) + <code>visto bueno, hito</code>."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Vale. Entonces voy a asignar una tarea específica a Marcos para que dé seguimiento a calidad hoy mismo. Esa es nuestra prioridad absoluta.",
+          "translation": "Okay. Then I'll assign a specific task to Marcos so he follows up with QA today. That's our top priority.",
+          "note": "<code>asignar una tarea, dar seguimiento, prioridad</code>."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Estupendo. Y si esa parte no se retrasa, ¿podemos adelantar las pruebas internas al jueves por la mañana?",
+          "translation": "Wonderful. And if that part doesn't get delayed, can we move internal testing forward to Thursday morning?",
+          "note": "<code>retrasarse</code> + <code>adelantar</code>."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Sí, me parece ideal. Cuando terminemos esta fase, enviaremos el informe a los socios y celebraremos el hito en Triana.",
+          "translation": "Yes, that sounds ideal. When we finish this phase, we'll send the report to our partners and celebrate the milestone in Triana.",
+          "note": "<code>Cuando terminemos</code> (future-facing Subjuntivo!)."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "¡Trato hecho! No descansaremos hasta que cumplamos todos los plazos del sprint.",
+          "translation": "Deal! We won't rest until we hit every deadline in the sprint.",
+          "note": "<code>hasta que cumplamos</code> (Subjuntivo!)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Seville: PCT Cartuja & Andalusia's Engineering Pulse",
+        "body": "Seville's Isla de la Cartuja (site of Expo '92) hosts <code>PCT Cartuja</code>, one of Spain's largest science and technology parks, home to hundreds of IT, aerospace, and renewable-energy firms. After a high-stakes sprint, teams love walking across the bridge to historic <code>Triana</code> to celebrate a completed <code>hito</code>!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el plazo de entrega",
+      "la prioridad",
+      "retrasarse",
+      "adelantar",
+      "asignar una tarea",
+      "dar seguimiento",
+      "cumplir los objetivos",
+      "el visto bueno",
+      "el cuello de botella",
+      "el hito",
+      "cuando + Subjuntivo",
+      "antes de que / en cuanto + Subjuntivo"
+    ],
+    "gaps": [
+      {
+        "prompt": "Cuando ___ esta fase del proyecto, pasaremos a las pruebas finales. (nosotros, terminar — Subjuntivo)",
+        "solution": "terminemos",
+        "accepted": [
+          "terminemos"
+        ],
+        "hint": "Future-facing <code>cuando</code> requires <code>Subjuntivo</code>: <code>-ar → -emos</code>.",
+        "explanation": "For an upcoming stage: <code>Cuando terminemos…</code> (never <code>terminaremos</code>!)."
+      },
+      {
+        "prompt": "Debemos eliminar este cuello de botella antes de que ___ el viernes. (llegar — Subjuntivo)",
+        "solution": "llegue",
+        "accepted": [
+          "llegue"
+        ],
+        "hint": "<code>antes de que</code> always triggers <code>Subjuntivo</code>; <code>-gar → -gue</code>!",
+        "explanation": "3rd-person singular Subjuntivo of <code>llegar</code> is <code>llegue</code>."
+      },
+      {
+        "prompt": "En cuanto ___ el visto bueno del cliente, publicaremos la versión nueva. (nosotros, recibir — Subjuntivo)",
+        "solution": "recibamos",
+        "accepted": [
+          "recibamos"
+        ],
+        "hint": "Future <code>en cuanto</code> ('as soon as') + <code>Subjuntivo</code> of <code>-ir → -amos</code>.",
+        "explanation": "<code>En cuanto recibamos el visto bueno…</code> = 'As soon as we receive approval…'"
+      },
+      {
+        "prompt": "Seguiremos dando seguimiento hasta que ___ todos los objetivos del trimestre. (nosotros, cumplir — Subjuntivo)",
+        "solution": "cumplamos",
+        "accepted": [
+          "cumplamos"
+        ],
+        "hint": "Future goal after <code>hasta que</code> + <code>Subjuntivo</code> of <code>cumplir</code>.",
+        "explanation": "<code>Hasta que cumplamos los objetivos</code> = 'until we meet the objectives.'"
+      },
+      {
+        "prompt": "Necesitamos asignar las tareas urgentes antes de que ___ el nuevo sprint. (empezar — Subjuntivo)",
+        "solution": "empiece",
+        "accepted": [
+          "empiece"
+        ],
+        "hint": "Stem change <code>e → ie</code> + spelling shift <code>z → c</code> before <code>e</code>.",
+        "explanation": "<code>empezar → empiece</code> in the <code>Presente de Subjuntivo</code>."
+      },
+      {
+        "prompt": "Cuando ___ el calendario listo, por favor compártelo con el equipo. (tú, tener — Subjuntivo)",
+        "solution": "tengas",
+        "accepted": [
+          "tengas"
+        ],
+        "hint": "<code>yo</code> stem (<code>tengo</code> → <code>teng-</code>) + ending <code>-as</code>.",
+        "explanation": "<code>Cuando tengas el calendario listo…</code> — polite future instruction."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "When we finish this phase, we will celebrate the first milestone.",
+        "solution": "Cuando terminemos esta fase, celebraremos el primer hito.",
+        "accepted": [
+          "Cuando terminemos esta fase, celebraremos el primer hito.",
+          "Cuando terminemos esta fase vamos a celebrar el primer hito."
+        ],
+        "hint": "<code>Cuando terminemos</code> (Subjuntivo!) + <code>el primer hito</code>.",
+        "explanation": "A future step introduced by <code>cuando</code> always uses <code>Presente de Subjuntivo</code>."
+      },
+      {
+        "prompt": "We need to assign the task before the delivery deadline ends.",
+        "solution": "Necesitamos asignar la tarea antes de que termine el plazo de entrega.",
+        "accepted": [
+          "Necesitamos asignar la tarea antes de que termine el plazo de entrega.",
+          "Necesitamos asignar una tarea antes de que termine el plazo de entrega.",
+          "Necesitamos asignar la tarea antes de que venza el plazo de entrega."
+        ],
+        "hint": "<code>asignar la tarea</code> + <code>antes de que termine / venza</code> + <code>plazo de entrega</code>.",
+        "explanation": "<code>Antes de que</code> with a new subject always takes <code>Subjuntivo</code>."
+      },
+      {
+        "prompt": "As soon as we receive approval, we will bring the launch forward.",
+        "solution": "En cuanto recibamos el visto bueno, adelantaremos el lanzamiento.",
+        "accepted": [
+          "En cuanto recibamos el visto bueno, adelantaremos el lanzamiento.",
+          "En cuanto recibamos el visto bueno, vamos a adelantar el lanzamiento."
+        ],
+        "hint": "<code>En cuanto recibamos</code> + <code>visto bueno</code> + <code>adelantar</code>.",
+        "explanation": "<code>En cuanto + Subjuntivo</code> neatly conveys 'as soon as (in the future)'."
+      },
+      {
+        "prompt": "We are running behind because of an urgent bottleneck.",
+        "solution": "Vamos con retraso por un cuello de botella urgente.",
+        "accepted": [
+          "Vamos con retraso por un cuello de botella urgente.",
+          "Vamos con retraso debido a un cuello de botella urgente.",
+          "Vamos con retraso a causa de un cuello de botella urgente."
+        ],
+        "hint": "<code>ir con retraso</code> + <code>cuello de botella urgente</code>.",
+        "explanation": "Authentic sprint-status phrasing for Spanish project teams."
+      },
+      {
+        "prompt": "I will follow up on priorities in the schedule until we meet the objectives.",
+        "solution": "Daré seguimiento a las prioridades en el calendario hasta que cumplamos los objetivos.",
+        "accepted": [
+          "Daré seguimiento a las prioridades en el calendario hasta que cumplamos los objetivos.",
+          "Voy a dar seguimiento a las prioridades en el calendario hasta que cumplamos los objetivos."
+        ],
+        "hint": "<code>dar seguimiento a</code> + <code>prioridades</code> + <code>hasta que cumplamos los objetivos</code>.",
+        "explanation": "Pairs <code>dar seguimiento</code> with <code>hasta que + Subjuntivo</code>."
+      },
+      {
+        "prompt": "When we plan in advance, the project does not fall behind.",
+        "solution": "Cuando planificamos con antelación, el proyecto no se retrasa.",
+        "accepted": [
+          "Cuando planificamos con antelación, el proyecto no se retrasa.",
+          "Cuando planificamos antes, el proyecto no se retrasa."
+        ],
+        "hint": "A general rule / habit after <code>cuando</code> takes <code>Indicativo</code> (<code>planificamos</code>)!",
+        "explanation": "Because this expresses a recurring truth, <code>cuando</code> takes <code>Indicativo</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Subjuntivo for Future Project Milestones",
+      "items": [
+        {
+          "term": "cuando + Subjuntivo (future)",
+          "meaning": "when… (Cuando terminemos esta fase…)"
+        },
+        {
+          "term": "en cuanto + Subjuntivo (future)",
+          "meaning": "as soon as… (En cuanto recibamos el visto bueno…)"
+        },
+        {
+          "term": "hasta que + Subjuntivo (future)",
+          "meaning": "until… (Hasta que cumplamos los objetivos)"
+        },
+        {
+          "term": "antes de que + Subjuntivo (ALWAYS)",
+          "meaning": "before… (Antes de que empiece el lunes)"
+        },
+        {
+          "term": "cuando + Indicativo (habit / fact)",
+          "meaning": "whenever… (Cuando vamos con retraso, avisamos)"
+        },
+        {
+          "term": "Spelling changes: -car → qu, -gar → gu, -zar → c",
+          "meaning": "planifique, llegue, empiece"
+        }
+      ]
+    },
+    {
+      "title": "Core Project & Deadline Vocabulary",
+      "items": [
+        {
+          "term": "el plazo de entrega · la prioridad",
+          "meaning": "delivery deadline · priority"
+        },
+        {
+          "term": "retrasarse · adelantar",
+          "meaning": "to be delayed · to move forward"
+        },
+        {
+          "term": "asignar una tarea · dar seguimiento",
+          "meaning": "to assign a task · to follow up / track"
+        },
+        {
+          "term": "cumplir los objetivos · el hito",
+          "meaning": "to meet goals · milestone"
+        },
+        {
+          "term": "el visto bueno · el cuello de botella",
+          "meaning": "sign-off / approval · bottleneck"
+        },
+        {
+          "term": "ir al día / ir con retraso",
+          "meaning": "to be on track / to be running behind"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Select the ONLY grammatically correct sentence about a future project step:",
+      "options": [
+        "Cuando terminaremos esta fase, enviaremos el informe.",
+        "Cuando terminamos esta fase, enviaremos el informe.",
+        "Cuando terminemos esta fase, enviaremos el informe.",
+        "Cuando terminar esta fase, enviaremos el informe."
+      ],
+      "answer": 2,
+      "why": "After <code>cuando</code> referring to the future, Spanish <mark>always</mark> uses <code>Presente de Subjuntivo</code>: <code>Cuando terminemos…</code>"
+    },
+    {
+      "prompt": "Which form of «llegar» is correct after «antes de que»?",
+      "options": [
+        "antes de que llega el plazo",
+        "antes de que llegara el plazo",
+        "antes de que llegue el plazo",
+        "antes de que llegaremos el plazo"
+      ],
+      "answer": 2,
+      "why": "<code>Antes de que</code> triggers <code>Subjuntivo</code>, and <code>-gar</code> verbs change <code>g → gu</code> before <code>e</code>: <code>llegue</code>."
+    },
+    {
+      "prompt": "In which sentence is «cuando» CORRECTLY paired with Indicativo (habitual fact)?",
+      "options": [
+        "Cuando recibamos el correo mañana, responderemos.",
+        "Cuando llega una tarea urgente, siempre ajustamos las prioridades.",
+        "Cuando acabe la semana que viene, haremos una reunión.",
+        "Cuando tengas tiempo esta tarde, llámame."
+      ],
+      "answer": 1,
+      "why": "<code>Siempre</code> marks a repeated routine, which pairs with <code>cuando + Indicativo</code> (<code>llega</code>)."
+    },
+    {
+      "prompt": "What does the project term «el cuello de botella» mean?",
+      "options": [
+        "Celebrating a completed milestone.",
+        "A bottleneck slowing down the workflow.",
+        "Extra budget reserved for emergencies.",
+        "Formal sign-off from a client."
+      ],
+      "answer": 1,
+      "why": "<code>Cuello de botella</code> (literally 'bottleneck') is the standard business term for a process constraint or blocker."
+    },
+    {
+      "prompt": "How do you say 'As soon as we receive sign-off…' in Spanish?",
+      "options": [
+        "En cuanto recibiremos el visto bueno…",
+        "En cuanto recibimos el visto bueno…",
+        "En cuanto recibamos el visto bueno…",
+        "En cuanto recibir el visto bueno…"
+      ],
+      "answer": 2,
+      "why": "Future-facing <code>en cuanto</code> requires <code>Presente de Subjuntivo</code>: <code>recibamos</code>."
+    },
+    {
+      "prompt": "What does «adelantar una reunión» mean?",
+      "options": [
+        "To cancel a meeting.",
+        "To move a meeting to an earlier time.",
+        "To arrive late to a meeting.",
+        "To extend a meeting by an hour."
+      ],
+      "answer": 1,
+      "why": "<code>Adelantar</code> means 'to move earlier / bring forward', the opposite of <code>retrasar / posponer</code>."
+    }
+  ],
+  "mission": {
+    "title": "Sprint Plan: Weekly Project Status Update for a Seville Team",
+    "prompt": "<p>Write a structured weekly sprint update (8–10 sentences) for your project team in Seville:</p><ol><li><strong>Current status (2 sentences):</strong> explain which <code>fase del proyecto</code> is <code>al día</code> and where you <code>vais con retraso</code> due to a <code>cuello de botella</code>.</li><li><strong>Priorities & ownership (2–3 sentences):</strong> use <code>prioridad</code>, <code>asignar una tarea</code>, <code>dar seguimiento</code>, and <code>urgente</code>.</li><li><strong>Future triggers in Subjuntivo (3 sentences):</strong> write one sentence each with <code>cuando + Subjuntivo</code>, <code>en cuanto + Subjuntivo</code>, and <code>antes de que + Subjuntivo</code> (e.g., <code>Cuando terminemos…</code>, <code>En cuanto recibamos el visto bueno…</code>, <code>Antes de que acabe el viernes…</code>).</li><li><strong>Weekly goal (1 sentence):</strong> close with <code>cumplir los objetivos</code> and <code>plazo de entrega</code> / <code>hito</code>.</li></ol>",
+    "criteria": [
+      "Correctly forms Presente de Subjuntivo after cuando, en cuanto, antes de que (and/or hasta que) without using Futuro.",
+      "Applies Subjuntivo spelling changes accurately (empiece, llegue, planifiquemos, etc.) where needed.",
+      "Includes at least 7 lesson project terms (plazo de entrega, prioridad, retrasarse, adelantar, asignar una tarea, visto bueno, hito, etc.).",
+      "Organizes the plan logically using B1 connectors (sin embargo, por lo tanto, aunque)."
+    ]
+  }
+}

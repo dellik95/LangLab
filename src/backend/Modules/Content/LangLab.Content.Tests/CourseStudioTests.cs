@@ -1,6 +1,6 @@
 using System.IO.Compression;
 using System.Text;
-using LangLab.Content.Application.Cms;
+using LangLab.Content.Application.Features.Curriculum.Cms;
 using LangLab.Content.Domain.Authoring;
 using LangLab.Content.Infrastructure.Ingestion;
 using Xunit;

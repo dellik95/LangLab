@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>LangLab.Notifications.Application</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\LangLab.BuildingBlocks.Application\LangLab.BuildingBlocks.Application.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\LangLab.BuildingBlocks.Presentation\LangLab.BuildingBlocks.Presentation.csproj" />
+    <ProjectReference Include="..\..\Identity\LangLab.Identity.Contracts\LangLab.Identity.Contracts.csproj" />
+    <ProjectReference Include="..\LangLab.Notifications.Contracts\LangLab.Notifications.Contracts.csproj" />
+    <ProjectReference Include="..\LangLab.Notifications.Domain\LangLab.Notifications.Domain.csproj" />
+  </ItemGroup>
+</Project>

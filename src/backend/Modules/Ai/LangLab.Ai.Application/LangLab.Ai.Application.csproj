@@ -7,9 +7,13 @@
     <ProjectReference Include="..\..\Billing\LangLab.Billing.Contracts\LangLab.Billing.Contracts.csproj" />
     <ProjectReference Include="..\..\Identity\LangLab.Identity.Contracts\LangLab.Identity.Contracts.csproj" />
     <ProjectReference Include="..\..\..\BuildingBlocks\LangLab.BuildingBlocks.Application\LangLab.BuildingBlocks.Application.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\LangLab.BuildingBlocks.Presentation\LangLab.BuildingBlocks.Presentation.csproj" />
     <ProjectReference Include="..\LangLab.Ai.Contracts\LangLab.Ai.Contracts.csproj" />
     <ProjectReference Include="..\LangLab.Ai.Domain\LangLab.Ai.Domain.csproj" />
     <ProjectReference Include="..\..\Content\LangLab.Content.Contracts\LangLab.Content.Contracts.csproj" />
+    <ProjectReference Include="..\..\Knowledge\LangLab.Knowledge.Contracts\LangLab.Knowledge.Contracts.csproj" />
+    <ProjectReference Include="..\..\Placement\LangLab.Placement.Contracts\LangLab.Placement.Contracts.csproj" />
+    <ProjectReference Include="..\..\Translation\LangLab.Translation.Contracts\LangLab.Translation.Contracts.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />

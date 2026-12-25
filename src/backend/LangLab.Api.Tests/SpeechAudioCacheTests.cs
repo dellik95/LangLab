@@ -1,11 +1,12 @@
 using System.Net;
 using DotNet.Testcontainers.Builders;
-using LangLab.Content.Domain.Entities;
 using Microsoft.Extensions.Configuration;
-using LangLab.Content.Application.Speech;
 using LangLab.Content.Contracts;
-using LangLab.Content.Infrastructure.Persistence;
-using LangLab.Content.Infrastructure.Speech;
+using LangLab.Speech.Application.Features.Synthesis;
+using LangLab.Speech.Contracts;
+using LangLab.Speech.Domain.Entities;
+using LangLab.Speech.Infrastructure.Persistence;
+using LangLab.Speech.Infrastructure.Providers;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.DependencyInjection;
@@ -55,6 +56,14 @@ public sealed class SpeechAudioCacheTests
         public HttpClient CreateClient(string name) => client;
     }
 
+    private sealed class StubSpeechSourceCatalog : ISpeechSourceCatalogReader
+    {
+        public Task<CourseAudioPrewarmSourceDto?> GetCoursePrewarmSourceAsync(Guid courseId, CancellationToken cancellationToken = default) =>
+            Task.FromResult<CourseAudioPrewarmSourceDto?>(null);
+        public Task<LexemeAudioSourceDto?> GetLexemeAudioSourceAsync(Guid lexemeId, CancellationToken cancellationToken = default) =>
+            Task.FromResult<LexemeAudioSourceDto?>(null);
+    }
+
     private sealed class StubLanguageRegistryReader : ILanguageRegistryReader
     {
         private static readonly LanguageProfileDto Spanish = new(
@@ -89,13 +98,9 @@ public sealed class SpeechAudioCacheTests
     [Fact]
     public async Task IndependentCaches_ShareOneSqlGeneration_AndReuseExistingProviderAudio()
     {
-        await using var sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
+        await using var sql = TestContainers.CreateSqlServer();
         var key = Convert.ToBase64String(System.Security.Cryptography.RandomNumberGenerator.GetBytes(32));
-        await using var azurite = new ContainerBuilder("mcr.microsoft.com/azure-storage/azurite:3.35.0")
-            .WithEnvironment("AZURITE_ACCOUNTS", $"speechtests:{key}")
-            .WithPortBinding(10000, true)
-            .WithWaitStrategy(Wait.ForUnixContainer().UntilInternalTcpPortIsAvailable(10000))
-            .Build();
+        await using var azurite = TestContainers.CreateAzurite("speechtests", key);
         await Task.WhenAll(sql.StartAsync(), azurite.StartAsync());
         var endpoint = $"http://{azurite.Hostname}:{azurite.GetMappedPublicPort(10000)}/speechtests";
         var config = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
@@ -104,8 +109,8 @@ public sealed class SpeechAudioCacheTests
         }).Build();
         var blobs = new AzureSpeechBlobStore(Options.Create(new SpeechOptions { BlobConnectionString = config.GetConnectionString("SpeechBlobs") }));
         using var player = new HttpClient();
-        var dbOptions = new DbContextOptionsBuilder<ContentDbContext>().UseSqlServer(sql.GetConnectionString()).Options;
-        await using var seed = new ContentDbContext(dbOptions);
+        var dbOptions = new DbContextOptionsBuilder<SpeechDbContext>().UseSqlServer(sql.GetConnectionString()).Options;
+        await using var seed = new SpeechDbContext(dbOptions);
         await seed.Database.MigrateAsync();
         var provider = SpeechProviderKind.OpenAiCompatible;
         var voice = SpeechOptions.DefaultPiperSpanishVoice;
@@ -118,11 +123,11 @@ public sealed class SpeechAudioCacheTests
         using var http = new HttpClient(handler);
         async Task<byte[]?> ReadAsync(string text, SpeechProviderKind kind)
         {
-            await using var db = new ContentDbContext(dbOptions);
+            await using var db = new SpeechDbContext(dbOptions);
             var options = Options.Create(new SpeechOptions { Provider = kind, Endpoint = "https://tts.local",
                 AzureRegion = "test", AzureKey = "test", DefaultSpanishVoice = voice });
             var service = new SpeechSynthesisService(new SpeechAudioProvider(new SingleClientFactory(http), NullLogger<SpeechAudioProvider>.Instance), options, new SpeechAvailabilityCache(CreateFreshHybridCache()),
-                new EfSpeechAudioCacheStore(db), blobs, new StubLanguageRegistryReader(), new SpeechCatalogReader(db));
+                new SpeechAudioCacheStore(db), blobs, new StubLanguageRegistryReader(), new StubSpeechSourceCatalog());
             var playback = await service.SynthesizeAsync(new(text, "es", voice));
             Assert.NotNull(playback);
             Assert.Contains("sp=r", playback.Url.Query);
@@ -149,12 +154,12 @@ public sealed class SpeechAudioCacheTests
     [Fact]
     public async Task UploadSurvivesMetadataFailure_AndPrewarmOnlySynthesizesNewText()
     {
-        var dbOptions = new DbContextOptionsBuilder<ContentDbContext>()
+        var dbOptions = new DbContextOptionsBuilder<SpeechDbContext>()
             .UseInMemoryDatabase($"speech_cache_{Guid.NewGuid():N}")
             .Options;
 
-        await using var db = new ContentDbContext(dbOptions);
-        var store = new EfSpeechAudioCacheStore(db);
+        await using var db = new SpeechDbContext(dbOptions);
+        var store = new SpeechAudioCacheStore(db);
         var httpHandler = new CountingTtsHttpHandler();
         var httpClient = new HttpClient(httpHandler);
         var clientFactory = new SingleClientFactory(httpClient);
@@ -176,7 +181,7 @@ public sealed class SpeechAudioCacheTests
             store,
             blobs,
             languageRegistry,
-            new SpeechCatalogReader(db));
+            new StubSpeechSourceCatalog());
 
         var bytes1 = await svc1.SynthesizeAsync(new SynthesizeSpeechRequest("Buenos días", "es-ES"));
         Assert.NotNull(bytes1);
@@ -206,7 +211,7 @@ public sealed class SpeechAudioCacheTests
             store,
             blobs,
             languageRegistry,
-            new SpeechCatalogReader(db));
+            new StubSpeechSourceCatalog());
 
         var bytes2 = await svcAfterRestart.SynthesizeAsync(new SynthesizeSpeechRequest("Buenos días", "es-ES"));
         Assert.Equal(bytes1!.Url, bytes2!.Url);

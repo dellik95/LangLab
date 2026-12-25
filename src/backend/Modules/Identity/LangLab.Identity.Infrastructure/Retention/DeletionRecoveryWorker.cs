@@ -1,4 +1,4 @@
-using LangLab.Identity.Application.Privacy;
+using LangLab.Identity.Application.Features.Privacy;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;

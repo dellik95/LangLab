@@ -1,0 +1,683 @@
+{
+  "place": "Zaragoza, España",
+  "heroImage": "/images/cities/zaragoza.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Вільно використовувати <strong>безособове <code>se</code></strong> (<code>Se + 3-тя ос. однини</code>) для опису звичаїв, правил і загальних дій без конкретного виконавця (<code>En España se cena tarde</code>, <code>¿Cómo se dice…?</code>, <code>¿Se puede pagar con tarjeta?</code>).",
+    "Правильно узгоджувати число дієслова в <strong>пасивному <code>se</code> (Pasiva Refleja)</strong>: однина з одниною (<code>Se alquila piso</code>, <code>Se habla español</code>) проти множини з множиною (<code>Se alquilan pisos</code>, <code>Se venden entradas</code>, <code>Se aceptan tarjetas</code>).",
+    "Безпомилково читати й розуміти справжні іспанські вивіски, оголошення на вітринах, правила в музеях і транспорті (<code>Se prohíbe fumar</code>, <code>Se busca dependiente</code>, <code>No se admiten devoluciones</code>, <code>Se ruega silencio</code>).",
+    "Орієнтуватися в розмовних ситуаціях у Сарагосі (базиліка Ель-Пілар, квартал тапас El Tubo, правила музеїв і крамниць)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Безособове та пасивне «SE»: однина проти множини на вивісках і в мовленні",
+      "notes": [
+        "Пройдіться будь-якою вулицею Сарагоси, Мадрида чи Валенсії — і слово <strong><code>se</code></strong> дивитиметься на вас із кожної вітрини! <code>Se vende piso</code> («Продається квартира»), <code>Se venden entradas</code> («Продаються квитки»), <code>Se habla inglés</code> («Тут говорять англійською»), <code>No se permite hacer fotos</code> («Фотографувати заборонено»). Навіщо іспанцям стільки <code>se</code>? Щоб сказати «тут роблять… / заведено… / дозволено…», коли конкретний виконавець не важливий або невідомий!",
+        "<strong>1. Безособове <code>se</code> (завжди 3-тя особа ОДНИНИ!):</strong> вживається з дієсловами без прямого предмета (<code>vivir, comer, cenar, llegar, entrar, poder</code>) або коли говоримо про людей через прийменник <code>a</code>: <code>En España se cena tarde</code> («В Іспанії вечеряють пізно»), <code>Aquí se vive muy bien</code> («Тут дуже добре живеться»), <code>¿Cómo se va al Pilar?</code> («Як дістатися до собору Ель-Пілар?»), <code>¿Se puede pagar con tarjeta?</code> («Можна розрахуватися карткою?»).",
+        "<strong>2. Пасивне <code>se</code> — Pasiva Refleja (узгодження ОДНИНА vs МНОЖИНА!):</strong> коли після дієслова стоїть конкретний <strong>предмет / іменник</strong> (що саме продається, здається, шукається чи приймається), дієслово <mark>ЗАВЖДИ УЗГОДЖУЄТЬСЯ В ЧИСЛІ</mark> з цим іменником! Однина → <strong>3-тя особа однини</strong>: <code>Se alquila piso</code> («Здається квартира»), <code>Se vende coche</code>, <code>Se habla español</code>. Множина → <strong>3-тя особа множини</strong>: <code>Se alquilan pisos</code> («Здаються квартири»), <code>Se venden entradas</code> («Продаються квитки»), <code>Se hablan tres idiomas</code> («Тут говорять трьома мовами»), <code>Se aceptan tarjetas</code> («Приймаються картки»).",
+        "Простий тест-перевірка на 2 секунди: подивіться на іменник після дієслова. Він в однині чи в множині? <code>piso</code> (однина) → <code>Se alquila</code>; <code>entradas</code> (множина) → <code>Se venden</code>! А якщо далі йде інфінітив (<code>Se prohíbe fumar</code>, <code>¿Se puede pasar?</code>) — дієслово ЗАВЖДИ в однині!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Тип конструкції",
+            "Правило дієслова",
+            "Іспанський приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Безособове se (звичаї / факти)",
+              "se + 3-тя ос. ОДНИНИ",
+              "En España se come a las dos y se cena tarde.",
+              "В Іспанії обідають о другій і вечеряють пізно."
+            ],
+            [
+              "Безособове se + інфінітив",
+              "se + 3-тя ос. ОДНИНИ + inf.",
+              "¿Se puede pagar con tarjeta aquí?",
+              "Тут можна заплатити карткою?"
+            ],
+            [
+              "Мовні питання (¿Cómo se…?)",
+              "se + 3-тя ос. ОДНИНИ",
+              "¿Cómo se dice / se escribe esta palabra?",
+              "Як кажеться / пишеться це слово?"
+            ],
+            [
+              "Пасивне se + ОДНИНА",
+              "se + 3-тя ос. ОДНИНИ + ім. одн.",
+              "Se alquila piso céntrico. / Se habla español.",
+              "Здається квартира в центрі. / Говорять іспанською."
+            ],
+            [
+              "Пасивне se + МНОЖИНА",
+              "se + 3-тя ос. МНОЖИНИ + ім. мн.",
+              "Se venden entradas. / Se arreglan zapatos.",
+              "Продаються квитки. / Ремонтують взуття."
+            ],
+            [
+              "Пасивне se + заперечення",
+              "No se + одн. / мн.",
+              "No se admiten devoluciones ni mascotas.",
+              "Повернення й домашні тварини не допускаються."
+            ]
+          ],
+          "readingColumns": [
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En Zaragoza se come de maravilla en el Tubo y se puede llegar a pie casi a todas partes.",
+          "У Сарагосі чудово їдять у кварталі Ель-Тубо і майже всюди можна дійти пішки.",
+          "",
+          "/en θaɾaˈɣoθa se ˈkome ðe maɾaˈβiʎa en el ˈtuβo i se ˈpweðe ʎeˈɣaɾ a ˈpje ˈkasi a ˈtoðas ˈpaɾtes/"
+        ],
+        [
+          "En esta tienda se vende cerámica de Aragón y se hacen envíos a toda Europa.",
+          "У цій крамниці продається арагонська кераміка й здійснюється доставка по всій Європі.",
+          "",
+          "/en ˈesta ˈtjenda se ˈβende θeˈɾamika ðe aɾaˈɣon i se ˈaθen emˈbios a ˈtoða ewˈɾopa/"
+        ],
+        [
+          "Perdone, ¿cómo se pronuncia «Aljafería» y dónde se compran las entradas?",
+          "Вибачте, як вимовляється «Альхаферія» і де купуються квитки?",
+          "",
+          "/peɾˈðone ˈkomo se pɾoˈnunθja alxafeˈɾia i ˈdonde se ˈkompɾan las enˈtɾaðas/"
+        ],
+        [
+          "En la Basílica del Pilar se ruega silencio y no se permiten fotos durante la misa.",
+          "У Базиліці Ель-Пілар просять дотримуватися тиші, а під час меси фотографувати заборонено.",
+          "",
+          "/en la βaˈsilika ðel piˈlaɾ se ˈrweɣa siˈlenθjo i no se peɾˈmiten ˈfotos duˈɾante la ˈmisa/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Найчастіша помилка A2: «*Se vende entradas»!",
+        "body": "Оскільки в українській «продається» іноді легко сплутати з безособовим «продають», студенти часто забувають ставити множину! Запам’ятайте залізну пару: <code>Se vende una entrada</code> (однина) → <code>Se venden entradas</code> (множина!). Так само: <code>Se busca camarero</code> (1 офіціант) → <code>Se buscan camareros</code> (офіціанти)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Вивіски й традиції Сарагоси: безособове та пасивне se в реальному місті.",
+        "altText": "Міські вулиці й оголошення Іспанії з безособовим se"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Путівник іспанськими вивісками: крамниці, музеї, транспорт і вулиці",
+      "notes": [
+        "Вивчивши <code>se</code>, ви починаєте миттєво читати всю «мову вулиць» Іспанії! На дверях магазинів і барів найчастіше зустрічаються формули з дієсловами <code>admitir</code> (допускати / приймати), <code>aceptar</code> (приймати), <code>permitir</code> (дозволяти), <code>prohibir</code> (забороняти) і <code>rogar</code> (чемно просити: <code>Se ruega silencio</code>).",
+        "Зверніть увагу на <strong>відсутність артикля</strong> у коротких телеграфних оголошеннях на вітринах: іспанці пишуть <code>Se alquila habitación</code>, <code>Se vende local</code>, <code>Se reparan móviles</code>, <code>Se necesitan profesores</code> (без <code>una / un / los</code> — це норма стилю вивісок!).",
+        "Коли після безособового <code>se</code> йдуть <strong>конкретні люди з прийменником <code>a</code></strong> (наприклад, «тут поважають туристів» або «потрібен працівник» у значенні об’єкта з <code>a</code>), дієслово залишається в <strong>однині</strong>: <code>En este hotel se trata muy bien a los clientes</code> («У цьому готелі дуже добре ставляться до клієнтів» — не <code>*se tratan</code>!).",
+        "І ще один живий бонус для щоденної комунікації: коли ви хочете дізнатися про правила або запитати дозволу без зайвої офіційності, формула <code>¿Se puede + infinitivo?</code> («Чи можна…?») — ваш універсальний ключ до будь-яких дверей в Іспанії: <code>¿Se puede pasar?</code> («Можна зайти?»), <code>¿Se puede sentar aquí?</code> («Тут вільно / можна сісти?»), <code>¿Se puede pagar en efectivo?</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанська вивіска (ES)",
+            "Де ви її побачите",
+            "Точний переклад (UK)",
+            "Однина / Множина"
+          ],
+          "rows": [
+            [
+              "Se prohíbe fumar / comer.",
+              "Транспорт, музеї, лікарні",
+              "Палити / їсти заборонено.",
+              "однина (+ інфінітив)"
+            ],
+            [
+              "Se ruega silencio.",
+              "Собори, бібліотеки, театри",
+              "Прохання дотримуватися тиші.",
+              "однина (el silencio)"
+            ],
+            [
+              "No se admiten devoluciones.",
+              "Крамниці (особливо на розпродажах)",
+              "Повернення товару не приймаються.",
+              "множина (devoluciones)"
+            ],
+            [
+              "No se admiten perros / mascotas.",
+              "Ресторани, супермаркети",
+              "Вхід із собаками / тваринами заборонено.",
+              "множина (perros)"
+            ],
+            [
+              "Se aceptan tarjetas.",
+              "Кафе, таксі, магазини",
+              "Приймаються банківські картки.",
+              "множина (tarjetas)"
+            ],
+            [
+              "Se alquila piso / Se venden plazas de garaje.",
+              "Балкони житлових будинків",
+              "Здається квартира / Продаються паркомісця.",
+              "однина vs множина!"
+            ],
+            [
+              "Se busca dependiente / Se necesitan camareros.",
+              "Вітрини крамниць і барів",
+              "Потрібен продавець / Потрібні офіціанти.",
+              "однина vs множина!"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Se puede entrar al Palacio de la Aljafería gratis los domingos? — Sí, el primer domingo de cada mes no se paga entrada.",
+          "Чи можна зайти до Палацу Альхаферія безкоштовно по неділях? — Так, першої неділі кожного місяця за вхід не платять.",
+          "",
+          "/se ˈpweðe enˈtɾaɾ al paˈlaθjo ðe la alxafeˈɾia ˈɣɾatis loz ðoˈmiŋɡos ˈsi el pɾiˈmeɾ ðoˈmiŋɡo ðe ˈkaða ˈmez no se ˈpaɣa enˈtɾaða/"
+        ],
+        [
+          "En aquel escaparate pone «Se buscan profesores de inglés» y justo al lado «Se reparan bicicletas».",
+          "На тій вітрині написано «Потрібні викладачі англійської», а просто поруч — «Ремонтують велосипеди».",
+          "",
+          "/en aˈkel eskapaˈɾate ˈpone se ˈβuskam pɾofeˈsoɾez ðe iŋˈɡles i ˈxusto al ˈlaðo se reˈpaɾam biθiˈkletas/"
+        ],
+        [
+          "¿Qué se hace tradicionalmente en Zaragoza durante las Fiestas del Pilar?",
+          "Що традиційно роблять у Сарагосі під час свят Ель-Пілар?",
+          "",
+          "/ˈke se ˈaθe tɾaðiθjonalˈmente en θaɾaˈɣoθa ðʊˈɾante las ˈfjestaz ðel piˈlaɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Чому іспанці кажуть «En el cartel pone…»?",
+        "body": "Щоб процитувати напис на вивісці, знаку чи в меню, іспанці майже ніколи не кажуть <code>*está escrito</code> — вони кажуть <code>pone</code> («там написано»): <code>En el cartel pone «Se ruega no tocar»</code> («На табличці написано «Прохання не торкатися»)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для вивісок, правил, сервісу та Сарагоси",
+      "notes": [
+        "Запам’ятайте 15 слів, які найчастіше трапляються на іспанських табличках, в оголошеннях про житло/роботу та під час прогулянок Сарагосою.",
+        "Зверніть увагу на <code>prohibir</code>: у Presente для 3-ї особи ставимо тильду на <code>í</code> — <code>Se prohíbe</code> (одн.) / <code>Se prohíben</code> (мн.)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "alquilar",
+              "здавати / орендувати",
+              "дієсл. (-ar)",
+              "/alkiˈlaɾ/",
+              "Se alquila piso luminoso cerca del Ebro."
+            ],
+            [
+              "vender",
+              "продавати",
+              "дієсл. (-er)",
+              "/benˈdeɾ/",
+              "Aquí se venden dulces típicos de Aragón."
+            ],
+            [
+              "prohibir (se prohíbe)",
+              "забороняти",
+              "дієсл. (-ir)",
+              "/pɾoiˈβiɾ/",
+              "Se prohíbe el paso a personas no autorizadas."
+            ],
+            [
+              "permitir",
+              "дозволяти",
+              "дієсл. (-ir)",
+              "/peɾmiˈtiɾ/",
+              "No se permiten mochilas grandes en la sala."
+            ],
+            [
+              "admitir",
+              "приймати, допускати",
+              "дієсл. (-ir)",
+              "/aðmiˈtiɾ/",
+              "No se admiten cambios sin el tique."
+            ],
+            [
+              "aceptar",
+              "приймати (картки, оплату)",
+              "дієсл. (-ar)",
+              "/aθepˈtaɾ/",
+              "Se aceptan tarjetas de crédito y débito."
+            ],
+            [
+              "rogar (se ruega)",
+              "чемно просити (офіц.)",
+              "дієсл. (-ar)",
+              "/roˈɣaɾ/",
+              "Se ruega guardar silencio en la basílica."
+            ],
+            [
+              "reparar / arreglar",
+              "ремонтувати, лагодити",
+              "дієсл. (-ar)",
+              "/repaˈɾaɾ/",
+              "En esta calle se arreglan relojes antiguos."
+            ],
+            [
+              "la devolución",
+              "повернення (товару / коштів)",
+              "ім. ж. р.",
+              "/deβoluˈθjon/",
+              "Se admiten devoluciones durante quince días."
+            ],
+            [
+              "el tique / el recibo",
+              "чек / квитанція",
+              "ім. ч. р.",
+              "/ˈtike/",
+              "Sin tique no se cambia la ropa."
+            ],
+            [
+              "el cartel / el letrero",
+              "вивіска, табличка, оголошення",
+              "ім. ч. р.",
+              "/kaɾˈtel/",
+              "Mira lo que pone en ese cartel."
+            ],
+            [
+              "el escaparate",
+              "вітрина магазину",
+              "ім. ч. р.",
+              "/eskapaˈɾate/",
+              "En el escaparate pone «Se busca dependiente»."
+            ],
+            [
+              "la mascota",
+              "домашня тварина, улюбленець",
+              "ім. ж. р.",
+              "/masˈkota/",
+              "En esta cafetería sí se admiten mascotas."
+            ],
+            [
+              "el dependiente / la dependienta",
+              "продавець / продавчиня",
+              "ім. ч./ж. р.",
+              "/depenˈdjente/",
+              "Se necesita dependienta con idiomas."
+            ],
+            [
+              "la basílica",
+              "базиліка",
+              "ім. ж. р.",
+              "/baˈsilika/",
+              "La Basílica del Pilar es el símbolo de Zaragoza."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Орфографія в дії: «el tique» та «se prohíbe»",
+        "body": "В Іспанії для касового чека щодня вживають <code>el tique</code> (також часто пишуть <code>ticket</code>). А в <code>se prohíbe</code> не забудьте німу <code>h</code> і тильду над <code>í</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Прогулянка Сарагосою — вивіски, Базиліка Ель-Пілар і квартал El Tubo",
+      "notes": [
+        "Олег уперше в Сарагосі й прогулюється центром разом із місцевою подругою Беатріс. Вони читають справжні вивіски на вітринах, заходять до Базиліки Ель-Пілар та обговорюють традиції Арагону. Простежте за кожним узгодженням <code>se</code> в однині та множині!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Oleh",
+          "target": "¡Qué bonita es la Plaza del Pilar, Beatriz! Oye, ¿se puede entrar gratis a la Basílica del Pilar?",
+          "translation": "Яка гарна площа Ель-Пілар, Беатріс! Слухай, до Базиліки Ель-Пілар можна зайти безкоштовно?",
+          "note": "Безособове <code>¿se puede entrar…?</code> (завжди однина + інфінітив)."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Sí, la entrada a la basílica es gratuita, pero para subir a la torre en ascensor se compran entradas en la puerta de al lado.",
+          "translation": "Так, вхід до базиліки безкоштовний, але щоб піднятися на вежу ліфтом, квитки купуються біля сусідніх дверей.",
+          "note": "Пасивне <code>se</code> у МНОЖИНІ: <code>se compran entradas</code>!"
+        },
+        {
+          "speaker": "Oleh",
+          "target": "Mira ese cartel en la entrada: pone «Se ruega silencio» y «No se permiten fotos con flash». Qué claro está todo.",
+          "translation": "Подивися на ту табличку при вході: там написано «Прохання дотримуватися тиші» і «Фото зі спалахом заборонені». Як усе зрозуміло.",
+          "note": "Контраст чисел: <code>Se ruega silencio</code> (одн.) vs <code>No se permiten fotos</code> (мн.) + <code>pone</code>!"
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Claro. Y después de la visita, ¿dónde te apetece comer? Aquí en Zaragoza se tapea genial por la zona del Tubo.",
+          "translation": "Звісно. А після огляду де тобі хочеться пообідати? Тут у Сарагосі чудово їдять тапас у районі Ель-Тубо.",
+          "note": "Безособове <code>se tapea</code> (від іспанського дієслова <code>tapear</code> — ходити по тапас!)."
+        },
+        {
+          "speaker": "Oleh",
+          "target": "¡Me encanta la idea! Por cierto, mira ese edificio antiguo junto al Ebro: pone «Se alquila piso» en el tercero y «Se venden plazas de garaje» abajo.",
+          "translation": "Мені подобається ідея! До речі, подивися на ту старовинну будівлю біля Ебро: на третьому поверсі написано «Здається квартира», а внизу — «Продаються паркомісця».",
+          "note": "Класична пара вивісок: <code>Se alquila piso</code> (одн.) vs <code>Se venden plazas</code> (мн.)."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Sí, en esta zona se vive muy bien; además, casi todo está cerca y se va a pie a cualquier sitio.",
+          "translation": "Так, у цьому районі дуже добре живеться; до того ж майже все поруч і всюди ходять пішки.",
+          "note": "Безособові <code>se vive</code> і <code>se va</code> (завжди однина)."
+        },
+        {
+          "speaker": "Oleh",
+          "target": "Oye, en esta pastelería pone «Se elaboran adoquines del Pilar». ¿Cómo se come un «adoquín»? ¡Suena a piedra de la calle!",
+          "translation": "Слухай, у цій кондитерській написано «Виготовляються «адокінес дель Пілар». Як їдять «бруківку»? Звучить як вуличний камінь!",
+          "note": "<code>Se elaboran adoquines</code> (мн.) + <code>¿Cómo se come…?</code> (одн.)."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "¡Jaja, no te asustes! Son caramelos tradicionales gigantes de Zaragoza; normalmente se parten en trocitos. ¿Entramos a comprar unos para tu familia?",
+          "translation": "Ха-ха, не лякайся! Це традиційні гігантські карамельки Сарагоси; зазвичай їх розбивають на шматочки. Зайдемо купити трохи для твоєї родини?",
+          "note": "<code>se parten</code> (мн., бо <code>caramelos</code>)."
+        },
+        {
+          "speaker": "Oleh",
+          "target": "¡Sí! Mira, en la puerta pone «Se aceptan tarjetas» y «Se admiten mascotas». ¡Qué simpática es Zaragoza!",
+          "translation": "Так! Дивись, на дверях написано «Приймаються картки» і «Допускаються домашні тварини». Яка привітна Сарагоса!",
+          "note": "Дві вивіски у множині: <code>Se aceptan tarjetas</code>, <code>Se admiten mascotas</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Сарагоса: Ель-Пілар, Ель-Тубо та «бруківка-карамелька»",
+        "body": "Сарагоса — столиця Арагону на березі найбільшої річки Іспанії Ебро. Її серце — велична <code>Basílica del Pilar</code> із фресками Франсіско Гої, лабіринт вуличок із тапас-барами <code>El Tubo</code> та кумедний сувенір — <code>adoquines del Pilar</code> (гігантські карамельні цукерки у формі бруківки, загорнуті в обгортки з арагонськими частівками <em>jotas</em>)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "se habla español",
+      "se cena tarde",
+      "¿cómo se dice…?",
+      "¿se puede pagar…?",
+      "se alquila piso",
+      "se venden entradas",
+      "se prohíbe fumar",
+      "se ruega silencio",
+      "se aceptan tarjetas",
+      "no se admiten devoluciones",
+      "se buscan camareros",
+      "en el cartel pone"
+    ],
+    "gaps": [
+      {
+        "prompt": "En esta librería del centro ___ libros en español, inglés y francés. (vender)",
+        "solution": "se venden",
+        "accepted": [
+          "se venden"
+        ],
+        "hint": "Іменник <code>libros</code> стоїть у МНОЖИНІ → пасивне <code>se</code> + 3-тя особа множини!",
+        "explanation": "Дієслово узгоджується з множиною <code>libros</code>: <code>se venden libros</code>."
+      },
+      {
+        "prompt": "En el cartel del balcón pone: «___ piso de dos habitaciones cerca del río Ebro.» (alquilar)",
+        "solution": "Se alquila",
+        "accepted": [
+          "Se alquila",
+          "se alquila"
+        ],
+        "hint": "Іменник <code>piso</code> в ОДНИНІ → пасивне <code>se</code> + 3-тя особа однини!",
+        "explanation": "Узгодження з одниною <code>piso</code>: <code>Se alquila piso</code>."
+      },
+      {
+        "prompt": "Perdone, ¿___ pagar con tarjeta en este bar del Tubo? (poder)",
+        "solution": "se puede",
+        "accepted": [
+          "se puede"
+        ],
+        "hint": "Безособове запитання дозволу «чи можна…?»: <code>se</code> + однина від <code>poder</code>.",
+        "explanation": "Перед інфінітивом (<code>pagar</code>) безособове <code>se</code> завжди в однині: <code>¿se puede pagar?</code>"
+      },
+      {
+        "prompt": "En España normalmente ___ entre las nueve y las diez de la noche. (cenar)",
+        "solution": "se cena",
+        "accepted": [
+          "se cena"
+        ],
+        "hint": "Безособовий опис звичаю (завжди 3-тя особа однини!).",
+        "explanation": "Загальний звичай без підмета: <code>se cena</code> («вечеряють»)."
+      },
+      {
+        "prompt": "Lo siento, señora, en época de rebajas no ___ devoluciones sin tique. (admitir)",
+        "solution": "se admiten",
+        "accepted": [
+          "se admiten"
+        ],
+        "hint": "Іменник <code>devoluciones</code> у МНОЖИНІ → <code>se</code> + 3-тя особа множини від <code>admitir</code>!",
+        "explanation": "Узгодження з множиною <code>devoluciones</code>: <code>no se admiten devoluciones</code>."
+      },
+      {
+        "prompt": "En el interior de la Basílica del Pilar ___ guardar silencio y no hacer fotos con flash. (rogar)",
+        "solution": "se ruega",
+        "accepted": [
+          "se ruega"
+        ],
+        "hint": "Класична офіційна формула вивісок від <code>rogar (o → ue)</code> в однині.",
+        "explanation": "Перед інфінітивом <code>guardar</code> вживаємо однину <code>se ruega</code> («просять / прохання»)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "В Іспанії зазвичай вечеряють пізно.",
+        "solution": "En España normalmente se cena tarde.",
+        "accepted": [
+          "En España normalmente se cena tarde.",
+          "En España se cena tarde normalmente.",
+          "Normalmente en España se cena tarde."
+        ],
+        "hint": "Безособове <code>se cena</code> (3-тя особа однини).",
+        "explanation": "Загальний звичай у країні передається безособовим <code>se</code> в однині: <code>se cena tarde</code>."
+      },
+      {
+        "prompt": "Як це слово пишеться іспанською?",
+        "solution": "¿Cómo se escribe esta palabra en español?",
+        "accepted": [
+          "¿Cómo se escribe esta palabra en español?",
+          "¿Cómo se escribe esa palabra en español?"
+        ],
+        "hint": "Стандартна формула <code>¿Cómo se escribe…?</code>",
+        "explanation": "Узгодження з одниною <code>esta palabra</code>: <code>¿Cómo se escribe esta palabra en español?</code>"
+      },
+      {
+        "prompt": "Тут можна розрахуватися карткою?",
+        "solution": "¿Se puede pagar con tarjeta aquí?",
+        "accepted": [
+          "¿Se puede pagar con tarjeta aquí?",
+          "¿Aquí se puede pagar con tarjeta?"
+        ],
+        "hint": "Універсальне запитання <code>¿Se puede pagar con tarjeta…?</code>",
+        "explanation": "Безособове <code>se puede + infinitivo</code> — найкраща формула для запитання про правила."
+      },
+      {
+        "prompt": "Здається квартира в центрі й продаються квитки в касі.",
+        "solution": "Se alquila piso en el centro y se venden entradas en la taquilla.",
+        "accepted": [
+          "Se alquila piso en el centro y se venden entradas en la taquilla.",
+          "Se alquila un piso en el centro y se venden entradas en la taquilla.",
+          "Se alquila piso en el centro y se venden las entradas en la taquilla."
+        ],
+        "hint": "Контраст чисел: <code>Se alquila piso</code> (однина) проти <code>se venden entradas</code> (множина!).",
+        "explanation": "Ідеальна перевірка узгодження: <code>piso → se alquila</code>, <code>entradas → se venden</code>."
+      },
+      {
+        "prompt": "У цьому музеї заборонено палити, і не допускаються домашні тварини.",
+        "solution": "En este museo se prohíbe fumar y no se admiten mascotas.",
+        "accepted": [
+          "En este museo se prohíbe fumar y no se admiten mascotas.",
+          "En este museo está prohibido fumar y no se admiten mascotas.",
+          "En este museo se prohíbe fumar y no se permiten mascotas."
+        ],
+        "hint": "<code>se prohíbe fumar</code> (однина + inf., не забудьте тильду!) і <code>no se admiten mascotas</code> (множина!).",
+        "explanation": "<code>se prohíbe</code> (з тильдою на <code>í</code>!) перед інфінітивом, і <code>se admiten</code> перед множиною <code>mascotas</code>."
+      },
+      {
+        "prompt": "У цій крамниці говорять іспанською та приймають картки.",
+        "solution": "En esta tienda se habla español y se aceptan tarjetas.",
+        "accepted": [
+          "En esta tienda se habla español y se aceptan tarjetas.",
+          "En esta tienda se habla español y se admiten tarjetas."
+        ],
+        "hint": "<code>español</code> (однина) → <code>se habla</code>; <code>tarjetas</code> (множина) → <code>se aceptan</code>!",
+        "explanation": "Узгодження в обох частинах: <code>se habla español</code> (одн.) + <code>se aceptan tarjetas</code> (мн.)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Безособове та пасивне «SE» (однина vs множина)",
+      "items": [
+        {
+          "term": "Безособове se (завжди ОДНИНА!)",
+          "meaning": "En España se cena tarde · Aquí se vive bien · ¿Se puede pasar?"
+        },
+        {
+          "term": "Мовні питання з se",
+          "meaning": "¿Cómo se dice…? · ¿Cómo se escribe…? · ¿Cómo se pronuncia…?"
+        },
+        {
+          "term": "Пасивне se + ОДНИНА",
+          "meaning": "Se habla español · Se alquila piso · Se busca camarero"
+        },
+        {
+          "term": "Пасивне se + МНОЖИНА",
+          "meaning": "Se venden entradas · Se alquilan pisos · Se hablan tres idiomas"
+        },
+        {
+          "term": "se + a + люди (ОДНИНА!)",
+          "meaning": "Aquí se trata muy bien a los clientes (не *se tratan!)"
+        },
+        {
+          "term": "En el cartel pone…",
+          "meaning": "На табличці / вивісці написано… (жива формула Іспанії)"
+        }
+      ]
+    },
+    {
+      "title": "Словник іспанських вивісок і правил",
+      "items": [
+        {
+          "term": "Se prohíbe fumar / comer",
+          "meaning": "Палити / їсти заборонено (тильда на í!)"
+        },
+        {
+          "term": "Se ruega silencio",
+          "meaning": "Прохання дотримуватися тиші"
+        },
+        {
+          "term": "Se aceptan tarjetas",
+          "meaning": "Приймаються банківські картки"
+        },
+        {
+          "term": "No se admiten devoluciones / mascotas",
+          "meaning": "Повернення / тварини не допускаються"
+        },
+        {
+          "term": "Se arreglan zapatos / Se reparan móviles",
+          "meaning": "Ремонт взуття / Ремонт телефонів"
+        },
+        {
+          "term": "el escaparate · el cartel · el tique",
+          "meaning": "вітрина · вивіска/табличка · касовий чек"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть рядок, де УЗГОДЖЕННЯ числа дієслова з <code>se</code> ПРАВИЛЬНЕ в обох оголошеннях:",
+      "options": [
+        "Se vende entradas / Se alquilan piso",
+        "Se venden entradas / Se alquila piso",
+        "Se venden entrada / Se alquila pisos",
+        "Se vende entradas / Se alquila pisos"
+      ],
+      "answer": 1,
+      "why": "У пасивному <code>se</code> дієслово узгоджується з іменником: <code>entradas</code> (мн.) → <code>se venden</code>; <code>piso</code> (одн.) → <code>se alquila</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «En esta agencia de viajes de Zaragoza ___ cuatro idiomas.» (hablar)",
+      "options": [
+        "se habla",
+        "se hablan",
+        "hablan se",
+        "se hablar"
+      ],
+      "answer": 1,
+      "why": "Іменник <code>cuatro idiomas</code> стоїть у множині, тому пасивне <code>se</code> вимагає 3-ї особи множини: <code>se hablan cuatro idiomas</code>."
+    },
+    {
+      "prompt": "Яка табличка про заборону паління написана БЕЗПОМИЛКОВО?",
+      "options": [
+        "Se prohíben fumar.",
+        "Se prohíbe fumar.",
+        "Se prohibe fumando.",
+        "No se prohíbe fumar."
+      ],
+      "answer": 1,
+      "why": "Перед інфінітивом (<code>fumar</code>) дієслово завжди стоїть в однині, а в <code>prohíbe</code> обов’язкова тильда на <code>í</code>."
+    },
+    {
+      "prompt": "Що означає напис на дверях іспанського магазину «No se admiten devoluciones sin tique»?",
+      "options": [
+        "Тут не продають квитки на потяг.",
+        "Повернення товару без чека не приймаються.",
+        "Тут можна повернути товар без чека.",
+        "Магазин зачинено на ремонт."
+      ],
+      "answer": 1,
+      "why": "<code>admitir</code> = «приймати / допускати», <code>devoluciones</code> = «повернення товару», <code>tique</code> = «касовий чек»."
+    },
+    {
+      "prompt": "Як іспанською природно перекласти «На табличці написано, що тут приймають картки»?",
+      "options": [
+        "En el cartel pone que aquí se aceptan tarjetas.",
+        "En el cartel pone que aquí se acepta tarjetas.",
+        "En el cartel está escribiendo que se aceptan tarjetas.",
+        "En el cartel dice que aquí se aceptamos tarjetas."
+      ],
+      "answer": 0,
+      "why": "Іспанська формула цитування вивісок — <code>En el cartel pone…</code>, а з множиною <code>tarjetas</code> вживаємо <code>se aceptan</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «En este restaurante familiar ___ muy bien a todos los clientes.» (tratar)",
+      "options": [
+        "se tratan",
+        "se trata",
+        "tratan se",
+        "se tratamos"
+      ],
+      "answer": 1,
+      "why": "Коли після <code>se</code> йдуть люди з прийменником <code>a</code> (<code>a todos los clientes</code>), конструкція безособова — дієслово ЗАВЖДИ в однині: <code>se trata</code>!"
+    }
+  ],
+  "mission": {
+    "title": "Прогулянка Сарагосою очима мандрівника: огляд правил і вивісок",
+    "prompt": "<p>Складіть невеликий путівник для друга, який уперше їде до Сарагоси (8–10 речень), активно використовуючи безособове й пасивне <code>se</code>:</p><ol><li><strong>Звичаї та побут (3 речення, безособове <code>se</code>):</strong> розкажіть, о котрій годині в Іспанії обідають/вечеряють (<code>se come / se cena</code>), як пересуваються містом (<code>se va a pie</code>) і де чудово проводять вечір (<code>se tapea / se vive</code>).</li><li><strong>Вивіски в місті (3 речення, пасивне <code>se</code> — ОДНИНА vs МНОЖИНА):</strong> опишіть, що ви побачили на вітринах і балконах, використавши <code>En el cartel pone…</code>, щонайменше 2 форми в однині (<code>se alquila…, se habla…, se vende…</code>) і 2 у множині (<code>se venden…, se aceptan…, se buscan…</code>).</li><li><strong>Правила музею або собору (2–3 речення):</strong> поясніть, що дозволено й заборонено всередині (<code>¿Se puede…?</code>, <code>Se ruega…</code>, <code>Se prohíbe…</code>, <code>No se permiten / admiten…</code>).</li></ol>",
+    "criteria": [
+      "Правильно вжито безособове se (3-тя ос. однини) для звичаїв, пересування та запитань ¿Se puede…?",
+      "Чітко дотримано узгодження числа в пасивному se: щонайменше 2 приклади в однині та 2 приклади в множині.",
+      "Використано щонайменше 3 автентичні формули вивісок (se prohíbe, se ruega, se aceptan, no se admiten, se alquila, se venden) і вираз «En el cartel / escaparate pone…».",
+      "Усі орфографічні деталі точні (тильда в se prohíbe, дієслово в однині перед інфінітивом)."
+    ]
+  }
+}

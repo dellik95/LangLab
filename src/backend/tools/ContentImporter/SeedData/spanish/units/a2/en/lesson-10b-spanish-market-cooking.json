@@ -1,0 +1,658 @@
+{
+  "place": "Córdoba, España",
+  "heroImage": "/images/cities/cordoba.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 60,
+  "objectives": [
+    "Shop confidently at a traditional Spanish <code>mercado municipal</code> using authentic weights (<code>un cuarto de kilo</code>, <code>medio kilo</code>, <code>cien gramos</code>) and freshness terms (<code>maduro</code>, <code>de temporada</code>).",
+    "Follow Spanish queue etiquette (<code>¿Quién da la vez?</code>, <code>ponerse en la cola</code>) and respond smoothly to vendor prompts (<code>¿Qué le pongo?</code>, <code>Póngame…</code>, <code>¿Algo más?</code>).",
+    "Explain how iconic Spanish dishes (<code>tortilla de patatas</code>, <code>gazpacho</code>, <code>paella</code>) are made using impersonal <code>se</code> (<code>Se pelan las patatas</code>, <code>Se añade aceite</code>).",
+    "Use essential cooking verbs (<code>pelar</code>, <code>cortar</code>, <code>freír</code>, <code>mezclar</code>, <code>añadir</code>, <code>servir</code>) accurately in step-by-step instructions."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "At the Spanish Market: Weights, Ordering & Impersonal 'se' in Recipes",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-market-spain.webp",
+        "caption": "A traditional Spanish mercado municipal: seasonal produce, market weights, and friendly banter.",
+        "altText": "Vibrant Spanish municipal food market with fresh vegetables and fruit"
+      },
+      "notes": [
+        "At a traditional Spanish <code>mercado municipal</code>, people rarely just say 'I want 250 grams' with <code>quiero</code>—the verb of choice is <code>poner</code>! The stallholder asks <code>¿Qué le pongo?</code> (formal <code>usted</code>) or <code>¿Qué te pongo?</code> (informal <code>tú</code>), and you reply with a polite imperative or question: <code>Póngame medio kilo de tomates, por favor</code> or <code>¿Me pone un cuarto de kilo de jamón?</code>.",
+        "Memorise Spain's everyday weight phrases: <code>cien gramos</code> (100 g), <code>un cuarto de kilo</code> (250 g — literally 'a quarter kilo'), <code>medio kilo</code> (500 g), <code>tres cuartos de kilo</code> (750 g), and <code>un kilo</code> (1 kg). For individual items, simply give the count: <code>Ponme cuatro naranjas</code>.",
+        "To explain how a Spanish dish is prepared, natives rely on <strong>impersonal / passive <code>se</code></strong> in the Present Tense: <code>se + 3rd-person singular</code> for singular or uncountable nouns (<code>Se añade sal</code>, <code>Se sirve frío</code>), and <code>se + 3rd-person plural</code> for plural ingredients (<code>Se pelan las patatas</code>, <code>Se fríen los pimientos</code>).",
+        "Watch stem changes in two key cooking verbs: <code>freír</code> (to fry) → <code>se fríe / se fríen</code> (keep the accent on <code>í</code>!), and <code>servir</code> (to serve) → <code>se sirve / se sirven</code> (<code>e → i</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Situation",
+            "Spanish Formula (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Joining the queue",
+              "Perdone, ¿quién da la vez?",
+              "Excuse me, who is last in line?"
+            ],
+            [
+              "Vendor's prompt",
+              "¿Qué le pongo? / ¿Algo más?",
+              "What can I get you? / Anything else?"
+            ],
+            [
+              "Ordering 250 g",
+              "Póngame un cuarto de kilo de queso.",
+              "Give me a quarter kilo (250 g) of cheese."
+            ],
+            [
+              "Ordering 500 g",
+              "¿Me pone medio kilo de tomates maduros?",
+              "Could I have half a kilo of ripe tomatoes?"
+            ],
+            [
+              "Recipe (singular / mass)",
+              "Se añade aceite de oliva y se sirve frío.",
+              "Olive oil is added and it is served cold."
+            ],
+            [
+              "Recipe (plural)",
+              "Se pelan las patatas y se fríen despacio.",
+              "The potatoes are peeled and fried slowly."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, ¿quién da la vez? — Yo misma, pero ya paso ahora.",
+          "Good morning, who's last in line? — I am, though it's my turn right now.",
+          "",
+          "/ˈbwenos ˈðias ˈkjen ˈda la ˈβeθ ˈʝo ˈmizma ˈpeɾo ˈʝa ˈpaso aˈoɾa/"
+        ],
+        [
+          "Póngame medio kilo de fresas de temporada y cien gramos de aceitunas.",
+          "Give me half a kilo of seasonal strawberries and a hundred grams of olives.",
+          "",
+          "/ˈpoŋɡame ˈmeðjo ˈkilo ðe ˈfɾesas ðe tempoˈɾaða i ˈθjeŋ ˈɡɾamos ðe aθejˈtunas/"
+        ],
+        [
+          "Para el gazpacho se cortan los tomates maduros, se mezclan con pan y aceite y se sirve muy frío.",
+          "For gazpacho, ripe tomatoes are chopped, blended with bread and olive oil, and it is served very cold.",
+          "",
+          "/ˈpaɾa el ɣaθˈpatʃo se ˈkoɾtan los toˈmates maˈðuɾos se ˈmeθklaŋ kom ˈpan i aˈθejte i se ˈsiɾβe ˈmuj ˈfɾio/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "The Sacred Market Rule: '¿Quién da la vez?'",
+        "body": "At Spanish market stalls (<code>puestos</code>), shoppers rarely form a neat single-file line—they cluster around the display. Always ask aloud: <code>¿Quién da la vez?</code> ('Who is last?'). Whoever replies <code>Yo</code> is the person right ahead of you! When someone later asks you, reply <code>Yo doy la vez</code>."
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Cooking Spanish Classics: Tortilla de Patatas, Gazpacho & Paella",
+      "notes": [
+        "Spain's three culinary icons inspire passionate regional pride. <code>La tortilla de patatas</code> (Spanish potato omelette) sparks an eternal national debate: <code>con cebolla</code> (with onion) vs. <code>sin cebolla</code> (without onion), and <code>poco hecha</code> (runny/juicy inside) vs. <code>muy hecha</code> (firmly set).",
+        "In Andalusia—especially Córdoba—summer revolves around chilled tomato soups: <code>el gazpacho</code> (tomatoes, cucumber, pepper, garlic, olive oil, vinegar) and Córdoba's signature <code>salmorejo cordobés</code> (a thicker, velvety purée of ripe tomatoes, bread, garlic, and extra-virgin olive oil, topped with hard-boiled egg and cured ham).",
+        "In Valencia, <code>la paella</code> is cooked in a wide, shallow pan (also called a <code>paella</code>) with short-grain <code>bomba</code> rice, saffron (<code>azafrán</code>), vegetables, and either chicken and rabbit (traditional <code>paella valenciana</code>) or seafood (<code>paella de marisco</code>).",
+        "To lay out recipe steps clearly, pair sequencing connectors (<code>Primero…</code>, <code>Luego / Después…</code>, <code>A continuación…</code>, <code>Por último…</code>) with impersonal <code>se</code> or <code>tú</code> imperatives (<code>Pela las patatas</code>, <code>Corta los tomates</code>, <code>Mézclalo todo</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Cooking Verb",
+            "Impersonal 'se' (sg. / pl.)",
+            "Tú Imperative",
+            "Recipe Example (ES)"
+          ],
+          "rows": [
+            [
+              "pelar (to peel)",
+              "se pela / se pelan",
+              "pela",
+              "Primero se pelan cuatro patatas grandes."
+            ],
+            [
+              "cortar (to chop/slice)",
+              "se corta / se cortan",
+              "corta",
+              "Después se cortan en rodajas finas."
+            ],
+            [
+              "freír (to fry)",
+              "se fríe / se fríen",
+              "fríe",
+              "Se fríen en aceite de oliva a fuego lento."
+            ],
+            [
+              "mezclar (to mix)",
+              "se mezcla / se mezclan",
+              "mezcla",
+              "Se mezcla todo con los huevos batidos."
+            ],
+            [
+              "añadir (to add)",
+              "se añade / se añaden",
+              "añade",
+              "Se añade una pizca de sal al gusto."
+            ],
+            [
+              "servir (to serve)",
+              "se sirve / se sirven",
+              "sirve",
+              "El gazpacho se sirve muy frío en vaso o cuenco."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Primero pela las patatas, córtalas en láminas y fríelas despacio en aceite de oliva.",
+          "First peel the potatoes, slice them thinly, and fry them slowly in olive oil.",
+          "",
+          "/pɾiˈmeɾo ˈpela las paˈtatas ˈkoɾtalas en ˈlaminas i ˈfɾielas desˈpaθjo en aˈθejte ðe oˈliβa/"
+        ],
+        [
+          "Por último, se añade un chorrito de aceite de oliva virgen extra y se sirve enseguida.",
+          "Finally, a drizzle of extra-virgin olive oil is added and it is served right away.",
+          "",
+          "/poɾ ˈultimo se aˈɲaðe un tʃoˈrito ðe aˈθejte ðe oˈliβa ˈβiɾxen ˈekstɾa i se ˈsiɾβe enseˈɣiða/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "The 'Maduro' Trick at the Greengrocer",
+        "body": "Vendors often ask: <code>¿Los quiere para hoy o para dentro de unos días?</code> ('Do you want them for today or for a few days from now?'). For gazpacho tonight, ask for <code>bien maduros</code> ('nice and ripe'); for the weekend, ask for <code>un poco verdes</code> ('slightly underripe')."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Market & Spanish Cooking Essentials",
+      "notes": [
+        "Learn these 15 high-value words to navigate any Spanish market like a local—from Córdoba's <code>Mercado de la Corredera</code> to Barcelona's <code>La Boqueria</code>.",
+        "Pay attention to the expression <code>de temporada</code> (in season) and the written accent on <code>freír</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el mercado municipal",
+              "municipal food market",
+              "noun (m.)",
+              "/meɾˈkaðo muniθiˈpal/",
+              "Los sábados compramos en el mercado municipal."
+            ],
+            [
+              "el puesto",
+              "market stall",
+              "noun (m.)",
+              "/ˈpwesto/",
+              "En este puesto tienen fruta ecológica."
+            ],
+            [
+              "un cuarto de kilo",
+              "quarter kilo (250 g)",
+              "phrase (m.)",
+              "/uŋ ˈkwaɾto ðe ˈkilo/",
+              "Póngame un cuarto de kilo de queso manchego."
+            ],
+            [
+              "medio kilo",
+              "half a kilo (500 g)",
+              "phrase (m.)",
+              "/ˈmeðjo ˈkilo/",
+              "Quiero medio kilo de cerezas."
+            ],
+            [
+              "cien gramos",
+              "one hundred grams",
+              "phrase (m.)",
+              "/ˈθjeŋ ˈɡɾamos/",
+              "¿Me pone cien gramos de jamón ibérico?"
+            ],
+            [
+              "maduro / -a",
+              "ripe",
+              "adjective",
+              "/maˈðuɾo/",
+              "Estos tomates están muy maduros."
+            ],
+            [
+              "de temporada",
+              "in season, seasonal",
+              "phrase",
+              "/de tempoˈɾaða/",
+              "Siempre elegimos verdura de temporada."
+            ],
+            [
+              "la cola / dar la vez",
+              "queue / to be last in line",
+              "noun (f.) / phrase",
+              "/ˈkola/ · /ˈdaɾ la ˈβeθ/",
+              "Me pongo en la cola y pregunto quién da la vez."
+            ],
+            [
+              "pelar",
+              "to peel",
+              "verb",
+              "/peˈlaɾ/",
+              "Hay que pelar las patatas y los ajos."
+            ],
+            [
+              "cortar",
+              "to cut, chop",
+              "verb",
+              "/koɾˈtaɾ/",
+              "Corta la cebolla en trozos pequeños."
+            ],
+            [
+              "freír",
+              "to fry",
+              "verb",
+              "/fɾeˈiɾ/",
+              "Freímos las patatas en aceite de oliva."
+            ],
+            [
+              "mezclar",
+              "to mix",
+              "verb",
+              "/meθˈklaɾ/",
+              "Mezcla bien los huevos con las patatas."
+            ],
+            [
+              "añadir",
+              "to add (an ingredient)",
+              "verb",
+              "/aɲaˈðiɾ/",
+              "Añadimos un poco de sal y vinagre."
+            ],
+            [
+              "servir (i)",
+              "to serve",
+              "verb",
+              "/seɾˈβiɾ/",
+              "El salmorejo se sirve frío con jamón."
+            ],
+            [
+              "el aceite de oliva",
+              "olive oil",
+              "noun (m.)",
+              "/aˈθejte ðe oˈliβa/",
+              "En Córdoba el aceite de oliva es excelente."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "'Cien' vs. 'Ciento' with Grams",
+        "body": "Right before a noun like <code>gramos</code>, exact 100 is always shortened to <code>cien gramos</code> (never <code>ciento gramos</code>!), whereas 150 grams is <code>ciento cincuenta gramos</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: At a Córdoba Market — Buying Produce for Gazpacho & Tortilla",
+      "notes": [
+        "Antón visits a greengrocer's stall at a Córdoba market in the morning, politely checks the queue, and asks for ripe tomatoes for gazpacho."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Antón",
+          "target": "Buenos días. Perdonen, ¿quién da la vez en este puesto?",
+          "translation": "Good morning. Excuse me, who is last in line at this stall?",
+          "note": "The essential Spanish market line: <code>¿quién da la vez?</code>."
+        },
+        {
+          "speaker": "Señora",
+          "target": "Yo misma, hijo, ponte detrás de mí.",
+          "translation": "I am, dear, go right after me.",
+          "note": "Warm Andalusian affectionate address <code>hijo / hija</code> from older locals."
+        },
+        {
+          "speaker": "Frutero",
+          "target": "¡Siguiente! Buenos días, caballero, ¿qué le pongo hoy?",
+          "translation": "Next! Good morning, sir, what can I get you today?",
+          "note": "Classic vendor greeting <code>¿qué le pongo?</code>."
+        },
+        {
+          "speaker": "Antón",
+          "target": "Hola, buenos días. Quiero hacer gazpacho y tortilla de patatas. ¿Tiene tomates bien maduros?",
+          "translation": "Hello, good morning. I want to make gazpacho and potato omelette. Do you have nice ripe tomatoes?",
+          "note": "<code>tomates bien maduros</code> — ideal for cold soups."
+        },
+        {
+          "speaker": "Frutero",
+          "target": "¡Claro! Estos tomates pera son de temporada y tienen un sabor increíble. ¿Cuánto le pongo?",
+          "translation": "Of course! These plum tomatoes are in season and taste incredible. How much shall I weigh out for you?",
+          "note": "<code>tomate pera</code> (plum tomato) is Spain's go-to for gazpacho and salmorejo."
+        },
+        {
+          "speaker": "Antón",
+          "target": "Póngame un kilo de tomates, un pepino, un pimiento verde y medio kilo de patatas.",
+          "translation": "Give me a kilo of tomatoes, a cucumber, a green pepper, and half a kilo of potatoes.",
+          "note": "Polite imperative <code>Póngame</code> + <code>medio kilo</code>."
+        },
+        {
+          "speaker": "Frutero",
+          "target": "Muy bien. ¿Para la tortilla la haces con cebolla o sin cebolla?",
+          "translation": "Very good. Do you make your tortilla with onion or without onion?",
+          "note": "Spain's eternal culinary debate: <code>con cebolla o sin cebolla</code>!"
+        },
+        {
+          "speaker": "Antón",
+          "target": "¡Siempre con cebolla! Póngame también un cuarto de kilo de cebollas dulces.",
+          "translation": "Always with onion! Give me a quarter kilo of sweet onions as well.",
+          "note": "<code>un cuarto de kilo</code> = 250 grams."
+        },
+        {
+          "speaker": "Frutero",
+          "target": "Así me gusta. Recuerda: primero se pelan y se fríen despacio las patatas con la cebolla, y el gazpacho se sirve bien fresquito. ¿Algo más?",
+          "translation": "That's the way I like it. Remember: first the potatoes and onion are peeled and fried slowly, and gazpacho is served nice and chilled. Anything else?",
+          "note": "Impersonal <code>se pelan</code>, <code>se fríen</code>, <code>se sirve</code> + <code>¿Algo más?</code>."
+        },
+        {
+          "speaker": "Antón",
+          "target": "Nada más, gracias. ¿Cuánto es todo?",
+          "translation": "Nothing else, thank you. How much is everything?",
+          "note": "Natural closing line: <code>Nada más, gracias. ¿Cuánto es todo?</code>"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Córdoba: Capital of Salmorejo & Olive Oil",
+        "body": "Córdoba sits in the heart of Andalusia, the world's largest olive-oil-producing region. Be sure to try <code>salmorejo cordobés</code>: unlike <code>gazpacho</code>, it skips cucumber and pepper in favour of extra bread and olive oil, finished with diced <code>jamón serrano</code> and hard-boiled egg."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "un cuarto de kilo",
+      "medio kilo",
+      "cien gramos",
+      "maduro",
+      "de temporada",
+      "¿qué le pongo?",
+      "¿algo más?",
+      "¿quién da la vez?",
+      "pelar",
+      "cortar",
+      "freír",
+      "añadir"
+    ],
+    "gaps": [
+      {
+        "prompt": "Al llegar al puesto del mercado, siempre preguntamos: «Perdone, ¿quién da ___?»",
+        "solution": "la vez",
+        "accepted": [
+          "la vez"
+        ],
+        "hint": "Fixed Spanish market phrase meaning 'who is last in line?'.",
+        "explanation": "<code>¿quién da la vez?</code> literally means 'who gives the turn?'."
+      },
+      {
+        "prompt": "___ medio kilo de naranjas y un pepino, por favor. (poner, usted imperative + me)",
+        "solution": "Póngame",
+        "accepted": [
+          "Póngame"
+        ],
+        "hint": "Polite <code>usted</code> imperative of <code>poner</code> (<code>ponga</code>) + attached <code>me</code> with an accent!",
+        "explanation": "<code>ponga + me = Póngame</code> (the written accent preserves stress on the first syllable)."
+      },
+      {
+        "prompt": "Para dos personas solo necesito ___ de kilo de queso (250 g).",
+        "solution": "un cuarto",
+        "accepted": [
+          "un cuarto"
+        ],
+        "hint": "How do you say 'a quarter kilo' in Spanish?",
+        "explanation": "250 grams at a Spanish market is normally ordered as <code>un cuarto de kilo</code>."
+      },
+      {
+        "prompt": "Primero se ___ las patatas y se cortan en rodajas finas. (pelar, impersonal se)",
+        "solution": "pelan",
+        "accepted": [
+          "pelan"
+        ],
+        "hint": "<code>las patatas</code> is plural → 3rd-person plural Present Tense.",
+        "explanation": "With impersonal/passive <code>se</code>, the verb agrees with plural <code>las patatas</code>: <code>se pelan</code>."
+      },
+      {
+        "prompt": "En abril las fresas están riquísimas porque son ___. (in season)",
+        "solution": "de temporada",
+        "accepted": [
+          "de temporada"
+        ],
+        "hint": "Two-word expression meaning 'seasonal / in season'.",
+        "explanation": "Seasonal produce is called <code>de temporada</code>."
+      },
+      {
+        "prompt": "El salmorejo cordobés se ___ muy frío con jamón y huevo duro. (servir, impersonal se)",
+        "solution": "sirve",
+        "accepted": [
+          "sirve"
+        ],
+        "hint": "<code>servir</code> has an <code>e → i</code> stem change; <code>el salmorejo</code> is singular.",
+        "explanation": "3rd-person singular of <code>servir</code> is <code>sirve</code>: <code>se sirve muy frío</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Excuse me, who is last in line at this stall?",
+        "solution": "Perdone, ¿quién da la vez en este puesto?",
+        "accepted": [
+          "Perdone, ¿quién da la vez en este puesto?",
+          "Perdona, ¿quién da la vez en este puesto?"
+        ],
+        "hint": "Use <code>¿quién da la vez?</code> and <code>en este puesto</code>.",
+        "explanation": "<code>Perdone, ¿quién da la vez en este puesto?</code>"
+      },
+      {
+        "prompt": "Give me half a kilo of ripe tomatoes, please.",
+        "solution": "Póngame medio kilo de tomates maduros, por favor.",
+        "accepted": [
+          "Póngame medio kilo de tomates maduros, por favor."
+        ],
+        "hint": "<code>Póngame</code> + <code>medio kilo de tomates maduros</code>.",
+        "explanation": "<code>Póngame medio kilo de tomates maduros, por favor.</code>"
+      },
+      {
+        "prompt": "What can I get you today? We have seasonal strawberries.",
+        "solution": "¿Qué le pongo hoy? Tenemos fresas de temporada.",
+        "accepted": [
+          "¿Qué le pongo hoy? Tenemos fresas de temporada."
+        ],
+        "hint": "<code>¿Qué le pongo hoy?</code> + <code>fresas de temporada</code>.",
+        "explanation": "<code>¿Qué le pongo hoy? Tenemos fresas de temporada.</code>"
+      },
+      {
+        "prompt": "First the potatoes for the tortilla are peeled and sliced.",
+        "solution": "Primero se pelan y se cortan las patatas para la tortilla.",
+        "accepted": [
+          "Primero se pelan y se cortan las patatas para la tortilla."
+        ],
+        "hint": "Plural impersonal <code>se</code>: <code>se pelan y se cortan las patatas</code>.",
+        "explanation": "<code>Primero se pelan y se cortan las patatas para la tortilla.</code>"
+      },
+      {
+        "prompt": "Add a little olive oil and mix it all well.",
+        "solution": "Añade un poco de aceite de oliva y mézclalo todo bien.",
+        "accepted": [
+          "Añade un poco de aceite de oliva y mézclalo todo bien.",
+          "Añade un poco de aceite de oliva y mezcla todo bien."
+        ],
+        "hint": "<code>tú</code> imperative: <code>añade</code> and <code>mézclalo</code>.",
+        "explanation": "<code>Añade un poco de aceite de oliva y mézclalo todo bien.</code>"
+      },
+      {
+        "prompt": "Gazpacho is served very cold in summer.",
+        "solution": "El gazpacho se sirve muy frío en verano.",
+        "accepted": [
+          "El gazpacho se sirve muy frío en verano.",
+          "En verano el gazpacho se sirve muy frío."
+        ],
+        "hint": "<code>se sirve</code> + <code>muy frío en verano</code>.",
+        "explanation": "<code>El gazpacho se sirve muy frío en verano.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "At a Spanish Mercado Municipal",
+      "items": [
+        {
+          "term": "¿Quién da la vez? / Ponerse en la cola",
+          "meaning": "Who's last in line? / To join the queue"
+        },
+        {
+          "term": "¿Qué le pongo? / ¿Algo más?",
+          "meaning": "What can I get you? / Anything else?"
+        },
+        {
+          "term": "Póngame… / ¿Me pone…?",
+          "meaning": "Give me… / Could I have…?"
+        },
+        {
+          "term": "cien gramos · un cuarto de kilo · medio kilo",
+          "meaning": "100 g · 250 g · 500 g"
+        },
+        {
+          "term": "maduro / un poco verde",
+          "meaning": "ripe / slightly underripe"
+        },
+        {
+          "term": "de temporada · el puesto",
+          "meaning": "seasonal (in season) · market stall"
+        }
+      ]
+    },
+    {
+      "title": "Cooking & Impersonal 'se'",
+      "items": [
+        {
+          "term": "pelar · cortar · freír (fríe / fríen)",
+          "meaning": "to peel · to chop/slice · to fry"
+        },
+        {
+          "term": "mezclar · añadir · servir (sirve / sirven)",
+          "meaning": "to mix · to add · to serve"
+        },
+        {
+          "term": "Se pelan las patatas (pl.)",
+          "meaning": "The potatoes are peeled (plural agreement)"
+        },
+        {
+          "term": "Se añade sal y se sirve frío (sg.)",
+          "meaning": "Salt is added and it is served cold"
+        },
+        {
+          "term": "tortilla de patatas (con / sin cebolla)",
+          "meaning": "Spanish potato omelette (with / without onion)"
+        },
+        {
+          "term": "gazpacho · salmorejo · paella",
+          "meaning": "gazpacho · Córdoba salmorejo · paella"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "You arrive at a market stall in Córdoba where shoppers are gathered around the counter. What should you ask?",
+      "options": [
+        "¿Cuánto cuesta la cola?",
+        "¿Dónde está el ticket?",
+        "¿Quién da la vez?",
+        "¿Qué me pone?"
+      ],
+      "answer": 2,
+      "why": "The standard Spanish phrase to find out who is last in line at a market stall is <code>¿Quién da la vez?</code>."
+    },
+    {
+      "prompt": "How many grams of cheese will you get if you ask for 'un cuarto de kilo de queso'?",
+      "options": [
+        "250 grams",
+        "400 grams",
+        "500 grams",
+        "100 grams"
+      ],
+      "answer": 0,
+      "why": "<code>un cuarto de kilo</code> is a quarter of a kilogram, i.e. 250 grams."
+    },
+    {
+      "prompt": "Fill in the blank in a tortilla recipe: 'Primero se pelan las patatas y después se ___ en aceite de oliva.'",
+      "options": [
+        "fríe",
+        "fríen",
+        "freímos",
+        "frío"
+      ],
+      "answer": 1,
+      "why": "Plural subject <code>las patatas</code> takes the 3rd-person plural of <code>freír</code>: <code>se fríen</code>."
+    },
+    {
+      "prompt": "Choose the grammatically CORRECT market order:",
+      "options": [
+        "Ponga me ciento gramos de jamón.",
+        "Ponme ciento gramos de jamón.",
+        "Póngame ciento de jamón.",
+        "Póngame cien gramos de jamón, por favor."
+      ],
+      "answer": 3,
+      "why": "The attached imperative is <code>Póngame</code> (with an accent), and exact 100 before <code>gramos</code> is always <code>cien</code>."
+    },
+    {
+      "prompt": "What does the vendor mean by 'Estos melocotones son de temporada y están muy maduros'?",
+      "options": [
+        "These peaches are in season and very ripe.",
+        "These peaches are imported and still green.",
+        "These peaches are discounted and from yesterday.",
+        "These peaches are frozen and sweet."
+      ],
+      "answer": 0,
+      "why": "<code>de temporada</code> = in season; <code>maduros</code> = ripe."
+    },
+    {
+      "prompt": "Fill in the blanks: 'Por último, se ___ un poco de vinagre y el gazpacho se ___ frío.'",
+      "options": [
+        "añaden / sirven",
+        "añada / sirva",
+        "añade / sirve",
+        "añado / sirvo"
+      ],
+      "answer": 2,
+      "why": "Both nouns are singular (<code>un poco de vinagre</code> and <code>el gazpacho</code>), so impersonal <code>se</code> uses 3rd-person singular: <code>se añade</code> and <code>se sirve</code>."
+    }
+  ],
+  "mission": {
+    "title": "Córdoba Market Shopping & Mini-Recipe",
+    "prompt": "<p>Write a short culinary plan (8–10 sentences) for cooking a Spanish dinner and read it aloud:</p><ol><li><strong>At the market (4–5 sentences):</strong> ask who is last in line (<code>¿Quién da la vez?</code>) and order 4 ingredients with exact weights (<code>un cuarto de kilo</code>, <code>medio kilo</code>, <code>cien gramos</code>) and freshness terms (<code>maduro</code>, <code>de temporada</code>) using <code>Póngame…</code>.</li><li><strong>Cooking steps (4–5 sentences):</strong> explain step by step how <code>tortilla de patatas</code>, <code>gazpacho</code>, or <code>paella</code> is made using connectors (<code>Primero</code>, <code>Después</code>, <code>Por último</code>), impersonal <code>se</code>, and at least 4 cooking verbs (<code>pelar, cortar, freír, mezclar, añadir, servir</code>).</li></ol>",
+    "criteria": [
+      "Includes market etiquette ('¿Quién da la vez?', 'Póngame…') and at least three distinct weight phrases.",
+      "Correctly agrees impersonal 'se' in both singular (se añade / se sirve) and plural (se pelan / se fríen).",
+      "Uses at least 4 cooking verbs and sequence connectors (Primero, Luego, Por último).",
+      "Incorporates natural freshness adjectives ('maduro', 'de temporada') and accurate 'cien gramos'."
+    ]
+  }
+}

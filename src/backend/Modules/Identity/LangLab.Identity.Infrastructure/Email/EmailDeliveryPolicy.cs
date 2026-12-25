@@ -9,5 +9,4 @@ internal static class EmailDeliveryPolicy
     internal const string MessageIdDomain = "mail.langlab";
     internal static readonly TimeSpan LeaseDuration = TimeSpan.FromMinutes(5);
     internal static readonly TimeSpan SendTimeout = TimeSpan.FromMinutes(2);
-    internal static readonly TimeSpan ReminderLifetime = TimeSpan.FromHours(1);
 }

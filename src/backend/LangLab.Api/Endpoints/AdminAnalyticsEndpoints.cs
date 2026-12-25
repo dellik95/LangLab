@@ -1,5 +1,5 @@
 using LangLab.Api.Analytics;
-using LangLab.Api.Constants;
+using LangLab.BuildingBlocks.Presentation.Constants;
 using LangLab.Identity.Contracts;
 
 namespace LangLab.Api.Endpoints;

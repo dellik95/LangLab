@@ -31,9 +31,13 @@ public sealed partial class ModularMonolithArchitectureTests
             foreach (var target in declared.Union(compiled))
                 Assert.True(AllowedReference(name, target), $"{name} -> {target}");
 
-            if (name.EndsWith(".Infrastructure", StringComparison.Ordinal)) continue;
-            string[] adapters = ["Microsoft.EntityFrameworkCore", "StackExchange.Redis", "Microsoft.Data.SqlClient",
-                "Azure.", "Google.", "Microsoft.AspNetCore", "Microsoft.Extensions.Caching", "MailKit", "Hangfire"];
+            if (name.EndsWith(".Infrastructure", StringComparison.Ordinal) ||
+                name == "LangLab.BuildingBlocks.Observability") continue;
+            string[] adapters = name.EndsWith(".Application", StringComparison.Ordinal) || name == "LangLab.BuildingBlocks.Presentation"
+                ? ["Microsoft.EntityFrameworkCore", "StackExchange.Redis", "Microsoft.Data.SqlClient",
+                    "Azure.", "Google.", "Microsoft.Extensions.Caching", "MailKit", "Hangfire"]
+                : ["Microsoft.EntityFrameworkCore", "StackExchange.Redis", "Microsoft.Data.SqlClient",
+                    "Azure.", "Google.", "Microsoft.AspNetCore", "Microsoft.Extensions.Caching", "MailKit", "Hangfire"];
             foreach (var package in project.Descendants("PackageReference").Select(x => (string)x.Attribute("Include")!))
                 Assert.DoesNotContain(adapters, prefix => package.StartsWith(prefix, StringComparison.Ordinal));
         }
@@ -42,8 +46,13 @@ public sealed partial class ModularMonolithArchitectureTests
     [Fact]
     public void Endpoints_consume_typed_settings_instead_of_reading_configuration()
     {
-        var endpoints = Path.Combine(Path.GetDirectoryName(FindModulesDirectory())!, "LangLab.Api", "Endpoints");
-        foreach (var path in Directory.EnumerateFiles(endpoints, "*.cs", SearchOption.AllDirectories))
+        var modules = FindModulesDirectory();
+        var hostEndpoints = Path.Combine(Path.GetDirectoryName(modules)!, "LangLab.Api", "Endpoints");
+        var endpointFiles = Directory.EnumerateFiles(hostEndpoints, "*.cs", SearchOption.AllDirectories)
+            .Concat(EnumerateModuleSourceFiles(modules)
+                .Where(f => Path.GetFileName(f).Contains("Endpoint", StringComparison.Ordinal)));
+
+        foreach (var path in endpointFiles)
         {
             var source = File.ReadAllText(path);
             Assert.DoesNotContain("IConfiguration", source);
@@ -91,17 +100,26 @@ public sealed partial class ModularMonolithArchitectureTests
             return layer switch
             {
                 "Domain" or "Contracts" => dependency == Shared && destination == "Domain",
-                "Application" => destination is "Domain" or "Contracts" || dependency == Shared && destination == "Application",
+                "Observability" => false,
+                "Presentation" => dependency == Shared && destination is "Domain" or "Application",
+                "Application" => destination is "Domain" or "Contracts" ||
+                    dependency == Shared && destination is "Application" or "Presentation",
                 "Infrastructure" => destination is "Domain" or "Contracts" or "Application" ||
-                    dependency == Shared && destination == "Infrastructure",
+                    dependency == Shared && destination is "Infrastructure" or "Presentation",
                 _ => false
             };
 
         if (destination != "Contracts" || layer is not ("Application" or "Infrastructure")) return false;
         return (owner, dependency) switch
         {
-            ("Ai", "Content" or "Identity" or "Billing") => true,
-            ("Content", "Ai" or "Identity") => true,
+            ("Ai", "Content" or "Identity" or "Billing" or "Knowledge" or "Placement" or "Translation") => true,
+            ("Knowledge", "Ai" or "Content" or "Identity") => true,
+            ("Placement", "Content" or "Identity") => true,
+            ("Translation", "Ai" or "Billing" or "Content" or "Identity") => true,
+            ("Content", "Ai" or "Identity" or "Speech" or "Translation") => true,
+            ("Speech", "Content" or "Identity") => true,
+            ("Community", "Content" or "Identity") => true,
+            ("Notifications", "Identity") => true,
             ("Billing", "Identity") => true,
             ("Identity", "Content" or "Billing") => true,
             _ => false
@@ -114,6 +132,9 @@ public sealed partial class ModularMonolithArchitectureTests
     [InlineData("LangLab.BuildingBlocks.Infrastructure", "LangLab.Ai.Contracts")]
     [InlineData("LangLab.Content.Infrastructure", "LangLab.Billing.Contracts")]
     [InlineData("LangLab.Ai.Infrastructure", "LangLab.Content.Domain")]
+    [InlineData("LangLab.Speech.Infrastructure", "LangLab.Billing.Contracts")]
+    [InlineData("LangLab.Notifications.Infrastructure", "LangLab.Content.Contracts")]
+    [InlineData("LangLab.Community.Application", "LangLab.Ai.Contracts")]
     public void New_internal_or_unapproved_dependencies_are_rejected(string source, string target) =>
         Assert.False(AllowedReference(source, target));
 

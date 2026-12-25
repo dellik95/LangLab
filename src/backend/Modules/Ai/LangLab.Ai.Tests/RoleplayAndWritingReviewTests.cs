@@ -1,11 +1,11 @@
 using LangLab.Billing.Contracts;
-using LangLab.Ai.Application.Roleplay.Sessions;
-using LangLab.Ai.Application.Roleplay.Summary;
-using LangLab.Ai.Application.Roleplay.Turns;
-using LangLab.Ai.Application.Gateway;
-using LangLab.Ai.Application.Prompts;
-using LangLab.Ai.Application.Safety;
-using LangLab.Ai.Application.Writing;
+using LangLab.Ai.Application.Features.Roleplay.Sessions;
+using LangLab.Ai.Application.Features.Roleplay.Summary;
+using LangLab.Ai.Application.Features.Roleplay.Turns;
+using LangLab.Ai.Application.Features.Gateway;
+using LangLab.Ai.Application.Common.Prompts;
+using LangLab.Ai.Application.Features.Safety;
+using LangLab.Ai.Application.Features.Writing;
 using LangLab.Ai.Contracts;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Infrastructure.Options;
@@ -51,10 +51,10 @@ public sealed class RoleplayAndWritingReviewTests
             DefaultMonthlySpendCapUsd = 5.00m
         };
         var mock = new MockLlmProvider();
-        var aiRepo = new EfAiRepository(db);
-        var tutorRepo = new EfAiTutorRepository(db);
-        var roleplayRepo = new EfRoleplayRepository(db);
-        var writingRepo = new EfWritingReviewRepository(db);
+        var aiRepo = new AiRepository(db);
+        var tutorRepo = new AiTutorRepository(db);
+        var roleplayRepo = new RoleplayRepository(db);
+        var writingRepo = new WritingReviewRepository(db);
 
         var runner = new AgentRunner(new PlanTokenLimits { Pro = 100_000, Ultra = 300_000, Team = 500_000 },
             aiRepo,

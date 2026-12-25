@@ -1,7 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
-using LangLab.Ai.Application.Speaking;
+using LangLab.Ai.Application.Features.Speaking;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Infrastructure.Options;
 using LangLab.BuildingBlocks.Domain.Outcomes;

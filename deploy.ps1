@@ -44,7 +44,7 @@ function Set-DeployVariable([string] $Name, [string] $Value) {
 
 function Resolve-LocalImages {
     $images = @{
-        SQL = 'mcr.microsoft.com/mssql/server:2022-latest'
+        SQL = 'mcr.microsoft.com/mssql/server:2025-latest'
         REDIS = 'redis:7-alpine'
         AZURITE = 'mcr.microsoft.com/azure-storage/azurite:3.35.0'
         MAILPIT = 'axllent/mailpit:latest'

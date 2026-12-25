@@ -2,7 +2,7 @@ using System.IO.Compression;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
-using LangLab.Content.Application.Cms;
+using LangLab.Content.Application.Features.Curriculum.Cms;
 using LangLab.Content.Domain.Authoring;
 
 namespace LangLab.Content.Infrastructure.Ingestion;

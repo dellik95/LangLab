@@ -1,11 +1,11 @@
-using LangLab.Identity.Application.Security.ExternalLogins;
-using LangLab.Identity.Application.Security.Mfa;
+using LangLab.Identity.Application.Features.Security.ExternalLogins;
+using LangLab.Identity.Application.Features.Security.Mfa;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Outcomes;
-using LangLab.Identity.Application.Abstractions;
-using LangLab.Identity.Application.Security;
-using LangLab.Identity.Application.Sessions;
-using LangLab.Identity.Application.SystemOps;
+using LangLab.Identity.Application.Common.Abstractions;
+using LangLab.Identity.Application.Features.Security;
+using LangLab.Identity.Application.Features.Sessions;
+using LangLab.Identity.Application.Features.SystemOps;
 using LangLab.Identity.Domain.Entities;
 using Xunit;
 

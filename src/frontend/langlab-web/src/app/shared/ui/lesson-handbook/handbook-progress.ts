@@ -7,6 +7,7 @@ import {
   type HandbookMission,
   type HandbookPromptExercise,
   type HandbookQuizQuestion,
+  type HandbookTrueFalseItem,
   type LessonProgressChangeEvent,
   type LessonProgressState,
 } from './handbook.models';
@@ -22,6 +23,9 @@ export interface BlockExerciseOffsets {
   readonly gapOffset: number;
   readonly translationOffset: number;
   readonly quizOffset: number;
+  readonly trueFalseOffset: number;
+  readonly categorizeIndex: number;
+  readonly listeningOffset: number;
   readonly reviewListIndex: number;
   readonly missionCriteriaOffset: number;
 }
@@ -49,7 +53,10 @@ export function prepareHandbook(rawHb: HandbookDocument) {
   const allGaps: HandbookPromptExercise[] = [];
   const allTranslations: HandbookPromptExercise[] = [];
   const allQuiz: HandbookQuizQuestion[] = [];
+  const allTrueFalse: HandbookTrueFalseItem[] = [];
+  const allListeningQuestions: HandbookQuizQuestion[] = [];
   const allMissions: HandbookMission[] = [];
+  let categorizeCount = 0;
   let reviewListCount = 0;
   let missionCriteriaCount = 0;
   let hasGamesBlock = false;
@@ -65,6 +72,9 @@ export function prepareHandbook(rawHb: HandbookDocument) {
         gapOffset: allGaps.length,
         translationOffset: allTranslations.length,
         quizOffset: allQuiz.length,
+        trueFalseOffset: allTrueFalse.length,
+        categorizeIndex: categorizeCount,
+        listeningOffset: allListeningQuestions.length,
         reviewListIndex: reviewListCount,
         missionCriteriaOffset: missionCriteriaCount,
       });
@@ -81,6 +91,12 @@ export function prepareHandbook(rawHb: HandbookDocument) {
         }
       } else if (kind === 'quiz' && blk.quiz) {
         allQuiz.push(...blk.quiz);
+      } else if (kind === 'true-false' && blk.trueFalse) {
+        allTrueFalse.push(...blk.trueFalse);
+      } else if (kind === 'categorize' && blk.categorize && blk.categorize.items.length > 0) {
+        categorizeCount++;
+      } else if (kind === 'listening' && blk.listening?.questions) {
+        allListeningQuestions.push(...blk.listening.questions);
       } else if (kind === 'review-list' && blk.reviewList) {
         reviewListCount++;
       } else if (kind === 'mission' && blk.mission) {
@@ -114,6 +130,9 @@ export function prepareHandbook(rawHb: HandbookDocument) {
       Math.min(gaps, PRACTICE_CREDIT_LIMIT) +
       Math.min(translations, PRACTICE_CREDIT_LIMIT) +
       allQuiz.length +
+      allTrueFalse.length +
+      categorizeCount +
+      allListeningQuestions.length +
       Number(hasMission),
   );
 
@@ -127,6 +146,9 @@ export function prepareHandbook(rawHb: HandbookDocument) {
     gaps,
     translations,
     quiz: allQuiz,
+    trueFalse: allTrueFalse,
+    categorizeCount,
+    listeningQuestions: allListeningQuestions,
     hasMission,
     blockOffsets,
     total,
@@ -147,7 +169,17 @@ export interface HandbookSession {
 }
 
 export function score(model: PreparedHandbook, { state, completed }: HandbookSession) {
-  const { sectionIds, gaps, translations, quiz: allQuiz, hasMission, total } = model;
+  const {
+    sectionIds,
+    gaps,
+    translations,
+    quiz: allQuiz,
+    trueFalse,
+    categorizeCount,
+    listeningQuestions,
+    hasMission,
+    total,
+  } = model;
   const quiz = { answered: 0, correct: 0, total: allQuiz.length };
   allQuiz.forEach((question, i) => {
     const answer = state.quizAnswers[i];
@@ -155,11 +187,24 @@ export function score(model: PreparedHandbook, { state, completed }: HandbookSes
     quiz.answered++;
     if (answer === question.answer) quiz.correct++;
   });
+  let trueFalseAnswered = 0;
+  trueFalse.forEach((_, i) => {
+    if (state.trueFalseAnswers[i] !== undefined) trueFalseAnswered++;
+  });
+  const categorizeDone = state.categorizeSolved.filter((i) => i < categorizeCount).length;
+  let listeningAnswered = 0;
+  listeningQuestions.forEach((question, i) => {
+    const answer = state.listeningAnswers[i];
+    if (answer !== undefined && answer < question.options.length) listeningAnswered++;
+  });
   const credit = (items: readonly number[], length: number) =>
     Math.min(PRACTICE_CREDIT_LIMIT, items.filter((i) => i < length).length);
   let done =
     state.completedSections.filter((id) => sectionIds.has(id)).length +
     quiz.answered +
+    trueFalseAnswered +
+    categorizeDone +
+    listeningAnswered +
     credit(state.gapSolved, gaps) +
     credit(state.translationSolved, translations);
   if (model.hasPairs && state.matchGameDone) done++;
@@ -182,9 +227,10 @@ export function findNextIncompleteExerciseAnchor(
   const slots: Array<{ anchor: string; done: boolean }> = [];
   const solvedGaps = new Set(state.gapSolved);
   const solvedTr = new Set(state.translationSolved);
+  const solvedCategorize = new Set(state.categorizeSolved);
   let missionAdded = false;
 
-  // Walk blocks in exact page order so "next exercise" follows the Canvas layout!
+  // Walk blocks in exact page order so "first incomplete task" always follows the Canvas layout.
   for (const sec of model.hb.sections) {
     for (const blk of sec.blocks) {
       if (blk.behavior?.hiddenInStudentView) continue;
@@ -212,6 +258,23 @@ export function findNextIncompleteExerciseAnchor(
           const answer = state.quizAnswers[idx];
           const answered = answer !== undefined && answer < blk.quiz[i].options.length;
           slots.push({ anchor: `handbook-quiz-${idx}`, done: answered });
+        }
+      } else if (kind === 'true-false' && blk.trueFalse && offsets) {
+        for (let i = 0; i < blk.trueFalse.length; i++) {
+          const idx = offsets.trueFalseOffset + i;
+          slots.push({ anchor: `handbook-tf-${idx}`, done: state.trueFalseAnswers[idx] !== undefined });
+        }
+      } else if (kind === 'categorize' && blk.categorize && blk.categorize.items.length > 0 && offsets) {
+        slots.push({
+          anchor: `handbook-categorize-${offsets.categorizeIndex}`,
+          done: solvedCategorize.has(offsets.categorizeIndex),
+        });
+      } else if (kind === 'listening' && blk.listening?.questions && offsets) {
+        for (let i = 0; i < blk.listening.questions.length; i++) {
+          const idx = offsets.listeningOffset + i;
+          const answer = state.listeningAnswers[idx];
+          const answered = answer !== undefined && answer < blk.listening.questions[i].options.length;
+          slots.push({ anchor: `handbook-listening-${idx}`, done: answered });
         }
       } else if (kind === 'mission' && blk.mission && !missionAdded) {
         missionAdded = true;
@@ -254,12 +317,12 @@ export function transition(model: PreparedHandbook, previous: HandbookSession, a
     action.kind === 'complete'
       ? { ...previous.state, completedSections: [...model.sectionIds] }
       : action.update(previous.state);
-  const afterAnchor = action.kind === 'attempt' ? action.anchor : null;
-  const nextExerciseAnchor =
-    action.kind === 'complete' ? null : findNextIncompleteExerciseAnchor(model, next, afterAnchor);
+  // Always anchor saved progress to the FIRST incomplete task in page order.
+  const firstIncompleteAnchor =
+    action.kind === 'complete' ? null : findNextIncompleteExerciseAnchor(model, next);
   const resolvedAnchor = reset
-    ? (action.anchor ?? nextExerciseAnchor)
-    : (nextExerciseAnchor ?? (action.kind !== 'complete' ? action.anchor : null));
+    ? (action.anchor ?? firstIncompleteAnchor)
+    : (firstIncompleteAnchor ?? (action.kind !== 'complete' ? action.anchor : null));
   const state = resolvedAnchor ? { ...next, lastAnchorId: resolvedAnchor } : next;
   const session = { state, completed: action.kind === 'complete' || (!reset && previous.completed) };
   const percent = score(model, session).percent;

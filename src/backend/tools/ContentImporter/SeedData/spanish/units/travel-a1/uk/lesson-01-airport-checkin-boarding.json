@@ -1,0 +1,672 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 55,
+  "objectives": [
+    "Упевнено проходити реєстрацію на рейс в аеропорту Іспанії: здавати багаж (<code>facturar la maleta</code>), отримувати <code>tarjeta de embarque</code> і знаходити <code>puerta de embarque</code>.",
+    "Правильно вживати базові дієслова рівня A1 <code>tener</code>, <code>necesitar</code> і <code>querer</code> у теперішньому часі (включно з <code>vosotros</code>) з іменниками та інфінітивами.",
+    "Просити місце біля вікна чи проходу (<code>ventanilla / pasillo</code>) і відповідати на стандартні запитання на контролі безпеки та паспортному контролі.",
+    "Розуміти ключові вказівники й оголошення в аеропорту Мадрид-Барахас."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Три рятівні дієслова мандрівника в Presente: TENER, NECESITAR, QUERER",
+      "notes": [
+        "Щоб почуватися впевнено в аеропорту на рівні A1, вам достатньо трьох базових дієслів у теперішньому часі: <code>tener</code> (мати), <code>necesitar</code> (потребувати) і <code>querer</code> (хотіти).",
+        "Дієслово <code>necesitar</code> — повністю правильне на <code>-ar</code>. У <code>tener</code> форма <code>yo</code> закінчується на <code>-go</code> (<code>tengo</code>), а в <code>tú, él/ella/usted, ellos</code> голосна <code>e</code> змінюється на <code>ie</code> (<code>tienes, tiene, tienen</code>). У <code>querer</code> також є зміна <code>e → ie</code> в усіх формах, ОКРІМ <code>nosotros</code> і <code>vosotros</code> (<code>queremos, queréis</code>).",
+        "Зверніть увагу на універсальну модель A1: <code>querer / necesitar + іменник</code> (<code>Necesito un asiento de pasillo</code>) або <code>querer / necesitar + інфінітив</code> (<code>Quiero facturar esta maleta</code>).",
+        "Для ввічливого звертання до працівників аеропорту використовуйте <code>usted</code> (форми як для <code>él/ella</code>) та додавайте <code>por favor</code>: <code>¿Tiene el pasaporte?</code> — «У вас є паспорт?»"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "TENER (мати)",
+            "NECESITAR (потребувати)",
+            "QUERER (хотіти)",
+            "IPA (es-ES)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "tengo",
+              "necesito",
+              "quiero",
+              "/ˈteŋɡo/ · /neθeˈsito/ · /ˈkjeɾo/"
+            ],
+            [
+              "tú",
+              "tienes",
+              "necesitas",
+              "quieres",
+              "/ˈtjenes/ · /neθeˈsitas/ · /ˈkjeɾes/"
+            ],
+            [
+              "él / ella / usted",
+              "tiene",
+              "necesita",
+              "quiere",
+              "/ˈtjene/ · /neθeˈsita/ · /ˈkjeɾe/"
+            ],
+            [
+              "nosotros / nosotras",
+              "tenemos",
+              "necesitamos",
+              "queremos",
+              "/teˈnemos/ · /neθesiˈtamos/ · /keˈɾemos/"
+            ],
+            [
+              "vosotros / vosotras",
+              "tenéis",
+              "necesitáis",
+              "queréis",
+              "/teˈnejs/ · /neθesiˈtajs/ · /keˈɾejs/"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "tienen",
+              "necesitan",
+              "quieren",
+              "/ˈtjenen/ · /neθeˈsitan/ · /ˈkjeɾen/"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Tengo el pasaporte y la tarjeta de embarque en el móvil.",
+          "У мене є паспорт і посадковий талон у телефоні.",
+          "",
+          "/ˈteŋɡo el pasaˈpoɾte i la taɾˈxeta ðe emˈbaɾke en el ˈmoβil/"
+        ],
+        [
+          "Quiero facturar esta maleta grande, por favor.",
+          "Я хочу здати в багаж цю велику валізу, будь ласка.",
+          "",
+          "/ˈkjeɾo faktuˈɾaɾ ˈesta maˈleta ˈɡɾande poɾ faˈβoɾ/"
+        ],
+        [
+          "Necesitamos encontrar la puerta de embarque B14.",
+          "Нам потрібно знайти вихід на посадку B14.",
+          "",
+          "/neθesiˈtamos eŋkonˈtɾaɾ la ˈpweɾta ðe emˈbaɾke be kaˈtoɾθe/"
+        ],
+        [
+          "¿Vosotros tenéis solo equipaje de mano?",
+          "У вас (друзі) лише ручна поклажа?",
+          "",
+          "/boˈsotɾos teˈnejs ˈsolo ekiˈpaxe ðe ˈmano/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанське слово «móvil» для електронного квитка",
+        "body": "В Іспанії мобільний телефон завжди називають <code>el móvil</code> (не <code>el celular</code>). Фраза <code>Tengo la tarjeta de embarque en el móvil</code> миттєво звучить природно в будь-якому іспанському аеропорту."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-hotel-reception.webp",
+        "caption": "Стійка реєстрації: спокійно подаємо паспорт і запитуємо про посадку іспанською.",
+        "altText": "Ілюстрація до уроку про реєстрацію в аеропорту Мадрида"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Крок за кроком в аеропорту: реєстрація, безпека та посадка",
+      "notes": [
+        "Процес в іспанському аеропорту складається з трьох простих етапів: 1) стійка реєстрації (<code>el mostrador de facturación</code>), де ви здаєте багаж (<code>facturar</code>) і отримуєте посадковий талон (<code>la tarjeta de embarque</code>); 2) контроль безпеки (<code>el control de seguridad</code>); 3) вихід на посадку (<code>la puerta de embarque</code>).",
+        "На стійці реєстрації працівник часто запитує: <code>¿Lleva equipaje para facturar?</code> («Ви везете багаж для здачі?») або <code>¿Prefiere ventanilla o pasillo?</code> («Ви віддаєте перевагу місцю біля вікна чи біля проходу?»). Відповідайте коротко і ввічливо: <code>Ventanilla, por favor</code> або <code>Solo tengo equipaje de mano</code>.",
+        "На контролі безпеки вам можуть сказати: <code>Saque el portátil y los líquidos, por favor</code> («Дістаньте ноутбук і рідини, будь ласка»). На паспортному контролі зазвичай запитують про мету поїздки: <code>¿Turismo o trabajo?</code> — «Туризм чи робота?».",
+        "Щоб уточнити місце або час, запам’ятайте дві універсальні формули рівня A1: <code>¿Dónde está…?</code> («Де знаходиться…?») та <code>¿A qué hora sale el vuelo?</code> («О котрій годині вилітає рейс?»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Етап в аеропорту",
+            "Типове запитання працівника (ES)",
+            "Ваша відповідь A1 (ES)"
+          ],
+          "rows": [
+            [
+              "Mostrador (реєстрація)",
+              "¿Su pasaporte, por favor?",
+              "Aquí tiene mi pasaporte."
+            ],
+            [
+              "Equipaje (багаж)",
+              "¿Va a facturar esta maleta?",
+              "Sí, quiero facturar una maleta."
+            ],
+            [
+              "Asiento (місце)",
+              "¿Prefiere ventanilla o pasillo?",
+              "Prefiero asiento de ventanilla, por favor."
+            ],
+            [
+              "Control de seguridad",
+              "¿Lleva líquidos en el equipaje de mano?",
+              "No, solo tengo ropa y un libro."
+            ],
+            [
+              "Puerta de embarque",
+              "¿Dónde está la puerta de embarque?",
+              "Está después del control de seguridad."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, ¿dónde está el mostrador de facturación para el vuelo a Barcelona?",
+          "Перепрошую, де знаходиться стійка реєстрації на рейс до Барселони?",
+          "",
+          "/peɾˈðone | ˈdonde esˈta el mostɾaˈðoɾ ðe faktuɾaˈθjon ˈpaɾa el ˈbwelo a βaɾθeˈlona/"
+        ],
+        [
+          "¿A qué hora empieza el embarque en la puerta C22?",
+          "О котрій годині починається посадка біля виходу C22?",
+          "",
+          "/a ˈke ˈoɾa emˈpjeθa el emˈbaɾke en la ˈpweɾta θe βejntiˈðos/"
+        ],
+        [
+          "Aquí tiene mi tarjeta de embarque y mi pasaporte.",
+          "Ось мій посадковий талон і мій паспорт.",
+          "",
+          "/aˈki ˈtjene mi taɾˈxeta ðe emˈbaɾke i mi pasaˈpoɾte/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Обережно з «billete» і «tarjeta de embarque»!",
+        "body": "<code>El billete</code> — це сам куплений квиток, а документ із номером місця та виходу на посадку в аеропорту називається <code>la tarjeta de embarque</code> (посадковий талон). І пам’ятайте: <code>el pasaporte</code> — чоловічого роду, а <code>la maleta</code> — жіночого!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 головних слів для реєстрації та посадки",
+      "notes": [
+        "Вивчіть ці 15 слів із артиклями — вони покривають 90% ситуацій від входу в термінал до посадки в літак.",
+        "Зверніть увагу на іспанський звук <code>/θ/</code> у слові <code>necesitar</code> (/neθesiˈtaɾ/) та наголос у <code>vuelo</code> і <code>asiento</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанська (ES)",
+            "Українська (UK)",
+            "Частина мови",
+            "IPA (es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el aeropuerto",
+              "аеропорт",
+              "ім. (ч. р.)",
+              "/el aeɾoˈpweɾto/",
+              "El aeropuerto de Madrid es muy grande."
+            ],
+            [
+              "el vuelo",
+              "рейс, політ",
+              "ім. (ч. р.)",
+              "/el ˈbwelo/",
+              "Nuestro vuelo sale a las diez."
+            ],
+            [
+              "la tarjeta de embarque",
+              "посадковий талон",
+              "ім. (ж. р.)",
+              "/la taɾˈxeta ðe emˈbaɾke/",
+              "Necesito imprimir la tarjeta de embarque."
+            ],
+            [
+              "la puerta de embarque",
+              "вихід на посадку (гейт)",
+              "ім. (ж. р.)",
+              "/la ˈpweɾta ðe emˈbaɾke/",
+              "La puerta de embarque es la B14."
+            ],
+            [
+              "el pasaporte",
+              "паспорт",
+              "ім. (ч. р.)",
+              "/el pasaˈpoɾte/",
+              "Aquí tiene mi pasaporte."
+            ],
+            [
+              "la maleta",
+              "валіза",
+              "ім. (ж. р.)",
+              "/la maˈleta/",
+              "Tengo una maleta azul."
+            ],
+            [
+              "el equipaje de mano",
+              "ручна поклажа",
+              "ім. (ч. р.)",
+              "/el ekiˈpaxe ðe ˈmano/",
+              "Solo llevo equipaje de mano."
+            ],
+            [
+              "facturar",
+              "здавати багаж / реєструвати",
+              "дієсл. (-ar)",
+              "/faktuˈɾaɾ/",
+              "Quiero facturar esta maleta."
+            ],
+            [
+              "el mostrador",
+              "стійка (реєстрації)",
+              "ім. (ч. р.)",
+              "/el mostɾaˈðoɾ/",
+              "El mostrador número doce está abierto."
+            ],
+            [
+              "el asiento",
+              "місце, сидіння",
+              "ім. (ч. р.)",
+              "/el aˈsjento/",
+              "Mi asiento es el 14A."
+            ],
+            [
+              "la ventanilla",
+              "віконце (в літаку/поїзді)",
+              "ім. (ж. р.)",
+              "/la βentaˈniʎa/",
+              "Quiero un asiento de ventanilla."
+            ],
+            [
+              "el pasillo",
+              "прохід (між рядами)",
+              "ім. (ч. р.)",
+              "/el paˈsiʎo/",
+              "Mi amigo prefiere pasillo."
+            ],
+            [
+              "el control de seguridad",
+              "контроль безпеки",
+              "ім. (ч. р.)",
+              "/el konˈtɾol de seɣuɾiˈðað/",
+              "El control de seguridad está a la derecha."
+            ],
+            [
+              "tener",
+              "мати",
+              "дієсл. (-er)",
+              "/teˈneɾ/",
+              "¿Tienes tu pasaporte?"
+            ],
+            [
+              "necesitar",
+              "потребувати",
+              "дієсл. (-ar)",
+              "/neθesiˈtaɾ/",
+              "Necesito ayuda, por favor."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Чому «la ventanilla», а не «la ventana»?",
+        "body": "Вікно в будинку — <code>la ventana</code>, а невелике вікно в літаку, поїзді, автобусі або касі — завжди <code>la ventanilla</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Реєстрація на рейс в аеропорту Мадрид-Барахас (Термінал 4)",
+      "notes": [
+        "Олена летить із Мадрида до Севільї і підходить до стійки реєстрації (<code>el mostrador</code>). Послухайте, як просто й ввічливо звучить розмова на рівні A1."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Agente",
+          "target": "¡Buenos días! Bienvenida al aeropuerto de Madrid. ¿A dónde vuela hoy?",
+          "translation": "Доброго ранку! Ласкаво просимо до аеропорту Мадрида. Куди ви летите сьогодні?",
+          "note": "У ввічливому звертанні <code>usted</code>: <code>¿A dónde vuela?</code>"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Buenos días. Tengo un vuelo a Sevilla a las once y media.",
+          "translation": "Доброго ранку. У мене рейс до Севільї об одинадцятій тридцять.",
+          "note": "<code>Tengo un vuelo a…</code> — «У мене рейс до…»."
+        },
+        {
+          "speaker": "Agente",
+          "target": "Perfecto. ¿Tiene su pasaporte, por favor?",
+          "translation": "Чудово. У вас є ваш паспорт, будь ласка?",
+          "note": "<code>¿Tiene…?</code> — ввічлива форма дієслова <code>tener</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Sí, aquí tiene mi pasaporte. También necesito mi tarjeta de embarque en papel.",
+          "translation": "Так, ось мій паспорт. Мені також потрібен посадковий талон на папері.",
+          "note": "<code>Necesito…</code> + іменник."
+        },
+        {
+          "speaker": "Agente",
+          "target": "Claro. ¿Quiere facturar esta maleta o lleva solo equipaje de mano?",
+          "translation": "Звісно. Ви хочете здати цю валізу в багаж чи везете лише ручну поклажу?",
+          "note": "<code>¿Quiere facturar…?</code> — конструкція <code>querer + infinitivo</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Quiero facturar la maleta grande. La mochila pequeña es mi equipaje de mano.",
+          "translation": "Я хочу здати велику валізу. Маленький рюкзак — це моя ручна поклажа.",
+          "note": "<code>Quiero facturar…</code> — чітка й природна відповідь."
+        },
+        {
+          "speaker": "Agente",
+          "target": "Muy bien. ¿Prefiere asiento de ventanilla o de pasillo?",
+          "translation": "Дуже добре. Ви бажаєте місце біля вікна чи біля проходу?",
+          "note": "<code>asiento de ventanilla / de pasillo</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "De ventanilla, por favor. Perdone, ¿dónde está el control de seguridad?",
+          "translation": "Біля вікна, будь ласка. Перепрошую, де знаходиться контроль безпеки?",
+          "note": "Ввічливе звертання <code>Perdone</code> + <code>¿dónde está…?</code>"
+        },
+        {
+          "speaker": "Agente",
+          "target": "El control de seguridad está al final del mostrador, a la derecha. Aquí tiene su tarjeta de embarque: asiento 12A y puerta de embarque H18. ¡Buen viaje!",
+          "translation": "Контроль безпеки в кінці стійок, праворуч. Ось ваш посадковий талон: місце 12A і вихід на посадку H18. Щасливої дороги!",
+          "note": "<code>¡Buen viaje!</code> — «Щасливої дороги!»."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Аеропорт Madrid-Barajas (MAD) і знаменитий Термінал 4",
+        "body": "Аеропорт <code>Adolfo Suárez Madrid-Barajas</code> — головні повітряні ворота Іспанії. Його Термінал 4 (<code>T4</code>) має хвилясту бамбукову стелю та кольорову навігацію виходів на посадку (від теплого жовтого до синього), щоб мандрівникам було легко знаходити свою <code>puerta de embarque</code>!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el aeropuerto",
+      "el vuelo",
+      "la tarjeta de embarque",
+      "la puerta de embarque",
+      "el pasaporte",
+      "la maleta",
+      "el equipaje de mano",
+      "facturar",
+      "el mostrador",
+      "el asiento",
+      "la ventanilla",
+      "el pasillo"
+    ],
+    "gaps": [
+      {
+        "prompt": "Buenos días, ___ un vuelo a Sevilla a las once. (yo, tener)",
+        "solution": "tengo",
+        "accepted": [
+          "tengo"
+        ],
+        "hint": "Форма <code>yo</code> дієслова <code>tener</code> закінчується на <code>-go</code>.",
+        "explanation": "Дієслово <code>tener</code> у 1-й особі однини має неправильну форму <code>tengo</code>."
+      },
+      {
+        "prompt": "___ facturar esta maleta grande, por favor. (yo, querer)",
+        "solution": "Quiero",
+        "accepted": [
+          "Quiero",
+          "quiero"
+        ],
+        "hint": "У дієслові <code>querer</code> голосна <code>e</code> змінюється на <code>ie</code> для <code>yo</code>.",
+        "explanation": "Конструкція <code>Quiero + infinitivo</code>: <code>Quiero facturar esta maleta</code>."
+      },
+      {
+        "prompt": "Perdone, ___ encontrar la puerta de embarque B14. (nosotros, necesitar)",
+        "solution": "necesitamos",
+        "accepted": [
+          "necesitamos"
+        ],
+        "hint": "<code>necesitar</code> — правильне дієслово на <code>-ar</code>, для <code>nosotros</code> додаємо <code>-amos</code>.",
+        "explanation": "Правильна форма для <code>nosotros</code> — <code>necesitamos</code>."
+      },
+      {
+        "prompt": "¿Vosotros ___ solo equipaje de mano o una maleta grande? (vosotros, tener)",
+        "solution": "tenéis",
+        "accepted": [
+          "tenéis"
+        ],
+        "hint": "У формі <code>vosotros</code> зміна <code>e → ie</code> НЕ відбувається, але ставиться тильда на <code>é</code>.",
+        "explanation": "В Іспанії для <code>vosotros</code> використовуємо <code>tenéis</code> (з наголосом на <code>é</code>)."
+      },
+      {
+        "prompt": "Prefiero un asiento de ___, no de pasillo. (віконце)",
+        "solution": "ventanilla",
+        "accepted": [
+          "ventanilla"
+        ],
+        "hint": "Вікно в літаку іспанською називається <code>ventanilla</code>.",
+        "explanation": "Стала пара в літаку: <code>asiento de ventanilla</code> (біля вікна) або <code>asiento de pasillo</code> (біля проходу)."
+      },
+      {
+        "prompt": "El ___ de seguridad está después del mostrador número diez. (контроль)",
+        "solution": "control",
+        "accepted": [
+          "control"
+        ],
+        "hint": "Повна назва етапу — <code>el control de seguridad</code>.",
+        "explanation": "Контроль безпеки в аеропорту іспанською — <code>el control de seguridad</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "У мене є паспорт і посадковий талон.",
+        "solution": "Tengo el pasaporte y la tarjeta de embarque.",
+        "accepted": [
+          "Tengo el pasaporte y la tarjeta de embarque.",
+          "Tengo mi pasaporte y mi tarjeta de embarque."
+        ],
+        "hint": "<code>Tengo</code> + <code>el pasaporte</code> + <code>y la tarjeta de embarque</code>.",
+        "explanation": "Пам’ятайте роди іменників: <code>el pasaporte</code> (ч. р.) і <code>la tarjeta de embarque</code> (ж. р.)."
+      },
+      {
+        "prompt": "Я хочу здати цю валізу в багаж, будь ласка.",
+        "solution": "Quiero facturar esta maleta, por favor.",
+        "accepted": [
+          "Quiero facturar esta maleta, por favor.",
+          "Yo quiero facturar esta maleta, por favor."
+        ],
+        "hint": "<code>Quiero</code> + <code>facturar</code> + <code>esta maleta, por favor</code>.",
+        "explanation": "<code>facturar una maleta</code> — здати валізу в багаж на стійці реєстрації."
+      },
+      {
+        "prompt": "Де знаходиться вихід на посадку?",
+        "solution": "¿Dónde está la puerta de embarque?",
+        "accepted": [
+          "¿Dónde está la puerta de embarque?"
+        ],
+        "hint": "<code>¿Dónde está…?</code> + <code>la puerta de embarque</code>.",
+        "explanation": "Для розташування місць завжди вживаємо дієслово <code>estar</code>: <code>¿Dónde está…?</code>"
+      },
+      {
+        "prompt": "Мені потрібне місце біля вікна.",
+        "solution": "Necesito un asiento de ventanilla.",
+        "accepted": [
+          "Necesito un asiento de ventanilla.",
+          "Yo necesito un asiento de ventanilla."
+        ],
+        "hint": "<code>Necesito</code> + <code>un asiento de ventanilla</code>.",
+        "explanation": "<code>necesitar + іменник</code>: <code>Necesito un asiento de ventanilla</code>."
+      },
+      {
+        "prompt": "У нас лише ручна поклажа.",
+        "solution": "Solo tenemos equipaje de mano.",
+        "accepted": [
+          "Solo tenemos equipaje de mano.",
+          "Tenemos solo equipaje de mano.",
+          "Nosotros solo tenemos equipaje de mano."
+        ],
+        "hint": "<code>Solo</code> + <code>tenemos</code> + <code>equipaje de mano</code>.",
+        "explanation": "<code>tenemos</code> — форма <code>nosotros</code> від <code>tener</code>, а <code>equipaje de mano</code> — ручна поклажа."
+      },
+      {
+        "prompt": "Де знаходиться стійка реєстрації?",
+        "solution": "¿Dónde está el mostrador?",
+        "accepted": [
+          "¿Dónde está el mostrador?",
+          "¿Dónde está el mostrador de facturación?"
+        ],
+        "hint": "<code>¿Dónde está</code> + <code>el mostrador</code>?",
+        "explanation": "Стійка реєстрації — <code>el mostrador</code> (або повністю <code>el mostrador de facturación</code>)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Три базові дієслова: tener, necesitar, querer",
+      "items": [
+        {
+          "term": "tengo, tienes, tiene, tenemos, tenéis, tienen",
+          "meaning": "мати (tener)"
+        },
+        {
+          "term": "necesito, necesitas, necesita, necesitamos, necesitáis, necesitan",
+          "meaning": "потребувати (necesitar)"
+        },
+        {
+          "term": "quiero, quieres, quiere, queremos, queréis, quieren",
+          "meaning": "хотіти (querer)"
+        },
+        {
+          "term": "Quiero + infinitivo",
+          "meaning": "Я хочу + дія (Quiero facturar mi maleta)"
+        },
+        {
+          "term": "Aquí tiene mi pasaporte",
+          "meaning": "Ось мій паспорт (ввічливо, usted)"
+        },
+        {
+          "term": "¿Dónde está…?",
+          "meaning": "Де знаходиться…?"
+        }
+      ]
+    },
+    {
+      "title": "Аеропорт від входу до посадки",
+      "items": [
+        {
+          "term": "el aeropuerto · el vuelo",
+          "meaning": "аеропорт · рейс"
+        },
+        {
+          "term": "el mostrador · facturar la maleta",
+          "meaning": "стійка реєстрації · здати валізу"
+        },
+        {
+          "term": "el equipaje de mano",
+          "meaning": "ручна поклажа"
+        },
+        {
+          "term": "la tarjeta de embarque · la puerta de embarque",
+          "meaning": "посадковий талон · вихід на посадку"
+        },
+        {
+          "term": "asiento de ventanilla / de pasillo",
+          "meaning": "місце біля вікна / біля проходу"
+        },
+        {
+          "term": "el control de seguridad",
+          "meaning": "контроль безпеки"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як іспанською сказати «посадковий талон»?",
+      "options": [
+        "el pasaporte",
+        "la tarjeta de embarque",
+        "el mostrador",
+        "la puerta de embarque"
+      ],
+      "answer": 1,
+      "why": "<code>la tarjeta de embarque</code> — це посадковий талон, тоді як <code>la puerta de embarque</code> — вихід на посадку."
+    },
+    {
+      "prompt": "Оберіть правильну форму дієслова «tener» для «vosotros» в Іспанії:",
+      "options": [
+        "tienéis",
+        "tenéis",
+        "teneis",
+        "tienen"
+      ],
+      "answer": 1,
+      "why": "У формі <code>vosotros</code> зміна <code>e → ie</code> не відбувається, а на <code>é</code> обов’язково ставиться тильда: <code>tenéis</code>."
+    },
+    {
+      "prompt": "Працівник запитує: «¿Prefiere ventanilla o pasillo?» Про що йдеться?",
+      "options": [
+        "Який термінал ви шукаєте",
+        "Чи ви везете рідини в ручній поклажі",
+        "Чи ви хочете місце біля вікна чи біля проходу",
+        "Чи у вас є паспорт"
+      ],
+      "answer": 2,
+      "why": "<code>ventanilla</code> — місце біля віконця в літаку, а <code>pasillo</code> — місце біля проходу."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Nosotros ___ facturar dos maletas grandes.» (хотіти)",
+      "options": [
+        "quieremos",
+        "queremos",
+        "quieren",
+        "queréis"
+      ],
+      "answer": 1,
+      "why": "У дієслові <code>querer</code> форми <code>nosotros</code> і <code>vosotros</code> зберігають <code>e</code> без дифтонга: <code>queremos</code>."
+    },
+    {
+      "prompt": "Що означає дієслово «facturar» в аеропорту?",
+      "options": [
+        "Проходити контроль безпеки",
+        "Купувати воду в кав’ярні",
+        "Здавати багаж на стійці реєстрації",
+        "Виходити з літака"
+      ],
+      "answer": 2,
+      "why": "<code>facturar una maleta</code> — стандартний термін в аеропорту Іспанії для здачі багажу на стійці (<code>el mostrador</code>)."
+    },
+    {
+      "prompt": "Оберіть найприродніше запитання, щоб знайти контроль безпеки:",
+      "options": [
+        "Perdone, ¿dónde está el control de seguridad?",
+        "Perdone, ¿cuánto cuesta el aeropuerto?",
+        "Perdone, ¿qué eres el control de seguridad?",
+        "Perdone, ¿tengo el pasillo?"
+      ],
+      "answer": 0,
+      "why": "Щоб запитати розташування об’єкта, завжди вживаємо <code>¿Dónde está…?</code> + ввічливе <code>Perdone</code>."
+    }
+  ],
+  "mission": {
+    "title": "Реєстрація на мій рейс у Мадриді",
+    "prompt": "<p>Уявіть, що ви стоїте біля стійки реєстрації (<code>el mostrador</code>) в аеропорту Мадрид-Барахас. Напишіть короткий діалог із працівником (6–8 реплік):</p><ol><li><strong>Привітання і рейс:</strong> привітайтеся і скажіть, куди у вас рейс (<code>Tengo un vuelo a…</code>).</li><li><strong>Багаж і документи:</strong> подайте паспорт (<code>Aquí tiene…</code>) та уточніть, чи ви здаєте валізу (<code>Quiero facturar…</code>) чи маєте лише <code>equipaje de mano</code>.</li><li><strong>Місце і навігація:</strong> попросіть місце біля вікна або проходу (<code>ventanilla / pasillo</code>) і запитайте, де знаходиться <code>control de seguridad</code> або <code>puerta de embarque</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито форми дієслів «tener», «querer» і «necesitar» у теперішньому часі.",
+      "Використано щонайменше 5 ключових слів уроку (vuelo, pasaporte, tarjeta de embarque, maleta, facturar, ventanilla/pasillo, puerta de embarque).",
+      "Дотримано ввічливого звертання на «usted» (Perdone, por favor, Aquí tiene).",
+      "Коректно поставлено запитання про місцезнаходження через «¿Dónde está…?»."
+    ]
+  }
+}

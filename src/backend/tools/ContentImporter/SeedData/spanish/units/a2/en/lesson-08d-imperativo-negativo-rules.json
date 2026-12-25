@@ -1,0 +1,757 @@
+{
+  "place": "Zaragoza, España",
+  "heroImage": "/images/cities/zaragoza.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Form the <strong>negative imperative for ALL persons</strong> (<code>no + tú / vosotros / usted / ustedes</code>) using the unified 'vowel-swap' rule from the <code>yo</code> stem (<code>¡No hables!</code>, <code>¡No comas!</code>, <code>¡No salgáis!</code>, <code>¡No diga eso!</code>, <code>¡No se preocupen!</code>).",
+    "Place ALL pronouns <strong>BEFORE the verb</strong> (right after <code>no</code>) in every negative command (<code>No me lo digas</code>, <code>No te preocupes</code>, <code>No lo hagas</code>, <code>No os perdáis</code>)—with no extra attachment tildes.",
+    "Apply the 5 core irregular stems (<code>no vayas/vayáis</code>, <code>no seas/seáis</code>, <code>no sepas</code>, <code>no des</code>, <code>no estés</code>) and <code>-car/-gar/-zar</code> spelling changes (<code>no busques, no llegues, no empieces, no toques</code>).",
+    "Understand and give prohibitions, warnings, and everyday advice in Spain (Zaragoza: Basílica del Pilar, El Tubo, and the famous cierzo wind)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Negative Imperative for ALL Persons: Vowel-Swap, Irregulars & the 'YES vs. NO' Flip",
+      "notes": [
+        "Great news: the negative imperative (<code>¡No…!</code>) runs on the <strong>EXACT SAME 'vowel-swap' engine</strong> from the <code>yo</code> Presente stem that you just learned for <code>usted / ustedes</code>! Simply add the <code>tú</code> and <code>vosotros</code> endings: <strong><code>-ar → -es / -éis / -e / -en</code></strong>, and <strong><code>-er / -ir → -as / -áis / -a / -an</code></strong>.",
+        "<strong>The big flip for <code>tú</code> and <code>vosotros</code>:</strong> in affirmative commands you say <code>¡Habla! / ¡Hablad!</code>, <code>¡Ven!</code>, <code>¡Haz!</code>, <code>¡Sal!</code>, <code>¡Ve!</code>—but the second <code>no</code> appears, EVERY person switches to the vowel-swap: <code>¡No hables! / ¡No habléis!</code>, <code>¡No vengas!</code>, <code>¡No hagas!</code>, <code>¡No salgas!</code>, <code>¡No vayas!</code>. Never say <code>*No haz</code> or <code>*No hablad</code>!",
+        "<strong>The same 5 irregular stems:</strong> <code>ir → no vayas / no vayáis / no vaya / no vayan</code>, <code>ser → no seas / no seáis / no sea / no sean</code>, <code>saber → no sepas / no sepáis</code>, <code>dar → no des / no deis / no dé / no den</code>, <code>estar → no estés / no estéis / no esté / no estén</code>.",
+        "<strong><code>-car / -gar / -zar</code> spelling shifts before <code>-e</code>:</strong> <code>buscar → no busques / no busquéis</code> (<code>c→qu</code>), <code>tocar → no toques / no toquen</code>, <code>llegar → no llegues / no lleguéis</code> (<code>g→gu</code>), <code>apagar → no apagues</code>, <code>empezar → no empieces / no empecéis</code> (<code>z→c</code>—note there is no <code>e→ie</code> stem change in <code>vosotros</code>!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Infinitive (yo Presente)",
+            "no + tú",
+            "no + vosotros",
+            "no + usted",
+            "no + ustedes"
+          ],
+          "rows": [
+            [
+              "hablar (hablo)",
+              "no hables",
+              "no habléis",
+              "no hable",
+              "no hablen"
+            ],
+            [
+              "comer (como)",
+              "no comas",
+              "no comáis",
+              "no coma",
+              "no coman"
+            ],
+            [
+              "salir (salgo)",
+              "no salgas",
+              "no salgáis",
+              "no salga",
+              "no salgan"
+            ],
+            [
+              "hacer (hago)",
+              "no hagas",
+              "no hagáis",
+              "no haga",
+              "no hagan"
+            ],
+            [
+              "decir (digo)",
+              "no digas",
+              "no digáis",
+              "no diga",
+              "no digan"
+            ],
+            [
+              "tener (tengo)",
+              "no tengas",
+              "no tengáis",
+              "no tenga",
+              "no tengan"
+            ],
+            [
+              "ir (irreg.)",
+              "no vayas",
+              "no vayáis",
+              "no vaya",
+              "no vayan"
+            ],
+            [
+              "ser (irreg.)",
+              "no seas",
+              "no seáis",
+              "no sea",
+              "no sean"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Spelling -car / -gar / -zar",
+            "no + tú",
+            "no + vosotros",
+            "no + usted / ustedes",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "buscar (c → qu)",
+              "no busques",
+              "no busquéis",
+              "no busque / busquen",
+              "don't look for"
+            ],
+            [
+              "tocar (c → qu)",
+              "no toques",
+              "no toquéis",
+              "no toque / toquen",
+              "don't touch"
+            ],
+            [
+              "llegar (g → gu)",
+              "no llegues",
+              "no lleguéis",
+              "no llegue / lleguen",
+              "don't arrive (late)"
+            ],
+            [
+              "apagar (g → gu)",
+              "no apagues",
+              "no apaguéis",
+              "no apague / apaguen",
+              "don't turn off"
+            ],
+            [
+              "empezar (z → c)",
+              "no empieces",
+              "no empecéis",
+              "no empiece / empiecen",
+              "don't start"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡No hables tan alto dentro de la Basílica del Pilar y no hagas fotos con flash!",
+          "Don't speak so loudly inside the Basílica del Pilar and don't take flash photos!",
+          "",
+          "/no ˈaβles tan ˈalto ˈdentɾo ðe la βaˈsilika ðel piˈlaɾ i no ˈaɣas ˈfotos koɱ ˈflas/"
+        ],
+        [
+          "Chicos, no salgáis sin abrigo hoy: el cierzo de Zaragoza es muy frío.",
+          "Guys, don't go out without a coat today: Zaragoza's cierzo wind is freezing.",
+          "",
+          "/ˈtʃikos no salˈɣajs sin aˈβɾiɣo ˈoj el ˈθjeɾθo ðe θaɾaˈɣoθa ˈez ˈmuj ˈfɾio/"
+        ],
+        [
+          "Señores, por favor, no toquen los frescos de Goya y no enciendan el móvil.",
+          "Ladies and gentlemen, please do not touch Goya's frescoes and do not switch on your phones.",
+          "",
+          "/seˈɲoɾes poɾ faˈβoɾ no ˈtoken los ˈfɾeskos de ˈɣoʝa i no enˈθjendan el ˈmoβil/"
+        ],
+        [
+          "No llegues tarde a cenar en El Tubo y no empieces sin nosotros.",
+          "Don't arrive late for dinner in El Tubo and don't start without us.",
+          "",
+          "/no ˈʎeɣes ˈtaɾðe a θeˈnaɾ en el ˈtuβo i no emˈpjeθes sin noˈsotɾos/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "A Small Nuance in 'no + vosotros' for -ir Verbs",
+        "body": "Stem-changing <code>-ar / -er</code> verbs do NOT stem-change in <code>no + vosotros</code> (<code>no cerréis, no volváis, no os perdáis</code>). Meanwhile, stem-changing <code>-ir</code> verbs narrow to <code>u / i</code>: <code>dormir → no durmáis</code>, <code>pedir → no pidáis</code>, <code>seguir → no sigáis</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Plaza del Pilar in Zaragoza: prohibitions, warnings, and friendly advice in the negative imperative.",
+        "altText": "Spanish plaza setting for practicing negative imperatives"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "The Ironclad Pronoun Law for Negatives: ALWAYS BEFORE the Verb!",
+      "notes": [
+        "While affirmative imperatives glue pronouns to the <strong>end</strong> (<code>¡Dímelo! ¡Hazlo! ¡Siéntese!</code>), EVERY negative imperative follows the <strong>opposite rule</strong>: all pronouns (<code>me, te, se, nos, os, lo, la, los, las</code>) stand <strong>SEPARATELY BEFORE the verb</strong>, immediately after <code>no</code>!",
+        "The word order never changes: <strong><code>No + (reflexive / indirect) + (direct) + verb</code></strong>. For example: <code>¡No me lo digas!</code> ('Don't tell me that! / No way!'), <code>¡No lo hagas!</code> ('Don't do it!'), <code>¡No te preocupes!</code> ('Don't worry!'), <code>¡No se preocupen!</code> ('Don't worry!'), <code>¡No os perdáis!</code> ('Don't get lost!').",
+        "Nice bonus: because pronouns are no longer attached to the verb, <strong>all extra attachment tildes disappear</strong>! Compare: <code>¡Dímelo! → ¡No me lo digas!</code> · <code>¡Siéntese! → ¡No se siente!</code> · <code>¡Lávate! → ¡No te laves!</code> (Only the verb's own inherent tildes—like <code>-éis / -áis</code> or <code>dé / esté</code>—remain.)",
+        "Spain's most heartfelt everyday reassurances and tips live in this exact pattern: <code>¡No te preocupes!</code> ('Don't worry!'), <code>¡No te olvides de…!</code> ('Don't forget to…!'), <code>¡No le hagas caso!</code> ('Pay no attention to him/her!'), and <code>¡No me digas!</code> ('You don't say! / No way!')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "Affirmative (pronoun AFTER)",
+            "Negative (pronoun BEFORE!)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "tú",
+              "¡Dímelo!",
+              "¡No me lo digas!",
+              "Tell me it! / Don't tell me that!"
+            ],
+            [
+              "tú",
+              "¡Hazlo ya!",
+              "¡No lo hagas!",
+              "Do it now! / Don't do it!"
+            ],
+            [
+              "tú",
+              "¡Preocúpate! (rare)",
+              "¡No te preocupes!",
+              "Don't worry!"
+            ],
+            [
+              "tú",
+              "¡Olvídalo!",
+              "¡No te olvides de eso!",
+              "Forget it! / Don't forget about that!"
+            ],
+            [
+              "vosotros",
+              "¡Sentaos! / ¡Idos!",
+              "¡No os sentéis! / ¡No os vayáis!",
+              "Don't sit down! / Don't leave!"
+            ],
+            [
+              "usted",
+              "¡Dígame! / ¡Siéntese!",
+              "¡No me diga! / ¡No se siente!",
+              "Don't tell me! / Don't sit down!"
+            ],
+            [
+              "ustedes",
+              "¡Acérquense!",
+              "¡No se acerquen! / ¡No se preocupen!",
+              "Don't get too close! / Don't worry!"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡No te preocupes por el viento, el cierzo parará por la tarde!",
+          "Don't worry about the wind, the cierzo will calm down this afternoon!",
+          "",
+          "/no te pɾeokuˈpes poɾ el ˈβjento el ˈθjeɾθo paɾaˈɾa poɾ la ˈtaɾðe/"
+        ],
+        [
+          "¡No me lo digas! ¿De verdad está en obras el Puente de Piedra hoy?",
+          "No way! Is the Stone Bridge really under construction today?",
+          "",
+          "/no me lo ˈðiɣas de βeɾˈðað esˈta en ˈoβɾas el ˈpwente ðe ˈpjeðɾa ˈoj/"
+        ],
+        [
+          "Por favor, no se acerquen a las columnas antiguas ni se olviden de respetar las prohibiciones.",
+          "Please do not approach the historic columns and don't forget to respect the rules.",
+          "",
+          "/poɾ faˈβoɾ no se aˈθeɾken a las koˈlumnas anˈtiɣwaz ni se olˈβiðen de respeˈtaɾ las pɾojβiˈθjones/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Common Trap: Never '*No dímelo' and Never '*No hazlo'!",
+        "body": "You cannot simply stick <code>no</code> in front of an affirmative command! Always make both switches together: 1) move pronouns BEFORE the verb; 2) activate the vowel-swap: <code>¡Dímelo! → ¡No me lo digas!</code> · <code>¡Hazlo! → ¡No lo hagas!</code> · <code>¡Siéntese! → ¡No se siente!</code>"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Words for Warnings, Rules & Zaragoza",
+      "notes": [
+        "Learn 15 everyday verbs and nouns you will constantly hear in negative commands—from basilica signs to friendly warnings in Zaragoza.",
+        "Spot the <code>-car/-gar/-zar</code> spelling verbs: <code>tocar, acercarse, apagar, llegar, empezar</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "Pronunciation (IPA)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "preocuparse",
+              "to worry",
+              "reflex. verb",
+              "/pɾeokuˈpaɾse/",
+              "¡No te preocupes, todo saldrá bien!"
+            ],
+            [
+              "olvidarse (de)",
+              "to forget (to / about)",
+              "reflex. verb",
+              "/olβiˈðaɾse/",
+              "No te olvides de coger la bufanda."
+            ],
+            [
+              "tocar (-car → qu)",
+              "to touch; to play (instrument)",
+              "verb (-ar)",
+              "/toˈkaɾ/",
+              "Por favor, no toquen las esculturas."
+            ],
+            [
+              "apagar (-gar → gu)",
+              "to turn off, switch off",
+              "verb (-ar)",
+              "/apaˈɣaɾ/",
+              "No apagues la luz todavía."
+            ],
+            [
+              "llegar (-gar → gu)",
+              "to arrive",
+              "verb (-ar)",
+              "/ʎeˈɣaɾ/",
+              "Chicos, no lleguéis tarde a la cena."
+            ],
+            [
+              "empezar (-zar → c)",
+              "to begin, start",
+              "verb (-ar)",
+              "/empeˈθaɾ/",
+              "No empieces sin leer las instrucciones."
+            ],
+            [
+              "encender (e → ie)",
+              "to turn on, light",
+              "verb (-er)",
+              "/enθenˈdeɾ/",
+              "No encienda el flash en la basílica."
+            ],
+            [
+              "acercarse (-car → qu)",
+              "to get close, approach",
+              "reflex. verb",
+              "/aθeɾˈkaɾse/",
+              "No se acerquen demasiado al cuadro."
+            ],
+            [
+              "perderse (e → ie)",
+              "to get lost; to miss out",
+              "reflex. verb",
+              "/peɾˈðeɾse/",
+              "¡No os perdáis por las calles de El Tubo!"
+            ],
+            [
+              "moverse (o → ue)",
+              "to move",
+              "reflex. verb",
+              "/moˈβeɾse/",
+              "No te muevas mientras hago la foto."
+            ],
+            [
+              "en obras",
+              "under construction, roadworks",
+              "phrase",
+              "/en ˈoβɾas/",
+              "No vaya por esa calle, está en obras."
+            ],
+            [
+              "la prohibición",
+              "prohibition, ban, rule",
+              "noun (f.)",
+              "/pɾojβiˈθjon/",
+              "Respeten la prohibición de hacer fotos."
+            ],
+            [
+              "la basílica",
+              "basilica",
+              "noun (f.)",
+              "/baˈsilika/",
+              "La Basílica del Pilar domina la plaza."
+            ],
+            [
+              "el cierzo",
+              "cierzo (cold gusty wind in Zaragoza)",
+              "noun (m.)",
+              "/ˈθjeɾθo/",
+              "Con este cierzo, no salgas sin chaqueta."
+            ],
+            [
+              "hacer caso (a)",
+              "to pay attention to, listen to",
+              "phrase",
+              "/aˈθeɾ ˈkaso/",
+              "No le hagas caso a ese rumor."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Zaragoza & Its Famous Wind, 'el cierzo'",
+        "body": "Locals in Zaragoza (Aragon) joke that the city has two seasons: blazing summer and <code>el cierzo</code>—a brisk northwest wind sweeping down the Ebro valley. That's why the best advice in town is <code>¡No salgas sin abrigo ni bufanda!</code>"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Inside Basílica del Pilar & Evening Tips in Zaragoza",
+      "notes": [
+        "Kateryna and her friends are visiting Zaragoza's monumental Basílica del Pilar before heading for tapas in <em>El Tubo</em>. Watch negative imperatives across all four persons (<code>usted, ustedes, tú, vosotros</code>) with every single pronoun placed BEFORE the verb!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Vigilante",
+          "target": "Buenas tardes, señores. Recuerden la prohibición dentro de la basílica: no hagan fotos, no enciendan el flash y no hablen en voz alta.",
+          "translation": "Good afternoon, ladies and gentlemen. Please remember the rules inside the basilica: do not take photos, do not turn on flash, and do not speak loudly.",
+          "note": "Negative <code>ustedes</code>: <code>no hagan</code> (from <code>yo hago</code>), <code>no enciendan</code>, <code>no hablen</code>."
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "Por supuesto, no se preocupe. ¿Podemos ver las pinturas de Goya desde aquí?",
+          "translation": "Of course, don't worry. Can we see Goya's paintings from here?",
+          "note": "Negative <code>usted</code> with pronoun before the verb: <code>no se preocupe</code>."
+        },
+        {
+          "speaker": "Vigilante",
+          "target": "Sí, pero no se acerquen demasiado a las columnas y no toquen las rejas antiguas, por favor.",
+          "translation": "Yes, but please do not get too close to the columns and do not touch the antique grilles.",
+          "note": "<code>c → qu</code> in <code>no se acerquen</code> (<code>se</code> in front!) and <code>no toquen</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Fuera ya sí podemos hacer una foto con el río Ebro. Kateryna, no te muevas ni un segundo… ¡perfecto!",
+          "translation": "Outside we can definitely take a photo with the Ebro River. Kateryna, don't move a muscle… perfect!",
+          "note": "Negative <code>tú</code>: <code>no te muevas</code> (pronoun <code>te</code> before the verb!)."
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "Oye, no apagues el móvil todavía, que necesito ver el mapa de El Tubo. ¡Uy, mira, la calle Alfonso está en obras!",
+          "translation": "Hey, don't turn off your phone yet, I need to check the map of El Tubo. Oh look, Calle Alfonso is under construction!",
+          "note": "<code>g → gu</code> in <code>no apagues</code> + phrase <code>en obras</code>."
+        },
+        {
+          "speaker": "Vigilante",
+          "target": "No vayan por esa calle, está en obras hoy; rodeen la plaza por el otro lado.",
+          "translation": "Don't go down that street, it's under construction today; walk around the other side of the square.",
+          "note": "Irregular <code>ir → no vayan</code> (<code>ustedes</code>)."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Chicos, nosotros vamos delante a reservar mesa. ¡No lleguéis tarde, no os perdáis por las callejuelas y no salgáis sin chaqueta por el cierzo!",
+          "translation": "Guys, we're heading ahead to grab a table. Don't be late, don't get lost in the narrow lanes, and don't go out without a jacket in this cierzo wind!",
+          "note": "Three <code>no + vosotros</code> forms: <code>no lleguéis</code> (<code>g→gu</code>), <code>no os perdáis</code> (<code>os</code> in front!), <code>no salgáis</code>!"
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "¡No te preocupes y no me lo digas dos veces! Tú no empieces a pedir tapas sin nosotros y no te olvides de pedir croquetas.",
+          "translation": "Don't worry and don't tell me twice! Don't you start ordering tapas without us, and don't forget to order croquetas.",
+          "note": "Pronouns in front: <code>no me lo digas</code>, <code>no te olvides</code> + <code>z→c</code> in <code>no empieces</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡No seas exagerada y no le hagas caso al reloj, llegaremos a tiempo! ¡No comáis nada antes de venir!",
+          "translation": "Don't exaggerate and ignore the clock, we'll make it on time! Don't eat anything before coming!",
+          "note": "Irregular <code>no seas</code>, idiom <code>no le hagas caso</code>, <code>no comáis</code> (<code>-er → -áis</code>)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Zaragoza: Basílica del Pilar & the Tapas Maze of 'El Tubo'",
+        "body": "Overlooking the Ebro River, the baroque <code>Basílica de Nuestra Señora del Pilar</code> houses ceiling frescoes painted by Francisco de Goya himself. Just a short walk away lies <code>El Tubo</code>—a lively labyrinth of narrow lanes packed with Aragon's most iconic tapas bars."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "¡No hables!",
+      "¡No comas!",
+      "¡No salgáis!",
+      "¡No diga eso!",
+      "¡No se preocupen!",
+      "¡No me lo digas!",
+      "¡No te preocupes!",
+      "¡No lo hagas!",
+      "¡No vayas!",
+      "no busques",
+      "no llegues tarde",
+      "no empieces"
+    ],
+    "gaps": [
+      {
+        "prompt": "Por favor, ¡no ___ tan alto dentro de la basílica! (hablar, tú)",
+        "solution": "hables",
+        "accepted": [
+          "hables"
+        ],
+        "hint": "Negative <code>tú</code> for an <code>-ar</code> verb: vowel-swap <code>-ar → -es</code>.",
+        "explanation": "<code>hablar → no hables</code> (negative <code>tú</code> always takes <code>-es</code> for <code>-ar</code> verbs)."
+      },
+      {
+        "prompt": "¡Chicos, no ___ sin chaqueta hoy porque sopla mucho cierzo! (salir, vosotros)",
+        "solution": "salgáis",
+        "accepted": [
+          "salgáis"
+        ],
+        "hint": "<code>yo</code> stem (<code>salgo → salg-</code>) + ending <code>-áis</code> with tilde!",
+        "explanation": "<code>salir → yo salgo → no salgáis</code> (<code>-er/-ir</code> verbs take <code>-áis</code>)."
+      },
+      {
+        "prompt": "Señores, no se ___ por la obra; el puente abrirá mañana. (preocuparse, ustedes)",
+        "solution": "preocupen",
+        "accepted": [
+          "preocupen"
+        ],
+        "hint": "Pronoun <code>se</code> is already before the verb; swap <code>-ar → -en</code> for <code>ustedes</code>.",
+        "explanation": "<code>preocuparse → no se preocupen</code>."
+      },
+      {
+        "prompt": "No ___ tarde a la cena en El Tubo; hemos reservado a las nueve. (llegar, tú)",
+        "solution": "llegues",
+        "accepted": [
+          "llegues"
+        ],
+        "hint": "Vowel-swap <code>-ar → -es</code> + spelling shift <code>g → gu</code> before <code>e</code>!",
+        "explanation": "To preserve the hard <code>/g/</code> sound before <code>e</code>, write <code>gu</code>: <code>no llegues</code>."
+      },
+      {
+        "prompt": "Oye, no ___ a comer todavía; espera a tus amigos. (empezar, tú)",
+        "solution": "empieces",
+        "accepted": [
+          "empieces"
+        ],
+        "hint": "Stem change <code>e → ie</code> + spelling shift <code>z → c</code> before <code>e</code>!",
+        "explanation": "<code>empezar → no empieces</code> (<code>z</code> before <code>e</code> always shifts to <code>c</code>)."
+      },
+      {
+        "prompt": "Perdone, señor, no ___ por la calle Alfonso porque está en obras. (ir, usted)",
+        "solution": "vaya",
+        "accepted": [
+          "vaya"
+        ],
+        "hint": "One of the 5 core irregular verbs (<code>ir</code> in the <code>usted</code> form).",
+        "explanation": "<code>ir</code> uses the irregular stem <code>vay-</code>: <code>no vaya</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Don't tell me that! (tú: decir + me + lo)",
+        "solution": "¡No me lo digas!",
+        "accepted": [
+          "¡No me lo digas!",
+          "No me lo digas."
+        ],
+        "hint": "Both pronouns go BEFORE the verb (<code>no me lo</code>) + <code>digo → digas</code>.",
+        "explanation": "Negative imperative word order: <code>no + indirect + direct + verb</code> → <code>¡No me lo digas!</code>"
+      },
+      {
+        "prompt": "Don't worry and don't do it now! (tú: preocuparse, hacer + lo)",
+        "solution": "¡No te preocupes y no lo hagas ahora!",
+        "accepted": [
+          "¡No te preocupes y no lo hagas ahora!",
+          "No te preocupes y no lo hagas ahora."
+        ],
+        "hint": "Place pronouns <code>te</code> and <code>lo</code> BEFORE the verbs: <code>no te preocupes</code>, <code>no lo hagas</code>.",
+        "explanation": "In negatives, pronouns always precede the verb with no attachment tilde: <code>no te preocupes</code>, <code>no lo hagas</code>."
+      },
+      {
+        "prompt": "Please do not touch the paintings or get too close. (ustedes: tocar, acercarse)",
+        "solution": "No toquen los cuadros ni se acerquen demasiado, por favor.",
+        "accepted": [
+          "No toquen los cuadros ni se acerquen demasiado, por favor.",
+          "No toquen los cuadros y no se acerquen demasiado, por favor.",
+          "Por favor, no toquen los cuadros ni se acerquen demasiado."
+        ],
+        "hint": "<code>c → qu</code> in both verbs: <code>no toquen</code>, <code>se acerquen</code> (<code>se</code> in front!).",
+        "explanation": "Spelling rule <code>-car → -quen</code> + reflexive pronoun <code>se</code> before the verb."
+      },
+      {
+        "prompt": "Don't look for the keys in the car and don't turn off the light! (tú: buscar, apagar)",
+        "solution": "¡No busques las llaves en el coche y no apagues la luz!",
+        "accepted": [
+          "¡No busques las llaves en el coche y no apagues la luz!",
+          "No busques las llaves en el coche y no apagues la luz."
+        ],
+        "hint": "<code>buscar (c→qu) → no busques</code>; <code>apagar (g→gu) → no apagues</code>.",
+        "explanation": "Both verbs require a spelling shift before <code>-es</code>: <code>no busques</code>, <code>no apagues</code>."
+      },
+      {
+        "prompt": "Guys, don't eat so fast and don't get lost in the city center! (vosotros: comer, perderse)",
+        "solution": "¡Chicos, no comáis tan rápido y no os perdáis en el centro!",
+        "accepted": [
+          "¡Chicos, no comáis tan rápido y no os perdáis en el centro!",
+          "Chicos, no comáis tan rápido y no os perdáis en el centro.",
+          "¡Chicos, no comáis tan rápido y no os perdáis por el centro!",
+          "¡Amigos, no comáis tan rápido y no os perdáis en el centro!"
+        ],
+        "hint": "<code>-er → -áis</code> (<code>no comáis</code>), place <code>os</code> BEFORE <code>perdáis</code> (no <code>e→ie</code> stem change!).",
+        "explanation": "Negative <code>vosotros</code>: <code>no comáis</code> and <code>no os perdáis</code>."
+      },
+      {
+        "prompt": "Don't say that and don't forget about the ban! (usted: decir, olvidarse de)",
+        "solution": "No diga eso y no se olvide de la prohibición.",
+        "accepted": [
+          "No diga eso y no se olvide de la prohibición.",
+          "¡No diga eso y no se olvide de la prohibición!"
+        ],
+        "hint": "<code>digo → no diga</code>; pronoun <code>se</code> goes before <code>olvide</code>.",
+        "explanation": "Negative <code>usted</code>: <code>No diga eso</code> and <code>no se olvide</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Negative Imperative for All 4 Persons",
+      "items": [
+        {
+          "term": "-ar → no -es / -éis / -e / -en",
+          "meaning": "no hables · no habléis · no hable · no hablen"
+        },
+        {
+          "term": "-er/-ir → no -as / -áis / -a / -an",
+          "meaning": "no comas · no comáis · no coma · no coman"
+        },
+        {
+          "term": "from yo stem (salgo, hago, digo, tengo)",
+          "meaning": "no salgáis · no lo hagas · no diga eso · no tengas miedo"
+        },
+        {
+          "term": "5 irregulars (ir, ser, saber, dar, estar)",
+          "meaning": "no vayas · no seas · no sepas · no des · no estés"
+        },
+        {
+          "term": "-car → qu · -gar → gu · -zar → c",
+          "meaning": "no busques / no toquen · no llegues / no apagues · no empieces"
+        },
+        {
+          "term": "tú contrast: YES vs. NO",
+          "meaning": "ven/no vengas · haz/no hagas · ve/no vayas · sé/no seas"
+        }
+      ]
+    },
+    {
+      "title": "Pronouns BEFORE the Verb in Negatives",
+      "items": [
+        {
+          "term": "¡No me lo digas! / ¡No lo hagas!",
+          "meaning": "all pronouns stand separately between no and the verb"
+        },
+        {
+          "term": "¡No te preocupes! / ¡No se preocupen!",
+          "meaning": "Don't worry! (tú / ustedes)"
+        },
+        {
+          "term": "¡No te olvides de…! / ¡No te muevas!",
+          "meaning": "Don't forget to…! / Don't move!"
+        },
+        {
+          "term": "¡No os perdáis! / ¡No se acerquen!",
+          "meaning": "Don't get lost! / Don't get too close!"
+        },
+        {
+          "term": "no le hagas caso",
+          "meaning": "don't pay attention to him/her (ignore it)"
+        },
+        {
+          "term": "en obras · la prohibición · el cierzo",
+          "meaning": "under construction · prohibition · Zaragoza's cierzo wind"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "How do you correctly turn the affirmative command '¡Ven y hazlo!' into a negative command (<code>tú</code>)?",
+      "options": [
+        "¡No ven y no hazlo!",
+        "¡No vengas y no lo hagas!",
+        "¡No vienes y no lo haces!",
+        "¡No vengas y no hagaslo!"
+      ],
+      "answer": 1,
+      "why": "Negative imperatives use the <code>yo</code> stem with vowel-swap (<code>vengas, hagas</code>), and pronoun <code>lo</code> moves BEFORE the verb: <code>no lo hagas</code>."
+    },
+    {
+      "prompt": "Choose the row where ALL three negative <code>vosotros</code> imperatives are correct:",
+      "options": [
+        "no hablad / no comed / no salid",
+        "no habléis / no comáis / no salgáis",
+        "no habláis / no coméis / no salís",
+        "no hableis / no comais / no salais"
+      ],
+      "answer": 1,
+      "why": "Negative <code>vosotros</code> uses vowel-swap with tildes (<code>-ar → -éis</code>, <code>-er/-ir → -áis</code>) and the <code>yo</code> stem: <code>no habléis, no comáis, no salgáis</code>."
+    },
+    {
+      "prompt": "Which row has CORRECT <code>-car / -gar / -zar</code> spelling in negative <code>tú</code>?",
+      "options": [
+        "no busces / no lleges / no empiezes",
+        "no buscas / no llegas / no empiezas",
+        "no busques / no llegues / no empieces",
+        "no busque / no llegue / no empiece"
+      ],
+      "answer": 2,
+      "why": "Before <code>-es</code>, apply <code>c→qu</code>, <code>g→gu</code>, <code>z→c</code>: <code>no busques, no llegues, no empieces</code>."
+    },
+    {
+      "prompt": "Choose the sentence with CORRECT pronoun placement and verb form (<code>ustedes</code>):",
+      "options": [
+        "No preocúpense, la basílica abre a las siete.",
+        "No se preocupen, la basílica abre a las siete.",
+        "No se preocupan, la basílica abre a las siete.",
+        "Se no preocupen, la basílica abre a las siete."
+      ],
+      "answer": 1,
+      "why": "In negative imperatives, the pronoun always goes between <code>no</code> and the vowel-swapped verb: <code>No se preocupen</code>."
+    },
+    {
+      "prompt": "Fill in the blanks (<code>tú</code>): '¡No ___ injusto y no ___ allí solo por la noche!' (ser / ir)",
+      "options": [
+        "eres / vas",
+        "sé / ve",
+        "seas / vayas",
+        "se / vaya"
+      ],
+      "answer": 2,
+      "why": "<code>ser</code> and <code>ir</code> belong to the 5 core irregulars: negative <code>tú</code> gives <code>no seas</code> and <code>no vayas</code>."
+    },
+    {
+      "prompt": "How do you correctly turn '¡Dímelo!' into a negative <code>tú</code> command?",
+      "options": [
+        "¡No dímelo!",
+        "¡No me lo di!",
+        "¡No me lo dices!",
+        "¡No me lo digas!"
+      ],
+      "answer": 3,
+      "why": "In negative commands both pronouns move BEFORE the verb (<code>no me lo</code>), and <code>decir</code> takes the <code>yo</code> stem + <code>-as</code>: <code>¡No me lo digas!</code>"
+    }
+  ],
+  "mission": {
+    "title": "Basilica Prohibitions & 'What NOT to Do' in Zaragoza",
+    "prompt": "<p>Write two short lists of warnings (8–9 sentences total) covering the negative imperative for ALL persons:</p><ol><li><strong>Official rules at Basílica del Pilar (<code>no + usted / ustedes</code>, 3–4 sentences):</strong> state prohibitions for visitors using at least 1 spelling shift (<code>no toquen, no se acerquen, no apaguen</code>), 1 <code>yo</code>-stem or irregular verb (<code>no hagan, no vayan, no diga</code>), and 1 negative command with a pronoun in front (<code>no se preocupen, no se olviden</code>).</li><li><strong>Friendly warnings around Zaragoza (<code>no + tú / vosotros</code>, 4–5 sentences):</strong> warn friends what NOT to do (cierzo wind, El Tubo, roadworks), using <code>no salgáis / no salgas</code>, 1 <code>-car/-gar/-zar</code> verb (<code>no busques, no llegues, no empieces</code>), and 2 negative commands with pronouns BEFORE the verb (<code>no te preocupes, no lo hagas, no me lo digas, no os perdáis</code>).</li></ol>",
+    "criteria": [
+      "Accurately applies the vowel-swap rule across all negative persons (no + tú, vosotros, usted, ustedes).",
+      "Correctly conjugates at least 2 yo-stem or 5-irregular verbs (no salgas/salgáis, no hagas/hagan, no vayas/vayan, no seas, no digas/diga).",
+      "Applies -car/-gar/-zar spelling changes accurately (no busques, no toquen, no llegues/lleguéis, no empieces, no apagues).",
+      "Places ALL pronouns BEFORE the verb in every negative command without attaching them to the end (no me lo digas, no te preocupes, no lo hagas, no se acerquen, no os perdáis)."
+    ]
+  }
+}

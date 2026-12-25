@@ -1,0 +1,664 @@
+{
+  "place": "Málaga, España",
+  "heroImage": "/images/cities/malaga.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Вільно оформлювати, змінювати й скасовувати побутові контракти в Іспанії: <code>dar de alta / dar de baja, cambio de titular, suministro de luz y gas, fibra óptica, seguro del hogar</code>.",
+    "Розуміти структуру іспанських рахунків та умов тарифів: <code>factura mensual, permanencia, penalización, potencia contratada, tarifa fija, lectura del contador</code>.",
+    "Точно вживати дієслівні конструкції <code>dejar de + infinitivo</code> (припинити робити) та <code>cambiar de + іменник без артикля</code> (змінити постачальника/тариф/компанію).",
+    "Вести впевнені телефонні розмови з операторами зв’язку, енергетичними компаніями та страховими агентами в Малазі."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Конструкції «dejar de + inf.» · «cambiar de + іменник» · «dar de alta / dar de baja»",
+      "notes": [
+        "Щоб сказати, що ви <em>перестали</em> чимось користуватися або припинили переплачувати, в іспанській рівня B1 використовується перифраз <code>dejar de + infinitivo</code>: <code>He dejado de pagar tarifas abusivas</code> («Я перестав платити завищені тарифи»), <code>El router ha dejado de funcionar</code> («Роутер перестав працювати»).",
+        "Для зміни компанії, тарифу, банку чи адреси вживайте <code>cambiar de + іменник БЕЗ артикля</code>: <code>Quiero cambiar de compañía de luz</code>, <code>Hemos cambiado de tarifa</code>, <code>Voy a cambiar de domicilio</code>! Не плутайте з <code>cambiar + el/la + іменник</code> (фізично замінити конкретний предмет: <code>cambiar el router</code>, <code>cambiar el titular</code>).",
+        "Усі підключення й відключення послуг в Іспанії тримаються на парі антонімів: <code>dar de alta</code> (підключити послугу / зареєструватися) та <code>dar de baja</code> (відключити / розірвати договір). Із особою-користувачем часто використовують зворотну форму: <code>darse de alta / darse de baja en un servicio</code>.",
+        "Зверніть увагу на відмінювання <code>dar</code> у ключових часах: <code>doy, das, da, damos, dais, dan</code> (Presente), <code>di, diste, dio, dimos, disteis, dieron</code> (Indefinido), <code>he dado</code> (Perfecto), <code>dé / den</code> (Subjuntivo)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція",
+            "Правило вживання",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "dejar de + infinitivo",
+              "Припинити дію / перестати працювати",
+              "La fibra óptica ha dejado de funcionar esta mañana.",
+              "Оптоволоконний інтернет перестав працювати сьогодні вранці."
+            ],
+            [
+              "cambiar de + іменник (без артикля!)",
+              "Змінити тип, компанію, тариф, адресу",
+              "Vamos a cambiar de compañía de luz para ahorrar.",
+              "Ми збираємося змінити енергетичну компанію, щоб зекономити."
+            ],
+            [
+              "cambiar + el/la + іменник",
+              "Замінити конкретний предмет або особу",
+              "Necesito cambiar el titular del suministro de gas.",
+              "Мені потрібно змінити власника контракту на газ."
+            ],
+            [
+              "dar de alta (un servicio)",
+              "Підключити послугу вперше",
+              "Acabamos de dar de alta la fibra óptica en el piso.",
+              "Ми щойно підключили оптоволоконний інтернет у квартирі."
+            ],
+            [
+              "dar de baja / darse de baja",
+              "Відключити послугу / скасувати підписку",
+              "Quiero darme de baja antes de que empiece el próximo mes.",
+              "Я хочу відключитися до початку наступного місяця."
+            ],
+            [
+              "sin permanencia / con permanencia",
+              "Без / із обов’язковим строком контракту",
+              "Busco una tarifa de fibra sin permanencia ni penalización.",
+              "Я шукаю тариф на інтернет без зобов’язання мінімального строку й штрафу."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Quiero darme de baja en mi operadora actual y cambiar de compañía porque no tengo permanencia.",
+          "Я хочу розірвати договір зі своїм нинішнім оператором і змінити компанію, бо в мене немає мінімального строку.",
+          "",
+          "/ˈkjeɾo ˈðaɾme ðe ˈβaxa em mi opeɾaˈðoɾa akˈtwal i kamˈbjaɾ ðe kompaˈɲia ˈpoɾke ˈno ˈteŋɡo peɾmaˈnenθja/"
+        ],
+        [
+          "Si cambias de tarifa fija, dejarás de llevarte sorpresas en la factura mensual de la luz.",
+          "Якщо ти перейдеш на фіксований тариф, перестанеш отримувати неприємні сюрпризи в щомісячному рахунку за світло.",
+          "",
+          "/si ˈkambjas ðe taˈɾifa ˈfixa dexaˈɾas ðe ʎeˈβaɾte soɾˈpɾesas en la fakˈtuɾa menˈswal de la ˈluθ/"
+        ],
+        [
+          "Al entrar en el piso nuevo, hicimos el cambio de titular del suministro de luz y gas.",
+          "Заїхавши в нову квартиру, ми оформили зміну власника рахунків за світло й газ.",
+          "",
+          "/al enˈtɾaɾ en el ˈpiso ˈnweβo iˈθimos el ˈkambjo ðe tituˈlaɾ ðel sumiˈnistɾo ðe ˈluθ i ˈɣas/"
+        ],
+        [
+          "¿Habéis dado de alta ya el seguro del hogar o todavía estáis comparando pólizas?",
+          "Ви (друзі) вже оформили страхування житла чи ще порівнюєте поліси?",
+          "",
+          "/aˈβejs ˈðaðo ðe ˈalta ˈʝa el seˈɣuɾo ðel oˈɣaɾ o toðaˈβia esˈtajs kompaˈɾando ˈpoliθas/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Увага: «cambiar de compañía» vs «cambiar la compañía»!",
+        "body": "В Іспанії для переходу до іншого постачальника ЗАВЖДИ ставлять прийменник <code>de</code> БЕЗ артикля: <code>cambiar de compañía, cambiar de tarifa, cambiar de banco, cambiar de piso</code>. А без <code>de</code> (<code>cambiar el router</code>) означає фізично поміняти пристрій на новий."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-spanish-apartment.webp",
+        "caption": "Малага: підключення світла, газу, оптоволокна та оформлення страхування житла.",
+        "altText": "Ілюстрація до уроку про комунальні послуги, інтернет і страхування в Малазі"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Комунальні послуги, інтернет і страхування в Іспанії: практичний гід",
+      "notes": [
+        "Після підписання договору оренди зазвичай не потрібно робити нове підключення (<code>dar de alta</code> — воно платне й повільне), якщо світло й вода вже є в квартирі. Замість цього орендар робить безкоштовний <code>cambio de titular</code> (переоформлення контракту на своє ім’я) за кодом точки постачання <code>CUPS</code>, який вказаний у старій квитанції!",
+        "Іспанська <code>factura mensual</code> за електроенергію складається з двох частин: фіксованої плати за підключену потужність (<code>potencia contratada</code>, у кВт) і змінної плати за фактичне споживання (<code>consumo</code>, у кВт·год). Також важливо знати різницю між регульованим тарифом (<code>PVPC</code>) і фіксованим тарифом (<code>tarifa fija</code>).",
+        "В Іспанії чудове покриття швидкісного інтернету <code>fibra óptica</code> (300 Мбіт/с — 1 Гбіт/с), але уважно читайте пункт про <code>permanencia</code> (обов’язковий строк користування, зазвичай 3–12 місяців): якщо розірвати договір раніше, компанія нарахує штраф (<code>penalización</code>).",
+        "<code>El seguro del hogar</code> (страхування житла для орендарів — <code>seguro de contenido y responsabilidad civil</code>) коштує відносно недорого (~80–150 € на рік), проте покриває пошкодження меблів, випадкове затоплення сусідів і крадіжку — багато орендодавців просять оформити його у договорі."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Послуга / поняття",
+            "Іспанські терміни",
+            "Корисна порада для релокації"
+          ],
+          "rows": [
+            [
+              "Світло, газ і вода",
+              "suministro de luz y gas · cambio de titular · código CUPS",
+              "Попросіть у власника останню фактуру з кодом CUPS."
+            ],
+            [
+              "Щомісячний рахунок",
+              "factura mensual · potencia contratada · lectura del contador",
+              "Перевіряйте, чи не завищена potencia contratada."
+            ],
+            [
+              "Інтернет удома",
+              "fibra óptica · router · técnico instalador",
+              "Перевіряйте строк permanencia (краще 0 або 3 місяці)."
+            ],
+            [
+              "Страхування житла",
+              "seguro del hogar · póliza · cobertura",
+              "Орендарю потрібен поліс на contenido + responsabilidad civil."
+            ],
+            [
+              "Відмова від послуги",
+              "dar de baja · número de referencia · sin penalización",
+              "Завжди вимагайте письмове підтвердження baja на email."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Con el código CUPS de la última factura, el cambio de titular del suministro de luz es gratuito.",
+          "За кодом CUPS з останнього рахунку переоформлення власника контракту на електроенергію є безкоштовним.",
+          "",
+          "/kon el ˈkoðiɣo ˈkups de la ˈultima fakˈtuɾa el ˈkambjo ðe tituˈlaɾ ðel sumiˈnistɾo ðe ˈluθ ˈes ɣɾaˈtwito/"
+        ],
+        [
+          "El técnico vendrá el jueves por la mañana para instalar la fibra óptica y configurar el router.",
+          "Технік прийде в четвер уранці, щоб підключити оптоволокно та налаштувати роутер.",
+          "",
+          "/el ˈtekniko βenˈdɾa el ˈxweβes poɾ la maˈɲana ˈpaɾa instaˈlaɾ la ˈfiβɾa ˈoptika i komfiɣuˈɾaɾ el ˈruteɾ/"
+        ],
+        [
+          "Antes de contratar el seguro del hogar, lee bien qué coberturas incluye la póliza.",
+          "Перед оформленням страхування житла уважно прочитай, які покриття входять у поліс.",
+          "",
+          "/ˈantes ðe kontɾaˈtaɾ el seˈɣuɾo ðel oˈɣaɾ ˈlee ˈβjeŋ ke koβeɾˈtuɾas iŋˈkluʝe la ˈpoliθa/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Малага та Коста-дель-Соль: кондиціонер і «potencia contratada»",
+        "body": "У спекотній Малазі влітку кондиціонер (<code>aire acondicionado</code>) працює разом із пральною машиною й плитою. Якщо у квартирі занадто низька <code>potencia contratada</code> (наприклад, 3,45 кВт), може вибивати автомат (<code>saltar los plomos</code>) — її легко підняти онлайн через кабінет постачальника!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для комунальних послуг, інтернету та страхування",
+      "notes": [
+        "Ці 15 слів і сталих виразів дадуть вам повну впевненість у розмовах із постачальниками комунальних послуг і зв’язку.",
+        "Звертайте увагу на <code>/θ/</code> у <code>permanencia, póliza, penalización, potencia</code> і тильди в <code>fibra óptica, póliza, penalización</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "dar de alta",
+              "підключити (послугу), зареєструвати",
+              "дієсл. вираз",
+              "/ˈdaɾ ðe ˈalta/",
+              "Necesito dar de alta la fibra óptica en mi piso nuevo."
+            ],
+            [
+              "dar de baja",
+              "відключити (послугу), розірвати контракт",
+              "дієсл. вираз",
+              "/ˈdaɾ ðe ˈβaxa/",
+              "Quiero dar de baja el contrato antes de mudarme."
+            ],
+            [
+              "el suministro de luz y gas",
+              "постачання електроенергії та газу",
+              "ім. ч. р.",
+              "/el sumiˈnistɾo ðe ˈluθ i ˈɣas/",
+              "El suministro de luz y gas ya está activo en la vivienda."
+            ],
+            [
+              "la fibra óptica",
+              "оптоволоконний інтернет",
+              "ім. ж. р.",
+              "/la ˈfiβɾa ˈoptika/",
+              "En Málaga la fibra óptica de seiscientos megas va rapidísima."
+            ],
+            [
+              "la factura mensual",
+              "щомісячний рахунок / фактура",
+              "ім. ж. р.",
+              "/la fakˈtuɾa menˈswal/",
+              "Recibo la factura mensual por correo electrónico."
+            ],
+            [
+              "el seguro del hogar",
+              "страхування житла",
+              "ім. ч. р.",
+              "/el seˈɣuɾo ðel oˈɣaɾ/",
+              "El propietario nos pidió contratar un seguro del hogar."
+            ],
+            [
+              "la permanencia",
+              "обов’язковий мінімальний строк контракту",
+              "ім. ж. р.",
+              "/la peɾmaˈnenθja/",
+              "Esta tarifa de internet no tiene permanencia."
+            ],
+            [
+              "el cambio de titular",
+              "зміна власника контракту",
+              "ім. ч. р.",
+              "/el ˈkambjo ðe tituˈlaɾ/",
+              "El cambio de titular del agua se hace por teléfono."
+            ],
+            [
+              "la tarifa fija",
+              "фіксований тариф",
+              "ім. ж. р.",
+              "/la taˈɾifa ˈfixa/",
+              "Preferimos cambiar de tarifa fija para pagar siempre lo mismo."
+            ],
+            [
+              "el contador",
+              "лічильник (світла, газу, води)",
+              "ім. ч. р.",
+              "/el kontaˈðoɾ/",
+              "Tengo que enviar la lectura del contador este viernes."
+            ],
+            [
+              "la penalización",
+              "штраф за дострокове розірвання",
+              "ім. ж. р.",
+              "/la penaliθaˈθjon/",
+              "Si te das de baja antes de tiempo, cobran penalización."
+            ],
+            [
+              "la póliza",
+              "страховий поліс",
+              "ім. ж. р.",
+              "/la ˈpoliθa/",
+              "Guarda el número de póliza por si ocurre un accidente."
+            ],
+            [
+              "la cobertura",
+              "страхове покриття / покриття мережі",
+              "ім. ж. р.",
+              "/la koβeɾˈtuɾa/",
+              "¿Esta póliza tiene cobertura de daños por agua?"
+            ],
+            [
+              "la potencia contratada",
+              "підключена електрична потужність",
+              "ім. ж. р.",
+              "/la poˈtenθja kontɾaˈtaða/",
+              "Subimos la potencia contratada para poner el aire acondicionado."
+            ],
+            [
+              "la operadora",
+              "телекомунікаційний оператор",
+              "ім. ж. р.",
+              "/la opeɾaˈðoɾa/",
+              "He decidido cambiar de operadora por el mal servicio."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Два значення слова «la cobertura»",
+        "body": "В Іспанії слово <code>cobertura</code> має два суперчасті побутові значення: 1) мобільний сигнал / покриття мережі (<code>No tengo cobertura en el garaje</code> — «У гаражі немає зв’язку»); 2) страхове покриття в полісі (<code>cobertura de robo y agua</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Телефонний дзвінок оператору інтернету та обговорення рахунків у Малазі",
+      "notes": [
+        "Тарас переїхав у нову квартиру біля пляжу La Malagueta в Малазі. Він хоче <code>dar de alta</code> швидку <code>fibra óptica</code> без <code>permanencia</code>, а також радить подрузі, як <code>cambiar de compañía</code> для <code>suministro de luz y gas</code> і оформити <code>seguro del hogar</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Agente de la operadora",
+          "target": "Buenas tardes, atención al cliente de CostaFibra Málaga. ¿En qué puedo ayudarle?",
+          "translation": "Доброго дня, служба підтримки CostaFibra Малага. Чим можу Вам допомогти?",
+          "note": "Стандартне вітання іспанського кол-центру: <code>atención al cliente</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Buenas tardes. Acabo de mudarme a un piso en Málaga y quiero dar de alta la fibra óptica porque he decidido cambiar de operadora.",
+          "translation": "Доброго дня. Я щойно переїхав у квартиру в Малазі й хочу підключити оптоволоконний інтернет, бо вирішив змінити оператора.",
+          "note": "<code>dar de alta</code> + <code>fibra óptica</code> + <code>cambiar de operadora</code> (без артикля!)."
+        },
+        {
+          "speaker": "Agente de la operadora",
+          "target": "Estupendo. ¿Ha comprobado ya si hay cobertura en su edificio y si su compañía anterior le aplica alguna penalización por darse de baja?",
+          "translation": "Чудово. Ви вже перевірили, чи є покриття у Вашому будинку і чи нараховує попередня компанія якийсь штраф за відключення?",
+          "note": "<code>cobertura, penalización, darse de baja</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Sí, mi contrato anterior ya no tenía permanencia, así que puedo dar de baja el servicio hoy mismo sin penalización. Además, el router viejo dejó de funcionar bien hace semanas.",
+          "translation": "Так, у моєму попередньому договорі вже не було обов’язкового строку, тому я можу відключити послугу вже сьогодні без штрафу. Крім того, старий роутер перестав нормально працювати кілька тижнів тому.",
+          "note": "<code>permanencia, dar de baja</code> + перифраз <code>dejó de funcionar</code>."
+        },
+        {
+          "speaker": "Agente de la operadora",
+          "target": "Perfecto. Tenemos una tarifa fija de fibra óptica por treinta euros en la factura mensual, con instalación gratuita y solo tres meses de permanencia.",
+          "translation": "Чудово. У нас є фіксований тариф на оптоволокно за тридцять євро в щомісячному рахунку, з безкоштовним підключенням і лише трьома місяцями мінімального строку.",
+          "note": "<code>tarifa fija, factura mensual, permanencia</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Me interesa mucho. Por cierto, ¿ustedes también gestionan el suministro de luz y gas o solo internet?",
+          "translation": "Мене це дуже цікавить. До речі, ви також займаєтеся постачанням світла й газу чи лише інтернетом?",
+          "note": "<code>suministro de luz y gas</code> — в Іспанії телеком-оператори часто продають і електрику."
+        },
+        {
+          "speaker": "Agente de la operadora",
+          "target": "También ofrecemos luz y gas. Si ya tiene agua y electricidad en el piso, solo hacemos el cambio de titular y ajustamos la potencia contratada con la lectura del contador.",
+          "translation": "Ми також пропонуємо світло й газ. Якщо у квартирі вже є вода й електрика, ми просто зробимо зміну власника контракту й налаштуємо потужність за показниками лічильника.",
+          "note": "<code>cambio de titular, potencia contratada, contador</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Genial, así dejaré de recibir facturas tan caras. Una última consulta: ¿ofrecen algún seguro del hogar o mejor contrato una póliza aparte?",
+          "translation": "Чудово, так я перестану отримувати такі дорогі рахунки. Останнє запитання: ви пропонуєте якесь страхування житла чи краще оформити поліс окремо?",
+          "note": "<code>dejaré de recibir</code> + <code>seguro del hogar, póliza</code>."
+        },
+        {
+          "speaker": "Agente de la operadora",
+          "target": "Para el seguro del hogar conviene comparar una póliza independiente con buena cobertura de responsabilidad civil. Si me da su IBAN, le tramito el alta de la fibra ahora mismo.",
+          "translation": "Для страхування житла варто порівняти окремий поліс із хорошим покриттям цивільної відповідальності. Якщо дасте мені Ваш IBAN, я оформлю підключення оптоволокна просто зараз.",
+          "note": "<code>seguro del hogar, póliza, cobertura</code> + фінальне оформлення."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Перенесення номера в Іспанії: «la portabilidad»",
+        "body": "Коли ви міняєте мобільного або інтернет-оператора в Іспанії (<code>cambiar de operadora</code>) зі збереженням номера телефону, не поспішайте самі робити <code>dar de baja</code> старий номер — замовте <code>portabilidad</code> у нового оператора, і він автоматично перенесе номер та закриє старий договір без втрати номера!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "dar de alta",
+      "dar de baja",
+      "el suministro de luz y gas",
+      "la fibra óptica",
+      "la factura mensual",
+      "el seguro del hogar",
+      "la permanencia",
+      "el cambio de titular",
+      "la tarifa fija",
+      "el contador",
+      "la penalización",
+      "la póliza"
+    ],
+    "gaps": [
+      {
+        "prompt": "Ayer por la noche la fibra óptica ___ de funcionar y tuvimos que reiniciar el router. (dejar, Indefinido)",
+        "solution": "dejó",
+        "accepted": [
+          "dejó"
+        ],
+        "hint": "<code>Dejar de + infinitivo</code> у <code>Pretérito Indefinido</code> (3-тя особа однини від <code>dejar</code>).",
+        "explanation": "<code>Ayer por la noche</code> вимагає <code>Indefinido</code>: <code>dejó de funcionar</code> («перестав працювати»)."
+      },
+      {
+        "prompt": "Como la factura mensual era demasiado cara, decidimos ___ de compañía de luz y gas. (cambiar)",
+        "solution": "cambiar",
+        "accepted": [
+          "cambiar"
+        ],
+        "hint": "Конструкція «змінити компанію» = <code>___ de compañía</code> (після <code>decidimos</code> — інфінітив).",
+        "explanation": "<code>Cambiar de compañía</code> (із <code>de</code> і без артикля) означає перейти до іншого постачальника."
+      },
+      {
+        "prompt": "Al entrar en el piso nuevo, necesito dar de ___ la fibra óptica cuanto antes para teletrabajar. (підключити)",
+        "solution": "alta",
+        "accepted": [
+          "alta"
+        ],
+        "hint": "Стійкий вираз для підключення послуги: <code>dar de ___</code>.",
+        "explanation": "<code>Dar de alta</code> — підключити послугу; протилежне — <code>dar de baja</code>."
+      },
+      {
+        "prompt": "Si te das de baja antes de doce meses, la operadora te cobrará una ___ por incumplir la permanencia. (штраф)",
+        "solution": "penalización",
+        "accepted": [
+          "penalización"
+        ],
+        "hint": "Штраф за дострокове розірвання контракту (не забудьте тильду на <code>ó</code>!).",
+        "explanation": "<code>La penalización</code> — фінансовий штраф за порушення умов <code>permanencia</code>."
+      },
+      {
+        "prompt": "Si el suministro de luz ya está activo, basta con solicitar un cambio de ___ gratuito. (власник контракту)",
+        "solution": "titular",
+        "accepted": [
+          "titular"
+        ],
+        "hint": "Переоформлення чинного рахунку на інше ім’я: <code>cambio de ___</code>.",
+        "explanation": "<code>Cambio de titular</code> дозволяє швидко й безкоштовно перевести чинні комунальні рахунки на орендаря."
+      },
+      {
+        "prompt": "Hemos contratado un seguro del hogar con una ___ muy completa que cubre daños por agua. (страховий поліс)",
+        "solution": "póliza",
+        "accepted": [
+          "póliza"
+        ],
+        "hint": "Страховий поліс (зверніть увагу на наголос на першому складі: <code>ó</code>!).",
+        "explanation": "<code>La póliza</code> — офіційний договір/поліс страхування житла."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я хочу підключити оптоволоконний інтернет без обов’язкового строку (permanencia).",
+        "solution": "Quiero dar de alta la fibra óptica sin permanencia.",
+        "accepted": [
+          "Quiero dar de alta la fibra óptica sin permanencia.",
+          "Querría dar de alta la fibra óptica sin permanencia."
+        ],
+        "hint": "<code>Quiero dar de alta</code> + <code>la fibra óptica sin permanencia</code>.",
+        "explanation": "Точна іспанська формула для підключення домашнього інтернету без прив’язки за строком."
+      },
+      {
+        "prompt": "Ми вирішили змінити компанію з постачання світла й газу.",
+        "solution": "Hemos decidido cambiar de compañía de suministro de luz y gas.",
+        "accepted": [
+          "Hemos decidido cambiar de compañía de suministro de luz y gas.",
+          "Decidimos cambiar de compañía de luz y gas.",
+          "Hemos decidido cambiar de compañía de luz y gas."
+        ],
+        "hint": "<code>cambiar de compañía</code> (без артикля!) + <code>de suministro de luz y gas</code>.",
+        "explanation": "При переході до іншого постачальника завжди вживаємо <code>cambiar de</code> + іменник без артикля."
+      },
+      {
+        "prompt": "Мені потрібно відключити цю послугу до кінця місяця, щоб перестати платити.",
+        "solution": "Necesito dar de baja este servicio antes de fin de mes para dejar de pagar.",
+        "accepted": [
+          "Necesito dar de baja este servicio antes de fin de mes para dejar de pagar.",
+          "Necesito darme de baja en este servicio antes de fin de mes para dejar de pagar."
+        ],
+        "hint": "<code>dar de baja este servicio</code> + <code>para dejar de pagar</code>.",
+        "explanation": "Поєднання <code>dar de baja</code> («відключити») і <code>dejar de pagar</code> («перестати платити»)."
+      },
+      {
+        "prompt": "Власник попросив нас оформити страхування житла з хорошим покриттям.",
+        "solution": "El propietario nos pidió contratar un seguro del hogar con buena cobertura.",
+        "accepted": [
+          "El propietario nos pidió contratar un seguro del hogar con buena cobertura.",
+          "El propietario nos ha pedido contratar un seguro del hogar con buena cobertura."
+        ],
+        "hint": "<code>contratar un seguro del hogar</code> + <code>con buena cobertura</code>.",
+        "explanation": "В Іспанії для оформлення страховки чи тарифу використовують дієслово <code>contratar</code>."
+      },
+      {
+        "prompt": "Щомісячний рахунок зменшився відколи ми перейшли на фіксований тариф.",
+        "solution": "La factura mensual ha bajado desde que cambiamos de tarifa fija.",
+        "accepted": [
+          "La factura mensual ha bajado desde que cambiamos de tarifa fija.",
+          "La factura mensual bajó desde que cambiamos a una tarifa fija.",
+          "La factura mensual ha bajado desde que cambiamos a una tarifa fija."
+        ],
+        "hint": "<code>La factura mensual ha bajado</code> + <code>desde que cambiamos de tarifa fija</code>.",
+        "explanation": "<code>La factura mensual</code> + <code>tarifa fija</code> — щоденна лексика домашнього бюджету в Іспанії."
+      },
+      {
+        "prompt": "Лічильник перестав передавати дані, тому я подзвонив(ла) оператору.",
+        "solution": "El contador dejó de enviar datos, así que llamé a la operadora.",
+        "accepted": [
+          "El contador dejó de enviar datos, así que llamé a la operadora.",
+          "El contador ha dejado de enviar datos, así que llamé a la operadora."
+        ],
+        "hint": "<code>El contador dejó de enviar datos</code> + <code>así que llamé a la operadora</code>.",
+        "explanation": "<code>Dejar de + infinitivo</code> ідеально описує технічний збій («перестав надсилати»)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Дієслівні конструкції для послуг і змін",
+      "items": [
+        {
+          "term": "dejar de + infinitivo",
+          "meaning": "перестати щось робити (dejó de funcionar, dejar de pagar)"
+        },
+        {
+          "term": "cambiar de + іменник (без артикля)",
+          "meaning": "змінити компанію/тариф/адресу (cambiar de operadora)"
+        },
+        {
+          "term": "cambiar + el/la + іменник",
+          "meaning": "замінити конкретний предмет чи особу (cambiar el titular)"
+        },
+        {
+          "term": "dar de alta (un servicio)",
+          "meaning": "підключити послугу / зареєструвати контракт"
+        },
+        {
+          "term": "dar de baja / darse de baja",
+          "meaning": "відключити послугу / розірвати договір"
+        },
+        {
+          "term": "contratar una tarifa / una póliza",
+          "meaning": "оформити тариф або страховий поліс"
+        }
+      ]
+    },
+    {
+      "title": "Комунальні послуги, інтернет і страхування",
+      "items": [
+        {
+          "term": "el suministro de luz y gas · el cambio de titular",
+          "meaning": "постачання світла й газу · зміна власника контракту"
+        },
+        {
+          "term": "la fibra óptica · la operadora · la cobertura",
+          "meaning": "оптоволокно · оператор · покриття (мережі/страхове)"
+        },
+        {
+          "term": "la factura mensual · la tarifa fija",
+          "meaning": "щомісячний рахунок · фіксований тариф"
+        },
+        {
+          "term": "la permanencia · la penalización",
+          "meaning": "мінімальний строк контракту · штраф за дострокове розірвання"
+        },
+        {
+          "term": "el contador · la potencia contratada",
+          "meaning": "лічильник · підключена потужність (кВт)"
+        },
+        {
+          "term": "el seguro del hogar · la póliza",
+          "meaning": "страхування житла · страховий поліс"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть граматично правильний варіант значення «Я хочу змінити енергетичну компанію»:",
+      "options": [
+        "Quiero cambiar la compañía de luz.",
+        "Quiero cambiar de compañía de luz.",
+        "Quiero cambiar a compañía de luz.",
+        "Quiero cambiar de la compañía de luz."
+      ],
+      "answer": 1,
+      "why": "Для переходу до іншого постачальника вживається <code>cambiar de + іменник БЕЗ артикля</code>: <code>cambiar de compañía de luz</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Si contratas esta tarifa fija, ___ de pagar facturas inesperadas.» (dejar, Futuro)",
+      "options": [
+        "dejarás",
+        "darás",
+        "cambiarás",
+        "acabarás"
+      ],
+      "answer": 0,
+      "why": "Перифраз «перестати щось робити» будується з дієсловом <code>dejar de + infinitivo</code>: <code>dejarás de pagar</code>."
+    },
+    {
+      "prompt": "Що потрібно зробити орендареві в новій квартирі, якщо світло й газ уже підключені на ім’я попереднього мешканця?",
+      "options": [
+        "Зробити повне відключення (dar de baja) і нове підключення.",
+        "Оформити безкоштовний «cambio de titular» за кодом CUPS.",
+        "Купити новий лічильник у магазині.",
+        "Нічого не робити і не оплачувати рахунки."
+      ],
+      "answer": 1,
+      "why": "<code>Cambio de titular</code> безкоштовно переоформлює чинний договір на орендаря без відключення світла чи газу."
+    },
+    {
+      "prompt": "Що означає вираз «dar de baja la fibra óptica»?",
+      "options": [
+        "Збільшити швидкість інтернету.",
+        "Вперше підключити оптоволоконний інтернет.",
+        "Розірвати договір і відключити інтернет.",
+        "Поміняти пароль Wi-Fi."
+      ],
+      "answer": 2,
+      "why": "<code>Dar de baja</code> означає відключити послугу або розірвати контракт; антонім — <code>dar de alta</code>."
+    },
+    {
+      "prompt": "Який термін позначає обов’язковий мінімальний строк договору з інтернет-оператором?",
+      "options": [
+        "la póliza",
+        "la permanencia",
+        "la potencia",
+        "el contador"
+      ],
+      "answer": 1,
+      "why": "<code>La permanencia</code> — зобов’язання користуватися послугою певний строк (інакше нараховується <code>penalización</code>)."
+    },
+    {
+      "prompt": "Яке слово в Іспанії означає одночасно і сигнал мобільної мережі, і перелік ризиків у страховому полісі?",
+      "options": [
+        "la cobertura",
+        "la lectura",
+        "la factura",
+        "el suministro"
+      ],
+      "answer": 0,
+      "why": "<code>La cobertura</code> вживається і для зв’язку (<code>cobertura de fibra / móvil</code>), і для страхових випадків у <code>seguro del hogar</code>."
+    }
+  ],
+  "mission": {
+    "title": "Налаштовуємо комунальні послуги та інтернет у Малазі",
+    "prompt": "<p>Ви щойно заселилися у квартиру в Малазі й пишете короткого листа постачальнику або описуєте свій план дій (8–10 речень):</p><ol><li><strong>Підключення й переоформлення:</strong> розкажіть, що вам потрібно зробити <code>cambio de titular</code> для <code>suministro de luz y gas</code> і <code>dar de alta</code> швидку <code>fibra óptica</code>.</li><li><strong>Конструкції «cambiar de» та «dejar de»:</strong> використайте щонайменше дві фрази з <code>cambiar de</code> (без артикля!) та дві з <code>dejar de + infinitivo</code> (наприклад, змінити <code>operadora / tarifa</code>, перестати переплачувати в <code>factura mensual</code>).</li><li><strong>Умови безпеки:</strong> уточніть умови <code>permanencia</code> / <code>penalización</code> і згадайте про оформлення <code>seguro del hogar</code> із хорошою <code>cobertura</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито «cambiar de + іменник без артикля» (наприклад, «cambiar de operadora / de tarifa»).",
+      "Правильно вжито щонайменше дві конструкції «dejar de + infinitivo».",
+      "Чітко розмежовано «dar de alta», «dar de baja» та «cambio de titular».",
+      "Органічно використано щонайменше сім термінів уроку (suministro de luz y gas, fibra óptica, factura mensual, seguro del hogar, permanencia, penalización, póliza, cobertura)."
+    ]
+  }
+}

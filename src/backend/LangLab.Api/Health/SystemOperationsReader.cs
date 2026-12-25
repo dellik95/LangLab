@@ -1,22 +1,19 @@
-using Microsoft.Extensions.Options;
 using System.Data.Common;
 using System.Diagnostics;
 using LangLab.Ai.Contracts;
-using LangLab.Ai.Domain.Constants;
-using LangLab.Api.Constants;
 using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Presentation.Constants;
 using LangLab.Content.Contracts;
-using LangLab.Content.Infrastructure.Cms;
 using LangLab.Identity.Contracts;
+using LangLab.Knowledge.Contracts;
 
 namespace LangLab.Api.Health;
 
 public sealed class SystemOperationsReader(
     IIdentityOperations identity,
     ICatalogStatistics catalog,
-    IAiOperations ai,
-    OptionalDependencyChecks optional,
-    IOptions<MediaOptions> media,
+    IKnowledgeStatsReader knowledge,
+    IEnumerable<IModuleDependencyHealthProbe> dependencyProbes,
     IClock clock)
 {
     private const string Database = "SQL Server";
@@ -26,18 +23,11 @@ public sealed class SystemOperationsReader(
         ct.ThrowIfCancellationRequested();
         var sql = await CheckDatabaseAsync(ct);
         var checks = new List<DependencyHealthDto> { sql };
-        checks.AddRange(await optional.ReadAsync(ct));
-        if (sql.Status == HealthStatusValues.Healthy)
+
+        var probeBatches = await Task.WhenAll(dependencyProbes.Select(p => p.ProbeAsync(ct)));
+        foreach (var item in probeBatches.SelectMany(batch => batch))
         {
-            try
-            {
-                var providers = await ai.GetProviderStatusesAsync(ct);
-                checks.AddRange(providers.Select(TranslationStatus));
-            }
-            catch (Exception ex) when (ex is DbException or TimeoutException)
-            {
-                checks.Add(new("Translation", HealthStatusValues.Unavailable, 0, "Provider status unavailable"));
-            }
+            checks.Add(new(item.Name, item.Status, item.LatencyMs, item.Detail ?? string.Empty));
         }
 
         ct.ThrowIfCancellationRequested();
@@ -63,33 +53,19 @@ public sealed class SystemOperationsReader(
         return new(Database, HealthStatusValues.Unavailable, timer.ElapsedMilliseconds, "Connection failed");
     }
 
-    private static DependencyHealthDto TranslationStatus(TranslationProviderStatus provider)
-    {
-        var state = provider switch
-        {
-            { Enabled: false } => HealthStatusValues.Disabled,
-            { Configured: false } => HealthStatusValues.Unconfigured,
-            { LastStatus: null or TranslationAttemptStatus.Pending } => HealthStatusValues.Configured,
-            { LastStatus: TranslationAttemptStatus.Success } => HealthStatusValues.Healthy,
-            _ => HealthStatusValues.Degraded
-        };
-        return new($"Translation · {provider.Name}", state, 0, state);
-    }
-
     public async Task<SystemStorageSnapshotDto> GetStorageAsync(CancellationToken ct)
     {
         ct.ThrowIfCancellationRequested();
-        var mediaDir = media.Value.LocalStoragePath;
-        var (mediaBytes, mediaFiles) = MediaStorageUsage.Measure(mediaDir, ct);
+        var media = catalog.MeasureMediaStorage(ct);
         var identityCounts = await identity.GetCountsAsync(ct);
         var catalogCounts = await catalog.GetCountsAsync(ct);
         return new SystemStorageSnapshotDto(
-            mediaBytes,
-            mediaFiles,
+            media.Bytes,
+            media.Files,
             identityCounts.Users,
             catalogCounts.Courses,
             catalogCounts.Lessons,
-            await ai.CountActiveKnowledgeChunksAsync(ct),
+            await knowledge.CountActiveKnowledgeChunksAsync(ct),
             identityCounts.AuditEntries,
             clock.UtcNow);
     }

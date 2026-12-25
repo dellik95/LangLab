@@ -1,0 +1,667 @@
+{
+  "place": "Salamanca, España",
+  "heroImage": "/images/cities/salamanca.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Вільно орієнтуватися в базовій академічній лексиці іспанського університету: <code>matrícula, carrera, grado, facultad, asignatura, créditos, optativa, horario</code>.",
+    "Будувати плани на навчальний рік і семестр за допомогою конструкцій <code>ir a + інфінітив</code>, <code>pensar + інфінітив</code>, <code>querer + інфінітив</code> та <code>tener pensado + інфінітив</code>.",
+    "Упевнено розрізняти обов’язкові (<code>obligatorias</code>) та вибіркові (<code>optativas</code>) предмети й пояснювати свій вибір розкладу.",
+    "Обговорювати запис на курс (<code>hacer la matrícula</code>) у розмовній іспанській Іспанії, включно з формою <code>vosotros</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Плани на навчання: ir a / pensar / querer / tener pensado + інфінітив",
+      "notes": [
+        "Коли студенти в Іспанії обирають предмети на новий <code>curso</code> (навчальний рік) або складають <code>horario</code> (розклад), вони постійно обговорюють свої плани. На рівні A2 для цього працюють чотири основні конструкції з інфінітивом: <code>ir a + inf.</code>, <code>pensar + inf.</code>, <code>querer + inf.</code> та <code>tener pensado + inf.</code>.",
+        "<code>Ir a + інфінітив</code> позначає вже вирішений, конкретний план на найближче майбутнє (<code>Voy a hacer la matrícula mañana</code> — «Я збираюся оформити запис завтра»). Зверніть увагу на дієслово <code>pensar</code>: у теперішньому часі воно має чергування <code>e → ie</code> в усіх особах, окрім <code>nosotros</code> (<code>pensamos</code>) і <code>vosotros</code> (<code>pensáis</code>): <code>pienso elegir dos optativas</code> («я планую обрати два вибіркові предмети»).",
+        "Конструкція <code>tener pensado + інфінітив</code> звучить дуже природно в іспанській розмовній мові й означає «мати намір / планувати» (<code>¿Qué asignatura tienes pensado coger?</code>). При цьому <code>pensado</code> завжди залишається незмінним у формі чоловічого роду однини!",
+        "Запам’ятайте важливе дієслово <code>matricularse en</code> («записатися на курс/предмет»): воно зворотне (<code>me matriculo, te matriculas, se matricula, nos matriculamos, os matriculáis, se matriculan</code>) і вимагає прийменника <code>en</code>: <code>Me voy a matricular en seis asignaturas</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція",
+            "Відтінок значення",
+            "Відмінювання (yo / tú / nosotros / vosotros)",
+            "Академічний приклад (ES)"
+          ],
+          "rows": [
+            [
+              "ir a + inf.",
+              "твердий план на найближчий час",
+              "voy a / vas a / vamos a / vais a",
+              "Voy a hacer la matrícula hoy por la tarde."
+            ],
+            [
+              "pensar + inf.",
+              "планувати, обмірковувати (e → ie)",
+              "pienso / piensas / pensamos / pensáis",
+              "Pienso elegir una optativa de historia del arte."
+            ],
+            [
+              "querer + inf.",
+              "хотіти, прагнути (e → ie)",
+              "quiero / quieres / queremos / queréis",
+              "Queremos estudiar el grado en la Facultad de Letras."
+            ],
+            [
+              "tener pensado + inf.",
+              "мати намір (незмінне pensado)",
+              "tengo / tienes / tenemos / tenéis pensado",
+              "¿Cuántos créditos tenéis pensado cursar este cuatrimestre?"
+            ],
+            [
+              "matricularse en",
+              "записуватися на предмет / спеціальність",
+              "me matriculo / te matriculas / nos matriculamos / os matriculáis",
+              "Me matriculo en el turno de mañana para tener tardes libres."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Este año voy a hacer la matrícula en el grado de Filología Hispánica.",
+          "Цього року я оформлюю запис на бакалаврат з іспанської філології.",
+          "",
+          "/ˈeste ˈaɲo ˈβoj a aˈθeɾ la maˈtɾikula en el ˈɣɾaðo ðe filoloˈxia isˈpanika/"
+        ],
+        [
+          "Pienso elegir dos asignaturas optativas para completar los sesenta créditos.",
+          "Я планую обрати два вибіркові предмети, щоб набрати шістдесят кредитів.",
+          "",
+          "/ˈpjenso eleˈxiɾ ˈdos asiɣnaˈtuɾas optaˈtiβas ˈpaɾa kompleˈtaɾ los seˈsenta ˈkɾeðitos/"
+        ],
+        [
+          "¿Vosotros tenéis pensado coger el horario de mañana o el de tarde?",
+          "Ви (друзі) плануєте взяти ранковий розклад чи вечірній?",
+          "",
+          "/boˈsotɾos teˈnejs penˈsaðo koˈxeɾ el oˈɾaɾjo ðe maˈɲana o el de ˈtaɾðe/"
+        ],
+        [
+          "Queremos comprobar el plan de estudios antes de matricularnos.",
+          "Ми хочемо перевірити навчальний план перед тим, як записатися.",
+          "",
+          "/keˈɾemos kompɾoˈβaɾ el ˈplan de esˈtuðjos ˈantes de matɾikuˈlaɾnos/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Обережно з хибним другом: «carrera» vs «grado»",
+        "body": "В Іспанії слово <code>la carrera</code> означає не «робочу кар’єру», а <mark>університетську спеціальність / навчання в університеті</mark> (<code>¿Qué carrera estudias?</code> — «На кого ти вчишся?»). Офіційна назва чотирирічного бакалаврату за Болонською системою — <code>el grado</code> (240 <code>créditos ECTS</code>, по 60 за рік)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Університет Саламанки: оформлюємо matrícula, обираємо asignaturas optativas та плануємо horario.",
+        "altText": "Ілюстрація до уроку про запис до університету, факультети й розклад у Саламанці"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Як влаштований навчальний рік в університетах Іспанії",
+      "notes": [
+        "Більшість іспанських університетів ділять навчальний рік (<code>curso académico</code>) на два семестри, які в Іспанії традиційно називають <code>cuatrimestres</code> (дослівно «чотиримісячники»): перший триває з вересня до січня, другий — із лютого до червня.",
+        "Кожен <code>grado</code> (бакалаврат) має чіткий <code>plan de estudios</code> (навчальний план), що складається з предметів (<code>asignaturas</code>): базових та обов’язкових (<code>obligatorias</code>) і вибіркових (<code>optativas</code>). Кожна <code>asignatura</code> «важить» зазвичай <code>6 créditos</code> (кредитів ECTS).",
+        "Під час оформлення <code>matrícula</code> студент обирає не лише предмети, а й групу з відповідним розкладом: <code>turno de mañana</code> (ранкова зміна, приблизно 9:00–14:00) або <code>turno de tarde</code> (денна/вечірня зміна, 15:00–20:00). Заняття часто діляться на <code>clases teóricas</code> (лекції) і <code>clases prácticas</code> (семінари/практичні).",
+        "Зверніть увагу на корисну пару дієслів: <code>asistir a clase</code> (відвідувати заняття, завжди з прийменником <code>a</code>!) і <code>coincidir</code> (збігатися в розкладі: <code>Dos asignaturas me coinciden el martes</code> — «Два предмети у мене накладаються у вівторок»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанський термін",
+            "Значення (UK)",
+            "Типове вживання у фразі (ES)"
+          ],
+          "rows": [
+            [
+              "hacer la matrícula / matricularse",
+              "оформити запис до університету",
+              "Tengo que hacer la matrícula antes del viernes."
+            ],
+            [
+              "el grado / la carrera",
+              "бакалаврат / спеціальність",
+              "Estudio el grado de Traducción en Salamanca."
+            ],
+            [
+              "la facultad",
+              "факультет (і сама будівля факультету)",
+              "Mi facultad está muy cerca de la Plaza Mayor."
+            ],
+            [
+              "asignatura obligatoria / optativa",
+              "обов’язковий / вибірковий предмет",
+              "Este cuatrimestre tengo cuatro obligatorias y una optativa."
+            ],
+            [
+              "los créditos (ECTS)",
+              "навчальні кредити",
+              "Cada asignatura vale seis créditos."
+            ],
+            [
+              "el horario / el turno de mañana",
+              "розклад / ранкова зміна",
+              "Mi horario es perfecto porque voy en el turno de mañana."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El primer cuatrimestre empieza en septiembre y termina en enero.",
+          "Перший семестр починається у вересні й закінчується в січні.",
+          "",
+          "/el pɾiˈmeɾ kwatɾiˈmestɾe emˈpjeθa en sepˈtjembɾe i teɾˈmina en eˈneɾo/"
+        ],
+        [
+          "No puedo elegir esa optativa porque coincide con mi clase obligatoria.",
+          "Я не можу обрати цей вибірковий предмет, бо він накладається на мою обов’язкову пару.",
+          "",
+          "/ˈno ˈpweðo eleˈxiɾ ˈesa optaˈtiβa ˈpoɾke koinˈθiðe kom mi ˈklase oβliɣaˈtoɾja/"
+        ],
+        [
+          "Los lunes tengo tres clases teóricas y una clase práctica en el aula cuatro.",
+          "По понеділках у мене три лекції та одне практичне заняття в четвертій аудиторії.",
+          "",
+          "/los ˈlunes ˈteŋɡo ˈtɾes ˈklases teˈoɾikas i ˈuna ˈklase ˈpɾaktika en el ˈawla ˈkwatɾo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанське «coger una asignatura»",
+        "body": "В Іспанії студенти щодня кажуть <code>coger una asignatura</code> («взяти/обрати предмет») або <code>elegir una optativa</code>: <code>¿Qué optativas vas a coger este curso?</code> Вживайте <code>coger</code> вільно в Іспанії (воно цілком нейтральне в <code>Castellano</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 ключових слів про запис, факультет і розклад",
+      "notes": [
+        "Вивчіть 15 базових слів, без яких не обходиться жоден перший тиждень в іспанському університеті.",
+        "Зверніть увагу на наголос і вимову <code>/θ/</code> у <code>matrícula</code>, <code>asignatura</code>, <code>créditos</code>, <code>coincidir</code> та <code>elegir</code> (<code>/x/</code> перед <code>i</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la matrícula",
+              "запис / реєстрація на навчання",
+              "ім. (ж.)",
+              "/la maˈtɾikula/",
+              "Voy a hacer la matrícula por internet hoy."
+            ],
+            [
+              "matricularse (en)",
+              "записуватися (на курс/предмет)",
+              "дієсл. звор.",
+              "/matɾikuˈlaɾse/",
+              "Me matriculo en cinco asignaturas este cuatrimestre."
+            ],
+            [
+              "la carrera",
+              "спеціальність, навчання у виші",
+              "ім. (ж.)",
+              "/la kaˈreɾa/",
+              "¿Qué carrera estudias en Salamanca?"
+            ],
+            [
+              "el grado",
+              "бакалаврат (4 роки, 240 ECTS)",
+              "ім. (ч.)",
+              "/el ˈɣɾaðo/",
+              "Estudio el grado de Filología Hispánica."
+            ],
+            [
+              "la facultad",
+              "факультет",
+              "ім. (ж.)",
+              "/la fakulˈtað/",
+              "La Facultad de Letras está en el centro."
+            ],
+            [
+              "la asignatura",
+              "навчальний предмет",
+              "ім. (ж.)",
+              "/la asiɣnaˈtuɾa/",
+              "Mi asignatura favorita es Historia Contemporánea."
+            ],
+            [
+              "la optativa",
+              "вибірковий предмет",
+              "ім. (ж.) / прикм.",
+              "/la optaˈtiβa/",
+              "Pienso elegir dos optativas este curso."
+            ],
+            [
+              "obligatorio / obligatoria",
+              "обов’язковий / обов’язкова",
+              "прикм.",
+              "/oβliɣaˈtoɾjo/",
+              "La asistencia a las prácticas es obligatoria."
+            ],
+            [
+              "los créditos",
+              "кредити (ECTS)",
+              "ім. (ч. мн.)",
+              "/los ˈkɾeðitos/",
+              "Necesito sesenta créditos para completar el curso."
+            ],
+            [
+              "el horario",
+              "розклад занять",
+              "ім. (ч.)",
+              "/el oˈɾaɾjo/",
+              "¿Ya tienes tu horario definitivo?"
+            ],
+            [
+              "el cuatrimestre",
+              "семестр (в ісп. університеті)",
+              "ім. (ч.)",
+              "/el kwatɾiˈmestɾe/",
+              "El segundo cuatrimestre empieza en febrero."
+            ],
+            [
+              "el plan de estudios",
+              "навчальний план",
+              "ім. вираз",
+              "/el ˈplan de esˈtuðjos/",
+              "He revisado el plan de estudios en la web."
+            ],
+            [
+              "el turno de mañana",
+              "ранкова зміна",
+              "ім. вираз",
+              "/el ˈtuɾno ðe maˈɲana/",
+              "Prefiero el turno de mañana para estudiar por la tarde."
+            ],
+            [
+              "elegir",
+              "обирати (e → i: elijo)",
+              "дієсл. (-ir)",
+              "/eleˈxiɾ/",
+              "¿Qué optativa vas a elegir tú?"
+            ],
+            [
+              "coincidir",
+              "збігатися, накладатися (в часі)",
+              "дієсл. (-ir)",
+              "/koinθiˈðiɾ/",
+              "Esas dos clases coinciden el miércoles a las diez."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Граматична родзинка дієслова «elegir»",
+        "body": "У 1-й особі однини <code>elegir</code> змінює не лише голосну <code>e → i</code>, а й <code>g → j</code>, щоб зберегти звук <code>/x/</code>: <code>yo elijo</code>, але <code>tú eliges, él elige, nosotros elegimos, vosotros elegís, ellos eligen</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Складаємо розклад біля Факультету філології в Саламанці",
+      "notes": [
+        "Софія з України приїхала навчатися в Університеті Саламанки та зустрілася на подвір’ї <code>Patio de Escuelas</code> зі своїми однокурсниками Пабло й Лусією, щоб перед оформленням <code>matrícula</code> узгодити вибір предметів і розклад."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Pablo",
+          "target": "¡Hola, Sofía! ¿Qué tal tus primeros días en Salamanca? ¿Ya has visto el plan de estudios de nuestro grado?",
+          "translation": "Привіт, Софіє! Як твої перші дні в Саламанці? Ти вже дивилася навчальний план нашого бакалаврату?",
+          "note": "<code>el plan de estudios</code> і <code>grado</code> — базові терміни під час вступу."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Hola, chicos! Me encanta esta facultad, es preciosa. Sí, lo he mirado, pero hoy voy a hacer la matrícula y tengo una duda.",
+          "translation": "Привіт, друзі! Мені дуже подобається цей факультет, він чудовий. Так, я його подивилася, але сьогодні збираюся оформити запис і маю сумнів.",
+          "note": "<code>voy a hacer la matrícula</code> — конкретний найближчий план."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Dinos, ¿cuántos créditos tienes pensado cursar este cuatrimestre?",
+          "translation": "Скажи нам, скільки кредитів ти плануєш набрати цього семестру?",
+          "note": "<code>tienes pensado + inf.</code> — природна розмовна формула планів."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Quiero matricularme en treinta créditos: cuatro asignaturas obligatorias y una optativa.",
+          "translation": "Я хочу записатися на тридцять кредитів: чотири обов’язкові предмети й один вибірковий.",
+          "note": "<code>matricularse en</code> + кількість <code>créditos</code>, <code>asignaturas obligatorias</code> та <code>optativa</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Muy buena idea! ¿Y qué optativa piensas elegir? Nosotros pensamos elegir Cine Español Contemporáneo.",
+          "translation": "Дуже гарна ідея! А який вибірковий предмет ти плануєш обрати? Ми плануємо обрати «Сучасне іспанське кіно».",
+          "note": "Контраст форм <code>pensar</code>: <code>piensas</code> (e → ie) vs <code>pensamos</code> (без дифтонга)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "A mí también me interesa mucho esa carrera y esa optativa, pero tengo que comprobar el horario antes.",
+          "translation": "Мені теж дуже цікава ця спеціальність і цей вибірковий предмет, але я мушу спершу перевірити розклад.",
+          "note": "<code>comprobar el horario</code> — перевірити розклад."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Espera, lo miramos ahora. ¿Vas a elegir el turno de mañana o el turno de tarde?",
+          "translation": "Зачекай, подивимося зараз. Ти обиратимеш ранкову зміну чи вечірню?",
+          "note": "<code>turno de mañana</code> vs <code>turno de tarde</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Prefiero el turno de mañana. ¡Qué bien! Las clases de Cine no coinciden con ninguna obligatoria.",
+          "translation": "Я надаю перевагу ранковій зміні. Як чудово! Заняття з кіно не накладаються на жоден обов’язковий предмет.",
+          "note": "<code>no coinciden con</code> — не збігаються за часом."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Genial! Entonces vamos a ser compañeros de clase todo el cuatrimestre. ¿Os matriculáis esta tarde desde casa?",
+          "translation": "Супер! Тоді ми будемо одногрупниками весь семестр. Ви (дівчата) записуєтеся сьогодні ввечері з дому?",
+          "note": "<code>¿Os matriculáis…?</code> — іспанська форма <code>vosotros/vosotras</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Університет Саламанки (1218) і легендарна жаба на фасаді",
+        "body": "<code>Universidad de Salamanca</code> — найстаріший університет Іспанії (заснований 1218 року). Студентська традиція каже: якщо перед початком семестру ти сам знайдеш маленьку кам’яну жабу (<code>la rana</code>) на пишному фасаді історичної будівлі в <code>Patio de Escuelas</code>, то обов’язково успішно складеш усі іспити в цьому <code>curso</code>!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "hacer la matrícula",
+      "matricularse en",
+      "la carrera / el grado",
+      "la facultad",
+      "asignatura obligatoria",
+      "la optativa",
+      "los créditos",
+      "el horario",
+      "el cuatrimestre",
+      "el plan de estudios",
+      "el turno de mañana",
+      "elegir / coincidir"
+    ],
+    "gaps": [
+      {
+        "prompt": "Mañana por la mañana ___ en cinco asignaturas del primer cuatrimestre. (yo, ir a + matricularse)",
+        "solution": "voy a matricularme",
+        "accepted": [
+          "voy a matricularme",
+          "me voy a matricular"
+        ],
+        "hint": "<code>ir a</code> + зворотне дієслово <code>matricularse</code> для <code>yo</code>.",
+        "explanation": "Обидві позиції займенника правильні: <code>voy a matricularme</code> або <code>me voy a matricular</code>."
+      },
+      {
+        "prompt": "¿Qué asignatura ___ elegir vosotros para completar los treinta créditos? (vosotros, pensar)",
+        "solution": "pensáis",
+        "accepted": [
+          "pensáis"
+        ],
+        "hint": "У <code>vosotros</code> дієслово <code>pensar</code> НЕ має чергування <code>e → ie</code>, але має тильду!",
+        "explanation": "Для <code>vosotros</code> форма дієслова <code>pensar</code> — <code>pensáis</code>."
+      },
+      {
+        "prompt": "Este curso nosotros ___ estudiar el grado en la Facultad de Letras. (nosotros, tener pensado)",
+        "solution": "tenemos pensado",
+        "accepted": [
+          "tenemos pensado"
+        ],
+        "hint": "<code>nosotros → tenemos</code> + незмінне <code>pensado</code>.",
+        "explanation": "У конструкції <code>tener pensado + inf.</code> слово <code>pensado</code> ніколи не змінюється: <code>tenemos pensado</code>."
+      },
+      {
+        "prompt": "No puedo coger esa optativa porque sus clases ___ con mi asignatura obligatoria. (ellas, coincidir)",
+        "solution": "coinciden",
+        "accepted": [
+          "coinciden"
+        ],
+        "hint": "Правильне дієслово на <code>-ir</code> у 3-й особі множини (<code>las clases</code>).",
+        "explanation": "<code>las clases</code> = 3-тя особа множини: <code>coinciden</code>."
+      },
+      {
+        "prompt": "Yo siempre ___ el turno de mañana porque por la tarde trabajo. (yo, elegir)",
+        "solution": "elijo",
+        "accepted": [
+          "elijo"
+        ],
+        "hint": "У 1-й особі однини <code>elegir</code> змінює <code>e → i</code> та <code>g → j</code>.",
+        "explanation": "Правильна форма для <code>yo</code> — <code>elijo</code> (<code>yo elijo el turno de mañana</code>)."
+      },
+      {
+        "prompt": "Antes de hacer la matrícula, ___ revisar el plan de estudios y el horario. (nosotros, querer)",
+        "solution": "queremos",
+        "accepted": [
+          "queremos"
+        ],
+        "hint": "У <code>nosotros</code> дієслово <code>querer</code> не дифтонгується.",
+        "explanation": "Для <code>nosotros</code> форма <code>querer</code> — <code>queremos</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Сьогодні я збираюся оформити запис на бакалаврат у Саламанці.",
+        "solution": "Hoy voy a hacer la matrícula en el grado en Salamanca.",
+        "accepted": [
+          "Hoy voy a hacer la matrícula en el grado en Salamanca.",
+          "Hoy me voy a matricular en el grado en Salamanca.",
+          "Hoy voy a matricularme en el grado en Salamanca."
+        ],
+        "hint": "<code>Hoy voy a hacer la matrícula</code> + <code>en el grado en Salamanca</code>.",
+        "explanation": "Конкретний план на сьогодні передаємо через <code>voy a hacer la matrícula</code> (або <code>voy a matricularme</code>)."
+      },
+      {
+        "prompt": "Я планую обрати два вибіркові предмети цього семестру.",
+        "solution": "Pienso elegir dos asignaturas optativas este cuatrimestre.",
+        "accepted": [
+          "Pienso elegir dos asignaturas optativas este cuatrimestre.",
+          "Pienso elegir dos optativas este cuatrimestre.",
+          "Tengo pensado elegir dos asignaturas optativas este cuatrimestre.",
+          "Tengo pensado elegir dos optativas este cuatrimestre."
+        ],
+        "hint": "<code>Pienso elegir</code> + <code>dos (asignaturas) optativas</code> + <code>este cuatrimestre</code>.",
+        "explanation": "<code>Pensar + інфінітив</code> (<code>pienso elegir</code>) ідеально передає «я планую обрати»."
+      },
+      {
+        "prompt": "На яку спеціальність ти хочеш записатися?",
+        "solution": "¿En qué carrera quieres matricularse?",
+        "accepted": [
+          "¿En qué carrera te quieres matricular?",
+          "¿En qué carrera quieres matricularte?"
+        ],
+        "hint": "<code>¿En qué carrera</code> + <code>quieres matricularte / te quieres matricular?</code>",
+        "explanation": "Дієслово <code>matricularse</code> вживається з прийменником <code>en</code>, який у питанні стоїть на самому початку."
+      },
+      {
+        "prompt": "Кожен предмет дає шість кредитів у навчальному плані.",
+        "solution": "Cada asignatura tiene seis créditos en el plan de estudios.",
+        "accepted": [
+          "Cada asignatura tiene seis créditos en el plan de estudios.",
+          "Cada asignatura vale seis créditos en el plan de estudios."
+        ],
+        "hint": "<code>Cada asignatura tiene / vale seis créditos</code> + <code>en el plan de estudios</code>.",
+        "explanation": "В іспанських університетах про вагу предмета кажуть <code>tiene seis créditos</code> або <code>vale seis créditos</code>."
+      },
+      {
+        "prompt": "Наш розклад на ранковій зміні чудовий, бо предмети не накладаються.",
+        "solution": "Nuestro horario en el turno de mañana es genial porque las asignaturas no coinciden.",
+        "accepted": [
+          "Nuestro horario en el turno de mañana es genial porque las asignaturas no coinciden.",
+          "Nuestro horario del turno de mañana es genial porque las asignaturas no coinciden."
+        ],
+        "hint": "<code>Nuestro horario en el turno de mañana</code> + <code>no coinciden</code>.",
+        "explanation": "<code>No coinciden</code> — точний еквівалент «не накладаються в розкладі»."
+      },
+      {
+        "prompt": "Ви (друзі) плануєте вчитися на факультеті філології?",
+        "solution": "¿Tenéis pensado estudiar en la Facultad de Filología?",
+        "accepted": [
+          "¿Tenéis pensado estudiar en la Facultad de Filología?",
+          "¿Pensáis estudiar en la Facultad de Filología?",
+          "¿Vosotros tenéis pensado estudiar en la Facultad de Filología?"
+        ],
+        "hint": "<code>¿Tenéis pensado estudiar</code> (або <code>¿Pensáis estudiar</code>) + <code>en la Facultad de Filología?</code>",
+        "explanation": "Для <code>vosotros</code> використовуємо <code>tenéis pensado</code> або <code>pensáis</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Університет і запис (Matrícula)",
+      "items": [
+        {
+          "term": "hacer la matrícula / matricularse en",
+          "meaning": "оформити запис / записатися на курс чи предмет"
+        },
+        {
+          "term": "el grado / la carrera",
+          "meaning": "бакалаврат (4 роки) / університетська спеціальність"
+        },
+        {
+          "term": "la facultad",
+          "meaning": "факультет"
+        },
+        {
+          "term": "el plan de estudios",
+          "meaning": "навчальний план"
+        },
+        {
+          "term": "el cuatrimestre",
+          "meaning": "семестр (один із двох періодів навчального року)"
+        },
+        {
+          "term": "los créditos (ECTS)",
+          "meaning": "навчальні кредити (зазвичай 60 за рік)"
+        }
+      ]
+    },
+    {
+      "title": "Предмети, розклад і плани",
+      "items": [
+        {
+          "term": "asignatura obligatoria / optativa",
+          "meaning": "обов’язковий / вибірковий предмет"
+        },
+        {
+          "term": "el horario · el turno de mañana / tarde",
+          "meaning": "розклад · ранкова / вечірня зміна"
+        },
+        {
+          "term": "elegir (elijo, eliges…)",
+          "meaning": "обирати предмет чи зміну"
+        },
+        {
+          "term": "coincidir (en el horario)",
+          "meaning": "збігатися / накладатися в розкладі"
+        },
+        {
+          "term": "ir a + inf. / pensar + inf.",
+          "meaning": "збиратися / планувати щось зробити"
+        },
+        {
+          "term": "tener pensado + inf.",
+          "meaning": "мати намір (pensado завжди незмінне!)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як іспанський студент найприродніше запитає «На яку спеціальність ти вчишся?»",
+      "options": [
+        "¿Qué carrera estudias?",
+        "¿Qué horario estudias?",
+        "¿Qué cuatrimestre estudias?",
+        "¿Qué matrícula estudias?"
+      ],
+      "answer": 0,
+      "why": "В Іспанії <code>la carrera</code> означає саме університетську спеціальність: <code>¿Qué carrera estudias?</code>"
+    },
+    {
+      "prompt": "Оберіть ГРАМАТИЧНО ПРАВИЛЬНУ формулу з «tener pensado» для підмета «nosotras»:",
+      "options": [
+        "Nosotras tenemos pensadas elegir dos optativas.",
+        "Nosotras tenemos pensado elegir dos optativas.",
+        "Nosotras tenemos pensando elegir dos optativas.",
+        "Nosotras estamos pensado elegir dos optativas."
+      ],
+      "answer": 1,
+      "why": "У конструкції <code>tener pensado + інфінітив</code> форма <code>pensado</code> ніколи не змінюється за родом і числом."
+    },
+    {
+      "prompt": "Який прийменник потрібен після дієслова «matricularse»?",
+      "options": [
+        "matricularse con",
+        "matricularse para",
+        "matricularse en",
+        "matricularse por"
+      ],
+      "answer": 2,
+      "why": "Завжди кажемо <code>matricularse en</code> + предмет, курс або бакалаврат: <code>Me matriculo en cinco asignaturas</code>."
+    },
+    {
+      "prompt": "Як правильно заповнити пропуск: «Yo siempre ___ el turno de mañana.» (elegir)",
+      "options": [
+        "elego",
+        "eligo",
+        "elijo",
+        "elejo"
+      ],
+      "answer": 2,
+      "why": "Дієслово <code>elegir</code> має чергування <code>e → i</code> та орфографічну заміну <code>g → j</code> перед <code>o</code>: <code>yo elijo</code>."
+    },
+    {
+      "prompt": "Що означає фраза «Esta optativa coincide con mi clase obligatoria»?",
+      "options": [
+        "Цей вибірковий предмет дає стільки ж кредитів, як обов’язковий.",
+        "Цей вибірковий предмет накладається за часом на мою обов’язкову пару.",
+        "Цей вибірковий предмет викладає той самий професор.",
+        "Цей вибірковий предмет обов’язковий для всіх студентів."
+      ],
+      "answer": 1,
+      "why": "Дієслово <code>coincidir</code> у контексті розкладу означає «збігатися / накладатися в часі»."
+    },
+    {
+      "prompt": "Оберіть правильну форму для «vosotros» від дієслова «pensar»:",
+      "options": [
+        "¿Qué créditos piensáis cursar?",
+        "¿Qué créditos pensáis cursar?",
+        "¿Qué créditos penséis cursar?",
+        "¿Qué créditos piensan cursar?"
+      ],
+      "answer": 1,
+      "why": "У <code>nosotros</code> і <code>vosotros</code> дифтонгізація <code>e → ie</code> зникає: <code>pensamos, pensáis</code>."
+    }
+  ],
+  "mission": {
+    "title": "Мій навчальний план і розклад у Саламанці",
+    "prompt": "<p>Уявіть, що ви щойно приїхали на навчання до Університету Саламанки. Напишіть коротке повідомлення (6–8 речень) новому одногрупнику про ваші плани на семестр:</p><ol><li><strong>Спеціальність і факультет (2 речення):</strong> назвіть свій <code>grado / carrera</code>, <code>facultad</code> і кількість <code>créditos</code> у першому <code>cuatrimestre</code>.</li><li><strong>Предмети та вибіркові курси (2–3 речення):</strong> поясніть за допомогою <code>pensar + inf.</code> або <code>tener pensado + inf.</code>, які <code>asignaturas obligatorias</code> і <code>optativas</code> ви плануєте обрати.</li><li><strong>Розклад і запис (2–3 речення):</strong> уточніть, чи обираєте ви <code>turno de mañana</code> чи <code>turno de tarde</code>, згадайте, коли <code>vais a hacer la matrícula</code>, і поставте одне запитання другу.</li></ol>",
+    "criteria": [
+      "Використано щонайменше 6 академічних термінів уроку (matrícula, grado/carrera, facultad, asignatura, optativa, créditos, horario, cuatrimestre).",
+      "Правильно вжито принаймні дві конструкції планів (ir a + inf., pensar + inf., tener pensado + inf., querer + inf.).",
+      "Правильно вжито «matricularse en» та/або «elegir» (включно з «elijo» для «yo»).",
+      "Текст логічний, природний для іспанського студента рівня A2 і завершується дружнім запитанням."
+    ]
+  }
+}

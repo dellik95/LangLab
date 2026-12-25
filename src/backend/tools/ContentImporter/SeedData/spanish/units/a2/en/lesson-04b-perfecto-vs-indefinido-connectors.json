@@ -1,0 +1,659 @@
+{
+  "place": "Cádiz, España",
+  "heroImage": "/images/cities/cadiz.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 60,
+  "objectives": [
+    "Accurately choose between <code>Pretérito Perfecto</code> and <code>Pretérito Indefinido</code> according to Peninsular Spanish usage (open vs. closed time frames).",
+    "Pair open-period time markers (<code>hoy, esta mañana, este verano, últimamente</code>) with <code>Perfecto</code> and finished-past markers (<code>ayer, anoche, el verano pasado, en 2023</code>) with <code>Indefinido</code>.",
+    "Bring stories to life with 10 natural narrative and emotional connectors (<code>primero, luego, después, entonces, de repente, mientras tanto, al final, al día siguiente, por suerte, menos mal</code>).",
+    "Contrast yesterday's adventure with today's plans in a lively conversation set in sunny Cádiz."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Pretérito Perfecto vs. Pretérito Indefinido in Spain",
+      "notes": [
+        "In mainland Spain, the choice between <code>Pretérito Perfecto</code> (<code>he ido</code>) and <code>Pretérito Indefinido</code> (<code>fui</code>) follows one crisp rule of <mark>time framing</mark>. Ask yourself: <strong>is the time period I am talking about still open right now?</strong>",
+        "If the time frame is <mark>STILL OPEN</mark> (today, this morning, this week, this summer, this year, or 'in my life up to now' — <code>ya, todavía no, alguna vez, nunca, últimamente</code>), Spain Spanish uses <code>Pretérito Perfecto</code>: <code>Esta mañana he ido a la playa</code>, <code>Este verano hemos visitado Cádiz</code>.",
+        "If the time frame is <mark>COMPLETELY CLOSED</mark> and detached from now (<code>ayer, anoche, anteayer, el martes pasado, la semana pasada, el verano pasado, en 2022, hace tres días</code>), you always use <code>Pretérito Indefinido</code>: <code>Ayer fui al mercado</code>, <code>El verano pasado visitamos Cádiz</code>.",
+        "A classic Peninsular nuance: even at 9 p.m., a speaker in Spain says <code>Esta mañana he desayunado tostadas</code> (<code>Perfecto</code>), because 'today' is still not over!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Criterion",
+            "Pretérito Perfecto (open time)",
+            "Pretérito Indefinido (closed time)"
+          ],
+          "rows": [
+            [
+              "Today vs. Yesterday",
+              "hoy, esta mañana, esta tarde → Hoy he trabajado mucho.",
+              "ayer, anoche, ayer por la mañana → Ayer trabajé mucho."
+            ],
+            [
+              "This period vs. Last period",
+              "esta semana, este mes, este verano → Este verano hemos ido a Cádiz.",
+              "la semana pasada, el mes pasado, el verano pasado → El verano pasado fuimos a Cádiz."
+            ],
+            [
+              "Life experience vs. Exact date",
+              "alguna vez, nunca, ya, todavía no → ¿Habéis probado el pescaíto frito?",
+              "en 2021, el 10 de julio, hace dos días → Lo probamos hace dos días."
+            ],
+            [
+              "Recently vs. Specific past day",
+              "últimamente, hace un rato → Últimamente he dormido mejor.",
+              "el otro día, aquel día → El otro día dormí fatal."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Esta mañana he ido al Mercado Central, pero ayer fui a la playa de La Caleta.",
+          "This morning I went to the Central Market, whereas yesterday I went to La Caleta beach.",
+          "",
+          "/ˈesta maˈɲana ˈe ˈiðo al meɾˈkaðo θenˈtɾal ˈpeɾo aˈʝeɾ ˈfwi a la ˈplaʝa ðe la kaˈleta/"
+        ],
+        [
+          "Este año hemos viajado dos veces; el año pasado solo viajamos una vez.",
+          "This year we have traveled twice; last year we only traveled once.",
+          "",
+          "/ˈeste ˈaɲo ˈemos bjaˈxaðo ðos ˈβeθes el ˈaɲo paˈsaðo ˈsolo βjaˈxamos ˈuna ˈβeθ/"
+        ],
+        [
+          "¿Todavía no habéis visto el atardecer en Cádiz? Yo lo vi anoche y fue mágico.",
+          "Haven't you (all, Spain) seen the sunset in Cádiz yet? I saw it last night and it was magical.",
+          "",
+          "/toðaˈβia no aˈβejs ˈβisto el ataɾðeˈθeɾ en ˈkaðið ˈʝo lo ˈβi aˈnotʃe i ˈfwe ˈmaxiko/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Spain vs. Latin America",
+        "body": "The sharp split between <code>esta mañana he ido</code> and <code>ayer fui</code> is a signature feature of mainland Spain (outside parts of Galicia, Asturias, and the Canary Islands). Across most of Latin America, speakers use <code>Indefinido</code> even for 'this morning' (<code>Esta mañana fui</code>)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-latin-plaza-chat.webp",
+        "caption": "Sunny Cádiz: choosing Perfecto vs. Indefinido with natural narrative connectors.",
+        "altText": "Friends telling lively stories on a Spanish square"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Vivid Storytelling Connectors: Pacing, Twists & Relief",
+      "notes": [
+        "To keep your Spanish stories from sounding like a choppy list of sentences ('I went. I saw. I bought.'), native speakers rely on <mark>narrative connectors</mark> that guide rhythm and convey emotion.",
+        "For clear sequence, use the core chain: <code>primero</code> (first), <code>luego / después</code> (then / afterwards), <code>entonces</code> (so then / at that point), and <code>al final</code> (in the end). When jumping ahead one day in a story, always say <code>al día siguiente</code> (the next day — notice <code>al</code>!).",
+        "For sudden twists and parallel storylines, pair <code>de repente</code> (suddenly — usually launching an <code>Indefinido</code>) with <code>mientras tanto</code> (meanwhile — often accompanying an <code>Imperfecto</code>).",
+        "To add authentic Spanish warmth and relief, reach for <code>por suerte</code> (luckily) and Spain's absolute favorite <code>menos mal (que…)</code> ('thank goodness / good thing…'): <code>Perdimos el autobús, pero menos mal que salió otro en diez minutos</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Story Role",
+            "Connector (ES)",
+            "English (EN)",
+            "In Context"
+          ],
+          "rows": [
+            [
+              "Opening",
+              "primero",
+              "first",
+              "Primero tomamos un café en el puerto."
+            ],
+            [
+              "Next step",
+              "luego / después",
+              "then, afterwards",
+              "Luego paseamos por el casco antiguo."
+            ],
+            [
+              "Result / shift",
+              "entonces",
+              "then, so then",
+              "Empezó a llover; entonces entramos en un bar."
+            ],
+            [
+              "Sudden twist",
+              "de repente",
+              "suddenly",
+              "De repente sonó música de guitarra."
+            ],
+            [
+              "Parallel action",
+              "mientras tanto",
+              "meanwhile",
+              "Mientras tanto, mis amigos compraban entradas."
+            ],
+            [
+              "Time jump",
+              "al día siguiente",
+              "the next day",
+              "Al día siguiente fuimos en barco."
+            ],
+            [
+              "Resolution",
+              "al final",
+              "in the end, finally",
+              "Al final encontramos un sitio estupendo."
+            ],
+            [
+              "Relief",
+              "por suerte / menos mal (que)",
+              "luckily / thank goodness (that)",
+              "Por suerte llegamos a tiempo. ¡Menos mal!"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Primero perdimos el tren, pero por suerte pudimos coger el siguiente media hora después.",
+          "First we missed the train, but luckily we managed to catch the next one half an hour later.",
+          "",
+          "/pɾiˈmeɾo peɾˈðimos el ˈtɾen ˈpeɾo poɾ ˈsweɾte puˈðimos koˈxeɾ el siˈɣjente ˈmeðja ˈoɾa ðesˈpwes/"
+        ],
+        [
+          "Se me olvidó el paraguas en casa; ¡menos mal que paró de llover enseguida!",
+          "I forgot my umbrella at home; thank goodness it stopped raining right away!",
+          "",
+          "/se me olβiˈðo el paˈɾaɣwas en ˈkasa ˈmenos ˈmal ke paˈɾo ðe ʎoˈβeɾ enseˈɣiða/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "'Al final' vs. 'finalmente'",
+        "body": "In everyday spoken Spanish, <code>al final</code> sounds far more natural than formal <code>finalmente</code>. And <code>¡Menos mal!</code> works brilliantly on its own as a one-line reaction: 'Thank goodness! / What a relief!'."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Time Markers, Connectors & Cádiz Favorites",
+      "notes": [
+        "Learn these 15 essential time expressions, narrative connectors, and coastal travel terms to tell smooth, engaging stories in Spanish.",
+        "Listen for European Spanish <code>/θ/</code> in <code>hace</code>, <code>atardecer</code>, and final <code>-z</code> in <code>Cádiz</code> (<code>/ˈkaðið/</code> or <code>/ˈkaðiθ/</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA",
+            "Example"
+          ],
+          "rows": [
+            [
+              "esta mañana",
+              "this morning (Perfecto trigger)",
+              "adv. phrase",
+              "/ˈesta maˈɲana/",
+              "Esta mañana he desayunado churros."
+            ],
+            [
+              "el verano pasado",
+              "last summer (Indefinido trigger)",
+              "adv. phrase",
+              "/el βeˈɾano paˈsaðo/",
+              "El verano pasado estuvimos en Cádiz."
+            ],
+            [
+              "últimamente",
+              "lately, recently (Perfecto trigger)",
+              "adv.",
+              "/ultimaˈmente/",
+              "Últimamente he leído muchas novelas."
+            ],
+            [
+              "hace (+ time)",
+              "… ago (Indefinido trigger)",
+              "phrase",
+              "/ˈaθe/",
+              "Llegamos a Cádiz hace tres días."
+            ],
+            [
+              "primero",
+              "first",
+              "adv.",
+              "/pɾiˈmeɾo/",
+              "Primero dejamos las maletas en el hotel."
+            ],
+            [
+              "luego / después",
+              "then, afterwards",
+              "adv.",
+              "/ˈlweɣo/ · /desˈpwes/",
+              "Después fuimos a cenar al centro."
+            ],
+            [
+              "entonces",
+              "then, so then",
+              "adv.",
+              "/enˈtonθes/",
+              "No había mesas; entonces cambiamos de bar."
+            ],
+            [
+              "mientras tanto",
+              "meanwhile",
+              "adv. phrase",
+              "/ˈmjentɾas ˈtanto/",
+              "Yo pedía el café; mientras tanto, él llamaba."
+            ],
+            [
+              "al día siguiente",
+              "the next day",
+              "adv. phrase",
+              "/al ˈdia siˈɣjente/",
+              "Al día siguiente salió el sol."
+            ],
+            [
+              "al final",
+              "in the end, eventually",
+              "adv. phrase",
+              "/al fiˈnal/",
+              "Al final todo salió fenomenal."
+            ],
+            [
+              "por suerte",
+              "luckily, fortunately",
+              "adv. phrase",
+              "/poɾ ˈsweɾte/",
+              "Por suerte encontré mis llaves."
+            ],
+            [
+              "menos mal (que)",
+              "thank goodness (that)",
+              "phrase",
+              "/ˈmenos ˈmal/",
+              "¡Menos mal que reservamos mesa!"
+            ],
+            [
+              "perder el tren / el autobús",
+              "to miss the train / bus",
+              "verb phrase",
+              "/peɾˈðeɾ el ˈtɾen/",
+              "Ayer perdí el tren por dos minutos."
+            ],
+            [
+              "el atardecer",
+              "sunset",
+              "m. noun",
+              "/ataɾðeˈθeɾ/",
+              "El atardecer en La Caleta es famoso."
+            ],
+            [
+              "el pescaíto frito",
+              "fried small fish (Andalusian specialty)",
+              "m. noun",
+              "/peskaˈito ˈfɾito/",
+              "Hemos pedido una ración de pescaíto frito."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "'Hace dos días' Always Takes Indefinido!",
+        "body": "Whenever you state a finished distance into the past (<code>hace dos días</code>, <code>hace un mes</code>, <code>hace cinco años</code>), Spain Spanish uses <code>Indefinido</code>: <code>Vine hace tres días</code>. Only ultra-recent moments like <code>hace un momento / hace cinco minutos</code> frequently take <code>Perfecto</code> (<code>Ha llamado hace cinco minutos</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Tapas After La Caleta Beach in Cádiz",
+      "notes": [
+        "Lucía and Andrés meet up in the evening near Cádiz's Central Market. Watch how effortlessly they switch between <code>Pretérito Perfecto</code> (today's events: <code>esta mañana he ido</code>, <code>hemos probado</code>) and <code>Pretérito Indefinido</code> (yesterday's scare: <code>ayer viví</code>, <code>visité</code>), glued together by vivid connectors."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Lucía",
+          "target": "¡Hola, Andrés! ¿Qué tal el día? ¿Habéis ido hoy a la playa de La Caleta?",
+          "translation": "Hi Andrés! How's your day going? Did you all go to La Caleta beach today?",
+          "note": "<code>hoy</code> = open day → <code>Perfecto</code> (<code>habéis ido</code>)."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "¡Sí! Esta mañana he ido muy temprano con mi hermana y hemos nadado casi una hora. Luego hemos desayunado churros cerca del mercado.",
+          "translation": "Yes! This morning I went really early with my sister and we swam for almost an hour. Then we had churros for breakfast near the market.",
+          "note": "<code>Esta mañana</code> → <code>he ido</code>, <code>hemos nadado</code>, <code>hemos desayunado</code> + connector <code>luego</code>."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Qué planazo! Yo todavía no he ido a La Caleta esta semana, pero ayer viví una pequeña aventura en el centro.",
+          "translation": "What a great plan! I still haven't been to La Caleta this week, though yesterday I had a little adventure downtown.",
+          "note": "Same-sentence contrast: <code>todavía no he ido esta semana</code> (<code>Perfecto</code>) vs. <code>ayer viví</code> (<code>Indefinido</code>)."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "¿Qué pasó ayer? ¡Cuéntame!",
+          "translation": "What happened yesterday? Tell me!",
+          "note": "<code>ayer</code> → <code>Indefinido</code> (<code>pasó</code>)."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Primero visité la Torre Tavira para ver la ciudad desde arriba. Después bajé a una tienda de recuerdos y, de repente, me di cuenta de que no tenía el móvil en el bolso.",
+          "translation": "First I visited Torre Tavira to see the city from above. Afterwards I went down into a souvenir shop and suddenly realized my phone wasn't in my bag.",
+          "note": "Storyline connectors: <code>Primero</code> → <code>Después</code> → <code>de repente</code>."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "¡Ostras! ¿Y qué hiciste entonces?",
+          "translation": "Whoa! So what did you do then?",
+          "note": "Everyday Spanish exclamation <code>¡Ostras!</code> + <code>entonces</code>."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Volví corriendo a la torre. Mientras tanto, el chico de la recepción buscaba a la dueña del teléfono. Por suerte lo había dejado junto a la taquilla y me lo devolvió enseguida.",
+          "translation": "I ran back to the tower. Meanwhile, the guy at reception was looking for the phone's owner. Luckily I had left it next to the ticket desk and he gave it straight back to me.",
+          "note": "<code>Mientras tanto</code> (parallel action) + <code>Por suerte</code> (luckily)."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "¡Menos mal! Qué susto, ¿no? Bueno, al final todo salió bien. ¿Has probado ya el pescaíto frito hoy?",
+          "translation": "Thank goodness! What a scare, right? Well, in the end everything worked out. Have you tried the fried fish yet today?",
+          "note": "<code>¡Menos mal!</code> + <code>al final</code> + back to <code>Perfecto</code> with <code>hoy</code>."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Todavía no, así que vamos ahora mismo al bar de la esquina. ¡Y al día siguiente de cada susto hay que celebrarlo!",
+          "translation": "Not yet, so let's head to the corner bar right now. And the day after every scare you've got to celebrate!",
+          "note": "<code>Todavía no</code> + <code>al día siguiente</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Cádiz — Western Europe's Oldest City",
+        "body": "Nicknamed <code>La Tacita de Plata</code> ('The Little Silver Cup'), Cádiz was founded by Phoenician sailors over 3,000 years ago. From <code>Torre Tavira</code> you can spot whitewashed rooftops across the old quarter, and at <code>La Caleta</code> beach locals gather every evening to applaud the sunset."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "esta mañana",
+      "este verano",
+      "el verano pasado",
+      "ayer / anoche",
+      "últimamente",
+      "primero",
+      "luego / después",
+      "entonces",
+      "de repente",
+      "mientras tanto",
+      "al día siguiente",
+      "por suerte / menos mal"
+    ],
+    "gaps": [
+      {
+        "prompt": "Esta mañana yo ___ al Mercado Central de Cádiz. (ir)",
+        "solution": "he ido",
+        "accepted": [
+          "he ido"
+        ],
+        "hint": "<code>Esta mañana</code> belongs to today's open day → Spain uses <code>Pretérito Perfecto</code>.",
+        "explanation": "With the open time marker <code>esta mañana</code>, Peninsular Spanish uses <code>Perfecto</code>: <code>he ido</code>."
+      },
+      {
+        "prompt": "El verano pasado nosotros ___ tres semanas en Andalucía. (pasar)",
+        "solution": "pasamos",
+        "accepted": [
+          "pasamos"
+        ],
+        "hint": "<code>El verano pasado</code> is a closed past period → <code>Pretérito Indefinido</code>.",
+        "explanation": "A closed period (<code>el verano pasado</code>) requires <code>Indefinido</code>: <code>pasamos</code>."
+      },
+      {
+        "prompt": "¿Vosotros ___ ya la playa de La Caleta este año? (visitar)",
+        "solution": "habéis visitado",
+        "accepted": [
+          "habéis visitado"
+        ],
+        "hint": "<code>ya</code> and <code>este año</code> require <code>Perfecto</code> in <code>vosotros</code> (don't forget the tilde!).",
+        "explanation": "The <code>vosotros</code> form of <code>Pretérito Perfecto</code> is <code>habéis visitado</code>."
+      },
+      {
+        "prompt": "Ayer por la noche ___ un atardecer increíble en el malecón. (ver, yo)",
+        "solution": "vi",
+        "accepted": [
+          "vi"
+        ],
+        "hint": "<code>Ayer por la noche</code> → <code>Indefinido</code> of <code>ver</code> (one syllable, no accent mark!).",
+        "explanation": "1st-person singular <code>Indefinido</code> of <code>ver</code> is <code>vi</code> (no tilde)."
+      },
+      {
+        "prompt": "Perdimos el autobús, pero ___ llegó un taxi enseguida. (luckily)",
+        "solution": "por suerte",
+        "accepted": [
+          "por suerte"
+        ],
+        "hint": "Two-word connector meaning 'luckily'.",
+        "explanation": "'Luckily' in Spanish is <code>por suerte</code>."
+      },
+      {
+        "prompt": "Primero desayunamos en el puerto y ___ subimos a la Torre Tavira. (then)",
+        "solution": "luego",
+        "accepted": [
+          "luego",
+          "después"
+        ],
+        "hint": "Sequence connector for the next step after <code>primero</code>.",
+        "explanation": "After <code>primero</code>, the next step is naturally introduced by <code>luego</code> (or <code>después</code>)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "This morning I went to La Caleta beach.",
+        "solution": "Esta mañana he ido a la playa de La Caleta.",
+        "accepted": [
+          "Esta mañana he ido a la playa de La Caleta.",
+          "Esta mañana yo he ido a la playa de La Caleta."
+        ],
+        "hint": "<code>Esta mañana</code> → <code>Pretérito Perfecto</code> (<code>he ido</code>).",
+        "explanation": "In Spain, <code>esta mañana</code> is inside today's open timeframe, so we use <code>he ido</code>."
+      },
+      {
+        "prompt": "Yesterday I went to the market and bought fresh fish.",
+        "solution": "Ayer fui al mercado y compré pescado fresco.",
+        "accepted": [
+          "Ayer fui al mercado y compré pescado fresco.",
+          "Ayer fui al mercado y compré pescado fresco"
+        ],
+        "hint": "<code>Ayer</code> → both verbs in <code>Indefinido</code> (<code>fui</code>, <code>compré</code>).",
+        "explanation": "The closed day <code>ayer</code> takes <code>Indefinido</code>: <code>fui</code> and <code>compré</code>."
+      },
+      {
+        "prompt": "This summer we have traveled a lot, but last summer we stayed home.",
+        "solution": "Este verano hemos viajado mucho, pero el verano pasado nos quedamos en casa.",
+        "accepted": [
+          "Este verano hemos viajado mucho, pero el verano pasado nos quedamos en casa."
+        ],
+        "hint": "Contrast: <code>Este verano</code> (<code>Perfecto</code>) vs. <code>el verano pasado</code> (<code>Indefinido</code>).",
+        "explanation": "<code>Este verano hemos viajado</code> (open time) vs. <code>el verano pasado nos quedamos</code> (closed time)."
+      },
+      {
+        "prompt": "Suddenly the wind started to blow, but thank goodness we were wearing a jacket.",
+        "solution": "De repente empezó a soplar el viento, pero menos mal que llevábamos chaqueta.",
+        "accepted": [
+          "De repente empezó a soplar el viento, pero menos mal que llevábamos chaqueta.",
+          "De repente empezó a hacer viento, pero menos mal que llevábamos chaqueta."
+        ],
+        "hint": "<code>De repente</code> + <code>empezó</code>; 'thank goodness' = <code>menos mal que</code>.",
+        "explanation": "Sudden event (<code>de repente empezó</code>) paired with relief (<code>menos mal que llevábamos</code>)."
+      },
+      {
+        "prompt": "First we had tapas for dinner, then we strolled along the harbor, and in the end we had ice cream.",
+        "solution": "Primero cenamos tapas, luego paseamos por el puerto y al final tomamos un helado.",
+        "accepted": [
+          "Primero cenamos tapas, luego paseamos por el puerto y al final tomamos un helado.",
+          "Primero cenamos tapas, después paseamos por el puerto y al final tomamos un helado."
+        ],
+        "hint": "Connector chain: <code>Primero</code>…, <code>luego</code>… <code>y al final</code>…",
+        "explanation": "Classic sequence of completed actions linked by <code>primero, luego, al final</code>."
+      },
+      {
+        "prompt": "Have you (all, Spain) ever visited Cádiz?",
+        "solution": "¿Habéis visitado alguna vez Cádiz?",
+        "accepted": [
+          "¿Habéis visitado alguna vez Cádiz?",
+          "¿Vosotros habéis visitado alguna vez Cádiz?",
+          "¿Habéis estado alguna vez en Cádiz?"
+        ],
+        "hint": "Life experience (<code>alguna vez</code>) always takes <code>Perfecto</code> (<code>habéis visitado</code>).",
+        "explanation": "Questions about experience up to now use <code>Perfecto</code>: <code>¿Habéis visitado alguna vez Cádiz?</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Perfecto vs. Indefinido (Spain Time Markers)",
+      "items": [
+        {
+          "term": "hoy · esta mañana · esta semana · este verano",
+          "meaning": "open time periods → Pretérito Perfecto (he ido)"
+        },
+        {
+          "term": "ya · todavía no · alguna vez · nunca · últimamente",
+          "meaning": "life experience & link to present → Pretérito Perfecto"
+        },
+        {
+          "term": "ayer · anoche · anteayer · el lunes pasado",
+          "meaning": "finished past days → Pretérito Indefinido (fui)"
+        },
+        {
+          "term": "la semana pasada · el verano pasado · en 2022",
+          "meaning": "closed periods → Pretérito Indefinido"
+        },
+        {
+          "term": "hace tres días / hace un año",
+          "meaning": "three days ago / a year ago → Pretérito Indefinido"
+        },
+        {
+          "term": "Esta mañana he ido vs Ayer fui",
+          "meaning": "benchmark Spain contrast between the two tenses"
+        }
+      ]
+    },
+    {
+      "title": "10 Vivid Storytelling Connectors",
+      "items": [
+        {
+          "term": "primero · luego · después",
+          "meaning": "first · then · afterwards"
+        },
+        {
+          "term": "entonces · al final",
+          "meaning": "so then · in the end"
+        },
+        {
+          "term": "de repente",
+          "meaning": "suddenly (dramatic plot turn)"
+        },
+        {
+          "term": "mientras tanto",
+          "meaning": "meanwhile (parallel action)"
+        },
+        {
+          "term": "al día siguiente",
+          "meaning": "the next day (time jump)"
+        },
+        {
+          "term": "por suerte · ¡menos mal (que)!",
+          "meaning": "luckily · thank goodness (that)!"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Fill in the blank using Spain's standard tense rule: 'Esta mañana yo ___ en una cafetería muy bonita.'",
+      "options": [
+        "he desayunado",
+        "desayuné",
+        "desayunaba",
+        "he desayunando"
+      ],
+      "answer": 0,
+      "why": "<code>Esta mañana</code> belongs to today's open time frame, so Spain Spanish uses <code>Pretérito Perfecto</code>: <code>he desayunado</code>."
+    },
+    {
+      "prompt": "Choose the right verb: 'El domingo pasado ___ con mis primos a la playa.'",
+      "options": [
+        "he ido",
+        "he sido",
+        "fui",
+        "iba"
+      ],
+      "answer": 2,
+      "why": "<code>El domingo pasado</code> is a closed past moment, requiring <code>Pretérito Indefinido</code>: <code>fui</code>."
+    },
+    {
+      "prompt": "Which connector means 'meanwhile' (for a parallel action)?",
+      "options": [
+        "al final",
+        "mientras tanto",
+        "al día siguiente",
+        "de repente"
+      ],
+      "answer": 1,
+      "why": "<code>mientras tanto</code> means 'meanwhile' and introduces a simultaneous storyline."
+    },
+    {
+      "prompt": "Your friend nearly lost their passport but found it inside their backpack. What is the most natural Spanish reaction?",
+      "options": [
+        "¡Al día siguiente!",
+        "¡Primero!",
+        "¡Mientras tanto!",
+        "¡Menos mal!"
+      ],
+      "answer": 3,
+      "why": "<code>¡Menos mal!</code> is Spain's go-to exclamation of relief ('Thank goodness! / What a relief!')."
+    },
+    {
+      "prompt": "Which sentence pairs both past tenses CORRECTLY according to Spain's usage?",
+      "options": [
+        "Este año he leído diez libros; el año pasado leí seis.",
+        "Este año leí diez libros; el año pasado he leído seis.",
+        "Ayer he ido al cine y hoy fui al teatro.",
+        "Últimamente viajé mucho, pero en 2020 he viajado poco."
+      ],
+      "answer": 0,
+      "why": "<code>Este año</code> (open year) pairs with <code>he leído</code>, while <code>el año pasado</code> (closed year) pairs with <code>leí</code>."
+    },
+    {
+      "prompt": "Fill in the blank: 'Llegamos muy tarde al hotel y ___ visitamos todo el casco antiguo.' (the next day)",
+      "options": [
+        "en el día siguiente",
+        "el día próximo",
+        "al día siguiente",
+        "por el día siguiente"
+      ],
+      "answer": 2,
+      "why": "The fixed Spanish phrase for 'the next day' is always <code>al día siguiente</code> (<code>a + el</code>)."
+    }
+  ],
+  "mission": {
+    "title": "Two Stories from Cádiz: 'Last Time' vs. 'Today'",
+    "prompt": "<p>Write and tell aloud a 6–8 sentence mini-story combining both past tenses and lively connectors:</p><ol><li><strong>A past incident (3–4 sentences in <code>Indefinido</code>):</strong> describe something that happened yesterday or last summer (<code>ayer</code> / <code>el verano pasado</code>), using at least 4 connectors from <code>primero, luego, de repente, mientras tanto, por suerte, menos mal, al final</code>.</li><li><strong>Today's update (3–4 sentences in <code>Perfecto</code>):</strong> share what you have done today or this week (<code>esta mañana</code>, <code>hoy</code>, <code>esta semana</code>, <code>todavía no</code>), contrasting it with your earlier experience.</li></ol>",
+    "criteria": [
+      "Used Pretérito Indefinido accurately with closed past markers (ayer, el verano pasado, etc.).",
+      "Used Pretérito Perfecto accurately with open time markers (esta mañana, hoy, esta semana, todavía no).",
+      "Naturally integrated at least 4 different narrative connectors (including por suerte or menos mal).",
+      "Structured the story with a clear opening, twist, and satisfying ending."
+    ]
+  }
+}

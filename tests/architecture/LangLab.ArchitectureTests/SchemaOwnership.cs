@@ -1,8 +1,14 @@
 using System.Text.RegularExpressions;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Billing.Domain.Constants;
+using LangLab.Community.Domain.Constants;
 using LangLab.Content.Domain.Constants;
 using LangLab.Identity.Domain.Constants;
+using LangLab.Knowledge.Domain.Constants;
+using LangLab.Notifications.Domain.Constants;
+using LangLab.Placement.Domain.Constants;
+using LangLab.Speech.Domain.Constants;
+using LangLab.Translation.Domain.Constants;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
@@ -13,7 +19,19 @@ namespace LangLab.ArchitectureTests;
 
 internal static class SchemaOwnership
 {
-    internal static readonly string[] Modules = [AiSchema.Name, BillingSchema.Name, ContentSchema.Name, IdentitySchema.Name];
+    internal static readonly string[] Modules =
+    [
+        AiSchema.Name,
+        BillingSchema.Name,
+        CommunitySchema.Name,
+        ContentSchema.Name,
+        IdentitySchema.Name,
+        KnowledgeSchema.Name,
+        NotificationsSchema.Name,
+        PlacementSchema.Name,
+        SpeechSchema.Name,
+        TranslationSchema.Name
+    ];
 
     // Inspect operations in both directions. The current model alone cannot detect an old cross-schema write.
     internal static void VerifyMigrationHistory(DbContext context, string owner)

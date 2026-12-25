@@ -1,6 +1,6 @@
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.BuildingBlocks.Infrastructure.Outbox;
-using LangLab.Identity.Application.Register;
+using LangLab.Identity.Application.Features.Register;
 using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Infrastructure.Persistence;
 using Microsoft.Data.SqlClient;

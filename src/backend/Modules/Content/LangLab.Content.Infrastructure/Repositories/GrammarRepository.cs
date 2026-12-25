@@ -1,5 +1,5 @@
 using LangLab.BuildingBlocks.Domain.ValueObjects;
-using LangLab.Content.Application.Grammar;
+using LangLab.Content.Application.Features.Curriculum.Grammar;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;
 using LangLab.Content.Infrastructure.Persistence;

@@ -52,15 +52,20 @@ function Invoke-DockerSql {
     return ($output | Out-String).Trim()
 }
 
+$localDrillCreated = $false
+$localBackupFile = "/var/opt/mssql/data/$DrillDatabase.bak"
+$azureDrillCreated = $false
+
 try {
     if ($Mode -eq "LocalDocker") {
         $notes.Add("Running isolated LocalDocker SQL backup/restore DR drill against container '$DockerContainer'.")
 
-        $backupFile = "/var/opt/mssql/data/$DrillDatabase.bak"
+        $backupFile = $localBackupFile
         $backupCreatedAt = [DateTimeOffset]::UtcNow
 
         # 1. Create consistent COPY_ONLY backup without disturbing existing backup chain
         $null = Invoke-DockerSql -Query "BACKUP DATABASE [$SourceDatabase] TO DISK = N'$backupFile' WITH COPY_ONLY, INIT, FORMAT, STATS = 50;"
+        $localDrillCreated = $true
         $notes.Add("Backup completed at $($backupCreatedAt.ToString('o')).")
 
         # 2. Drop any stale drill database and restore into isolated database
@@ -94,14 +99,6 @@ WITH MOVE N'$SourceDatabase' TO N'/var/opt/mssql/data/$DrillDatabase.mdf',
         if ($usersCount -lt 1 -or $languagesCount -lt 1 -or $lessonsCount -lt 1 -or $dataRequestsTableExists -ne 1) {
             throw "Canary integrity check failed: users=$usersCount, languages=$languagesCount, lessons=$lessonsCount, dataRequestsTable=$dataRequestsTableExists"
         }
-
-        # 4. Cleanup isolated drill DB and temporary backup file
-        $null = Invoke-DockerSql -Query @"
-ALTER DATABASE [$DrillDatabase] SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
-DROP DATABASE [$DrillDatabase];
-"@
-        $null = docker exec $DockerContainer rm -f $backupFile
-        $notes.Add("Cleaned up isolated drill database '$DrillDatabase' and temporary backup file.")
     }
     else {
         $restoreTimeUtc = $startedAt.AddMinutes(-$PitrMinutesAgo).ToString("yyyy-MM-ddTHH:mm:ssZ")
@@ -116,6 +113,7 @@ DROP DATABASE [$DrillDatabase];
             --time $restoreTimeUtc `
             --output none
         if ($LASTEXITCODE -ne 0) { throw "az sql db restore failed." }
+        $azureDrillCreated = $true
 
         $status = az sql db show `
             --resource-group $AzureResourceGroup `
@@ -127,15 +125,6 @@ DROP DATABASE [$DrillDatabase];
         if ($status -ne "Online") {
             throw "Restored Azure SQL DB status is '$status', expected 'Online'."
         }
-
-        # Cleanup temporary PITR database immediately to avoid ongoing cost
-        az sql db delete `
-            --resource-group $AzureResourceGroup `
-            --server $AzureSqlServer `
-            --name $DrillDatabase `
-            --yes `
-            --output none
-        $notes.Add("Deleted temporary Azure PITR drill database '$DrillDatabase'.")
     }
 }
 catch {
@@ -144,6 +133,37 @@ catch {
     throw
 }
 finally {
+    if ($Mode -eq "LocalDocker" -and $localDrillCreated) {
+        try {
+            $null = Invoke-DockerSql -Query @"
+IF DB_ID(N'$DrillDatabase') IS NOT NULL
+BEGIN
+    ALTER DATABASE [$DrillDatabase] SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+    DROP DATABASE [$DrillDatabase];
+END
+"@
+            $null = docker exec $DockerContainer rm -f $localBackupFile
+            $notes.Add("Cleaned up isolated drill database '$DrillDatabase' and temporary backup file.")
+        }
+        catch {
+            $notes.Add("WARNING: Failed to clean up isolated drill database '$DrillDatabase': $($_.Exception.Message)")
+        }
+    }
+    elseif ($Mode -eq "AzurePitr" -and $azureDrillCreated) {
+        try {
+            az sql db delete `
+                --resource-group $AzureResourceGroup `
+                --server $AzureSqlServer `
+                --name $DrillDatabase `
+                --yes `
+                --output none
+            $notes.Add("Deleted temporary Azure PITR drill database '$DrillDatabase'.")
+        }
+        catch {
+            $notes.Add("WARNING: Failed to delete temporary Azure PITR drill database '$DrillDatabase': $($_.Exception.Message)")
+        }
+    }
+
     $completedAt = [DateTimeOffset]::UtcNow
     $actualRtoMinutes = [Math]::Round(($completedAt - $startedAt).TotalMinutes, 3)
     $actualRpoMinutes = [Math]::Round([Math]::Max(0, ($startedAt - $backupCreatedAt).TotalMinutes), 3)

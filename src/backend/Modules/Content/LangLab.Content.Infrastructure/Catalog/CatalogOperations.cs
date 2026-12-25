@@ -3,17 +3,27 @@ using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Content.Contracts;
 using LangLab.Content.Domain.Enums;
 using LangLab.Content.Domain.Constants;
+using LangLab.Content.Infrastructure.Cms;
 using LangLab.Content.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 
 namespace LangLab.Content.Infrastructure.Catalog;
 
 public sealed class CatalogOperations(
     ContentDbContext contentDb,
-    IUserSessionAccessor? userSession = null) : IPublicDemoReader, ICatalogStatistics, ILessonIndexSource
+    IUserSessionAccessor? userSession = null,
+    IOptions<MediaOptions>? mediaOptions = null) : IPublicDemoReader, ICatalogStatistics, ILessonIndexSource
 {
     public async Task<(int Courses, int Lessons)> GetCountsAsync(CancellationToken ct) =>
         (await contentDb.Courses.CountAsync(ct), await contentDb.Lessons.CountAsync(ct));
+
+    public MediaStorageUsageSnapshot MeasureMediaStorage(CancellationToken ct)
+    {
+        var mediaDir = mediaOptions?.Value.LocalStoragePath ?? string.Empty;
+        var (bytes, files) = MediaStorageUsage.Measure(mediaDir, ct);
+        return new(bytes, files);
+    }
 
     public IAsyncEnumerable<IndexableLesson> ReadLessonsForIndexAsync(CancellationToken ct) =>
         ReadIndexSourceAsync(null, ct);

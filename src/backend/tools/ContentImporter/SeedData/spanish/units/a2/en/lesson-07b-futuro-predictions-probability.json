@@ -1,0 +1,684 @@
+{
+  "place": "Santander, España",
+  "heroImage": "/images/cities/santander.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Build real Type-1 conditional sentences using the ironclad formula <code>Si + Presente, Futuro Simple / Presente</code> (<code>Si hace buen tiempo, iremos a la playa</code>) and NEVER place Futuro after conditional <code>si</code> (never <code>*Si hará</code>!).",
+    "Use Spain's iconic <strong>Futuro de probabilidad</strong> (future of probability) naturally to guess or speculate about the PRESENT moment (<code>¿Qué hora será?</code>, <code>¿Dónde estará Juan?</code>, <code>Estará en casa</code>, <code>Tendrá unos treinta años</code>).",
+    "Combine Futuro Simple with natural probability markers (<code>seguramente</code>, <code>probablemente</code>, <code>supongo que</code>, <code>me imagino que</code>, <code>seguro que</code>) for predictions, promises, and everyday guesses.",
+    "Handle real-life coastal conversations in Santander (weather shifts, beach plans, and speculating why a friend is running late)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Real Conditionals (Si + Presente) & Spain's Futuro de probabilidad",
+      "notes": [
+        "Now that you have mastered Futuro Simple forms, let's unlock two Spanish superpowers that immediately elevate you to real A2 fluency! First: <strong>Type-1 real conditionals</strong> ('if X happens, Y will happen').",
+        "The golden rule of Spanish conditionals: after conditional <code>si</code> ('if'), you <mark>NEVER</mark> use Futuro Simple! The <code>si</code>-clause ALWAYS uses <strong>Presente de Indicativo</strong>, while the main clause takes <strong>Futuro Simple</strong> (or <code>Presente / ir a + inf / Imperativo</code>): <code>Si hace buen tiempo, iremos a la playa del Sardinero</code> (never <code>*Si hará buen tiempo…</code>!).",
+        "Second superpower: Spain's iconic <strong>Futuro de probabilidad (Future of Probability)</strong>. Spaniards use Futuro Simple every single day NOT to talk about the future, but to make a guess, estimate, or mild wonder about the <strong>present moment</strong>! Glance at a stopped clock and ask: <code>¿Qué hora será?</code> ('I wonder what time it is right now?') — <code>Serán las cinco</code> ('It's probably five o'clock').",
+        "This works with almost any verb in a present-time guess—especially <code>ser, estar, tener, costar, vivir, trabajar</code>: <code>¿Dónde estará Juan? — Estará en casa</code> ('Where could Juan be? — He's probably at home'), <code>¿Cuántos años tendrá? — Tendrá unos treinta años</code> ('How old do you think she is? — She must be around thirty')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Futuro Simple Function",
+            "Pattern / Formula",
+            "Spanish Example (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "Type-1 conditional (future result)",
+              "Si + Presente, Futuro Simple",
+              "Si hace sol, iremos a la playa.",
+              "If it's sunny, we'll go to the beach."
+            ],
+            [
+              "Type-1 conditional (general habit)",
+              "Si + Presente, Presente",
+              "Si llueve, nos quedamos en casa.",
+              "If it rains, we stay home."
+            ],
+            [
+              "Type-1 conditional (request / tip)",
+              "Si + Presente, Imperativo / puedes",
+              "Si ves a Ana, llámame.",
+              "If you see Ana, call me."
+            ],
+            [
+              "Guessing the time (present!)",
+              "¿Qué hora será? / Serán las…",
+              "¿Qué hora será? — Serán las siete.",
+              "What time could it be? — It's probably seven."
+            ],
+            [
+              "Guessing location (present!)",
+              "¿Dónde estará…? / Estará en…",
+              "¿Dónde estará Juan? — Estará en el metro.",
+              "Where could Juan be? — He's probably on the metro."
+            ],
+            [
+              "Guessing age / price (present!)",
+              "Tendrá unos… / Costará unos…",
+              "Esa casa costará mucho dinero.",
+              "That house must cost a lot of money."
+            ]
+          ],
+          "readingColumns": [
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Si no llueve esta tarde, daremos un paseo por la bahía de Santander.",
+          "If it doesn't rain this afternoon, we will take a stroll along the Bay of Santander.",
+          "",
+          "/si no ˈʎweβe ˈesta ˈtaɾðe ðaˈɾemos um paˈseo poɾ la βaˈia ðe santanˈdeɾ/"
+        ],
+        [
+          "¿Por qué no contesta Laura al teléfono? — Estará en una reunión o no tendrá cobertura.",
+          "Why isn't Laura answering her phone? — She's probably in a meeting or doesn't have reception.",
+          "",
+          "/poɾ ˈke no konˈtesta ˈlawɾa al teˈlefono estaˈɾa en ˈuna rewˈnjon o no tenˈdɾa koβeɾˈtuɾa/"
+        ],
+        [
+          "¿Quién llamará a la puerta a estas horas? — Será el repartidor con el paquete.",
+          "Who could be knocking at the door at this hour? — It must be the delivery driver with the parcel.",
+          "",
+          "/ˈkjen ʎamaˈɾa a la ˈpweɾta a ˈestas ˈoɾas seˈɾa el repaɾtiˈðoɾ kon el paˈkete/"
+        ],
+        [
+          "Si estudias veinte minutos cada día, hablarás español mucho mejor en verano.",
+          "If you study twenty minutes every day, you'll speak Spanish much better by summer.",
+          "",
+          "/si esˈtuðjas ˈβejnte miˈnutos ˈkaða ˈðia aβlaˈɾas espaˈɲol ˈmutʃo meˈxoɾ em beˈɾano/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Rule #1: NEVER Use 'Si + Futuro' for 'If'!",
+        "body": "After conditional <code>si</code> ('if'), Spanish strictly requires <strong>Presente</strong>! Correct: <code>Si vienes mañana, iremos al cine</code>. Incorrect: <code>*Si vendrás mañana…</code>. (Note: when <code>si</code> means 'whether' in an indirect question, Futuro IS allowed: <code>No sé si vendrá</code> — 'I don't know whether he will come'.)"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-future-train-city.webp",
+        "caption": "Coastal Santander: forecasts, si + Presente conditionals, and future of probability.",
+        "altText": "Modern Spanish city and train illustrating predictions"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Predictions, Promises & Shades of Certainty in Spain",
+      "notes": [
+        "To make your guesses and forecasts sound idiomatic, pair Futuro Simple with introductory expressions like <code>supongo que</code> ('I suppose that'), <code>me imagino que</code> ('I imagine that'), <code>creo que</code> ('I think that'), and <code>seguro que</code> ('I'm sure that'). Good news for A2: all of these affirmative expressions take straightforward indicative (Presente or Futuro), e.g., <code>Supongo que llegará pronto</code>.",
+        "Notice the little word <code>unos / unas</code> ('about / around') inside Futuro de probabilidad: whenever Spaniards estimate numbers like age, price, or distance, they almost always include <code>unos / unas</code>: <code>Tendrá unos treinta años</code> ('He must be around thirty'), <code>Costará unos veinte euros</code> ('It probably costs about twenty euros').",
+        "Futuro Simple also carries <strong>promises</strong> (<code>Te prometo que no llegaré tarde</code>, <code>Te ayudaré con la mudanza</code>) and friendly <strong>warnings / consequences</strong> (<code>Si no llevas abrigo, pasarás frío</code> — 'If you don't bring a coat, you'll get cold').",
+        "Clause order in conditionals is completely flexible! Put <code>Si…</code> first and add a comma (<code>Si hace sol, iremos a la playa.</code>), or put the result first with no comma (<code>Iremos a la playa si hace sol.</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Certainty / Guess Expression",
+            "Confidence Level",
+            "Futuro Example (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "seguro que…",
+              "~95% (for sure)",
+              "Seguro que te encantará Santander.",
+              "You'll definitely love Santander."
+            ],
+            [
+              "seguramente…",
+              "~80% (probably / most likely)",
+              "Seguramente habrá tráfico en la salida.",
+              "There'll probably be traffic at the exit."
+            ],
+            [
+              "supongo que…",
+              "~70% (I suppose that)",
+              "Supongo que vendrán en coche.",
+              "I suppose they'll come by car."
+            ],
+            [
+              "me imagino que…",
+              "~65% (I imagine / guess)",
+              "Me imagino que estará cansado.",
+              "I imagine he's probably tired."
+            ],
+            [
+              "probablemente…",
+              "~60% (probably)",
+              "Probablemente lloverá por la noche.",
+              "It will probably rain tonight."
+            ],
+            [
+              "a lo mejor (+ Presente / Futuro)",
+              "~50% (maybe / perhaps)",
+              "A lo mejor iremos al Palacio de la Magdalena.",
+              "Maybe we'll go to the Magdalena Palace."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Iremos en barco por la bahía si el mar está tranquilo.",
+          "We'll take a boat across the bay if the sea is calm.",
+          "",
+          "/iˈɾemos em ˈbaɾko poɾ la βaˈia si el ˈmaɾ esˈta tɾaŋˈkilo/"
+        ],
+        [
+          "¿Cuánto costará comer pescado fresco en el puerto? — Costará unos veinticinco euros por persona.",
+          "How much might it cost to eat fresh fish at the port? — It probably costs around twenty-five euros per person.",
+          "",
+          "/ˈkwanto kostaˈɾa koˈmeɾ pesˈkaðo ˈfɾesko en el ˈpweɾto kostaˈɾa ˈunos βejntiˈθiŋko ˈewɾos poɾ peɾˈsona/"
+        ],
+        [
+          "No sé si María vendrá a cenar; supongo que me escribirá un mensaje luego.",
+          "I don't know if María will come to dinner; I suppose she'll text me later.",
+          "",
+          "/no ˈse si maˈɾia βenˈdɾa a θeˈnaɾ suˈpoŋɡo ke me eskɾiβiˈɾa um menˈsaxe ˈlweɣo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "False Friend Alert: 'seguramente' ≠ 'surely / 100%'!",
+        "body": "In Spanish, <code>seguramente</code> means 'probably / most likely' (~80%), NOT 'definitely'! To say 'for sure / definitely', Spaniards use <code>seguro que…</code> or <code>sin duda</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Words for Forecasts, Guesses & Coastal Life",
+      "notes": [
+        "Learn 15 high-frequency words for weather, speculation, phone reception, and coastal outings in Santander.",
+        "Note <code>la cobertura</code> (mobile signal / coverage): <code>No tendrá cobertura</code> ('He probably has no signal')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "Pronunciation (IPA)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "suponer (supondr-)",
+              "to suppose, assume",
+              "verb (-er)",
+              "/supoˈneɾ/",
+              "Supongo que ya estarán en el restaurante."
+            ],
+            [
+              "imaginarse",
+              "to imagine, guess",
+              "reflex. verb",
+              "/imaxiˈnaɾse/",
+              "Me imagino que hará viento en la costa."
+            ],
+            [
+              "seguramente",
+              "probably, most likely",
+              "adv.",
+              "/seɣuɾaˈmente/",
+              "Seguramente llegarán a las ocho."
+            ],
+            [
+              "probablemente",
+              "probably",
+              "adv.",
+              "/pɾoβaβleˈmente/",
+              "Probablemente mañana estará nublado."
+            ],
+            [
+              "a lo mejor",
+              "maybe, perhaps",
+              "adv. phrase",
+              "/a lo meˈxoɾ/",
+              "A lo mejor vamos a la playa por la tarde."
+            ],
+            [
+              "sin duda",
+              "without a doubt, definitely",
+              "adv. phrase",
+              "/sin ˈduða/",
+              "Sin duda será una tarde inolvidable."
+            ],
+            [
+              "la cobertura",
+              "mobile signal, reception",
+              "noun (f.)",
+              "/koβeɾˈtuɾa/",
+              "No contesta porque no tendrá cobertura."
+            ],
+            [
+              "el atasco",
+              "traffic jam",
+              "noun (m.)",
+              "/aˈtasko/",
+              "Habrá un atasco grande en la entrada."
+            ],
+            [
+              "la bahía",
+              "bay",
+              "noun (f.)",
+              "/baˈia/",
+              "La bahía de Santander es preciosa."
+            ],
+            [
+              "la ola",
+              "wave",
+              "noun (f.)",
+              "/ˈola/",
+              "Si hay olas grandes, haremos surf."
+            ],
+            [
+              "despejado / a",
+              "clear (sky, weather)",
+              "adj.",
+              "/despeˈxaðo/",
+              "Mañana el cielo estará despejado."
+            ],
+            [
+              "nublado / a",
+              "cloudy",
+              "adj.",
+              "/nuˈβlaðo/",
+              "Hoy está un poco nublado en el Sardinero."
+            ],
+            [
+              "pasar frío / calor",
+              "to feel cold / hot",
+              "idiom",
+              "/paˈsaɾ ˈfɾio/",
+              "Si no llevas jersey, pasarás frío."
+            ],
+            [
+              "contestar",
+              "to answer (phone/message)",
+              "verb (-ar)",
+              "/kontesˈtaɾ/",
+              "¿Por qué no contestará Carlos?"
+            ],
+            [
+              "el repartidor / la repartidora",
+              "delivery driver / courier",
+              "noun (m./f.)",
+              "/repaɾtiˈðoɾ/",
+              "Será el repartidor con nuestro pedido."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Why Spaniards Say 'estar en un atasco'",
+        "body": "You'll hear <code>el atasco</code> ('traffic jam') across Spain every day: <code>Estará en un atasco</code> ('He's probably stuck in traffic'). It comes from the verb <code>atascarse</code>—'to get stuck'."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Waiting for a Friend by El Sardinero Beach in Santander",
+      "notes": [
+        "Taras and his friend Carmen are sitting on a terrace near Playa del Sardinero in Santander waiting for Diego, who is running late. Listen to how naturally they speculate using <strong>Futuro de probabilidad</strong> and plan the afternoon with <strong>Si + Presente, Futuro</strong>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Taras",
+          "target": "Oye, Carmen, ¿qué hora será ya? Me he dejado el móvil sin batería.",
+          "translation": "Hey Carmen, what time do you think it is already? My phone ran out of battery.",
+          "note": "Futuro de probabilidad: <code>¿qué hora será ya?</code> (guessing present time)."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "Serán las doce y media, más o menos. Qué raro, Diego todavía no ha llegado.",
+          "translation": "It's probably twelve-thirty, more or less. How strange, Diego hasn't arrived yet.",
+          "note": "Guessing reply: <code>Serán las doce y media</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "¿Dónde estará? Le he llamado hace diez minutos, pero no contesta.",
+          "translation": "Where could he be? I called him ten minutes ago, but he's not answering.",
+          "note": "Classic <code>¿Dónde estará?</code> ('Where could he be right now?')."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "Me imagino que estará en un atasco cerca del centro, o supongo que estará buscando aparcamiento junto a la playa. Probablemente hoy hay muchísima gente.",
+          "translation": "I imagine he's probably stuck in a traffic jam near the center, or I suppose he's looking for parking by the beach. There are probably tons of people out today.",
+          "note": "Present-time guesses with <code>me imagino que</code>, <code>supongo que</code>, <code>probablemente</code> + Futuro de probabilidad."
+        },
+        {
+          "speaker": "Taras",
+          "target": "También puede ser que no tenga cobertura en el aparcamiento subterráneo, o a lo mejor está esperando al repartidor en casa antes de salir. Por cierto, ¿cuántos años tendrá el camarero nuevo? Parece superjoven.",
+          "translation": "He might also have no reception in the underground garage, or maybe he's waiting for the delivery driver at home before heading out. By the way, how old do you think the new waiter is? He looks super young.",
+          "note": "<code>a lo mejor</code> + <code>repartidor</code> + guessing someone's age <code>¿cuántos años tendrá…?</code>"
+        },
+        {
+          "speaker": "Carmen",
+          "target": "Tendrá unos diecinueve o veinte años; seguramente estudiará en la Universidad de Cantabria.",
+          "translation": "He's probably about nineteen or twenty; he's most likely studying at the University of Cantabria.",
+          "note": "<code>Tendrá unos…</code> + <code>seguramente estudiará</code> (guessing a present fact)."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Mira el cielo: esta mañana estaba nublado, pero ahora está despejado. Si hace buen tiempo después de comer, ¿iremos al Palacio de la Magdalena?",
+          "translation": "Look at the sky: it was cloudy this morning, but now it's clear. If the weather is nice after lunch, shall we go to the Magdalena Palace?",
+          "note": "<code>nublado</code> vs. <code>despejado</code> + Type-1 conditional <code>Si hace buen tiempo</code> + <code>iremos</code>."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "¡Sin duda! Y si no hay olas grandes, cogeremos la lancha para cruzar la bahía hasta Somo.",
+          "translation": "Without a doubt! And if there aren't big waves, we'll take the ferry boat to cross the bay to Somo.",
+          "note": "<code>Sin duda</code> + <code>Si no hay olas grandes</code> (Presente!) + <code>cogeremos</code> (Futuro)."
+        },
+        {
+          "speaker": "Taras",
+          "target": "¿Y si refresca por la tarde? En el norte nunca se sabe.",
+          "translation": "And what if it cools down in the afternoon? Up north you never know.",
+          "note": "Short conditional <code>¿Y si + Presente?</code> ('What if…?')."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "Si hace fresco, nos tomaremos un chocolate con churros en el paseo marítimo. ¡Mira, ahí llega Diego por fin!",
+          "translation": "If it's chilly, we'll have hot chocolate and churros on the seafront promenade. Look, here comes Diego at last!",
+          "note": "<code>Si hace fresco</code> + <code>nos tomaremos</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Santander & 'La España Verde'",
+        "body": "Santander is the capital of Cantabria in northern Spain ('Green Spain'). Its landmarks include the Magdalena Peninsula and Royal Palace (a former summer residence of the Spanish royals), golden <code>El Sardinero</code> beach, and the iconic <code>Las Reginas</code> passenger boats crossing the bay."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "si + Presente",
+      "¿Qué hora será?",
+      "¿Dónde estará?",
+      "estará en casa",
+      "tendrá unos… años",
+      "seguramente",
+      "supongo que",
+      "me imagino que",
+      "a lo mejor",
+      "sin duda",
+      "la cobertura",
+      "el atasco"
+    ],
+    "gaps": [
+      {
+        "prompt": "Si mañana no está nublado y ___ buen tiempo, iremos a la playa del Sardinero. (hacer)",
+        "solution": "hace",
+        "accepted": [
+          "hace"
+        ],
+        "hint": "Golden rule: after conditional <code>si</code> ('if'), always use Presente—NEVER Futuro!",
+        "explanation": "In Type-1 real conditionals, <code>si</code> takes Presente: <code>Si hace buen tiempo</code> (never <code>*Si hará</code>)."
+      },
+      {
+        "prompt": "¿Dónde ___ Lucía ahora? Supongo que no tiene cobertura en el metro. (estar — probability)",
+        "solution": "estará",
+        "accepted": [
+          "estará"
+        ],
+        "hint": "Use Futuro de probabilidad of <code>estar</code> in the 3rd-person singular.",
+        "explanation": "To speculate about someone's current location, Spanish uses Futuro Simple: <code>¿Dónde estará Lucía?</code>"
+      },
+      {
+        "prompt": "Me imagino que Pablo ___ unos treinta años, aunque parece más joven. (tener — probability)",
+        "solution": "tendrá",
+        "accepted": [
+          "tendrá"
+        ],
+        "hint": "Irregular stem <code>tener → tendr-</code> in 3rd-person singular (Futuro de probabilidad).",
+        "explanation": "Estimating present age: <code>tendrá unos treinta años</code> ('he must be around thirty')."
+      },
+      {
+        "prompt": "Si vosotros ___ temprano y hay olas grandes, haremos surf en la bahía. (llegar)",
+        "solution": "llegáis",
+        "accepted": [
+          "llegáis"
+        ],
+        "hint": "In the <code>si</code>-clause, use Presente for <code>vosotros</code> (with a tilde!).",
+        "explanation": "After <code>si</code>, use Presente: <code>Si vosotros llegáis temprano, haremos…</code>"
+      },
+      {
+        "prompt": "¿Qué hora ___ ya? A lo mejor serán las ocho, porque está muy nublado. (ser — probability)",
+        "solution": "será",
+        "accepted": [
+          "será"
+        ],
+        "hint": "Spain's classic probability question about the current time of day.",
+        "explanation": "<code>¿Qué hora será?</code> = 'I wonder what time it is right now?' (Futuro de probabilidad)."
+      },
+      {
+        "prompt": "Sin duda, si no llevas chaqueta a la costa, ___ frío por la noche. (pasar, tú)",
+        "solution": "pasarás",
+        "accepted": [
+          "pasarás"
+        ],
+        "hint": "Main result clause in the future: <code>pasar</code> in Futuro Simple for <code>tú</code>.",
+        "explanation": "The result clause of a Type-1 conditional takes Futuro Simple: <code>pasarás frío</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "If the weather is nice, we will go to the beach.",
+        "solution": "Si hace buen tiempo, iremos a la playa.",
+        "accepted": [
+          "Si hace buen tiempo, iremos a la playa.",
+          "Iremos a la playa si hace buen tiempo."
+        ],
+        "hint": "<code>Si + Presente</code> (<code>hace</code>), followed by Futuro (<code>iremos</code>).",
+        "explanation": "Type-1 real conditional: <code>Si hace buen tiempo, iremos a la playa.</code>"
+      },
+      {
+        "prompt": "Where could Juan be? — He's probably at home.",
+        "solution": "¿Dónde estará Juan? — Estará en casa.",
+        "accepted": [
+          "¿Dónde estará Juan? — Estará en casa.",
+          "¿Dónde estará Juan? Estará en casa.",
+          "¿Dónde estará Juan ahora? — Estará en casa."
+        ],
+        "hint": "Use Futuro de probabilidad of <code>estar</code> in both sentences.",
+        "explanation": "Present-time speculation: <code>¿Dónde estará Juan? — Estará en casa.</code>"
+      },
+      {
+        "prompt": "What time could it be? — It's probably six o'clock.",
+        "solution": "¿Qué hora será? — Serán las seis.",
+        "accepted": [
+          "¿Qué hora será? — Serán las seis.",
+          "¿Qué hora será? Serán las seis."
+        ],
+        "hint": "Singular <code>será</code> in the question, plural <code>serán las seis</code> for six o'clock.",
+        "explanation": "Futuro de probabilidad for telling/guessing time: <code>¿Qué hora será? — Serán las seis.</code>"
+      },
+      {
+        "prompt": "It will probably be cloudy tomorrow; if it rains, we will stay at the hotel.",
+        "solution": "Probablemente mañana estará nublado; si llueve, nos quedaremos en el hotel.",
+        "accepted": [
+          "Probablemente mañana estará nublado; si llueve, nos quedaremos en el hotel.",
+          "Probablemente mañana estará nublado. Si llueve, nos quedaremos en el hotel.",
+          "Mañana probablemente estará nublado; si llueve, nos quedaremos en el hotel."
+        ],
+        "hint": "<code>Probablemente</code> + <code>estará nublado</code>; after <code>si</code> use Presente <code>llueve</code>, then Futuro <code>nos quedaremos</code>.",
+        "explanation": "Never put Futuro after conditional <code>si</code>: <code>si llueve, nos quedaremos…</code>"
+      },
+      {
+        "prompt": "I suppose that's the delivery driver; he's probably around thirty years old.",
+        "solution": "Supongo que será el repartidor; tendrá unos treinta años.",
+        "accepted": [
+          "Supongo que será el repartidor; tendrá unos treinta años.",
+          "Supongo que es el repartidor; tendrá unos treinta años.",
+          "Supongo que será el repartidor; tendrá unos 30 años."
+        ],
+        "hint": "Use <code>Supongo que</code> + <code>el repartidor</code> and <code>tendrá unos treinta años</code>.",
+        "explanation": "Present-time speculation combines <code>Supongo que</code> with Futuro de probabilidad."
+      },
+      {
+        "prompt": "If you don't find the tickets, I will help you.",
+        "solution": "Si no encuentras los billetes, te ayudaré.",
+        "accepted": [
+          "Si no encuentras los billetes, te ayudaré.",
+          "Te ayudaré si no encuentras los billetes.",
+          "Si no encuentras las entradas, te ayudaré."
+        ],
+        "hint": "<code>Si + Presente</code> (<code>encuentras</code>), promise in Futuro (<code>te ayudaré</code>).",
+        "explanation": "Condition in Presente + promise in Futuro Simple: <code>Si no encuentras…, te ayudaré.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Type-1 Conditionals (Si + Presente)",
+      "items": [
+        {
+          "term": "Si + Presente, Futuro Simple",
+          "meaning": "real condition + future result (NEVER *Si + Futuro!)"
+        },
+        {
+          "term": "Si hace sol, iremos a la playa.",
+          "meaning": "If it's sunny, we'll go to the beach."
+        },
+        {
+          "term": "Si + Presente, Presente / Imperativo",
+          "meaning": "general rule or tip (Si tienes frío, ponte el abrigo.)"
+        },
+        {
+          "term": "¿Y si + Presente?",
+          "meaning": "What if…? (¿Y si llueve hoy?)"
+        },
+        {
+          "term": "No sé si + Futuro",
+          "meaning": "indirect question 'whether' — Futuro IS allowed here! (No sé si vendrá.)"
+        },
+        {
+          "term": "pasar frío / calor",
+          "meaning": "to get / feel cold or hot"
+        }
+      ]
+    },
+    {
+      "title": "Futuro de probabilidad & Guessing Markers",
+      "items": [
+        {
+          "term": "¿Qué hora será? — Serán las cinco.",
+          "meaning": "I wonder what time it is? — It's probably five."
+        },
+        {
+          "term": "¿Dónde estará…? — Estará en casa.",
+          "meaning": "Where could … be? — Probably at home."
+        },
+        {
+          "term": "Tendrá unos treinta años.",
+          "meaning": "He/she must be about thirty years old."
+        },
+        {
+          "term": "¿Quién será? — Será el repartidor.",
+          "meaning": "Who could that be? — It's probably the courier."
+        },
+        {
+          "term": "seguro que · seguramente · probablemente",
+          "meaning": "for sure · probably (~80%) · probably"
+        },
+        {
+          "term": "supongo que · me imagino que · a lo mejor",
+          "meaning": "I suppose that · I imagine that · maybe"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the grammatically CORRECT Spanish conditional sentence:",
+      "options": [
+        "Si hará buen tiempo mañana, iremos a Santander.",
+        "Si hace buen tiempo mañana, iremos a Santander.",
+        "Si hará buen tiempo mañana, vamos a Santander.",
+        "Si hacerá buen tiempo mañana, iremos a Santander."
+      ],
+      "answer": 1,
+      "why": "Conditional <code>si</code> ('if') NEVER takes Futuro Simple—always Presente: <code>Si hace buen tiempo, iremos…</code>"
+    },
+    {
+      "prompt": "What does the Spanish exchange '¿Dónde estará Pedro? — Estará en un atasco' mean?",
+      "options": [
+        "Where will Pedro be next year? — He will drive into a traffic jam.",
+        "Where could Pedro be right now? — He's probably stuck in a traffic jam.",
+        "Where was Pedro yesterday? — He was in a traffic jam.",
+        "Where does Pedro want to go? — To a traffic jam."
+      ],
+      "answer": 1,
+      "why": "This is <strong>Futuro de probabilidad</strong>: Futuro Simple used to speculate about the present moment."
+    },
+    {
+      "prompt": "Fill in the blank (guessing the current time): 'No llevo reloj, pero ___ las nueve y media.'",
+      "options": [
+        "será",
+        "estarán",
+        "serán",
+        "sonarán"
+      ],
+      "answer": 2,
+      "why": "Hours other than 1:00 take plural <code>ser</code>; in Futuro de probabilidad that gives <code>serán las nueve y media</code>."
+    },
+    {
+      "prompt": "In which sentence is using Futuro Simple after <code>si</code> CORRECT?",
+      "options": [
+        "Si vendrás a la fiesta, lo pasaremos genial.",
+        "No sé si vendrá Marta a la fiesta esta noche.",
+        "Si tendrás tiempo, llámame por la tarde.",
+        "Si lloverá mañana, iremos al museo."
+      ],
+      "answer": 1,
+      "why": "In <code>No sé si vendrá</code>, <code>si</code> means 'whether' (an indirect question), NOT 'if', so Futuro Simple is completely grammatical!"
+    },
+    {
+      "prompt": "How do you naturally say 'This jacket probably costs about eighty euros'?",
+      "options": [
+        "Esta chaqueta costará unos ochenta euros.",
+        "Esta chaqueta costaría ochenta euros mañana.",
+        "Si esta chaqueta costará ochenta euros.",
+        "Esta chaqueta cuesta seguramente unos ochenta euros mañana."
+      ],
+      "answer": 0,
+      "why": "<code>costará unos ochenta euros</code> pairs Futuro de probabilidad with <code>unos</code> ('around / about')."
+    },
+    {
+      "prompt": "Fill in the blanks: 'Hoy está muy nublado: si tú ___ el paraguas, probablemente no ___ mojado a casa.' (llevar / llegar)",
+      "options": [
+        "llevarás / llegas",
+        "llevas / llegarás",
+        "llevarás / llegarás",
+        "llevas / llegaste"
+      ],
+      "answer": 1,
+      "why": "Type-1 conditional formula: <code>Si + Presente</code> (<code>llevas</code>), <code>Futuro Simple</code> (<code>llegarás</code>)."
+    }
+  ],
+  "mission": {
+    "title": "Beachside Detective in Santander: Guesses & 'If…' Plans",
+    "prompt": "<p>Write a short monologue or mini-dialogue (7–8 sentences) in which a friend is running late to meet you in Santander:</p><ol><li><strong>Futuro de probabilidad (3–4 sentences):</strong> make present-time guesses—what time it probably is (<code>¿Qué hora será? / Serán…</code>), where your friend must be (<code>Estará…</code>), why they aren't answering (<code>No tendrá cobertura…</code>), and an estimate of someone's age or a meal's price (<code>Tendrá unos… / Costará unos…</code>).</li><li><strong>Type-1 conditionals (3–4 sentences):</strong> outline 3 'Plan A / Plan B' scenarios using <code>Si + Presente, Futuro Simple</code> (what you will do if it's sunny, if it rains, and if your friend arrives in 10 minutes).</li></ol>",
+    "criteria": [
+      "Includes at least 3 Futuro de probabilidad verbs guessing about the present (e.g., será/serán, estará, tendrá, costará).",
+      "Includes at least 3 real Type-1 conditionals following Si + Presente, Futuro Simple with ZERO *Si + Futuro errors.",
+      "Uses at least 2 probability or approximation markers (unos/unas, seguramente, supongo que, me imagino que, seguro que).",
+      "Natural, cohesive scenario suited to an everyday meetup in Spain."
+    ]
+  }
+}

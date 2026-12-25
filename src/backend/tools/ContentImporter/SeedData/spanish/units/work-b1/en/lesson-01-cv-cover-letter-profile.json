@@ -1,0 +1,676 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 65,
+  "objectives": [
+    "Describe career achievements in a Spanish CV (<code>currículum</code>) and cover letter (<code>carta de presentación</code>), distinguishing <code>Pretérito Indefinido</code> (completed projects: <code>lideré, desarrollé, gestioné</code>) from <code>Pretérito Perfecto</code> (ongoing experience: <code>he coordinado, he adquirido</code>).",
+    "Use 15 essential Spanish career terms confidently: <code>experiencia previa, formación académica, competencias, idiomas, disponibilidad, perfil profesional, logro</code>.",
+    "Structure a professional profile and cover letter with CEFR B1 discourse connectors (<code>además, sin embargo, no obstante, por lo tanto</code>).",
+    "Apply Spanish job-market conventions (such as Madrid's AZCA / Paseo de la Castellana business hub) when submitting an application."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Past Tenses for CV Achievements: Pretérito Indefinido vs. Pretérito Perfecto",
+      "notes": [
+        "In a B1-level CV and <code>carta de presentación</code>, recruiters want measurable results rather than vague duties. For completed roles and closed timeframes (<code>en 2022, entre 2021 y 2024, durante mi etapa anterior</code>), use strong action verbs in the <code>Pretérito Indefinido</code>: <code>lideré</code> (I led), <code>desarrollé</code> (I developed), <code>gestioné</code> (I managed), <code>coordiné</code> (I coordinated).",
+        "By contrast, when describing experience that continues up to the present or cumulative skills without a closed date (<code>últimamente, en los últimos años, hasta la fecha</code>), European Spanish (<code>Castellano</code>) uses the <code>Pretérito Perfecto</code>: <code>He gestionado cuentas clave</code>, <code>He desarrollado competencias analíticas</code>.",
+        "Watch the spelling of first-person singular <code>Indefinido</code> verbs: regular <code>-ar</code> verbs ALWAYS carry a written accent (tilde) on the final <code>-é</code> (<code>lideré, desarrollé, gestioné, coordiné</code>). Without the tilde, <code>gestione</code> turns into the <code>Subjuntivo</code>!",
+        "While Spanish CV bullet points often use nominal style (<code>Gestión de equipos</code>, <code>Desarrollo de campañas</code>), using active first-person achievement verbs in your <code>perfil profesional</code> and cover letter sounds far more persuasive."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Action Verb",
+            "Indefinido (yo — closed period)",
+            "Perfecto (yo — ongoing career)",
+            "IPA (es-ES)",
+            "CV / Cover Letter Example"
+          ],
+          "rows": [
+            [
+              "liderar",
+              "lideré",
+              "he liderado",
+              "/liðeˈɾe/ · /ˈe liðeˈɾaðo/",
+              "En 2023 lideré un equipo de seis analistas."
+            ],
+            [
+              "desarrollar",
+              "desarrollé",
+              "he desarrollado",
+              "/desaroˈʎe/ · /ˈe ðesaroˈʎaðo/",
+              "Desarrollé una estrategia digital para pymes."
+            ],
+            [
+              "gestionar",
+              "gestioné",
+              "he gestionado",
+              "/xestjoˈne/ · /ˈe xestjoˈnaðo/",
+              "He gestionado un presupuesto anual de 200.000 €."
+            ],
+            [
+              "coordinar",
+              "coordiné",
+              "he coordinado",
+              "/kooɾðiˈne/ · /ˈe kooɾðiˈnaðo/",
+              "Coordiné la formación interna en Madrid."
+            ],
+            [
+              "implantar",
+              "implanté",
+              "he implantado",
+              "/implanˈte/ · /ˈe implanˈtaðo/",
+              "Implanté un sistema de control de calidad."
+            ],
+            [
+              "conseguir",
+              "conseguí",
+              "he conseguido",
+              "/konseˈɣi/ · /ˈe konseˈɣiðo/",
+              "He conseguido reducir los costes en un 15 %."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Entre 2021 y 2024 lideré el departamento de atención al cliente en una empresa tecnológica.",
+          "Between 2021 and 2024 I led the customer support department at a tech company.",
+          "",
+          "/ˈentɾe ˈðos ˈmil βejnˈtjuno i ˈðos ˈmil βejntiˈkwatɾo liðeˈɾe el depaɾtaˈmento ðe atenˈθjon al kliˈente en ˈuna emˈpɾesa teknoˈloxika/"
+        ],
+        [
+          "En mi experiencia previa desarrollé varias herramientas de análisis de datos.",
+          "In my previous experience I developed several data-analysis tools.",
+          "",
+          "/en mi ekspeˈɾjenθja ˈpɾeβja ðesaroˈʎe ˈβaɾjas eraˈmjentas ðe aˈnalisis ðe ˈðatos/"
+        ],
+        [
+          "Hasta la fecha he gestionado proyectos internacionales en tres idiomas.",
+          "To date I have managed international projects in three languages.",
+          "",
+          "/ˈasta la ˈfetʃa ˈe xestjoˈnaðo pɾoˈʝektos inteɾnaθjoˈnales en ˈtɾes iˈðjomas/"
+        ],
+        [
+          "Además, coordiné la integración de nuevos proveedores y logré mejorar los plazos.",
+          "In addition, I coordinated the onboarding of new suppliers and managed to improve turnaround times.",
+          "",
+          "/aðeˈmas kooɾðiˈne la inteɣɾaˈθjon de ˈnweβos pɾoβeeˈðoɾes i loˈɣɾe mexoˈɾaɾ los ˈplaθos/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Don't Drop the Tilde in 1st-Person Indefinido!",
+        "body": "In Spanish, omitting a single accent mark changes both tense and mood: <code>lideré</code> = 'I led' (Indefinido), whereas <code>lidere</code> = '(that) I/he/she lead' (Subjuntivo). The same applies to <code>desarrollé ≠ desarrolle</code> and <code>gestioné ≠ gestione</code>. Always proofread your tildes before sending an application!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Crafting a polished Spanish CV and carta de presentación for Madrid's job market.",
+        "altText": "Illustration for Spanish CV and cover letter writing lesson"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Spanish CV Layout, Cover Letter Structure & B1 Connectors",
+      "notes": [
+        "A standard Spanish CV (<code>currículum</code>) runs 1–2 pages with clean headings: <code>Datos personales</code> (contact details, city, LinkedIn), <code>Perfil profesional</code> (a 3–4 line value summary), <code>Experiencia previa / laboral</code> (reverse chronological), <code>Formación académica</code> (degrees and certifications), <code>Competencias</code> (hard and soft skills), <code>Idiomas</code> (with CEFR levels: <code>español B1, inglés C1</code>), and <code>Disponibilidad</code> (notice period or relocation readiness).",
+        "Your cover letter (<code>carta de presentación</code>) should complement—not copy—your CV. In 3–4 crisp paragraphs, explain: (1) which <code>puesto de trabajo</code> you are applying for; (2) which measurable <code>logros</code> match the role; (3) why this company appeals to you; and (4) your <code>disponibilidad</code> for an interview.",
+        "To sound truly B1, link ideas with clear discourse connectors: <code>además</code> (furthermore) adds strength, <code>sin embargo / no obstante</code> (however) introduces a graceful contrast, and <code>por lo tanto / por consiguiente</code> (therefore) draws a logical conclusion.",
+        "When greeting a recruiter formally in Spain, write <code>Estimado/a [Name]:</code> or <code>Estimado equipo de selección:</code>—note that Spanish business letters ALWAYS use a colon (<code>:</code>) after the salutation, never a comma!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "B1 Connector / Formula",
+            "Function (EN)",
+            "Cover Letter Example (ES)"
+          ],
+          "rows": [
+            [
+              "Me dirijo a ustedes para…",
+              "formal opening",
+              "Me dirijo a ustedes para presentar mi candidatura al puesto de analista."
+            ],
+            [
+              "Además / Asimismo",
+              "adding a point",
+              "Además, cuento con una sólida formación académica en economía."
+            ],
+            [
+              "Sin embargo / No obstante",
+              "tactful contrast",
+              "No tengo experiencia en banca; sin embargo, he gestionado proyectos financieros."
+            ],
+            [
+              "Por lo tanto",
+              "logical conclusion",
+              "Domino tres idiomas; por lo tanto, puedo atender a clientes internacionales."
+            ],
+            [
+              "Quedo a su disposición para…",
+              "polite sign-off",
+              "Quedo a su disposición para ampliar información en una entrevista."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Mi formación académica es en ingeniería; sin embargo, en los últimos años he desarrollado mi carrera en gestión de productos.",
+          "My academic background is in engineering; however, in recent years I have built my career in product management.",
+          "",
+          "/mi foɾmaˈθjon akaˈðemika ˈes en inxeneˈɾia | sin emˈbaɾɣo en los ˈultimos ˈaɲos ˈe ðesaroˈʎaðo mi kaˈreɾa en xesˈtjon de pɾoˈðuktos/"
+        ],
+        [
+          "Hablo inglés y español con fluidez; por lo tanto, puedo coordinar equipos en toda Europa.",
+          "I speak English and Spanish fluently; therefore, I can coordinate teams across Europe.",
+          "",
+          "/ˈaβlo inˈɡles i espaˈɲol kon flwiˈðeθ | poɾ lo ˈtanto ˈpweðo kooɾðiˈnaɾ eˈkipos en ˈtoða ewˈɾopa/"
+        ],
+        [
+          "Tengo disponibilidad inmediata y flexibilidad para incorporarme a la oficina de Madrid.",
+          "I have immediate availability and flexibility to join the Madrid office.",
+          "",
+          "/ˈtenɡo ðisponiβiliˈðað immeˈðjata i fleksiβiliˈðað ˈpaɾa inkoɾpoˈɾaɾme a la ofiˈθina ðe maˈðɾið/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Always Use a Colon After Spanish Greetings!",
+        "body": "Unlike English ('Dear Laura,'), Spanish orthography (RAE) <mark>ALWAYS requires a colon</mark> after a letter or email greeting, followed by a capital letter on the next line: <code>Estimada Laura:</code> → <code>Me pongo en contacto con usted para…</code>"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Key Terms for CVs & Cover Letters",
+      "notes": [
+        "Learn these 15 high-frequency nouns and action verbs that appear across Spanish job boards (InfoJobs, LinkedIn España) and application letters.",
+        "Pay close attention to the European Spanish interdental <code>/θ/</code> in <code>presentación, experiencia, formación, competencias</code> and the full collocation <code>presentar la candidatura a un puesto</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el currículum (CV)",
+              "CV, résumé",
+              "noun (m.)",
+              "/el kuˈrikulum/",
+              "He actualizado mi currículum antes de enviarlo."
+            ],
+            [
+              "la carta de presentación",
+              "cover letter",
+              "noun phrase (f.)",
+              "/la ˈkaɾta ðe pɾesentaˈθjon/",
+              "En la carta de presentación destaco mi motivación."
+            ],
+            [
+              "la experiencia previa",
+              "previous experience",
+              "noun phrase (f.)",
+              "/la ekspeˈɾjenθja ˈpɾeβja/",
+              "Se valora la experiencia previa en proyectos digitales."
+            ],
+            [
+              "la formación académica",
+              "academic background / education",
+              "noun phrase (f.)",
+              "/la foɾmaˈθjon akaˈðemika/",
+              "Mi formación académica incluye un máster en finanzas."
+            ],
+            [
+              "las competencias",
+              "skills, competencies",
+              "noun (f. pl.)",
+              "/las kompeˈtenθjas/",
+              "Tus competencias técnicas encajan con el puesto."
+            ],
+            [
+              "los idiomas",
+              "languages",
+              "noun (m. pl.)",
+              "/los iˈðjomas/",
+              "El dominio de idiomas es clave en esta empresa."
+            ],
+            [
+              "la disponibilidad",
+              "availability",
+              "noun (f.)",
+              "/la ðisponiβiliˈðað/",
+              "¿Cuál es tu disponibilidad para empezar?"
+            ],
+            [
+              "el puesto de trabajo",
+              "job position, role",
+              "noun phrase (m.)",
+              "/el ˈpwesto ðe tɾaˈβaxo/",
+              "Me interesa mucho este puesto de trabajo en Madrid."
+            ],
+            [
+              "el perfil profesional",
+              "professional profile",
+              "noun phrase (m.)",
+              "/el peɾˈfil pɾofesjoˈnal/",
+              "Hemos revisado tu perfil profesional en LinkedIn."
+            ],
+            [
+              "liderar",
+              "to lead",
+              "verb (-ar)",
+              "/liðeˈɾaɾ/",
+              "El año pasado lideré la expansión en España."
+            ],
+            [
+              "desarrollar",
+              "to develop",
+              "verb (-ar)",
+              "/desaroˈʎaɾ/",
+              "Desarrollé una nueva metodología de ventas."
+            ],
+            [
+              "gestionar",
+              "to manage",
+              "verb (-ar)",
+              "/xestjoˈnaɾ/",
+              "He gestionado cuentas corporativas durante cuatro años."
+            ],
+            [
+              "coordinar",
+              "to coordinate",
+              "verb (-ar)",
+              "/kooɾðiˈnaɾ/",
+              "Coordiné un equipo multidisciplinar de diez personas."
+            ],
+            [
+              "el logro",
+              "achievement, milestone",
+              "noun (m.)",
+              "/el ˈloɣɾo/",
+              "Conviene incluir al menos un logro medible por puesto."
+            ],
+            [
+              "presentar la candidatura",
+              "to submit one's application",
+              "verb phrase",
+              "/pɾesenˈtaɾ la kandiðaˈtuɾa/",
+              "Voy a presentar la candidatura esta misma tarde."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Remember the Gender of «el idioma»!",
+        "body": "Even though <code>idioma</code> ends in <code>-a</code>, it is <mark>masculine</mark> (just like Greek-origin nouns <code>el tema, el problema, el sistema</code>): <code>un idioma nuevo</code>, <code>los idiomas que hablo</code> (never <code>la idioma</code>!)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: CV Review at a Coworking Space near Paseo de la Castellana (Madrid)",
+      "notes": [
+        "Olena is preparing to apply for a project-manager role in Madrid and reviews her CV and cover letter with career coach Sergio. Notice the achievement verbs and B1 connectors."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sergio",
+          "target": "Hola, Olena. Ya he revisado tu currículum y tu carta de presentación. Tienes un perfil profesional muy sólido.",
+          "translation": "Hi, Olena. I've already reviewed your CV and your cover letter. You have a very strong professional profile.",
+          "note": "<code>he revisado</code> (recent action) + <code>currículum, carta de presentación, perfil profesional</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Gracias, Sergio! Quiero presentar la candidatura a un puesto de trabajo en el sector tecnológico aquí en Madrid, pero dudo sobre cómo redactar mi experiencia previa.",
+          "translation": "Thanks, Sergio! I want to apply for a role in the tech sector here in Madrid, but I'm unsure how to word my previous experience.",
+          "note": "<code>presentar la candidatura a un puesto de trabajo</code> + <code>experiencia previa</code>."
+        },
+        {
+          "speaker": "Sergio",
+          "target": "Tu formación académica está clarísima; sin embargo, en la experiencia conviene sustituir las listas de tareas por verbos de acción y logros concretos.",
+          "translation": "Your academic background is crystal clear; however, in the experience section it's best to replace task lists with action verbs and concrete achievements.",
+          "note": "Contrast connector <code>sin embargo</code> + <code>formación académica</code> and <code>logros</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Entiendo. Por ejemplo, entre 2022 y 2024 lideré un equipo de cinco personas y desarrollé el nuevo portal de clientes.",
+          "translation": "Got it. For example, between 2022 and 2024 I led a team of five people and developed the new client portal.",
+          "note": "<code>Pretérito Indefinido</code> for a closed timeframe: <code>lideré</code> and <code>desarrollé</code>."
+        },
+        {
+          "speaker": "Sergio",
+          "target": "¡Exacto! Eso suena muchísimo más profesional. Además, mencionas que en tu empresa anterior gestionaste presupuestos internacionales, ¿verdad?",
+          "translation": "Exactly! That sounds much more professional. Plus, you mention that in your previous company you managed international budgets, right?",
+          "note": "<code>Además</code> + <code>gestionaste</code> (2nd-person Indefinido)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Sí, gestioné proyectos con socios de Alemania y Francia, y también coordiné las entregas trimestrales.",
+          "translation": "Yes, I managed projects with partners in Germany and France, and I also coordinated the quarterly deliveries.",
+          "note": "Strong achievement verbs: <code>gestioné</code> and <code>coordiné</code>."
+        },
+        {
+          "speaker": "Sergio",
+          "target": "Fenomenal. Pon ese logro arriba en el resumen y destaca tus competencias digitales y tus idiomas, porque hablar español, inglés y ucraniano es una gran ventaja.",
+          "translation": "Fantastic. Put that achievement right at the top in your summary and highlight your digital skills and languages, because speaking Spanish, English, and Ukrainian is a huge advantage.",
+          "note": "<code>competencias</code> + <code>idiomas</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Perfecto. Por último, ¿debo indicar mi disponibilidad en la carta de presentación?",
+          "translation": "Perfect. One last thing: should I mention my availability in the cover letter?",
+          "note": "<code>disponibilidad</code> inside a <code>carta de presentación</code>."
+        },
+        {
+          "speaker": "Sergio",
+          "target": "Sí, sin duda. Añade al final que tienes disponibilidad para incorporarte en dos semanas; por lo tanto, el equipo de selección podrá planificar la entrevista enseguida.",
+          "translation": "Yes, definitely. Add at the end that you're available to start in two weeks; therefore, the hiring team can schedule the interview right away.",
+          "note": "Result connector <code>por lo tanto</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Madrid's Job Market & Spanish CV Etiquette",
+        "body": "Madrid is Spain's premier corporate hub, anchored by business districts like <code>AZCA</code>, <code>Cuatro Torres</code>, and the tech/startup corridor around <code>Méndez Álvaro</code>. Spanish CVs typically span 1–2 pages, list language proficiency with CEFR codes (<code>Inglés C1, Español B1</code>), and link to LinkedIn. While photos are still seen in traditional sectors, international and tech companies in Madrid increasingly welcome photo-free CVs."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el currículum",
+      "la carta de presentación",
+      "la experiencia previa",
+      "la formación académica",
+      "las competencias",
+      "los idiomas",
+      "la disponibilidad",
+      "el puesto de trabajo",
+      "lideré / he liderado",
+      "desarrollé / he desarrollado",
+      "gestioné / he gestionado",
+      "el logro"
+    ],
+    "gaps": [
+      {
+        "prompt": "Entre 2022 y 2024 ___ un equipo internacional de ocho personas. (yo, liderar)",
+        "solution": "lideré",
+        "accepted": [
+          "lideré"
+        ],
+        "hint": "Closed period (<code>entre 2022 y 2024</code>) calls for <code>Pretérito Indefinido</code> + tilde on <code>-é</code>.",
+        "explanation": "Use <code>Indefinido</code> for a completed timeframe: <code>lideré</code>."
+      },
+      {
+        "prompt": "En mi experiencia previa ___ una aplicación móvil para el departamento comercial. (yo, desarrollar)",
+        "solution": "desarrollé",
+        "accepted": [
+          "desarrollé"
+        ],
+        "hint": "1st-person singular <code>Pretérito Indefinido</code> of <code>desarrollar</code>.",
+        "explanation": "A specific completed achievement from previous experience takes <code>desarrollé</code>."
+      },
+      {
+        "prompt": "Durante tres años ___ el presupuesto de marketing y ___ las campañas en España. (yo, gestionar / coordinar — type only the first verb)",
+        "solution": "gestioné",
+        "accepted": [
+          "gestioné"
+        ],
+        "hint": "Finished span <code>durante tres años</code> → <code>Indefinido</code> of <code>gestionar</code>.",
+        "explanation": "<code>gestioné</code> (with the accent on <code>é</code>) expresses a completed past responsibility."
+      },
+      {
+        "prompt": "Hasta la fecha ___ más de veinte proyectos digitales con clientes europeos. (yo, coordinar)",
+        "solution": "he coordinado",
+        "accepted": [
+          "he coordinado"
+        ],
+        "hint": "Open time marker <code>hasta la fecha</code> ('to date') triggers <code>Pretérito Perfecto</code>.",
+        "explanation": "For ongoing experience up to today, Spain Spanish uses <code>Pretérito Perfecto</code>: <code>he coordinado</code>."
+      },
+      {
+        "prompt": "Mi formación académica es excelente; ___, quiero destacar sobre todo mis logros prácticos. (contrast connector: 'however')",
+        "solution": "sin embargo",
+        "accepted": [
+          "sin embargo",
+          "no obstante"
+        ],
+        "hint": "Formal B1 contrast connector (2 words).",
+        "explanation": "<code>Sin embargo</code> (or <code>no obstante</code>) links contrasting ideas smoothly."
+      },
+      {
+        "prompt": "Tengo ___ inmediata para incorporarme al puesto de trabajo en Madrid. (noun: 'availability')",
+        "solution": "disponibilidad",
+        "accepted": [
+          "disponibilidad"
+        ],
+        "hint": "Standard CV noun for readiness to start a role.",
+        "explanation": "<code>Disponibilidad inmediata</code> is the standard Spanish phrase for immediate availability."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I want to submit my application for this job position in Madrid.",
+        "solution": "Quiero presentar la candidatura a este puesto de trabajo en Madrid.",
+        "accepted": [
+          "Quiero presentar la candidatura a este puesto de trabajo en Madrid.",
+          "Quiero presentar mi candidatura a este puesto de trabajo en Madrid.",
+          "Quiero presentar la candidatura para este puesto de trabajo en Madrid."
+        ],
+        "hint": "<code>presentar la candidatura a</code> + <code>este puesto de trabajo</code>.",
+        "explanation": "Natural business collocation: <code>presentar la candidatura a un puesto de trabajo</code>."
+      },
+      {
+        "prompt": "In my CV I highlight my academic background and my languages.",
+        "solution": "En mi currículum destaco mi formación académica y mis idiomas.",
+        "accepted": [
+          "En mi currículum destaco mi formación académica y mis idiomas.",
+          "En mi currículum destaco la formación académica y los idiomas."
+        ],
+        "hint": "<code>currículum</code> + <code>destaco</code> + <code>formación académica</code> + <code>idiomas</code>.",
+        "explanation": "Note the accent in <code>currículum</code> and the masculine gender of <code>los idiomas</code>."
+      },
+      {
+        "prompt": "Last year I led a team and developed a new strategy.",
+        "solution": "El año pasado lideré un equipo y desarrollé una nueva estrategia.",
+        "accepted": [
+          "El año pasado lideré un equipo y desarrollé una nueva estrategia.",
+          "El año pasado lideré un equipo y desarrollé una estrategia nueva."
+        ],
+        "hint": "<code>El año pasado</code> → <code>Indefinido</code>: <code>lideré</code> and <code>desarrollé</code>.",
+        "explanation": "The closed time marker <code>el año pasado</code> requires <code>Pretérito Indefinido</code>."
+      },
+      {
+        "prompt": "In the cover letter I explain my previous experience and my achievements.",
+        "solution": "En la carta de presentación explico mi experiencia previa y mis logros.",
+        "accepted": [
+          "En la carta de presentación explico mi experiencia previa y mis logros.",
+          "En mi carta de presentación explico mi experiencia previa y mis logros."
+        ],
+        "hint": "<code>carta de presentación</code> + <code>experiencia previa</code> + <code>logros</code>.",
+        "explanation": "Core professional vocabulary for describing the contents of a cover letter."
+      },
+      {
+        "prompt": "I have managed international projects; therefore, I have strong competencies.",
+        "solution": "He gestionado proyectos internacionales; por lo tanto, tengo altas competencias.",
+        "accepted": [
+          "He gestionado proyectos internacionales; por lo tanto, tengo altas competencias.",
+          "Gestioné proyectos internacionales; por lo tanto, tengo altas competencias.",
+          "He gestionado proyectos internacionales; por lo tanto, tengo grandes competencias."
+        ],
+        "hint": "Use the result connector <code>por lo tanto</code> and <code>competencias</code>.",
+        "explanation": "<code>Por lo tanto</code> logically connects experience (<code>he gestionado</code>) with outcome (<code>competencias</code>)."
+      },
+      {
+        "prompt": "I don't have experience in banks; however, I have a solid professional profile.",
+        "solution": "No tengo experiencia en bancos; sin embargo, tengo un perfil profesional sólido.",
+        "accepted": [
+          "No tengo experiencia en bancos; sin embargo, tengo un perfil profesional sólido.",
+          "No tengo experiencia en bancos; sin embargo, tengo un perfil profesional fuerte.",
+          "No tengo experiencia en banca; sin embargo, tengo un perfil profesional sólido."
+        ],
+        "hint": "Contrast with <code>sin embargo</code> + <code>perfil profesional sólido</code>.",
+        "explanation": "A classic B1 cover-letter strategy: pivot gracefully from a gap to a strength with <code>sin embargo</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Core Sections of a Spanish CV & Cover Letter",
+      "items": [
+        {
+          "term": "el currículum / la carta de presentación",
+          "meaning": "CV (résumé) / cover letter"
+        },
+        {
+          "term": "el perfil profesional",
+          "meaning": "professional summary at the top of a CV"
+        },
+        {
+          "term": "la experiencia previa / la formación académica",
+          "meaning": "previous experience / academic background"
+        },
+        {
+          "term": "las competencias / los idiomas",
+          "meaning": "skills & competencies / languages (el idioma is masculine!)"
+        },
+        {
+          "term": "la disponibilidad inmediata",
+          "meaning": "immediate availability to start"
+        },
+        {
+          "term": "presentar la candidatura a un puesto de trabajo",
+          "meaning": "to apply for a job position"
+        }
+      ]
+    },
+    {
+      "title": "Achievement Verbs & B1 Connectors",
+      "items": [
+        {
+          "term": "lideré / he liderado",
+          "meaning": "I led (closed past) / I have led (up to now)"
+        },
+        {
+          "term": "desarrollé / he desarrollado",
+          "meaning": "I developed / I have developed"
+        },
+        {
+          "term": "gestioné / he gestionado",
+          "meaning": "I managed / I have managed"
+        },
+        {
+          "term": "coordiné / he coordinado",
+          "meaning": "I coordinated / I have coordinated"
+        },
+        {
+          "term": "sin embargo / no obstante",
+          "meaning": "however, nevertheless (contrast)"
+        },
+        {
+          "term": "además / por lo tanto",
+          "meaning": "furthermore / therefore"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which sentence CORRECTLY reports a completed achievement from 2023 in a CV?",
+      "options": [
+        "En 2023 he liderado un equipo de ventas.",
+        "En 2023 lideré un equipo de ventas.",
+        "En 2023 lidere un equipo de ventas.",
+        "En 2023 lidero un equipo de ventas."
+      ],
+      "answer": 1,
+      "why": "A closed year (<code>en 2023</code>) requires the <code>Pretérito Indefinido</code>, and 1st-person singular <code>-ar</code> verbs must carry the tilde: <code>lideré</code>."
+    },
+    {
+      "prompt": "Choose the grammatically correct Spanish phrase for 'modern languages' on a CV:",
+      "options": [
+        "las idiomas modernas",
+        "la idioma española",
+        "los idiomas modernos",
+        "unas idiomas útiles"
+      ],
+      "answer": 2,
+      "why": "The noun <code>idioma</code> is Greek in origin and always masculine: <code>el idioma / los idiomas modernos</code>."
+    },
+    {
+      "prompt": "Which punctuation mark follows the greeting in a formal Spanish 'carta de presentación'?",
+      "options": [
+        "A comma (Estimada Ana,)",
+        "An exclamation mark (Estimada Ana!)",
+        "A colon (Estimada Ana:)",
+        "A semicolon (Estimada Ana;)"
+      ],
+      "answer": 2,
+      "why": "Spanish orthography (RAE) requires a colon after letter and email salutations: <code>Estimada Ana:</code>."
+    },
+    {
+      "prompt": "Which connector best fits: «Domino el análisis financiero; ___, puedo aportar resultados desde el primer mes»?",
+      "options": [
+        "sin embargo",
+        "por lo tanto",
+        "aunque",
+        "en cambio"
+      ],
+      "answer": 1,
+      "why": "The second clause states a logical consequence of the first, so you need the result connector <code>por lo tanto</code> ('therefore')."
+    },
+    {
+      "prompt": "How do you naturally say 'to submit an application for a job position' in Spain?",
+      "options": [
+        "presentar la candidatura a un puesto de trabajo",
+        "hacer un puesto de trabajo",
+        "enviar una disponibilidad al puesto",
+        "poner la formación académica"
+      ],
+      "answer": 0,
+      "why": "The standard Spanish workplace collocation is <code>presentar la candidatura a un puesto de trabajo</code> (or <code>postularse a un puesto</code>)."
+    },
+    {
+      "prompt": "Which sentence fits an open timeframe up to today ('hasta la fecha') in Spain Spanish?",
+      "options": [
+        "Hasta la fecha gestioné diez proyectos.",
+        "Hasta la fecha gestionaba diez proyectos.",
+        "Hasta la fecha he gestionado diez proyectos.",
+        "Hasta la fecha gestione diez proyectos."
+      ],
+      "answer": 2,
+      "why": "<code>Hasta la fecha</code> ('to date') marks an unfinished period reaching the present, calling for <code>Pretérito Perfecto</code>: <code>he gestionado</code>."
+    }
+  ],
+  "mission": {
+    "title": "Mini Cover Letter: My Carta de Presentación for a Madrid Company",
+    "prompt": "<p>Write a concise cover letter (8–10 sentences) applying for your target role at a company in Madrid:</p><ol><li><strong>Greeting & purpose (2 sentences):</strong> start with the proper Spanish colon salutation (<code>Estimado equipo de selección:</code>) and state which <code>puesto de trabajo</code> you are applying for.</li><li><strong>Experience & achievements (3–4 sentences):</strong> include at least 2 completed achievements in <code>Indefinido</code> (<code>lideré, desarrollé, gestioné, coordiné</code>) and 1 ongoing achievement in <code>Perfecto</code> (<code>he gestionado / he desarrollado</code>).</li><li><strong>Education, skills & languages (2 sentences):</strong> mention your <code>formación académica</code>, <code>competencias</code>, and <code>idiomas</code>, linking ideas with <code>además</code>, <code>sin embargo</code>, or <code>por lo tanto</code>.</li><li><strong>Availability & sign-off (1–2 sentences):</strong> state your <code>disponibilidad</code> and close politely (<code>Quedo a su disposición…</code>).</li></ol>",
+    "criteria": [
+      "Follows Spanish letter etiquette (colon after greeting, formal sign-off).",
+      "Accurately contrasts Pretérito Indefinido (with 1st-person tildes: lideré, desarrollé, gestioné) and Pretérito Perfecto.",
+      "Uses at least 6 lesson terms (currículum, experiencia previa, formación académica, competencias, idiomas, disponibilidad, logro, etc.).",
+      "Incorporates at least two B1 connectors (además, sin embargo, no obstante, por lo tanto)."
+    ]
+  }
+}

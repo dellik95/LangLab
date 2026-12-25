@@ -1,28 +1,28 @@
 using LangLab.BuildingBlocks.Application.Configuration;
 using LangLab.BuildingBlocks.Infrastructure.Caching;
 using Microsoft.Extensions.Options;
-using LangLab.Identity.Application.Security.ExternalLogins;
-using LangLab.Identity.Application.Security.Mfa;
+using LangLab.Identity.Application.Features.Security.ExternalLogins;
+using LangLab.Identity.Application.Features.Security.Mfa;
 using System.Security.Claims;
 using System.Text;
-using LangLab.Identity.Contracts.Authorization;
+using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Identity.Contracts.Privacy;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using LangLab.Identity.Application;
-using LangLab.Identity.Application.Abstractions;
-using LangLab.Identity.Application.AdminUsers;
-using LangLab.Identity.Application.PasswordRecovery;
-using LangLab.Identity.Application.Profile;
-using LangLab.Identity.Application.Register;
-using LangLab.Identity.Application.Reminders;
-using LangLab.Identity.Application.Security;
-using LangLab.Identity.Application.Sessions;
-using LangLab.Identity.Application.SystemOps;
-using LangLab.Identity.Application.Verification;
+using LangLab.Identity.Application.Common.Abstractions;
+using LangLab.Identity.Application.Features.AdminUsers;
+using LangLab.Identity.Application.Features.PasswordRecovery;
+using LangLab.Identity.Application.Features.Profile;
+using LangLab.Identity.Application.Features.Register;
+using LangLab.Identity.Application.Features.Security;
+using LangLab.Identity.Application.Features.Sessions;
+using LangLab.Identity.Application.Features.SystemOps;
+using LangLab.Identity.Application.Features.Verification;
 using LangLab.Identity.Contracts;
 using LangLab.Identity.Domain.Constants;
 using LangLab.Identity.Domain.Enums;
 using LangLab.Identity.Infrastructure.Email;
+using LangLab.Identity.Infrastructure.Health;
 using LangLab.Identity.Infrastructure.Persistence;
 using LangLab.Identity.Infrastructure.Repositories;
 using LangLab.Identity.Infrastructure.Retention;
@@ -39,9 +39,10 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddIdentityModule(this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddScoped<LangLab.Identity.Application.Privacy.IPrivacyRequestRepository, LangLab.Identity.Infrastructure.Persistence.PrivacyRequestRepository>();
+        services.AddScoped<LangLab.Identity.Application.Features.Privacy.IPrivacyRequestRepository, LangLab.Identity.Infrastructure.Persistence.PrivacyRequestRepository>();
         services.AddScoped<LangLab.Identity.Contracts.IIdentityAnalyticsReader, LangLab.Identity.Infrastructure.Persistence.IdentityAnalyticsReader>();
         services.AddScoped<LangLab.Identity.Contracts.ICommunityProfileReader, LangLab.Identity.Infrastructure.Persistence.IdentityOperations>();
+        services.AddScoped<LangLab.Identity.Contracts.INotificationRecipientReader, LangLab.Identity.Infrastructure.Persistence.NotificationRecipientReader>();
         services.AddScoped<LangLab.Identity.Contracts.IIdentityOperations, LangLab.Identity.Infrastructure.Persistence.IdentityOperations>();
         services.AddIdentityApplication();
         services.AddOptionsWithValidateOnStart<SmtpOptions, ValidateSmtpOptions>()
@@ -138,10 +139,9 @@ public static class DependencyInjection
         services.AddScoped<IPasswordRecoveryRepository, PasswordRecoveryRepository>();
         services.AddScoped<IAdminUserRepository, AdminUserRepository>();
         services.AddScoped<IProfileRepository, ProfileRepository>();
-        services.AddScoped<IRemindersRepository, RemindersRepository>();
-        services.AddScoped<IMfaRepository, EfMfaSecurityRepository>();
-        services.AddScoped<IExternalLoginRepository, EfMfaSecurityRepository>();
-        services.AddScoped<ISystemOpsRepository, EfSystemOpsRepository>();
+        services.AddScoped<IMfaRepository, MfaSecurityRepository>();
+        services.AddScoped<IExternalLoginRepository, MfaSecurityRepository>();
+        services.AddScoped<ISystemOpsRepository, SystemOpsRepository>();
         services.AddScoped<IUserBillingPlanSync, UserBillingPlanSyncService>();
         services.AddScoped<IUserLearningContextReader, UserLearningContextReader>();
         services.AddScoped<IScopedAuthorizationService, ScopedAuthorizationService>();
@@ -154,6 +154,7 @@ public static class DependencyInjection
         services.AddScoped<IIdentityOutboxProcessor, IdentityOutboxProcessor>();
         services.AddScoped<IDataRetentionHandler, IdentityDataRetentionHandler>();
         services.AddScoped<DataRetentionCoordinator>();
+        services.AddScoped<IModuleDependencyHealthProbe, IdentityDependencyHealthProbe>();
         services.AddHostedService<IdentityOutboxBackgroundService>();
         services.AddHostedService<DataRetentionHostedService>();
         services.AddHostedService<DeletionRecoveryWorker>();

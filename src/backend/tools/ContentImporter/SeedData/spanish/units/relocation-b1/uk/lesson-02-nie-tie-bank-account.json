@@ -1,0 +1,665 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 65,
+  "objectives": [
+    "Чітко розрізняти документи <code>NIE</code>, <code>TIE</code> та процедури в <code>Oficina de Extranjería</code> і <code>comisaría de policía</code>, а також оплату держмита (<code>tasa 790</code>).",
+    "Відкривати банківський рахунок в Іспанії (<code>abrir una cuenta bancaria</code>), розуміючи терміни <code>IBAN, domiciliación, comisión, nómina, tarjeta de débito</code>.",
+    "Вільно вживати пасивну конструкцію <code>pasiva refleja</code> із займенником <code>se</code> (<code>Se paga la tasa en el banco</code> / <code>Se piden dos fotos</code>) для опису офіційних правил.",
+    "Формулювати вимоги до документів за конструкцією <code>hace falta que + Subjuntivo</code> та <code>es imprescindible que + Subjuntivo</code> (<code>Hace falta que traiga el resguardo</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Pasiva refleja із «se» та вимоги через «hace falta que + Subjuntivo»",
+      "notes": [
+        "В іспанських інструкціях, банках та <code>extranjería</code> замість громіздкого пасиву (<code>ser + participio</code>) панує <code>pasiva refleja</code>: <code>se + дієслово у 3-й особі однини або множини</code>. Число дієслова залежить від підмета-предмета: <code>Aquí se paga la tasa</code> (однина), але <code>Aquí se presentan los documentos</code> (множина)!",
+        "Коли йдеться про загальну вимогу для всіх, використовуємо безособову конструкцію з інфінітивом: <code>Hace falta pagar la tasa antes de la cita</code>, <code>Es necesario presentar el pasaporte</code>.",
+        "Щойно вимога адресована конкретній людині (<code>usted, tú, él…</code>), після <code>hace falta que / es necesario que / es imprescindible que</code> обов’язково ставимо <code>Presente de Subjuntivo</code>: <code>Hace falta que usted traiga el resguardo de la tasa</code>.",
+        "Зверніть увагу на часті неправильні дієслова в <code>Subjuntivo</code>, які звучать у банках і комісаріатах щодня: <code>traer → traiga(n)</code>, <code>tener → tenga(n)</code>, <code>hacer → haga(n)</code>, <code>venir → venga(n)</code>, <code>poner → ponga(n)</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція",
+            "Граматичне правило",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "se + дієслово (однина)",
+              "Підмет в однині (процедура, збір, рахунок)",
+              "La tasa se paga en cualquier cajero o banco.",
+              "Держмито сплачується в будь-якому банкоматі чи банку."
+            ],
+            [
+              "se + дієслово (множина)",
+              "Підмет у множині (документи, рахунки, фото)",
+              "En comisaría se toman las huellas digitales.",
+              "У комісаріаті знімають відбитки пальців."
+            ],
+            [
+              "hace falta + infinitivo",
+              "Загальна вимога (без конкретного підмета)",
+              "Hace falta domiciliar la nómina para evitar comisiones.",
+              "Потрібно налаштувати зарахування зарплати, щоб уникнути комісій."
+            ],
+            [
+              "hace falta que + Subjuntivo",
+              "Персональна вимога для usted / tú",
+              "Hace falta que traiga el volante y el NIE original.",
+              "Потрібно, щоб Ви принесли довідку та оригінал NIE."
+            ],
+            [
+              "es imprescindible que + Subjuntivo",
+              "Обов’язкова, критична умова",
+              "Es imprescindible que tenga un IBAN español.",
+              "Обов’язково, щоб у Вас був іспанський IBAN."
+            ],
+            [
+              "traer / tener / hacer (Subj.)",
+              "Неправильні основи (від форми yo)",
+              "traiga · tenga · haga (ustedes: traigan · tengan · hagan)",
+              "принести · мати · зробити"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En esta comisaría se tramita la tarjeta de residencia, pero la cita se pide en línea.",
+          "У цьому комісаріаті оформлюється картка резидента, але запис робиться онлайн.",
+          "",
+          "/en ˈesta komisaˈɾia se tɾaˈmita la taɾˈxeta ðe resiˈðenθja ˈpeɾo la ˈθita se ˈpiðe en ˈlinea/"
+        ],
+        [
+          "Para abrir una cuenta bancaria sin comisión hace falta que domicilie su nómina aquí.",
+          "Щоб відкрити банківський рахунок без комісії, потрібно, щоб Ви підключили тут зарахування зарплати.",
+          "",
+          "/ˈpaɾa aˈβɾiɾ ˈuna ˈkwenta βaŋˈkaɾja siŋ komiˈsjon ˈaθe ˈfalta ke ðomiθiˈlje su ˈnomina aˈki/"
+        ],
+        [
+          "Hace falta que traiga el resguardo de la tasa ya pagado el día de las huellas.",
+          "Потрібно, щоб Ви принесли вже оплачену квитанцію держмита в день здачі відбитків.",
+          "",
+          "/ˈaθe ˈfalta ke ˈtɾajɣa el resˈɣwaɾðo ðe la ˈtasa ˈʝa paˈɣaðo el ˈdia ðe las ˈweʎas/"
+        ],
+        [
+          "Es necesario que nos envíen su número de IBAN para activar la domiciliación del alquiler.",
+          "Необхідно, щоб ви надіслали нам ваш номер IBAN для активації автосписання оренди.",
+          "",
+          "/ˈes neθeˈsaɾjo ke nos emˈbien su ˈnumeɾo ðe iˈβan ˈpaɾa aktiˈβaɾ la ðomiθiljaˈθjon ðel alkiˈleɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Типова пастка у «pasiva refleja»: узгодження числа!",
+        "body": "Часто помилково кажуть <code>Se necesita dos fotos</code> — це неправильно! Оскільки <code>dos fotos</code> у множині, дієслово мусить стояти у множині: <code>Se necesitan dos fotos tamaño carné</code>. Так само: <code>Se aceptan pagos con tarjeta</code>, <code>Se cobran comisiones mensuales</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Барселона: розбираємося з NIE, TIE в Extranjería та відкриттям рахунку в іспанському банку.",
+        "altText": "Ілюстрація до уроку про NIE, TIE та банківський рахунок у Барселоні"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "NIE vs TIE та банківська система Іспанії: IBAN, domiciliación і comisiones",
+      "notes": [
+        "Головна плутанина всіх новоприбулих: <code>NIE</code> (<code>Número de Identidad de Extranjero</code>) — це ваш постійний ідентифікаційний номер (наприклад, <code>Y-1234567-X</code>), який не змінюється протягом життя. Натомість <code>TIE</code> (<code>Tarjeta de Identidad de Extranjero</code>) — це сама пластикова <code>tarjeta de residencia</code> з фотографією, біометрією та строком дії, яку видає <code>comisaría de policía</code>.",
+        "Перед візитом у поліцію на здачу відбитків (<code>toma de huellas</code>) обов’язково сплачують державний збір — <code>tasa</code> (найчастіше <code>Modelo 790 código 012</code>) у відділенні банку або банкоматі й зберігають оплачений бланк (<code>resguardo</code>).",
+        "В Іспанії для комунальних платежів, мобільного зв’язку, спортзалу та навіть податків критично важливий іспанський <code>IBAN</code> (починається на <code>ES</code>) із можливістю <code>domiciliación bancaria</code> (автоматичного списання рахунків).",
+        "Під час відкриття рахунку (<code>abrir una cuenta bancaria</code>) завжди уточнюйте умови обслуговування: багато банків знімають <code>comisión de mantenimiento</code> (щомісячну чи щоквартальну комісію), якщо це не онлайн-рахунок (<code>cuenta online sin comisiones</code>) або якщо на рахунок не надходить зарплата (<code>nómina</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Термін (ES)",
+            "Що це на практиці",
+            "Де оформлюється"
+          ],
+          "rows": [
+            [
+              "NIE",
+              "Особистий номер іноземця для податків, банку, договорів",
+              "Extranjería / Comisaría / Консульство"
+            ],
+            [
+              "TIE (tarjeta de residencia)",
+              "Пластикова картка резидента з фото й відбитками",
+              "Comisaría de Policía Nacional (toma de huellas)"
+            ],
+            [
+              "tasa (Modelo 790-012)",
+              "Державне мито за оформлення картки (~16 €)",
+              "Банк або банкомат із штрихкодом"
+            ],
+            [
+              "cuenta bancaria + IBAN (ES…)",
+              "Банківський рахунок резидента або нерезидента",
+              "Відділення банку або мобільний застосунок"
+            ],
+            [
+              "domiciliación bancaria",
+              "Автоматичне списання рахунків (світло, газ, інтернет)",
+              "Підключається за вашим IBAN у постачальника"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El número NIE nunca cambia, pero la TIE se renueva antes de que caduque.",
+          "Номер NIE ніколи не змінюється, але картку TIE поновлюють до закінчення строку її дії.",
+          "",
+          "/el ˈnumeɾo ˈnje ˈnuŋka ˈkambja ˈpeɾo la ˈtje se reˈnweβa ˈantes ðe ke kaˈðuke/"
+        ],
+        [
+          "En muchos bancos se cobra comisión si no tienes cuenta online o nómina domiciliada.",
+          "У багатьох банках стягується комісія, якщо в тебе немає онлайн-рахунку або прив’язаної зарплати.",
+          "",
+          "/em ˈmutʃos ˈbaŋkos se ˈkoβɾa komiˈsjon si ˈno ˈtjenes ˈkwenta onˈlajn o ˈnomina ðomiθiˈljaða/"
+        ],
+        [
+          "¿Se puede abrir una cuenta bancaria solo con el pasaporte mientras espero la tarjeta de residencia?",
+          "Чи можна відкрити банківський рахунок лише за паспортом, поки я чекаю на картку резидента?",
+          "",
+          "/se ˈpweðe aˈβɾiɾ ˈuna ˈkwenta βaŋˈkaɾja ˈsolo kon el pasaˈpoɾte ˈmjentɾas esˈpeɾo la taɾˈxeta ðe resiˈðenθja/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Банківський лайфхак у Барселоні: «cuenta de no residente» → «cuenta de residente»",
+        "body": "Якщо ви ще чекаєте на пластикову <code>TIE</code>, багато банків дозволяють відкрити рахунок за паспортом і трудовим договором, а після отримання картки оновити статус до <code>cuenta de residente</code> без комісій."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для Extranjería, TIE та іспанського банку",
+      "notes": [
+        "Ці 15 слів закривають усе, що потрібно під час візиту в поліцію за карткою резидента та в банківське відділення.",
+        "Зверніть увагу на наголоси: <code>extranjería</code>, <code>comisaría</code>, <code>nómina</code>, <code>domiciliación</code>, <code>comisión</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "extranjería",
+              "міграційна служба",
+              "ім. ж. р.",
+              "/ekstɾaŋxeˈɾia/",
+              "Presenté la solicitud en la oficina de extranjería."
+            ],
+            [
+              "la tarjeta de residencia",
+              "картка резидента (TIE)",
+              "ім. ж. р.",
+              "/la taɾˈxeta ðe resiˈðenθja/",
+              "Mi tarjeta de residencia estará lista en treinta días."
+            ],
+            [
+              "la tasa",
+              "державне мито, збір",
+              "ім. ж. р.",
+              "/la ˈtasa/",
+              "La tasa se paga antes de acudir a la comisaría."
+            ],
+            [
+              "la comisaría",
+              "відділок поліції",
+              "ім. ж. р.",
+              "/la komisaˈɾia/",
+              "Tengo cita en la comisaría de Rambla Guipúscoa."
+            ],
+            [
+              "abrir una cuenta bancaria",
+              "відкрити банківський рахунок",
+              "дієсл. вираз",
+              "/aˈβɾiɾ ˈuna ˈkwenta βaŋˈkaɾja/",
+              "Querría abrir una cuenta bancaria sin comisiones."
+            ],
+            [
+              "el IBAN",
+              "міжнародний номер рахунку IBAN",
+              "ім. ч. р.",
+              "/el iˈβan/",
+              "Necesito un IBAN español para cobrar mi salario."
+            ],
+            [
+              "la domiciliación",
+              "автоматичне списання рахунків",
+              "ім. ж. р.",
+              "/la ðomiθiljaˈθjon/",
+              "La domiciliación de la luz es muy cómoda."
+            ],
+            [
+              "la comisión",
+              "комісія банку",
+              "ім. ж. р.",
+              "/la komiˈsjon/",
+              "Esta cuenta online no tiene comisión de mantenimiento."
+            ],
+            [
+              "el resguardo",
+              "квитанція про оплату / видачу",
+              "ім. ч. р.",
+              "/el resˈɣwaɾðo/",
+              "Hace falta que traiga el resguardo del pago."
+            ],
+            [
+              "las huellas digitales",
+              "відбитки пальців",
+              "ім. ж. р. мн.",
+              "/las ˈweʎas dixiˈtales/",
+              "Hoy me han tomado las huellas digitales para la TIE."
+            ],
+            [
+              "la nómina",
+              "зарплата / розрахунковий лист",
+              "ім. ж. р.",
+              "/la ˈnomina/",
+              "Si domicilias la nómina, la tarjeta es gratis."
+            ],
+            [
+              "el contrato de trabajo",
+              "трудовий договір",
+              "ім. ч. р.",
+              "/el konˈtɾato ðe tɾaˈβaxo/",
+              "El banco me pidió el contrato de trabajo y el NIE."
+            ],
+            [
+              "caducar",
+              "втрачати чинність (про документ)",
+              "дієсл. (-ar)",
+              "/kaðuˈkaɾ/",
+              "Mi tarjeta caduca el próximo mes de noviembre."
+            ],
+            [
+              "renovar",
+              "поновлювати, продовжувати документ",
+              "дієсл. (-ar)",
+              "/renoˈβaɾ/",
+              "¿Con cuánta antelación se renueva la TIE?"
+            ],
+            [
+              "el cajero automático",
+              "банкомат",
+              "ім. ч. р.",
+              "/el kaˈxeɾo awtoˈmatiko/",
+              "La tasa también se puede pagar en un cajero automático."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Слово-рятівник: «el resguardo»",
+        "body": "В Іспанії слово <code>resguardo</code> позначає офіційний корінець або квитанцію, що підтверджує оплату мита (<code>resguardo de la tasa</code>) чи факт здачі відбитків на картку (<code>resguardo de la TIE</code>). З ним ви пізніше забираєте готову картку!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: У відділенні банку в районі Eixample у Барселоні",
+      "notes": [
+        "Максим щойно пройшов процедуру в <code>extranjería</code> та здав відбитки в <code>comisaría</code> в Барселоні. Тепер він прийшов до банку, щоб <code>abrir una cuenta bancaria</code>, отримати іспанський <code>IBAN</code> і дізнатися про <code>domiciliación</code> та <code>comisión</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Gestora bancaria",
+          "target": "Buenos días, pase y siéntese. ¿En qué puedo ayudarle hoy?",
+          "translation": "Доброго дня, проходьте й сідайте. Чим можу Вам сьогодні допомогти?",
+          "note": "У банках менеджера називають <code>gestor / gestora</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Buenos días. Acabo de llegar a Barcelona y querría abrir una cuenta bancaria con IBAN español para recibir mi salario y hacer la domiciliación del piso.",
+          "translation": "Доброго дня. Я щойно приїхав до Барселони й хотів би відкрити банківський рахунок із іспанським IBAN, щоб отримувати зарплату та налаштувати автосписання за квартиру.",
+          "note": "Ключові терміни: <code>abrir una cuenta bancaria, IBAN, domiciliación</code>."
+        },
+        {
+          "speaker": "Gestora bancaria",
+          "target": "Muy bien. ¿Tiene ya la tarjeta de residencia o todavía está tramitando el permiso en extranjería?",
+          "translation": "Дуже добре. У Вас уже є картка резидента чи Ви ще оформлюєте дозвіл у міграційній службі?",
+          "note": "<code>tarjeta de residencia</code> та <code>extranjería</code> у живій розмові."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Ya tengo el número NIE y ayer fui a la comisaría para las huellas digitales. Aquí traigo el resguardo oficial y el contrato de trabajo.",
+          "translation": "Я вже маю номер NIE, а вчора ходив у комісаріат здавати відбитки пальців. Ось приніс офіційну квитанцію і трудовий договір.",
+          "note": "Лексика: <code>comisaría, huellas digitales, resguardo, contrato de trabajo</code>."
+        },
+        {
+          "speaker": "Gestora bancaria",
+          "target": "Perfecto, con eso podemos abrir la cuenta hoy mismo. Eso sí, hace falta que traiga la tarjeta física cuando se la entreguen para actualizar su expediente.",
+          "translation": "Чудово, із цим ми можемо відкрити рахунок вже сьогодні. Щоправда, потрібно, щоб Ви принесли фізичну картку, коли її видадуть, щоб оновити Вашу справу.",
+          "note": "Вимога через <code>hace falta que traiga</code> (<code>Subjuntivo</code> від <code>traer</code>)."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "De acuerdo. ¿Se cobra alguna comisión de mantenimiento en esta cuenta?",
+          "translation": "Домовилися. Чи стягується якась комісія за обслуговування на цьому рахунку?",
+          "note": "<code>Pasiva refleja</code> в однині: <code>¿Se cobra alguna comisión…?</code>"
+        },
+        {
+          "speaker": "Gestora bancaria",
+          "target": "No se cobra ninguna comisión si domicilia su nómina con nosotros. Además, las transferencias europeas y la tarjeta de débito se incluyen gratis.",
+          "translation": "Жодна комісія не стягується, якщо Ви переведете зарплату до нас. Крім того, європейські перекази та дебетова картка входять безкоштовно.",
+          "note": "Контраст числа у <code>pasiva refleja</code>: <code>no se cobra comisión</code> vs <code>se incluyen gratis</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Genial. Una última pregunta: ¿aquí también se puede pagar la tasa de extranjería en el cajero automático?",
+          "translation": "Чудово. Останнє запитання: тут також можна сплатити держмито міграційної служби в банкоматі?",
+          "note": "<code>la tasa</code> + <code>cajero automático</code> + <code>se puede pagar</code>."
+        },
+        {
+          "speaker": "Gestora bancaria",
+          "target": "Sí, nuestras máquinas leen el código de barras y le imprimen el resguardo al instante. Si le parece bien, firmamos el contrato y le doy su IBAN ahora mismo.",
+          "translation": "Так, наші банкомати зчитують штрихкод і миттєво друкують квитанцію. Якщо Ви не заперечуєте, підписуємо договір, і я одразу видам Вам IBAN.",
+          "note": "Природне завершення банківської зустрічі в Іспанії."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Графік іспанських банків: важливий нюанс",
+        "body": "Більшість традиційних банківських відділень в Іспанії працюють із клієнтами лише вранці — приблизно з <code>08:30 до 14:00</code> (а влітку ще коротше), а касові операції з готівкою та оплатою <code>tasas</code> часто обмежені годинами з <code>08:30 до 11:00</code>. Для відкриття рахунку краще заздалегідь записатися на прийом!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "extranjería",
+      "la tarjeta de residencia",
+      "la tasa",
+      "la comisaría",
+      "abrir una cuenta bancaria",
+      "el IBAN",
+      "la domiciliación",
+      "la comisión",
+      "el resguardo",
+      "las huellas digitales",
+      "la nómina",
+      "el cajero automático"
+    ],
+    "gaps": [
+      {
+        "prompt": "Hace falta que usted ___ el resguardo de la tasa ya pagado a la cita. (traer)",
+        "solution": "traiga",
+        "accepted": [
+          "traiga"
+        ],
+        "hint": "Після <code>hace falta que</code> ставимо <code>Subjuntivo</code> від неправильного дієслова <code>traer</code> (основа <code>traig-</code>).",
+        "explanation": "<code>traer → yo traigo → usted traiga</code>: <code>Hace falta que usted traiga…</code>"
+      },
+      {
+        "prompt": "En esta comisaría se ___ las huellas digitales para expedir la tarjeta de residencia. (tomar)",
+        "solution": "toman",
+        "accepted": [
+          "toman"
+        ],
+        "hint": "<code>Pasiva refleja</code>: підмет <code>las huellas digitales</code> у множині!",
+        "explanation": "Оскільки <code>las huellas digitales</code> — множина, дієслово мусить стояти у 3-й особі множини: <code>se toman</code>."
+      },
+      {
+        "prompt": "Para evitar cualquier ___ bancaria, conviene domiciliar la nómina en esta cuenta. (комісія)",
+        "solution": "comisión",
+        "accepted": [
+          "comisión"
+        ],
+        "hint": "Банківський збір за обслуговування (не забудьте тильду на <code>ó</code>!).",
+        "explanation": "<code>La comisión</code> — банківська комісія за обслуговування чи перекази."
+      },
+      {
+        "prompt": "Es imprescindible que usted ___ un IBAN español para activar la domiciliación del alquiler. (tener)",
+        "solution": "tenga",
+        "accepted": [
+          "tenga"
+        ],
+        "hint": "<code>Presente de Subjuntivo</code> від <code>tener</code> (основа <code>teng-</code>).",
+        "explanation": "<code>tener → yo tengo → usted tenga</code> після <code>es imprescindible que</code>."
+      },
+      {
+        "prompt": "La ___ de extranjería se paga en el banco o en un cajero automático antes de la cita. (держмито)",
+        "solution": "tasa",
+        "accepted": [
+          "tasa"
+        ],
+        "hint": "Державне мито за оформлення документів (Modelo 790).",
+        "explanation": "<code>La tasa</code> — обов’язковий державний збір, який сплачується перед прийомом у поліції."
+      },
+      {
+        "prompt": "Si la tarjeta de residencia ___ el mes que viene, hay que renovarla cuanto antes. (втрачає чинність)",
+        "solution": "caduca",
+        "accepted": [
+          "caduca"
+        ],
+        "hint": "Дієслово <code>caducar</code> у <code>Presente de Indicativo</code> після <code>si</code> (3-тя особа однини).",
+        "explanation": "Після реальної умови <code>si</code> завжди вживається <code>Indicativo</code>: <code>si la tarjeta caduca</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Потрібно, щоб Ви принесли оригінал паспорта та квитанцію про оплату держмита.",
+        "solution": "Hace falta que traiga el pasaporte original y el resguardo de la tasa.",
+        "accepted": [
+          "Hace falta que traiga el pasaporte original y el resguardo de la tasa.",
+          "Hace falta que usted traiga el pasaporte original y el resguardo de la tasa."
+        ],
+        "hint": "<code>Hace falta que traiga</code> + <code>el pasaporte original y el resguardo de la tasa</code>.",
+        "explanation": "<code>traiga</code> — форма <code>Subjuntivo</code> на <code>usted</code> від <code>traer</code>."
+      },
+      {
+        "prompt": "Я хотів(ла) би відкрити банківський рахунок без комісії.",
+        "solution": "Querría abrir una cuenta bancaria sin comisión.",
+        "accepted": [
+          "Querría abrir una cuenta bancaria sin comisión.",
+          "Querría abrir una cuenta bancaria sin comisiones.",
+          "Me gustaría abrir una cuenta bancaria sin comisión.",
+          "Me gustaría abrir una cuenta bancaria sin comisiones."
+        ],
+        "hint": "<code>Querría abrir una cuenta bancaria</code> + <code>sin comisión</code>.",
+        "explanation": "Один підмет → інфінітив <code>abrir</code> після ввічливого <code>querría</code>."
+      },
+      {
+        "prompt": "У цьому відділку поліції оформлюється картка резидента.",
+        "solution": "En esta comisaría se tramita la tarjeta de residencia.",
+        "accepted": [
+          "En esta comisaría se tramita la tarjeta de residencia.",
+          "La tarjeta de residencia se tramita en esta comisaría."
+        ],
+        "hint": "<code>Pasiva refleja</code> в однині: <code>se tramita la tarjeta de residencia</code>.",
+        "explanation": "Підмет <code>la tarjeta de residencia</code> в однині, тому <code>se tramita</code>."
+      },
+      {
+        "prompt": "Держмито сплачується в банкоматі до візиту в міграційну службу.",
+        "solution": "La tasa se paga en el cajero automático antes de la cita en extranjería.",
+        "accepted": [
+          "La tasa se paga en el cajero automático antes de la cita en extranjería.",
+          "La tasa se paga en un cajero automático antes de ir a extranjería."
+        ],
+        "hint": "<code>La tasa se paga</code> + <code>en el cajero automático</code> + <code>antes de la cita en extranjería</code>.",
+        "explanation": "Пасивна конструкція <code>se paga</code> природно описує встановлене правило."
+      },
+      {
+        "prompt": "Потрібно налаштувати автосписання (domiciliación) із іспанським IBAN.",
+        "solution": "Hace falta configurar la domiciliación con un IBAN español.",
+        "accepted": [
+          "Hace falta configurar la domiciliación con un IBAN español.",
+          "Hace falta hacer la domiciliación con un IBAN español.",
+          "Hace falta activar la domiciliación con un IBAN español."
+        ],
+        "hint": "Загальна вимога → <code>Hace falta</code> + інфінітив + <code>la domiciliación con un IBAN español</code>.",
+        "explanation": "Без конкретного підмета після <code>hace falta</code> використовуємо прямий інфінітив."
+      },
+      {
+        "prompt": "На цьому рахунку комісії не стягуються, якщо перевести зарплату (nómina).",
+        "solution": "En esta cuenta no se cobran comisiones si domicilias la nómina.",
+        "accepted": [
+          "En esta cuenta no se cobran comisiones si domicilias la nómina.",
+          "En esta cuenta no se cobran comisiones si domicilia la nómina."
+        ],
+        "hint": "<code>comisiones</code> у множині → <code>no se cobran comisiones</code>!",
+        "explanation": "У <code>pasiva refleja</code> узгоджуємо дієслово з <code>comisiones</code>: <code>no se cobran</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Pasiva refleja та вимоги з Subjuntivo",
+      "items": [
+        {
+          "term": "se + 3-тя ос. одн. (La tasa se paga)",
+          "meaning": "пасивна дія для підмета в однині"
+        },
+        {
+          "term": "se + 3-тя ос. мн. (Se toman las huellas)",
+          "meaning": "пасивна дія для підмета у множині"
+        },
+        {
+          "term": "hace falta + infinitivo",
+          "meaning": "загальна вимога для всіх (Hace falta pagar la tasa)"
+        },
+        {
+          "term": "hace falta que + Subjuntivo",
+          "meaning": "вимога до конкретної особи (Hace falta que traiga…)"
+        },
+        {
+          "term": "es imprescindible que + Subjuntivo",
+          "meaning": "обов’язкова умова (Es imprescindible que tenga IBAN)"
+        },
+        {
+          "term": "traer → traiga · tener → tenga · hacer → haga",
+          "meaning": "неправильні основи Subjuntivo від 1-ї особи yo"
+        }
+      ]
+    },
+    {
+      "title": "Extranjería, NIE/TIE та банк в Іспанії",
+      "items": [
+        {
+          "term": "NIE vs TIE (tarjeta de residencia)",
+          "meaning": "постійний номер іноземця vs пластикова картка резидента"
+        },
+        {
+          "term": "extranjería · la comisaría · las huellas",
+          "meaning": "міграційна служба · комісаріат · відбитки пальців"
+        },
+        {
+          "term": "la tasa · el resguardo · el cajero automático",
+          "meaning": "держмито · квитанція · банкомат"
+        },
+        {
+          "term": "abrir una cuenta bancaria · el IBAN",
+          "meaning": "відкрити банківський рахунок · номер IBAN (ES…)"
+        },
+        {
+          "term": "la domiciliación · la nómina · la comisión",
+          "meaning": "автосписання · зарплата · банківська комісія"
+        },
+        {
+          "term": "caducar · renovar",
+          "meaning": "втрачати чинність · поновлювати документ"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть речення з граматично правильною «pasiva refleja»:",
+      "options": [
+        "En este banco no se cobra comisiones.",
+        "En este banco no se cobran comisiones.",
+        "En este banco no cobran se comisiones.",
+        "En este banco no se cobrar comisiones."
+      ],
+      "answer": 1,
+      "why": "У <code>pasiva refleja</code> дієслово узгоджується з підметом <code>comisiones</code> (множина): <code>no se cobran comisiones</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Para recoger la TIE, hace falta que usted ___ el resguardo original.» (traer)",
+      "options": [
+        "trae",
+        "traer",
+        "traiga",
+        "trajo"
+      ],
+      "answer": 2,
+      "why": "Після <code>hace falta que</code> із конкретним підметом <code>usted</code> обов’язковий <code>Presente de Subjuntivo</code>: <code>traer → traiga</code>."
+    },
+    {
+      "prompt": "Чим принципово відрізняється NIE від TIE в Іспанії?",
+      "options": [
+        "NIE — це ідентифікаційний номер іноземця, а TIE — фізична пластикова картка резидента.",
+        "NIE видає банк, а TIE видає мерія.",
+        "NIE діє один рік, а TIE видається назавжди.",
+        "NIE потрібен лише туристам, а TIE — студентам."
+      ],
+      "answer": 0,
+      "why": "<code>NIE</code> — це постійний податково-адміністративний номер, а <code>TIE</code> (<code>tarjeta de residencia</code>) — біометрична пластикова картка з фото та строком дії."
+    },
+    {
+      "prompt": "Що означає банківський термін «la domiciliación» в Іспанії?",
+      "options": [
+        "Доставка банківської картки кур’єром додому.",
+        "Автоматичне списання регулярних рахунків із вашого банківського рахунку за IBAN.",
+        "Іпотечний кредит на купівлю житла.",
+        "Закриття банківського рахунку онлайн."
+      ],
+      "answer": 1,
+      "why": "<code>Domiciliación bancaria</code> — це пряме дебетування (автосписання) для рахунків за оренду, комунальні послуги, інтернет чи податки."
+    },
+    {
+      "prompt": "Оберіть правильний варіант для загальної інструкції без конкретної особи:",
+      "options": [
+        "Hace falta que pagar la tasa antes de ir a la comisaría.",
+        "Hace falta pagar la tasa antes de ir a la comisaría.",
+        "Hace falta pagues la tasa antes de ir a la comisaría.",
+        "Hace falta que paga la tasa antes de ir a la comisaría."
+      ],
+      "answer": 1,
+      "why": "Для безособової загальної вимоги після <code>hace falta</code> ставимо прямий інфінітив без <code>que</code>: <code>Hace falta pagar la tasa</code>."
+    },
+    {
+      "prompt": "Який документ підтверджує, що ви вже оплатили «tasa» або здали відбитки пальців у комісаріаті?",
+      "options": [
+        "el resguardo",
+        "la nómina",
+        "la comisión",
+        "el cajero"
+      ],
+      "answer": 0,
+      "why": "<code>El resguardo</code> — це офіційна квитанція/корінець, яку треба зберігати для підтвердження оплати або отримання готової картки TIE."
+    }
+  ],
+  "mission": {
+    "title": "Чек-лист переїзду в Барселону: TIE та банківський рахунок",
+    "prompt": "<p>Ваш друг переїжджає до Барселони й просить пояснити, як оформити <code>tarjeta de residencia (TIE)</code> і відкрити рахунок у банку. Напишіть йому структуровану пораду іспанською (8–10 речень):</p><ol><li><strong>Процедура в поліції (pasiva refleja):</strong> опишіть щонайменше два кроки через <code>se + 3-тя особа</code> (наприклад, де сплачується <code>la tasa</code>, де здаються <code>las huellas digitales</code>).</li><li><strong>Обов’язкові вимоги (Subjuntivo):</strong> використайте дві фрази <code>Hace falta que…</code> або <code>Es imprescindible que…</code> із <code>Presente de Subjuntivo</code> (<code>traigas / tengas / presentes</code>).</li><li><strong>Порада щодо банку:</strong> поясніть, навіщо потрібен іспанський <code>IBAN</code>, як працює <code>domiciliación</code> і як уникнути <code>comisión</code> за допомогою <code>nómina</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито конструкцію «pasiva refleja» з узгодженням однини та множини (наприклад, «se paga la tasa» і «se toman las huellas»).",
+      "Коректно використано щонайменше дві вимоги «hace falta que / es imprescindible que + Subjuntivo».",
+      "Влучно застосовано щонайменше сім термінів уроку (extranjería, tarjeta de residencia, tasa, comisaría, cuenta bancaria, IBAN, domiciliación, comisión, resguardo).",
+      "Текст логічно структурований і відповідає природній іспанській рівня B1."
+    ]
+  }
+}

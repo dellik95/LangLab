@@ -1,0 +1,673 @@
+{
+  "place": "Girona, España",
+  "heroImage": "/images/cities/girona.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Упевнено описувати в минулому людей, місця, вік, час на годиннику, погоду, одяг та атмосферу за допомогою <code>Pretérito Imperfecto</code> (<code>tenía veinte años, eran las ocho, hacía calor, había mucha gente, llevaba un abrigo azul</code>).",
+    "Правильно вживати незмінну форму <code>había</code> («був / була / були») в однині й множині (ніколи <code>habían</code>!).",
+    "Будувати минулий тривалий час <code>estaba / estabas / estaba / estábamos / estabais / estaban + gerundio</code> для дій у процесі в конкретний момент минулого.",
+    "Поєднувати паралельні фонові події за допомогою сполучника <code>mientras</code> («поки / у той час як») та оживляти описи сцен і фотографій."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Шість «декорацій» минулого в Imperfecto: вік, час, погода, «había», опис і одяг",
+      "notes": [
+        "Уявіть, що ви режисер фільму: перш ніж щось <em>станеться</em>, камера повільно обводить декорації — котра була година, яка стояла погода, скільки людям було років, у що вони були вдягнені та що було навколо. В іспанській <mark>УСІ 6 фонових декорацій</mark> завжди передаються через <code>Pretérito Imperfecto</code>!",
+        "Запам’ятайте «золотий набір декорацій»: 1) <strong>вік</strong> — завжди <code>tenía … años</code> (<code>Cuando tenía veinte años…</code> — ніколи <code>tuve veinte años</code>!); 2) <strong>час на годиннику</strong> — завжди <code>era la una / eran las ocho</code>; 3) <strong>погода</strong> — <code>hacía calor / frío / sol / viento</code>, <code>llovía</code>, <code>estaba nublado</code>.",
+        "4) <strong>Наявність у сцені («був / були»)</strong> — безособове дієслово <code>haber</code> в Imperfecto має <mark>ЛИШЕ ОДНУ форму <code>había</code></mark> і для однини, і для множини: <code>Había un puente rojo</code> («Був червоний міст») і <code>Había muchas flores</code> («Було багато квітів» — ніколи не кажіть <code>habían</code>!).",
+        "5) <strong>Зовнішність і одяг</strong> — <code>era alto y simpático</code>, <code>tenía el pelo largo</code>, <code>llevaba un abrigo azul</code> («на ньому/ній було синє пальто» — дієслово <code>llevar</code> в Imperfecto описує одяг, який був на людині в той момент!); 6) <strong>Стан і настрій</strong> — <code>estaba cansado</code>, <code>tenía hambre</code>, <code>quería descansar</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Елемент сцени",
+            "Опорна формула (Imperfecto)",
+            "Вимова (IPA es-ES)",
+            "Приклад опису (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Вік у минулому",
+              "tenía / tenías / teníamos … años",
+              "/teˈnia ˈβejnte ˈaɲos/",
+              "Entonces tenía veinte años.",
+              "Тоді мені було двадцять років."
+            ],
+            [
+              "Час на годиннику",
+              "era la una / eran las …",
+              "/ˈeɾan las ˈotʃo/",
+              "Eran las ocho y media de la tarde.",
+              "Була пів на дев’яту вечора."
+            ],
+            [
+              "Погода",
+              "hacía calor / frío / sol · llovía",
+              "/aˈθia kaˈloɾ/",
+              "Hacía calor y soplaba una brisa suave.",
+              "Було тепло й дув легкий вітерець."
+            ],
+            [
+              "Наявність (одн. і мн.!)",
+              "había (НЕЗМІННЕ!)",
+              "/aˈβia/",
+              "Había mucha gente en el puente.",
+              "На мосту було багато людей."
+            ],
+            [
+              "Одяг на людині",
+              "llevaba / llevaban + одяг",
+              "/ʎeˈβaβa/",
+              "Llevaba un abrigo azul y gafas de sol.",
+              "На ній було синє пальто й сонцезахисні окуляри."
+            ],
+            [
+              "Зовнішність, місце, настрій",
+              "era · estaba · tenía",
+              "/ˈeɾa/ · /esˈtaβa/",
+              "El barrio era precioso y estábamos felices.",
+              "Квартал був чудовим, і ми були щасливі."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Eran las diez de la mañana, hacía sol y había flores de todos los colores en las escaleras de la catedral.",
+          "Була десята ранку, світило сонце, а на сходах собору були квіти всіх кольорів.",
+          "",
+          "/ˈeɾan las ˈdjeθ ðe la maˈɲana aˈθia ˈsol i aˈβia ˈfloɾes ðe ˈtoðos los koˈloɾes en las eskaˈleɾas ðe la kateˈðɾal/"
+        ],
+        [
+          "Mi abuelo era un hombre alto, tenía los ojos verdes y siempre llevaba sombrero.",
+          "Мій дідусь був високим чоловіком, мав зелені очі й завжди носив капелюх.",
+          "",
+          "/mi aˈβwelo ˈeɾa un ˈombɾe ˈalto teˈnia los ˈoxos ˈβeɾðes i ˈsjempɾe ʎeˈβaβa somˈbɾeɾo/"
+        ],
+        [
+          "Aquella noche hacía bastante frío, así que las terrazas estaban casi vacías.",
+          "Того вечора було доволі холодно, тому тераси були майже порожніми.",
+          "",
+          "/aˈkeʎa ˈnotʃe aˈθia βasˈtante ˈfɾio aˈsi ke las teˈraθas esˈtaβan ˈkasi βaˈθias/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Залізне правило: «había» НЕ має множини!",
+        "body": "Навіть коли після нього йде множина (<code>muchas tiendas, diez personas, tres puentes</code>), безособове <code>haber</code> залишається в однині: <code>Había muchas tiendas abiertas</code> (ніколи <code>Habían muchas tiendas</code>!)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-time-weather-spain.webp",
+        "caption": "Барвиста Жирона: опис погоди, атмосфери та фонових дій у минулому.",
+        "altText": "Іспанський пейзаж із погодою й атмосферою минулого"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Дія в процесі у минулому: «estaba / estaban + gerundio» та сполучник «mientras»",
+      "notes": [
+        "Щоб максимально яскраво показати, що дія була <mark>прямо в розпалі</mark> в певний момент минулого («якраз гуляли», «саме йшов дощ», «фотографували»), іспанська використовує конструкцію <code>estar</code> у <code>Pretérito Imperfecto</code> + <code>gerundio</code>: <code>estaba, estabas, estaba, estábamos, estabais, estaban</code> + <code>-ando / -iendo</code>.",
+        "Швидке повторення <code>gerundio</code>: 1) правильні <code>-ar → -ando</code> (<code>pasear → paseando</code>, <code>sacar → sacando</code>) та <code>-er/-ir → -iendo</code> (<code>comer → comiendo</code>, <code>llover → lloviendo</code>); 2) основи на голосний <code>-yendo</code> (<code>leer → leyendo</code>, <code>oír → oyendo</code>, <code>construir → construyendo</code>); 3) дієслова на <code>-ir</code> зі зміною голосної: <code>pedir → pidiendo</code>, <code>dormir → durmiendo</code>, <code>decir → diciendo</code>, <code>venir → viniendo</code>.",
+        "Зверніть увагу на природну різницю: <code>A las nueve llovía</code> (загальний опис погоди) проти <code>A las nueve estaba lloviendo a cántaros</code> (фокус на тому, що дощ якраз лив як із відра в ту секунду!). А зворотний займенник можна ставити або перед <code>estaba</code>, або в кінці герундія з тильдою: <code>Se estaba riendo</code> = <code>Estaba riéndose</code>.",
+        "Сполучник <code>mientras</code> («поки / у той час як») ідеально поєднує дві паралельні фонові дії, що тривали одночасно: <code>Mientras nosotros estábamos cenando en la terraza, unos músicos estaban tocando la guitarra en la plaza.</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "ESTAR (Imperfecto)",
+            "Gerundio (приклад)",
+            "Повна фраза в контексті (ES)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "estaba",
+              "leyendo (leer)",
+              "A las ocho estaba leyendo junto al río."
+            ],
+            [
+              "tú",
+              "estabas",
+              "hablando (hablar)",
+              "¿Con quién estabas hablando por teléfono?"
+            ],
+            [
+              "él / ella / usted",
+              "estaba",
+              "lloviendo / durmiendo",
+              "Estaba lloviendo y el gato estaba durmiendo."
+            ],
+            [
+              "nosotros / nosotras",
+              "estábamos (тильда!)",
+              "paseando (pasear)",
+              "Estábamos paseando por el barrio judío."
+            ],
+            [
+              "vosotros / vosotras",
+              "estabais (без тильди!)",
+              "cenando (cenar)",
+              "¿Dónde estabais cenando a las diez?"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "estaban",
+              "sacando / tocando",
+              "Unos turistas estaban sacando fotos del puente."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Mientras estábamos cruzando el puente rojo de Girona, el sol estaba bajando detrás de las casas.",
+          "Поки ми переходили червоний міст Жирони, сонце якраз сідало за будинками.",
+          "",
+          "/ˈmjentɾas esˈtaβamos kɾuˈθando el ˈpwente ˈroxo ðe xiˈɾona el ˈsol esˈtaβa βaˈxando ðeˈtɾas ðe las ˈkasas/"
+        ],
+        [
+          "A las siete de la mañana todavía estaba durmiendo porque la noche anterior me acosté tarde.",
+          "О сьомій ранку я ще спав(ла), бо напередодні пізно ліг(лягла) спати.",
+          "",
+          "/a las ˈsjete ðe la maˈɲana toðaˈβia esˈtaβa ðuɾˈmjendo ˈpoɾke la ˈnotʃe anteˈɾjoɾ me akosˈte ˈtaɾðe/"
+        ],
+        [
+          "Los camareros estaban sirviendo café y todo el mundo estaba riéndose en la plaza.",
+          "Офіціанти саме подавали каву, а всі навколо сміялися на площі.",
+          "",
+          "/los kamaˈɾeɾos esˈtaβan siɾˈβjendo kaˈfe i ˈtoðo el ˈmundo esˈtaβa riˈendose en la ˈplaθa/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Зверніть увагу на «estábamos» vs «estabais»",
+        "body": "Як і всі дієслова на <code>-ar</code> в Imperfecto, <code>estar</code> має тильду ЛИШЕ у формі <code>nosotros</code> (<code>estábamos</code>), а у формі <code>vosotros</code> тильди немає (<code>estabais</code>)!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для яскравих описів сцен, погоди та атмосфери",
+      "notes": [
+        "Вивчіть 15 виразних слів і готових формул, які перетворять сухий переказ подій на справжню кінематографічну сцену іспанською.",
+        "Зверніть увагу на яскраву різницю між <code>estar nublado</code> (похмуро) і <code>estar despejado</code> (безхмарно, ясно), а також на корисне слово <code>el ambiente</code> (атмосфера)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "había",
+              "був, була, було, були (наявність)",
+              "дієсл. (безособ.)",
+              "/aˈβia/",
+              "Había flores en todos los balcones."
+            ],
+            [
+              "eran las … / era la una",
+              "була … година / була перша",
+              "вираз часу",
+              "/ˈeɾan las/ · /ˈeɾa la ˈuna/",
+              "Eran las siete y todavía había luz."
+            ],
+            [
+              "tenía … años",
+              "мені/йому/їй було … років",
+              "вираз віку",
+              "/teˈnia … ˈaɲos/",
+              "Cuando me mudé, tenía veintidós años."
+            ],
+            [
+              "hacía calor / frío / viento",
+              "було спекотно / холодно / вітряно",
+              "вираз погоди",
+              "/aˈθia kaˈloɾ/",
+              "Hacía un tiempo estupendo en mayo."
+            ],
+            [
+              "estaba nublado / despejado",
+              "було хмарно / ясно (безхмарно)",
+              "вираз погоди",
+              "/esˈtaβa nuˈβlaðo/",
+              "El cielo estaba completamente despejado."
+            ],
+            [
+              "llevar (llevaba + одяг)",
+              "бути вдягненим у, носити",
+              "дієсл. (-ar)",
+              "/ʎeˈβaɾ/ · /ʎeˈβaβa/",
+              "Jordi llevaba una camisa blanca de lino."
+            ],
+            [
+              "mientras",
+              "поки, у той час як",
+              "сполучник",
+              "/ˈmjentɾas/",
+              "Mientras llovía, tomábamos té caliente."
+            ],
+            [
+              "de repente",
+              "раптом, зненацька",
+              "присл. вираз",
+              "/de reˈpente/",
+              "Estaba todo tranquilo y, de repente, empezó a llover."
+            ],
+            [
+              "el ambiente",
+              "атмосфера, настрій місця",
+              "ім. ч. р.",
+              "/amˈbjente/",
+              "Había un ambiente muy alegre en las calles."
+            ],
+            [
+              "la multitud / mucha gente",
+              "натовп / багато людей",
+              "ім. ж. р.",
+              "/multiˈtuð/ · /ˈmutʃa ˈxente/",
+              "Había mucha gente mirando el río."
+            ],
+            [
+              "el río",
+              "річка",
+              "ім. ч. р.",
+              "/ˈrio/",
+              "Las casas de colores se reflejaban en el río."
+            ],
+            [
+              "el puente",
+              "міст",
+              "ім. ч. р.",
+              "/ˈpwente/",
+              "El puente rojo era obra de Gustave Eiffel."
+            ],
+            [
+              "el barrio judío",
+              "єврейський квартал",
+              "ім. ч. р.",
+              "/ˈβarjo xuˈðio/",
+              "El barrio judío tenía callejones estrechos."
+            ],
+            [
+              "la fachada",
+              "фасад (будинку)",
+              "ім. ж. р.",
+              "/faˈtʃaða/",
+              "Las fachadas eran amarillas, naranjas y ocre."
+            ],
+            [
+              "la brisa",
+              "бриз, легкий вітерець",
+              "ім. ж. р.",
+              "/ˈβɾisa/",
+              "Corría una brisa fresca desde las montañas."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Готуємо місток до Модуля 4: «mientras» vs «de repente»!",
+        "body": "<code>Mientras</code> полюбляє <code>Imperfecto</code> (фоновий процес), а <code>de repente</code> («раптом!») зазвичай вводить раптову перериваючу дію в <code>Indefinido</code> — саме цей знаменитий дует Imperfecto + Indefinido ми доведемо до автоматизму вже в наступному модулі!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Фотографії з фестивалю квітів Temps de Flors у Жироні",
+      "notes": [
+        "Соломія показує Жорді фотографії зі своєї весняної поїздки до Жирони під час легендарного фестивалю квітів <code>Temps de Flors</code>. Подивіться, як Imperfecto та <code>estaba + gerundio</code> створюють відчуття повної присутності в кадрі!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Jordi",
+          "target": "¡Qué fotaza, Solomiia! ¿Es Girona durante Temps de Flors? ¡Cómo brilla el río Onyar!",
+          "translation": "Яке круте фото, Соломіє! Це Жирона під час фестивалю квітів? Як сяє річка Оньяр!",
+          "note": "Іспанське розмовне підсилення <code>fotaza</code> («неймовірне фото»)."
+        },
+        {
+          "speaker": "Solomiia",
+          "target": "¡Sí! Es del año pasado, en mayo. Mira qué cielo: eran las diez de la mañana, estaba totalmente despejado y hacía un tiempo perfecto, ni frío ni calor.",
+          "translation": "Так! Це з минулого року, у травні. Поглянь на небо: була десята ранку, стояла абсолютно ясна погода й було ідеально — ні холодно, ні спекотно.",
+          "note": "Час (<code>eran las diez</code>) і погода (<code>estaba despejado</code>, <code>hacía un tiempo perfecto</code>)."
+        },
+        {
+          "speaker": "Jordi",
+          "target": "Y las fachadas amarillas y naranjas se veían preciosas desde el puente rojo. ¿Había mucha gente ese día?",
+          "translation": "А жовті й помаранчеві фасади виглядали чарівно з червоного мосту. Того дня було багато людей?",
+          "note": "Безособове <code>¿Había mucha gente…?</code>"
+        },
+        {
+          "speaker": "Solomiia",
+          "target": "¡Muchísima! Había flores por todas partes: en los puentes, en los patios antiguos y en las escaleras de la catedral. Todo el barrio judío olía a primavera.",
+          "translation": "Дуже багато! Квіти були всюди: на мостах, у старовинних двориках і на сходах собору. Увесь єврейський квартал пахнув весною.",
+          "note": "Незмінне <code>Había flores</code> (із множиною!) + <code>olía</code> (від <code>oler</code> — пахнути)."
+        },
+        {
+          "speaker": "Jordi",
+          "target": "¿Y quién es el chico que está al lado tuyo en esta otra foto? Llevaba una chaqueta verde y una cámara enorme.",
+          "translation": "А хто той хлопець поруч із тобою на цьому іншому фото? На ньому була зелена куртка й величезний фотоапарат.",
+          "note": "Опис одягу в минулому через <code>llevaba</code>."
+        },
+        {
+          "speaker": "Solomiia",
+          "target": "Es mi primo Bohdan. Entonces tenía veintitrés años y estaba estudiando fotografía en Barcelona. Mira qué concentrado estaba: estaba sacando fotos de las sombras en el muro.",
+          "translation": "Це мій двоюрідний брат Богдан. Тоді йому було двадцять три роки, і він вивчав фотографію в Барселоні. Подивися, який він був зосереджений: він саме фотографував тіні на мурі.",
+          "note": "Вік (<code>tenía veintitrés años</code>) + дві дії в процесі (<code>estaba estudiando</code>, <code>estaba sacando</code>)."
+        },
+        {
+          "speaker": "Jordi",
+          "target": "¡Y aquí en la plaza! Parece que había música en directo.",
+          "translation": "А ось тут на площі! Здається, там була жива музика.",
+          "note": "<code>había música en directo</code> — атмосфера сцени."
+        },
+        {
+          "speaker": "Solomiia",
+          "target": "¡Sí! Eran casi las siete de la tarde y corría una brisa muy agradable. Mientras nosotros estábamos tomando helado en una terraza, unos chicos estaban tocando la guitarra y cantando. ¡Había un ambiente mágico!",
+          "translation": "Так! Була майже сьома вечора й дув дуже приємний вітерець. Поки ми їли морозиво на терасі, якісь хлопці грали на гітарі й співали. Панувала чарівна атмосфера!",
+          "note": "<code>Mientras</code> + два паралельні тривалі процеси (<code>estábamos tomando</code>, <code>estaban tocando</code>)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Жирона: «Будинки над Оньяром», міст Ейфеля і Temps de Flors",
+        "body": "Візитівка каталонської Жирони — яскраві <code>Casas del Onyar</code> із фасадами кольору охри, теракоти й золота та червоний залізний міст <code>Pont de les Peixateries Velles</code>, спроєктований компанією Гюстава Ейфеля у 1877 році (за 12 років до Ейфелевої вежі!). Щотравня все місто й середньовічний єврейський квартал <code>El Call</code> перетворюються на гігантський сад під час фестивалю <code>Temps de Flors</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "tenía … años",
+      "era la una / eran las ocho",
+      "hacía calor / frío / sol",
+      "había (одн. і мн.!)",
+      "llevaba un abrigo",
+      "estaba nublado / despejado",
+      "estaba + gerundio",
+      "estábamos paseando",
+      "estaban tocando",
+      "mientras",
+      "el ambiente",
+      "el puente / el río"
+    ],
+    "gaps": [
+      {
+        "prompt": "Cuando visité Girona por primera vez, yo ___ veinte años. (yo, tener)",
+        "solution": "tenía",
+        "accepted": [
+          "tenía"
+        ],
+        "hint": "Вік у минулому завжди передається через <code>tener</code> в Imperfecto (з тильдою на <code>í</code>!).",
+        "explanation": "Для віку в минулому завжди вживаємо <code>tenía … años</code>."
+      },
+      {
+        "prompt": "___ las ocho de la tarde y todavía había mucha luz en la plaza. (ser)",
+        "solution": "Eran",
+        "accepted": [
+          "Eran",
+          "eran"
+        ],
+        "hint": "Час на годиннику в минулому (крім 1:00) завжди вживається у множині дієслова <code>ser</code> в Imperfecto!",
+        "explanation": "Для годин від 2 до 12 у минулому завжди кажемо <code>Eran las…</code> (для 1:00 — <code>Era la una</code>)."
+      },
+      {
+        "prompt": "Aquel día de mayo ___ mucho calor y todo el mundo buscaba la sombra. (hacer)",
+        "solution": "hacía",
+        "accepted": [
+          "hacía"
+        ],
+        "hint": "Опис погоди в минулому: <code>hacer</code> у 3-й ос. одн. Imperfecto (з тильдою!).",
+        "explanation": "Фонова погода завжди вимагає Imperfecto: <code>hacía calor</code>."
+      },
+      {
+        "prompt": "Durante el festival ___ flores de colores en todas las calles del centro. (haber)",
+        "solution": "había",
+        "accepted": [
+          "había"
+        ],
+        "hint": "Пам’ятайте: безособове <code>haber</code> («було / були») НЕ змінюється у множині!",
+        "explanation": "Навіть із множиною <code>flores</code> завжди ставимо незмінне <code>había</code> (ніколи <code>habían</code>!)."
+      },
+      {
+        "prompt": "En aquella foto mi amiga ___ un abrigo azul y una bufanda roja. (ella, llevar)",
+        "solution": "llevaba",
+        "accepted": [
+          "llevaba"
+        ],
+        "hint": "Одяг, який був на людині в певний момент минулого, описується через <code>llevar</code> в Imperfecto.",
+        "explanation": "<code>ella → llevaba</code> описує, у що людина була вдягнена."
+      },
+      {
+        "prompt": "A las seis de la tarde nosotros ___ por el barrio judío de Girona. (estar + pasear)",
+        "solution": "estábamos paseando",
+        "accepted": [
+          "estábamos paseando"
+        ],
+        "hint": "Минулий тривалий час: <code>nosotros → estábamos</code> (з тильдою!) + <code>gerundio</code> від <code>pasear</code>.",
+        "explanation": "<code>estábamos paseando</code> показує дію прямо в процесі о шостій вечора."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Була восьма вечора, і в Жироні було дуже спекотно.",
+        "solution": "Eran las ocho de la tarde y hacía mucho calor en Girona.",
+        "accepted": [
+          "Eran las ocho de la tarde y hacía mucho calor en Girona.",
+          "Eran las ocho de la noche y hacía mucho calor en Girona."
+        ],
+        "hint": "Час на годиннику = <code>Eran las ocho de la tarde</code> + погода = <code>hacía mucho calor</code>.",
+        "explanation": "Обидві фонові декорації (час і погода) стоять у <code>Pretérito Imperfecto</code>."
+      },
+      {
+        "prompt": "На мосту було багато людей, які фотографували.",
+        "solution": "En el puente había mucha gente sacando fotos.",
+        "accepted": [
+          "En el puente había mucha gente sacando fotos.",
+          "Había mucha gente sacando fotos en el puente.",
+          "En el puente había mucha gente haciendo fotos."
+        ],
+        "hint": "<code>En el puente</code> + незмінне <code>había mucha gente</code> + герундій <code>sacando fotos</code>.",
+        "explanation": "<code>En el puente había mucha gente sacando fotos.</code>"
+      },
+      {
+        "prompt": "Коли я жив(ла) в Іспанії, мені було двадцять років, і я вивчав(ла) мистецтво.",
+        "solution": "Cuando vivía en España, tenía veinte años y estudiaba arte.",
+        "accepted": [
+          "Cuando vivía en España, tenía veinte años y estudiaba arte.",
+          "Cuando yo vivía en España, tenía veinte años y estudiaba arte."
+        ],
+        "hint": "Усі три дієслова — у <code>Pretérito Imperfecto</code>: <code>vivía</code>, <code>tenía veinte años</code>, <code>estudiaba</code>.",
+        "explanation": "Місце проживання, вік і навчання як тривалий фон минулого: <code>vivía, tenía, estudiaba</code>."
+      },
+      {
+        "prompt": "На моїй подрузі було синє пальто й сонцезахисні окуляри.",
+        "solution": "Mi amiga llevaba un abrigo azul y unas gafas de sol.",
+        "accepted": [
+          "Mi amiga llevaba un abrigo azul y unas gafas de sol.",
+          "Mi amiga llevaba un abrigo azul y gafas de sol."
+        ],
+        "hint": "«Бути вдягненим у» в минулому = <code>llevaba</code>.",
+        "explanation": "<code>Mi amiga llevaba un abrigo azul y unas gafas de sol.</code>"
+      },
+      {
+        "prompt": "О дев’ятій ішов дощ, і вулиці були порожніми.",
+        "solution": "A las nueve estaba lloviendo y las calles estaban vacías.",
+        "accepted": [
+          "A las nueve estaba lloviendo y las calles estaban vacías.",
+          "A las nueve llovía y las calles estaban vacías."
+        ],
+        "hint": "<code>estaba lloviendo</code> (дія в процесі) + <code>las calles estaban vacías</code> (стан).",
+        "explanation": "<code>A las nueve estaba lloviendo y las calles estaban vacías.</code>"
+      },
+      {
+        "prompt": "Поки ми вечеряли на терасі, якісь музиканти грали на гітарі.",
+        "solution": "Mientras estábamos cenando en la terraza, unos músicos estaban tocando la guitarra.",
+        "accepted": [
+          "Mientras estábamos cenando en la terraza, unos músicos estaban tocando la guitarra.",
+          "Mientras cenábamos en la terraza, unos músicos estaban tocando la guitarra.",
+          "Mientras estábamos cenando en la terraza, unos músicos tocaban la guitarra."
+        ],
+        "hint": "<code>Mientras</code> + <code>estábamos cenando</code> + <code>estaban tocando la guitarra</code>.",
+        "explanation": "Дві паралельні фонові дії в процесі, поєднані через <code>mientras</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "6 фонових декорацій у Pretérito Imperfecto",
+      "items": [
+        {
+          "term": "tenía … años",
+          "meaning": "вік у минулому (ніколи tuve … años!)"
+        },
+        {
+          "term": "era la una / eran las ocho",
+          "meaning": "час на годиннику в минулому"
+        },
+        {
+          "term": "hacía calor / frío / viento · llovía · estaba nublado",
+          "meaning": "погода й атмосферні умови в минулому"
+        },
+        {
+          "term": "había (+ одн. і мн.!)",
+          "meaning": "був / була / були (завжди незмінна форма, ніколи habían!)"
+        },
+        {
+          "term": "llevaba + одяг",
+          "meaning": "на комусь був одяг у певний момент сцени"
+        },
+        {
+          "term": "era (характер/вигляд) · estaba (стан/місце)",
+          "meaning": "опис людей, місць і настрою в минулому"
+        }
+      ]
+    },
+    {
+      "title": "Минулий тривалий час і паралельні сцени",
+      "items": [
+        {
+          "term": "estaba, estabas, estaba, estábamos, estabais, estaban + gerundio",
+          "meaning": "дія прямо в процесі в минулому (тильда лише в estábamos!)"
+        },
+        {
+          "term": "-ar → -ando · -er/-ir → -iendo",
+          "meaning": "правильний герундій (paseando, comiendo, lloviendo)"
+        },
+        {
+          "term": "leyendo · oyendo · construyendo",
+          "meaning": "герундій на -yendo після голосного основи"
+        },
+        {
+          "term": "pidiendo · durmiendo · diciendo · viniendo",
+          "meaning": "неправильні герундії дієслів на -ir (e→i, o→u)"
+        },
+        {
+          "term": "mientras + Imperfecto / estaba + gerundio",
+          "meaning": "поки / у той час як (паралельні фонові дії)"
+        },
+        {
+          "term": "el ambiente · las fachadas · el barrio judío · la brisa",
+          "meaning": "атмосфера · фасади · єврейський квартал · вітерець"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть граматично ПРАВИЛЬНЕ речення про кількість людей і квітів на фестивалі:",
+      "options": [
+        "Habían muchas flores y mucha gente en el puente.",
+        "Había muchas flores y mucha gente en el puente.",
+        "Hubieron muchas flores y mucha gente en el puente.",
+        "Eran muchas flores y mucha gente en el puente."
+      ],
+      "answer": 1,
+      "why": "Безособове <code>había</code> («було / були») НЕ змінюється за числом навіть перед множиною <code>muchas flores</code>."
+    },
+    {
+      "prompt": "Заповніть пропуски для опису сцени: «___ las nueve de la noche, ___ frío y yo solo ___ diecinueve años.» (ser / hacer / tener)",
+      "options": [
+        "Fueron / hizo / tuve",
+        "Era / hacía / tenía",
+        "Eran / hacía / tenía",
+        "Eran / hacia / tenia"
+      ],
+      "answer": 2,
+      "why": "Час (множина <code>Eran las nueve</code>), погода (<code>hacía frío</code>) і вік (<code>tenía diecinueve años</code>) завжди вживаються в <code>Pretérito Imperfecto</code> з правильними тильдами."
+    },
+    {
+      "prompt": "Як іспанською природно описати одяг на старій фотографії: «На моєму братові була зелена куртка»?",
+      "options": [
+        "Mi hermano llevaba una chaqueta verde.",
+        "Mi hermano ponía una chaqueta verde.",
+        "Mi hermano estaba una chaqueta verde.",
+        "Mi hermano era una chaqueta verde."
+      ],
+      "answer": 0,
+      "why": "Для опису одягу, який був на людині в певний момент минулого, вживається <code>llevar</code> в Imperfecto: <code>llevaba una chaqueta verde</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «A las ocho de la mañana los niños todavía ___ .» (estar + dormir)",
+      "options": [
+        "estaban dormiendo",
+        "están durmiendo",
+        "estabamos durmiendo",
+        "estaban durmiendo"
+      ],
+      "answer": 3,
+      "why": "<code>ellos → estaban</code> + неправильний герундій <code>dormir → durmiendo</code> (<code>o → u</code>): <code>estaban durmiendo</code>."
+    },
+    {
+      "prompt": "Який варіант правильно передає форму «nosotros» у минулому тривалому часі (estar + leer)?",
+      "options": [
+        "estabamos leiendo",
+        "estábamos leyendo",
+        "estabamos leyendo",
+        "estábamos leiendo"
+      ],
+      "answer": 1,
+      "why": "У <code>nosotros</code> обов’язкова тильда в <code>estábamos</code>, а герундій від <code>leer</code> пишеться через <code>y</code> — <code>leyendo</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «___ nosotros estábamos cenando en la terraza, unos músicos estaban tocando junto al río.»",
+      "options": [
+        "Mientras",
+        "Ayer",
+        "Ya no",
+        "Todavía"
+      ],
+      "answer": 0,
+      "why": "Сполучник <code>Mientras</code> («поки / у той час як») ідеально поєднує дві паралельні тривалі дії в минулому."
+    }
+  ],
+  "mission": {
+    "title": "Опис улюбленої фотографії з подорожі (кіносцена в Imperfecto)",
+    "prompt": "<p>Уявіть, що ви показуєте другу свою улюблену фотографію з подорожі або свята й оживляєте сцену на ній (7–8 речень) у <code>Pretérito Imperfecto</code> та <code>estaba + gerundio</code>:</p><ol><li><strong>Декорації кадру (3 речення):</strong> укажіть час (<code>Era la una / Eran las…</code>), погоду (<code>Hacía… / Estaba…</code>), свій вік (<code>Tenía … años</code>) та що було навколо за допомогою незмінного <code>Había…</code></li><li><strong>Люди й одяг (2 речення):</strong> опишіть зовнішність, настрій та одяг людей на фото (<code>era, estaba, llevaba</code>).</li><li><strong>Дія в кадрі (2–3 речення):</strong> розкажіть, що саме відбувалося в момент знімка за допомогою <code>estaba / estábamos / estaban + gerundio</code> і поєднайте дві паралельні дії сполучником <code>mientras</code>.</li></ol>",
+    "criteria": [
+      "Правильно використано мінімум 4 елементи фонової сцени (вік із tenía, час із era/eran, погода з hacía/llovía, незмінне había).",
+      "Описано одяг за допомогою «llevaba / llevaban» та атмосферу/зовнішність через «era / estaba».",
+      "Включено щонайменше дві конструкції «estaba / estábamos / estaban + gerundio» (із правильною тильдою в «estábamos» та правильним герундієм).",
+      "Використано сполучник «mientras» для поєднання паралельних дій у минулому."
+    ]
+  }
+}

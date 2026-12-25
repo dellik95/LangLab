@@ -1,0 +1,642 @@
+{
+  "place": "Salamanca, España",
+  "heroImage": "/images/cities/salamanca.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Clearly distinguish informal register (<code>tú</code> in WhatsApp and friendly messages) from formal register (<code>usted</code> in emails to universities, employers, or offices).",
+    "Open and close formal Spanish emails with exact punctuation (a colon after the greeting!): <code>Estimado/a Sr./Sra.…:</code>, <code>Un cordial saludo,</code>, <code>Atentamente,</code>.",
+    "Use high-frequency business-email building blocks naturally (<code>Le escribo para solicitar información sobre…</code>, <code>Adjunto le envío…</code>, <code>Quedo a la espera de su respuesta</code>).",
+    "Chat smoothly with friends in Spain on WhatsApp (<code>¡Hola! ¿Qué tal?</code>, <code>¿Quedamos luego?</code>, <code>Un abrazo / Un beso / ¡Hablamos!</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Two Registers of Written Spanish: Formal Email (usted) vs. Friendly WhatsApp (tú)",
+      "notes": [
+        "Written Spanish has clear, reliable boundaries between <code>tú</code> and <code>usted</code>. With friends, classmates, and casual peers on messaging apps, use <code>tú</code>. In a first email to a university, language school, hotel, bank, or HR department, use <strong><code>usted</code></strong> (pronouns <code>le / su / suyo</code> and 3rd-person verbs: <code>Le escribo…</code>, <code>su respuesta</code>).",
+        "Master the <strong>golden rule of Spanish email punctuation</strong>: after a greeting in a formal or informal letter/email, Spanish uses a <mark>colon (:)</mark>, NEVER an English-style comma! For instance: <code>Estimada Sra. López:</code> or <code>Querida Marta:</code>, followed by a capital letter on the next line. (In casual WhatsApp messages, exclamation marks like <code>¡Hola, Marta!</code> are completely normal.)",
+        "Never mix registers inside the same email! If you open with <code>Estimado Sr. Ruiz:</code>, keep <code>Le escribo…</code>, <code>le adjunto…</code>, and <code>su respuesta</code> all the way through—do not accidentally slip into <code>te escribo</code> or <code>tu respuesta</code>.",
+        "When attaching a file to a formal email, write <code>Adjunto le envío…</code> ('Attached I am sending you…') or <code>Le adjunto mi currículum / la solicitud</code>. Close politely with <code>Quedo a la espera de su respuesta</code> ('I look forward to your reply')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Message Section",
+            "Informal (WhatsApp / tú)",
+            "Formal Email (usted)",
+            "Function (EN)"
+          ],
+          "rows": [
+            [
+              "Greeting",
+              "¡Hola, Carlos! ¿Qué tal?",
+              "Estimado Sr. Gómez: / Estimada Sra. Ruiz:",
+              "Opening contact"
+            ],
+            [
+              "Purpose",
+              "Te escribo para preguntarte…",
+              "Le escribo para solicitar información sobre…",
+              "Stating why you write"
+            ],
+            [
+              "Attachment",
+              "Te paso la foto / el archivo por aquí.",
+              "Adjunto le envío el documento en PDF.",
+              "Sending a file"
+            ],
+            [
+              "Plan / request",
+              "¿Quedamos luego en la Plaza Mayor?",
+              "¿Podría confirmarme las fechas del curso?",
+              "Arranging / asking"
+            ],
+            [
+              "Closing line",
+              "¡Avísame cuando puedas! ¡Hablamos!",
+              "Quedo a la espera de su respuesta.",
+              "Expecting a reply"
+            ],
+            [
+              "Sign-off",
+              "Un abrazo / Un beso,",
+              "Un cordial saludo, / Atentamente,",
+              "Polite farewell"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Estimada Sra. Navarro: Le escribo para solicitar información sobre el curso intensivo de español en Salamanca.",
+          "Dear Ms Navarro: I am writing to request information about the intensive Spanish course in Salamanca.",
+          "",
+          "/estiˈmaða seˈɲoɾa naˈβaro le esˈkɾiβo ˈpaɾa soliθiˈtaɾ imfoɾmaˈθjon ˈsoβɾe el ˈkuɾso intenˈsiβo ðe espaˈɲol en salaˈmaŋka/"
+        ],
+        [
+          "Adjunto le envío el formulario de matrícula y una copia de mi pasaporte. Quedo a la espera de su respuesta.",
+          "Attached I am sending you the enrolment form and a copy of my passport. I look forward to your reply.",
+          "",
+          "/aðˈxunto le emˈbio el foɾmuˈlaɾjo ðe maˈtɾikula i ˈuna ˈkopja ðe mi pasaˈpoɾte ˈkeðo a la esˈpeɾa ðe su resˈpwesta/"
+        ],
+        [
+          "¡Hola, Lucía! ¿Qué tal? ¿Quedamos luego a las siete para tomar algo? ¡Un beso!",
+          "Hi Lucía! How's it going? Shall we meet up later at seven for a drink? Love/kisses!",
+          "",
+          "/ˈola luˈθia ˈke ˈtal keˈðamos ˈlweɣo a las ˈsjete ˈpaɾa toˈmaɾ ˈalɣo um ˈbeso/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Use a Colon (:), Never an English Comma!",
+        "body": "In English we write <code>Dear Mr. Smith,</code> with a comma. In Spanish, greetings in letters and emails <strong>ALWAYS end with a colon</strong>: <code>Estimado Sr. Morales:</code> or <code>Hola, Sofía:</code>. By contrast, your closing sign-off DOES take a comma: <code>Un cordial saludo,</code> followed by your name on the next line."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Salamanca: switching smoothly between friendly chats and formal emails.",
+        "altText": "Study and written communication in Spanish"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Email & WhatsApp Etiquette in Modern Spain",
+      "notes": [
+        "When you do not know the recipient's name (for example, writing to a general office address like <code>test@example.com</code>), open with the standard plural greeting <code>Estimados señores:</code> or <code>A quien corresponda:</code> ('To whom it may concern:').",
+        "Keep the Spanish subject line (<code>Asunto</code>) concise and specific: <code>Solicitud de información — Curso A2</code> or <code>Consulta sobre alojamiento en Salamanca</code>. Inside the email, thanking in advance is always appreciated: <code>Muchas gracias de antemano</code>.",
+        "Friendly Spanish WhatsApp chats thrive on warm everyday signposts: <code>¿Quedamos luego?</code> ('Shall we meet up later?'), <code>¡Genial! / ¡Vale!</code> ('Awesome! / Sounds good!'), <code>¡Hablamos!</code> ('Speak soon!'), <code>Un abrazo</code> (warm all-purpose sign-off), and <code>Un beso / Besos</code> (very common in Spain among close friends and family—with zero romantic implication!).",
+        "Spain also uses a neat semi-formal middle ground for coworkers you already address as <code>tú</code>: <code>Hola, Elena:</code> → <code>Te envío el archivo…</code> → <code>Muchas gracias y un saludo,</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Email Element",
+            "Sample Spanish Formatting (ES)",
+            "Note (EN)"
+          ],
+          "rows": [
+            [
+              "Para (To)",
+              "test@example.com",
+              "Placeholder school office email"
+            ],
+            [
+              "Asunto (Subject)",
+              "Solicitud de información — Curso de verano",
+              "Clear, concise, no final period"
+            ],
+            [
+              "Unknown recipient",
+              "Estimados señores:",
+              "Colon + formal register"
+            ],
+            [
+              "Thanks in advance",
+              "Muchas gracias de antemano por su atención.",
+              "Classic Spanish politeness"
+            ],
+            [
+              "Semi-formal sign-off",
+              "Un saludo, / Saludos,",
+              "Ideal for coworkers and work emails"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Estimados señores: les escribo a test@example.com porque deseo inscribirme en el examen DELE A2.",
+          "Dear Sir/Madam: I am writing to test@example.com because I wish to register for the DELE A2 exam.",
+          "",
+          "/estiˈmaðos seˈɲoɾes les esˈkɾiβo a test aˈroβa eksample ˈpunto ˈkom ˈpoɾke ðeˈseo inskɾiˈβiɾme en el ekˈsamen ˈdele a ˈðos/"
+        ],
+        [
+          "Hola, Pablo: te mando el documento revisado. ¡Cualquier duda, me dices! Un saludo,",
+          "Hi Pablo: I'm sending you the reviewed document. Any questions, just let me know! Best regards,",
+          "",
+          "/ˈola ˈpaβlo te ˈmando el dokuˈmento reβiˈsaðo kwalˈkjeɾ ˈðuða me ˈðiθes un saˈluðo/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "How to Say an Email Address Aloud in Spain",
+        "body": "In Spanish, <code>@</code> is <strong><code>arroba</code></strong>, a dot is <strong><code>punto</code></strong>, a hyphen is <strong><code>guion</code></strong>, and an underscore is <strong><code>guion bajo</code></strong>. So <code>test@example.com</code> is read aloud as: <em>test arroba example punto com</em>!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Digital Communication & Register Expressions",
+      "notes": [
+        "Learn these 15 core phrases to switch effortlessly between casual WhatsApp messages and polished formal emails (and ace the DELE A2 writing task!).",
+        "Notice the versatile verb <code>quedar</code>—in Spain it is the everyday verb for 'to meet up / arrange to meet' (<code>¿Quedamos a las seis?</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el asunto",
+              "email subject line",
+              "noun (m.)",
+              "/aˈsunto/",
+              "Escribe un asunto claro en el correo."
+            ],
+            [
+              "el correo electrónico",
+              "email",
+              "noun (m.)",
+              "/koˈreo elekˈtɾoniko/",
+              "Te envío el contrato por correo electrónico."
+            ],
+            [
+              "Estimado/a Sr./Sra.",
+              "Dear Mr. / Ms.",
+              "formula",
+              "/estiˈmaðo seˈɲoɾ/",
+              "Estimada Sra. Pérez: le escribo hoy…"
+            ],
+            [
+              "solicitar información",
+              "to request information",
+              "phrase",
+              "/soliθiˈtaɾ imfoɾmaˈθjon/",
+              "Le escribo para solicitar información."
+            ],
+            [
+              "adjunto / adjuntar",
+              "attached / to attach a file",
+              "adj. / verb",
+              "/aðˈxunto/ · /aðxunˈtaɾ/",
+              "Adjunto le envío mi solicitud firmada."
+            ],
+            [
+              "el archivo",
+              "file",
+              "noun (m.)",
+              "/aɾˈtʃiβo/",
+              "No puedo abrir el archivo adjunto."
+            ],
+            [
+              "quedar a la espera",
+              "to look forward to / await",
+              "phrase",
+              "/keˈðaɾ a la esˈpeɾa/",
+              "Quedo a la espera de su respuesta."
+            ],
+            [
+              "de antemano",
+              "in advance",
+              "adv. phrase",
+              "/de anteˈmano/",
+              "Muchas gracias de antemano."
+            ],
+            [
+              "un cordial saludo",
+              "kind regards",
+              "formula",
+              "/uŋ koɾˈðjal saˈluðo/",
+              "Un cordial saludo, Olena Koval."
+            ],
+            [
+              "atentamente",
+              "yours sincerely / faithfully",
+              "adverb",
+              "/atentaˈmente/",
+              "Atentamente, el equipo de secretaría."
+            ],
+            [
+              "quedar (con alguien)",
+              "to meet up (with someone)",
+              "verb",
+              "/keˈðaɾ/",
+              "¿Quedamos luego en la Plaza Mayor?"
+            ],
+            [
+              "un abrazo",
+              "a hug / warm regards (friendly)",
+              "formula",
+              "/un aˈβɾaθo/",
+              "¡Nos vemos el sábado! Un abrazo."
+            ],
+            [
+              "un beso",
+              "a kiss / love (close friends)",
+              "formula",
+              "/um ˈbeso/",
+              "Cuídate mucho, ¡un beso grande!"
+            ],
+            [
+              "¡hablamos!",
+              "talk soon! / speak soon!",
+              "exclamation",
+              "/aˈβlamos/",
+              "Ahora entro a clase, ¡luego hablamos!"
+            ],
+            [
+              "la arroba (@)",
+              "the @ symbol",
+              "noun (f.)",
+              "/aˈroβa/",
+              "Mi correo es test arroba example punto com."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Two Very Different Uses of 'quedar'!",
+        "body": "Keep them distinct: <code>¿Quedamos luego?</code> = 'Shall we meet up later?' (casual), whereas <code>Quedo a la espera de su respuesta</code> = 'I remain awaiting your reply' (formal email)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: In University City Salamanca — Polishing a Formal Email & Planning on WhatsApp",
+      "notes": [
+        "Sofía is studying in Salamanca and asks her Spanish friend Diego to proofread a formal email to the university office before they head out for tapas in the Plaza Mayor."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sofía",
+          "target": "Oye, Diego, ¿me puedes echar un vistazo a este correo formal antes de enviarlo a la Universidad de Salamanca?",
+          "translation": "Hey Diego, could you take a quick look at this formal email before I send it to the University of Salamanca?",
+          "note": "Everyday idiom <code>echar un vistazo</code> ('to take a quick look')."
+        },
+        {
+          "speaker": "Diego",
+          "target": "¡Claro! A ver… «Estimada Sra. Martín: Le escribo para solicitar información sobre los cursos de verano.» Muy bien, y con dos puntos, perfecto.",
+          "translation": "Sure! Let's see… 'Dear Ms Martín: I am writing to request information about the summer courses.' Very good—and with a colon, perfect.",
+          "note": "Diego immediately checks for the proper Spanish colon after the greeting!"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Mira el segundo párrafo: «Adjunto le envío mi formulario de inscripción en PDF. Quedo a la espera de su respuesta.» ¿Suena natural?",
+          "translation": "Look at the second paragraph: 'Attached I am sending you my registration form in PDF. I look forward to your reply.' Does it sound natural?",
+          "note": "Spotless formal A2–B1 email phrasing."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Suena genial. Solo añade «Muchas gracias de antemano» y cierra con «Un cordial saludo,» antes de tu nombre.",
+          "translation": "It sounds great. Just add 'Thank you very much in advance' and close with 'Un cordial saludo,' before your name.",
+          "note": "Classic formal combo: <code>Muchas gracias de antemano</code> + <code>Un cordial saludo,</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Hecho. Lo mando ahora a test@example.com… ¡Enviado!",
+          "translation": "Done. Sending it now to test@example.com… Sent!",
+          "note": "Placeholder email address."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Oye, me acaba de escribir Marta por WhatsApp: «¡Hola chicos! ¿Qué tal? ¿Quedamos luego a las ocho en la Plaza Mayor?»",
+          "translation": "Hey, Marta just messaged me on WhatsApp: 'Hi guys! How's it going? Shall we meet up later at eight in the Plaza Mayor?'",
+          "note": "Sharp contrast with warm, casual WhatsApp register."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Qué bien! Dile que sí, que llevamos todo el día estudiando y nos merecemos unas tapas.",
+          "translation": "Awesome! Tell her yes—we've been studying all day and we deserve some tapas.",
+          "note": "<code>llevamos todo el día estudiando</code> — natural duration phrasing."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Le pongo: «¡Vale, perfecto! A las ocho debajo del reloj. ¡Un abrazo y luego hablamos!»",
+          "translation": "I'll text her: 'Great, sounds good! At eight under the clock. Hugs and talk soon!'",
+          "note": "In Salamanca, meeting 'under the clock' (<code>debajo del reloj</code>) in the Plaza Mayor is the city's classic meetup spot."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Salamanca — The Historic Home of Spanish",
+        "body": "Founded in 1218, the University of Salamanca is Spain's oldest university and a world-famous hub for Spanish learners. Every evening, students gather in the golden-sandstone <code>Plaza Mayor</code>—traditionally right <code>debajo del reloj</code> (under the clock)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "Estimado/a Sr./Sra.",
+      "Le escribo para…",
+      "solicitar información",
+      "Adjunto le envío",
+      "Quedo a la espera",
+      "Un cordial saludo",
+      "de antemano",
+      "el asunto",
+      "¡Hola! ¿Qué tal?",
+      "¿Quedamos luego?",
+      "Un abrazo",
+      "¡Hablamos!"
+    ],
+    "gaps": [
+      {
+        "prompt": "___ Sra. Delgado: le escribo para consultar el horario de clases. (Dear, fem.)",
+        "solution": "Estimada",
+        "accepted": [
+          "Estimada"
+        ],
+        "hint": "Formal greeting agreeing with feminine <code>Sra.</code>.",
+        "explanation": "Before <code>Sra.</code>, use the feminine form: <code>Estimada Sra. Delgado:</code>."
+      },
+      {
+        "prompt": "Le escribo ___ información sobre el alquiler de la habitación. (to request)",
+        "solution": "para solicitar",
+        "accepted": [
+          "para solicitar"
+        ],
+        "hint": "Purpose preposition <code>para</code> + formal verb for 'to request'.",
+        "explanation": "Standard formal opening: <code>Le escribo para solicitar información…</code>"
+      },
+      {
+        "prompt": "___ le envío el archivo con mi currículum actualizado. (Attached)",
+        "solution": "Adjunto",
+        "accepted": [
+          "Adjunto"
+        ],
+        "hint": "Key formal word at the start of the sentence when attaching a file.",
+        "explanation": "<code>Adjunto le envío…</code> = 'Attached I am sending you…'."
+      },
+      {
+        "prompt": "¡Hola, Marcos! ¿___ luego para cenar en el centro? (quedar, nosotros)",
+        "solution": "Quedamos",
+        "accepted": [
+          "Quedamos"
+        ],
+        "hint": "1st-person plural Present Tense of <code>quedar</code> ('to meet up').",
+        "explanation": "<code>¿Quedamos luego…?</code> is the most natural Spanish way to suggest meeting up."
+      },
+      {
+        "prompt": "Muchas gracias de antemano. Quedo a la ___ de su respuesta.",
+        "solution": "espera",
+        "accepted": [
+          "espera"
+        ],
+        "hint": "Noun in the fixed formal phrase 'I await / look forward to'.",
+        "explanation": "Formal closing line: <code>Quedo a la espera de su respuesta.</code>"
+      },
+      {
+        "prompt": "Un ___, / María Torres (formal sign-off)",
+        "solution": "cordial saludo",
+        "accepted": [
+          "cordial saludo"
+        ],
+        "hint": "Two words after <code>Un</code> in a polite formal sign-off.",
+        "explanation": "<code>Un cordial saludo,</code> is Spain's go-to formal email closing."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Dear Mr. García: I am writing to request information about the course.",
+        "solution": "Estimado Sr. García: le escribo para solicitar información sobre el curso.",
+        "accepted": [
+          "Estimado Sr. García: le escribo para solicitar información sobre el curso.",
+          "Estimado Sr. García: Le escribo para solicitar información sobre el curso."
+        ],
+        "hint": "<code>Estimado Sr. García:</code> (with a colon!) + <code>le escribo para solicitar información sobre el curso</code>.",
+        "explanation": "<code>Estimado Sr. García: le escribo para solicitar información sobre el curso.</code>"
+      },
+      {
+        "prompt": "Attached I am sending you my CV in PDF format.",
+        "solution": "Adjunto le envío mi currículum en formato PDF.",
+        "accepted": [
+          "Adjunto le envío mi currículum en formato PDF.",
+          "Adjunto le envío mi CV en formato PDF."
+        ],
+        "hint": "<code>Adjunto le envío</code> + <code>mi currículum en formato PDF</code>.",
+        "explanation": "<code>Adjunto le envío mi currículum en formato PDF.</code>"
+      },
+      {
+        "prompt": "I look forward to your reply. Kind regards.",
+        "solution": "Quedo a la espera de su respuesta. Un cordial saludo.",
+        "accepted": [
+          "Quedo a la espera de su respuesta. Un cordial saludo."
+        ],
+        "hint": "Two golden formal email closing phrases.",
+        "explanation": "<code>Quedo a la espera de su respuesta. Un cordial saludo.</code>"
+      },
+      {
+        "prompt": "Hi Ana! How's it going? Shall we meet up later for a coffee?",
+        "solution": "¡Hola, Ana! ¿Qué tal? ¿Quedamos luego para tomar un café?",
+        "accepted": [
+          "¡Hola, Ana! ¿Qué tal? ¿Quedamos luego para tomar un café?"
+        ],
+        "hint": "Friendly greeting + <code>¿Quedamos luego para tomar un café?</code>.",
+        "explanation": "<code>¡Hola, Ana! ¿Qué tal? ¿Quedamos luego para tomar un café?</code>"
+      },
+      {
+        "prompt": "Let me know when you arrive in Salamanca. Hugs!",
+        "solution": "Avísame cuando llegues a Salamanca. ¡Un abrazo!",
+        "accepted": [
+          "Avísame cuando llegues a Salamanca. ¡Un abrazo!",
+          "Avísame cuando llegues a Salamanca. Un abrazo."
+        ],
+        "hint": "<code>Avísame cuando llegues a Salamanca.</code> + <code>¡Un abrazo!</code>.",
+        "explanation": "<code>Avísame cuando llegues a Salamanca. ¡Un abrazo!</code>"
+      },
+      {
+        "prompt": "I can't go today, talk tomorrow afternoon!",
+        "solution": "No puedo ir hoy, ¡hablamos mañana por la tarde!",
+        "accepted": [
+          "No puedo ir hoy, ¡hablamos mañana por la tarde!",
+          "Hoy no puedo ir, ¡hablamos mañana por la tarde!"
+        ],
+        "hint": "Use casual <code>¡hablamos mañana por la tarde!</code>.",
+        "explanation": "<code>No puedo ir hoy, ¡hablamos mañana por la tarde!</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Formal Email (usted)",
+      "items": [
+        {
+          "term": "Estimado Sr. / Estimada Sra. / Estimados señores:",
+          "meaning": "Dear Mr. / Ms. / Sir or Madam (always a colon!)"
+        },
+        {
+          "term": "Le escribo para solicitar información sobre…",
+          "meaning": "I am writing to request information about…"
+        },
+        {
+          "term": "Adjunto le envío el archivo / el currículum.",
+          "meaning": "Attached I am sending you the file / CV."
+        },
+        {
+          "term": "Muchas gracias de antemano.",
+          "meaning": "Thank you very much in advance."
+        },
+        {
+          "term": "Quedo a la espera de su respuesta.",
+          "meaning": "I look forward to your reply."
+        },
+        {
+          "term": "Un cordial saludo, / Atentamente,",
+          "meaning": "Kind regards, / Yours sincerely, (comma before signature!)"
+        }
+      ]
+    },
+    {
+      "title": "Friendly WhatsApp (tú) & Useful Details",
+      "items": [
+        {
+          "term": "¡Hola! ¿Qué tal? / ¿Cómo estás?",
+          "meaning": "Hi! How's it going?"
+        },
+        {
+          "term": "¿Quedamos luego / esta tarde?",
+          "meaning": "Shall we meet up later / this afternoon?"
+        },
+        {
+          "term": "¡Vale, genial! / ¡Avísame!",
+          "meaning": "Great, awesome! / Let me know!"
+        },
+        {
+          "term": "¡Hablamos! / ¡Nos vemos!",
+          "meaning": "Talk soon! / See you!"
+        },
+        {
+          "term": "Un abrazo / Un beso,",
+          "meaning": "Hugs / Love (friendly, everyday in Spain)"
+        },
+        {
+          "term": "el asunto · la arroba (@) · punto (.)",
+          "meaning": "subject line · @ symbol · dot in an address"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which punctuation mark goes right after a formal Spanish email greeting like 'Estimado Sr. Vega'?",
+      "options": [
+        "Comma (,)",
+        "Period (.)",
+        "Colon (:)",
+        "Semicolon (;)"
+      ],
+      "answer": 2,
+      "why": "Under Spanish (RAE) rules, letter and email greetings ALWAYS end with a colon: <code>Estimado Sr. Vega:</code>."
+    },
+    {
+      "prompt": "Choose the email that does NOT mix formal and informal registers:",
+      "options": [
+        "Estimado Sr. Ruiz: te escribo para solicitar tu respuesta. Un beso,",
+        "Estimado Sr. Ruiz: le escribo para solicitar información. Quedo a la espera de su respuesta. Un cordial saludo,",
+        "¡Hola, Sr. Ruiz! Le adjunto tu currículum. ¡Hablamos!",
+        "Estimada Sra. Paz: ¿quedamos luego? Atentamente,"
+      ],
+      "answer": 1,
+      "why": "Option B stays consistently in <code>usted</code> from start to finish: <code>Estimado</code>, <code>le</code>, <code>su</code>, <code>Un cordial saludo</code>."
+    },
+    {
+      "prompt": "How do you read the email address 'test@example.com' aloud in Spanish?",
+      "options": [
+        "test arroba example punto com",
+        "test correo example coma com",
+        "test asunto example guion com",
+        "test adjunto example punto com"
+      ],
+      "answer": 0,
+      "why": "The <code>@</code> sign is <code>arroba</code> and the dot is <code>punto</code>."
+    },
+    {
+      "prompt": "What does '¿Quedamos luego a las siete en la Plaza Mayor?' mean in a friend's WhatsApp message?",
+      "options": [
+        "Are you staying at work until seven?",
+        "Are you waiting for my official reply at seven?",
+        "Where are you staying near Plaza Mayor?",
+        "Shall we meet up later at seven in Plaza Mayor?"
+      ],
+      "answer": 3,
+      "why": "In everyday Spain Spanish, <code>quedar</code> means 'to arrange to meet up'."
+    },
+    {
+      "prompt": "Which sentence is best for telling a formal email recipient that you attached a file?",
+      "options": [
+        "Aquí va una cosa, mírala.",
+        "Te mando el tema por WhatsApp.",
+        "Adjunto le envío el documento solicitado.",
+        "Quedo a la espera del archivo."
+      ],
+      "answer": 2,
+      "why": "<code>Adjunto le envío…</code> is the standard formal way to reference an attachment."
+    },
+    {
+      "prompt": "Which sign-off is great for a friendly WhatsApp chat, yet INAPPROPRIATE for a first formal email to a company director?",
+      "options": [
+        "Un cordial saludo,",
+        "Un beso grande, ¡hablamos!",
+        "Atentamente,",
+        "Reciba un cordial saludo,"
+      ],
+      "answer": 1,
+      "why": "<code>Un beso grande, ¡hablamos!</code> is strictly casual; use <code>Un cordial saludo</code> or <code>Atentamente</code> in formal emails."
+    }
+  ],
+  "mission": {
+    "title": "Two Messages in Salamanca: Formal Email & Friendly WhatsApp",
+    "prompt": "<p>Practise switching registers cleanly by writing two short messages about the same event (your trip for a Spanish course in Salamanca):</p><ol><li><strong>Formal email (5–6 sentences, <code>usted</code>):</strong> write to the school office at <code>test@example.com</code>. Include a subject line (<code>Asunto</code>), a greeting with a colon (<code>Estimados señores:</code>), purpose (<code>Le/Les escribo para solicitar información…</code>), an attachment mention (<code>Adjunto les envío…</code>), and close with <code>Quedo a la espera de su respuesta</code> and <code>Un cordial saludo,</code>.</li><li><strong>WhatsApp message to a friend (4–5 sentences, <code>tú</code>):</strong> share that you are going to Salamanca, suggest meeting up (<code>¿Quedamos luego / el sábado?</code>), and sign off with <code>Un abrazo / Un beso / ¡Hablamos!</code>.</li></ol>",
+    "criteria": [
+      "Formal email stays strictly in usted register (no mixing with tú/te/tu) and uses a Spanish colon after the greeting.",
+      "Includes at least 3 formal formulas (solicitar información, adjunto le/les envío, quedo a la espera, un cordial saludo).",
+      "WhatsApp message uses lively informal phrasing (¡Hola! ¿Qué tal?, ¿Quedamos…?, Un abrazo / ¡Hablamos!).",
+      "Both texts are clear, well-structured, and accurately punctuated with Spanish accents and inverted question/exclamation marks."
+    ]
+  }
+}

@@ -1,0 +1,658 @@
+{
+  "place": "Sevilla, España",
+  "heroImage": "/images/cities/sevilla.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 55,
+  "objectives": [
+    "Check into a Spanish hotel smoothly using core A1 phrases: <code>Tengo una reserva a nombre de…</code>, <code>habitación doble / individual</code>, and <code>desayuno incluido</code>.",
+    "Distinguish <code>ser</code> vs. <code>estar</code> naturally in hotel conversations: schedules & room types (<code>El desayuno es a las ocho</code>) vs. location & status (<code>La habitación está en la segunda planta</code>).",
+    "Confirm breakfast hours, floor number, lift location (<code>ascensor</code>), and room key or keycard (<code>la llave / la tarjeta</code>).",
+    "Count floors the Spanish way (<code>planta baja → primera planta</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "SER vs. ESTAR at the Hotel: Schedules, Room Types & Locations",
+      "notes": [
+        "At a hotel reception desk, you constantly switch between Spanish's two verbs for 'to be'—<code>ser</code> and <code>estar</code>. At CEFR A1, one clear rule keeps you 100% accurate:",
+        "Use <code>ser</code> for: 1) event times and schedules (<code>¿A qué hora es el desayuno? — Es de siete a diez</code>); 2) permanent characteristics and room type (<code>La habitación es doble y muy luminosa</code>).",
+        "Use <code>estar</code> for: 1) physical location of anything (<code>El ascensor está a la izquierda</code>, <code>Tu habitación está en la tercera planta</code>); 2) current status/condition (<code>El desayuno está incluido</code>, <code>La habitación está libre</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "SER (type / schedule)",
+            "ESTAR (location / status)",
+            "IPA (es-ES)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "soy",
+              "estoy",
+              "/ˈsoj/ · /esˈtoj/"
+            ],
+            [
+              "tú",
+              "eres",
+              "estás",
+              "/ˈeɾes/ · /esˈtas/"
+            ],
+            [
+              "él / ella / usted",
+              "es",
+              "está",
+              "/ˈes/ · /esˈta/"
+            ],
+            [
+              "nosotros / nosotras",
+              "somos",
+              "estamos",
+              "/ˈsomos/ · /esˈtamos/"
+            ],
+            [
+              "vosotros / vosotras",
+              "sois",
+              "estáis",
+              "/ˈsojs/ · /esˈtajs/"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "son",
+              "están",
+              "/ˈson/ · /esˈtan/"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿A qué hora es el desayuno en el hotel? — Es de siete a diez.",
+          "What time is breakfast at the hotel? — It is from seven to ten.",
+          "",
+          "/a ˈke ˈoɾa ˈes el desaˈʝuno en el oˈtel | ˈes ðe ˈsjete a ˈðjeθ/"
+        ],
+        [
+          "Su habitación está en la segunda planta, número 204.",
+          "Your room is on the second floor (two levels up), room 204.",
+          "",
+          "/su aβitaˈθjon esˈta en la seˈɣunda ˈplanta ˈnumeɾo ðosˈθjentos ˈkwatɾo/"
+        ],
+        [
+          "El desayuno está incluido en el precio de la reserva.",
+          "Breakfast is included in the reservation price.",
+          "",
+          "/el desaˈʝuno esˈta iŋkluˈiðo en el ˈpɾeθjo ðe la reˈseɾβa/"
+        ],
+        [
+          "¿Tienen una habitación doble libre para esta noche?",
+          "Do you have a free double room for tonight?",
+          "",
+          "/ˈtjenen ˈuna aβitaˈθjon ˈdoβle ˈliβɾe ˈpaɾa ˈesta ˈnotʃe/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Watch Out for Spanish Floor Numbering: «Planta baja»!",
+        "body": "In Spain, the street-level ground floor is <code>la planta baja</code> (lift button <code>PB</code> or <code>0</code>). That means <code>la primera planta</code> (button <code>1</code>) is one flight up from the street, and <code>la segunda planta</code> (button <code>2</code>) is two flights up!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-hotel-reception.webp",
+        "caption": "At hotel reception in Seville: confirming your booking and getting your room key.",
+        "altText": "Illustration for hotel check-in in Seville"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Checking Into a Hotel in Seville: Ready-Made Reception Phrases",
+      "notes": [
+        "Your number-one opening line at any reception desk is: <code>Buenos días, tengo una reserva a nombre de…</code> ('Good morning, I have a reservation under the name…'). Staff will always ask for your ID or passport (<code>DNI o pasaporte</code>)—Spanish law requires every hotel to register all guests.",
+        "Know the main room types: <code>habitación individual</code> (single room), <code>habitación doble</code> (double room—specify <code>con cama de matrimonio</code> for one large bed or <code>con dos camas</code> for twin beds), and <code>con baño privado</code> (with private bathroom).",
+        "Walking in without a booking? Ask: <code>¿Tienen una habitación libre para dos noches?</code> ('Do you have a room available for two nights?'). And always check breakfast: <code>¿El desayuno está incluido?</code> ('Is breakfast included?').",
+        "Finally, the receptionist hands you a physical key (<code>la llave</code>) or electronic keycard (<code>la tarjeta de la habitación</code>) and points you to the lift (<code>el ascensor</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Reception Goal",
+            "Ready-Made A1 Phrase (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Confirm booking",
+              "Tengo una reserva a nombre de Kovalenko.",
+              "I have a reservation under Kovalenko."
+            ],
+            [
+              "Check availability",
+              "¿Tienen una habitación doble libre?",
+              "Do you have a double room available?"
+            ],
+            [
+              "Ask about breakfast",
+              "¿El desayuno está incluido? ¿A qué hora es?",
+              "Is breakfast included? What time is it?"
+            ],
+            [
+              "Ask for a spare key",
+              "¿Puedo tener otra llave, por favor?",
+              "Can I have another key, please?"
+            ],
+            [
+              "Find the lift",
+              "Perdone, ¿dónde está el ascensor?",
+              "Excuse me, where is the lift / elevator?"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Tengo una reserva para tres noches a nombre de Natalia Bondar.",
+          "I have a reservation for three nights under Natalia Bondar.",
+          "",
+          "/ˈteŋɡo ˈuna reˈseɾβa ˈpaɾa ˈtɾes ˈnotʃes a ˈnombɾe ðe naˈtalja ˈbondaɾ/"
+        ],
+        [
+          "Quiero una habitación individual con baño privado.",
+          "I want a single room with a private bathroom.",
+          "",
+          "/ˈkjeɾo ˈuna aβitaˈθjon indiβiˈðwal kom ˈbaɲo pɾiˈβaðo/"
+        ],
+        [
+          "El ascensor está al fondo de la recepción, a la derecha.",
+          "The lift is at the back of reception, on the right.",
+          "",
+          "/el asθenˈsoɾ esˈta al ˈfondo ðe la reθepˈθjon a la ðeˈɾetʃa/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Silent «h» in «hotel» and «habitación»",
+        "body": "In Spanish, the letter <code>h</code> is NEVER pronounced! Say <code>hotel</code> as /oˈtel/ and <code>habitación</code> as /aβitaˈθjon/ with zero initial breath."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Words for Hotel Booking & Check-In",
+      "notes": [
+        "Learn these 15 core hotel words with their articles—they equip you to check into any hotel across Spain.",
+        "Notice the Spain Spanish interdental <code>/θ/</code> in <code>recepción</code>, <code>habitación</code>, and <code>ascensor</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el hotel",
+              "hotel",
+              "noun (m.)",
+              "/el oˈtel/",
+              "El hotel está en el centro de Sevilla."
+            ],
+            [
+              "la recepción",
+              "reception / front desk",
+              "noun (f.)",
+              "/la reθepˈθjon/",
+              "La recepción está abierta todo el día."
+            ],
+            [
+              "la reserva",
+              "reservation / booking",
+              "noun (f.)",
+              "/la reˈseɾβa/",
+              "Tengo una reserva para dos noches."
+            ],
+            [
+              "la habitación",
+              "room",
+              "noun (f.)",
+              "/la aβitaˈθjon/",
+              "Mi habitación es muy tranquila."
+            ],
+            [
+              "doble",
+              "double",
+              "adj.",
+              "/ˈdoβle/",
+              "Queremos una habitación doble."
+            ],
+            [
+              "individual",
+              "single",
+              "adj.",
+              "/indiβiˈðwal/",
+              "Necesito una habitación individual."
+            ],
+            [
+              "la noche",
+              "night",
+              "noun (f.)",
+              "/la ˈnotʃe/",
+              "Es una reserva para tres noches."
+            ],
+            [
+              "el desayuno",
+              "breakfast",
+              "noun (m.)",
+              "/el desaˈʝuno/",
+              "¿A qué hora es el desayuno?"
+            ],
+            [
+              "incluido",
+              "included",
+              "adj.",
+              "/iŋkluˈiðo/",
+              "El desayuno está incluido."
+            ],
+            [
+              "la llave",
+              "key",
+              "noun (f.)",
+              "/la ˈʎaβe/",
+              "Aquí tiene la llave de su habitación."
+            ],
+            [
+              "la planta",
+              "floor / storey",
+              "noun (f.)",
+              "/la ˈplanta/",
+              "Nuestra habitación está en la primera planta."
+            ],
+            [
+              "el ascensor",
+              "lift / elevator",
+              "noun (m.)",
+              "/el asθenˈsoɾ/",
+              "¿Dónde está el ascensor?"
+            ],
+            [
+              "el nombre",
+              "name",
+              "noun (m.)",
+              "/el ˈnombɾe/",
+              "Tengo una reserva a nombre de Marta."
+            ],
+            [
+              "el baño",
+              "bathroom",
+              "noun (m.)",
+              "/el ˈbaɲo/",
+              "La habitación tiene baño privado."
+            ],
+            [
+              "libre",
+              "free / available",
+              "adj.",
+              "/ˈliβɾe/",
+              "¿Tiene una habitación libre hoy?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Fixed Booking Phrase: «a nombre de»",
+        "body": "For hotel or restaurant reservations, always use the fixed preposition pattern <code>a nombre de + name</code>: <code>Tengo una reserva a nombre de Olena</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Checking Into a Boutique Hotel in Barrio de Santa Cruz (Seville)",
+      "notes": [
+        "Maksym arrives in sunny Seville and checks in at the front desk of a boutique hotel in the historic old town."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Buenas tardes! Bienvenido al Hotel Santa Cruz. ¿En qué puedo ayudarle?",
+          "translation": "Good afternoon! Welcome to Hotel Santa Cruz. How can I help you?",
+          "note": "Classic Spanish hotel greeting: <code>¿En qué puedo ayudarle?</code>"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Buenas tardes. Tengo una reserva a nombre de Maksym Petrenko para tres noches.",
+          "translation": "Good afternoon. I have a reservation under Maksym Petrenko for three nights.",
+          "note": "<code>Tengo una reserva a nombre de… para tres noches.</code>"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Un momento… Sí, aquí está su reserva: una habitación doble con baño privado. ¿Su pasaporte, por favor?",
+          "translation": "One moment… Yes, here is your reservation: a double room with private bathroom. Your passport, please?",
+          "note": "Passport registration is mandatory in Spanish hotels."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Aquí tiene. Perdone, ¿mi amigo también puede reservar una habitación individual libre para esta noche?",
+          "translation": "Here you go. Excuse me, can my friend also book an available single room for tonight?",
+          "note": "Combining <code>habitación individual</code> + <code>libre</code>."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Sí, hoy tenemos una habitación individual libre en la misma planta.",
+          "translation": "Yes, today we have a single room available on the same floor.",
+          "note": "<code>en la misma planta</code> — 'on the same floor'."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡Genial! ¿El desayuno está incluido en el precio? ¿Y a qué hora es el desayuno?",
+          "translation": "Great! Is breakfast included in the price? And what time is breakfast?",
+          "note": "<code>está incluido</code> (status → <code>estar</code>) vs. <code>es el desayuno</code> (schedule → <code>ser</code>)!"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Sí, el desayuno está incluido. Es de siete y media a diez y media en la planta baja, junto a la recepción.",
+          "translation": "Yes, breakfast is included. It is from seven thirty to ten thirty on the ground floor, next to reception.",
+          "note": "<code>en la planta baja</code> — street/ground level."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Perfecto. ¿Dónde está el ascensor?",
+          "translation": "Perfect. Where is the lift?",
+          "note": "Location always uses <code>estar</code>."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "El ascensor está a la izquierda. Aquí tiene la llave y la tarjeta de la habitación 205, en la segunda planta. ¡Que disfrute de Sevilla!",
+          "translation": "The lift is on the left. Here are the key and keycard for room 205, on the second floor (button 2). Enjoy Seville!",
+          "note": "<code>la llave y la tarjeta</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Andalusian Patios in Seville's Boutique Hotels",
+        "body": "Many hotels in Seville's historic <code>Barrio de Santa Cruz</code> occupy traditional courtyard houses built around a cool inner <code>patio</code>—complete with fountains, ceramic tiles (<code>azulejos</code>), and orange trees. Hotel <code>desayuno</code> is often served right in the patio with classic Andalusian toasted bread, olive oil, and grated tomato (<code>tostada con tomate y aceite</code>)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el hotel",
+      "la recepción",
+      "la reserva",
+      "la habitación",
+      "doble",
+      "individual",
+      "la noche",
+      "el desayuno",
+      "incluido",
+      "la llave",
+      "la planta",
+      "el ascensor"
+    ],
+    "gaps": [
+      {
+        "prompt": "Buenos días, tengo una ___ a nombre de Elena Morales. (reservation)",
+        "solution": "reserva",
+        "accepted": [
+          "reserva"
+        ],
+        "hint": "A hotel booking in Spanish is <code>la reserva</code>.",
+        "explanation": "Standard check-in opener: <code>Tengo una reserva a nombre de…</code>"
+      },
+      {
+        "prompt": "¿A qué hora ___ el desayuno en este hotel? (ser / estar)",
+        "solution": "es",
+        "accepted": [
+          "es"
+        ],
+        "hint": "Use <code>ser</code> for event times and schedules.",
+        "explanation": "Schedules always take <code>ser</code>: <code>¿A qué hora es el desayuno?</code>"
+      },
+      {
+        "prompt": "Su habitación ___ en la segunda planta, junto al ascensor. (ser / estar)",
+        "solution": "está",
+        "accepted": [
+          "está"
+        ],
+        "hint": "Always use <code>estar</code> for physical locations.",
+        "explanation": "Room location uses <code>estar</code>: <code>está en la segunda planta</code>."
+      },
+      {
+        "prompt": "El desayuno está ___ en el precio de la habitación doble. (included)",
+        "solution": "incluido",
+        "accepted": [
+          "incluido"
+        ],
+        "hint": "Masculine singular adjective agreeing with <code>el desayuno</code>.",
+        "explanation": "<code>El desayuno está incluido</code> — breakfast is included in the rate."
+      },
+      {
+        "prompt": "Aquí tiene la ___ de su habitación, número 108. (key)",
+        "solution": "llave",
+        "accepted": [
+          "llave"
+        ],
+        "hint": "Room key in Spanish is <code>la llave</code> (feminine).",
+        "explanation": "<code>la llave de la habitación</code> means the room key."
+      },
+      {
+        "prompt": "Perdone, ¿tienen una habitación ___ libre para dos noches? (single)",
+        "solution": "individual",
+        "accepted": [
+          "individual"
+        ],
+        "hint": "A single room is <code>habitación individual</code>.",
+        "explanation": "Two core room types: <code>habitación doble</code> (double) and <code>habitación individual</code> (single)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I have a reservation under the name Anna.",
+        "solution": "Tengo una reserva a nombre de Anna.",
+        "accepted": [
+          "Tengo una reserva a nombre de Anna.",
+          "Tengo una reserva a nombre de Ana."
+        ],
+        "hint": "<code>Tengo una reserva</code> + <code>a nombre de Anna</code>.",
+        "explanation": "Fixed hotel phrase: <code>a nombre de…</code>"
+      },
+      {
+        "prompt": "What time is breakfast?",
+        "solution": "¿A qué hora es el desayuno?",
+        "accepted": [
+          "¿A qué hora es el desayuno?"
+        ],
+        "hint": "<code>¿A qué hora es</code> + <code>el desayuno?</code>",
+        "explanation": "Use <code>es</code> (from <code>ser</code>) for scheduled times."
+      },
+      {
+        "prompt": "Is breakfast included in the price?",
+        "solution": "¿El desayuno está incluido en el precio?",
+        "accepted": [
+          "¿El desayuno está incluido en el precio?",
+          "¿Está incluido el desayuno en el precio?"
+        ],
+        "hint": "<code>¿El desayuno está incluido</code> + <code>en el precio?</code>",
+        "explanation": "<code>está incluido</code> describes a rate condition/status."
+      },
+      {
+        "prompt": "Where is the lift / elevator?",
+        "solution": "¿Dónde está el ascensor?",
+        "accepted": [
+          "¿Dónde está el ascensor?"
+        ],
+        "hint": "<code>¿Dónde está</code> + <code>el ascensor?</code>",
+        "explanation": "Always ask for locations with <code>¿Dónde está…?</code>"
+      },
+      {
+        "prompt": "We want a double room for two nights.",
+        "solution": "Queremos una habitación doble para dos noches.",
+        "accepted": [
+          "Queremos una habitación doble para dos noches.",
+          "Nosotros queremos una habitación doble para dos noches."
+        ],
+        "hint": "<code>Queremos</code> + <code>una habitación doble</code> + <code>para dos noches</code>.",
+        "explanation": "Use <code>para</code> for the number of nights: <code>para dos noches</code>."
+      },
+      {
+        "prompt": "Our room is on the first floor (planta 1).",
+        "solution": "Nuestra habitación está en la primera planta.",
+        "accepted": [
+          "Nuestra habitación está en la primera planta."
+        ],
+        "hint": "<code>Nuestra habitación está</code> + <code>en la primera planta</code>.",
+        "explanation": "Room location takes <code>está</code> + <code>en la primera planta</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "SER vs. ESTAR & Core Reception Phrases",
+      "items": [
+        {
+          "term": "Tengo una reserva a nombre de…",
+          "meaning": "I have a reservation under the name…"
+        },
+        {
+          "term": "¿A qué hora es el desayuno? (SER)",
+          "meaning": "What time is breakfast? (event schedule)"
+        },
+        {
+          "term": "La habitación está en la segunda planta (ESTAR)",
+          "meaning": "The room is on the second floor (location)"
+        },
+        {
+          "term": "El desayuno está incluido (ESTAR)",
+          "meaning": "Breakfast is included (status)"
+        },
+        {
+          "term": "la planta baja (PB / 0)",
+          "meaning": "ground floor at street level in Spain"
+        },
+        {
+          "term": "¿Tienen una habitación libre?",
+          "meaning": "Do you have a room available?"
+        }
+      ]
+    },
+    {
+      "title": "Hotel Check-In Vocabulary",
+      "items": [
+        {
+          "term": "el hotel · la recepción · la reserva",
+          "meaning": "hotel · reception · reservation"
+        },
+        {
+          "term": "habitación doble / individual",
+          "meaning": "double / single room"
+        },
+        {
+          "term": "el baño privado · el ascensor",
+          "meaning": "private bathroom · lift"
+        },
+        {
+          "term": "la llave · la tarjeta",
+          "meaning": "key · keycard"
+        },
+        {
+          "term": "el desayuno · la noche",
+          "meaning": "breakfast · night"
+        },
+        {
+          "term": "el nombre · libre · incluido",
+          "meaning": "name · free/available · included"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "How do you correctly ask 'What time is breakfast?' at reception?",
+      "options": [
+        "¿A qué hora está el desayuno?",
+        "¿A qué hora es el desayuno?",
+        "¿Dónde es el desayuno?",
+        "¿Cuánto tarda el desayuno?"
+      ],
+      "answer": 1,
+      "why": "Always use <code>ser</code> for event times and schedules: <code>¿A qué hora es el desayuno?</code>"
+    },
+    {
+      "prompt": "Which lift button takes you to the street-level reception floor in Spain?",
+      "options": [
+        "La primera planta (1)",
+        "La segunda planta (2)",
+        "La planta baja (PB / 0)",
+        "La tercera planta (3)"
+      ],
+      "answer": 2,
+      "why": "The street-level floor in Spain is <code>la planta baja</code> (button <code>PB</code> or <code>0</code>)."
+    },
+    {
+      "prompt": "Choose the grammatically correct sentence for the lift's location:",
+      "options": [
+        "El ascensor es a la derecha.",
+        "El ascensor está a la derecha.",
+        "El ascensor son a la derecha.",
+        "El ascensor tiene a la derecha."
+      ],
+      "answer": 1,
+      "why": "Physical location always requires <code>estar</code>: <code>El ascensor está…</code>"
+    },
+    {
+      "prompt": "Fill in the blank: «Tengo una reserva ___ nombre de Carlos Silva.»",
+      "options": [
+        "en",
+        "de",
+        "a",
+        "con"
+      ],
+      "answer": 2,
+      "why": "The fixed reservation phrase is <code>a nombre de…</code> ('under the name of…')."
+    },
+    {
+      "prompt": "How is the first letter of «hotel» and «habitación» pronounced in Spanish?",
+      "options": [
+        "Like English 'h' in 'house'",
+        "Like a strong 'kh' sound",
+        "It is completely silent",
+        "Like a soft 'j' sound"
+      ],
+      "answer": 2,
+      "why": "The letter <code>h</code> is always 100% silent in Spanish: /oˈtel/, /aβitaˈθjon/."
+    },
+    {
+      "prompt": "What does «¿Tiene una habitación individual con baño privado?» mean?",
+      "options": [
+        "Do you have a double room with breakfast?",
+        "Do you have a single room with a private bathroom?",
+        "Where is my room key?",
+        "Which floor is reception on?"
+      ],
+      "answer": 1,
+      "why": "<code>habitación individual</code> is a single room, and <code>con baño privado</code> means with a private bathroom."
+    }
+  ],
+  "mission": {
+    "title": "Checking Into a Hotel in Seville",
+    "prompt": "<p>Write a front-desk check-in dialogue in Seville (6–8 lines):</p><ol><li><strong>Reservation:</strong> greet the receptionist and give your booking (<code>Tengo una reserva a nombre de…</code>), number of nights (<code>para… noches</code>), and room type (<code>doble / individual</code>).</li><li><strong>Breakfast:</strong> ask whether <code>el desayuno está incluido</code> and what time it is served (<code>¿A qué hora es…?</code>).</li><li><strong>Key & floor:</strong> collect <code>la llave / la tarjeta</code>, confirm the floor (<code>la planta</code>), and ask where the lift is (<code>¿Dónde está el ascensor?</code>).</li></ol>",
+    "criteria": [
+      "Accurately distinguishes 'ser' (breakfast time, room type) from 'estar' (location of lift/room, status 'está incluido').",
+      "Uses the fixed phrase 'Tengo una reserva a nombre de…'.",
+      "Includes at least 6 lesson terms (recepción, habitación doble/individual, desayuno, llave, planta, ascensor, baño, libre).",
+      "Maintains polite hotel register (usted, por favor, muchas gracias)."
+    ]
+  }
+}

@@ -1,4 +1,4 @@
--- Run against one database with all four module schemas migrated.
+-- Run against one database with all ten module schemas migrated.
 -- These are review candidates. An operator must verify the source and revision before any repair.
 SET NOCOUNT ON;
 DECLARE @now datetimeoffset = SYSUTCDATETIME();
@@ -130,15 +130,35 @@ WHERE s.UserWordId IS NULL OR s.Version <> l.LatestVersion OR s.State <> e.NextS
 
 SELECT 'Deletion' AS Finding, d.Id AS RequestId, d.OwnerId, m.ModuleName
 FROM [identity].[DataRequests] d
-CROSS JOIN (VALUES ('ai'), ('content')) AS m(ModuleName)
+CROSS JOIN (VALUES ('ai'), ('content'), ('community'), ('notifications'), ('placement'), ('translation')) AS m(ModuleName)
 WHERE d.Type = 'Delete' AND d.Status = 'Completed' AND
     ((m.ModuleName = 'ai' AND NOT EXISTS (SELECT 1 FROM [ai].[ProcessedMessages] p
         JOIN [ai].[DeletionReceipts] r ON r.Id = p.MessageId
         WHERE p.MessageId = d.Id AND p.HandlerName = 'ai.user-deletion.v2'))
     OR (m.ModuleName = 'content' AND NOT EXISTS (SELECT 1 FROM [content].[ProcessedMessages] p
         JOIN [content].[DeletionReceipts] r ON r.Id = p.MessageId
-        WHERE p.MessageId = d.Id AND p.HandlerName = 'content.user-deletion.v2')));
+        WHERE p.MessageId = d.Id AND p.HandlerName = 'content.user-deletion.v2'))
+    OR (m.ModuleName = 'community' AND NOT EXISTS (SELECT 1 FROM [community].[ProcessedMessages] p
+        JOIN [community].[DeletionReceipts] r ON r.Id = p.MessageId
+        WHERE p.MessageId = d.Id AND p.HandlerName = 'community.user-deletion.v1'))
+    OR (m.ModuleName = 'notifications' AND NOT EXISTS (SELECT 1 FROM [notifications].[ProcessedMessages] p
+        JOIN [notifications].[DeletionReceipts] r ON r.Id = p.MessageId
+        WHERE p.MessageId = d.Id AND p.HandlerName = 'notifications.user-deletion.v1'))
+    OR (m.ModuleName = 'placement' AND NOT EXISTS (SELECT 1 FROM [placement].[ProcessedMessages] p
+        JOIN [placement].[DeletionReceipts] r ON r.Id = p.MessageId
+        WHERE p.MessageId = d.Id AND p.HandlerName = 'placement.user-deletion.v1'))
+    OR (m.ModuleName = 'translation' AND NOT EXISTS (SELECT 1 FROM [translation].[ProcessedMessages] p
+        JOIN [translation].[DeletionReceipts] r ON r.Id = p.MessageId
+        WHERE p.MessageId = d.Id AND p.HandlerName = 'translation.user-deletion.v1')));
 
 SELECT 'EmailDelivery' AS Finding, Id AS MessageId, OccurredAtUtc, RetryCount, EmailLeaseUntilUtc
 FROM [identity].[OutboxMessages]
 WHERE ProcessedAtUtc IS NULL AND (Error = 'DeliveryUncertain' OR EmailLeaseUntilUtc <= @now);
+
+SELECT 'NotificationDelivery' AS Finding, Id AS MessageId, OccurredAtUtc, RetryCount, EmailLeaseUntilUtc
+FROM [notifications].[OutboxMessages]
+WHERE ProcessedAtUtc IS NULL AND (Error = 'DeliveryUncertain' OR EmailLeaseUntilUtc <= @now);
+
+SELECT 'TranslationAuditDelivery' AS Finding, Id AS MessageId, OccurredAtUtc, RetryCount
+FROM [translation].[OutboxMessages]
+WHERE ProcessedAtUtc IS NULL AND RetryCount > 0;

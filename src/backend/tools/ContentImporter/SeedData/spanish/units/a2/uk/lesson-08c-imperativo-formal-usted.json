@@ -1,0 +1,779 @@
+{
+  "place": "Burgos, España",
+  "heroImage": "/images/cities/burgos.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Утворювати <strong>ввічливий стверджувальний імператив</strong> (<code>usted / ustedes</code>) за правилом «обміну голосних» від основи <code>yo</code> у Presente (<code>hablo → hable/hablen</code>, <code>como → coma/coman</code>, <code>tengo → tenga/tengan</code>, <code>salgo → salga</code>, <code>digo → diga</code>, <code>pongo → ponga</code>, <code>cojo → coja</code>).",
+    "Безпомилково вживати 5 повністю неправильних форм формального імператива (<code>ir → vaya/vayan</code>, <code>ser → sea/sean</code>, <code>saber → sepa/sepan</code>, <code>dar → dé/den</code>, <code>estar → esté/estén</code>).",
+    "Застосовувати орфографічні зміни <code>-car / -gar / -zar</code> перед <code>-e</code> (<code>buscar → busque</code>, <code>llegar → llegue</code>, <code>empezar → empiece</code>) для збереження правильного звучання.",
+    "Правильно приєднувати займенники в кінці стверджувального <code>usted / ustedes</code> із тильдою (<code>dígame, siéntese, páselo, tráigame, cójala</code>) у готелях, музеях, офісах та ввічливих вказівках."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Ввічливий імператив (usted / ustedes): правило «обміну голосних» та 5 винятків",
+      "notes": [
+        "Щоб звертатися ввічливо на «Ви» до однієї людини (<code>usted</code>) або групи людей (<code>ustedes</code>) у готелі, музеї, банку чи на вулиці, іспанська використовує просту систему <strong>«обміну голосних»</strong> (на базі Presente de Subjuntivo).",
+        "<strong>Алгоритм у 3 кроки:</strong><br>1) Візьміть форму <strong><code>yo</code> у Presente</strong> і відкиньте кінцеве <code>-o</code>: <code>hablo → habl-</code>, <code>como → com-</code>, <code>tengo → teng-</code>, <code>salgo → salg-</code>, <code>digo → dig-</code>, <code>pongo → pong-</code>, <code>cojo → coj-</code> (у <code>coger / recoger</code> буква <code>j</code> зберігається!).<br>2) Поміняйте тематичну голосну на протилежну: <strong>дієслова на <code>-ar</code> беруть <code>-e / -en</code></strong> (<code>hable / hablen</code>), а <strong>дієслова на <code>-er / -ir</code> беруть <code>-a / -an</code></strong> (<code>coma / coman</code>, <code>escriba / escriban</code>)!<br>3) Усі чергування основи <code>yo</code> автоматично переносяться в <code>usted / ustedes</code>: <code>cierro → cierre</code>, <code>vuelvo → vuelva</code>, <code>pido → pida</code>, <code>traigo → traiga</code>.",
+        "<strong>5 повністю неправильних дієслів</strong> (їхня форма <code>yo</code> не закінчується на <code>-o</code>, тому основу просто запам’ятовуємо): <code>ir → vaya / vayan</code>, <code>ser → sea / sean</code>, <code>saber → sepa / sepan</code>, <code>dar → dé (з тильдою!) / den</code>, <code>estar → esté / estén</code>.",
+        "<strong>Орфографічний захист перед <code>-e</code> (тільки для <code>-ar</code>):</strong> щоб зберегти звук кореня, змінюємо букви: <code>-car → -que/-quen</code> (<code>buscar → busque</code>), <code>-gar → -gue/-guen</code> (<code>llegar → llegue</code>, <code>entregar → entregue</code>), <code>-zar → -ce/-cen</code> (<code>empezar → empiece</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Інфінітив (yo Presente)",
+            "usted (Ви — одн.)",
+            "ustedes (Ви — мн.)",
+            "Примітка",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "hablar (hablo)",
+              "hable",
+              "hablen",
+              "-ar → -e / -en",
+              "говоріть"
+            ],
+            [
+              "comer (como)",
+              "coma",
+              "coman",
+              "-er → -a / -an",
+              "їжте"
+            ],
+            [
+              "tener (tengo)",
+              "tenga",
+              "tengan",
+              "від основи yo-go",
+              "майте / візьміть"
+            ],
+            [
+              "salir (salgo)",
+              "salga",
+              "salgan",
+              "від основи yo-go",
+              "виходьте"
+            ],
+            [
+              "decir (digo)",
+              "diga",
+              "digan",
+              "від основи yo-go",
+              "скажіть"
+            ],
+            [
+              "poner (pongo)",
+              "ponga",
+              "pongan",
+              "від основи yo-go",
+              "покладіть / поставте"
+            ],
+            [
+              "coger (cojo)",
+              "coja",
+              "cojan",
+              "g → j перед a!",
+              "візьміть"
+            ],
+            [
+              "traer (traigo)",
+              "traiga",
+              "traigan",
+              "від основи yo",
+              "принесіть"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        },
+        {
+          "headers": [
+            "5 неправильних / -car,-gar,-zar",
+            "usted",
+            "ustedes",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "ir",
+              "vaya",
+              "vayan",
+              "Vaya al mostrador de la derecha.",
+              "Підійдіть до стійки праворуч."
+            ],
+            [
+              "ser",
+              "sea",
+              "sean",
+              "Sean puntuales, por favor.",
+              "Будьте пунктуальні, будь ласка."
+            ],
+            [
+              "saber",
+              "sepa",
+              "sepan",
+              "Sepa que el museo cierra a las ocho.",
+              "Знайте, що музей зачиняється о восьмій."
+            ],
+            [
+              "dar",
+              "dé (тильда!)",
+              "den",
+              "Dé su nombre en la taquilla.",
+              "Назвіть (дайте) своє ім’я в касі."
+            ],
+            [
+              "estar",
+              "esté",
+              "estén",
+              "Esté tranquilo, todo está listo.",
+              "Будьте спокійні, усе готово."
+            ],
+            [
+              "buscar (-car → qu)",
+              "busque",
+              "busquen",
+              "Busque el número de su reserva.",
+              "Знайдіть номер вашого бронювання."
+            ],
+            [
+              "llegar (-gar → gu)",
+              "llegue",
+              "lleguen",
+              "Lleguen diez minutos antes.",
+              "Прийдіть за десять хвилин до початку."
+            ],
+            [
+              "empezar (-zar → c)",
+              "empiece",
+              "empiecen",
+              "Empiece por la primera página.",
+              "Почніть із першої сторінки."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, pasen por esta puerta y enseñen sus entradas en la taquilla.",
+          "Добрий день, проходьте через ці двері й покажіть ваші квитки в касі.",
+          "",
+          "/ˈbwenoz ˈðias ˈpasen poɾ ˈesta ˈpweɾta i enˈseɲen sus enˈtɾaðas en la taˈkiʎa/"
+        ],
+        [
+          "Disculpe, señor, siga recto hasta la plaza y gire a la derecha para ver la catedral.",
+          "Вибачте, сеньйоре, ідіть прямо до площі й поверніть праворуч, щоб побачити собор.",
+          "",
+          "/disˈkulpe seˈɲoɾ ˈsiɣa ˈrekto ˈasta la ˈplaθa i ˈxiɾe a la ðeˈɾetʃa ˈpaɾa ˈβeɾ la kateˈðɾal/"
+        ],
+        [
+          "Por favor, recoja su audioguía en el mostrador y empiece el recorrido por el claustro.",
+          "Будь ласка, заберіть ваш аудіогід на стійці й почніть маршрут із клуатру.",
+          "",
+          "/poɾ faˈβoɾ reˈkoxa su awðjoˈɣia en el mostɾaˈðoɾ i emˈpjeθe el rekoˈriðo poɾ el ˈklawstɾo/"
+        ],
+        [
+          "Tengan paciencia, busquen sus asientos y entreguen el formulario firmado.",
+          "Майте терпіння, знайдіть свої місця й передайте підписаний бланк.",
+          "",
+          "/ˈteŋɡam paˈθjenθja ˈβusken sus aˈsjentos i enˈtɾeɣen el foɾmuˈlaɾjo fiɾˈmaðo/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Чому «dé» пишеться з тильдою, а «den» — ні?",
+        "body": "Односкладове <code>dé</code> (форма <code>usted</code> від <code>dar</code>) отримує діакритичну тильду, щоб відрізнятися на письмі від прийменника <code>de</code> («з / про»). А у множині <code>den</code> плутанини немає, тому тильда не потрібна!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Бургос: ввічливі вказівки на usted та ustedes на вулицях, у соборі та офісах.",
+        "altText": "Іспанська вулиця для практики ввічливого імператива usted і ustedes"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Займенники у стверджувальному usted / ustedes: приєднання в кінці та тильди",
+      "notes": [
+        "У стверджувальному формальному імперативі діє те саме правило, що й у <code>tú / vosotros</code>: <strong>усі займенники (<code>me, lo, la, los, las, se, nos</code>) приклеюються ПІСЛЯ дієслова в одне слово</strong>! Наприклад: <code>diga + me → dígame</code> («скажіть мені / алло»), <code>siente + se → siéntese</code> («сідайте»), <code>pase + lo → páselo</code> («передайте це / проведіть його»), <code>traiga + me → tráigame</code> («принесіть мені»).",
+        "<strong>Правило тильди:</strong> оскільки майже всі форми <code>usted / ustedes</code> мають 2+ склади (<code>diga, siente, pase, traiga, coja, firmen</code>), приєднання навіть ОДНОГО займенника пересуває наголос на 3-й склад із кінця — тому <strong>тильда з’являється майже завжди</strong>! Порівняйте: <code>diga → dígame</code>, <code>coja → cójala</code>, <code>pongan → pónganse</code>, <code>sienten → siéntense</code>, <code>traiga → tráigame</code>.",
+        "Єдиний виняток без тильди при одному займеннику — односкладове <code>dé + me / lo → deme / delo</code> (2 склади, що закінчуються на голосну, тильда зникає!). Але з двома займенниками тильда повертається: <code>dé + me + lo → démelo</code> («дайте мені це!»).",
+        "У діловому та сервісному спілкуванні в Іспанії найпоширеніші фрази на <code>usted</code>: <code>¿Dígame?</code> (відповідь по телефону або «Чим можу допомогти?»), <code>¡Siéntese, por favor!</code> («Сідайте, будь ласка!»), <code>¡Páselo bien!</code> («Гарно проведіть час!»), <code>Disculpe / Perdone</code> («Вибачте / Перепрошую»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Базова форма (usted / ustedes)",
+            "+ 1 займенник",
+            "+ 2 займенники",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "diga (decir)",
+              "dígame",
+              "dígamelo",
+              "скажіть мені / скажіть мені це"
+            ],
+            [
+              "siente / sienten (sentarse)",
+              "siéntese / siéntense",
+              "—",
+              "сідайте! (одн. / мн.)"
+            ],
+            [
+              "pase (pasar)",
+              "páselo (bien)",
+              "pásemelo",
+              "проведіть (добре) / передайте мені це"
+            ],
+            [
+              "traiga (traer)",
+              "tráigame",
+              "tráigamelo",
+              "принесіть мені / принесіть мені це"
+            ],
+            [
+              "coja (coger)",
+              "cójala / cójalo",
+              "—",
+              "візьміть її / його"
+            ],
+            [
+              "dé (dar)",
+              "deme (без тильди!)",
+              "démelo (тильда!)",
+              "дайте мені / дайте мені це"
+            ],
+            [
+              "ponga / pongan (ponerse)",
+              "póngase / pónganse",
+              "póngamelo",
+              "одягніть / влаштовуйтеся / покладіть мені це"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, siéntese aquí, rellene este formulario y fírmelo abajo, por favor.",
+          "Добрий день, сідайте сюди, заповніть цей бланк і підпишіть його внизу, будь ласка.",
+          "",
+          "/ˈbwenoz ˈðias ˈsjentese aˈki reˈʎene ˈeste foɾmuˈlaɾjo i ˈfiɾmelo aˈβaxo poɾ faˈβoɾ/"
+        ],
+        [
+          "¿Dígame? Sí, tráigame el pasaporte al mostrador y deme un minuto, por favor.",
+          "Слухаю вас? Так, принесіть мені паспорт до стійки й дайте мені хвилинку, будь ласка.",
+          "",
+          "/ˈdiɣame ˈsi ˈtɾajɣame el pasaˈpoɾte al mostɾaˈðoɾ i ˈdeme um miˈnuto poɾ faˈβoɾ/"
+        ],
+        [
+          "Pónganse cómodos en la sala y pásenlo muy bien durante la visita a Burgos.",
+          "Влаштовуйтеся зручніше в залі й чудово проведіть час під час візиту до Бургоса.",
+          "",
+          "/ˈpoŋɡanse ˈkomoðos en la ˈsala i ˈpasenlo ˈmuj ˈβjen duˈɾante la βiˈsita a ˈβuɾɣos/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанські таблички на дверях і бланках — це «usted»!",
+        "body": "В Іспанії всі офіційні написи й інструкції на дверях, в анкетах та в банках пишуться саме в імперативі <code>usted</code>: <code>Empuje</code> («Від себе»), <code>Tire</code> («На себе»), <code>Firme aquí</code> («Підпишіть тут»), <code>Introduzca su tarjeta</code> («Вставте картку»)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для сервісу, офісів, готелів і музеїв Бургоса",
+      "notes": [
+        "Вивчіть 15 слів, які найчастіше звучать у ввічливому спілкуванні на <code>usted / ustedes</code> у музеях, туристичних офісах і готелях Бургоса.",
+        "Зверніть увагу на орфографію дієслів <code>buscar (-car → qu)</code>, <code>entregar (-gar → gu)</code>, <code>empezar (-zar → c)</code> і <code>recoger (g → j)</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "pasar",
+              "заходити, проходити; передавати",
+              "дієсл. (-ar)",
+              "/paˈsaɾ/",
+              "Pase, por favor, y páselo muy bien."
+            ],
+            [
+              "rellenar",
+              "заповнювати (бланк, анкету)",
+              "дієсл. (-ar)",
+              "/reʎeˈnaɾ/",
+              "Rellene este formulario con sus datos."
+            ],
+            [
+              "firmar",
+              "підписувати",
+              "дієсл. (-ar)",
+              "/fiɾˈmaɾ/",
+              "Firme aquí abajo, donde pone la fecha."
+            ],
+            [
+              "enseñar",
+              "показувати; навчати",
+              "дієсл. (-ar)",
+              "/enseˈɲaɾ/",
+              "Enseñen sus entradas al entrar."
+            ],
+            [
+              "recoger (g → j)",
+              "забирати, отримувати",
+              "дієсл. (-er)",
+              "/rekoˈxeɾ/",
+              "Recoja su audioguía en el mostrador."
+            ],
+            [
+              "buscar (-car → qu)",
+              "шукати",
+              "дієсл. (-ar)",
+              "/busˈkaɾ/",
+              "Busque el número de puerta en el billete."
+            ],
+            [
+              "entregar (-gar → gu)",
+              "передавати, здавати (документ)",
+              "дієсл. (-ar)",
+              "/entɾeˈɣaɾ/",
+              "Entregue el pasaporte en recepción."
+            ],
+            [
+              "empezar (-zar → c)",
+              "починати",
+              "дієсл. (-ar)",
+              "/empeˈθaɾ/",
+              "Empiece la visita por la capilla mayor."
+            ],
+            [
+              "girar",
+              "повертати (маршрут)",
+              "дієсл. (-ar)",
+              "/xiˈɾaɾ/",
+              "Siga recto y gire a la izquierda."
+            ],
+            [
+              "la taquilla",
+              "квиткова каса",
+              "ім. ж. р.",
+              "/taˈkiʎa/",
+              "Compre las entradas en la taquilla."
+            ],
+            [
+              "la audioguía",
+              "аудіогід",
+              "ім. ж. р.",
+              "/awðjoˈɣia/",
+              "Cójala allí mismo; la audioguía es gratuita."
+            ],
+            [
+              "el mostrador",
+              "стійка (рецепції / інформації)",
+              "ім. ч. р.",
+              "/mostɾaˈðoɾ/",
+              "Vaya al mostrador de la derecha."
+            ],
+            [
+              "el formulario",
+              "бланк, анкета",
+              "ім. ч. р.",
+              "/foɾmuˈlaɾjo/",
+              "Fírmelo y entregue el formulario aquí."
+            ],
+            [
+              "la catedral",
+              "собор",
+              "ім. ж. р.",
+              "/kateˈðɾal/",
+              "La Catedral de Burgos es Patrimonio Mundial."
+            ],
+            [
+              "disculpe / perdone",
+              "вибачте, перепрошую (usted)",
+              "вираз",
+              "/disˈkulpe/",
+              "Disculpe, ¿dónde está la oficina de turismo?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Коли в Іспанії звертаються на «usted / ustedes»?",
+        "body": "Хоча в повсякденному житті іспанці швидко переходять на <code>tú</code>, формальний імператив <code>usted / ustedes</code> залишається нормою ввічливості в готелях, банках, музеях, офісах, держустановах і при звертанні до старших незнайомих людей."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Вхід до Бургоського собору та реєстрація на екскурсію",
+      "notes": [
+        "Андрій та його батьки приїхали до Бургоса відвідати знаменитий готичний собор. Працівниця туристичного офісу й гід спілкуються з ними ввічливо на <code>usted / ustedes</code> — зверніть увагу на «обмін голосних», 5 винятків (<code>vaya, dé, esté</code>), орфографію <code>-car/-gar/-zar</code> і приєднані займенники з тильдами (<code>dígame, siéntense, cójala, tráigame, páselo</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Recepcionista",
+          "target": "Buenos días, ¡bienvenidos a la Catedral de Burgos! Pasen por aquí y siéntense un momento, por favor.",
+          "translation": "Добрий день, ласкаво просимо до Бургоського собору! Проходьте сюди й присядьте на хвилинку, будь ласка.",
+          "note": "<code>Pasen</code> (<code>-ar → -en</code>) і зворотне <code>siéntense</code> із тильдою."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Buenos días. Disculpe, tenemos reserva para la visita guiada de las once.",
+          "translation": "Добрий день. Вибачте, у нас є бронювання на екскурсію з гідом об одинадцятій.",
+          "note": "Ввічливе звертання <code>Disculpe</code> (<code>usted</code>)."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Muy bien, dígame su apellido y busque el código en el móvil, por favor.",
+          "translation": "Дуже добре, скажіть мені ваше прізвище й знайдіть код у телефоні, будь ласка.",
+          "note": "<code>dígame</code> (<code>diga + me</code> із тильдою) і <code>busque</code> (<code>c → qu</code>)."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Aquí está el código y nuestras entradas de la taquilla.",
+          "translation": "Ось код і наші квитки з каси.",
+          "note": "<code>la taquilla</code> — квиткова каса."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Perfecto. Rellene este formulario rápido, fírmelo abajo y entréguelo en el mostrador de la derecha.",
+          "translation": "Чудово. Заповніть цей короткий бланк, підпишіть його внизу й здайте на стійці праворуч.",
+          "note": "<code>rellene</code>, <code>fírmelo</code>, <code>entréguelo</code> (<code>g → gu</code> + тильда!)."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Perdone, ¿dónde recogemos la audioguía en español y ucraniano?",
+          "translation": "Перепрошую, де ми можемо забрати аудіогід іспанською та українською?",
+          "note": "<code>Perdone</code> — синонім <code>Disculpe</code> на <code>usted</code>."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Vaya al mostrador de allí, dé su nombre, recoja la audioguía y cójala con los auriculares. Si necesitan un mapa, díganmelo y tráigame su entrada para sellarla.",
+          "translation": "Підійдіть до тієї стійки, назвіть своє ім’я, заберіть аудіогід і візьміть його з навушниками. Якщо вам потрібна карта, скажіть мені про це й принесіть мені ваш квиток для штампу.",
+          "note": "Винятки <code>vaya, dé</code> + <code>recoja, cójala</code> (<code>g → j</code>) + <code>díganmelo, tráigame</code>!"
+        },
+        {
+          "speaker": "Guía",
+          "target": "Señores, enseñen sus entradas en la puerta, empiecen el recorrido por la nave central y sigan recto; después giren a la izquierda hacia el claustro.",
+          "translation": "Панове, покажіть ваші квитки біля дверей, почніть маршрут із центральної нави й ідіть прямо; потім поверніть ліворуч до клуатру.",
+          "note": "<code>enseñen, empiecen</code> (<code>z → c</code>), <code>sigan, giren</code>."
+        },
+        {
+          "speaker": "Guía",
+          "target": "Estén tranquilos, tenemos tiempo de sobra. ¡Pónganse cómodos los auriculares y pásenlo estupendamente en Burgos!",
+          "translation": "Будьте спокійні, часу в нас удосталь. Зручно вдягніть навушники й чудово проведіть час у Бургосі!",
+          "note": "Неправильне <code>estén</code> + займенники в кінці <code>pónganse, pásenlo</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Бургоський собор — шедевр іспанської готики",
+        "body": "<code>La Catedral de Santa María de Burgos</code> (XIII ст.) — єдиний іспанський собор, який внесено до списку ЮНЕСКО окремо, незалежно від історичного центру міста. Тут похований національний герой Іспанії Родріго Діас де Вівар — легендарний <em>El Cid Campeador</em>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "hable / hablen",
+      "coma / coman",
+      "tenga / tengan",
+      "salga / diga / ponga",
+      "coja / recoja",
+      "vaya / sea / sepa",
+      "dé / esté",
+      "busque / llegue / empiece",
+      "dígame",
+      "siéntese / siéntense",
+      "páselo bien",
+      "tráigame"
+    ],
+    "gaps": [
+      {
+        "prompt": "Buenos días, ___ este formulario y fírmelo abajo, por favor. (rellenar, usted)",
+        "solution": "rellene",
+        "accepted": [
+          "rellene"
+        ],
+        "hint": "Обмін голосних для дієслова на <code>-ar</code> у <code>usted</code>: <code>-ar → -e</code>.",
+        "explanation": "<code>rellenar → yo rellen(o) + e → rellene</code>."
+      },
+      {
+        "prompt": "Por favor, ___ al mostrador de la derecha para recoger su audioguía. (ir, usted)",
+        "solution": "vaya",
+        "accepted": [
+          "vaya"
+        ],
+        "hint": "Одне з 5 повністю неправильних дієслів (<code>ir</code> для <code>usted</code>).",
+        "explanation": "Неправильна форма <code>usted</code> від <code>ir</code> — <code>vaya</code>."
+      },
+      {
+        "prompt": "Señores, ___ sus entradas en la taquilla y entren por la puerta norte. (enseñar, ustedes)",
+        "solution": "enseñen",
+        "accepted": [
+          "enseñen"
+        ],
+        "hint": "Множина <code>ustedes</code> для дієслова на <code>-ar</code>: обмін на <code>-en</code>.",
+        "explanation": "<code>enseñar → enseñen</code> (<code>ustedes</code>)."
+      },
+      {
+        "prompt": "Disculpe, ___ el número de su reserva en el correo y empiece el recorrido ahora. (buscar, usted)",
+        "solution": "busque",
+        "accepted": [
+          "busque"
+        ],
+        "hint": "Орфографічна зміна <code>-car → -que</code> перед <code>e</code>!",
+        "explanation": "Щоб зберегти звук <code>/k/</code> перед <code>e</code>, <code>c</code> переходить у <code>qu</code>: <code>busque</code>."
+      },
+      {
+        "prompt": "Por favor, ___ su nombre en el mostrador para recoger la audioguía. (dar, usted)",
+        "solution": "dé",
+        "accepted": [
+          "dé"
+        ],
+        "hint": "Неправильна форма <code>usted</code> від <code>dar</code> — не забудьте діакритичну тильду!",
+        "explanation": "<code>dar → dé</code> пишеться з тильдою, щоб відрізнити від прийменника <code>de</code>."
+      },
+      {
+        "prompt": "Señora, por favor, ___ aquí un momento; ahora le traigo el mapa de la catedral. (sentarse, usted)",
+        "solution": "siéntese",
+        "accepted": [
+          "siéntese"
+        ],
+        "hint": "<code>sentar (e→ie) → siente</code> + займенник <code>se</code> в кінці + тильда на 3-му складі з кінця!",
+        "explanation": "У стверджувальному <code>usted</code> займенник приєднується в кінці з тильдою: <code>siéntese</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Вибачте, скажіть мені, будь ласка, де каса. (usted: disculpar, decir + me)",
+        "solution": "Disculpe, dígame, por favor, dónde está la taquilla.",
+        "accepted": [
+          "Disculpe, dígame, por favor, dónde está la taquilla.",
+          "Perdone, dígame, por favor, dónde está la taquilla.",
+          "Disculpe, dígame dónde está la taquilla, por favor.",
+          "Perdone, dígame dónde está la taquilla, por favor."
+        ],
+        "hint": "<code>Disculpe</code> + <code>diga + me → dígame</code> (з тильдою!).",
+        "explanation": "<code>decir → diga</code> + приєднаний займенник <code>me</code> → <code>dígame</code>."
+      },
+      {
+        "prompt": "Будь ласка, сідайте й заповніть цей бланк. (usted: sentarse, rellenar)",
+        "solution": "Por favor, siéntese y rellene este formulario.",
+        "accepted": [
+          "Por favor, siéntese y rellene este formulario.",
+          "Siéntese y rellene este formulario, por favor."
+        ],
+        "hint": "<code>siéntese</code> (з тильдою) + <code>rellene</code> (<code>-ar → -e</code>).",
+        "explanation": "Займенник приєднується в кінці (<code>siéntese</code>), а <code>rellenar</code> змінює <code>a → e</code> (<code>rellene</code>)."
+      },
+      {
+        "prompt": "Принесіть мені рахунок, будь ласка! (usted: traer + me)",
+        "solution": "Tráigame la cuenta, por favor.",
+        "accepted": [
+          "Tráigame la cuenta, por favor.",
+          "¡Tráigame la cuenta, por favor!",
+          "Por favor, tráigame la cuenta."
+        ],
+        "hint": "Основа від <code>yo traigo → traiga</code> + <code>me</code> → <code>tráigame</code> (тильда на <code>á</code>!).",
+        "explanation": "<code>traer → traiga + me → tráigame</code>."
+      },
+      {
+        "prompt": "Підійдіть до стійки й заберіть аудіогід. (usted: ir, recoger)",
+        "solution": "Vaya al mostrador y recoja la audioguía.",
+        "accepted": [
+          "Vaya al mostrador y recoja la audioguía.",
+          "Vaya al mostrador y coja la audioguía."
+        ],
+        "hint": "Неправильне <code>ir → vaya</code> та основа <code>yo recojo → recoja</code> (через <code>j</code>!).",
+        "explanation": "<code>vaya</code> (виняток) + <code>recoja</code> (<code>g → j</code> перед <code>a</code>)."
+      },
+      {
+        "prompt": "Поверніть праворуч і почніть екскурсію біля собору. (usted: girar, empezar)",
+        "solution": "Gire a la derecha y empiece la visita en la catedral.",
+        "accepted": [
+          "Gire a la derecha y empiece la visita en la catedral.",
+          "Gire a la derecha y empiece la visita cerca de la catedral.",
+          "Gire a la derecha y empiece la excursión en la catedral."
+        ],
+        "hint": "<code>girar → gire</code>; <code>empezar</code> має <code>e→ie</code> та <code>z→c</code>: <code>empiece</code>!",
+        "explanation": "<code>empezar</code> поєднує чергування <code>e→ie</code> та орфографічну зміну <code>z→c</code>: <code>empiece</code>."
+      },
+      {
+        "prompt": "Здайте бланк на стійці й гарно проведіть час! (ustedes: entregar, pasar + lo)",
+        "solution": "Entreguen el formulario en el mostrador y pásenlo bien.",
+        "accepted": [
+          "Entreguen el formulario en el mostrador y pásenlo bien.",
+          "Entreguen el formulario en el mostrador y ¡pásenlo bien!",
+          "¡Entreguen el formulario en el mostrador y pásenlo bien!"
+        ],
+        "hint": "<code>entregar (-gar → gu) → entreguen</code>; <code>pasar + lo → pásenlo</code> (тильда!).",
+        "explanation": "<code>g → gu</code> перед <code>e</code> (<code>entreguen</code>) і приєднане <code>lo</code> з тильдою (<code>pásenlo</code>)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Утворення usted / ustedes і винятки",
+      "items": [
+        {
+          "term": "-ar → -e / -en",
+          "meaning": "hable / hablen · firme / firmen · pase / pasen"
+        },
+        {
+          "term": "-er / -ir → -a / -an",
+          "meaning": "coma / coman · escriba / escriban · viva / vivan"
+        },
+        {
+          "term": "від основи yo (tengo, salgo, digo, pongo, cojo)",
+          "meaning": "tenga · salga · diga · ponga · coja · traiga"
+        },
+        {
+          "term": "vaya · sea · sepa · dé · esté",
+          "meaning": "5 неправильних: ir · ser · saber · dar (тильда!) · estar"
+        },
+        {
+          "term": "-car → qu · -gar → gu · -zar → c",
+          "meaning": "busque · llegue / entregue · empiece"
+        },
+        {
+          "term": "Disculpe / Perdone",
+          "meaning": "Вибачте / Перепрошую (ввічливе звертання на usted)"
+        }
+      ]
+    },
+    {
+      "title": "Приєднання займенників у usted / ustedes",
+      "items": [
+        {
+          "term": "dígame · díganme · dígamelo",
+          "meaning": "скажіть мені / слухаю вас (тильда на í!)"
+        },
+        {
+          "term": "siéntese · siéntense",
+          "meaning": "сідайте! (одн. / мн., тильда на é!)"
+        },
+        {
+          "term": "tráigame · páselo bien",
+          "meaning": "принесіть мені · гарно проведіть час"
+        },
+        {
+          "term": "cójala · fírmelo · entréguelo",
+          "meaning": "візьміть її · підпишіть його · здайте його"
+        },
+        {
+          "term": "deme (без тильди) vs démelo (тильда!)",
+          "meaning": "дайте мені (2 склади) vs дайте мені це (3 склади)"
+        },
+        {
+          "term": "la taquilla · el mostrador · el formulario",
+          "meaning": "каса · стійка · бланк / анкета"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Заповніть пропуски (<code>usted</code>): «Por favor, ___ su pasaporte y ___ aquí.» (enseñar / firmar)",
+      "options": [
+        "enseña / firma",
+        "enseñe / firme",
+        "enseñes / firmes",
+        "enseñad / firmad"
+      ],
+      "answer": 1,
+      "why": "У формальному <code>usted</code> дієслова на <code>-ar</code> змінюють голосну на <code>-e</code>: <code>enseñe</code>, <code>firme</code>."
+    },
+    {
+      "prompt": "Оберіть рядок, де ВСІ три форми <code>usted</code> від «yo-go» дієслів (<code>tener, salir, poner</code>) правильні:",
+      "options": [
+        "tene / sale / pone",
+        "tenga / salga / ponga",
+        "tengas / salgas / pongas",
+        "tiene / sali / pono"
+      ],
+      "answer": 1,
+      "why": "Основа <code>yo</code> Presente (<code>teng-, salg-, pong-</code>) + обмін голосної <code>-er/-ir → -a</code> дає <code>tenga, salga, ponga</code>."
+    },
+    {
+      "prompt": "Як правильно сказати клієнту на <code>usted</code> «Шукайте, прийдіть і почніть» (<code>buscar, llegar, empezar</code>)?",
+      "options": [
+        "busce / llege / empieze",
+        "busca / llega / empieza",
+        "busque / llegue / empiece",
+        "busquen / lleguen / empiecen"
+      ],
+      "answer": 2,
+      "why": "Перед <code>-e</code> працюють орфографічні правила <code>c→qu</code>, <code>g→gu</code>, <code>z→c</code>: <code>busque, llegue, empiece</code>."
+    },
+    {
+      "prompt": "Оберіть рядок, де ПРАВИЛЬНО утворені форми <code>usted</code> від <code>ir, ser, dar</code>:",
+      "options": [
+        "va / es / da",
+        "vaya / sea / dé",
+        "vaye / see / de",
+        "ira / sera / dara"
+      ],
+      "answer": 1,
+      "why": "<code>ir → vaya</code>, <code>ser → sea</code>, <code>dar → dé</code> (із діакритичною тильдою!)."
+    },
+    {
+      "prompt": "Де правильно приєднано займенник і поставлено тильду у стверджувальному <code>usted</code> («Принесіть мені її» — <code>traer + me</code>)?",
+      "options": [
+        "Me traiga la audioguía.",
+        "Traigame la audioguía.",
+        "Tráigame la audioguía.",
+        "Tráeme la audioguía."
+      ],
+      "answer": 2,
+      "why": "У стверджувальному <code>usted</code> займенник приклеюється в кінці з тильдою для збереження наголосу: <code>Tráigame</code> (<code>Tráeme</code> — це <code>tú</code>)."
+    },
+    {
+      "prompt": "Як правильно сказати відвідувачу (<code>usted</code>) «Заберіть її (аудіогід) на стійці» (<code>coger + la</code>)?",
+      "options": [
+        "Cogala en el mostrador.",
+        "La coja en el mostrador.",
+        "Cógala en el mostrador.",
+        "Cójala en el mostrador."
+      ],
+      "answer": 3,
+      "why": "Основа від <code>yo cojo</code> має <code>j</code> (<code>coja</code>), а після приєднання <code>la</code> ставимо тильду на 3-му складі з кінця: <code>Cójala</code>!"
+    }
+  ],
+  "mission": {
+    "title": "Ввічливий гід і адміністратор у Бургосі (usted / ustedes)",
+    "prompt": "<p>Уявіть, що ви працюєте в туристичному офісі біля Бургоського собору. Напишіть коротку ввічливу інструкцію (7–8 речень) для гостя (<code>usted</code>) або групи туристів (<code>ustedes</code>):</p><ol><li><strong>Реєстрація та документи (3–4 речення):</strong> привітайте гостей і попросіть пройти, сісти, заповнити й підписати бланк та здати його на стійці (використайте щонайменше 2 приєднані займенники з тильдами, наприклад <code>siéntese / siéntense, fírmelo, entréguelo, dígame</code>).</li><li><strong>Маршрут і поради (4 речення):</strong> дайте ввічливі вказівки, використавши щонайменше 2 дієслова від основи <code>yo</code> або 5 винятків (<code>vaya, dé, tenga, salga, coja/recoja, esté</code>) та 1 дієслово на <code>-car/-gar/-zar</code> (<code>busque, llegue, empiece, entregue</code>), і завершіть теплим побажанням (<code>¡Páselo / Pásenlo bien!</code>).</li></ol>",
+    "criteria": [
+      "Правильно застосовано правило «обміну голосних» (-ar → -e/-en, -er/-ir → -a/-an) для usted або ustedes.",
+      "Безпомилково вжито щонайменше 2 форми від основи yo або 5 неправильних (vaya, dé, sea, esté, tenga, diga, coja/recoja, traiga).",
+      "Дотримано орфографії -car/-gar/-zar (busque/busquen, llegue/lleguen, entregue/entreguen, empiece/empiecen).",
+      "Приєднано щонайменше 2 займенники в кінці дієслова з правильними тильдами (dígame, siéntese, fírmelo, cójala, tráigame, páselo)."
+    ]
+  }
+}

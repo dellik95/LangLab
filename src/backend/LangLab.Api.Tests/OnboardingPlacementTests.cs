@@ -1,8 +1,9 @@
 using LangLab.Ai.Infrastructure.Persistence;
 using LangLab.BuildingBlocks.Domain.Outcomes;
-using LangLab.Content.Application.Placement;
 using LangLab.Content.Infrastructure.Persistence;
 using LangLab.Identity.Infrastructure.Persistence;
+using LangLab.Placement.Application.Features.Placement;
+using LangLab.Placement.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -17,7 +18,7 @@ public sealed class OnboardingPlacementTests
     [Fact]
     public async Task ResumedSqlAttempt_AssessesAllAnswersAndPersistsRecommendation()
     {
-        await using var sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
+        await using var sql = TestContainers.CreateSqlServer();
         await sql.StartAsync();
         await using var app = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
         {
@@ -32,7 +33,9 @@ public sealed class OnboardingPlacementTests
             await identity.Database.MigrateAsync();
             var content = scope.ServiceProvider.GetRequiredService<ContentDbContext>();
             await content.Database.MigrateAsync();
-            Assert.False(content.Database.HasPendingModelChanges());
+            var placement = scope.ServiceProvider.GetRequiredService<PlacementDbContext>();
+            await placement.Database.MigrateAsync();
+            Assert.False(placement.Database.HasPendingModelChanges());
             var ai = scope.ServiceProvider.GetRequiredService<AiDbContext>();
             await ai.Database.MigrateAsync();
             await AiAgentSeeder.SeedAsync(ai);

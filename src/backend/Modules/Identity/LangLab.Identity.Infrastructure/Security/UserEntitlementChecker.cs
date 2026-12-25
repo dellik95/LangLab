@@ -1,7 +1,6 @@
 using LangLab.Billing.Contracts;
 using LangLab.Identity.Domain.Entities;
 using LangLab.BuildingBlocks.Application.Abstractions;
-using LangLab.Identity.Contracts.Authorization;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Identity.Domain.Constants;
 using LangLab.Identity.Infrastructure.Persistence;

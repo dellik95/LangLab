@@ -1,0 +1,635 @@
+{
+  "place": "Santiago de Compostela, España",
+  "heroImage": "/images/cities/santiago.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 60,
+  "objectives": [
+    "Орієнтуватися в головних святах і культурних символах Іспанії (<code>Las Fallas</code> у Валенсії, <code>La Feria de Abril</code> у Севільї, <code>San Fermín</code> у Памплоні, <code>El Camino de Santiago</code> у Галісії, <code>La Tomatina</code> в Буньйолі).",
+    "Розуміти мовне багатство Іспанії: співіснування <code>castellano</code> із трьома спів-офіційними регіональними мовами (<code>catalán</code>, <code>gallego</code>, <code>euskera</code>).",
+    "Обговорювати іспанське кіно й серіали, використовуючи точну лексику (<code>película</code>, <code>serie</code>, <code>subtítulos</code>, <code>doblaje</code>, <code>director/a</code>, <code>versión original</code>).",
+    "Вільно описувати культурні події у трьох часах: традицію в Presente (<code>se celebran en marzo</code>), особистий досвід в Indefinido (<code>fuimos el año pasado</code>) та плани у Futuro (<code>haremos el Camino</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Культурний календар Іспанії та опис подій у Presente, Indefinido і Futuro",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-latin-plaza-chat.webp",
+        "caption": "Живе спілкування на площі про іспанські фестивалі, регіони, мови та сучасне кіно.",
+        "altText": "Дружня розмова на сонячній іспанській площі про культуру та подорожі"
+      },
+      "notes": [
+        "Щоб розповідати про свята й традиції Іспанії, вживайте безособове <code>se celebra</code> (однина) або <code>se celebran</code> (множина) у Presente: <code>La Feria de Abril se celebra en Sevilla</code>, <code>Las Fallas se celebran en Valencia en marzo</code>. З місяцями завжди використовується прийменник <code>en</code> (<code>en julio</code>, <code>en agosto</code>).",
+        "Коли ви ділитеся власним досвідом відвіданого фестивалю чи маршруту в минулому, перемикайтеся на <strong>Pretérito Indefinido</strong>: <code>El año pasado hicimos el Camino de Santiago</code>, <code>En 2024 fuimos a las Fallas y lo pasamos genial</code>.",
+        "Коли будуєте плани на наступні культурні подорожі, вживайте <strong>Futuro Simple</strong> (або <code>ir a + infinitivo</code>): <code>El próximo verano haremos la última etapa hasta Santiago</code>, <code>Iremos a la Feria de Abril en Sevilla</code>.",
+        "Зверніть увагу на назви чотирьох мов Іспанії — вони <strong>пишуться з малої літери</strong> і вживаються після <code>se habla</code> / <code>hablar</code>: <code>el castellano</code> (іспанська), <code>el catalán</code> (Каталонія, Балеари, у Валенсії — <code>valenciano</code>), <code>el gallego</code> (Галісія) та <code>el euskera</code> (Країна Басків і північ Наварри — єдина неіндоєвропейська мова Західної Європи!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Свято / традиція",
+            "Місто / регіон",
+            "Коли (Presente)",
+            "Головна особливість (UK)"
+          ],
+          "rows": [
+            [
+              "Las Fallas",
+              "Valencia",
+              "en marzo (15–19)",
+              "Гігантські скульптури (ninots), які спалюють у ніч La Cremà, та феєрверки"
+            ],
+            [
+              "La Feria de Abril",
+              "Sevilla (Andalucía)",
+              "en abril / mayo",
+              "Святкові павільйони (casetas), севільяни, музика й традиційні сукні"
+            ],
+            [
+              "San Fermín",
+              "Pamplona (Navarra)",
+              "en julio (6–14)",
+              "Білий одяг із червоними хустками та знаменитий ранковий encierro"
+            ],
+            [
+              "La Tomatina",
+              "Buñol (Valencia)",
+              "último miércoles de agosto",
+              "Весела битва перестиглими помідорами на вулицях містечка"
+            ],
+            [
+              "El Camino de Santiago",
+              "Galicia (Santiago)",
+              "todo el año (пік: літо)",
+              "Історичний паломницький маршрут, що завершується біля собору в Сантьяго"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Las Fallas se celebran en Valencia en marzo y atraen a miles de visitantes cada año.",
+          "Фальяс святкуються у Валенсії в березні й щороку приваблюють тисячі відвідувачів.",
+          "",
+          "/las ˈfaʎas se θeˈleβɾan em baˈlenθja em ˈmaɾθo i aˈtɾaen a ˈmiles de βisiˈtantes ˈkaða ˈaɲo/"
+        ],
+        [
+          "El verano pasado hicimos los últimos cien kilómetros del Camino de Santiago a pie.",
+          "Минулого літа ми пройшли пішки останні сто кілометрів Шляху святого Якова.",
+          "",
+          "/el βeˈɾano paˈsaðo iˈθimos los ˈultimos ˈθjeŋ kiˈlometɾos del kaˈmino ðe sanˈtjaɣo a ˈpje/"
+        ],
+        [
+          "En Galicia se hablan dos lenguas cooficiales: el castellano y el gallego.",
+          "У Галісії говорять двома спів-офіційними мовами: іспанською (кастильською) та галісійською.",
+          "",
+          "/eŋ ɡaˈliθja se ˈaβlan ˈdos ˈleŋɡwas koofiˈθjales el kasteˈʎano i el ɣaˈʎeɣo/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Чотири мови однієї країни: Іспанія регіонів",
+        "body": "Іспанія складається з 17 автономних спільнот (<code>comunidades autónomas</code>). Окрім <code>castellano</code>, який знають по всій країні, <code>catalán</code>, <code>gallego</code> та <code>euskera</code> є офіційними у своїх регіонах: там двомовні дорожні знаки, телебачення, школи та університети. Особливо цікавий <code>euskera</code> — мова басків, яка не споріднена з жодною іншою сучасною мовою Європи!"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Іспанське кіно, серіали й дебати про субтитри проти дубляжу",
+      "notes": [
+        "Іспанія — одна з найпотужніших кінематографічних країн Європи: світ знає фільми Педро Альмодовара, Алехандро Аменабара та Ісіар Больяїн, а також іспанські серіали (<code>series españolas</code>), які дивляться на всіх континентах. У розмовах про кіно знадобляться слова: <code>la película</code> (фільм), <code>la serie</code> (серіал), <code>el director / la directora</code> (режисер/-ка), <code>el actor / la actriz</code> (актор/-ка) та <code>el guion</code> (сценарій).",
+        "В Іспанії існує надзвичайно сильна традиція професійного дубляжу (<code>el doblaje</code>): більшість кінотеатрів показують іноземні фільми дубльованими іспанською. Проте у великих містах (Мадрид, Барселона, Валенсія, Сантьяго) дедалі популярніші кінотеатри <strong><code>VOSE</code></strong> (<code>Versión Original Subtitulada al Español</code>) — фільм мовою оригіналу з іспанськими субтитрами (<code>subtítulos</code>).",
+        "Для тих, хто вивчає іспанську на рівні A2, найкраща стратегія — дивитися саме іспанські фільми й серіали в <code>versión original</code> з <strong>іспанськими субтитрами</strong> (<code>con subtítulos en español</code>): так ви одночасно тренуєте вухо на природний темп Іспанії й бачите точну орфографію.",
+        "Щоб дати коротку рецензію фільму чи серіалу, використовуйте готові фрази: <code>Me ha encantado porque…</code> («Мені надзвичайно сподобалося, бо…»), <code>Trata de…</code> («У ньому йдеться про…»), <code>La recomiendo muchísimo</code> («Дуже її рекомендую»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Кіно / медіа-ситуація",
+            "Природна фраза іспанською (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Субтитри vs дубляж",
+              "Prefiero ver las películas en versión original con subtítulos.",
+              "Я волію дивитися фільми в оригіналі із субтитрами."
+            ],
+            [
+              "Сюжет фільму",
+              "La película trata de una familia que viaja por Galicia.",
+              "У фільмі йдеться про родину, яка подорожує Галісією."
+            ],
+            [
+              "Режисер/-ка",
+              "¿Quién es el director o la directora de esa serie?",
+              "Хто режисер чи режисерка цього серіалу?"
+            ],
+            [
+              "Рекомендація",
+              "Si os gustan las comedias españolas, os la recomiendo.",
+              "Якщо вам подобаються іспанські комедії, рекомендую її вам."
+            ],
+            [
+              "Поділитися планом",
+              "Esta noche veremos el primer capítulo sin doblaje.",
+              "Сьогодні ввечері подивимося першу серію без дубляжу."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En España el doblaje es muy profesional, pero yo siempre busco cines VOSE con subtítulos.",
+          "В Іспанії дубляж дуже професійний, але я завжди шукаю кінотеатри VOSE із субтитрами.",
+          "",
+          "/en esˈpaɲa el doˈβlaxe ˈez ˈmuj pɾofesjoˈnal ˈpeɾo ˈʝo ˈsjempɾe ˈβusko ˈθines ˈbose kon suβˈtitulos/"
+        ],
+        [
+          "Anoche vi una película española dirigida por una directora joven y me gustó muchísimo.",
+          "Учора ввечері я подивився(-лася) іспанський фільм молодої режисерки, і він мені страшенно сподобався.",
+          "",
+          "/aˈnotʃe ˈβi ˈuna peˈlikula espaˈɲola ðiɾiˈxiða poɾ ˈuna ðiɾekˈtoɾa ˈxoβen i me ɣusˈto muˈtʃisimo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Абревіатура VOSE на афішах іспанських кінотеатрів",
+        "body": "Побачивши на квитку чи сайті кінотеатру позначку <code>VOSE</code>, знайте: це <code>Versión Original Subtitulada al Español</code>. Без цієї позначки іноземний фільм в Іспанії майже напевно йтиме в іспанському дубляжі (<code>doblado al español</code>)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів про свята, регіони й кіно Іспанії",
+      "notes": [
+        "Вивчіть 15 культурних і медійних слів, які зроблять ваші розмови з іспанцями змістовними й живими.",
+        "Пам’ятайте: назви мов іспанською (<code>castellano, catalán, gallego, euskera</code>) пишуться з малої літери!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "celebrarse",
+              "святкуватися, проводитися",
+              "дієсл.",
+              "/θeleˈβɾaɾse/",
+              "San Fermín se celebra en Pamplona en julio."
+            ],
+            [
+              "la fiesta popular",
+              "народне свято, фестиваль",
+              "ім. ж. р.",
+              "/ˈfjesta popuˈlaɾ/",
+              "La Tomatina es una fiesta popular muy famosa."
+            ],
+            [
+              "el peregrino / la peregrina",
+              "паломник / паломниця",
+              "ім. ч./ж. р.",
+              "/peɾeˈɣɾino/",
+              "Miles de peregrinos llegan a Santiago cada día."
+            ],
+            [
+              "la comunidad autónoma",
+              "автономна спільнота (регіон)",
+              "ім. ж. р.",
+              "/komuniˈðað awˈtonoma/",
+              "España tiene diecisiete comunidades autónomas."
+            ],
+            [
+              "el castellano",
+              "іспанська (кастильська) мова",
+              "ім. ч. р.",
+              "/kasteˈʎano/",
+              "El castellano es oficial en toda España."
+            ],
+            [
+              "el catalán",
+              "каталанська мова",
+              "ім. ч. р.",
+              "/kataˈlan/",
+              "En Barcelona se hablan catalán y castellano."
+            ],
+            [
+              "el gallego",
+              "галісійська мова",
+              "ім. ч. р.",
+              "/ɡaˈʎeɣo/",
+              "El gallego tiene un sonido muy musical."
+            ],
+            [
+              "el euskera",
+              "баскська мова",
+              "ім. ч. р.",
+              "/ewsˈkeɾa/",
+              "En Bilbao y San Sebastián se habla euskera."
+            ],
+            [
+              "la película",
+              "фільм, кінострічка",
+              "ім. ж. р.",
+              "/peˈlikula/",
+              "¿Cuál es tu película española favorita?"
+            ],
+            [
+              "la serie",
+              "серіал",
+              "ім. ж. р.",
+              "/ˈseɾje/",
+              "Estoy viendo una serie grabada en Galicia."
+            ],
+            [
+              "los subtítulos",
+              "субтитри",
+              "ім. ч. р. мн.",
+              "/suβˈtitulos/",
+              "Veo series con subtítulos en español."
+            ],
+            [
+              "el doblaje",
+              "дубляж",
+              "ім. ч. р.",
+              "/doˈβlaxe/",
+              "En España el doblaje tiene mucha tradición."
+            ],
+            [
+              "el director / la directora",
+              "режисер / режисерка",
+              "ім. ч./ж. р.",
+              "/diɾekˈtoɾ/",
+              "Me gustan mucho las películas de esta directora."
+            ],
+            [
+              "la versión original",
+              "оригінальна озвучка",
+              "ім. ж. р.",
+              "/beɾˈsjon oɾixiˈnal/",
+              "Prefiero el cine en versión original."
+            ],
+            [
+              "el capítulo / el episodio",
+              "серія (серіалу)",
+              "ім. ч. р.",
+              "/kaˈpitulo/",
+              "Vemos solo un capítulo más antes de dormir."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Рід слова «el euskera»",
+        "body": "Хоча <code>euskera</code> закінчується на <code>-a</code>, як і всі назви мов в іспанській, це іменник <strong>чоловічого роду</strong>: <code>el euskera</code> (так само <code>el castellano</code>, <code>el catalán</code>, <code>el gallego</code>, <code>el ucraniano</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: На площі Обрадойро в Сантьяго-де-Компостела після завершення Каміно",
+      "notes": [
+        "Тарас і його іспанська подруга Ноа щойно дійшли останні кілометри Шляху святого Якова (<code>El Camino de Santiago</code>) і діляться враженнями про регіони, мови, свята та фільми про Іспанію."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Taras",
+          "target": "¡Por fin llegamos a la Plaza del Obradoiro! No me creo que hayamos terminado el Camino de Santiago.",
+          "translation": "Нарешті ми дійшли до площі Обрадойро! Не вірю, що ми завершили Шлях святого Якова.",
+          "note": "<code>Plaza del Obradoiro</code> — головна площа перед собором у Сантьяго-де-Компостела."
+        },
+        {
+          "speaker": "Noa",
+          "target": "¡Enhorabuena! ¿Qué te ha parecido Galicia? Ya habrás oído hablar mucho gallego por los pueblos.",
+          "translation": "Вітаю! Як тобі Галісія? Ти напевно вже багато чув галісійську по містечках.",
+          "note": "У Галісії <code>gallego</code> активно звучить у щоденному житті."
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡Me ha encantado! Me parece súper interesante que en España se hablen castellano, catalán, gallego y euskera.",
+          "translation": "Мені надзвичайно сподобалося! Мені здається суперцікавим, що в Іспанії розмовляють кастильською, каталанською, галісійською та баскською.",
+          "note": "Безособове <code>se hablen / se hablan</code> для переліку мов."
+        },
+        {
+          "speaker": "Noa",
+          "target": "Sí, cada comunidad autónoma tiene sus tradiciones y sus fiestas. ¿A qué fiesta española fuiste ya?",
+          "translation": "Так, кожна автономна спільнота має свої традиції й свята. На якому іспанському святі ти вже побував?",
+          "note": "Indefinido <code>fuiste</code> для конкретного минулого візиту."
+        },
+        {
+          "speaker": "Taras",
+          "target": "El marzo pasado fui a Las Fallas en Valencia y aluciné con los fuegos artificiales. El próximo año quiero ir a la Feria de Abril en Sevilla.",
+          "translation": "Минулого березня я їздив на Фальяс у Валенсію і був у захваті від феєрверків. Наступного року хочу поїхати на Квітневий ярмарок у Севілью.",
+          "note": "Розмовне іспанське <code>alucinar</code> («бути враженим / у захваті»)."
+        },
+        {
+          "speaker": "Noa",
+          "target": "¡Te va a encantar Sevilla! Y si en verano vuelves al norte, en julio se celebra San Fermín en Pamplona y en agosto La Tomatina en Buñol.",
+          "translation": "Тобі страшенно сподобається Севілья! А якщо влітку повернешся на північ, у липні святкують Сан-Фермін у Памплоні, а в серпні — Томатіну в Буньйолі.",
+          "note": "<code>se celebra</code> для щорічних свят за календарем."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Esta noche descansaremos un poco; ¿me recomiendas una buena película o serie española para ver?",
+          "translation": "Сьогодні ввечері трохи відпочинемо; порекомендуєш мені хороший іспанський фільм або серіал подивитися?",
+          "note": "Futuro Simple <code>descansaremos</code> для плану на вечір."
+        },
+        {
+          "speaker": "Noa",
+          "target": "Sí, claro: mira una película gallega en versión original con subtítulos en español; así practicas sin doblaje y escuchas el acento del norte.",
+          "translation": "Так, звісно: подивися галісійський фільм в оригіналі з іспанськими субтитрами; так ти потренуєшся без дубляжу й послухаєш північний акцент.",
+          "note": "<code>versión original con subtítulos en español</code> — найкращий спосіб тренувати A2–B1."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "La Compostela — сертифікат паломника в Сантьяго",
+        "body": "Щоб отримати в Сантьяго-де-Компостела офіційний диплом паломника (<code>La Compostela</code>), потрібно пройти пішки щонайменше останні <strong>100 кілометрів</strong> (або проїхати 200 км на велосипеді) і збирати штампи (<code>sellos</code>) у паспорт паломника (<code>credencial</code>) у кожному містечку."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "Las Fallas",
+      "La Feria de Abril",
+      "San Fermín",
+      "El Camino de Santiago",
+      "La Tomatina",
+      "el castellano",
+      "el catalán",
+      "el gallego",
+      "el euskera",
+      "la película",
+      "los subtítulos",
+      "el doblaje"
+    ],
+    "gaps": [
+      {
+        "prompt": "Las Fallas ___ en Valencia todos los años en el mes de marzo. (celebrarse, Presente)",
+        "solution": "se celebran",
+        "accepted": [
+          "se celebran"
+        ],
+        "hint": "<code>Las Fallas</code> у множині → 3-тя особа множини від <code>celebrarse</code>.",
+        "explanation": "Множина <code>Las Fallas</code> вимагає <code>se celebran</code>."
+      },
+      {
+        "prompt": "El verano pasado nosotros ___ a Pamplona para ver las fiestas de San Fermín. (ir, Indefinido)",
+        "solution": "fuimos",
+        "accepted": [
+          "fuimos"
+        ],
+        "hint": "1-ша особа множини Pretérito Indefinido від <code>ir</code>.",
+        "explanation": "Минулого літа (<code>el verano pasado</code>) → <code>Indefinido</code>: <code>nosotros fuimos</code>."
+      },
+      {
+        "prompt": "El próximo julio mis amigos y yo ___ el Camino de Santiago a pie. (hacer, Futuro Simple)",
+        "solution": "haremos",
+        "accepted": [
+          "haremos"
+        ],
+        "hint": "Неправильна основа Futuro від <code>hacer</code> — <code>har-</code> + <code>nosotros</code>.",
+        "explanation": "<code>hacer</code> у Futuro Simple для <code>nosotros</code>: <code>haremos</code>."
+      },
+      {
+        "prompt": "En el País Vasco se hablan dos lenguas oficiales: el castellano y el ___. (баскська мова)",
+        "solution": "euskera",
+        "accepted": [
+          "euskera"
+        ],
+        "hint": "Назва давньої мови Країни Басків (з малої літери).",
+        "explanation": "У Країні Басків офіційна спів-мова — <code>el euskera</code>."
+      },
+      {
+        "prompt": "Para mejorar mi español, siempre veo series en versión original con ___ en español.",
+        "solution": "subtítulos",
+        "accepted": [
+          "subtítulos"
+        ],
+        "hint": "Текст перекладу або діалогу внизу екрана (не забудьте тильду!).",
+        "explanation": "Субтитри іспанською — <code>los subtítulos</code>."
+      },
+      {
+        "prompt": "En España casi todas las películas extranjeras tienen ___ al español, excepto en cines VOSE.",
+        "solution": "doblaje",
+        "accepted": [
+          "doblaje"
+        ],
+        "hint": "Озвучення фільму іншою мовою (іменник ч. р.).",
+        "explanation": "Дубляж іспанською — <code>el doblaje</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Фальяс святкуються у Валенсії в березні.",
+        "solution": "Las Fallas se celebran en Valencia en el mes de marzo.",
+        "accepted": [
+          "Las Fallas se celebran en Valencia en el mes de marzo.",
+          "Las Fallas se celebran en Valencia en marzo."
+        ],
+        "hint": "<code>Las Fallas se celebran en Valencia en el mes de marzo.</code>",
+        "explanation": "<code>Las Fallas se celebran en Valencia en el mes de marzo.</code>"
+      },
+      {
+        "prompt": "Минулого року ми пройшли Шлях святого Якова до Галісії.",
+        "solution": "El año pasado hicimos el Camino de Santiago hasta Galicia.",
+        "accepted": [
+          "El año pasado hicimos el Camino de Santiago hasta Galicia."
+        ],
+        "hint": "<code>Indefinido</code> від <code>hacer</code>: <code>hicimos el Camino de Santiago</code>.",
+        "explanation": "<code>El año pasado hicimos el Camino de Santiago hasta Galicia.</code>"
+      },
+      {
+        "prompt": "В Іспанії розмовляють іспанською (кастильською), каталанською, галісійською та баскською.",
+        "solution": "En España se hablan castellano, catalán, gallego y euskera.",
+        "accepted": [
+          "En España se hablan castellano, catalán, gallego y euskera."
+        ],
+        "hint": "Безособове <code>se hablan</code> + 4 мови з малої літери.",
+        "explanation": "<code>En España se hablan castellano, catalán, gallego y euskera.</code>"
+      },
+      {
+        "prompt": "Я волію дивитися фільми в оригіналі з іспанськими субтитрами.",
+        "solution": "Prefiero ver películas en versión original con subtítulos en español.",
+        "accepted": [
+          "Prefiero ver películas en versión original con subtítulos en español.",
+          "Prefiero ver las películas en versión original con subtítulos en español."
+        ],
+        "hint": "<code>Prefiero ver películas en versión original con subtítulos en español.</code>",
+        "explanation": "<code>Prefiero ver películas en versión original con subtítulos en español.</code>"
+      },
+      {
+        "prompt": "Наступної весни ми поїдемо на Квітневий ярмарок у Севільї.",
+        "solution": "La próxima primavera iremos a la Feria de Abril en Sevilla.",
+        "accepted": [
+          "La próxima primavera iremos a la Feria de Abril en Sevilla."
+        ],
+        "hint": "<code>Futuro Simple</code> від <code>ir</code>: <code>iremos a la Feria de Abril en Sevilla</code>.",
+        "explanation": "<code>La próxima primavera iremos a la Feria de Abril en Sevilla.</code>"
+      },
+      {
+        "prompt": "Хто режисерка цього іспанського серіалу?",
+        "solution": "¿Quién es la directora de esa serie española?",
+        "accepted": [
+          "¿Quién es la directora de esa serie española?",
+          "¿Quién es la directora de esta serie española?"
+        ],
+        "hint": "<code>¿Quién es la directora de esa serie española?</code>",
+        "explanation": "<code>¿Quién es la directora de esa serie española?</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Свята та мови Іспанії",
+      "items": [
+        {
+          "term": "Las Fallas (Valencia, marzo)",
+          "meaning": "свято вогню й гігантських фігур у Валенсії"
+        },
+        {
+          "term": "La Feria de Abril (Sevilla, abril/mayo)",
+          "meaning": "весняне свято музики, танців і casetas у Севільї"
+        },
+        {
+          "term": "San Fermín (Pamplona, julio)",
+          "meaning": "липневе свято в Памплоні з біло-червоним одягом"
+        },
+        {
+          "term": "La Tomatina (Buñol, agosto)",
+          "meaning": "серпнева помідорна битва поблизу Валенсії"
+        },
+        {
+          "term": "El Camino de Santiago (Galicia)",
+          "meaning": "легендарний піший паломницький шлях до Сантьяго"
+        },
+        {
+          "term": "castellano · catalán · gallego · euskera",
+          "meaning": "чотири офіційні мови Іспанії (з малої літери, ч. р.)"
+        }
+      ]
+    },
+    {
+      "title": "Кіно, серіали та часи для подій",
+      "items": [
+        {
+          "term": "se celebra / se celebran (+ en + місяць)",
+          "meaning": "святкується / святкуються (традиція в Presente)"
+        },
+        {
+          "term": "fuimos / hicimos (Indefinido)",
+          "meaning": "ми їздили / пройшли (завершений досвід у минулому)"
+        },
+        {
+          "term": "iremos / haremos (Futuro Simple)",
+          "meaning": "ми поїдемо / пройдемо (план на майбутнє)"
+        },
+        {
+          "term": "la película · la serie · el capítulo",
+          "meaning": "фільм · серіал · серія"
+        },
+        {
+          "term": "versión original (VOSE) · subtítulos · doblaje",
+          "meaning": "оригінал із субтитрами · субтитри · дубляж"
+        },
+        {
+          "term": "el director / la directora",
+          "meaning": "режисер / режисерка"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "У якому місті й у якому місяці святкують Las Fallas?",
+      "options": [
+        "У Севільї в липні",
+        "У Валенсії в березні",
+        "У Памплоні в серпні",
+        "У Сантьяго в лютому"
+      ],
+      "answer": 1,
+      "why": "<code>Las Fallas</code> проходять у Валенсії щороку в березні (15–19 березня)."
+    },
+    {
+      "prompt": "Яка зі спів-офіційних мов Іспанії НЕ споріднена з романськими чи індоєвропейськими мовами і звучить у Країні Басків?",
+      "options": [
+        "el gallego",
+        "el catalán",
+        "el castellano",
+        "el euskera"
+      ],
+      "answer": 3,
+      "why": "<code>el euskera</code> (баскська мова) — унікальна ізольована мова Західної Європи."
+    },
+    {
+      "prompt": "Що означає позначка «VOSE» в іспанському кінотеатрі?",
+      "options": [
+        "Фільм мовою оригіналу з іспанськими субтитрами",
+        "Фільм в іспанському дубляжі без субтитрів",
+        "Вечірній сеанс зі знижкою для студентів",
+        "Документальний фільм про Іспанію"
+      ],
+      "answer": 0,
+      "why": "<code>VOSE</code> = <code>Versión Original Subtitulada al Español</code>."
+    },
+    {
+      "prompt": "Оберіть речення, де ПРАВИЛЬНО узгоджено час для минулої подорожі:",
+      "options": [
+        "El año pasado haremos el Camino de Santiago.",
+        "El año pasado hacemos el Camino de Santiago.",
+        "El año pasado hicimos el Camino de Santiago.",
+        "El año pasado se celebran el Camino de Santiago."
+      ],
+      "answer": 2,
+      "why": "Маркер завершеного минулого <code>El año pasado</code> вимагає <code>Pretérito Indefinido</code>: <code>hicimos</code>."
+    },
+    {
+      "prompt": "Яке відоме свято відбувається в липні в Памплоні (Наварра)?",
+      "options": [
+        "La Feria de Abril",
+        "San Fermín",
+        "La Tomatina",
+        "Las Fallas"
+      ],
+      "answer": 1,
+      "why": "<code>San Fermín</code> святкують у Памплоні з 6 по 14 липня."
+    },
+    {
+      "prompt": "Оберіть речення БЕЗ орфографічних та граматичних помилок:",
+      "options": [
+        "En Galicia se habla la Euskera y el Gallego.",
+        "Las Fallas se celebra en Valencia por marzo.",
+        "Me gusta ver peliculas con subtitulos sin doblage.",
+        "En Galicia se hablan castellano y gallego."
+      ],
+      "answer": 3,
+      "why": "Назви мов пишуться з малої літери, а перед двома мовами безособове <code>se</code> бере множину: <code>se hablan castellano y gallego</code>."
+    }
+  ],
+  "mission": {
+    "title": "Культурний гід Іспанією: свято, регіон та улюблений фільм",
+    "prompt": "<p>Підготуйте коротку культурну розповідь (8–10 речень) для розмови з друзями в Сантьяго-де-Компостела і прочитайте її вголос:</p><ol><li><strong>Іспанські свята й регіони (3–4 речення):</strong> опишіть одне свято в Presente (<code>se celebra / se celebran</code>) і згадайте регіональні мови Іспанії (<code>castellano, catalán, gallego, euskera</code>).</li><li><strong>Минуле й майбутнє (2–3 речення):</strong> розкажіть про одну культурну подію чи подорож у минулому (<code>Indefinido</code>) та про іспанський фестиваль або маршрут (наприклад, <code>El Camino de Santiago</code>), який ви відвідаєте в майбутньому (<code>Futuro Simple</code>).</li><li><strong>Кіно й серіали (3 речення):</strong> порекомендуйте фільм або серіал, вживши слова <code>película / serie</code>, <code>director/a</code>, <code>subtítulos</code> і <code>doblaje</code>.</li></ol>",
+    "criteria": [
+      "Правильно використано Presente (se celebra/celebran), Indefinido (минулий досвід) і Futuro Simple (майбутній план).",
+      "Коректно згадано щонайменше два іспанські свята/регіони та назви мов Іспанії з малої літери.",
+      "Залучено кінолексику (película/serie, subtítulos, doblaje, versión original, director/a).",
+      "Текст звучить зв’язно, природно й містить коректні іспанські наголоси."
+    ]
+  }
+}

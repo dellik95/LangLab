@@ -1,4 +1,4 @@
-using LangLab.Content.Application.Cms;
+using LangLab.Content.Application.Features.Curriculum.Cms;
 using Microsoft.Extensions.Options;
 
 namespace LangLab.Content.Infrastructure.Cms;

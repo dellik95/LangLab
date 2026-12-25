@@ -1,5 +1,5 @@
 using LangLab.BuildingBlocks.Domain.ValueObjects;
-using LangLab.Content.Application.Catalog;
+using LangLab.Content.Application.Features.Curriculum.Catalog;
 using LangLab.Content.Contracts;
 using LangLab.Content.Domain.Enums;
 using LangLab.Content.Infrastructure.Languages;

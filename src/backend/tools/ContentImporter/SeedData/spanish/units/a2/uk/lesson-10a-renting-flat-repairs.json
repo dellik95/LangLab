@@ -1,0 +1,659 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 60,
+  "objectives": [
+    "Упевнено розуміти оголошення й обговорювати умови оренди житла в Іспанії (<code>alquiler</code>, <code>fianza</code>, <code>gastos incluidos</code>, <code>amueblado</code>, <code>casero</code>, <code>inquilino</code>, <code>contrato</code>).",
+    "Правильно повідомляти про побутові поломки через «випадкове <code>se</code>» (<code>se accidental</code>) у Pretérito Perfecto: <code>Se ha roto la lavadora</code>, <code>Se han fundido las bombillas</code>, <code>Se ha estropeado la ducha</code>.",
+    "Додавати давальний займенник (<code>se me / te / le / nos / os / les</code>), щоб пояснити, у кого саме сталася неприємність без навмисної провини (<code>Se me ha atascado el fregadero</code>).",
+    "Природно комбінувати конструкції <code>no funciona / no funcionan</code> і <code>falta / faltan</code> у розмові з власником житла в Мадриді."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Побутові поломки: випадкове «se» (Se accidental) у Pretérito Perfecto",
+      "notes": [
+        "Коли вдома щось зламалося, вийшло з ладу або перегоріло, іспанська використовує конструкцію з «випадковим <code>se</code>» (<code>se accidental</code>) у <strong>Pretérito Perfecto</strong>, оскільки результат поломки актуальний прямо зараз. Дієслово узгоджується за числом із предметом, який зламався: в однині — <code>se ha + дієприкметник</code> (<code>Se ha roto la lavadora</code>), у множині — <code>se han + дієприкметник</code> (<code>Se han fundido dos bombillas</code>).",
+        "Зверніть увагу на неправильний дієприкметник дієслова <code>romper</code> — це завжди <code>roto</code> (ніколи <code>rompido</code>!). Натомість <code>estropear</code> (вийти з ладу, зіпсуватися), <code>atascar</code> (забитися — про трубу/раковину) і <code>fundir</code> (перегоріти — про лампочку) утворюють правильні дієприкметники: <code>estropeado</code>, <code>atascado</code>, <code>fundido</code>.",
+        "Якщо потрібно вказати, у кого саме трапилася поломка чи забудькуватість (без акценту на провині), між <code>se</code> та <code>ha / han</code> ставлять займенник <code>me / te / le / nos / os / les</code>: <code>Se me ha roto la llave</code> («У мене зламався ключ»), <code>Se nos ha estropeado la calefacción</code> («У нас зламалося опалення»). Порядок незмінний: <mark>se + займенник + ha/han + дієприкметник + предмет</mark>.",
+        "Для опису поточного стану несправності вживайте Presente: <code>No funciona el Wi-Fi</code> / <code>No funcionan los radiadores</code> («не працює / не працюють») та <code>Falta luz en el pasillo</code> / <code>Faltan sillas en el salón</code> («бракує / не вистачає»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція",
+            "Однина (el / la)",
+            "Множина (los / las)",
+            "Значення (UK)"
+          ],
+          "rows": [
+            [
+              "se + haber + roto",
+              "Se ha roto la lavadora.",
+              "Se han roto las persianas.",
+              "Зламалася пральна машина / зламалися жалюзі."
+            ],
+            [
+              "se + haber + estropeado",
+              "Se ha estropeado la ducha.",
+              "Se han estropeado los enchufes.",
+              "Вийшов з ладу душ / вийшли з ладу розетки."
+            ],
+            [
+              "se + haber + fundido",
+              "Se ha fundido la bombilla.",
+              "Se han fundido las luces.",
+              "Перегоріла лампочка / перегоріли лампи."
+            ],
+            [
+              "se + haber + atascado",
+              "Se ha atascado el fregadero.",
+              "Se han atascado las tuberías.",
+              "Забилася раковина / забилися труби."
+            ],
+            [
+              "se + me/nos + haber + ...",
+              "Se me ha olvidado la llave.",
+              "Se nos han acabado las pilas.",
+              "Я забув(ла) ключ / У нас закінчилися батарейки."
+            ],
+            [
+              "no funcionar / faltar",
+              "No funciona el Wi-Fi. Falta luz.",
+              "No funcionan dos fuegos. Faltan toallas.",
+              "Не працює Wi-Fi. Бракує світла / Не працюють конфорки."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hola, Carlos: se ha roto la lavadora y sale agua por el suelo de la cocina.",
+          "Привіт, Карлосе: зламалася пральна машина і вода тече на підлогу кухні.",
+          "",
+          "/ˈola ˈkaɾlos se ˈa ˈroto la laβaˈðoɾa i ˈsale ˈaɣwa poɾ el ˈswelo ðe la koˈθina/"
+        ],
+        [
+          "Perdona, se nos ha estropeado el aire acondicionado justo esta semana de calor.",
+          "Вибач, у нас зламався кондиціонер якраз цього спекотного тижня.",
+          "",
+          "/peɾˈðona se nos ˈa estɾopeˈaðo el ˈajɾe akondiθjoˈnaðo ˈxusto ˈesta seˈmana ðe kaˈloɾ/"
+        ],
+        [
+          "Falta luz en el pasillo porque se han fundido dos bombillas.",
+          "У коридорі немає світла, бо перегоріли дві лампочки.",
+          "",
+          "/ˈfalta ˈluθ en el paˈsiʎo ˈpoɾke se ˈan funˈdiðo ˈdos βomˈbiʎas/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Не «Yo he roto», а «Se me ha roto»!",
+        "body": "Якщо сказати власнику квартири <code>He roto la lavadora</code>, це звучить так, ніби ви зламали її навмисно або через грубу недбалість! Ввічлива й природна іспанська формула — <code>Se ha roto la lavadora</code> або <code>Se me ha roto la llave</code>: акцент на самому факті поломки, а не на вашій провині."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-spanish-apartment.webp",
+        "caption": "Оренда квартири в Мадриді: умови договору та розмова про побутові поломки.",
+        "altText": "Світла іспанська квартира для оренди"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Оренда квартири в Іспанії: як читати оголошення і домовлятися з casero",
+      "notes": [
+        "На популярних іспанських порталах нерухомості (<code>Idealista</code>, <code>Fotocasa</code>) важливо відразу перевірити чотири ключові пункти: <code>precio del alquiler</code> (місячна орендна плата), <code>fianza</code> (застава — за іспанським законом LAU зазвичай 1 місяць для житла, яка повертається після виїзду), <code>amueblado / sin amueblar</code> (з меблями чи без) та <code>gastos incluidos / aparte</code> (чи входять комунальні послуги: <code>luz</code>, <code>agua</code>, <code>gas</code>, <code>Internet</code>).",
+        "В Іспанії власника квартири в розмовній мові зазвичай називають <code>el casero / la casera</code>, а в офіційному договорі (<code>el contrato de alquiler</code>) — <code>el propietario / la propietaria</code>. Орендар називається <code>el inquilino / la inquilina</code>. Якщо ви винаймаєте кімнату (<code>una habitación</code>) разом з іншими людьми, це називається <code>piso compartido</code>.",
+        "Зверніть увагу на деталі комфорту в іспанському кліматі: влітку в Мадриді чи Севільї критично важливий <code>aire acondicionado</code>, а взимку — <code>calefacción</code> (<code>central</code> або <code>individual</code>). Слово <code>exterior</code> в оголошенні означає, що вікна виходять на вулицю (більше світла), а <code>interior</code> — у внутрішній дворик (<code>patio interior</code>, тихіше, але темніше).",
+        "Коли ламається велика побутова техніка (<code>lavadora</code>, <code>nevera</code>, <code>caldera</code> — котел) через природний знос, в Іспанії ремонт зазвичай оплачує <code>casero</code>, а дрібні витрати (наприклад, заміна лампочки <code>bombilla</code>) часто бере на себе <code>inquilino</code>. Тому в розмові доречно запитати: <code>¿Puede venir un técnico esta semana?</code> («Чи може прийти майстер цього тижня?»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Фраза в оголошенні / договорі",
+            "Що означає на практиці (UK)",
+            "Корисне запитання до casero (ES)"
+          ],
+          "rows": [
+            [
+              "Alquiler: 950 €/mes + 1 mes de fianza",
+              "Оренда 950 €/міс. + 1 місяць застави",
+              "¿Cuándo se devuelve la fianza al terminar el contrato?"
+            ],
+            [
+              "Gastos aparte (luz, agua, gas)",
+              "Комунальні оплачуються окремо від оренди",
+              "¿Cuánto suelen costar los gastos al mes?"
+            ],
+            [
+              "Piso amueblado y reformado",
+              "Квартира з меблями та після ремонту",
+              "¿Tiene lavadora, lavavajillas y microondas?"
+            ],
+            [
+              "Calefacción individual y aire acondicionado",
+              "Індивідуальне опалення й кондиціонер",
+              "¿Funciona bien la calefacción en invierno?"
+            ],
+            [
+              "Exterior, 3ª planta con ascensor",
+              "Вікна на вулицю, 3-й (наш 4-й) поверх із ліфтом",
+              "¿Es un piso luminoso y tranquilo?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Busco un piso amueblado cerca del metro, con calefacción y gastos incluidos.",
+          "Я шукаю мебльовану квартиру біля метро, з опаленням і включеними комунальними.",
+          "",
+          "/ˈbusko um ˈpiso amweˈβlaðo ˈθeɾka ðel ˈmetɾo koŋ kalefakˈθjon i ˈɣastos iŋkluˈiðos/"
+        ],
+        [
+          "Antes de firmar el contrato, el propietario nos pidió un mes de fianza.",
+          "Перед підписанням договору власник попросив у нас заставу за один місяць.",
+          "",
+          "/ˈantes de fiɾˈmaɾ el konˈtɾato el pɾopjeˈtaɾjo nos piˈðjo um ˈmes de ˈfjanθa/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Обережно з поверхами в Іспанії!",
+        "body": "В Іспанії перший поверх на рівні землі називається <code>la planta baja</code> (або <code>el bajo</code>). Тому <code>la primera planta</code> (<code>1º</code>) відповідає українському другому поверху, а <code>3ª planta</code> — четвертому! Завжди перевіряйте, чи є <code>ascensor</code> (ліфт)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 ключових слів про оренду й поломки",
+      "notes": [
+        "Ці 15 слів і виразів покривають повний цикл оренди житла в Іспанії: від підписання договору до дзвінка власнику щодо ремонту техніки.",
+        "Звертайте увагу на рід іменників (<code>la fianza</code>, <code>la calefacción</code>, <code>el alquiler</code>) і чітку міжзубну вимову <code>/θ/</code> у <code>fianza</code>, <code>calefacción</code>, <code>funcionar</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el alquiler",
+              "оренда, орендна плата",
+              "ім. ч. р.",
+              "/alkiˈleɾ/",
+              "El alquiler cuesta mil euros al mes."
+            ],
+            [
+              "la fianza",
+              "застава (депозит)",
+              "ім. ж. р.",
+              "/ˈfjanθa/",
+              "Hay que pagar un mes de fianza."
+            ],
+            [
+              "los gastos incluidos",
+              "комунальні витрати включено",
+              "вираз мн.",
+              "/los ˈɣastos iŋkluˈiðos/",
+              "Alquilo una habitación con gastos incluidos."
+            ],
+            [
+              "amueblado / -a",
+              "мебльований / -а",
+              "прикм.",
+              "/amweˈβlaðo/",
+              "El piso está totalmente amueblado."
+            ],
+            [
+              "el casero / el propietario",
+              "власник квартири (розм. / офіц.)",
+              "ім. ч. р.",
+              "/kaˈseɾo/ · /pɾopjeˈtaɾjo/",
+              "Nuestro casero siempre responde rápido."
+            ],
+            [
+              "el inquilino / la inquilina",
+              "орендар / орендарка",
+              "ім. ч./ж. р.",
+              "/iŋkiˈlino/",
+              "Los inquilinos cuidan muy bien el piso."
+            ],
+            [
+              "el contrato",
+              "договір, контракт",
+              "ім. ч. р.",
+              "/konˈtɾato/",
+              "Firmamos el contrato de alquiler el lunes."
+            ],
+            [
+              "la calefacción",
+              "опалення",
+              "ім. ж. р.",
+              "/kalefakˈθjon/",
+              "En enero ponemos la calefacción cada noche."
+            ],
+            [
+              "el aire acondicionado",
+              "кондиціонер",
+              "ім. ч. р.",
+              "/ˈajɾe akondiθjoˈnaðo/",
+              "En Madrid necesitas aire acondicionado en julio."
+            ],
+            [
+              "la lavadora",
+              "пральна машина",
+              "ім. ж. р.",
+              "/laβaˈðoɾa/",
+              "Se ha roto la lavadora y no centrifuga."
+            ],
+            [
+              "romperse (roto)",
+              "ламатися, розбиватися",
+              "дієсл.",
+              "/romˈpeɾse/",
+              "Se ha roto la puerta del armario."
+            ],
+            [
+              "estropearse",
+              "виходити з ладу, псуватися",
+              "дієсл.",
+              "/estɾopeˈaɾse/",
+              "Se ha estropeado la ducha esta mañana."
+            ],
+            [
+              "funcionar",
+              "працювати (про техніку)",
+              "дієсл.",
+              "/funθjoˈnaɾ/",
+              "No funciona el Wi-Fi desde ayer."
+            ],
+            [
+              "la bombilla",
+              "лампочка",
+              "ім. ж. р.",
+              "/bomˈbiʎa/",
+              "Se ha fundido la bombilla del pasillo."
+            ],
+            [
+              "el técnico",
+              "майстер, технік із ремонту",
+              "ім. ч. р.",
+              "/ˈtekniko/",
+              "El técnico viene mañana a las diez."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«Funcionar» проти «trabajar»",
+        "body": "Про людей ми кажемо <code>trabajar</code> (<code>Mi hermana trabaja en Madrid</code>), а про прилади, ліфт, інтернет чи опалення — ТІЛЬКИ <code>funcionar</code> (<code>No funciona el ascensor</code>, ніколи <code>no trabaja</code>!)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Дзвінок власнику квартири в мадридському районі Chamberí",
+      "notes": [
+        "Дарія винаймає мебльовану квартиру в Мадриді й телефонує своєму власнику (<code>casero</code>) Хав’єру, щоб повідомити про поломку пральної машини та зникнення світла в коридорі."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Daria",
+          "target": "Hola, Javier, soy Daria, tu inquilina del piso de la calle Fuencarral. ¿Tienes un minuto?",
+          "translation": "Привіт, Хав’єре, це Дарія, твоя орендарка з квартири на вулиці Фуенкарраль. Маєш хвилинку?",
+          "note": "У побуті з <code>casero</code> в Іспанії часто переходять на <code>tú</code>, якщо домовилися при підписанні."
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Hola, Daria! Claro, dime. ¿Ha pasado algo en el piso?",
+          "translation": "Привіт, Даріє! Звісно, кажи. Щось сталося у квартирі?",
+          "note": "Pretérito Perfecto <code>¿Ha pasado algo?</code> — запитання про актуальну подію."
+        },
+        {
+          "speaker": "Daria",
+          "target": "Sí, mira: esta mañana se ha roto la lavadora. Empezó a hacer un ruido raro y se paró llena de agua.",
+          "translation": "Так, дивись: сьогодні вранці зламалася пральна машина. Вона почала видавати дивний шум і зупинилася повна води.",
+          "note": "Випадкове <code>se</code> у Pretérito Perfecto: <code>se ha roto la lavadora</code>."
+        },
+        {
+          "speaker": "Javier",
+          "target": "¡Vaya faena! ¿Y no funciona ningún programa?",
+          "translation": "От халепа! І жодна програма не працює?",
+          "note": "Іспанський розмовний вигук <code>¡Vaya faena!</code> («От халепа!»)."
+        },
+        {
+          "speaker": "Daria",
+          "target": "Qué va, no funciona nada. Además, se ha estropeado un poco el grifo de la ducha y falta luz en el pasillo.",
+          "translation": "Та ні, нічого не працює. Крім того, трохи зіпсувався кран у душі й немає світла в коридорі.",
+          "note": "Поєднання <code>se ha estropeado</code> + <code>falta luz</code>."
+        },
+        {
+          "speaker": "Javier",
+          "target": "En el pasillo seguro que se ha fundido la bombilla; si quieres, cómprala y descuéntala del alquiler del mes que viene.",
+          "translation": "У коридорі напевно перегоріла лампочка; якщо хочеш, купи її й відніми з оренди наступного місяця.",
+          "note": "<code>se ha fundido la bombilla</code> — правильна форма для перегорілої лампи."
+        },
+        {
+          "speaker": "Daria",
+          "target": "Perfecto, gracias. ¿Y qué hacemos con la lavadora y la ducha? ¿Llamas tú al técnico?",
+          "translation": "Чудово, дякую. А що робимо з пральною машиною і душем? Ти викличеш майстра?",
+          "note": "<code>el técnico</code> — майстер із ремонту побутової техніки."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Sí, tranquila, eso entra en el contrato y lo pago yo. Ahora mismo llamo al seguro del hogar para que venga mañana.",
+          "translation": "Так, не хвилюйся, це входить у договір і оплачую я. Прямо зараз подзвоню у страховку житла, щоб майстер прийшов завтра.",
+          "note": "<code>el seguro del hogar</code> — страхування житла, дуже поширене в Іспанії."
+        },
+        {
+          "speaker": "Daria",
+          "target": "Genial. Por cierto, ¿os han llegado bien los gastos de este mes? Ya hice la transferencia.",
+          "translation": "Супер. До речі, вам нормально надійшли комунальні за цей місяць? Я вже зробила переказ.",
+          "note": "Форма <code>os</code> (до Хав’єра та його дружини — <code>vosotros</code>)."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Sí, todo perfecto. En cuanto me confirme la hora el técnico, te escribo por WhatsApp.",
+          "translation": "Так, усе чудово. Щойно майстер підтвердить мені час, я напишу тобі у WhatsApp.",
+          "note": "В Іспанії більшість побутових питань із <code>casero</code> вирішують через WhatsApp."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Життя в орендованій квартирі в Мадриді",
+        "body": "У Мадриді й Барселоні дуже популярний формат <code>piso compartido</code> (спільна оренда квартири з сусідами — <code>compañeros de piso</code>), а також страхування житла <code>seguro del hogar</code>, через яке власники швидко викликають сантехніка (<code>fontanero</code>) чи електрика (<code>electricista</code>)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el alquiler",
+      "la fianza",
+      "gastos incluidos",
+      "amueblado",
+      "el casero",
+      "el inquilino",
+      "el contrato",
+      "la calefacción",
+      "el aire acondicionado",
+      "se ha roto",
+      "se ha estropeado",
+      "no funciona"
+    ],
+    "gaps": [
+      {
+        "prompt": "___ la lavadora y no puedo lavar la ropa. (romperse, Pretérito Perfecto)",
+        "solution": "Se ha roto",
+        "accepted": [
+          "Se ha roto"
+        ],
+        "hint": "Випадкове <code>se</code> + однина <code>ha</code> + неправильний дієприкметник від <code>romper</code>.",
+        "explanation": "Дієприкметник від <code>romper</code> — <code>roto</code>; оскільки <code>la lavadora</code> в однині, пишемо <code>Se ha roto</code>."
+      },
+      {
+        "prompt": "___ dos bombillas en el salón y está todo oscuro. (fundirse, Pretérito Perfecto)",
+        "solution": "Se han fundido",
+        "accepted": [
+          "Se han fundido"
+        ],
+        "hint": "Дві лампочки — множина! Узгодьте допоміжне дієслово <code>haber</code>.",
+        "explanation": "Підмет <code>dos bombillas</code> у множині вимагає <code>han</code>: <code>Se han fundido</code>."
+      },
+      {
+        "prompt": "Esta mañana ___ la ducha y solo sale agua fría. (estropearse, Pretérito Perfecto)",
+        "solution": "se ha estropeado",
+        "accepted": [
+          "se ha estropeado"
+        ],
+        "hint": "Конструкція випадкового <code>se</code> у Pretérito Perfecto для однини.",
+        "explanation": "<code>la ducha</code> в однині → <code>se ha estropeado</code>."
+      },
+      {
+        "prompt": "No ___ el Wi-Fi desde anoche; ¿puedes revisar el router? (funcionar, Presente)",
+        "solution": "funciona",
+        "accepted": [
+          "funciona"
+        ],
+        "hint": "3-тя особа однини від дієслова <code>funcionar</code>.",
+        "explanation": "Для техніки завжди використовуємо <code>funcionar</code>: <code>No funciona el Wi-Fi</code>."
+      },
+      {
+        "prompt": "La habitación cuesta 500 euros al mes con ___ (вода, світло й інтернет вже в ціні).",
+        "solution": "gastos incluidos",
+        "accepted": [
+          "gastos incluidos",
+          "los gastos incluidos"
+        ],
+        "hint": "Сталий вираз з оголошень про оренду: «витрати включено».",
+        "explanation": "<code>con gastos incluidos</code> означає, що комунальні послуги входять у місячну плату."
+      },
+      {
+        "prompt": "¡Qué despiste! ___ la llave dentro del piso. (olvidarse + yo, Pretérito Perfecto)",
+        "solution": "Se me ha olvidado",
+        "accepted": [
+          "Se me ha olvidado"
+        ],
+        "hint": "Порядок: <code>Se</code> + давальний займенник для <code>yo</code> + <code>ha olvidado</code>.",
+        "explanation": "Щоб сказати «я (випадково) забув(ла) ключ», вживаємо <code>Se me ha olvidado la llave</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Зламалася пральна машина і не працює опалення.",
+        "solution": "Se ha roto la lavadora y no funciona la calefacción.",
+        "accepted": [
+          "Se ha roto la lavadora y no funciona la calefacción."
+        ],
+        "hint": "Використайте <code>Se ha roto</code> та <code>no funciona</code>.",
+        "explanation": "<code>Se ha roto la lavadora y no funciona la calefacción.</code>"
+      },
+      {
+        "prompt": "Квартира мебльована і має кондиціонер.",
+        "solution": "El piso está amueblado y tiene aire acondicionado.",
+        "accepted": [
+          "El piso está amueblado y tiene aire acondicionado."
+        ],
+        "hint": "Стан «мебльована» передається з дієсловом <code>estar</code>: <code>está amueblado</code>.",
+        "explanation": "<code>El piso está amueblado y tiene aire acondicionado.</code>"
+      },
+      {
+        "prompt": "Чи витрати на світло й воду включені в оренду?",
+        "solution": "¿Los gastos de luz y agua están incluidos en el alquiler?",
+        "accepted": [
+          "¿Los gastos de luz y agua están incluidos en el alquiler?",
+          "¿Están incluidos los gastos de luz y agua en el alquiler?"
+        ],
+        "hint": "Використайте <code>los gastos de luz y agua</code> + <code>están incluidos</code> + <code>en el alquiler</code>.",
+        "explanation": "<code>¿Los gastos de luz y agua están incluidos en el alquiler?</code>"
+      },
+      {
+        "prompt": "Сьогодні вранці вийшов з ладу душ у ванній.",
+        "solution": "Se ha estropeado la ducha del baño esta mañana.",
+        "accepted": [
+          "Se ha estropeado la ducha del baño esta mañana.",
+          "Esta mañana se ha estropeado la ducha del baño."
+        ],
+        "hint": "<code>estropearse</code> у Pretérito Perfecto з маркером <code>esta mañana</code>.",
+        "explanation": "<code>Se ha estropeado la ducha del baño esta mañana.</code>"
+      },
+      {
+        "prompt": "Власник просить заставу за один місяць перед підписанням договору.",
+        "solution": "El casero pide un mes de fianza antes de firmar el contrato.",
+        "accepted": [
+          "El casero pide un mes de fianza antes de firmar el contrato.",
+          "El propietario pide un mes de fianza antes de firmar el contrato."
+        ],
+        "hint": "<code>el casero</code> + <code>pide</code> + <code>un mes de fianza</code> + <code>antes de firmar el contrato</code>.",
+        "explanation": "<code>El casero pide un mes de fianza antes de firmar el contrato.</code>"
+      },
+      {
+        "prompt": "У коридорі немає світла, бо перегоріла лампочка.",
+        "solution": "Falta luz en el pasillo porque se ha fundido la bombilla.",
+        "accepted": [
+          "Falta luz en el pasillo porque se ha fundido la bombilla."
+        ],
+        "hint": "<code>Falta luz en el pasillo</code> + <code>porque se ha fundido la bombilla</code>.",
+        "explanation": "<code>Falta luz en el pasillo porque se ha fundido la bombilla.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Поломки та випадкове «se»",
+      "items": [
+        {
+          "term": "Se ha roto / Se han roto",
+          "meaning": "зламався (-лася) / зламалися (неправильний дієприкметник roto!)"
+        },
+        {
+          "term": "Se ha estropeado / Se han estropeado",
+          "meaning": "вийшов (-ла) з ладу / вийшли з ладу"
+        },
+        {
+          "term": "Se ha fundido la bombilla",
+          "meaning": "перегоріла лампочка"
+        },
+        {
+          "term": "Se ha atascado el fregadero",
+          "meaning": "забилася кухонна раковина"
+        },
+        {
+          "term": "Se me / nos ha olvidado la llave",
+          "meaning": "я забув(ла) / ми забули ключ (випадково)"
+        },
+        {
+          "term": "No funciona / Falta luz en...",
+          "meaning": "не працює (про техніку) / бракує світла в..."
+        }
+      ]
+    },
+    {
+      "title": "Оренда житла в Іспанії",
+      "items": [
+        {
+          "term": "el alquiler · la fianza",
+          "meaning": "орендна плата · застава (депозит)"
+        },
+        {
+          "term": "gastos incluidos / aparte",
+          "meaning": "комунальні включено / оплачуються окремо"
+        },
+        {
+          "term": "el casero / el propietario",
+          "meaning": "власник квартири (розм. / офіц.)"
+        },
+        {
+          "term": "el inquilino / la inquilina",
+          "meaning": "орендар / орендарка"
+        },
+        {
+          "term": "amueblado / sin amueblar",
+          "meaning": "з меблями / без меблів"
+        },
+        {
+          "term": "la calefacción · el aire acondicionado",
+          "meaning": "опалення · кондиціонер"
+        },
+        {
+          "term": "la planta baja · el piso compartido",
+          "meaning": "перший поверх (рівень землі) · спільна квартира"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як правильно повідомити власнику, що зламалася пральна машина?",
+      "options": [
+        "Se ha rompido la lavadora.",
+        "Se ha roto la lavadora.",
+        "Se han roto la lavadora.",
+        "Es rota la lavadora."
+      ],
+      "answer": 1,
+      "why": "Дієслово <code>romper</code> має неправильний дієприкметник <code>roto</code>, а <code>la lavadora</code> в однині вимагає <code>Se ha roto</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «___ tres bombillas en la cocina esta semana.»",
+      "options": [
+        "Se ha fundido",
+        "Se han fundida",
+        "Se han fundido",
+        "Se funden"
+      ],
+      "answer": 2,
+      "why": "<code>tres bombillas</code> — множина, тому потрібно <code>han</code>, а дієприкметник із <code>haber</code> не змінюється за родом/числом: <code>Se han fundido</code>."
+    },
+    {
+      "prompt": "Оберіть правильне речення про несправний інтернет у квартирі:",
+      "options": [
+        "No funciona el Wi-Fi desde ayer.",
+        "No trabaja el Wi-Fi desde ayer.",
+        "No hace el Wi-Fi desde ayer.",
+        "No está trabajando el Wi-Fi desde ayer."
+      ],
+      "answer": 0,
+      "why": "Про роботу техніки, інтернету чи приладів іспанською вживається лише дієслово <code>funcionar</code>."
+    },
+    {
+      "prompt": "Що означає «fianza» в іспанському оголошенні про оренду?",
+      "options": [
+        "Комунальні витрати за газ",
+        "Комісія агентства нерухомості",
+        "Щомісячний податок на житло",
+        "Грошова застава (депозит), яку повертають після виїзду"
+      ],
+      "answer": 3,
+      "why": "<code>la fianza</code> — це поворотна застава (зазвичай дорівнює одному місяцю оренди)."
+    },
+    {
+      "prompt": "Як природно сказати «У нас випадково зламався ключ у замку»?",
+      "options": [
+        "Nosotros hemos roto la llave.",
+        "Se nos ha roto la llave en la cerradura.",
+        "Nos se ha roto la llave en la cerradura.",
+        "Se han roto la llave en la cerradura."
+      ],
+      "answer": 1,
+      "why": "Порядок займенників у <code>se accidental</code> фіксований: <code>se + nos + ha + roto</code> (<code>la llave</code> в однині)."
+    },
+    {
+      "prompt": "В оголошенні вказано «piso exterior, 2ª planta sin ascensor». На який поверх за українським рахунком доведеться підійматися пішки?",
+      "options": [
+        "На перший поверх",
+        "На другий поверх",
+        "На третій поверх",
+        "На четвертий поверх"
+      ],
+      "answer": 2,
+      "why": "В Іспанії перший рівень — <code>planta baja</code> (0), тому <code>2ª planta</code> відповідає українському третьому поверху."
+    }
+  ],
+  "mission": {
+    "title": "Повідомлення власнику квартири в Мадриді про поломки",
+    "prompt": "<p>Уявіть, що ви місяць тому орендували квартиру в Мадриді, але сьогодні трапилися одразу дві побутові проблеми. Напишіть повідомлення своєму <code>casero</code> (7–9 речень) і прочитайте його вголос:</p><ol><li><strong>Привітання й контекст (1–2 речення):</strong> привітайтеся й уточніть, що загалом ви задоволені мебльованою квартирою (<code>piso amueblado</code>).</li><li><strong>Опис 3 несправностей (4–5 речень):</strong> повідомте про одну поломку через <code>se ha roto / se ha estropeado</code> (однина), одну в множині (<code>se han fundido / roto</code>) та одну через <code>no funciona</code> або <code>falta</code> (наприклад, <code>calefacción</code>, <code>Wi-Fi</code>, <code>luz en el pasillo</code>).</li><li><strong>Прохання про ремонт (2 речення):</strong> запитайте, коли може прийти <code>técnico</code> та чи покриває ремонт договір / страховка.</li></ol>",
+    "criteria": [
+      "Правильно вжито випадкове «se» у Pretérito Perfecto в однині (se ha roto / estropeado) та множині (se han fundido / roto).",
+      "Використано «no funciona» (не «no trabaja») або «falta» для опису поточної проблеми.",
+      "Залучено щонайменше 4 слова з теми оренди (alquiler, contrato, casero, amueblado, calefacción, lavadora, técnico).",
+      "Витримано ввічливий і природний тон без звинувачень (використано «se accidental» замість «he roto»)."
+    ]
+  }
+}

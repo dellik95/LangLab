@@ -1,0 +1,665 @@
+{
+  "place": "Alcalá de Henares, España",
+  "heroImage": "/images/cities/alcala.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Упевнено вирішувати адміністративні питання в університеті: стипендії (<code>beca</code>), програма <code>Erasmus</code>, <code>secretaría</code>, <code>oficina de relaciones internacionales</code>, <code>certificado</code> та <code>plazo</code>.",
+    "Ввічливо звертатися на <code>usted</code> до працівників секретаріату за допомогою формул <code>Quería solicitar…</code>, <code>¿Podría indicarme…?</code>, <code>Necesito tramitar…</code>.",
+    "Розуміти, як ввічливий <code>Imperfecto de cortesía</code> (<code>quería, deseaba, necesitaba</code>) пом’якшує прохання в іспанських установах.",
+    "Уточнювати дедлайни (<code>fecha límite / plazo</code>) і перелік документів для подання заявки (<code>entregar la solicitud</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Ввічливі прохання на «usted» у секретаріаті: Imperfecto de cortesía та Condicional",
+      "notes": [
+        "У розмові з друзями в Іспанії студенти завжди кажуть <code>tú</code>, але в <code>secretaría</code> (секретаріаті) чи <code>oficina de relaciones internacionales</code> (відділі міжнародних зв’язків) ввічливо й професійно звертатися на <code>usted</code> (дієслово у 3-й особі однини: <code>¿Puede…?</code>, <code>¿Tiene…?</code>, <code>¿Me podría…?</code>).",
+        "Найпопулярніший спосіб звучати чемно в іспанських установах — так званий <mark>Imperfecto de cortesía</mark> («імперфект ввічливості»): замість прямолінійного <code>Quiero una beca</code> («Я хочу стипендію») іспанці кажуть <code>Quería solicitar una beca</code> («Я хотів/хотіла б податися на стипендію») або <code>Venía a recoger mi certificado</code> («Я прийшов/прийшла забрати довідку»).",
+        "Для ще м’якших запитань до співробітника використовуйте <code>Condicional</code> від дієслова <code>poder</code> у формі <code>usted</code>: <code>¿Podría confirmarme el plazo?</code> («Не могли б Ви підтвердити мені строк?») або <code>¿Podría sellar este formulario?</code> («Не могли б Ви поставити печатку на цьому бланку?»).",
+        "Зверніть увагу на займенник непрямого додатка для <code>usted</code>: <code>le</code> («Вам») — <code>Le traigo la documentación</code> («Я приніс(ла) Вам документи»), <code>¿Le puedo entregar la solicitud ahora?</code> («Чи можу я здати Вам заяву зараз?»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Формула ввічливості",
+            "Граматичний засіб",
+            "Значення (UK)",
+            "Приклад у секретаріаті (ES)"
+          ],
+          "rows": [
+            [
+              "Quería + inf.",
+              "Imperfecto de cortesía (yo)",
+              "Я хотів(ла) б…",
+              "Buenos días, quería solicitar un certificado de matrícula."
+            ],
+            [
+              "Venía a + inf.",
+              "Imperfecto de cortesía (yo)",
+              "Я прийшов(ла), щоб…",
+              "Venía a entregar la solicitud de la beca Erasmus."
+            ],
+            [
+              "¿Podría + inf.?",
+              "Condicional (usted)",
+              "Чи не могли б Ви…?",
+              "¿Podría decirme cuál es el plazo para pedir la beca?"
+            ],
+            [
+              "¿Sería posible + inf.?",
+              "Condicional (3-тя ос.)",
+              "Чи можливо було б…?",
+              "¿Sería posible recibir el documento por correo electrónico?"
+            ],
+            [
+              "Disculpe / Perdone",
+              "Ввічливе звертання (usted)",
+              "Перепрошую / Вибачте",
+              "Disculpe, ¿dónde está la oficina de relaciones internacionales?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, quería solicitar el certificado académico para mi beca Erasmus.",
+          "Добрий день, я хотів(ла) б замовити академічну довідку для моєї стипендії Erasmus.",
+          "",
+          "/ˈbwenos ˈðias keˈɾia soliθiˈtaɾ el θeɾtifiˈkaðo akaˈðemiko ˈpaɾa mi ˈβeka eˈɾasmus/"
+        ],
+        [
+          "Disculpe, ¿podría indicarme qué documentación tengo que entregar?",
+          "Перепрошую, чи не могли б Ви підказати мені, які документи я маю подати?",
+          "",
+          "/disˈkulpe poˈðɾia indiˈkaɾme ˈke ðokumentaˈθjon ˈteŋɡo ke entɾeˈɣaɾ/"
+        ],
+        [
+          "Venía a recoger mi carta de aceptación en la secretaría.",
+          "Я прийшов(ла) забрати свій лист про зарахування в секретаріаті.",
+          "",
+          "/beˈnia a rekoˈxeɾ mi ˈkaɾta ðe aθeptaˈθjon en la sekɾetaˈɾia/"
+        ],
+        [
+          "¿Sería posible pedir cita previa para mañana por la mañana?",
+          "Чи можливо було б записатися на прийом на завтра вранці?",
+          "",
+          "/seˈɾia poˈsiβle peˈðiɾ ˈθita ˈpɾeβja ˈpaɾa maˈɲana poɾ la maˈɲana/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не кажіть «Quiero…» на прийомі в секретаріаті!",
+        "body": "В Іспанії пряме <code>Quiero un certificado</code> біля віконця адміністрації може звучати занадто різко. Замініть лише одне слово на <code>Quería un certificado</code> або <code>Quería solicitar un certificado</code> — і ви одразу звучите максимально ввічливо й природно!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Університет Алькали: подаємо заявку на beca Erasmus, записуємося на cita previa й оформлюємо документи.",
+        "altText": "Ілюстрація до уроку про стипендії, Erasmus та університетський секретаріат в Алькала-де-Енарес"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Стипендії, Erasmus і документи в іспанському університеті",
+      "notes": [
+        "Для іноземних студентів та учасників обміну в Іспанії ключовим місцем є <code>la oficina de relaciones internacionales</code> (відділ міжнародних зв’язків — його часто називають просто <code>ORI</code>). Саме там підписують <code>acuerdo de estudios</code> (Learning Agreement) і допомагають із програмою <code>Erasmus</code>.",
+        "Питаннями зарахування, довідок та оплати займається <code>la secretaría</code> (секретаріат факультету). У більшості університетів Іспанії перед візитом потрібно оформити <code>cita previa</code> (попередній запис онлайн), хоча деякі документи приймають і в електронному кабінеті.",
+        "Запам’ятайте «золотий ланцюжок» дій зі стипендією (<code>la beca</code>): спершу перевіряєте <code>el plazo</code> (строк подання), заповнюєте <code>el formulario</code> (бланк/анкету), збираєте <code>la documentación</code> (пакет документів), ставите підпис (<code>firmar</code>) і подаєте заяву — <code>entregar la solicitud</code> (або <code>presentar la solicitud</code>).",
+        "Дієслово <code>solicitar</code> («офіційно звертатися по щось / подавати запит») і <code>tramitar</code> («оформлювати документ/процедуру») — візитівка адміністративної іспанської рівня A2."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Етап оформлення",
+            "Іспанський вираз (ES)",
+            "Значення (UK)"
+          ],
+          "rows": [
+            [
+              "1. Запис на прийом",
+              "pedir cita previa",
+              "записатися на прийом заздалегідь"
+            ],
+            [
+              "2. Перевірка строків",
+              "comprobar el plazo de solicitud",
+              "перевірити строк подання заяви"
+            ],
+            [
+              "3. Заповнення анкети",
+              "rellenar el formulario",
+              "заповнити формуляр / анкету"
+            ],
+            [
+              "4. Подання документів",
+              "entregar la solicitud y la documentación",
+              "подати заяву й пакет документів"
+            ],
+            [
+              "5. Підпис і печатка",
+              "firmar y sellar el certificado",
+              "підписати й поставити печатку на довідці"
+            ],
+            [
+              "6. Отримання",
+              "recoger el certificado en secretaría",
+              "забрати довідку в секретаріаті"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El plazo para entregar la solicitud de la beca termina el quince de octubre.",
+          "Строк подання заяви на стипендію закінчується п’ятнадцятого жовтня.",
+          "",
+          "/el ˈplaθo ˈpaɾa entɾeˈɣaɾ la soliθiˈtuð de la ˈβeka teɾˈmina el ˈkinθe ðe okˈtuβɾe/"
+        ],
+        [
+          "Tienes que rellenar el formulario y llevar una copia del pasaporte.",
+          "Тобі потрібно заповнити анкету і принести копію паспорта.",
+          "",
+          "/ˈtjenes ke reʎeˈnaɾ el foɾmuˈlaɾjo i ʎeˈβaɾ ˈuna ˈkopja ðel pasaˈpoɾte/"
+        ],
+        [
+          "En la oficina de relaciones internacionales me han sellado el acuerdo de estudios.",
+          "У відділі міжнародних зв’язків мені поставили печатку на навчальній угоді.",
+          "",
+          "/en la ofiˈθina ðe relaˈθjones inteɾnaθjoˈnales me ˈan seˈʎaðo el aˈkweɾðo ðe esˈtuðjos/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Корисне дієслово «rellenar»",
+        "body": "В Іспанії «заповнити бланк / анкету» — це <code>rellenar un formulario</code> (або <code>rellenar una solicitud</code>), а не просто <code>llenar</code> (яке вживають радше для склянки води чи валізи)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для стипендій, Erasmus і секретаріату",
+      "notes": [
+        "Ці 15 слів допоможуть вам без стресу оформити стипендію, довідки й документи Erasmus в будь-якому іспанському університеті.",
+        "Звертайте увагу на типовий звук <code>/θ/</code> у <code>beca</code> (тут <code>/k/</code>), <code>oficina</code>, <code>certificado</code>, <code>solicitud</code>, <code>solicitar</code>, <code>plazo</code> і <code>cita previa</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la beca",
+              "стипендія, грант",
+              "ім. (ж.)",
+              "/la ˈβeka/",
+              "Quería solicitar una beca para este curso."
+            ],
+            [
+              "la secretaría",
+              "секретаріат (деканату/вишу)",
+              "ім. (ж.)",
+              "/la sekɾetaˈɾia/",
+              "La secretaría abre de nueve a dos."
+            ],
+            [
+              "la oficina de relaciones internacionales",
+              "відділ міжнародних зв’язків",
+              "ім. вираз",
+              "/la ofiˈθina ðe relaˈθjones inteɾnaθjoˈnales/",
+              "En la oficina de relaciones internacionales ayudan a estudiantes Erasmus."
+            ],
+            [
+              "el certificado",
+              "довідка, сертифікат",
+              "ім. (ч.)",
+              "/el θeɾtifiˈkaðo/",
+              "Necesito un certificado de matrícula firmado."
+            ],
+            [
+              "el plazo",
+              "строк, термін подання",
+              "ім. (ч.)",
+              "/el ˈplaθo/",
+              "El plazo termina el viernes que viene."
+            ],
+            [
+              "la solicitud",
+              "заява, заявка",
+              "ім. (ж.)",
+              "/la soliθiˈtuð/",
+              "He presentado mi solicitud esta mañana."
+            ],
+            [
+              "entregar",
+              "здавати, подавати (документ/роботу)",
+              "дієсл. (-ar)",
+              "/entɾeˈɣaɾ/",
+              "¿Dónde tengo que entregar la solicitud?"
+            ],
+            [
+              "solicitar",
+              "подавати запит, просити офіційно",
+              "дієсл. (-ar)",
+              "/soliθiˈtaɾ/",
+              "Quería solicitar una beca Erasmus."
+            ],
+            [
+              "el formulario",
+              "бланк, анкета",
+              "ім. (ч.)",
+              "/el foɾmuˈlaɾjo/",
+              "Tienes que rellenar este formulario en línea."
+            ],
+            [
+              "rellenar",
+              "заповнювати (бланк/анкету)",
+              "дієсл. (-ar)",
+              "/reʎeˈnaɾ/",
+              "Ya he rellenado el formulario con mis datos."
+            ],
+            [
+              "la documentación",
+              "пакет документів",
+              "ім. (ж.)",
+              "/la ðokumentaˈθjon/",
+              "Traigo toda la documentación necesaria."
+            ],
+            [
+              "la cita previa",
+              "попередній запис на прийом",
+              "ім. вираз",
+              "/la ˈθita ˈpɾeβja/",
+              "Para ir a secretaría hay que pedir cita previa."
+            ],
+            [
+              "firmar",
+              "підписувати",
+              "дієсл. (-ar)",
+              "/fiɾˈmaɾ/",
+              "¿Podría firmar aquí, por favor?"
+            ],
+            [
+              "sellar",
+              "ставити печатку",
+              "дієсл. (-ar)",
+              "/seˈʎaɾ/",
+              "Necesito sellar mi certificado de llegada."
+            ],
+            [
+              "tramitar",
+              "оформлювати, проводити процедуру",
+              "дієсл. (-ar)",
+              "/tɾamiˈtaɾ/",
+              "Quería tramitar mi carné y mi beca."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Різниця між «pedir» і «solicitar»",
+        "body": "<code>Pedir</code> — універсальне розмовне слово (<code>pedir cita previa</code>, <code>pedir un café</code>). <code>Solicitar</code> — офіційніше й чудово звучить у секретаріаті: <code>solicitar una beca</code>, <code>solicitar un certificado</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: У відділі міжнародних зв’язків Університету Алькали",
+      "notes": [
+        "Олег прибув за програмою обміну до <code>Universidad de Alcalá</code> (UAH) і завітав до відділу міжнародних зв’язків, щоб подати заявку на додаткову стипендію й отримати довідку про прибуття. Зверніть увагу на бездоганну ввічливість на <code>usted</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Oleg",
+          "target": "Buenos días. Disculpe, ¿es aquí la oficina de relaciones internacionales?",
+          "translation": "Добрий день. Перепрошую, тут відділ міжнародних зв’язків?",
+          "note": "<code>Disculpe</code> — чемне звертання на <code>usted</code>."
+        },
+        {
+          "speaker": "Administrativa",
+          "target": "Sí, buenos días. Pase, por favor. ¿Tiene cita previa?",
+          "translation": "Так, добрий день. Проходьте, будь ласка. У Вас є попередній запис?",
+          "note": "<code>cita previa</code> — попередній запис, стандарт в іспанських установах."
+        },
+        {
+          "speaker": "Oleg",
+          "target": "Sí, tengo cita a las diez y media. Quería solicitar el certificado de llegada para mi beca Erasmus.",
+          "translation": "Так, у мене запис о пів на одинадцяту. Я хотів би замовити довідку про прибуття для моєї стипендії Erasmus.",
+          "note": "<code>Quería solicitar…</code> — взірцевий <code>Imperfecto de cortesía</code>."
+        },
+        {
+          "speaker": "Administrativa",
+          "target": "Perfecto. ¿Trae ya toda la documentación y el formulario relleno?",
+          "translation": "Чудово. Ви вже маєте з собою весь пакет документів і заповнену анкету?",
+          "note": "<code>documentación</code> і <code>formulario</code>."
+        },
+        {
+          "speaker": "Oleg",
+          "target": "Sí, he rellenado el formulario esta mañana y le traigo la copia del pasaporte. ¿Podría sellar este documento hoy?",
+          "translation": "Так, я заповнив анкету сьогодні вранці й приніс Вам копію паспорта. Чи не могли б Ви поставити печатку на цьому документі сьогодні?",
+          "note": "<code>le traigo</code> («приношу Вам») + <code>¿Podría sellar…?</code>"
+        },
+        {
+          "speaker": "Administrativa",
+          "target": "Claro que sí. Firme aquí abajo, por favor, y se lo sello ahora mismo.",
+          "translation": "Звісно. Підпишіть ось тут унизу, будь ласка, і я зараз же поставлю Вам печатку.",
+          "note": "<code>Firme</code> (ввічливий наказ на <code>usted</code> від <code>firmar</code>) + <code>sellar</code>."
+        },
+        {
+          "speaker": "Oleg",
+          "target": "Muchas gracias. Otra consulta: quería tramitar también la solicitud de una beca de alojamiento. ¿Cuándo termina el plazo?",
+          "translation": "Дуже дякую. Ще одне запитання: я також хотів би оформити заявку на стипендію на житло. Коли закінчується строк?",
+          "note": "<code>tramitar la solicitud</code> і <code>el plazo</code>."
+        },
+        {
+          "speaker": "Administrativa",
+          "target": "El plazo está abierto hasta el viernes, pero tiene que entregar la solicitud en la secretaría de su facultad.",
+          "translation": "Строк відкритий до п’ятниці, але заяву потрібно подати в секретаріаті Вашого факультету.",
+          "note": "<code>entregar la solicitud</code> + <code>la secretaría</code>."
+        },
+        {
+          "speaker": "Oleg",
+          "target": "Estupendo, voy a pedir cita previa en la secretaría hoy mismo. ¡Muy amable, hasta luego!",
+          "translation": "Чудово, я запишуся на прийом до секретаріату сьогодні ж. Дуже люб’язно з Вашого боку, до побачення!",
+          "note": "<code>¡Muy amable!</code> — дуже природна іспанська подяка в установі."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Алькала-де-Енарес і програма Erasmus в Іспанії",
+        "body": "Іспанія вже багато років є країною № 1 у Європі за кількістю студентів <code>Erasmus+</code>! Історичний <code>Colegio Mayor de San Ildefonso</code> в Алькала-де-Енарес, де щороку вручають престижну премію Сервантеса, приймає сотні іноземних студентів щосеместру."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la beca",
+      "la secretaría",
+      "oficina de relaciones internacionales",
+      "el certificado",
+      "el plazo",
+      "entregar la solicitud",
+      "solicitar",
+      "rellenar el formulario",
+      "la documentación",
+      "pedir cita previa",
+      "firmar / sellar",
+      "Quería + inf."
+    ],
+    "gaps": [
+      {
+        "prompt": "Buenos días, ___ solicitar un certificado de matrícula para mi beca. (yo, querer — Imperfecto de cortesía)",
+        "solution": "quería",
+        "accepted": [
+          "quería"
+        ],
+        "hint": "Використайте ввічливий <code>Imperfecto</code> від <code>querer</code> для <code>yo</code>.",
+        "explanation": "<code>Quería solicitar…</code> — стандартна ввічлива формула у секретаріаті."
+      },
+      {
+        "prompt": "Disculpe, ¿___ decirme cuándo termina el plazo de la beca Erasmus? (usted, poder — Condicional)",
+        "solution": "podría",
+        "accepted": [
+          "podría"
+        ],
+        "hint": "Умовний спосіб (<code>Condicional</code>) від <code>poder</code> для <code>usted</code>.",
+        "explanation": "<code>¿Podría + інфінітив?</code> — найчемніший спосіб попросити про допомогу на <code>usted</code>."
+      },
+      {
+        "prompt": "Antes de ir a la secretaría, tienes que pedir ___ en la web. (попередній запис)",
+        "solution": "cita previa",
+        "accepted": [
+          "cita previa",
+          "una cita previa"
+        ],
+        "hint": "Два слова: <code>cita ___</code>.",
+        "explanation": "У секретаріатах Іспанії зазвичай потрібно <code>pedir cita previa</code>."
+      },
+      {
+        "prompt": "Ya he ___ el formulario con todos mis datos personales. (rellenar — participio)",
+        "solution": "rellenado",
+        "accepted": [
+          "rellenado"
+        ],
+        "hint": "Правильний дієприкметник від <code>rellenar</code> (<code>-ar → -ado</code>).",
+        "explanation": "<code>he rellenado el formulario</code> — «я заповнив(ла) анкету»."
+      },
+      {
+        "prompt": "El viernes es el último día para ___ la solicitud y la documentación. (подати/здати)",
+        "solution": "entregar",
+        "accepted": [
+          "entregar",
+          "presentar"
+        ],
+        "hint": "Інфінітив дієслова «подавати/здавати документи».",
+        "explanation": "<code>entregar la solicitud</code> — сталий вираз «подати заяву»."
+      },
+      {
+        "prompt": "Venía a ___ mi beca en la oficina de relaciones internacionales. (оформити процедуру)",
+        "solution": "tramitar",
+        "accepted": [
+          "tramitar",
+          "solicitar"
+        ],
+        "hint": "Дієслово на <code>-ar</code>, що означає «оформлювати документ/процедуру».",
+        "explanation": "<code>tramitar</code> означає «оформлювати / проводити адміністративну процедуру»."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Добрий день, я хотів(ла) б замовити академічну довідку.",
+        "solution": "Buenos días, quería solicitar un certificado académico.",
+        "accepted": [
+          "Buenos días, quería solicitar un certificado académico.",
+          "Buenos días, quería pedir un certificado académico."
+        ],
+        "hint": "<code>Buenos días, quería solicitar</code> + <code>un certificado académico</code>.",
+        "explanation": "<code>Quería solicitar</code> звучить максимально ввічливо в офіційних установах Іспанії."
+      },
+      {
+        "prompt": "Перепрошую, чи не могли б Ви поставити печатку на цьому документі?",
+        "solution": "Disculpe, ¿podría sellar este documento?",
+        "accepted": [
+          "Disculpe, ¿podría sellar este documento?",
+          "Perdone, ¿podría sellar este documento?"
+        ],
+        "hint": "<code>Disculpe</code> + <code>¿podría sellar este documento?</code>",
+        "explanation": "Звертання на <code>usted</code>: <code>Disculpe</code> + <code>¿podría + inf.?</code>"
+      },
+      {
+        "prompt": "Строк подання заяви на стипендію закінчується завтра.",
+        "solution": "El plazo para entregar la solicitud de la beca termina mañana.",
+        "accepted": [
+          "El plazo para entregar la solicitud de la beca termina mañana.",
+          "El plazo para presentar la solicitud de la beca termina mañana.",
+          "El plazo de solicitud de la beca termina mañana."
+        ],
+        "hint": "<code>El plazo para entregar la solicitud de la beca</code> + <code>termina mañana</code>.",
+        "explanation": "<code>el plazo para + inf.</code> — точна конструкція для дедлайнів."
+      },
+      {
+        "prompt": "Я прийшов(ла) принести документи до відділу міжнародних зв’язків.",
+        "solution": "Venía a entregar la documentación en la oficina de relaciones internacionales.",
+        "accepted": [
+          "Venía a entregar la documentación en la oficina de relaciones internacionales.",
+          "Venía a traer la documentación a la oficina de relaciones internacionales."
+        ],
+        "hint": "<code>Venía a entregar la documentación</code> + <code>en la oficina de relaciones internacionales</code>.",
+        "explanation": "<code>Venía a + inf.</code> — ще одна класична формула <code>Imperfecto de cortesía</code>."
+      },
+      {
+        "prompt": "Потрібно заповнити анкету і підписати її перед секретаріатом.",
+        "solution": "Hay que rellenar el formulario y firmarlo antes de ir a la secretaría.",
+        "accepted": [
+          "Hay que rellenar el formulario y firmarlo antes de ir a la secretaría.",
+          "Hay que rellenar el formulario y firmar en la secretaría."
+        ],
+        "hint": "<code>Hay que rellenar el formulario y firmarlo</code> + <code>antes de ir a la secretaría</code>.",
+        "explanation": "<code>rellenar el formulario</code> + <code>firmar</code> — ключова адміністративна пара."
+      },
+      {
+        "prompt": "Чи можливо було б записатися на попередній прийом на вівторок?",
+        "solution": "¿Sería posible pedir cita previa para el martes?",
+        "accepted": [
+          "¿Sería posible pedir cita previa para el martes?",
+          "¿Sería posible pedir una cita previa para el martes?"
+        ],
+        "hint": "<code>¿Sería posible</code> + <code>pedir cita previa para el martes?</code>",
+        "explanation": "<code>¿Sería posible + inf.?</code> — надзвичайно делікатний спосіб дізнатися про можливість."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Формули ввічливості на «usted»",
+      "items": [
+        {
+          "term": "Quería solicitar…",
+          "meaning": "Я хотів(ла) б подати запит на… (Imperfecto de cortesía)"
+        },
+        {
+          "term": "Venía a recoger / entregar…",
+          "meaning": "Я прийшов(ла) забрати / здати…"
+        },
+        {
+          "term": "¿Podría indicarme / confirmarme…?",
+          "meaning": "Чи не могли б Ви підказати / підтвердити мені…?"
+        },
+        {
+          "term": "¿Sería posible + inf.?",
+          "meaning": "Чи можливо було б…?"
+        },
+        {
+          "term": "Disculpe / Perdone",
+          "meaning": "Перепрошую / Вибачте (на usted)"
+        },
+        {
+          "term": "Le traigo… / Muy amable",
+          "meaning": "Приношу Вам… / Дуже люб’язно з Вашого боку"
+        }
+      ]
+    },
+    {
+      "title": "Стипендії, Erasmus і документи",
+      "items": [
+        {
+          "term": "la beca · la secretaría",
+          "meaning": "стипендія · секретаріат"
+        },
+        {
+          "term": "oficina de relaciones internacionales",
+          "meaning": "відділ міжнародних зв’язків (ORI)"
+        },
+        {
+          "term": "el certificado · la documentación",
+          "meaning": "довідка/сертифікат · пакет документів"
+        },
+        {
+          "term": "el plazo · entregar la solicitud",
+          "meaning": "строк · подати заяву"
+        },
+        {
+          "term": "rellenar el formulario · pedir cita previa",
+          "meaning": "заповнити анкету · записатися на прийом"
+        },
+        {
+          "term": "firmar · sellar · tramitar",
+          "meaning": "підписувати · ставити печатку · оформлювати"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яка фраза звучить НАЙВВІЧЛИВІШЕ на прийомі в секретаріаті університету?",
+      "options": [
+        "Quiero un certificado ahora.",
+        "Dame un certificado de matrícula.",
+        "Buenos días, quería solicitar un certificado de matrícula.",
+        "Tienes que darme un certificado."
+      ],
+      "answer": 2,
+      "why": "<code>Quería solicitar…</code> (<code>Imperfecto de cortesía</code>) — стандартна чемна формула в іспанських установах."
+    },
+    {
+      "prompt": "Що означає слово «el plazo» у контексті стипендії?",
+      "options": [
+        "Міська площа біля університету",
+        "Строк / дедлайн подання заяви",
+        "Вільне місце в аудиторії",
+        "Сума щомісячної стипендії"
+      ],
+      "answer": 1,
+      "why": "<code>El plazo</code> — це встановлений строк або термін подання документів (не плутайте з <code>la plaza</code> — площею або місцем!)."
+    },
+    {
+      "prompt": "Оберіть правильне дієслово: «Tienes que ___ este formulario antes de entregar la solicitud.»",
+      "options": [
+        "rellenar",
+        "coincidir",
+        "desayunar",
+        "asistir"
+      ],
+      "answer": 0,
+      "why": "В Іспанії для заповнення бланків і анкет вживають дієслово <code>rellenar</code> (<code>rellenar un formulario</code>)."
+    },
+    {
+      "prompt": "Яке звертання відповідає формату «usted»?",
+      "options": [
+        "Oye, ¿puedes sellar esto?",
+        "Disculpe, ¿podría sellar este certificado?",
+        "Perdona, ¿tienes un bolígrafo?",
+        "Dime cuándo abre la secretaría."
+      ],
+      "answer": 1,
+      "why": "<code>Disculpe</code> і <code>¿podría…?</code> — це форми ввічливого звертання на <code>usted</code>."
+    },
+    {
+      "prompt": "Куди студент Erasmus іде насамперед, щоб підписати «acuerdo de estudios»?",
+      "options": [
+        "Al comedor universitario",
+        "A la oficina de relaciones internacionales",
+        "Al gimnasio del campus",
+        "A la cafetería de la facultad"
+      ],
+      "answer": 1,
+      "why": "Усіма питаннями програм обміну та Erasmus займається <code>la oficina de relaciones internacionales</code>."
+    },
+    {
+      "prompt": "Як іспанською сказати «попередній запис на прийом»?",
+      "options": [
+        "cita previa",
+        "nota previa",
+        "fecha previa",
+        "clase previa"
+      ],
+      "answer": 0,
+      "why": "<code>Pedir cita previa</code> — стандартний вираз для попереднього запису в секретаріаті чи державній установі."
+    }
+  ],
+  "mission": {
+    "title": "Візит до секретаріату в Алькала-де-Енарес",
+    "prompt": "<p>Складіть короткий мінідіалог або монолог-звернення (6–8 речень) студента в <code>oficina de relaciones internacionales</code> або <code>secretaría</code> на <code>usted</code>:</p><ol><li><strong>Привітання та мета візиту (2 речення):</strong> привітайтеся й використайте <code>Quería solicitar…</code> або <code>Venía a…</code> (згадайте <code>beca</code>, <code>certificado</code> або <code>solicitud</code>).</li><li><strong>Уточнення документів і строків (2–3 речення):</strong> запитайте через <code>¿Podría…?</code> або <code>¿Sería posible…?</code> про <code>plazo</code>, <code>formulario</code>, <code>documentación</code> або <code>cita previa</code>.</li><li><strong>Завершення (2 речення):</strong> попросіть <code>firmar / sellar</code> документ і чемно подякуйте (<code>Muchas gracias, muy amable</code>).</li></ol>",
+    "criteria": [
+      "Послідовно дотримано ввічливого звертання на «usted» (Disculpe, ¿podría…?, le traigo тощо).",
+      "Використано щонайменше одну формулу Imperfecto de cortesía (Quería… / Venía a…).",
+      "Органічно задіяно принаймні 5 адміністративних термінів уроку (beca, secretaría, certificado, plazo, solicitud, formulario, cita previa).",
+      "Запит чіткий, реалістичний і відповідає іспанському етикету."
+    ]
+  }
+}

@@ -6,12 +6,18 @@ using Microsoft.Extensions.DependencyInjection;
 using LangLab.Ai.Infrastructure.Persistence;
 using LangLab.Ai.Infrastructure.Retention;
 using LangLab.Identity.Contracts.Privacy;
+using LangLab.Translation.Domain.Constants;
+using LangLab.Translation.Domain.Entities;
+using LangLab.Translation.Infrastructure.Options;
+using LangLab.Translation.Infrastructure.Persistence;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
-using LangLab.Content.Application.Speech;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Infrastructure.Persistence;
-using LangLab.Content.Infrastructure.Speech;
+using LangLab.Speech.Application.Features.Synthesis;
+using LangLab.Speech.Domain.Constants;
+using LangLab.Speech.Infrastructure.Persistence;
+using LangLab.Speech.Infrastructure.Providers;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
@@ -29,7 +35,7 @@ public sealed class GenerationRecoveryTests
     [Fact]
     public async Task Paid_job_recovers_once_without_provider_and_expiry_releases_only_expired_budget()
     {
-        await using var sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
+        await using var sql = TestContainers.CreateSqlServer();
         await sql.StartAsync();
         var clock = new Clock();
         var options = new DbContextOptionsBuilder<AiDbContext>().UseSqlServer(sql.GetConnectionString(),
@@ -84,7 +90,7 @@ public sealed class GenerationRecoveryTests
     [Fact]
     public async Task Paid_job_survives_retention_and_recovers_behind_a_full_page_of_live_reservations()
     {
-        await using var sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
+        await using var sql = TestContainers.CreateSqlServer();
         await sql.StartAsync();
         var clock = new Clock();
         var options = new DbContextOptionsBuilder<AiDbContext>().UseSqlServer(sql.GetConnectionString(),
@@ -136,37 +142,32 @@ public sealed class GenerationRecoveryTests
     [Fact]
     public async Task Expired_attempt_cannot_publish_or_abandon_the_replacement_on_either_schema()
     {
-        await using var sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
+        await using var sql = TestContainers.CreateSqlServer();
         await sql.StartAsync();
         var clock = new Clock();
-        var aiOptions = new DbContextOptionsBuilder<AiDbContext>().UseSqlServer(sql.GetConnectionString(),
-            options => options.MigrationsHistoryTable(AiSchema.MigrationsHistoryTable, AiSchema.Name)).Options;
-        var contentOptions = new DbContextOptionsBuilder<ContentDbContext>().UseSqlServer(sql.GetConnectionString(),
-            options => options.MigrationsHistoryTable(ContentSchema.MigrationsHistoryTable, ContentSchema.Name)).Options;
-        await using var ai = new AiDbContext(aiOptions);
-        await using var content = new ContentDbContext(contentOptions);
-        await ai.GetService<IMigrator>().MigrateAsync("20261214135219_ReserveSpendAndBindRequestIdentity");
-        await content.GetService<IMigrator>().MigrateAsync("20261214134742_VersionLessonActionsAndLanguageStats");
-        const long existingLimit = 41;
-        await ai.Database.ExecuteSqlRawAsync("UPDATE ai.TranslationProviderSettings SET MonthlyCharacterLimit = {0} WHERE Name = 'Azure'", existingLimit);
-        await ai.Database.MigrateAsync();
-        await content.Database.MigrateAsync();
-        var provider = await ai.Set<TranslationProviderSettings>().SingleAsync(p => p.Name == "Azure");
-        Assert.Equal(existingLimit, provider.MonthlyCharacterLimit);
+        var trOptions = new DbContextOptionsBuilder<TranslationDbContext>().UseSqlServer(sql.GetConnectionString(),
+            options => options.MigrationsHistoryTable(TranslationSchema.MigrationsHistoryTable, TranslationSchema.Name)).Options;
+        var speechOptions = new DbContextOptionsBuilder<SpeechDbContext>().UseSqlServer(sql.GetConnectionString(),
+            options => options.MigrationsHistoryTable(SpeechSchema.MigrationsHistoryTable, SpeechSchema.Name)).Options;
+        await using var translationDb = new TranslationDbContext(trOptions);
+        await using var speechDb = new SpeechDbContext(speechOptions);
+        await translationDb.Database.MigrateAsync();
+        await speechDb.Database.MigrateAsync();
+        var provider = await translationDb.Set<TranslationProviderSettings>().SingleAsync(p => p.Name == "Azure");
         Assert.Equal(Guid.Empty, provider.PolicyRevision);
-        var google = await ai.Set<TranslationProviderSettings>().SingleAsync(p => p.Name == "Google");
+        var google = await translationDb.Set<TranslationProviderSettings>().SingleAsync(p => p.Name == "Google");
         Assert.Equal(450_000, google.MonthlyCharacterLimit);
-        var admissionState = await ai.TranslationAdmissionStates.SingleAsync(s => s.Name == "Azure");
+        var admissionState = await translationDb.TranslationAdmissionStates.SingleAsync(s => s.Name == "Azure");
         Assert.Equal(Guid.Empty, admissionState.Revision);
 
-        await using var nextAi = new AiDbContext(aiOptions);
-        await using var nextContent = new ContentDbContext(contentOptions);
+        await using var nextTranslationDb = new TranslationDbContext(trOptions);
+        await using var nextSpeechDb = new SpeechDbContext(speechOptions);
         using var memory = new MemoryCache(new MemoryCacheOptions());
         var config = Options.Create(new TranslationOptions());
-        var translator = new TranslationStore(ai, memory, config, clock);
-        var nextTranslator = new TranslationStore(nextAi, memory, config, clock);
-        var speech = new EfSpeechAudioCacheStore(content, clock);
-        var nextSpeech = new EfSpeechAudioCacheStore(nextContent, clock);
+        var translator = new TranslationStore(translationDb, memory, config, clock);
+        var nextTranslator = new TranslationStore(nextTranslationDb, memory, config, clock);
+        var speech = new SpeechAudioCacheStore(speechDb, clock);
+        var nextSpeech = new SpeechAudioCacheStore(nextSpeechDb, clock);
         var owner = Guid.NewGuid();
         var digest = SpeechSynthesisService.ComputeContentHash("OpenAiCompatible", "es-ES", "voice", "hola");
         var oldTranslation = (await translator.TryStartAsync(owner, digest, default))!.Value;
@@ -184,22 +185,22 @@ public sealed class GenerationRecoveryTests
             speech.TryPublishAsync(oldSpeech, command with { ContentHash = "mismatched" }, default));
         Assert.False(await translator.TryPublishAsync(oldTranslation, entry, default));
         Assert.False(await speech.TryPublishAsync(oldSpeech, command, default));
-        Assert.Empty(await ai.TranslationEntries.ToListAsync());
-        Assert.Empty(await content.SpeechAudioAssets.ToListAsync());
+        Assert.Empty(await translationDb.TranslationEntries.ToListAsync());
+        Assert.Empty(await speechDb.SpeechAudioAssets.ToListAsync());
         await translator.AbandonAsync(oldTranslation);
         await speech.AbandonAsync(oldSpeech);
         Assert.True(await nextTranslator.TryPublishAsync(translationTicket, entry, default));
         Assert.True(await nextSpeech.TryPublishAsync(speechTicket, command, default));
-        Assert.Single(await ai.TranslationEntries.ToListAsync());
-        Assert.Single(await content.SpeechAudioAssets.ToListAsync());
-        Assert.Empty(await ai.Set<PendingGeneration>().ToListAsync());
-        Assert.Empty(await content.Set<PendingGeneration>().ToListAsync());
+        Assert.Single(await translationDb.TranslationEntries.ToListAsync());
+        Assert.Single(await speechDb.SpeechAudioAssets.ToListAsync());
+        Assert.Empty(await translationDb.Set<PendingGeneration>().ToListAsync());
+        Assert.Empty(await speechDb.Set<PendingGeneration>().ToListAsync());
 
         var abandoned = (await translator.TryStartAsync(Guid.NewGuid(), digest, default))!.Value;
-        Assert.Equal(0, await GenerationWork.PurgeExpiredAsync(ai, clock.UtcNow, 1, default));
+        Assert.Equal(0, await GenerationWork.PurgeExpiredAsync(translationDb, clock.UtcNow, 1, default));
         clock.UtcNow = clock.UtcNow.AddHours(1);
-        Assert.Equal(1, await GenerationWork.PurgeExpiredAsync(ai, clock.UtcNow, 1, default));
-        Assert.False(await ai.Set<PendingGeneration>().AnyAsync(x => x.AttemptId == abandoned.AttemptId));
+        Assert.Equal(1, await GenerationWork.PurgeExpiredAsync(translationDb, clock.UtcNow, 1, default));
+        Assert.False(await translationDb.Set<PendingGeneration>().AnyAsync(x => x.AttemptId == abandoned.AttemptId));
     }
 
     [Fact]

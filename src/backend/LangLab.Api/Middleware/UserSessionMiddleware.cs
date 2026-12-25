@@ -1,8 +1,6 @@
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Identity.Contracts;
-using LangLab.Identity.Contracts.Authorization;
-using LangLab.Identity.Domain.Constants;
 
 namespace LangLab.Api.Middleware;
 
@@ -57,7 +55,7 @@ public sealed class UserSessionMiddleware(RequestDelegate next)
             Roles: currentUser.Roles,
             UiLocale: resolvedLocale,
             ActiveTargetLanguage: profile?.ActiveTargetLanguage ?? DefaultLocales.Spanish,
-            Timezone: profile?.Timezone ?? OnboardingConstants.DefaultTimezone,
+            Timezone: profile?.Timezone ?? DefaultLocales.DefaultTimezone,
             PlanCode: entitlements.PlanCode,
             PlanName: entitlements.PlanName,
             Entitlements: entitlements.Entitlements);

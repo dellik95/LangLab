@@ -1,4 +1,4 @@
-using LangLab.Content.Application.Import;
+using LangLab.Content.Application.Features.Curriculum.Import;
 using LangLab.Content.Domain.Entities;
 
 namespace LangLab.ContentImporter;

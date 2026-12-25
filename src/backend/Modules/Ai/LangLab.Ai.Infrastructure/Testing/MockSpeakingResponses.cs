@@ -1,4 +1,4 @@
-using LangLab.Ai.Application.Speaking;
+using LangLab.Ai.Application.Features.Speaking;
 using LangLab.Ai.Contracts;
 
 namespace LangLab.Ai.Infrastructure.Testing;

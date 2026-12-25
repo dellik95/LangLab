@@ -80,7 +80,7 @@ dotnet run --project src/backend/tools/LangLab.Migrator/LangLab.Migrator.csproj
 | **Architecture** | `LangLab.ArchitectureTests` (`NetArchTest`) | `dotnet test tests/architecture/LangLab.ArchitectureTests` | 7 tests (layer rules + 4-module isolation) |
 | **Backend Unit / Domain / App** | `Identity.Tests`, `Content.Tests`, `Ai.Tests`, `Billing.Tests` | `dotnet test src/backend/LangLab.slnx --configuration Release` | 144 tests (domain, grading, FSRS-5, AI gateway, Stripe replay, MFA, RBAC) |
 | **Backend API / Integration** | `LangLab.Api.Tests` | `dotnet test src/backend/LangLab.Api.Tests` | 24 tests (OpenAPI, GDPR privacy, 2-tier TTS cache, contracts) |
-| **SQL Migrations** | `LangLab.Migrator` | Executed in `ci.yml` against SQL Server 2022 | Clean schema creation + idempotent admin bootstrap |
+| **SQL Migrations** | `LangLab.Migrator` | Executed in `ci.yml` against SQL Server 2025 | Clean schema creation + idempotent admin bootstrap |
 | **Frontend Unit (Vitest)** | `src/frontend/langlab-web` | `npx ng test --watch=false` | 26 files / 53 tests (401 refresh interceptor, course cards, offline, AI, SRS, forms, routing) |
 | **i18n Parity** | `scripts/check-i18n.mjs` | `npm run i18n:check` | 1470 keys (`uk.json` == `en.json`) |
 | **E2E & Accessibility** | `tests/e2e` (`Playwright` + `axe-core`) | `npm run test:a11y` / `npm run test:e2e` | WCAG 2.1 AA in Light & Dark themes, `uk` & `en`, public & `/app` routes |

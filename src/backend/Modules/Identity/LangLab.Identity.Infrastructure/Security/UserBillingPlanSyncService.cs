@@ -1,4 +1,3 @@
-using LangLab.Identity.Contracts.Authorization;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Infrastructure.Outbox;
 using LangLab.Identity.Contracts;

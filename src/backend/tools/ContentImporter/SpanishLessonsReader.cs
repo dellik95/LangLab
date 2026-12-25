@@ -1,4 +1,4 @@
-using LangLab.Content.Application.Import;
+using LangLab.Content.Application.Features.Curriculum.Import;
 using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;

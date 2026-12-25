@@ -5,7 +5,7 @@ using System.Net;
 using System.Net.Sockets;
 using System.Text.Json;
 using Azure;
-using LangLab.Ai.Application.Abstractions;
+using LangLab.Ai.Application.Common.Abstractions;
 
 namespace LangLab.Ai.Infrastructure.AgentFramework;
 

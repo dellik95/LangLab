@@ -1,9 +1,9 @@
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
-using LangLab.Identity.Application.Abstractions;
-using LangLab.Identity.Application.Constants;
-using LangLab.Identity.Application.Register;
+using LangLab.Identity.Application.Common.Abstractions;
+using LangLab.Identity.Application.Common.Constants;
+using LangLab.Identity.Application.Features.Register;
 using LangLab.Identity.Domain.Constants;
 using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Domain.Enums;

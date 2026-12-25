@@ -105,4 +105,73 @@ describe('handbook compatibility', () => {
     const allDone = { ...afterQuiz, missionText: 'Hola, soy de Ucrania.' };
     expect(findNextIncompleteExerciseAnchor(prepared, allDone)).toBeNull();
   });
+
+  it('tracks true-false, categorize, and listening blocks and always anchors to the first incomplete task', () => {
+    const prepared = prepareHandbook({
+      schema: 'langlab.lesson.v2',
+      location: 'Sevilla',
+      estimatedMinutes: 10,
+      xpReward: 50,
+      objectives: [],
+      quiz: [],
+      reviewLists: [],
+      sections: [
+        {
+          id: 's1',
+          title: 'Tasks',
+          label: '01',
+          description: '',
+          blocks: [
+            {
+              id: 'b-tf',
+              kind: 'true-false',
+              title: 'TF',
+              notes: [],
+              trueFalse: [
+                { statement: 'Hola means hello', isTrue: true },
+                { statement: 'Adiós means hello', isTrue: false },
+              ],
+            },
+            {
+              id: 'b-cat',
+              kind: 'categorize',
+              title: 'Sort',
+              notes: [],
+              categorize: {
+                categories: ['Greetings', 'Farewells'],
+                items: [{ text: 'Hola', categoryIndex: 0 }],
+              },
+            },
+            {
+              id: 'b-listen',
+              kind: 'listening',
+              title: 'Listen',
+              notes: [],
+              listening: {
+                transcript: 'Buenos días',
+                questions: [{ prompt: 'Time of day?', options: ['Morning', 'Night'], answer: 0, why: 'Buenos días' }],
+              },
+            },
+          ],
+        },
+      ],
+    });
+
+    const empty = parseProgressState(null);
+    expect(findNextIncompleteExerciseAnchor(prepared, empty)).toBe('handbook-tf-0');
+
+    // Completing a later task (listening) must STILL anchor resume to the FIRST incomplete task (handbook-tf-0)
+    const afterListeningFirst = transition(prepared, { state: empty, completed: false }, {
+      kind: 'attempt',
+      anchor: 'handbook-listening-0',
+      update: (s) => ({ ...s, listeningAnswers: { 0: 0 } }),
+    });
+    expect(afterListeningFirst.event.lastSectionId).toBe('handbook-tf-0');
+
+    const afterTf = { ...afterListeningFirst.session.state, trueFalseAnswers: { 0: true, 1: false } };
+    expect(findNextIncompleteExerciseAnchor(prepared, afterTf)).toBe('handbook-categorize-0');
+
+    const afterCat = { ...afterTf, categorizeSolved: [0] };
+    expect(findNextIncompleteExerciseAnchor(prepared, afterCat)).toBeNull();
+  });
 });

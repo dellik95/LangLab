@@ -4,13 +4,15 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\..\BuildingBlocks\LangLab.BuildingBlocks.Application\LangLab.BuildingBlocks.Application.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\LangLab.BuildingBlocks.Presentation\LangLab.BuildingBlocks.Presentation.csproj" />
     <ProjectReference Include="..\..\Identity\LangLab.Identity.Contracts\LangLab.Identity.Contracts.csproj" />
     <ProjectReference Include="..\..\Ai\LangLab.Ai.Contracts\LangLab.Ai.Contracts.csproj" />
+    <ProjectReference Include="..\..\Speech\LangLab.Speech.Contracts\LangLab.Speech.Contracts.csproj" />
+    <ProjectReference Include="..\..\Translation\LangLab.Translation.Contracts\LangLab.Translation.Contracts.csproj" />
     <ProjectReference Include="..\LangLab.Content.Contracts\LangLab.Content.Contracts.csproj" />
     <ProjectReference Include="..\LangLab.Content.Domain\LangLab.Content.Domain.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Placement/Banks/*.json" />
     <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
   </ItemGroup>
 </Project>

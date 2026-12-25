@@ -1,4 +1,3 @@
-using LangLab.Ai.Application.Translation;
 using LangLab.Ai.Contracts;
 
 namespace LangLab.Ai.Infrastructure.Testing;
@@ -80,7 +79,7 @@ internal static class MockTranslationResponses
             )
         };
 
-    internal static TranslationAgentOutput Build(
+    internal static AiTranslationAgentOutput Build(
         string sourceText,
         string sourceLang,
         string targetLang,
@@ -95,29 +94,29 @@ internal static class MockTranslationResponses
                 _ => entry.En
             };
 
-            return new TranslationAgentOutput(
+            return new AiTranslationAgentOutput(
                 Translation: translated,
                 Explanation: isUk
                     ? $"Природний контекстний переклад ({sourceLang.ToUpperInvariant()} → {targetLang.ToUpperInvariant()}): {entry.NoteUk}"
                     : $"Natural contextual translation ({sourceLang.ToUpperInvariant()} → {targetLang.ToUpperInvariant()}): {entry.NoteEn}",
                 GrammarBreakdown:
                 [
-                    new TranslationBreakdownItemDto(
+                    new AiTranslationBreakdownItem(
                         entry.Es.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? entry.Es,
                         isUk ? "Ключове слово фрази" : "Key word in the phrase",
                         isUk ? "Зберігайте правильний порядок слів і наголоси." : "Keep natural Spanish word order and accent marks."),
-                    new TranslationBreakdownItemDto(
+                    new AiTranslationBreakdownItem(
                         entry.Es,
                         isUk ? entry.Uk : entry.En,
                         isUk ? "Повна ідіоматична конструкція" : "Complete idiomatic structure")
                 ],
                 RelatedExpressions:
                 [
-                    new RelatedExpressionDto(
+                    new AiRelatedExpression(
                         "¡Muchas gracias!",
                         isUk ? "Щиро дякую!" : "Thank you very much!",
                         isUk ? "Ввічливе завершення розмови" : "Polite conversational closing"),
-                    new RelatedExpressionDto(
+                    new AiRelatedExpression(
                         "Por supuesto",
                         isUk ? "Звісно / безперечно" : "Of course",
                         isUk ? "Природна реакція в діалозі" : "Natural dialogue response")
@@ -159,19 +158,19 @@ internal static class MockTranslationResponses
             ? "Нейтральний повсякденний регістр, доречний у щоденному спілкуванні."
             : "Neutral everyday register suitable for daily conversation.";
 
-        return new TranslationAgentOutput(
+        return new AiTranslationAgentOutput(
             Translation: fallbackTranslation,
             Explanation: explanation,
             GrammarBreakdown:
             [
-                new TranslationBreakdownItemDto(
+                new AiTranslationBreakdownItem(
                     sourceText.Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? sourceText,
                     isUk ? "Початковий елемент виразу" : "Opening element of the phrase",
                     isUk ? "Основна смислова одиниця речення" : "Primary semantic unit in the sentence")
             ],
             RelatedExpressions:
             [
-                new RelatedExpressionDto(
+                new AiRelatedExpression(
                     "¿Podría repetir, por favor?",
                     isUk ? "Не могли б ви повторити, будь ласка?" : "Could you repeat that, please?",
                     isUk ? "Корисна фраза для практики" : "Helpful phrase during practice")

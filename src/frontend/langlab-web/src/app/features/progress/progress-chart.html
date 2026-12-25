@@ -63,12 +63,12 @@
             <circle
               [attr.cx]="pt.x"
               [attr.cy]="pt.y"
-              [attr.r]="pt.xpEarned > 0 || pt.studyMinutes > 0 ? 4.5 : 3"
+              [attr.r]="pt.xpEarned > 0 ? 4.5 : 3"
               fill="var(--color-surface-card)"
               stroke="var(--color-primary)"
               stroke-width="2.5"
             >
-              <title>{{ pt.date }}: {{ pt.xpEarned }} XP · {{ pt.studyMinutes }} min</title>
+              <title>{{ pt.date }}: {{ pt.xpEarned }} XP</title>
             </circle>
             @if (pt.showLabel) {
               <text
@@ -96,7 +96,6 @@
         <thead>
           <tr>
             <th>{{ 'progress.colDate' | t }}</th>
-            <th>{{ 'progress.colMinutes' | t }}</th>
             <th>{{ 'progress.colLessons' | t }}</th>
             <th>XP</th>
           </tr>
@@ -105,7 +104,6 @@
           @for (day of data.activitySeries; track day.date) {
             <tr>
               <td>{{ day.date }}</td>
-              <td>{{ day.studyMinutes }}</td>
               <td>{{ day.lessonsCompleted }}</td>
               <td>{{ day.xpEarned }}</td>
             </tr>

@@ -1,24 +1,32 @@
 using LangLab.Ai.Domain.Entities;
 using LangLab.Ai.Infrastructure.Persistence;
 using LangLab.Ai.Infrastructure.Retention;
-using LangLab.Identity.Application.Privacy;
-using LangLab.Api.Telemetry;
+using LangLab.Identity.Application.Features.Privacy;
+using LangLab.BuildingBlocks.Observability;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Identity.Contracts.Privacy;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
+using LangLab.Community.Domain.Leaderboards;
+using LangLab.Community.Domain.Teams;
+using LangLab.Community.Infrastructure.Persistence;
+using LangLab.Community.Infrastructure.Retention;
 using LangLab.Content.Infrastructure.Persistence;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
-using LangLab.Content.Domain.Teams;
-using LangLab.Content.Domain.Leaderboards;
 using LangLab.Content.Domain.Offline;
 using LangLab.Content.Infrastructure.Retention;
 using LangLab.BuildingBlocks.Infrastructure.Outbox;
-using LangLab.Identity.Application.Constants;
+using LangLab.Identity.Application.Common.Constants;
 using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Domain.Enums;
 using LangLab.Identity.Infrastructure.Persistence;
 using LangLab.Identity.Infrastructure.Retention;
 using LangLab.Identity.Infrastructure.Security;
+using LangLab.Notifications.Domain.Entities;
+using LangLab.Notifications.Infrastructure.Persistence;
+using LangLab.Notifications.Infrastructure.Retention;
+using LangLab.Translation.Domain.Entities;
+using LangLab.Translation.Infrastructure.Persistence;
+using LangLab.Translation.Infrastructure.Retention;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
@@ -32,7 +40,7 @@ public sealed class PrivacyAndTelemetryTests
     public async Task Deletion_removes_owned_mail_and_cannot_be_undone_by_an_old_activation()
     {
         var now = DateTimeOffset.UtcNow;
-        var (identity, content, ai, _, _, _) = CreateHarness(now);
+        var (identity, content, ai, _, _, _, _) = CreateHarness(now);
         await using var identityScope = identity;
         await using var contentScope = content;
         await using var aiScope = ai;
@@ -64,7 +72,11 @@ public sealed class PrivacyAndTelemetryTests
     public async Task EarlierReceipts_ExpandCoverageOnce_AndPreserveAnotherLearner()
     {
         var now = DateTimeOffset.UtcNow;
-        var (identity, content, ai, _, _, _) = CreateHarness(now);
+        var (identity, content, ai, _, _, _, _) = CreateHarness(now);
+        await using var community = new CommunityDbContext(new DbContextOptionsBuilder<CommunityDbContext>()
+            .UseInMemoryDatabase($"cm_{Guid.NewGuid():N}").Options);
+        await using var notifications = new NotificationsDbContext(new DbContextOptionsBuilder<NotificationsDbContext>()
+            .UseInMemoryDatabase($"nt_{Guid.NewGuid():N}").Options);
         await using var identityScope = identity;
         await using var contentScope = content;
         await using var aiScope = ai;
@@ -73,32 +85,48 @@ public sealed class PrivacyAndTelemetryTests
         var other = Guid.NewGuid();
         var team = Guid.NewGuid();
         content.Add(new DeletionReceipt(request, 5, 0));
+        community.Add(new DeletionReceipt(request, 2, 0));
+        notifications.Add(new DeletionReceipt(request, 1, 0));
         ai.Add(new DeletionReceipt(request, 3, 0));
         foreach (var owner in new[] { user, other })
         {
-            content.TeamMembers.Add(TeamMember.Create(team, owner, "Test", $"{owner:N}@example.org", "Member", now));
+            community.TeamMembers.Add(TeamMember.Create(team, owner, "Test", $"{owner:N}@example.org", "Member", now));
             content.OfflineSyncEvents.Add(OfflineSyncEvent.Create(owner, owner.ToString(), Guid.NewGuid(), "lesson_progress", "Applied", null, now));
-            content.LeaderboardOptIns.Add(LeaderboardOptIn.Create(owner, "es", true, "student", now));
+            community.LeaderboardOptIns.Add(LeaderboardOptIn.Create(owner, "es", true, "student", now));
+            notifications.ReminderPreferences.Add(ReminderPreference.CreateDefault(owner, "UTC", now));
             var parent = AgentWorkflowRun.Start(owner, "parent", "practice", "es", 100, "trace", now);
             var child = AgentWorkflowRun.Start(owner, "child", "practice", "es", 100, "trace", now, parent.Id);
             child.Complete("Completed", "[]", 10, now);
             ai.AddRange(parent, child);
         }
         await content.SaveChangesAsync();
+        await community.SaveChangesAsync();
+        await notifications.SaveChangesAsync();
         await ai.SaveChangesAsync();
-        foreach (var handler in new IDataRetentionHandler[] { new ContentDataRetentionHandler(content), new AiDataRetentionHandler(ai) })
+        foreach (var handler in new IDataRetentionHandler[]
+        {
+            new ContentDataRetentionHandler(content),
+            new CommunityDataRetentionHandler(community),
+            new NotificationsDataRetentionHandler(notifications),
+            new AiDataRetentionHandler(ai)
+        })
         {
             var first = await handler.DeleteOrAnonymizeUserDataAsync(request, user, now);
             Assert.Equal(first, await handler.DeleteOrAnonymizeUserDataAsync(request, user, now));
         }
         content.ChangeTracker.Clear();
+        community.ChangeTracker.Clear();
+        notifications.ChangeTracker.Clear();
         ai.ChangeTracker.Clear();
-        Assert.Equal(other, (await content.TeamMembers.SingleAsync()).UserId);
+        Assert.Equal(other, (await community.TeamMembers.SingleAsync()).UserId);
         Assert.Equal(other, (await content.OfflineSyncEvents.SingleAsync()).UserId);
-        Assert.Equal(other, (await content.LeaderboardOptIns.SingleAsync()).UserId);
+        Assert.Equal(other, (await community.LeaderboardOptIns.SingleAsync()).UserId);
+        Assert.Equal(other, (await notifications.ReminderPreferences.SingleAsync()).UserId);
         Assert.Equal(2, await ai.AgentWorkflowRuns.CountAsync());
         Assert.All(await ai.AgentWorkflowRuns.ToListAsync(), x => Assert.Equal(other, x.UserId));
-        Assert.Equal(8, (await content.Set<DeletionReceipt>().SingleAsync()).RecordsDeleted);
+        Assert.Equal(6, (await content.Set<DeletionReceipt>().SingleAsync()).RecordsDeleted);
+        Assert.Equal(4, (await community.Set<DeletionReceipt>().SingleAsync()).RecordsDeleted);
+        Assert.Equal(2, (await notifications.Set<DeletionReceipt>().SingleAsync()).RecordsDeleted);
         Assert.Equal(5, (await ai.Set<DeletionReceipt>().SingleAsync()).RecordsDeleted);
     }
 
@@ -107,12 +135,13 @@ public sealed class PrivacyAndTelemetryTests
         public DateTimeOffset UtcNow { get; set; } = now;
     }
 
-    private static (IdentityDbContext IdentityDb, ContentDbContext ContentDb, AiDbContext AiDb, TestClock Clock, PrivacyDataRequestService Service, DataRetentionCoordinator Coordinator) CreateHarness(DateTimeOffset startUtc)
+    private static (IdentityDbContext IdentityDb, ContentDbContext ContentDb, AiDbContext AiDb, TranslationDbContext TranslationDb, TestClock Clock, PrivacyDataRequestService Service, DataRetentionCoordinator Coordinator) CreateHarness(DateTimeOffset startUtc)
     {
         var suffix = Guid.NewGuid().ToString("N");
         var identityDb = new IdentityDbContext(new DbContextOptionsBuilder<IdentityDbContext>().UseInMemoryDatabase($"id_{suffix}").Options);
         var contentDb = new ContentDbContext(new DbContextOptionsBuilder<ContentDbContext>().UseInMemoryDatabase($"ct_{suffix}").Options);
         var aiDb = new AiDbContext(new DbContextOptionsBuilder<AiDbContext>().UseInMemoryDatabase($"ai_{suffix}").Options);
+        var trDb = new TranslationDbContext(new DbContextOptionsBuilder<TranslationDbContext>().UseInMemoryDatabase($"tr_{suffix}").Options);
 
         var clock = new TestClock(startUtc);
         var policy = Options.Create(new DataRetentionPolicyOptions());
@@ -120,7 +149,8 @@ public sealed class PrivacyAndTelemetryTests
         [
             new IdentityDataRetentionHandler(identityDb),
             new ContentDataRetentionHandler(contentDb),
-            new AiDataRetentionHandler(aiDb)
+            new AiDataRetentionHandler(aiDb),
+            new TranslationDataRetentionHandler(trDb)
         ];
 
         var service = new PrivacyDataRequestService(
@@ -137,14 +167,14 @@ public sealed class PrivacyAndTelemetryTests
             clock,
             NullLogger<DataRetentionCoordinator>.Instance);
 
-        return (identityDb, contentDb, aiDb, clock, service, coordinator);
+        return (identityDb, contentDb, aiDb, trDb, clock, service, coordinator);
     }
 
     [Fact]
     public async Task ExportRequest_OwnerCanDownload_OtherAccountBlocked_AndExpiresAfter7Days()
     {
         var now = new DateTimeOffset(2026, 12, 1, 10, 0, 0, TimeSpan.Zero);
-        var (identityDb, _, aiDb, clock, service, _) = CreateHarness(now);
+        var (identityDb, _, _, aiDb, clock, service, _) = CreateHarness(now);
 
         var hasher = new AspNetPasswordHasherService();
         var alice = User.Register((Email)Email.Create("alice@langlab.local").Value!, hasher.HashPassword("StrongPass123!"), "Alice", "uk", "es");
@@ -190,7 +220,7 @@ public sealed class PrivacyAndTelemetryTests
     public async Task AccountDeletion_RequiresPassword_AnonymizesAllModules_AndReRunningIsIdempotent()
     {
         var now = new DateTimeOffset(2026, 12, 1, 10, 0, 0, TimeSpan.Zero);
-        var (identityDb, _, aiDb, _, service, coordinator) = CreateHarness(now);
+        var (identityDb, _, _, aiDb, _, service, coordinator) = CreateHarness(now);
 
         var hasher = new AspNetPasswordHasherService();
         var user = User.Register((Email)Email.Create("delete-me@langlab.local").Value!, hasher.HashPassword("CorrectPass123!"), "DeleteMe", "uk", "es");
@@ -227,7 +257,7 @@ public sealed class PrivacyAndTelemetryTests
     public async Task DataRetentionPurge_RemovesOnlyExpiredRecords_AndIsIdempotent()
     {
         var now = new DateTimeOffset(2026, 12, 1, 10, 0, 0, TimeSpan.Zero);
-        var (identityDb, _, aiDb, _, _, coordinator) = CreateHarness(now);
+        var (identityDb, _, _, aiDb, _, _, coordinator) = CreateHarness(now);
         var uid = Guid.NewGuid();
 
         // Expired translation (>180 days) vs active translation (10 days)
@@ -244,7 +274,7 @@ public sealed class PrivacyAndTelemetryTests
         await identityDb.SaveChangesAsync();
 
         var firstRun = await coordinator.RunPurgeCycleAsync(now);
-        Assert.Equal(1, firstRun.Single(r => r.ModuleName == "Ai").RecordsDeleted);
+        Assert.Equal(1, firstRun.Single(r => r.ModuleName == "Translation").RecordsDeleted);
         Assert.Equal(1, firstRun.Single(r => r.ModuleName == "Identity").RecordsAnonymized);
 
         Assert.Single(await aiDb.TranslationEntries.ToListAsync());

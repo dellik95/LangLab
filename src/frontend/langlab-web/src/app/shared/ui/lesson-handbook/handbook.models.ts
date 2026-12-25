@@ -550,6 +550,9 @@ export interface LessonProgressState {
   readonly gapSolved: readonly number[];
   readonly translationInputs: Readonly<Record<string, string>>;
   readonly translationSolved: readonly number[];
+  readonly trueFalseAnswers: Readonly<Record<string, boolean>>;
+  readonly categorizeSolved: readonly number[];
+  readonly listeningAnswers: Readonly<Record<string, number>>;
   readonly checklistDone: readonly string[];
   readonly missionCriteria: readonly number[];
   readonly missionText: string;

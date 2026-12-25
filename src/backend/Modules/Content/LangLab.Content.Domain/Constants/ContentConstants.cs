@@ -117,9 +117,6 @@ public static class ContentErrorCodes
     public const string MistakesNoActiveItems = "content.mistakes.no_active_items";
     public const string GrammarTopicNotFound = "content.grammar.topic_not_found";
     public const string GrammarTopicDuplicateSlug = "content.grammar.duplicate_slug";
-    public const string PlacementAttemptNotFound = "content.placement.not_found";
-    public const string PlacementAttemptForbidden = "content.placement.forbidden";
-    public const string PlacementAlreadyCompleted = "content.placement.already_completed";
     public const string AchievementNotFound = "content.gamification.achievement_not_found";
     public const string AudioAssetNotFound = "content.speech.audio_not_found";
     public const string LessonCrossLanguageMoveForbidden = "content.lesson.cross_language_move_forbidden";

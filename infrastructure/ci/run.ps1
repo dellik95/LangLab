@@ -17,12 +17,31 @@ function Invoke-InDirectory([string] $Path, [scriptblock] $Run) {
     try { & $Run } finally { Pop-Location }
 }
 
+function Remove-TestContainers {
+    $prevPref = $PSNativeCommandUseErrorActionPreference
+    $PSNativeCommandUseErrorActionPreference = $false
+    try {
+        foreach ($label in 'langlab.testcontainer=true', 'org.testcontainers=true') {
+            $ids = docker ps -aq --filter "label=$label" 2>$null
+            if ($ids) {
+                docker rm --force --volumes @ids 2>$null | Out-Null
+            }
+        }
+    } finally {
+        $PSNativeCommandUseErrorActionPreference = $prevPref
+    }
+}
+
 function Invoke-BackendChecks {
     dotnet build $backend -c Release -warnaserror
     dotnet test $backend -c Release --no-build --filter 'Category!=Integration&LiveProvider!=Required' `
         --logger 'trx;LogFileName=backend-tests.trx' -- RunConfiguration.TreatNoTestsAsError=true
-    dotnet test src/backend/LangLab.Api.Tests -c Release --no-build --filter 'Category=Integration&LiveProvider!=Required' `
-        --logger 'trx;LogFileName=integration-tests.trx' -- RunConfiguration.TreatNoTestsAsError=true
+    try {
+        dotnet test src/backend/LangLab.Api.Tests -c Release --no-build --filter 'Category=Integration&LiveProvider!=Required' `
+            --logger 'trx;LogFileName=integration-tests.trx' -- RunConfiguration.TreatNoTestsAsError=true
+    } finally {
+        Remove-TestContainers
+    }
 }
 
 function Invoke-WebChecks {
@@ -51,7 +70,7 @@ function Invoke-StackChecks {
     $network = "langlab-ci-$([Guid]::NewGuid().ToString('N'))"
     $containers = [Collections.Generic.List[string]]::new()
     function Start-TestService([string] $Name, [string[]] $Options) {
-        $id = docker run -d --rm --name "$network-$Name" --network $network --network-alias $Name @Options
+        $id = docker run -d --rm --label langlab.testcontainer=true --name "$network-$Name" --network $network --network-alias $Name @Options
         $containers.Add($id)
     }
 
@@ -65,7 +84,7 @@ function Invoke-StackChecks {
     try {
         Start-TestService sqlserver @('-e','ACCEPT_EULA=Y','-e','MSSQL_SA_PASSWORD',
             '--health-cmd','SQLCMDPASSWORD="$MSSQL_SA_PASSWORD" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -Q "SELECT 1"',
-            '--health-interval=2s','--health-retries=45','mcr.microsoft.com/mssql/server:2022-latest')
+            '--health-interval=2s','--health-retries=45','mcr.microsoft.com/mssql/server:2025-latest')
         Start-TestService redis @('redis:7-alpine')
         Start-TestService mailpit @('-p','127.0.0.1::8025','axllent/mailpit:latest')
         $deadline = [DateTime]::UtcNow.AddMinutes(2)
@@ -102,6 +121,7 @@ function Invoke-StackChecks {
         $PSNativeCommandUseErrorActionPreference = $false
         foreach ($id in $containers) { docker rm --force --volumes $id | Out-Null }
         docker network rm $network | Out-Null
+        Remove-TestContainers
     }
 }
 

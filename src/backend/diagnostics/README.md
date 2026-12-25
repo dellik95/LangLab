@@ -1,6 +1,6 @@
 # Звірка й відновлення даних LangLab
 
-[LangLab.Recovery](../tools/LangLab.Recovery) працює з однією базою SQL Server, у якій є всі чотири схеми. Команда `report` виконує [ConsistencyReport.sql](ConsistencyReport.sql) лише для читання. Решта команд без параметра `--apply` показує попередній розрахунок для одного запису. Програма не запускає міграції, не звертається до Stripe, поштового сервісу чи моделей AI.
+[LangLab.Recovery](../tools/LangLab.Recovery) працює з однією базою SQL Server, у якій є всі десять схем (`identity`, `notifications`, `content`, `placement`, `speech`, `community`, `ai`, `knowledge`, `translation`, `billing`). Команда `report` виконує [ConsistencyReport.sql](ConsistencyReport.sql) лише для читання. Решта команд без параметра `--apply` показує попередній розрахунок для одного запису. Програма не запускає міграції, не звертається до Stripe, поштового сервісу чи моделей AI.
 
 ## Підготовка
 
