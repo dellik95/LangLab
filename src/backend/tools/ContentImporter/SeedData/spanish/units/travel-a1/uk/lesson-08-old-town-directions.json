@@ -1,0 +1,660 @@
+{
+  "place": "Granada, España",
+  "heroImage": "/images/cities/granada.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Ввічливо питати дорогу в історичних центрах Іспанії: <code>Perdone, ¿dónde está la catedral?</code> і <code>¿Cómo llego al mirador?</code>.",
+    "Розуміти базові маршрутні імперативи рівня A1 на <code>tú</code> і <code>usted</code>: <code>sigue / siga todo recto</code>, <code>gira / gire</code>, <code>cruza / cruce</code>.",
+    "Орієнтуватися за ключовими орієнтирами міста: <code>la plaza</code>, <code>la calle</code>, <code>la esquina</code>, <code>el semáforo</code>, <code>el mirador</code>.",
+    "Оцінювати відстань через <code>está cerca / está lejos</code> і правильно вживати чоловічий рід слова <code>el mapa</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Як питати й розуміти маршрут: базовий імператив A1 (TÚ / USTED) і ESTAR",
+      "notes": [
+        "У вузьких вуличках історичних центрів (як-от Альбайсін у Гранаді) GPS часто плутається — запитати перехожого іспанською швидше й приємніше! Починайте з <code>Perdone, ¿dónde está…?</code> або <code>¿Cómo llego a…?</code>.",
+        "Перехожі в Іспанії дають підказки короткими маршрутними дієсловами у формі <code>tú</code> (неформально) або <code>usted</code> (ввічливо): <code>Sigue / Siga todo recto</code> («Йди / Йдіть прямо»), <code>Gira / Gire a la derecha / izquierda</code> («Поверни / Поверніть праворуч / ліворуч»), <code>Cruza / Cruce la plaza</code> («Перейди / Перейдіть площу»).",
+        "Для розташування будь-якого об’єкта в місті ЗАВЖДИ вживаємо дієслово <code>ESTAR</code> (ніколи <code>ser</code>!): <code>La catedral está cerca</code>, <code>El mirador está lejos</code>.",
+        "Не забувайте обов’язкове злиття <code>a + el = al</code>: <code>¿Cómo llego AL mirador?</code>, <code>Gira a la derecha en el semáforo</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дія маршруту",
+            "Форма tú / usted",
+            "Приклад у місті (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "seguir (іти далі)",
+              "sigue / siga",
+              "Siga todo recto por esta calle.",
+              "Йдіть увесь час прямо цією вулицею."
+            ],
+            [
+              "girar (повертати)",
+              "gira / gire",
+              "Gire a la derecha en la esquina.",
+              "Поверніть праворуч на розі."
+            ],
+            [
+              "cruzar (переходити)",
+              "cruza / cruce",
+              "Cruce la plaza y siga recto.",
+              "Перейдіть площу і йдіть прямо."
+            ],
+            [
+              "estar cerca / lejos",
+              "está (одн.) / están (мн.)",
+              "La catedral está muy cerca de aquí.",
+              "Собор дуже близько звідси."
+            ],
+            [
+              "a la derecha / izquierda",
+              "праворуч / ліворуч",
+              "El mirador está a la izquierda.",
+              "Оглядовий майданчик ліворуч."
+            ],
+            [
+              "¿Cómo llego a / al…?",
+              "як дістатися до…?",
+              "Perdone, ¿cómo llego al mirador?",
+              "Перепрошую, як дістатися до оглядового майданчика?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, ¿dónde está la catedral de Granada? ¿Está cerca?",
+          "Перепрошую, де собор Гранади? Це близько?",
+          "",
+          "/peɾˈðone | ˈdonde esˈta la kateˈðɾal de ɣɾaˈnaða | esˈta ˈθeɾka/"
+        ],
+        [
+          "Siga todo recto hasta el semáforo y gire a la izquierda.",
+          "Йдіть прямо до світлофора і поверніть ліворуч.",
+          "",
+          "/ˈsiɣa ˈtoðo ˈrekto ˈasta el seˈmafoɾo i ˈxiɾe a la iθˈkjeɾða/"
+        ],
+        [
+          "Cruza la plaza Nueva y gira a la derecha en la primera esquina.",
+          "Перейди площу Нуева і поверни праворуч на першому розі.",
+          "",
+          "/ˈkɾuθa la ˈplaθa ˈnweβa i ˈxiɾa a la ðeˈɾetʃa en la pɾiˈmeɾa esˈkina/"
+        ],
+        [
+          "Aquí tengo el mapa de la ciudad. El mirador está un poco lejos a pie.",
+          "Ось у мене є карта міста. Оглядовий майданчик трохи далеко пішки.",
+          "",
+          "/aˈki ˈteŋɡo el ˈmapa ðe la θjuˈðað | el miɾaˈðoɾ esˈta um ˈpoko ˈlexos a ˈpje/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Обережно з «el mapa» та «cruza → cruce»!",
+        "body": "1) Слово <code>el mapa</code> (карта) закінчується на <code>-a</code>, але воно ЧОЛОВІЧОГО роду: <code>un mapa</code>, <code>el mapa de Granada</code>!<br>2) Для розташування місць у місті — тільки <code>ESTAR</code>: <code>La plaza está cerca</code> (ніколи <code>es cerca</code>!)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Старе місто Гранади: питаємо дорогу до собору й оглядового майданчика іспанською.",
+        "altText": "Ілюстрація до уроку про орієнтування в історичному центрі Гранади"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Як легко не загубитися у старому центрі Гранади",
+      "notes": [
+        "В іспанських історичних містах (Гранада, Севілья, Кордова, Толедо) головні орієнтири — це площі (<code>la plaza</code>), собор (<code>la catedral</code>) та оглядові майданчики на пагорбах (<code>el mirador</code>).",
+        "Якщо співрозмовник говорить занадто швидко, сміливо скажіть: <code>Perdone, más despacio, por favor. ¿Me lo enseña en el mapa?</code> («Перепрошую, повільніше, будь ласка. Покажете на карті?»).",
+        "Розрізняйте два важливі слова для поворотів: <code>a la derecha</code> (праворуч) і <code>a la izquierda</code> (ліворуч), а рух без поворотів — <code>todo recto</code> (увесь час прямо). В Іспанії також іноді кажуть <code>todo derecho</code>, але найзрозуміліше для туриста — <code>todo recto</code>.",
+        "Час ходьби в Іспанії зазвичай називають приблизно: <code>Está a cinco minutos a pie</code> («За п’ять хвилин пішки»), <code>Está muy cerca</code> («Дуже близько») або <code>Está un poco lejos</code> («Трохи далеко»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація на вулиці",
+            "Природна фраза A1 (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Запитати розташування",
+              "Perdone, ¿dónde está la plaza Nueva?",
+              "Перепрошую, де площа Нуева?"
+            ],
+            [
+              "Запитати маршрут",
+              "¿Cómo llego al mirador de San Nicolás?",
+              "Як дістатися до оглядового майданчика Сан-Ніколас?"
+            ],
+            [
+              "Уточнити відстань",
+              "¿Está cerca o está lejos a pie?",
+              "Це близько чи далеко пішки?"
+            ],
+            [
+              "Попросити показати на карті",
+              "¿Puede señalarlo en el mapa, por favor?",
+              "Чи можете показати це на карті, будь ласка?"
+            ],
+            [
+              "Перепитати маршрут",
+              "Entonces, ¿todo recto y a la derecha?",
+              "Отже, прямо і праворуч?"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La catedral está al final de esta calle, a la derecha.",
+          "Собор у кінці цієї вулиці, праворуч.",
+          "",
+          "/la kateˈðɾal esˈta al fiˈnal de ˈesta ˈkaʎe | a la ðeˈɾetʃa/"
+        ],
+        [
+          "En el segundo semáforo, cruza la calle y gira a la izquierda.",
+          "На другому світлофорі перейди вулицю і поверни ліворуч.",
+          "",
+          "/en el seˈɣundo seˈmafoɾo | ˈkɾuθa la ˈkaʎe i ˈxiɾa a la iθˈkjeɾða/"
+        ],
+        [
+          "No está lejos, está a diez minutos a pie desde la plaza.",
+          "Це недалеко, за десять хвилин пішки від площі.",
+          "",
+          "/ˈno esˈta ˈlexos | esˈta a ˈðjeθ miˈnutos a ˈpje ˈðesðe la ˈplaθa/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Перевіряйте маршрут одним коротким повтором",
+        "body": "В іспанській дуже природно наприкінці підсумувати жестами: <code>Vale: todo recto, cruzar la plaza y a la izquierda. ¡Muchas gracias!</code> — перехожий одразу підтвердить <code>¡Exacto!</code> або уточнить поворот."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для маршрутів та історичного центру",
+      "notes": [
+        "Вивчіть ці 15 слів парами: <code>derecha / izquierda</code>, <code>cerca / lejos</code>, <code>seguir / girar / cruzar</code>.",
+        "Тренуйте чіткий звук <code>/θ/</code> в Іспанії у словах <code>izquierda</code>, <code>cruzar</code>, <code>plaza</code>, <code>cerca</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанська (ES)",
+            "Українська (UK)",
+            "Частина мови",
+            "IPA (es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "todo recto",
+              "увесь час прямо",
+              "присл. вираз",
+              "/ˈtoðo ˈrekto/",
+              "Siga todo recto por esta calle."
+            ],
+            [
+              "a la derecha",
+              "праворуч, направо",
+              "присл. вираз",
+              "/a la ðeˈɾetʃa/",
+              "Gira a la derecha en la esquina."
+            ],
+            [
+              "a la izquierda",
+              "ліворуч, наліво",
+              "присл. вираз",
+              "/a la iθˈkjeɾða/",
+              "La catedral está a la izquierda."
+            ],
+            [
+              "girar",
+              "повертати",
+              "дієсл. (-ar)",
+              "/xiˈɾaɾ/",
+              "Gire a la izquierda en el semáforo."
+            ],
+            [
+              "cruzar",
+              "переходити, перетинати",
+              "дієсл. (-ar)",
+              "/kɾuˈθaɾ/",
+              "Cruce la plaza, por favor."
+            ],
+            [
+              "seguir",
+              "іти далі, продовжувати",
+              "дієсл. (-ir)",
+              "/seˈɣiɾ/",
+              "Sigue todo recto cinco minutos."
+            ],
+            [
+              "la plaza",
+              "площа",
+              "ім. (ж. р.)",
+              "/la ˈplaθa/",
+              "La plaza está muy animada hoy."
+            ],
+            [
+              "la catedral",
+              "собор",
+              "ім. (ж. р.)",
+              "/la kateˈðɾal/",
+              "¿Dónde está la catedral?"
+            ],
+            [
+              "el mirador",
+              "оглядовий майданчик",
+              "ім. (ч. р.)",
+              "/el miɾaˈðoɾ/",
+              "El mirador tiene una vista increíble."
+            ],
+            [
+              "la calle",
+              "вулиця",
+              "ім. (ж. р.)",
+              "/la ˈkaʎe/",
+              "Esta calle es solo para peatones."
+            ],
+            [
+              "la esquina",
+              "ріг (вулиці)",
+              "ім. (ж. р.)",
+              "/la esˈkina/",
+              "Hay un café en la esquina."
+            ],
+            [
+              "el semáforo",
+              "світлофор",
+              "ім. (ч. р.)",
+              "/el seˈmafoɾo/",
+              "Gira a la derecha en el semáforo."
+            ],
+            [
+              "cerca",
+              "близько",
+              "присл.",
+              "/ˈθeɾka/",
+              "La catedral está muy cerca."
+            ],
+            [
+              "lejos",
+              "далеко",
+              "присл.",
+              "/ˈlexos/",
+              "El mirador está un poco lejos."
+            ],
+            [
+              "el mapa",
+              "карта (ч. р.!)",
+              "ім. (ч. р.)",
+              "/el ˈmapa/",
+              "Tengo un mapa del centro."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Звук /x/ у «girar» і «lejos»",
+        "body": "В іспанській літера <code>g</code> перед <code>i/e</code> (<code>girar, gire</code>) та літера <code>j</code> (<code>lejos</code>) вимовляються однаково — як виразний глибокий звук <code>/x/</code> (подібний до українського «х»)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: У центрі Гранади — питаємо дорогу до собору та оглядового майданчика Сан-Ніколас",
+      "notes": [
+        "Олена гуляє старим центром Гранади з паперовою картою в руках і запитує місцевого жителя дорогу до собору й знаменитого оглядового майданчика."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Olena",
+          "target": "Perdone, ¿dónde está la catedral de Granada? ¿Está cerca de aquí?",
+          "translation": "Перепрошую, де собор Гранади? Він близько звідси?",
+          "note": "Ввічливе запитання з <code>estar</code> і <code>cerca</code>."
+        },
+        {
+          "speaker": "Vecino",
+          "target": "Sí, está muy cerca. Siga todo recto por esta calle hasta el primer semáforo.",
+          "translation": "Так, дуже близько. Йдіть увесь час прямо цією вулицею до першого світлофора.",
+          "note": "Імператив на <code>usted</code>: <code>Siga todo recto</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Vale, todo recto hasta el semáforo. ¿Y después?",
+          "translation": "Добре, прямо до світлофора. А потім?",
+          "note": "Коротке підтвердження <code>Vale</code>."
+        },
+        {
+          "speaker": "Vecino",
+          "target": "Después, gire a la derecha en la esquina y cruce la plaza pequeña. La catedral está justo a la izquierda.",
+          "translation": "Потім поверніть праворуч на розі й перейдіть маленьку площу. Собор просто ліворуч.",
+          "note": "Усі ключові команди: <code>gire a la derecha</code>, <code>cruce la plaza</code>, <code>a la izquierda</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Perfecto! Y una pregunta más: ¿cómo llego al mirador de San Nicolás? ¿Está lejos?",
+          "translation": "Чудово! І ще одне запитання: як дістатися до оглядового майданчика Сан-Ніколас? Це далеко?",
+          "note": "Злиття <code>al mirador</code> + антонім <code>lejos</code>."
+        },
+        {
+          "speaker": "Vecino",
+          "target": "Está un poco lejos y sube la colina, unos veinte minutos a pie. ¿Tiene un mapa?",
+          "translation": "Трохи далеко і вгору на пагорб, приблизно двадцять хвилин пішки. У вас є карта?",
+          "note": "Чоловічий рід <code>un mapa</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Sí, aquí tengo el mapa del centro.",
+          "translation": "Так, ось у мене карта центру.",
+          "note": "<code>el mapa del centro</code>."
+        },
+        {
+          "speaker": "Vecino",
+          "target": "Mire: desde la plaza Nueva, sigue todo recto por la calle junto al río y luego gira a la izquierda hacia el Albaicín.",
+          "translation": "Дивіться: від площі Нуева йдете прямо вулицею вздовж річки, а потім повертаєте ліворуч до Альбайсіну.",
+          "note": "У живій розмові в Іспанії часто поєднують <code>sigue / gira</code>, показуючи маршрут на карті."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Qué claro! Muchas gracias por su ayuda.",
+          "translation": "Як зрозуміло! Дуже дякую за вашу допомогу.",
+          "note": "Ввічлива подяка."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Mirador de San Nicolás: найкращий захід сонця в Іспанії",
+        "body": "Вузькі білі вулички кварталу <code>El Albaicín</code> у Гранаді ведуть до оглядового майданчика <code>Mirador de San Nicolás</code>. Звідси відкривається легендарний панорамний вид на палац <code>La Alhambra</code> на тлі засніжених вершин Сьєрра-Невади — особливо магічний на заході сонця під звуки гітари фламенко!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "todo recto",
+      "a la derecha",
+      "a la izquierda",
+      "girar",
+      "cruzar",
+      "seguir",
+      "la plaza",
+      "la catedral",
+      "el mirador",
+      "la esquina",
+      "el semáforo",
+      "el mapa"
+    ],
+    "gaps": [
+      {
+        "prompt": "Siga todo ___ por esta calle hasta la plaza. (прямо)",
+        "solution": "recto",
+        "accepted": [
+          "recto"
+        ],
+        "hint": "«Увесь час прямо» — <code>todo recto</code>.",
+        "explanation": "Стала маршрутна фраза: <code>Siga todo recto</code> / <code>Sigue todo recto</code>."
+      },
+      {
+        "prompt": "En el semáforo, gire a la ___. (праворуч)",
+        "solution": "derecha",
+        "accepted": [
+          "derecha"
+        ],
+        "hint": "«Праворуч» — <code>a la derecha</code>.",
+        "explanation": "<code>girar a la derecha</code> — повертати праворуч."
+      },
+      {
+        "prompt": "___ la plaza Nueva y la catedral está allí. (cruzar, форма usted)",
+        "solution": "Cruce",
+        "accepted": [
+          "Cruce"
+        ],
+        "hint": "Ввічливий імператив (<code>usted</code>) від <code>cruzar</code> — <code>Cruce</code>.",
+        "explanation": "У формі <code>usted</code> дієслово <code>cruzar</code> змінює <code>z → c</code>: <code>Cruce la plaza</code>."
+      },
+      {
+        "prompt": "La catedral ___ muy cerca de nuestra calle. (estar, 3-тя ос. одн.)",
+        "solution": "está",
+        "accepted": [
+          "está"
+        ],
+        "hint": "Для розташування в просторі завжди беремо <code>estar</code> (не забудьте тильду!).",
+        "explanation": "<code>La catedral está cerca</code> — для місця розташування завжди <code>estar</code>."
+      },
+      {
+        "prompt": "¿Cómo llego al ___ de San Nicolás? (оглядовий майданчик)",
+        "solution": "mirador",
+        "accepted": [
+          "mirador"
+        ],
+        "hint": "«Оглядовий майданчик» — <code>el mirador</code>.",
+        "explanation": "Злиття <code>a + el = al</code> дає <code>al mirador</code>."
+      },
+      {
+        "prompt": "No está cerca, está un poco ___ a pie. (далеко)",
+        "solution": "lejos",
+        "accepted": [
+          "lejos"
+        ],
+        "hint": "Антонім до <code>cerca</code> — <code>lejos</code>.",
+        "explanation": "<code>cerca</code> (близько) ↔ <code>lejos</code> (далеко)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Перепрошую, де собор?",
+        "solution": "Perdone, ¿dónde está la catedral?",
+        "accepted": [
+          "Perdone, ¿dónde está la catedral?",
+          "Disculpe, ¿dónde está la catedral?"
+        ],
+        "hint": "<code>Perdone, ¿dónde está</code> + <code>la catedral?</code>",
+        "explanation": "Для запитання про місце розташування завжди використовуємо <code>¿dónde está…?</code>"
+      },
+      {
+        "prompt": "Йдіть прямо до світлофора.",
+        "solution": "Siga todo recto hasta el semáforo.",
+        "accepted": [
+          "Siga todo recto hasta el semáforo.",
+          "Sigue todo recto hasta el semáforo."
+        ],
+        "hint": "<code>Siga todo recto</code> + <code>hasta el semáforo</code>.",
+        "explanation": "Базова маршрутна команда A1."
+      },
+      {
+        "prompt": "Поверніть ліворуч на розі.",
+        "solution": "Gire a la izquierda en la esquina.",
+        "accepted": [
+          "Gire a la izquierda en la esquina.",
+          "Gira a la izquierda en la esquina."
+        ],
+        "hint": "<code>Gire a la izquierda</code> + <code>en la esquina</code>.",
+        "explanation": "<code>en la esquina</code> означає «на розі вулиці»."
+      },
+      {
+        "prompt": "Площа дуже близько.",
+        "solution": "La plaza está muy cerca.",
+        "accepted": [
+          "La plaza está muy cerca."
+        ],
+        "hint": "<code>La plaza está</code> + <code>muy cerca</code>.",
+        "explanation": "Розташування — завжди через дієслово <code>estar</code>."
+      },
+      {
+        "prompt": "Як дістатися до оглядового майданчика?",
+        "solution": "¿Cómo llego al mirador?",
+        "accepted": [
+          "¿Cómo llego al mirador?"
+        ],
+        "hint": "<code>¿Cómo llego</code> + <code>al mirador?</code> (<code>a + el = al</code>)",
+        "explanation": "<code>a + el mirador</code> зливається в <code>al mirador</code>."
+      },
+      {
+        "prompt": "У мене є карта центру.",
+        "solution": "Tengo un mapa del centro.",
+        "accepted": [
+          "Tengo un mapa del centro.",
+          "Yo tengo un mapa del centro."
+        ],
+        "hint": "<code>Tengo un mapa</code> (ч. р.!) + <code>del centro</code>.",
+        "explanation": "<code>el mapa</code> — слово чоловічого роду, тому <code>un mapa</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Команди маршруту (tú / usted)",
+      "items": [
+        {
+          "term": "Sigue / Siga todo recto",
+          "meaning": "Йди / Йдіть прямо"
+        },
+        {
+          "term": "Gira / Gire a la derecha",
+          "meaning": "Поверни / Поверніть праворуч"
+        },
+        {
+          "term": "Gira / Gire a la izquierda",
+          "meaning": "Поверни / Поверніть ліворуч"
+        },
+        {
+          "term": "Cruza / Cruce la plaza",
+          "meaning": "Перейди / Перейдіть площу"
+        },
+        {
+          "term": "¿Cómo llego al mirador?",
+          "meaning": "Як дістатися до оглядового майданчика?"
+        },
+        {
+          "term": "está cerca / está lejos",
+          "meaning": "це близько / це далеко"
+        }
+      ]
+    },
+    {
+      "title": "Орієнтири старого міста",
+      "items": [
+        {
+          "term": "la plaza · la catedral",
+          "meaning": "площа · собор"
+        },
+        {
+          "term": "el mirador · la calle",
+          "meaning": "оглядовий майданчик · вулиця"
+        },
+        {
+          "term": "la esquina · el semáforo",
+          "meaning": "ріг вулиці · світлофор"
+        },
+        {
+          "term": "el mapa (ч. р.!)",
+          "meaning": "карта"
+        },
+        {
+          "term": "a cinco minutos a pie",
+          "meaning": "за п’ять хвилин пішки"
+        },
+        {
+          "term": "Perdone, ¿dónde está…?",
+          "meaning": "Перепрошую, де знаходиться…?"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яке дієслово ЗАВЖДИ вживаємо для розташування місць у місті («Собор близько»)?",
+      "options": [
+        "La catedral es muy cerca.",
+        "La catedral tiene muy cerca.",
+        "La catedral está muy cerca.",
+        "La catedral hay muy cerca."
+      ],
+      "answer": 2,
+      "why": "Для географічного розташування будь-яких об’єктів у місті завжди вживається <code>estar</code>: <code>La catedral está muy cerca</code>."
+    },
+    {
+      "prompt": "Що означає вказівка «Siga todo recto y gire a la izquierda»?",
+      "options": [
+        "Йдіть прямо і поверніть ліворуч",
+        "Перейдіть площу і поверніть праворуч",
+        "Поверніть праворуч і зупиніться",
+        "Йдіть назад до світлофора"
+      ],
+      "answer": 0,
+      "why": "<code>Siga todo recto</code> = «Йдіть прямо», <code>gire a la izquierda</code> = «поверніть ліворуч»."
+    },
+    {
+      "prompt": "Оберіть граматично правильне речення зі словом «mapa»:",
+      "options": [
+        "Tengo una mapa de Granada.",
+        "Tengo un mapa de Granada.",
+        "Tengo la mapa de Granada.",
+        "Tengo unas mapas de Granada."
+      ],
+      "answer": 1,
+      "why": "Іменник <code>el mapa</code> належить до чоловічого роду (виняток на <code>-a</code>), тому правильно: <code>un mapa</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Perdone, ¿cómo llego ___ mirador de San Nicolás?»",
+      "options": [
+        "a el",
+        "del",
+        "en el",
+        "al"
+      ],
+      "answer": 3,
+      "why": "Прийменник <code>a</code> + артикль <code>el</code> обов’язково зливаються в <code>al</code>: <code>¿cómo llego al mirador?</code>"
+    },
+    {
+      "prompt": "Яке слово означає «ріг вулиці»?",
+      "options": [
+        "el semáforo",
+        "la esquina",
+        "la catedral",
+        "el mirador"
+      ],
+      "answer": 1,
+      "why": "<code>la esquina</code> — ріг вулиці (<code>Gira a la derecha en la esquina</code>)."
+    },
+    {
+      "prompt": "Оберіть правильний антонім до слова «cerca»:",
+      "options": [
+        "recto",
+        "izquierda",
+        "lejos",
+        "calle"
+      ],
+      "answer": 2,
+      "why": "<code>cerca</code> («близько») ↔ <code>lejos</code> («далеко»)."
+    }
+  ],
+  "mission": {
+    "title": "Прогулянка Старим містом Гранади",
+    "prompt": "<p>Складіть діалог на вулиці Гранади (6–8 реплік) між туристом і місцевим жителем:</p><ol><li><strong>Запитання про маршрут:</strong> ввічливо запитайте дорогу до <code>la catedral</code> або <code>el mirador</code> (<code>Perdone, ¿dónde está…? / ¿Cómo llego al…?</code>).</li><li><strong>Підказка з маршрутом:</strong> дайте щонайменше 3 чіткі вказівки через <code>sigue/siga todo recto</code>, <code>gira/gire a la derecha/izquierda</code>, <code>cruza/cruce</code>.</li><li><strong>Орієнтири й відстань:</strong> згадайте <code>la plaza</code>, <code>el semáforo</code>, <code>la esquina</code>, <code>el mapa</code> та уточніть, чи це <code>cerca</code> чи <code>lejos</code>.</li></ol>",
+    "criteria": [
+      "Вжито «estar» (не «ser») для розташування об’єктів у місті.",
+      "Використано мінімум 3 маршрутні команди (seguir, girar, cruzar) і «todo recto / a la derecha / a la izquierda».",
+      "Правильно застосовано злиття «al» і чоловічий рід слова «el mapa».",
+      "Включено щонайменше 5 орієнтирів уроку (plaza, catedral, mirador, calle, esquina, semáforo, cerca, lejos)."
+    ]
+  }
+}

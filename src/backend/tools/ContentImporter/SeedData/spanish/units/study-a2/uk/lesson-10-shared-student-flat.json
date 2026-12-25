@@ -1,0 +1,661 @@
+{
+  "place": "Murcia, España",
+  "heroImage": "/images/cities/murcia.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Вільно спілкуватися про оренду й побут у студентській квартирі (<code>piso compartido</code>): <code>compañero de piso, habitación, alquiler, gastos, fianza, contrato, zonas comunes</code>.",
+    "Домовлятися про правила співжиття (<code>la convivencia</code>) через безособові конструкції <code>Hay que + інфінітив</code> та <code>Se puede / No se puede + інфінітив</code>.",
+    "Правильно вживати стверджувальний і заперечний <code>Imperativo</code> на <code>tú</code> та <code>vosotros</code> для чемних домашніх прохань (<code>Limpia la cocina</code>, <code>No dejes los platos sucios</code>, <code>Respetad el descanso</code>).",
+    "Обговорювати графік прибирання та побут: <code>turno de limpieza, fregar los platos, sacar la basura, respetar el descanso, ruido, lavadora</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Правила у спільному житлі: «Hay que…» та стверджувальний і заперечний Imperativo",
+      "notes": [
+        "Щоб правила співжиття (<code>la convivencia</code>) у <code>piso compartido</code> звучали дружньо, а не як команди, в іспанській мові поєднують дві речі:",
+        "<strong>1. Безособові правила (найм’якший тон!):</strong> <code>Hay que + інфінітив</code> («Треба…» — для всіх разом): <code>Hay que respetar el descanso</code>, <code>Hay que sacar la basura cada noche</code>; та <code>No se puede + інфінітив</code> («Не можна…»): <code>No se puede hacer ruido después de las once</code>.",
+        "<strong>2. Стверджувальний <code>Imperativo</code> (<code>tú</code> = 3-тя ос. одн. Presente; <code>vosotros</code> = заміна <code>-r → -d</code>):</strong> <code>fregar → friega / fregad</code>, <code>sacar → saca / sacad</code>, <code>poner → pon / poned</code> (неправ. для <code>tú</code>!).",
+        "<strong>3. Заперечний <code>Imperativo</code> (<code>No + Subjuntivo Presente</code> — для A2 вистачить перемикання голосної <code>-ar → -es / -éis</code>, <code>-er/-ir → -as / -áis</code>):</strong> <code>dejar → No <strong>dejes</strong> los platos</code> (<code>tú</code>) / <code>No <strong>dejéis</strong></code> (<code>vosotros</code>); <code>hacer → No <strong>hagas</strong> ruido</code>; <code>poner → No <strong>pongas</strong> la lavadora de noche</code>. Додавайте <code>por favor</code>, і прохання звучатиме тепло!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово",
+            "Imperativo (+) tú / vosotros",
+            "Imperativo (-) tú / vosotros",
+            "Побутовий приклад (ES)"
+          ],
+          "rows": [
+            [
+              "dejar",
+              "deja / dejad",
+              "no dejes / no dejéis",
+              "Por favor, no dejes los platos en el fregadero."
+            ],
+            [
+              "respetar",
+              "respeta / respetad",
+              "no respetes / no respetéis",
+              "Respetad el descanso durante la semana de exámenes."
+            ],
+            [
+              "sacar",
+              "saca / sacad",
+              "no saques / no saquéis",
+              "Saca la basura hoy, que es tu turno de limpieza."
+            ],
+            [
+              "fregar (e → ie)",
+              "friega / fregad",
+              "no friegues / no freguéis",
+              "Friega los platos después de cenar, por favor."
+            ],
+            [
+              "hacer (неправ.)",
+              "haz / haced",
+              "no hagas / no hagáis",
+              "No hagáis ruido a partir de las once de la noche."
+            ],
+            [
+              "poner (неправ.)",
+              "pon / poned",
+              "no pongas / no pongáis",
+              "No pongas la lavadora a medianoche, por favor."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En este piso hay que respetar el descanso y mantener limpias las zonas comunes.",
+          "У цій квартирі треба поважати відпочинок і тримати спільні зони чистими.",
+          "",
+          "/en ˈeste ˈpiso ˈaj ke respeˈtaɾ el desˈkanso i manteˈneɾ ˈlimpjas las ˈθonas koˈmunes/"
+        ],
+        [
+          "Por favor, no dejes los platos sucios toda la noche; friégalos al terminar.",
+          "Будь ласка, не залишай брудний посуд на всю ніч; помий його, коли закінчиш.",
+          "",
+          "/poɾ faˈβoɾ ˈno ˈðexes los ˈplatos ˈsuθjos ˈtoða la ˈnotʃe ˈfɾjeɣalos al teɾmiˈnaɾ/"
+        ],
+        [
+          "Chicos, no hagáis ruido hoy porque mañana tengo examen muy temprano.",
+          "Друзі, не шуміть сьогодні, бо завтра в мене дуже ранній іспит.",
+          "",
+          "/ˈtʃikos ˈno aˈɣajs ˈrwiðo ˈoj ˈpoɾke maˈɲana ˈtengo ekˈsamen ˈmuj tempˈɾano/"
+        ],
+        [
+          "No pongas la lavadora después de las diez, que molesta a los vecinos.",
+          "Не вмикай пральну машину після десятої, бо це заважає сусідам.",
+          "",
+          "/ˈno ˈpongas la laβaˈðoɾa desˈpwes de las ˈdjeθ ke moˈlesta a los βeˈθinos/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Увага на різницю: «Deja» (+) проти «No dejes» (-)!",
+        "body": "В іспанській мові стверджувальний і заперечний наказовий спосіб мають <strong>різні закінчення</strong>: <code><strong>Deja</strong> la llave aquí</code> («Залиш ключ тут»), але <code>No <strong>dejes</strong> los platos aquí</code> («Не залишай посуд тут» — голосна <code>-a</code> змінюється на <code>-es</code>!)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-spanish-apartment.webp",
+        "caption": "Студентський piso compartido у Мурсії: кімната, спільна кухня й дружні правила співжиття.",
+        "altText": "Ілюстрація до уроку про спільну студентську квартиру в Мурсії"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Життя в «piso compartido» в Іспанії: оренда, витрати й графік прибирання",
+      "notes": [
+        "Більшість студентів в Іспанії (особливо у студентських містах на кшталт Мурсії, Гранади чи Саламанки) знімають кімнату (<code>una habitación</code>) у спільній квартирі — <code>piso compartido</code> — разом із 2–3 сусідами (<code>compañeros de piso</code>).",
+        "Перед підписанням договору (<code>el contrato</code>) обов’язково уточніть три фінансові речі: 1) щомісячна оренда (<code>el alquiler</code>); 2) комунальні витрати — світло, вода, інтернет (<code>los gastos</code>: <code>¿Están incluidos los gastos o van aparte?</code>); 3) заставний депозит (<code>la fianza</code> — зазвичай 1 місяць оренди, який повертають при виїзді).",
+        "Основа гарного співжиття (<code>la convivencia</code>) — чесний графік прибирання (<code>el turno de limpieza</code>) спільних зон (<code>las zonas comunes</code>: кухня, вітальня, ванна), правило <code>fregar los platos</code> одразу після їжі та по черзі <code>sacar la basura</code>.",
+        "В Іспанії вечеряють пізно, але в будні студенти домовляються <code>respetar el descanso</code> (не вмикати <code>la lavadora</code> й не робити <code>ruido</code> пізно ввечері)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація в piso compartido",
+            "Корисна фраза (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Умови оренди",
+              "El alquiler son 300 euros más gastos y un mes de fianza.",
+              "Оренда — 300 євро плюс комунальні та місяць депозиту."
+            ],
+            [
+              "Графік прибирання",
+              "Esta semana me toca el turno de limpieza de las zonas comunes.",
+              "Цього тижня моя черга прибирати спільні зони."
+            ],
+            [
+              "Посуд і сміття",
+              "Hay que fregar los platos al acabar y sacar la basura.",
+              "Треба мити посуд після їжі й виносити сміття."
+            ],
+            [
+              "Тиша й відпочинок",
+              "Por favor, respetad el descanso y no hagáis ruido.",
+              "Будь ласка, поважайте відпочинок і не шуміть."
+            ],
+            [
+              "Прання",
+              "¿Puedo poner la lavadora ahora o la vas a usar tú?",
+              "Можу ввімкнути пральну машину зараз чи ти будеш нею користуватися?"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Antes de firmar el contrato, pregunta si los gastos de luz y wifi están incluidos.",
+          "Перш ніж підписати договір, запитай, чи включені витрати на світло й Wi-Fi.",
+          "",
+          "/ˈantes de fiɾˈmaɾ el konˈtɾato pɾeˈɣunta si los ˈɣastos de ˈluθ i ˈwifi esˈtan inkluˈiðos/"
+        ],
+        [
+          "Me encanta mi habitación luminosa y me llevo genial con mis compañeros de piso.",
+          "Мені дуже подобається моя світла кімната, і я чудово ладнаю із сусідами по квартирі.",
+          "",
+          "/me enˈkanta mi aβitaˈθjon lumiˈnosa i me ˈʎeβo xeˈnjal kon mis kompaˈɲeɾos de ˈpiso/"
+        ],
+        [
+          "¿A quién le toca sacar la basura esta noche?",
+          "Чия сьогодні ввечері черга виносити сміття?",
+          "",
+          "/a ˈkjen le ˈtoka saˈkaɾ la βaˈsuɾa ˈesta ˈnotʃe/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанський вираз черги: «Me toca / Te toca»!",
+        "body": "Для розподілу домашніх справ незамінне дієслово <code>tocar</code>: <code>Esta semana <strong>me toca</strong> limpiar el baño</code> («Цього тижня моя черга прибирати ванну»), <code>Mañana <strong>te toca</strong> sacar la basura</code> («Завтра твоя черга виносити сміття»)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для життя у спільному студентському житлі",
+      "notes": [
+        "Вивчіть 15 побутових і орендних слів, які знадобляться кожному студенту в іспанському <code>piso compartido</code>.",
+        "Зверніть увагу на звук <code>/θ/</code> у <code>la fianza</code>, <code>la limpieza</code>, <code>las zonas</code> і на німу <code>h</code> у <code>la habitación</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el piso compartido",
+              "спільна орендована квартира",
+              "ім. (ч.)",
+              "/el ˈpiso kompaɾˈtiðo/",
+              "Vivo en un piso compartido cerca del campus."
+            ],
+            [
+              "el compañero de piso",
+              "сусід по квартирі (ж. la compañera)",
+              "ім. (ч.)",
+              "/el kompaˈɲeɾo ðe ˈpiso/",
+              "Mis compañeros de piso son muy simpáticos."
+            ],
+            [
+              "la habitación",
+              "кімната",
+              "ім. (ж.)",
+              "/la aβitaˈθjon/",
+              "Mi habitación tiene balcón y escritorio."
+            ],
+            [
+              "el alquiler",
+              "орендна плата, оренда",
+              "ім. (ч.)",
+              "/el alkiˈleɾ/",
+              "Pagamos el alquiler a principios de mes."
+            ],
+            [
+              "los gastos",
+              "комунальні витрати (світло, вода, газ)",
+              "ім. (ч. мн.)",
+              "/los ˈɣastos/",
+              "Los gastos de luz y wifi se dividen entre tres."
+            ],
+            [
+              "la fianza",
+              "заставний депозит (при оренді)",
+              "ім. (ж.)",
+              "/la ˈfjanθa/",
+              "La propietaria devuelve la fianza al final del contrato."
+            ],
+            [
+              "el turno de limpieza",
+              "графік / черга прибирання",
+              "ім. (ч.)",
+              "/el ˈtuɾno ðe limˈpjeθa/",
+              "Tenemos un turno de limpieza en la nevera."
+            ],
+            [
+              "fregar los platos",
+              "мити посуд (e → ie)",
+              "дієсл. вираз",
+              "/fɾeˈɣaɾ los ˈplatos/",
+              "Hay que fregar los platos después de comer."
+            ],
+            [
+              "sacar la basura",
+              "виносити сміття",
+              "дієсл. вираз",
+              "/saˈkaɾ la βaˈsuɾa/",
+              "Por favor, saca la basura antes de acostarte."
+            ],
+            [
+              "respetar el descanso",
+              "поважати тишу й відпочинок",
+              "дієсл. вираз",
+              "/respeˈtaɾ el desˈkanso/",
+              "Entre semana hay que respetar el descanso."
+            ],
+            [
+              "el ruido",
+              "шум, галас",
+              "ім. (ч.)",
+              "/el ˈrwiðo/",
+              "No hagas ruido por la noche, por favor."
+            ],
+            [
+              "las zonas comunes",
+              "спільні зони (кухня, вітальня, ванна)",
+              "ім. (ж. мн.)",
+              "/las ˈθonas koˈmunes/",
+              "Mantenemos ordenadas las zonas comunes."
+            ],
+            [
+              "la convivencia",
+              "співжиття, спільний побут",
+              "ім. (ж.)",
+              "/la kombiˈβenθja/",
+              "Con normas claras, la convivencia es fácil."
+            ],
+            [
+              "la lavadora",
+              "пральна машина",
+              "ім. (ж.)",
+              "/la laβaˈðoɾa/",
+              "Pon la lavadora por la tarde, no de noche."
+            ],
+            [
+              "el contrato",
+              "договір (оренди)",
+              "ім. (ч.)",
+              "/el konˈtɾato/",
+              "Firmamos el contrato para diez meses."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанське слово «el piso»",
+        "body": "В Іспанії квартира — це <code>el piso</code> (а поверх — <code>la planta</code> або <code>el piso</code> за контекстом). Тож <code>buscar piso</code> означає «шукати квартиру», а <code>compartir piso</code> — «знімати квартиру спільно»."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Знайомство й правила в новому piso compartido в Мурсії",
+      "notes": [
+        "Катерина щойно підписала договір оренди кімнати у студентському <code>piso compartido</code> поруч з <code>Universidad de Murcia</code> (UMU) і обговорює правила співжиття зі своїми новими сусідами Дані та Альбою."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Alba",
+          "target": "¡Bienvenida al piso compartido, Kateryna! ¿Qué te parece tu habitación?",
+          "translation": "Ласкаво просимо до нашої спільної квартири, Катерино! Як тобі твоя кімната?",
+          "note": "<code>el piso compartido</code> + <code>la habitación</code>."
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "¡Me encanta, es superluminosa! Ya he firmado el contrato y he pagado la fianza y el primer alquiler.",
+          "translation": "Мені дуже подобається, вона суперсвітла! Я вже підписала договір і заплатила депозит та першу оренду.",
+          "note": "<code>el contrato</code> + <code>la fianza</code> + <code>el alquiler</code>."
+        },
+        {
+          "speaker": "Dani",
+          "target": "Genial. En cuanto a los gastos de luz, agua e internet, los dividimos entre los tres compañeros de piso cada mes.",
+          "translation": "Чудово. Щодо комунальних витрат на світло, воду й інтернет, ми ділимо їх між трьома сусідами щомісяця.",
+          "note": "<code>los gastos</code> + <code>compañeros de piso</code>."
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "Perfecto. ¿Tenéis normas de convivencia para las zonas comunes?",
+          "translation": "Чудово. У вас є правила співжиття для спільних зон?",
+          "note": "<code>la convivencia</code> + <code>las zonas comunes</code>."
+        },
+        {
+          "speaker": "Alba",
+          "target": "Sí, son muy sencillas. Primero, tenemos un turno de limpieza semanal para la cocina y el baño.",
+          "translation": "Так, вони дуже прості. По-перше, у нас є щотижневий графік прибирання для кухні та ванної.",
+          "note": "<code>el turno de limpieza</code>."
+        },
+        {
+          "speaker": "Dani",
+          "target": "Y en la cocina hay que fregar los platos al terminar: por favor, no dejes los platos sucios toda la noche.",
+          "translation": "А на кухні треба мити посуд одразу після їжі: будь ласка, не залишай брудний посуд на всю ніч.",
+          "note": "<code>hay que fregar los platos</code> + заперечний <code>Imperativo</code>: <code>no dejes</code>."
+        },
+        {
+          "speaker": "Alba",
+          "target": "También hay que sacar la basura cuando esté llena, y entre semana respetamos el descanso a partir de las once.",
+          "translation": "Також треба виносити сміття, коли воно повне, і в будні ми поважаємо відпочинок після одинадцятої.",
+          "note": "<code>sacar la basura</code> + <code>respetar el descanso</code>."
+        },
+        {
+          "speaker": "Dani",
+          "target": "Exacto: no pongas la lavadora muy tarde ni hagas ruido después de las once. ¡Ah, y si invitas a amigos, avísanos!",
+          "translation": "Точно: не вмикай пральну машину дуже пізно й не шуми після одинадцятої. Ага, і якщо запросиш друзів, попередь нас!",
+          "note": "Заперечний <code>Imperativo</code>: <code>no pongas la lavadora</code>, <code>no hagas ruido</code>."
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "Me parecen unas reglas superjustas. ¡Seguro que vamos a tener una convivencia genial!",
+          "translation": "Мені здається, це дуже справедливі правила. Впевнена, у нас буде чудове співжиття!",
+          "note": "Дружнє узгодження правил."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Мурсія: доступне й сонячне студентське місто на південному сході Іспанії",
+        "body": "Мурсія відома понад 300 сонячними днями на рік і одним із найдоступніших ринків оренди <code>piso compartido</code> в Іспанії! Студенти <code>Universidad de Murcia</code> (UMU) часто живуть у районі Ла-Мерсед просто біля кампусу й збираються ввечері на сонячних площах із тапасами."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el piso compartido",
+      "el compañero de piso",
+      "la habitación",
+      "el alquiler",
+      "los gastos",
+      "la fianza",
+      "el turno de limpieza",
+      "fregar los platos",
+      "sacar la basura",
+      "respetar el descanso",
+      "las zonas comunes",
+      "la lavadora"
+    ],
+    "gaps": [
+      {
+        "prompt": "En este piso ___ que respetar el descanso entre semana. (безособова конструкція «треба»)",
+        "solution": "hay",
+        "accepted": [
+          "hay"
+        ],
+        "hint": "Безособова формула обов’язку: <code>___ que + інфінітив</code>.",
+        "explanation": "<code>Hay que + інфінітив</code> виражає спільне правило для всіх."
+      },
+      {
+        "prompt": "Por favor, no ___ los platos sucios en la cocina toda la noche. (dejar — Imperativo negativo, tú)",
+        "solution": "dejes",
+        "accepted": [
+          "dejes"
+        ],
+        "hint": "Заперечний <code>Imperativo</code> для <code>tú</code> від дієслова на <code>-ar</code>: закінчення <code>-es</code>.",
+        "explanation": "<code>dejar → no dejes</code> (голосна перемикається на <code>-es</code>)."
+      },
+      {
+        "prompt": "Por favor, no ___ ruido después de las once, que tengo examen mañana. (hacer — Imperativo negativo, tú)",
+        "solution": "hagas",
+        "accepted": [
+          "hagas"
+        ],
+        "hint": "Неправильний заперечний <code>Imperativo</code> від <code>hacer</code> для <code>tú</code> (основа від <code>hago</code>).",
+        "explanation": "<code>hacer → hago → no hagas</code>."
+      },
+      {
+        "prompt": "No ___ la lavadora a medianoche porque molesta a los vecinos. (poner — Imperativo negativo, tú)",
+        "solution": "pongas",
+        "accepted": [
+          "pongas"
+        ],
+        "hint": "Неправильний заперечний <code>Imperativo</code> від <code>poner</code> для <code>tú</code> (основа від <code>pongo</code>).",
+        "explanation": "<code>poner → pongo → no pongas</code>."
+      },
+      {
+        "prompt": "Chicos, ___ el descanso durante la semana de exámenes, por favor. (respetar — Imperativo afirmativo, vosotros)",
+        "solution": "respetad",
+        "accepted": [
+          "respetad"
+        ],
+        "hint": "Стверджувальний <code>Imperativo</code> для <code>vosotros</code> від <code>respetar</code>: замініть <code>-r</code> на <code>-d</code>!",
+        "explanation": "<code>respetar → respetad</code> (для <code>vosotros</code> завжди міняємо <code>-r</code> на <code>-d</code>)."
+      },
+      {
+        "prompt": "Hoy te toca el turno de limpieza: por favor, ___ la basura al salir. (sacar — Imperativo afirmativo, tú)",
+        "solution": "saca",
+        "accepted": [
+          "saca"
+        ],
+        "hint": "Стверджувальний <code>Imperativo</code> для <code>tú</code> збігається з 3-ю ос. одн. <code>Presente</code>.",
+        "explanation": "<code>sacar → saca</code> («винеси»)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "У нашій спільній квартирі треба поважати відпочинок.",
+        "solution": "En nuestro piso compartido hay que respetar el descanso.",
+        "accepted": [
+          "En nuestro piso compartido hay que respetar el descanso."
+        ],
+        "hint": "<code>En nuestro piso compartido</code> + <code>hay que respetar el descanso</code>.",
+        "explanation": "<code>hay que + інфінітив</code> — найкращий спосіб м’яко озвучити домашнє правило."
+      },
+      {
+        "prompt": "Будь ласка, не залишай брудний посуд на кухні.",
+        "solution": "Por favor, no dejes los platos sucios en la cocina.",
+        "accepted": [
+          "Por favor, no dejes los platos sucios en la cocina.",
+          "No dejes los platos sucios en la cocina, por favor."
+        ],
+        "hint": "<code>Por favor, no dejes</code> + <code>los platos sucios en la cocina</code>.",
+        "explanation": "Заперечний <code>Imperativo</code> на <code>tú</code>: <code>no dejes</code>."
+      },
+      {
+        "prompt": "Оренда коштує 300 євро, а комунальні витрати ми ділимо між сусідами.",
+        "solution": "El alquiler cuesta 300 euros y dividimos los gastos entre los compañeros de piso.",
+        "accepted": [
+          "El alquiler cuesta 300 euros y dividimos los gastos entre los compañeros de piso.",
+          "El alquiler son 300 euros y dividimos los gastos entre los compañeros de piso."
+        ],
+        "hint": "<code>El alquiler cuesta 300 euros</code> + <code>y dividimos los gastos entre los compañeros de piso</code>.",
+        "explanation": "<code>el alquiler</code>, <code>los gastos</code>, <code>los compañeros de piso</code>."
+      },
+      {
+        "prompt": "Цього тижня моя черга прибирати спільні зони та виносити сміття.",
+        "solution": "Esta semana me toca el turno de limpieza de las zonas comunes y sacar la basura.",
+        "accepted": [
+          "Esta semana me toca el turno de limpieza de las zonas comunes y sacar la basura.",
+          "Esta semana me toca limpiar las zonas comunes y sacar la basura."
+        ],
+        "hint": "<code>Esta semana me toca</code> + <code>el turno de limpieza de las zonas comunes y sacar la basura</code>.",
+        "explanation": "<code>me toca</code> + <code>turno de limpieza</code> + <code>zonas comunes</code> + <code>sacar la basura</code>."
+      },
+      {
+        "prompt": "Не вмикай пральну машину пізно ввечері й не шуми.",
+        "solution": "No pongas la lavadora tarde por la noche ni hagas ruido.",
+        "accepted": [
+          "No pongas la lavadora tarde por la noche ni hagas ruido.",
+          "No pongas la lavadora por la noche ni hagas ruido.",
+          "No pongas la lavadora tarde por la noche y no hagas ruido."
+        ],
+        "hint": "<code>No pongas la lavadora tarde por la noche</code> + <code>ni hagas ruido</code>.",
+        "explanation": "Неправильні форми заперечного <code>Imperativo</code>: <code>no pongas</code> і <code>no hagas</code>."
+      },
+      {
+        "prompt": "Я вже підписав(ла) договір, заплатив(ла) депозит і мені подобається кімната.",
+        "solution": "Ya he firmado el contrato, he pagado la fianza y me gusta la habitación.",
+        "accepted": [
+          "Ya he firmado el contrato, he pagado la fianza y me gusta la habitación."
+        ],
+        "hint": "<code>Ya he firmado el contrato,</code> + <code>he pagado la fianza y me gusta la habitación</code>.",
+        "explanation": "<code>el contrato</code>, <code>la fianza</code>, <code>la habitación</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Правила співжиття: Hay que та Imperativo",
+      "items": [
+        {
+          "term": "Hay que + інфінітив",
+          "meaning": "Треба… (безособове спільне правило)"
+        },
+        {
+          "term": "No se puede + інфінітив",
+          "meaning": "Не можна…"
+        },
+        {
+          "term": "Deja / No dejes (tú) · Dejad / No dejéis (vosotros)",
+          "meaning": "Залиш / Не залишай · Залиште / Не залишайте"
+        },
+        {
+          "term": "Haz / No hagas ruido",
+          "meaning": "Зроби / Не шуми (неправильне hacer)"
+        },
+        {
+          "term": "Pon / No pongas la lavadora",
+          "meaning": "Увімкни / Не вмикай пральну машину (неправильне poner)"
+        },
+        {
+          "term": "Me toca / Te toca…",
+          "meaning": "Моя черга / Твоя черга…"
+        }
+      ]
+    },
+    {
+      "title": "Словник piso compartido",
+      "items": [
+        {
+          "term": "el piso compartido · el compañero de piso",
+          "meaning": "спільна квартира · сусід по квартирі"
+        },
+        {
+          "term": "la habitación · las zonas comunes",
+          "meaning": "кімната · спільні зони"
+        },
+        {
+          "term": "el alquiler · los gastos · la fianza · el contrato",
+          "meaning": "оренда · комунальні · депозит · договір"
+        },
+        {
+          "term": "el turno de limpieza · la convivencia",
+          "meaning": "графік прибирання · співжиття"
+        },
+        {
+          "term": "fregar los platos · sacar la basura",
+          "meaning": "мити посуд · виносити сміття"
+        },
+        {
+          "term": "respetar el descanso · el ruido · la lavadora",
+          "meaning": "поважати відпочинок · шум · пральна машина"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як граматично правильно сказати сусіду на «tú»: «Будь ласка, не залишай посуд у раковині»?",
+      "options": [
+        "Por favor, no deja los platos en el fregadero.",
+        "Por favor, no dejes los platos en el fregadero.",
+        "Por favor, no dejar los platos en el fregadero.",
+        "Por favor, no dejas los platos en el fregadero."
+      ],
+      "answer": 1,
+      "why": "Заперечний <code>Imperativo</code> для <code>tú</code> від <code>dejar</code> (<code>-ar</code>) приймає закінчення <code>-es</code>: <code>no dejes</code>."
+    },
+    {
+      "prompt": "Оберіть правильний заперечний Imperativo від «hacer» (tú):",
+      "options": [
+        "No haz ruido.",
+        "No haces ruido.",
+        "No hagas ruido.",
+        "No hages ruido."
+      ],
+      "answer": 2,
+      "why": "Від основи <code>hago</code> утворюється заперечний наказовий спосіб: <code>no hagas</code>."
+    },
+    {
+      "prompt": "Що означає слово «la fianza» під час оренди кімнати в Іспанії?",
+      "options": [
+        "Щомісячний рахунок за інтернет",
+        "Заставний депозит, який повертають після виїзду",
+        "Графік прибирання кухні",
+        "Штраф за шум уночі"
+      ],
+      "answer": 1,
+      "why": "<code>la fianza</code> — заставний депозит (зазвичай у розмірі місячної оренди)."
+    },
+    {
+      "prompt": "Яка форма стверджувального Imperativo для «vosotros» від дієслова «respetar»?",
+      "options": [
+        "respetáis",
+        "respetad",
+        "respeta",
+        "respeten"
+      ],
+      "answer": 1,
+      "why": "Стверджувальний <code>Imperativo</code> для <code>vosotros</code> завжди утворюється заміною кінцевої <code>-r</code> інфінітива на <code>-d</code>: <code>respetad</code>."
+    },
+    {
+      "prompt": "Який варіант найм’якше й найприродніше формулює спільне правило для всіх мешканців квартири?",
+      "options": [
+        "Hay que mantener limpias las zonas comunes.",
+        "Tengo fregar las zonas comunes.",
+        "No deja limpiar las zonas comunes.",
+        "Poner las zonas comunes."
+      ],
+      "answer": 0,
+      "why": "<code>Hay que + інфінітив</code> формулює загальне, ввічливе правило для всієї квартири."
+    },
+    {
+      "prompt": "Що означає фраза «Esta semana te toca fregar los platos y sacar la basura»?",
+      "options": [
+        "Цього тижня ти підписуєш договір.",
+        "Цього тижня твоя черга мити посуд і виносити сміття.",
+        "Цього тижня ти платиш за пральну машину.",
+        "Цього тижня ти шукаєш нову кімнату."
+      ],
+      "answer": 1,
+      "why": "<code>te toca</code> = «твоя черга», <code>fregar los platos</code> = «мити посуд», <code>sacar la basura</code> = «виносити сміття»."
+    }
+  ],
+  "mission": {
+    "title": "Список правил для нашого piso compartido в Мурсії",
+    "prompt": "<p>Ви щойно заселилися в <code>piso compartido</code> у Мурсії й разом із сусідами пишете дружню пам’ятку на холодильник (6–7 речень) для комфортної <code>convivencia</code>:</p><ol><li><strong>Спільні правила (2 речення):</strong> використайте <code>Hay que + інфінітив</code> та <code>No se puede + інфінітив</code> (наприклад, про <code>respetar el descanso</code>, <code>las zonas comunes</code> або <code>el turno de limpieza</code>).</li><li><strong>Чемні прохання (2–3 речення):</strong> сформулюйте принаймні два заперечні <code>Imperativos</code> (<code>No dejes…</code>, <code>No pongas…</code>, <code>No hagas ruido…</code>) та один стверджувальний (<code>Saca… / Friega… / Respetad…</code>) із <code>por favor</code>.</li><li><strong>Оренда й побут (2 речення):</strong> коротко згадайте оплату <code>el alquiler</code> і <code>los gastos</code> та підсумуйте теплим побажанням для <code>compañeros de piso</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито «Hay que + інфінітив» і щонайменше два заперечні Imperativos (No dejes / No pongas / No hagas).",
+      "Використано щонайменше один стверджувальний Imperativo (tú або vosotros).",
+      "Задіяно принаймні 6 слів уроку (piso compartido, compañero de piso, alquiler, gastos, turno de limpieza, fregar los platos, sacar la basura, respetar el descanso, zonas comunes, lavadora, convivencia).",
+      "Тон дружній, конструктивний і відповідає рівню CEFR A2."
+    ]
+  }
+}

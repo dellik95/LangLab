@@ -1,0 +1,658 @@
+{
+  "place": "Santander, España",
+  "heroImage": "/images/cities/santander.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 65,
+  "objectives": [
+    "Розуміти особисті фінанси, фріланс (<code>autónomo</code>) та основи оподаткування в Іспанії: <code>Hacienda, declaración de la renta, IVA, IRPF, factura, gestor / gestoría, cuota de autónomos, transferencia, ahorrar</code>.",
+    "Впевнено формулювати реальні фінансові умови через конструкцію <code>si + Presente de Indicativo</code> (+ Presente / Futuro / Imperativo).",
+    "Бездоганно розрізняти підрядні речення мети: <code>para + infinitivo</code> (один підмет) проти <code>para que + Presente de Subjuntivo</code> (різні підмети).",
+    "Уміти обговорити з <code>gestor</code> реєстрацію <code>autónomo</code>, щоквартальні звіти, виставлення рахунків і планування бюджету."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Реальна умова (si + Presente) та мета (para + inf. vs para que + Subjuntivo)",
+      "notes": [
+        "Коли ви обговорюєте фінанси, податки чи фріланс в Іспанії, дві конструкції рівня B1 працюють у парі постійно: <mark>реальна умова</mark> (<code>si + Presente</code>) і <mark>вираження мети</mark> (<code>para</code> vs <code>para que</code>).",
+        "<strong>1. Умова <code>si + Presente de Indicativo</code>:</strong> описує реальну ймовірну ситуацію та її наслідок у теперішньому, майбутньому або у вигляді поради (Imperativo). Залізне правило іспанської: <mark>після умовного <code>si</code> НІКОЛИ не ставиться <code>Futuro</code> і не ставиться <code>Presente de Subjuntivo</code>!</mark> Правильно: <code>Si te das de alta como autónomo, pagarás la tarifa plana.</code> (НЕ <code>si te darás</code> і НЕ <code>si te des</code>!)",
+        "<strong>2. Мета <code>para + infinitivo</code> (один підмет):</strong> коли обидві дії виконує та сама особа — <code>Ahorro cada mes para pagar la declaración de la renta sin estrés.</code> (я заощаджую → щоб я заплатив).",
+        "<strong>3. Мета <code>para que + Presente de Subjuntivo</code> (різні підмети):</strong> коли одна особа робить щось, щоб <em>інша</em> особа виконала дію — <code>Envío las facturas a la gestoría para que presente el IVA del trimestre.</code> (я надсилаю → щоб гесторія подала!)"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція",
+            "Правило вживання",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "si + Presente, + Presente",
+              "Загальне правило / закономірність",
+              "Si emites una factura, incluyes el IVA.",
+              "Якщо виставляєш рахунок, включаєш ПДВ."
+            ],
+            [
+              "si + Presente, + Futuro",
+              "Реальний наслідок у майбутньому",
+              "Si ahorras un 20 %, llegarás tranquilo a Hacienda.",
+              "Якщо заощаджуватимеш 20%, спокійно розрахуєшся з податковою."
+            ],
+            [
+              "si + Presente, + Imperativo",
+              "Практична порада / інструкція",
+              "Si tienes dudas fiscales, habla con un gestor.",
+              "Якщо маєш податкові сумніви, поговори з гестором."
+            ],
+            [
+              "para + infinitivo",
+              "Мета: ОДИН підмет в обох частинах",
+              "Guardo cada recibo para deducir gastos.",
+              "Зберігаю кожен чек, щоб списувати витрати."
+            ],
+            [
+              "para que + Subjuntivo",
+              "Мета: РІЗНІ підмети (я → інша особа)",
+              "Le paso los datos al gestor para que revise el IRPF.",
+              "Передаю дані гестору, щоб він перевірив IRPF."
+            ],
+            [
+              "para que + Subjuntivo (vosotros)",
+              "Мета щодо кількох осіб в Іспанії",
+              "Os envío la transferencia para que confirméis el pago.",
+              "Надсилаю вам переказ, щоб ви підтвердили оплату."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Si te das de alta como autónomo por primera vez, puedes pedir la tarifa plana durante el primer año.",
+          "Якщо реєструєшся як фрілансер уперше, можеш оформити пільгову фіксовану ставку на перший рік.",
+          "",
+          "/si te ˈðas ðe ˈalta ˈkomo awˈtonomo poɾ pɾiˈmeɾa ˈβeθ ˈpweðes peˈðiɾ la taˈɾifa ˈplana ðuˈɾante el pɾiˈmeɾ ˈaɲo/"
+        ],
+        [
+          "Organizo mi presupuesto mensual para ahorrar dinero antes de cada trimestre.",
+          "Я планую свій місячний бюджет, щоб заощаджувати гроші перед кожним кварталом.",
+          "",
+          "/oɾɣaˈniθo mi pɾesuˈpwesto menˈswal ˈpaɾa aoˈraɾ diˈneɾo ˈantes ðe ˈkaða tɾiˈmestɾe/"
+        ],
+        [
+          "Subo todas las facturas a la plataforma para que la gestoría presente el IVA a tiempo ante Hacienda.",
+          "Я завантажую всі рахунки на платформу, щоб гесторія вчасно подала ПДВ до податкової.",
+          "",
+          "/ˈsuβo ˈtoðas las fakˈtuɾas a la plataˈfoɾma ˈpaɾa ke la xestoˈɾia pɾeˈsente el ˈiβa a ˈtjempo ˈante aˈθjenda/"
+        ],
+        [
+          "Si el cliente paga por transferencia bancaria, comprueba que figure el número de factura en el concepto.",
+          "Якщо клієнт платить банківським переказом, перевір, щоб у призначенні платежу був номер рахунку.",
+          "",
+          "/si el kliˈente ˈpaɣa poɾ tɾansfeˈɾenθja βaŋˈkaɾja komˈpɾweβa ke fiˈɣuɾe el ˈnumeɾo ðe fakˈtuɾa en el konˈθepto/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Подвійна пастка B1: «si + Futuro» та «para + Subjuntivo»!",
+        "body": "1) Після умовного <code>si</code> ніколи не ставте майбутній час: тільки <code>Si trabajas…</code> (НЕ <code>Si trabajarás</code>). 2) Не забувайте <code>que</code> при зміні підмета: <code>para que mi gestor haga la declaración</code> (НЕ <code>para mi gestor hace</code>)!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Сантандер: планування бюджету, статус autónomo та зустріч із gestor.",
+        "altText": "Ілюстрація до уроку про особисті фінанси, фріланс autónomo та податки в Іспанії"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Фріланс (Autónomo) та податки в Іспанії: що потрібно знати кожному резиденту",
+      "notes": [
+        "Якщо ви працюєте в Іспанії на себе (ІТ, дизайн, маркетинг, консалтинг, викладання), ви реєструєтеся (<code>darse de alta</code>) як <code>autónomo</code> у двох установах: у податковій (<code>Hacienda / Agencia Tributaria</code>) та в <code>Seguridad Social</code>. Щомісяця списується внесок на соцстрах — <code>la cuota de autónomos</code> (яка нині залежить від чистих доходів, але нові підприємці часто мають пільгову <code>tarifa plana</code> ~80 €/міс протягом першого року).",
+        "В іспанському бізнесі й фрілансі ключовий союзник — <code>el gestor</code> (або компанія <code>la gestoría</code>): ліцензований податковий і адміністративний радник. Зазвичай за 50–80 € на місяць <code>gestoría</code> готує ваші квартальні звіти (<code>declaraciones trimestrales</code> у квітні, липні, жовтні й січні) та річну податкову декларацію — <code>la declaración de la renta</code> (квітень–червень).",
+        "Коли ви виставляєте рахунок (<code>emitir una factura</code>) іспанській компанії, у ньому зазвичай фігурують два податки: <code>el IVA</code> (ПДВ, стандартно 21%, який клієнт платить вам, а ви раз на <code>trimestre</code> перераховуєте в <code>Hacienda</code>) та <code>la retención de IRPF</code> (податок на доходи фізичних осіб). Для клієнтів за межами Іспанії правила ПДВ інші — саме тому консультація <code>gestor</code> економить тисячі євро!",
+        "Обов’язково збирайте офіційні <code>facturas</code> (не просто касові чеки!) на робочі витрати: ноутбук, софт, коворкінг, інтернет. Це ваші <code>gastos deducibles</code> (витрати, що зменшують податкову базу). І відкладайте податкову подушку одразу після кожної <code>transferencia bancaria</code>, щоб спокійно <code>ahorrar</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Фінансове поняття (ES)",
+            "Що це означає в Іспанії",
+            "Коли / як працює"
+          ],
+          "rows": [
+            [
+              "cuota de autónomos / tarifa plana",
+              "Щомісячний внесок фрілансера в Seguridad Social",
+              "Списується щомісяця; для новачків діє пільгова tarifa plana."
+            ],
+            [
+              "el IVA (impuesto)",
+              "Податок на додану вартість (зазвичай 21%)",
+              "Звітується й сплачується щоквартально (cada trimestre)."
+            ],
+            [
+              "la declaración de la renta (IRPF)",
+              "Річна декларація про доходи фізичних осіб",
+              "Подається навесні (квітень–червень) за минулий рік."
+            ],
+            [
+              "los gastos deducibles",
+              "Робочі витрати, що зменшують податок",
+              "Потрібна повна factura з вашим NIE/NIF."
+            ],
+            [
+              "el gestor / la gestoría",
+              "Податковий радник / бухгалтерська фірма",
+              "Веде облік, подає звіти в Hacienda та радить оптимізацію."
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Si contratas una gestoría desde el primer día, evitarás errores con Hacienda y ahorrarás tiempo cada trimestre.",
+          "Якщо наймеш гесторію з першого дня, уникнеш помилок із податковою та заощадиш час щокварталу.",
+          "",
+          "/si konˈtɾatas ˈuna xestoˈɾia ˈðesðe el pɾiˈmeɾ ˈðia eβitaˈɾas eˈroɾes kon aˈθjenda i aoraˈɾas ˈtjempo ˈkaða tɾiˈmestɾe/"
+        ],
+        [
+          "Siempre pido factura completa con mi NIE para que esos gastos deducibles entren en la declaración de la renta.",
+          "Я завжди прошу повний рахунок-фактуру зі своїм NIE, щоб ці робочі витрати увійшли до податкової декларації.",
+          "",
+          "/ˈsjempɾe ˈpiðo fakˈtuɾa komˈpleta kom mi ˈnje ˈpaɾa ke ˈesos ˈɣastos deðuˈθiβles ˈentɾen en la ðeklaɾaˈθjon de la ˈrenta/"
+        ],
+        [
+          "En Santander, muchos profesionales remotos se dan de alta como autónomos y trabajan desde espacios de coworking.",
+          "У Сантандері чимало віддалених фахівців реєструються як фрілансери й працюють із коворкінгів.",
+          "",
+          "/en santanˈdeɾ ˈmutʃos pɾofesjoˈnales reˈmotos se ˈðan de ˈalta ˈkomo awˈtonomos i tɾaˈβaxan ˈdesðe esˈpaθjos ðe koˈwoɾkiŋ/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Порада для фрілансерів: окремий рахунок для податків!",
+        "body": "Досвідчені <code>autónomos</code> в Іспанії відразу після отримання кожної <code>transferencia bancaria</code> переказують <code>IVA</code> та приблизно 20%–25% на окремий рахунок. Тоді квартальний платіж у <code>Hacienda</code> ніколи не стане неприємним сюрпризом!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для фінансів, фрілансу (autónomo) і податків",
+      "notes": [
+        "Вивчіть 15 реальних фінансово-податкових термінів, якими щодня користуються підприємці, фрілансери й резиденти Іспанії.",
+        "Звертайте увагу на німу <code>h</code> у <code>Hacienda, ahorrar</code> та вимову <code>/x/</code> у <code>gestor, gestoría</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el / la autónomo / autónoma",
+              "фрілансер, самозайнятий підприємець (ФОП)",
+              "ім. ч./ж. р.",
+              "/el awˈtonomo/",
+              "Trabajo como autónomo para clientes europeos."
+            ],
+            [
+              "Hacienda",
+              "податкова служба Іспанії",
+              "ім. ж. р.",
+              "/aˈθjenda/",
+              "Hay que presentar los impuestos ante Hacienda."
+            ],
+            [
+              "la declaración de la renta",
+              "річна податкова декларація про доходи",
+              "ім. ж. р.",
+              "/la ðeklaɾaˈθjon de la ˈrenta/",
+              "En mayo siempre presento la declaración de la renta."
+            ],
+            [
+              "el IVA (impuesto)",
+              "ПДВ (податок на додану вартість)",
+              "ім. ч. р.",
+              "/el ˈiβa impˈwesto/",
+              "El IVA es un impuesto que se declara cada trimestre."
+            ],
+            [
+              "la factura",
+              "рахунок-фактура (інвойс)",
+              "ім. ж. р.",
+              "/la fakˈtuɾa/",
+              "Te envío la factura en PDF para el pago de este mes."
+            ],
+            [
+              "el gestor / la gestoría",
+              "податковий радник / бухгалтерська фірма",
+              "ім. ч./ж. р.",
+              "/el xesˈtoɾ/ · /la xestoˈɾia/",
+              "Mi gestoría se encarga de todos mis trámites fiscales."
+            ],
+            [
+              "la cuota de autónomos",
+              "щомісячний внесок фрілансера в соцстрах",
+              "ім. ж. р.",
+              "/la ˈkwota ðe awˈtonomos/",
+              "La cuota de autónomos se cobra a final de mes."
+            ],
+            [
+              "la transferencia bancaria",
+              "банківський переказ",
+              "ім. ж. р.",
+              "/la tɾansfeˈɾenθja βaŋˈkaɾja/",
+              "El cliente abonó la factura por transferencia bancaria."
+            ],
+            [
+              "ahorrar",
+              "заощаджувати, відкладати гроші",
+              "дієсл. (-ar)",
+              "/aoˈraɾ/",
+              "Intento ahorrar una parte de mis ingresos cada mes."
+            ],
+            [
+              "darse de alta",
+              "зареєструватися (у системі / як autónomo)",
+              "дієсл. вираз",
+              "/ˈdaɾse ðe ˈalta/",
+              "Me di de alta como autónoma en enero."
+            ],
+            [
+              "los gastos deducibles",
+              "витрати, які можна списати з податків",
+              "ім. ч. р. мн.",
+              "/los ˈɣastos deðuˈθiβles/",
+              "El ordenador y el coworking son gastos deducibles."
+            ],
+            [
+              "la retención de IRPF",
+              "утримання податку на доходи (IRPF)",
+              "ім. ж. р.",
+              "/la retenˈθjon de ierepeˈefe/",
+              "Las facturas a empresas españolas llevan retención de IRPF."
+            ],
+            [
+              "la tarifa plana",
+              "пільгова фіксована ставка внеску для нових autónomos",
+              "ім. ж. р.",
+              "/la taˈɾifa ˈplana/",
+              "Gracias a la tarifa plana, pago una cuota reducida."
+            ],
+            [
+              "el presupuesto mensual",
+              "щомісячний особистий бюджет",
+              "ім. ч. р.",
+              "/el pɾesuˈpwesto menˈswal/",
+              "Llevo un presupuesto mensual muy claro en Excel."
+            ],
+            [
+              "el trimestre",
+              "квартал (звітний період 3 місяці)",
+              "ім. ч. р.",
+              "/el tɾiˈmestɾe/",
+              "Al cerrar el trimestre, revisamos todas las facturas."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Антонім: «darse de alta» ↔ «darse de baja»",
+        "body": "В іспанській бюрократії ця пара універсальна: <code>darse de alta</code> — зареєструватися / підключити послугу чи статус <code>autónomo</code>; <code>darse de baja</code> — знятися з обліку / скасувати підписку чи статус."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Перша консультація в gestoría в Сантандері",
+      "notes": [
+        "Максим переїхав до Сантандера й планує працювати як незалежний ІТ-дизайнер. Він прийшов на консультацію до податкової радниці Кармен у <code>gestoría</code>. Зверніть увагу на <code>si + Presente</code> та контраст <code>para + inf.</code> vs <code>para que + Subjuntivo</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Carmen",
+          "target": "¡Hola, Maksym! Pasa, siéntate. Me comentaste por correo que quieres darte de alta como autónomo aquí en Santander, ¿verdad?",
+          "translation": "Привіт, Максиме! Заходь, сідай. Ти писав мені на пошту, що хочеш зареєструватися як фрілансер тут, у Сантандері, правда?",
+          "note": "<code>darse de alta como autónomo</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Sí, exacto. Quiero organizarlo todo bien desde el principio para no tener problemas con Hacienda y para ahorrar con cabeza.",
+          "translation": "Так, точно. Хочу організувати все правильно із самого початку, щоб не мати проблем із податковою й розумно заощаджувати.",
+          "note": "Один підмет (yo → yo): <code>para no tener… y para ahorrar</code> (<code>para + infinitivo</code>)!"
+        },
+        {
+          "speaker": "Carmen",
+          "target": "Haces muy bien. Si te das de alta ahora por primera vez, puedes acogerte a la tarifa plana y tu cuota de autónomos será mucho más baja el primer año.",
+          "translation": "Дуже правильно робиш. Якщо зареєструєшся зараз уперше, зможеш скористатися пільговою ставкою, і твій щомісячний внесок буде значно нижчим у перший рік.",
+          "note": "<code>Si te das de alta (Presente), puedes… y será…</code> + <code>tarifa plana, cuota de autónomos</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Qué buena noticia. ¿Y cómo funciona cada factura? Tengo clientes en España y otros en Alemania que me pagan por transferencia bancaria.",
+          "translation": "Яка гарна новина. А як працює кожен рахунок-фактура? У мене є клієнти в Іспанії та інші в Німеччині, які платять мені банківським переказом.",
+          "note": "<code>factura, transferencia bancaria</code>."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "Si facturas a empresas españolas, aplicarás el IVA y la retención de IRPF. Te preparo una plantilla hoy para que emitas cada factura sin errores.",
+          "translation": "Якщо виставляєш рахунки іспанським компаніям, нараховуватимеш ПДВ та утримання IRPF. Я підготую тобі шаблон сьогодні, щоб ти виставляв кожен рахунок без помилок.",
+          "note": "Різні підмети (yo → tú): <code>para que emitas</code> (Subjuntivo) + <code>IVA, retención de IRPF</code>!"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Estupendo. ¿Y qué tengo que guardar para que vosotros, en la gestoría, podáis cerrar bien cada trimestre?",
+          "translation": "Чудово. А що мені потрібно зберігати, щоб ви в гесторії змогли добре закрити кожен квартал?",
+          "note": "Різні підмети (yo → vosotros): <code>para que vosotros podáis cerrar</code> + <code>gestoría, trimestre</code>!"
+        },
+        {
+          "speaker": "Carmen",
+          "target": "Solo necesitas subir tus facturas de ingresos y de gastos deducibles —como el coworking o el ordenador— antes del día diez, para que nosotros presentemos el impuesto a tiempo.",
+          "translation": "Тобі потрібно лише завантажувати рахунки про доходи та витрати для списання — як-от коворкінг чи комп’ютер — до десятого числа, щоб ми вчасно подавали податок.",
+          "note": "<code>gastos deducibles, impuesto</code> + <code>para que nosotros presentemos</code> (Subjuntivo)."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Perfecto. Así controlaré mi presupuesto mensual y llegaré tranquilo a la declaración de la renta en primavera. ¡Muchas gracias, Carmen!",
+          "translation": "Ідеально. Так я контролюватиму свій місячний бюджет і спокійно підійду до річної податкової декларації навесні. Щиро дякую, Кармен!",
+          "note": "<code>presupuesto mensual, declaración de la renta</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Сантандер та Кантабрія: баланс моря, спокою й віддаленої роботи",
+        "body": "Сантандер — столиця Кантабрії на півночі Іспанії — дедалі популярніший серед ІТ-фахівців і <code>autónomos</code> завдяки комфортному клімату, океанській бухті, доступнішій оренді порівняно з Мадридом і сучасним коворкінгам біля набережної."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el autónomo",
+      "Hacienda",
+      "la declaración de la renta",
+      "el IVA (impuesto)",
+      "la factura",
+      "la gestoría",
+      "la cuota de autónomos",
+      "la transferencia bancaria",
+      "ahorrar",
+      "darse de alta",
+      "los gastos deducibles",
+      "el trimestre"
+    ],
+    "gaps": [
+      {
+        "prompt": "Envío todas las facturas a mi gestor para que ___ los impuestos del trimestre ante Hacienda. (presentar)",
+        "solution": "presente",
+        "accepted": [
+          "presente"
+        ],
+        "hint": "Різні підмети (yo → mi gestor) → <code>para que + Presente de Subjuntivo</code> (él/ella).",
+        "explanation": "Дієслово <code>presentar</code> (-ar) у 3-й особі однини <code>Presente de Subjuntivo</code> → <code>presente</code>."
+      },
+      {
+        "prompt": "Controlo mi presupuesto mensual para ___ dinero antes de la declaración de la renta. (заощаджувати)",
+        "solution": "ahorrar",
+        "accepted": [
+          "ahorrar"
+        ],
+        "hint": "ОДИН підмет в обох частинах (yo → yo) → <code>para + infinitivo</code>!",
+        "explanation": "Коли підмет не змінюється, після <code>para</code> ставиться інфінітив: <code>para ahorrar</code>."
+      },
+      {
+        "prompt": "Si te ___ de alta como autónomo este mes, podrás solicitar la tarifa plana. (dar, Presente)",
+        "solution": "das",
+        "accepted": [
+          "das"
+        ],
+        "hint": "У реальній умові після <code>si</code> ЗАВЖДИ стоїть <code>Presente de Indicativo</code> (tú).",
+        "explanation": "Після <code>si</code> не вживаємо ні Futuro, ні Subjuntivo: правильно <code>si te das de alta</code>."
+      },
+      {
+        "prompt": "Te mando el número de cuenta para que ___ la transferencia bancaria sin problemas. (hacer, tú)",
+        "solution": "hagas",
+        "accepted": [
+          "hagas"
+        ],
+        "hint": "Різні підмети (yo → tú) → <code>para que + Subjuntivo</code> від неправильного <code>hacer</code> (<code>hago → hagas</code>).",
+        "explanation": "Основа <code>hag-</code> + закінчення <code>-as</code> → <code>para que hagas</code>."
+      },
+      {
+        "prompt": "Guarda la ___ del ordenador con tu NIE para incluirla en los gastos deducibles. (рахунок-фактура)",
+        "solution": "factura",
+        "accepted": [
+          "factura"
+        ],
+        "hint": "Офіційний бухгалтерський документ для списання витрат у Hacienda.",
+        "explanation": "Для <code>gastos deducibles</code> потрібна повна <code>factura</code>, а не звичайний касовий чек."
+      },
+      {
+        "prompt": "Cada mes la Seguridad Social cobra la ___ de autónomos directamente de tu cuenta bancaria. (внесок)",
+        "solution": "cuota",
+        "accepted": [
+          "cuota"
+        ],
+        "hint": "Щомісячний платіж фрілансера в систему соцстраху: <code>la ___ de autónomos</code>.",
+        "explanation": "<code>La cuota de autónomos</code> — обов’язковий щомісячний внесок самозайнятого в Іспанії."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Якщо ти зареєструєшся як фрілансер, найми гесторію для квартальних податків.",
+        "solution": "Si te das de alta como autónomo, contrata una gestoría para los impuestos del trimestre.",
+        "accepted": [
+          "Si te das de alta como autónomo, contrata una gestoría para los impuestos del trimestre.",
+          "Si te das de alta como autónoma, contrata una gestoría para los impuestos del trimestre.",
+          "Si te das de alta como autónomo, contrata a un gestor para los impuestos del trimestre."
+        ],
+        "hint": "<code>Si te das de alta como autónomo</code> (Presente) + <code>contrata una gestoría</code> (Imperativo).",
+        "explanation": "Реальна умова <code>si + Presente</code> у поєднанні з порадою в наказовому способі."
+      },
+      {
+        "prompt": "Я заощаджую щомісяця, щоб спокійно сплатити річну податкову декларацію.",
+        "solution": "Ahorro cada mes para pagar tranquilo la declaración de la renta.",
+        "accepted": [
+          "Ahorro cada mes para pagar tranquilo la declaración de la renta.",
+          "Ahorro todos los meses para pagar tranquilo la declaración de la renta.",
+          "Ahorro cada mes para pagar tranquila la declaración de la renta."
+        ],
+        "hint": "Один підмет → <code>para pagar</code> + <code>la declaración de la renta</code>.",
+        "explanation": "Оскільки підмет однаковий (yo), використовуємо <code>para + infinitivo</code>."
+      },
+      {
+        "prompt": "Я надсилаю рахунки гестору, щоб він перевірив ПДВ і витрати для списання.",
+        "solution": "Envío las facturas al gestor para que revise el IVA y los gastos deducibles.",
+        "accepted": [
+          "Envío las facturas al gestor para que revise el IVA y los gastos deducibles.",
+          "Mando las facturas al gestor para que revise el IVA y los gastos deducibles."
+        ],
+        "hint": "Різні підмети (yo → el gestor) → <code>para que revise</code> (Subjuntivo).",
+        "explanation": "Зміна підмета обов’язково запускає <code>para que + Presente de Subjuntivo</code>."
+      },
+      {
+        "prompt": "Якщо клієнт заплатить банківським переказом сьогодні, ми закриємо рахунок вчасно.",
+        "solution": "Si el cliente paga por transferencia bancaria hoy, cerraremos la factura a tiempo.",
+        "accepted": [
+          "Si el cliente paga por transferencia bancaria hoy, cerraremos la factura a tiempo.",
+          "Si el cliente paga mediante transferencia bancaria hoy, cerraremos la factura a tiempo."
+        ],
+        "hint": "<code>Si el cliente paga</code> (Presente, НЕ Futuro!) + <code>transferencia bancaria</code>.",
+        "explanation": "Після <code>si</code> в іспанській мові завжди <code>Presente</code>, а в головній частині — <code>Futuro</code> (<code>cerraremos</code>)."
+      },
+      {
+        "prompt": "Я прошу повний рахунок, щоб податкова прийняла цю витрату.",
+        "solution": "Pido una factura completa para que Hacienda acepte este gasto.",
+        "accepted": [
+          "Pido una factura completa para que Hacienda acepte este gasto.",
+          "Pido factura completa para que Hacienda acepte este gasto."
+        ],
+        "hint": "<code>para que Hacienda acepte</code> (Subjuntivo від <code>aceptar</code>).",
+        "explanation": "Підмет змінюється з <code>yo</code> на <code>Hacienda</code> → <code>para que acepte</code>."
+      },
+      {
+        "prompt": "З пільговою ставкою щомісячний внесок фрілансера значно нижчий.",
+        "solution": "Con la tarifa plana, la cuota de autónomos es mucho más baja.",
+        "accepted": [
+          "Con la tarifa plana, la cuota de autónomos es mucho más baja.",
+          "Con la tarifa plana la cuota de autónomos es mucho más baja."
+        ],
+        "hint": "<code>la tarifa plana</code> + <code>la cuota de autónomos</code> + <code>más baja</code>.",
+        "explanation": "Обидва іменники жіночого роду (<code>la tarifa plana</code>, <code>la cuota</code>), тому прикметник <code>baja</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Умова (si + Presente) і мета (para vs para que)",
+      "items": [
+        {
+          "term": "si + Presente, + Presente / Futuro / Imperativo",
+          "meaning": "реальна умова: Si ahorras, vivirás tranquilo"
+        },
+        {
+          "term": "НІКОЛИ «si + Futuro» або «si + Pres. Subj.»",
+          "meaning": "після умовного si тільки Presente de Indicativo!"
+        },
+        {
+          "term": "para + infinitivo (один підмет)",
+          "meaning": "Ahorro para pagar la renta (я → я)"
+        },
+        {
+          "term": "para que + Presente de Subjuntivo (різні підмети)",
+          "meaning": "Mando la factura para que el gestor la revise (я → він)"
+        },
+        {
+          "term": "revisar → revise · presentar → presente",
+          "meaning": "дієслова -ar у Subjuntivo приймають закінчення -e"
+        },
+        {
+          "term": "hacer → haga · poder → pueda",
+          "meaning": "часті неправильні форми Subjuntivo після para que"
+        }
+      ]
+    },
+    {
+      "title": "Особисті фінанси, фріланс і податки",
+      "items": [
+        {
+          "term": "el autónomo · darse de alta · la cuota de autónomos",
+          "meaning": "фрілансер · зареєструватися · щомісячний внесок"
+        },
+        {
+          "term": "Hacienda · la declaración de la renta",
+          "meaning": "податкова служба · річна декларація про доходи"
+        },
+        {
+          "term": "el IVA · la retención de IRPF · el trimestre",
+          "meaning": "ПДВ · податок на доходи · звітний квартал"
+        },
+        {
+          "term": "la factura · los gastos deducibles",
+          "meaning": "рахунок-фактура · витрати для списання"
+        },
+        {
+          "term": "el gestor / la gestoría · la tarifa plana",
+          "meaning": "податковий радник / фірма · пільгова ставка"
+        },
+        {
+          "term": "la transferencia bancaria · ahorrar · el presupuesto mensual",
+          "meaning": "банківський переказ · заощаджувати · місячний бюджет"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть граматично ПРАВИЛЬНЕ умовне речення в іспанській мові:",
+      "options": [
+        "Si te darás de alta como autónomo, pagarás impuestos.",
+        "Si te des de alta como autónomo, pagarás impuestos.",
+        "Si te das de alta como autónomo, pagarás la cuota mensual.",
+        "Si te darías de alta como autónomo, pagas impuestos."
+      ],
+      "answer": 2,
+      "why": "У реальній умові після <code>si</code> ЗАВЖДИ стоїть <code>Presente de Indicativo</code> (<code>te das</code>), ніколи <code>Futuro</code> чи <code>Presente de Subjuntivo</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Le envío los recibos a mi gestoría para que ___ la declaración de la renta.» (preparar)",
+      "options": [
+        "preparar",
+        "prepara",
+        "prepare",
+        "preparará"
+      ],
+      "answer": 2,
+      "why": "Підмет змінюється (<code>yo</code> → <code>mi gestoría</code>), тому вживаємо <code>para que + Presente de Subjuntivo</code>: <code>prepare</code>."
+    },
+    {
+      "prompt": "Коли потрібно вживати «para + infinitivo» замість «para que + Subjuntivo»?",
+      "options": [
+        "Коли речення стоїть у минулому часі.",
+        "Коли підмет в обох частинах речення однаковий (та сама особа).",
+        "Коли говоримо про податки в Hacienda.",
+        "Коли в реченні є слово siempre."
+      ],
+      "answer": 1,
+      "why": "Якщо обидві дії виконує один і той самий підмет (наприклад, <code>Ahorro para comprar un piso</code>), завжди ставимо <code>para + infinitivo</code>."
+    },
+    {
+      "prompt": "Хто такий «el gestor» (або «la gestoría») в Іспанії?",
+      "options": [
+        "Інспектор поліції у справах іноземців.",
+        "Ліцензований податковий та адміністративний радник, який веде облік і подає звіти в Hacienda.",
+        "Директор банківського відділення.",
+        "Власник орендованої квартири."
+      ],
+      "answer": 1,
+      "why": "<code>Gestor / gestoría</code> допомагає фрілансерам (<code>autónomos</code>) і резидентам із реєстрацією, <code>IVA</code>, <code>IRPF</code> та <code>declaración de la renta</code>."
+    },
+    {
+      "prompt": "Який документ потрібен фрілансеру, щоб законно врахувати покупку ноутбука як «gasto deducible»?",
+      "options": [
+        "Усне підтвердження продавця.",
+        "Повна factura з вказаним NIE/NIF та податковими даними.",
+        "Лише фото коробки ноутбука.",
+        "Копія прописки (padrón)."
+      ],
+      "answer": 1,
+      "why": "Для <code>gastos deducibles</code> іспанська податкова <code>Hacienda</code> вимагає повну <code>factura</code> із вашими даними, а не спрощений чек."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Guardo un 25 % de cada transferencia bancaria para ___ sin agobios a final de trimestre.» (ahorrar / llegar — оберіть правильну форму)",
+      "options": [
+        "llego",
+        "llegue",
+        "llegar",
+        "llegaré"
+      ],
+      "answer": 2,
+      "why": "Підмет однаковий (<code>yo guardo</code> → <code>yo llegar</code>), тому після <code>para</code> обов’язковий інфінітив: <code>para llegar</code>."
+    }
+  ],
+  "mission": {
+    "title": "Фінансовий план у Сантандері: лист до gestoría",
+    "prompt": "<p>Ви плануєте працювати як <code>autónomo</code> у Сантандері (або оптимізувати свої особисті фінанси в Іспанії). Напишіть електронний лист до <code>gestoría</code> (8–10 речень):</p><ol><li>Поясніть свою ситуацію: чи хочете ви <code>darse de alta</code>, з якими клієнтами працюєте (оплата через <code>transferencia bancaria</code>, питання про <code>factura, IVA, IRPF</code>).</li><li>Обов’язково використайте щонайменше <strong>два речення з <code>si + Presente</code></strong> (наприклад, про <code>tarifa plana</code> або <code>gastos deducibles</code>).</li><li>Включіть принаймні <strong>одне речення з <code>para + infinitivo</code></strong> (один підмет, наприклад про <code>ahorrar / presupuesto mensual</code>) та <strong>два речення з <code>para que + Presente de Subjuntivo</code></strong> (різні підмети: про те, щоб <code>gestor</code> перевірив документи / подав <code>declaración de la renta</code>).</li></ol>",
+    "criteria": [
+      "Правильно побудовано щонайменше два умовні речення з «si + Presente de Indicativo» (без помилкового майбутнього чи Subjuntivo після «si»).",
+      "Чітко розрізнено «para + infinitivo» (один підмет) та «para que + Presente de Subjuntivo» (різні підмети).",
+      "Природно вжито щонайменше сім термінів уроку (autónomo, Hacienda, declaración de la renta, IVA, factura, gestor/gestoría, cuota de autónomos, transferencia bancaria, ahorrar, gastos deducibles, tarifa plana, trimestre).",
+      "Лист структурований, ввічливий і відповідає діловому рівню B1."
+    ]
+  }
+}

@@ -1,0 +1,658 @@
+{
+  "place": "Córdoba, España",
+  "heroImage": "/images/cities/cordoba.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 55,
+  "objectives": [
+    "Обирати сувеніри та ремісничі вироби в Іспанії: <code>recuerdo</code>, <code>cerámica</code>, <code>aceite de oliva</code>, <code>abanico</code>, <code>regalo</code>.",
+    "Правильно питати ціну в однині й множині через <code>costar</code> (<code>o → ue</code>): <code>¿Cuánto cuesta…?</code> vs <code>¿Cuánto cuestan…?</code>.",
+    "Вживати вказівні займенники A1 (<code>este / esta / estos / estas</code>) та розмовну фразу покупки <code>Me llevo…</code> («Я беру…»).",
+    "Оплачувати покупку карткою чи готівкою (<code>con tarjeta / en efectivo</code>) і просити чек для Tax Free (<code>el tique / el recibo</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Скільки коштує? ¿CUÁNTO CUESTA / CUESTAN?, вказівні ESTE/A і покупка ME LLEVO",
+      "notes": [
+        "У крамничках ремесел і сувенірів у Кордові головне дієслово — <code>costar</code> («коштувати») зі зміною кореня <code>o → ue</code>. Воно узгоджується з товаром, про який ви питаєте: <code>¿Cuánto cuesta este abanico?</code> (однина) проти <code>¿Cuánto cuestan estos platos de cerámica?</code> (множина)!",
+        "Щоб вказати на товар поруч із вами, вживайте 4 базові форми <code>este / esta / estos / estas</code>: <code>este recuerdo</code> (ч. р. одн.), <code>esta cerámica</code> (ж. р. одн.), <code>estos regalos</code> (ч. р. мн.), <code>estas bolsas</code> (ж. р. мн.).",
+        "Коли ви вирішили купити річ, найприродніша іспанська фраза в магазині — <code>Me llevo…</code> («Я беру…»): <code>Me llevo este aceite de oliva y dos abanicos</code>.",
+        "На касі запам’ятайте точну пару прийменників для оплати: <code>pagar CON tarjeta</code> (карткою) та <code>pagar EN efectivo</code> (готівкою)!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Формула в крамниці",
+            "Правило A1",
+            "Приклад у Кордові (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "¿Cuánto cuesta…?",
+              "однина (o→ue)",
+              "¿Cuánto cuesta este abanico?",
+              "Скільки коштує це віяло?"
+            ],
+            [
+              "¿Cuánto cuestan…?",
+              "множина (o→ue)",
+              "¿Cuánto cuestan estos recuerdos?",
+              "Скільки коштують ці сувеніри?"
+            ],
+            [
+              "este / esta / estos / estas",
+              "цей / ця / ці",
+              "Me gusta esta cerámica pintada a mano.",
+              "Мені подобається ця кераміка ручного розпису."
+            ],
+            [
+              "Me llevo…",
+              "«Я беру…»",
+              "Me llevo esta botella de aceite de oliva.",
+              "Я беру цю пляшку оливкової олії."
+            ],
+            [
+              "con tarjeta / en efectivo",
+              "карткою / готівкою",
+              "¿Puedo pagar con tarjeta o solo en efectivo?",
+              "Чи можу я заплатити карткою чи тільки готівкою?"
+            ],
+            [
+              "el tique / el recibo (Tax Free)",
+              "чек на касі",
+              "¿Me da el tique para Tax Free, por favor?",
+              "Чи дасте мені чек для Tax Free, будь ласка?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, ¿cuánto cuesta esta cerámica de Córdoba?",
+          "Перепрошую, скільки коштує ця кордовська кераміка?",
+          "",
+          "/peɾˈðone | ˈkwanto ˈkwesta ˈesta θeˈɾamika ðe ˈkoɾðoβa/"
+        ],
+        [
+          "¿Cuánto cuestan estos recuerdos? Son muy baratos y bonitos.",
+          "Скільки коштують ці сувеніри? Вони дуже недорогі й гарні.",
+          "",
+          "/ˈkwanto ˈkwestan ˈestos reˈkweɾðos | ˈson ˈmuj βaˈɾatos i βoˈnitos/"
+        ],
+        [
+          "Me llevo dos botellas de aceite de oliva. Es para regalo.",
+          "Я беру дві пляшки оливкової олії. Це на подарунок.",
+          "",
+          "/me ˈʎeβo ˈðos βoˈteʎas ðe aˈθejte ðe oˈliβa | ˈes ˈpaɾa reˈɣalo/"
+        ],
+        [
+          "Pago con tarjeta. ¿Necesito una bolsa y el recibo de Tax Free?",
+          "Я плачу карткою. Чи дасте мені пакет і чек Tax Free?",
+          "",
+          "/ˈpaɣo kon taɾˈxeta | neθeˈsito ˈuna ˈβolsa i el reˈθiβo ðe ˈtaks ˈfɾi/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Обережно: «CON tarjeta» vs «EN efectivo»!",
+        "body": "В іспанській ці дві фрази мають РІЗНІ прийменники: карткою — завжди <code>CON tarjeta</code>, а готівкою — завжди <code>EN efectivo</code> (ніколи <code>con efectivo</code>!). І пам’ятайте про «ціна»: <code>el precio</code> (ч. р.)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-clothes-shopping.webp",
+        "caption": "Реміснича крамничка в Кордові: кераміка, віяла, оливкова олія та чек Tax Free.",
+        "altText": "Ілюстрація до уроку про покупки сувенірів, ціни та Tax Free у Кордові"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Покупки сувенірів та оформлення Tax Free в Іспанії",
+      "notes": [
+        "У маленьких крамничках Андалусії (<code>las tiendas de artesanía</code>) завжди приємно привітатися, коли заходите: <code>¡Hola, buenos días!</code>. Якщо продавець питає <code>¿Le puedo ayudar?</code> («Чим можу допомогти?»), а ви просто дивитеся, спокійно відповідайте: <code>Solo estoy mirando, gracias</code> («Я просто дивлюся, дякую»).",
+        "Найкращі автентичні сувеніри з Кордови та Андалусії — ручна кераміка (<code>la cerámica</code>), андалузька оливкова олія першого віджиму (<code>el aceite de oliva</code>) і традиційне віяло (<code>el abanico</code>), яке справді рятує у спеку!",
+        "В Іспанії на касі пакети (<code>la bolsa</code>) за законом платні (зазвичай 10–15 центів), тому продавець майже завжди питає: <code>¿Quiere bolsa?</code> («Вам потрібен пакет?»). А якщо річ на подарунок, скажіть <code>Es para regalo</code> — у багатьох крамничках її гарно запакують.",
+        "Для мандрівників з-за меж ЄС в Іспанії діє система <code>Tax Free</code> (повернення ПДВ <code>IVA</code> без мінімальної суми!). Просто покажіть паспорт на касі й скажіть: <code>¿Tienen Tax Free? Necesito el tique / el recibo, por favor</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Момент покупки",
+            "Фраза A1 (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Просто дивлюся",
+              "Solo estoy mirando, gracias.",
+              "Я просто дивлюся, дякую."
+            ],
+            [
+              "Запитати ціну",
+              "Perdone, ¿qué precio tiene este abanico?",
+              "Перепрошую, яка ціна цього віяла?"
+            ],
+            [
+              "Оцінити ціну",
+              "Es un poco caro. ¿Tiene algo más barato?",
+              "Це трохи дорого. У вас є щось дешевше?"
+            ],
+            [
+              "На подарунок",
+              "Me llevo este plato. Es para regalo.",
+              "Я беру цю тарілку. Це на подарунок."
+            ],
+            [
+              "Попросити чек і Tax Free",
+              "¿Me da el tique para Tax Free y una bolsa, por favor?",
+              "Чи дасте мені чек для Tax Free і пакет, будь ласка?"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Esta tienda tiene precios muy buenos y recuerdos auténticos.",
+          "У цій крамниці дуже хороші ціни й автентичні сувеніри.",
+          "",
+          "/ˈesta ˈtjenda ˈtjene ˈpɾeθjos ˈmuj ˈβwenos i reˈkweɾðos awˈtentikos/"
+        ],
+        [
+          "¿Este aceite de oliva es caro o barato?",
+          "Ця оливкова олія дорога чи недорога?",
+          "",
+          "/ˈeste aˈθejte ðe oˈliβa ˈes ˈkaɾo o βaˈɾato/"
+        ],
+        [
+          "Prefiero pagar con tarjeta. ¿Me puede dar el recibo, por favor?",
+          "Я віддаю перевагу оплаті карткою. Чи можете дати мені чек, будь ласка?",
+          "",
+          "/pɾeˈfjeɾo paˈɣaɾ kon taɾˈxeta | me ˈpweðe ˈðaɾ el reˈθiβo poɾ faˈβoɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«El tique» і «el recibo» в Іспанії",
+        "body": "Офіційне іспанське написання за словником RAE — <code>el tique</code> (хоча в житті часто пишуть і <code>ticket</code>), а також синонім <code>el recibo</code>. Обидва слова означають касовий чек, необхідний для обміну або оформлення <code>Tax Free</code>!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для сувенірних крамниць, цін і оплати",
+      "notes": [
+        "Вивчіть ці 15 слів, щоб вільно почуватися в будь-якій сувенірній крамниці чи на ринку ремесел в Іспанії.",
+        "Зверніть увагу на звук <code>/θ/</code> у <code>cerámica</code>, <code>aceite</code>, <code>precio</code>, <code>recibo</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанська (ES)",
+            "Українська (UK)",
+            "Частина мови",
+            "IPA (es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el recuerdo",
+              "сувенір (на згадку)",
+              "ім. (ч. р.)",
+              "/el reˈkweɾðo/",
+              "Busco un recuerdo de Córdoba."
+            ],
+            [
+              "la tienda",
+              "крамниця, магазин",
+              "ім. (ж. р.)",
+              "/la ˈtjenda/",
+              "Esta tienda abre hasta las nueve."
+            ],
+            [
+              "la cerámica",
+              "кераміка",
+              "ім. (ж. р.)",
+              "/la θeˈɾamika/",
+              "Me gusta mucho esta cerámica."
+            ],
+            [
+              "el aceite de oliva",
+              "оливкова олія",
+              "ім. (ч. р.)",
+              "/el aˈθejte ðe oˈliβa/",
+              "Compro aceite de oliva andaluz."
+            ],
+            [
+              "el abanico",
+              "віяло",
+              "ім. (ч. р.)",
+              "/el aβaˈniko/",
+              "¿Cuánto cuesta este abanico?"
+            ],
+            [
+              "costar",
+              "коштувати (o→ue)",
+              "дієсл. (-ar)",
+              "/kosˈtaɾ/",
+              "¿Cuánto cuestan estos platos?"
+            ],
+            [
+              "el precio",
+              "ціна",
+              "ім. (ч. р.)",
+              "/el ˈpɾeθjo/",
+              "Este recuerdo tiene buen precio."
+            ],
+            [
+              "caro",
+              "дорогий",
+              "прикм.",
+              "/ˈkaɾo/",
+              "Este plato es un poco caro."
+            ],
+            [
+              "barato",
+              "дешевий, недорогий",
+              "прикм.",
+              "/baˈɾato/",
+              "Estos abanicos son muy baratos."
+            ],
+            [
+              "la tarjeta",
+              "банківська картка",
+              "ім. (ж. р.)",
+              "/la taɾˈxeta/",
+              "¿Puedo pagar con tarjeta?"
+            ],
+            [
+              "el efectivo",
+              "готівка",
+              "ім. (ч. р.)",
+              "/el efekˈtiβo/",
+              "Solo tengo veinte euros en efectivo."
+            ],
+            [
+              "el tique",
+              "касовий чек",
+              "ім. (ч. р.)",
+              "/el ˈtike/",
+              "¿Me da el tique, por favor?"
+            ],
+            [
+              "el recibo",
+              "квитанція, чек",
+              "ім. (ч. р.)",
+              "/el reˈθiβo/",
+              "Necesito el recibo para Tax Free."
+            ],
+            [
+              "la bolsa",
+              "пакет, торбинка",
+              "ім. (ж. р.)",
+              "/la ˈβolsa/",
+              "¿Quiere una bolsa para los regalos?"
+            ],
+            [
+              "el regalo",
+              "подарунок",
+              "ім. (ч. р.)",
+              "/el reˈɣalo/",
+              "Es un regalo para mi madre."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанське слово «el recuerdo» замість «souvenir»",
+        "body": "Хоча в туристичних зонах зрозуміють і <code>souvenir</code>, справжнє тепле іспанське слово — <code>el recuerdo</code> (букв. «спогад»). Продавці в Кордові це дуже цінують!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Реміснича крамниця біля Мескіти в Кордові — купуємо сувеніри й просимо Tax Free",
+      "notes": [
+        "Ірина зайшла до традиційної крамниці в єврейському кварталі Кордови, щоб купити сувеніри для рідних і оформити чек Tax Free."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Vendedor",
+          "target": "¡Hola, buenas tardes! Bienvenida a nuestra tienda. ¿Busca algún recuerdo de Córdoba?",
+          "translation": "Привіт, доброго дня! Ласкаво просимо до нашої крамниці. Шукаєте якийсь сувенір із Кордови?",
+          "note": "<code>tienda</code> + <code>recuerdo</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Buenas tardes. Sí, busco un regalo para mi familia. ¿Cuánto cuesta esta cerámica azul?",
+          "translation": "Доброго дня. Так, шукаю подарунок для родини. Скільки коштує ця блакитна кераміка?",
+          "note": "Однина: <code>¿Cuánto cuesta esta cerámica?</code>"
+        },
+        {
+          "speaker": "Vendedor",
+          "target": "Este plato de cerámica cuesta veinticinco euros, está pintado a mano. Y estos abanicos son más baratos: cuestan doce euros.",
+          "translation": "Ця керамічна тарілка коштує двадцять п’ять євро, це ручний розпис. А ці віяла дешевші: вони коштують дванадцять євро.",
+          "note": "Контраст <code>cuesta</code> (одн.) проти <code>cuestan</code> (мн.) + <code>baratos</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Qué bonitos! No es nada caro, tiene muy buen precio. ¿Y cuánto cuestan estas botellas de aceite de oliva?",
+          "translation": "Які гарні! Це зовсім не дорого, дуже хороша ціна. А скільки коштують ці пляшки оливкової олії?",
+          "note": "<code>caro</code> + <code>precio</code> + множина <code>cuestan</code> + <code>aceite de oliva</code>."
+        },
+        {
+          "speaker": "Vendedor",
+          "target": "Cada botella cuesta nueve euros. Es aceite de oliva virgen extra de aquí, de Córdoba.",
+          "translation": "Кожна пляшка коштує дев’ять євро. Це місцева оливкова олія першого віджиму з Кордови.",
+          "note": "Локальний продукт Андалусії."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Perfecto. Me llevo el plato de cerámica, un abanico y dos botellas de aceite de oliva. El abanico es para regalo.",
+          "translation": "Чудово. Я беру керамічну тарілку, одне віяло і дві пляшки оливкової олії. Віяло на подарунок.",
+          "note": "<code>Me llevo…</code> + <code>para regalo</code>."
+        },
+        {
+          "speaker": "Vendedor",
+          "target": "Estupendo, son cincuenta y cinco euros en total. ¿Quiere una bolsa? ¿Paga con tarjeta o en efectivo?",
+          "translation": "Чудово, разом п’ятдесят п’ять євро. Вам потрібен пакет? Платите карткою чи готівкою?",
+          "note": "<code>bolsa</code> + <code>con tarjeta o en efectivo</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Sí, una bolsa, por favor, y pago con tarjeta. ¿Me puede dar el tique y el recibo de Tax Free? Aquí tiene mi pasaporte.",
+          "translation": "Так, пакет, будь ласка, і я плачу карткою. Чи можете дати мені чек і квитанцію Tax Free? Ось мій паспорт.",
+          "note": "<code>el tique</code> + <code>el recibo de Tax Free</code>."
+        },
+        {
+          "speaker": "Vendedor",
+          "target": "Claro que sí, en un segundo le preparo el recibo de Tax Free. ¡Muchas gracias y buen viaje!",
+          "translation": "Звісно, за секунду підготую вам чек Tax Free. Дуже дякую й гарної подорожі!",
+          "note": "Дружнє завершення покупки."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Кордова: оливкова олія, кераміка та квітучі патіо",
+        "body": "Провінція Кордова в Андалусії — один із головних світових центрів виробництва <code>aceite de oliva virgen extra</code>, а в кварталі <code>La Judería</code> поруч із Мескітою розташовані десятки сімейних майстерень кераміки та срібла. І не забудьте в Іспанії про <code>DIVA Tax Free</code>: електронний чек легко просканувати в автоматі в аеропорту перед вильотом!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el recuerdo",
+      "la tienda",
+      "la cerámica",
+      "el aceite de oliva",
+      "el abanico",
+      "costar",
+      "el precio",
+      "caro",
+      "barato",
+      "la tarjeta",
+      "el efectivo",
+      "el tique"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdone, ¿cuánto ___ este abanico? (costar, однина, o→ue)",
+        "solution": "cuesta",
+        "accepted": [
+          "cuesta"
+        ],
+        "hint": "<code>este abanico</code> — однина, дієслово <code>costar</code> змінює <code>o → ue</code>.",
+        "explanation": "Для одного предмета завжди питаємо <code>¿Cuánto cuesta…?</code>"
+      },
+      {
+        "prompt": "¿Cuánto ___ estos recuerdos de Córdoba? (costar, множина, o→ue)",
+        "solution": "cuestan",
+        "accepted": [
+          "cuestan"
+        ],
+        "hint": "<code>estos recuerdos</code> — множина, тому 3-тя особа множини <code>cuestan</code>.",
+        "explanation": "Для кількох предметів обов’язково ставимо множину: <code>¿Cuánto cuestan…?</code>"
+      },
+      {
+        "prompt": "¿Puedo pagar ___ tarjeta o solo en efectivo? (прийменник для картки)",
+        "solution": "con",
+        "accepted": [
+          "con"
+        ],
+        "hint": "Запам’ятайте пару: <code>CON tarjeta</code> vs <code>EN efectivo</code>.",
+        "explanation": "Оплата карткою завжди з прийменником <code>con</code>: <code>pagar con tarjeta</code>."
+      },
+      {
+        "prompt": "No tengo tarjeta hoy, pago en ___. (готівкою)",
+        "solution": "efectivo",
+        "accepted": [
+          "efectivo"
+        ],
+        "hint": "«Готівкою» іспанською — <code>en efectivo</code>.",
+        "explanation": "Стала фраза для готівкової оплати: <code>pagar en efectivo</code>."
+      },
+      {
+        "prompt": "¿Me puede dar el ___ para Tax Free, por favor? (чек)",
+        "solution": "recibo",
+        "accepted": [
+          "recibo",
+          "tique"
+        ],
+        "hint": "Касовий чек / квитанція — <code>el recibo</code> (або <code>el tique</code>).",
+        "explanation": "І <code>el recibo</code>, і <code>el tique</code> використовують на касі для отримання чека."
+      },
+      {
+        "prompt": "Me llevo esta botella de aceite de oliva; es para ___. (подарунок)",
+        "solution": "regalo",
+        "accepted": [
+          "regalo"
+        ],
+        "hint": "«На подарунок» — <code>para regalo</code>.",
+        "explanation": "Фраза <code>Es para regalo</code> підказує продавцю красиво запакувати покупку."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Скільки коштує ця кераміка?",
+        "solution": "¿Cuánto cuesta esta cerámica?",
+        "accepted": [
+          "¿Cuánto cuesta esta cerámica?"
+        ],
+        "hint": "<code>¿Cuánto cuesta</code> + <code>esta cerámica?</code>",
+        "explanation": "<code>la cerámica</code> — однина жіночого роду, тому <code>cuesta</code> і <code>esta</code>."
+      },
+      {
+        "prompt": "Скільки коштують ці віяла?",
+        "solution": "¿Cuánto cuestan estos abanicos?",
+        "accepted": [
+          "¿Cuánto cuestan estos abanicos?"
+        ],
+        "hint": "<code>¿Cuánto cuestan</code> + <code>estos abanicos?</code>",
+        "explanation": "<code>estos abanicos</code> у множині вимагає <code>cuestan</code>."
+      },
+      {
+        "prompt": "Я беру цей сувенір.",
+        "solution": "Me llevo este recuerdo.",
+        "accepted": [
+          "Me llevo este recuerdo."
+        ],
+        "hint": "<code>Me llevo</code> + <code>este recuerdo</code>.",
+        "explanation": "<code>Me llevo…</code> — найприродніша фраза в іспанських крамницях."
+      },
+      {
+        "prompt": "Чи можу я заплатити карткою?",
+        "solution": "¿Puedo pagar con tarjeta?",
+        "accepted": [
+          "¿Puedo pagar con tarjeta?"
+        ],
+        "hint": "<code>¿Puedo pagar</code> + <code>con tarjeta?</code>",
+        "explanation": "Завжди <code>con tarjeta</code>."
+      },
+      {
+        "prompt": "Це не дорого, це дуже недорого.",
+        "solution": "No es caro, es muy barato.",
+        "accepted": [
+          "No es caro, es muy barato."
+        ],
+        "hint": "<code>No es caro,</code> + <code>es muy barato</code>.",
+        "explanation": "Для оцінки ціни вживаємо <code>ser</code>: <code>es caro / es barato</code>."
+      },
+      {
+        "prompt": "Мені потрібен пакет і чек, будь ласка.",
+        "solution": "Necesito una bolsa y el tique, por favor.",
+        "accepted": [
+          "Necesito una bolsa y el tique, por favor.",
+          "Necesito una bolsa y el recibo, por favor."
+        ],
+        "hint": "<code>Necesito una bolsa</code> + <code>y el tique, por favor</code>.",
+        "explanation": "<code>la bolsa</code> (пакет) і <code>el tique / el recibo</code> (чек)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Ціни, оплата та Tax Free",
+      "items": [
+        {
+          "term": "¿Cuánto cuesta… / cuestan…?",
+          "meaning": "Скільки коштує… / коштують…?"
+        },
+        {
+          "term": "Me llevo este / esta…",
+          "meaning": "Я беру цей / цю…"
+        },
+        {
+          "term": "el precio · caro / barato",
+          "meaning": "ціна · дорогий / дешевий"
+        },
+        {
+          "term": "pagar con tarjeta / en efectivo",
+          "meaning": "платити карткою / готівкою"
+        },
+        {
+          "term": "el tique · el recibo (Tax Free)",
+          "meaning": "чек · квитанція (Tax Free)"
+        },
+        {
+          "term": "Es para regalo · la bolsa",
+          "meaning": "Це на подарунок · пакет"
+        }
+      ]
+    },
+    {
+      "title": "Сувеніри й крамнички Кордови",
+      "items": [
+        {
+          "term": "la tienda",
+          "meaning": "крамниця, магазин"
+        },
+        {
+          "term": "el recuerdo",
+          "meaning": "сувенір"
+        },
+        {
+          "term": "la cerámica",
+          "meaning": "кераміка"
+        },
+        {
+          "term": "el aceite de oliva",
+          "meaning": "оливкова олія"
+        },
+        {
+          "term": "el abanico",
+          "meaning": "віяло"
+        },
+        {
+          "term": "Solo estoy mirando, gracias",
+          "meaning": "Я просто дивлюся, дякую"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть граматично правильне запитання про ціну кількох сувенірів:",
+      "options": [
+        "¿Cuánto cuesta estos recuerdos?",
+        "¿Cuánto cuestan estos recuerdos?",
+        "¿Cuánto costan estos recuerdos?",
+        "¿Cuántos cuesta estos recuerdos?"
+      ],
+      "answer": 1,
+      "why": "<code>costar</code> має зміну <code>o → ue</code>, а <code>estos recuerdos</code> у множині вимагає <code>cuestan</code>."
+    },
+    {
+      "prompt": "Яка пара прийменників для оплати є єдино правильною в іспанській?",
+      "options": [
+        "en tarjeta / con efectivo",
+        "a tarjeta / de efectivo",
+        "con tarjeta / en efectivo",
+        "por tarjeta / por efectivo"
+      ],
+      "answer": 2,
+      "why": "Завжди <code>pagar CON tarjeta</code> (карткою) та <code>pagar EN efectivo</code> (готівкою)."
+    },
+    {
+      "prompt": "Що означає розмовна фраза покупця «Me llevo este abanico»?",
+      "options": [
+        "Я беру це віяло",
+        "Це віяло занадто дороге",
+        "Де можна купити віяло?",
+        "Я шукаю подарунок"
+      ],
+      "answer": 0,
+      "why": "<code>Me llevo…</code> — стандартний іспанський спосіб сказати «Я беру (купляю) цю річ»."
+    },
+    {
+      "prompt": "Яке речення правильно узгоджує вказівний займенник з іменником «la cerámica»?",
+      "options": [
+        "Me gusta este cerámica.",
+        "Me gusta estos cerámica.",
+        "Me gusta esta cerámica.",
+        "Me gusta estas cerámica."
+      ],
+      "answer": 2,
+      "why": "<code>la cerámica</code> — однина жіночого роду, тому потрібен вказівний займенник <code>esta</code>."
+    },
+    {
+      "prompt": "Що потрібно попросити на касі в Іспанії, щоб оформити повернення ПДВ (Tax Free)?",
+      "options": [
+        "el andén y el horario",
+        "la sombrilla y el bañador",
+        "el mirador y el mapa",
+        "el tique o el recibo de Tax Free"
+      ],
+      "answer": 3,
+      "why": "Для оформлення <code>Tax Free</code> на касі просимо <code>el tique</code> або <code>el recibo de Tax Free</code> (і показуємо паспорт)."
+    },
+    {
+      "prompt": "Продавець запитує «¿Quiere bolsa?». Про що він питає?",
+      "options": [
+        "Чи вам потрібен пакет?",
+        "Чи ви платите готівкою?",
+        "Чи це подарунок?",
+        "Чи подобається вам ціна?"
+      ],
+      "answer": 0,
+      "why": "<code>la bolsa</code> — пакет або торбинка для покупок."
+    }
+  ],
+  "mission": {
+    "title": "Шопінг у ремісничій крамниці Кордови",
+    "prompt": "<p>Складіть діалог у крамниці сувенірів у Кордові (6–8 реплік) між покупцем і продавцем:</p><ol><li><strong>Вибір сувенірів:</strong> запитайте ціну одного предмета (<code>¿Cuánto cuesta…?</code>) і кількох предметів (<code>¿Cuánto cuestan…?</code>), використовуючи <code>cerámica</code>, <code>aceite de oliva</code>, <code>abanico</code> або <code>recuerdo</code>.</li><li><strong>Оцінка й рішення:</strong> прокоментуйте <code>precio</code> (<code>caro / barato</code>), оберіть покупку через <code>Me llevo…</code> і зазначте <code>Es para regalo</code>.</li><li><strong>Каса і Tax Free:</strong> запитайте про оплату (<code>con tarjeta / en efectivo</code>), попросіть <code>una bolsa</code> та <code>el tique / el recibo de Tax Free</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито «¿Cuánto cuesta…?» (однина) та «¿Cuánto cuestan…?» (множина).",
+      "Коректно узгоджено вказівні займенники (este/esta/estos/estas) і використано «Me llevo…».",
+      "Правильно застосовано «con tarjeta» та/або «en efectivo».",
+      "Згадано щонайменше 6 слів уроку (recuerdo, tienda, cerámica, aceite de oliva, abanico, precio, caro, barato, tique, recibo, bolsa, regalo)."
+    ]
+  }
+}

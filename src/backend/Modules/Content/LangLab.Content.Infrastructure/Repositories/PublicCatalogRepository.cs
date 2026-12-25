@@ -12,15 +12,41 @@ public sealed class PublicCatalogRepository(
     ContentDbContext dbContext,
     CatalogCache cache) : IPublicCatalogRepository, ILessonPlayerRepository, IPublishedProgramReader
 {
-    public Task<string[]> GetPublishedProgramsAsync(CancellationToken cancellationToken) =>
-        cache.ReadAsync<string[]>("published-programs", async ct =>
-            await dbContext.Courses.AsNoTracking()
+    public Task<string[]> GetPublishedProgramsAsync(CancellationToken cancellationToken, string? locale = null)
+    {
+        var normalizedLocale = string.IsNullOrWhiteSpace(locale) ? null : locale.Trim().ToLowerInvariant();
+        var cacheKey = $"published-programs:{normalizedLocale ?? "default"}";
+        return cache.ReadAsync<string[]>(cacheKey, async ct =>
+        {
+            var rows = await dbContext.Courses.AsNoTracking()
                 .Where(course => course.Status == PublicationStatus.Published &&
                     course.Program != null && course.Program.Trim() != "")
-                .Select(course => course.Program!)
-                .Distinct()
+                .Select(course => new { course.Id, Program = course.Program! })
+                .ToListAsync(ct);
+
+            if (rows.Count == 0)
+            {
+                return [];
+            }
+
+            if (string.IsNullOrWhiteSpace(normalizedLocale))
+            {
+                return rows.Select(r => r.Program)
+                    .Distinct(StringComparer.OrdinalIgnoreCase)
+                    .OrderBy(program => program)
+                    .ToArray();
+            }
+
+            var locMap = await FindLocalizedTextsAsync(rows.Select(r => r.Id).ToArray(), normalizedLocale, ct);
+            return rows.Select(r =>
+                    locMap.TryGetValue(("Course", r.Id, "program"), out var localized) && !string.IsNullOrWhiteSpace(localized)
+                        ? localized
+                        : r.Program)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
                 .OrderBy(program => program)
-                .ToArrayAsync(ct), cancellationToken);
+                .ToArray();
+        }, cancellationToken);
+    }
 
     public async Task<PagedPublicCatalogResponse> SearchPublishedAsync(
         CatalogCoursesQuery query,
@@ -78,7 +104,13 @@ public sealed class PublicCatalogRepository(
         if (!string.IsNullOrWhiteSpace(query.Program))
         {
             var prog = query.Program.ToUpperInvariant();
-            q = q.Where(c => c.Program != null && c.Program.ToUpper() == prog);
+            q = q.Where(c =>
+                (c.Program != null && c.Program.ToUpper() == prog) ||
+                dbContext.LocalizedTexts.Any(lt =>
+                    lt.EntityType == "Course" &&
+                    lt.EntityId == c.Id &&
+                    lt.Field == "program" &&
+                    lt.Value.ToUpper() == prog));
         }
 
         var totalCount = await q.CountAsync(ct);

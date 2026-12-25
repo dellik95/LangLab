@@ -1,0 +1,674 @@
+{
+  "place": "Bilbao, España",
+  "heroImage": "/images/cities/bilbao.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Communicate food allergies, intolerances, and diets clearly: <code>soy alérgico/a a los frutos secos, intolerante a la lactosa, celíaco/a (sin gluten), vegetariano/a, vegano/a</code>.",
+    "Ask about dish ingredients naturally using <code>llevar</code>: <code>¿Este plato lleva huevo / marisco / leche?</code>",
+    "Request substitutions or omissions politely: <code>¿Puede ser sin…?</code>, <code>¿Me lo puede preparar sin…?</code>, <code>No puedo comer…</code>",
+    "Use Spain's mandatory <code>carta de alérgenos</code> (allergen chart) and navigate Bilbao's <code>pintxos</code> bars safely."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Diets & Allergies ('ser + adjective') · Ingredients ('¿Lleva…?') · Substitutions ('¿Puede ser sin…?')",
+      "notes": [
+        "To state your diet or allergy in Spanish, use <code>ser</code> (permanent trait) with proper gender agreement: <code>Soy alérgico / alérgica a…</code>, <code>Soy vegetariano / vegetariana</code>, <code>Soy vegano / vegana</code>, <code>Soy celíaco / celíaca</code>, <code>Soy intolerante a la lactosa</code> (note that <code>intolerante</code> is identical for both genders!). Don't forget <code>a</code> + definite article: <code>alérgico a los frutos secos / al marisco</code>.",
+        "When asking 'Does this dish contain…?', Spaniards rarely say '¿Contiene…?' in conversation. The natural verb for ingredients is <code>llevar</code>: <code>¿Esta salsa lleva huevo?</code> ('Does this sauce have egg in it?'), <code>¿Estos pintxos llevan marisco?</code> ('Do these pintxos contain shellfish?'). Notice that ingredients after <code>llevar</code> take <strong>no article</strong>!",
+        "To request omissions or explain restrictions, use the modal verb <code>poder</code> (o→ue: <code>puedo, puedes, puede, podemos, podéis, pueden</code>): <code>No puedo comer gluten</code> ('I can't eat gluten'), <code>¿Puede ser sin queso?</code> ('Could it be without cheese?'), <code>¿Tienen opciones sin lactosa?</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Structure (ES)",
+            "A2 Grammar Rule",
+            "Restaurant Example (ES)",
+            "Meaning (EN)"
+          ],
+          "rows": [
+            [
+              "Soy alérgico/a a + art. + noun",
+              "ser + gender agreement + a",
+              "Soy alérgica a los frutos secos y al marisco.",
+              "I'm allergic to nuts and shellfish."
+            ],
+            [
+              "Soy intolerante a la lactosa",
+              "intolerante — invariable for gender",
+              "Mi amigo es intolerante a la lactosa.",
+              "My friend is lactose intolerant."
+            ],
+            [
+              "Soy vegetariano/a · vegano/a",
+              "ser + diet (no article)",
+              "Soy vegetariano, no como carne ni pescado.",
+              "I'm vegetarian, I don't eat meat or fish."
+            ],
+            [
+              "¿Lleva + ingredient? (no art.)",
+              "llevar = 'to contain (as an ingredient)'",
+              "¿Esta tortilla lleva leche o solo huevo?",
+              "Does this omelette contain milk or just egg?"
+            ],
+            [
+              "No puedo comer + ingredient",
+              "poder (o→ue) + infinitive",
+              "No puedo comer nada con gluten.",
+              "I can't eat anything with gluten."
+            ],
+            [
+              "¿Puede ser sin…?",
+              "Polite omission request",
+              "¿Puede ser esta ensalada sin queso y sin nueces?",
+              "Could this salad be without cheese and without walnuts?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, soy alérgico a los frutos secos: ¿este postre lleva almendras o nueces?",
+          "Excuse me, I'm allergic to nuts: does this dessert contain almonds or walnuts?",
+          "",
+          "/peɾˈðone | soj aˈleɾxiko a los ˈfɾutos ˈsekos | ˈeste ˈpostɾe ˈʎeβa alˈmendɾas o ˈnweθes/"
+        ],
+        [
+          "Soy intolerante a la lactosa, así que no puedo tomar leche ni nata.",
+          "I'm lactose intolerant, so I can't have milk or cream.",
+          "",
+          "/soj intoleˈɾante a la lakˈtosa | aˈsi ke no ˈpweðo toˈmaɾ ˈletʃe ni ˈnata/"
+        ],
+        [
+          "¿Tienen opciones vegetarianas o veganas en la carta de hoy?",
+          "Do you have vegetarian or vegan options on today's menu?",
+          "",
+          "/ˈtjenen opˈθjones bexetaˈɾjanas o βeˈɣanas en la ˈkaɾta ðe ˈoj/"
+        ],
+        [
+          "¿Puede ser sin mayonesa, por favor? Es que no puedo comer huevo.",
+          "Could it be without mayonnaise, please? I can't eat egg.",
+          "",
+          "/ˈpweðe seɾ sim maʝoˈnesa poɾ faˈβoɾ | es ke no ˈpweðo koˈmeɾ ˈweβo/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Watch Out When Ordering Vegetarian in Traditional Spanish Bars!",
+        "body": "In Spain, a standard <code>ensalada mixta</code> often includes tinned tuna (<code>atún</code>), and lentil or vegetable stews may be cooked with cured ham (<code>jamón</code>) or chorizo. Always clarify: <code>Soy vegetariano/a, no como carne, jamón ni pescado. ¿Lleva atún o caldo de carne?</code>"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-market-spain.webp",
+        "caption": "Fresh produce and Basque gastronomy in Bilbao: vegetables, nuts, shellfish, and gluten-free options.",
+        "altText": "Illustration of a colourful Spanish food market with fresh vegetables and produce"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Safe Dining in Spain: 'carta de alérgenos', 'sin gluten' & Bilbao Pintxos Culture",
+      "notes": [
+        "Under Spanish and EU law, every bar and restaurant in Spain must maintain <code>la carta de alérgenos</code> (a chart of the 14 major allergens: gluten, eggs, fish, shellfish, dairy, tree nuts, soy, etc.). You can always ask: <code>¿Me puede enseñar la carta de alérgenos, por favor?</code>",
+        "Spain is one of the most coeliac-friendly countries in Europe. Labels reading <code>sin gluten</code> ('gluten-free') and <code>apto para celíacos</code> ('suitable for coeliacs') are widespread in supermarkets and across Bilbao bars — including <code>pan sin gluten</code> and <code>cerveza sin gluten</code>!",
+        "For severe allergies, ask about cross-contamination or trace amounts (<code>trazas</code>): <code>¿Puede tener trazas de frutos secos?</code> ('Could it contain traces of nuts?'). Also remember the distinction between <code>marisco</code> (shellfish: prawns, mussels, squid, crab) and <code>pescado</code> (fish).",
+        "In Bilbao (<code>Casco Viejo</code> and near the Guggenheim), classic <code>pintxos</code> are served on sliced baguette, yet modern bars increasingly offer <code>pintxos vegetarianos, veganos</code>, and <code>sin pan / sin gluten</code> plates — just ask the bartender!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Category / Allergen",
+            "Spanish (ES)",
+            "Useful Bar Question"
+          ],
+          "rows": [
+            [
+              "Nuts",
+              "los frutos secos (nueces, almendras)",
+              "¿Esta salsa lleva frutos secos?"
+            ],
+            [
+              "Lactose / Dairy",
+              "la lactosa · la leche · el queso",
+              "Soy intolerante a la lactosa. ¿Tiene leche de avena?"
+            ],
+            [
+              "Gluten / Coeliac",
+              "sin gluten · celíaco/a",
+              "¿Tenéis pan sin gluten o pintxos aptos para celíacos?"
+            ],
+            [
+              "Shellfish & Fish",
+              "el marisco · el pescado",
+              "¿El arroz lleva marisco o solo verduras?"
+            ],
+            [
+              "Egg",
+              "el huevo",
+              "¿Puede ser sin huevo ni mayonesa?"
+            ],
+            [
+              "Vegetarian / Vegan",
+              "vegetariano/a · vegano/a",
+              "¿Qué opciones veganas tenéis hoy?"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Me puede traer la carta de alérgenos? Mi hermana es celíaca y no puede tomar gluten.",
+          "Could you bring me the allergen chart? My sister is coeliac and can't have gluten.",
+          "",
+          "/me ˈpweðe tɾaˈeɾ la ˈkaɾta ðe aˈleɾxenos | mi eɾˈmana es θeˈliaka i no ˈpweðe toˈmaɾ ˈɡluten/"
+        ],
+        [
+          "Este pintxo de pimientos asados es completamente vegano y no lleva leche ni huevo.",
+          "This roasted pepper pintxo is completely vegan and contains no milk or egg.",
+          "",
+          "/ˈeste ˈpintʃo ðe piˈmjentos aˈsaðos es kompletaˈmente βeˈɣano i no ˈʎeβa ˈletʃe ni ˈweβo/"
+        ],
+        [
+          "¿El gazpacho lleva pan? Es que busco una opción sin gluten.",
+          "Does the gazpacho contain bread? I'm looking for a gluten-free option.",
+          "",
+          "/el ɡaθˈpatʃo ˈʎeβa pan | es ke ˈβusko ˈuna opˈθjon siŋ ˈɡluten/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Lactose-Free Coffee in Spain Is Effortless!",
+        "body": "Virtually every café in Bilbao, Madrid, or Barcelona stocks lactose-free milk (<code>leche sin lactosa</code>) plus plant milks such as oat (<code>leche de avena</code>) or soy (<code>leche de soja</code>). Simply order: <code>Un café con leche sin lactosa, por favor.</code>"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Terms for Allergies, Diets & Ingredients",
+      "notes": [
+        "These 15 words will keep you confident and safe in any Spanish restaurant or tapas bar.",
+        "Note the Castilian <code>/θ/</code> in <code>celíaco, opción, trazas</code> and <code>/x/</code> in <code>alérgico, vegetariano</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "Pronunciation (IPA es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "alérgico / alérgica",
+              "allergic",
+              "adjective",
+              "/aˈleɾxiko/",
+              "Soy alérgico a los frutos secos."
+            ],
+            [
+              "los frutos secos",
+              "nuts (tree nuts: almonds, walnuts, etc.)",
+              "noun (m. pl.)",
+              "/los ˈfɾutos ˈsekos/",
+              "¿Esta tarta lleva frutos secos?"
+            ],
+            [
+              "intolerante a la lactosa",
+              "lactose intolerant",
+              "adj. phrase",
+              "/intoleˈɾante a la lakˈtosa/",
+              "Soy intolerante a la lactosa, prefiero leche de avena."
+            ],
+            [
+              "sin gluten",
+              "gluten-free",
+              "prep. phrase",
+              "/siŋ ˈɡluten/",
+              "¿Tenéis pan sin gluten en este bar?"
+            ],
+            [
+              "celíaco / celíaca",
+              "coeliac",
+              "adj. / noun",
+              "/θeˈliako/",
+              "Mi amigo es celíaco y busca platos sin gluten."
+            ],
+            [
+              "vegetariano / vegetariana",
+              "vegetarian",
+              "adj. / noun",
+              "/bexetaˈɾjano/",
+              "Soy vegetariana, no como carne ni pescado."
+            ],
+            [
+              "vegano / vegana",
+              "vegan",
+              "adj. / noun",
+              "/beˈɣano/",
+              "¿Qué pintxos veganos tenéis hoy?"
+            ],
+            [
+              "llevar (un ingrediente)",
+              "to contain (as an ingredient)",
+              "verb (-ar)",
+              "/ʎeˈβaɾ/",
+              "¿Este plato lleva huevo o leche?"
+            ],
+            [
+              "el huevo",
+              "egg",
+              "noun (m.)",
+              "/el ˈweβo/",
+              "La tortilla española lleva patata y huevo."
+            ],
+            [
+              "el marisco",
+              "shellfish, seafood",
+              "noun (m.)",
+              "/el maˈɾisko/",
+              "Soy alérgica al marisco, no puedo comer gambas."
+            ],
+            [
+              "los lácteos",
+              "dairy products",
+              "noun (m. pl.)",
+              "/los ˈlakteos/",
+              "No tomo lácteos porque me sientan mal."
+            ],
+            [
+              "la carta de alérgenos",
+              "allergen chart / menu",
+              "noun (f.)",
+              "/la ˈkaɾta ðe aˈleɾxenos/",
+              "¿Me puede enseñar la carta de alérgenos, por favor?"
+            ],
+            [
+              "el ingrediente",
+              "ingredient",
+              "noun (m.)",
+              "/el iŋɡɾeˈðjente/",
+              "¿Puedo cambiar un ingrediente de la ensalada?"
+            ],
+            [
+              "la opción",
+              "option, choice",
+              "noun (f.)",
+              "/la opˈθjon/",
+              "Tenemos varias opciones sin gluten y veganas."
+            ],
+            [
+              "¿Puede ser sin…?",
+              "Could it be without…?",
+              "phrase",
+              "/ˈpweðe seɾ sin/",
+              "¿Puede ser sin queso, por favor?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "'Frutos secos' Means Nuts — Not Just Dried Fruit!",
+        "body": "In Spain, <code>los frutos secos</code> primarily means <strong>nuts</strong> (walnuts <code>nueces</code>, almonds <code>almendras</code>, hazelnuts <code>avellanas</code>, pistachios <code>pistachos</code>). If you are allergic to peanuts specifically, add <code>cacahuetes</code> too!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Allergy-Safe Pintxos & Vegan Options in Casco Viejo (Bilbao)",
+      "notes": [
+        "Taras (allergic to nuts and shellfish) and Iryna (vegan and lactose intolerant) visit a modern pintxos bar in Bilbao's Old Town. Watch how they use <code>llevar</code>, <code>ser + diet</code>, and <code>¿Puede ser sin…?</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Camarera",
+          "target": "¡Kaixo, buenas tardes! Bienvenidos a nuestro bar en el Casco Viejo. ¿Qué vais a tomar?",
+          "translation": "Kaixo, good afternoon! Welcome to our bar in the Old Town. What will you have?",
+          "note": "In Bilbao, locals often greet you with Basque <code>¡Kaixo!</code> ('Hello!')."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Buenas tardes. Antes de pedir, soy alérgico a los frutos secos y al marisco. ¿Me puede enseñar la carta de alérgenos?",
+          "translation": "Good afternoon. Before ordering, I'm allergic to nuts and shellfish. Could you show me the allergen chart?",
+          "note": "<code>soy alérgico a los frutos secos y al marisco</code> + <code>carta de alérgenos</code>."
+        },
+        {
+          "speaker": "Camarera",
+          "target": "Claro que sí, aquí tienes la carta de alérgenos. En cocina tenemos mucho cuidado con cada ingrediente.",
+          "translation": "Of course, here is the allergen chart. In the kitchen we are very careful with every ingredient.",
+          "note": "<code>cada ingrediente</code> — every ingredient."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Muchas gracias. Yo soy vegana y también soy intolerante a la lactosa. ¿Tenéis opciones veganas o vegetarianas sin lácteos ni huevo?",
+          "translation": "Thank you so much. I'm vegan and also lactose intolerant. Do you have vegan or vegetarian options without dairy or egg?",
+          "note": "<code>soy vegana</code>, <code>intolerante a la lactosa</code>, <code>opciones</code>, <code>lácteos</code>, <code>huevo</code>."
+        },
+        {
+          "speaker": "Camarera",
+          "target": "Sí, hoy tenemos unos pimientos rellenos de verduras y setas a la plancha. Ninguno lleva huevo, leche ni marisco.",
+          "translation": "Yes, today we have vegetable-stuffed peppers and grilled wild mushrooms. Neither contains egg, milk, or shellfish.",
+          "note": "<code>llevar</code> + bare ingredients: <code>no lleva huevo, leche ni marisco</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡Genial! Y esta ensalada templada de la carta, ¿lleva nueces o algún fruto seco?",
+          "translation": "Great! And this warm salad on the menu — does it contain walnuts or any other nut?",
+          "note": "<code>¿lleva nueces…?</code> — natural ingredient check."
+        },
+        {
+          "speaker": "Camarera",
+          "target": "Normalmente lleva nueces y queso de cabra, pero podemos prepararla sin frutos secos sin problema.",
+          "translation": "It normally comes with walnuts and goat's cheese, but we can prepare it without nuts, no problem.",
+          "note": "Helpful kitchen adaptation."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Estupendo, entonces la ensalada sin frutos secos, por favor. Ah, y nuestra amiga que viene ahora es celíaca: ¿tenéis pan sin gluten?",
+          "translation": "Wonderful, the salad without nuts then, please. Oh, and our friend who's joining us is coeliac: do you have gluten-free bread?",
+          "note": "<code>es celíaca</code> + <code>pan sin gluten</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Y para mí los pimientos rellenos y las setas, por favor. ¿Puede ser sin salsa de queso?",
+          "translation": "And for me the stuffed peppers and mushrooms, please. Could it be without cheese sauce?",
+          "note": "<code>¿Puede ser sin…?</code> — universal omission request."
+        },
+        {
+          "speaker": "Camarera",
+          "target": "Por supuesto: todo sin queso, pan sin gluten para vuestra amiga y la ensalada sin frutos secos. Enseguida os lo traigo.",
+          "translation": "Of course: everything without cheese, gluten-free bread for your friend, and the nut-free salad. I'll bring it right out.",
+          "note": "All dietary requests clearly confirmed."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Bilbao: Classic 'pintxos' Meets Inclusive Modern Dining",
+        "body": "Bilbao is one of Spain's great food capitals. While classic Basque counters are famous for seafood (<code>marisco</code>) on bread, around <code>Plaza Nueva</code> and <code>Mercado de la Ribera</code> you will now easily find <code>sin gluten</code> dishes, vegan pintxos, and even certified coeliac-safe bars!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "alérgico / alérgica",
+      "los frutos secos",
+      "intolerante a la lactosa",
+      "sin gluten",
+      "celíaco / celíaca",
+      "vegetariano / vegano",
+      "llevar",
+      "el huevo",
+      "el marisco",
+      "los lácteos",
+      "la carta de alérgenos",
+      "¿Puede ser sin…?"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdone, ___ alérgica a los frutos secos y al marisco. (yo, ser)",
+        "solution": "soy",
+        "accepted": [
+          "soy"
+        ],
+        "hint": "Permanent medical traits and diets take the verb <code>ser</code>.",
+        "explanation": "For allergies, intolerances, and diets, always use <code>ser</code>: <code>Soy alérgica a…</code>"
+      },
+      {
+        "prompt": "¿Este plato ___ huevo o leche? Es que soy vegano. (llevar, 3rd sg.)",
+        "solution": "lleva",
+        "accepted": [
+          "lleva"
+        ],
+        "hint": "The natural Spanish verb for asking whether a dish contains an ingredient (<code>llevar</code>).",
+        "explanation": "<code>¿Este plato lleva…?</code> is the most natural way to ask what is in a dish."
+      },
+      {
+        "prompt": "¿___ ser esta ensalada sin queso y sin nueces, por favor? (poder, 3rd sg.)",
+        "solution": "Puede",
+        "accepted": [
+          "Puede"
+        ],
+        "hint": "Modal verb <code>poder</code> (o→ue) in the 3rd-person singular.",
+        "explanation": "<code>¿Puede ser sin…?</code> is the go-to polite formula for omitting an ingredient."
+      },
+      {
+        "prompt": "Mi hermano es celíaco, así que solo puede comer pan ___ gluten.",
+        "solution": "sin",
+        "accepted": [
+          "sin"
+        ],
+        "hint": "Preposition meaning 'without'.",
+        "explanation": "<code>Sin gluten</code> ('gluten-free') is the standard label across Spain."
+      },
+      {
+        "prompt": "No puedo tomar leche ni queso porque soy ___ a la lactosa.",
+        "solution": "intolerante",
+        "accepted": [
+          "intolerante"
+        ],
+        "hint": "Adjective meaning 'intolerant' (same form for masculine and feminine).",
+        "explanation": "<code>Ser intolerante a la lactosa</code> is the exact medical and everyday phrase."
+      },
+      {
+        "prompt": "Antes de pedir, ¿me puede enseñar la carta de ___?",
+        "solution": "alérgenos",
+        "accepted": [
+          "alérgenos"
+        ],
+        "hint": "Mandatory list of allergens in every Spanish restaurant (with an accent on <code>é</code>!).",
+        "explanation": "<code>La carta de alérgenos</code> is the official allergen menu required in every Spanish venue."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I am allergic to nuts and I cannot eat shellfish.",
+        "solution": "Soy alérgico a los frutos secos y no puedo comer marisco.",
+        "accepted": [
+          "Soy alérgico a los frutos secos y no puedo comer marisco.",
+          "Soy alérgica a los frutos secos y no puedo comer marisco."
+        ],
+        "hint": "<code>Soy alérgico/a a los frutos secos y no puedo comer marisco.</code>",
+        "explanation": "Combines <code>ser alérgico/a a + article</code> with <code>no puedo comer + ingredient</code>."
+      },
+      {
+        "prompt": "Does this sauce contain egg or dairy products?",
+        "solution": "¿Esta salsa lleva huevo o lácteos?",
+        "accepted": [
+          "¿Esta salsa lleva huevo o lácteos?",
+          "¿Esta salsa lleva huevo o productos lácteos?"
+        ],
+        "hint": "<code>¿Esta salsa lleva huevo o lácteos?</code>",
+        "explanation": "After <code>llevar</code> ('to contain'), ingredients are used without an article."
+      },
+      {
+        "prompt": "I am vegetarian (f.), but my friend (f.) is lactose intolerant.",
+        "solution": "Soy vegetariana, pero mi amiga es intolerante a la lactosa.",
+        "accepted": [
+          "Soy vegetariana, pero mi amiga es intolerante a la lactosa."
+        ],
+        "hint": "<code>Soy vegetariana, pero mi amiga es intolerante a la lactosa.</code>",
+        "explanation": "Both traits take <code>ser</code> with no article before the adjective."
+      },
+      {
+        "prompt": "Could this dish be without cheese? I am vegan.",
+        "solution": "¿Puede ser este plato sin queso? Soy vegano.",
+        "accepted": [
+          "¿Puede ser este plato sin queso? Soy vegano.",
+          "¿Este plato puede ser sin queso? Soy vegano.",
+          "¿Puede ser este plato sin queso? Soy vegana."
+        ],
+        "hint": "<code>¿Puede ser este plato sin queso? Soy vegano.</code>",
+        "explanation": "<code>¿Puede ser sin…?</code> is a concise, polite way to request an omission."
+      },
+      {
+        "prompt": "Do you (plural, Spain) have gluten-free options? My friend (m.) is coeliac.",
+        "solution": "¿Tenéis opciones sin gluten? Mi amigo es celíaco.",
+        "accepted": [
+          "¿Tenéis opciones sin gluten? Mi amigo es celíaco.",
+          "¿Tienen opciones sin gluten? Mi amigo es celíaco."
+        ],
+        "hint": "<code>¿Tenéis opciones sin gluten? Mi amigo es celíaco.</code>",
+        "explanation": "<code>Opciones sin gluten</code> and <code>es celíaco</code> are essential dining expressions in Spain."
+      },
+      {
+        "prompt": "Could you show me the allergen chart, please?",
+        "solution": "¿Me puede enseñar la carta de alérgenos, por favor?",
+        "accepted": [
+          "¿Me puede enseñar la carta de alérgenos, por favor?",
+          "¿Me puedes enseñar la carta de alérgenos, por favor?",
+          "¿Me puede traer la carta de alérgenos, por favor?"
+        ],
+        "hint": "<code>¿Me puede enseñar la carta de alérgenos, por favor?</code>",
+        "explanation": "Servers in Spain are required by law to provide <code>la carta de alérgenos</code> on request."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Allergies & Diets (with 'ser')",
+      "items": [
+        {
+          "term": "soy alérgico/a a los frutos secos",
+          "meaning": "I'm allergic to nuts"
+        },
+        {
+          "term": "soy alérgico/a al marisco",
+          "meaning": "I'm allergic to shellfish"
+        },
+        {
+          "term": "soy intolerante a la lactosa",
+          "meaning": "I'm lactose intolerant"
+        },
+        {
+          "term": "soy celíaco/a · sin gluten",
+          "meaning": "I'm coeliac · gluten-free"
+        },
+        {
+          "term": "soy vegetariano/a · vegano/a",
+          "meaning": "I'm vegetarian · vegan"
+        },
+        {
+          "term": "la carta de alérgenos",
+          "meaning": "allergen chart"
+        }
+      ]
+    },
+    {
+      "title": "Ingredients & Dish Substitutions",
+      "items": [
+        {
+          "term": "¿Este plato lleva + ingredient?",
+          "meaning": "Does this dish contain…?"
+        },
+        {
+          "term": "el huevo · los lácteos",
+          "meaning": "egg · dairy products"
+        },
+        {
+          "term": "el ingrediente · la opción",
+          "meaning": "ingredient · option"
+        },
+        {
+          "term": "no puedo comer…",
+          "meaning": "I cannot eat…"
+        },
+        {
+          "term": "¿Puede ser sin…?",
+          "meaning": "Could it be without…?"
+        },
+        {
+          "term": "leche sin lactosa / de avena",
+          "meaning": "lactose-free / oat milk"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which verb do Spaniards naturally use to ask whether a dish contains a specific ingredient?",
+      "options": [
+        "¿Este plato habla huevo?",
+        "¿Este plato lleva huevo?",
+        "¿Este plato bebe huevo?",
+        "¿Este plato reserva huevo?"
+      ],
+      "answer": 1,
+      "why": "The verb <code>llevar</code> followed by an ingredient with no article means 'to contain': <code>¿Este plato lleva huevo?</code>"
+    },
+    {
+      "prompt": "How do you correctly say 'I am allergic to nuts' in Spanish?",
+      "options": [
+        "Estoy alérgico de frutos secos.",
+        "Tengo alérgico los frutos secos.",
+        "Soy alérgico a los frutos secos.",
+        "Soy alergia con frutos secos."
+      ],
+      "answer": 2,
+      "why": "Allergies use <code>ser alérgico/a a + definite article + allergen</code>: <code>Soy alérgico a los frutos secos</code>."
+    },
+    {
+      "prompt": "What does 'los frutos secos' mean on a Spanish restaurant menu?",
+      "options": [
+        "Fresh tropical fruit",
+        "Nuts (walnuts, almonds, hazelnuts, etc.)",
+        "Dry white wines",
+        "Grilled vegetables"
+      ],
+      "answer": 1,
+      "why": "In Spain, <code>los frutos secos</code> refers primarily to nuts — a crucial category on every allergen chart!"
+    },
+    {
+      "prompt": "Which phrase politely asks for a dish to be prepared without cheese?",
+      "options": [
+        "¿Puede ser sin queso, por favor?",
+        "¿Puedes queso sin ser?",
+        "No ser con queso.",
+        "Quiero alérgico sin queso."
+      ],
+      "answer": 0,
+      "why": "<code>¿Puede ser sin…?</code> is the short, natural, universal formula for requesting an omission."
+    },
+    {
+      "prompt": "What should you ask for in a Spanish restaurant to check all 14 major allergens?",
+      "options": [
+        "la cuenta de alérgenos",
+        "la carta de alérgenos",
+        "el postre de alérgenos",
+        "la mesa de alérgenos"
+      ],
+      "answer": 1,
+      "why": "Every bar and restaurant in Spain is legally required to have <code>la carta de alérgenos</code> (the allergen menu)."
+    },
+    {
+      "prompt": "Choose the grammatically CORRECT sentence about a diet and an intolerance:",
+      "options": [
+        "Soy intoleranta a la lactosa y sin gluten.",
+        "Soy intolerante a la lactosa y soy vegetariana.",
+        "Estoy vegetariana y llevo lactosa.",
+        "Soy intolerante de la lactosa y celíaco (for a woman)."
+      ],
+      "answer": 1,
+      "why": "<code>Intolerante</code> never changes for gender (never 'intoleranta'), while <code>vegetariana</code> agrees in gender with <code>ser</code>."
+    }
+  ],
+  "mission": {
+    "title": "Allergy-Safe & Dietary Ordering in Bilbao",
+    "prompt": "<p>Write a dialogue in a Bilbao pintxos bar (6–8 lines) for two diners with different dietary needs:</p><ol><li><strong>State allergies & diets:</strong> the first guest states an allergy (<code>soy alérgico/a a los frutos secos / al marisco</code> or <code>celíaco/a</code>), the second states a diet (<code>vegetariano/a, vegano/a</code> or <code>intolerante a la lactosa</code>), and ask for <code>la carta de alérgenos</code>.</li><li><strong>Check ingredients:</strong> ask at least two questions with <code>¿Lleva…?</code> (about <code>huevo, marisco, lácteos, frutos secos</code>, or <code>gluten</code>).</li><li><strong>Request substitutions & order:</strong> use <code>¿Puede ser sin…?</code> and <code>no puedo comer…</code> to order safe <code>opciones</code>.</li></ol>",
+    "criteria": [
+      "Correctly uses 'ser' + diet/allergy with gender agreement ('alérgico/a a…', 'intolerante a la lactosa', 'vegetariano/a', 'vegano/a', 'celíaco/a').",
+      "Correctly uses 'llevar' with bare ingredients ('¿Lleva huevo / marisco?').",
+      "Includes '¿Puede ser sin…?' and 'no puedo comer…' to request modifications.",
+      "Mentions 'la carta de alérgenos' or 'opciones sin gluten / veganas'."
+    ]
+  }
+}

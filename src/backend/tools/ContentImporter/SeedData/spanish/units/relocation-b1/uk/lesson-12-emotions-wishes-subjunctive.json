@@ -1,0 +1,659 @@
+{
+  "place": "Toledo, España",
+  "heroImage": "/images/cities/toledo.webp",
+  "estimatedMinutes": 24,
+  "xpReward": 70,
+  "objectives": [
+    "Вільно висловлювати почуття, емоційні реакції, надії та побажання в іспанській рівня B1 за допомогою <strong>Presente de Subjuntivo</strong> (<code>Me alegra que…, Qué pena que…, Espero que tengas…, Ojalá salga bien, Me sorprende que…, Qué bien que estés aquí</code>).",
+    "Систематизувати утворення <code>Presente de Subjuntivo</code> (правильні <code>-ar → -e</code>, <code>-er/-ir → -a</code> та ключові неправильні дієслова: <code>sea, esté, vaya, tenga, salga, haya, pueda, venga</code>).",
+    "Безпомилково розрізняти вживання <code>infinitivo</code> (один підмет: <code>Espero vivir aquí</code>) та <code>que + Subjuntivo</code> (два різні підмети: <code>Espero que vivas feliz aquí</code>).",
+    "Підбити підсумки власного шляху адаптації в Іспанії (<code>ilusión, reto, adaptarse, echar de menos, logro, bienestar, orgulloso</code>) на впевненому рівні B1!"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Presente de Subjuntivo для емоцій, надій і побажань (Me alegra que… · Espero que… · Ojalá…)",
+      "notes": [
+        "Фінальний рубіж курсу B1 — <strong>Presente de Subjuntivo</strong> для почуттів, емоцій та побажань! Саме ця форма перетворює суху передачу фактів на живу, теплу й емоційну іспанську мову.",
+        "<strong>1. Як утворюється <code>Presente de Subjuntivo</code>:</strong> беремо основу від 1-ї особи однини теперішнього часу (<code>yo</code>) і «міняємо голосну» на протилежну: дієслова <strong>-ar</strong> беруть закінчення на <strong>-e</strong> (<code>hablo → hable, hables, hable, hablemos, habléis, hablen</code>), а дієслова <strong>-er / -ir</strong> — закінчення на <strong>-a</strong> (<code>tengo → tenga, tengas, tenga, tengamos, tengáis, tengan</code>; <code>salgo → salga</code>). Головні неправильні винятки: <code>ser → sea</code>, <code>estar → esté</code>, <code>ir → vaya</code>, <code>haber → haya</code>, <code>saber → sepa</code>.",
+        "<strong>2. Коли спрацьовує <code>Subjuntivo</code>:</strong> після виразів емоцій (<code>me alegra que, me sorprende que, me preocupa que, ¡qué bien que…!, ¡qué pena que…!</code>) та надій / побажань (<code>espero que, deseo que, quiero que, ¡que + Subjuntivo!</code>) — <mark>коли є ДВА різні підмети</mark>! А після чарівного слова <code>Ojalá</code> («Дай Боже / Хоч би!») <mark>ЗАВЖДИ</mark> ставиться <code>Subjuntivo</code> (навіть без <code>que</code> і з будь-яким підметом): <code>¡Ojalá salga todo bien!</code>",
+        "<strong>3. Залізне правило одного підмета:</strong> якщо емоція чи надія стосується <em>вас самих</em> (один підмет), <code>que</code> не ставиться і вживається <code>infinitivo</code>! Порівняйте: <code>Espero <strong>adaptarme</strong> pronto</code> (я сподіваюся, що я адаптуюся) vs <code>Espero que <strong>te adaptes</strong> pronto</code> (я сподіваюся, що ти адаптуєшся)!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Категорія почуттів / побажань",
+            "Тригер + Presente de Subjuntivo",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Радість / задоволення",
+              "Me alegra que… / ¡Qué bien que…!",
+              "¡Qué bien que estés aquí en Toledo!",
+              "Як добре, що ти тут, у Толедо!"
+            ],
+            [
+              "Жаль / співчуття",
+              "Me da pena que… / ¡Qué pena que…!",
+              "¡Qué pena que os vayáis tan pronto!",
+              "Яка шкода, що ви їдете так рано!"
+            ],
+            [
+              "Здивування",
+              "Me sorprende que…",
+              "Me sorprende que hables tan fluido ya.",
+              "Мене дивує, що ти вже говориш так вільно."
+            ],
+            [
+              "Хвилювання / турбота",
+              "Me preocupa que…",
+              "Me preocupa que eches de menos tu ciudad.",
+              "Мене хвилює, що ти сумуєш за своїм містом."
+            ],
+            [
+              "Надія / тепле побажання",
+              "Espero que… / Deseo que…",
+              "Espero que tengas mucha suerte en este reto.",
+              "Сподіваюся, тобі дуже пощастить у цьому виклику."
+            ],
+            [
+              "Щире бажання (завжди Subj.!)",
+              "¡Ojalá + Subjuntivo! / ¡Que + Subj.!",
+              "¡Ojalá salga todo bien! ¡Que disfrutéis!",
+              "Хоч би все вийшло добре! Гарно вам провести час!"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me alegra muchísimo que te hayas adaptado tan bien y que te sientas orgulloso de cada logro.",
+          "Я неймовірно радий(а), що ти так добре адаптувався(лася) і почуваєшся гордим(ою) за кожне досягнення.",
+          "",
+          "/me aˈleɣɾa muˈtʃisimo ke te ˈaʝas aðapˈtaðo tam ˈbjen i ke te ˈsjentas oɾɣuˈʎoso ðe ˈkaða ˈloɣɾo/"
+        ],
+        [
+          "¡Qué pena que no puedan venir hoy, pero espero que tengamos otra ocasión muy pronto!",
+          "Яка шкода, що вони не можуть прийти сьогодні, але сподіваюся, у нас дуже скоро буде інша нагода!",
+          "",
+          "/ˈke ˈpena ke ˈno ˈpweðam beˈniɾ ˈoj ˈpeɾo esˈpeɾo ke teŋˈɡamos ˈotɾa okaˈsjon muj ˈpɾonto/"
+        ],
+        [
+          "Me sorprende que aprendáis español con tanta ilusión: ¡ojalá salga todo genial en vuestra nueva etapa!",
+          "Мене дивує, що ви вчите іспанську з таким захопленням: хоч би все склалося чудово на вашому новому етапі!",
+          "",
+          "/me soɾˈpɾende ke apɾenˈdajs espaˈɲol kon ˈtanta iluˈsjon oxaˈla ˈsalɣa ˈtoðo xeˈnjal em ˈbwestɾa ˈnweβa eˈtapa/"
+        ],
+        [
+          "Espero vivir muchos años con bienestar aquí, y os deseo que encontréis vuestro lugar en España.",
+          "Сподіваюся прожити багато років у добробуті тут, і бажаю вам знайти своє місце в Іспанії.",
+          "",
+          "/esˈpeɾo βiˈβiɾ ˈmutʃos ˈaɲos kom bjenesˈtaɾ aˈki i os deˈseo ke eŋkonˈtɾejs ˈbwestɾo luˈɣaɾ en esˈpaɲa/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Перевірка на один чи два підмети!",
+        "body": "<strong>Один підмет → <code>infinitivo</code>:</strong> <code>Espero <strong>tener</strong> tiempo</code> («Сподіваюся мати час»), <code>Me alegra <strong>verte</strong></code> («Радий тебе бачити»).<br><strong>Два підмети → <code>que + Subjuntivo</code>:</strong> <code>Espero que <strong>tengas</strong> tiempo</code>, <code>Me alegra que <strong>estés</strong> aquí</code>.<br><strong>Виняток <code>Ojalá</code>:</strong> навіть для себе завжди <code>Subjuntivo</code> — <code>¡Ojalá <strong>tenga</strong> suerte!</code> (НІКОЛИ <code>Ojalá tener</code>!)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-latin-plaza-chat.webp",
+        "caption": "Толедо: щирі емоції, побажання та підсумки вашого шляху B1 в Іспанії.",
+        "altText": "Ілюстрація до фінального уроку курсу про емоції, побажання та Presente de Subjuntivo"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Емоційна щирість в Іспанії: «ilusión», «echar de menos» та короткі побажання «¡Que…!»",
+      "notes": [
+        "Переїзд у нову країну — це не лише документи, <code>empadronamiento</code> чи податки в <code>Hacienda</code>, а й глибокий емоційний досвід: радість перших перемог (<code>logros</code>), ностальгія (<code>echar de menos</code> — типово іспанський вираз «сумувати за кимось/чимось») і велике натхнення — <code>la ilusión</code>!",
+        "Зверніть увагу на «хибного друга» <code>la ilusión</code>! В Іспанії фраза <code>Me hace mucha ilusión que vengas</code> НЕ означає «ілюзію/обман» — вона означає <mark>«я з величезним нетерпінням і радістю чекаю, що ти прийдеш»</mark>! Це одне з найтепліших і найуживаніших слів іспанців.",
+        "Ще одна перлина живої мови Іспанії — короткі побажання без дієслова <code>espero / deseo</code>, просто через <mark><code>¡Que + Presente de Subjuntivo!</code></mark>: <code>¡Que tengas un buen día!</code> («Гарного дня!»), <code>¡Que te vaya genial!</code> («Хай тобі все вдається!»), <code>¡Que lo paséis en grande!</code> («Чудово вам провести час!»), <code>¡Que te mejores!</code> («Одужуй!»).",
+        "А чарівне слово <code>¡Ojalá!</code> походить від арабського виразу <em>law šāʾ Allāh</em> («якщо буде воля Божа») — яскравий спадок історії Толедо й усієї Іспанії, який сьогодні вживається щодня в абсолютно світському значенні «Хоч би…! / Дай Боже, щоб…!»."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Коротке побажання Іспанії (¡Que + Subj.!)",
+            "Коли сказати",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "¡Que tengas mucha suerte!",
+              "Перед співбесідою, іспитом чи новим кроком",
+              "Нехай тобі дуже пощастить!"
+            ],
+            [
+              "¡Que te vaya genial / todo bien!",
+              "Прощаючись із другом напередодні важливої події",
+              "Хай усе складеться чудово!"
+            ],
+            [
+              "¡Que disfrutéis mucho!",
+              "Друзям (vosotros) перед подорожжю чи святом",
+              "Гарно вам насолодитися / провести час!"
+            ],
+            [
+              "¡Que descanses!",
+              "Увечері перед сном або втомленому другу",
+              "Гарного тобі відпочинку!"
+            ],
+            [
+              "¡Que te mejores pronto!",
+              "Коли хтось застудився чи захворів",
+              "Швидшого одужання!"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me hace muchísima ilusión que conozcas Toledo y que celebremos juntos tu nuevo logro.",
+          "Я з величезною радістю чекаю, що ти побачиш Толедо і ми разом відсвяткуємо твоє нове досягнення.",
+          "",
+          "/me ˈaθe muˈtʃisima iluˈsjon ke koˈnoθkas toˈleðo i ke θeleˈβɾemos ˈxuntos tu ˈnweβo ˈloɣɾo/"
+        ],
+        [
+          "Es normal que al principio eches de menos a tu familia, pero poco a poco te adaptas y ganas bienestar.",
+          "Це нормально, що спочатку ти сумуєш за родиною, але поступово адаптуєшся й знаходиш внутрішній комфорт.",
+          "",
+          "/ˈes noɾˈmal ke al pɾinˈθipjo ˈetʃes ðe ˈmenos a tu faˈmilja ˈpeɾo ˈpoko a ˈpoko te aˈðaptas i ˈɣanas bjenesˈtaɾ/"
+        ],
+        [
+          "¡Ojalá que este curso te ayude a superar cualquier reto en España! ¡Que te vaya genial!",
+          "Хоч би цей курс допоміг тобі подолати будь-який виклик в Іспанії! Нехай усе вдається чудово!",
+          "",
+          "/oxaˈla ke ˈeste ˈkuɾso te aˈʝuðe a supeˈɾaɾ kwalˈkjeɾ ˈreto en esˈpaɲa ke te ˈβaʝa xeˈnjal/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Арабський слід у серці Толедо: «Ojalá»",
+        "body": "Толедо називають <em>«Містом трьох культур»</em> (християнської, єврейської та арабської). Саме в цій багатовіковій взаємодії в іспанську мову прийшли тисячі слів, зокрема <code>ojalá</code>, <code>alquiler</code>, <code>barrio</code>, <code>ahorrar</code> та <code>aceite</code>!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів і тригерів для емоцій, надій та фінального етапу B1",
+      "notes": [
+        "15 ключових слів і граматичних тригерів для висловлення емоцій, щирих побажань і підсумків переїзду.",
+        "Звертайте увагу на вимову <code>/x/</code> у <code>ojalá</code> та <code>/ʎ/</code> у <code>orgulloso</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "ojalá",
+              "хоч би! дай Боже, щоб! (+ Subjuntivo)",
+              "вигук / частка",
+              "/oxaˈla/",
+              "¡Ojalá salga todo bien en tu entrevista!"
+            ],
+            [
+              "esperar que",
+              "сподіватися, що (+ Subjuntivo)",
+              "дієсл. тригер",
+              "/espeˈɾaɾ ke/",
+              "Espero que tengas un año lleno de alegría."
+            ],
+            [
+              "me alegra que / alegrarse de que",
+              "мене радує, що / радіти, що (+ Subj.)",
+              "дієсл. тригер",
+              "/me aˈleɣɾa ke/",
+              "Me alegra mucho que estés hoy con nosotros."
+            ],
+            [
+              "me sorprende que",
+              "мене дивує, що (+ Subjuntivo)",
+              "дієсл. тригер",
+              "/me soɾˈpɾende ke/",
+              "Me sorprende que conozcas tan bien la ciudad."
+            ],
+            [
+              "me preocupa que",
+              "мене хвилює, що (+ Subjuntivo)",
+              "дієсл. тригер",
+              "/me pɾeoˈkupa ke/",
+              "Me preocupa que trabajes demasiadas horas."
+            ],
+            [
+              "¡qué pena que…!",
+              "яка шкода, що…! (+ Subjuntivo)",
+              "емоц. вираз",
+              "/ˈke ˈpena ke/",
+              "¡Qué pena que llueva justo hoy en Toledo!"
+            ],
+            [
+              "¡qué bien que…!",
+              "як добре / чудово, що…! (+ Subjuntivo)",
+              "емоц. вираз",
+              "/ˈke ˈβjeŋ ke/",
+              "¡Qué bien que hayas aprobado el examen!"
+            ],
+            [
+              "la ilusión",
+              "натхнення, радісне передчуття, захват",
+              "ім. ж. р.",
+              "/la iluˈsjon/",
+              "Me hace mucha ilusión que vengas a visitarme."
+            ],
+            [
+              "el reto",
+              "виклик, амбітне завдання",
+              "ім. ч. р.",
+              "/el ˈreto/",
+              "Mudarse de país es un gran reto personal."
+            ],
+            [
+              "adaptarse",
+              "адаптуватися, пристосуватися",
+              "дієсл. звор.",
+              "/aðapˈtaɾse/",
+              "Espero que te adaptes rápido a tu nuevo barrio."
+            ],
+            [
+              "echar de menos",
+              "сумувати за кимось або чимось (Іспанія)",
+              "дієсл. вираз",
+              "/eˈtʃaɾ ðe ˈmenos/",
+              "A veces echo de menos la comida de casa."
+            ],
+            [
+              "el logro",
+              "досягнення, успіх, здобуток",
+              "ім. ч. р.",
+              "/el ˈloɣɾo/",
+              "Hablar español con soltura es un gran logro."
+            ],
+            [
+              "desear",
+              "бажати (щиро комусь чогось)",
+              "дієсл. (-ar)",
+              "/deseˈaɾ/",
+              "Os deseo que seáis muy felices en España."
+            ],
+            [
+              "el bienestar",
+              "добробут, внутрішній комфорт, гармонія",
+              "ім. ч. р.",
+              "/el bjenesˈtaɾ/",
+              "El bienestar emocional es tan importante como el trabajo."
+            ],
+            [
+              "orgulloso / orgullosa",
+              "гордий / горда (досягненням)",
+              "прикм.",
+              "/oɾɣuˈʎoso/",
+              "Estoy muy orgullosa de todo lo que he aprendido."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Типова іспанська фраза: «echar de menos» (Іспанія) vs «extrañar» (Лат. Америка)",
+        "body": "В Іспанії ви майже завжди почуєте <code>Te echo mucho de menos</code> («Я дуже за тобою сумую») або <code>Echo de menos a mis amigos</code> — обов’язково додайте цю теплу конструкцію до свого активного B1-словника!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Прогулянка на заході сонця в Толедо — рік потому в Іспанії",
+      "notes": [
+        "Ірина вже рік живе в Іспанії й зустрічає в Толедо свого близького друга Лукаса, який приїхав у гості. У цьому фінальному діалозі курсу звучать найживіші конструкції <strong>Presente de Subjuntivo</strong> для почуттів, надій і побажань!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Iryna",
+          "target": "¡Lucas, qué bien que estés aquí por fin! Me hace muchísima ilusión enseñarte Toledo al atardecer.",
+          "translation": "Лукасе, як чудово, що ти нарешті тут! Я з величезним захватом чекала, щоб показати тобі Толедо на заході сонця.",
+          "note": "<code>¡Qué bien que estés aquí!</code> (Subjuntivo від <code>estar</code>) + <code>ilusión</code>."
+        },
+        {
+          "speaker": "Lucas",
+          "target": "¡Gracias, Iryna! Me alegra muchísimo verte tan contenta. De verdad, me sorprende que hables español con tanta naturalidad en solo un año.",
+          "translation": "Дякую, Ірино! Я неймовірно радий бачити тебе такою щасливою. Чесно, мене дивує, що ти говориш іспанською так природно всього за один рік.",
+          "note": "Контраст: <code>Me alegra verte</code> (один підмет → inf.) vs <code>Me sorprende que hables</code> (два підмети → Subjuntivo)!"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Bueno, al principio fue un reto enorme entre trámites, vivienda y trabajo, y a veces todavía echo de menos a mi familia. Pero estoy muy orgullosa de cada pequeño logro.",
+          "translation": "Ну, спочатку це був величезний виклик між документами, житлом і роботою, і часом я ще сумую за родиною. Але я дуже пишаюся кожним маленьким досягненням.",
+          "note": "<code>reto, echar de menos, orgullosa, logro</code>."
+        },
+        {
+          "speaker": "Lucas",
+          "target": "Es normal, mudarse cuesta. Me alegra que hayas encontrado ese bienestar y que te adaptes tan bien a la vida aquí.",
+          "translation": "Це нормально, переїзд дається непросто. Я радий, що ти знайшла цей внутрішній комфорт і так добре адаптуєшся до життя тут.",
+          "note": "<code>Me alegra que… te adaptes</code> (Subjuntivo) + <code>bienestar, adaptarse</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¿Y tú qué tal con tu proyecto nuevo? Me preocupa que trabajes demasiado y no descanses lo suficiente.",
+          "translation": "А як у тебе справи з новим проєктом? Мене хвилює, що ти працюєш занадто багато й недостатньо відпочиваєш.",
+          "note": "<code>Me preocupa que trabajes… y no descanses</code> (Subjuntivo!)."
+        },
+        {
+          "speaker": "Lucas",
+          "target": "Esta semana presento la propuesta final. ¡Ojalá salga todo bien! Si funciona, quizá venga a vivir también a España el año que viene.",
+          "translation": "Цього тижня я презентую фінальну пропозицію. Хоч би все вийшло добре! Якщо спрацює, можливо, наступного року я теж переїду жити до Іспанії.",
+          "note": "<code>¡Ojalá salga todo bien!</code> (Subjuntivo від <code>salir</code>) + <code>quizá venga</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Qué noticia tan bonita! Espero que tengas muchísima suerte y te deseo que todo salga incluso mejor de lo que imaginas.",
+          "translation": "Яка чудова новина! Сподіваюся, тобі страшенно пощастить, і бажаю тобі, щоб усе склалося навіть краще, ніж ти уявляєш.",
+          "note": "<code>Espero que tengas…</code> + <code>te deseo que todo salga…</code> (Subjuntivo)."
+        },
+        {
+          "speaker": "Lucas",
+          "target": "¡Qué pena que solo tenga dos días de visita esta vez! Pero volveré pronto. ¡Que sigas disfrutando de esta etapa tan especial!",
+          "translation": "Яка шкода, що цього разу в мене лише два дні на візит! Але я скоро повернуся. Нехай ти й далі насолоджуєшся цим таким особливим етапом!",
+          "note": "<code>¡Qué pena que solo tenga…!</code> + коротке побажання <code>¡Que sigas disfrutando!</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Толедо: ідеальне місто, щоб озирнутися на свій шлях B1",
+        "body": "Із оглядового майданчика <code>Mirador del Valle</code> у Толедо відкривається панорама тисячолітньої історії Іспанії над річкою Тахо. Ви щойно пройшли весь курс <strong>Життя в Іспанії (B1)</strong> — від першого <code>empadronamiento</code> і договорів оренди до живих дебатів, гумору та щирого <code>Presente de Subjuntivo</code>. <em>¡Enhorabuena y que te vaya genial en tu camino!</em>"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "ojalá",
+      "esperar que",
+      "me alegra que",
+      "me sorprende que",
+      "me preocupa que",
+      "¡qué pena que…!",
+      "¡qué bien que…!",
+      "la ilusión",
+      "el reto",
+      "adaptarse",
+      "echar de menos",
+      "el logro"
+    ],
+    "gaps": [
+      {
+        "prompt": "¡Qué bien que ___ aquí en Toledo para celebrar este gran logro! (estar, tú)",
+        "solution": "estés",
+        "accepted": [
+          "estés"
+        ],
+        "hint": "Емоційний вигук <code>¡Qué bien que…!</code> + <code>Presente de Subjuntivo</code> від <code>estar</code> (tú, із тильдою!).",
+        "explanation": "Неправильне <code>estar</code> у 2-й ос. одн. <code>Presente de Subjuntivo</code> — <code>estés</code>."
+      },
+      {
+        "prompt": "Espero que ___ mucha suerte en tu nuevo reto profesional en España. (tener, tú)",
+        "solution": "tengas",
+        "accepted": [
+          "tengas"
+        ],
+        "hint": "Два підмети (yo → tú) після <code>esperar que</code> → <code>Subjuntivo</code> від <code>tener</code> (<code>tengo → tengas</code>).",
+        "explanation": "Основа <code>teng-</code> + <code>-as</code> → <code>Espero que tengas</code>."
+      },
+      {
+        "prompt": "¡Ojalá ___ todo bien mañana en tu presentación! (salir)",
+        "solution": "salga",
+        "accepted": [
+          "salga"
+        ],
+        "hint": "Після <code>Ojalá</code> завжди ставиться <code>Subjuntivo</code>! Основа від <code>salgo</code> → <code>salg-</code>.",
+        "explanation": "<code>¡Ojalá salga todo bien!</code> — одна з найпопулярніших фраз підтримки в Іспанії."
+      },
+      {
+        "prompt": "Me sorprende que vosotros os ___ tan rápido a las costumbres y horarios de aquí. (adaptar, vosotros)",
+        "solution": "adaptéis",
+        "accepted": [
+          "adaptéis"
+        ],
+        "hint": "Емоція здивування (<code>me sorprende que</code>) + <code>vosotros</code> у <code>Presente de Subjuntivo</code> (-ar → -éis).",
+        "explanation": "<code>Adaptarse</code> (-ar) для <code>vosotros</code> у <code>Presente de Subjuntivo</code> має форму <code>os adaptéis</code>."
+      },
+      {
+        "prompt": "¡Qué pena que no ___ venir a la cena de despedida esta noche! (poder, tú)",
+        "solution": "puedas",
+        "accepted": [
+          "puedas"
+        ],
+        "hint": "<code>¡Qué pena que…!</code> + <code>Subjuntivo</code> від <code>poder</code> (зміна кореня o→ue).",
+        "explanation": "<code>Poder → puedas</code>: <code>¡Qué pena que no puedas venir!</code>."
+      },
+      {
+        "prompt": "Espero ___ mucho bienestar y sentirme orgulloso de mi vida en España. (encontrar — один підмет!)",
+        "solution": "encontrar",
+        "accepted": [
+          "encontrar"
+        ],
+        "hint": "Увага: ОДИН підмет в обох частинах (yo → yo), без <code>que</code>!",
+        "explanation": "Коли підмет однаковий, після <code>esperar</code> вживається інфінітив: <code>Espero encontrar</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я дуже радий(а), що ти тут і що ти так добре адаптуєшся.",
+        "solution": "Me alegra mucho que estés aquí y que te adaptes tan bien.",
+        "accepted": [
+          "Me alegra mucho que estés aquí y que te adaptes tan bien.",
+          "Me alegro mucho de que estés aquí y de que te adaptes tan bien.",
+          "Me alegra muchísimo que estés aquí y que te adaptes tan bien."
+        ],
+        "hint": "<code>Me alegra mucho que estés aquí</code> + <code>y que te adaptes tan bien</code>.",
+        "explanation": "Обидва дієслова після емоційного тригера <code>me alegra que</code> стоять у <code>Presente de Subjuntivo</code>."
+      },
+      {
+        "prompt": "Сподіваюся, тобі дуже пощастить і хоч би все вийшло добре!",
+        "solution": "Espero que tengas mucha suerte y ¡ojalá salga todo bien!",
+        "accepted": [
+          "Espero que tengas mucha suerte y ¡ojalá salga todo bien!",
+          "Espero que tengas mucha suerte, ¡ojalá salga todo bien!",
+          "Espero que tengas mucha suerte y ojalá salga todo bien."
+        ],
+        "hint": "<code>Espero que tengas mucha suerte</code> + <code>¡ojalá salga todo bien!</code>",
+        "explanation": "Дві золоті формули побажань у <code>Presente de Subjuntivo</code>."
+      },
+      {
+        "prompt": "Яка шкода, що ти сумуєш за своїм містом, але це велике досягнення.",
+        "solution": "¡Qué pena que eches de menos tu ciudad, pero es un gran logro!",
+        "accepted": [
+          "¡Qué pena que eches de menos tu ciudad, pero es un gran logro!",
+          "Qué pena que eches de menos tu ciudad, pero es un gran logro."
+        ],
+        "hint": "<code>¡Qué pena que eches de menos…</code> (Subjuntivo від <code>echar</code>) + <code>logro</code>.",
+        "explanation": "<code>¡Qué pena que + Subjuntivo!</code> виражає щире співчуття."
+      },
+      {
+        "prompt": "Мене дивує, що ви з таким натхненням (ilusión) приймаєте цей виклик.",
+        "solution": "Me sorprende que aceptéis este reto con tanta ilusión.",
+        "accepted": [
+          "Me sorprende que aceptéis este reto con tanta ilusión.",
+          "Me sorprende que afrontéis este reto con tanta ilusión.",
+          "Me sorprende que asumáis este reto con tanta ilusión."
+        ],
+        "hint": "<code>Me sorprende que</code> + <code>vosotros</code> (<code>aceptéis</code>) + <code>reto, ilusión</code>.",
+        "explanation": "Природне вживання <code>vosotros</code> у <code>Presente de Subjuntivo</code> (<code>-ar → -éis</code>)."
+      },
+      {
+        "prompt": "Мене хвилює, що в тебе мало часу на відпочинок і власний добробут.",
+        "solution": "Me preocupa que tengas poco tiempo para descansar y para tu bienestar.",
+        "accepted": [
+          "Me preocupa que tengas poco tiempo para descansar y para tu bienestar.",
+          "Me preocupa que tengas poco tiempo para el descanso y tu bienestar."
+        ],
+        "hint": "<code>Me preocupa que tengas…</code> + <code>bienestar</code>.",
+        "explanation": "<code>Preocupar que</code> завжди запускає <code>Subjuntivo</code> при зміні підмета."
+      },
+      {
+        "prompt": "Я бажаю вам бути дуже щасливими й гордими за свій шлях в Іспанії!",
+        "solution": "Os deseo que seáis muy felices y que estéis orgullosos de vuestro camino en España.",
+        "accepted": [
+          "Os deseo que seáis muy felices y que estéis orgullosos de vuestro camino en España.",
+          "Os deseo que seáis muy felices y estéis orgullosos de vuestro camino en España."
+        ],
+        "hint": "<code>Os deseo que seáis… y que estéis orgullosos…</code> (<code>ser</code> і <code>estar</code> у Subjuntivo для <code>vosotros</code>).",
+        "explanation": "Закріплює дві ключові форми <code>vosotros</code> у Subjuntivo: <code>seáis</code> і <code>estéis</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Тригери Presente de Subjuntivo (емоції та побажання)",
+      "items": [
+        {
+          "term": "Me alegra que… / ¡Qué bien que…! + Subj.",
+          "meaning": "радість: ¡Qué bien que estés aquí!"
+        },
+        {
+          "term": "¡Qué pena que…! / Me preocupa que… + Subj.",
+          "meaning": "жаль і турбота: ¡Qué pena que te vayas!"
+        },
+        {
+          "term": "Me sorprende que… + Subj.",
+          "meaning": "здивування: Me sorprende que hables tan bien"
+        },
+        {
+          "term": "Espero que… / Deseo que… + Subj. (2 підмети)",
+          "meaning": "надія й побажання іншій особі: Espero que tengas suerte"
+        },
+        {
+          "term": "Espero + infinitivo (1 підмет)",
+          "meaning": "надія щодо самого себе: Espero vivir feliz aquí"
+        },
+        {
+          "term": "¡Ojalá + Subj.! / ¡Que + Subj.!",
+          "meaning": "завжди Subjuntivo: ¡Ojalá salga bien! ¡Que te vaya genial!"
+        }
+      ]
+    },
+    {
+      "title": "Неправильні форми Subjuntivo та лексика адаптації",
+      "items": [
+        {
+          "term": "ser → sea · estar → esté · ir → vaya",
+          "meaning": "топ-3 повністю неправильні дієслова Subjuntivo"
+        },
+        {
+          "term": "tener → tenga · salir → salga · venir → venga",
+          "meaning": "основа від 1-ї особи (yo): tengo/salgo/vengo + -a"
+        },
+        {
+          "term": "haber → haya · poder → pueda",
+          "meaning": "високочастотні форми для побажань і суджень"
+        },
+        {
+          "term": "la ilusión (Me hace ilusión que…)",
+          "meaning": "радісне передчуття, натхнення (НЕ «обман»!)"
+        },
+        {
+          "term": "echar de menos · adaptarse · el bienestar",
+          "meaning": "сумувати за кимось · адаптуватися · добробут"
+        },
+        {
+          "term": "el reto · el logro · orgulloso/a",
+          "meaning": "виклик · досягнення · гордий(а)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть граматично правильне речення після «Ojalá»:",
+      "options": [
+        "¡Ojalá sale todo bien mañana!",
+        "¡Ojalá salir todo bien mañana!",
+        "¡Ojalá salga todo bien mañana!",
+        "¡Ojalá saldrá todo bien mañana!"
+      ],
+      "answer": 2,
+      "why": "Після <code>Ojalá</code> ЗАВЖДИ вживається <code>Subjuntivo</code>: <code>salir (yo salgo) → salga</code>."
+    },
+    {
+      "prompt": "Порівняйте кількість підметів і заповніть пропуск: «Espero ___ pronto a mi nueva vida en Toledo.» (adaptarse — я про себе)",
+      "options": [
+        "que me adapte",
+        "adaptarme",
+        "me adapto",
+        "adaptarse"
+      ],
+      "answer": 1,
+      "why": "Підмет в обох частинах однаковий (<code>yo espero → yo adaptarme</code>), тому без <code>que</code> ставимо інфінітив: <code>Espero adaptarme</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «¡Qué bien que ___ hoy con nosotros para celebrar tu logro!» (estar, tú)",
+      "options": [
+        "estás",
+        "estés",
+        "seas",
+        "estarás"
+      ],
+      "answer": 1,
+      "why": "Емоційний вигук <code>¡Qué bien que…!</code> вимагає <code>Presente de Subjuntivo</code>: <code>estar → estés</code> (розташування)."
+    },
+    {
+      "prompt": "Що означає іспанська фраза «Me hace mucha ilusión que vengas a visitarme»?",
+      "options": [
+        "Мені здається, що ти не зможеш приїхати.",
+        "Я з величезним захватом і радістю чекаю, що ти приїдеш у гості.",
+        "Мене хвилює твій приїзд.",
+        "Я ввів(вела) тебе в оману щодо адреси."
+      ],
+      "answer": 1,
+      "why": "<code>Hacer ilusión</code> — одне з найтепліших іспанських словосполучень: радісне передчуття й щире захоплення."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Me preocupa que ___ demasiado y no tengas tiempo para tu bienestar.» (trabajar, tú)",
+      "options": [
+        "trabajas",
+        "trabajes",
+        "trabajar",
+        "trabajarás"
+      ],
+      "answer": 1,
+      "why": "Дієслово емоції <code>me preocupa que</code> при зміні підмета (я → ти) вимагає <code>Presente de Subjuntivo</code>: <code>trabajar → trabajes</code>."
+    },
+    {
+      "prompt": "Яке коротке побажання природно сказати іспанському другу перед важливою співбесідою чи іспитом?",
+      "options": [
+        "¡Que tienes mucha suerte!",
+        "¡Que tengas mucha suerte!",
+        "¡Que tener mucha suerte!",
+        "¡Que tendrás mucha suerte!"
+      ],
+      "answer": 1,
+      "why": "Короткі іспанські побажання будуються за формулою <code>¡Que + Presente de Subjuntivo!</code>: <code>¡Que tengas mucha suerte!</code>"
+    }
+  ],
+  "mission": {
+    "title": "Фінальна місія курсу B1 у Толедо: лист другу про мій шлях в Іспанії",
+    "prompt": "<p>Вітаємо з завершенням курсу <strong>Життя в Іспанії (B1)</strong>! Напишіть щирий, живий лист другу або самому собі через рік (10–12 речень), використовуючи <strong>Presente de Subjuntivo</strong>:</p><ol><li>Поділіться емоціями від свого шляху в Іспанії (згадайте <code>reto, adaptarse, echar de menos, logro, bienestar, orgulloso/a</code>).</li><li>Обов’язково використайте щонайменше <strong>чотири різні тригери Subjuntivo</strong>: <code>Me alegra que…</code>, <code>Me sorprende que…</code>, <code>¡Qué pena que…!</code> або <code>Me preocupa que…</code>, <code>Espero que…</code> та <code>¡Ojalá…!</code>.</li><li>Додайте одне речення з <strong>одним підметом</strong> (<code>Espero + infinitivo</code>) для контрасту і завершіть лист теплим іспанським побажанням на кшталт <code>¡Que te vaya genial!</code> або <code>¡Que tengas mucha suerte!</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито Presente de Subjuntivo щонайменше з чотирма емоційними й оптативними тригерами (Me alegra que, Me sorprende que, Qué pena que, Espero que, Ojalá).",
+      "Чітко продемонстровано контраст «один підмет (infinitivo)» vs «два підмети (que + Subjuntivo)».",
+      "Природно використано щонайменше сім слів уроку (ojalá, ilusión, reto, adaptarse, echar de menos, logro, desear, bienestar, orgulloso/a).",
+      "Текст емоційно живий, зв’язний і демонструє впевнене володіння іспанською на рівні CEFR B1."
+    ]
+  }
+}

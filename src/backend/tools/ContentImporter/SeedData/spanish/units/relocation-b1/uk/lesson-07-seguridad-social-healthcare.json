@@ -1,0 +1,661 @@
+{
+  "place": "Alicante, España",
+  "heroImage": "/images/cities/alicante.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 65,
+  "objectives": [
+    "Вільно орієнтуватися в системі охорони здоров’я Іспанії: <code>Seguridad Social, tarjeta sanitaria, centro de salud, médico de cabecera, especialista, urgencias, análisis</code>.",
+    "Розуміти відмінності між державною медициною та приватним полісом (<code>seguro médico privado, copago, volante médico, receta electrónica, baja médica</code>).",
+    "Переказувати діагноз і рекомендації лікаря за допомогою непрямої мови (<code>estilo indirecto</code>): факти через <code>Indicativo</code> (<code>El médico me dijo que…</code>) vs інструкції та поради через <code>Subjuntivo</code> (<code>me recomendó que descanse</code>).",
+    "Записуватися на прийом (<code>pedir cita previa</code>), уточнювати результати аналізів та пояснювати рекомендації лікаря рідним або на роботі."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Непряма мова (Estilo indirecto) для слів і порад лікаря: Indicativo vs Subjuntivo",
+      "notes": [
+        "На рівні B1 ви постійно переказуєте, що сказав лікар вам, вашій родині або роботодавцю. В іспанській непряма мова (<code>estilo indirecto</code>) чітко розрізняє <mark>факт / діагноз</mark> і <mark>пораду / інструкцію</mark>!",
+        "<strong>1. Діагноз або інформація (факт):</strong> дієслова <code>decir que, explicar que, confirmar que, comentar que</code> + <code>Indicativo</code>. Якщо ви переказуєте актуальну інформацію (особливо після <code>me ha dicho que</code>), час часто зберігається: <code>El médico me ha dicho que los análisis están bien</code>. Після <code>me dijo que</code> у минулому часи можуть зсуватися назад: <code>Presente → Imperfecto</code> (<code>Me dijo que tenía una infección leve</code>).",
+        "<strong>2. Порада, наказ або призначення (інструкція):</strong> коли лікар каже вам <em>що робити</em> — <code>me ha dicho que, me recomendó que, me aconsejó que, me pidió que</code> + <mark>Presente de Subjuntivo</mark> (для актуальної інструкції, яку ви ще виконуєте!): <code>El médico me ha recomendado que descanse tres días y que tome este jarabe</code>.",
+        "Порівняйте золоту пару з дієсловом <code>decir</code>: <code>Me dijo que tengo fiebre</code> (повідомлення факту → <strong>Indicativo</strong>) проти <code>Me ha dicho que tome antibiótico cada ocho horas</code> (наказ / вказівка → <strong>Subjuntivo</strong>)!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Пряма мова лікаря (Estilo directo)",
+            "Непряма мова (Estilo indirecto)",
+            "Спосіб дієслова",
+            "Пояснення (UK)"
+          ],
+          "rows": [
+            [
+              "«Los análisis de sangre están bien.»",
+              "Me ha dicho que los análisis de sangre están bien.",
+              "Indicativo",
+              "Констатація актуального факту / результату."
+            ],
+            [
+              "«Tienes una alergia estacional.»",
+              "El médico me dijo que tenía una alergia estacional.",
+              "Indicativo (Imperfecto)",
+              "Переказ діагнозу в минулому (Presente → Imperfecto)."
+            ],
+            [
+              "«Necesitas ver a un especialista.»",
+              "Me explicó que necesitaba ver a un especialista.",
+              "Indicativo (Imperfecto)",
+              "Пояснення ситуації (не прямий наказ)."
+            ],
+            [
+              "«Descansa cuatro días en casa.»",
+              "Me ha recomendado que descanse cuatro días en casa.",
+              "Presente de Subjuntivo",
+              "Актуальна рекомендація лікаря (інструкція до дії)."
+            ],
+            [
+              "«Toma estas pastillas con comida.»",
+              "Me dijo que tome estas pastillas con comida.",
+              "Presente de Subjuntivo",
+              "Пряма вказівка лікування (decir que + наказ)."
+            ],
+            [
+              "«Vuelve la semana que viene.»",
+              "Me ha pedido que vuelva la semana que viene.",
+              "Presente de Subjuntivo",
+              "Прохання / запис на повторний огляд (pedir que)."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El médico de cabecera me dijo que la fiebre era viral, pero me recomendó que descanse hasta el viernes.",
+          "Сімейний лікар сказав мені, що температура вірусна, але порадив відпочити до п’ятниці.",
+          "",
+          "/el ˈmeðiko ðe kaβeˈθeɾa me ˈðixo ke la ˈfjeβɾe ˈeɾa βiˈɾal ˈpeɾo me rekomenˈdo ke ðesˈkanse ˈasta el ˈβjeɾnes/"
+        ],
+        [
+          "La enfermera me ha explicado que la receta electrónica ya está cargada en mi tarjeta sanitaria.",
+          "Медсестра пояснила мені, що електронний рецепт уже завантажено на мою медичну картку.",
+          "",
+          "/la eɱfeɾˈmeɾa me ˈa ekspliˈkaðo ke la reˈθeta elekˈtɾonika ˈʝa esˈta kaɾˈɣaða en mi taɾˈxeta saniˈtaɾja/"
+        ],
+        [
+          "El especialista me ha aconsejado que haga unos análisis de sangre antes de la próxima consulta.",
+          "Спеціаліст порадив мені здати аналізи крові перед наступною консультацією.",
+          "",
+          "/el espeθjaˈlista me ˈa akonseˈxaðo ke ˈaɣa ˈunos aˈnalisis ðe ˈsaŋɡɾe ˈantes ðe la ˈpɾoksima konˈsulta/"
+        ],
+        [
+          "Me han pedido en urgencias que traiga mi historial médico y que no tome nada sin consultar.",
+          "У невідкладній допомозі мене попросили принести історію хвороби й нічого не приймати без консультації.",
+          "",
+          "/me ˈan peˈðiðo en uɾˈxenθjas ke ˈtɾajɣa mi istoˈɾjal ˈmeðiko i ke ˈno ˈtome ˈnaða sin konsulˈtaɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Увага: «decir que» змінює спосіб дієслова!",
+        "body": "Дієслово <code>decir</code> має два обличчя: коли лікар <mark>повідомляє факт</mark> (<code>Me dijo que tengo / tenía gripe</code>), вживаємо <strong>Indicativo</strong>; коли лікар <mark>дає інструкцію</mark> (<code>Me dijo que beba mucha agua</code>), обов’язково переходимо на <strong>Subjuntivo</strong>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-doctor-pharmacy.webp",
+        "caption": "Аліканте: centro de salud, tarjeta sanitaria та консультація з лікарем.",
+        "altText": "Ілюстрація до уроку про систему охорони здоров’я Іспанії та Seguridad Social"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Охорона здоров’я в Іспанії: Seguridad Social проти приватного страхування",
+      "notes": [
+        "Державна медицина Іспанії — <code>Sistema Nacional de Salud</code> (у побуті її зазвичай називають <code>la Seguridad Social</code>) — вважається однією з найефективніших у Європі. Після отримання <code>empadronamiento</code> та номера <code>Seguridad Social</code> (через роботу, статус <code>autónomo</code> або спеціальну угоду) ви оформлюєте <code>tarjeta sanitaria</code> (у Валенсійській спільноті, куди входить Аліканте, вона називається <code>SIP</code>) у вашому найближчому <code>centro de salud</code>.",
+        "Перша точка контакту в державній системі — ваш сімейний лікар (<code>médico de cabecera</code> або <code>médico de familia</code>). До вузького <code>especialista</code> (дерматолога, кардіолога, травматолога) у державній медицині не можна записатися напряму: спочатку сімейний лікар виписує направлення — <code>volante médico</code> (або <code>derivación</code>). Водночас для невідкладних станів цілодобово працює відділення <code>urgencias</code> у лікарнях і чергових поліклініках.",
+        "Чимало експатів додатково купують <code>seguro médico privado</code> (наприклад, для візи, ВНЖ або швидшого доступу до спеціалістів без черги). Вибираючи поліс, обов’язково перевіряйте <code>copago</code> (доплата за кожен візит, наприклад 5–15 €) проти поліса <code>sin copago</code> (повне покриття без доплат) та період очікування (<code>carencia</code>).",
+        "Ліки за державним рецептом завантажуються прямо на чип вашої картки — це <code>receta electrónica</code>: в аптеці (<code>farmacia</code>) ви просто показуєте <code>tarjeta sanitaria</code>, і держава субсидує 40%–60% вартості. Якщо ви працюєте в Іспанії й захворіли, сімейний лікар оформлює електронний лікарняний — <code>la baja médica</code> (який автоматично передається роботодавцю)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Медична ситуація в Іспанії",
+            "Куди звертатися / що потрібно",
+            "Природна фраза (ES)"
+          ],
+          "rows": [
+            [
+              "Застуда, температура, рецепт, лікарняний",
+              "centro de salud · médico de cabecera (cita previa)",
+              "Quisiera pedir cita previa con mi médico de cabecera."
+            ],
+            [
+              "Потрібен вузький спеціаліст (дерматолог, лор)",
+              "volante médico від сімейного лікаря або seguro privado",
+              "¿Me puede hacer un volante para el especialista?"
+            ],
+            [
+              "Травма, висока температура вночі, гострий біль",
+              "urgencias (лікарня або точка невідкладної допомоги)",
+              "Tuve que ir a urgencias anoche por un dolor muy fuerte."
+            ],
+            [
+              "Отримати ліки в аптеці за призначенням",
+              "tarjeta sanitaria з receta electrónica",
+              "Tengo la receta electrónica cargada en la tarjeta sanitaria."
+            ],
+            [
+              "Вибір приватного медичного поліса",
+              "seguro médico privado (con copago vs sin copago)",
+              "Busco un seguro médico privado sin copago y sin carencias."
+            ]
+          ],
+          "readingColumns": [
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En Alicante, para pedir cita previa en el centro de salud se puede usar la aplicación móvil con el número de la tarjeta sanitaria.",
+          "В Аліканте, щоб записатися на прийом у поліклініку, можна скористатися мобільним застосунком із номером медичної картки.",
+          "",
+          "/en aliˈkante ˈpaɾa peˈðiɾ ˈθita ˈpɾeβja en el ˈθentɾo ðe saˈluð se ˈpweðe uˈsaɾ la aplikaˈθjon ˈmoβil kon el ˈnumeɾo ðe la taɾˈxeta saniˈtaɾja/"
+        ],
+        [
+          "Si tienes un seguro médico privado sin copago, puedes ir directamente al especialista sin esperar meses.",
+          "Якщо маєш приватну медичну страховку без доплат, можеш піти напряму до спеціаліста без багатомісячного очікування.",
+          "",
+          "/si ˈtjenes un seˈɣuɾo ˈmeðiko pɾiˈβaðo siŋ koˈpaɣo ˈpweðes ˈiɾ ðiɾektaˈmente al espeθjaˈlista sin espeˈɾaɾ ˈmeses/"
+        ],
+        [
+          "El médico me dio la baja médica durante cinco días para que me recupere por completo.",
+          "Лікар відкрив мені лікарняний на п’ять днів, щоб я повністю одужав(ла).",
+          "",
+          "/el ˈmeðiko me ˈðjo la ˈβaxa ˈmeðika ðuˈɾante ˈθiŋko ˈðias ˈpaɾa ke me rekuˈpeɾe poɾ komˈpleto/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Практична порада: 112 та 061 в Іспанії",
+        "body": "Номер екстреної допомоги по всій Іспанії — <code>112</code> (працює безкоштовно та кількома мовами). Для консультації з медсестрою чи невідкладної медичної інформації багато регіонів мають окрему лінію, а для звичайного прийому завжди бронюйте <code>cita previa</code> онлайн або телефоном вашого <code>centro de salud</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 ключових термінів для медицини в Іспанії",
+      "notes": [
+        "Запам’ятайте 15 слів, із якими ви впевнено пройдете оформлення картки, візит до лікаря, здачу аналізів і вибір страховки.",
+        "Звертайте увагу на кастильську вимову <code>/θ/</code> у <code>centro, receta, cita, especialista, urgencias</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la Seguridad Social",
+              "державна система соцстраху й медицини",
+              "ім. ж. р.",
+              "/la seɣuɾiˈðað soˈθjal/",
+              "Estoy dado de alta en la Seguridad Social desde marzo."
+            ],
+            [
+              "la tarjeta sanitaria",
+              "державна медична картка",
+              "ім. ж. р.",
+              "/la taɾˈxeta saniˈtaɾja/",
+              "Trae siempre la tarjeta sanitaria al centro de salud."
+            ],
+            [
+              "el centro de salud",
+              "районна державна поліклініка",
+              "ім. ч. р.",
+              "/el ˈθentɾo ðe saˈluð/",
+              "Mi centro de salud está a cinco minutos de casa."
+            ],
+            [
+              "el médico de cabecera",
+              "сімейний лікар / терапевт",
+              "ім. ч. р.",
+              "/el ˈmeðiko ðe kaβeˈθeɾa/",
+              "El médico de cabecera me recomendó que descanse."
+            ],
+            [
+              "el / la especialista",
+              "вузькопрофільний спеціаліст",
+              "ім. ч./ж. р.",
+              "/el espeθjaˈlista/",
+              "Necesito cita con un especialista en alergología."
+            ],
+            [
+              "urgencias",
+              "відділення невідкладної допомоги",
+              "ім. ж. р. мн.",
+              "/uɾˈxenθjas/",
+              "Si empeora la fiebre esta noche, ve a urgencias."
+            ],
+            [
+              "los análisis de sangre",
+              "аналізи крові",
+              "ім. ч. р. мн.",
+              "/los aˈnalisis ðe ˈsaŋɡɾe/",
+              "Tengo que hacerme unos análisis de sangre en ayunas."
+            ],
+            [
+              "el seguro médico privado",
+              "приватна медична страховка",
+              "ім. ч. р.",
+              "/el seˈɣuɾo ˈmeðiko pɾiˈβaðo/",
+              "Contratamos un seguro médico privado para la familia."
+            ],
+            [
+              "el copago",
+              "доплата пацієнта за візит за страховкою",
+              "ім. ч. р.",
+              "/el koˈpaɣo/",
+              "Esta póliza tiene un copago de diez euros por consulta."
+            ],
+            [
+              "la receta electrónica",
+              "електронний рецепт на ліки",
+              "ім. ж. р.",
+              "/la reˈθeta elekˈtɾonika/",
+              "Puedes recoger el jarabe con tu receta electrónica."
+            ],
+            [
+              "la baja médica",
+              "офіційний лікарняний лист",
+              "ім. ж. р.",
+              "/la ˈβaxa ˈmeðika/",
+              "El doctor me tramitó la baja médica por cuatro días."
+            ],
+            [
+              "el volante médico",
+              "направлення до спеціаліста чи на обстеження",
+              "ім. ч. р.",
+              "/el βoˈlante ˈmeðiko/",
+              "Me dieron un volante médico para hacer una radiografía."
+            ],
+            [
+              "pedir cita previa",
+              "записатися на прийом заздалегідь",
+              "дієсл. вираз",
+              "/peˈðiɾ ˈθita ˈpɾeβja/",
+              "Hay que pedir cita previa antes de ir al médico."
+            ],
+            [
+              "el historial médico",
+              "медична картка / історія хвороби",
+              "ім. ч. р.",
+              "/el istoˈɾjal ˈmeðiko/",
+              "Lleva tu historial médico si cambias de clínica."
+            ],
+            [
+              "recuperarse",
+              "одужувати, відновлюватися",
+              "дієсл. звор.",
+              "/rekupeˈɾaɾse/",
+              "Descansa bien esta semana para recuperarte pronto."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Зверніть увагу на «en ayunas»!",
+        "body": "Перед здачею <code>análisis de sangre</code> лікар майже завжди каже <code>Hay que venir en ayunas</code> — «потрібно прийти натщесерце» (зазвичай 8–10 годин без їжі, дозволена лише чиста вода)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Після прийому в centro de salud в Аліканте",
+      "notes": [
+        "Андрій щойно повернувся з візиту до сімейного лікаря в Аліканте й розповідає подрузі Марії, що сказав і порадив доктор. Зверніть увагу, як природно поєднуються <code>Indicativo</code> (для фактів) і <code>Subjuntivo</code> (для рекомендацій)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "María",
+          "target": "¡Hola, Andriy! ¿Qué tal en el centro de salud? ¿Te atendió rápido el médico de cabecera?",
+          "translation": "Привіт, Андрію! Як пройшов візит у поліклініці? Сімейний лікар швидко тебе прийняв?",
+          "note": "<code>centro de salud, médico de cabecera</code>."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Sí, bastante rápido, porque logré pedir cita previa ayer por la aplicación de la Seguridad Social con mi tarjeta sanitaria.",
+          "translation": "Так, доволі швидко, бо вчора мені вдалося записатися на прийом через застосунок Seguridad Social за моєю медичною карткою.",
+          "note": "<code>pedir cita previa, Seguridad Social, tarjeta sanitaria</code>."
+        },
+        {
+          "speaker": "María",
+          "target": "Genial. ¿Y qué te dijo el doctor? ¿Es una gripe fuerte o algo de la alergia?",
+          "translation": "Чудово. І що тобі сказав лікар? Це сильний грип чи щось алергічне?",
+          "note": "Запитання про діагноз провокує <code>estilo indirecto</code>."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Pues me dijo que tenía una bronquitis leve, pero me explicó que no hace falta ir a urgencias. Eso sí, me recomendó que descanse cinco días y que beba muchísima agua.",
+          "translation": "Ну, він сказав мені, що в мене легкий бронхіт, але пояснив, що в невідкладну допомогу їхати не треба. Проте порадив, щоб я відпочив п’ять днів і пив дуже багато води.",
+          "note": "Контраст: <code>me dijo que tenía</code> (факт → Indicativo) vs <code>me recomendó que descanse y que beba</code> (порада → Subjuntivo)!"
+        },
+        {
+          "speaker": "María",
+          "target": "¿Te dio la baja médica para el trabajo y alguna medicación?",
+          "translation": "Він відкрив тобі лікарняний для роботи й виписав якісь ліки?",
+          "note": "<code>la baja médica</code> — офіційний лікарняний."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Sí, me tramitó la baja médica hasta el lunes y me cargó la receta electrónica directamente en la tarjeta sanitaria. Además, me dio un volante médico para hacerme unos análisis de sangre la semana que viene.",
+          "translation": "Так, оформив мені лікарняний до понеділка й завантажив електронний рецепт прямо на медичну картку. До того ж видав направлення на аналізи крові наступного тижня.",
+          "note": "<code>baja médica, receta electrónica, volante médico, análisis de sangre</code>."
+        },
+        {
+          "speaker": "María",
+          "target": "Qué bien funciona cuando ya tienes el historial médico aquí. ¿Y también te mandó al especialista?",
+          "translation": "Як добре все працює, коли в тебе вже є тут медична картка. А до спеціаліста тебе теж направив?",
+          "note": "<code>historial médico, especialista</code>."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "De momento no; me pidió que vuelva el jueves para ver cómo evoluciono. Si tarda mucho una prueba en lo público, usaré mi seguro médico privado, que contraté sin copago. ¡Ahora solo quiero recuperarme pronto!",
+          "translation": "Поки що ні; він попросив мене прийти знову в четвер, щоб подивитися динаміку. Якщо обстеження в державній системі доведеться довго чекати, скористаюся своєю приватною страховкою, яку я оформив без доплат. Зараз просто хочу швидше одужати!",
+          "note": "<code>me pidió que vuelva</code> (Subjuntivo) + <code>seguro médico privado, copago, recuperarse</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Аліканте та Валенсійська спільнота: що таке картка SIP?",
+        "body": "В Аліканте, Валенсії та Кастельоні державну <code>tarjeta sanitaria</code> щодня називають просто <code>la tarjeta SIP</code> (Sistema de Información Poblacional). Якщо в поліклініці чи аптеці Аліканте у вас попросять <code>¿Tiene la SIP?</code>, просто покажіть вашу медичну картку!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la Seguridad Social",
+      "la tarjeta sanitaria",
+      "el centro de salud",
+      "el médico de cabecera",
+      "el especialista",
+      "urgencias",
+      "los análisis de sangre",
+      "el seguro médico privado",
+      "el copago",
+      "la receta electrónica",
+      "la baja médica",
+      "el volante médico"
+    ],
+    "gaps": [
+      {
+        "prompt": "El médico de cabecera me ha recomendado que ___ cuatro días en casa para recuperarme bien. (descansar)",
+        "solution": "descanse",
+        "accepted": [
+          "descanse"
+        ],
+        "hint": "Порада лікаря через <code>recomendar que</code> вимагає <code>Presente de Subjuntivo</code> (yo).",
+        "explanation": "Дієслово <code>descansar</code> (-ar) у 1-й особі однини <code>Presente de Subjuntivo</code> має форму <code>descanse</code>."
+      },
+      {
+        "prompt": "El especialista me pidió que ___ los resultados de los análisis de sangre la semana próxima. (traer)",
+        "solution": "traiga",
+        "accepted": [
+          "traiga"
+        ],
+        "hint": "Прохання лікаря (<code>pedir que</code>) → <code>Subjuntivo</code> від неправильного <code>traer</code> (основа від <code>traigo</code>).",
+        "explanation": "Основа <code>traig-</code> + закінчення <code>-a</code> → <code>traiga</code>."
+      },
+      {
+        "prompt": "La doctora me dijo que los análisis ___ perfectamente y que no tenía ninguna infección. (estar, Imperfecto)",
+        "solution": "estaban",
+        "accepted": [
+          "estaban"
+        ],
+        "hint": "Тут передаємо факт / результат діагностики в минулому → <code>Imperfecto de Indicativo</code> (множина: los análisis).",
+        "explanation": "<code>Los análisis</code> у множині + непряма мова факту → <code>estaban</code> (Indicativo, НЕ Subjuntivo)."
+      },
+      {
+        "prompt": "Antes de ir a la farmacia, comprueba que la receta electrónica esté en tu tarjeta ___. (медична)",
+        "solution": "sanitaria",
+        "accepted": [
+          "sanitaria"
+        ],
+        "hint": "Державна медична картка в Іспанії: <code>la tarjeta ___</code>.",
+        "explanation": "<code>La tarjeta sanitaria</code> — офіційна медична картка системи Seguridad Social."
+      },
+      {
+        "prompt": "Mi médico de cabecera me dio un ___ médico para pedir cita con el especialista en dermatología. (направлення)",
+        "solution": "volante",
+        "accepted": [
+          "volante"
+        ],
+        "hint": "Паперове або електронне направлення до спеціаліста чи на аналізи: <code>un ___ médico</code>.",
+        "explanation": "<code>El volante médico</code> — направлення до спеціаліста або на діагностичні процедури."
+      },
+      {
+        "prompt": "Elegí un seguro médico privado sin ___ para no pagar un extra en cada consulta. (доплата)",
+        "solution": "copago",
+        "accepted": [
+          "copago"
+        ],
+        "hint": "Невелика фіксована доплата за кожен прийом у приватній страховці.",
+        "explanation": "<code>El copago</code> — доплата за візит; поліс <code>sin copago</code> покриває консультації без додаткових платежів."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Сімейний лікар порадив мені відпочити три дні й пити багато води.",
+        "solution": "El médico de cabecera me recomendó que descanse tres días y que beba mucha agua.",
+        "accepted": [
+          "El médico de cabecera me recomendó que descanse tres días y que beba mucha agua.",
+          "El médico de cabecera me ha recomendado que descanse tres días y que beba mucha agua.",
+          "El médico de cabecera me recomendó que descanse tres días y beba mucha agua."
+        ],
+        "hint": "<code>El médico de cabecera me recomendó que descanse… y que beba…</code> (Subjuntivo).",
+        "explanation": "Після <code>recomendar que</code> обидва дієслова інструкції стоять у <code>Presente de Subjuntivo</code>."
+      },
+      {
+        "prompt": "Лікар сказав мені, що аналізи крові в нормі.",
+        "solution": "El médico me dijo que los análisis de sangre están bien.",
+        "accepted": [
+          "El médico me dijo que los análisis de sangre están bien.",
+          "El médico me dijo que los análisis de sangre estaban bien.",
+          "El médico me ha dicho que los análisis de sangre están bien."
+        ],
+        "hint": "Повідомлення факту → <code>me dijo que</code> + <code>Indicativo</code> (<code>están / estaban</code>).",
+        "explanation": "Діагноз чи результат аналізу є фактом, тому після <code>decir que</code> вживаємо <code>Indicativo</code>."
+      },
+      {
+        "prompt": "Мені потрібно записатися на прийом у поліклініку з моєю медичною карткою.",
+        "solution": "Necesito pedir cita previa en el centro de salud con mi tarjeta sanitaria.",
+        "accepted": [
+          "Necesito pedir cita previa en el centro de salud con mi tarjeta sanitaria.",
+          "Tengo que pedir cita previa en el centro de salud con mi tarjeta sanitaria."
+        ],
+        "hint": "<code>pedir cita previa</code> + <code>en el centro de salud</code> + <code>con mi tarjeta sanitaria</code>.",
+        "explanation": "Три базові словосполучення державної медицини в Іспанії в одному природному реченні."
+      },
+      {
+        "prompt": "Спеціаліст попросив мене повернутися наступного тижня з історією хвороби.",
+        "solution": "El especialista me pidió que vuelva la semana que viene con mi historial médico.",
+        "accepted": [
+          "El especialista me pidió que vuelva la semana que viene con mi historial médico.",
+          "El especialista me ha pedido que vuelva la semana que viene con mi historial médico.",
+          "El especialista me pidió que vuelva la próxima semana con mi historial médico."
+        ],
+        "hint": "<code>pedir que + Subjuntivo</code> (<code>volver → vuelva</code>) + <code>historial médico</code>.",
+        "explanation": "<code>Me pidió que vuelva</code> — ввічливий переказ прохання лікаря про повторний візит."
+      },
+      {
+        "prompt": "Якщо тобі стане гірше вночі, їдь одразу в невідкладну допомогу.",
+        "solution": "Si te encuentras peor por la noche, ve directamente a urgencias.",
+        "accepted": [
+          "Si te encuentras peor por la noche, ve directamente a urgencias.",
+          "Si empeoras por la noche, ve directamente a urgencias.",
+          "Si te sientes peor por la noche, ve directamente a urgencias."
+        ],
+        "hint": "<code>Si te encuentras peor por la noche</code> + <code>ve directamente a urgencias</code>.",
+        "explanation": "<code>Urgencias</code> у значенні відділення швидкої/невідкладної допомоги вживається без артикля після <code>ir a</code>."
+      },
+      {
+        "prompt": "Він оформив мені лікарняний і завантажив електронний рецепт у Seguridad Social.",
+        "solution": "Me dio la baja médica y cargó la receta electrónica en la Seguridad Social.",
+        "accepted": [
+          "Me dio la baja médica y cargó la receta electrónica en la Seguridad Social.",
+          "Me tramitó la baja médica y cargó la receta electrónica en la Seguridad Social.",
+          "Me ha dado la baja médica y ha cargado la receta electrónica en la Seguridad Social."
+        ],
+        "hint": "<code>dar / tramitar la baja médica</code> + <code>la receta electrónica</code>.",
+        "explanation": "<code>La baja médica</code> і <code>la receta electrónica</code> в Іспанії оформлюються цифрово через систему Seguridad Social."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Непряма мова у лікаря (Indicativo vs Subjuntivo)",
+      "items": [
+        {
+          "term": "Me dijo / explicó que + Indicativo",
+          "meaning": "переказ факту чи діагнозу: Me dijo que tenía fiebre"
+        },
+        {
+          "term": "Me dijo / pidió que + Subjuntivo",
+          "meaning": "переказ наказу чи прохання: Me dijo que tome el jarabe"
+        },
+        {
+          "term": "Me recomendó / aconsejó que + Subjuntivo",
+          "meaning": "переказ поради лікаря: Me recomendó que descanse"
+        },
+        {
+          "term": "descansar → descanse · tomar → tome",
+          "meaning": "дієслова -ar змінюють голосну на -e у Subjuntivo"
+        },
+        {
+          "term": "beber → beba · volver → vuelva",
+          "meaning": "дієслова -er/-ir змінюють голосну на -a у Subjuntivo"
+        },
+        {
+          "term": "hacer → haga · traer → traiga",
+          "meaning": "неправильна основа від 1-ї особи (yo) теперішнього часу"
+        }
+      ]
+    },
+    {
+      "title": "Медицина та страхування в Іспанії",
+      "items": [
+        {
+          "term": "la Seguridad Social · la tarjeta sanitaria",
+          "meaning": "державна медицина · державна медична картка"
+        },
+        {
+          "term": "el centro de salud · el médico de cabecera",
+          "meaning": "районна поліклініка · сімейний лікар"
+        },
+        {
+          "term": "el especialista · el volante médico",
+          "meaning": "вузький спеціаліст · направлення до спеціаліста"
+        },
+        {
+          "term": "urgencias · los análisis de sangre",
+          "meaning": "невідкладна допомога · аналізи крові"
+        },
+        {
+          "term": "la receta electrónica · la baja médica",
+          "meaning": "електронний рецепт · лікарняний лист"
+        },
+        {
+          "term": "el seguro médico privado · el copago",
+          "meaning": "приватна страховка · доплата за візит"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильне речення, щоб передати ПОРАДУ лікаря про відпочинок:",
+      "options": [
+        "El médico me recomendó que descanso tres días.",
+        "El médico me recomendó que descanse tres días.",
+        "El médico me recomendó que descansar tres días.",
+        "El médico me recomendó que he descansado tres días."
+      ],
+      "answer": 1,
+      "why": "Після дієслів поради та рекомендації (<code>recomendar que</code>) при зміні підмета завжди вживається <code>Subjuntivo</code>: <code>descanse</code>."
+    },
+    {
+      "prompt": "Порівняйте: «El médico me dijo que los análisis ___ bien.» (констатація факту)",
+      "options": [
+        "estén",
+        "están",
+        "sean",
+        "estuvieran"
+      ],
+      "answer": 1,
+      "why": "Тут лікар повідомляє об’єктивний факт / результат аналізу, а не віддає наказ, тому після <code>decir que</code> потрібен <code>Indicativo</code> (<code>están</code>)."
+    },
+    {
+      "prompt": "Як зазвичай потрапити до вузького спеціаліста (especialista) у державній системі Seguridad Social?",
+      "options": [
+        "Прийти до лікарні без запису й без картки.",
+        "Спершу записатися до médico de cabecera, який випише направлення (volante médico).",
+        "Купити направлення в аптеці (farmacia).",
+        "Подзвонити в мерію (ayuntamiento)."
+      ],
+      "answer": 1,
+      "why": "У державній системі Іспанії саме сімейний лікар (<code>médico de cabecera</code>) оцінює симптоми й видає <code>volante médico</code> до спеціаліста."
+    },
+    {
+      "prompt": "Що означає умова «sin copago» у приватному медичному полісі (seguro médico privado)?",
+      "options": [
+        "Поліс не діє в аптеках.",
+        "Ви не сплачуєте додаткову суму за кожен окремий візит до лікаря.",
+        "Ви маєте право звертатися лише в urgencias.",
+        "Поліс оформлюється без номера NIE."
+      ],
+      "answer": 1,
+      "why": "<code>Copago</code> — це доплата за кожну консультацію чи аналіз. Поліс <code>sin copago</code> покриває візити в межах щомісячного внеску без доплат."
+    },
+    {
+      "prompt": "Заповніть пропуск: «La enfermera me ha pedido que ___ en ayunas para los análisis de sangre.» (venir)",
+      "options": [
+        "vengo",
+        "venía",
+        "venga",
+        "vendré"
+      ],
+      "answer": 2,
+      "why": "<code>Pedir que</code> (прохання / інструкція) вимагає <code>Presente de Subjuntivo</code>: основа <code>veng-</code> + <code>-a</code> → <code>venga</code>."
+    },
+    {
+      "prompt": "Що таке «la baja médica» в Іспанії?",
+      "options": [
+        "Знижка на ліки в аптеці.",
+        "Офіційний лікарняний лист, який звільняє від роботи на час одужання.",
+        "Запис на аналіз крові.",
+        "Скасування приватної страховки."
+      ],
+      "answer": 1,
+      "why": "<code>La baja médica</code> (або <code>baja laboral</code>) — офіційний медичний документ про тимчасову непрацездатність."
+    }
+  ],
+  "mission": {
+    "title": "Візит до лікаря в Аліканте: повідомлення другу та керівнику",
+    "prompt": "<p>Уявіть, що ви щойно повернулися з <code>centro de salud</code> в Аліканте. Напишіть два короткі повідомлення іспанською (8–10 речень загалом):</p><ol><li><strong>Повідомлення другу / подрузі (5–6 речень):</strong> розкажіть, як ви записалися через <code>cita previa</code>, що сказав <code>médico de cabecera</code> про ваш діагноз (через <code>me dijo que + Indicativo</code>) та які <strong>дві рекомендації</strong> він дав (через <code>me recomendó / pidió que + Subjuntivo</code>, згадайте <code>receta electrónica</code> або <code>análisis de sangre</code>).</li><li><strong>Короткий лист на роботу (3–4 речення):</strong> ввічливо повідомте про <code>baja médica</code>, вкажіть орієнтовну дату повернення та додайте, що дотримуєтеся порад лікаря, щоб швидше <code>recuperarse</code>.</li></ol>",
+    "criteria": [
+      "Чітко розрізнено «Indicativo» для діагнозу/факту та «Presente de Subjuntivo» для щонайменше двох лікарських порад або прохань.",
+      "Природно використано щонайменше сім термінів уроку (Seguridad Social, tarjeta sanitaria, centro de salud, médico de cabecera, especialista, urgencias, análisis de sangre, receta electrónica, baja médica, volante médico).",
+      "Лист на роботу витримано у ввічливому діловому регістрі, а повідомлення другу — у живому розмовному тоні B1.",
+      "Граматично узгоджено дієслова, артиклі та часи непрямої мови."
+    ]
+  }
+}

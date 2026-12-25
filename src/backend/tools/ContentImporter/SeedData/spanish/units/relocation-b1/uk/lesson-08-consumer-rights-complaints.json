@@ -1,0 +1,666 @@
+{
+  "place": "Zaragoza, España",
+  "heroImage": "/images/cities/zaragoza.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 65,
+  "objectives": [
+    "Захищати свої права споживача в Іспанії: <code>hoja de reclamaciones, garantía, devolución, servicio técnico, atención al cliente, reclamar, compensación</code>.",
+    "Впевнено вести формальну переписку й розмову про брак товару чи неякісну послугу (<code>ticket de compra, defecto de fábrica, reembolso, plazo, Oficina de Consumo</code>).",
+    "Вибудовувати переконливу аргументацію рівня B1 за допомогою офіційних дискурсивних маркерів: <code>dado que</code> (причина), <code>por consiguiente</code> (наслідок) та <code>a pesar de que</code> (поступка).",
+    "Грамотно складати письмову претензію або вимогу компенсації без емоцій, але з чіткими аргументами."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Офіційні дискурсивні маркери для скарг і аргументації: dado que, por consiguiente, a pesar de que",
+      "notes": [
+        "Щоб ваша скарга в магазин, телеком-компанію чи авіалінію в Іспанії сприймалася серйозно, замініть побутові <code>porque, así que, pero</code> на елегантні дискурсивні маркери рівня B1: <mark><code>dado que</code></mark> (оскільки), <mark><code>por consiguiente</code></mark> (отже / унаслідок цього) та <mark><code>a pesar de que</code></mark> (незважаючи на те що).",
+        "<strong>1. Причина (<code>dado que / puesto que</code> + Indicativo):</strong> вводить відомий або документально підтверджений факт, зазвичай на початку речення: <code>Dado que el portátil sigue en garantía, solicito una reparación gratuita.</code>",
+        "<strong>2. Наслідок (<code>por consiguiente / por lo tanto</code>):</strong> логічно виводить вашу вимогу з наведених фактів (виділяється комами!): <code>El servicio técnico no cumplió el plazo; por consiguiente, exijo el reembolso íntegro.</code>",
+        "<strong>3. Поступка (<code>a pesar de que</code> + Indicativo / Subjuntivo):</strong> для реального факту, який уже стався, використовуйте <code>Indicativo</code>: <code>A pesar de que llamé tres veces a atención al cliente, nadie me dio una solución.</code> (А для гіпотези чи майбутньої перешкоди — <code>Subjuntivo</code>: <code>A pesar de que me ofrezcan un vale, prefiero la devolución del dinero.</code>)"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Функція",
+            "Офіційний маркер (B1)",
+            "Граматична формула",
+            "Приклад у претензії (ES)"
+          ],
+          "rows": [
+            [
+              "Причина (відомий факт)",
+              "dado que / puesto que",
+              "dado que + Indicativo",
+              "Dado que tiene un defecto de fábrica, pido el cambio."
+            ],
+            [
+              "Логічний наслідок",
+              "por consiguiente / por lo tanto",
+              "; por consiguiente, + речення",
+              "No llegó a tiempo; por consiguiente, reclamo una compensación."
+            ],
+            [
+              "Поступка (реальний факт)",
+              "a pesar de que",
+              "a pesar de que + Indicativo",
+              "A pesar de que tengo el ticket de compra, no aceptaron la devolución."
+            ],
+            [
+              "Поступка (гіпотеза / майбутнє)",
+              "a pesar de que",
+              "a pesar de que + Subjuntivo",
+              "A pesar de que tarden una semana, quiero el reembolso."
+            ],
+            [
+              "Поступка з іменником / інфінітивом",
+              "a pesar de",
+              "a pesar de + іменник / infinitivo",
+              "A pesar del retraso, atención al cliente no respondió."
+            ],
+            [
+              "Ввічлива тверда вимога",
+              "solicito / exijo / quedo a la espera",
+              "дієслово + іменник / que + Subj.",
+              "Solicito la hoja de reclamaciones oficial."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Dado que el electrodoméstico tiene un defecto de fábrica y sigue en garantía, solicito su sustitución inmediata.",
+          "Оскільки побутовий прилад має заводський брак і ще перебуває на гарантії, прошу його негайної заміни.",
+          "",
+          "/ˈdaðo ke el elektɾoðoˈmestiko ˈtjene un deˈfekto ðe ˈfaβɾika i ˈsiɣe eŋ ɡaɾanˈtia soliˈθito su sustituˈθjon immeˈðjata/"
+        ],
+        [
+          "A pesar de que envié el ticket de compra dos veces, atención al cliente no me ha ofrecido ninguna solución.",
+          "Попри те що я двічі надіслав(ла) чек про покупку, служба підтримки клієнтів не запропонувала мені жодного рішення.",
+          "",
+          "/a peˈsaɾ ðe ke emˈbje el ˈtiket ðe ˈkompɾa ˈdos ˈβeθes atenˈθjon al kliˈente ˈno me ˈa ofɾeˈθiðo niŋˈɡuna soluˈθjon/"
+        ],
+        [
+          "El servicio técnico superó el plazo legal de reparación; por consiguiente, reclamo el reembolso completo.",
+          "Сервісний центр перевищив законний термін ремонту; отже, я вимагаю повного повернення коштів.",
+          "",
+          "/el seɾˈβiθjo ˈteɣniko supeˈɾo el ˈplaθo leˈɣal ðe repaɾaˈθjon poɾ konsiˈɣjente reˈklamo el reemˈbolso komˈpleto/"
+        ],
+        [
+          "A pesar de que me propongan un cheque regalo, prefiero la devolución del dinero en mi tarjeta.",
+          "Навіть якщо мені запропонують подарунковий сертифікат, я віддаю перевагу поверненню грошей на картку.",
+          "",
+          "/a peˈsaɾ ðe ke me pɾoˈpoŋɡan un ˈtʃeke reˈɣalo pɾeˈfjeɾo la ðeβoluˈθjon del diˈneɾo en mi taɾˈxeta/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не плутайте «a pesar de» та «a pesar de que»!",
+        "body": "Перед іменником або інфінітивом вживайте <mark><code>a pesar de</code></mark> (<code>a pesar del problema</code>, <code>a pesar de reclamar</code>). А перед дієсловом у особовій формі завжди додавайте <code>que</code>: <mark><code>a pesar de que llamé</code></mark>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-hotel-reception.webp",
+        "caption": "Сарагоса: права споживача, стійка atención al cliente та hoja de reclamaciones.",
+        "altText": "Ілюстрація до уроку про права споживача та офіційні скарги в Іспанії"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Права споживача в Іспанії: гарантія 3 роки та сила «hoja de reclamaciones»",
+      "notes": [
+        "Іспанія має один із найсильніших законів захисту споживачів у ЄС. З 2022 року законна <code>garantía</code> на нові товари становить <mark>3 роки</mark> (а на вживані товари, куплені в магазині, — щонайменше 1 рік). Якщо в товарі виявлено <code>defecto de fábrica</code>, продавець зобов’язаний безкоштовно відремонтувати його через <code>servicio técnico</code>, замінити або оформити <code>reembolso</code>.",
+        "Головний інструмент споживача в Іспанії — <code>la hoja de reclamaciones</code> (офіційна книга/бланк скарг, який зобов’язаний мати кожен магазин, ресторан, готель і сервіс). Вона складається з трьох копій: одна для закладу, одна для вас і одна для передачі в муніципальну <code>Oficina de Consumo</code> (<code>OMIC</code>). Часто сама спокійна фраза <code>«Por favor, tráigame la hoja de reclamaciones»</code> миттєво пришвидшує вирішення проблеми!",
+        "Важливий нюанс про <code>devolución</code> (повернення справного товару): для покупок онлайн діє обов’язковий <code>plazo</code> — 14 календарних днів на відмову (<code>derecho de desistimiento</code>). У фізичних магазинах Іспанії повернення <em>справного</em> товару залежить від політики магазину (завжди дивіться умови внизу на <code>ticket de compra</code>: гроші на картку чи ваучер <code>vale</code>). Але при <strong>браку</strong> закон завжди на вашому боці!",
+        "При затримці чи скасуванні авіарейсів, поїздів <code>AVE / Renfe</code> (Сарагоса — один із головних залізничних хабів Іспанії між Мадридом і Барселоною!) або збоях інтернету ви маєте право офіційно вимагати <code>compensación</code> через <code>atención al cliente</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація споживача",
+            "Ваше законне право в Іспанії",
+            "Ключова фраза (ES)"
+          ],
+          "rows": [
+            [
+              "Новий телефон чи техніка має брак",
+              "3 роки законної garantía (ремонт, заміна або reembolso)",
+              "Tiene un defecto de fábrica y está dentro de la garantía."
+            ],
+            [
+              "Магазин або сервіс відмовляється вирішити проблему",
+              "Право вимагати офіційну hoja de reclamaciones + OMIC",
+              "Dado que no me ofrecen solución, quiero la hoja de reclamaciones."
+            ],
+            [
+              "Покупка онлайн не підійшла",
+              "Plazo 14 днів на devolución і повернення грошей",
+              "Solicito la devolución dentro del plazo legal de catorce días."
+            ],
+            [
+              "Сервіс зірвав терміни або рейс сильно затримали",
+              "Право на compensación / часткове чи повне відшкодування",
+              "Por consiguiente, reclamo una compensación económica."
+            ],
+            [
+              "Спілкування зі службою підтримки",
+              "Фіксуйте номер звернення (número de incidencia)",
+              "¿Me puede facilitar el número de incidencia de atención al cliente?"
+            ]
+          ],
+          "readingColumns": [
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Guarda siempre el ticket de compra o la factura digital para poder ejercer la garantía de tres años.",
+          "Завжди зберігай чек або електронний рахунок, щоб мати змогу скористатися трирічною гарантією.",
+          "",
+          "/ˈɡwaɾða ˈsjempɾe el ˈtiket ðe ˈkompɾa o la fakˈtuɾa ðixiˈtal ˈpaɾa poˈðeɾ exeɾˈθeɾ la ɣaɾanˈtia ðe ˈtɾes ˈaɲos/"
+        ],
+        [
+          "Si el establecimiento se niega a entregar la hoja de reclamaciones, puedes presentar una queja en la Oficina de Consumo.",
+          "Якщо заклад відмовляється видати бланк скарг, ти можеш подати скаргу до Управління захисту прав споживачів.",
+          "",
+          "/si el estaβleθiˈmjento se ˈnjeɣa a entɾeˈɣaɾ la ˈoxa ðe reklamaˈθjones ˈpweðes pɾesenˈtaɾ ˈuna ˈkexa en la ofiˈθina ðe konˈsumo/"
+        ],
+        [
+          "Atención al cliente confirmó que el reembolso llegará en un plazo máximo de siete días laborables.",
+          "Служба підтримки клієнтів підтвердила, що повернення коштів надійде в максимальний термін сім робочих днів.",
+          "",
+          "/atenˈθjon al kliˈente komfiɾˈmo ke el reemˈbolso ʎeɣaˈɾa en um ˈplaθo ˈmaksimo ðe ˈsjete ˈðias laβoˈɾaβles/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Золоте правило в Іспанії: «número de incidencia»",
+        "body": "Коли телефонуєте чи пишете в <code>atención al cliente</code> (інтернет, світло, кур’єр, авіакомпанія), наприкінці розмови завжди питайте: <code>¿Me puede dar el número de incidencia / referencia, por favor?</code> Без цього номера складно довести дату першого звернення!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для прав споживача, скарг і переконливої аргументації",
+      "notes": [
+        "12 практичних термінів для захисту прав споживача та 3 потужні офіційні сполучники B1.",
+        "Звертайте увагу на вимову <code>/θ/</code> у <code>servicio, atención, compensación, plazo, devolución</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la hoja de reclamaciones",
+              "офіційний бланк / книга скарг",
+              "ім. ж. р.",
+              "/la ˈoxa ðe reklamaˈθjones/",
+              "Por favor, facilíteme la hoja de reclamaciones oficial."
+            ],
+            [
+              "la garantía",
+              "гарантія (законна — 3 роки в Іспанії)",
+              "ім. ж. р.",
+              "/la ɣaɾanˈtia/",
+              "Este televisor tiene tres años de garantía legal."
+            ],
+            [
+              "la devolución",
+              "повернення товару або коштів",
+              "ім. ж. р.",
+              "/la ðeβoluˈθjon/",
+              "Quiero tramitar la devolución de este pedido online."
+            ],
+            [
+              "el servicio técnico",
+              "сервісний центр / технічна підтримка",
+              "ім. ч. р.",
+              "/el seɾˈβiθjo ˈteɣniko/",
+              "El servicio técnico tardó más de un mes en responder."
+            ],
+            [
+              "la atención al cliente",
+              "служба підтримки клієнтів",
+              "ім. ж. р.",
+              "/la atenˈθjon al kliˈente/",
+              "Llamé a atención al cliente para abrir una incidencia."
+            ],
+            [
+              "reclamar",
+              "подавати скаргу / офіційно вимагати",
+              "дієсл. (-ar)",
+              "/reklaˈmaɾ/",
+              "Tienes derecho a reclamar si el producto llega roto."
+            ],
+            [
+              "la compensación",
+              "компенсація, відшкодування",
+              "ім. ж. р.",
+              "/la kompensaˈθjon/",
+              "Exigimos una compensación por la cancelación del tren."
+            ],
+            [
+              "el ticket de compra",
+              "касовий чек про покупку",
+              "ім. ч. р.",
+              "/el ˈtiket ðe ˈkompɾa/",
+              "Sin el ticket de compra no pueden buscar la venta."
+            ],
+            [
+              "el defecto de fábrica",
+              "заводський брак",
+              "ім. ч. р.",
+              "/el deˈfekto ðe ˈfaβɾika/",
+              "La cafetera no enciende por un defecto de fábrica."
+            ],
+            [
+              "el reembolso",
+              "повернення грошей (рефанд)",
+              "ім. ч. р.",
+              "/el reemˈbolso/",
+              "Solicito el reembolso íntegro en mi cuenta bancaria."
+            ],
+            [
+              "el plazo",
+              "термін, строк (дії чи виконання)",
+              "ім. ч. р.",
+              "/el ˈplaθo/",
+              "La empresa incumplió el plazo de entrega prometido."
+            ],
+            [
+              "la Oficina de Consumo",
+              "Управління захисту прав споживачів (OMIC)",
+              "ім. ж. р.",
+              "/la ofiˈθina ðe konˈsumo/",
+              "Presenté la copia en la Oficina de Consumo de Zaragoza."
+            ],
+            [
+              "dado que",
+              "оскільки, зважаючи на те що",
+              "сполучник",
+              "/ˈdaðo ke/",
+              "Dado que el aparato falló dos veces, pido el cambio."
+            ],
+            [
+              "por consiguiente",
+              "отже, унаслідок цього",
+              "диск. маркер",
+              "/poɾ konsiˈɣjente/",
+              "No hay stock; por consiguiente, devuelven el dinero."
+            ],
+            [
+              "a pesar de que",
+              "попри те що, незважаючи на те що",
+              "сполучник",
+              "/a peˈsaɾ ðe ke/",
+              "A pesar de que reclamé ayer, aún no han contestado."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Різниця між «devolución» і «reembolso»",
+        "body": "<code>La devolución</code> — це сам процес повернення товару (і/або грошей): <code>hacer una devolución</code>. <code>El reembolso</code> — це конкретно повернення сплачених грошей на картку чи рахунок: <code>recibir el reembolso</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: У відділі atención al cliente магазину електроніки в Сарагосі",
+      "notes": [
+        "Олена купила ноутбук у Сарагосі два місяці тому, але екран перестав працювати. Вона впевнено, спокійно й аргументовано відстоює свої права, використовуючи <code>dado que</code>, <code>a pesar de que</code> та <code>por consiguiente</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Olena",
+          "target": "Buenos días. Vengo al mostrador de atención al cliente para reclamar por un ordenador portátil que compré aquí hace dos meses.",
+          "translation": "Доброго дня. Я прийшла до стійки обслуговування клієнтів, щоб подати скаргу щодо ноутбука, який купила тут два місяці тому.",
+          "note": "Спокійний і чіткий старт: <code>atención al cliente, reclamar</code>."
+        },
+        {
+          "speaker": "Encargado",
+          "target": "Buenos días. ¿Trae usted el ticket de compra y el número de incidencia del servicio técnico?",
+          "translation": "Доброго дня. Ви принесли чек про покупку та номер звернення із сервісного центру?",
+          "note": "<code>ticket de compra, servicio técnico</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Sí, aquí tiene todo. A pesar de que entregué el ordenador al servicio técnico hace cinco semanas, todavía no lo han reparado y nadie me llama.",
+          "translation": "Так, ось усе. Попри те що я здала комп’ютер у сервісний центр п’ять тижнів тому, його досі не полагодили і ніхто мені не телефонує.",
+          "note": "<code>A pesar de que + Indicativo</code> (реальний факт)."
+        },
+        {
+          "speaker": "Encargado",
+          "target": "Entiendo su molestia, pero el proveedor de piezas lleva retraso. Podemos ofrecerle un vale de tienda cuando cierren el expediente.",
+          "translation": "Розумію Ваше невдоволення, але постачальник деталей затримується. Ми можемо запропонувати Вам ваучер магазину, коли закриють заявку.",
+          "note": "Типова спроба магазину запропонувати <code>vale</code> замість грошей."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Lo siento, pero el técnico ya confirmó por escrito que es un defecto de fábrica. Dado que el producto está en garantía y se ha superado un plazo razonable, no quiero un vale.",
+          "translation": "Перепрошую, але майстер уже письмово підтвердив, що це заводський брак. Оскільки товар на гарантії й розумний термін уже перевищено, я не хочу ваучер.",
+          "note": "<code>defecto de fábrica, dado que, garantía, plazo</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Por consiguiente, solicito hoy mismo la devolución completa con el reembolso en mi tarjeta, o una compensación por las semanas sin equipo de trabajo.",
+          "translation": "Унаслідок цього я прошу вже сьогодні повне повернення з переказом коштів на мою картку або компенсацію за тижні без робочого комп’ютера.",
+          "note": "<code>Por consiguiente, devolución, reembolso, compensación</code>."
+        },
+        {
+          "speaker": "Encargado",
+          "target": "Déjeme consultar con la directora, porque las devoluciones pasados treinta días requieren su autorización.",
+          "translation": "Дозвольте мені проконсультуватися з директоркою, бо повернення після тридцяти днів потребують її дозволу.",
+          "note": "Ввічлива відповідь персоналу під тиском чітких аргументів."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Por supuesto, espero cinco minutos. Pero, si no pueden tramitar el reembolso hoy, necesitaré la hoja de reclamaciones oficial para llevar mi copia a la Oficina de Consumo de Zaragoza.",
+          "translation": "Звісно, я зачекаю п’ять хвилин. Але якщо ви не зможете оформити повернення коштів сьогодні, мені знадобиться офіційний бланк скарг, щоб віднести свою копію до Управління захисту прав споживачів Сарагоси.",
+          "note": "<code>hoja de reclamaciones, Oficina de Consumo</code> — найдієвіший законний аргумент."
+        },
+        {
+          "speaker": "Encargado",
+          "target": "No hará falta, señora. La directora acaba de autorizar el reembolso íntegro en su tarjeta. En dos minutos tiene el justificante.",
+          "translation": "У цьому не буде потреби, пані. Директорка щойно схвалила повне повернення коштів на Вашу картку. За дві хвилини у Вас буде підтвердження.",
+          "note": "Ввічлива наполегливість і знання своїх прав спрацювали бездоганно!"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Сарагоса та OMIC: офіційний захист споживачів без адвоката",
+        "body": "У Сарагосі (та в кожному великому місті Іспанії) діє безкоштовна <code>OMIC</code> — <code>Oficina Municipal de Información al Consumidor</code>. Якщо магазин або телеком-оператор не відповів на вашу <code>hoja de reclamaciones</code> протягом місяця, OMIC допомагає врегулювати спір і навіть провести безкоштовний споживчий арбітраж (<code>arbitraje de consumo</code>)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la hoja de reclamaciones",
+      "la garantía",
+      "la devolución",
+      "el servicio técnico",
+      "la atención al cliente",
+      "reclamar",
+      "la compensación",
+      "el ticket de compra",
+      "el defecto de fábrica",
+      "el reembolso",
+      "dado que",
+      "por consiguiente"
+    ],
+    "gaps": [
+      {
+        "prompt": "___ que el móvil tiene un defecto de fábrica y sigue en garantía, solicito uno nuevo. (оскільки)",
+        "solution": "Dado",
+        "accepted": [
+          "Dado"
+        ],
+        "hint": "Офіційний маркер причини на початку речення: <code>___ que + Indicativo</code>.",
+        "explanation": "<code>Dado que</code> («оскільки / зважаючи на те що») ідеально звучить в офіційних претензіях."
+      },
+      {
+        "prompt": "El servicio técnico incumplió el plazo de entrega; por ___, exijo el reembolso inmediato. (отже / унаслідок цього)",
+        "solution": "consiguiente",
+        "accepted": [
+          "consiguiente"
+        ],
+        "hint": "Офіційний маркер наслідку рівня B1: <code>por ___</code>.",
+        "explanation": "<code>Por consiguiente</code> — формальний аналог <code>así que</code> для скарг, листів і ділової аргументації."
+      },
+      {
+        "prompt": "A ___ de que envié el ticket de compra ayer, atención al cliente aún no ha respondido. (попри те що)",
+        "solution": "pesar",
+        "accepted": [
+          "pesar"
+        ],
+        "hint": "Маркер поступки: <code>a ___ de que</code>.",
+        "explanation": "<code>A pesar de que + Indicativo</code> передає реальний факт, попри який проблема не вирішилася."
+      },
+      {
+        "prompt": "Si la tienda se niega a aceptar la devolución del producto roto, pide la ___ de reclamaciones. (бланк)",
+        "solution": "hoja",
+        "accepted": [
+          "hoja"
+        ],
+        "hint": "Офіційний бланк скарг, який зобов’язаний мати кожен заклад в Іспанії: <code>la ___ de reclamaciones</code>.",
+        "explanation": "<code>La hoja de reclamaciones</code> — головний законний інструмент захисту споживачів в Іспанії."
+      },
+      {
+        "prompt": "En España, todos los productos nuevos cuentan con tres años de ___ legal. (гарантія)",
+        "solution": "garantía",
+        "accepted": [
+          "garantía"
+        ],
+        "hint": "Трирічний законний захист товару від поломок і заводського браку.",
+        "explanation": "<code>La garantía</code> (із тильдою на <code>í</code>!) в Іспанії становить 3 роки на нові товари."
+      },
+      {
+        "prompt": "Por el retraso de cuatro horas en el tren, tengo derecho a reclamar una ___. (компенсація)",
+        "solution": "compensación",
+        "accepted": [
+          "compensación"
+        ],
+        "hint": "Фінансове відшкодування за збій послуги чи затримку.",
+        "explanation": "<code>Reclamar una compensación</code> — офіційно вимагати відшкодування."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Оскільки прилад має заводський брак, я прошу про повернення коштів.",
+        "solution": "Dado que el aparato tiene un defecto de fábrica, solicito el reembolso.",
+        "accepted": [
+          "Dado que el aparato tiene un defecto de fábrica, solicito el reembolso.",
+          "Dado que el dispositivo tiene un defecto de fábrica, solicito el reembolso.",
+          "Dado que el aparato tiene un defecto de fábrica, pido el reembolso."
+        ],
+        "hint": "<code>Dado que… tiene un defecto de fábrica</code> + <code>solicito el reembolso</code>.",
+        "explanation": "<code>Dado que + Indicativo</code> чітко обґрунтовує вашу вимогу в офіційному регістрі."
+      },
+      {
+        "prompt": "Попри те що я зателефонував(ла) у службу підтримки, мені ніхто не допоміг.",
+        "solution": "A pesar de que llamé a atención al cliente, nadie me ayudó.",
+        "accepted": [
+          "A pesar de que llamé a atención al cliente, nadie me ayudó.",
+          "A pesar de que he llamado a atención al cliente, nadie me ha ayudado."
+        ],
+        "hint": "<code>A pesar de que llamé a atención al cliente</code> (реальний факт → Indicativo).",
+        "explanation": "Для реального минулого факту після <code>a pesar de que</code> вживаємо <code>Indicativo</code>."
+      },
+      {
+        "prompt": "Термін ремонту вже минув; отже, я вимагаю офіційний бланк скарг.",
+        "solution": "El plazo de reparación ya ha pasado; por consiguiente, exijo la hoja de reclamaciones.",
+        "accepted": [
+          "El plazo de reparación ya ha pasado; por consiguiente, exijo la hoja de reclamaciones.",
+          "El plazo de reparación ya pasó; por consiguiente, exijo la hoja de reclamaciones.",
+          "El plazo de reparación ya ha pasado; por consiguiente, solicito la hoja de reclamaciones."
+        ],
+        "hint": "<code>el plazo de reparación</code> + <code>; por consiguiente,</code> + <code>la hoja de reclamaciones</code>.",
+        "explanation": "<code>Por consiguiente</code> ставиться після крапки з комою або крапки та виділяється комою."
+      },
+      {
+        "prompt": "Сервісний центр не полагодив мій ноутбук, хоча він іще на гарантії.",
+        "solution": "El servicio técnico no ha arreglado mi portátil, aunque todavía está en garantía.",
+        "accepted": [
+          "El servicio técnico no ha arreglado mi portátil, aunque todavía está en garantía.",
+          "El servicio técnico no ha reparado mi portátil, aunque todavía está en garantía.",
+          "El servicio técnico no arregló mi portátil, aunque aún está en garantía."
+        ],
+        "hint": "<code>El servicio técnico</code> + <code>está en garantía</code>.",
+        "explanation": "<code>Estar en garantía</code> — сталий вираз («перебувати на гарантії»)."
+      },
+      {
+        "prompt": "Я маю чек про покупку й хочу оформити повернення в Управлінні захисту прав споживачів, якщо буде потрібно.",
+        "solution": "Tengo el ticket de compra y quiero reclamar en la Oficina de Consumo si hace falta.",
+        "accepted": [
+          "Tengo el ticket de compra y quiero reclamar en la Oficina de Consumo si hace falta.",
+          "Tengo el ticket de compra y reclamaré en la Oficina de Consumo si es necesario."
+        ],
+        "hint": "<code>el ticket de compra</code> + <code>reclamar en la Oficina de Consumo</code>.",
+        "explanation": "Наявність чека та згадка <code>Oficina de Consumo</code> роблять позицію споживача бездоганною."
+      },
+      {
+        "prompt": "Вони запропонували компенсацію за затримку, але я віддаю перевагу повному поверненню товару.",
+        "solution": "Me ofrecieron una compensación por el retraso, pero prefiero la devolución completa.",
+        "accepted": [
+          "Me ofrecieron una compensación por el retraso, pero prefiero la devolución completa.",
+          "Ofrecieron una compensación por el retraso, pero prefiero la devolución completa.",
+          "Me han ofrecido una compensación por el retraso, pero prefiero la devolución completa."
+        ],
+        "hint": "<code>una compensación por el retraso</code> + <code>la devolución completa</code>.",
+        "explanation": "Причина компенсації вводиться прийменником <code>por</code>: <code>compensación por el retraso</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Офіційні дискурсивні маркери (B1)",
+      "items": [
+        {
+          "term": "dado que / puesto que + Indicativo",
+          "meaning": "оскільки, зважаючи на відомий факт (причина)"
+        },
+        {
+          "term": "; por consiguiente, / ; por lo tanto,",
+          "meaning": "отже, унаслідок цього (логічний висновок/вимога)"
+        },
+        {
+          "term": "a pesar de que + Indicativo",
+          "meaning": "попри те що (реальний факт, який уже стався)"
+        },
+        {
+          "term": "a pesar de que + Subjuntivo",
+          "meaning": "навіть якщо (гіпотетична перешкода в майбутньому)"
+        },
+        {
+          "term": "a pesar de + іменник / infinitivo",
+          "meaning": "попри щось (без «que» перед іменником чи інфінітивом)"
+        },
+        {
+          "term": "Solicito… / Quedo a la espera de su respuesta",
+          "meaning": "офіційні формули письмової претензії"
+        }
+      ]
+    },
+    {
+      "title": "Права споживача в Іспанії",
+      "items": [
+        {
+          "term": "la hoja de reclamaciones · la Oficina de Consumo",
+          "meaning": "офіційний бланк скарг · Управління захисту прав споживачів"
+        },
+        {
+          "term": "la garantía (3 años) · el defecto de fábrica",
+          "meaning": "законна гарантія · заводський брак"
+        },
+        {
+          "term": "la devolución · el reembolso",
+          "meaning": "повернення товару · повернення грошей"
+        },
+        {
+          "term": "el servicio técnico · la atención al cliente",
+          "meaning": "сервісний центр · служба підтримки клієнтів"
+        },
+        {
+          "term": "el ticket de compra · el plazo",
+          "meaning": "чек про покупку · термін / строк"
+        },
+        {
+          "term": "reclamar · la compensación",
+          "meaning": "подавати скаргу / вимагати · компенсація"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Який дискурсивний маркер найкраще підходить для логічного НАСЛІДКУ в офіційній скарзі: «No cumplieron el plazo; ___, solicito el reembolso.»",
+      "options": [
+        "a pesar de que",
+        "dado que",
+        "por consiguiente",
+        "sin embargo"
+      ],
+      "answer": 2,
+      "why": "<code>Por consiguiente</code> («отже / унаслідок цього») вводить логічний висновок і вимогу на основі попереднього факту."
+    },
+    {
+      "prompt": "Оберіть граматично правильний варіант із конструкцією поступки:",
+      "options": [
+        "A pesar de llamé dos veces, nadie contestó.",
+        "A pesar de que el retraso, pedí una compensación.",
+        "A pesar de que llamé dos veces a atención al cliente, nadie contestó.",
+        "Dado que llamé dos veces, pero nadie contestó."
+      ],
+      "answer": 2,
+      "why": "Перед дієсловом в особовій формі (<code>llamé</code>) обов’язково ставиться <code>a pesar de que</code>; перед іменником (<code>el retraso</code>) — просто <code>a pesar de</code>."
+    },
+    {
+      "prompt": "Скільки становить законна гарантія (garantía) на нові товари в Іспанії?",
+      "options": [
+        "6 місяців",
+        "1 рік",
+        "2 роки",
+        "3 роки"
+      ],
+      "answer": 3,
+      "why": "Із 2022 року законна <code>garantía</code> на нові товари, придбані в Іспанії, становить <strong>3 роки</strong>."
+    },
+    {
+      "prompt": "Що зобов’язаний надати будь-який магазин чи ресторан Іспанії на вашу першу вимогу в разі конфлікту?",
+      "options": [
+        "Особистий номер телефону власника.",
+        "Офіційний бланк скарг — la hoja de reclamaciones.",
+        "Безкоштовний подарунковий купон.",
+        "Копію податкової декларації."
+      ],
+      "answer": 1,
+      "why": "Кожен заклад в Іспанії за законом зобов’язаний видати <code>la hoja de reclamaciones</code> у трьох копіях на вимогу клієнта."
+    },
+    {
+      "prompt": "Яку функцію виконує «dado que» у реченні: «Dado que tengo el ticket de compra, puedo tramitar la devolución»?",
+      "options": [
+        "Протиставлення",
+        "Причину (відомий факт)",
+        "Мету",
+        "Умову в минулому"
+      ],
+      "answer": 1,
+      "why": "<code>Dado que + Indicativo</code> («оскільки / зважаючи на те що») вводить офіційну причину або підставу для вимоги."
+    },
+    {
+      "prompt": "Який мінімальний законний термін (plazo) повернення діє в Іспанії для більшості онлайн-покупок без пояснення причин?",
+      "options": [
+        "3 дні",
+        "7 днів",
+        "14 календарних днів",
+        "60 днів"
+      ],
+      "answer": 2,
+      "why": "За правом ЄС та Іспанії (<code>derecho de desistimiento</code>) покупець має <strong>14 календарних днів</strong> на повернення онлайн-замовлення."
+    }
+  ],
+  "mission": {
+    "title": "Офіційна претензія в Сарагосі: лист до atención al cliente",
+    "prompt": "<p>Ви замовили кавоварку або побутову техніку в магазині Сарагоси, але вона приїхала з <code>defecto de fábrica</code>, а <code>servicio técnico</code> не вирішує проблему вже три тижні. Напишіть офіційну скаргу (8–10 речень) на адресу <code>atención al cliente</code>:</p><ol><li>Почніть із формального звертання (<code>Estimados señores:</code>) і коротко опишіть покупку (згадайте <code>ticket de compra</code> і <code>garantía</code>).</li><li>Обов’язково використайте всі три офіційні маркери B1: <strong><code>dado que</code></strong>, <strong><code>a pesar de que</code></strong> та <strong><code>por consiguiente</code></strong>.</li><li>Чітко сформулюйте вимогу (<code>devolución / reembolso / compensación</code>) і додайте, що за відсутності відповіді у розумний <code>plazo</code> ви звернетеся до <code>Oficina de Consumo</code> через <code>hoja de reclamaciones</code>.</li></ol>",
+    "criteria": [
+      "Правильно й органічно використано всі три дискурсивні маркери: «dado que», «a pesar de que» і «por consiguiente».",
+      "Вжито щонайменше сім термінів уроку (hoja de reclamaciones, garantía, devolución, servicio técnico, atención al cliente, reclamar, compensación, ticket de compra, defecto de fábrica, reembolso, plazo).",
+      "Витримано офіційно-діловий регістр (usted / ustedes, Estimados señores, Atentamente / Quedo a la espera de su respuesta).",
+      "Аргументація послідовна, ввічлива та переконлива на рівні B1."
+    ]
+  }
+}

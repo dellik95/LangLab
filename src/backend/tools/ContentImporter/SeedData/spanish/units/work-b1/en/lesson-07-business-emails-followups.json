@@ -1,0 +1,660 @@
+{
+  "place": "Zaragoza, España",
+  "heroImage": "/images/cities/zaragoza.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 65,
+  "objectives": [
+    "Write polished Spanish business emails for requests, approvals, and polite follow-ups: <code>Con respecto a…, Adjunto encontrará…, Le agradecería que…, Quedo a su disposición</code>.",
+    "Combine <code>Condicional de cortesía</code> (<code>¿Podría confirmarme…?</code>, <code>Le agradecería…</code>) with <code>Subjuntivo</code> in formal requests (<code>Espero que puedan revisar…</code>, <code>Le ruego que me indique…</code>).",
+    "Master 15 high-frequency Spanish email terms and set phrases (<code>el asunto, el archivo adjunto, poner en copia, la aprobación, el recordatorio, quedar a su disposición</code>).",
+    "Select the right register (<code>usted / ustedes</code> for external partners vs. <code>tú / vosotros</code> for colleagues)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Polite Business Email Formulas: Condicional + Subjuntivo",
+      "notes": [
+        "In Spanish business correspondence, blunt imperatives sound overly abrupt. Diplomatic requests, approvals, and follow-ups at CEFR B1 rely on two pillars: <mark><code>Condicional de cortesía</code></mark> (<code>¿Podría…?</code>, <code>Me gustaría…</code>, <code>Le agradecería…</code>) and <mark><code>Subjuntivo</code> after verbs of requesting or hoping</mark>.",
+        "After <code>espero que</code> (I hope that), <code>le ruego que</code> (I kindly ask that you), <code>le pido que</code> (I ask that you), and <code>necesito que</code> (I need you to), use <mark><code>Presente de Subjuntivo</code></mark>: <code>Espero que se encuentre bien</code> ('I hope you are doing well'), <code>Le ruego que revise el borrador</code> ('I kindly ask you to review the draft').",
+        "A signature polite formula is <code>Le agradecería que + Imperfecto de Subjuntivo (-ra)</code>—or the simpler <code>Le agradecería + noun</code>: <code>Le agradecería su pronta respuesta</code> ('I would appreciate your prompt reply') and <code>Le agradecería que me confirmara la fecha</code> ('I would be grateful if you could confirm the date').",
+        "Anchor your email structure with standard signposts: <code>Con respecto a…</code> / <code>En relación con…</code> (regarding…), <code>Adjunto encontrará…</code> (please find attached…), <code>Le recuerdo amablemente que…</code> (I kindly remind you that…), and <code>Quedo a su disposición</code> (I remain at your disposal)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Email Function",
+            "Formal Formula (usted / ustedes)",
+            "Structure",
+            "Example (ES)"
+          ],
+          "rows": [
+            [
+              "Greeting & opener",
+              "Estimado/a Sr./Sra. + surname:",
+              "Espero que + Pres. Subj.",
+              "Estimada Sra. Navarro: Espero que se encuentre muy bien."
+            ],
+            [
+              "Referencing topic",
+              "Con respecto a / En relación con",
+              "+ noun phrase",
+              "Con respecto a su solicitud, adjunto encontrará el informe."
+            ],
+            [
+              "Polite request",
+              "¿Podría…? / Le ruego que…",
+              "Cond. + Inf. / Pres. Subj.",
+              "¿Podría revisar el presupuesto y dar su aprobación?"
+            ],
+            [
+              "Appreciative ask",
+              "Le agradecería (mucho) que…",
+              "Cond. + Imp. Subj. (-ra)",
+              "Le agradecería que me confirmara la recepción hoy."
+            ],
+            [
+              "Gentle follow-up",
+              "Le recuerdo amablemente que…",
+              "+ Indicativo (fact)",
+              "Le recuerdo amablemente que el plazo vence mañana."
+            ],
+            [
+              "Sign-off",
+              "Quedo a su disposición. / Un cordial saludo,",
+              "Fixed closing lines",
+              "Quedo a su disposición para cualquier consulta. Un cordial saludo,"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Con respecto al contrato de logística, adjunto encontrará la versión actualizada para su aprobación.",
+          "Regarding the logistics contract, please find attached the updated version for your approval.",
+          "",
+          "/kon resˈpekto al konˈtɾato ðe loˈxistika | aðˈxunto enkontɾaˈɾa la βeɾˈsjon aktwaliˈθaða ˈpaɾa sw apɾoβaˈθjon/"
+        ],
+        [
+          "Le agradecería que me confirmara si podemos reenviar el archivo adjunto a test@example.com.",
+          "I would be grateful if you could confirm whether we may forward the attachment to test@example.com.",
+          "",
+          "/le aɣɾaðeθeˈɾia ke me konfiɾˈmaɾa si poˈðemos reenˈbjaɾ el aɾˈtʃiβo aðˈxunto/"
+        ],
+        [
+          "Le recuerdo amablemente que necesitamos su visto bueno antes del jueves por la tarde.",
+          "I kindly remind you that we need your sign-off before Thursday afternoon.",
+          "",
+          "/le reˈkweɾðo amaβleˈmente ke neθesiˈtamos su ˈβisto ˈβweno ˈantes ðel ˈxweβes poɾ la ˈtaɾðe/"
+        ],
+        [
+          "Pongo en copia a dirección y quedo a su disposición para cualquier aclaración.",
+          "I am copying management and remain at your disposal for any clarification.",
+          "",
+          "/ˈpoŋɡo en ˈkopja a diɾekˈθjon i ˈkeðo a su ðisposiˈθjon ˈpaɾa kwalˈkjeɾ aklaɾaˈθjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Watch the Punctuation After Spanish Salutations!",
+        "body": "Unlike English (which uses a comma), Spanish business letters and emails strictly require a <mark>colon (<code>:</code>)</mark> after the greeting: <code>Estimado Sr. Molina:</code> (NEVER <code>Estimado Sr. Molina,</code>). The opening line underneath always starts with a capital letter."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Drafting structured business emails, approval requests, and polite follow-ups in Zaragoza.",
+        "altText": "Illustration for Spanish business email communication lesson in Zaragoza"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Anatomy of an Effective Spanish Business Email",
+      "notes": [
+        "A crisp Spanish work email follows four clear steps: 1) <code>El asunto</code> (concise subject line, e.g. <code>Solicitud de aprobación — Proyecto Ebro</code>), 2) greeting (<code>Estimado/a…:</code> externally, or <code>Buenos días, Laura:</code> internally), 3) body structured with connectors like <code>Con respecto a…</code>, <code>Asimismo</code> (furthermore), and <code>Por lo tanto</code> (therefore), and 4) a clear call to action ending in <code>Quedo a su disposición</code> / <code>Un cordial saludo</code>.",
+        "Inside Spanish companies, <code>tú / vosotros</code> is standard among teammates: <code>Hola a todos: Os reenvío el borrador y os pongo en copia para que podáis revisarlo en vuestro ordenador</code>. With external clients, banks, or senior partners, start with <code>usted / ustedes</code> until they invite you to switch to <code>tú</code> (<code>tutearse</code>).",
+        "Need to send a diplomatic <code>recordatorio</code> (follow-up) after radio silence? Avoid blunt lines like «¿Por qué no ha respondido?». Instead write: <code>Retomo este correo para darle seguimiento</code> ('Following up on this thread') or <code>Le recuerdo amablemente que seguimos pendientes de su aprobación</code>.",
+        "Whenever you attach files, flag them explicitly in the body: <code>Adjunto encontrará el presupuesto en PDF</code> or <code>Le adjunto el documento solicitado</code> so the recipient never misses an <code>archivo adjunto</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Email Section",
+            "External (Formal — usted)",
+            "Internal (Colleagues — tú / vosotros)"
+          ],
+          "rows": [
+            [
+              "Greeting",
+              "Estimado Sr. Pérez: / Estimada Sra. Gil:",
+              "Buenos días, Javier: / Hola a todos:"
+            ],
+            [
+              "Attachment",
+              "Adjunto encontrará la factura revisada.",
+              "Os adjunto el borrador para revisión."
+            ],
+            [
+              "Request",
+              "Le agradecería que me confirmara su aprobación.",
+              "¿Podríais darme vuestro visto bueno hoy?"
+            ],
+            [
+              "Follow-up",
+              "Le recuerdo amablemente nuestra solicitud pendiente.",
+              "Os escribo un breve recordatorio sobre el envío."
+            ],
+            [
+              "Closing",
+              "Quedo a su disposición. Un cordial saludo,",
+              "¡Gracias de antemano! Un saludo,"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, equipo: Os reenvío la respuesta del cliente y pongo en copia a Susana para su seguimiento.",
+          "Good morning, team: I'm forwarding the client's reply and copying Susana for follow-up.",
+          "",
+          "/ˈbwenos ˈdias eˈkipo | os reenˈbio la resˈpwesta ðel ˈkljente i ˈpoŋɡo en ˈkopja a suˈsana ˈpaɾa su seɣiˈmjento/"
+        ],
+        [
+          "Asimismo, le rogamos que nos indique el destinatario correcto antes de emitir la factura definitiva.",
+          "Furthermore, we kindly ask you to specify the correct recipient before we issue the final invoice.",
+          "",
+          "/asiˈmismo | le roˈɣamos ke nos inˈdike el destinaˈtaɾjo koˈrekto ˈantes ðe emiˈtiɾ la fakˈtuɾa ðefiniˈtiβa/"
+        ],
+        [
+          "Quedo pendiente de su pronta respuesta y le agradezco de antemano su colaboración.",
+          "I look forward to your prompt reply and thank you in advance for your cooperation.",
+          "",
+          "/ˈkeðo penˈdjente ðe su ˈpɾonta resˈpwesta i le aɣɾaˈðeθko ðe anteˈmano su kolaβoɾaˈθjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Handy Pair: «adjunto» (adverbial) vs. «adjuntar» (verb)",
+        "body": "In Spanish emails you will see both <code>Adjunto encontrará…</code> (invariable adverbial style: 'Attached you will find…') and <code>Le adjunto el archivo…</code> (the verb <code>adjuntar</code>, 'to attach'). Both are gold-standard business Spanish!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Terms & Phrases for Business Emails",
+      "notes": [
+        "Learn these 15 core terms and set phrases that make your Spanish emails polite, crisp, and professional.",
+        "Note the European Spanish <code>/θ/</code> in <code>aprobación, disposición, solicitud</code> and the soft cluster in <code>adjunto</code> (/aðˈxunto/)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el asunto",
+              "subject line",
+              "noun (m.)",
+              "/el aˈsunto/",
+              "Pon un asunto claro para que el cliente abra el correo rápido."
+            ],
+            [
+              "el archivo adjunto",
+              "attached file / attachment",
+              "noun phrase (m.)",
+              "/el aɾˈtʃiβo aðˈxunto/",
+              "No olvides revisar el archivo adjunto antes de enviarlo."
+            ],
+            [
+              "adjunto encontrará",
+              "please find attached",
+              "fixed phrase",
+              "/aðˈxunto enkontɾaˈɾa/",
+              "Adjunto encontrará la propuesta firmada en formato PDF."
+            ],
+            [
+              "poner en copia",
+              "to copy / CC someone",
+              "verb phrase",
+              "/poˈneɾ en ˈkopja/",
+              "Voy a poner en copia a la directora financiera."
+            ],
+            [
+              "reenviar",
+              "to forward (an email)",
+              "verb (-ar)",
+              "/reenˈbjaɾ/",
+              "¿Me puedes reenviar el correo del proveedor de Zaragoza?"
+            ],
+            [
+              "la solicitud",
+              "request / application",
+              "noun (f.)",
+              "/la soliθiˈtuð/",
+              "Hemos recibido su solicitud de cambio de horario."
+            ],
+            [
+              "la aprobación",
+              "approval / sign-off",
+              "noun (f.)",
+              "/la apɾoβaˈθjon/",
+              "Necesitamos la aprobación de dirección para lanzar la campaña."
+            ],
+            [
+              "el recordatorio",
+              "reminder / follow-up",
+              "noun (m.)",
+              "/el rekoɾðaˈtoɾjo/",
+              "Le envío un breve recordatorio sobre la reunión del viernes."
+            ],
+            [
+              "con respecto a",
+              "regarding / with respect to",
+              "prep. phrase",
+              "/kon resˈpekto a/",
+              "Con respecto a su consulta, ya tenemos una solución."
+            ],
+            [
+              "quedar a su disposición",
+              "to remain at your disposal",
+              "fixed phrase",
+              "/keˈðaɾ a su ðisposiˈθjon/",
+              "Quedo a su disposición para cualquier duda adicional."
+            ],
+            [
+              "el borrador",
+              "draft",
+              "noun (m.)",
+              "/el boraˈðoɾ/",
+              "Te paso el borrador del contrato para que lo revises."
+            ],
+            [
+              "la confirmación",
+              "confirmation",
+              "noun (f.)",
+              "/la konfiɾmaˈθjon/",
+              "Esperamos su confirmación por correo antes de las cinco."
+            ],
+            [
+              "le agradecería que",
+              "I would be grateful if you…",
+              "fixed phrase",
+              "/le aɣɾaðeθeˈɾia ke/",
+              "Le agradecería que me enviara los datos actualizados."
+            ],
+            [
+              "le recuerdo amablemente",
+              "I kindly remind you",
+              "fixed phrase",
+              "/le reˈkweɾðo amaβleˈmente/",
+              "Le recuerdo amablemente que la factura vence el lunes."
+            ],
+            [
+              "el destinatario",
+              "recipient / addressee",
+              "noun (m.)",
+              "/el destinaˈtaɾjo/",
+              "Comprueba siempre el destinatario antes de pulsar enviar."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spanish Email Client Labels: CC, CCO, Re:, RV:",
+        "body": "In Spanish email interfaces you will spot: <code>CC</code> (<code>con copia</code> — carbon copy), <code>CCO</code> (<code>con copia oculta</code> — BCC), and <code>RV:</code> (<code>reenviado</code> — the Spanish equivalent of <code>Fwd:</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Reviewing a Follow-Up Email at the PLAZA Logistics Hub (Zaragoza)",
+      "notes": [
+        "Olena coordinates international shipments at Zaragoza's PLAZA logistics platform. Before sending an important follow-up email to a partner, she checks the draft with her manager, Javier."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Olena",
+          "target": "Javier, ¿tienes un minuto para revisar el borrador de este correo antes de que se lo envíe al cliente?",
+          "translation": "Javier, do you have a minute to review the draft of this email before I send it to the client?",
+          "note": "<code>el borrador</code> + <code>antes de que envíe</code> (Subjuntivo)."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Claro, enséñamelo en tu ordenador. ¿Cuál es el asunto que has puesto?",
+          "translation": "Sure, show me on your computer. What subject line did you put?",
+          "note": "Spain Spanish <code>ordenador</code> + <code>el asunto</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "He puesto «Recordatorio: solicitud de aprobación de tarifas 2026». ¿Te parece demasiado directo?",
+          "translation": "I wrote 'Reminder: request for approval of 2026 rates'. Does that seem too direct?",
+          "note": "<code>recordatorio, solicitud, aprobación</code>."
+        },
+        {
+          "speaker": "Javier",
+          "target": "El asunto está muy claro. En el texto, empieza con «Con respecto a nuestra propuesta del martes, adjunto encontrará el archivo adjunto actualizado».",
+          "translation": "The subject line is very clear. In the body, open with 'Regarding our proposal from Tuesday, please find the updated attachment enclosed'.",
+          "note": "<code>Con respecto a</code> + <code>adjunto encontrará</code> + <code>archivo adjunto</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Perfecto. Después he escrito: «Le recuerdo amablemente que necesitamos su confirmación antes del jueves y le agradecería que nos indicara cualquier cambio».",
+          "translation": "Perfect. Next I wrote: 'I kindly remind you that we need your confirmation before Thursday, and I would be grateful if you could let us know of any changes'.",
+          "note": "<code>Le recuerdo amablemente</code> + <code>confirmación</code> + <code>le agradecería que indicara</code>."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Suena impecable y muy diplomático. Comprueba bien el destinatario: debe ir a test@example.com, y recuerda poner en copia a logística.",
+          "translation": "It sounds spotless and very diplomatic. Double-check the recipient: it should go to test@example.com, and remember to copy logistics.",
+          "note": "<code>destinatario</code> + <code>poner en copia</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Sí, ya lo he verificado. Cierro con «Quedo a su disposición para cualquier consulta. Un cordial saludo». Cuando respondan, te reenviaré el hilo entero.",
+          "translation": "Yes, I already verified it. I close with 'I remain at your disposal for any questions. Kind regards'. When they reply, I'll forward you the whole thread.",
+          "note": "<code>Quedo a su disposición</code> + <code>reenviar</code>."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Genial, Olena. Así conseguiremos la aprobación hoy mismo sin presionar de más.",
+          "translation": "Great, Olena. That way we'll secure approval today without pushing too hard.",
+          "note": "<code>aprobación</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Zaragoza: Spain's Premier Logistics Crossroads",
+        "body": "Positioned right between Madrid, Barcelona, Bilbao, and Valencia, <code>Zaragoza</code> hosts continental Europe's largest logistics platform—<code>PLAZA (Plataforma Logística de Zaragoza)</code>. Thousands of international shipments and business emails flow through its hubs every single day!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el asunto",
+      "el archivo adjunto",
+      "adjunto encontrará",
+      "poner en copia",
+      "reenviar",
+      "la solicitud",
+      "la aprobación",
+      "el recordatorio",
+      "con respecto a",
+      "quedar a su disposición",
+      "el borrador",
+      "le agradecería que"
+    ],
+    "gaps": [
+      {
+        "prompt": "Con ___ a su solicitud de ayer, ya hemos preparado la nueva oferta. (regarding)",
+        "solution": "respecto",
+        "accepted": [
+          "respecto"
+        ],
+        "hint": "Fixed formal opener <code>con ___ a</code> ('regarding').",
+        "explanation": "<code>Con respecto a</code> is a classic business-email opening connector."
+      },
+      {
+        "prompt": "___ encontrará el archivo adjunto con el presupuesto firmado. (attached)",
+        "solution": "Adjunto",
+        "accepted": [
+          "Adjunto",
+          "adjunto"
+        ],
+        "hint": "Standard formula for 'Please find attached…'.",
+        "explanation": "<code>Adjunto encontrará…</code> is the standard phrase for introducing attachments."
+      },
+      {
+        "prompt": "Le ___ que me confirmara la recepción del documento antes de las seis. (I would appreciate — Condicional)",
+        "solution": "agradecería",
+        "accepted": [
+          "agradecería"
+        ],
+        "hint": "<code>Condicional Simple</code> of <code>agradecer</code> (1st person singular).",
+        "explanation": "<code>Le agradecería que…</code> is the most polite way to frame an email request."
+      },
+      {
+        "prompt": "Le ___ amablemente que seguimos pendientes de su aprobación. (I remind — Presente)",
+        "solution": "recuerdo",
+        "accepted": [
+          "recuerdo"
+        ],
+        "hint": "1st-person singular present of <code>recordar</code> (<code>o → ue</code>).",
+        "explanation": "<code>Le recuerdo amablemente que…</code> delivers a courteous, zero-friction follow-up."
+      },
+      {
+        "prompt": "Quedo a su ___ para cualquier aclaración adicional. Un cordial saludo. (disposal)",
+        "solution": "disposición",
+        "accepted": [
+          "disposición"
+        ],
+        "hint": "Standard closing politeness phrase in Spanish emails.",
+        "explanation": "<code>Quedo a su disposición</code> = 'I remain at your disposal'."
+      },
+      {
+        "prompt": "Por favor, ¿podrías ___ en copia al destinatario principal antes de reenviar el borrador? (to put/add — infinitive)",
+        "solution": "poner",
+        "accepted": [
+          "poner"
+        ],
+        "hint": "Verb phrase meaning 'to CC someone': <code>___ en copia</code>.",
+        "explanation": "<code>Poner en copia (a alguien)</code> means 'to put someone in CC'."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Regarding your request, please find attached the updated draft.",
+        "solution": "Con respecto a su solicitud, adjunto encontrará el borrador actualizado.",
+        "accepted": [
+          "Con respecto a su solicitud, adjunto encontrará el borrador actualizado.",
+          "En relación con su solicitud, adjunto encontrará el borrador actualizado."
+        ],
+        "hint": "<code>Con respecto a</code> + <code>solicitud</code> + <code>adjunto encontrará</code> + <code>borrador</code>.",
+        "explanation": "A textbook formal email opening using the <code>usted</code> register."
+      },
+      {
+        "prompt": "I would be grateful if you could confirm receipt of the attached file.",
+        "solution": "Le agradecería que me confirmara la recepción del archivo adjunto.",
+        "accepted": [
+          "Le agradecería que me confirmara la recepción del archivo adjunto.",
+          "Le agradecería que confirmara la recepción del archivo adjunto."
+        ],
+        "hint": "<code>Le agradecería que confirmara</code> + <code>archivo adjunto</code>.",
+        "explanation": "High-politeness request pairing Condicional with Imperfecto de Subjuntivo."
+      },
+      {
+        "prompt": "I kindly remind you that we need your approval before Friday.",
+        "solution": "Le recuerdo amablemente que necesitamos su aprobación antes del viernes.",
+        "accepted": [
+          "Le recuerdo amablemente que necesitamos su aprobación antes del viernes.",
+          "Le recuerdo amablemente que necesitamos su aprobación hasta el viernes."
+        ],
+        "hint": "<code>Le recuerdo amablemente que</code> + <code>aprobación</code>.",
+        "explanation": "A tactful follow-up (<code>recordatorio</code>) that preserves rapport."
+      },
+      {
+        "prompt": "I will CC the manager and forward the email to the right recipient.",
+        "solution": "Pondré en copia al director y reenviaré el correo al destinatario correcto.",
+        "accepted": [
+          "Pondré en copia al director y reenviaré el correo al destinatario correcto.",
+          "Voy a poner en copia al director y reenviar el correo al destinatario correcto.",
+          "Pondré en copia al responsable y reenviaré el correo al destinatario correcto."
+        ],
+        "hint": "<code>poner en copia</code> + <code>reenviar</code> + <code>el destinatario correcto</code>.",
+        "explanation": "Everyday vocabulary for managing email threads accurately."
+      },
+      {
+        "prompt": "Please check the email subject line before sending the confirmation.",
+        "solution": "Por favor, revise el asunto del correo antes de enviar la confirmación.",
+        "accepted": [
+          "Por favor, revise el asunto del correo antes de enviar la confirmación.",
+          "Por favor, revisa el asunto del correo antes de enviar la confirmación."
+        ],
+        "hint": "<code>el asunto</code> + <code>antes de enviar</code> + <code>la confirmación</code>.",
+        "explanation": "With a single subject, <code>antes de</code> takes the infinitive."
+      },
+      {
+        "prompt": "I remain at your disposal for any questions.",
+        "solution": "Quedo a su disposición para cualquier consulta.",
+        "accepted": [
+          "Quedo a su disposición para cualquier consulta.",
+          "Quedo a su disposición para cualquier duda.",
+          "Quedo a su disposición para cualquier pregunta."
+        ],
+        "hint": "<code>Quedo a su disposición</code> + <code>para cualquier consulta</code>.",
+        "explanation": "The single most common closing line in formal Spanish business emails."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Formal Business Email Formulas (usted)",
+      "items": [
+        {
+          "term": "Estimado/a Sr./Sra. …:",
+          "meaning": "Dear Mr./Ms. … (always followed by a colon!)"
+        },
+        {
+          "term": "Con respecto a… / En relación con…",
+          "meaning": "Regarding… / With respect to…"
+        },
+        {
+          "term": "Adjunto encontrará…",
+          "meaning": "Please find attached…"
+        },
+        {
+          "term": "Le agradecería que + -ra…",
+          "meaning": "I would be grateful if you could…"
+        },
+        {
+          "term": "Le recuerdo amablemente que…",
+          "meaning": "I kindly remind you that…"
+        },
+        {
+          "term": "Quedo a su disposición. Un cordial saludo,",
+          "meaning": "I remain at your disposal. Kind regards,"
+        }
+      ]
+    },
+    {
+      "title": "Email & Approval Vocabulary",
+      "items": [
+        {
+          "term": "el asunto · el destinatario",
+          "meaning": "subject line · recipient"
+        },
+        {
+          "term": "el archivo adjunto · el borrador",
+          "meaning": "attachment · draft"
+        },
+        {
+          "term": "poner en copia · reenviar",
+          "meaning": "to CC · to forward"
+        },
+        {
+          "term": "la solicitud · la aprobación",
+          "meaning": "request · approval"
+        },
+        {
+          "term": "el recordatorio · la confirmación",
+          "meaning": "reminder / follow-up · confirmation"
+        },
+        {
+          "term": "CC / CCO / RV:",
+          "meaning": "CC / BCC / Fwd:"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which punctuation mark is CORRECT after the salutation in a Spanish business email?",
+      "options": [
+        "Comma: Estimada Sra. Ruiz,",
+        "Colon: Estimada Sra. Ruiz:",
+        "Semicolon: Estimada Sra. Ruiz;",
+        "Exclamation mark: Estimada Sra. Ruiz!"
+      ],
+      "answer": 1,
+      "why": "Under RAE orthography rules, Spanish greetings in letters and emails always take a <mark>colon (<code>:</code>)</mark>."
+    },
+    {
+      "prompt": "Which line is the most appropriate polite follow-up for a client who hasn't sent approval yet?",
+      "options": [
+        "¿Por qué no ha contestado todavía?",
+        "Tiene que enviar la aprobación ahora mismo.",
+        "Le recuerdo amablemente que seguimos pendientes de su aprobación.",
+        "Mándame el papel ya."
+      ],
+      "answer": 2,
+      "why": "<code>Le recuerdo amablemente que…</code> maintains diplomacy while clearly reminding the client about the pending <code>aprobación</code>."
+    },
+    {
+      "prompt": "What does the verb phrase «poner en copia a alguien» mean?",
+      "options": [
+        "To remove someone from an email thread.",
+        "To add someone in the CC field of an email.",
+        "To print a hard copy of a contract.",
+        "To archive an attached file."
+      ],
+      "answer": 1,
+      "why": "<code>Poner en copia</code> is the standard Spanish equivalent of 'to CC someone'."
+    },
+    {
+      "prompt": "Choose the grammatically correct polite request for a formal business email:",
+      "options": [
+        "Le agradecería que me confirmara su asistencia.",
+        "Le agradecería que me confirmar su asistencia.",
+        "Le agradezco que me confirmaría su asistencia.",
+        "Le agradeceré que me confirmarías su asistencia."
+      ],
+      "answer": 0,
+      "why": "<code>Le agradecería que</code> (Condicional) pairs with the <code>Imperfecto de Subjuntivo</code> (<code>confirmara</code>)."
+    },
+    {
+      "prompt": "How do you naturally say 'Please find attached the updated proposal' in Spanish?",
+      "options": [
+        "Dentro del correo mira la oferta nueva.",
+        "Adjunto encontrará la propuesta actualizada.",
+        "Puesto aquí está la propuesta.",
+        "En copia está el archivo."
+      ],
+      "answer": 1,
+      "why": "<code>Adjunto encontrará…</code> is the gold-standard business phrase for introducing an <code>archivo adjunto</code>."
+    },
+    {
+      "prompt": "What does «el borrador» mean in the context of emails and documents?",
+      "options": [
+        "The final signed contract.",
+        "The wrong email recipient.",
+        "A draft of an email or document.",
+        "An out-of-office auto-reply."
+      ],
+      "answer": 2,
+      "why": "<code>El borrador</code> means 'draft' (and the Drafts folder in Spanish email clients is called <em>Borradores</em>)."
+    }
+  ],
+  "mission": {
+    "title": "Formal Request & Follow-Up Email to a Partner in Zaragoza",
+    "prompt": "<p>Write a complete formal business email (<code>usted</code> register, 90–120 words) to a logistics partner in Zaragoza at <code>test@example.com</code>:</p><ol><li><strong>Subject & greeting:</strong> provide a clear <code>Asunto</code> (e.g. <code>Solicitud de aprobación — Envío Q3</code>) and a formal salutation ending with a colon (<code>Estimado/a…:</code>).</li><li><strong>Context & attachment (2 sentences):</strong> use <code>Con respecto a…</code>, <code>adjunto encontrará</code>, and <code>el archivo adjunto</code> / <code>el borrador</code>.</li><li><strong>Polite ask & follow-up (2–3 sentences):</strong> include <code>Le recuerdo amablemente que…</code>, <code>Le agradecería que…</code>, and <code>confirmación</code> / <code>aprobación</code>; mention who you put <code>en copia</code>.</li><li><strong>Sign-off:</strong> close with <code>Quedo a su disposición</code> and <code>Un cordial saludo,</code>.</li></ol>",
+    "criteria": [
+      "Follows Spanish business email format (clear Asunto, colon after greeting, formal sign-off).",
+      "Uses Condicional de cortesía (Le agradecería que… / ¿Podría…?) consistently in the usted register.",
+      "Incorporates at least 7 lesson items (con respecto a, adjunto encontrará, archivo adjunto, aprobación, recordatorio, poner en copia, quedar a su disposición, etc.).",
+      "Reads diplomatically, concisely, and coherently with B1 connectors."
+    ]
+  }
+}

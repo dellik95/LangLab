@@ -1,27 +1,129 @@
 <div class="space-y-6">
   @if (flashcards().length > 0) {
     <div id="handbook-flashcards" class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 sm:p-6 shadow-2xs space-y-4">
-      <div class="flex items-center gap-3 border-b border-[var(--color-border)] pb-3">
-        <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-base" aria-hidden="true">🃏</span>
-        <div>
-          <h3 class="text-lg sm:text-xl font-extrabold text-[var(--color-text-primary)]">
-            {{ heading() || ('lesson.flashcardsTitle' | t) }}
-          </h3>
-          <p class="text-xs text-[var(--color-text-secondary)]">
-            {{ 'lesson.flashcardsSubtitle' | t }}
-          </p>
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border)] pb-3">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary-soft)] text-base" aria-hidden="true">🃏</span>
+          <div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-[var(--color-text-primary)]">
+              {{ heading() || ('lesson.flashcardsTitle' | t) }}
+            </h3>
+            <p class="text-xs text-[var(--color-text-secondary)]">
+              {{ 'lesson.flashcardsSubtitle' | t }}
+            </p>
+          </div>
         </div>
+
+        @if (hasQuizletModes()) {
+          <div
+            role="tablist"
+            [attr.aria-label]="'lesson.cardModesLabel' | t"
+            class="flex flex-wrap items-center gap-1.5"
+          >
+            <button
+              type="button"
+              role="tab"
+              [attr.aria-selected]="cardMode() === 'flashcards'"
+              (click)="cardMode.set('flashcards')"
+              class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-extrabold transition-all cursor-pointer"
+              [class.border-[var(--color-primary)]]="cardMode() === 'flashcards'"
+              [class.bg-[var(--color-primary)]]="cardMode() === 'flashcards'"
+              [class.text-white]="cardMode() === 'flashcards'"
+              [class.border-[var(--color-border)]]="cardMode() !== 'flashcards'"
+              [class.bg-[var(--color-surface-canvas)]]="cardMode() !== 'flashcards'"
+              [class.text-[var(--color-text-primary)]]="cardMode() !== 'flashcards'"
+            >
+              🃏 {{ 'lesson.cardModeFlashcards' | t }}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              [attr.aria-selected]="cardMode() === 'learn'"
+              (click)="cardMode.set('learn')"
+              class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-extrabold transition-all cursor-pointer"
+              [class.border-[var(--color-primary)]]="cardMode() === 'learn'"
+              [class.bg-[var(--color-primary)]]="cardMode() === 'learn'"
+              [class.text-white]="cardMode() === 'learn'"
+              [class.border-[var(--color-border)]]="cardMode() !== 'learn'"
+              [class.bg-[var(--color-surface-canvas)]]="cardMode() !== 'learn'"
+              [class.text-[var(--color-text-primary)]]="cardMode() !== 'learn'"
+            >
+              🧠 {{ 'lesson.cardModeLearn' | t }}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              [attr.aria-selected]="cardMode() === 'match-grid'"
+              (click)="cardMode.set('match-grid')"
+              class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-extrabold transition-all cursor-pointer"
+              [class.border-[var(--color-primary)]]="cardMode() === 'match-grid'"
+              [class.bg-[var(--color-primary)]]="cardMode() === 'match-grid'"
+              [class.text-white]="cardMode() === 'match-grid'"
+              [class.border-[var(--color-border)]]="cardMode() !== 'match-grid'"
+              [class.bg-[var(--color-surface-canvas)]]="cardMode() !== 'match-grid'"
+              [class.text-[var(--color-text-primary)]]="cardMode() !== 'match-grid'"
+            >
+              ⚡ {{ 'lesson.cardModeMatchGrid' | t }}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              [attr.aria-selected]="cardMode() === 'blitz'"
+              (click)="cardMode.set('blitz')"
+              class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-extrabold transition-all cursor-pointer"
+              [class.border-[var(--color-primary)]]="cardMode() === 'blitz'"
+              [class.bg-[var(--color-primary)]]="cardMode() === 'blitz'"
+              [class.text-white]="cardMode() === 'blitz'"
+              [class.border-[var(--color-border)]]="cardMode() !== 'blitz'"
+              [class.bg-[var(--color-surface-canvas)]]="cardMode() !== 'blitz'"
+              [class.text-[var(--color-text-primary)]]="cardMode() !== 'blitz'"
+            >
+              🔥 {{ 'lesson.cardModeBlitz' | t }}
+            </button>
+          </div>
+        }
       </div>
 
-      <ll-flashcard-deck
-        [cards]="flashcards()"
-        [targetLanguage]="targetLanguage()"
-        [showPhonetics]="showPhonetics()"
-        [studiedWords]="state().studiedWords"
-        [speakingText]="activeSpeakingText()"
-        (wordStudied)="markWordStudiedFromDeck($event)"
-        (speakRequested)="speak($event)"
-      />
+      @switch (cardMode()) {
+        @case ('learn') {
+          <ll-quizlet-learn
+            [cards]="flashcards()"
+            [targetLanguage]="targetLanguage()"
+            [speakingText]="activeSpeakingText()"
+            (wordStudied)="markWordStudiedFromDeck($event)"
+            (speakRequested)="speak($event)"
+          />
+        }
+        @case ('match-grid') {
+          <ll-memory-match-grid
+            [cards]="flashcards()"
+            [deckKey]="deckStorageKey()"
+            [targetLanguage]="targetLanguage()"
+            (wordStudied)="markWordStudiedFromDeck($event)"
+            (speakRequested)="speak($event)"
+          />
+        }
+        @case ('blitz') {
+          <ll-card-speed-blitz
+            [cards]="flashcards()"
+            [targetLanguage]="targetLanguage()"
+            [speakingText]="activeSpeakingText()"
+            (wordStudied)="markWordStudiedFromDeck($event)"
+            (speakRequested)="speak($event)"
+          />
+        }
+        @default {
+          <ll-flashcard-deck
+            [cards]="flashcards()"
+            [targetLanguage]="targetLanguage()"
+            [showPhonetics]="showPhonetics()"
+            [studiedWords]="state().studiedWords"
+            [speakingText]="activeSpeakingText()"
+            (wordStudied)="markWordStudiedFromDeck($event)"
+            (speakRequested)="speak($event)"
+          />
+        }
+      }
     </div>
   }
 

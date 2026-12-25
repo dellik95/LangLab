@@ -1,0 +1,674 @@
+{
+  "place": "Málaga, España",
+  "heroImage": "/images/cities/malaga.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Politely and calmly report dish or order issues: <code>está frío, está muy salado, poco hecho / en su punto / muy hecho, no es lo que he pedido</code>.",
+    "Request a fix using courteous A2 structures: <code>Disculpe, es que…</code>, <code>¿Nos lo podría calentar / cambiar?</code>, <code>Falta un plato</code>.",
+    "Ask for and settle the bill the Spanish way: <code>la cuenta, por favor</code>, <code>pagar con tarjeta / en efectivo</code>, <code>pagar por separado / a medias</code>.",
+    "Understand authentic tipping customs in Spain (<code>la propina</code>, <code>quédese con el cambio</code>) and check a bill without awkwardness."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Dish Condition ('estar + adjective') · Recent Mistake ('Pretérito Perfecto') · Polite Fixes",
+      "notes": [
+        "To describe the current state of a served dish (temperature, seasoning, doneness), always use <code>estar</code> + an adjective agreeing in gender and number with the dish: <code>La sopa está fría</code> ('The soup is cold'), <code>El pescado está muy salado</code> ('The fish is very salty'), <code>La carne está poco hecha / en su punto / muy hecha</code> ('The meat is rare / medium / well-done').",
+        "To flag a mistake with an order you just placed, Spain naturally uses the <strong>Pretérito Perfecto</strong> (<code>haber + past participle</code>): <code>Perdone, esto no es lo que he pedido</code> ('Excuse me, this isn't what I ordered'), <code>Creo que hay un error en la cuenta: nos han cobrado dos bebidas de más</code> ('I think there's a mistake on the bill: we've been charged for two extra drinks').",
+        "To keep your tone warm and non-confrontational, open with the softener <code>Disculpe / Perdone, es que…</code> and phrase the solution with <code>¿Puede / Podría + infinitive?</code>: <code>Disculpe, es que el plato está frío. ¿Me lo podría calentar un poco?</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Structure (ES)",
+            "A2 Function",
+            "Restaurant Example (ES)",
+            "Meaning (EN)"
+          ],
+          "rows": [
+            [
+              "estar frío/a · muy salado/a",
+              "Condition of a served dish (estar)",
+              "Disculpe, es que el arroz está frío y muy salado.",
+              "Excuse me, the rice is cold and very salty."
+            ],
+            [
+              "poco hecho / en su punto / muy hecho",
+              "Meat doneness scale",
+              "La carne está poco hecha; la prefiero en su punto.",
+              "The meat is underdone; I prefer it medium."
+            ],
+            [
+              "No es lo que he pedido",
+              "Pretérito Perfecto (order mix-up)",
+              "Perdone, esto no es lo que he pedido.",
+              "Excuse me, this is not what I ordered."
+            ],
+            [
+              "¿Me lo podría calentar / cambiar?",
+              "Polite request for a fix",
+              "¿Nos lo podría cambiar por otro plato, por favor?",
+              "Could you swap this for another dish, please?"
+            ],
+            [
+              "La cuenta, por favor",
+              "Asking for the bill",
+              "Perdone, cuando pueda, ¿nos trae la cuenta?",
+              "Excuse me, whenever you can, could you bring us the bill?"
+            ],
+            [
+              "pagar por separado / a medias",
+              "Splitting the bill",
+              "¿Podemos pagar a medias con tarjeta?",
+              "Can we split the bill evenly by card?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Disculpe, es que la sopa está fría. ¿Me la podría calentar un momento, por favor?",
+          "Excuse me, the soup is cold. Could you warm it up for a moment, please?",
+          "",
+          "/disˈkulpe | es ke la ˈsopa esˈta ˈfɾia | me la poˈðɾia kalenˈtaɾ um moˈmento poɾ faˈβoɾ/"
+        ],
+        [
+          "Perdone, creo que ha habido un error: esto no es lo que he pedido, yo pedí pescado a la plancha.",
+          "Excuse me, I think there's been a mix-up: this isn't what I ordered, I ordered grilled fish.",
+          "",
+          "/peɾˈðone | ˈkɾeo ke ˈa aˈβiðo un eˈroɾ | ˈesto no es lo ke ˈe peˈðiðo | ˈʝo peˈði pesˈkaðo a la ˈplantʃa/"
+        ],
+        [
+          "¿Nos trae la cuenta, por favor? Queremos pagar con tarjeta y a medias.",
+          "Could you bring us the bill, please? We'd like to pay by card and split it evenly.",
+          "",
+          "/nos ˈtɾae la ˈkwenta poɾ faˈβoɾ | keˈɾemos paˈɣaɾ kon taɾˈxeta i a ˈmeðjas/"
+        ],
+        [
+          "Tome cincuenta euros y quédese con el cambio: el servicio ha sido excelente.",
+          "Here's fifty euros and keep the change: the service has been excellent.",
+          "",
+          "/ˈtome θiŋˈkwenta ˈewɾos i ˈkeðese kon el ˈkambjo | el seɾˈβiθjo ˈa ˈsiðo eksθeˈlente/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Spain's Magic Softener: 'Disculpe, es que…'",
+        "body": "In Spain, a blunt complaint can sound overly harsh. Starting with <code>Disculpe / Perdone, es que…</code> ('Excuse me, it's just that…') immediately keeps the interaction friendly and ensures your server fixes the issue quickly and with a smile!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-tapas-bar.webp",
+        "caption": "Dinner at a tapas bar in Málaga: handling minor kitchen mix-ups smoothly and settling the bill.",
+        "altText": "Illustration of a Spanish bar and restaurant during evening service"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Paying in Spanish Restaurants: The Bill, Splitting & Authentic Tipping Etiquette",
+      "notes": [
+        "In Spain, servers almost never drop the bill until you ask — doing so uninvited would feel like rushing you out. When you are ready to leave, make eye contact and say: <code>Perdone, ¿nos trae la cuenta, por favor?</code> or simply <code>La cuenta, por favor</code>.",
+        "Know your splitting options: <code>pagar junto</code> (all together on one bill), <code>pagar a medias</code> (split 50/50 or evenly: <code>a partes iguales</code>), and <code>pagar por separado</code> (each person pays for their own items). In busy Málaga restaurants, splitting <code>a medias</code> or paying <code>todo junto</code> is appreciated, and nearly everywhere accepts both <code>con tarjeta</code> (card/contactless) and <code>en efectivo</code> (cash).",
+        "<strong>Tipping in Spain (<code>la propina</code>):</strong> unlike the US, tipping in Spain is <strong>NOT mandatory</strong> — service is included in menu prices. At a casual café or tapas bar, leaving small coins (€0.50–€1) is plenty. At a sit-down restaurant after great service, locals round up or leave <strong>5–10% in cash</strong> on the little saucer (<code>el platito</code>) that holds the bill, since Spanish card terminals rarely prompt for tips.",
+        "If an item on the bill looks wrong (such as extra drinks or unordered bread), address it calmly: <code>Perdone, creo que hay un error en la cuenta: nosotros solo hemos pedido dos cañas.</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Situation",
+            "Spanish (ES)",
+            "When to Use It"
+          ],
+          "rows": [
+            [
+              "Cold / overly salty dish",
+              "Está frío/a · Está muy salado/a",
+              "When a dish needs reheating or replacing"
+            ],
+            [
+              "Meat doneness",
+              "poco hecho · en su punto · muy hecho",
+              "For grilled meats (solomillo, entrecot)"
+            ],
+            [
+              "Order mix-up",
+              "No es lo que he pedido · Falta un plato",
+              "Wrong dish brought or missing item"
+            ],
+            [
+              "Payment method",
+              "con tarjeta · en efectivo",
+              "By card (contactless) or in cash"
+            ],
+            [
+              "Splitting the bill",
+              "a medias · por separado",
+              "Split evenly or pay individually"
+            ],
+            [
+              "Tipping in Spain",
+              "la propina · quédese con el cambio",
+              "Optional; typically coins or 5–10% cash"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, falta un plato: también hemos pedido unas croquetas de jamón.",
+          "Excuse me, we're missing a dish: we also ordered some ham croquettes.",
+          "",
+          "/peɾˈðone | ˈfalta um ˈplato | tamˈbjen ˈemos peˈðiðo ˈunas kɾoˈketas ðe xaˈmon/"
+        ],
+        [
+          "¿Podemos pagar con tarjeta? Nos gustaría pagar a medias, si no es molestia.",
+          "Can we pay by card? We'd like to split it evenly, if it's no trouble.",
+          "",
+          "/poˈðemos paˈɣaɾ kon taɾˈxeta | nos ɣustaˈɾia paˈɣaɾ a ˈmeðjas si no es moˈlestja/"
+        ],
+        [
+          "En España la propina no es obligatoria, pero si el servicio es bueno dejamos unas monedas.",
+          "In Spain tipping isn't obligatory, but when the service is good we leave a few coins.",
+          "",
+          "/en esˈpaɲa la pɾoˈpina no es oβliɣaˈtoɾja | ˈpeɾo si el seɾˈβiθjo es ˈbweno ðeˈxamos ˈunas moˈneðas/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Málaga Tip: 'pescaíto frito' & Checking the 'pan / servicio' Line",
+        "body": "Along the Costa del Sol (in Málaga's beachfront <code>chiringuitos</code>), you'll feast on charcoal-grilled <code>espetos de sardinas</code> and <code>pescaíto frito</code>. If a basket of bread or olives arrives unrequested, feel free to check whether it's complimentary — in Spain you may politely decline unordered <code>pan</code>!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Terms for Dish Issues & Paying the Bill",
+      "notes": [
+        "These 15 expressions let you resolve any dining hiccup gracefully and settle the bill with ease.",
+        "Watch the Castilian <code>/x/</code> in <code>tarjeta</code>, <code>/tʃ/</code> in <code>hecho</code>, and <code>/θ/</code> in <code>servicio</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "Pronunciation (IPA es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "frío / fría",
+              "cold",
+              "adjective",
+              "/ˈfɾio/",
+              "Disculpe, es que el pescado está frío."
+            ],
+            [
+              "salado / salada",
+              "salty / too salty",
+              "adjective",
+              "/saˈlaðo/",
+              "Esta salsa está muy salada para mi gusto."
+            ],
+            [
+              "poco hecho / muy hecho",
+              "rare (underdone) / well-done",
+              "adj. phrase",
+              "/ˈpoko ˈetʃo/",
+              "La carne está poco hecha, la prefiero más hecha."
+            ],
+            [
+              "en su punto",
+              "cooked just right / medium",
+              "adv. phrase",
+              "/en su ˈpunto/",
+              "Quiero el entrecot en su punto, por favor."
+            ],
+            [
+              "calentar (e→ie)",
+              "to heat up, warm up",
+              "verb (-ar)",
+              "/kalenˈtaɾ/",
+              "¿Me lo podría calentar un poco, por favor?"
+            ],
+            [
+              "cambiar",
+              "to change, swap, replace",
+              "verb (-ar)",
+              "/kamˈbjaɾ/",
+              "¿Nos puede cambiar este plato, por favor?"
+            ],
+            [
+              "el error",
+              "mistake, error",
+              "noun (m.)",
+              "/el eˈroɾ/",
+              "Perdone, creo que hay un error en la cuenta."
+            ],
+            [
+              "faltar",
+              "to be missing",
+              "verb (-ar)",
+              "/falˈtaɾ/",
+              "Disculpe, falta un plato en nuestra mesa."
+            ],
+            [
+              "la cuenta",
+              "the bill / check",
+              "noun (f.)",
+              "/la ˈkwenta/",
+              "¿Nos trae la cuenta, por favor?"
+            ],
+            [
+              "pagar con tarjeta",
+              "to pay by card",
+              "verb phrase",
+              "/paˈɣaɾ kon taɾˈxeta/",
+              "¿Se puede pagar con tarjeta aquí?"
+            ],
+            [
+              "pagar en efectivo",
+              "to pay in cash",
+              "verb phrase",
+              "/paˈɣaɾ en efekˈtiβo/",
+              "Prefiero pagar en efectivo, tengo billetes."
+            ],
+            [
+              "por separado",
+              "separately (individual bills)",
+              "adv. phrase",
+              "/poɾ sepaˈɾaðo/",
+              "¿Podemos pagar por separado, por favor?"
+            ],
+            [
+              "a medias",
+              "half-and-half / split evenly",
+              "adv. phrase",
+              "/a ˈmeðjas/",
+              "Vamos a pagar la cena a medias."
+            ],
+            [
+              "la propina",
+              "tip, gratuity",
+              "noun (f.)",
+              "/la pɾoˈpina/",
+              "Vamos a dejar dos euros de propina."
+            ],
+            [
+              "el cambio",
+              "change (money returned)",
+              "noun (m.)",
+              "/el ˈkambjo/",
+              "Muchas gracias, quédese con el cambio."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Four Handy 'estar' Adjectives for Taste & Temperature",
+        "body": "Keep this quartet handy with <code>estar</code>: <code>está frío</code> (cold), <code>está muy salado</code> (too salty), <code>está soso</code> (bland / under-seasoned), and <code>está quemado</code> (burnt). And when everything is spot-on, praise the kitchen with <code>¡Está en su punto!</code>"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Resolving an Order Mix-Up & Paying the Bill in Málaga",
+      "notes": [
+        "Dmytro and Nataliia are having dinner near the harbour in Málaga. Two small kitchen hiccups arise before they ask for the bill and split it. Notice their warm, polite Spanish phrasing."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Camarero",
+          "target": "Aquí tienen sus platos: el solomillo a la plancha y la sopa de marisco. ¡Que aproveche!",
+          "translation": "Here are your dishes: the grilled tenderloin and the seafood soup. Enjoy your meal!",
+          "note": "<code>¡Que aproveche!</code> is Spain's classic 'Enjoy your meal!'."
+        },
+        {
+          "speaker": "Nataliia",
+          "target": "Muchas gracias… Disculpe, un momento: creo que esto no es lo que he pedido. Yo he pedido la merluza al horno, no la sopa.",
+          "translation": "Thank you… Excuse me, one moment: I think this isn't what I ordered. I ordered the baked hake, not the soup.",
+          "note": "<code>Disculpe… no es lo que he pedido</code> (Pretérito Perfecto)."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "¡Uy, cuánto lo siento! Ha sido un error mío. Ahora mismo se lo cambio por la merluza.",
+          "translation": "Oh, I'm so sorry! That was my mistake. I'll swap it for the hake right away.",
+          "note": "<code>error</code> + <code>cambiar</code> — prompt, friendly fix."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Perdone, y una cosita más: es que el solomillo está bastante frío y un poco hecho de menos… Yo lo prefiero en su punto, ni muy hecho ni poco hecho.",
+          "translation": "Excuse me, and one more tiny thing: the tenderloin is rather cold and a bit underdone… I prefer it medium, neither well-done nor rare.",
+          "note": "<code>está frío</code>, <code>en su punto</code>, <code>muy hecho</code>, <code>poco hecho</code>."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Sin problema ninguno, caballero. Se lo paso un minuto por la plancha para calentarlo y dejarlo en su punto. Y además falta vuestra ensalada, ¿verdad?",
+          "translation": "No problem at all, sir. I'll sear it for a minute on the grill to warm it up and get it cooked just right. And you're still missing your salad, right?",
+          "note": "<code>calentarlo</code> + <code>falta</code> ('is missing')."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Sí, exacto, faltaba la ensalada. Muchísimas gracias por su amabilidad.",
+          "translation": "Yes, exactly, the salad was missing. Thank you so much for your kindness.",
+          "note": "Politeness always wins smiles across Spain."
+        },
+        {
+          "speaker": "Nataliia (después de cenar)",
+          "target": "Todo ha estado buenísimo al final, nada salado y perfecto. Perdone, ¿nos trae la cuenta, por favor?",
+          "translation": "Everything was delicious in the end, not salty at all and spot-on. Excuse me, could you bring us the bill, please?",
+          "note": "<code>nada salado</code> + <code>¿nos trae la cuenta, por favor?</code>"
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Aquí tienen la cuenta: son cuarenta y ocho euros en total. ¿Van a pagar juntos o por separado?",
+          "translation": "Here is the bill: forty-eight euros in total. Will you be paying together or separately?",
+          "note": "<code>juntos o por separado</code>."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "¿Podemos pagar a medias con tarjeta, veinticuatro euros cada uno? Y dejamos tres euros en efectivo de propina.",
+          "translation": "Can we split it evenly by card, twenty-four euros each? And we'll leave three euros in cash as a tip.",
+          "note": "<code>pagar a medias</code>, <code>con tarjeta</code>, <code>en efectivo</code>, <code>propina</code>."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "¡Por supuesto! Aquí tiene el datáfono. Y muchas gracias por la propina — si pagan en efectivo la próxima vez, tampoco hace falta dejar mucho, ¡con el cambio basta!",
+          "translation": "Of course! Here's the card reader. And thank you so much for the tip — if you pay in cash next time, you don't need to leave much either, the change is plenty!",
+          "note": "<code>el datáfono</code> (Spain's word for the card machine) + <code>el cambio</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Málaga & Warm Andalusian Hospitality",
+        "body": "In Andalusia — and especially Málaga — hospitality is warm and personal. When you soften a request with <code>Disculpe, es que…</code> and thank the staff warmly, they will happily reheat or replace your dish — and may even finish the meal with a complimentary glass of sweet <code>vino dulce de Málaga</code> on the house (<code>invita la casa</code>)!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "está frío",
+      "muy salado",
+      "poco hecho / muy hecho",
+      "en su punto",
+      "calentar",
+      "cambiar",
+      "hay un error",
+      "falta un plato",
+      "la cuenta",
+      "pagar con tarjeta / en efectivo",
+      "por separado / a medias",
+      "la propina / el cambio"
+    ],
+    "gaps": [
+      {
+        "prompt": "Disculpe, es que el pescado ___ frío y muy salado. (estar, 3rd sg.)",
+        "solution": "está",
+        "accepted": [
+          "está"
+        ],
+        "hint": "The current condition of a served dish uses <code>estar</code>.",
+        "explanation": "For the temperature and seasoning of a served dish, use <code>estar</code>: <code>está frío</code>."
+      },
+      {
+        "prompt": "Perdone, esto no es lo que ___ pedido: yo pedí ensalada. (haber, yo)",
+        "solution": "he",
+        "accepted": [
+          "he"
+        ],
+        "hint": "Auxiliary verb <code>haber</code> in the 1st-person singular for Pretérito Perfecto.",
+        "explanation": "<code>No es lo que he pedido</code> is the natural Pretérito Perfecto phrase for a recent order."
+      },
+      {
+        "prompt": "La carne está poco hecha; yo la prefiero en su ___.",
+        "solution": "punto",
+        "accepted": [
+          "punto"
+        ],
+        "hint": "Expression meaning 'cooked just right / medium' (<code>en su ___</code>).",
+        "explanation": "<code>En su punto</code> means cooked perfectly / medium."
+      },
+      {
+        "prompt": "Perdone, cuando pueda, ¿nos trae la ___, por favor?",
+        "solution": "cuenta",
+        "accepted": [
+          "cuenta"
+        ],
+        "hint": "Feminine noun meaning 'the bill / check'.",
+        "explanation": "<code>La cuenta, por favor</code> is the standard phrase to ask for the bill."
+      },
+      {
+        "prompt": "No queremos dividir cada plato: preferimos pagar a ___ con tarjeta.",
+        "solution": "medias",
+        "accepted": [
+          "medias"
+        ],
+        "hint": "Splitting the bill 50/50 or evenly: <code>pagar a ___</code>.",
+        "explanation": "<code>Pagar a medias</code> means splitting the bill evenly (as opposed to <code>por separado</code>)."
+      },
+      {
+        "prompt": "Disculpe, ___ un plato en nuestra mesa: también pedimos patatas bravas. (faltar)",
+        "solution": "falta",
+        "accepted": [
+          "falta"
+        ],
+        "hint": "3rd-person singular of <code>faltar</code> ('to be missing').",
+        "explanation": "<code>Falta un plato</code> ('a dish is missing') is a polite reminder about an unserved item."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Excuse me, the soup is cold. Could you warm it up for me?",
+        "solution": "Disculpe, es que la sopa está fría. ¿Me la podría calentar?",
+        "accepted": [
+          "Disculpe, es que la sopa está fría. ¿Me la podría calentar?",
+          "Perdone, es que la sopa está fría. ¿Me la podría calentar?",
+          "Disculpe, es que la sopa está fría. ¿La podría calentar?"
+        ],
+        "hint": "<code>Disculpe, es que la sopa está fría. ¿Me la podría calentar?</code>",
+        "explanation": "Softener <code>Disculpe, es que…</code> + <code>está fría</code> + polite <code>¿Me la podría calentar?</code>"
+      },
+      {
+        "prompt": "Excuse me, this is not what I ordered. Can you swap this dish for me?",
+        "solution": "Perdone, esto no es lo que he pedido. ¿Me puede cambiar este plato?",
+        "accepted": [
+          "Perdone, esto no es lo que he pedido. ¿Me puede cambiar este plato?",
+          "Disculpe, esto no es lo que he pedido. ¿Me puede cambiar este plato?",
+          "Perdone, esto no es lo que he pedido. ¿Puede cambiar este plato?"
+        ],
+        "hint": "<code>Perdone, esto no es lo que he pedido. ¿Me puede cambiar este plato?</code>",
+        "explanation": "Uses Pretérito Perfecto (<code>he pedido</code>) + <code>cambiar</code> for a polite exchange."
+      },
+      {
+        "prompt": "The meat is very well-done and the sauce is very salty.",
+        "solution": "La carne está muy hecha y la salsa está muy salada.",
+        "accepted": [
+          "La carne está muy hecha y la salsa está muy salada."
+        ],
+        "hint": "<code>La carne está muy hecha y la salsa está muy salada.</code>",
+        "explanation": "Both adjectives agree in feminine singular with <code>la carne</code> and <code>la salsa</code> after <code>estar</code>."
+      },
+      {
+        "prompt": "The bill, please! Can we pay separately by card?",
+        "solution": "¡La cuenta, por favor! ¿Podemos pagar por separado con tarjeta?",
+        "accepted": [
+          "¡La cuenta, por favor! ¿Podemos pagar por separado con tarjeta?",
+          "La cuenta, por favor. ¿Podemos pagar por separado con tarjeta?"
+        ],
+        "hint": "<code>La cuenta, por favor. ¿Podemos pagar por separado con tarjeta?</code>",
+        "explanation": "Combines <code>la cuenta</code>, <code>por separado</code>, and <code>con tarjeta</code>."
+      },
+      {
+        "prompt": "I think there is a mistake on the bill: we are paying in cash and splitting evenly.",
+        "solution": "Creo que hay un error en la cuenta: pagamos en efectivo y a medias.",
+        "accepted": [
+          "Creo que hay un error en la cuenta: pagamos en efectivo y a medias.",
+          "Creo que hay un error en la cuenta; pagamos en efectivo y a medias."
+        ],
+        "hint": "<code>Creo que hay un error en la cuenta: pagamos en efectivo y a medias.</code>",
+        "explanation": "<code>Hay un error en la cuenta</code> is calm and polite; <code>en efectivo</code> means in cash."
+      },
+      {
+        "prompt": "Keep the change as a tip, thank you for the service!",
+        "solution": "Quédese con el cambio de propina, ¡gracias por el servicio!",
+        "accepted": [
+          "Quédese con el cambio de propina, ¡gracias por el servicio!",
+          "Quédese con el cambio como propina, ¡gracias por el servicio!",
+          "Quédate con el cambio de propina, ¡gracias por el servicio!"
+        ],
+        "hint": "<code>Quédese con el cambio de propina, ¡gracias por el servicio!</code>",
+        "explanation": "<code>Quédese con el cambio</code> is the classic way to leave a modest cash tip in Spain."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Handling Dish Issues Politely",
+      "items": [
+        {
+          "term": "Disculpe, es que está frío / salado",
+          "meaning": "Excuse me, it's cold / too salty"
+        },
+        {
+          "term": "poco hecho · en su punto · muy hecho",
+          "meaning": "rare · medium · well-done"
+        },
+        {
+          "term": "No es lo que he pedido",
+          "meaning": "This isn't what I ordered"
+        },
+        {
+          "term": "Falta un plato",
+          "meaning": "A dish is missing"
+        },
+        {
+          "term": "¿Me lo podría calentar / cambiar?",
+          "meaning": "Could you heat it up / swap it for me?"
+        },
+        {
+          "term": "Creo que hay un error en la cuenta",
+          "meaning": "I think there's a mistake on the bill"
+        }
+      ]
+    },
+    {
+      "title": "Paying the Bill & Tipping in Spain",
+      "items": [
+        {
+          "term": "La cuenta, por favor",
+          "meaning": "The bill, please"
+        },
+        {
+          "term": "pagar con tarjeta",
+          "meaning": "to pay by card"
+        },
+        {
+          "term": "pagar en efectivo",
+          "meaning": "to pay in cash"
+        },
+        {
+          "term": "pagar por separado",
+          "meaning": "to pay separately"
+        },
+        {
+          "term": "pagar a medias",
+          "meaning": "to split the bill evenly / 50-50"
+        },
+        {
+          "term": "la propina · quédese con el cambio",
+          "meaning": "tip · keep the change"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "How do you politely tell a waiter that you were brought the wrong dish?",
+      "options": [
+        "Perdone, esto no es lo que he pedido.",
+        "Esto es muy malo y no pago.",
+        "No quiero la carta hoy.",
+        "Falta el cambio de la sopa."
+      ],
+      "answer": 0,
+      "why": "<code>Perdone, esto no es lo que he pedido</code> is polite, calm, and natural using Pretérito Perfecto."
+    },
+    {
+      "prompt": "What does 'en su punto' mean when ordering steak or grilled meat?",
+      "options": [
+        "Raw and cold",
+        "Cooked just right / medium",
+        "Overcooked and dry",
+        "Served with no side dish"
+      ],
+      "answer": 1,
+      "why": "Spain's doneness scale is <code>poco hecho</code> (rare), <code>en su punto</code> (medium / just right), and <code>muy hecho</code> (well-done)."
+    },
+    {
+      "prompt": "What is the difference between 'pagar a medias' and 'pagar por separado'?",
+      "options": [
+        "There is no difference.",
+        "A medias means paying in cash, while por separado means paying by card only.",
+        "A medias means splitting the total evenly (50/50), while por separado means each person pays for their own items.",
+        "A medias means leaving no tip."
+      ],
+      "answer": 2,
+      "why": "<code>Pagar a medias</code> splits the total evenly, whereas <code>por separado</code> separates individual orders."
+    },
+    {
+      "prompt": "Which statement about tipping ('la propina') in Spain is TRUE?",
+      "options": [
+        "A 20% tip is legally mandatory in Spain.",
+        "Tipping is illegal in Spanish restaurants.",
+        "Tipping is optional; for good service, locals round up or leave 5–10% in cash.",
+        "Tips are only left at breakfast."
+      ],
+      "answer": 2,
+      "why": "Service is included in Spanish menu prices, so <code>la propina</code> is voluntary — typically rounding up or leaving 5–10% in cash for great service."
+    },
+    {
+      "prompt": "Choose the grammatically CORRECT sentence describing a dish's temperature:",
+      "options": [
+        "La sopa es frío.",
+        "La sopa está fría.",
+        "La sopa está frío.",
+        "La sopa tiene fría."
+      ],
+      "answer": 1,
+      "why": "A dish's condition takes <code>estar</code>, and the adjective agrees with feminine singular <code>la sopa</code>: <code>está fría</code>."
+    },
+    {
+      "prompt": "How do you politely ask a server to warm up a cold dish?",
+      "options": [
+        "¿Me lo podría calentar un poco, por favor?",
+        "¿Me lo podría pagar en efectivo?",
+        "¿Me lo podría reservar en la terraza?",
+        "¿Me lo podría comer por separado?"
+      ],
+      "answer": 0,
+      "why": "<code>¿Me lo podría calentar un poco, por favor?</code> is a courteous, natural request to reheat a dish."
+    }
+  ],
+  "mission": {
+    "title": "Handling a Kitchen Mix-Up & Paying in Málaga",
+    "prompt": "<p>Write a realistic restaurant dialogue set in Málaga (7–9 lines) between two diners and a waiter:</p><ol><li><strong>Polite feedback:</strong> report two dish issues using <code>Disculpe, es que…</code> (include <code>está frío / muy salado / poco hecho / muy hecho / no es lo que he pedido / falta un plato</code>) and ask to <code>calentar</code> or <code>cambiar</code>.</li><li><strong>Asking for the bill:</strong> wrap up dinner with <code>¿Nos trae la cuenta, por favor?</code> and check (or compliment) the service.</li><li><strong>Paying & tipping in Spain:</strong> include payment method (<code>con tarjeta / en efectivo</code>), splitting (<code>a medias / por separado</code>), and a realistic Spanish <code>propina</code> (<code>quédese con el cambio</code>).</li></ol>",
+    "criteria": [
+      "Uses the polite softener 'Disculpe / Perdone, es que…' and 'estar' with accurate gender agreement.",
+      "Includes Pretérito Perfecto ('no es lo que he pedido') and a polite fix request ('¿Me lo podría calentar / cambiar?').",
+      "Uses dish-condition vocabulary ('poco hecho / en su punto / muy hecho / frío / salado').",
+      "Handles payment ('la cuenta, con tarjeta / en efectivo, a medias / por separado') and an authentic Spanish 'propina'."
+    ]
+  }
+}

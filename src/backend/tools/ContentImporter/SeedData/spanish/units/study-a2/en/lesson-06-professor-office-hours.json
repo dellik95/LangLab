@@ -1,0 +1,655 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Visit a professor during office hours (<code>la tutoría</code>): book an appointment (<code>pedir cita</code>), politely ask for feedback (<code>¿Cómo puedo mejorar?</code>), and discuss a term paper (<code>el trabajo de fin de curso</code>).",
+    "Use <code>costar</code> accurately to explain academic difficulties (<code>Me cuesta entender…</code>, <code>Me cuestan los textos académicos</code>).",
+    "Use indirect object pronouns (<code>me / le / nos</code>) with feedback verbs: <code>recomendar, aconsejar, corregir, ayudar</code>.",
+    "Speak confidently with office-hours vocabulary: <code>tutoría, despacho, borrador, bibliografía, estructura, fuente, comentario, consejo</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Explaining Difficulties with 'costar' (o → ue) & Asking for Feedback",
+      "notes": [
+        "To explain politely and clearly what you find challenging in a course, Spanish uses the verb <code>costar</code> ('to be hard for someone / take effort'). It works just like <code>gustar</code> and has an <code>o → ue</code> stem change!",
+        "<strong>Singular noun or infinitive → <code>cuesta</code>:</strong> <code>Me <strong>cuesta</strong> entender la teoría</code> ('I find it hard to understand the theory'), <code>Me <strong>cuesta</strong> organizar la estructura del trabajo</code>.",
+        "<strong>Plural noun → <code>cuestan</code>:</strong> <code>Me <strong>cuestan</strong> las fuentes en español antiguo</code> ('Sources in Old Spanish are hard for me'), <code>¿Qué temas te <strong>cuestan</strong> más?</code>",
+        "To ask for constructive feedback, pair <code>¿Cómo puedo mejorar…?</code>, <code>¿Qué me recomienda…?</code> (<code>recomendar</code>, <code>e → ie</code>), and <code>¿Podría corregir mi borrador?</code> (<code>corregir</code>, <code>e → i</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Structure",
+            "Grammar Pattern",
+            "Office-Hours Example (ES)",
+            "Meaning (EN)"
+          ],
+          "rows": [
+            [
+              "costar + infinitive",
+              "me / te / le cuesta + inf.",
+              "Me cuesta redactar la introducción.",
+              "I find it hard to write the introduction."
+            ],
+            [
+              "costar + singular",
+              "me cuesta + noun (sg.)",
+              "Me cuesta mucho la bibliografía.",
+              "The bibliography is really hard for me."
+            ],
+            [
+              "costar + plural",
+              "me cuestan + noun (pl.)",
+              "Me cuestan los comentarios teóricos.",
+              "Theoretical commentaries are hard for me."
+            ],
+            [
+              "recomendar (e → ie)",
+              "¿Qué me recomienda…?",
+              "¿Qué fuentes me recomienda leer?",
+              "Which sources do you recommend I read?"
+            ],
+            [
+              "poder mejorar",
+              "¿Cómo puedo mejorar…?",
+              "¿Cómo puedo mejorar este borrador?",
+              "How can I improve this draft?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me cuesta bastante entender cómo citar las fuentes en la bibliografía.",
+          "I find it quite hard to understand how to cite sources in the bibliography.",
+          "",
+          "/me ˈkwesta βasˈtante entenˈdeɾ ˈkomo θiˈtaɾ las ˈfwentes en la βiβljoɣɾaˈfia/"
+        ],
+        [
+          "¿Cómo puedo mejorar la estructura de mi trabajo de fin de curso?",
+          "How can I improve the structure of my term paper?",
+          "",
+          "/ˈkomo ˈpweðo mexoˈɾaɾ la estɾukˈtuɾa ðe mi tɾaˈβaxo ðe ˈfin de ˈkuɾso/"
+        ],
+        [
+          "Le he traído el primer borrador; ¿podría darme algún consejo?",
+          "I've brought you the first draft; could you give me some advice?",
+          "",
+          "/le ˈe tɾaˈiðo el pɾiˈmeɾ βoraˈðoɾ poˈðɾia ˈðaɾme alˈɣun konˈsexo/"
+        ],
+        [
+          "A muchos estudiantes les cuestan los textos largos al principio del curso.",
+          "Many students struggle with long texts at the start of the course.",
+          "",
+          "/a ˈmutʃos estuˈðjantes les ˈkwestan los ˈtekstos ˈlaɾɣos al pɾinˈθipjo ðel ˈkuɾso/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "'Me cuesta' vs. Literal 'Es difícil para mí'",
+        "body": "Saying <code>Me cuesta entender esto</code> sounds much more idiomatic than translating word-for-word as <code>Es difícil para mí entender esto</code>. Also remember plural <code>cuestan</code>: <code>Me <strong>cuestan</strong> los ejercicios</code> (NOT 'me cuesta los ejercicios'!)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "University of Barcelona: visiting a professor's office during tutoría to discuss a term paper draft.",
+        "altText": "Illustration for professor office hours in Barcelona"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "How 'la tutoría' Works at a Spanish University",
+      "notes": [
+        "Every professor in Spain posts an official <code>horario de atención</code> (or <code>horario de tutorías</code>)—typically 4 to 6 hours per week when students can stop by their office (<code>el despacho</code>) or meet online to discuss assignments, grades, or papers.",
+        "Even when hours are listed publicly, it is polite to <code>pedir cita por correo</code> ('book an appointment by email') ahead of time and mention your topic: <code>Quisiera pedir cita para una tutoría sobre el trabajo de fin de curso</code>.",
+        "Arrive prepared with <code>el borrador</code> (your draft) or specific questions. Spanish professors gladly leave <code>comentarios</code> (feedback notes), recommend <code>fuentes</code> (sources) for <code>la bibliografía</code>, and help refine <code>la estructura</code> of your essay.",
+        "In Barcelona (<code>Universitat de Barcelona</code> — UB, <code>Universitat Pompeu Fabra</code> — UPF), you will hear Catalan alongside Spanish on campus, while Spanish-taught courses hold <code>tutorías</code> in Spanish."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Office-Hours Step",
+            "Useful Phrase (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Booking a slot",
+              "¿Puedo pedir cita en su horario de atención?",
+              "May I book an appointment during your office hours?"
+            ],
+            [
+              "Knocking at the door",
+              "Buenas tardes, profesor, ¿se puede? Tengo tutoría a las cuatro.",
+              "Good afternoon, professor, may I come in? I have office hours at four."
+            ],
+            [
+              "Explaining a hurdle",
+              "Me cuesta encontrar fuentes fiables para este apartado.",
+              "I'm having trouble finding reliable sources for this section."
+            ],
+            [
+              "Asking for feedback",
+              "¿Cómo puedo mejorar la estructura de mi borrador?",
+              "How can I improve the structure of my draft?"
+            ],
+            [
+              "Thanking & wrapping up",
+              "Muchas gracias por sus consejos y comentarios.",
+              "Thank you very much for your advice and feedback."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Se puede? Tenía cita de tutoría con usted a las once y media.",
+          "May I come in? I had an office-hours appointment with you at 11:30.",
+          "",
+          "/se ˈpweðe teˈnia ˈθita ðe tutoˈɾia kon usˈteð a las ˈonθe i ˈmeðja/"
+        ],
+        [
+          "He revisado tus comentarios y ya he corregido los errores del primer borrador.",
+          "I've reviewed your comments and already corrected the mistakes in the first draft.",
+          "",
+          "/ˈe reβiˈsaðo tus komenˈtaɾjos i ˈʝa ˈe koreˈxiðo los eˈroɾes del pɾiˈmeɾ βoraˈðoɾ/"
+        ],
+        [
+          "Su consejo sobre la bibliografía me ha ayudado muchísimo.",
+          "Your advice about the bibliography has helped me so much.",
+          "",
+          "/su konˈsexo ˈsoβɾe la βiβljoɣɾaˈfia me ˈa aʝuˈðaðo muˈtʃisimo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "The Magic Doorway Phrase: '¿Se puede?'",
+        "body": "When knocking on a professor's open or ajar office door (<code>el despacho</code>), everyone in Spain says <code>¿Se puede?</code> ('May I come in?'). Short, natural, and perfectly polite!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Words for Professor Office Hours (tutoría)",
+      "notes": [
+        "Learn these 15 academic words and expressions so you can discuss a paper draft and request feedback smoothly.",
+        "Pay attention to stem changes: <code>costar</code> (<code>o → ue</code>: <code>cuesta</code>), <code>recomendar</code> (<code>e → ie</code>: <code>recomienda</code>), and <code>corregir</code> (<code>e → i</code>: <code>corrige</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la tutoría",
+              "office hours, one-on-one tutorial",
+              "noun (f.)",
+              "/la tutoˈɾia/",
+              "Tengo tutoría con la profesora el martes."
+            ],
+            [
+              "el despacho",
+              "professor's office",
+              "noun (m.)",
+              "/el desˈpatʃo/",
+              "El despacho del profesor está en la tercera planta."
+            ],
+            [
+              "pedir cita",
+              "to book an appointment",
+              "verb phrase",
+              "/peˈðiɾ ˈθita/",
+              "Tienes que pedir cita antes de ir a tutoría."
+            ],
+            [
+              "mejorar",
+              "to improve",
+              "verb (-ar)",
+              "/mexoˈɾaɾ/",
+              "¿Cómo puedo mejorar mi redacción académica?"
+            ],
+            [
+              "costar",
+              "to be hard / take effort (o → ue)",
+              "verb (-ar)",
+              "/kosˈtaɾ/",
+              "Me cuesta resumir artículos muy técnicos."
+            ],
+            [
+              "el trabajo de fin de curso",
+              "term paper, final course paper",
+              "noun (m.)",
+              "/el tɾaˈβaxo ðe ˈfin de ˈkuɾso/",
+              "Estoy preparando el trabajo de fin de curso."
+            ],
+            [
+              "el borrador",
+              "draft",
+              "noun (m.)",
+              "/el βoraˈðoɾ/",
+              "Le envío el primer borrador para su revisión."
+            ],
+            [
+              "la bibliografía",
+              "bibliography, reference list",
+              "noun (f.)",
+              "/la βiβljoɣɾaˈfia/",
+              "Todavía tengo que completar la bibliografía."
+            ],
+            [
+              "corregir",
+              "to correct, mark/grade (e → i)",
+              "verb (-ir)",
+              "/koreˈxiɾ/",
+              "La profesora corrige los trabajos con detalle."
+            ],
+            [
+              "el comentario",
+              "comment, feedback note",
+              "noun (m.)",
+              "/el komenˈtaɾjo/",
+              "Gracias por sus comentarios en el texto."
+            ],
+            [
+              "el consejo",
+              "piece of advice",
+              "noun (m.)",
+              "/el konˈsexo/",
+              "¿Podría darme un consejo sobre el tema?"
+            ],
+            [
+              "recomendar",
+              "to recommend (e → ie)",
+              "verb (-ar)",
+              "/rekomenˈdaɾ/",
+              "¿Qué libro me recomienda para este capítulo?"
+            ],
+            [
+              "la estructura",
+              "structure (of a paper/essay)",
+              "noun (f.)",
+              "/la estɾukˈtuɾa/",
+              "La estructura del ensayo es muy clara."
+            ],
+            [
+              "la fuente",
+              "source (academic reference)",
+              "noun (f.)",
+              "/la ˈfwente/",
+              "Debes usar fuentes académicas recientes."
+            ],
+            [
+              "el horario de atención",
+              "office hours schedule",
+              "noun (m.)",
+              "/el oˈɾaɾjo ðe atenˈθjon/",
+              "Mi horario de atención es los jueves de diez a doce."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Vocabulary Tip: 'el despacho' vs. 'la oficina'",
+        "body": "A professor's private office at a Spanish university is <code>el despacho</code> (whereas <code>la oficina</code> is usually an administrative or company office). And in academic writing, <code>la fuente</code> means an information source—not just a fountain!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Visiting Office Hours (tutoría) at the University of Barcelona",
+      "notes": [
+        "Dmytro has booked a <code>tutoría</code> with Professor Serrano at the <code>Universitat de Barcelona</code> to review the draft of his term paper and ask how to improve it."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dmytro",
+          "target": "Buenas tardes, profesor Serrano, ¿se puede? Pedí cita para una tutoría en su horario de atención.",
+          "translation": "Good afternoon, Professor Serrano, may I come in? I booked an office-hours appointment during your office hours.",
+          "note": "<code>¿se puede?</code> + <code>pedir cita</code> + <code>la tutoría</code> + <code>horario de atención</code>."
+        },
+        {
+          "speaker": "Profesor Serrano",
+          "target": "¡Adelante, Dmytro, pasa al despacho y siéntate! ¿Cómo va tu trabajo de fin de curso?",
+          "translation": "Come on in, Dmytro, step into the office and have a seat! How is your term paper going?",
+          "note": "<code>el despacho</code> + <code>el trabajo de fin de curso</code>. Professors in Spain often address students with friendly <code>tú</code>."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Gracias. He traído el primer borrador, pero me cuesta organizar bien la estructura del segundo apartado.",
+          "translation": "Thank you. I've brought the first draft, but I'm finding it hard to organize the structure of the second section.",
+          "note": "<code>el borrador</code> + <code>me cuesta organizar</code> + <code>la estructura</code>."
+        },
+        {
+          "speaker": "Profesor Serrano",
+          "target": "A ver, déjame mirar… Tu idea principal es muy buena, pero la introducción es un poco larga.",
+          "translation": "Let's see, let me take a look… Your main idea is very strong, though the introduction is a bit long.",
+          "note": "Constructive academic feedback."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "¿Cómo puedo mejorar esa parte? También me cuestan un poco las fuentes de la bibliografía.",
+          "translation": "How can I improve that section? I also struggle a bit with the sources for the bibliography.",
+          "note": "<code>¿Cómo puedo mejorar…?</code> + <code>me cuestan las fuentes</code> (plural!) + <code>la bibliografía</code>."
+        },
+        {
+          "speaker": "Profesor Serrano",
+          "target": "Te recomiendo resumir la introducción en una página y añadir dos artículos recientes como fuente.",
+          "translation": "I recommend summarizing the introduction to one page and adding two recent articles as sources.",
+          "note": "<code>Te recomiendo</code> (<code>e → ie</code>) + <code>fuente</code>."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Perfecto, tomo nota. ¿Podría enviarme sus comentarios o corregir el segundo borrador la próxima semana?",
+          "translation": "Perfect, I'm taking notes. Could you send me your comments or check the second draft next week?",
+          "note": "<code>el comentario</code> + <code>corregir</code> with polite <code>Condicional</code>."
+        },
+        {
+          "speaker": "Profesor Serrano",
+          "target": "¡Claro que sí! Envíamelo antes del miércoles y te doy un último consejo antes de la entrega.",
+          "translation": "Of course! Send it to me before Wednesday and I'll give you one final tip before submission.",
+          "note": "<code>el consejo</code> + supportive academic tone."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Muchísimas gracias, profesor. Sus consejos me ayudan mucho. ¡Hasta el miércoles!",
+          "translation": "Thank you so much, professor. Your advice really helps me. See you Wednesday!",
+          "note": "Polite sign-off after office hours."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "The Historic University of Barcelona & Open 'Tutorías'",
+        "body": "The <code>Edifici Històric</code> of the <code>Universitat de Barcelona</code> on Plaça Universitat is famous for its peaceful garden courtyards (<code>claustros</code>). At Spanish universities, attending <code>tutoría</code> is never seen as weakness—it signals an engaged student whom professors genuinely appreciate!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la tutoría",
+      "el despacho",
+      "pedir cita",
+      "¿Cómo puedo mejorar?",
+      "me cuesta entender",
+      "el trabajo de fin de curso",
+      "el borrador",
+      "la bibliografía",
+      "corregir",
+      "el comentario",
+      "el consejo",
+      "la estructura"
+    ],
+    "gaps": [
+      {
+        "prompt": "Profesor, me ___ mucho entender la diferencia entre estos dos autores. (costar)",
+        "solution": "cuesta",
+        "accepted": [
+          "cuesta"
+        ],
+        "hint": "<code>costar</code> is followed by an infinitive (<code>entender</code>), so use 3rd-person singular with <code>o → ue</code>.",
+        "explanation": "Before an infinitive, always use singular: <code>me cuesta entender</code>."
+      },
+      {
+        "prompt": "Al principio del semestre me ___ bastante los artículos académicos largos. (costar)",
+        "solution": "cuestan",
+        "accepted": [
+          "cuestan"
+        ],
+        "hint": "The subject <code>los artículos académicos</code> is plural!",
+        "explanation": "Before a plural noun, use <code>cuestan</code>: <code>me cuestan los artículos</code>."
+      },
+      {
+        "prompt": "¿Qué fuentes me ___ usted para completar la bibliografía? (recomendar, usted)",
+        "solution": "recomienda",
+        "accepted": [
+          "recomienda"
+        ],
+        "hint": "<code>recomendar</code> has an <code>e → ie</code> stem change; 3rd-person singular (<code>usted</code>).",
+        "explanation": "<code>usted recomienda</code> = 'you (formal) recommend'."
+      },
+      {
+        "prompt": "Quisiera ___ cita para una tutoría en su horario de atención. (book an appointment)",
+        "solution": "pedir",
+        "accepted": [
+          "pedir"
+        ],
+        "hint": "Fixed expression: 'to book an appointment' = <code>___ cita</code>.",
+        "explanation": "<code>pedir cita</code> means to schedule an appointment or office-hours slot."
+      },
+      {
+        "prompt": "¿Cómo puedo ___ la estructura de mi trabajo de fin de curso? (improve)",
+        "solution": "mejorar",
+        "accepted": [
+          "mejorar"
+        ],
+        "hint": "Infinitive verb meaning 'to improve'.",
+        "explanation": "<code>¿Cómo puedo mejorar…?</code> is the essential phrase for requesting feedback."
+      },
+      {
+        "prompt": "La profesora va a ___ nuestro primer borrador y escribir sus comentarios. (correct / check)",
+        "solution": "corregir",
+        "accepted": [
+          "corregir"
+        ],
+        "hint": "Infinitive verb meaning 'to correct / mark'.",
+        "explanation": "<code>corregir un borrador / un examen</code> means to review and correct a draft or exam."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I find it hard to understand this section of the textbook.",
+        "solution": "Me cuesta entender este apartado del manual.",
+        "accepted": [
+          "Me cuesta entender este apartado del manual.",
+          "Me cuesta entender esta parte del manual."
+        ],
+        "hint": "<code>Me cuesta entender</code> + <code>este apartado del manual</code>.",
+        "explanation": "<code>Me cuesta + infinitive</code> is the most idiomatic way to express difficulty."
+      },
+      {
+        "prompt": "How can I improve my term paper?",
+        "solution": "¿Cómo puedo mejorar mi trabajo de fin de curso?",
+        "accepted": [
+          "¿Cómo puedo mejorar mi trabajo de fin de curso?"
+        ],
+        "hint": "<code>¿Cómo puedo mejorar</code> + <code>mi trabajo de fin de curso?</code>",
+        "explanation": "<code>trabajo de fin de curso</code> = final course/term paper."
+      },
+      {
+        "prompt": "I want to book an appointment for office hours during your schedule.",
+        "solution": "Quiero pedir cita para una tutoría en su horario de atención.",
+        "accepted": [
+          "Quiero pedir cita para una tutoría en su horario de atención.",
+          "Quisiera pedir cita para una tutoría en su horario de atención."
+        ],
+        "hint": "<code>Quiero pedir cita para una tutoría</code> + <code>en su horario de atención</code>.",
+        "explanation": "<code>pedir cita</code> + <code>la tutoría</code> + <code>el horario de atención</code>."
+      },
+      {
+        "prompt": "The professor's office is on the second floor.",
+        "solution": "El despacho del profesor está en la segunda planta.",
+        "accepted": [
+          "El despacho del profesor está en la segunda planta.",
+          "El despacho del profesor está en el segundo piso."
+        ],
+        "hint": "<code>El despacho del profesor</code> + <code>está en la segunda planta</code>.",
+        "explanation": "In Spain, a professor's office is <code>el despacho</code> and floor is typically <code>la planta</code>."
+      },
+      {
+        "prompt": "Could you (usted) recommend reliable sources for the bibliography to me?",
+        "solution": "¿Podría recomendarme fuentes fiables para la bibliografía?",
+        "accepted": [
+          "¿Podría recomendarme fuentes fiables para la bibliografía?",
+          "¿Me podría recomendar fuentes fiables para la bibliografía?"
+        ],
+        "hint": "<code>¿Podría recomendarme</code> + <code>fuentes fiables para la bibliografía?</code>",
+        "explanation": "<code>recomendar</code> + <code>fuentes</code> + <code>la bibliografía</code>."
+      },
+      {
+        "prompt": "Thank you for your comments and advice on my draft.",
+        "solution": "Gracias por sus comentarios y consejos sobre mi borrador.",
+        "accepted": [
+          "Gracias por sus comentarios y consejos sobre mi borrador.",
+          "Muchas gracias por sus comentarios y consejos sobre mi borrador."
+        ],
+        "hint": "<code>Gracias por sus comentarios y consejos</code> + <code>sobre mi borrador</code>.",
+        "explanation": "<code>el comentario</code>, <code>el consejo</code>, and <code>el borrador</code> are core office-hours vocabulary."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Office-Hours Formulas (tutoría)",
+      "items": [
+        {
+          "term": "¿Se puede? Tengo cita de tutoría.",
+          "meaning": "May I come in? I have an office-hours appointment."
+        },
+        {
+          "term": "Me cuesta + infinitive / singular noun",
+          "meaning": "I find it hard to… / … is hard for me"
+        },
+        {
+          "term": "Me cuestan + plural noun",
+          "meaning": "… (plural) are hard for me"
+        },
+        {
+          "term": "¿Cómo puedo mejorar…?",
+          "meaning": "How can I improve…?"
+        },
+        {
+          "term": "¿Qué me recomienda para…?",
+          "meaning": "What do you recommend for…?"
+        },
+        {
+          "term": "pedir cita · el horario de atención",
+          "meaning": "to book an appointment · office hours schedule"
+        }
+      ]
+    },
+    {
+      "title": "Term Papers & Feedback",
+      "items": [
+        {
+          "term": "el despacho · la tutoría",
+          "meaning": "professor's office · office hours"
+        },
+        {
+          "term": "el trabajo de fin de curso",
+          "meaning": "term paper, final course paper"
+        },
+        {
+          "term": "el borrador · la estructura",
+          "meaning": "draft · structure"
+        },
+        {
+          "term": "la bibliografía · la fuente",
+          "meaning": "bibliography · academic source"
+        },
+        {
+          "term": "corregir · mejorar",
+          "meaning": "to correct/mark · to improve"
+        },
+        {
+          "term": "el comentario · el consejo",
+          "meaning": "comment/feedback · piece of advice"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the grammatically correct sentence with 'costar':",
+      "options": [
+        "Yo cuesto entender este tema.",
+        "Me cuesta entender este tema.",
+        "Me cuestan entender este tema.",
+        "Me costa entender este tema."
+      ],
+      "answer": 1,
+      "why": "<code>costar</code> works like <code>gustar</code> with an <code>o → ue</code> change; before an infinitive, always use singular: <code>Me cuesta entender</code>."
+    },
+    {
+      "prompt": "Which sentence has the right plural agreement with 'costar'?",
+      "options": [
+        "Me cuesta las fuentes históricas.",
+        "Me cuestan las fuentes históricas.",
+        "Me cuesto las fuentes históricas.",
+        "Me costan las fuentes históricas."
+      ],
+      "answer": 1,
+      "why": "The subject <code>las fuentes históricas</code> is plural, so the verb must be <code>cuestan</code>."
+    },
+    {
+      "prompt": "What is a professor's office called at a Spanish university?",
+      "options": [
+        "el borrador",
+        "el despacho",
+        "el consejo",
+        "la fuente"
+      ],
+      "answer": 1,
+      "why": "<code>el despacho</code> is the standard word for a professor's office in Spain."
+    },
+    {
+      "prompt": "What does «pedir cita» mean in a university setting?",
+      "options": [
+        "To include a quote in a paper",
+        "To book an appointment / office-hours slot",
+        "To submit a final paper",
+        "To fix mistakes in a text"
+      ],
+      "answer": 1,
+      "why": "<code>pedir cita</code> means 'to book an appointment' (e.g., <code>pedir cita para una tutoría</code>)."
+    },
+    {
+      "prompt": "Select the correct formal 'usted' form of 'recomendar':",
+      "options": [
+        "¿Qué libro me recomenda usted?",
+        "¿Qué libro me recomiendas usted?",
+        "¿Qué libro me recomienda usted?",
+        "¿Qué libro me recomende usted?"
+      ],
+      "answer": 2,
+      "why": "<code>recomendar</code> changes <code>e → ie</code>; for <code>usted</code> (3rd sg.) the form is <code>recomienda</code>."
+    },
+    {
+      "prompt": "What is the most natural thing to say when knocking on a professor's office door?",
+      "options": [
+        "¿Se puede?",
+        "¿Se cuesta?",
+        "¿Se corrige?",
+        "¿Se mejora?"
+      ],
+      "answer": 0,
+      "why": "<code>¿Se puede?</code> is the natural, polite Spanish expression for 'May I come in?'."
+    }
+  ],
+  "mission": {
+    "title": "Visiting a Professor's Office Hours in Barcelona",
+    "prompt": "<p>Imagine you are visiting your professor's <code>despacho</code> at the University of Barcelona to discuss the draft of your term paper. Write 6–7 sentences in polite <code>usted</code>:</p><ol><li><strong>Greeting & purpose (2 sentences):</strong> greet the professor (<code>¿Se puede?</code>) and mention that you booked (<code>pedir cita</code>) a <code>tutoría</code> about your <code>trabajo de fin de curso</code>.</li><li><strong>Explaining difficulties (2 sentences):</strong> use both <code>Me cuesta + infinitive</code> and <code>Me cuestan + plural noun</code> (e.g., regarding <code>la estructura</code> or <code>las fuentes</code>).</li><li><strong>Requesting advice & thanking (2–3 sentences):</strong> ask <code>¿Cómo puedo mejorar mi borrador?</code>, ask for bibliography suggestions (<code>¿Qué me recomienda…?</code>), and thank the professor for their <code>comentarios</code> and <code>consejos</code>.</li></ol>",
+    "criteria": [
+      "Correctly uses both forms of 'costar' (me cuesta + infinitive/singular and me cuestan + plural).",
+      "Includes '¿Cómo puedo mejorar…?' and a form of 'recomendar' or 'corregir'.",
+      "Uses at least 6 lesson terms (tutoría, despacho, pedir cita, trabajo de fin de curso, borrador, bibliografía, estructura, fuente, comentario, consejo).",
+      "Maintains a polite academic 'usted' tone throughout."
+    ]
+  }
+}

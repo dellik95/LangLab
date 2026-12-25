@@ -1,0 +1,660 @@
+{
+  "place": "Toledo, España",
+  "heroImage": "/images/cities/toledo.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Buy AVE and Renfe train tickets in Spain: <code>un billete de ida y vuelta</code> (round trip) and <code>solo ida</code> (one way).",
+    "Use <code>salir de</code> (to depart from) and <code>llegar a</code> (to arrive at) accurately in the present tense, and ask about times and platforms (<code>¿De qué andén sale el tren?</code>).",
+    "Choose your train seat (<code>asiento de ventanilla</code> vs. <code>de pasillo</code>) and check whether a train is non-stop (<code>directo</code>).",
+    "Navigate Spanish metro lines, stops, and transfers using <code>hacer transbordo</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "AVE / Renfe Tickets, SALIR DE → LLEGAR A & Metro Transfers",
+      "notes": [
+        "Spain's Renfe rail network (high-speed <code>AVE</code> and regional high-speed <code>Avant</code>—the exact train linking Madrid and Toledo in 33 minutes!) is the easiest way to travel between cities.",
+        "For train timetables at A1, two verbs with fixed prepositions do all the work: <code>salir DE</code> (to depart FROM a station/platform) and <code>llegar A</code> (to arrive AT a city/station). Notice the irregular <code>yo</code> form <code>salgo</code>!",
+        "At the ticket window (<code>la taquilla / la ventanilla</code>), combine <code>Quiero / Necesito + un billete de ida y vuelta / solo ida + a + city</code>.",
+        "In the metro and commuter trains (<code>Cercanías</code>), the set phrase for changing lines is <code>hacer transbordo</code>: <code>Tienes que hacer transbordo en la línea 1</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Verb / Formula",
+            "Present Tense Forms (A1)",
+            "Station Example (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "salir de…",
+              "salgo, sales, sale, salimos, salís, salen",
+              "El tren sale de Madrid a las nueve.",
+              "The train departs from Madrid at nine."
+            ],
+            [
+              "llegar a…",
+              "llego, llegas, llega, llegamos, llegáis, llegan",
+              "El tren llega a Toledo a las nueve y media.",
+              "The train arrives in Toledo at nine-thirty."
+            ],
+            [
+              "¿De qué andén sale…?",
+              "platform / track",
+              "¿De qué andén sale el AVE a Toledo?",
+              "Which platform does the AVE to Toledo leave from?"
+            ],
+            [
+              "billete de ida y vuelta",
+              "round-trip ticket",
+              "Quiero un billete de ida y vuelta a Toledo.",
+              "I'd like a round-trip ticket to Toledo."
+            ],
+            [
+              "billete de solo ida",
+              "one-way ticket",
+              "Necesito un billete de solo ida, por favor.",
+              "I need a one-way ticket, please."
+            ],
+            [
+              "hacer transbordo",
+              "to transfer / change lines",
+              "En Atocha hago transbordo a la línea 1.",
+              "At Atocha I transfer to line 1."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, quiero dos billetes de ida y vuelta a Toledo, por favor.",
+          "Good morning, I'd like two round-trip tickets to Toledo, please.",
+          "",
+          "/ˈbwenos ˈðias | ˈkjeɾo ˈðos βiˈʎetes ðe ˈiða i ˈβwelta a toˈleðo poɾ faˈβoɾ/"
+        ],
+        [
+          "¿A qué hora sale el próximo tren y de qué andén?",
+          "What time does the next train leave and from which platform?",
+          "",
+          "/a ˈke ˈoɾa ˈsale el ˈpɾoksimo ˈtɾen i ðe ˈke anˈden/"
+        ],
+        [
+          "El tren directo llega a la estación de Toledo en treinta y tres minutos.",
+          "The direct train arrives at Toledo station in thirty-three minutes.",
+          "",
+          "/el ˈtɾen diˈɾekto ˈʎeɣa a la estaˈθjon de toˈleðo en ˈtɾejnta i ˈtɾes miˈnutos/"
+        ],
+        [
+          "Prefiero un asiento de ventanilla, no de pasillo.",
+          "I prefer a window seat, not an aisle seat.",
+          "",
+          "/pɾeˈfjeɾo un aˈsjento ðe βentaˈniʎa | ˈno ðe paˈsiʎo/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Watch the Prepositions: SALIR DE vs. LLEGAR A!",
+        "body": "In Spanish, a train always <code>sale DE</code> (leaves FROM Madrid / platform 4: <code>sale de Madrid / del andén 4</code>) and <code>llega A</code> (arrives IN Toledo: <code>llega a Toledo</code>). Since <code>andén</code> is masculine, <code>de + el</code> contracts to <code>del andén</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-future-train-city.webp",
+        "caption": "High-speed rail from Madrid to Toledo: tickets, platforms, timetables, and transfers made effortless.",
+        "altText": "Illustration for AVE trains, Renfe tickets, and transfers in Toledo"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "How Spanish Renfe Stations & Metro Transfers Work",
+      "notes": [
+        "At major Spanish stations like Madrid's <code>Estación de Atocha</code>, high-speed trains (<code>AVE / Avant</code>) have a quick airport-style luggage scan before entering the platform area. Arrive about 20 minutes before departure.",
+        "The platform number (<code>el andén</code>) usually appears on the departure board (<code>el horario / la pantalla</code>) 15–20 minutes before boarding. If you're unsure, ask: <code>Perdone, ¿de qué andén sale el tren a Toledo?</code>",
+        "The word <code>la ventanilla</code> has two handy travel meanings: 1) a window seat on a train (<code>asiento de ventanilla</code> vs. <code>asiento de pasillo</code> — aisle seat); 2) the ticket counter window at a station.",
+        "In the Madrid, Barcelona, and Valencia metros, lines are color- and number-coded (<code>la línea 1, la línea 6</code>). Master three essentials: <code>la estación</code> (station), <code>la parada</code> (stop), and <code>el transbordo</code> (transfer). A route with no changes is <code>un tren directo</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Travel Situation",
+            "Spanish (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Buying a ticket",
+              "Quiero un billete de ida y vuelta a Toledo.",
+              "I'd like a round-trip ticket to Toledo."
+            ],
+            [
+              "Checking for changes",
+              "¿Este tren es directo o hay transbordo?",
+              "Is this train direct or is there a transfer?"
+            ],
+            [
+              "Asking the platform",
+              "¿De qué andén sale el tren de las diez?",
+              "Which platform does the 10 o'clock train leave from?"
+            ],
+            [
+              "Choosing a seat",
+              "¿Hay un asiento de ventanilla disponible?",
+              "Is there a window seat available?"
+            ],
+            [
+              "Counting metro stops",
+              "¿Cuántas paradas hay hasta la estación de Atocha?",
+              "How many stops are there to Atocha station?"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Dónde puedo ver el horario de los trenes a Toledo?",
+          "Where can I see the timetable for trains to Toledo?",
+          "",
+          "/ˈdonde ˈpweðo ˈβeɾ el oˈɾaɾjo ðe los ˈtɾenes a toˈleðo/"
+        ],
+        [
+          "Toma la línea 1 del metro y baja en la tercera parada.",
+          "Take metro line 1 and get off at the third stop.",
+          "",
+          "/ˈtoma la ˈlinea ˈuno ðel ˈmetɾo i ˈβaxa en la teɾˈθeɾa paˈɾaða/"
+        ],
+        [
+          "No necesitas hacer transbordo porque este tren es directo.",
+          "You don't need to transfer because this train is direct.",
+          "",
+          "/ˈno neθeˈsitas aˈθeɾ tɾansˈβoɾðo ˈpoɾke ˈeste ˈtɾen ˈes diˈɾekto/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Round-Trip «Ida y vuelta» Saves Up to 20%",
+        "body": "On <code>Renfe</code> trains, an <code>ida y vuelta</code> ticket is almost always cheaper than two separate <code>solo ida</code> tickets! For a day trip from Madrid to Toledo, always ask for <code>ida y vuelta</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Words for AVE Trains, Stations & Transfers",
+      "notes": [
+        "These 15 words cover the full journey: metro transfer, station counter, seat choice, and boarding platform.",
+        "Pay attention to written accent marks: <code>el andén</code> (/anˈden/), <code>la estación</code> (/estaˈθjon/), and <code>la línea</code> (/ˈlinea/)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el billete",
+              "ticket (train/metro)",
+              "noun (m.)",
+              "/el βiˈʎete/",
+              "Quiero un billete a Toledo."
+            ],
+            [
+              "ida y vuelta",
+              "round trip / return",
+              "phrase",
+              "/ˈiða i ˈβwelta/",
+              "Un billete de ida y vuelta, por favor."
+            ],
+            [
+              "solo ida",
+              "one way / single",
+              "phrase",
+              "/ˈsolo ˈiða/",
+              "Necesito un billete de solo ida."
+            ],
+            [
+              "el andén",
+              "platform / track",
+              "noun (m.)",
+              "/el anˈden/",
+              "El tren sale del andén cinco."
+            ],
+            [
+              "la estación",
+              "station",
+              "noun (f.)",
+              "/la estaˈθjon/",
+              "La estación de Toledo es muy bonita."
+            ],
+            [
+              "el horario",
+              "timetable / schedule",
+              "noun (m.)",
+              "/el oˈɾaɾjo/",
+              "Quiero ver el horario de hoy."
+            ],
+            [
+              "salir",
+              "to depart / leave",
+              "verb (-ir)",
+              "/saˈliɾ/",
+              "El AVE sale de Madrid a las diez."
+            ],
+            [
+              "llegar",
+              "to arrive",
+              "verb (-ar)",
+              "/ʎeˈɣaɾ/",
+              "¿A qué hora llega el tren a Toledo?"
+            ],
+            [
+              "el asiento",
+              "seat",
+              "noun (m.)",
+              "/el aˈsjento/",
+              "Mi asiento es el catorce B."
+            ],
+            [
+              "la ventanilla",
+              "window seat / ticket counter",
+              "noun (f.)",
+              "/la βentaˈniʎa/",
+              "Prefiero un asiento de ventanilla."
+            ],
+            [
+              "el pasillo",
+              "aisle (aisle seat)",
+              "noun (m.)",
+              "/el paˈsiʎo/",
+              "¿Prefiere ventanilla o pasillo?"
+            ],
+            [
+              "el transbordo",
+              "transfer / connection",
+              "noun (m.)",
+              "/el tɾansˈβoɾðo/",
+              "Tienes que hacer transbordo en Sol."
+            ],
+            [
+              "la línea",
+              "line (metro/train)",
+              "noun (f.)",
+              "/la ˈlinea/",
+              "Toma la línea uno del metro."
+            ],
+            [
+              "la parada",
+              "stop (metro/bus)",
+              "noun (f.)",
+              "/la paˈɾaða/",
+              "Mi parada es la siguiente."
+            ],
+            [
+              "directo",
+              "direct / non-stop",
+              "adj.",
+              "/diˈɾekto/",
+              "El tren a Toledo es directo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spain's «el billete» vs. «el boleto»",
+        "body": "In Spain, a train, metro, bus, or plane ticket is always <code>el billete</code>! <code>El boleto</code> is used mostly in Latin America (in Spain, a <code>boleto</code> is a lottery ticket)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: At Atocha Station — Buying a Train Ticket to Toledo & Checking Metro Transfers",
+      "notes": [
+        "María is planning a day trip from Madrid to historic Toledo. She buys her ticket at Atocha Station and asks about the platform and her evening metro ride back."
+      ],
+      "dialogue": [
+        {
+          "speaker": "María",
+          "target": "Buenos días. Quiero un billete de ida y vuelta a Toledo para hoy, por favor.",
+          "translation": "Good morning. I'd like a round-trip ticket to Toledo for today, please.",
+          "note": "Classic ticket-desk opener: <code>un billete de ida y vuelta a…</code>"
+        },
+        {
+          "speaker": "Empleada de Renfe",
+          "target": "Buenos días. Según el horario, el próximo tren sale a las diez y veinticinco y llega a Toledo a las diez y cincuenta y ocho.",
+          "translation": "Good morning. According to the timetable, the next train leaves at 10:25 and arrives in Toledo at 10:58.",
+          "note": "Core pairing: <code>horario</code> + <code>sale</code> + <code>llega a</code>."
+        },
+        {
+          "speaker": "María",
+          "target": "¡Qué rápido! ¿Es un tren directo o necesito hacer transbordo?",
+          "translation": "How fast! Is it a direct train or do I need to transfer?",
+          "note": "<code>tren directo</code> vs. <code>hacer transbordo</code>."
+        },
+        {
+          "speaker": "Empleada de Renfe",
+          "target": "Es directo, sin transbordo. ¿Prefiere un asiento de ventanilla o de pasillo?",
+          "translation": "It's direct, with no transfer. Do you prefer a window seat or an aisle seat?",
+          "note": "Seat preference: <code>ventanilla</code> vs. <code>pasillo</code>."
+        },
+        {
+          "speaker": "María",
+          "target": "De ventanilla, por favor. Y para mi amigo, un billete de solo ida.",
+          "translation": "Window, please. And for my friend, a one-way ticket.",
+          "note": "Contrasting <code>ida y vuelta</code> and <code>solo ida</code>."
+        },
+        {
+          "speaker": "Empleada de Renfe",
+          "target": "Perfecto. Aquí tiene los billetes. El tren sale del andén cuatro.",
+          "translation": "Perfect. Here are your tickets. The train leaves from platform four.",
+          "note": "<code>sale del andén cuatro</code> (<code>de + el = del</code>)."
+        },
+        {
+          "speaker": "María",
+          "target": "Gracias. Al volver esta tarde a la estación de Atocha, ¿qué línea de metro va a Sol?",
+          "translation": "Thanks. When I return to Atocha station this evening, which metro line goes to Sol?",
+          "note": "<code>la estación</code> + <code>la línea de metro</code>."
+        },
+        {
+          "speaker": "Empleada de Renfe",
+          "target": "La línea uno, dirección Pinar de Chamartín. Son solo cuatro paradas y no hay transbordo.",
+          "translation": "Line one, toward Pinar de Chamartín. It's only four stops and there's no transfer.",
+          "note": "<code>paradas</code> + <code>no hay transbordo</code>."
+        },
+        {
+          "speaker": "María",
+          "target": "Estupendo, muchas gracias. ¡Buen día!",
+          "translation": "Wonderful, thank you very much. Have a nice day!",
+          "note": "Natural, friendly sign-off."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Toledo Station: A Neo-Mudéjar Palace",
+        "body": "When you step off the train in Toledo, don't rush out of <code>la estación de Toledo</code>! Built in 1919 in Neo-Mudéjar style with stained glass, tilework, and a tall clock tower, it is widely admired as one of Spain's most stunning railway stations—and just a 15-minute walk across <code>Puente de Alcántara</code> to the Old Town (<code>Casco Histórico</code>)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el billete",
+      "ida y vuelta",
+      "solo ida",
+      "el andén",
+      "la estación",
+      "el horario",
+      "salir",
+      "llegar",
+      "el asiento",
+      "la ventanilla",
+      "el transbordo",
+      "directo"
+    ],
+    "gaps": [
+      {
+        "prompt": "Quiero un ___ de ida y vuelta a Toledo, por favor. (ticket)",
+        "solution": "billete",
+        "accepted": [
+          "billete"
+        ],
+        "hint": "A train ticket in Spain is <code>el billete</code>.",
+        "explanation": "Standard ticket-window phrase: <code>un billete de ida y vuelta</code>."
+      },
+      {
+        "prompt": "El tren a Toledo ___ del andén cuatro a las diez. (salir, 3rd person sg.)",
+        "solution": "sale",
+        "accepted": [
+          "sale"
+        ],
+        "hint": "<code>el tren</code> is singular, so use third-person singular of <code>salir</code>.",
+        "explanation": "<code>salir</code> always pairs with <code>de</code>: <code>sale del andén cuatro</code>."
+      },
+      {
+        "prompt": "¿A qué hora ___ el tren a la estación de Toledo? (llegar, 3rd person sg.)",
+        "solution": "llega",
+        "accepted": [
+          "llega"
+        ],
+        "hint": "Third-person singular of <code>llegar</code> is <code>llega</code>.",
+        "explanation": "<code>llegar a</code> means 'to arrive at/in': <code>llega a la estación</code>."
+      },
+      {
+        "prompt": "Prefiero un asiento de ___, no de pasillo. (window)",
+        "solution": "ventanilla",
+        "accepted": [
+          "ventanilla"
+        ],
+        "hint": "A window seat on a train is <code>ventanilla</code>.",
+        "explanation": "<code>asiento de ventanilla</code> = window seat; <code>asiento de pasillo</code> = aisle seat."
+      },
+      {
+        "prompt": "En el metro tienes que hacer ___ a la línea dos. (transfer)",
+        "solution": "transbordo",
+        "accepted": [
+          "transbordo"
+        ],
+        "hint": "'To transfer / change lines' = <code>hacer transbordo</code>.",
+        "explanation": "<code>el transbordo</code> is the essential word for metro and rail transfers."
+      },
+      {
+        "prompt": "¿Cuántas ___ hay hasta la estación central? (stops)",
+        "solution": "paradas",
+        "accepted": [
+          "paradas"
+        ],
+        "hint": "'Stop' is <code>la parada</code>; after <code>cuántas</code> use the plural.",
+        "explanation": "<code>¿Cuántas paradas hay…?</code> means 'How many stops are there…?'"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I want a round-trip ticket to Toledo.",
+        "solution": "Quiero un billete de ida y vuelta a Toledo.",
+        "accepted": [
+          "Quiero un billete de ida y vuelta a Toledo.",
+          "Yo quiero un billete de ida y vuelta a Toledo."
+        ],
+        "hint": "<code>Quiero un billete de ida y vuelta</code> + <code>a Toledo</code>.",
+        "explanation": "The #1 phrase for buying a round-trip train ticket in Spain."
+      },
+      {
+        "prompt": "Which platform does the train leave from?",
+        "solution": "¿De qué andén sale el tren?",
+        "accepted": [
+          "¿De qué andén sale el tren?"
+        ],
+        "hint": "<code>¿De qué andén</code> + <code>sale el tren?</code>",
+        "explanation": "The verb <code>salir</code> takes <code>de</code> at the start of the question."
+      },
+      {
+        "prompt": "The train arrives in Toledo at ten.",
+        "solution": "El tren llega a Toledo a las diez.",
+        "accepted": [
+          "El tren llega a Toledo a las diez."
+        ],
+        "hint": "<code>El tren llega a Toledo</code> + <code>a las diez</code>.",
+        "explanation": "Use <code>llegar a</code> for destinations and <code>a las diez</code> for exact times."
+      },
+      {
+        "prompt": "Is this train direct?",
+        "solution": "¿Este tren es directo?",
+        "accepted": [
+          "¿Este tren es directo?",
+          "¿Es directo este tren?"
+        ],
+        "hint": "<code>¿Este tren es</code> + <code>directo?</code>",
+        "explanation": "The adjective <code>directo</code> agrees with masculine <code>el tren</code>."
+      },
+      {
+        "prompt": "I need a one-way ticket.",
+        "solution": "Necesito un billete de solo ida.",
+        "accepted": [
+          "Necesito un billete de solo ida.",
+          "Yo necesito un billete de solo ida."
+        ],
+        "hint": "<code>Necesito un billete de</code> + <code>solo ida</code>.",
+        "explanation": "A one-way ticket is <code>un billete de solo ida</code>."
+      },
+      {
+        "prompt": "I prefer a window seat.",
+        "solution": "Prefiero un asiento de ventanilla.",
+        "accepted": [
+          "Prefiero un asiento de ventanilla.",
+          "Yo prefiero un asiento de ventanilla."
+        ],
+        "hint": "<code>Prefiero un asiento de</code> + <code>ventanilla</code>.",
+        "explanation": "<code>asiento de ventanilla</code> is the standard phrase when choosing a train seat."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "AVE / Renfe Tickets & Timetables",
+      "items": [
+        {
+          "term": "un billete de ida y vuelta",
+          "meaning": "a round-trip ticket"
+        },
+        {
+          "term": "un billete de solo ida",
+          "meaning": "a one-way ticket"
+        },
+        {
+          "term": "¿De qué andén sale el tren?",
+          "meaning": "Which platform does the train leave from?"
+        },
+        {
+          "term": "salir de… / llegar a…",
+          "meaning": "to depart from… / to arrive at…"
+        },
+        {
+          "term": "el horario · tren directo",
+          "meaning": "timetable · direct train"
+        },
+        {
+          "term": "asiento de ventanilla / de pasillo",
+          "meaning": "window seat / aisle seat"
+        }
+      ]
+    },
+    {
+      "title": "Stations & Metro Transfers",
+      "items": [
+        {
+          "term": "la estación · el andén",
+          "meaning": "station · platform"
+        },
+        {
+          "term": "hacer transbordo",
+          "meaning": "to transfer / change lines"
+        },
+        {
+          "term": "la línea uno / la línea dos",
+          "meaning": "line one / line two"
+        },
+        {
+          "term": "¿Cuántas paradas hay?",
+          "meaning": "How many stops are there?"
+        },
+        {
+          "term": "yo salgo · el tren sale",
+          "meaning": "I leave · the train departs"
+        },
+        {
+          "term": "el billete (Spain)",
+          "meaning": "ticket (train, metro, bus)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "How do you correctly ask 'Which platform does the train leave from?'",
+      "options": [
+        "¿A qué andén sale el tren?",
+        "¿De qué andén sale el tren?",
+        "¿En qué andén llega el tren?",
+        "¿Por qué pasillo sale el tren?"
+      ],
+      "answer": 1,
+      "why": "With <code>salir</code>, always use the preposition <code>de</code>: <code>¿De qué andén sale el tren?</code>"
+    },
+    {
+      "prompt": "Choose the accurate sentence for 'The train arrives in Toledo at nine':",
+      "options": [
+        "El tren llega de Toledo a las nueve.",
+        "El tren sale a Toledo a las nueve.",
+        "El tren llega a Toledo a las nueve.",
+        "El tren llega en Toledo a las nueve."
+      ],
+      "answer": 2,
+      "why": "The verb <code>llegar</code> always takes <code>a</code> before a destination: <code>llega a Toledo</code>."
+    },
+    {
+      "prompt": "What does «un billete de ida y vuelta» mean?",
+      "options": [
+        "A one-way ticket",
+        "A direct metro pass",
+        "An aisle seat",
+        "A round-trip ticket"
+      ],
+      "answer": 3,
+      "why": "<code>ida</code> = outbound trip, <code>vuelta</code> = return; together <code>ida y vuelta</code> = 'round trip'."
+    },
+    {
+      "prompt": "The clerk asks: «¿Prefiere ventanilla o pasillo?». What are they asking about?",
+      "options": [
+        "Choosing a window seat or an aisle seat",
+        "Paying by card or in cash",
+        "A high-speed train or a regional train",
+        "Metro line 1 or line 2"
+      ],
+      "answer": 0,
+      "why": "<code>ventanilla</code> means window seat and <code>pasillo</code> means aisle seat."
+    },
+    {
+      "prompt": "Which word means 'transfer / connection' on the metro or train?",
+      "options": [
+        "el horario",
+        "el transbordo",
+        "el asiento",
+        "la parada"
+      ],
+      "answer": 1,
+      "why": "<code>el transbordo</code> means transfer (<code>hacer transbordo</code> = to change lines)."
+    },
+    {
+      "prompt": "Complete with the correct «yo» form of salir: «Yo ___ de la estación a las ocho.»",
+      "options": [
+        "salo",
+        "sale",
+        "salgo",
+        "salimos"
+      ],
+      "answer": 2,
+      "why": "<code>salir</code> has an irregular first-person singular form in the present tense: <code>yo salgo</code>."
+    }
+  ],
+  "mission": {
+    "title": "High-Speed Train Trip from Madrid to Toledo",
+    "prompt": "<p>Write a realistic ticket-desk dialogue at Atocha Station (6–8 lines) between a traveler and a <code>Renfe</code> clerk:</p><ol><li><strong>Buying a ticket:</strong> ask for <code>un billete de ida y vuelta</code> or <code>solo ida</code> to Toledo.</li><li><strong>Timetable & platform:</strong> ask what time the train departs (<code>salir de</code>) and arrives (<code>llegar a</code>), which platform (<code>el andén</code>) it uses, and whether it is direct (<code>directo</code>).</li><li><strong>Seat & metro:</strong> pick <code>ventanilla</code> or <code>pasillo</code> and ask about metro transfers (<code>hacer transbordo</code>), lines (<code>la línea</code>), or stops (<code>paradas</code>).</li></ol>",
+    "criteria": [
+      "Uses 'un billete de ida y vuelta' or 'solo ida' accurately.",
+      "Applies 'salir de' (including 'del andén') and 'llegar a' with the right prepositions.",
+      "Specifies a seat choice (ventanilla / pasillo) and checks if the train is 'directo'.",
+      "Includes a metro question using 'transbordo', 'línea', or 'paradas'."
+    ]
+  }
+}

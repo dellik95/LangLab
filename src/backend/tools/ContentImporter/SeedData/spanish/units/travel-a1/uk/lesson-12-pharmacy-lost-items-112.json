@@ -1,0 +1,660 @@
+{
+  "place": "Cádiz, España",
+  "heroImage": "/images/cities/cadiz.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Пояснювати базові нездужання в іспанській аптеці (<code>la farmacia</code>) за формулою <code>me duele + однина</code> / <code>me duelen + множина</code>.",
+    "Просити в аптеці найпотрібніші дорожні засоби: <code>pastillas</code>, <code>crema</code>, <code>tiritas</code> та попереджати про алергію (<code>tengo alergia a…</code>).",
+    "Повідомляти про втрату паспорта чи гаманця за формулами виживання <code>No encuentro mi cartera</code> і <code>He perdido mi pasaporte</code>.",
+    "Знати, як звернутися до поліції (<code>la policía / la comisaría</code>) та викликати єдину екстрену службу Іспанії <code>112</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Аптека (ME DUELE / DUELEN), загублені речі (NO ENCUENTRO / HE PERDIDO) і 112",
+      "notes": [
+        "Щоб описати біль в аптеці на рівні A1, дієслово <code>doler</code> («боліти», зміна <code>o → ue</code>) працює точно так само, як <code>gustar</code>: <code>Me duele + ОДНИНА</code> (<code>Me duele la cabeza</code>, <code>Me duele la garganta</code>) і <code>Me duelen + МНОЖИНА</code> (<code>Me duelen los pies</code>). Зауважте: з частинами тіла вживаємо артикль <code>el/la</code>, а не <code>mi</code>!",
+        "Прості фрази для аптеки: <code>Necesito algo para el dolor de cabeza</code> («Мені потрібно щось від головного болю»), <code>Quiero tiritas y una crema para el sol</code>, <code>Tengo alergia a…</code> («У мене алергія на…»).",
+        "Якщо в дорозі зникли документи чи гаманець, достатньо двох фраз виживання: теперішній час <code>No encuentro mi pasaporte / mi cartera</code> («Я не можу знайти паспорт / гаманець», <code>encontrar</code> <code>o → ue</code>) і стала формула <code>He perdido mi pasaporte</code> («Я загубив(ла) паспорт»).",
+        "У будь-якій надзвичайній ситуації в Іспанії набирайте безкоштовний номер <code>112</code> (швидка, поліція, пожежники — оператори говорять іспанською та англійською) і чітко скажіть: <code>¡Ayuda, por favor! Es una emergencia</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Формула виживання",
+            "Правило A1",
+            "Приклад у Кадісі (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Me duele + однина",
+              "doler (o→ue) + el/la",
+              "Me duele la cabeza y la garganta.",
+              "У мене болить голова й горло."
+            ],
+            [
+              "Me duelen + множина",
+              "doler (o→ue) + los/las",
+              "Me duelen mucho los pies.",
+              "У мене дуже болять ноги (ступні)."
+            ],
+            [
+              "Necesito… / ¿Tiene algo para…?",
+              "в аптеці",
+              "Necesito pastillas, crema y tiritas.",
+              "Мені потрібні таблетки, крем і пластирі."
+            ],
+            [
+              "Tengo alergia a…",
+              "алергія",
+              "No tengo alergia a ningún medicamento.",
+              "У мене немає алергії на жодні ліки."
+            ],
+            [
+              "No encuentro… / He perdido…",
+              "втрата речей",
+              "No encuentro mi cartera. He perdido mi pasaporte.",
+              "Я не знаходжу гаманець. Я загубив(ла) паспорт."
+            ],
+            [
+              "¡Ayuda! / Es una emergencia (112)",
+              "поліція / 112",
+              "Necesito ayuda: ¿dónde está la comisaría?",
+              "Мені потрібна допомога: де відділок поліції?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, me duele mucho la cabeza. ¿Tiene pastillas para el dolor?",
+          "Доброго ранку, у мене дуже болить голова. Чи є у вас таблетки від болю?",
+          "",
+          "/ˈbwenos ˈðias | me ˈðwele ˈmutʃo la kaˈβeθa | ˈtjene pasˈtiʎas ˈpaɾa el doˈloɾ/"
+        ],
+        [
+          "También me duele la garganta y necesito tiritas y una crema.",
+          "У мене також болить горло, і мені потрібні пластирі та крем.",
+          "",
+          "/tamˈbjen me ˈðwele la ɣaɾˈɣanta i neθeˈsito tiˈɾitas i ˈuna ˈkɾema/"
+        ],
+        [
+          "Perdone, he perdido mi pasaporte y no encuentro mi cartera en el hotel.",
+          "Перепрошую, я загубив(ла) паспорт і не можу знайти гаманець у готелі.",
+          "",
+          "/peɾˈðone | ˈe peɾˈðiðo mi pasaˈpoɾte i ˈno eŋˈkwentɾo mi kaɾˈteɾa en el oˈtel/"
+        ],
+        [
+          "¡Ayuda, por favor! Es una emergencia, necesito llamar a la policía o al 112.",
+          "Допоможіть, будь ласка! Це екстрена ситуація, мені потрібно зателефонувати в поліцію або на 112.",
+          "",
+          "/aˈʝuða poɾ faˈβoɾ | ˈes ˈuna emeɾˈxenθja | neθeˈsito ʎaˈmaɾ a la poliˈθia o al ˈθjento ˈðoθe/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Запам’ятайте: «Me duele LA cabeza» (артикль, не «mi»!)",
+        "body": "В іспанській із частинами тіла після <code>me duele / me duelen</code> ЗАВЖДИ ставимо означений артикль <code>el / la / los / las</code>, бо <code>me</code> вже показує, що це ваш біль: <code>Me duele LA cabeza</code> (ніколи <code>me duele mi cabeza</code>!)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-doctor-pharmacy.webp",
+        "caption": "В аптеці Кадіса: спокійно описуємо симптоми, просимо ліки та знаємо, як діяти в екстреній ситуації.",
+        "altText": "Ілюстрація до уроку про аптеку, загублені речі та екстрений номер 112 у Кадісі"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Аптека (Farmacia de guardia), відділок поліції та екстрений номер 112 в Іспанії",
+      "notes": [
+        "Аптеку в Іспанії легко впізнати здалеку за яскравим зеленим неоновим хрестом (<code>Farmacia</code>). На дверях кожної аптеки завжди висить адреса найближчої чергової цілодобової аптеки — <code>Farmacia de guardia</code>.",
+        "Іспанські фармацевти чудово консультують без лікаря щодо легких нездужань: головного болю (<code>dolor de cabeza</code>), болю в горлі (<code>dolor de garganta</code>), мозолів (<code>tiritas</code> — саме так в Іспанії називають пластирі!), опіків сонця (<code>crema</code>) чи алергії (<code>alergia</code>).",
+        "Якщо ви загубили паспорт (<code>el pasaporte</code>) або гаманець (<code>la cartera</code>), зверніться до найближчого відділку поліції — <code>la comisaría de policía</code> — щоб оформити протокол (<code>la denuncia</code>), який потрібен для консульства й страховки.",
+        "Номер <code>112</code> в Іспанії працює 24/7 з будь-якого телефону (навіть без балансу й без SIM-картки!), безкоштовний і з’єднує зі швидкою, поліцією та рятувальниками."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Екстрена ситуація",
+            "Фраза виживання A1 (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Біль в аптеці",
+              "Me duele la cabeza. ¿Tiene pastillas?",
+              "У мене болить голова. У вас є таблетки?"
+            ],
+            [
+              "Дрібна травма / опік",
+              "Necesito tiritas y una crema, por favor.",
+              "Мені потрібні пластирі та крем, будь ласка."
+            ],
+            [
+              "Попередити про алергію",
+              "Tengo alergia a la aspirina.",
+              "У мене алергія на аспірин."
+            ],
+            [
+              "Загублено документ",
+              "He perdido mi pasaporte. ¿Dónde está la comisaría?",
+              "Я загубив(ла) паспорт. Де відділок поліції?"
+            ],
+            [
+              "Терміновий виклик 112",
+              "¡Ayuda, por favor! Es una emergencia.",
+              "Допоможіть, будь ласка! Це екстрена ситуація."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Dónde está la farmacia más cercana? Me duele la garganta.",
+          "Де найближча аптека? У мене болить горло.",
+          "",
+          "/ˈdonde esˈta la faɾˈmaθja ˈmas θeɾˈkana | me ˈðwele la ɣaɾˈɣanta/"
+        ],
+        [
+          "No encuentro mi cartera, pero tengo una foto de mi pasaporte en el móvil.",
+          "Я не знаходжу свій гаманець, але в мене є фото паспорта в телефоні.",
+          "",
+          "/ˈno eŋˈkwentɾo mi kaɾˈteɾa | ˈpeɾo ˈteŋɡo ˈuna ˈfoto ðe mi pasaˈpoɾte en el ˈmoβil/"
+        ],
+        [
+          "En España, el número de emergencia para la policía y la ambulancia es el 112.",
+          "В Іспанії екстрений номер для поліції та швидкої — 112.",
+          "",
+          "/en esˈpaɲa el ˈnumeɾo ðe emeɾˈxenθja ˈpaɾa la poliˈθia i la ambuˈlanθja ˈes el ˈθjento ˈðoθe/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Золота звичка мандрівника",
+        "body": "Зберігайте в телефоні фото першої сторінки <code>pasaporte</code> і номер вашої туристичної страховки — у <code>comisaría</code> чи в <code>farmacia</code> це економить масу часу!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 рятівних слів для аптеки, втрати речей та 112",
+      "notes": [
+        "Це фінальний рятівний набір курсу: нехай він вам ніколи не знадобиться, але з ним ви почуватиметесь абсолютно захищено в будь-якому місті Іспанії.",
+        "Зверніть увагу на звук <code>/θ/</code> у <code>farmacia</code>, <code>cabeza</code>, <code>policía</code>, <code>emergencia</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанська (ES)",
+            "Українська (UK)",
+            "Частина мови",
+            "IPA (es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la farmacia",
+              "аптека",
+              "ім. (ж. р.)",
+              "/la faɾˈmaθja/",
+              "Hay una farmacia en esta plaza."
+            ],
+            [
+              "doler",
+              "боліти (o→ue: duele/n)",
+              "дієсл. (-er)",
+              "/doˈleɾ/",
+              "Me duele la cabeza hoy."
+            ],
+            [
+              "la cabeza",
+              "голова",
+              "ім. (ж. р.)",
+              "/la kaˈβeθa/",
+              "Tengo dolor de cabeza."
+            ],
+            [
+              "la garganta",
+              "горло",
+              "ім. (ж. р.)",
+              "/la ɣaɾˈɣanta/",
+              "Me duele un poco la garganta."
+            ],
+            [
+              "las pastillas",
+              "таблетки, пігулки",
+              "ім. (ж. р. мн.)",
+              "/las pasˈtiʎas/",
+              "Necesito pastillas para el dolor."
+            ],
+            [
+              "la crema",
+              "крем, мазь",
+              "ім. (ж. р.)",
+              "/la ˈkɾema/",
+              "¿Tiene una crema para el sol?"
+            ],
+            [
+              "las tiritas",
+              "пластирі (Іспанія)",
+              "ім. (ж. р. мн.)",
+              "/las tiˈɾitas/",
+              "Quiero una caja de tiritas."
+            ],
+            [
+              "la alergia",
+              "алергія",
+              "ім. (ж. р.)",
+              "/la aˈleɾxja/",
+              "No tengo alergia a nada."
+            ],
+            [
+              "el pasaporte",
+              "паспорт",
+              "ім. (ч. р.)",
+              "/el pasaˈpoɾte/",
+              "He perdido mi pasaporte."
+            ],
+            [
+              "la cartera",
+              "гаманець",
+              "ім. (ж. р.)",
+              "/la kaɾˈteɾa/",
+              "No encuentro mi cartera."
+            ],
+            [
+              "encontrar",
+              "знаходити (o→ue)",
+              "дієсл. (-ar)",
+              "/eŋkonˈtɾaɾ/",
+              "No encuentro mis llaves."
+            ],
+            [
+              "la comisaría",
+              "відділок поліції",
+              "ім. (ж. р.)",
+              "/la komisaˈɾia/",
+              "¿Dónde está la comisaría?"
+            ],
+            [
+              "la policía",
+              "поліція",
+              "ім. (ж. р.)",
+              "/la poliˈθia/",
+              "Necesito hablar con la policía."
+            ],
+            [
+              "ayuda",
+              "допомога",
+              "ім. (ж. р.)",
+              "/aˈʝuða/",
+              "¡Ayuda, por favor!"
+            ],
+            [
+              "la emergencia",
+              "екстрена ситуація",
+              "ім. (ж. р.)",
+              "/la emeɾˈxenθja/",
+              "El 112 es el número de emergencia."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«Las tiritas» — суто іспанське слово!",
+        "body": "В Іспанії лейкопластир називають <code>las tiritas</code> (один пластир — <code>una tirita</code>). Після довгих прогулянок бруківкою Кадіса чи Гранади це слово справді рятує!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: В аптеці Кадіса — ліки від болю, загублений гаманець і дорога до поліції",
+      "notes": [
+        "У Кадісі в Дмитра після спекотної прогулянки розболілися голова й горло, а ще він помітив, що не може знайти гаманець. Дружній фармацевт одразу допомагає в обох ситуаціях."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dmytro",
+          "target": "Buenas tardes. Perdone, necesito ayuda. Me duele mucho la cabeza y también me duele la garganta.",
+          "translation": "Доброго дня. Перепрошую, мені потрібна допомога. У мене дуже болить голова, і ще болить горло.",
+          "note": "<code>necesito ayuda</code> + <code>me duele la cabeza / la garganta</code>."
+        },
+        {
+          "speaker": "Farmacéutica",
+          "target": "Buenas tardes, tranquilo. ¿Tiene fiebre o alguna alergia a medicamentos?",
+          "translation": "Доброго дня, не хвилюйтеся. У вас є температура або якась алергія на ліки?",
+          "note": "<code>alergia</code> — стандартне запитання фармацевта."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "No tengo fiebre ni alergia. ¿Tiene unas pastillas para el dolor de cabeza?",
+          "translation": "У мене немає ні температури, ні алергії. Чи є у вас таблетки від головного болю?",
+          "note": "<code>pastillas</code> — таблетки."
+        },
+        {
+          "speaker": "Farmacéutica",
+          "target": "Sí, aquí tiene estas pastillas muy suaves. Tome una cada ocho horas con agua.",
+          "translation": "Так, ось ці дуже м’які таблетки. Приймайте по одній кожні вісім годин із водою.",
+          "note": "Проста інструкція дозування."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Gracias. También necesito tiritas para los pies y una crema para el sol, por favor.",
+          "translation": "Дякую. Мені також потрібні пластирі для ніг і крем після сонця, будь ласка.",
+          "note": "<code>tiritas</code> + <code>crema</code>."
+        },
+        {
+          "speaker": "Farmacéutica",
+          "target": "Claro, aquí tiene la crema y las tiritas. ¿Todo bien?",
+          "translation": "Звісно, ось крем і пластирі. Усе гаразд?",
+          "note": "Уважний сервіс у <code>farmacia</code>."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Ay, un momento… ¡No encuentro mi cartera! Creo que he perdido mi cartera en la playa, pero por suerte tengo mi pasaporte en el hotel.",
+          "translation": "Ой, хвилинку… Я не можу знайти свій гаманець! Здається, я загубив гаманець на пляжі, але на щастя паспорт у мене в готелі.",
+          "note": "<code>No encuentro mi cartera</code> + <code>he perdido</code> + <code>pasaporte</code>."
+        },
+        {
+          "speaker": "Farmacéutica",
+          "target": "No se preocupe, puede pagar después con el móvil. La comisaría de policía está muy cerca, en la plaza de al lado. Y recuerde: si hay una emergencia, siempre puede llamar al 112.",
+          "translation": "Не хвилюйтеся, можете заплатити пізніше телефоном. Відділок поліції дуже близько, на сусідній площі. І пам’ятайте: якщо станеться екстрена ситуація, завжди можна подзвонити на 112.",
+          "note": "<code>comisaría de policía</code> + <code>emergencia</code> + <code>112</code>."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Muchísimas gracias por su ayuda, de verdad.",
+          "translation": "Величезне спасибі за вашу допомогу, справді.",
+          "note": "Щира подяка наприкінці подорожі."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Кадіс: 3000 років історії, океанський бриз і найдоброзичливіші люди Андалусії",
+        "body": "Вітаємо з завершенням курсу <code>Іспанська для подорожей A1</code> у сонячному Кадісі — одному з найдавніших міст Західної Європи на березі Атлантичного океану! Місцеві жителі (<code>gaditanos</code>) славляться своїм теплом і почуттям гумору: навіть у форс-мажорній ситуації в <code>farmacia</code> чи <code>comisaría</code> вам завжди допоможуть з усмішкою. ¡Buen viaje por España!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la farmacia",
+      "doler",
+      "la cabeza",
+      "la garganta",
+      "las pastillas",
+      "la crema",
+      "las tiritas",
+      "la alergia",
+      "el pasaporte",
+      "la cartera",
+      "encontrar",
+      "la comisaría"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdone, me ___ mucho la cabeza. (doler, однина, o→ue)",
+        "solution": "duele",
+        "accepted": [
+          "duele"
+        ],
+        "hint": "<code>la cabeza</code> — однина, тому форма <code>duele</code>.",
+        "explanation": "З однією частиною тіла завжди вживаємо <code>me duele</code>."
+      },
+      {
+        "prompt": "Después de caminar mucho, me ___ los pies. (doler, множина, o→ue)",
+        "solution": "duelen",
+        "accepted": [
+          "duelen"
+        ],
+        "hint": "<code>los pies</code> — множина, тому потрібна форма <code>duelen</code>.",
+        "explanation": "Із множиною дієслово <code>doler</code> має форму <code>duelen</code>."
+      },
+      {
+        "prompt": "En la farmacia necesito ___ para el dolor de garganta. (таблетки)",
+        "solution": "pastillas",
+        "accepted": [
+          "pastillas"
+        ],
+        "hint": "«Таблетки» іспанською — <code>las pastillas</code>.",
+        "explanation": "<code>pastillas para el dolor</code> — таблетки від болю."
+      },
+      {
+        "prompt": "No ___ mi cartera en la mochila. (encontrar, форма yo, o→ue)",
+        "solution": "encuentro",
+        "accepted": [
+          "encuentro"
+        ],
+        "hint": "У <code>encontrar</code> корінь змінюється <code>o → ue</code>: <code>yo encuentro</code>.",
+        "explanation": "<code>No encuentro mi cartera</code> — «Я не можу знайти свій гаманець»."
+      },
+      {
+        "prompt": "He perdido mi ___. ¿Dónde está la comisaría de policía? (паспорт)",
+        "solution": "pasaporte",
+        "accepted": [
+          "pasaporte"
+        ],
+        "hint": "«Паспорт» — <code>el pasaporte</code>.",
+        "explanation": "Головна фраза при втраті документа: <code>He perdido mi pasaporte</code>."
+      },
+      {
+        "prompt": "¡___, por favor! Es una emergencia, llame al 112. (Допоможіть / Допомога)",
+        "solution": "Ayuda",
+        "accepted": [
+          "Ayuda"
+        ],
+        "hint": "«Допомога! / Допоможіть!» — <code>¡Ayuda!</code>",
+        "explanation": "<code>¡Ayuda, por favor!</code> + <code>Es una emergencia</code> — головні слова для 112."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "У мене болить голова.",
+        "solution": "Me duele la cabeza.",
+        "accepted": [
+          "Me duele la cabeza."
+        ],
+        "hint": "<code>Me duele</code> + <code>la cabeza</code> (артикль <code>la</code>, не <code>mi</code>!).",
+        "explanation": "З частинами тіла після <code>me duele</code> завжди ставимо означений артикль."
+      },
+      {
+        "prompt": "У мене болить горло.",
+        "solution": "Me duele la garganta.",
+        "accepted": [
+          "Me duele la garganta."
+        ],
+        "hint": "<code>Me duele</code> + <code>la garganta</code>.",
+        "explanation": "<code>la garganta</code> — горло."
+      },
+      {
+        "prompt": "Мені потрібні пластирі та крем.",
+        "solution": "Necesito tiritas y una crema.",
+        "accepted": [
+          "Necesito tiritas y una crema.",
+          "Necesito tiritas y crema.",
+          "Necesito unas tiritas y una crema."
+        ],
+        "hint": "<code>Necesito tiritas</code> + <code>y una crema</code>.",
+        "explanation": "<code>las tiritas</code> — пластирі в Іспанії."
+      },
+      {
+        "prompt": "Я не можу знайти свій гаманець.",
+        "solution": "No encuentro mi cartera.",
+        "accepted": [
+          "No encuentro mi cartera."
+        ],
+        "hint": "<code>No encuentro</code> (o→ue) + <code>mi cartera</code>.",
+        "explanation": "Проста фраза теперішнього часу рівня A1."
+      },
+      {
+        "prompt": "Я загубив паспорт.",
+        "solution": "He perdido mi pasaporte.",
+        "accepted": [
+          "He perdido mi pasaporte.",
+          "He perdido el pasaporte."
+        ],
+        "hint": "Готова формула виживання: <code>He perdido</code> + <code>mi pasaporte</code>.",
+        "explanation": "Найзрозуміліша фраза в поліції Іспанії при втраті документа."
+      },
+      {
+        "prompt": "Де знаходиться відділок поліції?",
+        "solution": "¿Dónde está la comisaría de policía?",
+        "accepted": [
+          "¿Dónde está la comisaría de policía?",
+          "¿Dónde está la comisaría?"
+        ],
+        "hint": "<code>¿Dónde está</code> + <code>la comisaría de policía?</code>",
+        "explanation": "<code>la comisaría</code> — відділок поліції."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Аптека й симптоми (A1)",
+      "items": [
+        {
+          "term": "Me duele la cabeza / la garganta",
+          "meaning": "У мене болить голова / горло"
+        },
+        {
+          "term": "Me duelen los pies",
+          "meaning": "У мене болять ноги (ступні)"
+        },
+        {
+          "term": "la farmacia (de guardia)",
+          "meaning": "аптека (цілодобова чергова)"
+        },
+        {
+          "term": "las pastillas · la crema · las tiritas",
+          "meaning": "таблетки · крем · пластирі"
+        },
+        {
+          "term": "Tengo alergia a…",
+          "meaning": "У мене алергія на…"
+        },
+        {
+          "term": "¿Tiene algo para el dolor?",
+          "meaning": "У вас є щось від болю?"
+        }
+      ]
+    },
+    {
+      "title": "Втрата документів, поліція та 112",
+      "items": [
+        {
+          "term": "No encuentro mi cartera",
+          "meaning": "Я не знаходжу свій гаманець"
+        },
+        {
+          "term": "He perdido mi pasaporte",
+          "meaning": "Я загубив(ла) свій паспорт"
+        },
+        {
+          "term": "la comisaría de policía",
+          "meaning": "відділок поліції"
+        },
+        {
+          "term": "¡Ayuda, por favor!",
+          "meaning": "Допоможіть, будь ласка!"
+        },
+        {
+          "term": "Es una emergencia",
+          "meaning": "Це екстрена ситуація"
+        },
+        {
+          "term": "el 112",
+          "meaning": "єдиний екстрений номер в Іспанії"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть граматично правильне речення («У мене болить голова»):",
+      "options": [
+        "Me duele mi cabeza.",
+        "Me duelen la cabeza.",
+        "Me duele la cabeza.",
+        "Yo duele la cabeza."
+      ],
+      "answer": 2,
+      "why": "З частинами тіла після <code>me duele</code> завжди ставимо означений артикль (<code>la cabeza</code>, однина)."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Después de caminar todo el día, me ___ los pies.»",
+      "options": [
+        "duele",
+        "duelen",
+        "dole",
+        "dolor"
+      ],
+      "answer": 1,
+      "why": "<code>los pies</code> у множині вимагає форми <code>duelen</code>."
+    },
+    {
+      "prompt": "Що в іспанській аптеці означає слово «las tiritas»?",
+      "options": [
+        "Лейкопластирі",
+        "Таблетки від алергії",
+        "Сонцезахисний крем",
+        "Краплі для горла"
+      ],
+      "answer": 0,
+      "why": "<code>las tiritas</code> — стандартне слово в Іспанії для пластирів."
+    },
+    {
+      "prompt": "Як сказати «Я не знаходжу свій гаманець» у теперішньому часі (encontrar, o→ue)?",
+      "options": [
+        "No encontro mi cartera.",
+        "No encuentras mi cartera.",
+        "No encuentro mi cartera.",
+        "No encontra mi cartera."
+      ],
+      "answer": 2,
+      "why": "<code>encontrar</code> має зміну кореня <code>o → ue</code> у 1-й особі однини: <code>No encuentro</code>."
+    },
+    {
+      "prompt": "Куди потрібно звернутися в Іспанії, якщо ви загубили паспорт (He perdido mi pasaporte)?",
+      "options": [
+        "a la taquilla",
+        "al mirador",
+        "a la playa",
+        "a la comisaría de policía"
+      ],
+      "answer": 3,
+      "why": "Про втрату паспорта чи гаманця повідомляють у відділку поліції — <code>la comisaría de policía</code>."
+    },
+    {
+      "prompt": "Який єдиний безкоштовний номер екстрених служб діє по всій Іспанії?",
+      "options": [
+        "112",
+        "999",
+        "101",
+        "800"
+      ],
+      "answer": 0,
+      "why": "<code>112</code> — єдиний цілодобовий номер екстреної допомоги (швидка, поліція, пожежники) в Іспанії та ЄС."
+    }
+  ],
+  "mission": {
+    "title": "Фінальна місія в Кадісі: аптека та екстрена ситуація",
+    "prompt": "<p>Складіть два короткі рятівні діалоги в Кадісі (разом 6–8 реплік):</p><ol><li><strong>В аптеці (<code>la farmacia</code>):</strong> повідомте про біль через <code>Me duele… / Me duelen…</code> (з артиклем <code>el/la/los</code>!), уточніть щодо <code>alergia</code> та попросіть <code>pastillas</code>, <code>crema</code> або <code>tiritas</code>.</li><li><strong>Втрата речей / допомога:</strong> повідомте, що не знаходите гаманець або загубили паспорт (<code>No encuentro mi cartera / He perdido mi pasaporte</code>), запитайте дорогу до <code>la comisaría de policía</code> та згадайте номер <code>112</code> (<code>¡Ayuda! Es una emergencia</code>).</li></ol>",
+    "criteria": [
+      "Правильно вжито «me duele» (однина) і/або «me duelen» (множина) з означеним артиклем перед частиною тіла.",
+      "Використано аптечну лексику уроку (farmacia, cabeza, garganta, pastillas, crema, tiritas, alergia).",
+      "Коректно застосовано «No encuentro…» (o→ue) та/або «He perdido…» з «pasaporte / cartera».",
+      "Включено «la comisaría / la policía», «ayuda» та згадку про екстрений номер 112."
+    ]
+  }
+}

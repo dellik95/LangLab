@@ -1,0 +1,670 @@
+{
+  "place": "Santiago de Compostela, España",
+  "heroImage": "/images/cities/santiago.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Understand Spain's 0–10 university grading scale: <code>suspenso, aprobado, notable, sobresaliente, matrícula de honor</code>.",
+    "Talk fluently about exam sessions, retakes, and deadlines: <code>aprobar / suspender un examen, presentarse a la convocatoria, repasar, fecha límite, recuperación</code>.",
+    "Distinguish Peninsular Spanish <code>Pretérito Perfecto</code> (unfinished period: <code>hoy, esta semana, este cuatrimestre, ya, todavía no</code>) from <code>Pretérito Indefinido</code> (completed period: <code>ayer, la semana pasada, el lunes, en enero</code>).",
+    "Discuss academic results naturally: <code>sacar buena nota, examen parcial, examen final</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Pretérito Perfecto vs. Pretérito Indefinido: Talking About Exams & Grades (Spain)",
+      "notes": [
+        "In Peninsular Spanish (Castellano), choosing between <code>Pretérito Perfecto</code> and <code>Pretérito Indefinido</code> depends clearly on whether the time frame is <strong>still open</strong> or <strong>finished</strong>:",
+        "<strong><code>Pretérito Perfecto</code> (<code>he / has / ha / hemos / habéis / han + participle</code>):</strong> used for an <em>unfinished</em> time frame (<code>hoy, esta mañana, esta semana, este mes, este cuatrimestre</code>) or unspecified recent past with <code>ya, todavía no, alguna vez</code>. E.g., <code><strong>Esta semana he aprobado</strong> dos exámenes</code>, <code><strong>Todavía no han salido</strong> las notas</code>.",
+        "<strong><code>Pretérito Indefinido</code> (<code>aprobé, suspendí, saqué, hice, tuve…</code>):</strong> used for a <em>closed</em> past time (<code>ayer, anoche, el lunes pasado, la semana pasada, en enero, el cuatrimestre pasado</code>). E.g., <code><strong>Ayer repasé</strong> todo el temario</code>, <code><strong>En enero saqué</strong> un notable</code>.",
+        "Remember the spelling change for <code>sacar</code> in 1st-person sg. Indefinido: <code>c → qu</code> before <code>é</code> → <code>yo <strong>saqué</strong> un 8,5</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Verb",
+            "Pretérito Perfecto (hoy / esta semana / ya)",
+            "Pretérito Indefinido (ayer / en enero / el lunes)",
+            "Example (ES)"
+          ],
+          "rows": [
+            [
+              "aprobar",
+              "he aprobado / hemos aprobado",
+              "aprobé / aprobamos",
+              "Esta semana he aprobado el parcial; ayer aprobé el oral."
+            ],
+            [
+              "suspender",
+              "he suspendido / has suspendido",
+              "suspendí / suspendiste",
+              "El cuatrimestre pasado suspendí estadística."
+            ],
+            [
+              "sacar (nota)",
+              "he sacado / han sacado",
+              "saqué / sacaron",
+              "Hoy he sacado un sobresaliente; en enero saqué un notable."
+            ],
+            [
+              "repasar",
+              "he repasado / habéis repasado",
+              "repasé / repasasteis",
+              "Anoche repasé todos los apuntes para el examen final."
+            ],
+            [
+              "presentarse",
+              "me he presentado",
+              "me presenté",
+              "Me presenté a la convocatoria de junio y aprobé."
+            ],
+            [
+              "hacer (irreg.)",
+              "he hecho",
+              "hice",
+              "Esta mañana he hecho el examen; ayer hice un resumen."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡Qué alegría! Esta semana he aprobado todas las asignaturas y he sacado un sobresaliente.",
+          "What a joy! This week I've passed all my courses and got an 'A' (sobresaliente).",
+          "",
+          "/ˈke aleˈɣɾia ˈesta seˈmana ˈe apɾoˈβaðo ˈtoðas las asiɣnaˈtuɾas j ˈe saˈkaðo un soβɾesaˈljente/"
+        ],
+        [
+          "El lunes pasado me presenté al examen parcial, pero no repasé suficiente y suspendí.",
+          "Last Monday I sat the midterm exam, but I didn't review enough and failed.",
+          "",
+          "/el ˈlunes paˈsaðo me pɾesenˈte al ekˈsamen paɾˈθjal ˈpeɾo ˈno repaˈse sufiˈθjente i suspenˈdi/"
+        ],
+        [
+          "¿Ya han salido las notas de la convocatoria de enero? — Todavía no.",
+          "Have the grades from the January exam session come out yet? — Not yet.",
+          "",
+          "/ˈʝa ˈan saˈliðo las ˈnotas de la komβokaˈtoɾja ðe eˈneɾo toðaˈβia ˈno/"
+        ],
+        [
+          "Ayer fue la fecha límite para entregar el trabajo y hoy he empezado a repasar para la recuperación.",
+          "Yesterday was the deadline to hand in the paper and today I've started reviewing for the retake.",
+          "",
+          "/aˈʝeɾ ˈfwe la ˈfetʃa ˈlimite ˈpaɾa entɾeˈɣaɾ el tɾaˈβaxo j ˈoj ˈe empeˈθaðo a repaˈsaɾ ˈpaɾa la rekupeˈɾaθjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Common Mistake: 'Ayer he aprobado' Is WRONG!",
+        "body": "In Spain, <code>ayer</code> ('yesterday') and <code>la semana pasada</code> require <code>Indefinido</code>: <code>Ayer <strong>aprobé</strong></code>. By contrast, <code>hoy</code> ('today') and <code>esta semana</code> take <code>Perfecto</code>: <code>Hoy <strong>he aprobado</strong></code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "University of Santiago de Compostela: exam preparation, Spain's 0–10 grading scale, and retakes.",
+        "altText": "Illustration for exams, grades, and deadlines in Santiago de Compostela"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Spain's 0–10 University Grading Scale & Exam Sessions (convocatorias)",
+      "notes": [
+        "Every university in Spain uses a unified <strong>0 to 10</strong> scale where the passing threshold is exactly <strong>5.0</strong>. Each band has an official Spanish name every student knows by heart:",
+        "Students also get two exam sessions (<code>convocatorias</code>) per academic year: <code>la convocatoria ordinaria</code> (regular session in January or May/June) and <code>la convocatoria extraordinaria / la recuperación</code> (retake session in June/July). Taking an exam is expressed with <code>presentarse a un examen / a la convocatoria</code>.",
+        "Notice the idiomatic verb <code>sacar una nota</code> ('to get a grade'): <code>He sacado un 8,5</code>, <code>Sacó un notable</code>. To fail is <code>suspender</code>, and to pass is <code>aprobar</code> (<code>o → ue</code> in the present: <code>apruebo</code>!).",
+        "For assignment or exam deadlines, use <code>la fecha límite</code> (or <code>el plazo límite</code>): <code>La fecha límite es el viernes a las 23:59</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Score (0–10)",
+            "Official Grade (ES)",
+            "English Equivalent",
+            "Notes"
+          ],
+          "rows": [
+            [
+              "0.0 – 4.9",
+              "Suspenso",
+              "Fail",
+              "You need to take the retake (la recuperación)."
+            ],
+            [
+              "5.0 – 6.9",
+              "Aprobado",
+              "Pass",
+              "5.0 or higher means you passed!"
+            ],
+            [
+              "7.0 – 8.9",
+              "Notable",
+              "Very Good (B)",
+              "A strong, respected university mark."
+            ],
+            [
+              "9.0 – 10.0",
+              "Sobresaliente",
+              "Excellent (A)",
+              "Outstanding achievement!"
+            ],
+            [
+              "9.0 – 10.0 (top 5%)",
+              "Matrícula de honor",
+              "With Honors / Distinction",
+              "Top honor: earns free tuition credits next year!"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Con un 7,8 tienes un notable: ¡es una nota estupenda!",
+          "With a 7.8 you have a 'notable': that's a wonderful grade!",
+          "",
+          "/kon un ˈsjete ˈkoma ˈotʃo ˈtjenes un noˈtaβle ˈes ˈuna ˈnota estuˈpenda/"
+        ],
+        [
+          "Si suspendes en la convocatoria ordinaria, puedes presentarte a la recuperación en julio.",
+          "If you fail in the regular session, you can sit the retake in July.",
+          "",
+          "/si susˈpendes en la komβokaˈtoɾja oɾðiˈnaɾja ˈpweðes pɾesenˈtaɾte a la rekupeˈɾaθjon en ˈxuljo/"
+        ],
+        [
+          "Solo el cinco por ciento de la clase puede conseguir matrícula de honor.",
+          "Only five percent of the class can earn 'matrícula de honor'.",
+          "",
+          "/ˈsolo el ˈθinko poɾ ˈθjento ðe la ˈklase ˈpweðe konseˈɣiɾ maˈtɾikula ðe oˈnoɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Why Students Love 'Matrícula de honor' in Spain",
+        "body": "<code>Matrícula de honor</code> (abbreviated <strong>MH</strong>) is more than an A+: at public Spanish universities, each MH waives the tuition fee for the same number of credits in the following academic year!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Words for Exams, Grades & Deadlines",
+      "notes": [
+        "Learn these 15 core terms for Spanish university exams, the 0–10 grading scale, and retakes.",
+        "Note Spain's <code>/θ/</code> in <code>parcial</code> and <code>recuperación</code>, plus written accents in <code>matrícula</code> and <code>límite</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la nota",
+              "grade, mark",
+              "noun (f.)",
+              "/la ˈnota/",
+              "Hoy salen las notas del examen parcial."
+            ],
+            [
+              "aprobar",
+              "to pass an exam (o → ue)",
+              "verb (-ar)",
+              "/apɾoˈβaɾ/",
+              "¡Por fin he aprobado derecho constitucional!"
+            ],
+            [
+              "suspender",
+              "to fail an exam",
+              "verb (-er)",
+              "/suspenˈdeɾ/",
+              "Suspendí el parcial con un cuatro y medio."
+            ],
+            [
+              "el suspenso",
+              "failing grade (0–4.9)",
+              "noun (m.)",
+              "/el susˈpenso/",
+              "Un suspenso no es el fin del mundo."
+            ],
+            [
+              "el notable",
+              "'good / B' grade (7.0–8.9)",
+              "noun (m.)",
+              "/el noˈtaβle/",
+              "Saqué un notable alto en historia moderna."
+            ],
+            [
+              "el sobresaliente",
+              "'excellent / A' grade (9.0–10)",
+              "noun (m.)",
+              "/el soβɾesaˈljente/",
+              "Con un 9,4 ha conseguido un sobresaliente."
+            ],
+            [
+              "la matrícula de honor",
+              "honors distinction (top 5% of 9–10)",
+              "noun (f.)",
+              "/la maˈtɾikula ðe oˈnoɾ/",
+              "Obtuvo matrícula de honor en lingüística."
+            ],
+            [
+              "la convocatoria",
+              "exam session / official sitting",
+              "noun (f.)",
+              "/la komβokaˈtoɾja/",
+              "La convocatoria ordinaria es en enero."
+            ],
+            [
+              "presentarse a",
+              "to sit / show up for (an exam)",
+              "verb (refl.)",
+              "/pɾesenˈtaɾse a/",
+              "¿Te presentas a la convocatoria de junio?"
+            ],
+            [
+              "repasar",
+              "to review, revise for an exam",
+              "verb (-ar)",
+              "/repaˈsaɾ/",
+              "Esta semana he repasado los ocho temas."
+            ],
+            [
+              "la fecha límite",
+              "deadline",
+              "noun (f.)",
+              "/la ˈfetʃa ˈlimite/",
+              "La fecha límite para el ensayo es el lunes."
+            ],
+            [
+              "el examen parcial",
+              "midterm exam",
+              "noun (m.)",
+              "/el ekˈsamen paɾˈθjal/",
+              "El examen parcial vale un treinta por ciento."
+            ],
+            [
+              "el examen final",
+              "final exam",
+              "noun (m.)",
+              "/el ekˈsamen fiˈnal/",
+              "El examen final es el quince de junio."
+            ],
+            [
+              "la recuperación",
+              "retake exam",
+              "noun (f.)",
+              "/la rekupeˈɾaθjon/",
+              "Voy a la recuperación para mejorar mi nota."
+            ],
+            [
+              "sacar buena nota",
+              "to get a good grade",
+              "verb phrase",
+              "/saˈkaɾ ˈbwena ˈnota/",
+              "Si repasas bien, sacarás buena nota."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "'No presentado' (NP) on Your Transcript",
+        "body": "If you choose not to sit the first exam session (<code>no presentarse</code>), your transcript shows <code>No presentado</code>—often smarter than risking a <code>suspenso</code> when you aren't ready, since you can focus on <code>la recuperación</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Checking Exam Grades in Santiago de Compostela",
+      "notes": [
+        "Taras and his Galician classmate Lucía meet at a café near the <code>Universidade de Santiago de Compostela</code> (USC) right after exam grades are published."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Lucía",
+          "target": "¡Hola, Tarás! ¿Ya han salido las notas del examen final de historia?",
+          "translation": "Hi Taras! Have the final history exam grades come out yet?",
+          "note": "<code>Ya han salido las notas</code> (<code>Pretérito Perfecto</code>) + <code>examen final</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡Sí, salieron ayer por la noche! Estaba muy nervioso, pero al final he aprobado todas las asignaturas de este cuatrimestre.",
+          "translation": "Yes, they came out last night! I was super nervous, but in the end I've passed all my courses this semester.",
+          "note": "Tense contrast: <code>ayer salieron</code> (Indefinido) vs. <code>este cuatrimestre he aprobado</code> (Perfecto)."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Enhorabuena! ¿Qué nota sacaste en historia? Seguro que has sacado buena nota.",
+          "translation": "Congratulations! What grade did you get in history? I'm sure you got a great grade.",
+          "note": "<code>sacaste</code> + <code>sacar buena nota</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Saqué un 9,2, ¡un sobresaliente! Y el profesor me dijo que puedo optar a matrícula de honor.",
+          "translation": "I got a 9.2—an 'A' (sobresaliente)! And the professor told me I may qualify for 'matrícula de honor'.",
+          "note": "<code>saqué</code> (<code>c → qu</code>) + <code>el sobresaliente</code> + <code>la matrícula de honor</code>."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Qué pasada, felicidades! Yo en historia tengo un notable, un 8, pero la semana pasada suspendí el examen parcial de estadística.",
+          "translation": "Awesome, congrats! I got a 'notable' in history—an 8—but last week I failed the statistics midterm.",
+          "note": "<code>el notable</code> + <code>la semana pasada suspendí</code> (Indefinido) + <code>examen parcial</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Vaya, lo siento. Un suspenso en un parcial se arregla fácil. ¿Te vas a presentar a la recuperación?",
+          "translation": "Oh, I'm sorry. A failing mark on a midterm is easy to fix. Are you going to take the retake?",
+          "note": "<code>el suspenso</code> + <code>presentarse a la recuperación</code>."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Sí, me presento en la convocatoria de julio. Esta semana ya he repasado los cuatro primeros temas.",
+          "translation": "Yes, I'm sitting the July session. This week I've already reviewed the first four units.",
+          "note": "<code>la convocatoria</code> + <code>esta semana ya he repasado</code> (Perfecto)."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Si quieres, repasamos juntos antes de la fecha límite del viernes. En enero me ayudaste tú mucho.",
+          "translation": "If you want, let's review together before Friday's deadline. Back in January you helped me so much.",
+          "note": "<code>repasar</code> + <code>la fecha límite</code> + <code>en enero me ayudaste</code> (Indefinido)."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Mil gracias! Seguro que así apruebo con nota.",
+          "translation": "Thanks a million! I'm sure I'll pass with a great mark like that.",
+          "note": "<code>aprobar</code> (<code>o → ue</code>): <code>apruebo</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Santiago de Compostela: A University Town Since 1495",
+        "body": "The <code>Universidade de Santiago de Compostela</code> (USC) is one of Spain's oldest universities (founded in 1495). Students make up nearly a third of the city's population, and after finishing their last exam, they celebrate passing (<code>aprobar</code>) along the granite streets around the iconic Cathedral of Santiago!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "aprobar un examen",
+      "suspender",
+      "el suspenso",
+      "el notable",
+      "el sobresaliente",
+      "la matrícula de honor",
+      "la convocatoria",
+      "presentarse a",
+      "repasar",
+      "la fecha límite",
+      "la recuperación",
+      "sacar buena nota"
+    ],
+    "gaps": [
+      {
+        "prompt": "Esta semana ___ todos los apuntes para el examen final. (repasar — Pretérito Perfecto, yo)",
+        "solution": "he repasado",
+        "accepted": [
+          "he repasado"
+        ],
+        "hint": "<code>esta semana</code> (unfinished time frame) takes <code>Pretérito Perfecto</code>.",
+        "explanation": "<code>Esta semana he repasado</code> — the week is still ongoing, so use <code>Perfecto</code>."
+      },
+      {
+        "prompt": "Ayer ___ un notable en el examen parcial de literatura. (sacar — Pretérito Indefinido, yo)",
+        "solution": "saqué",
+        "accepted": [
+          "saqué"
+        ],
+        "hint": "<code>ayer</code> requires <code>Indefinido</code>; watch the spelling change <code>c → qu</code> before <code>é</code>!",
+        "explanation": "<code>sacar → yo saqué</code> in the <code>Pretérito Indefinido</code>."
+      },
+      {
+        "prompt": "El cuatrimestre pasado ___ economía, pero luego aprobé en la recuperación. (suspender — Indefinido, yo)",
+        "solution": "suspendí",
+        "accepted": [
+          "suspendí"
+        ],
+        "hint": "<code>el cuatrimestre pasado</code> is finished: <code>Indefinido</code> of <code>suspender</code> (<code>yo</code>).",
+        "explanation": "<code>suspender → yo suspendí</code>."
+      },
+      {
+        "prompt": "Todavía no ___ las notas de la convocatoria ordinaria. (salir — Pretérito Perfecto, ellas)",
+        "solution": "han salido",
+        "accepted": [
+          "han salido"
+        ],
+        "hint": "<code>todavía no</code> takes <code>Pretérito Perfecto</code> (3rd-person plural for <code>las notas</code>).",
+        "explanation": "<code>Todavía no han salido las notas</code> = 'The grades haven't come out yet'."
+      },
+      {
+        "prompt": "En junio me voy a ___ a la convocatoria de historia moderna. (sit the exam)",
+        "solution": "presentar",
+        "accepted": [
+          "presentar"
+        ],
+        "hint": "Infinitive of <code>presentarse a</code> (<code>me</code> is already before <code>voy</code>).",
+        "explanation": "<code>me voy a presentar a la convocatoria</code> (or <code>voy a presentarme</code>)."
+      },
+      {
+        "prompt": "La ___ límite para entregar el trabajo final es mañana a medianoche. (deadline)",
+        "solution": "fecha",
+        "accepted": [
+          "fecha"
+        ],
+        "hint": "Feminine noun in the phrase for 'deadline': <code>la ___ límite</code>.",
+        "explanation": "<code>la fecha límite</code> = submission deadline."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "This week I have passed the final exam and gotten a good grade.",
+        "solution": "Esta semana he aprobado el examen final y he sacado buena nota.",
+        "accepted": [
+          "Esta semana he aprobado el examen final y he sacado buena nota.",
+          "Esta semana he aprobado el examen final y he sacado una buena nota."
+        ],
+        "hint": "<code>Esta semana</code> → <code>Pretérito Perfecto</code>: <code>he aprobado</code> + <code>he sacado buena nota</code>.",
+        "explanation": "Unfinished period <code>esta semana</code> takes <code>Pretérito Perfecto</code> in Spain."
+      },
+      {
+        "prompt": "Yesterday I got a 'sobresaliente' (A) on the midterm exam.",
+        "solution": "Ayer saqué un sobresaliente en el examen parcial.",
+        "accepted": [
+          "Ayer saqué un sobresaliente en el examen parcial."
+        ],
+        "hint": "<code>Ayer</code> → <code>Indefinido</code>: <code>saqué un sobresaliente</code> + <code>en el examen parcial</code>.",
+        "explanation": "<code>Ayer</code> requires <code>Indefinido</code> (<code>saqué</code>)."
+      },
+      {
+        "prompt": "If I fail in January, I will sit the retake in July.",
+        "solution": "Si suspendo en enero, me presentaré a la recuperación en julio.",
+        "accepted": [
+          "Si suspendo en enero, me presentaré a la recuperación en julio.",
+          "Si suspendo en enero, voy a presentarme a la recuperación en julio.",
+          "Si suspendo en enero, me presento a la recuperación en julio."
+        ],
+        "hint": "<code>Si suspendo en enero,</code> + <code>me presentaré a la recuperación en julio</code>.",
+        "explanation": "<code>suspender</code> + <code>presentarse a la recuperación</code>."
+      },
+      {
+        "prompt": "With an 8.2 she got a 'notable' in the regular exam session.",
+        "solution": "Con un 8,2 sacó un notable en la convocatoria ordinaria.",
+        "accepted": [
+          "Con un 8,2 sacó un notable en la convocatoria ordinaria.",
+          "Con un 8,2 ha sacado un notable en la convocatoria ordinaria.",
+          "Con una nota de 8,2 sacó un notable en la convocatoria ordinaria."
+        ],
+        "hint": "<code>Con un 8,2</code> + <code>sacó un notable en la convocatoria ordinaria</code>.",
+        "explanation": "Scores from 7.0 to 8.9 are <code>notable</code> in Spain."
+      },
+      {
+        "prompt": "Last month he earned 'matrícula de honor'.",
+        "solution": "El mes pasado sacó matrícula de honor.",
+        "accepted": [
+          "El mes pasado sacó matrícula de honor.",
+          "El mes pasado obtuvo matrícula de honor.",
+          "El mes pasado consiguió matrícula de honor."
+        ],
+        "hint": "<code>El mes pasado</code> (<code>Indefinido</code>) + <code>sacó / obtuvo matrícula de honor</code>.",
+        "explanation": "<code>El mes pasado</code> takes <code>Pretérito Indefinido</code>."
+      },
+      {
+        "prompt": "When is the deadline to review and submit the paper?",
+        "solution": "¿Cuándo es la fecha límite para repasar y entregar el trabajo?",
+        "accepted": [
+          "¿Cuándo es la fecha límite para repasar y entregar el trabajo?",
+          "¿Cuál es la fecha límite para repasar y entregar el trabajo?"
+        ],
+        "hint": "<code>¿Cuándo / Cuál es la fecha límite</code> + <code>para repasar y entregar el trabajo?</code>",
+        "explanation": "<code>la fecha límite</code> + <code>repasar</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Spain's 0–10 Scale & Exam Sessions",
+      "items": [
+        {
+          "term": "Suspenso (0–4.9) · Aprobado (5–6.9)",
+          "meaning": "Fail · Pass"
+        },
+        {
+          "term": "Notable (7–8.9) · Sobresaliente (9–10)",
+          "meaning": "Very Good (B) · Excellent (A)"
+        },
+        {
+          "term": "Matrícula de honor (top 5% of 9–10)",
+          "meaning": "Honors distinction (next-year tuition credit)"
+        },
+        {
+          "term": "aprobar / suspender · sacar buena nota",
+          "meaning": "to pass / fail · to get a good grade"
+        },
+        {
+          "term": "presentarse a la convocatoria · la recuperación",
+          "meaning": "to sit the exam session · retake exam"
+        },
+        {
+          "term": "examen parcial / final · la fecha límite",
+          "meaning": "midterm / final exam · deadline"
+        }
+      ]
+    },
+    {
+      "title": "Perfecto vs. Indefinido (Spain Time Markers)",
+      "items": [
+        {
+          "term": "hoy · esta semana · este cuatrimestre",
+          "meaning": "→ Pretérito Perfecto (he aprobado)"
+        },
+        {
+          "term": "ya · todavía no · alguna vez",
+          "meaning": "→ Pretérito Perfecto (ya han salido)"
+        },
+        {
+          "term": "ayer · anoche · el lunes pasado",
+          "meaning": "→ Pretérito Indefinido (aprobé)"
+        },
+        {
+          "term": "la semana pasada · en enero · el año pasado",
+          "meaning": "→ Pretérito Indefinido (suspendí)"
+        },
+        {
+          "term": "sacar (Indefinido, yo) → saqué",
+          "meaning": "spelling change c → qu before é"
+        },
+        {
+          "term": "repasar · he repasado / repasé",
+          "meaning": "to review/revise (Perfecto / Indefinido)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "What is the official name of a score of 8.3 at a Spanish university?",
+      "options": [
+        "Aprobado",
+        "Notable",
+        "Sobresaliente",
+        "Suspenso"
+      ],
+      "answer": 1,
+      "why": "Scores from 7.0 to 8.9 are officially called <code>Notable</code>."
+    },
+    {
+      "prompt": "Select the grammatically correct sentence for Peninsular Spanish:",
+      "options": [
+        "Ayer he aprobado el examen de derecho.",
+        "Esta semana aprobé todos los parciales hoy.",
+        "La semana pasada saqué un sobresaliente.",
+        "Todavía no salieron las notas nunca hoy."
+      ],
+      "answer": 2,
+      "why": "<code>La semana pasada</code> is a completed time frame, so it takes <code>Pretérito Indefinido</code> (<code>saqué</code>)."
+    },
+    {
+      "prompt": "How do you spell the 1st-person singular Indefinido of 'sacar'?",
+      "options": [
+        "sacé",
+        "saqué",
+        "saco",
+        "sacó"
+      ],
+      "answer": 1,
+      "why": "Verbs ending in <code>-car</code> change <code>c → qu</code> before <code>é</code> in the <code>yo</code> Indefinido: <code>saqué</code>."
+    },
+    {
+      "prompt": "What does «Me presento a la recuperación en julio» mean?",
+      "options": [
+        "I'm introducing myself to the class in July.",
+        "I'm sitting the retake exam in July.",
+        "I'm dropping the course in July.",
+        "I'm graduating in July."
+      ],
+      "answer": 1,
+      "why": "<code>presentarse a la recuperación</code> means 'to sit the retake exam'."
+    },
+    {
+      "prompt": "What is the minimum score needed for an 'Aprobado' in Spain?",
+      "options": [
+        "4.0",
+        "5.0",
+        "6.0",
+        "7.0"
+      ],
+      "answer": 1,
+      "why": "On Spain's 0–10 scale, 0–4.9 is <code>Suspenso</code> and <code>Aprobado</code> starts at 5.0."
+    },
+    {
+      "prompt": "Which time marker triggers Pretérito Perfecto in Spain?",
+      "options": [
+        "ayer",
+        "en enero del año pasado",
+        "esta semana",
+        "el martes pasado"
+      ],
+      "answer": 2,
+      "why": "<code>esta semana</code> is an unfinished time frame, paired with <code>Pretérito Perfecto</code> in Spain."
+    }
+  ],
+  "mission": {
+    "title": "My Exam Session Recap in Santiago de Compostela",
+    "prompt": "<p>Write a 6–7 sentence update to a friend about how your exam session at <code>USC</code> in Santiago de Compostela went:</p><ol><li><strong>Last week / last month (2–3 sentences):</strong> use <code>Pretérito Indefinido</code> (<code>ayer / la semana pasada / en enero</code>) to describe which <code>exámenes parciales</code> or <code>finales</code> you took (<code>presentarse</code>, <code>repasar</code>, <code>aprobar / suspender</code>, <code>saqué</code>).</li><li><strong>This week (2 sentences):</strong> use <code>Pretérito Perfecto</code> (<code>esta semana / hoy / ya / todavía no</code>) to share which grades have arrived, naming at least two bands on Spain's scale (<code>suspenso, aprobado, notable, sobresaliente, matrícula de honor</code>).</li><li><strong>Plan & deadline (2 sentences):</strong> mention a <code>fecha límite</code> or preparing for <code>la recuperación</code> / the next <code>convocatoria</code>.</li></ol>",
+    "criteria": [
+      "Clearly and accurately contrasts Pretérito Perfecto (esta semana / hoy / ya) with Pretérito Indefinido (ayer / la semana pasada / en enero).",
+      "Names at least two official grades on Spain's 0–10 scale (suspenso, aprobado, notable, sobresaliente, matrícula de honor).",
+      "Uses at least 6 lesson terms (aprobar, suspender, presentarse a, convocatoria, repasar, fecha límite, recuperación, sacar buena nota).",
+      "Uses correct spelling ('saqué' if used) and natural A2 cohesion."
+    ]
+  }
+}

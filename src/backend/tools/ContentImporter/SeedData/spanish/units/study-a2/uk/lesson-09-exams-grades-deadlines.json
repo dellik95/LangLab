@@ -1,0 +1,670 @@
+{
+  "place": "Santiago de Compostela, España",
+  "heroImage": "/images/cities/santiago.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Розуміти іспанську 10-бальну систему оцінювання: <code>suspenso, aprobado, notable, sobresaliente, matrícula de honor</code>.",
+    "Вільно обговорювати сесію, перездачі та дедлайни: <code>aprobar / suspender un examen, presentarse a la convocatoria, repasar, fecha límite, recuperación</code>.",
+    "Чітко розрізняти в Іспанії <code>Pretérito Perfecto</code> (незавершений період: <code>hoy, esta semana, este cuatrimestre, ya, todavía no</code>) та <code>Pretérito Indefinido</code> (завершений період: <code>ayer, la semana pasada, el lunes, en enero</code>).",
+    "Природно розповідати про свої результати: <code>sacar buena nota, examen parcial, examen final</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Pretérito Perfecto проти Pretérito Indefinido: говоримо про іспити й оцінки (Іспанія)",
+      "notes": [
+        "У континентальній Іспанії (Castellano) вибір між <code>Pretérito Perfecto</code> та <code>Pretérito Indefinido</code> чітко залежить від того, чи <strong>ще триває</strong> часовий проміжок, про який ідеться:",
+        "<strong><code>Pretérito Perfecto</code> (<code>he / has / ha / hemos / habéis / han + дієприкметник</code>):</strong> подія відбулася в <em>незавершеному</em> часовому відрізку (<code>hoy, esta mañana, esta semana, este mes, este cuatrimestre</code>) або без точної дати з маркерами <code>ya, todavía no, alguna vez</code>. Наприклад: <code><strong>Esta semana he aprobado</strong> dos exámenes</code>, <code><strong>Todavía no han salido</strong> las notas</code>.",
+        "<strong><code>Pretérito Indefinido</code> (<code>aprobé, suspendí, saqué, hice, tuve…</code>):</strong> подія завершилася в <em>закритому</em> минулому (<code>ayer, anoche, el lunes pasado, la semana pasada, en enero, el cuatrimestre pasado</code>). Наприклад: <code><strong>Ayer repasé</strong> todo el temario</code>, <code><strong>En enero saqué</strong> un notable</code>.",
+        "Пам’ятайте орфографічне правило для <code>sacar</code> у 1-й ос. одн. Indefinido: <code>c → qu</code> перед <code>é</code> → <code>yo <strong>saqué</strong> un 8,5</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово",
+            "Pretérito Perfecto (hoy / esta semana / ya)",
+            "Pretérito Indefinido (ayer / en enero / el lunes)",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "aprobar",
+              "he aprobado / hemos aprobado",
+              "aprobé / aprobamos",
+              "Esta semana he aprobado el parcial; ayer aprobé el oral."
+            ],
+            [
+              "suspender",
+              "he suspendido / has suspendido",
+              "suspendí / suspendiste",
+              "El cuatrimestre pasado suspendí estadística."
+            ],
+            [
+              "sacar (nota)",
+              "he sacado / han sacado",
+              "saqué / sacaron",
+              "Hoy he sacado un sobresaliente; en enero saqué un notable."
+            ],
+            [
+              "repasar",
+              "he repasado / habéis repasado",
+              "repasé / repasasteis",
+              "Anoche repasé todos los apuntes para el examen final."
+            ],
+            [
+              "presentarse",
+              "me he presentado",
+              "me presenté",
+              "Me presenté a la convocatoria de junio y aprobé."
+            ],
+            [
+              "hacer (неправ.)",
+              "he hecho",
+              "hice",
+              "Esta mañana he hecho el examen; ayer hice un resumen."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡Qué alegría! Esta semana he aprobado todas las asignaturas y he sacado un sobresaliente.",
+          "Яка радість! Цього тижня я склав(ла) усі предмети й отримав(ла) «відмінно».",
+          "",
+          "/ˈke aleˈɣɾia ˈesta seˈmana ˈe apɾoˈβaðo ˈtoðas las asiɣnaˈtuɾas j ˈe saˈkaðo un soβɾesaˈljente/"
+        ],
+        [
+          "El lunes pasado me presenté al examen parcial, pero no repasé suficiente y suspendí.",
+          "Минулого понеділка я пішов(ла) на проміжний іспит, але мало повторив(ла) і не склав(ла).",
+          "",
+          "/el ˈlunes paˈsaðo me pɾesenˈte al ekˈsamen paɾˈθjal ˈpeɾo ˈno repaˈse sufiˈθjente i suspenˈdi/"
+        ],
+        [
+          "¿Ya han salido las notas de la convocatoria de enero? — Todavía no.",
+          "Уже вийшли оцінки січневої сесії? — Ще ні.",
+          "",
+          "/ˈʝa ˈan saˈliðo las ˈnotas de la komβokaˈtoɾja ðe eˈneɾo toðaˈβia ˈno/"
+        ],
+        [
+          "Ayer fue la fecha límite para entregar el trabajo y hoy he empezado a repasar para la recuperación.",
+          "Учора був дедлайн здачі роботи, а сьогодні я почав(ла) повторювати до перездачі.",
+          "",
+          "/aˈʝeɾ ˈfwe la ˈfetʃa ˈlimite ˈpaɾa entɾeˈɣaɾ el tɾaˈβaxo j ˈoj ˈe empeˈθaðo a repaˈsaɾ ˈpaɾa la rekupeˈɾaθjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Типова помилка: «Ayer he aprobado» — НЕПРАВИЛЬНО!",
+        "body": "В іспанській мові Іспанії <code>ayer</code> (учора) і <code>la semana pasada</code> вимагають <code>Indefinido</code>: <code>Ayer <strong>aprobé</strong></code>. Натомість <code>hoy</code> (сьогодні) та <code>esta semana</code> вимагають <code>Perfecto</code>: <code>Hoy <strong>he aprobado</strong></code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Університет Сантьяго-де-Компостела: підготовка до сесії, оцінки за 10-бальною шкалою та перездачі.",
+        "altText": "Ілюстрація до уроку про іспити, оцінки та дедлайни в Сантьяго-де-Компостела"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Іспанська шкала оцінок від 0 до 10 та як влаштована сесія (convocatorias)",
+      "notes": [
+        "В усіх університетах Іспанії діє єдина шкала оцінювання від <strong>0 до 10</strong>, де прохідний бал — рівно <strong>5,0</strong>. Кожен діапазон має свою офіційну назву, яку обов’язково знати кожному студенту:",
+        "Також іспанські студенти щороку мають дві екзаменаційні спроби (<code>convocatorias</code>): <code>la convocatoria ordinaria</code> (основна сесія — у січні або травні/червні) і <code>la convocatoria extraordinaria / la recuperación</code> (перездача — у червні/липні). Щоб прийти складати іспит, кажуть <code>presentarse a un examen / a la convocatoria</code>.",
+        "Зверніть увагу на сталий вираз <code>sacar una nota</code> («отримати оцінку» — буквально «витягнути оцінку»): <code>He sacado un 8,5</code>, <code>Sacó un notable</code>. Якщо не склали іспит — <code>suspender</code> (<code>Me han suspendido / He suspendido</code>), а якщо склали — <code>aprobar</code> (<code>o → ue</code> у Presente: <code>apruebo</code>!).",
+        "Для дедлайну іспитів чи робіт використовуйте <code>la fecha límite</code> (або <code>el plazo límite</code>): <code>La fecha límite es el viernes a las 23:59</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Бали (0–10)",
+            "Офіційна назва (ES)",
+            "Український відповідник",
+            "Коментар"
+          ],
+          "rows": [
+            [
+              "0,0 – 4,9",
+              "Suspenso",
+              "Незадовільно (не складено)",
+              "Потрібно йти на перездачу (la recuperación)."
+            ],
+            [
+              "5,0 – 6,9",
+              "Aprobado",
+              "Задовільно (складено)",
+              "Мінімум 5,0 — іспит зараховано!"
+            ],
+            [
+              "7,0 – 8,9",
+              "Notable",
+              "Добре",
+              "Сильна й поважна університетська оцінка."
+            ],
+            [
+              "9,0 – 10,0",
+              "Sobresaliente",
+              "Відмінно",
+              "Блискучий результат!"
+            ],
+            [
+              "9,0 – 10,0 (топ 5%)",
+              "Matrícula de honor",
+              "Відзнака з премією",
+              "Найвища честь: дає безкоштовні кредити наступного року!"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Con un 7,8 tienes un notable: ¡es una nota estupenda!",
+          "Із балом 7,8 у тебе «notable» («добре»): це чудова оцінка!",
+          "",
+          "/kon un ˈsjete ˈkoma ˈotʃo ˈtjenes un noˈtaβle ˈes ˈuna ˈnota estuˈpenda/"
+        ],
+        [
+          "Si suspendes en la convocatoria ordinaria, puedes presentarte a la recuperación en julio.",
+          "Якщо не складеш на основній сесії, можеш піти на перездачу в липні.",
+          "",
+          "/si susˈpendes en la komβokaˈtoɾja oɾðiˈnaɾja ˈpweðes pɾesenˈtaɾte a la rekupeˈɾaθjon en ˈxuljo/"
+        ],
+        [
+          "Solo el cinco por ciento de la clase puede conseguir matrícula de honor.",
+          "Лише п’ять відсотків групи може отримати «matrícula de honor».",
+          "",
+          "/ˈsolo el ˈθinko poɾ ˈθjento ðe la ˈklase ˈpweðe konseˈɣiɾ maˈtɾikula ðe oˈnoɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Що дає «Matrícula de honor» в Іспанії?",
+        "body": "<code>Matrícula de honor</code> (скорочено <strong>MH</strong>) — це не просто «10 із плюсом», а реальна фінансова перевага: у державних університетах Іспанії за кожен предмет із MH студент отримує знижку на оплату еквівалентної кількості кредитів у наступному навчальному році!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів про іспити, оцінки та дедлайни",
+      "notes": [
+        "Вивчіть 15 обов’язкових університетських слів про сесію, іспанську 10-бальну шкалу та перездачі.",
+        "Зверніть увагу на звук <code>/θ/</code> у <code>parcial</code>, <code>recuperación</code> і на тильду в <code>matrícula</code> та <code>límite</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la nota",
+              "оцінка, бал",
+              "ім. (ж.)",
+              "/la ˈnota/",
+              "Hoy salen las notas del examen parcial."
+            ],
+            [
+              "aprobar",
+              "скласти іспит (o → ue)",
+              "дієсл. (-ar)",
+              "/apɾoˈβaɾ/",
+              "¡Por fin he aprobado derecho constitucional!"
+            ],
+            [
+              "suspender",
+              "провалити / не скласти іспит",
+              "дієсл. (-er)",
+              "/suspenˈdeɾ/",
+              "Suspendí el parcial con un cuatro y medio."
+            ],
+            [
+              "el suspenso",
+              "незадовільна оцінка (0–4,9)",
+              "ім. (ч.)",
+              "/el susˈpenso/",
+              "Un suspenso no es el fin del mundo."
+            ],
+            [
+              "el notable",
+              "оцінка «добре» (7,0–8,9)",
+              "ім. (ч.)",
+              "/el noˈtaβle/",
+              "Saqué un notable alto en historia moderna."
+            ],
+            [
+              "el sobresaliente",
+              "оцінка «відмінно» (9,0–10)",
+              "ім. (ч.)",
+              "/el soβɾesaˈljente/",
+              "Con un 9,4 ha conseguido un sobresaliente."
+            ],
+            [
+              "la matrícula de honor",
+              "найвища відзнака (топ 5% з 9–10)",
+              "ім. (ж.)",
+              "/la maˈtɾikula ðe oˈnoɾ/",
+              "Obtuvo matrícula de honor en lingüística."
+            ],
+            [
+              "la convocatoria",
+              "екзаменаційна сесія / спроба",
+              "ім. (ж.)",
+              "/la komβokaˈtoɾja/",
+              "La convocatoria ordinaria es en enero."
+            ],
+            [
+              "presentarse a",
+              "прийти складати (іспит/сесію)",
+              "дієсл. (звор.)",
+              "/pɾesenˈtaɾse a/",
+              "¿Te presentas a la convocatoria de junio?"
+            ],
+            [
+              "repasar",
+              "повторювати матеріал (перед іспитом)",
+              "дієсл. (-ar)",
+              "/repaˈsaɾ/",
+              "Esta semana he repasado los ocho temas."
+            ],
+            [
+              "la fecha límite",
+              "кінцевий термін, дедлайн",
+              "ім. (ж.)",
+              "/la ˈfetʃa ˈlimite/",
+              "La fecha límite para el ensayo es el lunes."
+            ],
+            [
+              "el examen parcial",
+              "проміжний іспит / модульна контрольна",
+              "ім. (ч.)",
+              "/el ekˈsamen paɾˈθjal/",
+              "El examen parcial vale un treinta por ciento."
+            ],
+            [
+              "el examen final",
+              "фінальний / семестровий іспит",
+              "ім. (ч.)",
+              "/el ekˈsamen fiˈnal/",
+              "El examen final es el quince de junio."
+            ],
+            [
+              "la recuperación",
+              "перездача (екзамену)",
+              "ім. (ж.)",
+              "/la rekupeˈɾaθjon/",
+              "Voy a la recuperación para mejorar mi nota."
+            ],
+            [
+              "sacar buena nota",
+              "отримати гарну оцінку",
+              "дієсл. вираз",
+              "/saˈkaɾ ˈbwena ˈnota/",
+              "Si repasas bien, sacarás buena nota."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«No presentado» (NP) — важлива позначка в заліковці!",
+        "body": "Якщо студент вирішив не йти на іспит у першу сесію (<code>no presentarse</code>), у відомості ставлять <code>No presentado</code> — це краще, ніж <code>suspenso</code>, якщо ви зовсім не готові, адже зберігається можливість спокійно підготуватися до <code>la recuperación</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Після оголошення оцінок у Сантьяго-де-Компостела",
+      "notes": [
+        "Тарас і його галісійська одногрупниця Люсія зустрілися в кав’ярні біля <code>Universidade de Santiago de Compostela</code> (USC) одразу після виходу оцінок за сесію."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Lucía",
+          "target": "¡Hola, Tarás! ¿Ya han salido las notas del examen final de historia?",
+          "translation": "Привіт, Тарасе! Уже вийшли оцінки за фінальний іспит з історії?",
+          "note": "<code>Ya han salido las notas</code> (<code>Pretérito Perfecto</code>) + <code>examen final</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡Sí, salieron ayer por la noche! Estaba muy nervioso, pero al final he aprobado todas las asignaturas de este cuatrimestre.",
+          "translation": "Так, вони вийшли вчора ввечері! Я дуже нервував, але зрештою склав усі предмети цього семестру.",
+          "note": "Контраст часів: <code>ayer salieron</code> (Indefinido) vs <code>este cuatrimestre he aprobado</code> (Perfecto)."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Enhorabuena! ¿Qué nota sacaste en historia? Seguro que has sacado buena nota.",
+          "translation": "Вітаю! Яку оцінку ти отримав з історії? Впевнена, що ти отримав гарний бал.",
+          "note": "<code>sacaste</code> + <code>sacar buena nota</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Saqué un 9,2, ¡un sobresaliente! Y el profesor me dijo que puedo optar a matrícula de honor.",
+          "translation": "Я отримав 9,2 — «відмінно»! І викладач сказав, що я можу претендувати на «matrícula de honor».",
+          "note": "<code>saqué</code> (<code>c → qu</code>) + <code>el sobresaliente</code> + <code>la matrícula de honor</code>."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Qué pasada, felicidades! Yo en historia tengo un notable, un 8, pero la semana pasada suspendí el examen parcial de estadística.",
+          "translation": "Неймовірно, вітаю! У мене з історії «добре» — вісімка, але минулого тижня я не склала проміжний іспит зі статистики.",
+          "note": "<code>el notable</code> + <code>la semana pasada suspendí</code> (Indefinido) + <code>examen parcial</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Vaya, lo siento. Un suspenso en un parcial se arregla fácil. ¿Te vas a presentar a la recuperación?",
+          "translation": "Ой, шкода. Незадовільну оцінку за проміжний легко виправити. Ти підеш на перездачу?",
+          "note": "<code>el suspenso</code> + <code>presentarse a la recuperación</code>."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Sí, me presento en la convocatoria de julio. Esta semana ya he repasado los cuatro primeros temas.",
+          "translation": "Так, я йду на липневу сесію. Цього тижня я вже повторила перші чотири теми.",
+          "note": "<code>la convocatoria</code> + <code>esta semana ya he repasado</code> (Perfecto)."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Si quieres, repasamos juntos antes de la fecha límite del viernes. En enero me ayudaste tú mucho.",
+          "translation": "Якщо хочеш, повторимо разом до п’ятничного дедлайну. У січні ти мені дуже допомогла.",
+          "note": "<code>repasar</code> + <code>la fecha límite</code> + <code>en enero me ayudaste</code> (Indefinido)."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Mil gracias! Seguro que así apruebo con nota.",
+          "translation": "Тисяча подяк! Впевнена, що так я складу з гарним балом.",
+          "note": "<code>aprobar</code> (<code>o → ue</code>): <code>apruebo</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Сантьяго-де-Компостела: студентське місто паломників з 1495 року",
+        "body": "<code>Universidade de Santiago de Compostela</code> (USC) — один із найстаріших університетів Іспанії, заснований у 1495 році. Студенти становлять майже третину населення міста, а після останнього іспиту сесії традиційно святкують успішне <code>aprobar</code> на кам’яних вуличках біля величного собору Святого Якова!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "aprobar un examen",
+      "suspender",
+      "el suspenso",
+      "el notable",
+      "el sobresaliente",
+      "la matrícula de honor",
+      "la convocatoria",
+      "presentarse a",
+      "repasar",
+      "la fecha límite",
+      "la recuperación",
+      "sacar buena nota"
+    ],
+    "gaps": [
+      {
+        "prompt": "Esta semana ___ todos los apuntes para el examen final. (repasar — Pretérito Perfecto, yo)",
+        "solution": "he repasado",
+        "accepted": [
+          "he repasado"
+        ],
+        "hint": "Маркер <code>esta semana</code> (незавершений період) вимагає <code>Pretérito Perfecto</code>.",
+        "explanation": "<code>Esta semana he repasado</code> — тиждень ще триває, тому <code>Perfecto</code>."
+      },
+      {
+        "prompt": "Ayer ___ un notable en el examen parcial de literatura. (sacar — Pretérito Indefinido, yo)",
+        "solution": "saqué",
+        "accepted": [
+          "saqué"
+        ],
+        "hint": "<code>ayer</code> вимагає <code>Indefinido</code>; увага на орфографію <code>c → qu</code> перед <code>é</code>!",
+        "explanation": "<code>sacar → yo saqué</code> у <code>Pretérito Indefinido</code>."
+      },
+      {
+        "prompt": "El cuatrimestre pasado ___ economía, pero luego aprobé en la recuperación. (suspender — Indefinido, yo)",
+        "solution": "suspendí",
+        "accepted": [
+          "suspendí"
+        ],
+        "hint": "<code>el cuatrimestre pasado</code> — завершений період, <code>Indefinido</code> від <code>suspender</code> (<code>yo</code>).",
+        "explanation": "<code>suspender → yo suspendí</code>."
+      },
+      {
+        "prompt": "Todavía no ___ las notas de la convocatoria ordinaria. (salir — Pretérito Perfecto, ellas)",
+        "solution": "han salido",
+        "accepted": [
+          "han salido"
+        ],
+        "hint": "<code>todavía no</code> вимагає <code>Pretérito Perfecto</code> (3-тя особа множини для <code>las notas</code>).",
+        "explanation": "<code>Todavía no han salido las notas</code> — «Оцінки ще не вийшли»."
+      },
+      {
+        "prompt": "En junio me voy a ___ a la convocatoria de historia moderna. (прийти складати)",
+        "solution": "presentar",
+        "accepted": [
+          "presentar"
+        ],
+        "hint": "Інфінітив від <code>presentarse a</code> (займенник <code>me</code> вже стоїть перед <code>voy</code>).",
+        "explanation": "<code>me voy a presentar a la convocatoria</code> (або <code>voy a presentarme</code>)."
+      },
+      {
+        "prompt": "La ___ límite para entregar el trabajo final es mañana a medianoche. (дедлайн / кінцева дата)",
+        "solution": "fecha",
+        "accepted": [
+          "fecha"
+        ],
+        "hint": "Іменник жіночого роду: «кінцева дата / дедлайн» = <code>la ___ límite</code>.",
+        "explanation": "<code>la fecha límite</code> — кінцевий термін здачі."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Цього тижня я склав(ла) фінальний іспит і отримав(ла) гарну оцінку.",
+        "solution": "Esta semana he aprobado el examen final y he sacado buena nota.",
+        "accepted": [
+          "Esta semana he aprobado el examen final y he sacado buena nota.",
+          "Esta semana he aprobado el examen final y he sacado una buena nota."
+        ],
+        "hint": "<code>Esta semana</code> → <code>Pretérito Perfecto</code>: <code>he aprobado</code> + <code>he sacado buena nota</code>.",
+        "explanation": "Незавершений період <code>esta semana</code> потребує <code>Pretérito Perfecto</code>."
+      },
+      {
+        "prompt": "Учора я отримав(ла) «відмінно» на проміжному іспиті.",
+        "solution": "Ayer saqué un sobresaliente en el examen parcial.",
+        "accepted": [
+          "Ayer saqué un sobresaliente en el examen parcial."
+        ],
+        "hint": "<code>Ayer</code> → <code>Indefinido</code>: <code>saqué un sobresaliente</code> + <code>en el examen parcial</code>.",
+        "explanation": "<code>Ayer</code> вимагає <code>Indefinido</code> (<code>saqué</code>)."
+      },
+      {
+        "prompt": "Якщо я не складу в січні, я піду на перездачу в липні.",
+        "solution": "Si suspendo en enero, me presentaré a la recuperación en julio.",
+        "accepted": [
+          "Si suspendo en enero, me presentaré a la recuperación en julio.",
+          "Si suspendo en enero, voy a presentarme a la recuperación en julio.",
+          "Si suspendo en enero, me presento a la recuperación en julio."
+        ],
+        "hint": "<code>Si suspendo en enero,</code> + <code>me presentaré a la recuperación en julio</code>.",
+        "explanation": "<code>suspender</code> + <code>presentarse a la recuperación</code>."
+      },
+      {
+        "prompt": "З оцінкою 8,2 вона отримала «добре» на основній сесії.",
+        "solution": "Con un 8,2 sacó un notable en la convocatoria ordinaria.",
+        "accepted": [
+          "Con un 8,2 sacó un notable en la convocatoria ordinaria.",
+          "Con un 8,2 ha sacado un notable en la convocatoria ordinaria.",
+          "Con una nota de 8,2 sacó un notable en la convocatoria ordinaria."
+        ],
+        "hint": "<code>Con un 8,2</code> + <code>sacó un notable en la convocatoria ordinaria</code>.",
+        "explanation": "7,0–8,9 в Іспанії — це <code>notable</code>."
+      },
+      {
+        "prompt": "Минулого місяця він отримав найвищу відзнаку (matrícula de honor).",
+        "solution": "El mes pasado sacó matrícula de honor.",
+        "accepted": [
+          "El mes pasado sacó matrícula de honor.",
+          "El mes pasado obtuvo matrícula de honor.",
+          "El mes pasado consiguió matrícula de honor."
+        ],
+        "hint": "<code>El mes pasado</code> (<code>Indefinido</code>) + <code>sacó / obtuvo matrícula de honor</code>.",
+        "explanation": "<code>El mes pasado</code> вимагає <code>Pretérito Indefinido</code>."
+      },
+      {
+        "prompt": "Коли кінцевий термін, щоб повторити й здати роботу?",
+        "solution": "¿Cuándo es la fecha límite para repasar y entregar el trabajo?",
+        "accepted": [
+          "¿Cuándo es la fecha límite para repasar y entregar el trabajo?",
+          "¿Cuál es la fecha límite para repasar y entregar el trabajo?"
+        ],
+        "hint": "<code>¿Cuándo / Cuál es la fecha límite</code> + <code>para repasar y entregar el trabajo?</code>",
+        "explanation": "<code>la fecha límite</code> + <code>repasar</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Іспанська шкала 0–10 і сесія",
+      "items": [
+        {
+          "term": "Suspenso (0–4,9) · Aprobado (5–6,9)",
+          "meaning": "Незадовільно · Задовільно (складено)"
+        },
+        {
+          "term": "Notable (7–8,9) · Sobresaliente (9–10)",
+          "meaning": "Добре · Відмінно"
+        },
+        {
+          "term": "Matrícula de honor (топ 5% із 9–10)",
+          "meaning": "Найвища відзнака (бонус на оплату кредитів)"
+        },
+        {
+          "term": "aprobar / suspender · sacar buena nota",
+          "meaning": "скласти / не скласти · отримати гарну оцінку"
+        },
+        {
+          "term": "presentarse a la convocatoria · la recuperación",
+          "meaning": "прийти на сесію · перездача"
+        },
+        {
+          "term": "examen parcial / final · la fecha límite",
+          "meaning": "проміжний / фінальний іспит · дедлайн"
+        }
+      ]
+    },
+    {
+      "title": "Perfecto vs Indefinido (маркери часу в Іспанії)",
+      "items": [
+        {
+          "term": "hoy · esta semana · este cuatrimestre",
+          "meaning": "→ Pretérito Perfecto (he aprobado)"
+        },
+        {
+          "term": "ya · todavía no · alguna vez",
+          "meaning": "→ Pretérito Perfecto (ya han salido)"
+        },
+        {
+          "term": "ayer · anoche · el lunes pasado",
+          "meaning": "→ Pretérito Indefinido (aprobé)"
+        },
+        {
+          "term": "la semana pasada · en enero · el año pasado",
+          "meaning": "→ Pretérito Indefinido (suspendí)"
+        },
+        {
+          "term": "sacar (Indefinido, yo) → saqué",
+          "meaning": "орфографічна зміна c → qu перед é"
+        },
+        {
+          "term": "repasar · he repasado / repasé",
+          "meaning": "повторювати матеріал (Perfecto / Indefinido)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яку офіційну назву має оцінка 8,3 в іспанському університеті?",
+      "options": [
+        "Aprobado",
+        "Notable",
+        "Sobresaliente",
+        "Suspenso"
+      ],
+      "answer": 1,
+      "why": "Діапазон 7,0–8,9 в Іспанії називається <code>Notable</code> («Добре»)."
+    },
+    {
+      "prompt": "Оберіть граматично правильне речення для континентальної Іспанії:",
+      "options": [
+        "Ayer he aprobado el examen de derecho.",
+        "Esta semana aprobé todos los parciales hoy.",
+        "La semana pasada saqué un sobresaliente.",
+        "Todavía no salieron las notas nunca hoy."
+      ],
+      "answer": 2,
+      "why": "<code>La semana pasada</code> — завершений період, тому потрібен <code>Pretérito Indefinido</code> (<code>saqué</code>)."
+    },
+    {
+      "prompt": "Як правильно написати 1-шу особу однини Indefinido від «sacar»?",
+      "options": [
+        "sacé",
+        "saqué",
+        "saco",
+        "sacó"
+      ],
+      "answer": 1,
+      "why": "Дієслова на <code>-car</code> у 1-й ос. одн. <code>Indefinido</code> змінюють <code>c → qu</code> перед <code>é</code>: <code>saqué</code>."
+    },
+    {
+      "prompt": "Що означає фраза «Me presento a la recuperación en julio»?",
+      "options": [
+        "Я знайомлюся з групою в липні.",
+        "Я йду на перездачу іспиту в липні.",
+        "Я скасовую реєстрацію на курс у липні.",
+        "Я отримую диплом у липні."
+      ],
+      "answer": 1,
+      "why": "<code>presentarse a la recuperación</code> означає «прийти складати перездачу»."
+    },
+    {
+      "prompt": "Який мінімальний бал потрібен в Іспанії, щоб отримати «Aprobado»?",
+      "options": [
+        "4,0",
+        "5,0",
+        "6,0",
+        "7,0"
+      ],
+      "answer": 1,
+      "why": "В іспанській 10-бальній системі 0–4,9 — <code>Suspenso</code>, а з 5,0 починається <code>Aprobado</code>."
+    },
+    {
+      "prompt": "Який часовий маркер вимагає в Іспанії Pretérito Perfecto?",
+      "options": [
+        "ayer",
+        "en enero del año pasado",
+        "esta semana",
+        "el martes pasado"
+      ],
+      "answer": 2,
+      "why": "<code>esta semana</code> — незавершений часовий період, що в Іспанії поєднується з <code>Pretérito Perfecto</code>."
+    }
+  ],
+  "mission": {
+    "title": "Підсумки моєї сесії в Сантьяго-де-Компостела",
+    "prompt": "<p>Напишіть короткий пост або повідомлення другу (6–7 речень) про те, як пройшла ваша сесія в <code>USC</code> у Сантьяго-де-Компостела:</p><ol><li><strong>Минулий місяць / минулий тиждень (2–3 речення):</strong> використайте <code>Pretérito Indefinido</code> (<code>ayer / la semana pasada / en enero</code>), щоб розказати, які <code>exámenes parciales</code> чи <code>finales</code> ви складали (<code>presentarse</code>, <code>repasar</code>, <code>aprobar / suspender</code>, <code>saqué</code>).</li><li><strong>Цей тиждень (2 речення):</strong> використайте <code>Pretérito Perfecto</code> (<code>esta semana / hoy / ya / todavía no</code>), щоб повідомити, які оцінки вже вийшли, назвавши щонайменше дві оцінки іспанської шкали (<code>suspenso, aprobado, notable, sobresaliente, matrícula de honor</code>).</li><li><strong>План і дедлайн (2 речення):</strong> згадайте <code>la fecha límite</code> або підготовку до <code>la recuperación</code> / наступної <code>convocatoria</code>.</li></ol>",
+    "criteria": [
+      "Чітко й правильно протиставлено Pretérito Perfecto (esta semana / hoy / ya) та Pretérito Indefinido (ayer / la semana pasada / en enero).",
+      "Названо щонайменше дві оцінки з іспанської шкали 0–10 (suspenso, aprobado, notable, sobresaliente, matrícula de honor).",
+      "Використано щонайменше 6 слів уроку (aprobar, suspender, presentarse a, convocatoria, repasar, fecha límite, recuperación, sacar buena nota).",
+      "Правильно вжито орфографію «saqué» (за потреби) та погодження часів рівня A2."
+    ]
+  }
+}

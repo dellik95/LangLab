@@ -1,0 +1,661 @@
+{
+  "place": "Alicante, España",
+  "heroImage": "/images/cities/alicante.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 65,
+  "objectives": [
+    "Navigate Spain's public healthcare system confidently: <code>Seguridad Social, tarjeta sanitaria, centro de salud, médico de cabecera, especialista, urgencias, análisis</code>.",
+    "Distinguish public healthcare from private policies (<code>seguro médico privado, copago, volante médico, receta electrónica, baja médica</code>).",
+    "Report a doctor's diagnosis and instructions using indirect speech (<code>estilo indirecto</code>): facts with <code>Indicativo</code> (<code>El médico me dijo que…</code>) vs. advice and instructions with <code>Subjuntivo</code> (<code>me recomendó que descanse</code>).",
+    "Book medical appointments (<code>pedir cita previa</code>), check lab results, and relay medical instructions to family or employers."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Indirect Speech (Estilo indirecto) for Doctor's Instructions: Indicativo vs. Subjuntivo",
+      "notes": [
+        "At CEFR B1, you constantly relay what a doctor told you to your family, partner, or employer. Spanish indirect speech (<code>estilo indirecto</code>) draws a sharp line between a <mark>fact / diagnosis</mark> and <mark>advice / instructions</mark>!",
+        "<strong>1. Diagnosis or factual information:</strong> reporting verbs like <code>decir que, explicar que, confirmar que, comentar que</code> + <code>Indicativo</code>. When the information is still current (especially after <code>me ha dicho que</code>), the tense often stays in the present: <code>El médico me ha dicho que los análisis están bien</code>. After past <code>me dijo que</code>, tenses often backshift: <code>Presente → Imperfecto</code> (<code>Me dijo que tenía una infección leve</code>).",
+        "<strong>2. Advice, requests, or prescriptions (instructions):</strong> whenever the doctor tells you <em>what to do</em>—<code>me ha dicho que, me recomendó que, me aconsejó que, me pidió que</code> + <mark>Presente de Subjuntivo</mark> (for active instructions you are currently following!): <code>El médico me ha recomendado que descanse tres días y que tome este jarabe</code>.",
+        "Compare the golden contrast with <code>decir</code>: <code>Me dijo que tengo fiebre</code> (reporting a fact → <strong>Indicativo</strong>) vs. <code>Me ha dicho que tome antibiótico cada ocho horas</code> (reporting an instruction → <strong>Subjuntivo</strong>)!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Doctor's Direct Words (Estilo directo)",
+            "Indirect Speech (Estilo indirecto)",
+            "Verb Mood",
+            "Explanation (EN)"
+          ],
+          "rows": [
+            [
+              "«Los análisis de sangre están bien.»",
+              "Me ha dicho que los análisis de sangre están bien.",
+              "Indicativo",
+              "Reporting a current factual test result."
+            ],
+            [
+              "«Tienes una alergia estacional.»",
+              "El médico me dijo que tenía una alergia estacional.",
+              "Indicativo (Imperfecto)",
+              "Reporting a past diagnosis (Presente → Imperfecto)."
+            ],
+            [
+              "«Necesitas ver a un especialista.»",
+              "Me explicó que necesitaba ver a un especialista.",
+              "Indicativo (Imperfecto)",
+              "Explaining a situation (statement, not a command)."
+            ],
+            [
+              "«Descansa cuatro días en casa.»",
+              "Me ha recomendado que descanse cuatro días en casa.",
+              "Presente de Subjuntivo",
+              "Current medical advice / recommendation."
+            ],
+            [
+              "«Toma estas pastillas con comida.»",
+              "Me dijo que tome estas pastillas con comida.",
+              "Presente de Subjuntivo",
+              "Direct treatment instruction (decir que + command)."
+            ],
+            [
+              "«Vuelve la semana que viene.»",
+              "Me ha pedido que vuelva la semana que viene.",
+              "Presente de Subjuntivo",
+              "Request for a follow-up visit (pedir que)."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El médico de cabecera me dijo que la fiebre era viral, pero me recomendó que descanse hasta el viernes.",
+          "My GP told me the fever was viral, but advised me to rest until Friday.",
+          "",
+          "/el ˈmeðiko ðe kaβeˈθeɾa me ˈðixo ke la ˈfjeβɾe ˈeɾa βiˈɾal ˈpeɾo me rekomenˈdo ke ðesˈkanse ˈasta el ˈβjeɾnes/"
+        ],
+        [
+          "La enfermera me ha explicado que la receta electrónica ya está cargada en mi tarjeta sanitaria.",
+          "The nurse explained to me that the electronic prescription is already loaded onto my health card.",
+          "",
+          "/la eɱfeɾˈmeɾa me ˈa ekspliˈkaðo ke la reˈθeta elekˈtɾonika ˈʝa esˈta kaɾˈɣaða en mi taɾˈxeta saniˈtaɾja/"
+        ],
+        [
+          "El especialista me ha aconsejado que haga unos análisis de sangre antes de la próxima consulta.",
+          "The specialist advised me to get some blood tests done before the next appointment.",
+          "",
+          "/el espeθjaˈlista me ˈa akonseˈxaðo ke ˈaɣa ˈunos aˈnalisis ðe ˈsaŋɡɾe ˈantes ðe la ˈpɾoksima konˈsulta/"
+        ],
+        [
+          "Me han pedido en urgencias que traiga mi historial médico y que no tome nada sin consultar.",
+          "At the ER they asked me to bring my medical history and not to take anything without checking first.",
+          "",
+          "/me ˈan peˈðiðo en uɾˈxenθjas ke ˈtɾajɣa mi istoˈɾjal ˈmeðiko i ke ˈno ˈtome ˈnaða sin konsulˈtaɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Watch Out: 'decir que' Changes Verb Mood!",
+        "body": "The verb <code>decir</code> has two faces: when the doctor <mark>states a fact</mark> (<code>Me dijo que tengo / tenía gripe</code>), use <strong>Indicativo</strong>; when the doctor <mark>gives an instruction</mark> (<code>Me dijo que beba mucha agua</code>), you must switch to <strong>Subjuntivo</strong>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-doctor-pharmacy.webp",
+        "caption": "Alicante: centro de salud, tarjeta sanitaria, and medical consultations.",
+        "altText": "Illustration for Spain's healthcare system and Seguridad Social"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Healthcare in Spain: Seguridad Social vs. Private Health Insurance",
+      "notes": [
+        "Spain's public healthcare system—<code>Sistema Nacional de Salud</code> (commonly referred to as <code>la Seguridad Social</code>)—is widely ranked among Europe's strongest. Once you have your <code>empadronamiento</code> and a <code>Seguridad Social</code> number (via employment, <code>autónomo</code> registration, or a special convenio), you apply for your <code>tarjeta sanitaria</code> (known locally in Alicante and the Valencian Community as the <code>SIP</code> card) at your neighborhood <code>centro de salud</code>.",
+        "Your first point of contact in public care is your primary care doctor (<code>médico de cabecera</code> or <code>médico de familia</code>). You cannot book directly with a public <code>especialista</code> (dermatologist, cardiologist, etc.): your GP first issues a referral slip—<code>volante médico</code> (or <code>derivación</code>). For urgent issues, hospital and clinic <code>urgencias</code> operate 24/7.",
+        "Many expats also carry a <code>seguro médico privado</code> (required for certain visas/residency permits, or chosen for faster specialist access). When comparing policies, always check <code>copago</code> (a small fee per visit, e.g., €5–€15) vs. <code>sin copago</code> (no per-visit fees) and waiting periods (<code>carencia</code>).",
+        "Public prescriptions are loaded digitally onto your health card—this is the <code>receta electrónica</code>: at any <code>farmacia</code> you simply scan your <code>tarjeta sanitaria</code> and the state subsidizes 40%–60% of the price. If you work in Spain and fall ill, your GP issues an official electronic sick note—<code>la baja médica</code>—which is transmitted automatically to your employer."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Medical Situation in Spain",
+            "Where to Go / What You Need",
+            "Natural Phrase (ES)"
+          ],
+          "rows": [
+            [
+              "Cold, fever, prescription, sick note",
+              "centro de salud · médico de cabecera (cita previa)",
+              "Quisiera pedir cita previa con mi médico de cabecera."
+            ],
+            [
+              "Need a specialist (dermatologist, ENT)",
+              "volante médico from GP or seguro privado",
+              "¿Me puede hacer un volante para el especialista?"
+            ],
+            [
+              "Injury, high fever at night, acute pain",
+              "urgencias (hospital or urgent care unit)",
+              "Tuve que ir a urgencias anoche por un dolor muy fuerte."
+            ],
+            [
+              "Pick up prescribed medicine at pharmacy",
+              "tarjeta sanitaria with receta electrónica",
+              "Tengo la receta electrónica cargada en la tarjeta sanitaria."
+            ],
+            [
+              "Choosing a private health policy",
+              "seguro médico privado (con copago vs. sin copago)",
+              "Busco un seguro médico privado sin copago y sin carencias."
+            ]
+          ],
+          "readingColumns": [
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En Alicante, para pedir cita previa en el centro de salud se puede usar la aplicación móvil con el número de la tarjeta sanitaria.",
+          "In Alicante, to book an appointment at the health center you can use the mobile app with your health card number.",
+          "",
+          "/en aliˈkante ˈpaɾa peˈðiɾ ˈθita ˈpɾeβja en el ˈθentɾo ðe saˈluð se ˈpweðe uˈsaɾ la aplikaˈθjon ˈmoβil kon el ˈnumeɾo ðe la taɾˈxeta saniˈtaɾja/"
+        ],
+        [
+          "Si tienes un seguro médico privado sin copago, puedes ir directamente al especialista sin esperar meses.",
+          "If you have private health insurance with no copay, you can go straight to a specialist without waiting months.",
+          "",
+          "/si ˈtjenes un seˈɣuɾo ˈmeðiko pɾiˈβaðo siŋ koˈpaɣo ˈpweðes ˈiɾ ðiɾektaˈmente al espeθjaˈlista sin espeˈɾaɾ ˈmeses/"
+        ],
+        [
+          "El médico me dio la baja médica durante cinco días para que me recupere por completo.",
+          "The doctor gave me five days of medical leave so I can recover completely.",
+          "",
+          "/el ˈmeðiko me ˈðjo la ˈβaxa ˈmeðika ðuˈɾante ˈθiŋko ˈðias ˈpaɾa ke me rekuˈpeɾe poɾ komˈpleto/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Practical Tip: 112 Across Spain",
+        "body": "Spain's universal emergency number is <code>112</code> (free and multilingual). For routine visits, always book a <code>cita previa</code> online, via your region's health app, or by calling your local <code>centro de salud</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Terms for Healthcare in Spain",
+      "notes": [
+        "Master these 15 core expressions to handle registration, GP visits, lab tests, prescriptions, and private insurance smoothly.",
+        "Pay attention to Peninsular <code>/θ/</code> in <code>centro, receta, cita, especialista, urgencias</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la Seguridad Social",
+              "Social Security / public healthcare system",
+              "noun (f.)",
+              "/la seɣuɾiˈðað soˈθjal/",
+              "Estoy dado de alta en la Seguridad Social desde marzo."
+            ],
+            [
+              "la tarjeta sanitaria",
+              "public health card",
+              "noun (f.)",
+              "/la taɾˈxeta saniˈtaɾja/",
+              "Trae siempre la tarjeta sanitaria al centro de salud."
+            ],
+            [
+              "el centro de salud",
+              "local public health clinic",
+              "noun (m.)",
+              "/el ˈθentɾo ðe saˈluð/",
+              "Mi centro de salud está a cinco minutos de casa."
+            ],
+            [
+              "el médico de cabecera",
+              "GP / family doctor",
+              "noun (m.)",
+              "/el ˈmeðiko ðe kaβeˈθeɾa/",
+              "El médico de cabecera me recomendó que descanse."
+            ],
+            [
+              "el / la especialista",
+              "medical specialist",
+              "noun (m./f.)",
+              "/el espeθjaˈlista/",
+              "Necesito cita con un especialista en alergología."
+            ],
+            [
+              "urgencias",
+              "emergency room / A&E / ER",
+              "noun (f. pl.)",
+              "/uɾˈxenθjas/",
+              "Si empeora la fiebre esta noche, ve a urgencias."
+            ],
+            [
+              "los análisis de sangre",
+              "blood tests",
+              "noun (m. pl.)",
+              "/los aˈnalisis ðe ˈsaŋɡɾe/",
+              "Tengo que hacerme unos análisis de sangre en ayunas."
+            ],
+            [
+              "el seguro médico privado",
+              "private health insurance",
+              "noun (m.)",
+              "/el seˈɣuɾo ˈmeðiko pɾiˈβaðo/",
+              "Contratamos un seguro médico privado para la familia."
+            ],
+            [
+              "el copago",
+              "copay / per-visit fee",
+              "noun (m.)",
+              "/el koˈpaɣo/",
+              "Esta póliza tiene un copago de diez euros por consulta."
+            ],
+            [
+              "la receta electrónica",
+              "electronic prescription",
+              "noun (f.)",
+              "/la reˈθeta elekˈtɾonika/",
+              "Puedes recoger el jarabe con tu receta electrónica."
+            ],
+            [
+              "la baja médica",
+              "official sick leave / medical leave",
+              "noun (f.)",
+              "/la ˈβaxa ˈmeðika/",
+              "El doctor me tramitó la baja médica por cuatro días."
+            ],
+            [
+              "el volante médico",
+              "referral slip (for specialist or lab test)",
+              "noun (m.)",
+              "/el βoˈlante ˈmeðiko/",
+              "Me dieron un volante médico para hacer una radiografía."
+            ],
+            [
+              "pedir cita previa",
+              "to book an appointment in advance",
+              "verb phrase",
+              "/peˈðiɾ ˈθita ˈpɾeβja/",
+              "Hay que pedir cita previa antes de ir al médico."
+            ],
+            [
+              "el historial médico",
+              "medical record / medical history",
+              "noun (m.)",
+              "/el istoˈɾjal ˈmeðiko/",
+              "Lleva tu historial médico si cambias de clínica."
+            ],
+            [
+              "recuperarse",
+              "to recover / get better",
+              "verb (refl.)",
+              "/rekupeˈɾaɾse/",
+              "Descansa bien esta semana para recuperarte pronto."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Watch Out for 'en ayunas'!",
+        "body": "Before <code>análisis de sangre</code>, Spanish doctors almost always say <code>Hay que venir en ayunas</code>—'you need to come fasting' (usually 8–10 hours without food, plain water only)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: After an Appointment at a Centro de Salud in Alicante",
+      "notes": [
+        "Andriy just got back from seeing his GP in Alicante and tells his friend María what the doctor diagnosed and advised. Watch how <code>Indicativo</code> (facts) and <code>Subjuntivo</code> (instructions) alternate naturally."
+      ],
+      "dialogue": [
+        {
+          "speaker": "María",
+          "target": "¡Hola, Andriy! ¿Qué tal en el centro de salud? ¿Te atendió rápido el médico de cabecera?",
+          "translation": "Hi, Andriy! How did it go at the health center? Did the GP see you quickly?",
+          "note": "<code>centro de salud, médico de cabecera</code>."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Sí, bastante rápido, porque logré pedir cita previa ayer por la aplicación de la Seguridad Social con mi tarjeta sanitaria.",
+          "translation": "Yes, pretty quickly, because I managed to book an appointment yesterday through the Seguridad Social app with my health card.",
+          "note": "<code>pedir cita previa, Seguridad Social, tarjeta sanitaria</code>."
+        },
+        {
+          "speaker": "María",
+          "target": "Genial. ¿Y qué te dijo el doctor? ¿Es una gripe fuerte o algo de la alergia?",
+          "translation": "Great. And what did the doctor tell you? Is it a bad flu or something allergy-related?",
+          "note": "Asking about the diagnosis naturally triggers <code>estilo indirecto</code>."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Pues me dijo que tenía una bronquitis leve, pero me explicó que no hace falta ir a urgencias. Eso sí, me recomendó que descanse cinco días y que beba muchísima agua.",
+          "translation": "Well, he told me I had mild bronchitis, but he explained that there's no need to go to the ER. However, he recommended that I rest for five days and drink tons of water.",
+          "note": "Contrast: <code>me dijo que tenía</code> (fact → Indicativo) vs. <code>me recomendó que descanse y que beba</code> (advice → Subjuntivo)!"
+        },
+        {
+          "speaker": "María",
+          "target": "¿Te dio la baja médica para el trabajo y alguna medicación?",
+          "translation": "Did he give you sick leave for work and any medication?",
+          "note": "<code>la baja médica</code> — official sick leave."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Sí, me tramitó la baja médica hasta el lunes y me cargó la receta electrónica directamente en la tarjeta sanitaria. Además, me dio un volante médico para hacerme unos análisis de sangre la semana que viene.",
+          "translation": "Yes, he processed my sick leave until Monday and loaded the electronic prescription straight onto my health card. Plus, he gave me a referral slip for blood tests next week.",
+          "note": "<code>baja médica, receta electrónica, volante médico, análisis de sangre</code>."
+        },
+        {
+          "speaker": "María",
+          "target": "Qué bien funciona cuando ya tienes el historial médico aquí. ¿Y también te mandó al especialista?",
+          "translation": "How smoothly it works once you already have your medical record here. Did he also refer you to a specialist?",
+          "note": "<code>historial médico, especialista</code>."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "De momento no; me pidió que vuelva el jueves para ver cómo evoluciono. Si tarda mucho una prueba en lo público, usaré mi seguro médico privado, que contraté sin copago. ¡Ahora solo quiero recuperarme pronto!",
+          "translation": "Not for now; he asked me to come back Thursday to check how I'm progressing. If a test takes too long in public care, I'll use my private health insurance, which I got with no copay. Right now I just want to recover quickly!",
+          "note": "<code>me pidió que vuelva</code> (Subjuntivo) + <code>seguro médico privado, copago, recuperarse</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Alicante & the Valencian Community: What Is the SIP Card?",
+        "body": "In Alicante, Valencia, and Castellón, the public <code>tarjeta sanitaria</code> is universally called <code>la tarjeta SIP</code> (Sistema de Información Poblacional). If a clinic clerk or pharmacist asks <code>¿Tiene la SIP?</code>, simply hand over your health card!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la Seguridad Social",
+      "la tarjeta sanitaria",
+      "el centro de salud",
+      "el médico de cabecera",
+      "el especialista",
+      "urgencias",
+      "los análisis de sangre",
+      "el seguro médico privado",
+      "el copago",
+      "la receta electrónica",
+      "la baja médica",
+      "el volante médico"
+    ],
+    "gaps": [
+      {
+        "prompt": "El médico de cabecera me ha recomendado que ___ cuatro días en casa para recuperarme bien. (descansar)",
+        "solution": "descanse",
+        "accepted": [
+          "descanse"
+        ],
+        "hint": "Medical advice after <code>recomendar que</code> requires <code>Presente de Subjuntivo</code> (yo).",
+        "explanation": "The -ar verb <code>descansar</code> takes the <code>-e</code> ending in 1st-person <code>Presente de Subjuntivo</code>: <code>descanse</code>."
+      },
+      {
+        "prompt": "El especialista me pidió que ___ los resultados de los análisis de sangre la semana próxima. (traer)",
+        "solution": "traiga",
+        "accepted": [
+          "traiga"
+        ],
+        "hint": "A doctor's request (<code>pedir que</code>) → <code>Subjuntivo</code> of irregular <code>traer</code> (from <code>traigo</code>).",
+        "explanation": "Stem <code>traig-</code> + ending <code>-a</code> → <code>traiga</code>."
+      },
+      {
+        "prompt": "La doctora me dijo que los análisis ___ perfectamente y que no tenía ninguna infección. (estar, Imperfecto)",
+        "solution": "estaban",
+        "accepted": [
+          "estaban"
+        ],
+        "hint": "Reporting a factual test result in the past → <code>Imperfecto de Indicativo</code> (plural: los análisis).",
+        "explanation": "<code>Los análisis</code> is plural + factual indirect speech → <code>estaban</code> (Indicativo, NOT Subjuntivo)."
+      },
+      {
+        "prompt": "Antes de ir a la farmacia, comprueba que la receta electrónica esté en tu tarjeta ___. (health)",
+        "solution": "sanitaria",
+        "accepted": [
+          "sanitaria"
+        ],
+        "hint": "Spain's public health card: <code>la tarjeta ___</code>.",
+        "explanation": "<code>La tarjeta sanitaria</code> is the official public healthcare card in Spain."
+      },
+      {
+        "prompt": "Mi médico de cabecera me dio un ___ médico para pedir cita con el especialista en dermatología. (referral)",
+        "solution": "volante",
+        "accepted": [
+          "volante"
+        ],
+        "hint": "Referral slip for a specialist or lab test: <code>un ___ médico</code>.",
+        "explanation": "<code>El volante médico</code> is the referral form for specialists or diagnostic tests."
+      },
+      {
+        "prompt": "Elegí un seguro médico privado sin ___ para no pagar un extra en cada consulta. (copay)",
+        "solution": "copago",
+        "accepted": [
+          "copago"
+        ],
+        "hint": "Small extra fee per visit under some private insurance plans.",
+        "explanation": "<code>El copago</code> is a per-visit copay; a <code>sin copago</code> policy covers consultations with no extra fee."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "My family doctor advised me to rest for three days and drink plenty of water.",
+        "solution": "El médico de cabecera me recomendó que descanse tres días y que beba mucha agua.",
+        "accepted": [
+          "El médico de cabecera me recomendó que descanse tres días y que beba mucha agua.",
+          "El médico de cabecera me ha recomendado que descanse tres días y que beba mucha agua.",
+          "El médico de cabecera me recomendó que descanse tres días y beba mucha agua."
+        ],
+        "hint": "<code>El médico de cabecera me recomendó que descanse… y que beba…</code> (Subjuntivo).",
+        "explanation": "After <code>recomendar que</code>, both instruction verbs take <code>Presente de Subjuntivo</code>."
+      },
+      {
+        "prompt": "The doctor told me that the blood tests are fine.",
+        "solution": "El médico me dijo que los análisis de sangre están bien.",
+        "accepted": [
+          "El médico me dijo que los análisis de sangre están bien.",
+          "El médico me dijo que los análisis de sangre estaban bien.",
+          "El médico me ha dicho que los análisis de sangre están bien."
+        ],
+        "hint": "Reporting a fact → <code>me dijo que</code> + <code>Indicativo</code> (<code>están / estaban</code>).",
+        "explanation": "A test result is a factual statement, so <code>decir que</code> takes <code>Indicativo</code>."
+      },
+      {
+        "prompt": "I need to book an appointment at the health center with my health card.",
+        "solution": "Necesito pedir cita previa en el centro de salud con mi tarjeta sanitaria.",
+        "accepted": [
+          "Necesito pedir cita previa en el centro de salud con mi tarjeta sanitaria.",
+          "Tengo que pedir cita previa en el centro de salud con mi tarjeta sanitaria."
+        ],
+        "hint": "<code>pedir cita previa</code> + <code>en el centro de salud</code> + <code>con mi tarjeta sanitaria</code>.",
+        "explanation": "Combines three core Spanish public healthcare expressions in one natural sentence."
+      },
+      {
+        "prompt": "The specialist asked me to come back next week with my medical record.",
+        "solution": "El especialista me pidió que vuelva la semana que viene con mi historial médico.",
+        "accepted": [
+          "El especialista me pidió que vuelva la semana que viene con mi historial médico.",
+          "El especialista me ha pedido que vuelva la semana que viene con mi historial médico.",
+          "El especialista me pidió que vuelva la próxima semana con mi historial médico."
+        ],
+        "hint": "<code>pedir que + Subjuntivo</code> (<code>volver → vuelva</code>) + <code>historial médico</code>.",
+        "explanation": "<code>Me pidió que vuelva</code> smoothly reports a follow-up request."
+      },
+      {
+        "prompt": "If you feel worse at night, go straight to the emergency room.",
+        "solution": "Si te encuentras peor por la noche, ve directamente a urgencias.",
+        "accepted": [
+          "Si te encuentras peor por la noche, ve directamente a urgencias.",
+          "Si empeoras por la noche, ve directamente a urgencias.",
+          "Si te sientes peor por la noche, ve directamente a urgencias."
+        ],
+        "hint": "<code>Si te encuentras peor por la noche</code> + <code>ve directamente a urgencias</code>.",
+        "explanation": "<code>Urgencias</code> (ER / A&E) is used without an article after <code>ir a</code>."
+      },
+      {
+        "prompt": "He gave me sick leave and loaded the electronic prescription in Social Security.",
+        "solution": "Me dio la baja médica y cargó la receta electrónica en la Seguridad Social.",
+        "accepted": [
+          "Me dio la baja médica y cargó la receta electrónica en la Seguridad Social.",
+          "Me tramitó la baja médica y cargó la receta electrónica en la Seguridad Social.",
+          "Me ha dado la baja médica y ha cargado la receta electrónica en la Seguridad Social."
+        ],
+        "hint": "<code>dar / tramitar la baja médica</code> + <code>la receta electrónica</code>.",
+        "explanation": "Both <code>la baja médica</code> and <code>la receta electrónica</code> are handled digitally via Seguridad Social."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Indirect Speech at the Doctor (Indicativo vs. Subjuntivo)",
+      "items": [
+        {
+          "term": "Me dijo / explicó que + Indicativo",
+          "meaning": "reporting a fact or diagnosis: Me dijo que tenía fiebre"
+        },
+        {
+          "term": "Me dijo / pidió que + Subjuntivo",
+          "meaning": "reporting an order or request: Me dijo que tome el jarabe"
+        },
+        {
+          "term": "Me recomendó / aconsejó que + Subjuntivo",
+          "meaning": "reporting medical advice: Me recomendó que descanse"
+        },
+        {
+          "term": "descansar → descanse · tomar → tome",
+          "meaning": "-ar verbs switch vowel to -e in Presente de Subjuntivo"
+        },
+        {
+          "term": "beber → beba · volver → vuelva",
+          "meaning": "-er/-ir verbs switch vowel to -a in Presente de Subjuntivo"
+        },
+        {
+          "term": "hacer → haga · traer → traiga",
+          "meaning": "irregular stem comes from the 1st-person (yo) present form"
+        }
+      ]
+    },
+    {
+      "title": "Healthcare & Insurance in Spain",
+      "items": [
+        {
+          "term": "la Seguridad Social · la tarjeta sanitaria",
+          "meaning": "public healthcare system · public health card"
+        },
+        {
+          "term": "el centro de salud · el médico de cabecera",
+          "meaning": "local health center · GP / family doctor"
+        },
+        {
+          "term": "el especialista · el volante médico",
+          "meaning": "medical specialist · referral slip"
+        },
+        {
+          "term": "urgencias · los análisis de sangre",
+          "meaning": "emergency room · blood tests"
+        },
+        {
+          "term": "la receta electrónica · la baja médica",
+          "meaning": "electronic prescription · official sick leave"
+        },
+        {
+          "term": "el seguro médico privado · el copago",
+          "meaning": "private health insurance · per-visit copay"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the grammatically correct sentence to report a doctor's ADVICE to rest:",
+      "options": [
+        "El médico me recomendó que descanso tres días.",
+        "El médico me recomendó que descanse tres días.",
+        "El médico me recomendó que descansar tres días.",
+        "El médico me recomendó que he descansado tres días."
+      ],
+      "answer": 1,
+      "why": "Verbs of advice and recommendation (<code>recomendar que</code>) with a change of subject require the <code>Subjuntivo</code>: <code>descanse</code>."
+    },
+    {
+      "prompt": "Compare: «El médico me dijo que los análisis ___ bien.» (reporting a fact)",
+      "options": [
+        "estén",
+        "están",
+        "sean",
+        "estuvieran"
+      ],
+      "answer": 1,
+      "why": "Here the doctor is stating an objective test result, not giving a command, so <code>decir que</code> takes the <code>Indicativo</code> (<code>están</code>)."
+    },
+    {
+      "prompt": "How do you normally see a specialist (especialista) in Spain's public Seguridad Social system?",
+      "options": [
+        "Walk into a hospital with no appointment or card.",
+        "First see your médico de cabecera, who issues a referral slip (volante médico).",
+        "Buy a referral at a pharmacy (farmacia).",
+        "Call the town hall (ayuntamiento)."
+      ],
+      "answer": 1,
+      "why": "In Spain's public system, your GP (<code>médico de cabecera</code>) evaluates your symptoms first and issues a <code>volante médico</code> to a specialist."
+    },
+    {
+      "prompt": "What does «sin copago» mean in a Spanish private health insurance policy (seguro médico privado)?",
+      "options": [
+        "The policy does not work at pharmacies.",
+        "You pay no extra per-visit fee for each medical appointment.",
+        "You can only visit the emergency room (urgencias).",
+        "The policy does not require a NIE number."
+      ],
+      "answer": 1,
+      "why": "<code>Copago</code> is an extra charge per appointment or test. A <code>sin copago</code> policy covers visits within your monthly premium with no extra fees."
+    },
+    {
+      "prompt": "Fill in the blank: «La enfermera me ha pedido que ___ en ayunas para los análisis de sangre.» (venir)",
+      "options": [
+        "vengo",
+        "venía",
+        "venga",
+        "vendré"
+      ],
+      "answer": 2,
+      "why": "<code>Pedir que</code> (request/instruction) triggers <code>Presente de Subjuntivo</code>: stem <code>veng-</code> + <code>-a</code> → <code>venga</code>."
+    },
+    {
+      "prompt": "What is «la baja médica» in Spain?",
+      "options": [
+        "A pharmacy discount on prescriptions.",
+        "An official medical sick note excusing you from work while recovering.",
+        "A booking code for a blood test.",
+        "Cancelling private health insurance."
+      ],
+      "answer": 1,
+      "why": "<code>La baja médica</code> (or <code>baja laboral</code>) is the official temporary medical leave certificate issued by a doctor."
+    }
+  ],
+  "mission": {
+    "title": "Doctor's Visit in Alicante: Messages to a Friend & Your Manager",
+    "prompt": "<p>Imagine you just returned from your <code>centro de salud</code> in Alicante. Write two short messages in Spanish (8–10 sentences total):</p><ol><li><strong>Message to a friend (5–6 sentences):</strong> explain how you booked via <code>cita previa</code>, what your <code>médico de cabecera</code> told you about your diagnosis (using <code>me dijo que + Indicativo</code>), and <strong>two recommendations</strong> they gave you (using <code>me recomendó / pidió que + Subjuntivo</code>, mentioning <code>receta electrónica</code> or <code>análisis de sangre</code>).</li><li><strong>Short email to your workplace (3–4 sentences):</strong> politely inform them about your <code>baja médica</code>, give your expected return date, and add that you are following the doctor's advice to <code>recuperarse</code> quickly.</li></ol>",
+    "criteria": [
+      "Clearly distinguishes Indicativo for diagnosis/facts and Presente de Subjuntivo for at least two doctor's recommendations or requests.",
+      "Naturally uses at least seven lesson terms (Seguridad Social, tarjeta sanitaria, centro de salud, médico de cabecera, especialista, urgencias, análisis de sangre, receta electrónica, baja médica, volante médico).",
+      "Matches register appropriately: polite formal tone for the workplace email and natural B1 conversational tone for the friend.",
+      "Demonstrates accurate verb conjugation, article usage, and indirect-speech sequence."
+    ]
+  }
+}

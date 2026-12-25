@@ -1,0 +1,660 @@
+{
+  "place": "Granada, España",
+  "heroImage": "/images/cities/granada.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Ask for directions politely in Spanish historic centers: <code>Perdone, ¿dónde está la catedral?</code> and <code>¿Cómo llego al mirador?</code>.",
+    "Understand essential A1 route imperatives in both <code>tú</code> and <code>usted</code> forms: <code>sigue / siga todo recto</code>, <code>gira / gire</code>, and <code>cruza / cruce</code>.",
+    "Navigate using key urban landmarks: <code>la plaza</code>, <code>la calle</code>, <code>la esquina</code>, <code>el semáforo</code>, and <code>el mirador</code>.",
+    "Judge walking distance with <code>está cerca / está lejos</code> and use masculine <code>el mapa</code> accurately."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Asking & Understanding Directions: A1 Route Imperatives (TÚ / USTED) & ESTAR",
+      "notes": [
+        "In narrow historic quarters like Granada's Albaicín, phone GPS often loses signal—asking a local in Spanish is faster and friendlier! Open with <code>Perdone, ¿dónde está…?</code> or <code>¿Cómo llego a…?</code>.",
+        "Locals in Spain give directions with short route imperatives in <code>tú</code> (informal) or <code>usted</code> (polite): <code>Sigue / Siga todo recto</code> ('Go straight ahead'), <code>Gira / Gire a la derecha / izquierda</code> ('Turn right / left'), and <code>Cruza / Cruce la plaza</code> ('Cross the square').",
+        "For the location of any place in town, ALWAYS use <code>ESTAR</code> (never <code>ser</code>!): <code>La catedral está cerca</code>, <code>El mirador está lejos</code>.",
+        "Remember the mandatory contraction <code>a + el = al</code>: <code>¿Cómo llego AL mirador?</code>, <code>Gira a la derecha en el semáforo</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Route Action",
+            "tú / usted Form",
+            "City Example (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "seguir (continue)",
+              "sigue / siga",
+              "Siga todo recto por esta calle.",
+              "Go straight ahead along this street."
+            ],
+            [
+              "girar (turn)",
+              "gira / gire",
+              "Gire a la derecha en la esquina.",
+              "Turn right at the corner."
+            ],
+            [
+              "cruzar (cross)",
+              "cruza / cruce",
+              "Cruce la plaza y siga recto.",
+              "Cross the square and keep going straight."
+            ],
+            [
+              "estar cerca / lejos",
+              "está (sg.) / están (pl.)",
+              "La catedral está muy cerca de aquí.",
+              "The cathedral is very close to here."
+            ],
+            [
+              "a la derecha / izquierda",
+              "right / left",
+              "El mirador está a la izquierda.",
+              "The viewpoint is on the left."
+            ],
+            [
+              "¿Cómo llego a / al…?",
+              "how do I get to…?",
+              "Perdone, ¿cómo llego al mirador?",
+              "Excuse me, how do I get to the viewpoint?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, ¿dónde está la catedral de Granada? ¿Está cerca?",
+          "Excuse me, where is Granada Cathedral? Is it close?",
+          "",
+          "/peɾˈðone | ˈdonde esˈta la kateˈðɾal de ɣɾaˈnaða | esˈta ˈθeɾka/"
+        ],
+        [
+          "Siga todo recto hasta el semáforo y gire a la izquierda.",
+          "Go straight ahead until the traffic light and turn left.",
+          "",
+          "/ˈsiɣa ˈtoðo ˈrekto ˈasta el seˈmafoɾo i ˈxiɾe a la iθˈkjeɾða/"
+        ],
+        [
+          "Cruza la plaza Nueva y gira a la derecha en la primera esquina.",
+          "Cross Plaza Nueva and turn right at the first corner.",
+          "",
+          "/ˈkɾuθa la ˈplaθa ˈnweβa i ˈxiɾa a la ðeˈɾetʃa en la pɾiˈmeɾa esˈkina/"
+        ],
+        [
+          "Aquí tengo el mapa de la ciudad. El mirador está un poco lejos a pie.",
+          "I have the city map right here. The viewpoint is a bit far on foot.",
+          "",
+          "/aˈki ˈteŋɡo el ˈmapa ðe la θjuˈðað | el miɾaˈðoɾ esˈta um ˈpoko ˈlexos a ˈpje/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Watch Out for «el mapa» and «estar» for Location!",
+        "body": "1) <code>el mapa</code> ('map') ends in <code>-a</code> yet is MASCULINE: <code>un mapa</code>, <code>el mapa de Granada</code>!<br>2) Always use <code>ESTAR</code> for where places are located: <code>La plaza está cerca</code> (never <code>es cerca</code>!)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Historic Granada: asking for and following walking directions to the cathedral and viewpoint.",
+        "altText": "Illustration for asking directions in Granada's old town"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Navigating Granada's Historic Old Town with Ease",
+      "notes": [
+        "In Spanish historic centers (Granada, Seville, Córdoba, Toledo), your anchor landmarks are squares (<code>la plaza</code>), the cathedral (<code>la catedral</code>), and hilltop viewpoints (<code>el mirador</code>).",
+        "If someone speaks too fast, politely slow them down: <code>Perdone, más despacio, por favor. ¿Me lo enseña en el mapa?</code> ('Excuse me, slower please. Could you show me on the map?').",
+        "Keep the core direction trio clear: <code>a la derecha</code> (to the right), <code>a la izquierda</code> (to the left), and <code>todo recto</code> (straight ahead). You may also hear <code>todo derecho</code> in Spain, though <code>todo recto</code> is always clearest.",
+        "Locals usually estimate walking time casually: <code>Está a cinco minutos a pie</code> ('It's five minutes on foot'), <code>Está muy cerca</code> ('It's very close'), or <code>Está un poco lejos</code> ('It's a bit far')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Street Situation",
+            "Natural A1 Phrase (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Asking location",
+              "Perdone, ¿dónde está la plaza Nueva?",
+              "Excuse me, where is Plaza Nueva?"
+            ],
+            [
+              "Asking how to get there",
+              "¿Cómo llego al mirador de San Nicolás?",
+              "How do I get to the San Nicolás viewpoint?"
+            ],
+            [
+              "Checking distance",
+              "¿Está cerca o está lejos a pie?",
+              "Is it close or far on foot?"
+            ],
+            [
+              "Asking to point on a map",
+              "¿Puede señalarlo en el mapa, por favor?",
+              "Can you point to it on the map, please?"
+            ],
+            [
+              "Confirming the route",
+              "Entonces, ¿todo recto y a la derecha?",
+              "So, straight ahead and to the right?"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La catedral está al final de esta calle, a la derecha.",
+          "The cathedral is at the end of this street, on the right.",
+          "",
+          "/la kateˈðɾal esˈta al fiˈnal de ˈesta ˈkaʎe | a la ðeˈɾetʃa/"
+        ],
+        [
+          "En el segundo semáforo, cruza la calle y gira a la izquierda.",
+          "At the second traffic light, cross the street and turn left.",
+          "",
+          "/en el seˈɣundo seˈmafoɾo | ˈkɾuθa la ˈkaʎe i ˈxiɾa a la iθˈkjeɾða/"
+        ],
+        [
+          "No está lejos, está a diez minutos a pie desde la plaza.",
+          "It's not far—it's ten minutes on foot from the square.",
+          "",
+          "/ˈno esˈta ˈlexos | esˈta a ˈðjeθ miˈnutos a ˈpje ˈðesðe la ˈplaθa/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Double-Check Directions with a Quick Recap",
+        "body": "It's completely natural in Spain to summarize with hand gestures at the end: <code>Vale: todo recto, cruzar la plaza y a la izquierda. ¡Muchas gracias!</code>—the local will immediately confirm <code>¡Exacto!</code> or clarify the turn."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Words for Directions & Historic Landmarks",
+      "notes": [
+        "Learn these 15 words in intuitive pairs: <code>derecha / izquierda</code>, <code>cerca / lejos</code>, and <code>seguir / girar / cruzar</code>.",
+        "Practice Spain's crisp <code>/θ/</code> sound in <code>izquierda</code>, <code>cruzar</code>, <code>plaza</code>, and <code>cerca</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "todo recto",
+              "straight ahead",
+              "adv. phrase",
+              "/ˈtoðo ˈrekto/",
+              "Siga todo recto por esta calle."
+            ],
+            [
+              "a la derecha",
+              "to/on the right",
+              "adv. phrase",
+              "/a la ðeˈɾetʃa/",
+              "Gira a la derecha en la esquina."
+            ],
+            [
+              "a la izquierda",
+              "to/on the left",
+              "adv. phrase",
+              "/a la iθˈkjeɾða/",
+              "La catedral está a la izquierda."
+            ],
+            [
+              "girar",
+              "to turn",
+              "verb (-ar)",
+              "/xiˈɾaɾ/",
+              "Gire a la izquierda en el semáforo."
+            ],
+            [
+              "cruzar",
+              "to cross",
+              "verb (-ar)",
+              "/kɾuˈθaɾ/",
+              "Cruce la plaza, por favor."
+            ],
+            [
+              "seguir",
+              "to continue / go on",
+              "verb (-ir)",
+              "/seˈɣiɾ/",
+              "Sigue todo recto cinco minutos."
+            ],
+            [
+              "la plaza",
+              "square / plaza",
+              "noun (f.)",
+              "/la ˈplaθa/",
+              "La plaza está muy animada hoy."
+            ],
+            [
+              "la catedral",
+              "cathedral",
+              "noun (f.)",
+              "/la kateˈðɾal/",
+              "¿Dónde está la catedral?"
+            ],
+            [
+              "el mirador",
+              "viewpoint / overlook",
+              "noun (m.)",
+              "/el miɾaˈðoɾ/",
+              "El mirador tiene una vista increíble."
+            ],
+            [
+              "la calle",
+              "street",
+              "noun (f.)",
+              "/la ˈkaʎe/",
+              "Esta calle es solo para peatones."
+            ],
+            [
+              "la esquina",
+              "corner (of a street)",
+              "noun (f.)",
+              "/la esˈkina/",
+              "Hay un café en la esquina."
+            ],
+            [
+              "el semáforo",
+              "traffic light",
+              "noun (m.)",
+              "/el seˈmafoɾo/",
+              "Gira a la derecha en el semáforo."
+            ],
+            [
+              "cerca",
+              "near / close",
+              "adv.",
+              "/ˈθeɾka/",
+              "La catedral está muy cerca."
+            ],
+            [
+              "lejos",
+              "far",
+              "adv.",
+              "/ˈlexos/",
+              "El mirador está un poco lejos."
+            ],
+            [
+              "el mapa",
+              "map (m.!)",
+              "noun (m.)",
+              "/el ˈmapa/",
+              "Tengo un mapa del centro."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "The /x/ Sound in «girar» and «lejos»",
+        "body": "In Spanish, <code>g</code> before <code>i/e</code> (<code>girar, gire</code>) and <code>j</code> (<code>lejos</code>) share the same throaty <code>/x/</code> sound (like 'ch' in Scottish 'loch')."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: In Downtown Granada — Asking the Way to the Cathedral & San Nicolás Viewpoint",
+      "notes": [
+        "Olena is strolling through historic Granada with a paper map and asks a friendly local how to reach the cathedral and the famous viewpoint."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Olena",
+          "target": "Perdone, ¿dónde está la catedral de Granada? ¿Está cerca de aquí?",
+          "translation": "Excuse me, where is Granada Cathedral? Is it close to here?",
+          "note": "Polite opener with <code>estar</code> and <code>cerca</code>."
+        },
+        {
+          "speaker": "Vecino",
+          "target": "Sí, está muy cerca. Siga todo recto por esta calle hasta el primer semáforo.",
+          "translation": "Yes, it's very close. Go straight ahead down this street until the first traffic light.",
+          "note": "Polite <code>usted</code> imperative: <code>Siga todo recto</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Vale, todo recto hasta el semáforo. ¿Y después?",
+          "translation": "Okay, straight ahead to the traffic light. And then?",
+          "note": "Natural Spanish acknowledgment: <code>Vale</code>."
+        },
+        {
+          "speaker": "Vecino",
+          "target": "Después, gire a la derecha en la esquina y cruce la plaza pequeña. La catedral está justo a la izquierda.",
+          "translation": "Then turn right at the corner and cross the small square. The cathedral is right on the left.",
+          "note": "Key route commands: <code>gire a la derecha</code>, <code>cruce la plaza</code>, <code>a la izquierda</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Perfecto! Y una pregunta más: ¿cómo llego al mirador de San Nicolás? ¿Está lejos?",
+          "translation": "Perfect! And one more question: how do I get to the San Nicolás viewpoint? Is it far?",
+          "note": "Contraction <code>al mirador</code> + antonym <code>lejos</code>."
+        },
+        {
+          "speaker": "Vecino",
+          "target": "Está un poco lejos y sube la colina, unos veinte minutos a pie. ¿Tiene un mapa?",
+          "translation": "It's a bit far and goes uphill, about twenty minutes on foot. Do you have a map?",
+          "note": "Masculine noun <code>un mapa</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Sí, aquí tengo el mapa del centro.",
+          "translation": "Yes, I have the downtown map right here.",
+          "note": "<code>el mapa del centro</code>."
+        },
+        {
+          "speaker": "Vecino",
+          "target": "Mire: desde la plaza Nueva, sigue todo recto por la calle junto al río y luego gira a la izquierda hacia el Albaicín.",
+          "translation": "Look: from Plaza Nueva, you go straight along the street by the river and then turn left toward the Albaicín.",
+          "note": "In everyday Spain speech, people naturally use <code>sigue / gira</code> when tracing a route on a map."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Qué claro! Muchas gracias por su ayuda.",
+          "translation": "So clear! Thank you very much for your help.",
+          "note": "Warm, polite thank-you."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Mirador de San Nicolás: Spain's Most Iconic Sunset",
+        "body": "The whitewashed lanes of Granada's <code>El Albaicín</code> quarter wind uphill to <code>Mirador de San Nicolás</code>. From its stone terrace you get an unforgettable panoramic view of the <code>Alhambra</code> framed by the snow-dusted Sierra Nevada—especially magical at sunset to the sound of flamenco guitars!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "todo recto",
+      "a la derecha",
+      "a la izquierda",
+      "girar",
+      "cruzar",
+      "seguir",
+      "la plaza",
+      "la catedral",
+      "el mirador",
+      "la esquina",
+      "el semáforo",
+      "el mapa"
+    ],
+    "gaps": [
+      {
+        "prompt": "Siga todo ___ por esta calle hasta la plaza. (straight)",
+        "solution": "recto",
+        "accepted": [
+          "recto"
+        ],
+        "hint": "'Straight ahead' = <code>todo recto</code>.",
+        "explanation": "Standard direction phrase: <code>Siga todo recto</code> / <code>Sigue todo recto</code>."
+      },
+      {
+        "prompt": "En el semáforo, gire a la ___. (right)",
+        "solution": "derecha",
+        "accepted": [
+          "derecha"
+        ],
+        "hint": "'To the right' = <code>a la derecha</code>.",
+        "explanation": "<code>girar a la derecha</code> means 'to turn right'."
+      },
+      {
+        "prompt": "___ la plaza Nueva y la catedral está allí. (cruzar, usted form)",
+        "solution": "Cruce",
+        "accepted": [
+          "Cruce"
+        ],
+        "hint": "Polite imperative (<code>usted</code>) of <code>cruzar</code> is <code>Cruce</code>.",
+        "explanation": "In the <code>usted</code> command, <code>cruzar</code> changes <code>z → c</code>: <code>Cruce la plaza</code>."
+      },
+      {
+        "prompt": "La catedral ___ muy cerca de nuestra calle. (estar, 3rd person sg.)",
+        "solution": "está",
+        "accepted": [
+          "está"
+        ],
+        "hint": "Always use <code>estar</code> for physical location (don't forget the accent mark!).",
+        "explanation": "<code>La catedral está cerca</code> — physical location always takes <code>estar</code>."
+      },
+      {
+        "prompt": "¿Cómo llego al ___ de San Nicolás? (viewpoint)",
+        "solution": "mirador",
+        "accepted": [
+          "mirador"
+        ],
+        "hint": "'Viewpoint / overlook' = <code>el mirador</code>.",
+        "explanation": "The contraction <code>a + el = al</code> gives <code>al mirador</code>."
+      },
+      {
+        "prompt": "No está cerca, está un poco ___ a pie. (far)",
+        "solution": "lejos",
+        "accepted": [
+          "lejos"
+        ],
+        "hint": "The opposite of <code>cerca</code> is <code>lejos</code>.",
+        "explanation": "<code>cerca</code> (close) ↔ <code>lejos</code> (far)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Excuse me, where is the cathedral?",
+        "solution": "Perdone, ¿dónde está la catedral?",
+        "accepted": [
+          "Perdone, ¿dónde está la catedral?",
+          "Disculpe, ¿dónde está la catedral?"
+        ],
+        "hint": "<code>Perdone, ¿dónde está</code> + <code>la catedral?</code>",
+        "explanation": "Always use <code>¿dónde está…?</code> when asking where a place is."
+      },
+      {
+        "prompt": "Go straight ahead until the traffic light.",
+        "solution": "Siga todo recto hasta el semáforo.",
+        "accepted": [
+          "Siga todo recto hasta el semáforo.",
+          "Sigue todo recto hasta el semáforo."
+        ],
+        "hint": "<code>Siga todo recto</code> + <code>hasta el semáforo</code>.",
+        "explanation": "Essential A1 walking direction."
+      },
+      {
+        "prompt": "Turn left at the corner.",
+        "solution": "Gire a la izquierda en la esquina.",
+        "accepted": [
+          "Gire a la izquierda en la esquina.",
+          "Gira a la izquierda en la esquina."
+        ],
+        "hint": "<code>Gire a la izquierda</code> + <code>en la esquina</code>.",
+        "explanation": "<code>en la esquina</code> means 'at the street corner'."
+      },
+      {
+        "prompt": "The square is very close.",
+        "solution": "La plaza está muy cerca.",
+        "accepted": [
+          "La plaza está muy cerca."
+        ],
+        "hint": "<code>La plaza está</code> + <code>muy cerca</code>.",
+        "explanation": "Location in space always uses <code>estar</code>."
+      },
+      {
+        "prompt": "How do I get to the viewpoint?",
+        "solution": "¿Cómo llego al mirador?",
+        "accepted": [
+          "¿Cómo llego al mirador?"
+        ],
+        "hint": "<code>¿Cómo llego</code> + <code>al mirador?</code> (<code>a + el = al</code>)",
+        "explanation": "<code>a + el mirador</code> contracts to <code>al mirador</code>."
+      },
+      {
+        "prompt": "I have a map of the center.",
+        "solution": "Tengo un mapa del centro.",
+        "accepted": [
+          "Tengo un mapa del centro.",
+          "Yo tengo un mapa del centro."
+        ],
+        "hint": "<code>Tengo un mapa</code> (m.!) + <code>del centro</code>.",
+        "explanation": "<code>el mapa</code> is masculine, so it takes <code>un mapa</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Direction Commands (tú / usted)",
+      "items": [
+        {
+          "term": "Sigue / Siga todo recto",
+          "meaning": "Go straight ahead"
+        },
+        {
+          "term": "Gira / Gire a la derecha",
+          "meaning": "Turn right"
+        },
+        {
+          "term": "Gira / Gire a la izquierda",
+          "meaning": "Turn left"
+        },
+        {
+          "term": "Cruza / Cruce la plaza",
+          "meaning": "Cross the square"
+        },
+        {
+          "term": "¿Cómo llego al mirador?",
+          "meaning": "How do I get to the viewpoint?"
+        },
+        {
+          "term": "está cerca / está lejos",
+          "meaning": "it's close / it's far"
+        }
+      ]
+    },
+    {
+      "title": "Old Town Landmarks",
+      "items": [
+        {
+          "term": "la plaza · la catedral",
+          "meaning": "square · cathedral"
+        },
+        {
+          "term": "el mirador · la calle",
+          "meaning": "viewpoint · street"
+        },
+        {
+          "term": "la esquina · el semáforo",
+          "meaning": "street corner · traffic light"
+        },
+        {
+          "term": "el mapa (m.!)",
+          "meaning": "map"
+        },
+        {
+          "term": "a cinco minutos a pie",
+          "meaning": "five minutes on foot"
+        },
+        {
+          "term": "Perdone, ¿dónde está…?",
+          "meaning": "Excuse me, where is…?"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which verb is ALWAYS used for the location of places in town ('The cathedral is very close')?",
+      "options": [
+        "La catedral es muy cerca.",
+        "La catedral tiene muy cerca.",
+        "La catedral está muy cerca.",
+        "La catedral hay muy cerca."
+      ],
+      "answer": 2,
+      "why": "Always use <code>estar</code> for geographic location: <code>La catedral está muy cerca</code>."
+    },
+    {
+      "prompt": "What does «Siga todo recto y gire a la izquierda» mean?",
+      "options": [
+        "Go straight ahead and turn left",
+        "Cross the square and turn right",
+        "Turn right and stop",
+        "Walk back to the traffic light"
+      ],
+      "answer": 0,
+      "why": "<code>Siga todo recto</code> = 'Go straight ahead', <code>gire a la izquierda</code> = 'turn left'."
+    },
+    {
+      "prompt": "Choose the grammatically correct sentence with «mapa»:",
+      "options": [
+        "Tengo una mapa de Granada.",
+        "Tengo un mapa de Granada.",
+        "Tengo la mapa de Granada.",
+        "Tengo unas mapas de Granada."
+      ],
+      "answer": 1,
+      "why": "The noun <code>el mapa</code> is masculine (an exception ending in <code>-a</code>), so use <code>un mapa</code>."
+    },
+    {
+      "prompt": "Fill in the blank: «Perdone, ¿cómo llego ___ mirador de San Nicolás?»",
+      "options": [
+        "a el",
+        "del",
+        "en el",
+        "al"
+      ],
+      "answer": 3,
+      "why": "The preposition <code>a</code> + article <code>el</code> always contract to <code>al</code>: <code>¿cómo llego al mirador?</code>"
+    },
+    {
+      "prompt": "Which word means 'street corner'?",
+      "options": [
+        "el semáforo",
+        "la esquina",
+        "la catedral",
+        "el mirador"
+      ],
+      "answer": 1,
+      "why": "<code>la esquina</code> means 'street corner' (<code>Gira a la derecha en la esquina</code>)."
+    },
+    {
+      "prompt": "Choose the opposite of «cerca»:",
+      "options": [
+        "recto",
+        "izquierda",
+        "lejos",
+        "calle"
+      ],
+      "answer": 2,
+      "why": "<code>cerca</code> ('near/close') ↔ <code>lejos</code> ('far')."
+    }
+  ],
+  "mission": {
+    "title": "Exploring Granada's Old Town on Foot",
+    "prompt": "<p>Write a street dialogue in Granada (6–8 lines) between a traveler and a local:</p><ol><li><strong>Asking the way:</strong> politely ask how to reach <code>la catedral</code> or <code>el mirador</code> (<code>Perdone, ¿dónde está…? / ¿Cómo llego al…?</code>).</li><li><strong>Giving directions:</strong> include at least 3 clear route commands using <code>sigue/siga todo recto</code>, <code>gira/gire a la derecha/izquierda</code>, and <code>cruza/cruce</code>.</li><li><strong>Landmarks & distance:</strong> mention <code>la plaza</code>, <code>el semáforo</code>, <code>la esquina</code>, <code>el mapa</code>, and whether it is <code>cerca</code> or <code>lejos</code>.</li></ol>",
+    "criteria": [
+      "Uses 'estar' (never 'ser') to express place locations.",
+      "Includes at least 3 route verbs (seguir, girar, cruzar) with 'todo recto / a la derecha / a la izquierda'.",
+      "Correctly applies the contraction 'al' and masculine gender for 'el mapa'.",
+      "Uses at least 5 lesson landmarks and distance words (plaza, catedral, mirador, calle, esquina, semáforo, cerca, lejos)."
+    ]
+  }
+}

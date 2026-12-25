@@ -1,0 +1,669 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Reserve a table by phone or in person using polite A2 phrasing: <code>Quería reservar una mesa para cuatro a las dos</code>.",
+    "Navigate Spain's iconic fixed-price lunch <code>menú del día</code> (<code>primer plato, segundo plato, postre, bebida y pan incluidos</code>).",
+    "Ask servers for recommendations and house specialities: <code>¿Qué nos recomienda?</code>, <code>¿Cuál es la especialidad de la casa?</code>.",
+    "Understand Spanish mealtime windows (<code>la comida</code> 13:30–16:00, <code>la cena</code> 20:30–23:00) and seating preferences (<code>en la terraza / en el interior</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Polite Booking ('quería + inf.') · Recommendations ('¿Qué nos recomienda?') · Mealtime Hours",
+      "notes": [
+        "When booking a table in Spain, native speakers almost always soften their request with the <strong>imperfect of politeness</strong> (<code>Imperfecto de cortesía</code>) of <code>querer</code>: <code>Quería reservar una mesa…</code> ('I would like to book a table…'). It sounds far more natural and courteous than <code>Quiero reservar</code>.",
+        "To check seating availability (terrace vs. indoor dining room), combine <code>¿Tienen mesa para + number + a las + time?</code> with <code>¿Podría ser en la terraza?</code> ('Could it be on the terrace?').",
+        "With restaurant staff or on the phone, <code>usted</code> is common: <code>¿Qué nos recomienda?</code> ('What do you recommend for us?'). Remember that <code>recomendar</code> is a stem-changing <code>e → ie</code> verb (<code>recomiendo, recomiendas, recomienda, recomendamos, recomendáis, recomiendan</code>). Pair it with <code>me / nos</code>: <code>¿Qué me recomienda de primero?</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Structure (ES)",
+            "A2 Function",
+            "Restaurant Example (ES)",
+            "Meaning (EN)"
+          ],
+          "rows": [
+            [
+              "Quería reservar una mesa para…",
+              "Polite booking (Imperfecto)",
+              "Quería reservar una mesa para cuatro a las dos.",
+              "I'd like to book a table for four at two o'clock."
+            ],
+            [
+              "¿Tienen mesa disponible…?",
+              "Checking availability",
+              "¿Tienen mesa en la terraza para las dos y media?",
+              "Do you have a terrace table for 2:30?"
+            ],
+            [
+              "¿A nombre de quién?",
+              "Giving your name for the booking",
+              "A nombre de Marta Soler, por favor.",
+              "Under the name Marta Soler, please."
+            ],
+            [
+              "¿Qué nos recomienda? (e→ie)",
+              "Asking for a recommendation (usted)",
+              "¿Qué nos recomienda de segundo plato hoy?",
+              "What do you recommend for the main course today?"
+            ],
+            [
+              "de primero / de segundo / de postre",
+              "Ordering courses in menú del día",
+              "De primero quiero ensalada y de segundo, pescado.",
+              "For starter I'll have salad, and for main, fish."
+            ],
+            [
+              "está incluido / están incluidos",
+              "What is included in the price",
+              "El pan, la bebida y el postre están incluidos.",
+              "Bread, drink, and dessert are included."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, quería reservar una mesa para cuatro personas hoy a las dos y media.",
+          "Good morning, I would like to book a table for four people today at half past two.",
+          "",
+          "/ˈbwenos ˈðias | keˈɾia reseɾˈβaɾ ˈuna ˈmesa ˈpaɾa ˈkwatɾo peɾˈsonas ˈoj a las ˈdos i ˈmeðja/"
+        ],
+        [
+          "¿Prefieren sentarse en el interior con aire acondicionado o en la terraza?",
+          "Would you prefer to sit inside with air conditioning or on the terrace?",
+          "",
+          "/pɾeˈfjeɾen senˈtaɾse en el inteˈɾjoɾ kon ˈajɾe akondiθjoˈnaðo o en la teˈraθa/"
+        ],
+        [
+          "¿Cuál es la especialidad de la casa? ¿Qué nos recomienda de primer plato?",
+          "What is the house speciality? What do you recommend as a first course?",
+          "",
+          "/kwal es la espeθjaliˈðað ðe la ˈkasa | ke nos rekoˈmjenda ðe pɾiˈmeɾ ˈplato/"
+        ],
+        [
+          "El menú del día cuesta dieciséis euros con bebida, pan y postre o café incluidos.",
+          "The set lunch menu costs sixteen euros with drink, bread, and dessert or coffee included.",
+          "",
+          "/el meˈnu ðel ˈdia ˈkwesta djeθiˈsejs ˈewɾos kom beˈβiða pan i ˈpostɾe o kaˈfe iŋkluˈiðos/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Spanish Mealtime Clock: Don't Show Up for Dinner at 6:30 PM!",
+        "body": "Traditional Spanish restaurant kitchens operate in strict windows: lunch (<code>la comida</code>) runs from <strong>13:30 to 16:00</strong> (peak at 14:30), and dinner (<code>la cena</code>) from <strong>20:30 to 23:00</strong>. Between 16:30 and 20:00 most dining rooms are closed, though bars stay open for <code>tapas</code> and coffee."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-tapas-bar.webp",
+        "caption": "Lunchtime in Barcelona: a chalkboard menú del día outside a neighbourhood restaurant in Eixample.",
+        "altText": "Illustration of a welcoming Spanish restaurant and bar at lunchtime"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Spain's Best Value Lunch: How the 'menú del día' Works in Barcelona and Nationwide",
+      "notes": [
+        "<code>El menú del día</code> is Spain's beloved weekday fixed-price lunch (typically €13–€19 in Barcelona), served Monday to Friday (<code>de lunes a viernes</code>) at midday. It is often handwritten on a chalkboard outside or printed on an insert sheet; if only the full <code>la carta</code> is on the table, ask: <code>¿Tienen menú del día hoy?</code>",
+        "The structure is always the same: choose one <code>primer plato</code> (e.g., <code>ensalada, gazpacho, pasta, verduras a la plancha</code>, or Catalan <code>esqueixada</code>), one <code>segundo plato</code> (meat, fish, or rice such as <code>pollo al horno, merluza a la plancha, arroz caldoso</code>), and finish with <code>postre o café</code> (such as <code>flan casero</code>, <code>crema catalana</code>, or a <code>cortado</code>).",
+        "The set price almost always includes <code>pan</code> (bread) and <code>una bebida</code> (water, a <code>copa de vino</code>, a <code>caña</code>, or a soft drink). Unlike ordering from <code>la carta</code>, a <code>menú del día</code> is individual and not normally shared between two diners.",
+        "When reserving at a busy restaurant in Barcelona's <code>Eixample</code> or <code>Gràcia</code> neighbourhoods, state four things clearly: party size (<code>para cuatro</code>), time (<code>a las dos</code>), seating preference (<code>en la terraza / en el interior</code>), and your name (<code>a nombre de…</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Dining Stage",
+            "Spanish (ES)",
+            "Typical Examples in Barcelona"
+          ],
+          "rows": [
+            [
+              "Reservation",
+              "hacer una reserva / reservar mesa",
+              "Quería reservar una mesa para cuatro a las dos."
+            ],
+            [
+              "First course",
+              "el primer plato (de primero)",
+              "Ensalada mediterránea, crema de verduras, gazpacho."
+            ],
+            [
+              "Second course",
+              "el segundo plato (de segundo)",
+              "Merluza a la plancha, pollo asado, arroz negro."
+            ],
+            [
+              "Dessert or coffee",
+              "el postre / el café",
+              "Crema catalana, flan casero, fruta del tiempo."
+            ],
+            [
+              "Included extras",
+              "bebida y pan incluidos",
+              "Agua mineral, copa de vino tinto o caña + pan."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Tenéis menú del día hoy o solo servís a la carta?",
+          "Do you have a set lunch menu today or do you only serve à la carte?",
+          "",
+          "/teˈnejs meˈnu ðel ˈdia ˈoj o ˈsolo seɾˈβis a la ˈkaɾta/"
+        ],
+        [
+          "De primero me apetece la crema de calabacín y de segundo, la especialidad de la casa.",
+          "For starter I fancy the courgette soup, and for main, the house speciality.",
+          "",
+          "/de pɾiˈmeɾo me apeˈteθe la ˈkɾema ðe kalaβaˈθin i ðe seˈɣundo la espeθjaliˈðað ðe la ˈkasa/"
+        ],
+        [
+          "¿El menú incluye postre y café, o hay que elegir uno de los dos?",
+          "Does the set menu include both dessert and coffee, or do you have to choose one of the two?",
+          "",
+          "/el meˈnu iŋˈkluʝe ˈpostɾe i kaˈfe o ˈaj ke eleˈxiɾ ˈuno ðe los ˈdos/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Barcelona Local Favourites: 'crema catalana' & 'pa amb tomàquet'",
+        "body": "In Catalan restaurants, bread with your <code>menú del día</code> is often served as <code>pan con tomate</code> (toasted bread rubbed with ripe tomato, olive oil, and salt), and for dessert keep an eye out for <code>crema catalana</code> — silky citrus-and-cinnamon custard topped with crackly caramelised sugar!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Terms for Table Bookings & 'menú del día'",
+      "notes": [
+        "Master these 15 expressions to handle every step from the phone call to choosing dessert.",
+        "Pay attention to the European Spanish <code>/θ/</code> in <code>terraza, especialidad, incluir</code> and the final stress in <code>menú</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "Pronunciation (IPA es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "reservar una mesa",
+              "to book / reserve a table",
+              "verb phrase",
+              "/reseɾˈβaɾ ˈuna ˈmesa/",
+              "Quería reservar una mesa para cuatro a las dos."
+            ],
+            [
+              "la reserva",
+              "reservation, booking",
+              "noun (f.)",
+              "/la reˈseɾβa/",
+              "Tenemos una reserva a nombre de Elena."
+            ],
+            [
+              "disponible",
+              "available, free",
+              "adjective",
+              "/dispoˈniβle/",
+              "¿Tienen alguna mesa disponible para hoy?"
+            ],
+            [
+              "la terraza",
+              "terrace, outdoor seating",
+              "noun (f.)",
+              "/la teˈraθa/",
+              "Si es posible, preferimos una mesa en la terraza."
+            ],
+            [
+              "el interior",
+              "indoor dining room, inside",
+              "noun (m.)",
+              "/el inteˈɾjoɾ/",
+              "Hoy hace calor, así que mejor en el interior."
+            ],
+            [
+              "el menú del día",
+              "daily set lunch menu",
+              "noun (m.)",
+              "/el meˈnu ðel ˈdia/",
+              "El menú del día incluye dos platos, bebida y postre."
+            ],
+            [
+              "la carta",
+              "à la carte menu",
+              "noun (f.)",
+              "/la ˈkaɾta/",
+              "¿Nos puede traer la carta para ver las tapas?"
+            ],
+            [
+              "el primer plato",
+              "first course, starter",
+              "noun (m.)",
+              "/el pɾiˈmeɾ ˈplato/",
+              "De primer plato voy a pedir gazpacho andaluz."
+            ],
+            [
+              "el segundo plato",
+              "second course, main dish",
+              "noun (m.)",
+              "/el seˈɣundo ˈplato/",
+              "De segundo plato me apetece pescado a la plancha."
+            ],
+            [
+              "el postre",
+              "dessert",
+              "noun (m.)",
+              "/el ˈpostɾe/",
+              "¿Qué tienen hoy de postre casero?"
+            ],
+            [
+              "la bebida",
+              "drink, beverage",
+              "noun (f.)",
+              "/la βeˈβiða/",
+              "La bebida y el pan están incluidos en el precio."
+            ],
+            [
+              "incluido / incluida",
+              "included (in the price)",
+              "participle",
+              "/iŋkluˈiðo/",
+              "¿El café está incluido en el menú del día?"
+            ],
+            [
+              "recomendar (e→ie)",
+              "to recommend",
+              "verb (-ar)",
+              "/rekomenˈdaɾ/",
+              "¿Qué nos recomienda de segundo plato?"
+            ],
+            [
+              "la especialidad de la casa",
+              "house speciality",
+              "noun (f.)",
+              "/la espeθjaliˈðað ðe la ˈkasa/",
+              "El arroz negro con alioli es la especialidad de la casa."
+            ],
+            [
+              "a nombre de",
+              "under the name of",
+              "prep. phrase",
+              "/a ˈnombɾe ðe/",
+              "La reserva está a nombre de Carlos Navarro."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "'La carta' vs 'el menú': Don't Mix Them Up!",
+        "body": "In Spain, <code>la carta</code> is the full restaurant menu with individual prices for each dish, whereas <code>el menú</code> (especially <code>el menú del día</code>) specifically means a fixed-price set meal!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Booking by Phone & Ordering the 'menú del día' in Barcelona",
+      "notes": [
+        "Part 1: Olena calls a restaurant in Barcelona's Eixample district to reserve a table. Part 2: Seated at lunch, the group checks the <code>menú del día</code> and asks the waiter for recommendations."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Encargado (por teléfono)",
+          "target": "Restaurante La Rambla Verde, buenos días. ¿En qué puedo ayudarle?",
+          "translation": "La Rambla Verde Restaurant, good morning. How can I help you?",
+          "note": "Classic polite phone greeting from a host/manager (<code>usted</code>)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Buenos días. Quería reservar una mesa para cuatro personas hoy a las dos.",
+          "translation": "Good morning. I'd like to book a table for four people today at two o'clock.",
+          "note": "<code>Quería reservar una mesa para cuatro a las dos</code> — textbook A2 booking."
+        },
+        {
+          "speaker": "Encargado",
+          "target": "Un momento, miro la agenda… Sí, tenemos una mesa disponible. ¿Prefiere en el interior o en la terraza?",
+          "translation": "One moment, let me check the booking book… Yes, we have a table available. Do you prefer inside or on the terrace?",
+          "note": "<code>disponible</code>, <code>en el interior</code>, <code>en la terraza</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "En la terraza, por favor, si hay sombra. La reserva puede ir a nombre de Olena.",
+          "translation": "On the terrace, please, if there's shade. You can put the reservation under the name Olena.",
+          "note": "<code>la reserva</code> + <code>a nombre de…</code>"
+        },
+        {
+          "speaker": "Encargado",
+          "target": "Perfecto, anotado: mesa para cuatro a las dos en la terraza a nombre de Olena. ¡Hasta luego!",
+          "translation": "Perfect, all noted: table for four at two on the terrace under Olena. See you shortly!",
+          "note": "Concise booking confirmation."
+        },
+        {
+          "speaker": "Camarero (a las 14:00)",
+          "target": "¡Bienvenidos! Aquí tienen la carta, pero hoy también tenemos un menú del día estupendo por dieciséis euros.",
+          "translation": "Welcome! Here is the à la carte menu, though today we also have a fantastic daily set lunch for sixteen euros.",
+          "note": "Contrast between <code>la carta</code> and <code>el menú del día</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Qué bien! ¿Qué incluye el menú del día exactamente?",
+          "translation": "Lovely! What does the set lunch menu include exactly?",
+          "note": "Checking the exact contents of the set lunch."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Incluye primer plato, segundo plato y postre o café. Además, la bebida y el pan están incluidos.",
+          "translation": "It includes a first course, a second course, and dessert or coffee. Plus, a drink and bread are included.",
+          "note": "<code>primer plato, segundo plato, postre, bebida y pan incluidos</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Genial, vamos a pedir el menú del día. ¿Qué nos recomienda de segundo plato? ¿Cuál es la especialidad de la casa?",
+          "translation": "Great, we'll have the set lunch menu. What do you recommend for the main course? What's the house speciality?",
+          "note": "<code>¿Qué nos recomienda?</code> + <code>especialidad de la casa</code>."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Hoy les recomiendo la merluza a la plancha o nuestro arroz negro, que es la especialidad de la casa. Y de postre, no se pierdan la crema catalana casera.",
+          "translation": "Today I recommend the grilled hake or our squid-ink black rice, which is the house speciality. And for dessert, don't miss the homemade crema catalana.",
+          "note": "<code>les recomiendo</code> (polite <code>ustedes</code>) + local Catalan highlights."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Barcelona Lunch Culture: 'hacer sobremesa'",
+        "body": "In Spain, nobody rushes off the moment dessert and coffee (<code>el postre y el café</code>) are finished. Lingering over conversation at the table has its own verb: <code>hacer sobremesa</code>. Waiters will never drop the bill uninvited — you ask when you are ready!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "reservar una mesa",
+      "la reserva",
+      "disponible",
+      "la terraza",
+      "el interior",
+      "el menú del día",
+      "la carta",
+      "el primer plato",
+      "el segundo plato",
+      "el postre",
+      "la bebida incluida",
+      "la especialidad de la casa"
+    ],
+    "gaps": [
+      {
+        "prompt": "Buenos días, ___ reservar una mesa para cuatro personas hoy a las dos. (querer, polite imperfect)",
+        "solution": "quería",
+        "accepted": [
+          "quería"
+        ],
+        "hint": "Imperfect of politeness of <code>querer</code> for <code>yo</code>.",
+        "explanation": "The natural polite booking formula in Spain is <code>Quería reservar una mesa…</code>"
+      },
+      {
+        "prompt": "Disculpe, ¿qué nos ___ de segundo plato hoy? (usted, recomendar — e→ie)",
+        "solution": "recomienda",
+        "accepted": [
+          "recomienda"
+        ],
+        "hint": "Stem-changing verb <code>recomendar</code> (e→ie) in the <code>usted</code> form.",
+        "explanation": "In the <code>usted</code> form, <code>recomendar</code> changes <code>e → ie</code>: <code>recomienda</code>."
+      },
+      {
+        "prompt": "El pan, el postre y la bebida están ___ en el precio del menú del día. (incluir, m. pl.)",
+        "solution": "incluidos",
+        "accepted": [
+          "incluidos"
+        ],
+        "hint": "Past participle of <code>incluir</code> in the masculine plural.",
+        "explanation": "With mixed-gender plural subjects, the participle agrees in masculine plural: <code>están incluidos</code>."
+      },
+      {
+        "prompt": "Tenemos una ___ para cuatro personas a nombre de Marta Soler.",
+        "solution": "reserva",
+        "accepted": [
+          "reserva"
+        ],
+        "hint": "Feminine noun meaning 'reservation / booking'.",
+        "explanation": "<code>Tener una reserva a nombre de…</code> is the standard phrase when arriving at a restaurant."
+      },
+      {
+        "prompt": "De ___ plato quiero ensalada mediterránea, y de segundo, pescado a la plancha.",
+        "solution": "primer",
+        "accepted": [
+          "primer"
+        ],
+        "hint": "Shortened form of <code>primero</code> before the masculine singular noun <code>plato</code>.",
+        "explanation": "Before a masculine singular noun, <code>primero</code> shortens to <code>primer</code>: <code>el primer plato</code>."
+      },
+      {
+        "prompt": "Hoy hace un día precioso en Barcelona: preferimos una mesa en la ___.",
+        "solution": "terraza",
+        "accepted": [
+          "terraza"
+        ],
+        "hint": "Outdoor seating area / terrace (feminine noun).",
+        "explanation": "<code>En la terraza</code> means outdoor seating, as opposed to <code>en el interior</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I would like to book a table for four at two o'clock.",
+        "solution": "Quería reservar una mesa para cuatro a las dos.",
+        "accepted": [
+          "Quería reservar una mesa para cuatro a las dos.",
+          "Quería reservar una mesa para cuatro personas a las dos."
+        ],
+        "hint": "<code>Quería reservar una mesa para cuatro a las dos.</code>",
+        "explanation": "Classic polite reservation formula using <code>quería + infinitive</code>."
+      },
+      {
+        "prompt": "Do you have a table available on the terrace or only inside?",
+        "solution": "¿Tienen una mesa disponible en la terraza o solo en el interior?",
+        "accepted": [
+          "¿Tienen una mesa disponible en la terraza o solo en el interior?",
+          "¿Tienen mesa disponible en la terraza o solo en el interior?",
+          "¿Tenéis una mesa disponible en la terraza o solo en el interior?"
+        ],
+        "hint": "<code>¿Tienen una mesa disponible en la terraza o solo en el interior?</code>",
+        "explanation": "Checks availability (<code>disponible</code>) and seating area (<code>terraza / interior</code>)."
+      },
+      {
+        "prompt": "The daily set lunch menu includes a first course, second course, dessert, drink, and bread.",
+        "solution": "El menú del día incluye primer plato, segundo plato, postre, bebida y pan.",
+        "accepted": [
+          "El menú del día incluye primer plato, segundo plato, postre, bebida y pan.",
+          "El menú del día incluye un primer plato, un segundo plato, postre, bebida y pan."
+        ],
+        "hint": "<code>El menú del día incluye primer plato, segundo plato, postre, bebida y pan.</code>",
+        "explanation": "The complete formula of Spain's classic <code>menú del día</code>."
+      },
+      {
+        "prompt": "What do you recommend for us today? What is the house speciality?",
+        "solution": "¿Qué nos recomienda hoy? ¿Cuál es la especialidad de la casa?",
+        "accepted": [
+          "¿Qué nos recomienda hoy? ¿Cuál es la especialidad de la casa?",
+          "¿Qué nos recomienda hoy? ¿Cuál es la especialidad?"
+        ],
+        "hint": "<code>¿Qué nos recomienda hoy?</code> + <code>¿Cuál es la especialidad de la casa?</code>",
+        "explanation": "Uses <code>recomienda</code> (e→ie, <code>usted</code>) and <code>¿Cuál es…?</code> for the house speciality."
+      },
+      {
+        "prompt": "The reservation is under the name Olena, at half past two.",
+        "solution": "La reserva está a nombre de Olena, a las dos y media.",
+        "accepted": [
+          "La reserva está a nombre de Olena, a las dos y media.",
+          "La reserva es a nombre de Olena, para las dos y media."
+        ],
+        "hint": "<code>La reserva está a nombre de Olena, a las dos y media.</code>",
+        "explanation": "<code>A nombre de…</code> specifies the name on the booking."
+      },
+      {
+        "prompt": "Can we see the à la carte menu? Is coffee included in the set lunch menu?",
+        "solution": "¿Podemos ver la carta? ¿El café está incluido en el menú del día?",
+        "accepted": [
+          "¿Podemos ver la carta? ¿El café está incluido en el menú del día?",
+          "¿Nos puede traer la carta? ¿El café está incluido en el menú del día?"
+        ],
+        "hint": "<code>¿Podemos ver la carta?</code> + <code>¿El café está incluido en el menú del día?</code>",
+        "explanation": "Contrasts <code>la carta</code> (à la carte menu) with <code>el menú del día</code> (fixed-price lunch)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Booking & Seating",
+      "items": [
+        {
+          "term": "Quería reservar una mesa para…",
+          "meaning": "I'd like to book a table for…"
+        },
+        {
+          "term": "la reserva · a nombre de…",
+          "meaning": "reservation · under the name of…"
+        },
+        {
+          "term": "disponible",
+          "meaning": "available, free"
+        },
+        {
+          "term": "en la terraza · en el interior",
+          "meaning": "on the terrace · inside"
+        },
+        {
+          "term": "a las dos · a las dos y media",
+          "meaning": "at 2:00 PM · at 2:30 PM (Spanish lunch)"
+        },
+        {
+          "term": "¿Qué nos recomienda?",
+          "meaning": "What do you recommend for us?"
+        }
+      ]
+    },
+    {
+      "title": "Structure of the 'menú del día'",
+      "items": [
+        {
+          "term": "el menú del día vs la carta",
+          "meaning": "daily set lunch menu vs à la carte menu"
+        },
+        {
+          "term": "el primer plato (de primero)",
+          "meaning": "first course (for starter)"
+        },
+        {
+          "term": "el segundo plato (de segundo)",
+          "meaning": "second course (for main)"
+        },
+        {
+          "term": "el postre (de postre)",
+          "meaning": "dessert (for dessert)"
+        },
+        {
+          "term": "bebida y pan incluidos",
+          "meaning": "drink and bread included"
+        },
+        {
+          "term": "la especialidad de la casa",
+          "meaning": "house speciality"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which phrase sounds MOST polite and natural when booking a table by phone in Spain?",
+      "options": [
+        "Dame una mesa para cuatro a las dos.",
+        "Quería reservar una mesa para cuatro a las dos.",
+        "Tengo hambre para cuatro a las dos.",
+        "Reservo una carta para cuatro a las dos."
+      ],
+      "answer": 1,
+      "why": "<code>Quería reservar una mesa…</code> (the imperfect of politeness) is the gold-standard way to reserve a table in Spain."
+    },
+    {
+      "prompt": "How does 'el menú del día' differ from 'la carta' in Spain?",
+      "options": [
+        "La carta is only desserts, while el menú is only drinks.",
+        "El menú del día is a fixed-price set lunch, whereas la carta is the full menu with individual dish prices.",
+        "They mean the exact same thing and are only served at dinner.",
+        "El menú del día is only served at breakfast before 10:00."
+      ],
+      "answer": 1,
+      "why": "<code>El menú del día</code> is a fixed-price lunch set (<code>primer plato, segundo plato, postre/café, bebida y pan</code>), while <code>la carta</code> is the full à la carte menu."
+    },
+    {
+      "prompt": "Choose the correct 'usted' form of 'recomendar' (e→ie): '¿Qué nos ___ hoy?'",
+      "options": [
+        "recomenda",
+        "recomiendan",
+        "recomienda",
+        "recomendamos"
+      ],
+      "answer": 2,
+      "why": "In the 3rd-person singular (<code>usted</code>), <code>recomendar</code> undergoes the <code>e → ie</code> stem change: <code>¿Qué nos recomienda hoy?</code>"
+    },
+    {
+      "prompt": "What is normally included in a classic Spanish 'menú del día'?",
+      "options": [
+        "Only a coffee and a croissant",
+        "Only one tapa and a glass of cider",
+        "A first course, a second course, dessert or coffee, plus a drink and bread",
+        "Only soups without bread or drinks"
+      ],
+      "answer": 2,
+      "why": "A standard <code>menú del día</code> includes <code>primer plato, segundo plato, postre o café, bebida y pan incluidos</code>."
+    },
+    {
+      "prompt": "When is 'la comida' (lunch and menú del día) typically served in Spanish restaurants?",
+      "options": [
+        "From 11:00 to 12:30",
+        "From 13:30 to 16:00",
+        "From 17:00 to 19:00",
+        "Only after 22:00"
+      ],
+      "answer": 1,
+      "why": "Traditional Spanish lunch hours run from 13:30 to 16:00, with 14:00–14:30 being the most popular booking slot."
+    },
+    {
+      "prompt": "How will a restaurant host ask for the name to put on your reservation?",
+      "options": [
+        "¿A nombre de quién?",
+        "¿Qué postre prefiere?",
+        "¿Dónde está la carta?",
+        "¿Cuánto cuesta el pan?"
+      ],
+      "answer": 0,
+      "why": "<code>¿A nombre de quién?</code> is the standard phrase asking whose name the booking is under (reply: <code>A nombre de…</code>)."
+    }
+  ],
+  "mission": {
+    "title": "Booking a Table & Ordering the 'menú del día' in Barcelona",
+    "prompt": "<p>Write a short two-part scenario set at a Barcelona restaurant (8–10 lines):</p><ol><li><strong>Phone reservation:</strong> call the restaurant to book a table for 4 at 14:30 using <code>Quería reservar una mesa…</code>, specify <code>en la terraza / en el interior</code>, and give a name with <code>a nombre de…</code></li><li><strong>At the restaurant — 'menú del día':</strong> ask what is included in the <code>menú del día</code> (<code>primer plato, segundo plato, postre, bebida y pan incluidos</code>).</li><li><strong>Server's recommendation:</strong> ask <code>¿Qué nos recomienda?</code> and <code>¿Cuál es la especialidad de la casa?</code>, then place your order (<code>de primero… / de segundo… / de postre…</code>).</li></ol>",
+    "criteria": [
+      "Uses the polite booking formula 'Quería reservar una mesa para… a las…' and 'a nombre de…'.",
+      "Clearly distinguishes 'en la terraza' / 'en el interior' and 'el menú del día' / 'la carta'.",
+      "Correctly uses '¿Qué nos recomienda?' (e→ie) and 'la especialidad de la casa'.",
+      "Includes the full set-lunch structure: 'de primero', 'de segundo', 'de postre', 'bebida y pan incluidos'."
+    ]
+  }
+}

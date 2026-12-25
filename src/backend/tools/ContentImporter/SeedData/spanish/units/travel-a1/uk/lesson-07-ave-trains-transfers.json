@@ -1,0 +1,660 @@
+{
+  "place": "Toledo, España",
+  "heroImage": "/images/cities/toledo.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Купувати квитки на швидкісні поїзди AVE та Renfe в Іспанії: <code>un billete de ida y vuelta</code> і <code>solo ida</code>.",
+    "Правильно вживати дієслова <code>salir de</code> (відправлятися з) і <code>llegar a</code> (прибувати до) у Presente та питати час і колію (<code>¿De qué andén sale el tren?</code>).",
+    "Обирати місце у вагоні (<code>asiento de ventanilla</code> чи <code>de pasillo</code>) і перевіряти, чи поїзд прямий (<code>directo</code>).",
+    "Розуміти маршрути метро та робити пересадки (<code>hacer transbordo</code>) між лініями й зупинками."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Квитки AVE / Renfe, SALIR DE → LLEGAR A та пересадки в метро",
+      "notes": [
+        "В Іспанії поїзди Renfe (швидкісний <code>AVE</code>, регіональний <code>Avant</code> — саме він їде з Мадрида до Толедо за 33 хвилини!) — найзручніший спосіб подорожувати між містами.",
+        "Для розкладу на рівні A1 працюють два ключові дієслова з точними прийменниками: <code>salir DE</code> (відправлятися З вокзалу чи колії) і <code>llegar A</code> (прибувати ДО міста чи станції). Зверніть увагу на <code>yo</code>-форму <code>salgo</code>!",
+        "Коли купуєте квиток у касі (<code>la taquilla / la ventanilla</code>), поєднуйте <code>Quiero / Necesito + un billete de ida y vuelta / solo ida + a + місто</code>.",
+        "У метро й приміських поїздах (<code>Cercanías</code>) для пересадки завжди використовується стала фраза <code>hacer transbordo</code> («робити пересадку»): <code>Tienes que hacer transbordo en la línea 1</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово / Формула",
+            "Форми Presente (A1)",
+            "Приклад на вокзалі (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "salir de…",
+              "salgo, sales, sale, salimos, salís, salen",
+              "El tren sale de Madrid a las nueve.",
+              "Поїзд відправляється з Мадрида о дев’ятій."
+            ],
+            [
+              "llegar a…",
+              "llego, llegas, llega, llegamos, llegáis, llegan",
+              "El tren llega a Toledo a las nueve y media.",
+              "Поїзд прибуває до Толедо о пів на десяту."
+            ],
+            [
+              "¿De qué andén sale…?",
+              "колія / платформа",
+              "¿De qué andén sale el AVE a Toledo?",
+              "З якої платформи відправляється AVE до Толедо?"
+            ],
+            [
+              "billete de ida y vuelta",
+              "туди й назад",
+              "Quiero un billete de ida y vuelta a Toledo.",
+              "Я хочу квиток туди й назад до Толедо."
+            ],
+            [
+              "billete de solo ida",
+              "в один бік",
+              "Necesito un billete de solo ida, por favor.",
+              "Мені потрібен квиток в один бік, будь ласка."
+            ],
+            [
+              "hacer transbordo",
+              "робити пересадку",
+              "En Atocha hago transbordo a la línea 1.",
+              "На Аточі я роблю пересадку на 1-шу лінію."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, quiero dos billetes de ida y vuelta a Toledo, por favor.",
+          "Доброго ранку, я хочу два квитки туди й назад до Толедо, будь ласка.",
+          "",
+          "/ˈbwenos ˈðias | ˈkjeɾo ˈðos βiˈʎetes ðe ˈiða i ˈβwelta a toˈleðo poɾ faˈβoɾ/"
+        ],
+        [
+          "¿A qué hora sale el próximo tren y de qué andén?",
+          "О котрій годині відправляється наступний поїзд і з якої платформи?",
+          "",
+          "/a ˈke ˈoɾa ˈsale el ˈpɾoksimo ˈtɾen i ðe ˈke anˈden/"
+        ],
+        [
+          "El tren directo llega a la estación de Toledo en treinta y tres minutos.",
+          "Прямий поїзд прибуває на вокзал Толедо за тридцять три хвилини.",
+          "",
+          "/el ˈtɾen diˈɾekto ˈʎeɣa a la estaˈθjon de toˈleðo en ˈtɾejnta i ˈtɾes miˈnutos/"
+        ],
+        [
+          "Prefiero un asiento de ventanilla, no de pasillo.",
+          "Я віддаю перевагу місцю біля вікна, не біля проходу.",
+          "",
+          "/pɾeˈfjeɾo un aˈsjento ðe βentaˈniʎa | ˈno ðe paˈsiʎo/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не плутайте прийменники: SALIR DE vs LLEGAR A!",
+        "body": "В іспанській поїзд завжди <code>sale DE</code> (відправляється З Мадрида / З платформи 4: <code>sale de Madrid / del andén 4</code>) і <code>llega A</code> (прибуває ДО Толедо: <code>llega a Toledo</code>). Слово <code>andén</code> чоловічого роду, тому <code>de + el = del andén</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-future-train-city.webp",
+        "caption": "Швидкісний поїзд із Мадрида до Толедо: квиток, платформа, розклад і пересадки без стресу.",
+        "altText": "Ілюстрація до уроку про поїзди AVE, квитки Renfe та пересадки в Толедо"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Як влаштовані вокзали Renfe та метро в Іспанії",
+      "notes": [
+        "На великих іспанських вокзалах, як-от мадридська <code>Estación de Atocha</code>, перед виходом на платформу швидкісних поїздів (<code>AVE / Avant</code>) завжди є контроль багажу — схожий на аеропорт, але швидший. Приходьте за 20 хвилин до відправлення.",
+        "Номер колії (<code>el andén</code>) зазвичай з’являється на табло (<code>el horario / la pantalla</code>) за 15–20 хвилин до відправлення. Якщо не знаєте, запитайте: <code>Perdone, ¿de qué andén sale el tren a Toledo?</code>",
+        "Слово <code>la ventanilla</code> має два важливі дорожні значення: 1) місце біля вікна в поїзді (<code>asiento de ventanilla</code> проти <code>asiento de pasillo</code> — біля проходу); 2) віконце каси на вокзалі.",
+        "У метро Мадрида, Барселони чи Валенсії лінії позначають кольорами та номерами (<code>la línea 1, la línea 6</code>). Запам’ятайте три слова: <code>la estación</code> (станція), <code>la parada</code> (зупинка), <code>el transbordo</code> (пересадка). Якщо маршрут без пересадок — це <code>un tren directo</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Запитання в дорозі",
+            "Іспанська (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Купити квиток",
+              "Quiero un billete de ida y vuelta a Toledo.",
+              "Я хочу квиток туди й назад до Толедо."
+            ],
+            [
+              "Перевірити прямий рейс",
+              "¿Este tren es directo o hay transbordo?",
+              "Цей поїзд прямий чи є пересадка?"
+            ],
+            [
+              "Дізнатися колію",
+              "¿De qué andén sale el tren de las diez?",
+              "З якої платформи відправляється поїзд о десятій?"
+            ],
+            [
+              "Обрати місце",
+              "¿Hay un asiento de ventanilla disponible?",
+              "Чи є вільне місце біля вікна?"
+            ],
+            [
+              "Уточнити зупинку метро",
+              "¿Cuántas paradas hay hasta la estación de Atocha?",
+              "Скільки зупинок до станції Аточа?"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Dónde puedo ver el horario de los trenes a Toledo?",
+          "Де я можу подивитися розклад поїздів до Толедо?",
+          "",
+          "/ˈdonde ˈpweðo ˈβeɾ el oˈɾaɾjo ðe los ˈtɾenes a toˈleðo/"
+        ],
+        [
+          "Toma la línea 1 del metro y baja en la tercera parada.",
+          "Сідай на 1-шу лінію метро і виходь на третій зупинці.",
+          "",
+          "/ˈtoma la ˈlinea ˈuno ðel ˈmetɾo i ˈβaxa en la teɾˈθeɾa paˈɾaða/"
+        ],
+        [
+          "No necesitas hacer transbordo porque este tren es directo.",
+          "Тобі не потрібно робити пересадку, бо цей поїзд прямий.",
+          "",
+          "/ˈno neθeˈsitas aˈθeɾ tɾansˈβoɾðo ˈpoɾke ˈeste ˈtɾen ˈes diˈɾekto/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Тариф «Ida y vuelta» економить до 20%",
+        "body": "На поїздах <code>Renfe</code> квиток <code>de ida y vuelta</code> майже завжди дешевший за два окремі квитки <code>de solo ida</code>! Якщо повертаєтеся того ж дня з Толедо до Мадрида, одразу беріть <code>ida y vuelta</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для поїздів AVE, вокзалу й пересадок",
+      "notes": [
+        "Ці 15 слів покривають увесь маршрут: від метро до вокзалу, каси, вибору місця та платформи.",
+        "Зверніть увагу на наголоси: <code>el andén</code> (/anˈden/), <code>la estación</code> (/estaˈθjon/), <code>la línea</code> (/ˈlinea/) — не забувайте тильду на письмі."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанська (ES)",
+            "Українська (UK)",
+            "Частина мови",
+            "IPA (es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el billete",
+              "квиток (на поїзд/метро)",
+              "ім. (ч. р.)",
+              "/el βiˈʎete/",
+              "Quiero un billete a Toledo."
+            ],
+            [
+              "ida y vuelta",
+              "туди й назад",
+              "вираз",
+              "/ˈiða i ˈβwelta/",
+              "Un billete de ida y vuelta, por favor."
+            ],
+            [
+              "solo ida",
+              "в один бік",
+              "вираз",
+              "/ˈsolo ˈiða/",
+              "Necesito un billete de solo ida."
+            ],
+            [
+              "el andén",
+              "платформа, колія",
+              "ім. (ч. р.)",
+              "/el anˈden/",
+              "El tren sale del andén cinco."
+            ],
+            [
+              "la estación",
+              "вокзал, станція",
+              "ім. (ж. р.)",
+              "/la estaˈθjon/",
+              "La estación de Toledo es muy bonita."
+            ],
+            [
+              "el horario",
+              "розклад",
+              "ім. (ч. р.)",
+              "/el oˈɾaɾjo/",
+              "Quiero ver el horario de hoy."
+            ],
+            [
+              "salir",
+              "відправлятися, виходити",
+              "дієсл. (-ir)",
+              "/saˈliɾ/",
+              "El AVE sale de Madrid a las diez."
+            ],
+            [
+              "llegar",
+              "прибувати",
+              "дієсл. (-ar)",
+              "/ʎeˈɣaɾ/",
+              "¿A qué hora llega el tren a Toledo?"
+            ],
+            [
+              "el asiento",
+              "місце, сидіння",
+              "ім. (ч. р.)",
+              "/el aˈsjento/",
+              "Mi asiento es el catorce B."
+            ],
+            [
+              "la ventanilla",
+              "місце біля вікна / каса",
+              "ім. (ж. р.)",
+              "/la βentaˈniʎa/",
+              "Prefiero un asiento de ventanilla."
+            ],
+            [
+              "el pasillo",
+              "прохід (місце біля проходу)",
+              "ім. (ч. р.)",
+              "/el paˈsiʎo/",
+              "¿Prefiere ventanilla o pasillo?"
+            ],
+            [
+              "el transbordo",
+              "пересадка",
+              "ім. (ч. р.)",
+              "/el tɾansˈβoɾðo/",
+              "Tienes que hacer transbordo en Sol."
+            ],
+            [
+              "la línea",
+              "лінія (метро / поїзда)",
+              "ім. (ж. р.)",
+              "/la ˈlinea/",
+              "Toma la línea uno del metro."
+            ],
+            [
+              "la parada",
+              "зупинка",
+              "ім. (ж. р.)",
+              "/la paˈɾaða/",
+              "Mi parada es la siguiente."
+            ],
+            [
+              "directo",
+              "прямий (без пересадок)",
+              "прикм.",
+              "/diˈɾekto/",
+              "El tren a Toledo es directo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«El billete» в Іспанії vs «el boleto»",
+        "body": "В Іспанії на поїзд, метро, автобус і літак завжди кажуть <code>el billete</code>! Слово <code>el boleto</code> вживають переважно в Латинській Америці (в Іспанії <code>boleto</code> — це лотерейний білет)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: На вокзалі Аточа — купуємо квиток на поїзд до Толедо й уточнюємо пересадку",
+      "notes": [
+        "Марія хоче поїхати на один день із Мадрида до історичного Толедо. Вона купує квиток на вокзалі Аточа та запитує про платформу й дорогу назад на метро."
+      ],
+      "dialogue": [
+        {
+          "speaker": "María",
+          "target": "Buenos días. Quiero un billete de ida y vuelta a Toledo para hoy, por favor.",
+          "translation": "Доброго ранку. Я хочу квиток туди й назад до Толедо на сьогодні, будь ласка.",
+          "note": "Класичний запит: <code>un billete de ida y vuelta a…</code>"
+        },
+        {
+          "speaker": "Empleada de Renfe",
+          "target": "Buenos días. Según el horario, el próximo tren sale a las diez y veinticinco y llega a Toledo a las diez y cincuenta y ocho.",
+          "translation": "Доброго ранку. Згідно з розкладом, наступний поїзд відправляється о 10:25 і прибуває до Толедо о 10:58.",
+          "note": "Зв’язка <code>horario</code> + <code>sale</code> + <code>llega a</code>."
+        },
+        {
+          "speaker": "María",
+          "target": "¡Qué rápido! ¿Es un tren directo o necesito hacer transbordo?",
+          "translation": "Як швидко! Це прямий поїзд чи мені потрібно робити пересадку?",
+          "note": "<code>tren directo</code> проти <code>hacer transbordo</code>."
+        },
+        {
+          "speaker": "Empleada de Renfe",
+          "target": "Es directo, sin transbordo. ¿Prefiere un asiento de ventanilla o de pasillo?",
+          "translation": "Він прямий, без пересадки. Ви віддаєте перевагу місцю біля вікна чи біля проходу?",
+          "note": "Вибір місця: <code>ventanilla</code> vs <code>pasillo</code>."
+        },
+        {
+          "speaker": "María",
+          "target": "De ventanilla, por favor. Y para mi amigo, un billete de solo ida.",
+          "translation": "Біля вікна, будь ласка. А для мого друга — квиток в один бік.",
+          "note": "Контраст <code>ida y vuelta</code> та <code>solo ida</code>."
+        },
+        {
+          "speaker": "Empleada de Renfe",
+          "target": "Perfecto. Aquí tiene los billetes. El tren sale del andén cuatro.",
+          "translation": "Чудово. Ось ваші квитки. Поїзд відправляється з четвертої платформи.",
+          "note": "<code>sale del andén cuatro</code> (<code>de + el = del</code>)."
+        },
+        {
+          "speaker": "María",
+          "target": "Gracias. Al volver esta tarde a la estación de Atocha, ¿qué línea de metro va a Sol?",
+          "translation": "Дякую. Коли я повернуся сьогодні ввечері на вокзал Аточа, яка лінія метро йде до Соль?",
+          "note": "<code>la estación</code> + <code>la línea de metro</code>."
+        },
+        {
+          "speaker": "Empleada de Renfe",
+          "target": "La línea uno, dirección Pinar de Chamartín. Son solo cuatro paradas y no hay transbordo.",
+          "translation": "Перша лінія, напрямок Пінар-де-Чамартін. Це лише чотири зупинки, і пересадки немає.",
+          "note": "<code>paradas</code> + <code>no hay transbordo</code>."
+        },
+        {
+          "speaker": "María",
+          "target": "Estupendo, muchas gracias. ¡Buen día!",
+          "translation": "Чудово, дуже дякую. Гарного дня!",
+          "note": "Природне прощання в касі."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Вокзал Толедо: справжній палац у стилі мудехар",
+        "body": "Коли ви виходите з поїзда в Толедо, не поспішайте залишати <code>la estación de Toledo</code>! Побудований у 1919 році вокзал у неомудехарському стилі з вітражами, мозаїкою та високою вежею вважається одним із найкрасивіших залізничних вокзалів Іспанії. А від нього до Старого міста (<code>Casco Histórico</code>) лише 15 хвилин пішки через міст <code>Puente de Alcántara</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el billete",
+      "ida y vuelta",
+      "solo ida",
+      "el andén",
+      "la estación",
+      "el horario",
+      "salir",
+      "llegar",
+      "el asiento",
+      "la ventanilla",
+      "el transbordo",
+      "directo"
+    ],
+    "gaps": [
+      {
+        "prompt": "Quiero un ___ de ida y vuelta a Toledo, por favor. (квиток)",
+        "solution": "billete",
+        "accepted": [
+          "billete"
+        ],
+        "hint": "Квиток на поїзд в Іспанії — <code>el billete</code>.",
+        "explanation": "Стала фраза в касі: <code>un billete de ida y vuelta</code>."
+      },
+      {
+        "prompt": "El tren a Toledo ___ del andén cuatro a las diez. (salir, 3-тя ос. одн.)",
+        "solution": "sale",
+        "accepted": [
+          "sale"
+        ],
+        "hint": "<code>el tren</code> — однина, 3-тя особа однини від <code>salir</code>.",
+        "explanation": "Дієслово <code>salir</code> завжди поєднується з <code>de</code>: <code>sale del andén cuatro</code>."
+      },
+      {
+        "prompt": "¿A qué hora ___ el tren a la estación de Toledo? (llegar, 3-тя ос. одн.)",
+        "solution": "llega",
+        "accepted": [
+          "llega"
+        ],
+        "hint": "3-тя особа однини від <code>llegar</code> — <code>llega</code>.",
+        "explanation": "<code>llegar a</code> означає «прибувати до»: <code>llega a la estación</code>."
+      },
+      {
+        "prompt": "Prefiero un asiento de ___, no de pasillo. (біля вікна)",
+        "solution": "ventanilla",
+        "accepted": [
+          "ventanilla"
+        ],
+        "hint": "Місце біля вікна в поїзді — <code>ventanilla</code>.",
+        "explanation": "<code>asiento de ventanilla</code> — біля вікна; <code>asiento de pasillo</code> — біля проходу."
+      },
+      {
+        "prompt": "En el metro tienes que hacer ___ a la línea dos. (пересадку)",
+        "solution": "transbordo",
+        "accepted": [
+          "transbordo"
+        ],
+        "hint": "«Робити пересадку» — <code>hacer transbordo</code>.",
+        "explanation": "<code>el transbordo</code> — ключове слово для пересадок у метро та на залізниці."
+      },
+      {
+        "prompt": "¿Cuántas ___ hay hasta la estación central? (зупинок)",
+        "solution": "paradas",
+        "accepted": [
+          "paradas"
+        ],
+        "hint": "«Зупинка» — <code>la parada</code>; після <code>cuántas</code> ставимо множину.",
+        "explanation": "<code>¿Cuántas paradas hay…?</code> — «Скільки зупинок до…?»"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я хочу квиток туди й назад до Толедо.",
+        "solution": "Quiero un billete de ida y vuelta a Toledo.",
+        "accepted": [
+          "Quiero un billete de ida y vuelta a Toledo.",
+          "Yo quiero un billete de ida y vuelta a Toledo."
+        ],
+        "hint": "<code>Quiero un billete de ida y vuelta</code> + <code>a Toledo</code>.",
+        "explanation": "Найуживаніша фраза для купівлі квитка в обидва боки."
+      },
+      {
+        "prompt": "З якої платформи відправляється поїзд?",
+        "solution": "¿De qué andén sale el tren?",
+        "accepted": [
+          "¿De qué andén sale el tren?"
+        ],
+        "hint": "<code>¿De qué andén</code> + <code>sale el tren?</code>",
+        "explanation": "Дієслово <code>salir</code> вимагає прийменника <code>de</code> на початку питання."
+      },
+      {
+        "prompt": "Поїзд прибуває до Толедо о десятій.",
+        "solution": "El tren llega a Toledo a las diez.",
+        "accepted": [
+          "El tren llega a Toledo a las diez."
+        ],
+        "hint": "<code>El tren llega a Toledo</code> + <code>a las diez</code>.",
+        "explanation": "<code>llegar a</code> для пункту призначення та <code>a las diez</code> для часу."
+      },
+      {
+        "prompt": "Цей поїзд прямий?",
+        "solution": "¿Este tren es directo?",
+        "accepted": [
+          "¿Este tren es directo?",
+          "¿Es directo este tren?"
+        ],
+        "hint": "<code>¿Este tren es</code> + <code>directo?</code>",
+        "explanation": "Прикметник <code>directo</code> узгоджується з чоловічим родом <code>el tren</code>."
+      },
+      {
+        "prompt": "Мені потрібен квиток в один бік.",
+        "solution": "Necesito un billete de solo ida.",
+        "accepted": [
+          "Necesito un billete de solo ida.",
+          "Yo necesito un billete de solo ida."
+        ],
+        "hint": "<code>Necesito un billete de</code> + <code>solo ida</code>.",
+        "explanation": "Квиток в один бік — <code>un billete de solo ida</code>."
+      },
+      {
+        "prompt": "Я віддаю перевагу місцю біля вікна.",
+        "solution": "Prefiero un asiento de ventanilla.",
+        "accepted": [
+          "Prefiero un asiento de ventanilla.",
+          "Yo prefiero un asiento de ventanilla."
+        ],
+        "hint": "<code>Prefiero un asiento de</code> + <code>ventanilla</code>.",
+        "explanation": "<code>asiento de ventanilla</code> — стандартна формула при виборі місця."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Купівля квитка й розклад AVE / Renfe",
+      "items": [
+        {
+          "term": "un billete de ida y vuelta",
+          "meaning": "квиток туди й назад"
+        },
+        {
+          "term": "un billete de solo ida",
+          "meaning": "квиток в один бік"
+        },
+        {
+          "term": "¿De qué andén sale el tren?",
+          "meaning": "З якої платформи відправляється поїзд?"
+        },
+        {
+          "term": "salir de… / llegar a…",
+          "meaning": "відправлятися з… / прибувати до…"
+        },
+        {
+          "term": "el horario · tren directo",
+          "meaning": "розклад · прямий поїзд"
+        },
+        {
+          "term": "asiento de ventanilla / de pasillo",
+          "meaning": "місце біля вікна / біля проходу"
+        }
+      ]
+    },
+    {
+      "title": "Вокзал і пересадки в метро",
+      "items": [
+        {
+          "term": "la estación · el andén",
+          "meaning": "вокзал (станція) · платформа (колія)"
+        },
+        {
+          "term": "hacer transbordo",
+          "meaning": "робити пересадку"
+        },
+        {
+          "term": "la línea uno / la línea dos",
+          "meaning": "перша лінія / друга лінія"
+        },
+        {
+          "term": "¿Cuántas paradas hay?",
+          "meaning": "Скільки зупинок?"
+        },
+        {
+          "term": "yo salgo · el tren sale",
+          "meaning": "я виходжу (відправляюсь) · поїзд відправляється"
+        },
+        {
+          "term": "el billete (Іспанія)",
+          "meaning": "квиток на поїзд, метро, автобус"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як правильно запитати «З якої платформи відправляється поїзд?»",
+      "options": [
+        "¿A qué andén sale el tren?",
+        "¿De qué andén sale el tren?",
+        "¿En qué andén llega el tren?",
+        "¿Por qué pasillo sale el tren?"
+      ],
+      "answer": 1,
+      "why": "Із дієсловом <code>salir</code> завжди вживаємо прийменник <code>de</code>: <code>¿De qué andén sale el tren?</code>"
+    },
+    {
+      "prompt": "Оберіть правильну форму речення «Поїзд прибуває до Толедо о дев’ятій»:",
+      "options": [
+        "El tren llega de Toledo a las nueve.",
+        "El tren sale a Toledo a las nueve.",
+        "El tren llega a Toledo a las nueve.",
+        "El tren llega en Toledo a las nueve."
+      ],
+      "answer": 2,
+      "why": "Дієслово <code>llegar</code> завжди вимагає прийменника <code>a</code> для пункту призначення: <code>llega a Toledo</code>."
+    },
+    {
+      "prompt": "Що означає фраза «un billete de ida y vuelta»?",
+      "options": [
+        "Квиток в один бік",
+        "Квиток на метро без пересадки",
+        "Місце біля проходу",
+        "Квиток туди й назад"
+      ],
+      "answer": 3,
+      "why": "<code>ida</code> — поїздка туди, <code>vuelta</code> — повернення назад; разом <code>ida y vuelta</code> = «туди й назад»."
+    },
+    {
+      "prompt": "Касир питає: «¿Prefiere ventanilla o pasillo?». Про що йдеться?",
+      "options": [
+        "Про вибір місця біля вікна чи біля проходу",
+        "Про оплату карткою чи готівкою",
+        "Про швидкісний чи звичайний поїзд",
+        "Про 1-шу чи 2-гу лінію метро"
+      ],
+      "answer": 0,
+      "why": "<code>ventanilla</code> — місце біля вікна, <code>pasillo</code> — місце біля проходу у вагоні."
+    },
+    {
+      "prompt": "Яке слово означає «пересадка» в метро або на поїзді?",
+      "options": [
+        "el horario",
+        "el transbordo",
+        "el asiento",
+        "la parada"
+      ],
+      "answer": 1,
+      "why": "<code>el transbordo</code> — пересадка (<code>hacer transbordo</code> — робити пересадку)."
+    },
+    {
+      "prompt": "Заповніть пропуск правильною формою «yo» дієслова salir: «Yo ___ de la estación a las ocho.»",
+      "options": [
+        "salo",
+        "sale",
+        "salgo",
+        "salimos"
+      ],
+      "answer": 2,
+      "why": "<code>salir</code> має неправильну 1-шу особу однини в Presente: <code>yo salgo</code>."
+    }
+  ],
+  "mission": {
+    "title": "Поїздка AVE з Мадрида до Толедо",
+    "prompt": "<p>Складіть практичний діалог на вокзалі Аточа (6–8 реплік) між мандрівником і працівником <code>Renfe</code>:</p><ol><li><strong>Купівля квитка:</strong> попросіть <code>un billete de ida y vuelta</code> або <code>solo ida</code> до Толедо.</li><li><strong>Розклад і платформа:</strong> запитайте, о котрій годині поїзд відправляється (<code>salir de</code>), коли прибуває (<code>llegar a</code>), з якої платформи (<code>el andén</code>) і чи він прямий (<code>directo</code>).</li><li><strong>Місце і метро:</strong> оберіть <code>ventanilla</code> або <code>pasillo</code> та уточніть про пересадку (<code>hacer transbordo</code>) і кількість зупинок (<code>paradas</code>) на лінії метро (<code>la línea</code>).</li></ol>",
+    "criteria": [
+      "Правильно вжито «un billete de ida y vuelta» або «solo ida».",
+      "Коректно використано прийменники у «salir de» (включно з «del andén») та «llegar a».",
+      "Уточнено вибір місця (ventanilla / pasillo) і тип поїзда (directo).",
+      "Включено запитання про метро з використанням «transbordo», «línea» або «paradas»."
+    ]
+  }
+}
