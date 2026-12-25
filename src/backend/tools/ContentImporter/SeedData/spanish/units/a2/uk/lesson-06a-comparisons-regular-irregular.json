@@ -1,0 +1,659 @@
+{
+  "place": "Palma de Mallorca, España",
+  "heroImage": "/images/cities/palma.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 60,
+  "objectives": [
+    "Будувати порівняння вищості (<code>más… que</code>), нижчості (<code>menos… que</code>) та рівності (<code>tan + прикм./присл. + como</code>, <code>tanto/a/os/as + імен. + como</code>, <code>дієслово + tanto como</code>).",
+    "Правильно вживати 4 неправильні форми вищого ступеня (<code>mejor, peor, mayor, menor</code>) і ніколи не казати <code>*más bueno</code> чи <code>*más malo</code> про якість.",
+    "Чітко розрізняти <code>mayor / menor</code> (вік людини) та <code>más grande / más pequeño</code> (фізичний розмір), а також правило <code>más de + число</code>.",
+    "Порівнювати життя у великому місті та в селі в Іспанії (<code>el pueblo vs la ciudad</code>) на прикладі Пальми-де-Майорки."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Правильні порівняння: «más/menos… que» та три моделі рівності з «como»",
+      "notes": [
+        "Для порівняння <strong>вищості</strong> («більш… ніж») і <strong>нижчості</strong> («менш… ніж») в іспанській працює прозора формула <code>más / menos + прикметник / прислівник / іменник + que</code>: <code>La ciudad es más ruidosa que el pueblo</code>, <code>En el pueblo hay menos tráfico que en Palma</code>. Важливо: порівняльне «ніж / як» після <code>más / menos</code> — це <mark>завжди <code>que</code></mark> (ніколи <code>como</code>!).",
+        "Для порівняння <strong>рівності</strong> («такий самий… як / стільки ж… як») сполучником завжди є <mark><code>como</code></mark>, але перше слово залежить від частини мови!",
+        "1) Перед <strong>прикметником або прислівником</strong> стоїть незмінне <code>tan</code>: <code>Palma es <strong>tan</strong> bonita <strong>como</strong> Valencia</code>. 2) Перед <strong>іменником</strong> стоїть змінне <code>tanto / tanta / tantos / tantas</code>, яке узгоджується з родом і числом іменника: <code>tanto ruido</code>, <code>tanta gente</code>, <code>tantos coches</code>, <code>tantas tiendas</code>. 3) Після <strong>дієслова</strong> стоїть незмінне <code>tanto como</code>: <code>Trabajo <strong>tanto como</strong> tú</code>.",
+        "Обережно з <strong>числами</strong>! Перед числом у ствердному реченні замість <code>que</code> ставимо <code>de</code>: <code>En Palma viven <strong>más de</strong> cuatrocientas mil personas</code> (понад 400 тисяч)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Тип порівняння",
+            "Формула",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Вищість (прикм. / імен.)",
+              "más + … + que",
+              "El pueblo es más tranquilo que la ciudad.",
+              "Село спокійніше, ніж місто."
+            ],
+            [
+              "Нижчість (прикм. / імен.)",
+              "menos + … + que",
+              "Aquí hay menos contaminación que en Madrid.",
+              "Тут менше забруднення, ніж у Мадриді."
+            ],
+            [
+              "Рівність (прикм. / присл.)",
+              "tan + adj/adv + como",
+              "El campo es tan bonito como la costa.",
+              "Сільська місцевість така ж гарна, як узбережжя."
+            ],
+            [
+              "Рівність (іменник!)",
+              "tanto/a/os/as + імен. + como",
+              "No hay tanta gente ni tantos coches como allí.",
+              "Немає стільки людей і стільки машин, як там."
+            ],
+            [
+              "Рівність (дія / дієслово)",
+              "verbo + tanto como",
+              "En el pueblo se duerme tanto como se quiere.",
+              "У селі сплять стільки, скільки хочеться."
+            ],
+            [
+              "Із числами",
+              "más / menos de + число",
+              "El pueblo está a menos de veinte minutos.",
+              "Село розташоване менш ніж за двадцять хвилин."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El alquiler en el centro de Palma es más caro que en los pueblos de la sierra.",
+          "Оренда в центрі Пальми дорожча, ніж у селах у горах.",
+          "",
+          "/el alkiˈleɾ en el ˈθentɾo ðe ˈpalma es ˈmas ˈkaɾo ke en los ˈpweβlos ðe la ˈsjera/"
+        ],
+        [
+          "En invierno la isla es tan luminosa como en primavera, pero hay menos turistas.",
+          "Узимку острів такий самий сонячний, як навесні, але туристів менше.",
+          "",
+          "/en imˈbjeɾno la ˈizla es tam lumiˈnosa ˈkomo em pɾimaˈβeɾa ˈpeɾo ˈaj ˈmenos tuˈɾistas/"
+        ],
+        [
+          "En mi pueblo no tenemos tantas tiendas ni tantos cines como en la capital.",
+          "У моєму селі ми не маємо стільки крамниць і стільки кінотеатрів, як у столиці.",
+          "",
+          "/em mi ˈpweβlo no teˈnemos ˈtantas ˈtjendas ni ˈtantos ˈθines ˈkomo en la kapiˈtal/"
+        ],
+        [
+          "Mi hermano viaja tanto como yo, pero gasta menos dinero que yo.",
+          "Мій брат подорожує стільки ж, скільки й я, але витрачає менше грошей, ніж я.",
+          "",
+          "/mi eɾˈmano ˈβjaxa ˈtanto ˈkomo ˈʝo ˈpeɾo ˈɣasta ˈmenos ðiˈneɾo ke ˈʝo/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Перевірка займенника після «que» та «como»",
+        "body": "В іспанській після <code>que</code> і <code>como</code> ставимо <strong>особові займенники підмета</strong> (<code>yo, tú</code>), а не <code>mí, ti</code>: <code>Eres más alto que <strong>yo</strong></code>, <code>Corro tan rápido como <strong>tú</strong></code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Пальма-де-Майорка: порівнюємо міста, острови та ритм життя в Іспанії.",
+        "altText": "Іспанське місто для порівнянь і ступенів порівняння"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Неправильні порівняння (mejor, peor, mayor, menor) і життя «pueblo vs ciudad»",
+      "notes": [
+        "Чотири базові слова мають <mark>окремі неправильні форми</mark> вищого ступеня: <code>bueno / bien → mejor</code>, <code>malo / mal → peor</code>, <code>grande → mayor</code>, <code>pequeño → menor</code>. У множині вони просто додають <code>-es</code> (<code>mejores, peores, mayores, menores</code>) і <strong>НЕ</strong> змінюються за родом!",
+        "<strong>Сувора заборона:</strong> говорячи про якість, <mark>НІКОЛИ</mark> не кажіть <code>*más bueno</code> або <code>*más malo</code>! Правильно виключно <code>mejor</code> та <code>peor</code>: <code>Este café es mejor que aquel</code>, <code>El tráfico hoy está peor que ayer</code>. (<code>más bueno</code> вживають хіба що в моральному значенні «добріший душею»).",
+        "<strong>Вік проти фізичного розміру:</strong> для <strong>віку людей</strong> іспанська використовує <code>mayor</code> (старший) та <code>menor</code> (молодший): <code>Mi hermana mayor vive en Palma</code>, <code>Soy menor que tú</code>. Натомість для <strong>фізичного розміру</strong> приміщень, міст чи речей зазвичай кажуть <code>más grande</code> і <code>más pequeño</code>: <code>Mi piso en el pueblo es más grande que el de la ciudad</code>!",
+        "В Іспанії слово <code>el pueblo</code> означає не лише «село», а й затишне містечко в провінції чи рідне містечко батьків — тому фраза <code>Voy a mi pueblo el fin de semana</code> звучить по всій країні щоп’ятниці!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Базове слово",
+            "Вищий ступінь (одн. / мн.)",
+            "Коли вживаємо",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "bueno / bien",
+              "mejor / mejores",
+              "якість або спосіб дії (ніколи *más bueno!)",
+              "La calidad de vida aquí es mejor que antes."
+            ],
+            [
+              "malo / mal",
+              "peor / peores",
+              "гірша якість або спосіб дії (ніколи *más malo!)",
+              "El aparcamiento en el centro es peor que en el barrio."
+            ],
+            [
+              "grande (вік)",
+              "mayor / mayores",
+              "старший за віком (люди)",
+              "Carlos es mayor que su hermana Laura."
+            ],
+            [
+              "pequeño (вік)",
+              "menor / menores",
+              "молодший за віком (люди)",
+              "Mis primos menores estudian en Mallorca."
+            ],
+            [
+              "grande / pequeño (розмір)",
+              "más grande / más pequeño",
+              "фізичний розмір (міста, будинки, речі)",
+              "Esta casa es más grande que nuestro piso."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Las playas del norte de Mallorca son mejores que las del centro, pero están más lejos.",
+          "Пляжі півночі Майорки кращі за центральні, але розташовані далі.",
+          "",
+          "/las ˈplaʝas ðel ˈnoɾte ðe maˈʎoɾka som meˈxoɾes ke las ðel ˈθentɾo ˈpeɾo esˈtam ˈmas ˈlexos/"
+        ],
+        [
+          "Aunque mi hermano mayor vive en Madrid, su piso es más pequeño que mi casa del pueblo.",
+          "Хоча мій старший брат живе в Мадриді, його квартира менша за мій будинок у селі.",
+          "",
+          "/ˈawŋke mi eɾˈmano maˈʝoɾ ˈβiβe em maˈðɾið su ˈpiso ez ˈmas peˈkeɲo ke mi ˈkasa ðel ˈpweβlo/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не поєднуйте «más» із «mejor / peor»!",
+        "body": "Форми <code>mejor</code>, <code>peor</code>, <code>mayor</code>, <code>menor</code> уже містять значення «більш» усередині. Тому <mark>НІКОЛИ</mark> не кажіть <code>*más mejor</code> чи <code>*más peor</code> — для підсилення додавайте <code>mucho</code>: <code><strong>mucho mejor</strong></code>, <code><strong>mucho peor</strong></code>!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для порівняння міста й села в Іспанії",
+      "notes": [
+        "Цей набір із 15 слів дає змогу аргументовано й живо порівнювати <code>la ciudad</code> та <code>el pueblo</code> — одну з улюблених тем на іспиті DELE A2.",
+        "Зверніть увагу на звук <code>/θ/</code> у <code>ciudad</code>, <code>naturaleza</code> і <code>ruidoso</code> (<code>/s/</code> у кінці, <code>/r/</code> на початку)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el pueblo",
+              "село; невелике містечко",
+              "ім. ч. р.",
+              "/ˈpweβlo/",
+              "Mi pueblo es más tranquilo que Palma."
+            ],
+            [
+              "el campo",
+              "сільська місцевість, природа за містом",
+              "ім. ч. р.",
+              "/ˈkampo/",
+              "En el campo se respira aire más limpio."
+            ],
+            [
+              "la ciudad",
+              "місто",
+              "ім. ж. р.",
+              "/θjuˈðað/",
+              "La ciudad ofrece más opciones culturales."
+            ],
+            [
+              "la tranquilidad",
+              "спокій, тиша",
+              "ім. ж. р.",
+              "/tɾaŋkiliˈðað/",
+              "Busco tanta tranquilidad como en la sierra."
+            ],
+            [
+              "el ruido",
+              "шум, галас",
+              "ім. ч. р.",
+              "/ˈrwiðo/",
+              "Aquí no hay tanto ruido como en el centro."
+            ],
+            [
+              "el tráfico",
+              "дорожній рух, затори",
+              "ім. ч. р.",
+              "/ˈtɾafiko/",
+              "En verano hay más tráfico que en invierno."
+            ],
+            [
+              "la contaminación",
+              "забруднення (повітря)",
+              "ім. ж. р.",
+              "/kontaminaˈθjon/",
+              "En el pueblo hay mucha menos contaminación."
+            ],
+            [
+              "la naturaleza",
+              "природа",
+              "ім. ж. р.",
+              "/natuɾaˈleθa/",
+              "Vivimos más cerca de la naturaleza."
+            ],
+            [
+              "el alquiler",
+              "оренда (житла)",
+              "ім. ч. р.",
+              "/alkiˈleɾ/",
+              "El alquiler aquí es más barato que en Palma."
+            ],
+            [
+              "la calidad de vida",
+              "якість життя",
+              "ім. ж. р.",
+              "/kaliˈðað ðe ˈβiða/",
+              "La calidad de vida es mucho mejor."
+            ],
+            [
+              "tranquilo / a",
+              "спокійний(а), тихий(а)",
+              "прикм.",
+              "/tɾaŋˈkilo/",
+              "Valldemossa es un pueblo muy tranquilo."
+            ],
+            [
+              "ruidoso / a",
+              "галасливий(а), шумний(а)",
+              "прикм.",
+              "/rwiˈðoso/",
+              "Esta avenida es más ruidosa que tu calle."
+            ],
+            [
+              "animado / a",
+              "жвавий(а), сповнений життя",
+              "прикм.",
+              "/aniˈmaðo/",
+              "El centro de Palma es tan animado como siempre."
+            ],
+            [
+              "cómodo / a",
+              "зручний(а), комфортний(а)",
+              "прикм.",
+              "/ˈkomoðo/",
+              "El transporte en ciudad es más cómodo."
+            ],
+            [
+              "aburrido / a",
+              "нудний(а)",
+              "прикм.",
+              "/aβuˈriðo/",
+              "Para algunos jóvenes el pueblo es más aburrido."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Культура «tener pueblo» в Іспанії",
+        "body": "В Іспанії запитання <code>¿Tú tienes pueblo?</code> («У тебе є своє родинне село/містечко?») — надзвичайно популярне. Навіть корінні мешканці Мадрида чи Барселони часто їздять на літні свята (<code>las fiestas del pueblo</code>) туди, звідки родом їхні дідусі й бабусі!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Пальма-де-Майорка проти містечка в горах Трамунтана",
+      "notes": [
+        "Лаура і Маркос прогулюються набережною Пальми-де-Майорки й сперечаються, де краще жити: у жвавій столиці острова чи в гірському містечку Вальдемосса. Простежте за всіма типами порівнянь: <code>más… que</code>, <code>menos… que</code>, <code>tan… como</code>, <code>tanto/tantas… como</code>, <code>mejor</code>, <code>peor</code> і <code>mayor</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Laura",
+          "target": "Marcos, el mes que viene termina nuestro contrato de alquiler. ¿Nos quedamos en Palma o nos mudamos a un pueblo de la sierra?",
+          "translation": "Маркосе, наступного місяця закінчується наш договір оренди. Залишаємося в Пальмі чи переїжджаємо в містечко в горах?",
+          "note": "Постановка дилеми <code>ciudad vs pueblo</code>."
+        },
+        {
+          "speaker": "Marcos",
+          "target": "Pues mira, el alquiler en un pueblo como Valldemossa es más barato que aquí y las casas son mucho más grandes.",
+          "translation": "Ну дивись, оренда в такому містечку, як Вальдемосса, дешевша, ніж тут, а будинки значно більші.",
+          "note": "<code>más barato que</code> + фізичний розмір <code>mucho más grandes</code>."
+        },
+        {
+          "speaker": "Laura",
+          "target": "Es verdad, y allí hay mucha menos contaminación y menos ruido que en el centro de Palma.",
+          "translation": "Правда, і там значно менше забруднення та менше шуму, ніж у центрі Пальми.",
+          "note": "Порівняння нижчості з іменниками: <code>menos contaminación y menos ruido que</code>."
+        },
+        {
+          "speaker": "Marcos",
+          "target": "Además, mi hermana mayor vive cerca de Sóller y dice que la calidad de vida allí es mucho mejor que en la ciudad.",
+          "translation": "До того ж моя старша сестра живе біля Сольєра і каже, що якість життя там набагато краща, ніж у місті.",
+          "note": "Неправильні порівняння: <code>hermana mayor</code> (вік) і <code>mucho mejor que</code> (якість)."
+        },
+        {
+          "speaker": "Laura",
+          "target": "Ya, pero seamos realistas: el transporte público en los pueblos es peor que en Palma. Si no coges el coche, tardas más de cuarenta minutos en llegar al trabajo.",
+          "translation": "Так, але будьмо реалістами: громадський транспорт у містечках гірший, ніж у Пальмі. Якщо не їхати машиною, добираєшся понад сорок хвилин до роботи.",
+          "note": "<code>peor que</code> + <code>más de + число</code> (<code>más de cuarenta minutos</code>)."
+        },
+        {
+          "speaker": "Marcos",
+          "target": "Tienes razón en eso, y en invierno los pueblos no son tan animados como Palma ni tienen tantas tiendas ni restaurantes abiertos.",
+          "translation": "У цьому ти маєш рацію, і взимку містечка не такі жваві, як Пальма, і там немає стільки відчинених крамниць і ресторанів.",
+          "note": "Рівність: <code>tan animados como</code> (прикм.) + <code>tantas tiendas como</code> (імен. ж. р. мн.)."
+        },
+        {
+          "speaker": "Laura",
+          "target": "Exacto. A mí me gusta el campo tanto como a ti, pero entre semana necesito vivir cerca de la oficina.",
+          "translation": "Точно. Мені сільська природа подобається так само сильно, як і тобі, але в будні мені потрібно жити недалеко від офісу.",
+          "note": "Рівність із дієсловом: <code>me gusta el campo tanto como a ti</code>."
+        },
+        {
+          "speaker": "Marcos",
+          "target": "¿Y si buscamos un barrio más tranquilo de Palma? Así tenemos tanta tranquilidad como en un pueblo, pero sin perder el autobús.",
+          "translation": "А якщо пошукаємо спокійніший район Пальми? Так ми матимемо стільки ж спокою, як у містечку, але не втратимо автобус.",
+          "note": "<code>tanta tranquilidad como</code> (ж. р. одн.)."
+        },
+        {
+          "speaker": "Laura",
+          "target": "¡Trato hecho! Así todos los fines de semana nos escapamos a la Tramuntana.",
+          "translation": "Домовилися! Так щовихідних будемо вибиратися в гори Трамунтана.",
+          "note": "Іспанська формула згоди <code>¡Trato hecho!</code> («По руках!»)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Пальма-де-Майорка і гори Serra de Tramuntana",
+        "body": "Столиця Балеарських островів, Пальма, поєднує жваве середземноморське місто з готичним собором <code>La Seu</code>, а всього за 25 хвилин їзди починаються мальовничі кам’яні містечка гірського хребта <code>Serra de Tramuntana</code> (Вальдемосса, Дея, Сольєр — спадщина ЮНЕСКО)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "más… que",
+      "menos… que",
+      "más de (+ число)",
+      "tan… como",
+      "tanto / tanta… como",
+      "tantos / tantas… como",
+      "verbo + tanto como",
+      "mejor / mejores",
+      "peor / peores",
+      "mayor / menor",
+      "el pueblo vs la ciudad",
+      "la calidad de vida"
+    ],
+    "gaps": [
+      {
+        "prompt": "Palma es mucho más grande ___ mi pueblo de la montaña.",
+        "solution": "que",
+        "accepted": [
+          "que"
+        ],
+        "hint": "Після <code>más / menos</code> порівняльне «ніж» завжди передається одним коротким словом.",
+        "explanation": "Порівняння вищості та нижчості завжди використовує <code>que</code>: <code>más grande que</code>."
+      },
+      {
+        "prompt": "En el pueblo no hay ___ tráfico como en el centro de la ciudad.",
+        "solution": "tanto",
+        "accepted": [
+          "tanto"
+        ],
+        "hint": "Перед іменником чоловічого роду однини (<code>tráfico</code>) у порівнянні рівності вживаємо…",
+        "explanation": "<code>tráfico</code> — ч. р. одн., тому <code>tanto tráfico como</code>."
+      },
+      {
+        "prompt": "La vida en Valldemossa es ___ tranquila como en Sóller.",
+        "solution": "tan",
+        "accepted": [
+          "tan"
+        ],
+        "hint": "Перед прикметником (<code>tranquila</code>) у порівнянні рівності стоїть коротка незмінна форма.",
+        "explanation": "Перед прикметниками та прислівниками завжди вживаємо <code>tan</code>: <code>tan tranquila como</code>."
+      },
+      {
+        "prompt": "En el centro hay ___ tiendas como en el barrio antiguo.",
+        "solution": "tantas",
+        "accepted": [
+          "tantas"
+        ],
+        "hint": "<code>tiendas</code> — іменник жіночого роду в множині!",
+        "explanation": "Узгодження з іменником ж. р. мн. <code>tiendas</code> дає <code>tantas tiendas como</code>."
+      },
+      {
+        "prompt": "El transporte público de Palma es mucho ___ que el del pueblo. (bueno)",
+        "solution": "mejor",
+        "accepted": [
+          "mejor"
+        ],
+        "hint": "Неправильна форма вищого ступеня від <code>bueno</code> (ніколи <code>*más bueno</code>!).",
+        "explanation": "Вищий ступінь якості від <code>bueno</code> — завжди <code>mejor</code>."
+      },
+      {
+        "prompt": "Mi hermana tiene tres años más que yo: es mi hermana ___ . (grande / вік)",
+        "solution": "mayor",
+        "accepted": [
+          "mayor"
+        ],
+        "hint": "Для віку («старша сестра») іспанська використовує неправильну форму від <code>grande</code>.",
+        "explanation": "Для віку людей «старший(а)» — завжди <code>mayor</code>: <code>mi hermana mayor</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Село спокійніше, ніж місто.",
+        "solution": "El pueblo es más tranquilo que la ciudad.",
+        "accepted": [
+          "El pueblo es más tranquilo que la ciudad."
+        ],
+        "hint": "<code>más + tranquilo + que</code>.",
+        "explanation": "Порівняння вищості: <code>El pueblo es más tranquilo que la ciudad.</code>"
+      },
+      {
+        "prompt": "У місті менше природи, ніж у сільській місцевості.",
+        "solution": "La ciudad tiene menos naturaleza que el campo.",
+        "accepted": [
+          "La ciudad tiene menos naturaleza que el campo.",
+          "En la ciudad hay menos naturaleza que en el campo."
+        ],
+        "hint": "<code>menos + naturaleza + que</code>.",
+        "explanation": "Порівняння нижчості з іменником: <code>La ciudad tiene menos naturaleza que el campo.</code>"
+      },
+      {
+        "prompt": "Пальма така ж гарна, як Валенсія.",
+        "solution": "Palma es tan bonita como Valencia.",
+        "accepted": [
+          "Palma es tan bonita como Valencia."
+        ],
+        "hint": "Прикметник у порівнянні рівності: <code>tan + bonita + como</code>.",
+        "explanation": "Перед прикметником ставимо незмінне <code>tan</code> і сполучник <code>como</code>."
+      },
+      {
+        "prompt": "У селі немає стільки шуму, як у центрі.",
+        "solution": "En el pueblo no hay tanto ruido como en el centro.",
+        "accepted": [
+          "En el pueblo no hay tanto ruido como en el centro."
+        ],
+        "hint": "<code>el ruido</code> (ч. р. одн.) → <code>tanto ruido como</code>.",
+        "explanation": "Перед іменником ч. р. одн. <code>ruido</code> стоїть <code>tanto</code>."
+      },
+      {
+        "prompt": "Клімат Майорки кращий, ніж у моєму місті.",
+        "solution": "El clima de Mallorca es mejor que el de mi ciudad.",
+        "accepted": [
+          "El clima de Mallorca es mejor que el de mi ciudad.",
+          "El clima de Mallorca es mejor que en mi ciudad."
+        ],
+        "hint": "Ніколи <code>*más bueno</code>! Вищий ступінь якості — <code>mejor que</code>.",
+        "explanation": "Неправильне порівняння <code>mejor que</code> (<code>el de mi ciudad</code> = клімат мого міста)."
+      },
+      {
+        "prompt": "Мій молодший брат працює стільки ж, скільки і я.",
+        "solution": "Mi hermano menor trabaja tanto como yo.",
+        "accepted": [
+          "Mi hermano menor trabaja tanto como yo."
+        ],
+        "hint": "«Молодший» = <code>menor</code>; дієслово + <code>tanto como</code> + <code>yo</code>!",
+        "explanation": "<code>menor</code> для віку + незмінне <code>tanto como</code> після дієслова + займенник підмета <code>yo</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Формули порівняння (вищість, нижчість, рівність)",
+      "items": [
+        {
+          "term": "más / menos + adj/adv/noun + que",
+          "meaning": "більш / менш … ніж (El pueblo es más tranquilo que la ciudad)"
+        },
+        {
+          "term": "más / menos de + число",
+          "meaning": "понад / менш ніж (más de veinte minutos)"
+        },
+        {
+          "term": "tan + adj/adv + como",
+          "meaning": "такий самий … як (tan bonita como Valencia)"
+        },
+        {
+          "term": "tanto / tanta / tantos / tantas + noun + como",
+          "meaning": "стільки ж … як (узгоджується з родом і числом іменника!)"
+        },
+        {
+          "term": "verbo + tanto como",
+          "meaning": "дієслово + так само багато як (незмінне tanto!)"
+        },
+        {
+          "term": "que yo / como tú",
+          "meaning": "після que і como завжди форми підмета yo, tú (не mí, ti!)"
+        }
+      ]
+    },
+    {
+      "title": "Неправильні порівняння та місто vs село",
+      "items": [
+        {
+          "term": "bueno / bien → mejor (mejores)",
+          "meaning": "кращий / краще (ніколи *más bueno / *más mejor!)"
+        },
+        {
+          "term": "malo / mal → peor (peores)",
+          "meaning": "гірший / гірше (ніколи *más malo / *más peor!)"
+        },
+        {
+          "term": "grande → mayor / más grande",
+          "meaning": "mayor (вік: старший) vs más grande (фізичний розмір)"
+        },
+        {
+          "term": "pequeño → menor / más pequeño",
+          "meaning": "menor (вік: молодший) vs más pequeño (фізичний розмір)"
+        },
+        {
+          "term": "mucho mejor / mucho peor",
+          "meaning": "набагато кращий / гірший (підсилення через mucho)"
+        },
+        {
+          "term": "el pueblo · el campo · la calidad de vida",
+          "meaning": "село/містечко · сільська місцевість · якість життя"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Заповніть пропуск: «El café de esta cafetería es mucho ___ el del aeropuerto.»",
+      "options": [
+        "más bueno que",
+        "más mejor que",
+        "mejor que",
+        "mejor como"
+      ],
+      "answer": 2,
+      "why": "Для якості завжди вживаємо <code>mejor que</code> (ніколи <code>*más bueno</code>, <code>*más mejor</code> або <code>como</code>)."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Mi barrio no tiene ___ cafeterías como el centro de Palma.»",
+      "options": [
+        "tantas",
+        "tan",
+        "tanto",
+        "tantos"
+      ],
+      "answer": 0,
+      "why": "<code>cafeterías</code> — іменник жіночого роду в множині, тому потрібна форма <code>tantas</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «El pueblo de Valldemossa es ___ bonito como dice todo el mundo.»",
+      "options": [
+        "tanto",
+        "tanta",
+        "más",
+        "tan"
+      ],
+      "answer": 3,
+      "why": "Перед прикметником <code>bonito</code> у порівнянні рівності завжди стоїть незмінне <code>tan</code>."
+    },
+    {
+      "prompt": "Оберіть речення, де ПРАВИЛЬНО розрізнено вік і фізичний розмір:",
+      "options": [
+        "Mi hermana más grande tiene una casa mayor que la mía.",
+        "Mi hermana mayor tiene una casa más grande que la mía.",
+        "Mi hermana más mayor tiene una casa más grande que la mía.",
+        "Mi hermana mayor tiene una casa más mejor que la mía."
+      ],
+      "answer": 1,
+      "why": "Для віку людини використовуємо <code>mayor</code> (<code>hermana mayor</code>), а для фізичного розміру будинку — <code>más grande</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск перед числом: «Desde aquí hasta el pueblo hay ___ cincuenta kilómetros.»",
+      "options": [
+        "más que",
+        "más como",
+        "más de",
+        "tan de"
+      ],
+      "answer": 2,
+      "why": "У ствердних реченнях перед числом завжди вживається <code>más de</code> або <code>menos de</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «En verano, los pueblos costeros trabajan ___ las grandes ciudades.»",
+      "options": [
+        "tanto como",
+        "tan como",
+        "tantos como",
+        "tanto que"
+      ],
+      "answer": 0,
+      "why": "Після дієслова (<code>trabajan</code>) для порівняння рівності завжди ставимо незмінне <code>tanto como</code>."
+    }
+  ],
+  "mission": {
+    "title": "Дебати на Майорці: де краще жити — в місті чи в селі?",
+    "prompt": "<p>Напишіть і промовте вголос коротке порівняння життя у великому місті та в маленькому містечку / селі (6–8 речень), охопивши всі типи порівнянь уроку:</p><ol><li><strong>Вищість і нижчість (2–3 речення):</strong> порівняйте <code>la ciudad</code> та <code>el pueblo</code> за орендою, шумом, транспортом або природою через <code>más… que</code>, <code>menos… que</code> і принаймні один раз — <code>más/menos de + число</code>.</li><li><strong>Рівність (2 речення):</strong> використайте принаймні один раз <code>tan + прикм. + como</code> та один раз <code>tanto/a/os/as + імен. + como</code> (або <code>дієслово + tanto como</code>).</li><li><strong>Неправильні форми (2–3 речення):</strong> обов’язково залучіть <code>mejor</code>, <code>peor</code> і (для віку члена родини чи друга) <code>mayor</code> або <code>menor</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито más… que, menos… que та más/menos de перед числом.",
+      "Чітко розрізнено tan + прикметник + como та узгоджене tanto/a/os/as + іменник + como.",
+      "Використано неправильні форми mejor, peor та mayor/menor без помилок на кшталт «*más bueno» чи «*más mejor».",
+      "Залучено лексику міста й села (el pueblo, el alquiler, la tranquilidad, la calidad de vida тощо)."
+    ]
+  }
+}

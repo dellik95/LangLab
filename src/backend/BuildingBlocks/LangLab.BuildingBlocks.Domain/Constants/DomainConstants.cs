@@ -60,6 +60,7 @@ public static class DefaultLocales
     public const string Spanish = "es";
     public const string SpanishSpain = "es-ES";
     public const string CefrScale = "CEFR";
+    public const string DefaultTimezone = "UTC";
 }
 
 public static class ProficiencyLevels

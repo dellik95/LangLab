@@ -9,7 +9,7 @@ using LangLab.Content.Domain.Normalization;
 using LangLab.Content.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
-using LangLab.Content.Application.Import;
+using LangLab.Content.Application.Features.Curriculum.Import;
 
 namespace LangLab.Content.Infrastructure.Import;
 

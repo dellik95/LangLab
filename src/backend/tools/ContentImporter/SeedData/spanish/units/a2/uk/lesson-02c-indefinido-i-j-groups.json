@@ -1,0 +1,742 @@
+{
+  "place": "Segovia, España",
+  "heroImage": "/images/cities/segovia.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Безпомилково відмінювати сім’ю основ I (<code>hacer → hice/hizo, venir → vine, querer → quise</code>) та сім’ю основ J (<code>decir → dije, traer → traje, conducir → conduje, traducir → traduje</code>) БЕЗ жодних тильд.",
+    "Застосовувати два точні орфографічні правила Indefinido: <code>hacer → hizo</code> (<code>c → z</code> перед <code>o</code>) і закінчення <code>-eron</code> (БЕЗ літери <code>i</code>) після основи на <code>j</code> (<code>dijeron, trajeron, condujeron, tradujeron</code>).",
+    "Упевнено вживати важливі значеннєві відтінки дієслів в Indefinido: <code>supe</code> (дізнався), <code>no quise</code> (відмовився), <code>pude / no pude</code> (зміг / не вдалося) та <code>tuve que</code> (мусив).",
+    "Розповідати яскраві дорожні історії й переказувати чужі слова в минулому часі на прикладі поїздки до Сеговії."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Сім’ї основ I та J в Indefinido: «hizo» (c → z) і «-eron» без «i»!",
+      "notes": [
+        "Тепер завершимо «велику четвірку» неправильних основ Indefinido двома найдинамічнішими сім’ями — <mark>групою I</mark> (<code>hic-, vin-, quis-</code>) і <mark>групою J</mark> (<code>dij-, traj-, conduj-, traduj-</code>). Як і в групах UV та U, тут діє правило <mark>НУЛЬ ТИЛЬД</mark>: наголос у <code>yo</code> та <code>él/ella</code> завжди падає на основу — <code>HIce / HIzo</code>, <code>VIne / VIno</code>, <code>QUIse / QUIso</code>, <code>DIje / DIjo</code>, <code>TRAje / TRAjo</code>, <code>conDUje / conDUjo</code>!",
+        "<strong>Орфографічне правило №1 (група I):</strong> у 3-й особі однини від <code>hacer</code> літера <code>c</code> змінюється на <code>z</code> → <mark><code>hizo</code></mark> (<code>/ˈiθo/</code>). В усіх інших особах залишається <code>c</code>: <code>hice, hiciste, hicimos, hicisteis, hicieron</code>.",
+        "<strong>Орфографічне правило №2 (група J):</strong> після приголосного <code>j</code> у 3-й особі множини літера <code>i</code> завжди зникає, тому закінчення — просто <mark><code>-eron</code></mark>: <code>dijeron, trajeron, condujeron, tradujeron</code> (ніколи <code>*dijieron</code> чи <code>*trajieron</code>!).",
+        "Бонус-суперсила: усі іспанські дієслова на <code>-ducir</code> (<code>conducir, traducir, producir, reducir</code>) відмінюються на 100% однаково за моделлю J-групи: <code>-duje, -dujiste, -dujo, -dujimos, -dujisteis, -dujeron</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "HACER (I · c → z!)",
+            "VENIR (I)",
+            "DECIR (J · -eron!)",
+            "CONDUCIR (J · -eron!)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "hice",
+              "vine",
+              "dije",
+              "conduje"
+            ],
+            [
+              "tú",
+              "hiciste",
+              "viniste",
+              "dijiste",
+              "condujiste"
+            ],
+            [
+              "él / ella / usted",
+              "hizo (z!)",
+              "vino",
+              "dijo",
+              "condujo"
+            ],
+            [
+              "nosotros / nosotras",
+              "hicimos",
+              "vinimos",
+              "dijimos",
+              "condujimos"
+            ],
+            [
+              "vosotros / vosotras",
+              "hicisteis",
+              "vinisteis",
+              "dijisteis",
+              "condujisteis"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "hicieron",
+              "vinieron",
+              "dijeron (без i!)",
+              "condujeron (без i!)"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "headers": [
+            "Сім’я",
+            "Дієслово",
+            "Неправильна основа",
+            "yo / él-ella / ellos",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "I",
+              "hacer",
+              "hic- (hiz-)",
+              "hice / hizo / hicieron",
+              "Marta hizo muchas fotos del Acueducto."
+            ],
+            [
+              "I",
+              "venir",
+              "vin-",
+              "vine / vino / vinieron",
+              "Mis amigos vinieron desde Madrid."
+            ],
+            [
+              "I",
+              "querer",
+              "quis-",
+              "quise / quiso / quisieron",
+              "Él no quiso volver tan pronto."
+            ],
+            [
+              "J (-eron!)",
+              "decir",
+              "dij-",
+              "dije / dijo / dijeron",
+              "Nos dijeron toda la verdad."
+            ],
+            [
+              "J (-eron!)",
+              "traer",
+              "traj-",
+              "traje / trajo / trajeron",
+              "Nos trajo un recuerdo de Segovia."
+            ],
+            [
+              "J (-eron!)",
+              "conducir",
+              "conduj-",
+              "conduje / condujo / condujeron",
+              "Conduje una hora hasta Segovia."
+            ],
+            [
+              "J (-eron!)",
+              "traducir",
+              "traduj-",
+              "traduje / tradujo / tradujeron",
+              "Tradujo el folleto del Alcázar."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El sábado conduje una hora hasta Segovia, hice cien fotos del Acueducto y traje un recuerdo para mi hermana.",
+          "У суботу я годину вів(вела) машину до Сеговії, зробив(ла) сто фото Акведука й привіз(везла) сувенір для сестри.",
+          "",
+          "/el ˈsaβaðo konˈduxe ˈuna ˈoɾa ˈasta seˈɣoβja ˈiθe ˈθjeŋ ˈfotos ðel akweˈðukto i ˈtɾaxe un reˈkweɾðo ˈpaɾa mi eɾˈmana/"
+        ],
+        [
+          "Mis amigos vinieron en tren y en la taquilla del Alcázar les dijeron que quedaban las últimas entradas.",
+          "Мої друзі приїхали потягом, і в касі Алькасара їм сказали, що залишилися останні квитки.",
+          "",
+          "/mis aˈmiɣos biˈnjeɾon en ˈtɾen i en la taˈkiʎa ðel alˈkaθaɾ les diˈxeɾon ke keˈðaβan las ˈultimas enˈtɾaðas/"
+        ],
+        [
+          "¿Qué hicisteis ayer? Traduje el artículo por la mañana y después vino Sofía a casa.",
+          "Що ви (друзі) робили вчора? Я переклав(ла) статтю вранці, а потім додому прийшла Софія.",
+          "",
+          "/ˈke iˈθistejs aˈʝeɾ tɾaˈðuxe el aɾˈtikulo poɾ la maˈɲana i desˈpwes ˈβino soˈfia a ˈkasa/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Два залізні правила без винятків: «hizo» + «-eron» + НУЛЬ тильд!",
+        "body": "1) <code>hacer</code> у 3-й ос. одн. — тільки <code>hizo</code> (через <code>z</code>, без тильди!).<br>2) У всій J-групі 3-тя ос. мн. закінчується на <code>-eron</code> БЕЗ <code>i</code>: <code>dijeron, trajeron, condujeron, tradujeron</code>.<br>3) Жодна форма груп I та J не має тильди!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-vintage-memories.webp",
+        "caption": "Спогади про Сеговію: дієслова груп I та J і точні відтінки значення в Indefinido.",
+        "altText": "Ілюстрація до уроку про групи I та J в Indefinido і значеннєві відтінки"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Практичні значеннєві відтінки в Indefinido: supe, no quise, pude, tuve que",
+      "notes": [
+        "У <code>Pretérito Indefinido</code> дія сприймається як чіткий завершений момент або результат — і тому чотири надважливі дієслова отримують дуже конкретні, яскраві значення, які варто знати кожному на рівні A2.",
+        "<strong>1. <code>saber → supe / supo</code> = «дізнався(лася)»:</strong> ідеться не про тривалий стан знання, а про мить, коли до вас дійшла новина! Порівняйте: <code>Ayer supe la verdad</code> («Учора я дізнався правду»).",
+        "<strong>2. <code>no querer → no quise / no quiso</code> = «відмовився(лася)»:</strong> заперечення <code>querer</code> у минулому Indefinido передає рішучу відмову в конкретній ситуації: <code>Le invité al museo, pero no quiso entrar</code> («Я запросив його в музей, але він відмовився заходити»). А ствердне <code>quise + інфінітив</code> часто має відтінок «спробував(ла)» (і нерідко — не вийшло): <code>Quise llamarte, pero no tuve cobertura</code>.",
+        "<strong>3. <code>poder → pude / no pude</code> = «зміг (вдалося) / не зміг (не вийшло)»</strong> і <strong>4. <code>tener que → tuve que</code> = «мусив / довелося»</strong>: обидві форми фіксують реальний підсумок конкретної ситуації — <code>Al final pudimos subir a la torre</code> («Зрештою нам вдалося піднятися на вежу»), <code>Tuve que volver temprano</code> («Мені довелося повернутися рано»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово в Indefinido",
+            "Точне значення в контексті (UK)",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "saber → supe / supo",
+              "дізнався(лася) (у конкретну мить)",
+              "Ayer supe que Sofía se muda a Segovia."
+            ],
+            [
+              "no querer → no quise / no quiso",
+              "відмовився(лася)",
+              "No quiso coger el último autobús."
+            ],
+            [
+              "querer → quise / quiso (+ inf.)",
+              "спробував(ла) / захотів(ла)",
+              "Quise sacar fotos, pero se apagó el móvil."
+            ],
+            [
+              "poder → pude / no pude",
+              "зміг (вдалося) / не зміг (не вийшло)",
+              "Al final pudimos ver el Alcázar por dentro."
+            ],
+            [
+              "tener que → tuve que + inf.",
+              "мусив(ла), довелося",
+              "Tuve que esperar veinte minutos en la estación."
+            ],
+            [
+              "-ducir → -duje / -dujeron",
+              "усі дієслова на -ducir (J-група)",
+              "Conduje hasta allí y traduje el folleto."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Cuando supe la noticia, tuve que llamar a Sofía enseguida.",
+          "Коли я дізнався(лася) новину, мусив(ла) негайно зателефонувати Софії.",
+          "",
+          "/ˈkwando ˈsupe la noˈtiθja ˈtuβe ke ʎaˈmaɾ a soˈfia enseˈɣiða/"
+        ],
+        [
+          "Le ofrecimos nuestra ayuda, pero no quiso aceptar y lo hizo todo solo.",
+          "Ми запропонували йому нашу допомогу, але він відмовився прийняти й зробив усе сам.",
+          "",
+          "/le ofɾeˈθimos ˈnwestɾa aˈʝuða ˈpeɾo ˈno ˈkiso aθepˈtaɾ i lo ˈiθo ˈtoðo ˈsolo/"
+        ],
+        [
+          "No pudimos visitar la catedral porque cerró a las seis, así que volvimos a la plaza.",
+          "Нам не вдалося відвідати собор, бо він зачинився о шостій, тож ми повернулися на площу.",
+          "",
+          "/ˈno puˈðimos bisiˈtaɾ la kateˈðɾal ˈpoɾke θeˈro a las ˈsejs aˈsi ke βolˈβimos a la ˈplaθa/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Чому «hizo» пишеться через «z», а «dijeron» — без «i»?",
+        "body": "В іспанській орфографії <code>c</code> перед <code>o</code> звучить як <code>/k/</code> (як у <code>poco</code>), тому в 3-й ос. одн. <code>hic-</code> змінюється на <code>hizo</code> <code>/ˈiθo/</code>, зберігаючи м’який звук <code>/θ/</code>. А іспанський звук <code>j</code> <code>/x/</code> «поглинає» ненаголошене <code>i</code> в закінченні <code>-ieron</code>, залишаючи чисте <code>-eron</code>: <code>dijeron, trajeron, condujeron, tradujeron</code>!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів — групи I та J, значеннєві відтінки й Сеговія",
+      "notes": [
+        "Закріпіть 7 ключових дієслів груп I та J, 4 практичні значеннєві відтінки в Indefinido та 4 корисні слова з історії про Сеговію.",
+        "Особливу увагу зверніть на вимову звуків <code>/θ/</code> (<code>hice, hizo, alcázar, traducir</code>) та <code>/x/</code> (<code>dije, traje, conduje</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "hacer → hice, hizo, hicieron",
+              "робити",
+              "дієсл. (I)",
+              "/ˈiθe/ · /ˈiθo/",
+              "¿Qué hiciste el domingo en Segovia?"
+            ],
+            [
+              "venir → vine, vino, vinieron",
+              "приходити, приїжджати",
+              "дієсл. (I)",
+              "/ˈbine/ · /ˈbino/",
+              "Mis amigos vinieron en tren desde Madrid."
+            ],
+            [
+              "querer → quise, quiso, quisieron",
+              "хотіти (спробувати)",
+              "дієсл. (I)",
+              "/ˈkise/ · /ˈkiso/",
+              "Quisimos subir a la torre del Alcázar."
+            ],
+            [
+              "decir → dije, dijo, dijeron",
+              "казати, говорити",
+              "дієсл. (J)",
+              "/ˈdixe/ · /diˈxeɾon/",
+              "Me dijeron que el museo abre a las diez."
+            ],
+            [
+              "traer → traje, trajo, trajeron",
+              "приносити, привозити",
+              "дієсл. (J)",
+              "/ˈtɾaxe/ · /tɾaˈxeɾon/",
+              "Nos trajo un recuerdo precioso."
+            ],
+            [
+              "conducir → conduje, condujo, condujeron",
+              "вести машину",
+              "дієсл. (J)",
+              "/konˈduxe/ · /konduˈxeɾon/",
+              "Conduje una hora por la sierra."
+            ],
+            [
+              "traducir → traduje, tradujo, tradujeron",
+              "перекладати",
+              "дієсл. (J)",
+              "/tɾaˈðuxe/ · /tɾaðuˈxeɾon/",
+              "Traduje el menú para mis amigos."
+            ],
+            [
+              "supe (de saber)",
+              "дізнався(лася)",
+              "відтінок Indef.",
+              "/ˈsupe/",
+              "Ayer supe la noticia por teléfono."
+            ],
+            [
+              "no quise (de no querer)",
+              "відмовився(лася)",
+              "відтінок Indef.",
+              "/ˈno ˈkise/",
+              "No quiso venir porque estaba cansado."
+            ],
+            [
+              "pude / no pude (de poder)",
+              "зміг (вдалося) / не зміг",
+              "відтінок Indef.",
+              "/ˈpuðe/",
+              "Al final pude comprar las dos entradas."
+            ],
+            [
+              "tuve que + infinitivo",
+              "мусив(ла), довелося",
+              "відтінок Indef.",
+              "/ˈtuβe ke/",
+              "Tuve que salir muy temprano de casa."
+            ],
+            [
+              "el acueducto",
+              "акведук",
+              "ім. ч. р.",
+              "/el akweˈðukto/",
+              "El Acueducto de Segovia tiene dos mil años."
+            ],
+            [
+              "el alcázar",
+              "алькасар (фортеця-палац)",
+              "ім. ч. р.",
+              "/el alˈkaθaɾ/",
+              "Subimos a la torre del Alcázar."
+            ],
+            [
+              "el recuerdo",
+              "сувенір; спогад",
+              "ім. ч. р.",
+              "/el reˈkweɾðo/",
+              "Compré un recuerdo pequeño en la plaza."
+            ],
+            [
+              "la verdad",
+              "правда",
+              "ім. ж. р.",
+              "/la βeɾˈðað/",
+              "Me dijeron toda la verdad enseguida."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Сімейство «-ducir»: одне правило — десятки дієслів!",
+        "body": "Запам’ятавши <code>conduje / condujeron</code>, ви автоматично знаєте <code>traducir → traduje / tradujeron</code> (переклав), <code>producir → produje / produjeron</code> (виробив) і <code>reducir → reduje / redujeron</code> (зменшив)!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Поїздка до Сеговії — Акведук, Алькасар і чужі історії",
+      "notes": [
+        "Софія розпитує Олександра про суботню поїздку до Сеговії з друзями. Простежте за роботою всіх дієслів груп I та J (<code>conduje, vinieron, hizo, hicisteis, dijeron, dijo, traje, traduje, no quiso</code>) і значеннєвих відтінків (<code>supe, pude, tuve que</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sofía",
+          "target": "Oleksandr, ¡por fin te veo! ¿Qué tal el sábado en Segovia? ¿Qué hicisteis al final?",
+          "translation": "Олександре, нарешті тебе бачу! Як пройшла субота в Сеговії? Що ви зрештою робили?",
+          "note": "<code>hacer → hicisteis</code> (група I, <code>vosotros</code>)."
+        },
+        {
+          "speaker": "Oleksandr",
+          "target": "¡Fue un día estupendo! Yo conduje desde Madrid por la sierra y mis amigos vinieron en tren de alta velocidad.",
+          "translation": "Це був чудовий день! Я вів машину з Мадрида через гори, а мої друзі приїхали швидкісним потягом.",
+          "note": "<code>conducir → conduje</code> (група J) + <code>venir → vinieron</code> (група I)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¿Hizo buen tiempo? Me dijeron que por la mañana había mucha niebla en la sierra.",
+          "translation": "Була гарна погода? Мені сказали, що вранці в горах був густий туман.",
+          "note": "<code>hacer → hizo</code> (<code>c → z</code>!) + <code>decir → dijeron</code> (<code>-eron</code> без <code>i</code>!)."
+        },
+        {
+          "speaker": "Oleksandr",
+          "target": "A primera hora tuve que conducir despacio, pero en Segovia hizo un sol increíble. Marta hizo más de cien fotos del Acueducto.",
+          "translation": "На світанку мені довелося їхати повільно, але в Сеговії світило неймовірне сонце. Марта зробила понад сто фото Акведука.",
+          "note": "<code>tuve que</code> (довелося) + <code>hizo</code> (двічі, через <code>z</code>!)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¿Y pudisteis entrar al Alcázar? A veces las entradas se acaban antes del mediodía.",
+          "translation": "А вам вдалося потрапити в Алькасар? Іноді квитки закінчуються ще до полудня.",
+          "note": "<code>poder → pudisteis</code> (чи вдалося)."
+        },
+        {
+          "speaker": "Oleksandr",
+          "target": "Sí, yo pude comprar las entradas por internet en cuanto supe el horario. Además, traduje una parte del folleto histórico para un amigo que aún aprende español.",
+          "translation": "Так, мені вдалося купити квитки в інтернеті, щойно я дізнався розклад. До того ж я переклав частину історичного буклета для друга, який ще вчить іспанську.",
+          "note": "<code>pude</code> (вдалося), <code>supe</code> (дізнався), <code>traducir → traduje</code> (J-група)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¿Y Pablo también subió a la torre del Alcázar con vosotros?",
+          "translation": "А Пабло теж піднявся на вежу Алькасара з вами?",
+          "note": "Питання про деталь поїздки."
+        },
+        {
+          "speaker": "Oleksandr",
+          "target": "A decir verdad, Pablo no quiso subir porque tiene vértigo y prefirió esperarnos en el jardín. Al final nos dijo toda la verdad entre risas.",
+          "translation": "Правду кажучи, Пабло відмовився підніматися, бо боїться висоти, і вирішив почекати нас у саду. Зрештою він розповів нам усю правду зі сміхом.",
+          "note": "<code>no quiso</code> (відмовився!) + <code>decir → dijo</code> + <code>la verdad</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Qué divertido! ¿Y trajisteis algún recuerdo de Segovia?",
+          "translation": "Як весело! А ви привезли якийсь сувенір із Сеговії?",
+          "note": "<code>traer → trajisteis</code> (група J) + <code>un recuerdo</code>."
+        },
+        {
+          "speaker": "Oleksandr",
+          "target": "¡Claro! Te traje un imán pintado a mano del Acueducto. ¡Toma!",
+          "translation": "Звісно! Я привіз тобі розписаний вручну магніт з Акведуком. Тримай!",
+          "note": "<code>traer → traje</code> (група J, без тильди!)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Сеговія: дві тисячі років каменю й казковий Алькасар",
+        "body": "Усього за 30 хвилин швидкісним потягом від Мадрида стоїть Сеговія (спадщина ЮНЕСКО): її знаменитий римський <code>Acueducto</code> складений із 20 тисяч гранітних блоків без жодної краплі цементу, а <code>Alcázar de Segovia</code> на скелі нагадує корабель і надихнув художників казкових замків."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "hice / hizo / hicieron",
+      "vine / vino / vinieron",
+      "quise / quiso / quisieron",
+      "dije / dijo / dijeron",
+      "traje / trajo / trajeron",
+      "conduje / condujo / condujeron",
+      "traduje / tradujo / tradujeron",
+      "supe (дізнався)",
+      "no quise (відмовився)",
+      "pude / no pude",
+      "el acueducto",
+      "el alcázar"
+    ],
+    "gaps": [
+      {
+        "prompt": "El sábado pasado ___ un sol increíble en Segovia. (él/ello, hacer)",
+        "solution": "hizo",
+        "accepted": [
+          "hizo"
+        ],
+        "hint": "Група I: у 3-й особі однини від <code>hacer</code> літера <code>c</code> змінюється на <code>z</code>!",
+        "explanation": "Щоб зберегти звук <code>/θ/</code> перед <code>o</code>, пишемо <code>hizo</code> (без тильди!)."
+      },
+      {
+        "prompt": "Mis amigos ___ en tren desde Madrid por la mañana. (ellos, venir)",
+        "solution": "vinieron",
+        "accepted": [
+          "vinieron"
+        ],
+        "hint": "Група I: основа <code>vin-</code> + закінчення <code>-ieron</code>.",
+        "explanation": "<code>venir</code> у 3-й особі множини дає <code>vinieron</code>."
+      },
+      {
+        "prompt": "En la taquilla del Alcázar nos ___ que el museo cierra a las seis. (ellos, decir)",
+        "solution": "dijeron",
+        "accepted": [
+          "dijeron"
+        ],
+        "hint": "Група J: основа <code>dij-</code> + закінчення <code>-eron</code> БЕЗ літери <code>i</code>!",
+        "explanation": "Після <code>j</code> у 3-й особі множини завжди <code>-eron</code>: <code>dijeron</code> (ніколи <code>*dijieron</code>!)."
+      },
+      {
+        "prompt": "Ayer ___ una hora por la sierra hasta Segovia. (yo, conducir)",
+        "solution": "conduje",
+        "accepted": [
+          "conduje"
+        ],
+        "hint": "Група J: основа <code>conduj-</code> + закінчення <code>-e</code> (без тильди!).",
+        "explanation": "<code>conducir</code> у <code>yo</code> дає <code>conduje</code> (наголос на <code>u</code>: <code>conDUje</code>)."
+      },
+      {
+        "prompt": "Elena ___ el folleto del Acueducto para los visitantes. (ella, traducir)",
+        "solution": "tradujo",
+        "accepted": [
+          "tradujo"
+        ],
+        "hint": "Усі дієслова на <code>-ducir</code> належать до J-групи: основа <code>traduj-</code> + <code>-o</code>.",
+        "explanation": "<code>traducir</code> повторює модель <code>conducir</code>: <code>tradujo</code> (без тильди!)."
+      },
+      {
+        "prompt": "Pablo no ___ subir a la torre porque tiene vértigo. (él, querer)",
+        "solution": "quiso",
+        "accepted": [
+          "quiso"
+        ],
+        "hint": "Група I: основа <code>quis-</code> + <code>-o</code>; <code>no quiso</code> означає «відмовився»!",
+        "explanation": "<code>no querer</code> в Indefinido (<code>no quiso</code>) передає конкретну відмову."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Марта зробила багато фото Акведука і привезла нам сувенір.",
+        "solution": "Marta hizo muchas fotos del Acueducto y nos trajo un recuerdo.",
+        "accepted": [
+          "Marta hizo muchas fotos del Acueducto y nos trajo un recuerdo."
+        ],
+        "hint": "<code>hacer → hizo</code> (через <code>z</code>!) + <code>traer → trajo</code> (група J).",
+        "explanation": "<code>hizo</code> (<code>c → z</code>) і <code>trajo</code> (без тильди!): <code>Marta hizo muchas fotos del Acueducto y nos trajo un recuerdo.</code>"
+      },
+      {
+        "prompt": "Мої друзі приїхали до Сеговії і сказали мені всю правду.",
+        "solution": "Mis amigos vinieron a Segovia y me dijeron toda la verdad.",
+        "accepted": [
+          "Mis amigos vinieron a Segovia y me dijeron toda la verdad."
+        ],
+        "hint": "<code>venir → vinieron</code> (група I) + <code>decir → dijeron</code> (група J, без <code>i</code>!).",
+        "explanation": "<code>vinieron</code> і <code>dijeron</code> — пам’ятайте про <code>-eron</code> після <code>j</code>!"
+      },
+      {
+        "prompt": "Учора я вів(вела) машину з Мадрида і вдень переклав(ла) електронного листа.",
+        "solution": "Ayer conduje desde Madrid y traduje el correo por la tarde.",
+        "accepted": [
+          "Ayer conduje desde Madrid y traduje el correo por la tarde.",
+          "Ayer conduje desde Madrid y por la tarde traduje el correo."
+        ],
+        "hint": "Обидва дієслова на <code>-ducir</code> належать до J-групи: <code>conduje</code> і <code>traduje</code>.",
+        "explanation": "Жодна з двох форм не має тильди: <code>conduje</code> та <code>traduje</code>."
+      },
+      {
+        "prompt": "Коли я дізнався(лася) новину, мусив(ла) негайно зателефонувати Софії.",
+        "solution": "Cuando supe la noticia, tuve que llamar a Sofía enseguida.",
+        "accepted": [
+          "Cuando supe la noticia, tuve que llamar a Sofía enseguida.",
+          "Cuando supe la noticia, tuve que llamar enseguida a Sofía."
+        ],
+        "hint": "«Дізнався» = <code>supe</code>; «мусив» = <code>tuve que + inf.</code>",
+        "explanation": "Два ключові значеннєві відтінки Indefinido: <code>supe</code> і <code>tuve que</code>."
+      },
+      {
+        "prompt": "Він відмовився піднятися в Алькасар, бо був втомленим.",
+        "solution": "Él no quiso subir al Alcázar porque estaba cansado.",
+        "accepted": [
+          "Él no quiso subir al Alcázar porque estaba cansado.",
+          "No quiso subir al Alcázar porque estaba cansado."
+        ],
+        "hint": "«Відмовився» в Indefinido = <code>no quiso + inf.</code>",
+        "explanation": "<code>no querer → no quiso</code> передає активну відмову в минулому."
+      },
+      {
+        "prompt": "Що ви (друзі) робили вчора? Вам вдалося зайти в музей?",
+        "solution": "¿Qué hicisteis vosotros ayer? ¿Pudisteis entrar al museo?",
+        "accepted": [
+          "¿Qué hicisteis vosotros ayer? ¿Pudisteis entrar al museo?",
+          "¿Qué hicisteis ayer? ¿Pudisteis entrar al museo?",
+          "¿Qué hicisteis vosotros ayer? ¿Pudisteis entrar en el museo?",
+          "¿Qué hicisteis ayer? ¿Pudisteis entrar en el museo?"
+        ],
+        "hint": "<code>hacer</code> у <code>vosotros</code> = <code>hicisteis</code>; «чи вдалося» = <code>¿Pudisteis…?</code>",
+        "explanation": "Обидві форми для <code>vosotros</code> без тильди: <code>hicisteis</code> і <code>pudisteis</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Сім’ї основ I та J + орфографічні правила",
+      "items": [
+        {
+          "term": "I: hacer (hic-/hiz-), venir (vin-), querer (quis-)",
+          "meaning": "hice / hizo (c → z!), vine / vino, quise / quiso"
+        },
+        {
+          "term": "J: decir (dij-), traer (traj-)",
+          "meaning": "dije / dijeron, traje / trajeron (-eron без i!)"
+        },
+        {
+          "term": "J (-ducir): conducir, traducir, producir",
+          "meaning": "conduje / condujeron, traduje / tradujeron, produje / produjeron"
+        },
+        {
+          "term": "hacer → hizo (ЛИШЕ 3-тя ос. одн.)",
+          "meaning": "c → z перед o для збереження звуку /θ/"
+        },
+        {
+          "term": "J-група + 3-тя ос. мн. → -eron",
+          "meaning": "dijeron, trajeron, condujeron, tradujeron (ніколи -ieron!)"
+        },
+        {
+          "term": "НУЛЬ тильд у групах I та J",
+          "meaning": "HIce, HIzo, VIne, QUIse, DIje, TRAje, conDUje, traDUje"
+        }
+      ]
+    },
+    {
+      "title": "Чотири практичні значеннєві відтінки Indefinido",
+      "items": [
+        {
+          "term": "supe / supo (saber)",
+          "meaning": "дізнався(лася) в конкретний момент"
+        },
+        {
+          "term": "no quise / no quiso (no querer)",
+          "meaning": "відмовився(лася) щось зробити"
+        },
+        {
+          "term": "pude / no pude (poder)",
+          "meaning": "зміг (вдалося) / не зміг (не вийшло)"
+        },
+        {
+          "term": "tuve que + infinitivo (tener que)",
+          "meaning": "мусив(ла), довелося"
+        },
+        {
+          "term": "el acueducto · el alcázar",
+          "meaning": "акведук · алькасар (фортеця-палац у Сеговії)"
+        },
+        {
+          "term": "el recuerdo · la verdad",
+          "meaning": "сувенір (спогад) · правда"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Заповніть пропуск: «Ayer mi hermana ___ unas fotos preciosas del Acueducto.» (hacer)",
+      "options": [
+        "hico",
+        "hacó",
+        "hizo",
+        "hizó"
+      ],
+      "answer": 2,
+      "why": "У 3-й особі однини від <code>hacer</code> буква <code>c</code> змінюється на <code>z</code>, і тильда не ставиться: <code>hizo</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Mis padres ___ desde Madrid y nos ___ un recuerdo de Segovia.» (conducir / traer)",
+      "options": [
+        "condujeron / trajeron",
+        "condujieron / trajieron",
+        "conducieron / traieron",
+        "condujeron / trajieron"
+      ],
+      "answer": 0,
+      "why": "Обидва дієслова належать до J-групи (<code>conduj-, traj-</code>), де 3-тя особа множини завжди має закінчення <code>-eron</code> без <code>i</code>."
+    },
+    {
+      "prompt": "Що означає речення «Ayer supe que Sofía vive en Segovia»?",
+      "options": [
+        "Учора я забув(ла), що Софія живе в Сеговії.",
+        "Учора я дізнався(лася), що Софія живе в Сеговії.",
+        "Учора я подумав(ла), що Софія живе в Сеговії.",
+        "Учора я вирішив(ла), що Софія живе в Сеговії."
+      ],
+      "answer": 1,
+      "why": "Дієслово <code>saber</code> у Pretérito Indefinido (<code>supe</code>) передає момент отримання новини — «дізнався(лася)»."
+    },
+    {
+      "prompt": "Який точний відтінок передає «Pablo no quiso subir a la torre»?",
+      "options": [
+        "Пабло забув піднятися на вежу.",
+        "Пабло не встиг піднятися на вежу.",
+        "Пабло зміг піднятися на вежу.",
+        "Пабло відмовився підніматися на вежу."
+      ],
+      "answer": 3,
+      "why": "Заперечне <code>no querer</code> в Indefinido (<code>no quiso</code>) означає конкретну відмову."
+    },
+    {
+      "prompt": "Оберіть правильні форми «yo» і «ellos» від дієслова «traducir»:",
+      "options": [
+        "traducí / traducieron",
+        "traduje / tradujeron",
+        "traduje / tradujieron",
+        "tradujé / tradujeron"
+      ],
+      "answer": 1,
+      "why": "Усі дієслова на <code>-ducir</code> належать до J-групи: без тильди в <code>yo</code> (<code>traduje</code>) і з <code>-eron</code> без <code>i</code> в <code>ellos</code> (<code>tradujeron</code>)."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Mis amigos ___ tarde, pero me ___ toda la verdad.» (venir / decir)",
+      "options": [
+        "venieron / decieron",
+        "vinieron / dijieron",
+        "vinieron / dijeron",
+        "vieron / dijeron"
+      ],
+      "answer": 2,
+      "why": "<code>venir</code> (група I) дає <code>vinieron</code>, а <code>decir</code> (група J) — <code>dijeron</code> (без <code>i</code>!)."
+    }
+  ],
+  "mission": {
+    "title": "Дорожня пригода в Сеговії: групи I та J і значеннєві відтінки",
+    "prompt": "<p>Напишіть живу історію про минулу одноденну поїздку або зустріч із друзями (7–8 речень) у <code>Pretérito Indefinido</code>, задіявши групи I та J і ключові відтінки значень:</p><ol><li><strong>Дорога й приїзд (2–3 речення):</strong> використайте принаймні по одному дієслову з групи I (<code>hice/hizo, vine/vinieron</code>) і групи J (<code>conduje/condujeron, traje/trajeron, traduje</code>).</li><li><strong>Несподіваний поворот (2–3 речення):</strong> вжийте щонайменше три значеннєві відтінки Indefinido — <code>supe</code> (дізнався), <code>no quise / no quiso</code> (відмовився), <code>pude / no pude</code> (вдалося / не зміг) або <code>tuve que</code> (мусив).</li><li><strong>Розмова й підсумок (2 речення):</strong> перекажіть, що вам сказали інші, за допомогою <code>dije / dijo / dijeron</code>, і згадайте сувенір чи враження.</li></ol>",
+    "criteria": [
+      "Правильно вжито «hizo» (із літерою z, без тильди) та принаймні ще одне дієслово групи I (venir / querer).",
+      "Коректно застосовано закінчення «-eron» (без i) у J-групі (dijeron, trajeron, condujeron або tradujeron) без зайвих тильд.",
+      "Органічно використано щонайменше три значеннєві відтінки Indefinido (supe, no quise, pude/no pude, tuve que).",
+      "Розповідь має чіткий сюжет і послідовно тримає план закритого минулого."
+    ]
+  }
+}

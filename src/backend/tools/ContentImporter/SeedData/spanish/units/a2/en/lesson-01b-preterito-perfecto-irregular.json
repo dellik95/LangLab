@@ -1,0 +1,704 @@
+{
+  "place": "Cáceres, España",
+  "heroImage": "/images/cities/caceres.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 60,
+  "objectives": [
+    "Accurately form and use the 11 core irregular past participles: <code>hecho, dicho, visto, vuelto, escrito, abierto, roto, puesto, muerto, descubierto, resuelto</code>.",
+    "Recognize prefixed compound verbs that inherit the exact same irregular participle (<code>devolver → devuelto</code>, <code>describir → descrito</code>, <code>proponer → propuesto</code>).",
+    "Ask and talk about life experiences using <code>¿Alguna vez has…?</code>, <code>nunca</code>, <code>una vez</code>, <code>varias veces</code>, and <code>en mi vida</code>.",
+    "Build natural Spanish negative sentences with <code>nunca</code> (<code>Nunca he visto…</code> vs. <code>No he visto nunca…</code>) when sharing travel stories and impressions."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Irregular Past Participles (Participios irregulares)",
+      "notes": [
+        "Most Spanish verbs form regular <code>-ado / -ido</code> participles, but a tight core of 11 ultra-high-frequency verbs have <mark>irregular past participles</mark> ending in <code>-to</code> or <code>-cho</code>. You cannot get through a single day in Spain without them—never say <code>hacido</code> or <code>escribido</code>; always use <code>hecho</code> and <code>escrito</code>!",
+        "The good news: the auxiliary <code>haber</code> (<code>he, has, ha, hemos, habéis, han</code>) stays 100% identical, and irregular participles remain <mark>COMPLETELY INVARIABLE</mark> inside the Pretérito Perfecto (<code>Ana ha escrito</code>, <code>Ellos han vuelto</code>).",
+        "Memorize this handy prefix multiplier: whenever a compound verb adds a prefix to one of these 11 roots, it inherits the exact same irregular participle! For instance: <code>devolver → devuelto</code> (to return an item), <code>describir → descrito</code> (to describe), <code>proponer → propuesto</code> (to propose), <code>suponer → supuesto</code>, <code>deshacer → deshecho</code>, <code>prever → previsto</code>, <code>cubrir → cubierto</code>.",
+        "Group them by sound to lock them into memory: the <code>-cho</code> duo (just two giants: <code>hacer → hecho</code>, <code>decir → dicho</code>) and the <code>-to / -sto / -rto</code> family (<code>visto, puesto, escrito, roto, vuelto, resuelto, abierto, muerto, descubierto</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Infinitive",
+            "Irregular Participle",
+            "IPA (es-ES)",
+            "Meaning (EN)",
+            "Example in Pretérito Perfecto (ES)"
+          ],
+          "rows": [
+            [
+              "hacer",
+              "hecho",
+              "/ˈetʃo/",
+              "to do, to make",
+              "¿Qué has hecho hoy?"
+            ],
+            [
+              "decir",
+              "dicho",
+              "/ˈditʃo/",
+              "to say, to tell",
+              "Me han dicho que Cáceres es precioso."
+            ],
+            [
+              "ver",
+              "visto",
+              "/ˈbisto/",
+              "to see, to watch",
+              "¿Habéis visto esta serie española?"
+            ],
+            [
+              "volver",
+              "vuelto",
+              "/ˈbwelto/",
+              "to return, come back",
+              "Hemos vuelto a este bar varias veces."
+            ],
+            [
+              "escribir",
+              "escrito",
+              "/esˈkɾito/",
+              "to write",
+              "Hoy he escrito tres correos importantes."
+            ],
+            [
+              "abrir",
+              "abierto",
+              "/aˈβjeɾto/",
+              "to open",
+              "Han abierto un museo nuevo en el centro."
+            ],
+            [
+              "romper",
+              "roto",
+              "/ˈroto/",
+              "to break",
+              "¡Ay! He roto el vaso sin querer."
+            ],
+            [
+              "poner",
+              "puesto",
+              "/ˈpwesto/",
+              "to put, to place",
+              "¿Dónde has puesto las llaves del coche?"
+            ],
+            [
+              "morir",
+              "muerto",
+              "/ˈmweɾto/",
+              "to die",
+              "El escritor ha muerto este año a los 90 años."
+            ],
+            [
+              "descubrir",
+              "descubierto",
+              "/deskuˈβjeɾto/",
+              "to discover",
+              "Hemos descubierto una plaza escondida."
+            ],
+            [
+              "resolver",
+              "resuelto",
+              "/reˈswelto/",
+              "to solve, resolve",
+              "Por fin han resuelto el problema técnico."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Esta mañana he escrito el informe y ya lo he puesto sobre tu mesa.",
+          "This morning I wrote the report and I've already put it on your desk.",
+          "",
+          "/ˈesta maˈɲana ˈe esˈkɾito el imˈfoɾme i ˈʝa lo ˈe ˈpwesto ˈsoβɾe tu ˈmesa/"
+        ],
+        [
+          "¿Todavía no habéis visto el casco antiguo de Cáceres? ¡Os va a encantar!",
+          "Haven't you all seen Cáceres's old town yet? You're going to love it!",
+          "",
+          "/toðaˈβia ˈno aˈβejs ˈβisto el ˈkasko anˈtiɣwo ðe ˈkaθeɾes | os ˈβa a eŋkanˈtaɾ/"
+        ],
+        [
+          "Marta ha devuelto los libros a la biblioteca y ha vuelto pronto a casa.",
+          "Marta returned the books to the library and came back home early.",
+          "",
+          "/ˈmaɾta ˈa ðeˈβwelto los ˈliβɾos a la βiβljoˈteka i ˈa ˈβwelto ˈpɾonto a ˈkasa/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Precision Check: 'devuelto' vs. 'vuelto'",
+        "body": "<code>volver → vuelto</code> means to return / come back yourself (<code>He vuelto a España</code>), while <code>devolver → devuelto</code> means to return / give back an object (<code>He devuelto el libro</code>). Both share the irregular root <code>-vuelto</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-latin-plaza-chat.webp",
+        "caption": "Historic square in Cáceres: sharing life experiences with irregular past participles.",
+        "altText": "Friends discussing life experiences on a Spanish square"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Life Experiences in Pretérito Perfecto: '¿Alguna vez…?', 'nunca' & Frequency",
+      "notes": [
+        "The second major use of the <code>Pretérito Perfecto</code>—shared across Spain and the entire Spanish-speaking world—is talking about <mark>life experiences without a specific past date</mark>: anything that has or hasn't happened at any point in your life up to right now (since your life is an open timeframe!).",
+        "The signature experience question uses <code>alguna vez</code> ('ever'): <code>¿Has estado alguna vez en Extremadura?</code> or <code>¿Alguna vez has probado la Torta del Casar?</code>. Notice a crucial detail: 'Have you ever been to [a place]?' <mark>ALWAYS</mark> uses <code>haber estado en</code>—never <code>haber sido en</code>!",
+        "To say 'never', Spanish offers <mark>two equally natural patterns</mark> with a strict negation rule: when <code>nunca</code> goes BEFORE <code>haber</code>, drop <code>no</code> (<code>Nunca he visto una ciudad tan bonita</code>); when <code>nunca</code> goes AFTER the participle, you <mark>MUST</mark> put <code>no</code> before <code>haber</code> (<code>No he visto nunca una ciudad tan bonita</code>). Never write <code>No nunca he visto</code>!",
+        "To specify how many times in your life, add <code>una vez</code> (once), <code>dos veces</code> (twice), <code>varias veces</code> (several times), <code>muchas veces</code> (many times), or <code>en mi vida</code> (in my life)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Experience Expression",
+            "Meaning (EN)",
+            "Natural Example (ES)"
+          ],
+          "rows": [
+            [
+              "¿Alguna vez has…?",
+              "Have you ever…?",
+              "¿Alguna vez has dormido en un parador histórico?"
+            ],
+            [
+              "Nunca he…",
+              "I have never… (no 'no'!)",
+              "Nunca he roto un hueso en mi vida."
+            ],
+            [
+              "No he … nunca",
+              "I have never… ('no' before haber!)",
+              "No he probado nunca este queso extremeño."
+            ],
+            [
+              "una vez / dos veces",
+              "once / twice",
+              "Solo he estado en Cáceres una vez, pero quiero volver."
+            ],
+            [
+              "varias veces / muchas veces",
+              "several times / many times",
+              "Hemos visto esa película española varias veces."
+            ],
+            [
+              "en mi vida / en toda mi vida",
+              "in my life / in my whole life",
+              "En toda mi vida no he visto un atardecer así."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "—¿Habéis estado alguna vez en Extremadura? —Sí, hemos ido dos veces y nos ha encantado.",
+          "—Have you all ever been to Extremadura? —Yes, we've gone twice and we loved it.",
+          "",
+          "/aˈβejs esˈtaðo alˈɣuna ˈβeθ en ekstɾemaˈðuɾa | ˈsi ˈemos ˈiðo ˈdos ˈβeθes i nos ˈa eŋkanˈtaðo/"
+        ],
+        [
+          "Nunca he escrito una novela, pero he escrito muchos artículos de viajes.",
+          "I have never written a novel, but I have written many travel articles.",
+          "",
+          "/ˈnuŋka ˈe esˈkɾito ˈuna noˈβela ˈpeɾo ˈe esˈkɾito ˈmutʃos aɾˈtikulos ðe ˈβjaxes/"
+        ],
+        [
+          "¿Cuántas veces has vuelto a ese restaurante? ¡Ya has descubierto toda la carta!",
+          "How many times have you gone back to that restaurant? You've already discovered the whole menu!",
+          "",
+          "/ˈkwantas ˈβeθes ˈas ˈβwelto a ˈese restawˈɾante | ˈʝa ˈas deskuˈβjeɾto ˈtoða la ˈkaɾta/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Watch Out for 'haber estado en' vs. 'haber sido'!",
+        "body": "English 'Have you ever been to Spain?' ALWAYS translates with <code>estar</code> + <code>en</code>: <code>¿Has estado alguna vez en España?</code>—never <code>¿Has sido en España?</code> or <code>estado a España</code>!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Irregular Verbs & Life-Experience Expressions",
+      "notes": [
+        "Lock in all 11 irregular participles alongside the 4 core life-experience expressions. Drill each verb aloud as an infinitive → participle pair!",
+        "Listen carefully to the crisp distinction between <code>hecho</code> <code>/ˈetʃo/</code> and <code>dicho</code> <code>/ˈditʃo/</code>, as well as <code>visto</code> <code>/ˈbisto/</code> vs. <code>vuelto</code> <code>/ˈbwelto/</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "hacer → hecho",
+              "to do, make → done, made",
+              "verb (irreg.)",
+              "/aˈθeɾ/ → /ˈetʃo/",
+              "Hemos hecho muchas fotos en el casco antiguo."
+            ],
+            [
+              "decir → dicho",
+              "to say, tell → said, told",
+              "verb (irreg.)",
+              "/deˈθiɾ/ → /ˈditʃo/",
+              "¿Qué te ha dicho el médico hoy?"
+            ],
+            [
+              "ver → visto",
+              "to see, watch → seen",
+              "verb (irreg.)",
+              "/ˈbeɾ/ → /ˈbisto/",
+              "Nunca he visto una torre medieval así."
+            ],
+            [
+              "volver → vuelto",
+              "to return → returned",
+              "verb (irreg.)",
+              "/bolˈβeɾ/ → /ˈbwelto/",
+              "¿A qué hora habéis vuelto del paseo?"
+            ],
+            [
+              "escribir → escrito",
+              "to write → written",
+              "verb (irreg.)",
+              "/eskɾiˈβiɾ/ → /esˈkɾito/",
+              "He escrito una reseña sobre el hotel."
+            ],
+            [
+              "abrir → abierto",
+              "to open → opened",
+              "verb (irreg.)",
+              "/aˈβɾiɾ/ → /aˈβjeɾto/",
+              "¿Quién ha abierto la ventana?"
+            ],
+            [
+              "romper → roto",
+              "to break → broken",
+              "verb (irreg.)",
+              "/romˈpeɾ/ → /ˈroto/",
+              "Carlos ha roto sus gafas esta mañana."
+            ],
+            [
+              "poner → puesto",
+              "to put, place → put",
+              "verb (irreg.)",
+              "/poˈneɾ/ → /ˈpwesto/",
+              "He puesto el agua fría en la nevera."
+            ],
+            [
+              "morir → muerto",
+              "to die → died",
+              "verb (irreg.)",
+              "/moˈɾiɾ/ → /ˈmweɾto/",
+              "Se ha muerto la batería de mi móvil."
+            ],
+            [
+              "descubrir → descubierto",
+              "to discover → discovered",
+              "verb (irreg.)",
+              "/deskuˈβɾiɾ/ → /deskuˈβjeɾto/",
+              "Hemos descubierto un mirador secreto."
+            ],
+            [
+              "resolver → resuelto",
+              "to solve → solved",
+              "verb (irreg.)",
+              "/resolˈβeɾ/ → /reˈswelto/",
+              "Ya han resuelto el fallo de la reserva."
+            ],
+            [
+              "alguna vez",
+              "ever, at some point",
+              "adv. phrase",
+              "/alˈɣuna ˈβeθ/",
+              "¿Has viajado alguna vez solo?"
+            ],
+            [
+              "nunca",
+              "never",
+              "adverb",
+              "/ˈnuŋka/",
+              "Nunca he comido jamón tan bueno."
+            ],
+            [
+              "una vez / varias veces",
+              "once / several times",
+              "adv. phrase",
+              "/ˈuna ˈβeθ/ · /ˈβaɾjas ˈβeθes/",
+              "He leído Don Quijote dos veces."
+            ],
+            [
+              "en mi vida",
+              "in my life",
+              "adv. phrase",
+              "/em mi ˈβiða/",
+              "En mi vida he visto calles tan tranquilas."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Bonus Payoff: These Same Participles Work as Adjectives!",
+        "body": "When a participle follows <code>estar</code> (instead of <code>haber</code>!), it becomes an adjective and DOES agree in gender and number: <code>La tienda está abierta</code> (open), <code>Las gafas están rotas</code> (broken). After <code>haber</code>, however, it stays strictly invariable in <code>-o</code>: <code>Han abierto la tienda</code>, <code>Ha roto las gafas</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Evening Impressions on Cáceres's Plaza Mayor",
+      "notes": [
+        "Olena and her Spanish friend Carlos are sitting on a terrace in Cáceres's Plaza Mayor facing the medieval Torre de Bujaco. Follow how naturally they exchange life experiences and today's mishaps using irregular participles."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Carlos",
+          "target": "Olena, ¿has estado alguna vez en Extremadura antes de este viaje?",
+          "translation": "Olena, have you ever been to Extremadura before this trip?",
+          "note": "Experience question: <code>¿has estado alguna vez en…?</code>"
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡No, nunca he estado aquí! En mi vida he visto una ciudad medieval tan bien conservada.",
+          "translation": "No, I've never been here! In my whole life I've never seen such a well-preserved medieval city.",
+          "note": "<code>Nunca he estado</code> (no 'no' before haber) + <code>he visto</code>."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "¿Has visto Juego de Tronos o La Casa del Dragón? Han rodado varias escenas justo en esas calles de piedra.",
+          "translation": "Have you watched Game of Thrones or House of the Dragon? They filmed several scenes right on those stone streets.",
+          "note": "Irregular participle <code>visto</code> + regular <code>rodado</code> (filmed)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡De verdad! Ya me parecía familiar esa plaza. Hoy hemos hecho más de cien fotos y hemos descubierto un rincón precioso detrás de la iglesia.",
+          "translation": "Really! That square did look familiar to me. Today we've taken over a hundred photos and discovered a gorgeous hidden spot behind the church.",
+          "note": "Irregular participles <code>hecho</code> and <code>descubierto</code>."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "¿Y qué habéis comido? ¿Has probado ya la Torta del Casar?",
+          "translation": "And what have you all eaten? Have you tried Torta del Casar cheese yet?",
+          "note": "<code>habéis comido</code> + <code>¿Has probado ya…?</code>"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Todavía no, pero el camarero me ha dicho que la tienen aquí mismo. Por cierto, ¡he tenido un pequeño desastre esta mañana!",
+          "translation": "Not yet, but the waiter told me they have it right here. By the way, I had a mini disaster this morning!",
+          "note": "Irregular participle <code>dicho</code> (<code>decir → dicho</code>)."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "¿Qué ha pasado? ¿Te has perdido?",
+          "translation": "What happened? Did you get lost?",
+          "note": "Natural reaction to sudden news."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Peor: he roto las gafas de sol al sentarme en un banco y además no recuerdo dónde he puesto el cargador. Pero ya lo hemos resuelto todo: hemos comprado unas gafas nuevas y el hotel nos ha abierto la habitación antes de tiempo.",
+          "translation": "Worse: I broke my sunglasses sitting down on a bench, and I can't remember where I put my charger. But we've already sorted everything out: we bought new sunglasses and the hotel opened our room early.",
+          "note": "Four irregular participles in one turn: <code>roto</code>, <code>puesto</code>, <code>resuelto</code>, <code>abierto</code>!"
+        },
+        {
+          "speaker": "Carlos",
+          "target": "¡Qué bien! Yo he vuelto a Cáceres tres veces y siempre descubro algo nuevo. Ahora mismo pido la Torta del Casar.",
+          "translation": "Awesome! I've come back to Cáceres three times and I always discover something new. I'm ordering the Torta del Casar right now.",
+          "note": "<code>he vuelto … tres veces</code> — life experience with frequency."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Cáceres: The Cinematic Heart of Extremadura",
+        "body": "Cáceres's UNESCO-listed old quarter (<code>Ciudad Monumental</code>) remains virtually unchanged from the 15th–16th centuries—no modern billboards or overhead wires, just golden stone palaces and towers. That's why its streets doubled as King's Landing in <em>Juego de Tronos</em> and <em>La Casa del Dragón</em>. And its culinary star is <code>Torta del Casar</code>, a rich, spoonable sheep's milk cheese!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "hacer → hecho",
+      "decir → dicho",
+      "ver → visto",
+      "volver → vuelto",
+      "escribir → escrito",
+      "abrir → abierto",
+      "romper → roto",
+      "poner → puesto",
+      "morir → muerto",
+      "descubrir → descubierto",
+      "resolver → resuelto",
+      "alguna vez / nunca"
+    ],
+    "gaps": [
+      {
+        "prompt": "Hoy ___ muchas fotos en el casco antiguo de Cáceres. (yo, hacer)",
+        "solution": "he hecho",
+        "accepted": [
+          "he hecho"
+        ],
+        "hint": "<code>hacer</code> has an irregular participle ending in <code>-cho</code>!",
+        "explanation": "<code>yo → he</code> + irregular participle <code>hacer → hecho</code>: <code>he hecho</code>."
+      },
+      {
+        "prompt": "¿Alguna vez ___ esta serie española? (tú, ver)",
+        "solution": "has visto",
+        "accepted": [
+          "has visto"
+        ],
+        "hint": "The irregular participle of <code>ver</code> is NOT <code>veído</code>!",
+        "explanation": "<code>tú → has</code> + <code>ver → visto</code>: <code>¿Alguna vez has visto…?</code>"
+      },
+      {
+        "prompt": "Esta mañana Laura ___ tres correos muy importantes. (ella, escribir)",
+        "solution": "ha escrito",
+        "accepted": [
+          "ha escrito"
+        ],
+        "hint": "<code>escribir</code> has an irregular participle in <code>-to</code> (never <code>escribido</code>!).",
+        "explanation": "<code>ella → ha</code> + invariable irregular participle <code>escrito</code>: <code>ha escrito</code>."
+      },
+      {
+        "prompt": "Esta semana nosotros ___ un restaurante fantástico cerca de la plaza. (nosotros, descubrir)",
+        "solution": "hemos descubierto",
+        "accepted": [
+          "hemos descubierto"
+        ],
+        "hint": "<code>descubrir</code> shares the root <code>cubrir → cubierto</code>!",
+        "explanation": "<code>nosotros → hemos</code> + <code>descubrir → descubierto</code>: <code>hemos descubierto</code>."
+      },
+      {
+        "prompt": "¿A qué hora ___ vosotros del centro? (vosotros, volver)",
+        "solution": "habéis vuelto",
+        "accepted": [
+          "habéis vuelto"
+        ],
+        "hint": "<code>vosotros → habéis</code> + irregular participle of <code>volver</code>.",
+        "explanation": "<code>vosotros → habéis</code> (with tilde) + <code>volver → vuelto</code>: <code>habéis vuelto</code>."
+      },
+      {
+        "prompt": "Por fin los técnicos ___ el problema con el wifi. (ellos, resolver)",
+        "solution": "han resuelto",
+        "accepted": [
+          "han resuelto"
+        ],
+        "hint": "<code>resolver</code> follows the pattern of <code>volver → vuelto</code>!",
+        "explanation": "<code>ellos → han</code> + <code>resolver → resuelto</code>: <code>han resuelto</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Have you (singular informal) ever been to Cáceres?",
+        "solution": "¿Has estado alguna vez en Cáceres?",
+        "accepted": [
+          "¿Has estado alguna vez en Cáceres?",
+          "¿Alguna vez has estado en Cáceres?"
+        ],
+        "hint": "'To have been to [a place]' = <code>haber estado en</code> (never <code>sido</code>!) + <code>alguna vez</code>.",
+        "explanation": "Always use <code>haber estado en</code> for places visited: <code>¿Has estado alguna vez en Cáceres?</code>"
+      },
+      {
+        "prompt": "I have never seen such a pretty medieval city.",
+        "solution": "Nunca he visto una ciudad medieval tan bonita.",
+        "accepted": [
+          "Nunca he visto una ciudad medieval tan bonita.",
+          "No he visto nunca una ciudad medieval tan bonita."
+        ],
+        "hint": "When <code>Nunca</code> comes first, drop <code>no</code>; <code>ver → visto</code>.",
+        "explanation": "<code>Nunca he visto…</code> (without 'no' before <code>he</code>) or <code>No he visto nunca…</code>"
+      },
+      {
+        "prompt": "Today I wrote three important emails.",
+        "solution": "Hoy he escrito tres correos importantes.",
+        "accepted": [
+          "Hoy he escrito tres correos importantes.",
+          "Hoy yo he escrito tres correos importantes."
+        ],
+        "hint": "<code>Hoy</code> + <code>he escrito</code> + <code>tres correos importantes</code>.",
+        "explanation": "The irregular past participle of <code>escribir</code> is <code>escrito</code>."
+      },
+      {
+        "prompt": "Who opened the window?",
+        "solution": "¿Quién ha abierto la ventana?",
+        "accepted": [
+          "¿Quién ha abierto la ventana?"
+        ],
+        "hint": "<code>¿Quién…?</code> takes 3rd-person singular <code>ha</code> + <code>abrir → abierto</code>.",
+        "explanation": "<code>abrir → abierto</code>, remaining invariable even before feminine <code>la ventana</code>."
+      },
+      {
+        "prompt": "Carlos broke his glasses this morning.",
+        "solution": "Carlos ha roto sus gafas esta mañana.",
+        "accepted": [
+          "Carlos ha roto sus gafas esta mañana.",
+          "Esta mañana Carlos ha roto sus gafas."
+        ],
+        "hint": "<code>romper → roto</code> (never <code>rompido</code>!) + <code>esta mañana</code>.",
+        "explanation": "The irregular past participle of <code>romper</code> is <code>roto</code>: <code>Carlos ha roto sus gafas esta mañana.</code>"
+      },
+      {
+        "prompt": "We have returned to this restaurant several times.",
+        "solution": "Hemos vuelto a este restaurante varias veces.",
+        "accepted": [
+          "Hemos vuelto a este restaurante varias veces.",
+          "Nosotros hemos vuelto a este restaurante varias veces."
+        ],
+        "hint": "<code>volver → vuelto</code> + <code>varias veces</code>.",
+        "explanation": "<code>Hemos vuelto a este restaurante varias veces.</code> — life experience with frequency."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "The 11 Core Irregular Past Participles",
+      "items": [
+        {
+          "term": "hacer → hecho · decir → dicho",
+          "meaning": "the -cho duo (to do/make · to say/tell)"
+        },
+        {
+          "term": "ver → visto · poner → puesto",
+          "meaning": "to see · to put (also proponer → propuesto)"
+        },
+        {
+          "term": "escribir → escrito · romper → roto",
+          "meaning": "to write (describir → descrito) · to break"
+        },
+        {
+          "term": "volver → vuelto · resolver → resuelto",
+          "meaning": "to return (devolver → devuelto) · to solve"
+        },
+        {
+          "term": "abrir → abierto · descubrir → descubierto",
+          "meaning": "to open · to discover (cubrir → cubierto)"
+        },
+        {
+          "term": "morir → muerto",
+          "meaning": "to die (also colloquial for batteries: se ha muerto)"
+        }
+      ]
+    },
+    {
+      "title": "Life-Experience Patterns",
+      "items": [
+        {
+          "term": "¿Alguna vez has estado en…?",
+          "meaning": "Have you ever been to…? (always estar, never ser!)"
+        },
+        {
+          "term": "Nunca he… = No he … nunca",
+          "meaning": "I have never… (never put 'no' before 'nunca'!)"
+        },
+        {
+          "term": "una vez · dos veces · varias veces",
+          "meaning": "once · twice · several times"
+        },
+        {
+          "term": "muchas veces · en toda mi vida",
+          "meaning": "many times · in my whole life"
+        },
+        {
+          "term": "devolver (devuelto) vs. volver (vuelto)",
+          "meaning": "to return an item vs. to return yourself"
+        },
+        {
+          "term": "ha abierto la tienda vs. la tienda está abierta",
+          "meaning": "invariable participle with haber vs. agreeing adjective with estar"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which line contains ONLY correct irregular past participles?",
+      "options": [
+        "hacido, dicho, visto, escribido",
+        "hecho, decido, vido, escrito",
+        "hecho, dicho, visto, escrito",
+        "hecho, dicho, vido, escribido"
+      ],
+      "answer": 2,
+      "why": "The exact irregular forms are <code>hacer → hecho</code>, <code>decir → dicho</code>, <code>ver → visto</code>, and <code>escribir → escrito</code>."
+    },
+    {
+      "prompt": "Fill in the blank: «Marta ya ha ___ los libros a la biblioteca.» (devolver)",
+      "options": [
+        "devolvido",
+        "devuelto",
+        "devuelta",
+        "vuelto"
+      ],
+      "answer": 1,
+      "why": "The prefixed verb <code>devolver</code> inherits the irregular root <code>volver → vuelto</code>: <code>ha devuelto</code> (invariable!)."
+    },
+    {
+      "prompt": "Choose the grammatically CORRECT sentence with «nunca»:",
+      "options": [
+        "No nunca he estado en Cáceres.",
+        "Nunca no he estado en Cáceres.",
+        "Nunca he sido en Cáceres.",
+        "Nunca he estado en Cáceres."
+      ],
+      "answer": 3,
+      "why": "When <code>nunca</code> precedes the verb, drop <code>no</code>; and 'been to a place' requires <code>estar</code>: <code>Nunca he estado en Cáceres.</code>"
+    },
+    {
+      "prompt": "Fill in the blanks: «¿Quién ha ___ la puerta y ha ___ el vaso?» (abrir / romper)",
+      "options": [
+        "abrido / rompido",
+        "abierto / roto",
+        "abierta / roto",
+        "abierto / rompido"
+      ],
+      "answer": 1,
+      "why": "<code>abrir → abierto</code> and <code>romper → roto</code>; both remain invariable after <code>haber</code>."
+    },
+    {
+      "prompt": "What is the irregular past participle of «resolver» (to solve)?",
+      "options": [
+        "resuelto",
+        "resolvido",
+        "resolto",
+        "resuelvo"
+      ],
+      "answer": 0,
+      "why": "<code>resolver</code> follows <code>volver → vuelto</code> and gives <code>resuelto</code> (<code>Hemos resuelto el problema</code>)."
+    },
+    {
+      "prompt": "Fill in the blank: «¿Dónde ___ vosotros las maletas?» (poner)",
+      "options": [
+        "habéis ponido",
+        "habeis puesto",
+        "habéis puesto",
+        "habéis puestas"
+      ],
+      "answer": 2,
+      "why": "<code>vosotros → habéis</code> (with a tilde!) + the invariable irregular participle <code>poner → puesto</code>."
+    }
+  ],
+  "mission": {
+    "title": "My Life Experiences & an 'Irregular' Mini-Story",
+    "prompt": "<p>Write a lively mini-interview or personal update (7–8 sentences) actively using this lesson's irregular past participles:</p><ol><li><strong>Things you have done in your life (3 sentences):</strong> use <code>una vez / varias veces / muchas veces</code> with at least three irregular participles (e.g., <code>he visto, he descubierto, he vuelto, he escrito, he hecho</code>).</li><li><strong>Things you have never done (2 sentences):</strong> write one sentence using <code>Nunca he…</code> and one using <code>No he … nunca</code>.</li><li><strong>A mini-adventure today or this week (2–3 sentences):</strong> include <code>roto</code>, <code>puesto</code>, <code>abierto</code>, <code>dicho</code>, or <code>resuelto</code>, and close with a <code>¿Alguna vez has…?</code> question for a friend.</li></ol>",
+    "criteria": [
+      "Correctly uses at least 5 different irregular participles (hecho, dicho, visto, vuelto, escrito, abierto, roto, puesto, descubierto, resuelto).",
+      "Demonstrates both valid 'nunca' negation patterns without the erroneous 'no nunca'.",
+      "Includes an experience question ('¿Alguna vez has…?') and frequency markers (una vez, varias veces, etc.).",
+      "Keeps every participle after 'haber' strictly invariable in '-o'."
+    ]
+  }
+}

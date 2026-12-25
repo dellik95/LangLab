@@ -1,0 +1,671 @@
+{
+  "place": "Pamplona, España",
+  "heroImage": "/images/cities/pamplona.webp",
+  "estimatedMinutes": 24,
+  "xpReward": 65,
+  "objectives": [
+    "Master the 5 high-frequency adjectives that completely change meaning between <code>ser</code> and <code>estar</code> (<code>listo</code>, <code>aburrido</code>, <code>rico</code>, <code>malo</code>, <code>verde</code>).",
+    "Avoid the most notorious A2 false friends (<code>embarazada</code>, <code>constipado</code>, <code>carpeta</code>, <code>librería</code>, <code>éxito</code>, <code>realizar</code>, <code>sensible</code>, <code>soportar</code>).",
+    "Use two tricky verb pairs accurately: <code>recordar</code> (no <code>de</code>!) vs. <code>acordarse de</code>, and <code>preguntar</code> (ask a question) vs. <code>pedir</code> (ask for / order).",
+    "Spot and eliminate common literal-translation traps in live conversation and on the DELE A2 exam."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Trap #1: 5 Adjectives That Change Meaning Completely with SER vs. ESTAR",
+      "notes": [
+        "You already know the core contrast between <code>ser</code> (inherent trait) and <code>estar</code> (state/location). At A2, however, <strong>5 chameleon adjectives</strong> flip meaning completely depending on which verb you pick—and mixing them up leads to hilarious misunderstandings!",
+        "Compare: <code>Mi amiga es lista</code> ('My friend is clever/smart') vs. <code>Mi amiga está lista</code> ('My friend is ready to leave'). Likewise, <code>Este libro es aburrido</code> ('This book is boring') vs. <code>Estoy aburrido</code> ('I am bored'). Say <code>Soy aburrido</code> and you just called yourself a boring person!",
+        "At the dinner table, lock in <code>rico</code>: <code>ser rico</code> means 'to be wealthy', whereas <code>estar rico</code> means 'to be delicious' (<code>¡Esta paella está riquísima!</code>). Never tell a chef <code>La comida es rica</code>!",
+        "The same split drives <code>malo</code> (<code>ser malo</code> = bad/evil/low-quality vs. <code>estar malo</code> = sick/ill or spoiled food) and <code>verde</code> (<code>ser verde</code> = green in colour vs. <code>estar verde</code> = unripe fruit or inexperienced/green at a skill)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Adjective",
+            "With SER (inherent trait)",
+            "With ESTAR (state / shifted meaning)",
+            "Contrast Example (ES)"
+          ],
+          "rows": [
+            [
+              "listo / -a",
+              "smart, clever",
+              "ready",
+              "Ana es muy lista y ya está lista para salir."
+            ],
+            [
+              "aburrido / -a",
+              "boring",
+              "bored",
+              "La clase es aburrida y estoy aburrido."
+            ],
+            [
+              "rico / -a",
+              "rich, wealthy",
+              "delicious, tasty",
+              "No soy rico, pero estos pintxos están ricos."
+            ],
+            [
+              "malo / -a",
+              "bad, evil",
+              "sick / ill; spoiled (food)",
+              "No es un niño malo; hoy solo está malo con fiebre."
+            ],
+            [
+              "verde",
+              "green (colour)",
+              "unripe; inexperienced",
+              "La manzana es verde, pero todavía está verde."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Estás listo para ir al restaurante? Me han dicho que la comida allí está riquísima.",
+          "Are you ready to go to the restaurant? I've been told the food there is delicious.",
+          "",
+          "/esˈtas ˈlisto ˈpaɾa ˈiɾ al restawˈɾante me ˈan ˈditʃo ke la koˈmiða aˈʎi esˈta riˈkisima/"
+        ],
+        [
+          "Hoy Marcos no viene a trabajar porque está malo; tiene gripe y fiebre.",
+          "Today Marcos isn't coming to work because he's ill; he has the flu and a fever.",
+          "",
+          "/ˈoj ˈmaɾkos no ˈβjene a tɾaβaˈxaɾ ˈpoɾke esˈta ˈmalo ˈtjene ˈɣɾipe i ˈfjeβɾe/"
+        ],
+        [
+          "Estos plátanos todavía están un poco verdes; espérate dos días para comerlos.",
+          "These bananas are still a bit unripe; wait two days before eating them.",
+          "",
+          "/ˈestos ˈplatanos toðaˈβia esˈtan um ˈpoko ˈβeɾðes esˈpeɾate ˈdos ˈðias ˈpaɾa koˈmeɾlos/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "The Classic Learner Slip: 'Soy aburrido' vs. 'Estoy aburrido'",
+        "body": "When you feel bored, ALWAYS say <code>Estoy aburrido / aburrida</code>! Saying <code>Soy aburrido</code> tells everyone 'I am a boring person'."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Pamplona: tackling the Top 15 A2 grammar traps and false friends.",
+        "altText": "Illustration for reviewing Top 15 A2 grammar traps"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Top 8 False Friends & Two Tricky Verb Pairs (recordar/acordarse, preguntar/pedir)",
+      "notes": [
+        "Shared Latin roots create <strong>8 infamous A2 false friends</strong>: <code>embarazada</code> = <strong>pregnant</strong> ('embarrassed' is <code>avergonzado/a</code>!), <code>constipado</code> = <strong>having a cold</strong> (NOT constipated → <code>estreñido/a</code>), <code>carpeta</code> = <strong>folder</strong> ('carpet' is <code>alfombra</code>), and <code>librería</code> = <strong>bookshop</strong> ('library' is <code>biblioteca</code>).",
+        "The second quartet catches even intermediate speakers: <code>éxito</code> = <strong>success</strong> ('exit' is <code>salida</code>!), <code>realizar</code> = <strong>to carry out / achieve</strong> ('to realise' is <code>darse cuenta de</code>!), <code>sensible</code> = <strong>sensitive</strong> ('sensible' is <code>sensato/a</code>), and <code>soportar</code> = <strong>to put up with / stand</strong> ('to support' is <code>apoyar</code>!).",
+        "<strong>Verb Trap #1 — 'to remember':</strong> Spanish has two synonyms with opposite preposition rules! <code>recordar</code> takes <strong>NO</strong> <code>de</code> (<code>Recuerdo tu número</code>—never <code>recuerdo de</code>!), whereas reflexive <code>acordarse</code> <strong>ALWAYS takes <code>de</code></strong> (<code>Me acuerdo de tu número</code>).",
+        "<strong>Verb Trap #2 — 'to ask':</strong> <code>preguntar</code> means asking a question for information (<code>Pregunto la hora</code>, <code>Le pregunto dónde está el metro</code>), while <code>pedir</code> means asking for / ordering a thing or favour (<code>Pido un café</code>, <code>Te pido un favor</code>, <code>Pedir ayuda</code>—never <code>preguntar un café</code>!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Trap Word (ES)",
+            "Does NOT Mean!",
+            "Real Meaning (EN)",
+            "Correct Spanish Word (ES)"
+          ],
+          "rows": [
+            [
+              "embarazada",
+              "embarrassed",
+              "pregnant",
+              "embarrassed = avergonzado/a"
+            ],
+            [
+              "constipado / -a",
+              "constipated",
+              "having a cold / stuffy nose",
+              "constipated = estreñido/a"
+            ],
+            [
+              "la carpeta",
+              "carpet",
+              "folder (paper or computer)",
+              "carpet = la alfombra"
+            ],
+            [
+              "la librería",
+              "library",
+              "bookshop / bookstore",
+              "library = la biblioteca"
+            ],
+            [
+              "el éxito",
+              "exit",
+              "success",
+              "exit = la salida"
+            ],
+            [
+              "realizar",
+              "to realise",
+              "to carry out, accomplish",
+              "to realise = darse cuenta de"
+            ],
+            [
+              "sensible",
+              "sensible",
+              "sensitive",
+              "sensible = sensato/a"
+            ],
+            [
+              "soportar",
+              "to support",
+              "to stand / put up with (<code>No soporto el ruido</code>)",
+              "to support = apoyar"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me di cuenta de que dejé la carpeta en la librería, no en la biblioteca.",
+          "I realised I left the folder in the bookshop, not in the library.",
+          "",
+          "/me ˈði ˈkwenta ðe ke ðeˈxe la kaɾˈpeta en la liβɾeˈɾia ˈno en la βiβljoˈteka/"
+        ],
+        [
+          "¿Recuerdas el nombre del bar? — Qué va, no me acuerdo de cómo se llama.",
+          "Do you remember the name of the bar? — Not at all, I can't remember what it's called.",
+          "",
+          "/reˈkweɾðas el ˈnombɾe ðel ˈbaɾ ˈke ˈβa no me aˈkweɾðo ðe ˈkomo se ˈʎama/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Memory Hook for 'recordar' vs. 'acordarse de'",
+        "body": "Keep the rhythm simple: no <code>se</code> → no <code>de</code> (<code>Recuerdo eso</code>); reflexive <code>se</code> → MUST take <code>de</code> (<code>Me acuerdo de eso</code>)!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 A2 Anti-Traps With Exact Meanings",
+      "notes": [
+        "Quiz yourself on these 15 high-impact traps: mastering them eliminates 80% of classic A2 learner slip-ups!",
+        "Pay close attention to mandatory <code>de</code> in <code>acordarse de</code> and <code>darse cuenta de</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "ser / estar listo",
+              "to be clever / to be ready",
+              "phrase",
+              "/ˈseɾ ˈlisto/ · /esˈtaɾ ˈlisto/",
+              "¿Ya estás listo para salir?"
+            ],
+            [
+              "ser / estar aburrido",
+              "to be boring / to be bored",
+              "phrase",
+              "/aβuˈriðo/",
+              "La película es aburrida; estoy aburrido."
+            ],
+            [
+              "ser / estar rico",
+              "to be rich / to be delicious",
+              "phrase",
+              "/ˈriko/",
+              "¡Qué rico está este pintxo!"
+            ],
+            [
+              "ser / estar malo",
+              "to be bad / to be sick",
+              "phrase",
+              "/ˈmalo/",
+              "No vino ayer porque estaba malo."
+            ],
+            [
+              "ser / estar verde",
+              "to be green / to be unripe",
+              "phrase",
+              "/ˈbeɾðe/",
+              "Esta fruta aún está muy verde."
+            ],
+            [
+              "embarazada",
+              "pregnant (NOT embarrassed!)",
+              "adj. (f.)",
+              "/embaɾaˈθaða/",
+              "Mi prima está embarazada de cinco meses."
+            ],
+            [
+              "la carpeta",
+              "folder",
+              "noun (f.)",
+              "/kaɾˈpeta/",
+              "Guarda el contrato en la carpeta azul."
+            ],
+            [
+              "la librería",
+              "bookshop / bookstore",
+              "noun (f.)",
+              "/liβɾeˈɾia/",
+              "Compré una guía en la librería del centro."
+            ],
+            [
+              "el éxito",
+              "success",
+              "noun (m.)",
+              "/ˈeksito/",
+              "El festival tuvo un gran éxito."
+            ],
+            [
+              "darse cuenta de",
+              "to realise, notice",
+              "verb",
+              "/ˈdaɾse ˈkwenta ðe/",
+              "Me di cuenta de mi error enseguida."
+            ],
+            [
+              "sensible",
+              "sensitive",
+              "adjective",
+              "/senˈsiβle/",
+              "Tiene la piel muy sensible al sol."
+            ],
+            [
+              "soportar",
+              "to stand, put up with",
+              "verb",
+              "/sopoɾˈtaɾ/",
+              "No soporto el calor extremo en agosto."
+            ],
+            [
+              "apoyar",
+              "to support",
+              "verb",
+              "/apoˈʝaɾ/",
+              "Mi familia siempre me apoya en todo."
+            ],
+            [
+              "recordar / acordarse de",
+              "to remember (no de / with de)",
+              "verb",
+              "/rekoɾˈðaɾ/ · /akoɾˈðaɾse ðe/",
+              "Recuerdo el bar, pero no me acuerdo de la calle."
+            ],
+            [
+              "preguntar / pedir",
+              "to ask (info) / to ask for, order",
+              "verb",
+              "/pɾeɣunˈtaɾ/ · /peˈðiɾ/",
+              "Pregúntale la hora y pide la cuenta."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Quick Test: 'pedir' vs. 'preguntar'",
+        "body": "Ask yourself: do I want an <strong>answer/information</strong> (→ <code>preguntar</code>) or an <strong>object/favour/service</strong> (→ <code>pedir</code>)? Hence <code>preguntar la dirección</code>, but <code>pedir un café</code>, <code>pedir perdón</code>, <code>pedir ayuda</code>, <code>pedir cita previa</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Evening Pintxos in Pamplona — Laughing Off Classic Traps",
+      "notes": [
+        "Bohdan and his Navarrese friend Maider stroll through Pamplona's old town (<code>Calle Estafeta</code>) trading funny stories about Spanish false friends."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Maider",
+          "target": "Oye, Bohdan, ¿estás listo para ir de pintxos por el casco viejo de Pamplona?",
+          "translation": "Hey Bohdan, are you ready to go out for pintxos in Pamplona's old town?",
+          "note": "<code>estar listo</code> = ready (in Navarre & the Basque Country, tapas are called <code>pintxos</code>!)."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "¡Listísimo! Antes me reí mucho: en la librería del centro pedí una carpeta y me di cuenta de que antes confundía «librería» con «biblioteca».",
+          "translation": "Super ready! Earlier I had a good laugh: at the bookshop downtown I asked for a folder and realised I used to confuse 'librería' with 'biblioteca'.",
+          "note": "Four anti-traps in one smooth line: <code>librería</code>, <code>pedir</code>, <code>carpeta</code>, <code>darse cuenta de</code>!"
+        },
+        {
+          "speaker": "Maider",
+          "target": "Jaja, ¡a todo el mundo le pasa! Un amigo mío dijo un día «estoy embarazado» cuando quería decir «estoy avergonzado».",
+          "translation": "Haha, it happens to everyone! A friend of mine once said 'estoy embarazado' ('I'm pregnant') when he meant 'I'm embarrassed'.",
+          "note": "Classic mix-up: <code>embarazada</code> = pregnant, <code>avergonzado</code> = embarrassed."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "¡Madre mía! Y yo la semana pasada dije que estaba constipado y mi amigo británico pensó otra cosa completamente distinta.",
+          "translation": "Oh goodness! And last week I said I had a cold (<code>constipado</code>) and my British friend thought something completely different.",
+          "note": "In Spain, <code>constipado</code> = having a cold."
+        },
+        {
+          "speaker": "Maider",
+          "target": "Mira, entremos aquí: en este bar los pintxos están riquísimos. ¿Qué vas a pedir?",
+          "translation": "Look, let's pop in here: the pintxos at this bar are mouth-wateringly good. What are you going to order?",
+          "note": "<code>están riquísimos</code> (delicious) + <code>pedir</code> (order)."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Voy a preguntar al camarero qué lleva ese pintxo de pimiento y luego pido dos. Oye, ¿te acuerdas del nombre del restaurante de ayer?",
+          "translation": "I'll ask the waiter what's in that pepper pintxo and then order two. Hey, do you remember the name of yesterday's restaurant?",
+          "note": "Clean contrast: <code>preguntar</code> (info) vs. <code>pedir</code> (food) + <code>acordarse de</code>."
+        },
+        {
+          "speaker": "Maider",
+          "target": "Sí, recuerdo el nombre perfectamente, estaba junto a la Plaza del Castillo. Tu español ya tiene un éxito enorme, ¡enhorabuena!",
+          "translation": "Yes, I remember the name perfectly—it was right by Plaza del Castillo. Your Spanish is already a huge success, congratulations!",
+          "note": "<code>recordar</code> without <code>de</code> + <code>éxito</code> ('success')."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "¡Gracias por apoyarme siempre! Sin tus correcciones todavía estaría muy verde con estas trampas.",
+          "translation": "Thanks for always supporting me! Without your corrections I'd still be totally green with these traps.",
+          "note": "<code>apoyar</code> (support, NOT <code>soportar</code>!) + <code>estar verde</code> (inexperienced)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Pamplona: From Plaza del Castillo Pintxos to San Fermín",
+        "body": "Navarre's capital is famous worldwide for July's <code>San Fermín</code>, yet locals cherish its year-round <code>pintxos</code> culture—miniature culinary creations served along <code>Plaza del Castillo</code> and <code>Calle San Nicolás</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "ser / estar listo",
+      "ser / estar aburrido",
+      "ser / estar rico",
+      "ser / estar malo",
+      "ser / estar verde",
+      "embarazada",
+      "constipado",
+      "la carpeta",
+      "la librería",
+      "el éxito",
+      "darse cuenta de",
+      "recordar / acordarse de"
+    ],
+    "gaps": [
+      {
+        "prompt": "El taxi ya ha llegado, pero Raúl todavía no ___ para bajar. (estar + listo)",
+        "solution": "está listo",
+        "accepted": [
+          "está listo"
+        ],
+        "hint": "'Ready' = <code>estar listo</code> (3rd-person singular, masc.).",
+        "explanation": "<code>ser listo</code> = smart; <code>estar listo</code> = ready."
+      },
+      {
+        "prompt": "¡Mmm, esta paella ___! ¿Me pasas la receta? (estar + riquísima)",
+        "solution": "está riquísima",
+        "accepted": [
+          "está riquísima"
+        ],
+        "hint": "'Super delicious' for food = <code>estar</code> + <code>riquísima</code>.",
+        "explanation": "Delicious food always takes <code>estar rico/a</code> (<code>está riquísima</code>)."
+      },
+      {
+        "prompt": "No hay nada interesante en la tele y ___ muchísimo. (estar + aburrido, yo, masc.)",
+        "solution": "estoy aburrido",
+        "accepted": [
+          "estoy aburrido"
+        ],
+        "hint": "'I am bored' = <code>estar aburrido</code> (never <code>ser</code>!).",
+        "explanation": "Feeling bored is <code>estoy aburrido</code> (<code>soy aburrido</code> = I am boring)."
+      },
+      {
+        "prompt": "Compré un diccionario de español en la ___ de la esquina. (bookshop)",
+        "solution": "librería",
+        "accepted": [
+          "librería"
+        ],
+        "hint": "Shop where you buy books (NOT <code>biblioteca</code>!).",
+        "explanation": "A bookshop in Spanish is <code>la librería</code>."
+      },
+      {
+        "prompt": "Lo siento, pero no ___ tu dirección exacta. (acordarse de, yo)",
+        "solution": "me acuerdo de",
+        "accepted": [
+          "me acuerdo de"
+        ],
+        "hint": "Reflexive verb <code>acordarse</code> (<code>o → ue</code>) + mandatory preposition <code>de</code>!",
+        "explanation": "<code>acordarse</code> always requires <code>de</code>: <code>no me acuerdo de tu dirección</code>."
+      },
+      {
+        "prompt": "Voy a ___ un café con leche y un bocadillo en la barra. (to order)",
+        "solution": "pedir",
+        "accepted": [
+          "pedir"
+        ],
+        "hint": "Which verb means 'to ask for / order' (NOT <code>preguntar</code>!)?",
+        "explanation": "Ordering food or asking for something is always <code>pedir</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "My sister is very smart, but she is not ready to leave yet.",
+        "solution": "Mi hermana es muy lista, pero todavía no está lista para salir.",
+        "accepted": [
+          "Mi hermana es muy lista, pero todavía no está lista para salir."
+        ],
+        "hint": "Contrast <code>es muy lista</code> (smart) vs. <code>está lista</code> (ready).",
+        "explanation": "<code>Mi hermana es muy lista, pero todavía no está lista para salir.</code>"
+      },
+      {
+        "prompt": "This tortilla is delicious, where did you buy the potatoes?",
+        "solution": "Esta tortilla está muy rica, ¿dónde compraste las patatas?",
+        "accepted": [
+          "Esta tortilla está muy rica, ¿dónde compraste las patatas?"
+        ],
+        "hint": "<code>está muy rica</code> (delicious!) + <code>¿dónde compraste las patatas?</code>",
+        "explanation": "<code>Esta tortilla está muy rica, ¿dónde compraste las patatas?</code>"
+      },
+      {
+        "prompt": "The film is boring and that's why I am bored.",
+        "solution": "La película es aburrida y por eso estoy aburrido.",
+        "accepted": [
+          "La película es aburrida y por eso estoy aburrido.",
+          "La película es aburrida y por eso estoy aburrida."
+        ],
+        "hint": "<code>es aburrida</code> (boring film) + <code>estoy aburrido</code> (I am bored).",
+        "explanation": "<code>La película es aburrida y por eso estoy aburrido.</code>"
+      },
+      {
+        "prompt": "I bought this novel at a bookshop in central Pamplona.",
+        "solution": "Compré esta novela en una librería del centro de Pamplona.",
+        "accepted": [
+          "Compré esta novela en una librería del centro de Pamplona."
+        ],
+        "hint": "Bookshop = <code>una librería</code> (NOT <code>biblioteca</code>!).",
+        "explanation": "<code>Compré esta novela en una librería del centro de Pamplona.</code>"
+      },
+      {
+        "prompt": "I don't remember his name, but I remember his face.",
+        "solution": "No me acuerdo de su nombre, pero recuerdo su cara.",
+        "accepted": [
+          "No me acuerdo de su nombre, pero recuerdo su cara."
+        ],
+        "hint": "<code>acordarse de</code> (with <code>de</code>!) + <code>recordar</code> (no <code>de</code>!).",
+        "explanation": "<code>No me acuerdo de su nombre, pero recuerdo su cara.</code>"
+      },
+      {
+        "prompt": "I am going to ask the time and order a coffee with milk.",
+        "solution": "Voy a preguntar la hora y a pedir un café con leche.",
+        "accepted": [
+          "Voy a preguntar la hora y a pedir un café con leche.",
+          "Voy a preguntar la hora y pedir un café con leche."
+        ],
+        "hint": "Contrast <code>preguntar la hora</code> vs. <code>pedir un café con leche</code>.",
+        "explanation": "<code>Voy a preguntar la hora y a pedir un café con leche.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "5 SER vs. ESTAR Meaning Shifts",
+      "items": [
+        {
+          "term": "ser listo vs. estar listo",
+          "meaning": "to be smart / clever vs. to be ready"
+        },
+        {
+          "term": "ser aburrido vs. estar aburrido",
+          "meaning": "to be boring vs. to be bored"
+        },
+        {
+          "term": "ser rico vs. estar rico",
+          "meaning": "to be wealthy vs. to be delicious"
+        },
+        {
+          "term": "ser malo vs. estar malo",
+          "meaning": "to be bad / evil vs. to be ill / spoiled"
+        },
+        {
+          "term": "ser verde vs. estar verde",
+          "meaning": "to be green (colour) vs. to be unripe / inexperienced"
+        },
+        {
+          "term": "recordar (Ø) vs. acordarse DE",
+          "meaning": "to remember (no 'de' vs. mandatory 'de')"
+        },
+        {
+          "term": "preguntar vs. pedir",
+          "meaning": "to ask a question vs. to ask for / order"
+        }
+      ]
+    },
+    {
+      "title": "Top 8 A2 False Friends",
+      "items": [
+        {
+          "term": "embarazada ≠ embarrassed",
+          "meaning": "pregnant (embarrassed = avergonzado/a)"
+        },
+        {
+          "term": "constipado ≠ constipated",
+          "meaning": "having a cold (constipated = estreñido/a)"
+        },
+        {
+          "term": "la carpeta ≠ carpet",
+          "meaning": "folder (carpet = la alfombra)"
+        },
+        {
+          "term": "la librería ≠ library",
+          "meaning": "bookshop (library = la biblioteca)"
+        },
+        {
+          "term": "el éxito ≠ exit",
+          "meaning": "success (exit = la salida)"
+        },
+        {
+          "term": "realizar ≠ realise",
+          "meaning": "to carry out / achieve (realise = darse cuenta de)"
+        },
+        {
+          "term": "sensible ≠ sensible",
+          "meaning": "sensitive (sensible = sensato/a)"
+        },
+        {
+          "term": "soportar ≠ support",
+          "meaning": "to stand / tolerate (support = apoyar)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "You just tasted an amazing dessert in Pamplona. How do you praise it accurately in Spanish?",
+      "options": [
+        "¡Este postre es muy rico!",
+        "¡Este postre tiene mucho éxito!",
+        "¡Este postre está muy rico!",
+        "¡Este postre está muy listo!"
+      ],
+      "answer": 2,
+      "why": "Delicious food always uses <code>estar rico</code> (<code>¡Está muy rico!</code>); <code>ser rico</code> means 'to be wealthy'."
+    },
+    {
+      "prompt": "What does 'No soporto el ruido, pero apoyo tu proyecto' mean?",
+      "options": [
+        "I can't stand the noise, but I support your project.",
+        "I don't support the noise, but I tolerate your project.",
+        "I don't remember the noise, but I achieve your project.",
+        "I'm not afraid of the noise, but I criticise your project."
+      ],
+      "answer": 0,
+      "why": "<code>soportar</code> = to stand / put up with; <code>apoyar</code> = to support."
+    },
+    {
+      "prompt": "Choose the sentence that uses BOTH 'recordar / acordarse' and 'preguntar / pedir' CORRECTLY:",
+      "options": [
+        "No recuerdo de tu calle y voy a preguntar un café.",
+        "No me acuerdo tu calle y voy a pedir la hora.",
+        "No me acuerdo de tu calle y voy a preguntar un café.",
+        "No me acuerdo de tu calle y voy a pedir un café."
+      ],
+      "answer": 3,
+      "why": "<code>acordarse</code> requires <code>de</code> (<code>me acuerdo de tu calle</code>), and ordering a coffee uses <code>pedir un café</code>."
+    },
+    {
+      "prompt": "How do you say 'I just realised I left the folder in the bookshop' with ZERO false-friend errors?",
+      "options": [
+        "Acabo de realizar que olvidé la alfombra en la biblioteca.",
+        "Acabo de darme cuenta de que olvidé la carpeta en la librería.",
+        "Acabo de realizar que olvidé la carpeta en la biblioteca.",
+        "Acabo de soportar que olvidé la carpeta en la librería."
+      ],
+      "answer": 1,
+      "why": "Realise = <code>darse cuenta de</code>, folder = <code>carpeta</code>, bookshop = <code>librería</code>."
+    },
+    {
+      "prompt": "What does 'Mi hermano hoy está malo y no puede venir' mean?",
+      "options": [
+        "My brother is angry today and doesn't want to come.",
+        "My brother is rich today and can't come.",
+        "My brother is ill (not feeling well) today and can't come.",
+        "My brother is ready today and is already leaving."
+      ],
+      "answer": 2,
+      "why": "<code>estar malo</code> about a person means 'to be ill / unwell'."
+    },
+    {
+      "prompt": "Choose the accurate meaning pair for 'el éxito' and 'sensible':",
+      "options": [
+        "success / sensitive",
+        "exit / sensible",
+        "success / sensible",
+        "exit / sensitive"
+      ],
+      "answer": 0,
+      "why": "<code>el éxito</code> = success (exit = <code>la salida</code>); <code>sensible</code> = sensitive (sensible = <code>sensato</code>)."
+    }
+  ],
+  "mission": {
+    "title": "A2 Trap Detector: A Zero-Slip Mini-Story in Pamplona",
+    "prompt": "<p>Write a playful <strong>8–10 sentence</strong> story about a busy day in Pamplona that consciously nails Spain's trickiest A2 traps, then read it aloud:</p><ol><li><strong>At least 3 <code>ser</code> vs. <code>estar</code> meaning shifts (3–4 sentences):</strong> use <code>estar listo</code>, <code>estar rico</code>, <code>estar aburrido</code>, <code>estar malo</code>, or <code>estar verde</code> accurately (feel free to contrast them with <code>ser</code>!).</li><li><strong>At least 4 false friends (3 sentences):</strong> use <code>librería</code>, <code>carpeta</code>, <code>éxito</code>, <code>darse cuenta de</code>, <code>soportar</code>, or <code>apoyar</code> with their true Spanish meanings.</li><li><strong>Precision verb pairs (2–3 sentences):</strong> contrast <code>recordar</code> (no <code>de</code>) / <code>acordarse de</code> and <code>preguntar</code> vs. <code>pedir</code>.</li></ol>",
+    "criteria": [
+      "Correctly uses at least 3 meaning-shifting adjectives (ser/estar + listo, rico, aburrido, malo, verde).",
+      "Accurately deploys at least 4 false-friend words with their true Spanish meanings (librería, carpeta, éxito, darse cuenta de, soportar, apoyar, etc.).",
+      "Distinguishes 'recordar' vs. 'acordarse de' and 'preguntar' vs. 'pedir' without errors.",
+      "Contains zero literal-translation slips (no 'soy aburrido' for bored or 'preguntar un café')."
+    ]
+  }
+}

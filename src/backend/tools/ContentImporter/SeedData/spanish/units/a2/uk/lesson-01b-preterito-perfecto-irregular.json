@@ -1,0 +1,704 @@
+{
+  "place": "Cáceres, España",
+  "heroImage": "/images/cities/caceres.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 60,
+  "objectives": [
+    "Безпомилково утворювати й вживати 11 ключових неправильних дієприкметників минулого часу: <code>hecho, dicho, visto, vuelto, escrito, abierto, roto, puesto, muerto, descubierto, resuelto</code>.",
+    "Розпізнавати похідні дієслова з префіксами, які наслідують ту саму неправильну форму (<code>devolver → devuelto</code>, <code>describir → descrito</code>, <code>proponer → propuesto</code>).",
+    "Запитувати й розповідати про життєвий досвід за допомогою <code>¿Alguna vez has…?</code>, <code>nunca</code>, <code>una vez</code>, <code>varias veces</code> і <code>en mi vida</code>.",
+    "Правильно будувати заперечення з <code>nunca</code> (<code>Nunca he visto…</code> проти <code>No he visto nunca…</code>) і природно підтримувати розмову про подорожі й враження."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Неправильні дієприкметники минулого часу (Participios irregulares)",
+      "notes": [
+        "Більшість іспанських дієслів утворюють дієприкметник регулярно (<code>-ado / -ido</code>), проте існує компактна група з 11 надчастотних дієслів із <mark>неправильними дієприкметниками</mark> на <code>-to</code> або <code>-cho</code>. Без них неможливо прожити й дня в Іспанії: ви не можете сказати <code>hacido</code> чи <code>escribido</code> — тільки <code>hecho</code> та <code>escrito</code>!",
+        "Хороша новина: допоміжне дієслово <code>haber</code> (<code>he, has, ha, hemos, habéis, han</code>) залишається абсолютно тим самим, і неправильний дієприкметник так само <mark>НІКОЛИ</mark> не змінюється за родом чи числом у <code>Pretérito Perfecto</code> (<code>Ana ha escrito</code>, <code>Ellos han vuelto</code>).",
+        "Зверніть увагу на суперзручне правило префіксів: якщо дієслово утворене з префікса + одного з цих 11 коренів, воно автоматично зберігає ту саму неправильну форму! Наприклад: <code>devolver → devuelto</code> (повернути річ), <code>describir → descrito</code> (описати), <code>proponer → propuesto</code> (запропонувати), <code>suponer → supuesto</code>, <code>deshacer → deshecho</code>, <code>prever → previsto</code>, <code>cubrir → cubierto</code>.",
+        "Найлегше запам’ятати ці форми за парами закінчень: група <code>-cho</code> (лише два гіганти: <code>hacer → hecho</code>, <code>decir → dicho</code>) і група <code>-to / -sto / -rto</code> (<code>visto, puesto, escrito, roto, vuelto, resuelto, abierto, muerto, descubierto</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Інфінітив",
+            "Неправильний дієприкметник",
+            "Вимова (IPA es-ES)",
+            "Значення (UK)",
+            "Приклад у Pretérito Perfecto (ES)"
+          ],
+          "rows": [
+            [
+              "hacer",
+              "hecho",
+              "/ˈetʃo/",
+              "робити",
+              "¿Qué has hecho hoy?"
+            ],
+            [
+              "decir",
+              "dicho",
+              "/ˈditʃo/",
+              "казати",
+              "Me han dicho que Cáceres es precioso."
+            ],
+            [
+              "ver",
+              "visto",
+              "/ˈbisto/",
+              "бачити",
+              "¿Habéis visto esta serie española?"
+            ],
+            [
+              "volver",
+              "vuelto",
+              "/ˈbwelto/",
+              "повертатися",
+              "Hemos vuelto a este bar varias veces."
+            ],
+            [
+              "escribir",
+              "escrito",
+              "/esˈkɾito/",
+              "писати",
+              "Hoy he escrito tres correos importantes."
+            ],
+            [
+              "abrir",
+              "abierto",
+              "/aˈβjeɾto/",
+              "відчиняти, відкривати",
+              "Han abierto un museo nuevo en el centro."
+            ],
+            [
+              "romper",
+              "roto",
+              "/ˈroto/",
+              "ламати, розбивати",
+              "¡Ay! He roto el vaso sin querer."
+            ],
+            [
+              "poner",
+              "puesto",
+              "/ˈpwesto/",
+              "класти, ставити",
+              "¿Dónde has puesto las llaves del coche?"
+            ],
+            [
+              "morir",
+              "muerto",
+              "/ˈmweɾto/",
+              "помирати",
+              "El escritor ha muerto este año a los 90 años."
+            ],
+            [
+              "descubrir",
+              "descubierto",
+              "/deskuˈβjeɾto/",
+              "відкривати (нове)",
+              "Hemos descubierto una plaza escondida."
+            ],
+            [
+              "resolver",
+              "resuelto",
+              "/reˈswelto/",
+              "вирішувати (проблему)",
+              "Por fin han resuelto el problema técnico."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Esta mañana he escrito el informe y ya lo he puesto sobre tu mesa.",
+          "Сьогодні вранці я написав(ла) звіт і вже поклав(ла) його на твій стіл.",
+          "",
+          "/ˈesta maˈɲana ˈe esˈkɾito el imˈfoɾme i ˈʝa lo ˈe ˈpwesto ˈsoβɾe tu ˈmesa/"
+        ],
+        [
+          "¿Todavía no habéis visto el casco antiguo de Cáceres? ¡Os va a encantar!",
+          "Ви (друзі) ще не бачили старе місто Касереса? Вам страшенно сподобається!",
+          "",
+          "/toðaˈβia ˈno aˈβejs ˈβisto el ˈkasko anˈtiɣwo ðe ˈkaθeɾes | os ˈβa a eŋkanˈtaɾ/"
+        ],
+        [
+          "Marta ha devuelto los libros a la biblioteca y ha vuelto pronto a casa.",
+          "Марта повернула книжки до бібліотеки й рано повернулася додому.",
+          "",
+          "/ˈmaɾta ˈa ðeˈβwelto los ˈliβɾos a la βiβljoˈteka i ˈa ˈβwelto ˈpɾonto a ˈkasa/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Пам’ятка для 100% точності: «devuelto» проти «vuelto»",
+        "body": "<code>volver → vuelto</code> означає «повернутися самому» (<code>He vuelto a España</code>), а <code>devolver → devuelto</code> — «повернути щось комусь» (<code>He devuelto el libro</code>). Обидва мають корінь <code>-vuelto</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-latin-plaza-chat.webp",
+        "caption": "Історична площа Касереса: ділимося життєвим досвідом і неправильними дієприкметниками.",
+        "altText": "Друзі обговорюють життєвий досвід на площі в Іспанії"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Життєвий досвід у Pretérito Perfecto: «¿Alguna vez…?», «nunca» та частотність",
+      "notes": [
+        "Друге головне призначення <code>Pretérito Perfecto</code> (і в Іспанії, і в усьому іспаномовному світі) — розповідь про <mark>життєвий досвід без прив’язки до конкретної дати</mark>: чи траплялося це з вами колись у житті (від народження і до цієї секунди — тобто ваше життя ще триває, це відкритий період!).",
+        "Класичне питання про досвід будується з виразом <code>alguna vez</code> («колись / хоч раз»): <code>¿Has estado alguna vez en Extremadura?</code> або <code>¿Alguna vez has probado la Torta del Casar?</code>. Зверніть увагу: для «бувати в якомусь місці» іспанська використовує <code>haber estado en</code> (ніколи <code>haber sido en</code>!).",
+        "Щоб заперечити досвід («ніколи»), іспанська має <mark>два рівноправні варіанти</mark>, але за суворим правилом заперечення: якщо <code>nunca</code> стоїть ПЕРЕД дієсловом, слово <code>no</code> <mark>НЕ ставиться</mark> (<code>Nunca he visto una ciudad tan bonita</code>); якщо ж <code>nunca</code> стоїть ПІСЛЯ дієприкметника, перед <code>haber</code> обов’язково потрібне <code>no</code> (<code>No he visto nunca una ciudad tan bonita</code>). Ніколи не кажіть <code>No nunca he visto</code>!",
+        "Щоб уточнити кількість разів у житті, додавайте <code>una vez</code> (один раз), <code>dos veces</code> (двічі), <code>varias veces</code> (кілька разів), <code>muchas veces</code> (багато разів), <code>en mi vida</code> (у своєму житті)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Вираз досвіду",
+            "Переклад (UK)",
+            "Природний приклад (ES)"
+          ],
+          "rows": [
+            [
+              "¿Alguna vez has…?",
+              "Ти колись…?",
+              "¿Alguna vez has dormido en un parador histórico?"
+            ],
+            [
+              "Nunca he…",
+              "Я ніколи не… (без «no»!)",
+              "Nunca he roto un hueso en mi vida."
+            ],
+            [
+              "No he … nunca",
+              "Я ніколи не… (з «no» перед haber!)",
+              "No he probado nunca este queso extremeño."
+            ],
+            [
+              "una vez / dos veces",
+              "один раз / два рази",
+              "Solo he estado en Cáceres una vez, pero quiero volver."
+            ],
+            [
+              "varias veces / muchas veces",
+              "кілька разів / багато разів",
+              "Hemos visto esa película española varias veces."
+            ],
+            [
+              "en mi vida / en toda mi vida",
+              "у своєму житті / за все життя",
+              "En toda mi vida no he visto un atardecer así."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "—¿Habéis estado alguna vez en Extremadura? —Sí, hemos ido dos veces y nos ha encantado.",
+          "—Ви (друзі) колись бували в Естремадурі? —Так, ми їздили двічі й нам страшенно сподобалося.",
+          "",
+          "/aˈβejs esˈtaðo alˈɣuna ˈβeθ en ekstɾemaˈðuɾa | ˈsi ˈemos ˈiðo ˈdos ˈβeθes i nos ˈa eŋkanˈtaðo/"
+        ],
+        [
+          "Nunca he escrito una novela, pero he escrito muchos artículos de viajes.",
+          "Я ніколи не писав(ла) роман, але написав(ла) багато статей про подорожі.",
+          "",
+          "/ˈnuŋka ˈe esˈkɾito ˈuna noˈβela ˈpeɾo ˈe esˈkɾito ˈmutʃos aɾˈtikulos ðe ˈβjaxes/"
+        ],
+        [
+          "¿Cuántas veces has vuelto a ese restaurante? ¡Ya has descubierto toda la carta!",
+          "Скільки разів ти повертався(лася) до того ресторану? Ти вже відкрив(ла) для себе все меню!",
+          "",
+          "/ˈkwantas ˈβeθes ˈas ˈβwelto a ˈese restawˈɾante | ˈʝa ˈas deskuˈβjeɾto ˈtoða la ˈkaɾta/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Стережіться пастки «haber estado en» vs «haber sido»!",
+        "body": "Англійське <em>Have you ever been to Spain?</em> чи українське «Ти колись був в Іспанії?» перекладається виключно через <code>estar</code>: <code>¿Has estado alguna vez en España?</code> (ніколи <code>¿Has sido en España?</code>!)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 неправильних дієслів і виразів життєвого досвіду",
+      "notes": [
+        "Закріпіть 11 неправильних дієприкметників разом із 4 головними маркерами життєвого досвіду. Повторюйте кожне дієслово парою «інфінітив → дієприкметник» уголос!",
+        "Зверніть увагу на чітку різницю у вимові між <code>hecho</code> <code>/ˈetʃo/</code> і <code>dicho</code> <code>/ˈditʃo/</code>, а також між <code>visto</code> <code>/ˈbisto/</code> і <code>vuelto</code> <code>/ˈbwelto/</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "hacer → hecho",
+              "робити → зроблений",
+              "дієсл. (неправ.)",
+              "/aˈθeɾ/ → /ˈetʃo/",
+              "Hemos hecho muchas fotos en el casco antiguo."
+            ],
+            [
+              "decir → dicho",
+              "казати → сказаний",
+              "дієсл. (неправ.)",
+              "/deˈθiɾ/ → /ˈditʃo/",
+              "¿Qué te ha dicho el médico hoy?"
+            ],
+            [
+              "ver → visto",
+              "бачити → побачений",
+              "дієсл. (неправ.)",
+              "/ˈbeɾ/ → /ˈbisto/",
+              "Nunca he visto una torre medieval así."
+            ],
+            [
+              "volver → vuelto",
+              "повертатися → повернений",
+              "дієсл. (неправ.)",
+              "/bolˈβeɾ/ → /ˈbwelto/",
+              "¿A qué hora habéis vuelto del paseo?"
+            ],
+            [
+              "escribir → escrito",
+              "писати → написаний",
+              "дієсл. (неправ.)",
+              "/eskɾiˈβiɾ/ → /esˈkɾito/",
+              "He escrito una reseña sobre el hotel."
+            ],
+            [
+              "abrir → abierto",
+              "відчиняти → відчинений",
+              "дієсл. (неправ.)",
+              "/aˈβɾiɾ/ → /aˈβjeɾto/",
+              "¿Quién ha abierto la ventana?"
+            ],
+            [
+              "romper → roto",
+              "ламати, розбивати → зламаний",
+              "дієсл. (неправ.)",
+              "/romˈpeɾ/ → /ˈroto/",
+              "Carlos ha roto sus gafas esta mañana."
+            ],
+            [
+              "poner → puesto",
+              "класти, ставити → покладений",
+              "дієсл. (неправ.)",
+              "/poˈneɾ/ → /ˈpwesto/",
+              "He puesto el agua fría en la nevera."
+            ],
+            [
+              "morir → muerto",
+              "помирати → померлий",
+              "дієсл. (неправ.)",
+              "/moˈɾiɾ/ → /ˈmweɾto/",
+              "Se ha muerto la batería de mi móvil."
+            ],
+            [
+              "descubrir → descubierto",
+              "відкривати (нове) → відкритий",
+              "дієсл. (неправ.)",
+              "/deskuˈβɾiɾ/ → /deskuˈβjeɾto/",
+              "Hemos descubierto un mirador secreto."
+            ],
+            [
+              "resolver → resuelto",
+              "вирішувати (проблему) → вирішений",
+              "дієсл. (неправ.)",
+              "/resolˈβeɾ/ → /reˈswelto/",
+              "Ya han resuelto el fallo de la reserva."
+            ],
+            [
+              "alguna vez",
+              "колись, хоч раз",
+              "присл. вираз",
+              "/alˈɣuna ˈβeθ/",
+              "¿Has viajado alguna vez solo?"
+            ],
+            [
+              "nunca",
+              "ніколи",
+              "присл.",
+              "/ˈnuŋka/",
+              "Nunca he comido jamón tan bueno."
+            ],
+            [
+              "una vez / varias veces",
+              "один раз / кілька разів",
+              "присл. вираз",
+              "/ˈuna ˈβeθ/ · /ˈβaɾjas ˈβeθes/",
+              "He leído Don Quijote dos veces."
+            ],
+            [
+              "en mi vida",
+              "у своєму житті",
+              "присл. вираз",
+              "/em mi ˈβiða/",
+              "En mi vida he visto calles tan tranquilas."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Бонус: ці самі дієприкметники працюють і як прикметники!",
+        "body": "Коли дієприкметник стоїть після <code>estar</code> (а не <code>haber</code>!), він стає прикметником і вже узгоджується за родом і числом: <code>La tienda está abierta</code> (відчинена), <code>Las gafas están rotas</code> (зламані). Але після <code>haber</code> — завжди незмінна форма на <code>-o</code>: <code>Han abierto la tienda</code>, <code>Ha roto las gafas</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Вечірні враження на Plaza Mayor у Касересі",
+      "notes": [
+        "Олена та її іспанський друг Карлос сидять на терасі головної площі Касереса навпроти середньовічної вежі Torre de Bujaco. Послухайте, як вони діляться життєвим досвідом і враженнями, майстерно поєднуючи неправильні дієприкметники."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Carlos",
+          "target": "Olena, ¿has estado alguna vez en Extremadura antes de este viaje?",
+          "translation": "Олено, ти колись бувала в Естремадурі до цієї поїздки?",
+          "note": "Питання про досвід: <code>¿has estado alguna vez en…?</code>"
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡No, nunca he estado aquí! En mi vida he visto una ciudad medieval tan bien conservada.",
+          "translation": "Ні, я ніколи тут не була! У своєму житті я ще не бачила настільки добре збереженого середньовічного міста.",
+          "note": "<code>Nunca he estado</code> (без «no» перед haber) + <code>he visto</code>."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "¿Has visto Juego de Tronos o La Casa del Dragón? Han rodado varias escenas justo en esas calles de piedra.",
+          "translation": "Ти бачила «Гру престолів» або «Дім дракона»? Кілька сцен зняли прямо на цих кам’яних вуличках.",
+          "note": "Неправильний дієприкметник <code>visto</code> + правильний <code>rodado</code> (знімати кіно)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡De verdad! Ya me parecía familiar esa plaza. Hoy hemos hecho más de cien fotos y hemos descubierto un rincón precioso detrás de la iglesia.",
+          "translation": "Справді! Та площа мені й справді здалася знайомою. Сьогодні ми зробили понад сто фото й відкрили чарівний куточок за церквою.",
+          "note": "Неправильні дієприкметники <code>hecho</code> і <code>descubierto</code>."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "¿Y qué habéis comido? ¿Has probado ya la Torta del Casar?",
+          "translation": "А що ви їли? Ти вже скуштувала сир Торта-дель-Касар?",
+          "note": "<code>habéis comido</code> + <code>¿Has probado ya…?</code>"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Todavía no, pero el camarero me ha dicho que la tienen aquí mismo. Por cierto, ¡he tenido un pequeño desastre esta mañana!",
+          "translation": "Ще ні, але офіціант мені сказав, що вона є прямо тут. До речі, у мене сьогодні вранці сталася маленька халепа!",
+          "note": "Неправильний дієприкметник <code>dicho</code> (<code>decir → dicho</code>)."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "¿Qué ha pasado? ¿Te has perdido?",
+          "translation": "Що сталося? Ти заблукала?",
+          "note": "Природна реакція на новину."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Peor: he roto las gafas de sol al sentarme en un banco y además no recuerdo dónde he puesto el cargador. Pero ya lo hemos resuelto todo: hemos comprado unas gafas nuevas y el hotel nos ha abierto la habitación antes de tiempo.",
+          "translation": "Гірше: я зламала сонцезахисні окуляри, сідаючи на лавку, а ще не пам’ятаю, куди поклала зарядку. Але ми вже все вирішили: купили нові окуляри, і готель відкрив нам номер раніше часу.",
+          "note": "Одразу чотири неправильні форми: <code>roto</code>, <code>puesto</code>, <code>resuelto</code>, <code>abierto</code>!"
+        },
+        {
+          "speaker": "Carlos",
+          "target": "¡Qué bien! Yo he vuelto a Cáceres tres veces y siempre descubro algo nuevo. Ahora mismo pido la Torta del Casar.",
+          "translation": "Як добре! Я повертався до Касереса тричі й щоразу відкриваю щось нове. Зараз же замовляю Торту-дель-Касар.",
+          "note": "<code>he vuelto … tres veces</code> — досвід із частотністю."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Касерес — кінематографічне серце Естремадури",
+        "body": "Старовинний квартал Касереса (<code>Ciudad Monumental</code>, спадщина ЮНЕСКО) зберігся майже без змін із XV–XVI століть: жодних сучасних вивісок і проводів, лише золотистий камінь, палаци й вежі. Саме тому його вулиці стали декораціями Королівської Гавані у серіалах <em>Juego de Tronos</em> і <em>La Casa del Dragón</em>. А гастрономічний символ міста — кремовий овечий сир <code>Torta del Casar</code>!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "hacer → hecho",
+      "decir → dicho",
+      "ver → visto",
+      "volver → vuelto",
+      "escribir → escrito",
+      "abrir → abierto",
+      "romper → roto",
+      "poner → puesto",
+      "morir → muerto",
+      "descubrir → descubierto",
+      "resolver → resuelto",
+      "alguna vez / nunca"
+    ],
+    "gaps": [
+      {
+        "prompt": "Hoy ___ muchas fotos en el casco antiguo de Cáceres. (yo, hacer)",
+        "solution": "he hecho",
+        "accepted": [
+          "he hecho"
+        ],
+        "hint": "<code>hacer</code> має неправильний дієприкметник на <code>-cho</code>!",
+        "explanation": "<code>yo → he</code> + неправильний дієприкметник <code>hacer → hecho</code>: <code>he hecho</code>."
+      },
+      {
+        "prompt": "¿Alguna vez ___ esta serie española? (tú, ver)",
+        "solution": "has visto",
+        "accepted": [
+          "has visto"
+        ],
+        "hint": "Неправильний дієприкметник від <code>ver</code> — не <code>veído</code>!",
+        "explanation": "<code>tú → has</code> + <code>ver → visto</code>: <code>¿Alguna vez has visto…?</code>"
+      },
+      {
+        "prompt": "Esta mañana Laura ___ tres correos muy importantes. (ella, escribir)",
+        "solution": "ha escrito",
+        "accepted": [
+          "ha escrito"
+        ],
+        "hint": "<code>escribir</code> має неправильний дієприкметник на <code>-to</code> (ніколи <code>escribido</code>!).",
+        "explanation": "<code>ella → ha</code> + незмінний дієприкметник <code>escrito</code>: <code>ha escrito</code>."
+      },
+      {
+        "prompt": "Esta semana nosotros ___ un restaurante fantástico cerca de la plaza. (nosotros, descubrir)",
+        "solution": "hemos descubierto",
+        "accepted": [
+          "hemos descubierto"
+        ],
+        "hint": "<code>descubrir</code> має корінь <code>cubrir → cubierto</code>!",
+        "explanation": "<code>nosotros → hemos</code> + <code>descubrir → descubierto</code>: <code>hemos descubierto</code>."
+      },
+      {
+        "prompt": "¿A qué hora ___ vosotros del centro? (vosotros, volver)",
+        "solution": "habéis vuelto",
+        "accepted": [
+          "habéis vuelto"
+        ],
+        "hint": "<code>vosotros → habéis</code> + неправильний дієприкметник від <code>volver</code>.",
+        "explanation": "<code>vosotros → habéis</code> (з тильдою) + <code>volver → vuelto</code>: <code>habéis vuelto</code>."
+      },
+      {
+        "prompt": "Por fin los técnicos ___ el problema con el wifi. (ellos, resolver)",
+        "solution": "han resuelto",
+        "accepted": [
+          "han resuelto"
+        ],
+        "hint": "<code>resolver</code> наслідує модель <code>volver → vuelto</code>!",
+        "explanation": "<code>ellos → han</code> + <code>resolver → resuelto</code>: <code>han resuelto</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Ти колись бував(ла) в Касересі?",
+        "solution": "¿Has estado alguna vez en Cáceres?",
+        "accepted": [
+          "¿Has estado alguna vez en Cáceres?",
+          "¿Alguna vez has estado en Cáceres?"
+        ],
+        "hint": "«Бувати десь» = <code>haber estado en</code> (ніколи <code>sido</code>!) + <code>alguna vez</code>.",
+        "explanation": "Для життєвого досвіду відвідування місць завжди вживаємо <code>haber estado en</code>: <code>¿Has estado alguna vez en Cáceres?</code>"
+      },
+      {
+        "prompt": "Я ніколи не бачив(ла) такого гарного середньовічного міста.",
+        "solution": "Nunca he visto una ciudad medieval tan bonita.",
+        "accepted": [
+          "Nunca he visto una ciudad medieval tan bonita.",
+          "No he visto nunca una ciudad medieval tan bonita."
+        ],
+        "hint": "Якщо <code>Nunca</code> стоїть на початку, слово <code>no</code> НЕ потрібне; <code>ver → visto</code>.",
+        "explanation": "<code>Nunca he visto…</code> (без «no» перед <code>he</code>) або <code>No he visto nunca…</code>"
+      },
+      {
+        "prompt": "Сьогодні я написав(ла) три важливі листи.",
+        "solution": "Hoy he escrito tres correos importantes.",
+        "accepted": [
+          "Hoy he escrito tres correos importantes.",
+          "Hoy yo he escrito tres correos importantes."
+        ],
+        "hint": "<code>Hoy</code> + <code>he escrito</code> + <code>tres correos importantes</code>.",
+        "explanation": "Неправильний дієприкметник від <code>escribir</code> — <code>escrito</code>."
+      },
+      {
+        "prompt": "Хто відчинив вікно?",
+        "solution": "¿Quién ha abierto la ventana?",
+        "accepted": [
+          "¿Quién ha abierto la ventana?"
+        ],
+        "hint": "<code>¿Quién…?</code> завжди вимагає 3-ї особи однини <code>ha</code> + <code>abrir → abierto</code>.",
+        "explanation": "<code>abrir → abierto</code>, і дієприкметник не змінюється навіть перед <code>la ventana</code>."
+      },
+      {
+        "prompt": "Карлос зламав свої окуляри сьогодні вранці.",
+        "solution": "Carlos ha roto sus gafas esta mañana.",
+        "accepted": [
+          "Carlos ha roto sus gafas esta mañana.",
+          "Esta mañana Carlos ha roto sus gafas."
+        ],
+        "hint": "<code>romper → roto</code> (ніколи <code>rompido</code>!) + <code>esta mañana</code>.",
+        "explanation": "Неправильний дієприкметник від <code>romper</code> — <code>roto</code>: <code>Carlos ha roto sus gafas esta mañana.</code>"
+      },
+      {
+        "prompt": "Ми поверталися до цього ресторану кілька разів.",
+        "solution": "Hemos vuelto a este restaurante varias veces.",
+        "accepted": [
+          "Hemos vuelto a este restaurante varias veces.",
+          "Nosotros hemos vuelto a este restaurante varias veces."
+        ],
+        "hint": "<code>volver → vuelto</code> + <code>varias veces</code>.",
+        "explanation": "<code>Hemos vuelto a este restaurante varias veces.</code> — досвід із частотністю."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "11 головних неправильних дієприкметників",
+      "items": [
+        {
+          "term": "hacer → hecho · decir → dicho",
+          "meaning": "група -cho (робити · казати)"
+        },
+        {
+          "term": "ver → visto · poner → puesto",
+          "meaning": "бачити · класти/ставити (також proponer → propuesto)"
+        },
+        {
+          "term": "escribir → escrito · romper → roto",
+          "meaning": "писати (describir → descrito) · ламати/розбивати"
+        },
+        {
+          "term": "volver → vuelto · resolver → resuelto",
+          "meaning": "повертатися (devolver → devuelto) · вирішувати"
+        },
+        {
+          "term": "abrir → abierto · descubrir → descubierto",
+          "meaning": "відчиняти · відкривати нове (cubrir → cubierto)"
+        },
+        {
+          "term": "morir → muerto",
+          "meaning": "помирати (також розм. про батарею: se ha muerto)"
+        }
+      ]
+    },
+    {
+      "title": "Формули життєвого досвіду",
+      "items": [
+        {
+          "term": "¿Alguna vez has estado en…?",
+          "meaning": "Ти колись бував(ла) у…? (завжди estar, не ser!)"
+        },
+        {
+          "term": "Nunca he… = No he … nunca",
+          "meaning": "Я ніколи не… (ніколи не ставте «no» перед «nunca»!)"
+        },
+        {
+          "term": "una vez · dos veces · varias veces",
+          "meaning": "один раз · двічі · кілька разів"
+        },
+        {
+          "term": "muchas veces · en toda mi vida",
+          "meaning": "багато разів · за все своє життя"
+        },
+        {
+          "term": "devolver (devuelto) vs volver (vuelto)",
+          "meaning": "повернути річ vs повернутися самому"
+        },
+        {
+          "term": "ha abierto la tienda vs la tienda está abierta",
+          "meaning": "дієприкметник з haber незмінний vs прикметник з estar узгоджується"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Який рядок містить ЛИШЕ ПРАВИЛЬНІ неправильні дієприкметники?",
+      "options": [
+        "hacido, dicho, visto, escribido",
+        "hecho, decido, vido, escrito",
+        "hecho, dicho, visto, escrito",
+        "hecho, dicho, vido, escribido"
+      ],
+      "answer": 2,
+      "why": "Правильні форми: <code>hacer → hecho</code>, <code>decir → dicho</code>, <code>ver → visto</code>, <code>escribir → escrito</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Marta ya ha ___ los libros a la biblioteca.» (devolver)",
+      "options": [
+        "devolvido",
+        "devuelto",
+        "devuelta",
+        "vuelto"
+      ],
+      "answer": 1,
+      "why": "Похідне дієслово <code>devolver</code> наслідує неправильний корінь <code>volver → vuelto</code>: <code>ha devuelto</code> (незмінне!)."
+    },
+    {
+      "prompt": "Оберіть граматично ПРАВИЛЬНЕ речення зі словом «nunca»:",
+      "options": [
+        "No nunca he estado en Cáceres.",
+        "Nunca no he estado en Cáceres.",
+        "Nunca he sido en Cáceres.",
+        "Nunca he estado en Cáceres."
+      ],
+      "answer": 3,
+      "why": "Коли <code>nunca</code> стоїть перед дієсловом, <code>no</code> опускається, а для перебування в місці вживаємо <code>estar</code>: <code>Nunca he estado en Cáceres.</code>"
+    },
+    {
+      "prompt": "Заповніть пропуски: «¿Quién ha ___ la puerta y ha ___ el vaso?» (abrir / romper)",
+      "options": [
+        "abrido / rompido",
+        "abierto / roto",
+        "abierta / roto",
+        "abierto / rompido"
+      ],
+      "answer": 1,
+      "why": "<code>abrir → abierto</code> і <code>romper → roto</code>; обидва дієприкметники незмінні після <code>haber</code>."
+    },
+    {
+      "prompt": "Який дієприкметник утворює дієслово «resolver» (вирішувати проблему)?",
+      "options": [
+        "resuelto",
+        "resolvido",
+        "resolto",
+        "resuelvo"
+      ],
+      "answer": 0,
+      "why": "<code>resolver</code> іде за моделлю <code>volver → vuelto</code> і дає <code>resuelto</code> (<code>Hemos resuelto el problema</code>)."
+    },
+    {
+      "prompt": "Заповніть пропуск: «¿Dónde ___ vosotros las maletas?» (poner)",
+      "options": [
+        "habéis ponido",
+        "habeis puesto",
+        "habéis puesto",
+        "habéis puestas"
+      ],
+      "answer": 2,
+      "why": "<code>vosotros → habéis</code> (з тильдою!) + незмінний неправильний дієприкметник <code>poner → puesto</code>."
+    }
+  ],
+  "mission": {
+    "title": "Мій життєвий досвід і «неправильна» історія",
+    "prompt": "<p>Складіть коротке інтерв’ю або розповідь про свій життєвий досвід (7–8 речень), активно використовуючи неправильні дієприкметники цього уроку:</p><ol><li><strong>Що ви вже робили в житті (3 речення):</strong> використайте <code>una vez / varias veces / muchas veces</code> і щонайменше три неправильні дієприкметники (наприклад, <code>he visto, he descubierto, he vuelto, he escrito, he hecho</code>).</li><li><strong>Чого ви ніколи не робили (2 речення):</strong> напишіть одне речення у формі <code>Nunca he…</code> та одне у формі <code>No he … nunca</code>.</li><li><strong>Міні-пригода сьогодні або цього тижня (2–3 речення):</strong> використайте <code>roto</code>, <code>puesto</code>, <code>abierto</code>, <code>dicho</code> або <code>resuelto</code>, а в кінці поставте другу запитання <code>¿Alguna vez has…?</code></li></ol>",
+    "criteria": [
+      "Правильно вжито щонайменше 5 різних неправильних дієприкметників (hecho, dicho, visto, vuelto, escrito, abierto, roto, puesto, descubierto, resuelto).",
+      "Коректно використано обидві моделі заперечення з «nunca» (без помилкового «no nunca»).",
+      "Включено питання про досвід «¿Alguna vez has…?» і маркери частотності (una vez, varias veces тощо).",
+      "Жоден дієприкметник після «haber» не змінено за родом чи числом."
+    ]
+  }
+}

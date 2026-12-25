@@ -4,6 +4,7 @@ using LangLab.BuildingBlocks.Domain.Primitives;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Enums;
+using LangLab.Content.Domain.Events;
 
 namespace LangLab.Content.Domain.Entities;
 
@@ -36,7 +37,7 @@ public sealed class LessonProgress : Entity<Guid>
     {
         var clampedPercent = Math.Clamp(progressPercent, ContentLimits.MinProgressPercent, ContentLimits.MaxProgressPercent);
         var completed = isCompleted || clampedPercent >= ContentLimits.MaxProgressPercent;
-        return new LessonProgress
+        var progress = new LessonProgress
         {
             Id = Guid.CreateVersion7(),
             UserId = userId,
@@ -50,6 +51,11 @@ public sealed class LessonProgress : Entity<Guid>
             UpdatedAtUtc = nowUtc,
             CompletedAtUtc = completed ? nowUtc : null
         };
+        if (completed)
+        {
+            progress.RaiseDomainEvent(new LessonCompletedDomainEvent(Guid.CreateVersion7(), userId, lessonId, nowUtc));
+        }
+        return progress;
     }
 
     public bool Update(
@@ -91,7 +97,12 @@ public sealed class LessonProgress : Entity<Guid>
 
         CompletedAtUtc = completed ? CompletedAtUtc ?? nowUtc : null;
 
-        return !wasCompleted && completed;
+        var newlyCompleted = !wasCompleted && completed;
+        if (newlyCompleted)
+        {
+            RaiseDomainEvent(new LessonCompletedDomainEvent(Guid.CreateVersion7(), UserId, LessonId, nowUtc));
+        }
+        return newlyCompleted;
     }
 
     public void RecordActionTime(DateTimeOffset timestamp, bool reset = false, string? eventId = null)

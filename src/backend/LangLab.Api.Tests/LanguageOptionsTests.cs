@@ -1,5 +1,5 @@
 using System.Net.Http.Json;
-using LangLab.Api.Endpoints;
+using LangLab.Content.Application.Features.Curriculum.Languages;
 using LangLab.Ai.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Content.Contracts;
@@ -22,7 +22,7 @@ public sealed class LanguageOptionsTests
         builder.WebHost.UseTestServer();
         builder.Services.AddSingleton<ILanguageRegistryReader>(new Registry());
         await using var app = builder.Build();
-        app.MapLanguageEndpoints();
+        new LanguageEndpoints().MapEndpoint(app);
         await app.StartAsync();
         using var client = app.GetTestClient();
 

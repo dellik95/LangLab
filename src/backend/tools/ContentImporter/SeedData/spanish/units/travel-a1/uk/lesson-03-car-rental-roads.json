@@ -1,0 +1,668 @@
+{
+  "place": "Málaga, España",
+  "heroImage": "/images/cities/malaga.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 55,
+  "objectives": [
+    "Орендувати автомобіль в Іспанії: впевнено вживати <code>alquilar un coche</code>, <code>carné de conducir</code>, <code>seguro</code> та правила пального (<code>depósito lleno</code>).",
+    "Правильно відмінювати дієслово <code>poder</code> у Presente (<code>o → ue</code>, без зміни у <code>nosotros/vosotros</code>) та будувати ввічливі прохання <code>¿Puedo…? / ¿Puede…?</code>.",
+    "Вживати безособову конструкцію <code>hay / ¿hay…?</code> для запитань про заправки, паркування та платні дороги (<code>gasolinera, aparcamiento, peaje</code>).",
+    "Розуміти базові іспанські дорожні знаки на трасах Коста-дель-Соль (<code>autopista, carretera, aparcamiento</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Дієслово PODER (o → ue) та універсальна конструкція HAY / ¿HAY…?",
+      "notes": [
+        "Для оренди авто та спілкування в дорозі ключове дієслово рівня A1 — <code>poder</code> («могти»). У теперішньому часі його кореневий <code>o</code> змінюється на <code>ue</code> в чотирьох формах (<code>puedo, puedes, puede, pueden</code>), а в <code>nosotros</code> та <code>vosotros</code> залишається <code>o</code> (<code>podemos, podéis</code>).",
+        "<code>poder</code> майже завжди поєднується з інфінітивом без жодного прийменника: <code>¿Puedo alquilar un coche automático?</code> («Чи можу я орендувати авто з автоматом?»), <code>¿Dónde podemos aparcar?</code> («Де ми можемо припаркуватися?»).",
+        "Щоб запитати, чи існує або чи є десь потрібний об’єкт, вживаємо незмінну форму <code>hay</code> («є» — однакова для однини й множини!): <code>¿Hay una gasolinera cerca?</code>, <code>¿Hay aparcamiento gratis en el hotel?</code>, <code>En esta autopista hay peaje</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "PODER (могти)",
+            "IPA (es-ES)",
+            "Модель у дорозі (ES)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "puedo",
+              "/ˈpweðo/",
+              "¿Puedo alquilar un coche pequeño?"
+            ],
+            [
+              "tú",
+              "puedes",
+              "/ˈpweðes/",
+              "¿Puedes mirar el mapa, por favor?"
+            ],
+            [
+              "él / ella / usted",
+              "puede",
+              "/ˈpweðe/",
+              "¿Puede explicar el seguro, por favor?"
+            ],
+            [
+              "nosotros / nosotras",
+              "podemos",
+              "/poˈðemos/",
+              "¿Dónde podemos aparcar aquí?"
+            ],
+            [
+              "vosotros / vosotras",
+              "podéis",
+              "/poˈðejs/",
+              "¿Podéis llenar el depósito antes?"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "pueden",
+              "/ˈpweðen/",
+              "Pueden pagar el peaje con tarjeta."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Puedo alquilar un coche para tres días en Málaga?",
+          "Чи можу я орендувати машину на три дні в Малазі?",
+          "",
+          "/ˈpweðo alkiˈlaɾ uŋ ˈkotʃe ˈpaɾa ˈtɾes ˈðias em ˈmalaɣa/"
+        ],
+        [
+          "¿Hay una gasolinera abierta cerca de la autopista?",
+          "Чи є відкрита заправка неподалік від автостради?",
+          "",
+          "/ˈaj ˈuna ɣasoliˈneɾa aˈβjeɾta ˈθeɾka ðe la awtoˈpista/"
+        ],
+        [
+          "En esta carretera no hay peaje, es gratis.",
+          "На цій дорозі немає платної ділянки, вона безкоштовна.",
+          "",
+          "/en ˈesta kareˈteɾa ˈno ˈaj peˈaxe | ˈes ˈɣɾatis/"
+        ],
+        [
+          "Aquí no podemos aparcar porque es zona reservada.",
+          "Тут ми не можемо паркуватися, бо це зарезервована зона.",
+          "",
+          "/aˈki ˈno poˈðemos apaɾˈkaɾ ˈpoɾke ˈes ˈθona reseɾˈβaða/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "В Іспанії — тільки «el coche»!",
+        "body": "В Іспанії автомобіль завжди називають <code>el coche</code> (а не <code>el carro</code> чи <code>el auto</code>). Водійське посвідчення — <code>el carné de conducir</code> (також трапляється написання <code>carnet</code>)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-future-train-city.webp",
+        "caption": "Подорож Іспанією на орендованому авто: узбережжя Малаги та Андалусії.",
+        "altText": "Ілюстрація до уроку про оренду авто й дороги в Малазі"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Оренда авто, заправка й іспанські дороги: практичний довідник A1",
+      "notes": [
+        "У пункті прокату в Малазі вам знадобляться три речі: паспорт (<code>pasaporte</code>), водійське посвідчення (<code>carné de conducir</code>) і кредитна картка (<code>tarjeta de crédito</code>). Обов’язково уточніть тип страхування: <code>seguro básico</code> (базове) чи <code>seguro a todo riesgo</code> (повне страхування).",
+        "Надзвичайно важливе правило пального: <code>depósito lleno</code> («повний бак»). Запитайте на стійці: <code>¿El coche usa gasolina o diésel?</code> («Машина працює на бензині чи дизелі?»). В Іспанії бензин зазвичай має позначку <code>Gasolina 95 (E5)</code> (зелений пістолет), а дизель — <code>Diésel / Gasóleo A</code> (чорний пістолет).",
+        "На дорогах Іспанії розрізняйте <code>autovía</code> (безкоштовна швидкісна траса, знак <code>A-7</code>) та <code>autopista de peaje</code> (платна автомагістраль, знак <code>AP-7</code>, слово <code>peaje</code>). Оплачувати <code>peaje</code> зручно карткою у смузі з піктограмою картки.",
+        "Для паркування шукайте знак <code>P</code> — <code>aparcamiento</code> (або <code>parking</code>). Біла розмітка на вулиці — безкоштовна, синя (<code>zona azul</code>) — платна в паркоматі, а жовта лінія означає «паркуватися заборонено»."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Напис / термін (ES)",
+            "Що означає (UK)",
+            "Корисна фраза A1 (ES)"
+          ],
+          "rows": [
+            [
+              "Alquiler de coches",
+              "Оренда автомобілів",
+              "Quiero alquilar un coche económico."
+            ],
+            [
+              "Seguro a todo riesgo",
+              "Повне страхування",
+              "Necesito el seguro completo, por favor."
+            ],
+            [
+              "Depósito lleno",
+              "Повний бак",
+              "Devuelvo el coche con el depósito lleno."
+            ],
+            [
+              "Autopista / Peaje",
+              "Автомагістраль / платна дорога",
+              "¿Hay peaje en la autopista a Marbella?"
+            ],
+            [
+              "Aparcamiento / Parking",
+              "Парковка, паркінг",
+              "¿Dónde hay un aparcamiento público?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Aquí tiene mi carné de conducir y mi tarjeta.",
+          "Ось моє водійське посвідчення і моя картка.",
+          "",
+          "/aˈki ˈtjene mi kaɾˈne ðe konduˈθiɾ i mi taɾˈxeta/"
+        ],
+        [
+          "¿Este coche es de gasolina o de diésel?",
+          "Ця машина на бензині чи на дизелі?",
+          "",
+          "/ˈeste ˈkotʃe ˈes ðe ɣasoˈlina o ðe ˈðjesel/"
+        ],
+        [
+          "En el mapa hay una carretera sin peaje junto al mar.",
+          "На карті є безкоштовна дорога вздовж моря.",
+          "",
+          "/en el ˈmapa ˈaj ˈuna kareˈteɾa sim peˈaxe ˈxunto al ˈmaɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Обережно з «el mapa»!",
+        "body": "Хоча слово <code>mapa</code> закінчується на <code>-a</code>, воно чоловічого роду: завжди <code>el mapa</code>, <code>un mapa</code> (ніколи <code>la mapa</code>)!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 базових слів для оренди авто та доріг",
+      "notes": [
+        "Ці 15 слів покривають усе: від стійки прокату в аеропорту Малаги до заправки та паркування в місті.",
+        "Зверніть увагу на звук <code>/θ/</code> у <code>conducir</code> (/konduˈθiɾ/) та подвійне <code>rr</code> у <code>carretera</code> (/kareˈteɾa/)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанська (ES)",
+            "Українська (UK)",
+            "Частина мови",
+            "IPA (es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el coche",
+              "автомобіль (Іспанія)",
+              "ім. (ч. р.)",
+              "/el ˈkotʃe/",
+              "El coche es pequeño y cómodo."
+            ],
+            [
+              "alquilar",
+              "орендувати",
+              "дієсл. (-ar)",
+              "/alkiˈlaɾ/",
+              "Queremos alquilar un coche en Málaga."
+            ],
+            [
+              "el carné de conducir",
+              "водійське посвідчення",
+              "ім. (ч. р.)",
+              "/el kaɾˈne ðe konduˈθiɾ/",
+              "Tengo mi carné de conducir aquí."
+            ],
+            [
+              "el seguro",
+              "страхування, страховка",
+              "ім. (ч. р.)",
+              "/el seˈɣuɾo/",
+              "¿El precio incluye el seguro?"
+            ],
+            [
+              "la gasolinera",
+              "автозаправка (АЗС)",
+              "ім. (ж. р.)",
+              "/la ɣasoliˈneɾa/",
+              "Hay una gasolinera a dos kilómetros."
+            ],
+            [
+              "la gasolina",
+              "бензин",
+              "ім. (ж. р.)",
+              "/la ɣasoˈlina/",
+              "Este coche necesita gasolina 95."
+            ],
+            [
+              "el depósito",
+              "паливний бак",
+              "ім. (ч. р.)",
+              "/el deˈposito/",
+              "El depósito está casi vacío."
+            ],
+            [
+              "lleno",
+              "повний",
+              "прикм.",
+              "/ˈʎeno/",
+              "El depósito está lleno."
+            ],
+            [
+              "la autopista",
+              "автомагістраль",
+              "ім. (ж. р.)",
+              "/la awtoˈpista/",
+              "La autopista es muy rápida."
+            ],
+            [
+              "el peaje",
+              "платний проїзд / пункт оплати",
+              "ім. (ч. р.)",
+              "/el peˈaxe/",
+              "En la AP-7 hay peaje."
+            ],
+            [
+              "el aparcamiento",
+              "парковка, паркінг",
+              "ім. (ч. р.)",
+              "/el apaɾkaˈmjento/",
+              "¿Hay un aparcamiento cerca?"
+            ],
+            [
+              "aparcar",
+              "паркуватися",
+              "дієсл. (-ar)",
+              "/apaɾˈkaɾ/",
+              "¿Podemos aparcar en esta calle?"
+            ],
+            [
+              "la carretera",
+              "дорога, шосе",
+              "ім. (ж. р.)",
+              "/la kareˈteɾa/",
+              "La carretera de la costa es preciosa."
+            ],
+            [
+              "el mapa",
+              "карта, мапа",
+              "ім. (ч. р.)",
+              "/el ˈmapa/",
+              "Necesito un mapa de Andalucía."
+            ],
+            [
+              "poder",
+              "могти",
+              "дієсл. (-er)",
+              "/poˈðeɾ/",
+              "¿Puedo pagar el peaje con tarjeta?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Антонім до «lleno» — «vacío»",
+        "body": "На заправці корисно знати пару: <code>el depósito lleno</code> (повний бак) і <code>el depósito vacío</code> (порожній бак). Фраза на АЗС: <code>Lleno de gasolina 95, por favor</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: В офісі прокату авто в Малазі",
+      "notes": [
+        "Андрій та Ірина прилетіли до Малаги і хочуть орендувати компактний автомобіль, щоб поїхати узбережжям до Ронди й Марбельї."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Andrii",
+          "target": "¡Hola, buenos días! Queremos alquilar un coche pequeño para cuatro días.",
+          "translation": "Привіт, доброго ранку! Ми хочемо орендувати невелику машину на чотири дні.",
+          "note": "<code>Queremos alquilar un coche…</code> — чіткий запит на рівні A1."
+        },
+        {
+          "speaker": "Agente",
+          "target": "Buenos días. Claro, tenemos un coche disponible. ¿Tienen su carné de conducir y pasaporte?",
+          "translation": "Доброго ранку. Звісно, у нас є вільне авто. У вас є водійське посвідчення і паспорт?",
+          "note": "<code>¿Tienen…?</code> — звертання на <code>ustedes</code> до пари клієнтів."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Sí, aquí tiene mi carné de conducir. Perdone, ¿el precio incluye el seguro completo?",
+          "translation": "Так, ось моє водійське посвідчення. Перепрошую, ціна включає повну страховку?",
+          "note": "<code>el seguro completo</code> — повне страхування."
+        },
+        {
+          "speaker": "Agente",
+          "target": "El precio base incluye seguro básico, pero pueden añadir el seguro a todo riesgo por doce euros al día.",
+          "translation": "Базова ціна включає базову страховку, але ви можете додати повне страхування за дванадцять євро на день.",
+          "note": "<code>pueden añadir</code> — <code>poder + infinitivo</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Perfecto, queremos el seguro completo. ¿Este coche usa gasolina o diésel?",
+          "translation": "Чудово, ми хочемо повну страховку. Ця машина на бензині чи на дизелі?",
+          "note": "Важливе уточнення перед поїздкою."
+        },
+        {
+          "speaker": "Agente",
+          "target": "Usa gasolina 95. Ahora el depósito está lleno y tienen que devolver el coche también lleno.",
+          "translation": "Вона на 95-му бензині. Зараз бак повний, і ви маєте повернути машину також із повним баком.",
+          "note": "Правило «повний-повний»: <code>el depósito está lleno</code>."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "De acuerdo. ¿Hay una gasolinera cerca de aquí y un mapa de la zona?",
+          "translation": "Добре. Чи є тут поруч заправка і карта місцевості?",
+          "note": "<code>¿Hay una gasolinera…?</code> + <code>un mapa</code> (ч. р.!)."
+        },
+        {
+          "speaker": "Agente",
+          "target": "Sí, aquí tiene un mapa. Hay una gasolinera a dos minutos. En la autopista AP-7 hay peaje, pero la carretera A-7 es gratis.",
+          "translation": "Так, ось карта. Заправка за дві хвилини. На автостраді AP-7 є платна ділянка, але дорога A-7 безкоштовна.",
+          "note": "Корисна підказка про <code>autopista</code>, <code>peaje</code> і <code>carretera</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Muchas gracias. ¿Y dónde podemos aparcar el coche en el centro de Málaga?",
+          "translation": "Дуже дякую. А де ми можемо припаркувати машину в центрі Малаги?",
+          "note": "<code>¿Dónde podemos aparcar…?</code>"
+        },
+        {
+          "speaker": "Agente",
+          "target": "Hay un aparcamiento público grande junto al puerto. ¡Disfruten de Andalucía!",
+          "translation": "Є великий громадський паркінг біля порту. Насолоджуйтеся Андалусією!",
+          "note": "<code>un aparcamiento público</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Дороги Андалусії: «Autovía» vs «Autopista»",
+        "body": "В Іспанії швидкісні дороги з індексом <code>A-</code> (<code>autovía</code>, як-от <code>A-7</code> вздовж Коста-дель-Соль) — безкоштовні, а дороги з індексом <code>AP-</code> (<code>autopista de peaje</code>, наприклад <code>AP-7</code> біля Марбельї) часто мають платні ділянки (<code>peaje</code>), зате економлять час улітку."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el coche",
+      "alquilar",
+      "el carné de conducir",
+      "el seguro",
+      "la gasolinera",
+      "la gasolina",
+      "el depósito",
+      "lleno",
+      "la autopista",
+      "el peaje",
+      "el aparcamiento",
+      "aparcar"
+    ],
+    "gaps": [
+      {
+        "prompt": "¿___ alquilar un coche pequeño para el fin de semana? (yo, poder)",
+        "solution": "Puedo",
+        "accepted": [
+          "Puedo",
+          "puedo"
+        ],
+        "hint": "У формі <code>yo</code> дієслова <code>poder</code> голосна <code>o</code> змінюється на <code>ue</code>.",
+        "explanation": "Правильна форма 1-ї особи однини: <code>Puedo alquilar…</code>"
+      },
+      {
+        "prompt": "Perdone, ¿dónde ___ aparcar cerca de la playa? (nosotros, poder)",
+        "solution": "podemos",
+        "accepted": [
+          "podemos"
+        ],
+        "hint": "У <code>nosotros</code> дієслова <code>poder</code> зміна <code>o → ue</code> НЕ відбувається.",
+        "explanation": "Для <code>nosotros</code> завжди <code>podemos</code> (без дифтонга <code>ue</code>)."
+      },
+      {
+        "prompt": "¿___ una gasolinera abierta en esta carretera? (чи є)",
+        "solution": "Hay",
+        "accepted": [
+          "Hay",
+          "hay"
+        ],
+        "hint": "Для наявності об’єкта вживаємо незмінну форму <code>hay</code>.",
+        "explanation": "<code>¿Hay una gasolinera…?</code> — «Чи є заправка…?»."
+      },
+      {
+        "prompt": "Antes de devolver el coche, necesitamos llenar el ___ de gasolina. (бак)",
+        "solution": "depósito",
+        "accepted": [
+          "depósito"
+        ],
+        "hint": "Паливний бак іспанською — <code>el depósito</code> (з наголосом на <code>ó</code>).",
+        "explanation": "Стійкий вираз: <code>llenar el depósito</code> — заправити повний бак."
+      },
+      {
+        "prompt": "En esta autopista no hay ___, es completamente gratis. (платний проїзд)",
+        "solution": "peaje",
+        "accepted": [
+          "peaje"
+        ],
+        "hint": "Плата за проїзд автострадою — <code>el peaje</code>.",
+        "explanation": "<code>sin peaje / no hay peaje</code> означає, що дорога безкоштовна."
+      },
+      {
+        "prompt": "¿Vosotros ___ conducir por la autopista hoy? (vosotros, poder)",
+        "solution": "podéis",
+        "accepted": [
+          "podéis"
+        ],
+        "hint": "Форма <code>vosotros</code> від <code>poder</code> зберігає <code>o</code> і має тильду на <code>é</code>.",
+        "explanation": "В Іспанії форма <code>vosotros</code> від <code>poder</code> — <code>podéis</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я хочу орендувати невелику машину в Малазі.",
+        "solution": "Quiero alquilar un coche pequeño en Málaga.",
+        "accepted": [
+          "Quiero alquilar un coche pequeño en Málaga.",
+          "Yo quiero alquilar un coche pequeño en Málaga."
+        ],
+        "hint": "<code>Quiero alquilar</code> + <code>un coche pequeño</code> + <code>en Málaga</code>.",
+        "explanation": "В Іспанії для авто завжди вживаємо <code>un coche</code>, а «орендувати» — <code>alquilar</code>."
+      },
+      {
+        "prompt": "Ось моє водійське посвідчення.",
+        "solution": "Aquí tiene mi carné de conducir.",
+        "accepted": [
+          "Aquí tiene mi carné de conducir.",
+          "Aquí tiene mi carnet de conducir."
+        ],
+        "hint": "<code>Aquí tiene</code> + <code>mi carné de conducir</code>.",
+        "explanation": "<code>el carné de conducir</code> — водійські права в Іспанії."
+      },
+      {
+        "prompt": "Чи є тут поруч заправка?",
+        "solution": "¿Hay una gasolinera cerca de aquí?",
+        "accepted": [
+          "¿Hay una gasolinera cerca de aquí?",
+          "¿Hay una gasolinera cerca?"
+        ],
+        "hint": "<code>¿Hay una gasolinera</code> + <code>cerca de aquí?</code>",
+        "explanation": "Для запитання про наявність об’єктів використовуємо <code>¿Hay…?</code>"
+      },
+      {
+        "prompt": "Де ми можемо припаркуватися?",
+        "solution": "¿Dónde podemos aparcar?",
+        "accepted": [
+          "¿Dónde podemos aparcar?"
+        ],
+        "hint": "<code>¿Dónde</code> + <code>podemos</code> + <code>aparcar?</code>",
+        "explanation": "<code>poder + infinitivo</code>: <code>¿Dónde podemos aparcar?</code>"
+      },
+      {
+        "prompt": "Ціна включає страховку?",
+        "solution": "¿El precio incluye el seguro?",
+        "accepted": [
+          "¿El precio incluye el seguro?",
+          "¿Incluye el seguro el precio?"
+        ],
+        "hint": "<code>¿El precio incluye</code> + <code>el seguro?</code>",
+        "explanation": "<code>el seguro</code> — страхування; важливо уточнювати при оренді авто."
+      },
+      {
+        "prompt": "Паливний бак повний.",
+        "solution": "El depósito está lleno.",
+        "accepted": [
+          "El depósito está lleno."
+        ],
+        "hint": "<code>El depósito</code> + <code>está lleno</code>.",
+        "explanation": "Стан бака (повний/порожній) передаємо через <code>estar</code>: <code>está lleno</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Граматика дороги: PODER та HAY",
+      "items": [
+        {
+          "term": "puedo, puedes, puede, podemos, podéis, pueden",
+          "meaning": "могти (poder, зміна o → ue крім nosotros/vosotros)"
+        },
+        {
+          "term": "¿Puedo alquilar un coche?",
+          "meaning": "Чи можу я орендувати авто?"
+        },
+        {
+          "term": "¿Dónde podemos aparcar?",
+          "meaning": "Де ми можемо припаркуватися?"
+        },
+        {
+          "term": "¿Hay una gasolinera cerca?",
+          "meaning": "Чи є поруч заправка?"
+        },
+        {
+          "term": "No hay peaje",
+          "meaning": "Немає платного проїзду"
+        },
+        {
+          "term": "el mapa (чоловічий рід!)",
+          "meaning": "карта (завжди el/un mapa)"
+        }
+      ]
+    },
+    {
+      "title": "Оренда авто, пальне та траси",
+      "items": [
+        {
+          "term": "alquilar un coche",
+          "meaning": "орендувати машину (Іспанія)"
+        },
+        {
+          "term": "el carné de conducir · el seguro",
+          "meaning": "водійське посвідчення · страховка"
+        },
+        {
+          "term": "la gasolinera · la gasolina",
+          "meaning": "заправка · бензин"
+        },
+        {
+          "term": "el depósito lleno",
+          "meaning": "повний бак"
+        },
+        {
+          "term": "la autopista · la carretera · el peaje",
+          "meaning": "автомагістраль · дорога · платна ділянка"
+        },
+        {
+          "term": "el aparcamiento · aparcar",
+          "meaning": "паркінг · паркуватися"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як в Іспанії найприродніше сказати «орендувати автомобіль»?",
+      "options": [
+        "facturar un coche",
+        "alquilar un coche",
+        "aparcar un coche",
+        "tardar un coche"
+      ],
+      "answer": 1,
+      "why": "<code>alquilar un coche</code> — стандартний вираз для оренди авто в Іспанії."
+    },
+    {
+      "prompt": "Оберіть правильну форму «nosotros» від дієслова «poder»:",
+      "options": [
+        "puedemos",
+        "podemos",
+        "pueden",
+        "podéis"
+      ],
+      "answer": 1,
+      "why": "У формах <code>nosotros</code> та <code>vosotros</code> зміна <code>o → ue</code> не відбувається: <code>podemos</code>, <code>podéis</code>."
+    },
+    {
+      "prompt": "Оберіть правильний артикль для слова «mapa»:",
+      "options": [
+        "la mapa",
+        "una mapa",
+        "el mapa",
+        "las mapa"
+      ],
+      "answer": 2,
+      "why": "<code>mapa</code> — іменник чоловічого роду (як і <code>el día</code>, <code>el problema</code>): завжди <code>el mapa</code>."
+    },
+    {
+      "prompt": "Що означає вираз «el depósito está lleno»?",
+      "options": [
+        "Паркінг заповнений",
+        "Автострада платна",
+        "Паливний бак повний",
+        "Страховка включена"
+      ],
+      "answer": 2,
+      "why": "<code>el depósito</code> — паливний бак, <code>lleno</code> — повний."
+    },
+    {
+      "prompt": "Яке слово на іспанському дорожньому знаку попереджає про платну ділянку траси?",
+      "options": [
+        "Aparcamiento",
+        "Gasolinera",
+        "Peaje",
+        "Seguro"
+      ],
+      "answer": 2,
+      "why": "<code>peaje</code> означає платну ділянку або пункт оплати на автомагістралі (<code>autopista</code>)."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Perdone, ¿___ un aparcamiento público cerca del centro?»",
+      "options": [
+        "está",
+        "hay",
+        "son",
+        "tiene"
+      ],
+      "answer": 1,
+      "why": "Щоб запитати про наявність невідомого/неозначеного об’єкта (<code>un aparcamiento</code>), завжди вживаємо <code>¿hay…?</code>."
+    }
+  ],
+  "mission": {
+    "title": "Оренда авто в Малазі на вихідні",
+    "prompt": "<p>Складіть короткий діалог або монолог (6–8 речень) у пункті прокату авто в Малазі:</p><ol><li><strong>Запит і документи:</strong> скажіть, що хочете <code>alquilar un coche</code> на кілька днів, і подайте <code>carné de conducir</code>.</li><li><strong>Страховка та пальне:</strong> запитайте про <code>el seguro</code>, тип пального (<code>gasolina / diésel</code>) та правило повного бака (<code>depósito lleno</code>).</li><li><strong>Дорога й паркінг:</strong> уточніть через <code>¿Hay…?</code> і <code>¿Dónde podemos…?</code>, чи є поруч <code>gasolinera</code>, чи є <code>peaje</code> на <code>autopista</code> і де можна <code>aparcar</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито форми «poder» (puedo / podemos / puede) з інфінітивом.",
+      "Коректно використано конструкцію «hay / ¿hay…?» для запитань про об’єкти на дорозі.",
+      "Задіяно щонайменше 6 слів уроку (coche, alquilar, carné de conducir, seguro, gasolinera, depósito lleno, peaje, aparcamiento).",
+      "Дотримано правильних родів іменників, зокрема чоловічого роду «el mapa» та «el coche»."
+    ]
+  }
+}

@@ -2,7 +2,7 @@
 
 **Мова / Language:** **Українська** | [English](en/backend.md)
 
-Бекенд **LangLab** реалізовано на **.NET 11 (C# 15)** як модульний моноліт у рішенні [`src/backend/LangLab.slnx`](../src/backend/LangLab.slnx) (28 проєктів: `BuildingBlocks`, 4 доменні модулі, `LangLab.Api`, 2 CLI-інструменти та 6 тестових проєктів).
+Бекенд **LangLab** реалізовано на **.NET 11 (C# 15)** як **Modular Monolith + Vertical Slice Architecture (VSA)** у рішенні [`src/backend/LangLab.slnx`](../src/backend/LangLab.slnx) (61 проєкт: `/Host/`, `/BuildingBlocks/`, 10 доменних модулів у `/Modules/`, `/Tools/` та `/Tests/`).
 
 ---
 
@@ -11,38 +11,53 @@
 ```text
 src/backend/
 ├── BuildingBlocks/
-│   ├── LangLab.BuildingBlocks.Domain          # Entity<TId>, Outcome<T>, DomainFailure, LanguageCode, SharedHelpers
-│   ├── LangLab.BuildingBlocks.Application     # IClock, ICurrentUser, IEntitlementChecker, IDataRetentionHandler, Policies
+│   ├── LangLab.BuildingBlocks.Domain          # Entity<TId>, Outcome<T>, DomainFailure (+ UpstreamErrorKind), LanguageCode
+│   ├── LangLab.BuildingBlocks.Application     # IClock, ICurrentUser, IEntitlementChecker, IEmailSender, IModuleDependencyHealthProbe
+│   ├── LangLab.BuildingBlocks.Presentation    # IEndpoint, MapModuleEndpoints(), ApiOutcomeMapper, Filters, MultipartUpload, ApiTags
+│   ├── LangLab.BuildingBlocks.Observability   # OpenTelemetry Tracing/Metrics (AddLangLabTelemetry), PrivacyLogSanitizer
 │   └── LangLab.BuildingBlocks.Infrastructure  # EF Interceptors, LangLabDbContextExtensions, Outbox, HybridCache, Clock
 ├── Modules/
-│   ├── Identity/   (Contracts, Domain, Application, Infrastructure, Tests)  # schema: identity
-│   ├── Content/    (Contracts, Domain, Application, Infrastructure, Tests)  # schema: content
-│   ├── Ai/         (Contracts, Domain, Application, Infrastructure, Tests)  # schema: ai
-│   └── Billing/    (Contracts, Domain, Application, Infrastructure, Tests)  # schema: billing
-├── LangLab.Api/                               # Composition Root, Minimal APIs (36 груп), SignalR, Middleware, Speech, Analytics
-├── LangLab.Api.Tests/                         # Інтеграційні, контрактні та TTS-кеш тести
+│   ├── Identity/      (Contracts, Domain, Application [Features/* + IEndpoint], Infrastructure, Tests)  # schema: identity
+│   ├── Notifications/ (Contracts, Domain, Application [Features/* + IEndpoint], Infrastructure, Tests)  # schema: notifications
+│   ├── Content/       (Contracts, Domain, Application [Features/{Curriculum,Learning}/* + IEndpoint], Infrastructure, Tests)  # schema: content
+│   ├── Placement/     (Contracts, Domain, Application [Features/* + IEndpoint], Infrastructure, Tests)  # schema: placement
+│   ├── Speech/        (Contracts, Domain, Application [Features/* + IEndpoint], Infrastructure, Tests)  # schema: speech
+│   ├── Community/     (Contracts, Domain, Application [Features/* + IEndpoint], Infrastructure, Tests)  # schema: community
+│   ├── Ai/            (Contracts, Domain, Application [Features/* + IEndpoint + AiTutorHub], Infrastructure, Tests)  # schema: ai
+│   ├── Knowledge/     (Contracts, Domain, Application [Features/* + IEndpoint], Infrastructure, Tests)  # schema: knowledge
+│   ├── Translation/   (Contracts, Domain, Application [Features/* + IEndpoint], Infrastructure, Tests)  # schema: translation
+│   └── Billing/       (Contracts, Domain, Application [Features/* + IEndpoint], Infrastructure, Tests)  # schema: billing
+├── LangLab.Api/                               # Тонкий Host (/Host/): Composition Root, Middleware, Cross-Module Read Aggregators (Contracts only)
+├── LangLab.Api.Tests/                         # Інтеграційні, контрактні (ApiSurfaceTests) та SQL Testcontainers тести
 └── tools/
-    ├── LangLab.Migrator/                      # Ідемпотентний раннер EF Core міграцій + початковий seed
+    ├── LangLab.Migrator/                      # Ідемпотентний раннер EF Core міграцій + початковий seed (10 схем)
+    ├── LangLab.Recovery/                      # Інструмент діагностики й відновлення консистентності даних
     └── ContentImporter/                       # CLI-імпортер курсів/модулів/уроків/вправ/лексем із JSON
-tests/architecture/LangLab.ArchitectureTests/  # NetArchTest-правила чистоти шарів та 4-модульної ізоляції
+tests/architecture/LangLab.ArchitectureTests/  # NetArchTest + Roslyn правила Modular Monolith, VSA, ізоляції Host та схем EF
 ```
 
 ---
 
-## 2. Чотири доменні модулі та їх відповідальність
+## 2. Десять доменних модулів та їх відповідальність
 
 | Модуль | SQL-схема / DbContext | Ключові сутності | Міжмодульні контракти (`*.Contracts`) |
 |---|---|---|---|
-| **Identity** | `identity` / `IdentityDbContext` | `User`, `UserProfile`, `UserLanguageProfile`, `Role`, `RoleAssignment`, `RefreshSession`, `SecurityToken`, `ExternalLogin`, `MfaCredential`, `MfaRecoveryCode`, `MfaLoginChallenge`, `OidcAuthState`, `UserConsent`, `DataRequest`, `AuditEntry`, `ReminderPreference`, `ReminderDelivery`, `PushSubscription`, `SystemSetting`, `FeatureFlag`, `SystemJobRun`, `OutboxMessage` | `IUserLearningContextReader`, `IUserBillingPlanSync`, `AuthorizationPolicies`, `IdentityRoles` |
-| **Content** | `content` / `ContentDbContext` | `Language`, `Course` (вкл. `Program`), `Module`, `Lesson` (`ContentJson` v2 + `IsDemoPreview`), `Exercise`, `ExerciseSession`, `ExerciseAttempt`, `UserMistake`, `CourseEnrollment`, `LessonProgress`, `LearningActivity`, `UserStreak`, `Achievement`, `Lexeme`, `UserWord`, `WordReviewState` (FSRS-5), `GrammarTopic`, `PlacementResult`, `MediaAsset`, `ContentCategory`, `ContentTag`, `ContentIssueReport`, `Team`, `TeamMember`, `LeaderboardEntry`, `SpeechAudioAsset` | `ILanguageRegistryReader`, `IPublishedLessonCatalogReader`, `IPrivatePracticeSessionLauncher`, `ISpeechAudioCacheStore` |
-| **Ai** | `ai` / `AiDbContext` | `AgentVersion`, `AiQuota`, `UsageReservation`, `AiExecutionLog`, `AiSafetyReport`, `TranslationHistory`, `AiConversation`, `AiMessage`, `ExerciseGenerationJob`, `RoleplaySession`, `RoleplayMessage`, `WritingReview`, `StudyPlan`, `StudyPlanItem`, `SpeechAttempt`, `KnowledgeChunk` (RAG) | `AiAgentKeys`, DTO для перекладу/тьютора/генератора/рольових ігор/письма/плану/вимови |
-| **Billing** | `billing` / `BillingDbContext` | `BillingPlan`, `BillingCustomer`, `Subscription`, `Invoice` (SQL sequence `LL-YYYY-NNNNNN`), `WithdrawalConsent`, `BillingWebhookEvent` | Спільні коди планів `PlanCodes` (`free`, `pro`, `team`), синхронізація плану через `IUserBillingPlanSync` |
+| **Identity** | `identity` / `IdentityDbContext` | `User`, `UserProfile`, `UserLanguageProfile`, `Role`, `RoleAssignment`, `RefreshSession`, `SecurityToken`, `ExternalLogin`, `MfaCredential`, `MfaRecoveryCode`, `MfaLoginChallenge`, `OidcAuthState`, `UserConsent`, `DataRequest`, `AuditEntry`, `SystemSetting`, `FeatureFlag`, `SystemJobRun`, `OutboxMessage` | `IUserLearningContextReader`, `IUserBillingPlanSync`, `ICommunityProfileReader`, `INotificationRecipientReader`, `AuthorizationPolicies`, `IdentityRoles` |
+| **Notifications** | `notifications` / `NotificationsDbContext` | `ReminderPreference`, `ReminderDelivery`, `PushSubscription`, `OutboxMessage`, `ProcessedMessage`, `DeletionReceipt` | Споживає `INotificationRecipientReader` (`Identity.Contracts`) та `IEmailSender` (`BuildingBlocks.Application`) |
+| **Content** | `content` / `ContentDbContext` | `Language`, `Course`, `Module`, `Lesson` (`ContentJson` v2 + `IsDemoPreview`), `Exercise`, `ExerciseSession`, `ExerciseAttempt`, `UserMistake`, `CourseEnrollment`, `LessonProgress`, `LearningActivity`, `UserStreak`, `Achievement`, `Lexeme`, `UserWord`, `WordReviewState` (FSRS-5), `GrammarTopic`, `MediaAsset`, `ContentCategory`, `ContentTag`, `ContentIssueReport` | `ILanguageRegistryReader`, `IPublishedLessonCatalogReader`, `ISpeechSourceCatalogReader`, `ILearningMetricsReader`, `IPrivatePracticeSessionLauncher`, `ICatalogStatistics` |
+| **Placement** | `placement` / `PlacementDbContext` | `PlacementAttempt`, `PlacementAnswer`, `OutboxMessage`, `ProcessedMessage`, `DeletionReceipt` | `IPlacementAssessor`, `PlacementFeedback` |
+| **Speech** | `speech` / `SpeechDbContext` | `SpeechAudioAsset`, `SpeechGeneration`, `OutboxMessage`, `ProcessedMessage`, `DeletionReceipt` | `ISpeechSynthesizer`, `SpeechPlaybackUrl`, `SynthesizeSpeechRequest`, `SpeechPrewarmResultDto` |
+| **Community** | `community` / `CommunityDbContext` | `Team`, `TeamMember`, `TeamInvitation`, `TeamCourseAssignment`, `LeaderboardOptIn`, `GroupChallenge`, `OutboxMessage`, `ProcessedMessage`, `DeletionReceipt` | Споживає `ICommunityProfileReader` (`Identity.Contracts`) та `ILearningMetricsReader` (`Content.Contracts`) |
+| **Ai** | `ai` / `AiDbContext` | `AgentVersion`, `AiQuota`, `UsageReservation`, `AiExecutionLog`, `AiSafetyReport`, `AiConversation`, `AiMessage`, `GenerationJob`, `GeneratedExercise`, `RoleplaySession`, `WritingReview`, `StudyPlan`, `StudyPlanItem`, `SpeechAttempt`, `AgentWorkflowRun` | `IAiTranslatorAgent`, `IAiContentModerator`, `AiChatStatus`, `AiEmbeddingSettings`, `IAiAnalyticsReader`, `IAiExerciseGrader`, `IAiCourseArchitect` |
+| **Knowledge** | `knowledge` / `KnowledgeDbContext` | `KnowledgeChunk`, `OutboxMessage`, `ProcessedMessage`, `DeletionReceipt` | `IKnowledgeRetriever`, `IKnowledgeIndexSynchronizer`, `IKnowledgeStatsReader` |
+| **Translation** | `translation` / `TranslationDbContext` | `TranslationEntry`, `TranslationAttempt`, `TranslationAdmissionState`, `TranslationProviderSettings`, `PendingGeneration`, `OutboxMessage`, `ProcessedMessage`, `DeletionReceipt` | `IContextualTranslator`, `ITranslationOperations`, `ITranslationUsageReader` |
+| **Billing** | `billing` / `BillingDbContext` | `BillingPlan`, `BillingCustomer`, `Subscription`, `Invoice` (SQL sequence `LL-YYYY-NNNNNN`), `WithdrawalConsent`, `BillingWebhookEvent` | Спільні коди планів `PlanCodes` (`free`, `pro`, `ultra`, `team`), синхронізація плану через `IUserBillingPlanSync` |
 
 ---
 
 ## 3. Спільна інфраструктура та EF Core інтерсептори
 
-Усі 4 `DbContext` реєструються через єдине розширення [`LangLabDbContextExtensions`](../src/backend/BuildingBlocks/LangLab.BuildingBlocks.Infrastructure/Persistence/LangLabDbContextExtensions.cs):
+Усі 10 `DbContext` реєструються через єдине розширення [`LangLabDbContextExtensions`](../src/backend/BuildingBlocks/LangLab.BuildingBlocks.Infrastructure/Persistence/LangLabDbContextExtensions.cs):
 
 ```csharp
 var connectionString = LangLabDbContextExtensions.ResolveConnectionString(configuration);
@@ -111,7 +126,7 @@ sequenceDiagram
     participant Client as Angular SPA
     participant Api as AiEndpoints / AiTutorHub
     participant Runner as AgentRunner
-    participant Repo as EfAiRepository
+    participant Repo as AiRepository
     participant LLM as AgentFrameworkChatProvider / MockLlmProvider
 
     Client->>Api: Запит та його ідентифікатор
@@ -145,7 +160,7 @@ flowchart LR
     Req["POST /api/speech/synthesize\n(text, language, voice)"]
     Hash["SHA-256(locale | voice | cleanedText)"]
     L1{"L1: HybridCache\n(RAM, 24h)"}
-    L2{"L2: SQL Server\ncontent.SpeechAudioAssets"}
+    L2{"L2: SQL Server\nspeech.SpeechAudioAssets"}
     L3["L3: TTS Provider\nPiper (Dev) / Azure Speech (Prod)\nXML-escaped SSML"]
     Save["Зберегти у L2 + L1\n(порожній [] НЕ кешується!)"]
     Resp["audio/mpeg (MP3)"]

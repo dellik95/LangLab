@@ -27,7 +27,18 @@ public sealed record ConflictFailure(string Code, string Message);
 public sealed record UnauthorizedFailure(string Code, string Message);
 public sealed record ForbiddenFailure(string Code, string Message);
 public sealed record TooManyRequestsFailure(string Code, string Message, int RetryAfterSeconds);
-public sealed record UnexpectedFailure(string Code, string Message);
+public enum UpstreamErrorKind
+{
+    Internal = 0,
+    BadGateway = 1,
+    ServiceUnavailable = 2,
+    GatewayTimeout = 3
+}
+
+public sealed record UnexpectedFailure(
+    string Code,
+    string Message,
+    UpstreamErrorKind Kind = UpstreamErrorKind.Internal);
 
 public union DomainFailure(
     ValidationFailure,

@@ -1,0 +1,645 @@
+{
+  "place": "Alicante, España",
+  "heroImage": "/images/cities/alicante.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 60,
+  "objectives": [
+    "Describe symptoms and how long they have lasted using <code>llevar + time + con + symptom</code> (<code>Llevo tres días con fiebre y tos</code>).",
+    "Confidently use <code>me duele + al + infinitive</code> (<code>Me duele al tragar</code>), <code>estar mareado/a</code>, and <code>tener alergia a…</code> during a medical consultation.",
+    "Understand Spanish medical advice, dosages, and prescriptions (<code>receta médica</code>, <code>antibiótico</code>, <code>jarabe</code>, <code>tomar una pastilla cada ocho horas</code>, <code>guardar reposo</code>).",
+    "Navigate Spain's public health system: booking an appointment (<code>pedir cita previa</code>) at a <code>centro de salud</code> with your <code>tarjeta sanitaria</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Describing Symptoms & Duration: LLEVAR + Time + CON & AL + Infinitive",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-doctor-pharmacy.webp",
+        "caption": "At a Spanish centro de salud and pharmacy: symptoms, prescriptions, and medical advice.",
+        "altText": "Spanish health clinic and pharmacy medical consultation"
+      },
+      "notes": [
+        "To tell a doctor how long a symptom has lasted up to now, Spanish uses one crisp formula: <mark>llevar (Present Tense) + duration + con + symptom</mark>. For example: <code>Llevo tres días con fiebre</code> ('I've had a fever for three days'), <code>Llevo una semana con tos y dolor de garganta</code> ('I've had a cough and sore throat for a week'). Notice that Spanish uses the <strong>Present Tense</strong> (<code>llevo</code>), not the past!",
+        "To explain what action triggers pain, use <code>al + infinitive</code> ('when doing / upon doing'): <code>Me duele la garganta al tragar</code> ('My throat hurts when I swallow'), <code>Me duele la espalda al levantarme</code> ('My back hurts when I get up'). The contraction <code>a + el = al</code> before an infinitive is mandatory!",
+        "Keep your symptom verbs sharp: <code>tener</code> pairs with nouns (<code>tengo fiebre / tos / escalofríos / alergia a la penicilina</code>), <code>estar</code> pairs with state adjectives that agree in gender (<code>estoy mareado / mareada</code> — 'I'm dizzy', <code>estoy resfriado / resfriada</code> — 'I have a cold'), and <code>doler</code> agrees with the body part (<code>me duele el oído</code> / <code>me duelen las piernas</code>).",
+        "For medication schedules, use <code>cada</code> ('every') + interval, and for the total course length, use <code>durante</code> ('for'): <code>Tome una pastilla cada ocho horas durante siete días</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Pattern",
+            "Spanish Example (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "llevar + time + con + symptom",
+              "Llevo tres días con fiebre y tos.",
+              "I've had a fever and a cough for three days."
+            ],
+            [
+              "me duele / duelen + al + inf.",
+              "Me duele mucho la garganta al tragar.",
+              "My throat really hurts when I swallow."
+            ],
+            [
+              "estar + adjective (-o/-a)",
+              "Hoy estoy mareado y muy cansado.",
+              "Today I feel dizzy and very tired."
+            ],
+            [
+              "tener alergia a + noun",
+              "Tengo alergia al polen y a la penicilina.",
+              "I am allergic to pollen and penicillin."
+            ],
+            [
+              "tomar + medicine + cada + interval",
+              "Tome una pastilla cada ocho horas.",
+              "Take one tablet every eight hours."
+            ],
+            [
+              "guardar reposo / beber líquidos",
+              "Debe guardar reposo durante dos días.",
+              "You should rest for two days."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Doctora, llevo cuatro días con dolor de garganta y desde ayer tengo treinta y ocho de fiebre.",
+          "Doctor, I've had a sore throat for four days and since yesterday I've had a 38°C fever.",
+          "",
+          "/dokˈtoɾa ˈʎeβo ˈkwatɾo ˈðias kon doˈloɾ ðe ɣaɾˈɣanta i ˈdezðe aˈʝeɾ ˈteŋɡo ˈtɾejnta i ˈotʃo ðe ˈfjeβɾe/"
+        ],
+        [
+          "Me duele el pecho al toser y por las mañanas estoy un poco mareada.",
+          "My chest hurts when I cough and in the mornings I feel a bit dizzy.",
+          "",
+          "/me ˈðwele el ˈpetʃo al toˈseɾ i poɾ las maˈɲanas esˈtoj um ˈpoko maɾeˈaða/"
+        ],
+        [
+          "Tome este jarabe cada ocho horas después de comer y guarde reposo el fin de semana.",
+          "Take this syrup every eight hours after meals and get some rest over the weekend.",
+          "",
+          "/ˈtome ˈeste xaˈɾaβe ˈkaða ˈotʃo ˈoɾas desˈpwes de koˈmeɾ i ˈɣwaɾðe reˈposo el ˈfin de seˈmana/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Watch Out for the False Friend 'constipado'!",
+        "body": "In Spain, <code>estar constipado / constipada</code> means <strong>'to have a head cold / stuffy nose'</strong> (synonym of <code>estar resfriado</code>), NOT 'constipated' (which is <code>estar estreñido</code>). If a doctor in Alicante tells you <code>Solo está un poco constipado</code>, relax—it's just a common cold!"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Spain's Centro de Salud & Pharmacy: How It Works in Real Life",
+      "notes": [
+        "Public healthcare in Spain is anchored by neighbourhood primary-care clinics called <code>centro de salud</code> (or <code>ambulatorio</code>). To see your GP (<code>médico de cabecera</code>), you book ahead (<code>pedir cita previa</code> — online via the regional health app or by phone) and bring your health card — <code>la tarjeta sanitaria</code> (or European <code>TSE</code> card / private <code>seguro médico</code>).",
+        "For emergencies, go straight to <code>Urgencias</code> (A&E / ER at a hospital or 24-hour health centre). Remember the pan-European emergency number across Spain: <strong>112</strong>.",
+        "At a Spanish pharmacy (<code>farmacia</code>, easy to spot by its glowing green cross), over-the-counter remedies (<code>paracetamol</code>, <code>ibuprofeno</code>, <code>jarabe para la tos</code>) are available directly, whereas stronger medicines—especially <code>antibióticos</code>—strictly require a <strong><code>receta médica</code></strong> (in Spain, usually a <code>receta electrónica</code> loaded straight onto your <code>tarjeta sanitaria</code>).",
+        "Spanish doctors commonly give advice with polite <code>usted</code> imperatives (<code>Tome</code>, <code>Descanse</code>, <code>Beba</code>) or obligation/recommendation structures: <code>Tiene que + inf.</code>, <code>Debe + inf.</code>, <code>Le recomiendo + inf.</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Stage of Visit",
+            "Key Spanish Phrases (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Booking an appointment",
+              "Quería pedir cita previa con mi médico de cabecera.",
+              "I'd like to book an appointment with my GP."
+            ],
+            [
+              "Reception desk",
+              "Aquí tiene mi tarjeta sanitaria y el NIE.",
+              "Here is my health card and my NIE number."
+            ],
+            [
+              "Reporting symptoms",
+              "Llevo dos días con fiebre y no puedo dormir bien.",
+              "I've had a fever for two days and can't sleep well."
+            ],
+            [
+              "Allergies check",
+              "¿Es usted alérgico a algún medicamento?",
+              "Are you allergic to any medication?"
+            ],
+            [
+              "At the pharmacy",
+              "Vengo a recoger un antibiótico con receta médica.",
+              "I'm here to pick up an antibiotic on prescription."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En España no te venden antibióticos en la farmacia sin receta médica.",
+          "In Spain they won't sell you antibiotics at the pharmacy without a doctor's prescription.",
+          "",
+          "/en esˈpaɲa no te ˈβenden antiˈβjotikos en la faɾˈmaθja sin reˈθeta ˈmeðika/"
+        ],
+        [
+          "Si empeora la fiebre esta noche, vaya directamente a Urgencias con su tarjeta sanitaria.",
+          "If the fever gets worse tonight, go straight to A&E / Emergency with your health card.",
+          "",
+          "/si empeˈoɾa la ˈfjeβɾe ˈesta ˈnotʃe ˈβaʝa ðiɾektaˈmente a uɾˈxenθjas kon su taɾˈxeta saniˈtaɾja/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "24-Hour 'Farmacias de Guardia'",
+        "body": "Regular Spanish pharmacies follow local shop hours and often close at midday (14:00–17:00), but every district always has a rotating 24-hour duty pharmacy — a <code>farmacia de guardia</code>. Its address is always posted on the front door of every closed pharmacy."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Medical Words for Doctor & Pharmacy",
+      "notes": [
+        "These 15 essential words will help you handle a visit to a Spanish <code>centro de salud</code> and pick up medication at a <code>farmacia</code> calmly and accurately.",
+        "Note the stress in <code>antibiótico</code>, <code>médica</code>, <code>síntoma</code>—and remember that <code>el síntoma</code> is masculine despite ending in <code>-a</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el centro de salud",
+              "local health centre / clinic",
+              "noun (m.)",
+              "/ˈθentɾo ðe saˈluð/",
+              "Tengo cita a las diez en el centro de salud."
+            ],
+            [
+              "la tarjeta sanitaria",
+              "public health card",
+              "noun (f.)",
+              "/taɾˈxeta saniˈtaɾja/",
+              "Traiga siempre su tarjeta sanitaria."
+            ],
+            [
+              "la cita previa",
+              "advance appointment",
+              "noun (f.)",
+              "/ˈθita ˈpɾeβja/",
+              "Para ir al médico hay que pedir cita previa."
+            ],
+            [
+              "la fiebre",
+              "fever, temperature",
+              "noun (f.)",
+              "/ˈfjeβɾe/",
+              "Llevo dos días con treinta y ocho de fiebre."
+            ],
+            [
+              "la tos",
+              "cough",
+              "noun (f.)",
+              "/ˈtos/",
+              "Tengo tos seca desde el martes."
+            ],
+            [
+              "el dolor de garganta",
+              "sore throat",
+              "noun (m.)",
+              "/doˈloɾ ðe ɣaɾˈɣanta/",
+              "Me duele la garganta al tragar."
+            ],
+            [
+              "tragar",
+              "to swallow",
+              "verb",
+              "/tɾaˈɣaɾ/",
+              "Casi no puedo tragar por la infección."
+            ],
+            [
+              "mareado / -a",
+              "dizzy, light-headed",
+              "adjective",
+              "/maɾeˈaðo/",
+              "Me siento un poco mareada hoy."
+            ],
+            [
+              "la alergia (a)",
+              "allergy (to)",
+              "noun (f.)",
+              "/aˈleɾxja/",
+              "Tengo alergia a los frutos secos."
+            ],
+            [
+              "la receta médica",
+              "medical prescription",
+              "noun (f.)",
+              "/reˈθeta ˈmeðika/",
+              "El médico me ha dado una receta médica."
+            ],
+            [
+              "el antibiótico",
+              "antibiotic",
+              "noun (m.)",
+              "/antiˈβjotiko/",
+              "Debo tomar este antibiótico siete días."
+            ],
+            [
+              "el jarabe",
+              "cough syrup / liquid medicine",
+              "noun (m.)",
+              "/xaˈɾaβe/",
+              "Este jarabe calma muy bien la tos."
+            ],
+            [
+              "la pastilla",
+              "pill, tablet",
+              "noun (f.)",
+              "/pasˈtiʎa/",
+              "Toma una pastilla cada ocho horas."
+            ],
+            [
+              "guardar reposo",
+              "to rest / stay on bed rest",
+              "phrase",
+              "/ɡwaɾˈðaɾ reˈposo/",
+              "El doctor me dijo que guardara reposo."
+            ],
+            [
+              "el síntoma",
+              "symptom",
+              "noun (m.)",
+              "/ˈsintoma/",
+              "¿Desde cuándo tienes estos síntomas?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Greek '-ma' Nouns Are Masculine!",
+        "body": "Just like <code>el problema</code> and <code>el tema</code>, <code>el síntoma</code> is <strong>masculine</strong>: <code>un síntoma leve</code>, <code>estos síntomas</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Visiting a Centro de Salud in Alicante",
+      "notes": [
+        "Iryna has a scheduled appointment (<code>cita previa</code>) with her GP in Alicante. Notice how she describes symptom duration (<code>Llevo tres días con…</code>), uses <code>al tragar</code>, answers the allergy check, and receives an electronic prescription."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Doctora",
+          "target": "Buenos días, Iryna, pase y siéntese. ¿Qué le ocurre?",
+          "translation": "Good morning, Iryna, come in and have a seat. What seems to be the matter?",
+          "note": "Standard doctor opening: <code>¿Qué le ocurre?</code> or <code>¿Qué le pasa?</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Buenos días, doctora. Llevo tres días con fiebre, tos y un dolor de garganta muy fuerte.",
+          "translation": "Good morning, doctor. I've had a fever, a cough, and a very bad sore throat for three days.",
+          "note": "<code>Llevo + three days + con + symptoms</code> in Present Tense."
+        },
+        {
+          "speaker": "Doctora",
+          "target": "¿Qué temperatura ha tenido? ¿Le duele al tragar?",
+          "translation": "What temperature have you had? Does it hurt when you swallow?",
+          "note": "<code>al tragar</code> = when swallowing."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Anoche tuve treinta y ocho con cinco. Sí, me duele bastante al tragar y esta mañana estoy un poco mareada.",
+          "translation": "Last night I had 38.5°C. Yes, it hurts quite a lot when I swallow, and this morning I feel a bit dizzy.",
+          "note": "Decimals for temperature in Spain: <code>treinta y ocho con cinco</code> (38.5°C)."
+        },
+        {
+          "speaker": "Doctora",
+          "target": "A ver, abra la boca y diga «aaa»… Vale, tiene las anginas muy inflamadas. ¿Tiene alergia a algún medicamento?",
+          "translation": "Let's see, open your mouth and say 'ahhh'… Right, your tonsils are very inflamed. Are you allergic to any medication?",
+          "note": "<code>las anginas</code> is Spain's everyday word for tonsillitis / inflamed tonsils."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "No, a medicamentos no, solo tengo alergia al polen en primavera.",
+          "translation": "No, not to medications, I'm only allergic to pollen in spring.",
+          "note": "<code>tener alergia a + el = al polen</code>."
+        },
+        {
+          "speaker": "Doctora",
+          "target": "Perfecto. Le pongo en su tarjeta sanitaria la receta médica de un antibiótico y un jarabe para la tos.",
+          "translation": "Perfect. I'm loading a prescription for an antibiotic and a cough syrup onto your health card.",
+          "note": "Electronic prescriptions go straight onto your <code>tarjeta sanitaria</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¿Cómo debo tomar las pastillas?",
+          "translation": "How should I take the tablets?",
+          "note": "Confirming the dosage before heading to the pharmacy."
+        },
+        {
+          "speaker": "Doctora",
+          "target": "Tome una pastilla cada ocho horas durante siete días, sin saltarse ninguna. Además, guarde reposo dos o tres días y beba mucha agua.",
+          "translation": "Take one tablet every eight hours for seven days, without skipping any. Also, rest for two or three days and drink plenty of water.",
+          "note": "<code>cada ocho horas durante siete días</code> + <code>guarde reposo</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Muchas gracias, doctora. Ahora mismo voy a la farmacia de al lado.",
+          "translation": "Thank you very much, doctor. I'll go to the pharmacy next door right now.",
+          "note": "Natural closing line at the clinic."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Healthcare on the Costa Blanca (Alicante)",
+        "body": "In Alicante and across the Valencian Community, patients with a <code>tarjeta sanitaria</code> can book their <code>centro de salud</code> appointment in seconds via the regional <code>GVA+Salut</code> app—and over 300 sunny days a year by the Mediterranean definitely help recovery!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "llevo tres días con…",
+      "la fiebre",
+      "la tos",
+      "el dolor de garganta",
+      "al tragar",
+      "mareado / mareada",
+      "tener alergia a",
+      "la receta médica",
+      "el antibiótico",
+      "el jarabe",
+      "guardar reposo",
+      "la tarjeta sanitaria"
+    ],
+    "gaps": [
+      {
+        "prompt": "___ tres días con fiebre y dolor de cabeza. (llevar, yo)",
+        "solution": "Llevo",
+        "accepted": [
+          "Llevo"
+        ],
+        "hint": "1st-person singular Present Tense of <code>llevar</code>.",
+        "explanation": "Ongoing symptoms use <code>Llevo + duration + con</code> in Present Tense."
+      },
+      {
+        "prompt": "Me duele mucho la garganta ___ tragar. (a + el)",
+        "solution": "al",
+        "accepted": [
+          "al"
+        ],
+        "hint": "Contraction of <code>a + el</code> before an infinitive ('when swallowing').",
+        "explanation": "'When doing X' is always <code>al + infinitive</code>: <code>al tragar</code>."
+      },
+      {
+        "prompt": "Tiene que tomar una pastilla ___ ocho horas durante cinco días.",
+        "solution": "cada",
+        "accepted": [
+          "cada"
+        ],
+        "hint": "Word meaning 'every' for dosage intervals.",
+        "explanation": "Dosage intervals use <code>cada</code>: <code>cada ocho horas</code>."
+      },
+      {
+        "prompt": "Elena no ha desayunado y ahora está un poco ___. (mareado, fem.)",
+        "solution": "mareada",
+        "accepted": [
+          "mareada"
+        ],
+        "hint": "Adjective must agree in feminine gender with <code>Elena</code>.",
+        "explanation": "Feminine form of <code>mareado</code> is <code>mareada</code>."
+      },
+      {
+        "prompt": "Para comprar antibióticos en España necesitas una ___. (doctor's prescription)",
+        "solution": "receta médica",
+        "accepted": [
+          "receta médica",
+          "receta"
+        ],
+        "hint": "Two-word Spanish term for 'medical prescription'.",
+        "explanation": "Antibiotics in Spain strictly require a <code>receta médica</code>."
+      },
+      {
+        "prompt": "Antes de ir al centro de salud, tienes que pedir ___ por Internet. (advance appointment)",
+        "solution": "cita previa",
+        "accepted": [
+          "cita previa"
+        ],
+        "hint": "Fixed two-word phrase for 'advance appointment'.",
+        "explanation": "Booking a doctor's visit in Spain is <code>pedir cita previa</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I have had a fever and a sore throat for three days.",
+        "solution": "Llevo tres días con fiebre y dolor de garganta.",
+        "accepted": [
+          "Llevo tres días con fiebre y dolor de garganta."
+        ],
+        "hint": "Pattern <code>Llevo tres días con…</code> in Present Tense.",
+        "explanation": "<code>Llevo tres días con fiebre y dolor de garganta.</code>"
+      },
+      {
+        "prompt": "My throat hurts a lot when I swallow.",
+        "solution": "Me duele mucho la garganta al tragar.",
+        "accepted": [
+          "Me duele mucho la garganta al tragar."
+        ],
+        "hint": "<code>Me duele mucho la garganta</code> + <code>al tragar</code>.",
+        "explanation": "<code>Me duele mucho la garganta al tragar.</code>"
+      },
+      {
+        "prompt": "I am allergic to penicillin and pollen.",
+        "solution": "Tengo alergia a la penicilina y al polen.",
+        "accepted": [
+          "Tengo alergia a la penicilina y al polen."
+        ],
+        "hint": "<code>tener alergia a</code> (+ <code>al</code> before <code>polen</code>).",
+        "explanation": "<code>Tengo alergia a la penicilina y al polen.</code>"
+      },
+      {
+        "prompt": "You have to take one tablet every eight hours for five days.",
+        "solution": "Tiene que tomar una pastilla cada ocho horas durante cinco días.",
+        "accepted": [
+          "Tiene que tomar una pastilla cada ocho horas durante cinco días.",
+          "Tienes que tomar una pastilla cada ocho horas durante cinco días."
+        ],
+        "hint": "<code>Tiene que tomar</code> + <code>cada ocho horas</code> + <code>durante cinco días</code>.",
+        "explanation": "<code>Tiene que tomar una pastilla cada ocho horas durante cinco días.</code>"
+      },
+      {
+        "prompt": "The doctor has recommended that I rest and drink plenty of water.",
+        "solution": "El médico me ha recomendado guardar reposo y beber mucha agua.",
+        "accepted": [
+          "El médico me ha recomendado guardar reposo y beber mucha agua.",
+          "El doctor me ha recomendado guardar reposo y beber mucha agua."
+        ],
+        "hint": "<code>me ha recomendado</code> + <code>guardar reposo y beber mucha agua</code>.",
+        "explanation": "<code>El médico me ha recomendado guardar reposo y beber mucha agua.</code>"
+      },
+      {
+        "prompt": "I need to book an appointment at the health centre.",
+        "solution": "Necesito pedir cita previa en el centro de salud.",
+        "accepted": [
+          "Necesito pedir cita previa en el centro de salud."
+        ],
+        "hint": "<code>pedir cita previa</code> + <code>en el centro de salud</code>.",
+        "explanation": "<code>Necesito pedir cita previa en el centro de salud.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Symptoms & Duration",
+      "items": [
+        {
+          "term": "Llevo + time + con fiebre / tos / dolor de garganta",
+          "meaning": "I've had a fever / cough / sore throat for…"
+        },
+        {
+          "term": "Me duele al tragar / al toser",
+          "meaning": "It hurts when I swallow / when I cough"
+        },
+        {
+          "term": "Estoy mareado / mareada",
+          "meaning": "I feel dizzy / light-headed"
+        },
+        {
+          "term": "Estoy constipado / resfriado",
+          "meaning": "I have a cold (watch out: NOT constipated!)"
+        },
+        {
+          "term": "Tengo alergia a + noun",
+          "meaning": "I'm allergic to…"
+        },
+        {
+          "term": "el síntoma (m.)",
+          "meaning": "symptom (masculine despite ending in -a!)"
+        }
+      ]
+    },
+    {
+      "title": "At the Clinic & Pharmacy",
+      "items": [
+        {
+          "term": "el centro de salud · Urgencias",
+          "meaning": "local health centre · Emergency / A&E"
+        },
+        {
+          "term": "pedir cita previa · la tarjeta sanitaria",
+          "meaning": "to book an appointment · health card"
+        },
+        {
+          "term": "la receta médica (electrónica)",
+          "meaning": "medical prescription (electronic)"
+        },
+        {
+          "term": "el antibiótico · el jarabe · la pastilla",
+          "meaning": "antibiotic · syrup · tablet / pill"
+        },
+        {
+          "term": "tomar una pastilla cada ocho horas",
+          "meaning": "to take one pill every 8 hours"
+        },
+        {
+          "term": "guardar reposo · farmacia de guardia",
+          "meaning": "to get bed rest · 24-hour duty pharmacy"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "How do you naturally tell a doctor 'I have had a cough for four days'?",
+      "options": [
+        "He llevado cuatro días con tos.",
+        "Llevo cuatro días con tos.",
+        "Estoy cuatro días con tos.",
+        "Hago cuatro días con tos."
+      ],
+      "answer": 1,
+      "why": "Ongoing symptom duration uses <code>llevar</code> in Present Tense: <code>Llevo cuatro días con tos.</code>"
+    },
+    {
+      "prompt": "Fill in the blank: 'Me duele mucho la garganta ___ tragar.'",
+      "options": [
+        "al",
+        "en",
+        "por",
+        "del"
+      ],
+      "answer": 0,
+      "why": "'When doing something' is expressed by <code>al + infinitive</code>: <code>al tragar</code>."
+    },
+    {
+      "prompt": "What does a Spanish doctor mean by 'No es grave, solo está constipado'?",
+      "options": [
+        "You have food poisoning.",
+        "You have high blood pressure.",
+        "Nothing serious—you just have a head cold.",
+        "You need urgent surgery."
+      ],
+      "answer": 2,
+      "why": "In Spain, <code>estar constipado</code> means 'to have a cold'—a classic false friend for English speakers!"
+    },
+    {
+      "prompt": "Which document is mandatory at a Spanish pharmacy to buy an antibiotic?",
+      "options": [
+        "el contrato de alquiler",
+        "el billete sencillo",
+        "la hoja de reclamaciones",
+        "la receta médica"
+      ],
+      "answer": 3,
+      "why": "Antibiotics in Spain require a doctor's prescription — <code>la receta médica</code>."
+    },
+    {
+      "prompt": "Choose the sentence with ZERO grammatical errors:",
+      "options": [
+        "Tengo una síntoma rara y soy mareada.",
+        "Tengo un síntoma raro y estoy mareada.",
+        "Tengo una síntoma raro y estoy mareado (about a woman).",
+        "Llevo ayer con fiebre y tengo mareada."
+      ],
+      "answer": 1,
+      "why": "<code>síntoma</code> is masculine (<code>un síntoma raro</code>), and temporary dizziness takes <code>estar</code> (<code>estoy mareada</code>)."
+    },
+    {
+      "prompt": "What does the doctor advise with 'Debe guardar reposo y tomar una pastilla cada ocho horas'?",
+      "options": [
+        "You should rest and take one pill every eight hours.",
+        "You should walk more and take eight pills a day.",
+        "You should get lab tests in eight hours.",
+        "You should refrigerate the pills for eight hours."
+      ],
+      "answer": 0,
+      "why": "<code>guardar reposo</code> = rest; <code>tomar una pastilla cada ocho horas</code> = take one tablet every 8 hours."
+    }
+  ],
+  "mission": {
+    "title": "A Doctor's Visit at an Alicante Centro de Salud",
+    "prompt": "<p>Write a short consultation report or roleplay monologue (7–9 sentences) about visiting a doctor in Spain, then read it aloud:</p><ol><li><strong>Symptoms & duration (3–4 sentences):</strong> describe at least 3 symptoms (<code>fiebre, tos, dolor de garganta</code>) using <code>Llevo … días con…</code>, <code>me duele al + infinitive</code>, and <code>estoy mareado/a</code>.</li><li><strong>Allergies & clinic basics (1–2 sentences):</strong> state whether you have any allergies (<code>Tengo / No tengo alergia a…</code>) and mention <code>tarjeta sanitaria</code> or <code>cita previa</code>.</li><li><strong>Doctor's advice (3 sentences):</strong> explain the prescription using <code>receta médica</code>, <code>jarabe / pastilla / antibiótico</code>, <code>cada … horas</code>, and <code>guardar reposo</code>.</li></ol>",
+    "criteria": [
+      "Correctly uses 'llevar + time + con + symptom' in Present Tense and 'al + infinitive'.",
+      "Accurately distinguishes 'tener' (fiebre, tos, alergia), 'estar' (mareado/a), and 'doler'.",
+      "Includes Spanish healthcare essentials (centro de salud, cita previa, tarjeta sanitaria, receta médica).",
+      "Clearly states dosage with 'cada … horas' and recovery advice with 'guardar reposo'."
+    ]
+  }
+}

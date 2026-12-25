@@ -1,0 +1,645 @@
+{
+  "place": "Alicante, España",
+  "heroImage": "/images/cities/alicante.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 60,
+  "objectives": [
+    "Точно описувати симптоми й тривалість нездужання через конструкцію <code>llevar + час + con + симптом</code> (<code>Llevo tres días con fiebre y tos</code>).",
+    "Упевнено поєднувати <code>me duele + al + infinitivo</code> (<code>Me duele al tragar</code>), <code>estar mareado/a</code> і <code>tener alergia a…</code> на прийомі в лікаря.",
+    "Розуміти рекомендації та дозування в іспанських рецептах (<code>receta médica</code>, <code>antibiótico</code>, <code>jarabe</code>, <code>tomar una pastilla cada ocho horas</code>, <code>guardar reposo</code>).",
+    "Орієнтуватися в системі державної медицини Іспанії: записуватися на прийом (<code>pedir cita previa</code>) у <code>centro de salud</code> із <code>tarjeta sanitaria</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Опис симптомів і тривалості: LLEVAR + час + CON та конструкція AL + інфінітив",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-doctor-pharmacy.webp",
+        "caption": "У centro de salud та іспанській аптеці: симптоми, рецепт і чіткі поради лікаря.",
+        "altText": "Іспанська клініка та аптека з медичними консультаціями"
+      },
+      "notes": [
+        "Щоб сказати лікарю, як довго у вас уже триває симптом, іспанська має бездоганну формулу: <mark>llevar (Presente) + проміжок часу + con + симптом</mark>. Наприклад: <code>Llevo tres días con fiebre</code> («У мене вже три дні температура»), <code>Llevo una semana con tos y dolor de garganta</code> («Я вже тиждень кашляю й у мене болить горло»). Зверніть увагу: тут вживається <strong>Presente</strong> (<code>llevo</code>), а не минулий час!",
+        "Щоб пояснити, під час якої дії виникає біль, вживайте <code>al + infinitivo</code> (= «при / під час + дія»): <code>Me duele la garganta al tragar</code> («Мені болить горло при ковтанні»), <code>Me duele la espalda al levantarme</code> («Болить спина, коли встаю»). Злиття <code>a + el = al</code> перед інфінітивом обов’язкове!",
+        "Запам’ятайте чіткий розподіл дієслів для симптомів: <code>tener</code> — із іменниками (<code>tengo fiebre / tos / escalofríos / alergia a la penicilina</code>), <code>estar</code> — із прикметниками стану, які змінюються за родом (<code>estoy mareado / mareada</code> — «у мене паморочиться голова», <code>estoy resfriado / resfriada</code> — «я застуджений/-а»), а <code>doler</code> узгоджується з органом (<code>me duele el oído</code> / <code>me duelen las piernas</code>).",
+        "Для розкладу прийому ліків вживається прийменник <code>cada</code> («кожні») + інтервал, а для загальної тривалості курсу — <code>durante</code> («протягом»): <code>Tome una pastilla cada ocho horas durante siete días</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Модель",
+            "Приклад іспанською (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "llevar + час + con + симптом",
+              "Llevo tres días con fiebre y tos.",
+              "У мене вже три дні температура й кашель."
+            ],
+            [
+              "me duele / duelen + al + inf.",
+              "Me duele mucho la garganta al tragar.",
+              "Мені дуже болить горло при ковтанні."
+            ],
+            [
+              "estar + прикметник (-o/-a)",
+              "Hoy estoy mareado y muy cansado.",
+              "Сьогодні в мене паморочиться голова і я дуже втомлений."
+            ],
+            [
+              "tener alergia a + іменник",
+              "Tengo alergia al polen y a la penicilina.",
+              "У мене алергія на пилок і на пеніцилін."
+            ],
+            [
+              "tomar + ліки + cada + інтервал",
+              "Tome una pastilla cada ocho horas.",
+              "Приймайте по одній таблетці кожні вісім годин."
+            ],
+            [
+              "guardar reposo / beber líquidos",
+              "Debe guardar reposo durante dos días.",
+              "Вам слід дотримуватися спокою протягом двох днів."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Doctora, llevo cuatro días con dolor de garganta y desde ayer tengo treinta y ocho de fiebre.",
+          "Лікарю, у мене вже чотири дні болить горло, а відучора температура тридцять вісім.",
+          "",
+          "/dokˈtoɾa ˈʎeβo ˈkwatɾo ˈðias kon doˈloɾ ðe ɣaɾˈɣanta i ˈdezðe aˈʝeɾ ˈteŋɡo ˈtɾejnta i ˈotʃo ðe ˈfjeβɾe/"
+        ],
+        [
+          "Me duele el pecho al toser y por las mañanas estoy un poco mareada.",
+          "Мені болить у грудях під час кашлю, а вранці трохи паморочиться голова.",
+          "",
+          "/me ˈðwele el ˈpetʃo al toˈseɾ i poɾ las maˈɲanas esˈtoj um ˈpoko maɾeˈaða/"
+        ],
+        [
+          "Tome este jarabe cada ocho horas después de comer y guarde reposo el fin de semana.",
+          "Приймайте цей сироп кожні вісім годин після їжі й відпочиньте на вихідних.",
+          "",
+          "/ˈtome ˈeste xaˈɾaβe ˈkaða ˈotʃo ˈoɾas desˈpwes de koˈmeɾ i ˈɣwaɾðe reˈposo el ˈfin de seˈmana/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Увага на пастку «constipado»!",
+        "body": "В Іспанії <code>estar constipado / constipada</code> означає <strong>«мати нежить / бути застудженим»</strong> (синонім <code>estar resfriado</code>), а зовсім не «мати закреп» (закреп іспанською — <code>estar estreñido</code>). Якщо лікар в Аліканте каже <code>Solo está un poco constipado</code> — розслабтеся, це звичайна застуда!"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Іспанський centro de salud і аптека: як це працює на практиці",
+      "notes": [
+        "Державна медицина в Іспанії організована через районні поліклініки — <code>centro de salud</code> (або <code>ambulatorio</code>). Щоб потрапити до сімейного лікаря (<code>médico de cabecera</code>), потрібно заздалегідь записатися (<code>pedir cita previa</code> — онлайн у додатку регіону або телефоном) і взяти із собою медичну картку — <code>la tarjeta sanitaria</code> (або європейську картку <code>TSE</code> / приватну страховку <code>seguro médico</code>).",
+        "У невідкладних випадках звертаються до відділення швидкої допомоги — <code>Urgencias</code> (при лікарні або цілодобовому <code>centro de salud</code>). Запам’ятайте екстрений номер по всій Іспанії та ЄС — <strong>112</strong>.",
+        "В іспанській аптеці (<code>farmacia</code>, легко впізнати за яскравим зеленим неоновим хрестом) без рецепта продають базові засоби (<code>paracetamol</code>, <code>ibuprofeno</code>, <code>jarabe para la tos</code>), але для серйозних ліків, особливо антибіотиків (<code>antibióticos</code>), <strong>обов’язково потрібна <code>receta médica</code></strong> (сьогодні в Іспанії це зазвичай електронний рецепт — <code>receta electrónica</code>, прив’язаний прямо до вашої <code>tarjeta sanitaria</code>).",
+        "Іспанські лікарі часто використовують ввічливий імператив <code>usted</code> (<code>Tome</code>, <code>Descanse</code>, <code>Beba</code>) або конструкції рекомендації <code>Tiene que + inf.</code>, <code>Debe + inf.</code>, <code>Le recomiendo + inf.</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Етап візиту",
+            "Ключові фрази іспанською (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Запис на прийом",
+              "Quería pedir cita previa con mi médico de cabecera.",
+              "Я хотів(-ла) би записатися до мого сімейного лікаря."
+            ],
+            [
+              "Реєстратура",
+              "Aquí tiene mi tarjeta sanitaria y el NIE.",
+              "Ось моя медична картка та номер NIE."
+            ],
+            [
+              "Скарги лікарю",
+              "Llevo dos días con fiebre y no puedo dormir bien.",
+              "У мене вже два дні температура і я погано сплю."
+            ],
+            [
+              "Алергії",
+              "¿Es usted alérgico a algún medicamento?",
+              "Чи маєте ви алергію на якісь ліки?"
+            ],
+            [
+              "В аптеці",
+              "Vengo a recoger un antibiótico con receta médica.",
+              "Я прийшов(-ла) забрати антибіотик за рецептом."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En España no te venden antibióticos en la farmacia sin receta médica.",
+          "В Іспанії тобі не продадуть антибіотики в аптеці без рецепта лікаря.",
+          "",
+          "/en esˈpaɲa no te ˈβenden antiˈβjotikos en la faɾˈmaθja sin reˈθeta ˈmeðika/"
+        ],
+        [
+          "Si empeora la fiebre esta noche, vaya directamente a Urgencias con su tarjeta sanitaria.",
+          "Якщо температура сьогодні вночі підвищиться, їдьте одразу до невідкладної допомоги з медичною карткою.",
+          "",
+          "/si empeˈoɾa la ˈfjeβɾe ˈesta ˈnotʃe ˈβaʝa ðiɾektaˈmente a uɾˈxenθjas kon su taɾˈxeta saniˈtaɾja/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Аптеки «de guardia» 24 години",
+        "body": "В Іспанії звичайні аптеки працюють за місцевим розкладом і часто зачиняються на обід (14:00–17:00), але в кожному районі завжди чергує цілодобова аптека — <code>farmacia de guardia</code>. Її адресу завжди вивішують на дверях будь-якої зачиненої аптеки."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 медичних слів для лікаря й аптеки",
+      "notes": [
+        "Ці 15 слів допоможуть вам без стресу пройти прийом у <code>centro de salud</code> і правильно купити ліки в іспанській аптеці.",
+        "Зверніть увагу на наголос у <code>antibiótico</code>, <code>médica</code>, <code>síntoma</code> та на чоловічий рід слова <code>el síntoma</code> (попри закінчення <code>-a</code>!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el centro de salud",
+              "районна поліклініка",
+              "ім. ч. р.",
+              "/ˈθentɾo ðe saˈluð/",
+              "Tengo cita a las diez en el centro de salud."
+            ],
+            [
+              "la tarjeta sanitaria",
+              "медична картка",
+              "ім. ж. р.",
+              "/taɾˈxeta saniˈtaɾja/",
+              "Traiga siempre su tarjeta sanitaria."
+            ],
+            [
+              "la cita previa",
+              "попередній запис",
+              "ім. ж. р.",
+              "/ˈθita ˈpɾeβja/",
+              "Para ir al médico hay que pedir cita previa."
+            ],
+            [
+              "la fiebre",
+              "температура, жар",
+              "ім. ж. р.",
+              "/ˈfjeβɾe/",
+              "Llevo dos días con treinta y ocho de fiebre."
+            ],
+            [
+              "la tos",
+              "кашель",
+              "ім. ж. р.",
+              "/ˈtos/",
+              "Tengo tos seca desde el martes."
+            ],
+            [
+              "el dolor de garganta",
+              "біль у горлі",
+              "ім. ч. р.",
+              "/doˈloɾ ðe ɣaɾˈɣanta/",
+              "Me duele la garganta al tragar."
+            ],
+            [
+              "tragar",
+              "ковтати",
+              "дієсл.",
+              "/tɾaˈɣaɾ/",
+              "Casi no puedo tragar por la infección."
+            ],
+            [
+              "mareado / -a",
+              "такий, у кого паморочиться голова",
+              "прикм.",
+              "/maɾeˈaðo/",
+              "Me siento un poco mareada hoy."
+            ],
+            [
+              "la alergia (a)",
+              "алергія (на)",
+              "ім. ж. р.",
+              "/aˈleɾxja/",
+              "Tengo alergia a los frutos secos."
+            ],
+            [
+              "la receta médica",
+              "рецепт лікаря",
+              "ім. ж. р.",
+              "/reˈθeta ˈmeðika/",
+              "El médico me ha dado una receta médica."
+            ],
+            [
+              "el antibiótico",
+              "антибіотик",
+              "ім. ч. р.",
+              "/antiˈβjotiko/",
+              "Debo tomar este antibiótico siete días."
+            ],
+            [
+              "el jarabe",
+              "сироп (лікарський)",
+              "ім. ч. р.",
+              "/xaˈɾaβe/",
+              "Este jarabe calma muy bien la tos."
+            ],
+            [
+              "la pastilla",
+              "таблетка, пігулка",
+              "ім. ж. р.",
+              "/pasˈtiʎa/",
+              "Toma una pastilla cada ocho horas."
+            ],
+            [
+              "guardar reposo",
+              "дотримуватися спокою / постільного режиму",
+              "вираз",
+              "/ɡwaɾˈðaɾ reˈposo/",
+              "El doctor me dijo que guardara reposo."
+            ],
+            [
+              "el síntoma",
+              "симптом",
+              "ім. ч. р.",
+              "/ˈsintoma/",
+              "¿Desde cuándo tienes estos síntomas?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Чоловічий рід слів на «-ma» грецького походження",
+        "body": "Як і <code>el problema</code> та <code>el tema</code>, іменник <code>el síntoma</code> — <strong>чоловічого роду</strong>: <code>un síntoma leve</code>, <code>estos síntomas</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: На прийомі в centro de salud в Аліканте",
+      "notes": [
+        "Ірина прийшла за попереднім записом (<code>cita previa</code>) до сімейного лікаря в Аліканте. Зверніть увагу на опис тривалості симптомів (<code>Llevo tres días con…</code>), <code>al tragar</code>, питання про алергію та призначення рецепта."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Doctora",
+          "target": "Buenos días, Iryna, pase y siéntese. ¿Qué le ocurre?",
+          "translation": "Добрий день, Ірино, заходьте й сідайте. Що вас турбує?",
+          "note": "Класичне запитання лікаря: <code>¿Qué le ocurre?</code> або <code>¿Qué le pasa?</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Buenos días, doctora. Llevo tres días con fiebre, tos y un dolor de garganta muy fuerte.",
+          "translation": "Добрий день, лікарю. У мене вже три дні температура, кашель і дуже сильний біль у горлі.",
+          "note": "Модель <code>Llevo + три дні + con + симптоми</code> у Presente."
+        },
+        {
+          "speaker": "Doctora",
+          "target": "¿Qué temperatura ha tenido? ¿Le duele al tragar?",
+          "translation": "Яка у вас була температура? Вам боляче ковтати?",
+          "note": "<code>al tragar</code> = під час ковтання."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Anoche tuve treinta y ocho con cinco. Sí, me duele bastante al tragar y esta mañana estoy un poco mareada.",
+          "translation": "Учора ввечері було тридцять вісім і п’ять. Так, мені досить боляче ковтати, а сьогодні вранці трохи паморочиться голова.",
+          "note": "Десяткові числа в температурі: <code>treinta y ocho con cinco</code> (38,5°C)."
+        },
+        {
+          "speaker": "Doctora",
+          "target": "A ver, abra la boca y diga «aaa»… Vale, tiene las anginas muy inflamadas. ¿Tiene alergia a algún medicamento?",
+          "translation": "Ану відкрийте рота і скажіть «ааа»… Гаразд, у вас дуже запалені мигдалики. Чи є у вас алергія на якісь ліки?",
+          "note": "<code>las anginas</code> — розмовна назва запалення горла/мигдаликів в Іспанії."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "No, a medicamentos no, solo tengo alergia al polen en primavera.",
+          "translation": "Ні, на ліки немає, маю лише алергію на пилок навесні.",
+          "note": "<code>tener alergia a + el = al polen</code>."
+        },
+        {
+          "speaker": "Doctora",
+          "target": "Perfecto. Le pongo en su tarjeta sanitaria la receta médica de un antibiótico y un jarabe para la tos.",
+          "translation": "Чудово. Я записую на вашу медичну картку рецепт на антибіотик і сироп від кашлю.",
+          "note": "Електронний рецепт одразу завантажується на <code>tarjeta sanitaria</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¿Cómo debo tomar las pastillas?",
+          "translation": "Як мені слід приймати таблетки?",
+          "note": "Уточнення дозування перед походом в аптеку."
+        },
+        {
+          "speaker": "Doctora",
+          "target": "Tome una pastilla cada ocho horas durante siete días, sin saltarse ninguna. Además, guarde reposo dos o tres días y beba mucha agua.",
+          "translation": "Приймайте по одній таблетці кожні вісім годин протягом семи днів, не пропускаючи жодної. Крім того, дотримуйтеся спокою два-три дні й пийте багато води.",
+          "note": "<code>cada ocho horas durante siete días</code> + <code>guarde reposo</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Muchas gracias, doctora. Ahora mismo voy a la farmacia de al lado.",
+          "translation": "Дуже дякую, лікарю. Прямо зараз піду в сусідню аптеку.",
+          "note": "Природне прощання в клініці."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Медицина на узбережжі Коста-Бланка (Аліканте)",
+        "body": "В Аліканте та Валенсійській спільноті (Comunidad Valenciana) пацієнти з <code>tarjeta sanitaria</code> легко записуються до свого <code>centro de salud</code> через мобільний додаток <code>GVA+Salut</code>. А теплий морський клімат і понад 300 сонячних днів на рік сприяють швидкому одужанню!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "llevo tres días con…",
+      "la fiebre",
+      "la tos",
+      "el dolor de garganta",
+      "al tragar",
+      "mareado / mareada",
+      "tener alergia a",
+      "la receta médica",
+      "el antibiótico",
+      "el jarabe",
+      "guardar reposo",
+      "la tarjeta sanitaria"
+    ],
+    "gaps": [
+      {
+        "prompt": "___ tres días con fiebre y dolor de cabeza. (llevar, yo)",
+        "solution": "Llevo",
+        "accepted": [
+          "Llevo"
+        ],
+        "hint": "1-ша особа однини Presente від дієслова <code>llevar</code>.",
+        "explanation": "Для симптомів, що тривають досі, вживаємо <code>Llevo + час + con</code>."
+      },
+      {
+        "prompt": "Me duele mucho la garganta ___ tragar. (a + el)",
+        "solution": "al",
+        "accepted": [
+          "al"
+        ],
+        "hint": "Злиття прийменника <code>a</code> і артикля <code>el</code> перед інфінітивом («під час ковтання»).",
+        "explanation": "Конструкція «при + дія» завжди будується як <code>al + infinitivo</code>: <code>al tragar</code>."
+      },
+      {
+        "prompt": "Tiene que tomar una pastilla ___ ocho horas durante cinco días.",
+        "solution": "cada",
+        "accepted": [
+          "cada"
+        ],
+        "hint": "Слово зі значенням «кожні» (інтервал прийому ліків).",
+        "explanation": "Періодичність прийому ліків передається через <code>cada</code>: <code>cada ocho horas</code>."
+      },
+      {
+        "prompt": "Elena no ha desayunado y ahora está un poco ___. (mareado, ж. р.)",
+        "solution": "mareada",
+        "accepted": [
+          "mareada"
+        ],
+        "hint": "Прикметник має узгоджуватися в жіночому роді з <code>Elena</code>.",
+        "explanation": "Жіночий рід від <code>mareado</code> — <code>mareada</code>."
+      },
+      {
+        "prompt": "Para comprar antibióticos en España necesitas una ___. (рецепт лікаря)",
+        "solution": "receta médica",
+        "accepted": [
+          "receta médica",
+          "receta"
+        ],
+        "hint": "Іспанський термін із двох слів: «медичний рецепт».",
+        "explanation": "Антибіотики в Іспанії відпускаються лише за <code>receta médica</code>."
+      },
+      {
+        "prompt": "Antes de ir al centro de salud, tienes que pedir ___ por Internet. (попередній запис)",
+        "solution": "cita previa",
+        "accepted": [
+          "cita previa"
+        ],
+        "hint": "Сталий вираз «попередній запис» (два слова).",
+        "explanation": "Записатися до лікаря іспанською — <code>pedir cita previa</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "У мене вже три дні температура й біль у горлі.",
+        "solution": "Llevo tres días con fiebre y dolor de garganta.",
+        "accepted": [
+          "Llevo tres días con fiebre y dolor de garganta."
+        ],
+        "hint": "Модель <code>Llevo tres días con…</code> у Presente.",
+        "explanation": "<code>Llevo tres días con fiebre y dolor de garganta.</code>"
+      },
+      {
+        "prompt": "Мені дуже болить горло при ковтанні.",
+        "solution": "Me duele mucho la garganta al tragar.",
+        "accepted": [
+          "Me duele mucho la garganta al tragar."
+        ],
+        "hint": "<code>Me duele mucho la garganta</code> + <code>al tragar</code>.",
+        "explanation": "<code>Me duele mucho la garganta al tragar.</code>"
+      },
+      {
+        "prompt": "У мене алергія на пеніцилін і на пилок.",
+        "solution": "Tengo alergia a la penicilina y al polen.",
+        "accepted": [
+          "Tengo alergia a la penicilina y al polen."
+        ],
+        "hint": "<code>tener alergia a</code> (+ <code>al</code> перед <code>polen</code>).",
+        "explanation": "<code>Tengo alergia a la penicilina y al polen.</code>"
+      },
+      {
+        "prompt": "Вам потрібно приймати одну таблетку кожні вісім годин протягом п’яти днів.",
+        "solution": "Tiene que tomar una pastilla cada ocho horas durante cinco días.",
+        "accepted": [
+          "Tiene que tomar una pastilla cada ocho horas durante cinco días.",
+          "Tienes que tomar una pastilla cada ocho horas durante cinco días."
+        ],
+        "hint": "<code>Tiene que tomar</code> + <code>cada ocho horas</code> + <code>durante cinco días</code>.",
+        "explanation": "<code>Tiene que tomar una pastilla cada ocho horas durante cinco días.</code>"
+      },
+      {
+        "prompt": "Лікар порекомендував мені дотримуватися спокою і пити багато води.",
+        "solution": "El médico me ha recomendado guardar reposo y beber mucha agua.",
+        "accepted": [
+          "El médico me ha recomendado guardar reposo y beber mucha agua.",
+          "El doctor me ha recomendado guardar reposo y beber mucha agua."
+        ],
+        "hint": "<code>me ha recomendado</code> + <code>guardar reposo y beber mucha agua</code>.",
+        "explanation": "<code>El médico me ha recomendado guardar reposo y beber mucha agua.</code>"
+      },
+      {
+        "prompt": "Мені потрібно записатися на прийом у районну поліклініку.",
+        "solution": "Necesito pedir cita previa en el centro de salud.",
+        "accepted": [
+          "Necesito pedir cita previa en el centro de salud."
+        ],
+        "hint": "<code>pedir cita previa</code> + <code>en el centro de salud</code>.",
+        "explanation": "<code>Necesito pedir cita previa en el centro de salud.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Симптоми та тривалість",
+      "items": [
+        {
+          "term": "Llevo + час + con fiebre / tos / dolor de garganta",
+          "meaning": "У мене вже … температура / кашель / біль у горлі"
+        },
+        {
+          "term": "Me duele al tragar / al toser",
+          "meaning": "Мені болить при ковтанні / під час кашлю"
+        },
+        {
+          "term": "Estoy mareado / mareada",
+          "meaning": "У мене паморочиться голова"
+        },
+        {
+          "term": "Estoy constipado / resfriado",
+          "meaning": "Я застуджений (увага: constipado = застуда!)"
+        },
+        {
+          "term": "Tengo alergia a + іменник",
+          "meaning": "У мене алергія на…"
+        },
+        {
+          "term": "el síntoma (ч. р.)",
+          "meaning": "симптом (чоловічого роду попри -a!)"
+        }
+      ]
+    },
+    {
+      "title": "У поліклініці та аптеці",
+      "items": [
+        {
+          "term": "el centro de salud · Urgencias",
+          "meaning": "районна поліклініка · відділення невідкладної допомоги"
+        },
+        {
+          "term": "pedir cita previa · la tarjeta sanitaria",
+          "meaning": "записатися на прийом · медична картка"
+        },
+        {
+          "term": "la receta médica (electrónica)",
+          "meaning": "рецепт лікаря (електронний)"
+        },
+        {
+          "term": "el antibiótico · el jarabe · la pastilla",
+          "meaning": "антибіотик · сироп · таблетка"
+        },
+        {
+          "term": "tomar una pastilla cada ocho horas",
+          "meaning": "приймати по таблетці кожні 8 годин"
+        },
+        {
+          "term": "guardar reposo · farmacia de guardia",
+          "meaning": "дотримуватися спокою · цілодобова чергова аптека"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як природно сказати лікарю «У мене вже чотири дні кашель»?",
+      "options": [
+        "He llevado cuatro días con tos.",
+        "Llevo cuatro días con tos.",
+        "Estoy cuatro días con tos.",
+        "Hago cuatro días con tos."
+      ],
+      "answer": 1,
+      "why": "Тривалість симптому, який досі є, передається через <code>llevar</code> у Presente: <code>Llevo cuatro días con tos.</code>"
+    },
+    {
+      "prompt": "Заповніть пропуск: «Me duele mucho la garganta ___ tragar.»",
+      "options": [
+        "al",
+        "en",
+        "por",
+        "del"
+      ],
+      "answer": 0,
+      "why": "Для позначення «під час / при + дія» іспанська використовує конструкцію <code>al + infinitivo</code>: <code>al tragar</code>."
+    },
+    {
+      "prompt": "Що означає фраза іспанського лікаря «No es grave, solo está constipado»?",
+      "options": [
+        "У вас харчове отруєння.",
+        "У вас високий тиск.",
+        "Нічого серйозного, ви просто застудилися (маєте нежить).",
+        "Вам потрібна термінова операція."
+      ],
+      "answer": 2,
+      "why": "В Іспанії <code>estar constipado</code> — «бути застудженим / мати нежить» (фальшивий друг перекладача!)."
+    },
+    {
+      "prompt": "Який документ обов’язково знадобиться в іспанській аптеці, щоб купити антибіотик?",
+      "options": [
+        "el contrato de alquiler",
+        "el billete sencillo",
+        "la hoja de reclamaciones",
+        "la receta médica"
+      ],
+      "answer": 3,
+      "why": "Антибіотики в Іспанії продають виключно за рецептом лікаря — <code>la receta médica</code>."
+    },
+    {
+      "prompt": "Оберіть речення БЕЗ граматичних помилок:",
+      "options": [
+        "Tengo una síntoma rara y soy mareada.",
+        "Tengo un síntoma raro y estoy mareada.",
+        "Tengo una síntoma raro y estoy mareado (про жінку).",
+        "Llevo ayer con fiebre y tengo mareada."
+      ],
+      "answer": 1,
+      "why": "<code>síntoma</code> — чоловічого роду (<code>un síntoma raro</code>), а тимчасовий стан запаморочення вимагає <code>estar</code> (<code>estoy mareada</code>)."
+    },
+    {
+      "prompt": "Що означає рекомендація лікаря «Debe guardar reposo y tomar una pastilla cada ocho horas»?",
+      "options": [
+        "Вам слід дотримуватися спокою і приймати по одній таблетці кожні вісім годин.",
+        "Вам слід більше гуляти і приймати вісім таблеток щодня.",
+        "Вам слід здати аналізи через вісім годин.",
+        "Вам слід зберігати ліки в холодильнику вісім годин."
+      ],
+      "answer": 0,
+      "why": "<code>guardar reposo</code> = дотримуватися спокою/відпочивати; <code>tomar una pastilla cada ocho horas</code> = приймати по таблетці кожні 8 годин."
+    }
+  ],
+  "mission": {
+    "title": "Візит до сімейного лікаря в centro de salud Аліканте",
+    "prompt": "<p>Складіть коротку розмову або монолог-опис свого візиту до лікаря в Іспанії (7–9 речень) і прочитайте його вголос:</p><ol><li><strong>Симптоми та тривалість (3–4 речення):</strong> назвіть щонайменше 3 симптоми (<code>fiebre, tos, dolor de garganta</code>), вживши конструкцію <code>Llevo … días con…</code>, <code>me duele al + infinitivo</code> та <code>estoy mareado/a</code>.</li><li><strong>Алергії та карта (1–2 речення):</strong> повідомте, чи є у вас алергія (<code>Tengo / No tengo alergia a…</code>) і згадайте <code>tarjeta sanitaria</code> або <code>cita previa</code>.</li><li><strong>Рекомендації лікаря (3 речення):</strong> запишіть, що вам призначив лікар, використавши <code>receta médica</code>, <code>jarabe / pastilla / antibiótico</code>, <code>cada … horas</code> і <code>guardar reposo</code>.</li></ol>",
+    "criteria": [
+      "Правильно використано модель «llevar + час + con + симптом» у Presente та конструкцію «al + infinitivo».",
+      "Чітко розрізнено дієслова «tener» (fiebre, tos, alergia), «estar» (mareado/a) та «doler».",
+      "Включено медичні реалії Іспанії (centro de salud, cita previa, tarjeta sanitaria, receta médica).",
+      "Точно передано дозування через «cada … horas» та рекомендацію «guardar reposo»."
+    ]
+  }
+}

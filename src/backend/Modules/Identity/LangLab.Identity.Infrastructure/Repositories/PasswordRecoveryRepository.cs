@@ -1,5 +1,5 @@
 using LangLab.BuildingBlocks.Infrastructure.Outbox;
-using LangLab.Identity.Application.PasswordRecovery;
+using LangLab.Identity.Application.Features.PasswordRecovery;
 using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Domain.Enums;
 using LangLab.Identity.Infrastructure.Persistence;

@@ -24,7 +24,7 @@ public static class BillingDataUpgrade
         var pending = await db.WebhookEvents
             .Where(e => e.Status == BillingWebhookEvent.PendingPlanSync && !db.OutboxMessages.Any(m => m.Id == e.Id))
             .OrderBy(e => e.ProcessedAtUtc).ThenBy(e => e.Id).ToListAsync(ct);
-        var repository = new EfBillingRepository(db);
+        var repository = new BillingRepository(db);
         foreach (var receipt in pending)
         {
             var subscription = receipt.PendingPlanSubscriptionId is { } id

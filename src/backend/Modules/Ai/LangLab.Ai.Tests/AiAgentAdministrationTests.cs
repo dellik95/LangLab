@@ -1,9 +1,9 @@
+using LangLab.Ai.Contracts;
 using LangLab.Billing.Contracts;
-using LangLab.Ai.Application.Admin;
-using LangLab.Ai.Application.Gateway;
-using LangLab.Ai.Application.Prompts;
-using LangLab.Ai.Application.Safety;
-using LangLab.Ai.Application.Translation;
+using LangLab.Ai.Application.Features.Admin;
+using LangLab.Ai.Application.Features.Gateway;
+using LangLab.Ai.Application.Common.Prompts;
+using LangLab.Ai.Application.Features.Safety;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Entities;
 using LangLab.Ai.Domain.Enums;
@@ -67,7 +67,7 @@ public sealed class AiAgentAdministrationTests
         await AiAgentSeeder.SeedAsync(db);
 
         var clock = new FixedClock(new DateTimeOffset(2026, 12, 6, 12, 0, 0, TimeSpan.Zero));
-        var repo = new EfAdminAiRepository(db);
+        var repo = new AdminAiRepository(db);
         var renderer = new PromptTemplateRenderer();
         var createVersionCommand = new CreateVersionCommandHandler(repo, renderer, clock);
         var publishVersionCommand = new PublishVersionCommandHandler(repo, clock);
@@ -137,13 +137,13 @@ public sealed class AiAgentAdministrationTests
         await AiAgentSeeder.SeedAsync(db);
 
         var clock = new FixedClock(DateTimeOffset.UtcNow);
-        var adminHandler = new ToggleAgentCommandHandler(new EfAdminAiRepository(db));
+        var adminHandler = new ToggleAgentCommandHandler(new AdminAiRepository(db));
         var toggleOutcome = await adminHandler.HandleAsync(AiAgentKeys.Translator, isEnabled: false);
         var summary = Assert.IsType<AdminAiAgentSummaryDto>(toggleOutcome.Value);
         Assert.False(summary.IsEnabled);
 
         var runner = new AgentRunner(new PlanTokenLimits { Pro = 100_000, Ultra = 300_000, Team = 500_000 },
-            new EfAiRepository(db),
+            new AiRepository(db),
             new MockLlmProvider(),
             new RuleBasedAiContentModerator(),
             new PromptTemplateRenderer(),
@@ -151,7 +151,7 @@ public sealed class AiAgentAdministrationTests
             clock,
             NullLogger<AgentRunner>.Instance, new TestEntitlements());
 
-        var runOutcome = await runner.RunStructuredAsync<TranslationAgentOutput>(
+        var runOutcome = await runner.RunStructuredAsync<AiTranslationAgentOutput>(
             new AgentRunRequest(
                 Guid.NewGuid(),
                 AiAgentKeys.Translator,
@@ -175,7 +175,7 @@ public sealed class AiAgentAdministrationTests
 
         var now = new DateTimeOffset(2026, 12, 6, 12, 0, 0, TimeSpan.Zero);
         var clock = new FixedClock(now);
-        var repo = new EfAdminAiRepository(db);
+        var repo = new AdminAiRepository(db);
         var playground = new RunPlaygroundCommandHandler(repo, new MockLlmProvider(), new RuleBasedAiContentModerator(),
             new PromptTemplateRenderer(), new AiGatewayOptions { Provider = "Ollama", Ollama = new() { Model = "local-chat" } });
         var getUsageSummaryQuery = new GetUsageSummaryQueryHandler(repo, clock);

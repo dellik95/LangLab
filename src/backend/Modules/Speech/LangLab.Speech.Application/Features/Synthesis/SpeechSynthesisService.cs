@@ -1,0 +1,310 @@
+using LangLab.Speech.Contracts;
+using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Domain.Helpers;
+using LangLab.Content.Contracts;
+using Microsoft.Extensions.Options;
+
+namespace LangLab.Speech.Application.Features.Synthesis;
+
+/// <summary>
+/// Resolves private, content-addressed MP3s and signs a fresh playback URL.
+/// </summary>
+public sealed class SpeechSynthesisService(
+    ISpeechAudioProvider audioProvider,
+    IOptions<SpeechOptions> options,
+    ISpeechAvailabilityCache cache,
+    ISpeechAudioCacheStore persistentStore,
+    ISpeechBlobStore blobs,
+    ILanguageRegistryReader languageRegistry,
+    ISpeechSourceCatalogReader catalog) : ISpeechSynthesizer
+{
+    private const string AudioMpegContentType = "audio/mpeg";
+    private static readonly SpeechVoiceOptionDto[] PiperSpanishVoices =
+    [
+        new(SpeechOptions.DefaultPiperSpanishVoice, "Español · DaveFX (Neural)", "es-ES"),
+        new(SpeechOptions.SecondaryPiperSpanishVoice, "Español · Sharvard (Neural)", "es-ES")
+    ];
+
+    private static readonly SpeechVoiceOptionDto[] AzureSpanishVoices =
+    [
+        new(SpeechOptions.DefaultAzureSpanishVoice, "Español · Elvira (Neural)", "es-ES"),
+        new(SpeechOptions.SecondaryAzureSpanishVoice, "Español · Álvaro (Neural)", "es-ES")
+    ];
+
+    public async Task<SpeechVoicesResponseDto> GetVoicesAsync(
+        string? language = null,
+        CancellationToken cancellationToken = default)
+    {
+        var opts = options.Value;
+        var enabled = opts.IsConfigured;
+        var activeLanguages = await languageRegistry.GetActiveLanguagesAsync(cancellationToken);
+
+        var normalizedLang = string.IsNullOrWhiteSpace(language)
+            ? null
+            : LanguageNormalization.Normalize(language);
+        var voices = new List<SpeechVoiceOptionDto>();
+
+        if (opts.Provider == SpeechProviderKind.OpenAiCompatible)
+        {
+            if (string.IsNullOrWhiteSpace(normalizedLang) || normalizedLang == "es")
+            {
+                voices.AddRange(PiperSpanishVoices);
+            }
+        }
+        else if (opts.Provider == SpeechProviderKind.AzureSpeech)
+        {
+            if (string.IsNullOrWhiteSpace(normalizedLang) || normalizedLang == "es")
+            {
+                voices.AddRange(AzureSpanishVoices);
+            }
+        }
+
+        // Dynamically expose registered voices for all active languages (#119 [TTS])
+        foreach (var langProfile in activeLanguages)
+        {
+            if (!string.IsNullOrWhiteSpace(normalizedLang) &&
+                !string.Equals(langProfile.Code, normalizedLang, StringComparison.OrdinalIgnoreCase) &&
+                !string.Equals(langProfile.DefaultVariant, language?.Trim(), StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            if (!string.IsNullOrWhiteSpace(langProfile.TtsVoice) &&
+                !voices.Any(v => string.Equals(v.Id, langProfile.TtsVoice, StringComparison.OrdinalIgnoreCase)))
+            {
+                voices.Add(new SpeechVoiceOptionDto(
+                    langProfile.TtsVoice,
+                    $"{langProfile.NativeName} · {langProfile.TtsVoice}",
+                    langProfile.DefaultVariant));
+            }
+        }
+
+        var preferredVoice = opts.DefaultSpanishVoice;
+        if (!string.IsNullOrWhiteSpace(normalizedLang))
+        {
+            var matchedLang = activeLanguages.FirstOrDefault(l =>
+                string.Equals(l.Code, normalizedLang, StringComparison.OrdinalIgnoreCase));
+            if (matchedLang is not null && !string.IsNullOrWhiteSpace(matchedLang.TtsVoice) && opts.Provider == SpeechProviderKind.AzureSpeech)
+            {
+                preferredVoice = matchedLang.TtsVoice;
+            }
+        }
+
+        var defaultVoice = ResolveVoice(opts, preferredVoice, voices);
+        return new SpeechVoicesResponseDto(enabled, opts.Provider.ToString(), defaultVoice, voices);
+    }
+
+    public async Task<SpeechPlaybackUrl?> SynthesizeAsync(
+        SynthesizeSpeechRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        var opts = options.Value;
+        if (!opts.IsConfigured)
+        {
+            return null;
+        }
+
+        var cleanedText = CleanTextForSpeech(request.Text);
+        if (string.IsNullOrWhiteSpace(cleanedText))
+        {
+            return null;
+        }
+
+        if (cleanedText.Length > SpeechOptions.MaxInputLength)
+        {
+            cleanedText = cleanedText[..SpeechOptions.MaxInputLength];
+        }
+
+        var langCode = LanguageNormalization.Normalize(request.Language);
+        var langProfile = await languageRegistry.FindActiveByCodeAsync(langCode, cancellationToken);
+        var localeTag = langProfile?.DefaultVariant
+            ?? (string.IsNullOrWhiteSpace(request.Language) ? "es-ES" : request.Language.Trim());
+
+        var voicesResponse = await GetVoicesAsync(langCode, cancellationToken);
+        var voice = ResolveVoice(opts, request.Voice, voicesResponse.Voices);
+        var provider = opts.Provider.ToString();
+        var contentHash = ComputeContentHash(provider, localeTag, voice, cleanedText);
+
+        var result = await cache.EnsureAvailableAsync(contentHash,
+            ct => EnsureAudioAsync(opts, localeTag, voice, cleanedText, provider, contentHash, ct),
+            cancellationToken);
+
+        if (!result)
+        {
+            return null;
+        }
+        return await blobs.GetPlaybackUrlAsync(contentHash, cancellationToken);
+    }
+
+    private async ValueTask<bool> EnsureAudioAsync(SpeechOptions options, string language, string voice,
+        string text, string provider, string hash, CancellationToken ct)
+    {
+        var delay = GenerationTicket.InitialProbeDelay;
+        while (true)
+        {
+            ct.ThrowIfCancellationRequested();
+            var existing = await persistentStore.FindByHashAsync(hash, provider, ct);
+            if (existing is { AudioData.Length: 0 } && existing.ContentHash == hash &&
+                await blobs.FindSizeAsync(hash, ct) is not null)
+                return true;
+
+            if (await persistentStore.TryStartAsync(hash, ct) is not { } ticket)
+            {
+                await Task.Delay(delay, ct);
+                delay = GenerationTicket.NextProbeDelay(delay);
+                continue;
+            }
+
+            var published = false;
+            try
+            {
+                var stored = await persistentStore.FindByHashAsync(hash, provider, ct);
+                var size = await blobs.FindSizeAsync(hash, ct);
+                if (size is null)
+                {
+                    var bytes = stored?.AudioData;
+                    if (bytes is not { Length: > 0 })
+                        bytes = await audioProvider.GenerateAsync(options, language, voice, text, ct);
+                    if (bytes.Length == 0) return false;
+                    await blobs.UploadAsync(hash, bytes, ct);
+                    size = await blobs.FindSizeAsync(hash, ct);
+                    if (size is null) return false;
+                }
+
+                published = await persistentStore.TryPublishAsync(ticket,
+                    new(hash, language, voice, text, AudioMpegContentType, size.Value, provider, stored?.ContentHash), ct);
+                if (published) return true;
+            }
+            finally
+            {
+                if (!published) await persistentStore.AbandonAsync(ticket);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Pre-generates and stores TTS audio for course/lesson words, examples, and dictations.
+    /// Skips any text whose content hash already exists in persistent storage (re-synthesizes ONLY changed texts).
+    /// </summary>
+    public async Task<SpeechPrewarmResultDto> PrewarmTextsAsync(
+        IEnumerable<string> rawTexts,
+        string language = "es-ES",
+        string? requestedVoice = null,
+        CancellationToken cancellationToken = default)
+    {
+        var opts = options.Value;
+        var langCode = LanguageNormalization.Normalize(language);
+        var langProfile = await languageRegistry.FindActiveByCodeAsync(langCode, cancellationToken);
+        var localeTag = langProfile?.DefaultVariant ?? language;
+        var voicesResponse = await GetVoicesAsync(langCode, cancellationToken);
+        var voice = ResolveVoice(opts, requestedVoice, voicesResponse.Voices);
+
+        var cleanedList = rawTexts
+            .Select(CleanTextForSpeech)
+            .Where(t => !string.IsNullOrWhiteSpace(t))
+            .Select(t => t.Length > SpeechOptions.MaxInputLength ? t[..SpeechOptions.MaxInputLength] : t)
+            .Distinct(StringComparer.Ordinal)
+            .ToArray();
+
+        if (cleanedList.Length == 0 || !opts.IsConfigured)
+        {
+            return new SpeechPrewarmResultDto(cleanedList.Length, 0, 0, 0);
+        }
+
+        var provider = opts.Provider.ToString();
+        var hashPairs = cleanedList
+            .Select(text => (Text: text, Hash: ComputeContentHash(provider, localeTag, voice, text)))
+            .ToArray();
+
+        var existingHashes = await persistentStore.GetExistingHashesAsync(
+            hashPairs.Select(p => p.Hash), provider,
+            cancellationToken);
+
+        var alreadyCached = 0;
+        var synthesized = 0;
+        var failed = 0;
+
+        foreach (var (text, hash) in hashPairs)
+        {
+            if (existingHashes.Contains(hash))
+            {
+                alreadyCached++;
+                continue;
+            }
+
+            var playback = await SynthesizeAsync(new SynthesizeSpeechRequest(text, localeTag, voice), cancellationToken);
+            if (playback is not null)
+            {
+                synthesized++;
+            }
+            else
+            {
+                failed++;
+            }
+        }
+
+        return new SpeechPrewarmResultDto(cleanedList.Length, alreadyCached, synthesized, failed);
+    }
+
+    public async Task<SpeechPrewarmResultDto> PrewarmCourseAsync(
+        Guid courseId,
+        CancellationToken cancellationToken = default)
+    {
+        var source = await catalog.GetCoursePrewarmSourceAsync(courseId, cancellationToken);
+        if (source is null)
+        {
+            return new SpeechPrewarmResultDto(0, 0, 0, 0);
+        }
+
+        return await PrewarmTextsAsync(source.Texts, source.TargetLanguage, null, cancellationToken);
+    }
+
+    public async Task<(SpeechPlaybackUrl? Audio, bool NotFound)> SynthesizeLexemeAsync(
+        Guid lexemeId,
+        string? requestedVoice = null,
+        CancellationToken cancellationToken = default)
+    {
+        var source = await catalog.GetLexemeAudioSourceAsync(lexemeId, cancellationToken);
+        if (source is null)
+        {
+            return (null, NotFound: true);
+        }
+
+        var playback = await SynthesizeAsync(
+            new SynthesizeSpeechRequest(source.Text, source.TargetLanguage, requestedVoice),
+            cancellationToken);
+        return (playback, NotFound: false);
+    }
+
+    private static string ResolveVoice(
+        SpeechOptions opts,
+        string? requestedVoice,
+        IReadOnlyList<SpeechVoiceOptionDto> allowedVoices)
+    {
+        if (!string.IsNullOrWhiteSpace(requestedVoice) &&
+            allowedVoices.Any(v => string.Equals(v.Id, requestedVoice.Trim(), StringComparison.OrdinalIgnoreCase)))
+        {
+            return allowedVoices.First(v => string.Equals(v.Id, requestedVoice.Trim(), StringComparison.OrdinalIgnoreCase)).Id;
+        }
+
+        if (!string.IsNullOrWhiteSpace(opts.DefaultSpanishVoice) &&
+            allowedVoices.Any(v => string.Equals(v.Id, opts.DefaultSpanishVoice.Trim(), StringComparison.OrdinalIgnoreCase)))
+        {
+            return opts.DefaultSpanishVoice.Trim();
+        }
+
+        return allowedVoices.Count > 0 ? allowedVoices[0].Id : opts.DefaultSpanishVoice;
+    }
+
+    private static string CleanTextForSpeech(string raw) =>
+        raw
+            .Replace("___", " ", StringComparison.Ordinal)
+            .Replace("…", " ", StringComparison.Ordinal)
+            .Trim();
+
+    public static string ComputeContentHash(string provider, string language, string voice, string cleanedText)
+    {
+        var content = HashingHelpers.Sha256Hex($"{language.Trim().ToLowerInvariant()}|{voice.Trim().ToLowerInvariant()}|{cleanedText}");
+        return HashingHelpers.Sha256Hex($"{provider}|{content}");
+    }
+}

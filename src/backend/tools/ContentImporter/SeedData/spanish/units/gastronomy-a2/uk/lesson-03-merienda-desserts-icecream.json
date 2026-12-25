@@ -1,0 +1,665 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 55,
+  "objectives": [
+    "Замовляти десерти, морозиво та традиційну валенсійську полуденну <code>merienda</code>: <code>horchata con fartons, helado en tarrina / cucurucho, bola, flan, tarta de queso, arroz con leche</code>.",
+    "Утворювати абсолютні найвищі ступені прикметників на <code>-ísimo / -ísima / -ísimos / -ísimas</code> (<code>riquísimo, buenísimo, fresquísimo, dulcísimo</code>) з орфографічними змінами <code>c → qu</code> і <code>z → c</code>.",
+    "Правильно вживати <code>estar</code> для оцінки смаку конкретної страви (<code>Esta tarta está riquísima</code>) на противагу <code>ser</code> для загальної властивості (<code>La horchata es muy dulce</code>).",
+    "Природно висловлювати бажання й уподобання на рівні A2 через <code>apetecer</code> (<code>Me apetece un helado</code>) і порівняння (<code>más dulce que…</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Найвищий ступінь смаку (-ísimo) і контраст «ser vs estar» із десертами",
+      "notes": [
+        "Щоб передати іспанське захоплення десертом на рівні A2, одного <code>muy bueno</code> замало! Іспанці обожнюють абсолютний суперлатив із суфіксом <code>-ísimo / -ísima / -ísimos / -ísimas</code> (завжди з тильдою на першому <code>í</code>!): відкиньте кінцеву голосну прикметника й додайте суфікс: <code>bueno → buenísimo</code>, <code>frío → friísimo</code>, <code>cremoso → cremosísimo</code>.",
+        "Запам’ятайте важливу орфографічну зміну, щоб зберегти звук <code>/k/</code> перед <code>í</code>: літера <code>c</code> переходить у <code>qu</code>! Тому <code>rico → riquísimo</code> («неймовірно смачний»), <code>fresco → fresquísimo</code> («свіжесенький / крижаний»). А прикметники на <code>-z</code> змінюють <code>z → c</code>: <code>dulce</code> вже закінчується на <code>-ce</code>, тому дає <code>dulcísimo</code>.",
+        "Розрізняйте <code>ser</code> і <code>estar</code> зі смаком! Коли ви оцінюєте конкретний десерт, який щойно скуштували, вживайте <code>estar</code>: <code>Este flan está riquísimo</code>, <code>La horchata está fresquísima</code>. Коли говорите про загальну властивість продукту взагалі — <code>ser</code>: <code>La horchata es una bebida vegetal muy típica de Valencia</code>.",
+        "Для полуденної перекуски (<code>merienda</code>) ідеально пасує дієслово <code>apetecer</code> («хотітися / мати охоту»), яке працює як <code>gustar</code>: <code>Me apetece una tarrina de dos bolas</code>, <code>¿Os apetecen unos fartons?</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Базовий прикметник",
+            "Суперлатив (-ísimo/a)",
+            "Орфографічне правило",
+            "Приклад у кафе / джелатерії (ES)"
+          ],
+          "rows": [
+            [
+              "rico / rica",
+              "riquísimo / riquísima",
+              "c → qu перед í",
+              "Esta tarta de queso está riquísima."
+            ],
+            [
+              "bueno / buena",
+              "buenísimo / buenísima",
+              "-o/-a → -ísimo/a",
+              "El arroz con leche casero está buenísimo."
+            ],
+            [
+              "fresco / fresca",
+              "fresquísimo / fresquísima",
+              "c → qu перед í",
+              "La horchata hoy está fresquísima."
+            ],
+            [
+              "dulce",
+              "dulcísimo / dulcísima",
+              "-e → -ísimo/a",
+              "Este flan con caramelo está dulcísimo."
+            ],
+            [
+              "cremoso / cremosa",
+              "cremosísimo / cremosísima",
+              "-o/-a → -ísimo/a",
+              "El helado de turrón está cremosísimo."
+            ],
+            [
+              "ligero / ligera",
+              "ligerísimo / ligerísima",
+              "-o/-a → -ísimo/a",
+              "Los fartons son ligerísimos y esponjosos."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me apetece merendar una horchata fresquísima con dos fartons.",
+          "Мені хочеться на полуденок крижаної орчати з двома фартонами.",
+          "",
+          "/me apeˈteθe meɾenˈdaɾ ˈuna oɾˈtʃata fɾesˈkisima kon dos faɾˈtones/"
+        ],
+        [
+          "Esta tarta de queso casera está riquísima, mucho más cremosa que la del otro bar.",
+          "Цей домашній чізкейк неймовірно смачний, набагато кремовіший, ніж у тому іншому барі.",
+          "",
+          "/ˈesta ˈtaɾta ðe ˈkeso kaˈseɾa esˈta riˈkisima ˈmutʃo mas kɾeˈmosa ke la ðel ˈotɾo ˈβaɾ/"
+        ],
+        [
+          "Quería una tarrina pequeña de dos bolas: una de chocolate y otra de limón.",
+          "Я б хотів(ла) маленький стаканчик із двома кульками: одну шоколадну й одну лимонну.",
+          "",
+          "/keˈɾia ˈuna taˈrina peˈkeɲa ðe ðos ˈβolas | ˈuna ðe tʃokoˈlate i ˈotɾa ðe liˈmon/"
+        ],
+        [
+          "¿A vosotros os apetece compartir un flan o preferís arroz con leche?",
+          "Вам (друзі) хочеться поділити флан чи ви віддаєте перевагу рисовому пудингу?",
+          "",
+          "/a βoˈsotɾos os apeˈteθe kompaɾˈtiɾ um ˈflan o pɾefeˈɾis aˈroθ kon ˈletʃe/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Увага на «c → qu» і тильду!",
+        "body": "Ніколи не пишіть <code>ricísimo</code> або <code>frescísimo</code>! Щоб зберегти твердий звук <code>/k/</code>, обов’язково міняйте <code>c</code> на <code>qu</code>: <code>riquísimo, riquísima, fresquísimo</code>. І завжди ставте тильду на першому <code>í</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-tapas-bar.webp",
+        "caption": "Традиційна валенсійська merienda: орчата з фартонами, морозиво та домашні десерти.",
+        "altText": "Ілюстрація іспанського кафе та солодкого перекусу"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Культура «merienda» у Валенсії: орчата, морозиво та класичні іспанські десерти",
+      "notes": [
+        "Оскільки іспанці вечеряють пізно (близько 21:00–22:00), між обідом і вечерею (о 17:30–19:00) панує священний час <code>la merienda</code> — полуденного перекусу. Дієслово <code>merendar</code> (e→ie: <code>meriendo, meriendas…</code>) означає «полуднувати».",
+        "У Валенсії символ <code>merienda</code> — <code>la horchata de chufa</code> (освіжаючий солодкий напій із земляного мигдалю чуфи, повністю рослинний і без лактози). Її подають дуже холодною (<code>líquida</code> або напівзамороженою <code>granizada</code>) у спеціалізованих <code>horchaterías</code> разом із <code>fartons</code> — довгими м’якими глазурованими булочками, які вмочують прямо у склянку!",
+        "В іспанській джелатерії (<code>heladería</code>) спершу вас запитають: <code>¿En tarrina o en cucurucho?</code> («У стаканчику чи в ріжку?»), а потім — скільки кульок (<code>una bola / dos bolas</code>) і які смаки (<code>sabores</code>): популярні місцеві хіти — <code>turrón</code> (нуга з Аліканте), <code>stracciatella</code>, <code>limón</code>, <code>avellana</code> (фундук).",
+        "У ресторанах Іспанії три головні <code>postres caseros</code> (домашні десерти) трапляються майже всюди: <code>flan de huevo</code> (ніжний заварний крем із карамеллю), <code>tarta de queso</code> (баскський або вершковий чізкейк) і <code>arroz con leche</code> (рисовий пудинг із корицею <code>canela</code> і лимонною цедрою)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Десерт / перекус (ES)",
+            "Опис і подача",
+            "Як попросити в закладі"
+          ],
+          "rows": [
+            [
+              "horchata con fartons",
+              "Холодний валенсійський напій із чуфи + м’які булочки",
+              "Una horchata bien fría y dos fartons"
+            ],
+            [
+              "helado en tarrina / cucurucho",
+              "Морозиво у стаканчику або вафельному ріжку",
+              "Un cucurucho de dos bolas: turrón y chocolate"
+            ],
+            [
+              "flan de huevo",
+              "Домашній карамельний флан (часто з вершками nata)",
+              "¿El flan es casero? Póngame uno, por favor"
+            ],
+            [
+              "tarta de queso",
+              "Ніжний запечений чізкейк",
+              "Quería una porción de tarta de queso"
+            ],
+            [
+              "arroz con leche",
+              "Рисовий пудинг із корицею",
+              "De postre me apetece arroz con leche"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿El helado lo quieres en tarrina o en cucurucho?",
+          "Ти хочеш морозиво в стаканчику чи в ріжку?",
+          "",
+          "/el eˈlaðo lo ˈkjeɾes en taˈrina o eŋ kukuˈɾutʃo/"
+        ],
+        [
+          "¿Tenéis postres caseros? —Sí, hoy hemos hecho flan de huevo y tarta de queso.",
+          "У вас є домашні десерти? —Так, сьогодні ми зробили яєчний флан і чізкейк.",
+          "",
+          "/teˈnejs ˈpostɾes kaˈseɾos | ˈsi ˈoj ˈemos ˈetʃo ˈflan de ˈweβo i ˈtaɾta ðe ˈkeso/"
+        ],
+        [
+          "La horchata de Valencia es más dulce que la leche de avena, pero está buenísima.",
+          "Валенсійська орчата солодша за вівсяне молоко, але вона неймовірно смачна.",
+          "",
+          "/la oɾˈtʃata ðe βaˈlenθja es mas ˈdulθe ke la ˈletʃe ðe aˈβena ˈpeɾo esˈta βweˈnisima/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Магічне слово «casero / casera»",
+        "body": "В Іспанії найкращий комплімент і головне питання про десерт — <code>¿Es casero?</code> («Це домашнього приготування?»). Якщо офіціант гордо каже <code>Sí, todo es casero</code> — сміливо замовляйте <code>tarta de queso</code> або <code>flan</code>!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для полуденку, морозива та іспанських десертів",
+      "notes": [
+        "Вивчіть 15 слів для <code>merienda</code>, джелатерій і десертних карт по всій Іспанії.",
+        "Зверніть увагу на німу <code>h</code> у словах <code>horchata</code> і <code>helado</code>, а також на вимову <code>/θ/</code> у <code>arroz</code>, <code>dulce</code> і <code>apetecer</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la merienda",
+              "полуденок (перекус о 17–19 год)",
+              "ім. ж.р.",
+              "/la meˈɾjenda/",
+              "A las seis siempre tomamos la merienda."
+            ],
+            [
+              "la horchata",
+              "орчата (валенсійський напій із чуфи)",
+              "ім. ж.р.",
+              "/la oɾˈtʃata/",
+              "En Valencia la horchata está fresquísima."
+            ],
+            [
+              "el fartón (los fartons)",
+              "фартон (м’яка глазурована булочка)",
+              "ім. ч.р.",
+              "/el faɾˈton/",
+              "Me apetece mojar unos fartons en la horchata."
+            ],
+            [
+              "el helado",
+              "морозиво",
+              "ім. ч.р.",
+              "/el eˈlaðo/",
+              "¿Vamos a tomar un helado después del paseo?"
+            ],
+            [
+              "la tarrina",
+              "стаканчик для морозива",
+              "ім. ж.р.",
+              "/la taˈrina/",
+              "Prefiero el helado en tarrina pequeña."
+            ],
+            [
+              "el cucurucho",
+              "вафельний ріжок",
+              "ім. ч.р.",
+              "/el kukuˈɾutʃo/",
+              "Quería un cucurucho de dos bolas."
+            ],
+            [
+              "la bola (de helado)",
+              "кулька (морозива)",
+              "ім. ж.р.",
+              "/la ˈβola/",
+              "¿Me pones una bola de turrón y otra de fresa?"
+            ],
+            [
+              "el postre",
+              "десерт",
+              "ім. ч.р.",
+              "/el ˈpostɾe/",
+              "¿Qué tenéis de postre hoy?"
+            ],
+            [
+              "el flan",
+              "флан (карамельний заварний крем)",
+              "ім. ч.р.",
+              "/el ˈflan/",
+              "El flan casero con nata está buenísimo."
+            ],
+            [
+              "la tarta de queso",
+              "чізкейк (сирний торт)",
+              "ім. ж.р.",
+              "/la ˈtaɾta ðe ˈkeso/",
+              "Esta tarta de queso está riquísima."
+            ],
+            [
+              "el arroz con leche",
+              "рисовий пудинг із корицею",
+              "ім. ч.р.",
+              "/el aˈroθ kon ˈletʃe/",
+              "Mi abuela hace un arroz con leche increíble."
+            ],
+            [
+              "casero / casera",
+              "домашній (власного приготування)",
+              "прикм.",
+              "/kaˈseɾo/",
+              "¿La tarta de queso es casera?"
+            ],
+            [
+              "riquísimo / riquísima",
+              "неймовірно смачний",
+              "прикм.",
+              "/riˈkisimo/",
+              "¡Mmm, este helado está riquísimo!"
+            ],
+            [
+              "buenísimo / buenísima",
+              "дуже-дуже добрий, чудовий",
+              "прикм.",
+              "/bweˈnisimo/",
+              "Los fartons recién hechos están buenísimos."
+            ],
+            [
+              "apetecer (me apetece)",
+              "хотітися, мати охоту",
+              "дієсл. (-er)",
+              "/apeteˈθeɾ/",
+              "¿Te apetece una horchata fresquita?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Омонім у поїздці: «el sabor»",
+        "body": "Смак морозива — це <code>el sabor</code> (мн. <code>los sabores</code>): <code>¿Qué sabores tenéis hoy?</code> («Які смаки у вас сьогодні є?»). А вмочувати булочку в орчату чи чурос у шоколад — <code>mojar</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Полуденок в історичній орчатерії в центрі Валенсії",
+      "notes": [
+        "Ірина та її колега Пабло прогулюються біля Plaza de la Reina у Валенсії о шостій вечора й заходять на традиційну <code>merienda</code>. Зверніть увагу на <code>apetecer</code>, суперлативи на <code>-ísimo</code> і точну лексику десертів."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Pablo",
+          "target": "Son las seis de la tarde y hace bastante calor. ¿Te apetece hacer una parada para la merienda?",
+          "translation": "Вже шоста вечора і досить спекотно. Хочеш зробити зупинку на полуденок?",
+          "note": "<code>¿Te apetece + inf.?</code> — найприродніше запрошення на перекус чи каву."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Sí, muchísimo! Nunca he probado la horchata auténtica de Valencia y tengo mucha curiosidad.",
+          "translation": "Так, дуже! Я ніколи не куштувала справжньої валенсійської орчати й мені дуже цікаво.",
+          "note": "<code>Nunca he probado</code> — <code>Pretérito Perfecto</code> для життєвого досвіду (A2)."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "¡Buenas tardes! Bienvenidos a la horchatería. ¿Qué os apetece tomar hoy?",
+          "translation": "Доброго дня! Ласкаво просимо до орчатерії. Що вам сьогодні хочеться замовити?",
+          "note": "<code>¿Qué os apetece…?</code> — ввічливе питання до <code>vosotros</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Hola, quería una horchata bien fría con dos fartons, por favor. ¿Los fartons son caseros?",
+          "translation": "Привіт, я б хотіла дуже холодну орчату з двома фартонами, будь ласка. Фартони домашні?",
+          "note": "Ввічливе <code>quería</code> + питання <code>¿son caseros?</code>"
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Sí, claro, los hacemos aquí cada mañana y están buenísimos. ¿Y para ti?",
+          "translation": "Так, звісно, ми печемо їх тут щоранку, і вони неймовірно смачні. А для тебе?",
+          "note": "<code>los hacemos</code> (прямий займенник <code>los</code> = <code>los fartons</code>) + суперлатив <code>buenísimos</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "A mí me apetece un helado. ¿Me pones un cucurucho de dos bolas, una de turrón y otra de limón? Ah, y ¿qué tenéis de postre si luego queremos algo más?",
+          "translation": "Мені хочеться морозива. Покладеш мені ріжок із двома кульками — одну з туроном і одну лимонну? О, і що у вас є на десерт, якщо потім захочемо ще чогось?",
+          "note": "<code>cucurucho de dos bolas</code> + <code>¿qué tenéis de postre?</code>"
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Tenemos tarta de queso, flan de huevo y arroz con leche casero. Y el helado también lo servimos en tarrina si prefieres.",
+          "translation": "У нас є чізкейк, яєчний флан і домашній рисовий пудинг. А морозиво ми також подаємо в стаканчику, якщо хочеш.",
+          "note": "Три класичні іспанські десерти + контраст <code>en cucurucho / en tarrina</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Mmm, acabo de probar la horchata! Está fresquísima y riquísima, mucho menos pesada que un batido.",
+          "translation": "Ммм, я щойно скуштувала орчату! Вона свіжесенька й неймовірно смачна, значно легша за молочний коктейль.",
+          "note": "Суперлативи <code>fresquísima</code> і <code>riquísima</code> + порівняння <code>menos pesada que</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Te lo dije. Si quieres, después compartimos una tarta de queso o un flan, porque aquí todo está riquísimo.",
+          "translation": "Я ж тобі казав. Якщо хочеш, потім поділимо чізкейк або флан, бо тут усе неймовірно смачне.",
+          "note": "<code>Te lo dije</code> (Indefinido від <code>decir</code>) + <code>está riquísimo</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Секрет валенсійської орчати з Альбораї",
+        "body": "Справжню <code>horchata de chufa</code> роблять лише з води, цукру та бульб земляного мигдалю (<code>chufa</code>), який вирощують на родючих полях <code>Alboraya</code> біля самої Валенсії. У культовій <code>Horchatería Santa Catalina</code> її подають уже понад два століття — обов’язково вмочуйте <code>fartons</code> прямо в холодний напій!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la merienda",
+      "la horchata",
+      "los fartons",
+      "el helado",
+      "la tarrina",
+      "el cucurucho",
+      "la bola",
+      "el postre",
+      "el flan",
+      "la tarta de queso",
+      "el arroz con leche",
+      "riquísimo / buenísimo"
+    ],
+    "gaps": [
+      {
+        "prompt": "¡Mmm! Esta tarta de queso casera está ___. (rico — суперлатив, ж.р.)",
+        "solution": "riquísima",
+        "accepted": [
+          "riquísima"
+        ],
+        "hint": "<code>rico</code> змінює <code>c → qu</code> перед <code>í</code> і узгоджується з <code>tarta</code> (ж.р.).",
+        "explanation": "Правильна форма жіночого роду: <code>riquísima</code> (зміна <code>c → qu</code> + тильда на першому <code>í</code>)."
+      },
+      {
+        "prompt": "¿A ti ___ tomar una horchata con fartons para la merienda? (apetecer)",
+        "solution": "te apetece",
+        "accepted": [
+          "te apetece"
+        ],
+        "hint": "<code>apetecer</code> працює як <code>gustar</code>: займенник для <code>tú</code> + 3-тя особа однини.",
+        "explanation": "З інфінітивом (<code>tomar</code>) вживаємо 3-тю особу однини: <code>¿te apetece tomar…?</code>"
+      },
+      {
+        "prompt": "Los fartons recién hechos de esta horchatería están ___. (bueno — суперлатив, мн. ч.р.)",
+        "solution": "buenísimos",
+        "accepted": [
+          "buenísimos"
+        ],
+        "hint": "<code>bueno</code> + <code>-ísimo</code> у множині чоловічого роду (узгоджено з <code>los fartons</code>).",
+        "explanation": "Узгоджуємо з <code>los fartons</code>: <code>están buenísimos</code>."
+      },
+      {
+        "prompt": "Prefiero el helado en ___ de dos bolas porque no me gusta el cucurucho.",
+        "solution": "tarrina",
+        "accepted": [
+          "tarrina"
+        ],
+        "hint": "Стаканчик для морозива (на противагу вафельному ріжку <code>cucurucho</code>).",
+        "explanation": "Морозиво подають або <code>en cucurucho</code> (у ріжку), або <code>en tarrina</code> (у стаканчику)."
+      },
+      {
+        "prompt": "De ___ hoy tenemos flan de huevo y arroz con leche casero.",
+        "solution": "postre",
+        "accepted": [
+          "postre"
+        ],
+        "hint": "Слово «десерт» у стійкому виразі «на десерт» = <code>de ___</code>.",
+        "explanation": "У ресторанах Іспанії «на десерт» завжди звучить як <code>de postre</code>."
+      },
+      {
+        "prompt": "La horchata hoy ___ fresquísima y muy dulce. (ser чи estar?)",
+        "solution": "está",
+        "accepted": [
+          "está"
+        ],
+        "hint": "Оцінюємо смак і температуру конкретного напою саме сьогодні.",
+        "explanation": "Для безпосередньої дегустації та температури страви вживаємо <code>estar</code>: <code>está fresquísima</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Мені хочеться на полуденок орчати з двома фартонами.",
+        "solution": "Me apetece una horchata con dos fartons para la merienda.",
+        "accepted": [
+          "Me apetece una horchata con dos fartons para la merienda.",
+          "Para la merienda me apetece una horchata con dos fartons."
+        ],
+        "hint": "<code>Me apetece</code> + <code>una horchata con dos fartons</code> + <code>para la merienda</code>.",
+        "explanation": "<code>Me apetece</code> — природна іспанська фраза для бажання щось з’їсти або випити."
+      },
+      {
+        "prompt": "Я б хотів(ла) вафельний ріжок із двома кульками морозива.",
+        "solution": "Quería un cucurucho de dos bolas de helado.",
+        "accepted": [
+          "Quería un cucurucho de dos bolas de helado.",
+          "Quería un cucurucho de dos bolas.",
+          "Quería un cucurucho con dos bolas de helado."
+        ],
+        "hint": "<code>Quería</code> + <code>un cucurucho de dos bolas de helado</code>.",
+        "explanation": "Кількість кульок у ріжку або стаканчику приєднується через <code>de</code>: <code>un cucurucho de dos bolas</code>."
+      },
+      {
+        "prompt": "Цей домашній чізкейк неймовірно смачний!",
+        "solution": "¡Esta tarta de queso casera está riquísima!",
+        "accepted": [
+          "¡Esta tarta de queso casera está riquísima!",
+          "Esta tarta de queso casera está riquísima."
+        ],
+        "hint": "<code>Esta tarta de queso casera</code> + <code>está</code> + <code>riquísima</code>.",
+        "explanation": "Оцінка конкретного шматка десерту вимагає <code>estar</code> і жіночого роду <code>riquísima</code>."
+      },
+      {
+        "prompt": "Яєчний флан і рисовий пудинг дуже-дуже добрі.",
+        "solution": "El flan y el arroz con leche están buenísimos.",
+        "accepted": [
+          "El flan y el arroz con leche están buenísimos.",
+          "El flan de huevo y el arroz con leche están buenísimos."
+        ],
+        "hint": "<code>El flan y el arroz con leche</code> + <code>están buenísimos</code> (множина!).",
+        "explanation": "Два десерти разом утворюють множину чоловічого роду: <code>están buenísimos</code>."
+      },
+      {
+        "prompt": "Ти хочеш морозиво у стаканчику чи у ріжку?",
+        "solution": "¿Quieres el helado en tarrina o en cucurucho?",
+        "accepted": [
+          "¿Quieres el helado en tarrina o en cucurucho?",
+          "¿El helado lo quieres en tarrina o en cucurucho?"
+        ],
+        "hint": "<code>¿Quieres el helado</code> + <code>en tarrina o en cucurucho?</code>",
+        "explanation": "Із тарою для морозива використовується прийменник <code>en</code>: <code>en tarrina / en cucurucho</code>."
+      },
+      {
+        "prompt": "Що у вас сьогодні є на десерт? Чи він домашній?",
+        "solution": "¿Qué tenéis de postre hoy? ¿Es casero?",
+        "accepted": [
+          "¿Qué tenéis de postre hoy? ¿Es casero?",
+          "¿Qué tenéis hoy de postre? ¿Es casero?"
+        ],
+        "hint": "<code>¿Qué tenéis de postre hoy?</code> + <code>¿Es casero?</code>",
+        "explanation": "У ресторанах Іспанії до закладу звертаються на <code>vosotros</code> (<code>tenéis</code>), а домашнє походження перевіряють через <code>ser casero</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Полуденок, морозиво та десерти",
+      "items": [
+        {
+          "term": "la merienda (merendar)",
+          "meaning": "полуденок о 17:30–19:00"
+        },
+        {
+          "term": "la horchata con fartons",
+          "meaning": "валенсійська орчата з м’якими булочками"
+        },
+        {
+          "term": "el helado en tarrina / en cucurucho",
+          "meaning": "морозиво у стаканчику / у ріжку"
+        },
+        {
+          "term": "una bola / dos bolas (de turrón, limón)",
+          "meaning": "одна кулька / дві кульки (смаки)"
+        },
+        {
+          "term": "el flan · la tarta de queso · el arroz con leche",
+          "meaning": "три класичні іспанські десерти"
+        },
+        {
+          "term": "postre casero",
+          "meaning": "домашній десерт"
+        }
+      ]
+    },
+    {
+      "title": "Граматика A2: суперлативи, apetecer і ser/estar",
+      "items": [
+        {
+          "term": "rico → riquísimo / riquísima",
+          "meaning": "неймовірно смачний (зміна c → qu!)"
+        },
+        {
+          "term": "fresco → fresquísimo / fresquísima",
+          "meaning": "свіжесенький / крижаний (зміна c → qu!)"
+        },
+        {
+          "term": "bueno → buenísimo / buenísima",
+          "meaning": "надзвичайно добрий"
+        },
+        {
+          "term": "me / te / nos / os apetece (+ одн. / inf.)",
+          "meaning": "хочеться, мати охоту"
+        },
+        {
+          "term": "estar riquísimo/a (смак цієї страви)",
+          "meaning": "безпосереднє враження від дегустації"
+        },
+        {
+          "term": "ser casero/a (загальна характеристика)",
+          "meaning": "бути домашнього приготування"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як правильно утворити абсолютний найвищий ступінь жіночого роду від прикметника «rico» (для «la tarta de queso»)?",
+      "options": [
+        "ricísima",
+        "riquísima",
+        "riquisima",
+        "ricuísima"
+      ],
+      "answer": 1,
+      "why": "Перед <code>í</code> літера <code>c</code> переходить у <code>qu</code>, щоб зберегти звук <code>/k/</code>, і обов’язкова тильда: <code>riquísima</code>."
+    },
+    {
+      "prompt": "Що традиційно вмочують у холодну валенсійську «horchata»?",
+      "options": [
+        "tostadas con jamón",
+        "fartons",
+        "patatas fritas",
+        "aceitunas"
+      ],
+      "answer": 1,
+      "why": "<code>Los fartons</code> — довгі м’які глазуровані булочки, створені спеціально для валенсійської <code>horchata</code>."
+    },
+    {
+      "prompt": "У джелатерії вас запитують: «¿En tarrina o en cucurucho?». Що таке «tarrina»?",
+      "options": [
+        "Вафельний ріжок",
+        "Додатковий шоколадний соус",
+        "Стаканчик (креманка) для морозива",
+        "Великий молочний коктейль"
+      ],
+      "answer": 2,
+      "why": "<code>La tarrina</code> — це стаканчик для морозива, а <code>el cucurucho</code> — вафельний ріжок."
+    },
+    {
+      "prompt": "Оберіть граматично ПРАВИЛЬНУ фразу із дієсловом «apetecer»:",
+      "options": [
+        "Yo apetezco un helado de limón.",
+        "Me apetece un helado de limón.",
+        "Me apetecen un helado de limón.",
+        "Te apeteces un helado de limón."
+      ],
+      "answer": 1,
+      "why": "<code>Apetecer</code> відмінюється як <code>gustar</code>: із предметом в однині (<code>un helado</code>) вживаємо <code>me apetece</code>."
+    },
+    {
+      "prompt": "Чому іспанці кажуть «Este flan está buenísimo», а не «es buenísimo»?",
+      "options": [
+        "Бо слово «flan» — жіночого роду",
+        "Бо «estar» передає безпосереднє враження від смаку конкретної страви",
+        "Бо з суфіксом «-ísimo» дієслово «ser» заборонене",
+        "Бо «buenísimo» означає температуру, а не смак"
+      ],
+      "answer": 1,
+      "why": "У гастрономії <code>estar + bueno / rico / buenísimo / riquísimo</code> передає враження від смаку конкретної страви, яку ви їсте."
+    },
+    {
+      "prompt": "Який традиційний іспанський десерт готують із рису, молока та кориці?",
+      "options": [
+        "flan de huevo",
+        "tarta de queso",
+        "arroz con leche",
+        "horchata de chufa"
+      ],
+      "answer": 2,
+      "why": "<code>El arroz con leche</code> — класичний домашній рисовий пудинг із молоком, цукром, корицею та лимонною цедрою."
+    }
+  ],
+  "mission": {
+    "title": "Солодка merienda у Валенсії",
+    "prompt": "<p>Напишіть короткий допис у тревел-блозі або діалог (6–8 речень) про вашу полуденну <code>merienda</code> у Валенсії:</p><ol><li><strong>Вибір закладу та бажання:</strong> використайте <code>me apetece / nos apetece</code> і назвіть час полуденку (<code>a las seis de la tarde</code>).</li><li><strong>Замовлення:</strong> замовте <code>horchata con fartons</code> і морозиво (<code>en tarrina</code> або <code>en cucurucho</code>, вкажіть кількість <code>bolas</code>) або один із класичних десертів (<code>flan, tarta de queso, arroz con leche</code>) та спитайте, чи він <code>casero/a</code>.</li><li><strong>Враження:</strong> вжийте щонайменше два суперлативи на <code>-ísimo/-ísima</code> (наприклад, <code>riquísima, fresquísima, buenísimo</code>) із дієсловом <code>estar</code> та одне порівняння (<code>más… que / menos… que</code>).</li></ol>",
+    "criteria": [
+      "Правильно використано конструкцію «me/te/nos apetece» і лексику «merienda».",
+      "Точно вжито слова уроку (horchata, fartons, tarrina/cucurucho, bola, flan / tarta de queso / arroz con leche, casero).",
+      "Коректно утворено щонайменше два суперлативи на «-ísimo» (з орфографією c → qu у riquísimo/fresquísimo та тильдою).",
+      "Правильно розрізнено «estar» (смак страви) та «ser» (домашній / властивість)."
+    ]
+  }
+}

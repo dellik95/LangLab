@@ -4,7 +4,7 @@ using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
-using LangLab.Identity.Application.Security;
+using LangLab.Identity.Application.Features.Security;
 using LangLab.Identity.Infrastructure.Security;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Options;

@@ -40,7 +40,7 @@ public sealed class OutboxInterceptorTests
     [Fact]
     public async Task Rollback_preserves_events_and_retry_publishes_once_in_same_or_fresh_context()
     {
-        await using var sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
+        await using var sql = TestContainers.CreateSqlServer();
         await sql.StartAsync();
         var connection = new SqlConnectionStringBuilder(sql.GetConnectionString()) { InitialCatalog = "OutboxRetry" };
         var options = new DbContextOptionsBuilder<Store>().UseSqlServer(connection.ConnectionString)

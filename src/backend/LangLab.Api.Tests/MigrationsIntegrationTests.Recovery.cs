@@ -8,6 +8,8 @@ using LangLab.Billing.Domain.Enums;
 using LangLab.Billing.Infrastructure.Outbox;
 using LangLab.Billing.Infrastructure.Persistence;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
+using LangLab.Community.Domain.Constants;
+using LangLab.Community.Infrastructure.Persistence;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;
 using LangLab.Content.Infrastructure.Persistence;
@@ -15,6 +17,15 @@ using LangLab.Identity.Domain.Constants;
 using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Infrastructure.Persistence;
 using LangLab.Identity.Infrastructure.Security;
+using LangLab.Notifications.Domain.Constants;
+using LangLab.Notifications.Infrastructure.Persistence;
+using LangLab.Translation.Domain.Constants;
+using LangLab.Translation.Domain.Entities;
+using LangLab.Translation.Infrastructure.Persistence;
+using LangLab.Placement.Domain.Constants;
+using LangLab.Placement.Domain.Entities;
+using LangLab.Placement.Domain.Enums;
+using LangLab.Placement.Infrastructure.Persistence;
 using LangLab.Recovery;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Caching.Memory;
@@ -42,8 +53,12 @@ public sealed partial class MigrationsIntegrationTests
         await using var billing = new BillingDbContext(new DbContextOptionsBuilder<BillingDbContext>()
             .UseSqlServer(_sqlContainer.GetConnectionString(),
                 sql => sql.MigrationsHistoryTable(BillingSchema.MigrationsHistoryTable, BillingSchema.Name)).Options);
+        await using var placement = new PlacementDbContext(new DbContextOptionsBuilder<PlacementDbContext>()
+            .UseSqlServer(_sqlContainer.GetConnectionString(),
+                sql => sql.MigrationsHistoryTable(PlacementSchema.MigrationsHistoryTable, PlacementSchema.Name)).Options);
         await identity.Database.MigrateAsync();
         await content.Database.MigrateAsync();
+        await placement.Database.MigrateAsync();
         await ai.Database.MigrateAsync();
         await billing.Database.MigrateAsync();
         var now = DateTimeOffset.UtcNow;
@@ -55,8 +70,8 @@ public sealed partial class MigrationsIntegrationTests
 
         var current = PlacementAttempt.Create(user.Id, LanguageCode.FromTrusted("es"), "uk", 0, "A2", 18, now);
         var obsolete = PlacementAttempt.Create(Guid.NewGuid(), LanguageCode.FromTrusted("es"), "uk", 0, "A2", 8, now);
-        content.AddRange(current, obsolete);
-        await content.SaveChangesAsync();
+        placement.AddRange(current, obsolete);
+        await placement.SaveChangesAsync();
 
         var chat = AiConversation.Create(user.Id, "es", "uk", "A1", "tutor", "Test", now);
         ai.AiConversations.Add(chat);
@@ -83,6 +98,7 @@ public sealed partial class MigrationsIntegrationTests
         {
             await IdentityDataUpgrade.ApplyAsync(identity);
             await ContentDataUpgrade.ApplyAsync(content);
+            await PlacementDataUpgrade.ApplyAsync(placement);
             await AiDataUpgrade.ApplyAsync(ai);
             await BillingDataUpgrade.ApplyAsync(billing);
         }
@@ -90,9 +106,9 @@ public sealed partial class MigrationsIntegrationTests
         var account = await identity.Users.AsNoTracking().SingleAsync();
         Assert.Equal("pro", account.PlanCode);
         Assert.Equal("pro", account.ManualPlanCode);
-        Assert.Equal(1, (await content.Set<PlacementAttempt>().AsNoTracking().SingleAsync(x => x.Id == current.Id)).BankVersion);
+        Assert.Equal(1, (await placement.Set<PlacementAttempt>().AsNoTracking().SingleAsync(x => x.Id == current.Id)).BankVersion);
         Assert.Equal(PlacementAttemptStatus.Abandoned,
-            (await content.Set<PlacementAttempt>().AsNoTracking().SingleAsync(x => x.Id == obsolete.Id)).Status);
+            (await placement.Set<PlacementAttempt>().AsNoTracking().SingleAsync(x => x.Id == obsolete.Id)).Status);
         Assert.Equal(unique.Id, (await ai.AiMessages.AsNoTracking().SingleAsync(x => x.ReplyToMessageId != null)).ReplyToMessageId);
         Assert.Equal(BillingCustomer.PendingReference(user.Id),
             (await billing.Customers.AsNoTracking().SingleAsync(x => x.Id == pending.Id)).ExternalCustomerId);
@@ -157,9 +173,25 @@ public sealed partial class MigrationsIntegrationTests
     {
         await using var identity = RecoveryIdentity();
         await using var content = new ContentDbContext(LearningOptions());
+        await using var community = new CommunityDbContext(new DbContextOptionsBuilder<CommunityDbContext>()
+            .UseSqlServer(_sqlContainer.GetConnectionString(), sql =>
+                sql.MigrationsHistoryTable(CommunitySchema.MigrationsHistoryTable, CommunitySchema.Name)).Options);
+        await using var notifications = new NotificationsDbContext(new DbContextOptionsBuilder<NotificationsDbContext>()
+            .UseSqlServer(_sqlContainer.GetConnectionString(), sql =>
+                sql.MigrationsHistoryTable(NotificationsSchema.MigrationsHistoryTable, NotificationsSchema.Name)).Options);
+        await using var placement = new PlacementDbContext(new DbContextOptionsBuilder<PlacementDbContext>()
+            .UseSqlServer(_sqlContainer.GetConnectionString(), sql =>
+                sql.MigrationsHistoryTable(PlacementSchema.MigrationsHistoryTable, PlacementSchema.Name)).Options);
+        await using var translation = new TranslationDbContext(new DbContextOptionsBuilder<TranslationDbContext>()
+            .UseSqlServer(_sqlContainer.GetConnectionString(), sql =>
+                sql.MigrationsHistoryTable(TranslationSchema.MigrationsHistoryTable, TranslationSchema.Name)).Options);
         await using var ai = RecoveryAi();
         await identity.Database.MigrateAsync();
         await content.Database.MigrateAsync();
+        await placement.Database.MigrateAsync();
+        await community.Database.MigrateAsync();
+        await notifications.Database.MigrateAsync();
+        await translation.Database.MigrateAsync();
         await ai.Database.MigrateAsync();
         var now = DateTimeOffset.UtcNow;
         var user = User.Register(Email.FromTrusted("ai-repair@example.org"), "hash", "Test", "en", "es");
@@ -171,8 +203,9 @@ public sealed partial class MigrationsIntegrationTests
         quota.Reserve(100, 2m, now, quota.MonthlyTokenLimit);
         ai.AiQuotas.Add(quota);
         ai.UsageReservations.Add(UsageReservation.Create(user.Id, "key", agent, period, 20, 1m, "hash", "trace", now));
-        ai.TranslationEntries.Add(TranslationEntry.Create(user.Id, "first", "uk", "es", "uk", "A1", "Так", "Sí", "{}", "trace", now));
         await ai.SaveChangesAsync();
+        translation.TranslationEntries.Add(TranslationEntry.Create(user.Id, "first", "uk", "es", "uk", "A1", "Так", "Sí", "{}", "trace", now));
+        await translation.SaveChangesAsync();
         content.UserLanguageStats.Add(UserLanguageStats.Create(user.Id, LanguageCode.FromTrusted("es"), now));
         await content.SaveChangesAsync();
 
@@ -196,10 +229,10 @@ public sealed partial class MigrationsIntegrationTests
         await identity.SaveChangesAsync();
         var plan = await runner.RunAsync(deletion);
         Assert.Equal(RecoveryStatus.Preview, plan.Status);
-        Assert.True(await ai.TranslationEntries.AnyAsync());
+        Assert.True(await translation.TranslationEntries.AnyAsync());
         Assert.True(await content.UserLanguageStats.AnyAsync());
         Assert.Equal(RecoveryStatus.Applied, (await runner.RunAsync(deletion, plan.Confirmation)).Status);
-        Assert.False(await ai.TranslationEntries.AnyAsync());
+        Assert.False(await translation.TranslationEntries.AnyAsync());
         Assert.False(await content.UserLanguageStats.AnyAsync());
         Assert.Equal(RecoveryStatus.NoChange, (await runner.RunAsync(deletion, plan.Confirmation)).Status);
     }

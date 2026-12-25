@@ -1,6 +1,6 @@
 using LangLab.Billing.Contracts;
 using LangLab.BuildingBlocks.Domain.Constants;
-using LangLab.Identity.Contracts.Authorization;
+using LangLab.BuildingBlocks.Application.Abstractions;
 
 namespace LangLab.Ai.Tests;
 

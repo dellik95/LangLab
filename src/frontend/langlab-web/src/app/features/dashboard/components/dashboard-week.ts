@@ -33,13 +33,11 @@ export class DashboardWeek {
       return [];
     }
 
-    const maxScore = Math.max(
-      1,
-      ...days.map((d) => Math.max(d.xpEarned, d.studyMinutes * 2, d.lessonsCompleted * 20)),
-    );
+    const goalPoints = Math.max(10, this.progressStore.dailyGoalPoints() || 50);
+    const maxScore = Math.max(goalPoints, ...days.map((d) => d.xpEarned));
 
     return days.map((day, index) => {
-      const score = Math.max(day.xpEarned, day.studyMinutes * 2, day.lessonsCompleted * 20);
+      const score = day.xpEarned;
       const hasActivity = score > 0;
       const heightPercent = hasActivity ? Math.max(16, Math.round((score / maxScore) * 100)) : 8;
       return {

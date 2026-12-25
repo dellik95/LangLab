@@ -1,9 +1,9 @@
 using DotNet.Testcontainers.Builders;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
-using LangLab.Content.Application.AdminCourses;
-using LangLab.Content.Application.Catalog;
+using LangLab.Content.Application.Features.Curriculum.AdminCourses;
+using LangLab.Content.Application.Features.Curriculum.Catalog;
 using LangLab.Content.Infrastructure.Catalog;
-using LangLab.Content.Application.Taxonomy;
+using LangLab.Content.Application.Features.Curriculum.Taxonomy;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;
@@ -85,8 +85,7 @@ public sealed partial class MigrationsIntegrationTests
     [Fact]
     public async Task Catalog_localizes_beyond_editor_preview_and_rotates_both_replicas_after_commit()
     {
-        await using var redis = new ContainerBuilder("redis:7-alpine").WithPortBinding(6379, true)
-            .WithWaitStrategy(Wait.ForUnixContainer().UntilInternalTcpPortIsAvailable(6379)).Build();
+        await using var redis = TestContainers.CreateRedis();
         await redis.StartAsync();
         var config = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
         {
@@ -138,7 +137,7 @@ public sealed partial class MigrationsIntegrationTests
         await source.SaveChangesAsync();
 
         var catalog = new PublicCatalogRepository(replica, reads);
-        var editor = new EfTaxonomyRepository(source, writes);
+        var editor = new TaxonomyRepository(source, writes);
         var handler = new UpsertTranslationCommandHandler(editor, new TestClock());
         var query = new CatalogCoursesQuery(PageSize: 10, Locale: "uk");
         var firstPage = await catalog.SearchPublishedAsync(query);

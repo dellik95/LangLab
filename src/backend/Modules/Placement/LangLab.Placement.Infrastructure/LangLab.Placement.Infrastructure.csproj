@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>LangLab.Placement.Infrastructure</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\LangLab.BuildingBlocks.Infrastructure\LangLab.BuildingBlocks.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Content\LangLab.Content.Contracts\LangLab.Content.Contracts.csproj" />
+    <ProjectReference Include="..\..\Identity\LangLab.Identity.Contracts\LangLab.Identity.Contracts.csproj" />
+    <ProjectReference Include="..\LangLab.Placement.Application\LangLab.Placement.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+  </ItemGroup>
+</Project>

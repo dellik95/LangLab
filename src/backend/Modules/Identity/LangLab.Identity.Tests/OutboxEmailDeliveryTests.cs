@@ -1,18 +1,16 @@
 using LangLab.BuildingBlocks.Application.Configuration;
 using System.Net;
 using System.Net.Sockets;
-using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Infrastructure.Repositories;
-using LangLab.Identity.Application.SystemOps;
-using LangLab.Identity.Application.Reminders;
+using LangLab.Identity.Application.Features.SystemOps;
 using System.Text.Json;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Infrastructure.Localization;
 using LangLab.BuildingBlocks.Infrastructure.Outbox;
-using LangLab.Identity.Application.Abstractions;
-using LangLab.Identity.Application.Constants;
-using LangLab.Identity.Application.Register;
+using LangLab.Identity.Application.Common.Abstractions;
+using LangLab.Identity.Application.Common.Constants;
+using LangLab.Identity.Application.Features.Register;
 using LangLab.Identity.Infrastructure.Email;
 using LangLab.Identity.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -24,20 +22,6 @@ namespace LangLab.Identity.Tests;
 
 public sealed class OutboxEmailDeliveryTests
 {
-    [Theory]
-    [InlineData("2026-12-14T23:55:00Z", "UTC", "23:55", "Mon", "2026-12-14")]
-    [InlineData("2026-12-15T00:05:00Z", "UTC", "23:55", "Mon,Tue", "2026-12-14")]
-    [InlineData("2026-12-15T00:15:00Z", "UTC", "23:55", "Mon", null)]
-    [InlineData("2026-12-15T00:05:00Z", "UTC", "23:55", "Tue", null)]
-    [InlineData("2026-03-29T01:00:00Z", "Europe/Paris", "02:30", "Sun", "2026-03-29")]
-    [InlineData("2026-10-25T00:30:00Z", "Europe/Paris", "02:30", "Sun", "2026-10-25")]
-    [InlineData("2026-10-25T01:30:00Z", "Europe/Paris", "02:30", "Sun", null)]
-    public void Delivery_date_follows_scheduled_time(string timestamp, string zone, string time, string days, string? expected)
-    {
-        var due = ReminderSchedule.DueDate(DateTimeOffset.Parse(timestamp), zone, time, days);
-        Assert.Equal(expected, due?.ToString("yyyy-MM-dd"));
-    }
-
     [Fact]
     public async Task ProcessPendingBatchAsync_SendsOnceIdempotentlyAndRetriesTransientFailure()
     {
@@ -89,21 +73,8 @@ public sealed class OutboxEmailDeliveryTests
         Assert.Single(sender.Sent);
     }
 
-    [Theory]
-    [InlineData(21, 59, false)]
-    [InlineData(22, 0, true)]
-    [InlineData(0, 0, true)]
-    [InlineData(7, 59, true)]
-    [InlineData(8, 0, false)]
-    public void Quiet_hours_span_midnight_and_end_at_the_configured_minute(int hour, int minute, bool quiet)
-    {
-        var now = new DateTimeOffset(2026, 12, 14, hour, minute, 0, TimeSpan.Zero);
-        var preference = ReminderPreference.CreateDefault(Guid.NewGuid(), "UTC", now);
-        Assert.Equal(quiet, ReminderSchedule.IsQuiet(now, preference));
-    }
-
     [Fact]
-    public async Task Uncertain_delivery_requires_operator_retry_and_unsubscribed_reminders_are_skipped()
+    public async Task Uncertain_delivery_requires_operator_retry()
     {
         var options = new DbContextOptionsBuilder<IdentityDbContext>()
             .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options;
@@ -122,10 +93,7 @@ public sealed class OutboxEmailDeliveryTests
         db.Entry(message).Property<bool?>("EmailDispatchStarted").CurrentValue = true;
         db.Entry(message).Property<DateTimeOffset?>("EmailLeaseUntilUtc").CurrentValue = now.AddMinutes(-1);
         await db.SaveChangesAsync();
-        var repo = new RemindersRepository(db);
-        await repo.EnqueueStudyReminderAsync(user, DateOnly.FromDateTime(now.UtcDateTime), now, default);
-        await repo.EnqueueStudyReminderAsync(user, DateOnly.FromDateTime(now.UtcDateTime), now, default);
-        Assert.Equal(2, await db.OutboxMessages.CountAsync());
+        Assert.Equal(1, await db.OutboxMessages.CountAsync());
         var sender = new FlakyEmailSender(false);
         var processor = new IdentityOutboxProcessor(db, sender, new JsonResourceLocalizationService(),
             Options.Create(new PublicAppOptions { BaseUrl = "http://localhost:4200" }), clock,
@@ -136,13 +104,12 @@ public sealed class OutboxEmailDeliveryTests
         Assert.Empty(sender.Sent);
         var job = await db.SystemJobRuns.SingleAsync();
         Assert.Equal("DeliveryUncertain", job.ErrorMessage);
-        var retry = new RetryJobCommandHandler(new EfSystemOpsRepository(db), clock);
+        var retry = new RetryJobCommandHandler(new SystemOpsRepository(db), clock);
         var result = await retry.HandleAsync(job.Id, user, "trace");
         Assert.Equal("Queued", Assert.IsType<RetryJobResultDto>(result.Value).Status);
         await processor.ProcessPendingBatchAsync();
         Assert.Equal("Succeeded", job.Status);
         Assert.Single(sender.Sent);
-        Assert.Empty(await db.ReminderDeliveries.ToListAsync());
     }
 
     [Theory]

@@ -1,0 +1,690 @@
+{
+  "place": "Alcalá de Henares, España",
+  "heroImage": "/images/cities/alcala.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Form the <code>Pretérito Perfecto Compuesto</code> using <code>haber</code> (<code>he, has, ha, hemos, habéis, han</code>) + regular past participles (<code>-ado / -ido</code>), keeping the participle completely invariable.",
+    "Confidently pair the Pretérito Perfecto with unfinished time markers (<code>hoy, esta mañana, esta tarde, esta semana, este mes, este año, últimamente</code>) for actions linked to the present.",
+    "Use <code>ya</code> (already) and <code>todavía no / aún no</code> (not yet) in natural word order without splitting <code>haber</code> and the past participle.",
+    "Talk about your day and week in contemporary Spain Spanish, including the plural informal <code>vosotros</code> form (<code>habéis + -ado/-ido</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Pretérito Perfecto Compuesto: HABER + Regular Past Participles (-ado / -ido)",
+      "notes": [
+        "Welcome to CEFR A2! The first and liveliest past tense in Spain is the <code>Pretérito Perfecto Compuesto</code> (similar to English 'I have spoken'). It is built from two pieces: the present tense of the auxiliary verb <code>haber</code> (<code>he, has, ha, hemos, habéis, han</code>) + an invariable past participle (<code>participio</code>). Remember that <code>h</code> is 100% silent in every form of <code>haber</code>!",
+        "Regular past participles follow a clean two-ending pattern: drop <code>-ar</code> and add <code>-ado</code> (<code>hablar → hablado</code>, <code>desayunar → desayunado</code>, <code>trabajar → trabajado</code>); drop <code>-er</code> or <code>-ir</code> and add <code>-ido</code> (<code>comer → comido</code>, <code>beber → bebido</code>, <code>vivir → vivido</code>, <code>recibir → recibido</code>).",
+        "Golden rule with zero exceptions: inside the <code>Pretérito Perfecto</code>, the participle <mark>NEVER</mark> changes for gender or number! It always ends in <code>-o</code>: <code>Marta ha llegado</code> (never <code>ha llegada</code>), <code>Nosotros hemos comido</code> (never <code>hemos comidos</code>), <code>Ellas han vivido</code> (never <code>han vividas</code>).",
+        "<code>haber</code> and the past participle form an unbreakable unit: you <mark>CANNOT</mark> insert any word—not <code>no</code>, not <code>ya</code>, not the subject—between them! Negation <code>no</code> always goes BEFORE <code>haber</code>: <code>No he terminado todavía</code>, <code>¿Habéis comido ya?</code> (never <code>¿Habéis ya comido?</code> or <code>He no terminado</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "HABER (Presente)",
+            "IPA (es-ES)",
+            "HABLAR → hablado",
+            "COMER → comido",
+            "VIVIR → vivido"
+          ],
+          "rows": [
+            [
+              "yo",
+              "he",
+              "/ˈe/",
+              "he hablado",
+              "he comido",
+              "he vivido"
+            ],
+            [
+              "tú",
+              "has",
+              "/ˈas/",
+              "has hablado",
+              "has comido",
+              "has vivido"
+            ],
+            [
+              "él / ella / usted",
+              "ha",
+              "/ˈa/",
+              "ha hablado",
+              "ha comido",
+              "ha vivido"
+            ],
+            [
+              "nosotros / nosotras",
+              "hemos",
+              "/ˈemos/",
+              "hemos hablado",
+              "hemos comido",
+              "hemos vivido"
+            ],
+            [
+              "vosotros / vosotras",
+              "habéis (tilde!)",
+              "/aˈβejs/",
+              "habéis hablado",
+              "habéis comido",
+              "habéis vivido"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "han",
+              "/ˈan/",
+              "han hablado",
+              "han comido",
+              "han vivido"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Esta mañana he desayunado café con leche y tostadas en la plaza.",
+          "This morning I had coffee with milk and toast for breakfast in the square.",
+          "",
+          "/ˈesta maˈɲana ˈe ðesajuˈnaðo kaˈfe kon ˈletʃe i tosˈtaðas en la ˈplaθa/"
+        ],
+        [
+          "Esta semana hemos trabajado muchísimo, pero ya hemos terminado el proyecto.",
+          "This week we have worked a ton, but we have already finished the project.",
+          "",
+          "/ˈesta seˈmana ˈemos tɾaβaˈxaðo muˈtʃisimo ˈpeɾo ˈʝa ˈemos teɾmiˈnaðo el pɾoˈʝekto/"
+        ],
+        [
+          "¿Vosotros habéis visitado ya la casa natal de Cervantes?",
+          "Have you all visited Cervantes's birthplace yet?",
+          "",
+          "/boˈsotɾos aˈβejs bisiˈtaðo ˈʝa la ˈkasa naˈtal de θeɾˈβantes/"
+        ],
+        [
+          "Mis padres han reservado una mesa para cenar esta noche.",
+          "My parents have booked a table for dinner tonight.",
+          "",
+          "/mis ˈpaðɾes ˈan reseɾˈβaðo ˈuna ˈmesa ˈpaɾa θeˈnaɾ ˈesta ˈnotʃe/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Watch Out for Two Classic Beginner Traps!",
+        "body": "1) Never use <code>tener</code> ('to possess') as the auxiliary verb! Always say <code>he comido</code>, never <code>tengo comido</code>.<br>2) <code>-er/-ir</code> verbs whose stem ends in a strong vowel (<code>a, e, o</code>) take a written accent on <code>í</code> so the vowels stay in separate syllables: <code>leer → leído</code>, <code>oír → oído</code>, <code>traer → traído</code>, <code>caer → caído</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-vintage-memories.webp",
+        "caption": "University town of Alcalá de Henares: talking about today with Pretérito Perfecto.",
+        "altText": "Illustration for Pretérito Perfecto in Alcalá de Henares"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "When to Use Pretérito Perfecto: Unfinished Time Windows, 'ya' & 'todavía no'",
+      "notes": [
+        "In peninsular Spain (<code>Castellano</code>), the Pretérito Perfecto is anchored to the concept of an <mark>unfinished ('open') time window</mark>: whenever the timeframe containing the action is still ongoing right now (today, this week, this month, this year), Spaniards choose the Pretérito Perfecto—even when English would use the simple past ('I had breakfast this morning' → <code>Esta mañana he desayunado</code>).",
+        "Core open-time markers almost always feature <code>hoy</code> or the demonstrative <code>este / esta</code>: <code>hoy</code> (today), <code>esta mañana</code> (this morning—even if it is now 8 p.m., 'today' is still open!), <code>esta tarde</code>, <code>esta semana</code>, <code>este fin de semana</code>, <code>este mes</code>, <code>este año</code>, <code>últimamente</code> (lately), and <code>hasta ahora</code> (so far).",
+        "Two adverbs power everyday conversations in this tense: <code>ya</code> ('already') and <code>todavía no</code> / <code>aún no</code> ('not yet'). Remember their exact placement: <code>ya</code> goes BEFORE <code>haber</code> (<code>Ya he comido</code>) or AFTER the participle (<code>¿Has comido ya?</code>). Meanwhile, <code>todavía no</code> goes BEFORE <code>haber</code> (<code>Todavía no he recibido el correo</code>), or you can place <code>no</code> before <code>haber</code> and <code>todavía</code> at the end (<code>No he recibido el correo todavía</code>).",
+        "Never combine the Pretérito Perfecto with closed, finished past markers like <code>ayer</code> (yesterday), <code>la semana pasada</code> (last week), or <code>en 2020</code>—those belong to the <code>Pretérito Indefinido</code>, coming up in Module 2!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Time Marker / Pattern",
+            "Meaning (EN)",
+            "Example in Pretérito Perfecto (ES)"
+          ],
+          "rows": [
+            [
+              "hoy",
+              "today",
+              "Hoy he caminado diez kilómetros por el centro."
+            ],
+            [
+              "esta mañana / esta tarde",
+              "this morning / this afternoon",
+              "Esta mañana ha llovido un poco en Alcalá."
+            ],
+            [
+              "esta semana",
+              "this week",
+              "Esta semana hemos estudiado español todos los días."
+            ],
+            [
+              "este mes / este año",
+              "this month / this year",
+              "Este año Elena ha viajado mucho por trabajo."
+            ],
+            [
+              "últimamente",
+              "lately, recently",
+              "Últimamente han abierto varias cafeterías nuevas."
+            ],
+            [
+              "ya + haber + participio",
+              "already + action",
+              "¿Ya habéis comprado las entradas del teatro?"
+            ],
+            [
+              "todavía no / aún no",
+              "not yet",
+              "Todavía no he decidido qué estudiar el año que viene."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "—¿Has enviado ya el informe al jefe? —No, todavía no lo he enviado.",
+          "—Have you sent the report to the boss yet? —No, I haven't sent it yet.",
+          "",
+          "/ˈas emˈbjaðo ˈʝa el imˈfoɾme al ˈxefe | ˈno toðaˈβia ˈno lo ˈe emˈbjaðo/"
+        ],
+        [
+          "Este mes no hemos gastado mucho dinero porque hemos cocinado en casa.",
+          "This month we haven't spent much money because we've cooked at home.",
+          "",
+          "/ˈeste ˈmes ˈno ˈemos ɣasˈtaðo ˈmutʃo ðiˈneɾo ˈpoɾke ˈemos koθiˈnaðo en ˈkasa/"
+        ],
+        [
+          "Últimamente he dormido mejor y he tenido más energía.",
+          "Lately I've slept better and had more energy.",
+          "",
+          "/ultimaˈmente ˈe ðoɾˈmiðo meˈxoɾ i ˈe teˈniðo ˈmas eneɾˈxia/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "The 3-Second Test: Is the Time Window Still Open?",
+        "body": "Ask yourself one quick question: 'Has the stated timeframe ended yet?' If it is Wednesday at 7 p.m., then 'today' (<code>hoy</code>), 'this week' (<code>esta semana</code>), and 'this month' (<code>este mes</code>) are still open—so in Spain, use the <code>Pretérito Perfecto</code>!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Words for Talking About Today & This Week",
+      "notes": [
+        "Master these 15 core unfinished time markers and regular A2 verbs. Every verb in this table forms a regular past participle ending in <code>-ado</code> or <code>-ido</code>.",
+        "Pay attention to the European Spanish interdental <code>/θ/</code> in <code>recibir</code> and <code>decidir</code>, and note the academic pair <code>aprobar</code> (to pass an exam) vs. <code>suspender</code> (to fail an exam)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "hoy",
+              "today",
+              "adverb",
+              "/ˈoj/",
+              "Hoy he empezado a trabajar a las nueve."
+            ],
+            [
+              "esta mañana",
+              "this morning",
+              "adv. phrase",
+              "/ˈesta maˈɲana/",
+              "Esta mañana hemos hablado con el director."
+            ],
+            [
+              "esta semana",
+              "this week",
+              "adv. phrase",
+              "/ˈesta seˈmana/",
+              "Esta semana he ido al gimnasio tres veces."
+            ],
+            [
+              "este mes",
+              "this month",
+              "adv. phrase",
+              "/ˈeste ˈmes/",
+              "Este mes han pagado el alquiler puntualmente."
+            ],
+            [
+              "este año",
+              "this year",
+              "adv. phrase",
+              "/ˈeste ˈaɲo/",
+              "Este año hemos aprendido muchísimo español."
+            ],
+            [
+              "ya",
+              "already / yet (in questions)",
+              "adverb",
+              "/ˈʝa/",
+              "¿Ya habéis comido?"
+            ],
+            [
+              "todavía no / aún no",
+              "not yet",
+              "adv. phrase",
+              "/toðaˈβia ˈno/ · /aˈun ˈno/",
+              "Todavía no he terminado el libro."
+            ],
+            [
+              "últimamente",
+              "lately, recently",
+              "adverb",
+              "/ultimaˈmente/",
+              "Últimamente ha llovido bastante en Madrid."
+            ],
+            [
+              "desayunar (desayunado)",
+              "to have breakfast",
+              "verb (-ar)",
+              "/desajuˈnaɾ/",
+              "¿Has desayunado hoy en casa?"
+            ],
+            [
+              "terminar (terminado)",
+              "to finish, to end",
+              "verb (-ar)",
+              "/teɾmiˈnaɾ/",
+              "Por fin he terminado todos los correos."
+            ],
+            [
+              "visitar (visitado)",
+              "to visit",
+              "verb (-ar)",
+              "/bisiˈtaɾ/",
+              "Hemos visitado la Universidad de Alcalá."
+            ],
+            [
+              "reservar (reservado)",
+              "to book, to reserve",
+              "verb (-ar)",
+              "/reseɾˈβaɾ/",
+              "¿Habéis reservado las entradas por internet?"
+            ],
+            [
+              "aprobar (aprobado)",
+              "to pass (an exam) / approve",
+              "verb (-ar)",
+              "/apɾoˈβaɾ/",
+              "¡Marta ha aprobado el examen de conducir!"
+            ],
+            [
+              "recibir (recibido)",
+              "to receive",
+              "verb (-ir)",
+              "/reθiˈβiɾ/",
+              "Todavía no hemos recibido tu mensaje."
+            ],
+            [
+              "decidir (decidido)",
+              "to decide",
+              "verb (-ir)",
+              "/deθiˈðiɾ/",
+              "¿Ya has decidido adónde vas en vacaciones?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Essential Spain Expression: 'aprobar un examen'",
+        "body": "In Spain, 'to pass an exam' is <code>aprobar un examen</code> (<code>He aprobado el examen de A1</code>)—not <code>pasar</code>! And 'to fail an exam' is <code>suspender un examen</code> (<code>He suspendido matemáticas</code>). Both have regular participles: <code>aprobado</code> and <code>suspendido</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Meeting Friends at Plaza de Cervantes in Alcalá de Henares",
+      "notes": [
+        "Dmytro took the Cercanías commuter train from Madrid to Alcalá de Henares to meet his Spanish friend Marta and her brother Javier. Notice how naturally they catch up on today's and this week's news using the <code>Pretérito Perfecto</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Marta",
+          "target": "¡Hola, Dmytro! Qué alegría verte. ¿Has llegado bien desde Madrid?",
+          "translation": "Hi, Dmytro! So great to see you. Did you get here okay from Madrid?",
+          "note": "<code>¿Has llegado…?</code> — an event that just happened today."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "¡Hola, Marta! Sí, fenomenal. He cogido el Cercanías en Atocha y he llegado hace diez minutos.",
+          "translation": "Hi, Marta! Yes, fantastic. I caught the Cercanías at Atocha and arrived ten minutes ago.",
+          "note": "Regular participles <code>cogido</code> and <code>llegado</code>."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¿Has desayunado ya o todavía no has comido nada?",
+          "translation": "Have you had breakfast already, or haven't you eaten anything yet?",
+          "note": "Contrast of <code>ya</code> at the end of a question and <code>todavía no</code> before <code>has comido</code>."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Esta mañana he desayunado un café rápido en casa, pero tengo un poco de hambre. ¿Y Javier? ¿No ha venido contigo?",
+          "translation": "This morning I had a quick coffee for breakfast at home, but I'm a bit hungry. What about Javier? Didn't he come with you?",
+          "note": "Open-time marker <code>esta mañana</code> + <code>No ha venido</code> (<code>no</code> always precedes <code>haber</code>)."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Todavía no ha salido de clase, pero me ha enviado un mensaje hace un momento: llega en cinco minutos.",
+          "translation": "He hasn't got out of class yet, but he sent me a message a moment ago: he'll be here in five minutes.",
+          "note": "<code>Todavía no ha salido</code> + <code>ha enviado</code>."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "¡Genial! Últimamente no hemos hablado mucho. ¿Habéis terminado ya los exámenes de este año en la universidad?",
+          "translation": "Great! Lately we haven't talked much. Have you all finished this year's university exams yet?",
+          "note": "Markers <code>últimamente</code> and <code>este año</code> + <code>vosotros</code> form <code>¿Habéis terminado ya…?</code>"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sí, por fin. Esta semana hemos estudiado muchísimo, pero hoy he recibido las notas de este mes: ¡he aprobado todo!",
+          "translation": "Yes, finally. This week we studied like crazy, and today I received this month's grades: I passed everything!",
+          "note": "Open-time markers <code>esta semana</code>, <code>hoy</code>, and <code>este mes</code>."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "¡Enhorabuena! Qué buena noticia. ¿Ya habéis visitado la casa de Cervantes o habéis decidido ir de tapas por la calle Mayor?",
+          "translation": "Congratulations! What great news. Have you all visited Cervantes's house already, or have you decided to go for tapas along Calle Mayor?",
+          "note": "<code>ya</code> + <code>habéis visitado</code> and <code>habéis decidido</code> + Spain's <code>¡Enhorabuena!</code>"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Hemos decidido ir de tapas y no hemos reservado nada porque aquí en Alcalá las tapas con la bebida son enormes. ¡Hoy invito yo para celebrar!",
+          "translation": "We've decided to go for tapas and didn't book anything because here in Alcalá the tapas with a drink are huge. Today's on me to celebrate!",
+          "note": "Invariable participles <code>hemos decidido</code> and <code>no hemos reservado</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Alcalá de Henares: Cervantes's Birthplace & Generous Tapas",
+        "body": "Alcalá de Henares (35 km east of Madrid) is a UNESCO World Heritage city, the birthplace of Miguel de Cervantes, and home to one of Europe's oldest universities (1499). Along its historic <code>Calle Mayor</code>—Spain's longest colonnaded street—bars famously serve a free, generous <code>tapa</code> with every drink!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "he / has / ha",
+      "hemos / habéis / han",
+      "hoy / esta mañana",
+      "esta semana",
+      "este mes / este año",
+      "ya",
+      "todavía no",
+      "últimamente",
+      "desayunar / terminar",
+      "visitar / reservar",
+      "aprobar un examen",
+      "recibir / decidir"
+    ],
+    "gaps": [
+      {
+        "prompt": "Hoy ___ en una cafetería cerca de la plaza. (yo, desayunar)",
+        "solution": "he desayunado",
+        "accepted": [
+          "he desayunado"
+        ],
+        "hint": "<code>yo → he</code> + regular <code>-ar</code> participle (<code>-ado</code>).",
+        "explanation": "First-person singular of <code>haber</code> is <code>he</code>, and <code>desayunar → desayunado</code>: <code>he desayunado</code>."
+      },
+      {
+        "prompt": "¿Ya ___ el proyecto esta mañana? (tú, terminar)",
+        "solution": "has terminado",
+        "accepted": [
+          "has terminado"
+        ],
+        "hint": "<code>tú → has</code> + past participle of <code>terminar</code>.",
+        "explanation": "For <code>tú</code>, pair <code>has</code> with <code>terminado</code>: <code>¿Ya has terminado…?</code>"
+      },
+      {
+        "prompt": "Este mes Marta ___ todos sus exámenes con muy buena nota. (ella, aprobar)",
+        "solution": "ha aprobado",
+        "accepted": [
+          "ha aprobado"
+        ],
+        "hint": "<code>ella → ha</code>; remember the participle NEVER changes for gender!",
+        "explanation": "<code>ella ha aprobado</code> — the participle always ends in <code>-o</code>, never <code>aprobada</code>."
+      },
+      {
+        "prompt": "Este año nosotros ___ la Universidad de Alcalá dos veces. (nosotros, visitar)",
+        "solution": "hemos visitado",
+        "accepted": [
+          "hemos visitado"
+        ],
+        "hint": "<code>nosotros → hemos</code> + <code>visitar → visitado</code>.",
+        "explanation": "For <code>nosotros</code>, use <code>hemos</code> plus the invariable participle <code>visitado</code>."
+      },
+      {
+        "prompt": "¿Vosotros ya ___ adónde viajar este verano? (vosotros, decidir)",
+        "solution": "habéis decidido",
+        "accepted": [
+          "habéis decidido"
+        ],
+        "hint": "<code>vosotros → habéis</code> (with a tilde!) + regular <code>-ir</code> participle (<code>-ido</code>).",
+        "explanation": "For <code>vosotros</code>, always write <code>habéis</code> (with a tilde on <code>é</code>) + <code>decidido</code>."
+      },
+      {
+        "prompt": "Últimamente trabajan mucho y todavía no ___ el correo de la universidad. (ellos, recibir)",
+        "solution": "han recibido",
+        "accepted": [
+          "han recibido"
+        ],
+        "hint": "<code>ellos → han</code> + regular <code>-ir</code> participle (<code>-ido</code>).",
+        "explanation": "Third-person plural of <code>haber</code> is <code>han</code>, and <code>recibir → recibido</code>: <code>han recibido</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Today I had breakfast in a café near the square.",
+        "solution": "Hoy he desayunado en una cafetería cerca de la plaza.",
+        "accepted": [
+          "Hoy he desayunado en una cafetería cerca de la plaza.",
+          "Hoy yo he desayunado en una cafetería cerca de la plaza."
+        ],
+        "hint": "<code>Hoy</code> + <code>he desayunado</code> + <code>en una cafetería cerca de la plaza</code>.",
+        "explanation": "The open-time marker <code>hoy</code> calls for the Pretérito Perfecto in Spain: <code>he desayunado</code>."
+      },
+      {
+        "prompt": "Have you (singular informal) already finished work this morning?",
+        "solution": "¿Ya has terminado el trabajo esta mañana?",
+        "accepted": [
+          "¿Ya has terminado el trabajo esta mañana?",
+          "¿Has terminado ya el trabajo esta mañana?"
+        ],
+        "hint": "Place <code>ya</code> before <code>has terminado</code> or after the participle—never between them!",
+        "explanation": "Both word orders are natural: <code>¿Ya has terminado…?</code> or <code>¿Has terminado ya…?</code>"
+      },
+      {
+        "prompt": "This week we visited the University of Alcalá.",
+        "solution": "Esta semana hemos visitado la Universidad de Alcalá.",
+        "accepted": [
+          "Esta semana hemos visitado la Universidad de Alcalá.",
+          "Esta semana nosotros hemos visitado la Universidad de Alcalá."
+        ],
+        "hint": "<code>Esta semana</code> + <code>hemos visitado</code>.",
+        "explanation": "Because the week is still ongoing (<code>esta semana</code>), Spain Spanish uses <code>hemos visitado</code>."
+      },
+      {
+        "prompt": "We haven't received the email yet.",
+        "solution": "Todavía no hemos recibido el correo.",
+        "accepted": [
+          "Todavía no hemos recibido el correo.",
+          "Aún no hemos recibido el correo.",
+          "No hemos recibido el correo todavía."
+        ],
+        "hint": "'Not yet' = <code>todavía no</code> (or <code>aún no</code>) BEFORE <code>hemos recibido</code>.",
+        "explanation": "<code>Todavía no</code> always stands before <code>haber</code> without breaking up <code>hemos recibido</code>."
+      },
+      {
+        "prompt": "Lately we have decided to travel more this year.",
+        "solution": "Últimamente hemos decidido viajar más este año.",
+        "accepted": [
+          "Últimamente hemos decidido viajar más este año.",
+          "Últimamente nosotros hemos decidido viajar más este año."
+        ],
+        "hint": "<code>Últimamente</code> + <code>hemos decidido</code> + <code>viajar más este año</code>.",
+        "explanation": "Both open-time markers (<code>últimamente</code>, <code>este año</code>) pair naturally with <code>hemos decidido</code>."
+      },
+      {
+        "prompt": "This month Marta has passed all her exams.",
+        "solution": "Este mes Marta ha aprobado todos sus exámenes.",
+        "accepted": [
+          "Este mes Marta ha aprobado todos sus exámenes.",
+          "Marta ha aprobado todos sus exámenes este mes."
+        ],
+        "hint": "<code>Este mes</code> + <code>ha aprobado</code> (invariable participle!) + <code>todos sus exámenes</code>.",
+        "explanation": "The participle <code>aprobado</code> never changes to feminine even when the subject is <code>Marta</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "HABER Forms & Regular Past Participles",
+      "items": [
+        {
+          "term": "he, has, ha, hemos, habéis, han",
+          "meaning": "6 forms of auxiliary haber (silent h, tilde in habéis!)"
+        },
+        {
+          "term": "-ar → -ado (hablar → hablado)",
+          "meaning": "regular past participle for -ar verbs"
+        },
+        {
+          "term": "-er / -ir → -ido (comer → comido, vivir → vivido)",
+          "meaning": "regular past participle for -er and -ir verbs"
+        },
+        {
+          "term": "leído, oído, traído, caído",
+          "meaning": "participles with a written accent on í after a strong stem vowel"
+        },
+        {
+          "term": "Invariable participle rule",
+          "meaning": "always ends in -o: Elena ha llegado, ellas han comido"
+        },
+        {
+          "term": "Unbreakable 'haber + participio'",
+          "meaning": "never split them: No he comido todavía / Ya he comido"
+        }
+      ]
+    },
+    {
+      "title": "Open-Time Markers & Core Expressions",
+      "items": [
+        {
+          "term": "hoy · esta mañana · esta tarde",
+          "meaning": "today · this morning · this afternoon"
+        },
+        {
+          "term": "esta semana · este mes · este año",
+          "meaning": "this week · this month · this year"
+        },
+        {
+          "term": "últimamente · hasta ahora",
+          "meaning": "lately · so far"
+        },
+        {
+          "term": "ya · todavía no / aún no",
+          "meaning": "already / yet · not yet"
+        },
+        {
+          "term": "aprobar / suspender un examen",
+          "meaning": "to pass / to fail an exam (Spain)"
+        },
+        {
+          "term": "recibir un correo / reservar una mesa",
+          "meaning": "to receive an email / to book a table"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the ONLY grammatically correct sentence in the Pretérito Perfecto:",
+      "options": [
+        "Laura ha llegada hoy por la mañana.",
+        "Laura ha llegado hoy por la mañana.",
+        "Laura tiene llegado hoy por la mañana.",
+        "Laura hemos llegado hoy por la mañana."
+      ],
+      "answer": 1,
+      "why": "The auxiliary is always <code>haber</code> (<code>ha</code> for <code>Laura</code>), and the past participle never agrees in gender: <code>ha llegado</code>."
+    },
+    {
+      "prompt": "Fill in the blank: «¿Vosotros ___ ya las entradas para el museo?» (reservar)",
+      "options": [
+        "habéis reservado",
+        "habeis reservado",
+        "habéis reservados",
+        "hemos reservado"
+      ],
+      "answer": 0,
+      "why": "<code>vosotros</code> requires the tilde in <code>habéis</code>, and the participle <code>reservado</code> stays invariable in <code>-o</code>."
+    },
+    {
+      "prompt": "Which question places «ya» correctly to mean 'Have you eaten lunch yet?'",
+      "options": [
+        "¿Has ya comido?",
+        "¿Has comido ya?",
+        "¿Ya comido has?",
+        "¿Comido ya has?"
+      ],
+      "answer": 1,
+      "why": "Never split <code>haber + participio</code>; place <code>ya</code> before <code>haber</code> (<code>¿Ya has comido?</code>) or after the participle (<code>¿Has comido ya?</code>)."
+    },
+    {
+      "prompt": "Which time marker naturally triggers the Pretérito Perfecto in Spain?",
+      "options": [
+        "ayer",
+        "el año pasado",
+        "últimamente",
+        "en 2019"
+      ],
+      "answer": 2,
+      "why": "<code>Últimamente</code> ('lately') covers an open period reaching the present, while <code>ayer</code>, <code>el año pasado</code>, and <code>en 2019</code> are closed past periods."
+    },
+    {
+      "prompt": "What is the correct past participle of «leer»?",
+      "options": [
+        "leado",
+        "leido",
+        "leído",
+        "leyido"
+      ],
+      "answer": 2,
+      "why": "When an <code>-er/-ir</code> stem ends in <code>a, e, o</code>, the participle takes an accent on <code>í</code>: <code>leer → leído</code>."
+    },
+    {
+      "prompt": "How do you naturally say 'We haven't received the message yet' in Spanish?",
+      "options": [
+        "Hemos todavía no recibido el mensaje.",
+        "No hemos todavía recibido el mensaje.",
+        "Todavía no tenemos recibido el mensaje.",
+        "Todavía no hemos recibido el mensaje."
+      ],
+      "answer": 3,
+      "why": "<code>Todavía no</code> goes directly BEFORE the auxiliary <code>haber</code>: <code>Todavía no hemos recibido el mensaje.</code>"
+    }
+  ],
+  "mission": {
+    "title": "My Day & Week in the Pretérito Perfecto",
+    "prompt": "<p>Write a short check-in message to a friend in Spain (6–8 sentences) about what you have already done and haven't done yet today and this week:</p><ol><li><strong>Today (3 sentences):</strong> use <code>hoy</code> and <code>esta mañana</code> with regular <code>-ar</code>, <code>-er</code>, and <code>-ir</code> verbs (e.g., <code>desayunar, trabajar, estudiar, comer, recibir</code>).</li><li><strong>This week (2–3 sentences):</strong> share joint activities using <code>hemos + participio</code>, and include at least one sentence with <code>ya</code> and one with <code>todavía no</code>.</li><li><strong>Ask your friend(s) (1–2 sentences):</strong> finish with a question in <code>tú</code> (<code>¿Has…?</code>) or <code>vosotros</code> (<code>¿Habéis…?</code>).</li></ol>",
+    "criteria": [
+      "Correctly conjugates 'haber' (he, has, ha, hemos, habéis, han), including the written tilde on 'habéis'.",
+      "Keeps all past participles (-ado / -ido) strictly invariable and never splits 'haber + participio'.",
+      "Uses at least three unfinished time markers (hoy, esta mañana, esta semana, este mes, etc.).",
+      "Naturally incorporates both 'ya' and 'todavía no'."
+    ]
+  }
+}

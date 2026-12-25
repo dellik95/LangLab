@@ -12,7 +12,7 @@
 |---|---|---|
 | **[`ci.yml`](../.github/workflows/ci.yml)** | Вручну через `workflow_dispatch` | [Локальний CI](../infrastructure/ci/README.md) виконує такі ж перевірки .NET, Pulumi, Angular, Docker та браузера. |
 | **[`cd.yml`](../.github/workflows/cd.yml)** | Вручну з `develop` для dev | Для перегляду змін виконайте `./deploy.ps1 dev`. Після перевірки `./deploy.ps1 dev -Apply` збере образ, зупинить dev, виконає міграції, оновить ресурси через Pulumi, запустить застосунок і перевірить API та SPA. Для staging і prod доступний ручний запуск з `main` або `develop`. |
-| **[`a11y.yml`](../.github/workflows/a11y.yml)** | Ручний `workflow_dispatch` | Збирає Angular у `wwwroot`, піднімає SQL Server 2022 + `LangLab.Migrator` + живий `LangLab.Api`, чекає `/health/ready` і запускає Playwright WCAG 2.1 AA `axe-core` аудит публічних та авторизованих маршрутів. |
+| **[`a11y.yml`](../.github/workflows/a11y.yml)** | Ручний `workflow_dispatch` | Збирає Angular у `wwwroot`, піднімає SQL Server 2025 + `LangLab.Migrator` + живий `LangLab.Api`, чекає `/health/ready` і запускає Playwright WCAG 2.1 AA `axe-core` аудит публічних та авторизованих маршрутів. |
 
 ```mermaid
 flowchart LR

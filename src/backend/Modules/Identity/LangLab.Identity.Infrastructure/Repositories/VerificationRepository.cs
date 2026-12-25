@@ -1,5 +1,5 @@
 using LangLab.BuildingBlocks.Infrastructure.Outbox;
-using LangLab.Identity.Application.Verification;
+using LangLab.Identity.Application.Features.Verification;
 using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Domain.Enums;
 using LangLab.Identity.Infrastructure.Persistence;

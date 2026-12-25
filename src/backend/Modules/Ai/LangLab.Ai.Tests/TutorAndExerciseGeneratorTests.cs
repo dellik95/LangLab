@@ -1,11 +1,11 @@
 using LangLab.Billing.Contracts;
 using System.Text.Json;
-using LangLab.Ai.Application.Abstractions;
-using LangLab.Ai.Application.ExerciseGenerator;
-using LangLab.Ai.Application.Gateway;
-using LangLab.Ai.Application.Prompts;
-using LangLab.Ai.Application.Safety;
-using LangLab.Ai.Application.Tutor;
+using LangLab.Ai.Application.Common.Abstractions;
+using LangLab.Ai.Application.Features.ExerciseGenerator;
+using LangLab.Ai.Application.Features.Gateway;
+using LangLab.Ai.Application.Common.Prompts;
+using LangLab.Ai.Application.Features.Safety;
+using LangLab.Ai.Application.Features.Tutor;
 using LangLab.Ai.Contracts;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Enums;
@@ -72,9 +72,9 @@ public sealed class TutorAndExerciseGeneratorTests
 
         var clock = new FixedClock(new DateTimeOffset(2026, 12, 2, 10, 0, 0, TimeSpan.Zero));
         var provider = new MockLlmProvider();
-        var aiRepo = new EfAiRepository(db);
-        var tutorRepo = new EfAiTutorRepository(db);
-        var genRepo = new EfExerciseGeneratorRepository(db);
+        var aiRepo = new AiRepository(db);
+        var tutorRepo = new AiTutorRepository(db);
+        var genRepo = new ExerciseGeneratorRepository(db);
         var launcher = new StubPrivateSessionLauncher();
 
         var runner = new AgentRunner(new PlanTokenLimits { Pro = 50_000, Ultra = 300_000, Team = 500_000 },

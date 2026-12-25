@@ -1,0 +1,682 @@
+{
+  "place": "Bilbao, España",
+  "heroImage": "/images/cities/bilbao.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 65,
+  "objectives": [
+    "Ввічливо обговорювати й переглядати умови трудового договору за допомогою <code>Condicional Simple</code> (<code>me gustaría, sería posible, podríamos, preferiría, tendría</code>).",
+    "Розуміти ключові реалії іспанського трудового контракту та оплати праці: <code>contrato indefinido / temporal, salario bruto y neto, pagas extras (12 vs 14), nómina, IRPF, periodo de prueba</code>.",
+    "Вільно оперувати 15 базовими термінами контрактних перемовин: <code>oferta laboral, beneficios sociales, flexibilidad horaria, jornada completa, revisión salarial, preaviso</code>.",
+    "Ставити делікатні запитання HR-відділу без надмірної прямолінійності, дотримуючись ділової етики Іспанії."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Condicional Simple для ввічливих переговорів про зарплату й контракт",
+      "notes": [
+        "Під час обговорення оферу (<code>oferta laboral</code>) прямі вимоги в теперішньому часі (<code>Quiero más sueldo</code>, <code>Necesito horario flexible</code>) звучать занадто різко. На рівні B1 ключовим інструментом дипломатії стає <mark><code>Condicional Simple</code></mark>: <code>Me gustaría saber si sería posible revisar el salario bruto</code> («Мені б хотілося дізнатися, чи було б можливо переглянути брутто-зарплату»).",
+        "Утворення правильного <code>Condicional Simple</code> надзвичайно просте: до повного інфінітива (<code>-ar, -er, -ir</code>) додаються однакові для всіх дієвідмін закінчення <code>-ía, -ías, -ía, -íamos, -íais, -ían</code> (із тильдою на кожній <code>í</code>!): <code>preferir → preferiría</code>, <code>revisar → revisaríamos</code>, <code>firmar → firmaría</code>.",
+        "Найуживаніші переговорні дієслова мають неправильну основу (ту саму, що й у <code>Futuro Simple</code>): <code>poder → podr-</code> (<code>podría, podríamos</code>), <code>tener → tendr-</code> (<code>tendría</code>), <code>saber → sabr-</code> (<code>sabría</code>), <code>hacer → har-</code> (<code>haría</code>), <code>querer → querr-</code> (<code>querría</code>), <code>valer → valdr-</code> (<code>valdría</code>).",
+        "Поєднання двох умовних форм в одному реченні створює золотий стандарт іспанської ділової ввічливості: <code>Me gustaría confirmar si podríamos incluir flexibilidad horaria</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово",
+            "yo / él / usted",
+            "nosotros",
+            "Вимова (IPA es-ES)",
+            "Формула переговорів (ES)"
+          ],
+          "rows": [
+            [
+              "gustar (правильне)",
+              "me gustaría",
+              "nos gustaría",
+              "/me ɣustaˈɾia/",
+              "Me gustaría conocer los detalles de la nómina."
+            ],
+            [
+              "ser (правильне)",
+              "sería",
+              "seríamos",
+              "/seˈɾia/",
+              "¿Sería posible revisar el salario bruto?"
+            ],
+            [
+              "preferir (правильне)",
+              "preferiría",
+              "preferiríamos",
+              "/pɾefeɾiˈɾia/",
+              "Preferiría recibir el sueldo en doce pagas."
+            ],
+            [
+              "poder (неправильне)",
+              "podría",
+              "podríamos",
+              "/poˈðɾia/ · /poˈðɾiamos/",
+              "¿Podríamos acordar una revisión salarial anual?"
+            ],
+            [
+              "tener (неправильне)",
+              "tendría",
+              "tendríamos",
+              "/tenˈdɾia/",
+              "Tendría que dar quince días de preaviso."
+            ],
+            [
+              "querer (неправильне)",
+              "querría",
+              "querríamos",
+              "/keˈria/",
+              "Querría confirmar cuánto dura el periodo de prueba."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me gustaría saber si el contrato indefinido incluye catorce pagas o doce pagas prorrateadas.",
+          "Мені б хотілося дізнатися, чи безстроковий контракт передбачає чотирнадцять виплат чи дванадцять рівномірно розподілених.",
+          "",
+          "/me ɣustaˈɾia saˈβeɾ si el konˈtɾato indefiˈniðo inˈkluʝe kaˈtoɾθe ˈpaɣas o ˈðoθe ˈpaɣas prorateˈaðas/"
+        ],
+        [
+          "¿Sería posible valorar una mejora del salario bruto o beneficios sociales adicionales?",
+          "Чи було б можливо розглянути підвищення брутто-зарплати або додаткові соціальні бенефіти?",
+          "",
+          "/seˈɾia poˈsiβle βaloˈɾaɾ ˈuna meˈxoɾa ðel saˈlaɾjo ˈβɾuto o βeneˈfiθjos soˈθjales aðiθjoˈnales/"
+        ],
+        [
+          "¿Podríamos confirmar las condiciones de flexibilidad horaria antes de firmar el contrato?",
+          "Чи могли б ми підтвердити умови гнучкого графіка перед підписанням контракту?",
+          "",
+          "/poˈðɾiamos komfiɾˈmaɾ las kondiˈθjones ðe fleksiβiliˈðað oˈɾaɾja ˈantes ðe fiɾˈmaɾ el konˈtɾato/"
+        ],
+        [
+          "Preferiría empezar el próximo mes porque tendría que cumplir el preaviso en mi empresa actual.",
+          "Я б віддав(ла) перевагу почати наступного місяця, бо мав(ла) би відпрацювати період попередження в поточній компанії.",
+          "",
+          "/pɾefeɾiˈɾia empeˈθaɾ el ˈpɾoksimo ˈmes ˈpoɾke tenˈdɾia ke kumˈpliɾ el pɾeaˈβiso en mi emˈpɾesa akˈtwal/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Остерігайтеся «querría» vs «quería»!",
+        "body": "В іспанській мові для ввічливого прохання вживають або <code>Condicional</code> (<code>Querría consultar…</code> — подвійне <code>rr</code>!), або <code>Imperfecto de cortesía</code> (<code>Quería consultar…</code> — одне <code>r</code>). Обидва варіанти коректні, але <mark>не плутайте</mark> їхнє написання і не забувайте тильду на <code>í</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Обговорення трудового договору та зарплати в Більбао: дипломатія Condicional Simple.",
+        "altText": "Ілюстрація до уроку про контракт і переговори про зарплату в Більбао"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Як влаштована зарплата та трудовий контракт в Іспанії (12 vs 14 pagas)",
+      "notes": [
+        "В Іспанії зарплату в оферах майже завжди вказують як <mark>річну брутто-суму</mark> (<code>salario bruto anual</code>, наприклад, <code>38.000 € brutos al año</code>). Щоб зрозуміти, скільки ви реально отримаєте на рахунок (<code>salario neto mensual</code>), від брутто віднімають податок на доходи фізичних осіб (<code>retenciones de IRPF</code>) і внески до <code>Seguridad Social</code> — усе це щомісяця детально розписано в розрахунковому листку <code>la nómina</code>.",
+        "Унікальна особливість Іспанії — <code>las pagas extras</code> (додаткові виплати, зазвичай у червні/липні та грудні). Річна сума може виплачуватися у <code>14 pagas</code> (12 місяців + 2 додаткові) або у <code>12 pagas prorrateadas</code> (коли 2 додаткові виплати рівномірно розподілені по 12 місяцях). Річний підсумок при цьому однаковий!",
+        "Після трудової реформи в Іспанії стандартом є <code>contrato indefinido</code> (безстроковий договір), тоді як <code>contrato temporal</code> (строковий) застосовується лише за чітко визначених підстав. Обидва зазвичай містять <code>periodo de prueba</code> (випробувальний термін — зазвичай від 2 до 6 місяців для кваліфікованих спеціалістів).",
+        "Окрім окладу, компанії в Іспанії часто пропонують <code>beneficios sociales</code> (<code>retribución flexible</code>): <code>seguro médico privado</code> (медичне страхування), <code>cheque restaurante</code> (талони на харчування), <code>cheque transporte</code>, а також <code>flexibilidad horaria</code> та <code>jornada intensiva de verano</code> (скорочений літній день, наприклад до 15:00 по п’ятницях або в липні–серпні)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Реалія Іспанії",
+            "Пояснення (UK)",
+            "Як ввічливо запитати (ES)"
+          ],
+          "rows": [
+            [
+              "Bruto anual vs. Neto",
+              "річний до податків vs «на руки»",
+              "¿Cuál sería el salario neto aproximado tras las retenciones de IRPF?"
+            ],
+            [
+              "12 vs. 14 pagas",
+              "12 розподілених чи 14 виплат/рік",
+              "¿El salario se distribuye en doce o catorce pagas extras?"
+            ],
+            [
+              "Periodo de prueba",
+              "випробувальний термін (2–6 міс.)",
+              "Me gustaría confirmar la duración del periodo de prueba."
+            ],
+            [
+              "Retribución flexible",
+              "соцпакет (страховка, харчування)",
+              "¿Qué beneficios sociales incluye la oferta laboral?"
+            ],
+            [
+              "Preaviso (15 días)",
+              "стандартне попередження про звільнення",
+              "Tendría que respetar un preaviso de quince días naturales."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El salario bruto anual es de 40.000 euros; no obstante, el neto dependerá de las retenciones de IRPF.",
+          "Річна брутто-зарплата становить 40 000 євро; проте сума нетто залежатиме від утримань IRPF.",
+          "",
+          "/el saˈlaɾjo ˈβɾuto aˈnwal ˈes de kwaˈɾenta ˈmil ˈewɾos | no oβsˈtante el ˈneto ðependeˈɾa ðe las retenˈθjones ðe iˌerepeˈefe/"
+        ],
+        [
+          "Aunque la oferta es competitiva, me gustaría saber si contempláis una revisión salarial al cabo de un año.",
+          "Хоча пропозиція конкурентна, мені б хотілося дізнатися, чи передбачаєте ви перегляд зарплати через рік.",
+          "",
+          "/ˈawnke la oˈfeɾta ˈes kompetiˈtiβa | me ɣustaˈɾia saˈβeɾ si kontemˈplajs ˈuna reβiˈsjon salaˈɾjal al ˈkaβo ðe un ˈaɲo/"
+        ],
+        [
+          "La jornada completa incluye flexibilidad horaria de entrada entre las ocho y las diez.",
+          "Повний робочий день передбачає гнучкий графік початку роботи між восьмою та десятою.",
+          "",
+          "/la xoɾˈnaða komˈpleta inˈkluʝe fleksiβiliˈðað oˈɾaɾja ðe enˈtɾaða ˈentɾe las ˈotʃo i las ˈdjeθ/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанський термін «la nómina»",
+        "body": "В Іспанії ваш щомісячний розрахунковий листок називається <code>la nómina</code>. Він потрібен не лише для перевірки податків (<code>IRPF</code>), а й під час оренди квартири в Іспанії — власники житла майже завжди просять показати <code>las tres últimas nóminas</code> та <code>el contrato indefinido</code>!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 ключових термінів контракту й зарплати в Іспанії",
+      "notes": [
+        "Вивчіть 15 обов’язкових іспанських слів, без яких неможливо грамотно прочитати <code>oferta laboral</code> та обговорити умови з HR.",
+        "Звертайте увагу на вимову <code>/θ/</code> у <code>beneficios, retenciones</code> та на точний наголос у <code>nómina</code> і <code>periodo</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el contrato indefinido",
+              "безстроковий трудовий договір",
+              "ім. фр. чол.",
+              "/el konˈtɾato indefiˈniðo/",
+              "La empresa ofrece un contrato indefinido desde el inicio."
+            ],
+            [
+              "el contrato temporal",
+              "строковий трудовий договір",
+              "ім. фр. чол.",
+              "/el konˈtɾato tempoˈɾal/",
+              "Primero firmé un contrato temporal de seis meses."
+            ],
+            [
+              "el salario bruto",
+              "зарплата брутто (до податків)",
+              "ім. фр. чол.",
+              "/el saˈlaɾjo ˈβɾuto/",
+              "El salario bruto anual se negocia antes de firmar."
+            ],
+            [
+              "el salario neto",
+              "зарплата нетто («на руки»)",
+              "ім. фр. чол.",
+              "/el saˈlaɾjo ˈneto/",
+              "El salario neto varía según tu situación familiar."
+            ],
+            [
+              "las pagas extras",
+              "додаткові (13-та й 14-та) виплати",
+              "ім. фр. жін. мн.",
+              "/las ˈpaɣas ˈekstɾas/",
+              "Las pagas extras se cobran en julio y diciembre."
+            ],
+            [
+              "la nómina",
+              "розрахунковий листок (зарплатна відомість)",
+              "ім. жін.",
+              "/la ˈnomina/",
+              "Recibirás tu nómina el último día laborable del mes."
+            ],
+            [
+              "el periodo de prueba",
+              "випробувальний термін",
+              "ім. фр. чол.",
+              "/el peˈɾjoðo ðe ˈpɾweβa/",
+              "El periodo de prueba para técnicos dura seis meses."
+            ],
+            [
+              "los beneficios sociales",
+              "соціальний пакет, бенефіти",
+              "ім. фр. чол. мн.",
+              "/los βeneˈfiθjos soˈθjales/",
+              "Entre los beneficios sociales destacan el seguro médico y la formación."
+            ],
+            [
+              "la flexibilidad horaria",
+              "гнучкий графік роботи",
+              "ім. фр. жін.",
+              "/la fleksiβiliˈðað oˈɾaɾja/",
+              "Valoramos mucho la flexibilidad horaria para conciliar."
+            ],
+            [
+              "la jornada completa",
+              "повний робочий день (40 год/тиж.)",
+              "ім. фр. жін.",
+              "/la xoɾˈnaða komˈpleta/",
+              "El puesto es a jornada completa con viernes intensivo."
+            ],
+            [
+              "la oferta laboral",
+              "пропозиція роботи (офер)",
+              "ім. фр. жін.",
+              "/la oˈfeɾta laβoˈɾal/",
+              "Ayer recibí la oferta laboral por escrito."
+            ],
+            [
+              "las retenciones (IRPF)",
+              "податкові утримання (прибутковий податок)",
+              "ім. жін. мн.",
+              "/las retenˈθjones/",
+              "En la nómina figuran las retenciones de IRPF."
+            ],
+            [
+              "la revisión salarial",
+              "перегляд заробітної плати",
+              "ім. фр. жін.",
+              "/la reβiˈsjon salaˈɾjal/",
+              "La revisión salarial se realiza cada mes de enero."
+            ],
+            [
+              "el preaviso",
+              "термін попередження про звільнення",
+              "ім. чол.",
+              "/el pɾeaˈβiso/",
+              "Necesito quince días de preaviso en mi trabajo actual."
+            ],
+            [
+              "firmar el contrato",
+              "підписати договір",
+              "дієсл. фр.",
+              "/fiɾˈmaɾ el konˈtɾato/",
+              "Si todo está correcto, podremos firmar el contrato el lunes."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанське слово для балансу роботи й життя: «conciliar»",
+        "body": "В Іспанії часто почуєте дієслово <code>conciliar</code> (або <code>conciliación laboral y familiar</code>) — уміння поєднувати роботу з особистим і сімейним життям. Саме тому <code>flexibilidad horaria</code> та <code>jornada intensiva</code> є головними аргументами в оферах!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Обговорення оферу в інженерній компанії біля набережної Нервіона (Більбао)",
+      "notes": [
+        "Ірина отримала офер від енергетичної інженерної компанії в Більбао й зустрілася з керівником відділу кадрів Іньякі, щоб уточнити деталі договору та ввічливо обговорити компенсацію."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Iñaki",
+          "target": "¡Enhorabuena, Iryna! Aquí tienes la oferta laboral definitiva. Como ves, proponemos un contrato indefinido a jornada completa, no un contrato temporal.",
+          "translation": "Вітаю, Ірино! Ось твоя остаточна пропозиція роботи. Як бачиш, ми пропонуємо безстроковий договір на повний робочий день, а не строковий.",
+          "note": "<code>oferta laboral, contrato indefinido, jornada completa, contrato temporal</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Muchas gracias, Iñaki! Me hace muchísima ilusión el proyecto. Antes de firmar el contrato, me gustaría aclarar un par de detalles.",
+          "translation": "Дуже дякую, Іньякі! Я в захваті від проєкту. Перед підписанням договору мені б хотілося уточнити пару деталей.",
+          "note": "Ввічливий <code>Condicional</code>: <code>me gustaría aclarar</code> + <code>firmar el contrato</code>."
+        },
+        {
+          "speaker": "Iñaki",
+          "target": "Por supuesto, pregunta todo lo que necesites.",
+          "translation": "Звісно, запитуй усе, що потрібно.",
+          "note": "Відкрита ділова реакція HR."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Veo que el salario bruto anual es de 38.000 euros. ¿Sería posible saber si se divide en doce o catorce pagas y cuál sería el salario neto aproximado?",
+          "translation": "Я бачу, що річна брутто-зарплата становить 38 000 євро. Чи можна дізнатися, чи вона ділиться на дванадцять чи чотирнадцять виплат і якою приблизно буде зарплата нетто?",
+          "note": "Подвійний <code>Condicional</code>: <code>¿Sería posible…? / cuál sería…</code> + <code>salario bruto / neto</code>."
+        },
+        {
+          "speaker": "Iñaki",
+          "target": "Por convenio son catorce pagas, con dos pagas extras en julio y diciembre; no obstante, puedes solicitarlas prorrateadas en tu nómina. Con las retenciones habituales de IRPF, el neto rondaría unos 2.350 euros al mes en doce pagas.",
+          "translation": "За колективною угодою це чотирнадцять виплат, із двома додатковими в липні та грудні; однак ти можеш попросити розподілити їх у розрахунковому листку. Зі стандартними утриманнями IRPF нетто становило б близько 2350 євро на місяць при дванадцяти виплатах.",
+          "note": "<code>pagas extras, nómina, retenciones de IRPF</code> + <code>no obstante</code> + <code>rondaría</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Perfecto, preferiría doce pagas. Por otro lado, dada mi experiencia liderando proyectos europeos, ¿podríamos valorar una banda de 41.000 euros o una revisión salarial a los seis meses?",
+          "translation": "Чудово, я б віддала перевагу дванадцяти виплатам. З іншого боку, з огляду на мій досвід керівництва європейськими проєктами, чи могли б ми розглянути рівень 41 000 євро або перегляд зарплати через шість місяців?",
+          "note": "Ввічливі переговори: <code>preferiría</code> + <code>¿podríamos valorar…?</code> + <code>revisión salarial</code>."
+        },
+        {
+          "speaker": "Iñaki",
+          "target": "Entiendo perfectamente tu postura. Podríamos subir el fijo a 40.000 euros brutos y pactar una revisión salarial tras superar el periodo de prueba de seis meses.",
+          "translation": "Я чудово розумію твою позицію. Ми могли б підвищити фіксовану частину до 40 000 євро брутто й узгодити перегляд зарплати після проходження шестимісячного випробувального терміну.",
+          "note": "<code>Podríamos subir</code> + <code>periodo de prueba</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Me parece un acuerdo excelente! Y respecto a los beneficios sociales y la flexibilidad horaria, ¿qué incluye la oferta?",
+          "translation": "Мені здається, це чудова угода! А щодо соціального пакета та гнучкого графіка — що входить до пропозиції?",
+          "note": "<code>beneficios sociales</code> + <code>flexibilidad horaria</code>."
+        },
+        {
+          "speaker": "Iñaki",
+          "target": "Tienes seguro médico privado, ticket restaurante y flexibilidad de entrada de ocho a nueve y media. ¿Cuándo podrías empezar?",
+          "translation": "У тебе є приватна медична страховка, талони на обід і гнучкий початок дня з восьмої до пів на десяту. Коли б ти могла почати?",
+          "note": "<code>¿Cuándo podrías empezar?</code>"
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Tendría que cumplir quince días de preaviso en mi empresa actual; por lo tanto, podría incorporarme el día uno del mes que viene.",
+          "translation": "Я мала б відпрацювати п’ятнадцять днів попередження в поточній компанії; отже, змогла б вийти першого числа наступного місяця.",
+          "note": "<code>Tendría que</code> + <code>preaviso</code> + <code>por lo tanto</code> + <code>podría</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Більбао й ділова культура Країни Басків",
+        "body": "Більбао — провідний промисловий, інженерний і фінансовий центр півночі Іспанії, який після відкриття музею <code>Guggenheim</code> став символом технологічного оновлення. У баскському бізнесі особливо цінують серйозність, пунктуальність, прямоту без зайвого пафосу та повагу до домовленостей (<code>palabra dada</code>). Зауважте також, що Країна Басків має власну податкову систему (<code>Hacienda Foral</code>), тому відсоток <code>IRPF</code> у <code>nómina</code> може трохи відрізнятися від Мадрида."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el contrato indefinido",
+      "el contrato temporal",
+      "el salario bruto / neto",
+      "las pagas extras",
+      "la nómina",
+      "el periodo de prueba",
+      "los beneficios sociales",
+      "la flexibilidad horaria",
+      "la revisión salarial",
+      "el preaviso",
+      "¿sería posible…?",
+      "me gustaría / podríamos"
+    ],
+    "gaps": [
+      {
+        "prompt": "Me ___ saber si el contrato indefinido incluye seguro médico privado. (gustar — Condicional)",
+        "solution": "gustaría",
+        "accepted": [
+          "gustaría"
+        ],
+        "hint": "<code>Condicional Simple</code> від <code>gustar</code> (не забудьте тильду на <code>í</code>!).",
+        "explanation": "<code>Me gustaría saber…</code> — найприродніша формула ввічливого запитання."
+      },
+      {
+        "prompt": "¿___ posible revisar el salario bruto antes de firmar el contrato? (ser — Condicional)",
+        "solution": "Sería",
+        "accepted": [
+          "Sería",
+          "sería"
+        ],
+        "hint": "3-тя особа однини <code>Condicional</code> від <code>ser</code>.",
+        "explanation": "<code>¿Sería posible + інфінітив?</code> пом’якшує переговорне прохання."
+      },
+      {
+        "prompt": "¿___ acordar una revisión salarial tras el periodo de prueba? (nosotros, poder — Condicional)",
+        "solution": "Podríamos",
+        "accepted": [
+          "Podríamos",
+          "podríamos"
+        ],
+        "hint": "Неправильна основа <code>podr-</code> + закінчення <code>-íamos</code>.",
+        "explanation": "<code>¿Podríamos acordar…?</code> звучить кооперативно й дипломатично."
+      },
+      {
+        "prompt": "___ que dar quince días de preaviso en mi empresa actual. (yo, tener — Condicional)",
+        "solution": "Tendría",
+        "accepted": [
+          "Tendría",
+          "tendría"
+        ],
+        "hint": "Неправильна основа <code>tendr-</code> + <code>-ía</code>.",
+        "explanation": "<code>Tendría que + інфінітив</code> виражає ввічливе зобов’язання в гіпотетичній ситуації."
+      },
+      {
+        "prompt": "Yo ___ cobrar las pagas extras prorrateadas en doce meses. (yo, preferir — Condicional)",
+        "solution": "preferiría",
+        "accepted": [
+          "preferiría"
+        ],
+        "hint": "Правильний <code>Condicional</code>: інфінітив <code>preferir</code> + <code>-ía</code>.",
+        "explanation": "<code>Preferiría</code> ввічливо формулює особисте побажання щодо виплат."
+      },
+      {
+        "prompt": "En la ___ mensual aparecen el salario bruto, las retenciones de IRPF y el salario neto. (іменник: розрахунковий листок)",
+        "solution": "nómina",
+        "accepted": [
+          "nómina"
+        ],
+        "hint": "Іспанське слово для щомісячної зарплатної відомості (з тильдою на <code>ó</code>).",
+        "explanation": "<code>La nómina</code> — документ, у якому деталізовано брутто, податки й нетто."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Мені б хотілося дізнатися, чи це безстроковий договір.",
+        "solution": "Me gustaría saber si es un contrato indefinido.",
+        "accepted": [
+          "Me gustaría saber si es un contrato indefinido.",
+          "Me gustaría saber si se trata de un contrato indefinido."
+        ],
+        "hint": "<code>Me gustaría saber si</code> + <code>es un contrato indefinido</code>.",
+        "explanation": "Класична ввічлива формула з <code>Condicional Simple</code>."
+      },
+      {
+        "prompt": "Чи було б можливо включити гнучкий графік у пропозицію роботи?",
+        "solution": "¿Sería posible incluir flexibilidad horaria en la oferta laboral?",
+        "accepted": [
+          "¿Sería posible incluir flexibilidad horaria en la oferta laboral?",
+          "¿Sería posible incluir la flexibilidad horaria en la oferta laboral?"
+        ],
+        "hint": "<code>¿Sería posible incluir…?</code> + <code>flexibilidad horaria</code> + <code>oferta laboral</code>.",
+        "explanation": "Делікатний спосіб обговорити умови робочого графіка."
+      },
+      {
+        "prompt": "Я б віддав(ла) перевагу отримувати зарплату нетто дванадцятьма виплатами.",
+        "solution": "Preferiría recibir el salario neto en doce pagas.",
+        "accepted": [
+          "Preferiría recibir el salario neto en doce pagas.",
+          "Preferiría cobrar el salario neto en doce pagas."
+        ],
+        "hint": "<code>Preferiría</code> + <code>salario neto</code> + <code>en doce pagas</code>.",
+        "explanation": "<code>Recibir / cobrar en doce pagas</code> — типова іспанська фраза про розподіл <code>pagas extras</code>."
+      },
+      {
+        "prompt": "Чи могли б ми обговорити соціальні бенефіти й перегляд зарплати?",
+        "solution": "¿Podríamos hablar de los beneficios sociales y la revisión salarial?",
+        "accepted": [
+          "¿Podríamos hablar de los beneficios sociales y la revisión salarial?",
+          "¿Podríamos comentar los beneficios sociales y la revisión salarial?",
+          "¿Podríamos discutir los beneficios sociales y la revisión salarial?"
+        ],
+        "hint": "<code>¿Podríamos hablar de…?</code> + <code>beneficios sociales</code> + <code>revisión salarial</code>.",
+        "explanation": "<code>¿Podríamos…?</code> створює партнерський тон переговорів."
+      },
+      {
+        "prompt": "Скільки триває випробувальний термін за повного робочого дня?",
+        "solution": "¿Cuánto dura el periodo de prueba a jornada completa?",
+        "accepted": [
+          "¿Cuánto dura el periodo de prueba a jornada completa?",
+          "¿Cuánto dura el periodo de prueba con jornada completa?"
+        ],
+        "hint": "<code>¿Cuánto dura…?</code> + <code>periodo de prueba</code> + <code>jornada completa</code>.",
+        "explanation": "Точне ділове запитання щодо умов трудового договору."
+      },
+      {
+        "prompt": "Я мав(ла) би відпрацювати п’ятнадцять днів попередження, перш ніж підписати договір.",
+        "solution": "Tendría que cumplir quince días de preaviso antes de firmar el contrato.",
+        "accepted": [
+          "Tendría que cumplir quince días de preaviso antes de firmar el contrato.",
+          "Tendría que dar quince días de preaviso antes de firmar el contrato."
+        ],
+        "hint": "<code>Tendría que</code> + <code>quince días de preaviso</code> + <code>antes de firmar el contrato</code>.",
+        "explanation": "Поєднання <code>Tendría que</code> із ключовою лексикою переходу на нову роботу."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Condicional Simple у переговорах",
+      "items": [
+        {
+          "term": "Me gustaría saber si…",
+          "meaning": "Мені б хотілося дізнатися, чи…"
+        },
+        {
+          "term": "¿Sería posible + infinitivo?",
+          "meaning": "Чи було б можливо…?"
+        },
+        {
+          "term": "¿Podríamos revisar / valorar…?",
+          "meaning": "Чи могли б ми переглянути / оцінити…?"
+        },
+        {
+          "term": "Preferiría + infinitivo",
+          "meaning": "Я б віддав(ла) перевагу…"
+        },
+        {
+          "term": "Tendría que + infinitivo",
+          "meaning": "Я мав(ла) би…"
+        },
+        {
+          "term": "Querría confirmar…",
+          "meaning": "Я хотів(ла) би підтвердити…"
+        }
+      ]
+    },
+    {
+      "title": "Контракт і зарплата в Іспанії",
+      "items": [
+        {
+          "term": "el contrato indefinido / temporal",
+          "meaning": "безстроковий / строковий договір"
+        },
+        {
+          "term": "el salario bruto / neto",
+          "meaning": "зарплата до податків / «на руки»"
+        },
+        {
+          "term": "las pagas extras (12 vs 14 pagas)",
+          "meaning": "додаткові виплати (розподілені на 12 чи 14 виплат)"
+        },
+        {
+          "term": "la nómina · las retenciones de IRPF",
+          "meaning": "розрахунковий листок · податкові утримання"
+        },
+        {
+          "term": "el periodo de prueba · el preaviso",
+          "meaning": "випробувальний термін · попередження про звільнення"
+        },
+        {
+          "term": "los beneficios sociales · la flexibilidad horaria",
+          "meaning": "соцпакет · гнучкий графік"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яка форма дієслова «poder» правильна для ввічливого запитання «Чи могли б ми переглянути умови?»?",
+      "options": [
+        "¿Poderíamos revisar las condiciones?",
+        "¿Podríamos revisar las condiciones?",
+        "¿Podremos revisar las condiciones?",
+        "¿Podiamos revisar las condiciones?"
+      ],
+      "answer": 1,
+      "why": "Дієслово <code>poder</code> має неправильну основу <code>podr-</code> у <code>Condicional Simple</code> і обов’язкову тильду: <code>¿Podríamos…?</code>"
+    },
+    {
+      "prompt": "Що означає в іспанському офері «36.000 € brutos anuales en 14 pagas»?",
+      "options": [
+        "36 000 € чистими на руки плюс премія.",
+        "36 000 € до податків на рік, розділені на 12 щомісячних виплат і 2 додаткові (pagas extras).",
+        "36 000 € за 14 місяців роботи за строковим контрактом.",
+        "36 000 € без урахування соціального страхування."
+      ],
+      "answer": 1,
+      "why": "В Іспанії <code>14 pagas</code> означає, що річний брутто-оклад ділиться на 14 частин (12 місячних + 2 <code>pagas extras</code>, зазвичай влітку й у грудні)."
+    },
+    {
+      "prompt": "Який варіант звучить НАЙВВІЧЛИВІШЕ під час обговорення оферу?",
+      "options": [
+        "Quiero más salario neto ahora.",
+        "Dame flexibilidad horaria en el contrato.",
+        "Me gustaría saber si sería posible mejorar el salario bruto.",
+        "Tienes que cambiar el periodo de prueba."
+      ],
+      "answer": 2,
+      "why": "Поєднання <code>Me gustaría saber si sería posible…</code> — класичний зразок ділової ввічливості в Іспанії."
+    },
+    {
+      "prompt": "Як іспанською називається щомісячний розрахунковий листок із деталями зарплати й податків IRPF?",
+      "options": [
+        "el preaviso",
+        "la nómina",
+        "la jornada",
+        "el perfil"
+      ],
+      "answer": 1,
+      "why": "<code>La nómina</code> — це офіційний щомісячний розрахунковий листок працівника в Іспанії."
+    },
+    {
+      "prompt": "Оберіть правильний <code>Condicional</code> для «Я мав(ла) би попередити за 15 днів»:",
+      "options": [
+        "Tenería que dar quince días de preaviso.",
+        "Tendría que dar quince días de preaviso.",
+        "Tenía que dar quince días de preaviso.",
+        "Tendre que dar quince días de preaviso."
+      ],
+      "answer": 1,
+      "why": "<code>Tener</code> утворює <code>Condicional</code> від неправильної основи <code>tendr-</code> + <code>-ía</code>: <code>Tendría que…</code>"
+    },
+    {
+      "prompt": "Що таке «el contrato indefinido»?",
+      "options": [
+        "Тимчасовий контракт на один проєкт.",
+        "Стажування без оплати.",
+        "Безстроковий трудовий договір.",
+        "Усна домовленість без податків."
+      ],
+      "answer": 2,
+      "why": "<code>Contrato indefinido</code> — безстроковий договір, на відміну від <code>contrato temporal</code> (строкового)."
+    }
+  ],
+  "mission": {
+    "title": "Переговори щодо оферу: ввічливий лист до HR у Більбао",
+    "prompt": "<p>Ви отримали <code>oferta laboral</code> від компанії в Більбао й хочете уточнити та обговорити умови перед підписанням (8–10 речень):</p><ol><li><strong>Подяка і зацікавленість (2 речення):</strong> подякуйте за офер і підтвердіть ентузіазм щодо <code>contrato indefinido</code> та ролі.</li><li><strong>Питання про зарплату й виплати (2–3 речення):</strong> використайте <code>Me gustaría saber si…</code> та <code>¿Sería posible…?</code>, щоб уточнити <code>salario bruto / neto</code>, <code>12 vs 14 pagas extras</code> і <code>revisión salarial</code>.</li><li><strong>Гнучкість і бенефіти (2 речення):</strong> запитайте через <code>¿Podríamos…?</code> або <code>Preferiría…</code> про <code>flexibilidad horaria</code>, <code>beneficios sociales</code> та <code>periodo de prueba</code>.</li><li><strong>Дата виходу (1–2 речення):</strong> поясніть ваш термін <code>preaviso</code> за допомогою <code>Tendría que…</code> і запропонуйте дату, коли зможете <code>firmar el contrato</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито щонайменше 4 різні дієслова в Condicional Simple (включно з неправильними: podría/podríamos, tendría, querría).",
+      "Коректно використано іспанську контрактну термінологію (contrato indefinido, salario bruto/neto, pagas extras, nómina, periodo de prueba, preaviso тощо).",
+      "Витримано дипломатичний, кооперативний тон без прямих наказів.",
+      "Логічно поєднано речення сполучниками B1 (sin embargo, no obstante, por lo tanto, aunque)."
+    ]
+  }
+}

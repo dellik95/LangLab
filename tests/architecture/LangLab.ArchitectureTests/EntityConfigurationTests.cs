@@ -3,10 +3,22 @@ using LangLab.Ai.Infrastructure.Persistence;
 using LangLab.Billing.Domain.Constants;
 using LangLab.Billing.Infrastructure.Persistence;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
+using LangLab.Community.Domain.Constants;
+using LangLab.Community.Infrastructure.Persistence;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Infrastructure.Persistence;
 using LangLab.Identity.Domain.Constants;
 using LangLab.Identity.Infrastructure.Persistence;
+using LangLab.Knowledge.Domain.Constants;
+using LangLab.Knowledge.Infrastructure.Persistence;
+using LangLab.Notifications.Domain.Constants;
+using LangLab.Notifications.Infrastructure.Persistence;
+using LangLab.Placement.Domain.Constants;
+using LangLab.Placement.Infrastructure.Persistence;
+using LangLab.Speech.Domain.Constants;
+using LangLab.Speech.Infrastructure.Persistence;
+using LangLab.Translation.Domain.Constants;
+using LangLab.Translation.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
 
@@ -19,8 +31,14 @@ public sealed class EntityConfigurationTests
     {
         Verify(new AiDbContext(Options<AiDbContext>()), AiSchema.Name);
         Verify(new BillingDbContext(Options<BillingDbContext>()), BillingSchema.Name);
+        Verify(new CommunityDbContext(Options<CommunityDbContext>()), CommunitySchema.Name);
         Verify(new ContentDbContext(Options<ContentDbContext>()), ContentSchema.Name);
         Verify(new IdentityDbContext(Options<IdentityDbContext>()), IdentitySchema.Name);
+        Verify(new KnowledgeDbContext(Options<KnowledgeDbContext>()), KnowledgeSchema.Name);
+        Verify(new NotificationsDbContext(Options<NotificationsDbContext>()), NotificationsSchema.Name);
+        Verify(new PlacementDbContext(Options<PlacementDbContext>()), PlacementSchema.Name);
+        Verify(new SpeechDbContext(Options<SpeechDbContext>()), SpeechSchema.Name);
+        Verify(new TranslationDbContext(Options<TranslationDbContext>()), TranslationSchema.Name);
     }
 
     private static DbContextOptions<T> Options<T>() where T : DbContext =>
@@ -55,6 +73,8 @@ public sealed class EntityConfigurationTests
             Assert.NotEmpty(entities);
             Assert.Empty(entities.Except(configurations));
             Assert.Empty(configurations.Except(entities));
+            Assert.Contains(typeof(LangLab.BuildingBlocks.Infrastructure.Outbox.OutboxMessage), entities);
+            Assert.Contains(typeof(LangLab.BuildingBlocks.Infrastructure.Outbox.ProcessedMessage), entities);
             Assert.False(context.Database.HasPendingModelChanges(), context.GetType().Name);
         }
     }

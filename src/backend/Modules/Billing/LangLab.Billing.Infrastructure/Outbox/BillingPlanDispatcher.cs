@@ -1,5 +1,6 @@
 using System.Text.Json;
-using LangLab.Billing.Application.Payments;
+using LangLab.Billing.Application.Features.Payments;
+using LangLab.Billing.Application.Features.Payments.ConfirmCancellation;
 using LangLab.Billing.Domain.Entities;
 using LangLab.Billing.Infrastructure.Persistence;
 using LangLab.BuildingBlocks.Application.Abstractions;

@@ -1,0 +1,666 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 65,
+  "objectives": [
+    "Описувати тривалість професійного досвіду й кар’єрну траєкторію за допомогою конструкцій <code>llevar + час + gerundio</code>, <code>llevar + час + sin + інфінітив</code> та <code>Presente + desde hace + час</code>.",
+    "Упевнено відповідати на класичні запитання співбесіди в Іспанії про сильні сторони (<code>puntos fuertes</code>), зони розвитку (<code>áreas de mejora</code>), мотивацію та вміння працювати під тиском (<code>trabajar bajo presión</code>).",
+    "Застосовувати 15 професійних виразів співбесіди: <code>entrevista de trabajo, aportar valor, resolver problemas, proceso de selección, trayectoria profesional, encajar en el equipo</code>.",
+    "Дипломатично формулювати власні зони росту за допомогою стратегій рівня B1 (<code>aunque, sin embargo, actualmente estoy mejorando…</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Кар’єрна шкала часу: llevar + час + gerundio та desde hace",
+      "notes": [
+        "На співбесіді в Іспанії вас обов’язково запитають, скільки років ви працюєте в певній сфері або на поточній посаді. На відміну від англійського Present Perfect Continuous, іспанська мова використовує елегантну формулу <mark><code>llevar + період часу + gerundio</code></mark>: <code>Llevo cinco años trabajando en producto digital</code> («Я вже п’ять років працюю в цифровому продукті»).",
+        "Якщо йдеться про стан або посаду без активного дієслова, <code>gerundio</code> часто опускається, коли після часу йде місце чи іменник: <code>Llevo tres años en esta empresa</code>, <code>Llevo seis meses en Barcelona</code>. Для заперечення («уже X часу не роблю чогось») діє формула <code>llevar + час + sin + інфінітив</code>: <code>Llevo un año sin usar ese programa</code>.",
+        "Другий рівноцінний спосіб описати тривалу дію, що почалася в минулому й триває зараз — <mark><code>Presente de Indicativo + desde hace + період часу</code></mark>: <code>Trabajo en tecnología desde hace cinco años</code> або <code>Coordino equipos remotos desde hace dos años</code>. Зверніть увагу: дієслово стоїть у теперішньому часі, а не в минулому!",
+        "Коли ви називаєте конкретну точку початку (рік, місяць, дату), замість <code>desde hace</code> використовуйте просто <code>desde</code>: <code>Trabajo en Barcelona desde 2022</code> / <code>desde marzo</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Формула тривалості",
+            "Призначення (UK)",
+            "Вимова зразка (IPA es-ES)",
+            "Приклад для співбесіди (ES)"
+          ],
+          "rows": [
+            [
+              "llevar + час + gerundio",
+              "тривала дія до сьогодні",
+              "/ˈʎeβo ˈθinko ˈaɲos tɾaβaˈxando/",
+              "Llevo cinco años trabajando en desarrollo web."
+            ],
+            [
+              "llevar + час + en / como",
+              "стаж у компанії / на посаді",
+              "/ˈʎeβo ˈtɾes ˈaɲos ˈkomo ˈxefe/",
+              "Llevo tres años como responsable de operaciones."
+            ],
+            [
+              "llevar + час + sin + inf.",
+              "тривалий період без дії",
+              "/ˈʎeβo ˈðos ˈmeses sim bjaˈxaɾ/",
+              "Llevo dos meses sin cambiar de proyecto."
+            ],
+            [
+              "Presente + desde hace + час",
+              "синонім із фокусом на дії",
+              "/tɾaˈβaxo ˈðesðe ˈaθe ˈtɾes ˈaɲos/",
+              "Resuelvo incidencias técnicas desde hace tres años."
+            ],
+            [
+              "Presente + desde + дата",
+              "конкретна точка старту",
+              "/biˈβimos en baɾθeˈlona ˈðesðe ˈðos ˈmil βejntiˈðos/",
+              "Colaboro con clientes europeos desde 2022."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Llevo cuatro años gestionando proyectos tecnológicos en el distrito 22@ de Barcelona.",
+          "Я вже чотири роки керую технологічними проєктами в районі 22@ у Барселоні.",
+          "",
+          "/ˈʎeβo ˈkwatɾo ˈaɲos xestjoˈnando pɾoˈʝektos teknoˈloxikos en el disˈtɾito βejntiˈðos aˈroβa ðe βaɾθeˈlona/"
+        ],
+        [
+          "Trabajo bajo presión desde hace varios años y sé mantener la calma.",
+          "Я працюю під тиском уже кілька років і вмію зберігати спокій.",
+          "",
+          "/tɾaˈβaxo ˈβaxo pɾeˈsjon ˈdesðe ˈaθe ˈβaɾjos ˈaɲos i ˈse manteˈneɾ la ˈkalma/"
+        ],
+        [
+          "Llevo varios meses buscando un reto profesional en el que pueda aportar valor.",
+          "Я вже кілька місяців шукаю професійний виклик, у якому зможу приносити цінність.",
+          "",
+          "/ˈʎeβo ˈβaɾjos ˈmeses βusˈkando un ˈreto pɾofesjoˈnal en el ke ˈpweða apoɾˈtaɾ βaˈloɾ/"
+        ],
+        [
+          "¿Cuánto tiempo llevas trabajando con equipos multidisciplinares?",
+          "Скільки часу ти вже працюєш із міждисциплінарними командами?",
+          "",
+          "/ˈkwanto ˈtjempo ˈʎeβas tɾaβaˈxando kon eˈkipos multisθipliˈnaɾes/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не поєднуйте «llevar» і «desde hace» в одному реченні!",
+        "body": "Типова помилка рівня B1 — дублювати обидві конструкції: <mark>НІКОЛИ</mark> не кажіть <code>Llevo trabajando desde hace tres años</code>! Оберіть або <code>Llevo tres años trabajando</code>, або <code>Trabajo desde hace tres años</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-latin-plaza-chat.webp",
+        "caption": "Співбесіда в інноваційному кластері 22@ у Барселоні: презентуємо кар’єрний шлях і сильні сторони.",
+        "altText": "Ілюстрація до уроку про співбесіду в Барселоні"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Як відповідати на складні питання співбесіди на рівні B1",
+      "notes": [
+        "Іспанські рекрутери цінують щирість, структурність і вміння навести конкретний приклад. Відповідаючи про <code>puntos fuertes</code> (сильні сторони), уникайте порожніх кліше на кшталт «я перфекціоніст». Натомість поєднуйте якість із доказом: <code>Uno de mis puntos fuertes es resolver problemas complejos; por ejemplo, el año pasado…</code>",
+        "Найпідступніше запитання — про <code>áreas de mejora</code> (зони розвитку / слабкі сторони). Професійна формула B1 складається з двох частин: 1) чесне визнання реальної навички, яку можна розвинути (<code>A veces me cuesta delegar tareas…</code>); 2) дія, яку ви вже робите зараз (<code>sin embargo, últimamente estoy aplicando herramientas de seguimiento…</code>).",
+        "Покажіть, яку цінність ви принесете компанії (<code>aportar valor</code>) і як впишетеся в колектив (<code>encajar en el equipo</code>). В Іспанії командна хімія (<code>buen ambiente laboral</code> і <code>trabajo en equipo</code>) має величезну вагу під час фінального рішення в <code>proceso de selección</code>.",
+        "Звертайте увагу на регістр звертання: у стартапах і технологічних компаніях Барселони інтерв’юери зазвичай одразу переходять на <code>tú</code> (<code>¿Te importa si nos tuteamos?</code>), тоді як у традиційних корпораціях або держсекторі спочатку вживають <code>usted</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Питання рекрутера (ES)",
+            "Стратегія відповіді (UK)",
+            "Готова модель B1 (ES)"
+          ],
+          "rows": [
+            [
+              "Háblame de tu trayectoria profesional.",
+              "хронологія + llevar / desde hace",
+              "Llevo seis años trabajando en producto y he liderado dos lanzamientos."
+            ],
+            [
+              "¿Cuáles son tus puntos fuertes?",
+              "сильна сторона + доказ",
+              "Destaco por mi capacidad para resolver problemas y trabajar bajo presión."
+            ],
+            [
+              "¿Qué áreas de mejora tienes?",
+              "чесність + план дій (sin embargo)",
+              "Antes me costaba hablar en público; sin embargo, ahora doy presentaciones cada mes."
+            ],
+            [
+              "¿Qué puedes aportar a la empresa?",
+              "цінність + адаптивність",
+              "Puedo aportar valor gracias a mi experiencia internacional y mi facilidad para adaptarme al cambio."
+            ],
+            [
+              "¿Por qué te interesa este reto?",
+              "мотивація + команда",
+              "Mi principal motivación es encajar en un equipo innovador y seguir creciendo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Aunque trabajar bajo presión nunca es fácil, he aprendido a priorizar las tareas críticas.",
+          "Хоча працювати під тиском ніколи не легко, я навчився(лася) розставляти пріоритети для критичних завдань.",
+          "",
+          "/ˈawnke tɾaβaˈxaɾ ˈβaxo pɾeˈsjon ˈnunka ˈes ˈfaθil | ˈe apɾenˈdiðo a pɾjoɾiˈθaɾ las taˈɾeas ˈkɾitikas/"
+        ],
+        [
+          "Lo que más destaca de mi trayectoria profesional es mi capacidad de adaptación al cambio.",
+          "Те, що найбільше вирізняє мій професійний шлях, — це моя здатність адаптуватися до змін.",
+          "",
+          "/lo ke ˈmas desˈtaka ðe mi tɾaʝekˈtoɾja pɾofesjoˈnal ˈes mi kapaθiˈðað ðe aðaptaˈθjon al ˈkambjo/"
+        ],
+        [
+          "Me ilusiona este proceso de selección porque valoro muchísimo el trabajo en equipo.",
+          "Мене надихає цей процес відбору, тому що я дуже ціную командну роботу.",
+          "",
+          "/me iluˈsjona ˈeste pɾoˈθeso ðe selekˈθjon ˈpoɾke βaˈloɾo muˈtʃisimo el tɾaˈβaxo en eˈkipo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанський вираз переходу на «ти»: «tutearse»",
+        "body": "В Іспанії на початку співбесіди часто звучить дружня фраза: <code>¿Nos tuteamos?</code> або <code>¿Te importa si te tuteo?</code> («Перейдемо на ти?»). Найприродніша відповідь: <code>¡Por supuesto, sin problema!</code> («Звісно, без проблем!»)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 ключових виразів для співбесіди в Іспанії",
+      "notes": [
+        "Ці 15 термінів і дієслівних колокацій дозволять вам вільно й переконливо говорити про себе на співбесіді рівня B1.",
+        "Зверніть увагу на чергування <code>o → ue</code> у дієслові <code>resolver</code> (<code>resuelvo</code>) та керування прийменниками: <code>adaptarse al cambio</code>, <code>encajar en el equipo</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la entrevista de trabajo",
+              "співбесіда при прийомі на роботу",
+              "ім. фр. жін.",
+              "/la entɾeˈβista ðe tɾaˈβaxo/",
+              "Mañana tengo una entrevista de trabajo en Barcelona."
+            ],
+            [
+              "los puntos fuertes",
+              "сильні сторони",
+              "ім. фр. чол. мн.",
+              "/los ˈpuntos ˈfweɾtes/",
+              "Mis puntos fuertes son la organización y la empatía."
+            ],
+            [
+              "las áreas de mejora",
+              "зони розвитку / слабкі сторони",
+              "ім. фр. жін. мн.",
+              "/las ˈaɾeas ðe meˈxoɾa/",
+              "Conviene preparar dos áreas de mejora con ejemplos."
+            ],
+            [
+              "aportar valor",
+              "приносити цінність",
+              "дієсл. фр.",
+              "/apoɾˈtaɾ βaˈloɾ/",
+              "Creo que puedo aportar valor desde el primer trimestre."
+            ],
+            [
+              "trabajar bajo presión",
+              "працювати під тиском",
+              "дієсл. фр.",
+              "/tɾaβaˈxaɾ ˈβaxo pɾeˈsjon/",
+              "En logística aprendí a trabajar bajo presión."
+            ],
+            [
+              "resolver problemas",
+              "розв’язувати проблеми",
+              "дієсл. фр.",
+              "/resolˈβeɾ pɾoˈβlemas/",
+              "Me motiva resolver problemas técnicos complejos."
+            ],
+            [
+              "el proceso de selección",
+              "процес відбору (рекрутингу)",
+              "ім. фр. чол.",
+              "/el pɾoˈθeso ðe selekˈθjon/",
+              "El proceso de selección consta de tres entrevistas."
+            ],
+            [
+              "el candidato / la candidata",
+              "кандидат / кандидатка",
+              "ім. чол./жін.",
+              "/el kandiˈðato/ · /la kandiˈðata/",
+              "Buscamos una candidata con perfil analítico."
+            ],
+            [
+              "la trayectoria profesional",
+              "професійний шлях, кар’єра",
+              "ім. фр. жін.",
+              "/la tɾaʝekˈtoɾja pɾofesjoˈnal/",
+              "¿Puedes resumir brevemente tu trayectoria profesional?"
+            ],
+            [
+              "el reto profesional",
+              "професійний виклик",
+              "ім. фр. чол.",
+              "/el ˈreto pɾofesjoˈnal/",
+              "Este puesto supone un gran reto profesional para mí."
+            ],
+            [
+              "adaptarse al cambio",
+              "адаптуватися до змін",
+              "дієсл. фр.",
+              "/aðapˈtaɾse al ˈkambjo/",
+              "En una startup es esencial adaptarse al cambio."
+            ],
+            [
+              "la motivación",
+              "мотивація",
+              "ім. жін.",
+              "/la motiβaˈθjon/",
+              "Su motivación convenció al director de producto."
+            ],
+            [
+              "destacar",
+              "вирізнятися, підкреслювати",
+              "дієсл. (-ar)",
+              "/destaˈkaɾ/",
+              "Me gustaría destacar mi experiencia con clientes B2B."
+            ],
+            [
+              "el trabajo en equipo",
+              "командна робота",
+              "ім. фр. чол.",
+              "/el tɾaˈβaxo en eˈkipo/",
+              "Aquí el trabajo en equipo es la base de cada proyecto."
+            ],
+            [
+              "encajar en el equipo",
+              "вписатися в команду",
+              "дієсл. фр.",
+              "/enkaˈxaɾ en el eˈkipo/",
+              "Tu perfil encaja perfectamente en el equipo de datos."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Сила дієслова «encajar» на співбесідах",
+        "body": "Дієслово <code>encajar</code> буквально означає «ідеально пасувати (як пазл)». На співбесідах в Іспанії ви почуєте його постійно: <code>encajar en el equipo</code> (вписатися в команду), <code>encajar con el puesto</code> (підходити під посаду), <code>encajar con la cultura de empresa</code> (відповідати корпоративній культурі)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Фінальна співбесіда в технологічному офісі району 22@ (Барселона)",
+      "notes": [
+        "Максим проходить другу співбесіду з керівницею напряму Лаурою у барселонському офісі компанії в районі 22@. Зверніть увагу на конструкції <code>llevar + gerundio</code>, <code>desde hace</code> та структуровані відповіді про сильні сторони й зони розвитку."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Laura",
+          "target": "Buenos días, Maksym. Gracias por venir a nuestra oficina de Barcelona. ¿Te importa si nos tuteamos durante la entrevista de trabajo?",
+          "translation": "Доброго ранку, Максиме. Дякую, що прийшов до нашого офісу в Барселоні. Ти не проти, якщо ми перейдемо на «ти» під час співбесіди?",
+          "note": "Типовий барселонський перехід на <code>tú</code> (<code>tutearse</code>) + <code>entrevista de trabajo</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡Por supuesto, sin problema! Encantado de conocerte, Laura. Me alegra mucho avanzar en el proceso de selección.",
+          "translation": "Звісно, без проблем! Радий знайомству, Лауро. Я дуже радий просунутися в процесі відбору.",
+          "note": "<code>proceso de selección</code>."
+        },
+        {
+          "speaker": "Laura",
+          "target": "Para empezar, cuéntame un poco tu trayectoria profesional. ¿Cuánto tiempo llevas trabajando en gestión de operaciones?",
+          "translation": "Для початку розкажи мені трохи про свій професійний шлях. Скільки часу ти вже працюєш в управлінні операціями?",
+          "note": "Питання <code>¿Cuánto tiempo llevas trabajando…?</code> + <code>trayectoria profesional</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Llevo cinco años trabajando en operaciones digitales, y coordino equipos internacionales desde hace tres años. Ahora busco un nuevo reto profesional.",
+          "translation": "Я вже п’ять років працюю в цифрових операціях і координую міжнародні команди вже три роки. Зараз я шукаю новий професійний виклик.",
+          "note": "Обидві граматичні формули в одному реченні: <code>llevo cinco años trabajando</code> та <code>desde hace tres años</code> + <code>reto profesional</code>."
+        },
+        {
+          "speaker": "Laura",
+          "target": "Muy interesante. Como candidato, ¿cuáles dirías que son tus principales puntos fuertes?",
+          "translation": "Дуже цікаво. Як кандидат, які б ти назвав свої головні сильні сторони?",
+          "note": "<code>candidato</code> + <code>puntos fuertes</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Me gustaría destacar mi capacidad para resolver problemas con rapidez y trabajar bajo presión. Además, me adapto al cambio con mucha facilidad.",
+          "translation": "Я б хотів підкреслити свою здатність швидко розв’язувати проблеми та працювати під тиском. Крім того, я дуже легко адаптуюся до змін.",
+          "note": "<code>destacar, resolver problemas, trabajar bajo presión, adaptarse al cambio</code>."
+        },
+        {
+          "speaker": "Laura",
+          "target": "Genial. Y si hablamos de áreas de mejora, ¿qué aspecto estás trabajando actualmente?",
+          "translation": "Чудово. А якщо говорити про зони розвитку, над яким аспектом ти працюєш зараз?",
+          "note": "<code>áreas de mejora</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Antes tendía a revisar cada detalle por mi cuenta; sin embargo, llevo un año delegando más y confiando plenamente en el trabajo en equipo.",
+          "translation": "Раніше я мав звичку перевіряти кожну дрібницю самостійно; однак уже рік я більше делегую й повністю довіряю командній роботі.",
+          "note": "Контраст <code>sin embargo</code> + <code>llevo un año delegando</code> + <code>trabajo en equipo</code>."
+        },
+        {
+          "speaker": "Laura",
+          "target": "Eso muestra mucha madurez. Por último, ¿qué motivación te impulsa a unirte a nosotros y cómo crees que puedes aportar valor?",
+          "translation": "Це свідчить про велику зрілість. І наостанок: яка мотивація спонукає тебе приєднатися до нас і як, на твою думку, ти можеш принести цінність?",
+          "note": "<code>motivación</code> + <code>aportar valor</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Admiro vuestro producto y creo que puedo encajar en el equipo desde la primera semana aportando procesos claros y experiencia en Europa.",
+          "translation": "Я захоплююся вашим продуктом і вірю, що зможу вписатися в команду з першого тижня, принісши чіткі процеси та досвід роботи в Європі.",
+          "note": "Іспанське <code>vuestro</code> (ви — компанія/команда) + <code>encajar en el equipo</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Барселона та інноваційний район 22@ (Poblenou)",
+        "body": "Район <code>22@</code> у Побленоу — це технологічне серце Барселони, де колишні текстильні фабрики перетворилися на офіси міжнародних стартапів, дизайн-студій і дослідницьких центрів. Робоча культура тут дуже горизонтальна: на співбесідах майже завжди переходять на <code>tú</code>, цінують ініціативність і культурну гнучкість, а іспанська й англійська співіснують поруч із каталанською."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la entrevista de trabajo",
+      "los puntos fuertes",
+      "las áreas de mejora",
+      "aportar valor",
+      "trabajar bajo presión",
+      "resolver problemas",
+      "el proceso de selección",
+      "la trayectoria profesional",
+      "adaptarse al cambio",
+      "encajar en el equipo",
+      "llevar + tiempo + gerundio",
+      "desde hace + tiempo"
+    ],
+    "gaps": [
+      {
+        "prompt": "___ cuatro años trabajando en el sector tecnológico en Barcelona. (yo, llevar)",
+        "solution": "Llevo",
+        "accepted": [
+          "Llevo",
+          "llevo"
+        ],
+        "hint": "Формула тривалості дії: <code>llevar</code> (<code>yo</code>) + час + <code>gerundio</code>.",
+        "explanation": "Для 1-ї особи однини: <code>Llevo cuatro años trabajando…</code>"
+      },
+      {
+        "prompt": "Llevo dos años ___ equipos internacionales de diseño y producto. (coordinar — gerundio)",
+        "solution": "coordinando",
+        "accepted": [
+          "coordinando"
+        ],
+        "hint": "Після <code>llevar + час</code> ставимо <code>gerundio</code> (<code>-ar → -ando</code>).",
+        "explanation": "Дієприслівник (<code>gerundio</code>) від <code>coordinar</code> — <code>coordinando</code>."
+      },
+      {
+        "prompt": "Colaboro con clientes españoles ___ hace tres años. (прийменник для тривалості)",
+        "solution": "desde",
+        "accepted": [
+          "desde"
+        ],
+        "hint": "Стійка конструкція <code>Presente + ___ hace + період часу</code>.",
+        "explanation": "Повна формула: <code>desde hace tres años</code> («вже три роки»)."
+      },
+      {
+        "prompt": "Uno de mis principales ___ fuertes es la capacidad para resolver problemas. (слово у множині)",
+        "solution": "puntos",
+        "accepted": [
+          "puntos"
+        ],
+        "hint": "Іспанський вираз для «сильні сторони»: <code>los ___ fuertes</code>.",
+        "explanation": "<code>Los puntos fuertes</code> = сильні сторони; протилежність — <code>las áreas de mejora</code>."
+      },
+      {
+        "prompt": "Creo que puedo ___ valor al proyecto gracias a mi trayectoria profesional. (інфінітив)",
+        "solution": "aportar",
+        "accepted": [
+          "aportar"
+        ],
+        "hint": "Дієслівна колокація «приносити цінність»: <code>___ valor</code>.",
+        "explanation": "<code>Aportar valor</code> — ключовий вираз співбесіди рівня B1."
+      },
+      {
+        "prompt": "Llevo seis meses ___ hacer una entrevista de trabajo en español. (прийменник заперечення: «без»)",
+        "solution": "sin",
+        "accepted": [
+          "sin"
+        ],
+        "hint": "Заперечна конструкція тривалості: <code>llevar + час + ___ + інфінітив</code>.",
+        "explanation": "<code>Llevo seis meses sin hacer…</code> означає «Я вже шість місяців не проходив(ла)…»."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я вже п’ять років працюю в міжнародних проєктах.",
+        "solution": "Llevo cinco años trabajando en proyectos internacionales.",
+        "accepted": [
+          "Llevo cinco años trabajando en proyectos internacionales.",
+          "Trabajo en proyectos internacionales desde hace cinco años."
+        ],
+        "hint": "<code>Llevo cinco años trabajando…</code> або <code>Trabajo … desde hace cinco años</code>.",
+        "explanation": "Обидві конструкції ідеально передають тривалість досвіду до сьогодні."
+      },
+      {
+        "prompt": "Я живу в Барселоні вже два роки.",
+        "solution": "Vivo en Barcelona desde hace dos años.",
+        "accepted": [
+          "Vivo en Barcelona desde hace dos años.",
+          "Llevo dos años viviendo en Barcelona.",
+          "Llevo dos años en Barcelona."
+        ],
+        "hint": "<code>Vivo … desde hace dos años</code> або <code>Llevo dos años viviendo…</code>",
+        "explanation": "Уникайте змішування обох формул в одному реченні!"
+      },
+      {
+        "prompt": "Мої сильні сторони — вміння працювати під тиском і розв’язувати проблеми.",
+        "solution": "Mis puntos fuertes son trabajar bajo presión y resolver problemas.",
+        "accepted": [
+          "Mis puntos fuertes son trabajar bajo presión y resolver problemas.",
+          "Mis puntos fuertes son saber trabajar bajo presión y resolver problemas."
+        ],
+        "hint": "<code>puntos fuertes</code> + <code>trabajar bajo presión</code> + <code>resolver problemas</code>.",
+        "explanation": "Чітка, професійна відповідь на найпоширеніше питання співбесіди."
+      },
+      {
+        "prompt": "Я хочу підкреслити свою мотивацію та здатність адаптуватися до змін.",
+        "solution": "Quiero destacar mi motivación y mi capacidad para adaptarse al cambio.",
+        "accepted": [
+          "Quiero destacar mi motivación y mi capacidad para adaptarse al cambio.",
+          "Quiero destacar mi motivación y mi capacidad de adaptarme al cambio.",
+          "Quiero destacar mi motivación y mi capacidad para adaptarme al cambio."
+        ],
+        "hint": "<code>destacar</code> + <code>motivación</code> + <code>adaptarse al cambio</code>.",
+        "explanation": "<code>Destacar</code> + <code>adaptarse al cambio</code> — природні ділові колокації."
+      },
+      {
+        "prompt": "Раніше я боявся(лася) делегувати; однак зараз я ціную командну роботу.",
+        "solution": "Antes temía delegar; sin embargo, ahora valoro el trabajo en equipo.",
+        "accepted": [
+          "Antes temía delegar; sin embargo, ahora valoro el trabajo en equipo.",
+          "Antes tenía miedo de delegar; sin embargo, ahora valoro el trabajo en equipo."
+        ],
+        "hint": "Використайте <code>sin embargo</code> і <code>el trabajo en equipo</code>.",
+        "explanation": "Зразкова модель відповіді про <code>áreas de mejora</code>: минула складність + теперішній прогрес."
+      },
+      {
+        "prompt": "Ця кандидатка ідеально впишеться в команду й принесе цінність.",
+        "solution": "Esta candidata encajará perfectamente en el equipo y aportará valor.",
+        "accepted": [
+          "Esta candidata encajará perfectamente en el equipo y aportará valor.",
+          "Esta candidata va a encajar perfectamente en el equipo y va a aportar valor."
+        ],
+        "hint": "<code>encajar en el equipo</code> + <code>aportar valor</code>.",
+        "explanation": "Стійке поєднання <code>encajar en el equipo</code> (вписатися в команду) + <code>aportar valor</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Формули кар’єрної тривалості",
+      "items": [
+        {
+          "term": "llevar + tiempo + gerundio",
+          "meaning": "робити щось уже протягом певного часу (Llevo tres años trabajando…)"
+        },
+        {
+          "term": "llevar + tiempo + sin + infinitivo",
+          "meaning": "не робити чогось уже певний час (Llevo un año sin programar)"
+        },
+        {
+          "term": "Presente + desde hace + tiempo",
+          "meaning": "робити щось уже X часу (Trabajo aquí desde hace dos años)"
+        },
+        {
+          "term": "Presente + desde + fecha",
+          "meaning": "робити щось із конкретної дати (Vivo en España desde 2023)"
+        },
+        {
+          "term": "¿Cuánto tiempo llevas + gerundio?",
+          "meaning": "Скільки часу ти вже займаєшся…?"
+        },
+        {
+          "term": "¿Nos tuteamos?",
+          "meaning": "Перейдемо на «ти»?"
+        }
+      ]
+    },
+    {
+      "title": "Ключові вирази співбесіди (B1)",
+      "items": [
+        {
+          "term": "la entrevista de trabajo / el proceso de selección",
+          "meaning": "співбесіда / процес відбору"
+        },
+        {
+          "term": "los puntos fuertes / las áreas de mejora",
+          "meaning": "сильні сторони / зони розвитку"
+        },
+        {
+          "term": "aportar valor / resolver problemas",
+          "meaning": "приносити цінність / розв’язувати проблеми"
+        },
+        {
+          "term": "trabajar bajo presión / adaptarse al cambio",
+          "meaning": "працювати під тиском / адаптуватися до змін"
+        },
+        {
+          "term": "la trayectoria profesional / el reto profesional",
+          "meaning": "професійний шлях / професійний виклик"
+        },
+        {
+          "term": "el trabajo en equipo / encajar en el equipo",
+          "meaning": "командна робота / вписатися в команду"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть єдине ГРАМАТИЧНО ПРАВИЛЬНЕ речення про стаж роботи:",
+      "options": [
+        "Llevo trabajando desde hace cuatro años en marketing.",
+        "Llevo cuatro años trabajando en marketing.",
+        "Llevo cuatro años trabajar en marketing.",
+        "He trabajado desde hace cuatro años en marketing."
+      ],
+      "answer": 1,
+      "why": "Конструкція <code>llevar + період часу + gerundio</code> не поєднується з <code>desde hace</code> і вимагає дієприслівника (<code>trabajando</code>): <code>Llevo cuatro años trabajando</code>."
+    },
+    {
+      "prompt": "Як правильно сформулювати «Я працюю в цій компанії з 2021 року»?",
+      "options": [
+        "Trabajo en esta empresa desde hace 2021.",
+        "Llevo 2021 trabajando en esta empresa.",
+        "Trabajo en esta empresa desde 2021.",
+        "Trabajé en esta empresa desde hace 2021."
+      ],
+      "answer": 2,
+      "why": "Перед конкретною датою або роком вживаємо просто <code>desde</code> (без <code>hace</code>) разом із теперішнім часом: <code>Trabajo … desde 2021</code>."
+    },
+    {
+      "prompt": "Що означає вираз «Llevo dos meses sin usar Excel»?",
+      "options": [
+        "Я використовую Excel уже два місяці.",
+        "Я вже два місяці не використовую Excel.",
+        "Я вивчив Excel два місяці тому.",
+        "Я буду використовувати Excel через два місяці."
+      ],
+      "answer": 1,
+      "why": "Формула <code>llevar + час + sin + інфінітив</code> означає тривалість відсутності дії до теперішнього моменту."
+    },
+    {
+      "prompt": "Який варіант найприродніше звучить як професійна відповідь про «áreas de mejora»?",
+      "options": [
+        "No tengo ninguna área de mejora.",
+        "No me gusta el trabajo en equipo.",
+        "A veces me cuesta delegar; sin embargo, llevo meses mejorando con herramientas compartidas.",
+        "Nunca puedo trabajar bajo presión."
+      ],
+      "answer": 2,
+      "why": "На співбесіді в Іспанії цінують саморефлексію: чесне визнання зони розвитку плюс конкретний крок, який ви вже робите."
+    },
+    {
+      "prompt": "Оберіть правильний прийменник: «Creo que tu experiencia encaja perfectamente ___ nuestro equipo».",
+      "options": [
+        "en",
+        "por",
+        "desde",
+        "bajo"
+      ],
+      "answer": 0,
+      "why": "Стійка колокація — <code>encajar en el equipo</code> (вписатися в команду)."
+    },
+    {
+      "prompt": "Що має на увазі рекрутер у Барселоні, запитуючи «¿Te importa si nos tuteamos?»?",
+      "options": [
+        "Чи можемо перенести співбесіду на завтра?",
+        "Чи не проти ти перейти на «ти»?",
+        "Чи маєш ти досвід командної роботи?",
+        "Чи можеш ти розповісти про свою зарплату?"
+      ],
+      "answer": 1,
+      "why": "Дієслово <code>tutearse</code> означає «звертатися одне до одного на ти» — це дуже поширений початок співбесіди в Іспанії."
+    }
+  ],
+  "mission": {
+    "title": "Симуляція співбесіди: мій «elevator pitch» для компанії в Барселоні",
+    "prompt": "<p>Підготуйте структуровану відповідь на співбесіду (8–10 речень), ніби ви спілкуєтеся з керівником напряму в Барселоні:</p><ol><li><strong>Кар’єрна шкала часу (2–3 речення):</strong> використайте <code>llevar + час + gerundio</code> ТА <code>Presente + desde hace</code>, описуючи вашу <code>trayectoria profesional</code>.</li><li><strong>Сильні сторони (2 речення):</strong> назвіть 2 <code>puntos fuertes</code>, використавши вирази <code>resolver problemas</code>, <code>trabajar bajo presión</code> або <code>adaptarse al cambio</code>.</li><li><strong>Зона розвитку (2 речення):</strong> дипломатично опишіть одне <code>área de mejora</code>, додавши <code>sin embargo</code> і пояснивши, що ви вже покращуєте.</li><li><strong>Мотивація та цінність (2 речення):</strong> поясніть свою <code>motivación</code>, як ви можете <code>aportar valor</code> і чому ви зможете <code>encajar en el equipo</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито обидві формули тривалості («llevar + tiempo + gerundio» та «desde hace») без їх змішування.",
+      "Чітко представлено сильні сторони та дипломатично сформульовано зону розвитку зі сполучником «sin embargo» або «aunque».",
+      "Залучено щонайменше 6 ключових фраз уроку (trayectoria profesional, puntos fuertes, áreas de mejora, aportar valor, encajar en el equipo тощо).",
+      "Витримано природний професійний тон іспанської співбесіди рівня B1."
+    ]
+  }
+}

@@ -1,0 +1,658 @@
+{
+  "place": "Valladolid, España",
+  "heroImage": "/images/cities/valladolid.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 55,
+  "objectives": [
+    "Navigate a Spanish university campus and library: <code>biblioteca, carné universitario, tomar prestado, devolver, sala de estudio, comedor universitario, taquilla</code>.",
+    "Distinguish <code>por</code> and <code>para</code> accurately in daily study routines (reason, duration, time of day, route vs. goal, recipient, deadline).",
+    "Ask about library loan rules (<code>préstamo</code>), renewals (<code>renovar</code>), and campus services.",
+    "Master the verb <code>devolver</code> (stem change <code>o → ue</code> and irregular participle <code>devuelto</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "POR vs. PARA in Student & Campus Routines",
+      "notes": [
+        "Mastering <code>por</code> vs. <code>para</code> is a milestone of CEFR A2. In daily university routines, one simple mental picture keeps them straight: <mark>PARA looks forward</mark> (purpose, destination, recipient, deadline), while <mark>POR looks at the cause or path</mark> (reason, duration, time of day, passing through, thanks).",
+        "Use <code>para</code> for: 1) purpose + infinitive (<code>Voy a la sala de estudio para repasar</code> — 'in order to review'); 2) deadlines (<code>Tengo que devolver el libro para el lunes</code> — 'by Monday'); 3) intended use or recipient (<code>Necesito el carné universitario para la biblioteca</code>).",
+        "Use <code>por</code> for: 1) parts of the day (<code>Estudio por la mañana / por la tarde</code>); 2) duration (<code>Tomo prestado el manual por quince días</code> — 'for fifteen days'); 3) reason (<code>Voy al comedor por el menú económico</code>); 4) passing by / through (<code>Paso por la taquilla</code>); 5) gratitude (<code>Gracias por tu ayuda</code>).",
+        "Watch this classic campus pair: borrowing a book 'for two weeks' (duration) is <code>por dos semanas</code>, whereas returning it 'by Friday' (deadline) is <code>para el viernes</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Preposition",
+            "Campus Routine Function",
+            "Campus Example (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "para",
+              "purpose (+ infinitive)",
+              "Voy a la biblioteca para buscar un manual.",
+              "I'm going to the library to look for a textbook."
+            ],
+            [
+              "para",
+              "deadline (by a date)",
+              "Debo devolver estos libros para el jueves.",
+              "I must return these books by Thursday."
+            ],
+            [
+              "para",
+              "intended purpose / recipient",
+              "Esta taquilla es para dejar las mochilas.",
+              "This locker is for leaving backpacks."
+            ],
+            [
+              "por",
+              "time of day",
+              "La sala de estudio está llena por la tarde.",
+              "The study hall is full in the afternoon."
+            ],
+            [
+              "por",
+              "duration / loan period",
+              "Puedo tomar prestado el diccionario por una semana.",
+              "I can borrow the dictionary for one week."
+            ],
+            [
+              "por",
+              "reason / thanks / route",
+              "Gracias por enseñarme el campus; paso por el comedor.",
+              "Thanks for showing me the campus; I'll swing by the canteen."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Necesito el carné universitario para tomar prestado un libro en la biblioteca.",
+          "I need my student card to borrow a book at the library.",
+          "",
+          "/neθeˈsito el kaɾˈne uniβeɾsiˈtaɾjo ˈpaɾa toˈmaɾ pɾesˈtaðo un ˈliβɾo en la βiβljoˈteka/"
+        ],
+        [
+          "Estudio en la sala de estudio por la mañana y como en el comedor universitario.",
+          "I study in the study hall in the morning and eat lunch in the university canteen.",
+          "",
+          "/esˈtuðjo en la ˈsala ðe esˈtuðjo poɾ la maˈɲana i ˈkomo en el komeˈðoɾ uniβeɾsiˈtaɾjo/"
+        ],
+        [
+          "He dejado mi mochila en la taquilla por dos horas.",
+          "I left my backpack in the locker for two hours.",
+          "",
+          "/ˈe ðeˈxaðo mi moˈtʃila en la taˈkiʎa poɾ ˈdos ˈoɾas/"
+        ],
+        [
+          "Tengo que devolver el manual para el viernes o pagar una multa.",
+          "I have to return the textbook by Friday or pay a fine.",
+          "",
+          "/ˈteŋɡo ke ðeβolˈβeɾ el maˈnwal ˈpaɾa el ˈβjeɾnes o paˈɣaɾ ˈuna ˈmulta/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Watch the Verb 'devolver'!",
+        "body": "<code>Devolver</code> ('to return an item') has two key quirks: it stem-changes <code>o → ue</code> in the present (<code>devuelvo, devuelves, devuelve, devolvemos, devolvéis, devuelven</code>) and has an irregular past participle <code>devuelto</code>: <code>Ya he devuelto el libro</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "University of Valladolid campus: biblioteca, carné universitario, sala de estudio, and comedor.",
+        "altText": "Illustration for campus, library, and student card in Valladolid"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Life on a Spanish Campus: Library, Student Card & Canteen",
+      "notes": [
+        "Your all-access key at any Spanish university is <code>el carné universitario</code> (student ID card, often digital too). You need it everywhere: to enter <code>la biblioteca</code>, borrow books (<code>tomar prestado / sacar un libro</code>), use <code>la taquilla</code> (locker), and get student pricing at <code>el comedor universitario</code> (university canteen).",
+        "Spanish libraries separate <code>el préstamo</code> (home book loans—usually 15 days) from <code>la sala de estudio</code> (quiet study room where you must <code>guardar silencio</code>). Need extra time? You can extend a loan online: <code>renovar el préstamo</code>.",
+        "Everyday campus actions include <code>buscar en el catálogo</code> (search the catalogue), <code>imprimir / hacer fotocopias</code> (print/photocopy at <code>la copistería</code>), and <code>conectarse al wifi</code>.",
+        "Many Spanish campuses feature an affordable <code>comedor universitario</code> serving a full hot <code>menú del día</code> (starter, main, bread, water, and dessert) for around €5–7."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Campus Spot",
+            "What Students Do There (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "la biblioteca",
+              "buscar en el catálogo, tomar prestado y devolver libros",
+              "search the catalogue, borrow, and return books"
+            ],
+            [
+              "la sala de estudio",
+              "estudiar en silencio y conectar el portátil",
+              "study in silence and plug in a laptop"
+            ],
+            [
+              "la taquilla",
+              "guardar la mochila y el abrigo con llave o tarjeta",
+              "store a backpack and coat with a key or card"
+            ],
+            [
+              "el comedor universitario",
+              "comer el menú del día a precio económico",
+              "eat the set lunch menu at a student price"
+            ],
+            [
+              "la copistería",
+              "imprimir apuntes y hacer fotocopias",
+              "print class notes and make photocopies"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Con el carné universitario puedes sacar hasta cinco libros en préstamo.",
+          "With your student card you can check out up to five books on loan.",
+          "",
+          "/kon el kaɾˈne uniβeɾsiˈtaɾjo ˈpweðes saˈkaɾ ˈasta ˈθiŋko ˈliβɾos em ˈpɾestamo/"
+        ],
+        [
+          "¿Puedo renovar el préstamo por una semana más en la web?",
+          "Can I renew the loan for one more week on the website?",
+          "",
+          "/ˈpweðo renoˈβaɾ el ˈpɾestamo poɾ ˈuna seˈmana ˈmas en la ˈweβ/"
+        ],
+        [
+          "En la sala de estudio hay enchufes para el ordenador y wifi gratuito.",
+          "In the study room there are power sockets for laptops and free Wi-Fi.",
+          "",
+          "/en la ˈsala ðe esˈtuðjo ˈaj enˈtʃufes ˈpaɾa el oɾðenaˈðoɾ i ˈwifi ɣɾaˈtwito/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "'Tomar prestado' vs. 'sacar un libro'",
+        "body": "Library signs write <code>tomar prestado un libro</code> ('to borrow a book'), while students in everyday conversation often say <code>sacar un libro de la biblioteca</code> ('to check a book out'). Both are great A2 Spanish!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Words for Campus, Library & Student Card",
+      "notes": [
+        "Learn these 15 everyday campus terms to feel right at home at any Spanish university.",
+        "Notice Spain's spelling <code>carné</code> (without a final <code>-t</code>) and the stressed syllables in <code>catálogo</code>, <code>préstamo</code>, and <code>silencio</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la biblioteca",
+              "library",
+              "noun (f.)",
+              "/la βiβljoˈteka/",
+              "La biblioteca central abre hasta las nueve."
+            ],
+            [
+              "el carné universitario",
+              "student ID card",
+              "noun phrase",
+              "/el kaɾˈne uniβeɾsiˈtaɾjo/",
+              "Sin el carné universitario no puedes sacar libros."
+            ],
+            [
+              "tomar prestado",
+              "to borrow",
+              "verb phrase",
+              "/toˈmaɾ pɾesˈtaðo/",
+              "Voy a tomar prestado este manual de economía."
+            ],
+            [
+              "devolver",
+              "to return (o → ue; devuelto)",
+              "verb (-er)",
+              "/deβolˈβeɾ/",
+              "Tengo que devolver el libro para el lunes."
+            ],
+            [
+              "la sala de estudio",
+              "study hall / reading room",
+              "noun phrase",
+              "/la ˈsala ðe esˈtuðjo/",
+              "Estudiamos en la sala de estudio por la tarde."
+            ],
+            [
+              "el comedor universitario",
+              "university canteen / dining hall",
+              "noun phrase",
+              "/el komeˈðoɾ uniβeɾsiˈtaɾjo/",
+              "El menú del comedor universitario es muy barato."
+            ],
+            [
+              "la taquilla",
+              "locker (for bags/coats)",
+              "noun (f.)",
+              "/la taˈkiʎa/",
+              "Guardo mi mochila en la taquilla antes de entrar."
+            ],
+            [
+              "el préstamo",
+              "book loan",
+              "noun (m.)",
+              "/el ˈpɾestamo/",
+              "El préstamo dura quince días."
+            ],
+            [
+              "renovar",
+              "to renew (o → ue)",
+              "verb (-ar)",
+              "/renoˈβaɾ/",
+              "¿Puedo renovar el préstamo una semana más?"
+            ],
+            [
+              "el catálogo",
+              "library catalogue",
+              "noun (m.)",
+              "/el kaˈtaloɣo/",
+              "He buscado el título en el catálogo en línea."
+            ],
+            [
+              "la estantería",
+              "bookshelf / shelf",
+              "noun (f.)",
+              "/la estanteˈɾia/",
+              "Los diccionarios están en la segunda estantería."
+            ],
+            [
+              "la copistería",
+              "copy / print shop",
+              "noun (f.)",
+              "/la kopisteˈɾia/",
+              "Paso por la copistería para imprimir el texto."
+            ],
+            [
+              "imprimir",
+              "to print",
+              "verb (-ir)",
+              "/impɾiˈmiɾ/",
+              "Necesito imprimir diez páginas para clase."
+            ],
+            [
+              "el silencio",
+              "silence",
+              "noun (m.)",
+              "/el siˈlenθjo/",
+              "En la sala de estudio hay que guardar silencio."
+            ],
+            [
+              "el campus",
+              "university campus",
+              "noun (m.)",
+              "/el ˈkampus/",
+              "El campus de Valladolid es muy cómodo para ir a pie."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "'Carné' in Contemporary Spain Spanish",
+        "body": "The Royal Spanish Academy (RAE) recommends spelling <code>carné</code> (plural <code>carnés</code>) without a final <code>t</code>: <code>carné universitario</code>, <code>carné de biblioteca</code>, <code>carné de conducir</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: First Day at the Valladolid Campus Library",
+      "notes": [
+        "Irina has just arrived at the <code>Universidad de Valladolid</code> (UVa), and her classmate Álvaro shows her around campus: the library, study hall, lockers, copy shop, and canteen."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Álvaro",
+          "target": "¡Bienvenida al campus de Valladolid, Irina! ¿Te enseño la biblioteca y el comedor universitario antes de comer?",
+          "translation": "Welcome to the Valladolid campus, Irina! Shall I show you the library and the university canteen before lunch?",
+          "note": "<code>campus</code>, <code>biblioteca</code>, and <code>comedor universitario</code>."
+        },
+        {
+          "speaker": "Irina",
+          "target": "¡Sí, por favor! Gracias por tu ayuda. Ya tengo mi carné universitario, así que quiero sacar un manual para clase.",
+          "translation": "Yes, please! Thanks for your help. I already have my student card, so I want to check out a textbook for class.",
+          "note": "<code>por tu ayuda</code> (thanks) vs. <code>para clase</code> (intended purpose)."
+        },
+        {
+          "speaker": "Álvaro",
+          "target": "Genial. Primero deja la mochila aquí en la taquilla; no dejan entrar con bolsos grandes a la sala de estudio.",
+          "translation": "Great. First leave your backpack here in the locker; they don't let you enter the study hall with large bags.",
+          "note": "<code>taquilla</code> and <code>sala de estudio</code>."
+        },
+        {
+          "speaker": "Irina",
+          "target": "¡Entendido! ¿Dónde busco si tienen el libro que necesito? ¿En el catálogo o directamente en la estantería?",
+          "translation": "Got it! Where do I check if they have the book I need? In the catalogue or straight on the shelf?",
+          "note": "<code>catálogo</code> and <code>estantería</code>."
+        },
+        {
+          "speaker": "Álvaro",
+          "target": "Mejor busca primero en el catálogo del ordenador. Con tu carné puedes tomar prestado un libro por quince días.",
+          "translation": "Better search the computer catalogue first. With your student card you can borrow a book for fifteen days.",
+          "note": "<code>tomar prestado … por quince días</code> — duration takes <code>por</code>!"
+        },
+        {
+          "speaker": "Irina",
+          "target": "¿Y si no termino de leerlo para esa fecha? ¿Puedo renovar el préstamo?",
+          "translation": "And what if I don't finish reading it by that date? Can I renew the loan?",
+          "note": "<code>para esa fecha</code> (deadline) + <code>renovar el préstamo</code>."
+        },
+        {
+          "speaker": "Álvaro",
+          "target": "Sí, lo renuevas en internet en dos segundos, pero recuerda devolver los manuales a tiempo. ¡Ah, y aquí dentro hay que guardar silencio!",
+          "translation": "Yes, you renew it online in two seconds, just remember to return textbooks on time. Oh, and inside here you have to keep quiet!",
+          "note": "<code>devolver</code> + <code>guardar silencio</code>."
+        },
+        {
+          "speaker": "Irina",
+          "target": "Perfecto. Después paso por la copistería para imprimir unas páginas y nos vemos en el comedor universitario, ¿vale?",
+          "translation": "Perfect. Afterwards I'll swing by the copy shop to print a few pages and meet you at the university canteen, okay?",
+          "note": "<code>paso por la copistería</code> (route) + <code>para imprimir</code> (goal)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "University of Valladolid & the Historic Santa Cruz Library",
+        "body": "Founded in the 13th century, the <code>Universidad de Valladolid</code> is home to the breathtaking <code>Biblioteca Histórica de Santa Cruz</code>, with Baroque wooden bookshelves housing 10th-century manuscripts. Today's campus also offers modern <code>salas de estudio</code> that stay open late into the night during exam season!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la biblioteca",
+      "el carné universitario",
+      "tomar prestado",
+      "devolver (devuelto)",
+      "la sala de estudio",
+      "el comedor universitario",
+      "la taquilla",
+      "renovar el préstamo",
+      "el catálogo",
+      "la copistería / imprimir",
+      "por (time / duration)",
+      "para (goal / deadline)"
+    ],
+    "gaps": [
+      {
+        "prompt": "Voy a la biblioteca ___ buscar un libro de historia en el catálogo. (por / para)",
+        "solution": "para",
+        "accepted": [
+          "para"
+        ],
+        "hint": "Purpose before an infinitive ('in order to look for') always takes <code>para</code>.",
+        "explanation": "Use <code>para + infinitive</code> to express purpose."
+      },
+      {
+        "prompt": "Normalmente estudio en la sala de estudio ___ la tarde porque hay silencio. (por / para)",
+        "solution": "por",
+        "accepted": [
+          "por"
+        ],
+        "hint": "Parts of the day always take <code>por</code>.",
+        "explanation": "Fixed time-of-day expressions: <code>por la mañana / por la tarde / por la noche</code>."
+      },
+      {
+        "prompt": "Puedes tomar prestado este diccionario ___ quince días con tu carné universitario. (por / para)",
+        "solution": "por",
+        "accepted": [
+          "por"
+        ],
+        "hint": "Duration ('for 15 days') uses <code>por</code>.",
+        "explanation": "Loan duration is expressed with <code>por quince días</code>."
+      },
+      {
+        "prompt": "Tengo que devolver los manuales ___ el viernes sin falta. (por / para)",
+        "solution": "para",
+        "accepted": [
+          "para"
+        ],
+        "hint": "A deadline ('by Friday') requires <code>para</code>.",
+        "explanation": "Deadlines always use <code>para</code>: <code>para el viernes</code>."
+      },
+      {
+        "prompt": "Hoy ya he ___ los tres libros en la biblioteca del campus. (devolver — participio)",
+        "solution": "devuelto",
+        "accepted": [
+          "devuelto"
+        ],
+        "hint": "<code>devolver</code> has an irregular past participle (like <code>volver → vuelto</code>).",
+        "explanation": "The irregular past participle of <code>devolver</code> is <code>devuelto</code>."
+      },
+      {
+        "prompt": "Antes de ir al comedor universitario, paso ___ la copistería para imprimir mis apuntes. (por / para)",
+        "solution": "por",
+        "accepted": [
+          "por"
+        ],
+        "hint": "<code>Pasar</code> ('to swing by / stop by a place') pairs with <code>por</code>.",
+        "explanation": "<code>Pasar por + place</code> means 'to stop by / pass through'."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I need my student card to borrow a book at the library.",
+        "solution": "Necesito el carné universitario para tomar prestado un libro en la biblioteca.",
+        "accepted": [
+          "Necesito el carné universitario para tomar prestado un libro en la biblioteca.",
+          "Necesito el carné universitario para sacar un libro de la biblioteca.",
+          "Necesito mi carné universitario para tomar prestado un libro en la biblioteca."
+        ],
+        "hint": "<code>Necesito el carné universitario para</code> + <code>tomar prestado un libro</code>.",
+        "explanation": "Purpose ('in order to borrow') takes <code>para</code>."
+      },
+      {
+        "prompt": "I have to return this textbook by Monday.",
+        "solution": "Tengo que devolver este manual para el lunes.",
+        "accepted": [
+          "Tengo que devolver este manual para el lunes.",
+          "Debo devolver este manual para el lunes."
+        ],
+        "hint": "<code>Tengo que devolver este manual</code> + <code>para el lunes</code>.",
+        "explanation": "Deadlines ('by Monday') always take <code>para el lunes</code>."
+      },
+      {
+        "prompt": "We leave our backpacks in the locker and study in the study hall in the morning.",
+        "solution": "Dejamos las mochilas en la taquilla y estudiamos en la sala de estudio por la mañana.",
+        "accepted": [
+          "Dejamos las mochilas en la taquilla y estudiamos en la sala de estudio por la mañana.",
+          "Guardamos las mochilas en la taquilla y estudiamos en la sala de estudio por la mañana."
+        ],
+        "hint": "<code>en la taquilla</code> + <code>en la sala de estudio por la mañana</code>.",
+        "explanation": "Time of day ('in the morning') is always <code>por la mañana</code>."
+      },
+      {
+        "prompt": "Can I renew the loan for one more week?",
+        "solution": "¿Puedo renovar el préstamo por una semana más?",
+        "accepted": [
+          "¿Puedo renovar el préstamo por una semana más?",
+          "¿Puedo renovar el préstamo una semana más?"
+        ],
+        "hint": "<code>¿Puedo renovar el préstamo</code> + <code>por una semana más?</code>",
+        "explanation": "Duration ('for one more week') takes <code>por una semana más</code>."
+      },
+      {
+        "prompt": "Thank you for showing me the university canteen and the copy shop.",
+        "solution": "Gracias por enseñarme el comedor universitario y la copistería.",
+        "accepted": [
+          "Gracias por enseñarme el comedor universitario y la copistería.",
+          "Gracias por mostrarme el comedor universitario y la copistería."
+        ],
+        "hint": "<code>Gracias</code> is ALWAYS followed by <code>por</code>!",
+        "explanation": "Gratitude always uses <code>por</code>: <code>gracias por…</code>"
+      },
+      {
+        "prompt": "I am looking up the book in the catalogue to find the right shelf.",
+        "solution": "Busco el libro en el catálogo para encontrar la estantería correcta.",
+        "accepted": [
+          "Busco el libro en el catálogo para encontrar la estantería correcta.",
+          "Estoy buscando el libro en el catálogo para encontrar la estantería correcta."
+        ],
+        "hint": "<code>en el catálogo</code> + <code>para encontrar la estantería correcta</code>.",
+        "explanation": "<code>para encontrar</code> expresses the goal of searching."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "POR vs. PARA on Campus",
+      "items": [
+        {
+          "term": "para + infinitive (purpose)",
+          "meaning": "Voy a la biblioteca para estudiar."
+        },
+        {
+          "term": "para + date/day (deadline)",
+          "meaning": "Debo devolver el libro para el lunes."
+        },
+        {
+          "term": "para + use/recipient",
+          "meaning": "La taquilla es para los estudiantes."
+        },
+        {
+          "term": "por la mañana / tarde / noche",
+          "meaning": "time of day (in the morning / afternoon / evening)"
+        },
+        {
+          "term": "por + duration",
+          "meaning": "Tomo prestado el libro por quince días."
+        },
+        {
+          "term": "gracias por / pasar por",
+          "meaning": "thanks for / to stop by a place"
+        }
+      ]
+    },
+    {
+      "title": "Library & Campus Essentials",
+      "items": [
+        {
+          "term": "el carné universitario",
+          "meaning": "student ID card"
+        },
+        {
+          "term": "tomar prestado / sacar un libro",
+          "meaning": "to borrow / check out a book"
+        },
+        {
+          "term": "devolver (devuelvo · devuelto)",
+          "meaning": "to return (a book)"
+        },
+        {
+          "term": "renovar el préstamo · el catálogo",
+          "meaning": "to renew a loan · catalogue"
+        },
+        {
+          "term": "la sala de estudio · la taquilla",
+          "meaning": "study hall · locker"
+        },
+        {
+          "term": "el comedor universitario · la copistería",
+          "meaning": "university canteen · copy shop"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the right preposition: «Tengo que devolver este libro ___ el jueves.»",
+      "options": [
+        "por",
+        "para",
+        "en",
+        "desde"
+      ],
+      "answer": 1,
+      "why": "Deadlines always take <code>para</code>: <code>para el jueves</code> ('by Thursday')."
+    },
+    {
+      "prompt": "Fill in the blank: «Estudio en la sala de estudio ___ la mañana.»",
+      "options": [
+        "para",
+        "a",
+        "por",
+        "hacia"
+      ],
+      "answer": 2,
+      "why": "Parts of the day always take <code>por</code>: <code>por la mañana, por la tarde, por la noche</code>."
+    },
+    {
+      "prompt": "What is the correct past participle of 'devolver'?",
+      "options": [
+        "devolvido",
+        "devolvado",
+        "devuelto",
+        "devolvido"
+      ],
+      "answer": 2,
+      "why": "<code>devolver</code> has an irregular past participle: <code>devuelto</code> (<code>Ya he devuelto el manual</code>)."
+    },
+    {
+      "prompt": "Where do students leave large backpacks before entering the study hall?",
+      "options": [
+        "En la taquilla",
+        "En la copistería",
+        "En la estantería",
+        "En el catálogo"
+      ],
+      "answer": 0,
+      "why": "<code>La taquilla</code> is the locker where students store bags and coats."
+    },
+    {
+      "prompt": "How do you say 'to renew a book loan' in Spanish?",
+      "options": [
+        "imprimir el préstamo",
+        "renovar el préstamo",
+        "coincidir el préstamo",
+        "sellar el préstamo"
+      ],
+      "answer": 1,
+      "why": "<code>Renovar el préstamo</code> is the exact library term for extending a loan."
+    },
+    {
+      "prompt": "Choose the sentence where BOTH 'por' and 'para' are used correctly:",
+      "options": [
+        "Paso para la copistería por imprimir unos apuntes.",
+        "Paso por la copistería para imprimir unos apuntes.",
+        "Paso por la copistería por imprimir unos apuntes.",
+        "Paso para la copistería para imprimir unos apuntes."
+      ],
+      "answer": 1,
+      "why": "<code>Pasar por</code> marks stopping by a place, while <code>para + infinitive</code> expresses the goal."
+    }
+  ],
+  "mission": {
+    "title": "My Day on Campus in Valladolid",
+    "prompt": "<p>Describe a typical study day on campus (6–8 sentences) for a student blog, practicing <code>por</code> and <code>para</code>:</p><ol><li><strong>Morning at the library (2–3 sentences):</strong> say when you arrive at <code>la biblioteca</code> or <code>la sala de estudio</code> (<code>por la mañana</code>), where you leave your bag (<code>taquilla</code>), and why you bring your <code>carné universitario</code> (<code>para + inf.</code>).</li><li><strong>Books & deadlines (2–3 sentences):</strong> mention borrowing books (<code>tomar prestado</code>) <code>por quince días</code> and returning them by a deadline (<code>devolver para…</code>) or renewing them (<code>renovar</code>).</li><li><strong>Lunch & copy shop (2 sentences):</strong> note when you stop by <code>el comedor universitario</code> or <code>la copistería</code> (<code>pasar por… para…</code>).</li></ol>",
+    "criteria": [
+      "Correctly uses at least 3 instances of 'por' (time of day, duration, route/thanks).",
+      "Correctly uses at least 3 instances of 'para' (purpose + infinitive, deadline, intended use).",
+      "Incorporates at least 5 campus & library terms (biblioteca, carné universitario, taquilla, sala de estudio, devolver, comedor universitario).",
+      "Natural A2 Spanish with accurate forms of 'devolver' or 'renovar'."
+    ]
+  }
+}

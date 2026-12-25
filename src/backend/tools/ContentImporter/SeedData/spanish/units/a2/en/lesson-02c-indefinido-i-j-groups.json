@@ -1,0 +1,742 @@
+{
+  "place": "Segovia, España",
+  "heroImage": "/images/cities/segovia.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Conjugate the I-stem family (<code>hacer → hice/hizo, venir → vine, querer → quise</code>) and J-stem family (<code>decir → dije, traer → traje, conducir → conduje, traducir → traduje</code>) with ZERO accent marks.",
+    "Apply two exact Indefinido spelling rules: <code>hacer → hizo</code> (<code>c → z</code> before <code>o</code>) and the J-stem 3rd-plural ending <code>-eron</code> with NO <code>i</code> (<code>dijeron, trajeron, condujeron, tradujeron</code>).",
+    "Use key Indefinido meaning shifts naturally: <code>supe</code> (found out), <code>no quise</code> (refused), <code>pude / no pude</code> (managed to / couldn't), and <code>tuve que</code> (had to).",
+    "Tell engaging road-trip stories and report what people said in the past using a day trip to Segovia."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "I-Group & J-Group Irregulars in Indefinido: 'hizo' (c → z) & '-eron' Without 'i'!",
+      "notes": [
+        "Now let's complete the 'Big Four' irregular Indefinido families with its two most dynamic groups: the <mark>I-group</mark> (<code>hic-, vin-, quis-</code>) and the <mark>J-group</mark> (<code>dij-, traj-, conduj-, traduj-</code>). Just like the UV- and U-groups, <mark>ZERO TILDES</mark> appear anywhere—stress lands squarely on the stem in <code>yo</code> and <code>él/ella</code>: <code>HIce / HIzo</code>, <code>VIne / VIno</code>, <code>QUIse / QUIso</code>, <code>DIje / DIjo</code>, <code>TRAje / TRAjo</code>, <code>conDUje / conDUjo</code>!",
+        "<strong>Spelling Rule #1 (I-group):</strong> in 3rd-person singular of <code>hacer</code>, <code>c</code> shifts to <code>z</code> → <mark><code>hizo</code></mark> (<code>/ˈiθo/</code>). Every other person keeps <code>c</code>: <code>hice, hiciste, hicimos, hicisteis, hicieron</code>.",
+        "<strong>Spelling Rule #2 (J-group):</strong> after a <code>j</code>-stem, 3rd-person plural drops the <code>i</code> and takes plain <mark><code>-eron</code></mark>: <code>dijeron, trajeron, condujeron, tradujeron</code> (never <code>*dijieron</code> or <code>*trajieron</code>!).",
+        "Bonus superpower: every Spanish verb ending in <code>-ducir</code> (<code>conducir, traducir, producir, reducir</code>) follows the exact same J-group blueprint: <code>-duje, -dujiste, -dujo, -dujimos, -dujisteis, -dujeron</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "HACER (I · c → z!)",
+            "VENIR (I)",
+            "DECIR (J · -eron!)",
+            "CONDUCIR (J · -eron!)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "hice",
+              "vine",
+              "dije",
+              "conduje"
+            ],
+            [
+              "tú",
+              "hiciste",
+              "viniste",
+              "dijiste",
+              "condujiste"
+            ],
+            [
+              "él / ella / usted",
+              "hizo (z!)",
+              "vino",
+              "dijo",
+              "condujo"
+            ],
+            [
+              "nosotros / nosotras",
+              "hicimos",
+              "vinimos",
+              "dijimos",
+              "condujimos"
+            ],
+            [
+              "vosotros / vosotras",
+              "hicisteis",
+              "vinisteis",
+              "dijisteis",
+              "condujisteis"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "hicieron",
+              "vinieron",
+              "dijeron (no i!)",
+              "condujeron (no i!)"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "headers": [
+            "Family",
+            "Verb",
+            "Irregular Stem",
+            "yo / él-ella / ellos",
+            "Example (ES)"
+          ],
+          "rows": [
+            [
+              "I",
+              "hacer",
+              "hic- (hiz-)",
+              "hice / hizo / hicieron",
+              "Marta hizo muchas fotos del Acueducto."
+            ],
+            [
+              "I",
+              "venir",
+              "vin-",
+              "vine / vino / vinieron",
+              "Mis amigos vinieron desde Madrid."
+            ],
+            [
+              "I",
+              "querer",
+              "quis-",
+              "quise / quiso / quisieron",
+              "Él no quiso volver tan pronto."
+            ],
+            [
+              "J (-eron!)",
+              "decir",
+              "dij-",
+              "dije / dijo / dijeron",
+              "Nos dijeron toda la verdad."
+            ],
+            [
+              "J (-eron!)",
+              "traer",
+              "traj-",
+              "traje / trajo / trajeron",
+              "Nos trajo un recuerdo de Segovia."
+            ],
+            [
+              "J (-eron!)",
+              "conducir",
+              "conduj-",
+              "conduje / condujo / condujeron",
+              "Conduje una hora hasta Segovia."
+            ],
+            [
+              "J (-eron!)",
+              "traducir",
+              "traduj-",
+              "traduje / tradujo / tradujeron",
+              "Tradujo el folleto del Alcázar."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El sábado conduje una hora hasta Segovia, hice cien fotos del Acueducto y traje un recuerdo para mi hermana.",
+          "On Saturday I drove an hour to Segovia, took a hundred photos of the Aqueduct, and brought back a souvenir for my sister.",
+          "",
+          "/el ˈsaβaðo konˈduxe ˈuna ˈoɾa ˈasta seˈɣoβja ˈiθe ˈθjeŋ ˈfotos ðel akweˈðukto i ˈtɾaxe un reˈkweɾðo ˈpaɾa mi eɾˈmana/"
+        ],
+        [
+          "Mis amigos vinieron en tren y en la taquilla del Alcázar les dijeron que quedaban las últimas entradas.",
+          "My friends came by train, and at the Alcázar ticket office they told them only the last tickets were left.",
+          "",
+          "/mis aˈmiɣos biˈnjeɾon en ˈtɾen i en la taˈkiʎa ðel alˈkaθaɾ les diˈxeɾon ke keˈðaβan las ˈultimas enˈtɾaðas/"
+        ],
+        [
+          "¿Qué hicisteis ayer? Traduje el artículo por la mañana y después vino Sofía a casa.",
+          "What did you all do yesterday? I translated the article in the morning, and then Sofía came over.",
+          "",
+          "/ˈke iˈθistejs aˈʝeɾ tɾaˈðuxe el aɾˈtikulo poɾ la maˈɲana i desˈpwes ˈβino soˈfia a ˈkasa/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Two Unbreakable Rules: 'hizo' + '-eron' + ZERO Tildes!",
+        "body": "1) 3rd-singular of <code>hacer</code> is always <code>hizo</code> (with <code>z</code>, no tilde!).<br>2) Across the entire J-group, 3rd-plural takes <code>-eron</code> with NO <code>i</code>: <code>dijeron, trajeron, condujeron, tradujeron</code>.<br>3) Zero accent marks appear anywhere in the I- or J-groups!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-vintage-memories.webp",
+        "caption": "Memories of Segovia: I- and J-group Indefinido verbs and key meaning shifts.",
+        "altText": "Illustration for I-group and J-group Indefinido verbs and meaning shifts"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Practical Indefinido Meaning Shifts: supe, no quise, pude & tuve que",
+      "notes": [
+        "Because the <code>Pretérito Indefinido</code> zooms in on a sharp completed moment or outcome, four everyday verbs take on crisp, vivid meanings that make your Spanish sound immediately natural at A2.",
+        "<strong>1. <code>saber → supe / supo</code> = 'found out / learned':</strong> instead of a background state of knowing, Indefinido pinpoints the moment information reached you! Compare: <code>Ayer supe la verdad</code> ('Yesterday I found out the truth').",
+        "<strong>2. <code>no querer → no quise / no quiso</code> = 'refused to':</strong> negating <code>querer</code> in Indefinido expresses active refusal in a specific situation: <code>Le invité al museo, pero no quiso entrar</code> ('I invited him to the museum, but he refused to go in'). Affirmative <code>quise + infinitive</code> often carries the sense of 'tried to': <code>Quise llamarte, pero no tuve cobertura</code>.",
+        "<strong>3. <code>poder → pude / no pude</code> = 'managed to / couldn't (failed to)'</strong> and <strong>4. <code>tener que → tuve que</code> = 'had to'</strong>: both capture the real outcome of a specific moment—<code>Al final pudimos subir a la torre</code> ('In the end we managed to climb the tower'), <code>Tuve que volver temprano</code> ('I had to head back early')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Verb in Indefinido",
+            "Exact Meaning in Context (EN)",
+            "Example (ES)"
+          ],
+          "rows": [
+            [
+              "saber → supe / supo",
+              "found out, learned (at that moment)",
+              "Ayer supe que Sofía se muda a Segovia."
+            ],
+            [
+              "no querer → no quise / no quiso",
+              "refused to",
+              "No quiso coger el último autobús."
+            ],
+            [
+              "querer → quise / quiso (+ inf.)",
+              "tried to / wanted to",
+              "Quise sacar fotos, pero se apagó el móvil."
+            ],
+            [
+              "poder → pude / no pude",
+              "managed to / couldn't (failed to)",
+              "Al final pudimos ver el Alcázar por dentro."
+            ],
+            [
+              "tener que → tuve que + inf.",
+              "had to",
+              "Tuve que esperar veinte minutos en la estación."
+            ],
+            [
+              "-ducir → -duje / -dujeron",
+              "all -ducir verbs (J-group pattern)",
+              "Conduje hasta allí y traduje el folleto."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Cuando supe la noticia, tuve que llamar a Sofía enseguida.",
+          "When I found out the news, I had to call Sofía right away.",
+          "",
+          "/ˈkwando ˈsupe la noˈtiθja ˈtuβe ke ʎaˈmaɾ a soˈfia enseˈɣiða/"
+        ],
+        [
+          "Le ofrecimos nuestra ayuda, pero no quiso aceptar y lo hizo todo solo.",
+          "We offered him our help, but he refused to accept and did it all by himself.",
+          "",
+          "/le ofɾeˈθimos ˈnwestɾa aˈʝuða ˈpeɾo ˈno ˈkiso aθepˈtaɾ i lo ˈiθo ˈtoðo ˈsolo/"
+        ],
+        [
+          "No pudimos visitar la catedral porque cerró a las seis, así que volvimos a la plaza.",
+          "We couldn't visit the cathedral because it closed at six, so we went back to the square.",
+          "",
+          "/ˈno puˈðimos bisiˈtaɾ la kateˈðɾal ˈpoɾke θeˈro a las ˈsejs aˈsi ke βolˈβimos a la ˈplaθa/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Why Does 'hizo' Take 'z' and 'dijeron' Drop 'i'?",
+        "body": "In Spanish spelling, <code>c</code> before <code>o</code> sounds like <code>/k/</code> (as in <code>poco</code>), so 3rd-singular <code>hic-</code> switches to <code>hizo</code> <code>/ˈiθo/</code> to preserve the soft <code>/θ/</code> sound. Meanwhile, Spanish <code>j</code> <code>/x/</code> absorbs the unstressed <code>i</code> of <code>-ieron</code>, leaving clean <code>-eron</code>: <code>dijeron, trajeron, condujeron, tradujeron</code>!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Core Items — I & J Groups, Meaning Shifts & Segovia",
+      "notes": [
+        "Master 7 essential I- and J-group verbs, 4 high-impact Indefinido meaning shifts, and 4 useful Segovia words.",
+        "Notice the Peninsular Spanish sounds <code>/θ/</code> (<code>hice, hizo, alcázar, traducir</code>) and <code>/x/</code> (<code>dije, traje, conduje</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "hacer → hice, hizo, hicieron",
+              "to do, to make",
+              "verb (I)",
+              "/ˈiθe/ · /ˈiθo/",
+              "¿Qué hiciste el domingo en Segovia?"
+            ],
+            [
+              "venir → vine, vino, vinieron",
+              "to come",
+              "verb (I)",
+              "/ˈbine/ · /ˈbino/",
+              "Mis amigos vinieron en tren desde Madrid."
+            ],
+            [
+              "querer → quise, quiso, quisieron",
+              "to want (to try)",
+              "verb (I)",
+              "/ˈkise/ · /ˈkiso/",
+              "Quisimos subir a la torre del Alcázar."
+            ],
+            [
+              "decir → dije, dijo, dijeron",
+              "to say, to tell",
+              "verb (J)",
+              "/ˈdixe/ · /diˈxeɾon/",
+              "Me dijeron que el museo abre a las diez."
+            ],
+            [
+              "traer → traje, trajo, trajeron",
+              "to bring",
+              "verb (J)",
+              "/ˈtɾaxe/ · /tɾaˈxeɾon/",
+              "Nos trajo un recuerdo precioso."
+            ],
+            [
+              "conducir → conduje, condujo, condujeron",
+              "to drive",
+              "verb (J)",
+              "/konˈduxe/ · /konduˈxeɾon/",
+              "Conduje una hora por la sierra."
+            ],
+            [
+              "traducir → traduje, tradujo, tradujeron",
+              "to translate",
+              "verb (J)",
+              "/tɾaˈðuxe/ · /tɾaðuˈxeɾon/",
+              "Traduje el menú para mis amigos."
+            ],
+            [
+              "supe (de saber)",
+              "found out",
+              "Indef. shift",
+              "/ˈsupe/",
+              "Ayer supe la noticia por teléfono."
+            ],
+            [
+              "no quise (de no querer)",
+              "refused to",
+              "Indef. shift",
+              "/ˈno ˈkise/",
+              "No quiso venir porque estaba cansado."
+            ],
+            [
+              "pude / no pude (de poder)",
+              "managed to / couldn't",
+              "Indef. shift",
+              "/ˈpuðe/",
+              "Al final pude comprar las dos entradas."
+            ],
+            [
+              "tuve que + infinitivo",
+              "had to",
+              "Indef. shift",
+              "/ˈtuβe ke/",
+              "Tuve que salir muy temprano de casa."
+            ],
+            [
+              "el acueducto",
+              "aqueduct",
+              "m. noun",
+              "/el akweˈðukto/",
+              "El Acueducto de Segovia tiene dos mil años."
+            ],
+            [
+              "el alcázar",
+              "fortress-palace (alcázar)",
+              "m. noun",
+              "/el alˈkaθaɾ/",
+              "Subimos a la torre del Alcázar."
+            ],
+            [
+              "el recuerdo",
+              "souvenir; memory",
+              "m. noun",
+              "/el reˈkweɾðo/",
+              "Compré un recuerdo pequeño en la plaza."
+            ],
+            [
+              "la verdad",
+              "the truth",
+              "f. noun",
+              "/la βeɾˈðað/",
+              "Me dijeron toda la verdad enseguida."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "The '-ducir' Family: One Pattern Unlocks Dozens of Verbs!",
+        "body": "Once you know <code>conduje / condujeron</code>, you automatically own <code>traducir → traduje / tradujeron</code> (translated), <code>producir → produje / produjeron</code> (produced), and <code>reducir → reduje / redujeron</code> (reduced)!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: A Day Trip to Segovia — Aqueduct, Alcázar & Stories",
+      "notes": [
+        "Sofía asks Oleksandr about his Saturday trip to Segovia with friends. Spot every I-group and J-group form (<code>conduje, vinieron, hizo, hicisteis, dijeron, dijo, traje, traduje, no quiso</code>) plus the key meaning shifts (<code>supe, pude, tuve que</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sofía",
+          "target": "Oleksandr, ¡por fin te veo! ¿Qué tal el sábado en Segovia? ¿Qué hicisteis al final?",
+          "translation": "Oleksandr, good to see you at last! How was Saturday in Segovia? What did you all end up doing?",
+          "note": "<code>hacer → hicisteis</code> (I-group, <code>vosotros</code>)."
+        },
+        {
+          "speaker": "Oleksandr",
+          "target": "¡Fue un día estupendo! Yo conduje desde Madrid por la sierra y mis amigos vinieron en tren de alta velocidad.",
+          "translation": "It was a wonderful day! I drove from Madrid through the mountains, and my friends came by high-speed train.",
+          "note": "<code>conducir → conduje</code> (J-group) + <code>venir → vinieron</code> (I-group)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¿Hizo buen tiempo? Me dijeron que por la mañana había mucha niebla en la sierra.",
+          "translation": "Was the weather nice? They told me it was really foggy in the mountains in the morning.",
+          "note": "<code>hacer → hizo</code> (<code>c → z</code>!) + <code>decir → dijeron</code> (<code>-eron</code> without <code>i</code>!)."
+        },
+        {
+          "speaker": "Oleksandr",
+          "target": "A primera hora tuve que conducir despacio, pero en Segovia hizo un sol increíble. Marta hizo más de cien fotos del Acueducto.",
+          "translation": "First thing in the morning I had to drive slowly, but in Segovia it was gloriously sunny. Marta took over a hundred photos of the Aqueduct.",
+          "note": "<code>tuve que</code> (had to) + <code>hizo</code> (twice, with <code>z</code>!)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¿Y pudisteis entrar al Alcázar? A veces las entradas se acaban antes del mediodía.",
+          "translation": "And did you all manage to get into the Alcázar? Sometimes tickets sell out before noon.",
+          "note": "<code>poder → pudisteis</code> (did you manage to)."
+        },
+        {
+          "speaker": "Oleksandr",
+          "target": "Sí, yo pude comprar las entradas por internet en cuanto supe el horario. Además, traduje una parte del folleto histórico para un amigo que aún aprende español.",
+          "translation": "Yes, I managed to buy tickets online as soon as I found out the opening hours. Plus, I translated part of the historical brochure for a friend who's still learning Spanish.",
+          "note": "<code>pude</code> (managed to), <code>supe</code> (found out), <code>traducir → traduje</code> (J-group)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¿Y Pablo también subió a la torre del Alcázar con vosotros?",
+          "translation": "Did Pablo climb the Alcázar tower with you all too?",
+          "note": "Follow-up detail question."
+        },
+        {
+          "speaker": "Oleksandr",
+          "target": "A decir verdad, Pablo no quiso subir porque tiene vértigo y prefirió esperarnos en el jardín. Al final nos dijo toda la verdad entre risas.",
+          "translation": "To tell the truth, Pablo refused to go up because he's afraid of heights and chose to wait for us in the garden. In the end he told us the whole truth laughing.",
+          "note": "<code>no quiso</code> (refused!) + <code>decir → dijo</code> + <code>la verdad</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Qué divertido! ¿Y trajisteis algún recuerdo de Segovia?",
+          "translation": "How funny! Did you all bring back a souvenir from Segovia?",
+          "note": "<code>traer → trajisteis</code> (J-group) + <code>un recuerdo</code>."
+        },
+        {
+          "speaker": "Oleksandr",
+          "target": "¡Claro! Te traje un imán pintado a mano del Acueducto. ¡Toma!",
+          "translation": "Of course! I brought you a hand-painted magnet of the Aqueduct. Here you go!",
+          "note": "<code>traer → traje</code> (J-group, zero tildes!)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Segovia: Two Thousand Years of Stone & a Fairytale Alcázar",
+        "body": "Just 30 minutes by high-speed train from Madrid sits UNESCO-listed Segovia: its monumental Roman <code>Acueducto</code> is stacked from 20,000 granite blocks with zero mortar, while the cliff-top <code>Alcázar de Segovia</code> resembles a ship's bow and inspired classic storybook castles."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "hice / hizo / hicieron",
+      "vine / vino / vinieron",
+      "quise / quiso / quisieron",
+      "dije / dijo / dijeron",
+      "traje / trajo / trajeron",
+      "conduje / condujo / condujeron",
+      "traduje / tradujo / tradujeron",
+      "supe (found out)",
+      "no quise (refused)",
+      "pude / no pude",
+      "el acueducto",
+      "el alcázar"
+    ],
+    "gaps": [
+      {
+        "prompt": "El sábado pasado ___ un sol increíble en Segovia. (él/ello, hacer)",
+        "solution": "hizo",
+        "accepted": [
+          "hizo"
+        ],
+        "hint": "I-group: in 3rd-person singular of <code>hacer</code>, <code>c</code> changes to <code>z</code>!",
+        "explanation": "To preserve the <code>/θ/</code> sound before <code>o</code>, write <code>hizo</code> (no tilde!)."
+      },
+      {
+        "prompt": "Mis amigos ___ en tren desde Madrid por la mañana. (ellos, venir)",
+        "solution": "vinieron",
+        "accepted": [
+          "vinieron"
+        ],
+        "hint": "I-group: stem <code>vin-</code> + ending <code>-ieron</code>.",
+        "explanation": "<code>venir</code> in 3rd-person plural is <code>vinieron</code>."
+      },
+      {
+        "prompt": "En la taquilla del Alcázar nos ___ que el museo cierra a las seis. (ellos, decir)",
+        "solution": "dijeron",
+        "accepted": [
+          "dijeron"
+        ],
+        "hint": "J-group: stem <code>dij-</code> + ending <code>-eron</code> with NO <code>i</code>!",
+        "explanation": "After <code>j</code>, 3rd-person plural always takes <code>-eron</code>: <code>dijeron</code> (never <code>*dijieron</code>!)."
+      },
+      {
+        "prompt": "Ayer ___ una hora por la sierra hasta Segovia. (yo, conducir)",
+        "solution": "conduje",
+        "accepted": [
+          "conduje"
+        ],
+        "hint": "J-group: stem <code>conduj-</code> + ending <code>-e</code> (no tilde!).",
+        "explanation": "<code>conducir</code> in <code>yo</code> is <code>conduje</code> (stress on <code>u</code>: <code>conDUje</code>)."
+      },
+      {
+        "prompt": "Elena ___ el folleto del Acueducto para los visitantes. (ella, traducir)",
+        "solution": "tradujo",
+        "accepted": [
+          "tradujo"
+        ],
+        "hint": "All <code>-ducir</code> verbs follow the J-group: stem <code>traduj-</code> + <code>-o</code>.",
+        "explanation": "<code>traducir</code> mirrors <code>conducir</code>: <code>tradujo</code> (no tilde!)."
+      },
+      {
+        "prompt": "Pablo no ___ subir a la torre porque tiene vértigo. (él, querer)",
+        "solution": "quiso",
+        "accepted": [
+          "quiso"
+        ],
+        "hint": "I-group: stem <code>quis-</code> + <code>-o</code>; <code>no quiso</code> means 'refused'!",
+        "explanation": "<code>no querer</code> in Indefinido (<code>no quiso</code>) expresses active refusal."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Marta took many photos of the Aqueduct and brought us a souvenir.",
+        "solution": "Marta hizo muchas fotos del Acueducto y nos trajo un recuerdo.",
+        "accepted": [
+          "Marta hizo muchas fotos del Acueducto y nos trajo un recuerdo."
+        ],
+        "hint": "<code>hacer → hizo</code> (with <code>z</code>!) + <code>traer → trajo</code> (J-group).",
+        "explanation": "<code>hizo</code> (<code>c → z</code>) and <code>trajo</code> (zero tildes!): <code>Marta hizo muchas fotos del Acueducto y nos trajo un recuerdo.</code>"
+      },
+      {
+        "prompt": "My friends came to Segovia and told me the whole truth.",
+        "solution": "Mis amigos vinieron a Segovia y me dijeron toda la verdad.",
+        "accepted": [
+          "Mis amigos vinieron a Segovia y me dijeron toda la verdad."
+        ],
+        "hint": "<code>venir → vinieron</code> (I-group) + <code>decir → dijeron</code> (J-group, no <code>i</code>!).",
+        "explanation": "<code>vinieron</code> and <code>dijeron</code>—remember <code>-eron</code> after <code>j</code>!"
+      },
+      {
+        "prompt": "Yesterday I drove from Madrid and translated the email in the afternoon.",
+        "solution": "Ayer conduje desde Madrid y traduje el correo por la tarde.",
+        "accepted": [
+          "Ayer conduje desde Madrid y traduje el correo por la tarde.",
+          "Ayer conduje desde Madrid y por la tarde traduje el correo."
+        ],
+        "hint": "Both <code>-ducir</code> verbs belong to the J-group: <code>conduje</code> and <code>traduje</code>.",
+        "explanation": "Neither form carries a tilde: <code>conduje</code> and <code>traduje</code>."
+      },
+      {
+        "prompt": "When I found out the news, I had to call Sofía right away.",
+        "solution": "Cuando supe la noticia, tuve que llamar a Sofía enseguida.",
+        "accepted": [
+          "Cuando supe la noticia, tuve que llamar a Sofía enseguida.",
+          "Cuando supe la noticia, tuve que llamar enseguida a Sofía."
+        ],
+        "hint": "'Found out' = <code>supe</code>; 'had to' = <code>tuve que + inf.</code>",
+        "explanation": "Two classic Indefinido meaning shifts: <code>supe</code> and <code>tuve que</code>."
+      },
+      {
+        "prompt": "He refused to go up to the Alcázar because he was tired.",
+        "solution": "Él no quiso subir al Alcázar porque estaba cansado.",
+        "accepted": [
+          "Él no quiso subir al Alcázar porque estaba cansado.",
+          "No quiso subir al Alcázar porque estaba cansado."
+        ],
+        "hint": "'Refused' in Indefinido = <code>no quiso + inf.</code>",
+        "explanation": "<code>no querer → no quiso</code> expresses active refusal in the past."
+      },
+      {
+        "prompt": "What did you all (Spain, vosotros) do yesterday? Did you manage to enter the museum?",
+        "solution": "¿Qué hicisteis vosotros ayer? ¿Pudisteis entrar al museo?",
+        "accepted": [
+          "¿Qué hicisteis vosotros ayer? ¿Pudisteis entrar al museo?",
+          "¿Qué hicisteis ayer? ¿Pudisteis entrar al museo?",
+          "¿Qué hicisteis vosotros ayer? ¿Pudisteis entrar en el museo?",
+          "¿Qué hicisteis ayer? ¿Pudisteis entrar en el museo?"
+        ],
+        "hint": "<code>hacer</code> for <code>vosotros</code> = <code>hicisteis</code>; 'did you manage to' = <code>¿Pudisteis…?</code>",
+        "explanation": "Both <code>vosotros</code> forms take zero accent marks: <code>hicisteis</code> and <code>pudisteis</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "I & J Stem Families + Spelling Rules",
+      "items": [
+        {
+          "term": "I: hacer (hic-/hiz-), venir (vin-), querer (quis-)",
+          "meaning": "hice / hizo (c → z!), vine / vino, quise / quiso"
+        },
+        {
+          "term": "J: decir (dij-), traer (traj-)",
+          "meaning": "dije / dijeron, traje / trajeron (-eron without i!)"
+        },
+        {
+          "term": "J (-ducir): conducir, traducir, producir",
+          "meaning": "conduje / condujeron, traduje / tradujeron, produje / produjeron"
+        },
+        {
+          "term": "hacer → hizo (3rd sg. ONLY)",
+          "meaning": "c → z before o to preserve the /θ/ sound"
+        },
+        {
+          "term": "J-group + 3rd pl. → -eron",
+          "meaning": "dijeron, trajeron, condujeron, tradujeron (never -ieron!)"
+        },
+        {
+          "term": "ZERO tildes in I & J groups",
+          "meaning": "HIce, HIzo, VIne, QUIse, DIje, TRAje, conDUje, traDUje"
+        }
+      ]
+    },
+    {
+      "title": "Four Practical Indefinido Meaning Shifts",
+      "items": [
+        {
+          "term": "supe / supo (saber)",
+          "meaning": "found out / learned at a specific moment"
+        },
+        {
+          "term": "no quise / no quiso (no querer)",
+          "meaning": "refused to do something"
+        },
+        {
+          "term": "pude / no pude (poder)",
+          "meaning": "managed to / couldn't (failed to)"
+        },
+        {
+          "term": "tuve que + infinitivo (tener que)",
+          "meaning": "had to"
+        },
+        {
+          "term": "el acueducto · el alcázar",
+          "meaning": "aqueduct · fortress-palace (Segovia)"
+        },
+        {
+          "term": "el recuerdo · la verdad",
+          "meaning": "souvenir (memory) · the truth"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Fill in the blank: «Ayer mi hermana ___ unas fotos preciosas del Acueducto.» (hacer)",
+      "options": [
+        "hico",
+        "hacó",
+        "hizo",
+        "hizó"
+      ],
+      "answer": 2,
+      "why": "In 3rd-person singular of <code>hacer</code>, <code>c</code> shifts to <code>z</code> and no tilde is used: <code>hizo</code>."
+    },
+    {
+      "prompt": "Fill in the blanks: «Mis padres ___ desde Madrid y nos ___ un recuerdo de Segovia.» (conducir / traer)",
+      "options": [
+        "condujeron / trajeron",
+        "condujieron / trajieron",
+        "conducieron / traieron",
+        "condujeron / trajieron"
+      ],
+      "answer": 0,
+      "why": "Both verbs belong to the J-group (<code>conduj-, traj-</code>), where 3rd-person plural always takes <code>-eron</code> with no <code>i</code>."
+    },
+    {
+      "prompt": "What does «Ayer supe que Sofía vive en Segovia» mean?",
+      "options": [
+        "Yesterday I forgot that Sofía lives in Segovia.",
+        "Yesterday I found out that Sofía lives in Segovia.",
+        "Yesterday I thought that Sofía lives in Segovia.",
+        "Yesterday I decided that Sofía lives in Segovia."
+      ],
+      "answer": 1,
+      "why": "<code>saber</code> in Pretérito Indefinido (<code>supe</code>) expresses the moment of finding out news."
+    },
+    {
+      "prompt": "What exact nuance does «Pablo no quiso subir a la torre» convey?",
+      "options": [
+        "Pablo forgot to climb the tower.",
+        "Pablo ran out of time to climb the tower.",
+        "Pablo managed to climb the tower.",
+        "Pablo refused to climb the tower."
+      ],
+      "answer": 3,
+      "why": "Negative <code>no querer</code> in Indefinido (<code>no quiso</code>) expresses active refusal."
+    },
+    {
+      "prompt": "Choose the correct «yo» and «ellos» Indefinido forms of «traducir»:",
+      "options": [
+        "traducí / traducieron",
+        "traduje / tradujeron",
+        "traduje / tradujieron",
+        "tradujé / tradujeron"
+      ],
+      "answer": 1,
+      "why": "All <code>-ducir</code> verbs belong to the J-group: zero tilde in <code>yo</code> (<code>traduje</code>) and <code>-eron</code> without <code>i</code> in <code>ellos</code> (<code>tradujeron</code>)."
+    },
+    {
+      "prompt": "Fill in the blanks: «Mis amigos ___ tarde, pero me ___ toda la verdad.» (venir / decir)",
+      "options": [
+        "venieron / decieron",
+        "vinieron / dijieron",
+        "vinieron / dijeron",
+        "vieron / dijeron"
+      ],
+      "answer": 2,
+      "why": "<code>venir</code> (I-group) gives <code>vinieron</code>, and <code>decir</code> (J-group) gives <code>dijeron</code> (with no <code>i</code>!)."
+    }
+  ],
+  "mission": {
+    "title": "A Road Trip to Segovia: I & J Groups and Meaning Shifts",
+    "prompt": "<p>Write a vivid story about a past day trip or get-together with friends (7–8 sentences) in the <code>Pretérito Indefinido</code> using the I- and J-groups plus key meaning shifts:</p><ol><li><strong>The journey & arrival (2–3 sentences):</strong> include at least one I-group verb (<code>hice/hizo, vine/vinieron</code>) and one J-group verb (<code>conduje/condujeron, traje/trajeron, traduje</code>).</li><li><strong>An unexpected twist (2–3 sentences):</strong> weave in at least three Indefinido meaning shifts—<code>supe</code> (found out), <code>no quise / no quiso</code> (refused), <code>pude / no pude</code> (managed to / couldn't), or <code>tuve que</code> (had to).</li><li><strong>Conversation & wrap-up (2 sentences):</strong> report what others said with <code>dije / dijo / dijeron</code> and mention a souvenir or lasting impression.</li></ol>",
+    "criteria": [
+      "Correctly uses 'hizo' (with z, zero tildes) and at least one other I-group verb (venir / querer).",
+      "Applies the J-group '-eron' ending (without i) accurately (dijeron, trajeron, condujeron, or tradujeron) with zero stray accent marks.",
+      "Naturally incorporates at least three Indefinido meaning shifts (supe, no quise, pude/no pude, tuve que).",
+      "Tells a cohesive closed-past story with clear sequence and time markers."
+    ]
+  }
+}

@@ -1,9 +1,14 @@
 using LangLab.TestFixtures;
 using System.Text.Json;
 using LangLab.Billing.Application;
-using LangLab.Billing.Application.Payments;
-using LangLab.Billing.Application.Subscriptions;
-using LangLab.Billing.Application.Webhooks;
+using LangLab.Billing.Application.Features.Payments;
+using LangLab.Billing.Application.Features.Payments.ConfirmCancellation;
+using LangLab.Billing.Application.Features.Subscriptions.CancelMySubscription;
+using LangLab.Billing.Application.Features.Subscriptions.CreatePortalSession;
+using LangLab.Billing.Application.Features.Subscriptions.GetMySubscription;
+using LangLab.Billing.Application.Features.Subscriptions.ResumeMySubscription;
+using LangLab.Billing.Application.Features.Webhooks.HandlePaymentWebhook;
+using LangLab.Billing.Application.Features.Webhooks.ReconcileStripeEvent;
 using LangLab.Billing.Domain.Entities;
 using LangLab.Billing.Domain.Enums;
 using LangLab.Billing.Infrastructure.Gateways;
@@ -35,7 +40,7 @@ public sealed class PaymentWebhookReconciliationTests
         await using var db = new BillingDbContext(options);
         db.Subscriptions.Add(Subscription.CreatePending(userId, "team", BillingCycle.Monthly, StripeFixture.Provider, "cs_abandoned", Now));
         await db.SaveChangesAsync();
-        var selected = await new EfBillingRepository(db).FindLatestSubscriptionForUserAsync(userId);
+        var selected = await new BillingRepository(db).FindLatestSubscriptionForUserAsync(userId);
         Assert.Equal("cs_B", selected!.CheckoutSessionId);
     }
 
@@ -294,7 +299,7 @@ public sealed class PaymentWebhookReconciliationTests
     {
         await SeedAsync();
         await using var db = new BillingDbContext(options);
-        var query = new GetMySubscriptionQueryHandler(new EfBillingRepository(db));
+        var query = new GetMySubscriptionQueryHandler(new BillingRepository(db));
 
         var current = await query.HandleAsync(userId);
         Assert.NotNull(current);
@@ -319,7 +324,7 @@ public sealed class PaymentWebhookReconciliationTests
             var message = await afterCommit.OutboxMessages.SingleAsync();
             Assert.Equal(1, message.RetryCount);
             Assert.Null(message.ProcessedAtUtc);
-            var query = new GetMySubscriptionQueryHandler(new EfBillingRepository(afterCommit));
+            var query = new GetMySubscriptionQueryHandler(new BillingRepository(afterCommit));
             Assert.True((await query.HandleAsync(userId, checkoutSessionId: "cs_A"))!.PlanSyncPending);
         }
         sync.ShouldFail = false;
@@ -332,7 +337,7 @@ public sealed class PaymentWebhookReconciliationTests
         Assert.Equal("Processed", (await db.WebhookEvents.SingleAsync()).Status);
         Assert.Equal(["pro", "pro"], sync.Calls);
         Assert.NotNull((await db.OutboxMessages.SingleAsync()).ProcessedAtUtc);
-        Assert.False(await new EfBillingRepository(db).IsPlanSyncPendingAsync(userId, default));
+        Assert.False(await new BillingRepository(db).IsPlanSyncPendingAsync(userId, default));
     }
 
     [Fact]
@@ -425,7 +430,7 @@ public sealed class PaymentWebhookReconciliationTests
     private async Task<Outcome<WebhookHandleResultDto>> HandleAsync(string id, string type, object data)
     {
         await using var db = new BillingDbContext(options);
-        var repository = new EfBillingRepository(db);
+        var repository = new BillingRepository(db);
         var handler = new PaymentWebhookHandler(repository, StripeFixture.Gateway(), clock,
             new PaymentSettlement(repository, new BillingPlanDispatcher(db, sync, clock, NullLogger<BillingPlanDispatcher>.Instance), clock));
         var payload = JsonSerializer.Serialize(new { id, type, data = new { @object = data } });

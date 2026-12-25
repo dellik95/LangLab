@@ -1,0 +1,665 @@
+{
+  "place": "Alcalá de Henares, España",
+  "heroImage": "/images/cities/alcala.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Handle university administration confidently: scholarships (<code>beca</code>), <code>Erasmus</code>, <code>secretaría</code>, <code>oficina de relaciones internacionales</code>, <code>certificado</code>, and <code>plazo</code>.",
+    "Make polite <code>usted</code> requests with office staff using <code>Quería solicitar…</code>, <code>¿Podría indicarme…?</code>, and <code>Necesito tramitar…</code>.",
+    "Use the polite imperfect (<code>Imperfecto de cortesía</code>: <code>quería, venía a</code>) to soften requests in Spanish institutions.",
+    "Check deadlines (<code>plazo</code>) and required paperwork when submitting an application (<code>entregar la solicitud</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Polite 'usted' Requests at University Admin: Imperfecto de cortesía & Condicional",
+      "notes": [
+        "Among classmates in Spain you always use <code>tú</code>, but at the <code>secretaría</code> (registrar's office) or <code>oficina de relaciones internacionales</code> (international office), addressing staff with <code>usted</code> (3rd-person singular verbs: <code>¿Puede…?</code>, <code>¿Tiene…?</code>, <code>¿Podría…?</code>) shows polish and respect.",
+        "The signature polite opener in Spanish offices is the <mark>Imperfecto de cortesía</mark> (polite imperfect): instead of a blunt <code>Quiero una beca</code> ('I want a scholarship'), Spaniards say <code>Quería solicitar una beca</code> ('I wanted / would like to apply for a scholarship') or <code>Venía a recoger mi certificado</code> ('I'm here to pick up my certificate').",
+        "To ask staff for help smoothly, use the conditional of <code>poder</code> in the <code>usted</code> form: <code>¿Podría confirmarme el plazo?</code> ('Could you confirm the deadline for me?') or <code>¿Podría sellar este formulario?</code> ('Could you stamp this form?').",
+        "Remember the indirect object pronoun for <code>usted</code> is <code>le</code> ('to you'): <code>Le traigo la documentación</code> ('I've brought you the documents'), <code>¿Le puedo entregar la solicitud ahora?</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Polite Formula",
+            "Grammar Tool",
+            "Meaning (EN)",
+            "Office Example (ES)"
+          ],
+          "rows": [
+            [
+              "Quería + inf.",
+              "Imperfecto de cortesía (yo)",
+              "I would like to…",
+              "Buenos días, quería solicitar un certificado de matrícula."
+            ],
+            [
+              "Venía a + inf.",
+              "Imperfecto de cortesía (yo)",
+              "I came / I'm here to…",
+              "Venía a entregar la solicitud de la beca Erasmus."
+            ],
+            [
+              "¿Podría + inf.?",
+              "Condicional (usted)",
+              "Could you…?",
+              "¿Podría decirme cuál es el plazo para pedir la beca?"
+            ],
+            [
+              "¿Sería posible + inf.?",
+              "Condicional (3rd sg.)",
+              "Would it be possible to…?",
+              "¿Sería posible recibir el documento por correo electrónico?"
+            ],
+            [
+              "Disculpe / Perdone",
+              "Polite attention-getter (usted)",
+              "Excuse me",
+              "Disculpe, ¿dónde está la oficina de relaciones internacionales?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, quería solicitar el certificado académico para mi beca Erasmus.",
+          "Good morning, I would like to request the academic certificate for my Erasmus grant.",
+          "",
+          "/ˈbwenos ˈðias keˈɾia soliθiˈtaɾ el θeɾtifiˈkaðo akaˈðemiko ˈpaɾa mi ˈβeka eˈɾasmus/"
+        ],
+        [
+          "Disculpe, ¿podría indicarme qué documentación tengo que entregar?",
+          "Excuse me, could you let me know what documentation I need to submit?",
+          "",
+          "/disˈkulpe poˈðɾia indiˈkaɾme ˈke ðokumentaˈθjon ˈteŋɡo ke entɾeˈɣaɾ/"
+        ],
+        [
+          "Venía a recoger mi carta de aceptación en la secretaría.",
+          "I'm here to pick up my acceptance letter at the registrar's office.",
+          "",
+          "/beˈnia a rekoˈxeɾ mi ˈkaɾta ðe aθeptaˈθjon en la sekɾetaˈɾia/"
+        ],
+        [
+          "¿Sería posible pedir cita previa para mañana por la mañana?",
+          "Would it be possible to book an appointment for tomorrow morning?",
+          "",
+          "/seˈɾia poˈsiβle peˈðiɾ ˈθita ˈpɾeβja ˈpaɾa maˈɲana poɾ la maˈɲana/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Skip Blunt 'Quiero…' at the Admin Counter!",
+        "body": "Saying <code>Quiero un certificado</code> at a university counter in Spain can sound abrupt. Swapping just one verb to <code>Quería un certificado</code> or <code>Quería solicitar un certificado</code> immediately makes you sound courteous and native-like!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "University of Alcalá: applying for a beca Erasmus, booking a cita previa, and stamping forms.",
+        "altText": "Illustration for scholarships, Erasmus, and university admin in Alcalá de Henares"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Scholarships, Erasmus & Paperwork at Spanish Universities",
+      "notes": [
+        "For international and exchange students in Spain, the hub is <code>la oficina de relaciones internacionales</code> (International Relations Office, often nicknamed <code>ORI</code>). That is where staff sign your <code>acuerdo de estudios</code> (Learning Agreement) and handle <code>Erasmus</code> procedures.",
+        "Enrollment records, certificates, and tuition are handled by <code>la secretaría</code> (the faculty registrar's office). Most Spanish offices require a <code>cita previa</code> (advance appointment booked online) before you visit in person.",
+        "Learn the classic scholarship workflow: check <code>el plazo</code> (the deadline), fill out <code>el formulario</code> (the form), gather <code>la documentación</code> (required documents), sign (<code>firmar</code>), and submit the application — <code>entregar la solicitud</code> (or <code>presentar la solicitud</code>).",
+        "Two powerhouse A2 admin verbs are <code>solicitar</code> ('to formally apply for / request') and <code>tramitar</code> ('to process an official document or procedure')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Admin Step",
+            "Spanish Phrase (ES)",
+            "Meaning (EN)"
+          ],
+          "rows": [
+            [
+              "1. Book a slot",
+              "pedir cita previa",
+              "to book an advance appointment"
+            ],
+            [
+              "2. Check deadlines",
+              "comprobar el plazo de solicitud",
+              "to check the application deadline"
+            ],
+            [
+              "3. Complete the form",
+              "rellenar el formulario",
+              "to fill in the form"
+            ],
+            [
+              "4. Submit files",
+              "entregar la solicitud y la documentación",
+              "to submit the application and paperwork"
+            ],
+            [
+              "5. Sign & stamp",
+              "firmar y sellar el certificado",
+              "to sign and stamp the certificate"
+            ],
+            [
+              "6. Pick up",
+              "recoger el certificado en secretaría",
+              "to pick up the certificate at the registrar's office"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El plazo para entregar la solicitud de la beca termina el quince de octubre.",
+          "The deadline to submit the scholarship application ends on October 15.",
+          "",
+          "/el ˈplaθo ˈpaɾa entɾeˈɣaɾ la soliθiˈtuð de la ˈβeka teɾˈmina el ˈkinθe ðe okˈtuβɾe/"
+        ],
+        [
+          "Tienes que rellenar el formulario y llevar una copia del pasaporte.",
+          "You have to fill in the form and bring a copy of your passport.",
+          "",
+          "/ˈtjenes ke reʎeˈnaɾ el foɾmuˈlaɾjo i ʎeˈβaɾ ˈuna ˈkopja ðel pasaˈpoɾte/"
+        ],
+        [
+          "En la oficina de relaciones internacionales me han sellado el acuerdo de estudios.",
+          "At the international relations office they stamped my learning agreement.",
+          "",
+          "/en la ofiˈθina ðe relaˈθjones inteɾnaθjoˈnales me ˈan seˈʎaðo el aˈkweɾðo ðe esˈtuðjos/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spain Verb Tip: 'rellenar un formulario'",
+        "body": "In Spain, 'to fill out a form' is <code>rellenar un formulario</code> (or <code>rellenar una solicitud</code>), rather than <code>llenar</code> (which is used for filling a glass or a suitcase)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Words for Scholarships, Erasmus & Admin",
+      "notes": [
+        "These 15 words will carry you stress-free through scholarships, certificates, and Erasmus admin at any Spanish university.",
+        "Listen for Spain's interdental <code>/θ/</code> in <code>oficina</code>, <code>certificado</code>, <code>solicitud</code>, <code>solicitar</code>, <code>plazo</code>, and <code>cita previa</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la beca",
+              "scholarship, grant",
+              "noun (f.)",
+              "/la ˈβeka/",
+              "Quería solicitar una beca para este curso."
+            ],
+            [
+              "la secretaría",
+              "registrar's / admin office",
+              "noun (f.)",
+              "/la sekɾetaˈɾia/",
+              "La secretaría abre de nueve a dos."
+            ],
+            [
+              "la oficina de relaciones internacionales",
+              "international relations office",
+              "noun phrase",
+              "/la ofiˈθina ðe relaˈθjones inteɾnaθjoˈnales/",
+              "En la oficina de relaciones internacionales ayudan a estudiantes Erasmus."
+            ],
+            [
+              "el certificado",
+              "certificate, official letter",
+              "noun (m.)",
+              "/el θeɾtifiˈkaðo/",
+              "Necesito un certificado de matrícula firmado."
+            ],
+            [
+              "el plazo",
+              "deadline, application window",
+              "noun (m.)",
+              "/el ˈplaθo/",
+              "El plazo termina el viernes que viene."
+            ],
+            [
+              "la solicitud",
+              "application, formal request",
+              "noun (f.)",
+              "/la soliθiˈtuð/",
+              "He presentado mi solicitud esta mañana."
+            ],
+            [
+              "entregar",
+              "to submit, hand in",
+              "verb (-ar)",
+              "/entɾeˈɣaɾ/",
+              "¿Dónde tengo que entregar la solicitud?"
+            ],
+            [
+              "solicitar",
+              "to apply for, formally request",
+              "verb (-ar)",
+              "/soliθiˈtaɾ/",
+              "Quería solicitar una beca Erasmus."
+            ],
+            [
+              "el formulario",
+              "form (paper or online)",
+              "noun (m.)",
+              "/el foɾmuˈlaɾjo/",
+              "Tienes que rellenar este formulario en línea."
+            ],
+            [
+              "rellenar",
+              "to fill out / fill in (a form)",
+              "verb (-ar)",
+              "/reʎeˈnaɾ/",
+              "Ya he rellenado el formulario con mis datos."
+            ],
+            [
+              "la documentación",
+              "documentation, paperwork",
+              "noun (f.)",
+              "/la ðokumentaˈθjon/",
+              "Traigo toda la documentación necesaria."
+            ],
+            [
+              "la cita previa",
+              "advance appointment",
+              "noun phrase",
+              "/la ˈθita ˈpɾeβja/",
+              "Para ir a secretaría hay que pedir cita previa."
+            ],
+            [
+              "firmar",
+              "to sign",
+              "verb (-ar)",
+              "/fiɾˈmaɾ/",
+              "¿Podría firmar aquí, por favor?"
+            ],
+            [
+              "sellar",
+              "to stamp (officially)",
+              "verb (-ar)",
+              "/seˈʎaɾ/",
+              "Necesito sellar mi certificado de llegada."
+            ],
+            [
+              "tramitar",
+              "to process (an admin procedure)",
+              "verb (-ar)",
+              "/tɾamiˈtaɾ/",
+              "Quería tramitar mi carné y mi beca."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "'pedir' vs. 'solicitar'",
+        "body": "<code>Pedir</code> is everyday and versatile (<code>pedir cita previa</code>, <code>pedir un café</code>). <code>Solicitar</code> is more formal and ideal at university offices: <code>solicitar una beca</code>, <code>solicitar un certificado</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: At the International Relations Office in Alcalá de Henares",
+      "notes": [
+        "Oleg has arrived as an exchange student at the <code>Universidad de Alcalá</code> (UAH) and visits the International Relations Office to get his arrival certificate stamped and ask about a housing grant. Notice his polite <code>usted</code> register."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Oleg",
+          "target": "Buenos días. Disculpe, ¿es aquí la oficina de relaciones internacionales?",
+          "translation": "Good morning. Excuse me, is this the International Relations Office?",
+          "note": "<code>Disculpe</code> — polite <code>usted</code> opener."
+        },
+        {
+          "speaker": "Administrativa",
+          "target": "Sí, buenos días. Pase, por favor. ¿Tiene cita previa?",
+          "translation": "Yes, good morning. Come in, please. Do you have an appointment?",
+          "note": "<code>cita previa</code> — advance appointment, standard across Spain."
+        },
+        {
+          "speaker": "Oleg",
+          "target": "Sí, tengo cita a las diez y media. Quería solicitar el certificado de llegada para mi beca Erasmus.",
+          "translation": "Yes, I have an appointment at 10:30. I'd like to request the arrival certificate for my Erasmus grant.",
+          "note": "<code>Quería solicitar…</code> — textbook <code>Imperfecto de cortesía</code>."
+        },
+        {
+          "speaker": "Administrativa",
+          "target": "Perfecto. ¿Trae ya toda la documentación y el formulario relleno?",
+          "translation": "Perfect. Do you have all the paperwork and the filled-in form with you?",
+          "note": "<code>documentación</code> and <code>formulario</code>."
+        },
+        {
+          "speaker": "Oleg",
+          "target": "Sí, he rellenado el formulario esta mañana y le traigo la copia del pasaporte. ¿Podría sellar este documento hoy?",
+          "translation": "Yes, I filled in the form this morning and brought you a copy of my passport. Could you stamp this document today?",
+          "note": "<code>le traigo</code> ('I bring to you') + <code>¿Podría sellar…?</code>"
+        },
+        {
+          "speaker": "Administrativa",
+          "target": "Claro que sí. Firme aquí abajo, por favor, y se lo sello ahora mismo.",
+          "translation": "Of course. Sign down here, please, and I'll stamp it for you right away.",
+          "note": "<code>Firme</code> (polite <code>usted</code> command of <code>firmar</code>) + <code>sellar</code>."
+        },
+        {
+          "speaker": "Oleg",
+          "target": "Muchas gracias. Otra consulta: quería tramitar también la solicitud de una beca de alojamiento. ¿Cuándo termina el plazo?",
+          "translation": "Thank you very much. One more question: I also wanted to process an application for a housing scholarship. When does the deadline close?",
+          "note": "<code>tramitar la solicitud</code> and <code>el plazo</code>."
+        },
+        {
+          "speaker": "Administrativa",
+          "target": "El plazo está abierto hasta el viernes, pero tiene que entregar la solicitud en la secretaría de su facultad.",
+          "translation": "The deadline is open until Friday, but you have to submit the application at your faculty's registrar's office.",
+          "note": "<code>entregar la solicitud</code> + <code>la secretaría</code>."
+        },
+        {
+          "speaker": "Oleg",
+          "target": "Estupendo, voy a pedir cita previa en la secretaría hoy mismo. ¡Muy amable, hasta luego!",
+          "translation": "Wonderful, I'll book an appointment at the registrar's office today. Very kind of you, goodbye!",
+          "note": "<code>¡Muy amable!</code> — warm, natural Spanish thank-you at offices."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Alcalá de Henares & Erasmus Life in Spain",
+        "body": "Spain has long been Europe's #1 destination for <code>Erasmus+</code> students! The historic <code>Colegio Mayor de San Ildefonso</code> in Alcalá de Henares—where the prestigious Cervantes Prize is awarded every year—welcomes hundreds of international students every semester."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la beca",
+      "la secretaría",
+      "oficina de relaciones internacionales",
+      "el certificado",
+      "el plazo",
+      "entregar la solicitud",
+      "solicitar",
+      "rellenar el formulario",
+      "la documentación",
+      "pedir cita previa",
+      "firmar / sellar",
+      "Quería + inf."
+    ],
+    "gaps": [
+      {
+        "prompt": "Buenos días, ___ solicitar un certificado de matrícula para mi beca. (yo, querer — Imperfecto de cortesía)",
+        "solution": "quería",
+        "accepted": [
+          "quería"
+        ],
+        "hint": "Use the polite <code>Imperfecto</code> of <code>querer</code> for <code>yo</code>.",
+        "explanation": "<code>Quería solicitar…</code> is the go-to polite opener at university admin offices."
+      },
+      {
+        "prompt": "Disculpe, ¿___ decirme cuándo termina el plazo de la beca Erasmus? (usted, poder — Condicional)",
+        "solution": "podría",
+        "accepted": [
+          "podría"
+        ],
+        "hint": "Conditional (<code>Condicional</code>) of <code>poder</code> for <code>usted</code>.",
+        "explanation": "<code>¿Podría + infinitive?</code> is the politest way to ask for help with <code>usted</code>."
+      },
+      {
+        "prompt": "Antes de ir a la secretaría, tienes que pedir ___ en la web. (advance appointment)",
+        "solution": "cita previa",
+        "accepted": [
+          "cita previa",
+          "una cita previa"
+        ],
+        "hint": "Two words: <code>cita ___</code>.",
+        "explanation": "Spanish registrar offices normally require you to <code>pedir cita previa</code>."
+      },
+      {
+        "prompt": "Ya he ___ el formulario con todos mis datos personales. (rellenar — participio)",
+        "solution": "rellenado",
+        "accepted": [
+          "rellenado"
+        ],
+        "hint": "Regular past participle of <code>rellenar</code> (<code>-ar → -ado</code>).",
+        "explanation": "<code>he rellenado el formulario</code> = 'I have filled in the form'."
+      },
+      {
+        "prompt": "El viernes es el último día para ___ la solicitud y la documentación. (submit/hand in)",
+        "solution": "entregar",
+        "accepted": [
+          "entregar",
+          "presentar"
+        ],
+        "hint": "Infinitive verb meaning 'to hand in / submit'.",
+        "explanation": "<code>entregar la solicitud</code> is the standard collocation for submitting an application."
+      },
+      {
+        "prompt": "Venía a ___ mi beca en la oficina de relaciones internacionales. (process)",
+        "solution": "tramitar",
+        "accepted": [
+          "tramitar",
+          "solicitar"
+        ],
+        "hint": "<code>-ar</code> verb meaning 'to process an official procedure'.",
+        "explanation": "<code>tramitar</code> means 'to process an administrative procedure or document'."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Good morning, I would like to request an academic certificate.",
+        "solution": "Buenos días, quería solicitar un certificado académico.",
+        "accepted": [
+          "Buenos días, quería solicitar un certificado académico.",
+          "Buenos días, quería pedir un certificado académico."
+        ],
+        "hint": "<code>Buenos días, quería solicitar</code> + <code>un certificado académico</code>.",
+        "explanation": "<code>Quería solicitar</code> sounds polite and professional at Spanish university offices."
+      },
+      {
+        "prompt": "Excuse me, could you (usted) stamp this document?",
+        "solution": "Disculpe, ¿podría sellar este documento?",
+        "accepted": [
+          "Disculpe, ¿podría sellar este documento?",
+          "Perdone, ¿podría sellar este documento?"
+        ],
+        "hint": "<code>Disculpe</code> + <code>¿podría sellar este documento?</code>",
+        "explanation": "Polite <code>usted</code> register: <code>Disculpe</code> + <code>¿podría + inf.?</code>"
+      },
+      {
+        "prompt": "The deadline to submit the scholarship application ends tomorrow.",
+        "solution": "El plazo para entregar la solicitud de la beca termina mañana.",
+        "accepted": [
+          "El plazo para entregar la solicitud de la beca termina mañana.",
+          "El plazo para presentar la solicitud de la beca termina mañana.",
+          "El plazo de solicitud de la beca termina mañana."
+        ],
+        "hint": "<code>El plazo para entregar la solicitud de la beca</code> + <code>termina mañana</code>.",
+        "explanation": "<code>el plazo para + inf.</code> is the exact structure for deadlines."
+      },
+      {
+        "prompt": "I came to hand in the paperwork at the international relations office.",
+        "solution": "Venía a entregar la documentación en la oficina de relaciones internacionales.",
+        "accepted": [
+          "Venía a entregar la documentación en la oficina de relaciones internacionales.",
+          "Venía a traer la documentación a la oficina de relaciones internacionales."
+        ],
+        "hint": "<code>Venía a entregar la documentación</code> + <code>en la oficina de relaciones internacionales</code>.",
+        "explanation": "<code>Venía a + inf.</code> is another classic <code>Imperfecto de cortesía</code> opener."
+      },
+      {
+        "prompt": "One must fill out the form and sign it before going to the registrar's office.",
+        "solution": "Hay que rellenar el formulario y firmarlo antes de ir a la secretaría.",
+        "accepted": [
+          "Hay que rellenar el formulario y firmarlo antes de ir a la secretaría.",
+          "Hay que rellenar el formulario y firmar en la secretaría."
+        ],
+        "hint": "<code>Hay que rellenar el formulario y firmarlo</code> + <code>antes de ir a la secretaría</code>.",
+        "explanation": "<code>rellenar el formulario</code> + <code>firmar</code> is a core administrative pair."
+      },
+      {
+        "prompt": "Would it be possible to book an advance appointment for Tuesday?",
+        "solution": "¿Sería posible pedir cita previa para el martes?",
+        "accepted": [
+          "¿Sería posible pedir cita previa para el martes?",
+          "¿Sería posible pedir una cita previa para el martes?"
+        ],
+        "hint": "<code>¿Sería posible</code> + <code>pedir cita previa para el martes?</code>",
+        "explanation": "<code>¿Sería posible + inf.?</code> is an ultra-polite way to ask if something is possible."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Polite 'usted' Office Formulas",
+      "items": [
+        {
+          "term": "Quería solicitar…",
+          "meaning": "I would like to apply for / request… (Imperfecto de cortesía)"
+        },
+        {
+          "term": "Venía a recoger / entregar…",
+          "meaning": "I'm here to pick up / submit…"
+        },
+        {
+          "term": "¿Podría indicarme / confirmarme…?",
+          "meaning": "Could you tell / confirm for me…?"
+        },
+        {
+          "term": "¿Sería posible + inf.?",
+          "meaning": "Would it be possible to…?"
+        },
+        {
+          "term": "Disculpe / Perdone",
+          "meaning": "Excuse me (formal usted)"
+        },
+        {
+          "term": "Le traigo… / Muy amable",
+          "meaning": "I've brought you… / Very kind of you"
+        }
+      ]
+    },
+    {
+      "title": "Scholarships, Erasmus & Admin Vocabulary",
+      "items": [
+        {
+          "term": "la beca · la secretaría",
+          "meaning": "scholarship/grant · registrar's office"
+        },
+        {
+          "term": "oficina de relaciones internacionales",
+          "meaning": "international relations office (ORI)"
+        },
+        {
+          "term": "el certificado · la documentación",
+          "meaning": "certificate · paperwork/documentation"
+        },
+        {
+          "term": "el plazo · entregar la solicitud",
+          "meaning": "deadline · to submit the application"
+        },
+        {
+          "term": "rellenar el formulario · pedir cita previa",
+          "meaning": "to fill in the form · to book an appointment"
+        },
+        {
+          "term": "firmar · sellar · tramitar",
+          "meaning": "to sign · to stamp · to process"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which sentence sounds POLITEST at a Spanish university registrar's office?",
+      "options": [
+        "Quiero un certificado ahora.",
+        "Dame un certificado de matrícula.",
+        "Buenos días, quería solicitar un certificado de matrícula.",
+        "Tienes que darme un certificado."
+      ],
+      "answer": 2,
+      "why": "<code>Quería solicitar…</code> (<code>Imperfecto de cortesía</code>) is the gold-standard polite opener in Spanish offices."
+    },
+    {
+      "prompt": "What does «el plazo» mean in the context of a scholarship?",
+      "options": [
+        "The town square next to the university",
+        "The application deadline / window",
+        "A free seat in the lecture hall",
+        "The monthly grant amount"
+      ],
+      "answer": 1,
+      "why": "<code>El plazo</code> means 'deadline / time window' (don't confuse it with <code>la plaza</code>, 'square' or 'spot'!)."
+    },
+    {
+      "prompt": "Choose the right verb: «Tienes que ___ este formulario antes de entregar la solicitud.»",
+      "options": [
+        "rellenar",
+        "coincidir",
+        "desayunar",
+        "asistir"
+      ],
+      "answer": 0,
+      "why": "In Spain, filling out a form is always <code>rellenar</code> (<code>rellenar un formulario</code>)."
+    },
+    {
+      "prompt": "Which request uses the formal 'usted' register?",
+      "options": [
+        "Oye, ¿puedes sellar esto?",
+        "Disculpe, ¿podría sellar este certificado?",
+        "Perdona, ¿tienes un bolígrafo?",
+        "Dime cuándo abre la secretaría."
+      ],
+      "answer": 1,
+      "why": "<code>Disculpe</code> and <code>¿podría…?</code> both use formal <code>usted</code> forms."
+    },
+    {
+      "prompt": "Where does an Erasmus student go first to get their 'acuerdo de estudios' stamped?",
+      "options": [
+        "Al comedor universitario",
+        "A la oficina de relaciones internacionales",
+        "Al gimnasio del campus",
+        "A la cafetería de la facultad"
+      ],
+      "answer": 1,
+      "why": "Exchange and Erasmus procedures are handled by <code>la oficina de relaciones internacionales</code>."
+    },
+    {
+      "prompt": "How do you say 'advance appointment' in Spanish?",
+      "options": [
+        "cita previa",
+        "nota previa",
+        "fecha previa",
+        "clase previa"
+      ],
+      "answer": 0,
+      "why": "<code>Pedir cita previa</code> is the universal phrase for booking an advance appointment in Spain."
+    }
+  ],
+  "mission": {
+    "title": "At the Registrar's Office in Alcalá de Henares",
+    "prompt": "<p>Write a short office exchange or spoken script (6–8 sentences) in <code>usted</code> at the <code>oficina de relaciones internacionales</code> or <code>secretaría</code>:</p><ol><li><strong>Greeting & purpose (2 sentences):</strong> greet the staff member and use <code>Quería solicitar…</code> or <code>Venía a…</code> (mention <code>beca</code>, <code>certificado</code>, or <code>solicitud</code>).</li><li><strong>Checking paperwork & deadlines (2–3 sentences):</strong> ask with <code>¿Podría…?</code> or <code>¿Sería posible…?</code> about the <code>plazo</code>, <code>formulario</code>, <code>documentación</code>, or <code>cita previa</code>.</li><li><strong>Wrap-up (2 sentences):</strong> ask to <code>firmar / sellar</code> a document and thank them warmly (<code>Muchas gracias, muy amable</code>).</li></ol>",
+    "criteria": [
+      "Maintains consistent polite 'usted' forms (Disculpe, ¿podría…?, le traigo, etc.).",
+      "Uses at least one Imperfecto de cortesía formula (Quería… / Venía a…).",
+      "Incorporates at least 5 lesson admin terms (beca, secretaría, certificado, plazo, solicitud, formulario, cita previa).",
+      "Clear, realistic, and aligned with Spanish office etiquette."
+    ]
+  }
+}

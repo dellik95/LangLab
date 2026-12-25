@@ -1,4 +1,4 @@
-using LangLab.Ai.Application.ExerciseGenerator;
+using LangLab.Ai.Application.Features.ExerciseGenerator;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Enums;
 using LangLab.BuildingBlocks.Application.Abstractions;
@@ -23,7 +23,7 @@ public sealed class ExerciseJobRecovery(AiDbContext db, IClock clock)
         if (reservation is { State: ReservationState.Reserved })
         {
             if (reservation.UpdatedAtUtc >= cutoff) return false;
-            await new EfAiRepository(db).ReleaseReservationAsync(reservation.Id, ReservationState.Failed, now, ct);
+            await new AiRepository(db).ReleaseReservationAsync(reservation.Id, ReservationState.Failed, now, ct);
             // The original request might have committed while expiration competed on the quota version.
             reservation = await query.SingleOrDefaultAsync(ct);
             if (reservation is { State: ReservationState.Reserved }) return false;
@@ -43,6 +43,6 @@ public sealed class ExerciseJobRecovery(AiDbContext db, IClock clock)
             job.MarkFailed(AiErrorCodes.ReservationExpired, reservation?.TraceId, now);
         }
 
-        return await new EfExerciseGeneratorRepository(db).TryFinishJobAsync(job, ct);
+        return await new ExerciseGeneratorRepository(db).TryFinishJobAsync(job, ct);
     }
 }

@@ -1,0 +1,689 @@
+{
+  "place": "Oviedo, España",
+  "heroImage": "/images/cities/oviedo.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 60,
+  "objectives": [
+    "Упевнено вживати 6 займенників непрямого додатка (<code>me, te, le, nos, os, les</code>) із дієсловами передачі та спілкування (<code>dar, decir, contar, regalar, enviar, preguntar</code>).",
+    "Застосовувати обов’язкове іспанське подвоєння непрямого додатка (<code>Le regalé un libro a María</code>, <code>Les escribí a mis padres</code>) і пам’ятати, що <code>le / les</code> не залежать від роду.",
+    "Вільно володіти 9 ключовими дієсловами родини <code>gustar</code> рівня A2 (<code>parecer, interesar, importar, molestar, apetecer, hacer falta, quedar bien/mal, caer bien/mal, dar igual</code>).",
+    "Обирати подарунок, оцінювати одяг, ділитися враженнями про людей і замовляти сидр у затишному Ов’єдо."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Займенники непрямого додатка (Objeto Indirecto) та правило подвоєння",
+      "notes": [
+        "<mark>Непрямий додаток (Objeto Indirecto)</mark> відповідає на питання <strong>«кому? для кого?»</strong> — це отримувач речі, інформації або дії: <code>dar</code> (давати), <code>decir</code> (казати), <code>contar</code> (розповідати), <code>regalar</code> (дарувати), <code>enviar</code> (надсилати), <code>preguntar</code> (питати), <code>prestar</code> (позичати).",
+        "Чудова новина: на відміну від прямого додатка, непрямий додаток <strong>НЕ розрізняє роду</strong>! І для чоловіка, і для жінки (та для <code>usted</code>) вживається одна форма <code>le</code>, а для множини (<code>ellos / ellas / ustedes</code>) — <code>les</code>.",
+        "Головна іспанська фішка — <mark>обов’язкове подвоєння</mark>! Навіть якщо ви називаєте отримувача вголос (<code>a María</code>, <code>a mis padres</code>), іспанці <strong>усе одно</strong> ставлять <code>le</code> або <code>les</code> перед дієсловом: <code>Le regalé flores a María</code> (досл. «Їй подарував квіти Марії»), <code>Les envié las fotos a mis padres</code>.",
+        "Позиція непрямого додатка точно така сама, як і прямого: завжди <strong>перед</strong> відмінюваним дієсловом (<code>Le digo la verdad</code>, <code>No les hemos escrito</code>), або в обох позиціях з інфінітивом і герундієм (<code>Voy a preguntarle / Le voy a preguntar</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Кому? (отримувач)",
+            "Займенник (OI)",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "a mí (мені)",
+              "me",
+              "¿Me prestas tu paraguas?",
+              "Позичиш мені свою парасолю?"
+            ],
+            [
+              "a ti (тобі)",
+              "te",
+              "Te cuento un secreto.",
+              "Я розповім тобі секрет."
+            ],
+            [
+              "a él / a ella / a usted (йому, їй, Вам)",
+              "le",
+              "Le regalé un libro a María.",
+              "Я подарував(ла) Марії книгу."
+            ],
+            [
+              "a nosotros/as (нам)",
+              "nos",
+              "El camarero nos trajo la sidra.",
+              "Офіціант приніс нам сидр."
+            ],
+            [
+              "a vosotros/as (вам, Іспанія)",
+              "os",
+              "Luego os envío la dirección.",
+              "Пізніше я надішлю вам адресу."
+            ],
+            [
+              "a ellos / a ellas / a ustedes (їм, Вам мн.)",
+              "les",
+              "Les pregunté el camino a los vecinos.",
+              "Я запитав(ла) дорогу в сусідів."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Le dije a mi jefe que mañana llegaré diez minutos antes.",
+          "Я сказав(ла) своєму керівникові, що завтра прийду на десять хвилин раніше.",
+          "",
+          "/le ˈðixe a mi ˈxefe ke maˈɲana ʎeɣaˈɾe ˈdjeθ miˈnutos ˈantes/"
+        ],
+        [
+          "¿Ya les habéis enviado las invitaciones a vuestros tíos?",
+          "Ви (друзі) вже надіслали запрошення вашим дядькові й тітці?",
+          "",
+          "/ˈʝa les aˈβejs emˈbjaðo las imbiˈtaθjones a ˈβwestɾos ˈtios/"
+        ],
+        [
+          "Voy a contarle a Sofía todo lo que pasó en Oviedo.",
+          "Я збираюся розповісти Софії все, що сталося в Ов’єдо.",
+          "",
+          "/ˈβoj a konˈtaɾle a soˈfia ˈtoðo lo ke paˈso en oˈβjeðo/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не забувайте «le» навіть поруч із іменем!",
+        "body": "Фраза <code>Regalé un libro a María</code> без <code>le</code> звучить для іспанців неповно. Завжди додавайте займенник-двійник: <code><strong>Le</strong> regalé un libro a María</code>, <code><strong>Les</strong> di las gracias a todos</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-tapas-bar.webp",
+        "caption": "Затишна сидрерія в Ов’єдо: непрямі займенники й дієслова типу gustar.",
+        "altText": "Іспанський тапас-бар для практики дієслів типу gustar"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Родина дієслів типу GUSTAR рівня A2: 9 суперкорисних виразів",
+      "notes": [
+        "В іспанській існує ціла родина повсякденних дієслів, що працюють точно за схемою <code>gustar</code>: людина, яка відчуває емоцію чи потребу, виражається непрямим додатком (<code>me, te, le, nos, os, les</code>), а саме дієслово узгоджується з <mark>предметом або дією</mark> (3-тя ос. одн. для однини чи інфінітива, 3-тя ос. мн. для множини).",
+        "Абсолютний чемпіон живої мови в Іспанії — <code>apetecer</code> («хочеться, є настрій на щось»): <code>¿Te apetece un café?</code>, <code>Me apetece pasear</code>, <code>Me apetecen unas tapas</code>. Іспанці кажуть <code>me apetece</code> значно частіше, ніж <code>quiero</code>, коли пропонують плани друзям!",
+        "Зверніть увагу на три ідіоматичні скарби: про <strong>одяг</strong> («пасує / сидить добре чи погано») кажуть <code>quedar bien / mal</code> (<code>Esta chaqueta te queda genial</code>, <code>Esos pantalones te quedan grandes</code>); про <strong>симпатію до людей</strong> — <code>caer bien / mal</code> (<code>Tu amiga me cae superbién</code> — ніколи не кажіть <code>me gusta tu amigo</code>, якщо не йдеться про романтичний потяг!); а про <strong>байдужість</strong> — <code>dar igual</code> (<code>Me da igual</code> — «Мені однаково»).",
+        "Для потреби використовуйте <code>hacer falta</code> («бракувати, бути потрібним»): <code>Me hace falta un abrigo</code> (однина) / <code>Me hacen falta unas botas</code> (множина). І для ввічливих прохань — <code>importar</code> та <code>molestar</code>: <code>¿Te importa si abro la ventana?</code>, <code>Me molesta el ruido</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово / вираз",
+            "Значення (UK)",
+            "Однина / інфінітив",
+            "Множина"
+          ],
+          "rows": [
+            [
+              "parecer",
+              "здаватися (як тобі…?)",
+              "¿Qué te parece este bar?",
+              "¿Qué te parecen estos zapatos?"
+            ],
+            [
+              "interesar",
+              "цікавити",
+              "Me interesa la historia.",
+              "Nos interesan estos cursos."
+            ],
+            [
+              "importar",
+              "мати значення; заперечувати",
+              "¿Te importa esperar un poco?",
+              "No me importan los detalles."
+            ],
+            [
+              "molestar",
+              "заважати, дратувати",
+              "Me molesta mucho el ruido.",
+              "Le molestan los mosquitos."
+            ],
+            [
+              "apetecer",
+              "хотітися (мати бажання)",
+              "¿Os apetece tomar una sidra?",
+              "Me apetecen unas croquetas."
+            ],
+            [
+              "hacer falta",
+              "бути потрібним, бракувати",
+              "Me hace falta un paraguas.",
+              "Nos hacen falta dos sillas."
+            ],
+            [
+              "quedar bien / mal",
+              "пасувати / сидіти (про одяг)",
+              "Ese jersey te queda genial.",
+              "Esas gafas te quedan muy bien."
+            ],
+            [
+              "caer bien / mal",
+              "подобатися / не подобатися (людина)",
+              "Diego me cae superbién.",
+              "Tus vecinos nos caen genial."
+            ],
+            [
+              "dar igual",
+              "бути байдужим / усе одно",
+              "A mí me da igual la hora.",
+              "Me dan igual las críticas."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Os apetece cenar en la calle Gascona? — ¡Sí, nos parece un planazo!",
+          "Вам (друзі) хочеться повечеряти на вулиці Гаскона? — Так, це здається нам суперпланом!",
+          "",
+          "/os apeˈteθe θeˈnaɾ en la ˈkaʎe ɣasˈkona ˈsi nos paˈɾeθe um plaˈnaθo/"
+        ],
+        [
+          "A Paula ese abrigo azul le queda fenomenal, pero las mangas le quedan un poco largas.",
+          "Паулі це синє пальто надзвичайно пасує, але рукави для неї трохи задовгі.",
+          "",
+          "/a ˈpawla ˈese aˈβɾiɣo aˈθul le ˈkeða fenomeˈnal ˈpeɾo las ˈmaŋɡas le ˈkeðan um ˈpoko ˈlaɾɣas/"
+        ],
+        [
+          "Tu compañero nuevo me cae muy bien, es superdivertido.",
+          "Твій новий колега мені дуже симпатичний, він надзвичайно веселий.",
+          "",
+          "/tu kompaˈɲeɾo ˈnweβo me ˈkae ˈmuj ˈβjen es supeɾðiβeɾˈtiðo/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "«Caer bien» vs «Gustar» щодо людей!",
+        "body": "Про друга, колегу чи сусіда іспанці кажуть <code>Me cae muy bien</code> («він/вона мені симпатичний(а) по-людськи»). Фраза <code>Me gusta Carlos</code> щодо людини майже завжди означає <mark>романтичну закоханість</mark>!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 дієслів непрямого додатка і слів Ов’єдо",
+      "notes": [
+        "Усі дієслова в таблиці працюють із непрямим додатком <code>me / te / le / nos / os / les</code>. Зверніть увагу на звук <code>/θ/</code> у <code>parecer</code> та <code>apetecer</code>.",
+        "У регіоні Астурія (столиця — Ов’єдо) дощі бувають часто, тому <code>el paraguas</code> і <code>el abrigo</code> стають щоденними супутниками!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "regalar",
+              "дарувати",
+              "дієсл.",
+              "/reɣaˈlaɾ/",
+              "Le regalamos una bufanda a Paula."
+            ],
+            [
+              "contar (o → ue)",
+              "розповідати; рахувати",
+              "дієсл.",
+              "/konˈtaɾ/",
+              "Nos contó una historia divertidísima."
+            ],
+            [
+              "enviar",
+              "надсилати",
+              "дієсл.",
+              "/emˈbjaɾ/",
+              "Te envío el correo ahora mismo."
+            ],
+            [
+              "preguntar",
+              "питати, запитувати",
+              "дієсл.",
+              "/pɾeɣunˈtaɾ/",
+              "Pregúntale al camarero, por favor."
+            ],
+            [
+              "prestar",
+              "позичати (комусь)",
+              "дієсл.",
+              "/pɾesˈtaɾ/",
+              "¿Me prestas un bolígrafo?"
+            ],
+            [
+              "apetecer",
+              "хотітися (мати настрій на щось)",
+              "дієсл. (gustar)",
+              "/apeteˈθeɾ/",
+              "Hoy no me apetece salir de casa."
+            ],
+            [
+              "parecer",
+              "здаватися",
+              "дієсл. (gustar)",
+              "/paɾeˈθeɾ/",
+              "¿Qué os parece esta idea?"
+            ],
+            [
+              "interesar",
+              "цікавити",
+              "дієсл. (gustar)",
+              "/inteɾeˈsaɾ/",
+              "Me interesan mucho los idiomas."
+            ],
+            [
+              "importar",
+              "мати значення; заперечувати",
+              "дієсл. (gustar)",
+              "/impoɾˈtaɾ/",
+              "No me importa llegar más tarde."
+            ],
+            [
+              "molestar",
+              "заважати, дратувати",
+              "дієсл. (gustar)",
+              "/molesˈtaɾ/",
+              "¿Te molesta la música alta?"
+            ],
+            [
+              "hacer falta",
+              "бути потрібним, бракувати",
+              "дієсл. вираз",
+              "/aˈθeɾ ˈfalta/",
+              "Me hacen falta unas botas nuevas."
+            ],
+            [
+              "quedar bien / mal",
+              "пасувати / не пасувати (одяг)",
+              "дієсл. вираз",
+              "/keˈðaɾ ˈβjen/",
+              "Este color verde te queda genial."
+            ],
+            [
+              "caer bien / mal",
+              "бути симпатичним / неприємним",
+              "дієсл. вираз",
+              "/kaˈeɾ ˈβjen/",
+              "Tu hermana me cae superbién."
+            ],
+            [
+              "dar igual",
+              "бути все одно / байдуже",
+              "дієсл. вираз",
+              "/ˈdaɾ iˈɣwal/",
+              "¿Carne o pescado? Me da igual."
+            ],
+            [
+              "la sidra",
+              "сидр (знаменитий напій Астурії)",
+              "ім. ж. р.",
+              "/ˈsiðɾa/",
+              "En Oviedo sirven la sidra escanciada."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Увічливе «¿Te importa si…?»",
+        "body": "Коли ви хочете дуже чемно спитати дозволу в Іспанії, вживайте <code>¿Te importa si…?</code> / <code>¿Le importa si…?</code>: <code>¿Te importa si cierro la ventana?</code> — <code>¡No, qué va, no me importa nada!</code> (Ні, що ти, зовсім не заперечую!)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Подарунок на день народження та сидр на вулиці Гаскона в Ов’єдо",
+      "notes": [
+        "Софія і Дієго шукають подарунок для своєї подруги Паули в центрі Ов’єдо й заходять до традиційної сидрерії на вулиці <code>Calle Gascona</code>. Зверніть увагу на подвоєння непрямого додатка (<code>le regalamos a Paula</code>) та майже всю родину дієслів типу <code>gustar</code> у живій розмові!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sofía",
+          "target": "Diego, el sábado es el cumpleaños de Paula. ¿Qué le regalamos a Paula este año?",
+          "translation": "Дієго, у суботу день народження Паули. Що ми подаруємо Паулі цього року?",
+          "note": "Подвоєння непрямого додатка: <code>le regalamos a Paula</code>."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Mira aquel escaparate. ¿Qué te parece ese jersey de lana azul? A Paula le quedan genial los colores oscuros.",
+          "translation": "Подивися на ту вітрину. Як тобі той синій вовняний светр? Паулі надзвичайно пасують темні кольори.",
+          "note": "<code>¿Qué te parece…?</code> + множина <code>le quedan genial los colores</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Es precioso! Además, con la lluvia de Oviedo siempre le hace falta ropa de abrigo. ¿Le preguntamos a su hermana la talla?",
+          "translation": "Він чудовий! До того ж із дощами в Ов’єдо їй завжди потрібен теплий одяг. Запитаємо в її сестри розмір?",
+          "note": "<code>le hace falta</code> + подвоєння <code>Le preguntamos a su hermana</code>."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Buena idea, ahora mismo le envío un mensaje por WhatsApp. Oye, ¿también viene su novio, Mateo?",
+          "translation": "Гарна ідея, просто зараз надішлю їй повідомлення у WhatsApp. Слухай, а її хлопець, Матео, теж прийде?",
+          "note": "<code>le envío</code> (непрямий додаток без повтору)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Sí, claro. A mí Mateo me cae superbién, siempre nos cuenta chistes buenísimos.",
+          "translation": "Так, звісно. Мені Матео дуже симпатичний, він завжди розповідає нам класні жарти.",
+          "note": "<code>me cae superbién</code> (симпатія до людини) + <code>nos cuenta</code>."
+        },
+        {
+          "speaker": "Diego",
+          "target": "A mí también me cae genial. Oye, ya son las ocho: ¿te apetece ir a la calle Gascona a tomar una sidra y algo de queso cabrales?",
+          "translation": "Мені він теж страшенно подобається. Слухай, уже восьма: тобі хочеться піти на вулицю Гаскона випити сидру й перекусити сиром кабралес?",
+          "note": "Іспанське <code>¿te apetece + infinitivo?</code>"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Me apetece muchísimo! ¿Te importa si primero paso un minuto por la librería? Me hacen falta dos cuadernos.",
+          "translation": "Дуже хочеться! Ти не заперечуєш, якщо я спершу на хвилинку забіжу в книгарню? Мені потрібні два зошити.",
+          "note": "<code>¿Te importa si…?</code> + множина <code>Me hacen falta dos cuadernos</code>."
+        },
+        {
+          "speaker": "Diego",
+          "target": "¡No me importa nada! A mí me interesan mucho las librerías del casco antiguo. ¿Prefieres cenar en la terraza o dentro?",
+          "translation": "Зовсім не заперечую! Мене дуже цікавлять книгарні старого міста. Ти віддаєш перевагу вечері на терасі чи всередині?",
+          "note": "Множина <code>me interesan mucho las librerías</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Me da igual, mientras no nos moleste el viento. ¡Vamos!",
+          "translation": "Мені все одно, аби тільки нам не заважав вітер. Ходімо!",
+          "note": "<code>Me da igual</code> + <code>nos moleste</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Вулиця Гаскона і ритуал розливання сидру в Ов’єдо",
+        "body": "Вулицю <code>Calle Gascona</code> в Ов’єдо називають <code>el Bulevar de la Sidra</code>. Офіціанти (<code>escanciadores</code>) наливають натуральний астурійський сидр із пляшки, піднятої високо над головою, у склянку біля стегна, щоб напій наситився киснем. Таку порцію (<code>un culín</code>) заведено випивати одразу!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "me / te / le",
+      "nos / os / les",
+      "regalar / contar",
+      "enviar / preguntar",
+      "parecer",
+      "interesar",
+      "importar",
+      "molestar",
+      "apetecer",
+      "hacer falta",
+      "quedar bien / mal",
+      "caer bien / dar igual"
+    ],
+    "gaps": [
+      {
+        "prompt": "Siempre ___ regalo flores a mi madre por su cumpleaños.",
+        "solution": "le",
+        "accepted": [
+          "le"
+        ],
+        "hint": "Обов’язкове подвоєння непрямого додатка для однієї особи (<code>a mi madre</code>): рід не впливає!",
+        "explanation": "Непрямий додаток в однині для 3-ї особи — завжди <code>le</code> (навіть для жінки)."
+      },
+      {
+        "prompt": "A mis amigos ___ encantan las sidrerías de Oviedo.",
+        "solution": "les",
+        "accepted": [
+          "les"
+        ],
+        "hint": "Непрямий додаток для множини 3-ї особи (<code>a mis amigos</code>).",
+        "explanation": "Для множини (<code>a mis amigos</code>) ставимо займенник непрямого додатка <code>les</code>."
+      },
+      {
+        "prompt": "¿A vosotros qué os ___ este abrigo verde? (parecer)",
+        "solution": "parece",
+        "accepted": [
+          "parece"
+        ],
+        "hint": "Дієслово <code>parecer</code> узгоджується з предметом <code>este abrigo</code> (однина!).",
+        "explanation": "<code>este abrigo</code> — однина, тому <code>parecer</code> стоїть у 3-й ос. одн.: <code>parece</code>."
+      },
+      {
+        "prompt": "Con este frío de Asturias, me ___ tomar un café caliente. (apetecer)",
+        "solution": "apetece",
+        "accepted": [
+          "apetece"
+        ],
+        "hint": "Перед інфінітивом (<code>tomar</code>) дієслова родини <code>gustar</code> завжди стоять у 3-й ос. одн.",
+        "explanation": "З інфінітивом <code>apetecer</code> завжди має форму однини: <code>me apetece tomar</code>."
+      },
+      {
+        "prompt": "Esos vaqueros nuevos te ___ fenomenal. (quedar)",
+        "solution": "quedan",
+        "accepted": [
+          "quedan"
+        ],
+        "hint": "<code>esos vaqueros</code> — множина, тому <code>quedar</code> ставимо в 3-й ос. мн.",
+        "explanation": "Оскільки підмет <code>esos vaqueros</code> у множині, потрібна форма <code>quedan</code>."
+      },
+      {
+        "prompt": "¿No te ___ si abro un poco la ventana? (importar)",
+        "solution": "importa",
+        "accepted": [
+          "importa"
+        ],
+        "hint": "Ввічлива формула «Ти не заперечуєш, якщо…?» — 3-тя ос. одн. від <code>importar</code>.",
+        "explanation": "Стала конструкція дозволу: <code>¿No te importa si…?</code>"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я подарував(ла) Марії книгу на її день народження.",
+        "solution": "Le regalé un libro a María por su cumpleaños.",
+        "accepted": [
+          "Le regalé un libro a María por su cumpleaños.",
+          "A María le regalé un libro por su cumpleaños."
+        ],
+        "hint": "Не забудьте обов’язкове подвоєння <code>Le</code> перед <code>regalé</code>!",
+        "explanation": "Подвоєний непрямий додаток: <code>Le regalé un libro a María por su cumpleaños.</code>"
+      },
+      {
+        "prompt": "Як тобі цей ресторан в Ов’єдо?",
+        "solution": "¿Qué te parece este restaurante en Oviedo?",
+        "accepted": [
+          "¿Qué te parece este restaurante en Oviedo?",
+          "¿Qué te parece este restaurante de Oviedo?"
+        ],
+        "hint": "«Як тобі…?» іспанською = <code>¿Qué te parece…?</code>",
+        "explanation": "Для запитання про враження вживаємо <code>¿Qué te parece + іменник в одн.?</code>"
+      },
+      {
+        "prompt": "Сьогодні ввечері мені хочеться повечеряти тапас.",
+        "solution": "Esta noche me apetece cenar tapas.",
+        "accepted": [
+          "Esta noche me apetece cenar tapas.",
+          "Me apetece cenar tapas esta noche."
+        ],
+        "hint": "«Мені хочеться» (є настрій) = <code>me apetece</code> + інфінітив.",
+        "explanation": "В Іспанії <code>me apetece + infinitivo</code> — найприродніший спосіб сказати «мені хочеться»."
+      },
+      {
+        "prompt": "Твої колеги по роботі мені дуже симпатичні.",
+        "solution": "Tus compañeros de trabajo me caen muy bien.",
+        "accepted": [
+          "Tus compañeros de trabajo me caen muy bien.",
+          "Me caen muy bien tus compañeros de trabajo."
+        ],
+        "hint": "Симпатія до людей = <code>caer bien</code>; множина <code>tus compañeros</code> → <code>caen</code>!",
+        "explanation": "Про неромантичну симпатію до людей кажемо <code>caer bien</code>, у множині — <code>me caen muy bien</code>."
+      },
+      {
+        "prompt": "Мені потрібні чоботи для дощу.",
+        "solution": "Me hacen falta unas botas para la lluvia.",
+        "accepted": [
+          "Me hacen falta unas botas para la lluvia.",
+          "Me hacen falta botas para la lluvia."
+        ],
+        "hint": "«Мені потрібні» (множина <code>unas botas</code>) = <code>Me hacen falta</code>!",
+        "explanation": "<code>hacer falta</code> узгоджується з множиною <code>unas botas</code> → <code>Me hacen falta</code>."
+      },
+      {
+        "prompt": "Підемо в кіно чи в театр? — Мені все одно.",
+        "solution": "¿Vamos al cine o al teatro? — A mí me da igual.",
+        "accepted": [
+          "¿Vamos al cine o al teatro? — A mí me da igual.",
+          "¿Vamos al cine o al teatro? — Me da igual.",
+          "¿Vamos al cine o al teatro? Me da igual."
+        ],
+        "hint": "«Мені все одно / однаково» = <code>(A mí) me da igual</code>.",
+        "explanation": "Ідіома <code>me da igual</code> передає легку згоду або байдужість вибору."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Непрямий додаток (Objeto Indirecto)",
+      "items": [
+        {
+          "term": "me · te · le · nos · os · les",
+          "meaning": "мені · тобі · йому/їй/Вам · нам · вам (vosotros) · їм/Вам"
+        },
+        {
+          "term": "le / les без роду!",
+          "meaning": "le — і для чоловіка, і для жінки; les — для будь-якої множини"
+        },
+        {
+          "term": "Le regalé un libro a María",
+          "meaning": "обов’язкове подвоєння займенника навіть поруч із іменем"
+        },
+        {
+          "term": "dar · decir · contar · regalar",
+          "meaning": "давати · казати · розповідати · дарувати"
+        },
+        {
+          "term": "enviar · preguntar · prestar · escribir",
+          "meaning": "надсилати · питати · позичати · писати"
+        },
+        {
+          "term": "Voy a decirle = Le voy a decir",
+          "meaning": "обидві позиції працюють з інфінітивом і герундієм"
+        }
+      ]
+    },
+    {
+      "title": "Родина дієслів типу GUSTAR (рівень A2)",
+      "items": [
+        {
+          "term": "parecer · interesar",
+          "meaning": "здаватися (¿Qué te parece?) · цікавити (Me interesan…)"
+        },
+        {
+          "term": "importar · molestar",
+          "meaning": "мати значення / заперечувати · заважати / дратувати"
+        },
+        {
+          "term": "apetecer",
+          "meaning": "хотітися, мати настрій (¿Os apetece una sidra?)"
+        },
+        {
+          "term": "hacer falta (hace / hacen falta)",
+          "meaning": "бути потрібним, бракувати"
+        },
+        {
+          "term": "quedar bien / mal",
+          "meaning": "пасувати / сидіти добре чи погано (про одяг)"
+        },
+        {
+          "term": "caer bien / mal · dar igual",
+          "meaning": "бути симпатичним(ою) (про людей) · бути все одно"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть найприродніше іспанське речення для «Учора я надіслав(ла) Кармен повідомлення»:",
+      "options": [
+        "La envié un mensaje a Carmen ayer.",
+        "Envié un mensaje Carmen ayer.",
+        "Le envié un mensaje a Carmen ayer.",
+        "Les envié un mensaje a Carmen ayer."
+      ],
+      "answer": 2,
+      "why": "Непрямий додаток («кому?») не розрізняє роду (<code>le</code> для Кармен) і обов’язково подвоюється поруч з <code>a Carmen</code>."
+    },
+    {
+      "prompt": "Як іспанці найприродніше запитають друзів «Вам хочеться випити сидру?»?",
+      "options": [
+        "¿Os apetece una sidra?",
+        "¿Os quedáis una sidra?",
+        "¿Os cae una sidra?",
+        "¿Os dais igual una sidra?"
+      ],
+      "answer": 0,
+      "why": "<code>apetecer</code> — головне іспанське дієслово для бажання/настрою (<code>¿Os apetece una sidra?</code>)."
+    },
+    {
+      "prompt": "Як сказати «Твої двоюрідні брати мені дуже симпатичні» (по-дружньому, без романтичного підтексту)?",
+      "options": [
+        "Me queda muy bien tus primos.",
+        "Me gustan tus primos.",
+        "Me cae muy bien tus primos.",
+        "Me caen muy bien tus primos."
+      ],
+      "answer": 3,
+      "why": "Для дружньої симпатії до людей використовуємо <code>caer bien</code>, і з множиною <code>tus primos</code> ставимо <code>caen</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Estos zapatos nuevos te ___ muy bien.»",
+      "options": [
+        "queda",
+        "quedan",
+        "caen",
+        "quedas"
+      ],
+      "answer": 1,
+      "why": "Про одяг і взуття кажуть <code>quedar bien</code>, а множина <code>estos zapatos</code> вимагає <code>quedan</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Para la cena me ___ dos sillas más.» (мені потрібні)",
+      "options": [
+        "hacen falta",
+        "hace falta",
+        "hago falta",
+        "hacen faltan"
+      ],
+      "answer": 0,
+      "why": "<code>dos sillas</code> — множина, тому змінюється лише <code>hacer</code>: <code>me hacen falta</code> (слово <code>falta</code> незмінне!)."
+    },
+    {
+      "prompt": "Що означає фраза «A mí me da igual»?",
+      "options": [
+        "Мені це дуже заважає.",
+        "Мені це зовсім не пасує.",
+        "Мені все одно / для мене немає різниці.",
+        "Мені не вистачає часу."
+      ],
+      "answer": 2,
+      "why": "<code>dar igual</code> означає «бути байдужим / не мати різниці» (<code>A mí me da igual</code>)."
+    }
+  ],
+  "mission": {
+    "title": "Подарунок для друга та вечірній план в Ов’єдо",
+    "prompt": "<p>Складіть письмово та прочитайте вголос коротке повідомлення другу (6–8 речень) про вибір подарунка й вечірні плани, залучивши непрямий додаток і родину дієслів типу <code>gustar</code>:</p><ol><li><strong>Подарунок і спілкування (2–3 речення):</strong> використайте подвоєний непрямий додаток (<code>le / les + a…</code>) із дієсловами на кшталт <code>regalar, preguntar, enviar, contar</code>.</li><li><strong>Родина <code>gustar</code> (4–5 речень):</strong> органічно вплетіть щонайменше <strong>5 різних</strong> виразів із набору <code>parecer, apetecer, quedar bien/mal, caer bien/mal, hacer falta, importar, molestar, dar igual</code>, причому принаймні двічі — у множині (наприклад, <code>le quedan</code>, <code>me hacen falta</code>, <code>me caen bien</code>).</li></ol>",
+    "criteria": [
+      "Правильно використано займенники непрямого додатка (me, te, le, nos, os, les) включно з обов’язковим подвоєнням (le … a + ім’я).",
+      "Включено щонайменше 5 різних дієслів родини gustar у правильній 3-й особі однини або множини.",
+      "Чітко розрізнено «quedar bien» (одяг) і «caer bien» (симпатія до людини).",
+      "Жодної плутанини між «la» (прямий додаток) і «le» (непрямий додаток для жінки)."
+    ]
+  }
+}

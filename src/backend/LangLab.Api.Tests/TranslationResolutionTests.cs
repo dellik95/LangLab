@@ -2,16 +2,22 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
-using LangLab.Ai.Application.Translation;
+using LangLab.Translation.Application.Features.Translation;
 using LangLab.Ai.Contracts;
+using LangLab.Translation.Contracts;
 using LangLab.Ai.Domain.Constants;
+using LangLab.Translation.Domain.Constants;
 using LangLab.Ai.Infrastructure.Options;
+using LangLab.Translation.Infrastructure.Options;
 using LangLab.Ai.Infrastructure.Retention;
+using LangLab.Translation.Infrastructure.Retention;
 using LangLab.Content.Infrastructure.Persistence;
-using LangLab.Ai.Infrastructure.Translation;
+using LangLab.Translation.Infrastructure.Translation;
 using LangLab.Identity.Contracts;
 using LangLab.Ai.Domain.Entities;
+using LangLab.Translation.Domain.Entities;
 using LangLab.Ai.Infrastructure.Persistence;
+using LangLab.Translation.Infrastructure.Persistence;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Identity.Domain.Constants;
 using LangLab.Identity.Domain.Entities;
@@ -30,7 +36,7 @@ namespace LangLab.Api.Tests;
 [Trait(TestCategories.Category, TestCategories.Integration)]
 public sealed partial class TranslationResolutionTests(Xunit.Abstractions.ITestOutputHelper output) : IAsyncLifetime
 {
-    private readonly MsSqlContainer sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
+    private readonly MsSqlContainer sql = TestContainers.CreateSqlServer();
     private const string Route = "/api/ai/translations";
     private const string Admin = "/api/admin/ai/translations";
     private const string Password = "OnlyForTest_927!";
@@ -88,6 +94,7 @@ public sealed partial class TranslationResolutionTests(Xunit.Abstractions.ITestO
         await scope.ServiceProvider.GetRequiredService<ContentDbContext>().Database.MigrateAsync();
         var ai = scope.ServiceProvider.GetRequiredService<AiDbContext>();
         await ai.Database.MigrateAsync();
+        await scope.ServiceProvider.GetRequiredService<TranslationDbContext>().Database.MigrateAsync();
         await AiAgentSeeder.SeedAsync(ai);
         var db = scope.ServiceProvider.GetRequiredService<IdentityDbContext>();
         await db.Database.MigrateAsync();
@@ -138,7 +145,7 @@ public sealed partial class TranslationResolutionTests(Xunit.Abstractions.ITestO
         using var second = app.CreateClient();
         using var signedIn = await LoginAsync(app, "student");
         using var scope = app.Services.CreateScope();
-        var db = scope.ServiceProvider.GetRequiredService<AiDbContext>();
+        var db = scope.ServiceProvider.GetRequiredService<TranslationDbContext>();
         var request = new PublicDemoTranslateRequest("good afternoon", "en", "es", "uk");
         using var blocked = await first.PostAsJsonAsync(route, request with { Text = "csam" });
         Assert.Equal(HttpStatusCode.BadRequest, blocked.StatusCode);
@@ -229,9 +236,9 @@ public sealed partial class TranslationResolutionTests(Xunit.Abstractions.ITestO
         Assert.Equal(uk.EntryId, (await TranslateAsync(a, word)).EntryId);
         Assert.Equal(2, cloud.Calls);
         using var scope = second.Services.CreateScope();
-        var db = scope.ServiceProvider.GetRequiredService<AiDbContext>();
+        var db = scope.ServiceProvider.GetRequiredService<TranslationDbContext>();
         var user = (await db.TranslationEntries.AsNoTracking().SingleAsync(x => x.Id == uk.EntryId)).UserId;
-        await new AiDataRetentionHandler(db).DeleteOrAnonymizeUserDataAsync(Guid.NewGuid(), user, DateTimeOffset.UtcNow);
+        await new TranslationDataRetentionHandler(db).DeleteOrAnonymizeUserDataAsync(Guid.NewGuid(), user, DateTimeOffset.UtcNow);
         Assert.False(await db.TranslationEntries.AnyAsync(e => e.UserId == user));
         Assert.False(await db.Set<TranslationAttempt>().AnyAsync(x => x.UserId == user));
         Assert.NotEqual(uk.EntryId, (await TranslateAsync(a, word)).EntryId);
@@ -279,7 +286,7 @@ public sealed partial class TranslationResolutionTests(Xunit.Abstractions.ITestO
         Assert.Equal(HttpStatusCode.ServiceUnavailable, (await admin.PostAsync(Admin + "/providers/Azure/test", null)).StatusCode);
         Assert.Equal(1, cloud.Calls);
         using var scope = app.Services.CreateScope();
-        var db = scope.ServiceProvider.GetRequiredService<AiDbContext>();
+        var db = scope.ServiceProvider.GetRequiredService<TranslationDbContext>();
         var google = await db.Set<TranslationProviderSettings>().SingleAsync(p => p.Name == "Google");
         google.Region = "global";
         await db.SaveChangesAsync();
@@ -289,7 +296,7 @@ public sealed partial class TranslationResolutionTests(Xunit.Abstractions.ITestO
         Assert.Equal(HttpStatusCode.ServiceUnavailable, demo.StatusCode);
         Assert.Equal(1, cloud.Calls);
         Assert.Equal(1, await db.Set<TranslationAttempt>().CountAsync());
-        Assert.False(await db.AiExecutionLogs.AnyAsync());
+        Assert.False(await scope.ServiceProvider.GetRequiredService<AiDbContext>().AiExecutionLogs.AnyAsync());
     }
 
     [Fact]
@@ -327,9 +334,9 @@ public sealed partial class TranslationResolutionTests(Xunit.Abstractions.ITestO
         Assert.All(items.Skip(13), item => Assert.NotNull(item.ErrorCode));
         Assert.Equal(4, cloud.Calls);
         using var scope = app.Services.CreateScope();
-        var db = scope.ServiceProvider.GetRequiredService<AiDbContext>();
+        var db = scope.ServiceProvider.GetRequiredService<TranslationDbContext>();
         Assert.Equal(rows.Take(12).Sum(i => i.Text.Length), await db.Set<TranslationAttempt>().SumAsync(t => t.Characters));
-        Assert.False(await db.AiExecutionLogs.AnyAsync());
+        Assert.False(await scope.ServiceProvider.GetRequiredService<AiDbContext>().AiExecutionLogs.AnyAsync());
     }
 
     [Fact]
@@ -341,7 +348,7 @@ public sealed partial class TranslationResolutionTests(Xunit.Abstractions.ITestO
         using var first = await LoginAsync(a, "admin");
         using var second = await LoginAsync(b, "admin");
         using var scope = a.Services.CreateScope();
-        var db = scope.ServiceProvider.GetRequiredService<AiDbContext>();
+        var db = scope.ServiceProvider.GetRequiredService<TranslationDbContext>();
         var azure = await db.Set<TranslationProviderSettings>().SingleAsync(p => p.Name == "Azure");
         azure.MonthlyCharacterLimit = 3;
         await db.SaveChangesAsync();
@@ -367,7 +374,7 @@ public sealed partial class TranslationResolutionTests(Xunit.Abstractions.ITestO
         var one = new TranslateTextRequest("en", "es", "one", "A1");
         var two = one with { Text = "two" };
         using var scope = first.Services.CreateScope();
-        var db = scope.ServiceProvider.GetRequiredService<AiDbContext>();
+        var db = scope.ServiceProvider.GetRequiredService<TranslationDbContext>();
         var providers = await db.Set<TranslationProviderSettings>().ToListAsync();
         foreach (var provider in providers) provider.Enabled = provider.Name != TranslationProviderNames.Ai;
         await db.SaveChangesAsync();
@@ -403,7 +410,7 @@ public sealed partial class TranslationResolutionTests(Xunit.Abstractions.ITestO
         Assert.Equal("Google", rows[1].Result!.Provider);
         Assert.Equal(rows[0].Result!.EntryId, rows[2].Result!.EntryId);
         using var scope = app.Services.CreateScope();
-        var db = scope.ServiceProvider.GetRequiredService<AiDbContext>();
+        var db = scope.ServiceProvider.GetRequiredService<TranslationDbContext>();
         Assert.Equal(3, (await db.Set<TranslationAttempt>().SingleAsync(x => x.Provider == "Google")).Characters);
         var azure = await db.Set<TranslationProviderSettings>().SingleAsync(x => x.Name == "Azure");
         azure.MonthlyCharacterLimit = 6;
@@ -435,7 +442,7 @@ public sealed partial class TranslationResolutionTests(Xunit.Abstractions.ITestO
         await using var app = CreateApp(live: true);
         using var admin = await LoginAsync(app, "admin");
         using var scope = app.Services.CreateScope();
-        var db = scope.ServiceProvider.GetRequiredService<AiDbContext>();
+        var db = scope.ServiceProvider.GetRequiredService<TranslationDbContext>();
         foreach (var provider in await db.Set<TranslationProviderSettings>().ToListAsync())
             provider.Enabled = provider.Name == name;
         await db.SaveChangesAsync();
@@ -503,7 +510,7 @@ public sealed partial class TranslationResolutionTests(Xunit.Abstractions.ITestO
         using var scope = second.Services.CreateScope();
         var identity = scope.ServiceProvider.GetRequiredService<IdentityDbContext>();
         Assert.True(await identity.AuditEntries.AnyAsync(x => x.Action == LangLab.Identity.Domain.Enums.AuditAction.TranslationAdministration));
-        var messages = await scope.ServiceProvider.GetRequiredService<AiDbContext>().OutboxMessages.AsNoTracking()
+        var messages = await scope.ServiceProvider.GetRequiredService<TranslationDbContext>().OutboxMessages.AsNoTracking()
             .Where(x => x.Type == nameof(TranslationChangeAudit)).ToListAsync();
         Assert.Equal(2, messages.Count); // provider change and edit; stale revision must not publish
         foreach (var message in messages)

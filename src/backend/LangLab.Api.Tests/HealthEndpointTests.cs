@@ -1,6 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
-using LangLab.Api.Constants;
+using LangLab.BuildingBlocks.Presentation.Constants;
 using LangLab.Api.Health;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Xunit;

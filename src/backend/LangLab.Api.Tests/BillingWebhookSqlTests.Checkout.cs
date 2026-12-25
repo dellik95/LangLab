@@ -1,8 +1,10 @@
 using System.Net;
 using System.Net.Http.Json;
 using LangLab.Billing.Application;
-using LangLab.Billing.Application.Checkout;
-using LangLab.Billing.Application.Webhooks;
+using LangLab.Billing.Application.Features.Checkout.CreateCheckoutSession;
+using LangLab.Billing.Application.Features.Checkout.GetBillingStatus;
+using LangLab.Billing.Application.Features.Webhooks.HandlePaymentWebhook;
+using LangLab.Billing.Application.Features.Webhooks.ReconcileStripeEvent;
 using LangLab.Billing.Domain.Constants;
 using LangLab.Billing.Domain.Entities;
 using LangLab.Billing.Domain.Enums;
@@ -142,7 +144,7 @@ public sealed partial class BillingWebhookSqlTests
         await migrator.MigrateAsync();
         await migrator.MigrateAsync(PreviousCheckoutMigration);
         await migrator.MigrateAsync();
-        var handler = new CreateCheckoutSessionCommandHandler(new EfBillingRepository(db), StripeFixture.Gateway(), clock);
+        var handler = new CreateCheckoutSessionCommandHandler(new BillingRepository(db), StripeFixture.Gateway(), clock);
         var result = await handler.HandleAsync(Guid.NewGuid(), "buyer@example.org", "Buyer",
             new CreateCheckoutRequest("pro", "monthly", "DE"), null, "https://app.example.org", "durable");
         Assert.IsType<CheckoutSessionResponseDto>(result.Value);
@@ -154,7 +156,7 @@ public sealed partial class BillingWebhookSqlTests
         IPaymentGateway gateway, BeforeFirstSave? beforeSave = null, string plan = "pro")
     {
         await using var db = database.Open(beforeSave);
-        var handler = new CreateCheckoutSessionCommandHandler(new EfBillingRepository(db), gateway, clock);
+        var handler = new CreateCheckoutSessionCommandHandler(new BillingRepository(db), gateway, clock);
         return await handler.HandleAsync(user, "buyer@example.org", "Buyer", new CreateCheckoutRequest(plan, "monthly", "DE"),
             "127.0.0.0", "https://app.example.org", key);
     }

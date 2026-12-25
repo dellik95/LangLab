@@ -1,8 +1,10 @@
 using LangLab.TestFixtures;
 using System.Text.Json;
 using LangLab.Billing.Application;
-using LangLab.Billing.Application.Payments;
-using LangLab.Billing.Application.Webhooks;
+using LangLab.Billing.Application.Features.Payments;
+using LangLab.Billing.Application.Features.Payments.ConfirmCancellation;
+using LangLab.Billing.Application.Features.Webhooks.HandlePaymentWebhook;
+using LangLab.Billing.Application.Features.Webhooks.ReconcileStripeEvent;
 using LangLab.Billing.Domain.Entities;
 using LangLab.Billing.Domain.Enums;
 using LangLab.Billing.Infrastructure.Gateways;
@@ -12,7 +14,6 @@ using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.BuildingBlocks.Infrastructure.Outbox;
 using LangLab.Identity.Contracts;
-using LangLab.Identity.Contracts.Authorization;
 using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Infrastructure.Persistence;
 using LangLab.Identity.Infrastructure.Security;
@@ -53,7 +54,7 @@ public sealed partial class BillingWebhookSqlTests
         sub.Activate("sub_roll", clock.UtcNow, clock.UtcNow.AddMonths(1), clock.UtcNow);
         billing.Subscriptions.Add(sub);
         var messageId = Guid.NewGuid();
-        var repo = new EfBillingRepository(billing);
+        var repo = new BillingRepository(billing);
         await repo.StagePlanChangeAsync(sub.Id, messageId, clock.UtcNow, default);
         Assert.True(await repo.TrySaveSettlementAsync());
         using var cache = new MemoryCache(new MemoryCacheOptions());
@@ -162,7 +163,7 @@ public sealed partial class BillingWebhookSqlTests
         {
             var sub = await db.Subscriptions.SingleAsync(s => s.UserId == user);
             sub.CancelImmediately(clock.UtcNow);
-            var repo = new EfBillingRepository(db);
+            var repo = new BillingRepository(db);
             await repo.StagePlanChangeAsync(sub.Id, newer, clock.UtcNow, default);
             Assert.True(await repo.TrySaveSettlementAsync());
         }
@@ -275,7 +276,7 @@ public sealed partial class BillingWebhookSqlTests
         var key = Guid.NewGuid().ToString("N");
         await SeedCheckoutAsync(user, key);
         await using var db = database.Open();
-        var repo = new EfBillingRepository(db);
+        var repo = new BillingRepository(db);
         var settlement = new PaymentSettlement(repo, new StoppedDispatcher(), clock);
         var handler = new PaymentWebhookHandler(repo, StripeFixture.Gateway(), clock, settlement);
         var body = JsonSerializer.Serialize(new
@@ -311,7 +312,7 @@ public sealed partial class BillingWebhookSqlTests
         .AddScoped(_ => database.OpenIdentity())
         .AddScoped<IEntitlementChecker, UserEntitlementChecker>()
         .AddScoped<IUserBillingPlanSync, UserBillingPlanSyncService>()
-        .AddScoped<IBillingRepository, EfBillingRepository>()
+        .AddScoped<IBillingRepository, BillingRepository>()
         .AddScoped<IPaymentStore>(sp => sp.GetRequiredService<IBillingRepository>())
         .AddScoped<IBillingPlanDispatcher, BillingPlanDispatcher>()
         .AddScoped<ConfirmCancellationCommandHandler>()

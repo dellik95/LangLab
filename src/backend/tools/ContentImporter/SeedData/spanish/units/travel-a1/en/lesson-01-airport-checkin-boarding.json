@@ -1,0 +1,672 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 55,
+  "objectives": [
+    "Navigate airport check-in in Spain with confidence: checking luggage (<code>facturar la maleta</code>), getting your <code>tarjeta de embarque</code>, and finding your <code>puerta de embarque</code>.",
+    "Use three essential A1 present-tense verbs—<code>tener</code>, <code>necesitar</code>, and <code>querer</code> (including <code>vosotros</code>)—with nouns and infinitives.",
+    "Request a window or aisle seat (<code>ventanilla / pasillo</code>) and answer routine security and passport control questions.",
+    "Understand key airport signs and boarding announcements at Madrid-Barajas."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Three Lifesaver Travel Verbs in Presente: TENER, NECESITAR, QUERER",
+      "notes": [
+        "To handle airport check-in smoothly at CEFR A1, you only need three powerhouse present-tense verbs: <code>tener</code> (to have), <code>necesitar</code> (to need), and <code>querer</code> (to want).",
+        "<code>necesitar</code> is a completely regular <code>-ar</code> verb. In <code>tener</code>, the <code>yo</code> form ends in <code>-go</code> (<code>tengo</code>), and <code>e</code> changes to <code>ie</code> in <code>tú, él/ella/usted, ellos</code> (<code>tienes, tiene, tienen</code>). <code>querer</code> also has the <code>e → ie</code> stem change everywhere EXCEPT <code>nosotros</code> and <code>vosotros</code> (<code>queremos, queréis</code>).",
+        "Use this golden A1 pattern everywhere in the terminal: <code>querer / necesitar + noun</code> (<code>Necesito un asiento de pasillo</code>) or <code>querer / necesitar + infinitive</code> (<code>Quiero facturar esta maleta</code>).",
+        "To speak politely to airport staff, use formal <code>usted</code> (same verb form as <code>él/ella</code>) plus <code>por favor</code>: <code>¿Tiene el pasaporte?</code> — 'Do you have your passport?'"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "TENER (to have)",
+            "NECESITAR (to need)",
+            "QUERER (to want)",
+            "IPA (es-ES)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "tengo",
+              "necesito",
+              "quiero",
+              "/ˈteŋɡo/ · /neθeˈsito/ · /ˈkjeɾo/"
+            ],
+            [
+              "tú",
+              "tienes",
+              "necesitas",
+              "quieres",
+              "/ˈtjenes/ · /neθeˈsitas/ · /ˈkjeɾes/"
+            ],
+            [
+              "él / ella / usted",
+              "tiene",
+              "necesita",
+              "quiere",
+              "/ˈtjene/ · /neθeˈsita/ · /ˈkjeɾe/"
+            ],
+            [
+              "nosotros / nosotras",
+              "tenemos",
+              "necesitamos",
+              "queremos",
+              "/teˈnemos/ · /neθesiˈtamos/ · /keˈɾemos/"
+            ],
+            [
+              "vosotros / vosotras",
+              "tenéis",
+              "necesitáis",
+              "queréis",
+              "/teˈnejs/ · /neθesiˈtajs/ · /keˈɾejs/"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "tienen",
+              "necesitan",
+              "quieren",
+              "/ˈtjenen/ · /neθeˈsitan/ · /ˈkjeɾen/"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Tengo el pasaporte y la tarjeta de embarque en el móvil.",
+          "I have my passport and boarding pass on my mobile phone.",
+          "",
+          "/ˈteŋɡo el pasaˈpoɾte i la taɾˈxeta ðe emˈbaɾke en el ˈmoβil/"
+        ],
+        [
+          "Quiero facturar esta maleta grande, por favor.",
+          "I want to check in this large suitcase, please.",
+          "",
+          "/ˈkjeɾo faktuˈɾaɾ ˈesta maˈleta ˈɡɾande poɾ faˈβoɾ/"
+        ],
+        [
+          "Necesitamos encontrar la puerta de embarque B14.",
+          "We need to find boarding gate B14.",
+          "",
+          "/neθesiˈtamos eŋkonˈtɾaɾ la ˈpweɾta ðe emˈbaɾke be kaˈtoɾθe/"
+        ],
+        [
+          "¿Vosotros tenéis solo equipaje de mano?",
+          "Do you all have only carry-on luggage?",
+          "",
+          "/boˈsotɾos teˈnejs ˈsolo ekiˈpaxe ðe ˈmano/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spain Spanish Keyword: «móvil» for Your Mobile Boarding Pass",
+        "body": "In Spain, a mobile phone is always called <code>el móvil</code> (not <code>el celular</code>). Saying <code>Tengo la tarjeta de embarque en el móvil</code> immediately sounds natural at any Spanish airport."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-hotel-reception.webp",
+        "caption": "At the check-in desk: handing over your passport and confirming your flight in Spanish.",
+        "altText": "Illustration for airport check-in in Madrid"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Step by Step at the Airport: Check-In, Security & Boarding",
+      "notes": [
+        "Every departure at a Spanish airport follows three clear steps: 1) the check-in desk (<code>el mostrador de facturación</code>), where you check your suitcase (<code>facturar</code>) and receive your boarding pass (<code>la tarjeta de embarque</code>); 2) security (<code>el control de seguridad</code>); and 3) your boarding gate (<code>la puerta de embarque</code>).",
+        "At the desk, the agent will often ask: <code>¿Lleva equipaje para facturar?</code> ('Do you have luggage to check?') or <code>¿Prefiere ventanilla o pasillo?</code> ('Do you prefer a window or aisle seat?'). Short polite replies work great: <code>Ventanilla, por favor</code> or <code>Solo tengo equipaje de mano</code>.",
+        "At security, listen for <code>Saque el portátil y los líquidos, por favor</code> ('Take out your laptop and liquids, please'). At passport control, officers typically ask about your visit: <code>¿Turismo o trabajo?</code> ('Tourism or work?').",
+        "To ask for directions or times, rely on two universal A1 frames: <code>¿Dónde está…?</code> ('Where is…?') and <code>¿A qué hora sale el vuelo?</code> ('What time does the flight depart?')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Airport Stage",
+            "Typical Staff Question (ES)",
+            "Your A1 Reply (ES)"
+          ],
+          "rows": [
+            [
+              "Mostrador (check-in)",
+              "¿Su pasaporte, por favor?",
+              "Aquí tiene mi pasaporte."
+            ],
+            [
+              "Equipaje (luggage)",
+              "¿Va a facturar esta maleta?",
+              "Sí, quiero facturar una maleta."
+            ],
+            [
+              "Asiento (seat)",
+              "¿Prefiere ventanilla o pasillo?",
+              "Prefiero asiento de ventanilla, por favor."
+            ],
+            [
+              "Control de seguridad",
+              "¿Lleva líquidos en el equipaje de mano?",
+              "No, solo tengo ropa y un libro."
+            ],
+            [
+              "Puerta de embarque",
+              "¿Dónde está la puerta de embarque?",
+              "Está después del control de seguridad."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, ¿dónde está el mostrador de facturación para el vuelo a Barcelona?",
+          "Excuse me, where is the check-in desk for the flight to Barcelona?",
+          "",
+          "/peɾˈðone | ˈdonde esˈta el mostɾaˈðoɾ ðe faktuɾaˈθjon ˈpaɾa el ˈbwelo a βaɾθeˈlona/"
+        ],
+        [
+          "¿A qué hora empieza el embarque en la puerta C22?",
+          "What time does boarding start at gate C22?",
+          "",
+          "/a ˈke ˈoɾa emˈpjeθa el emˈbaɾke en la ˈpweɾta θe βejntiˈðos/"
+        ],
+        [
+          "Aquí tiene mi tarjeta de embarque y mi pasaporte.",
+          "Here is my boarding pass and my passport.",
+          "",
+          "/aˈki ˈtjene mi taɾˈxeta ðe emˈbaɾke i mi pasaˈpoɾte/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Don't Mix Up «billete» and «tarjeta de embarque»!",
+        "body": "<code>El billete</code> is the ticket you purchase, whereas the document showing your seat and boarding gate is <code>la tarjeta de embarque</code> (boarding pass). Watch noun gender too: <code>el pasaporte</code> is masculine, while <code>la maleta</code> is feminine."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Words for Check-In & Boarding",
+      "notes": [
+        "Learn these 15 core airport words together with their articles—they cover 90% of interactions from terminal entrance to boarding.",
+        "Notice the Spain Spanish interdental <code>/θ/</code> in <code>necesitar</code> (/neθesiˈtaɾ/) and the stressed diphthongs in <code>vuelo</code> and <code>asiento</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el aeropuerto",
+              "airport",
+              "noun (m.)",
+              "/el aeɾoˈpweɾto/",
+              "El aeropuerto de Madrid es muy grande."
+            ],
+            [
+              "el vuelo",
+              "flight",
+              "noun (m.)",
+              "/el ˈbwelo/",
+              "Nuestro vuelo sale a las diez."
+            ],
+            [
+              "la tarjeta de embarque",
+              "boarding pass",
+              "noun (f.)",
+              "/la taɾˈxeta ðe emˈbaɾke/",
+              "Necesito imprimir la tarjeta de embarque."
+            ],
+            [
+              "la puerta de embarque",
+              "boarding gate",
+              "noun (f.)",
+              "/la ˈpweɾta ðe emˈbaɾke/",
+              "La puerta de embarque es la B14."
+            ],
+            [
+              "el pasaporte",
+              "passport",
+              "noun (m.)",
+              "/el pasaˈpoɾte/",
+              "Aquí tiene mi pasaporte."
+            ],
+            [
+              "la maleta",
+              "suitcase",
+              "noun (f.)",
+              "/la maˈleta/",
+              "Tengo una maleta azul."
+            ],
+            [
+              "el equipaje de mano",
+              "carry-on luggage",
+              "noun (m.)",
+              "/el ekiˈpaxe ðe ˈmano/",
+              "Solo llevo equipaje de mano."
+            ],
+            [
+              "facturar",
+              "to check in (luggage)",
+              "verb (-ar)",
+              "/faktuˈɾaɾ/",
+              "Quiero facturar esta maleta."
+            ],
+            [
+              "el mostrador",
+              "check-in desk / counter",
+              "noun (m.)",
+              "/el mostɾaˈðoɾ/",
+              "El mostrador número doce está abierto."
+            ],
+            [
+              "el asiento",
+              "seat",
+              "noun (m.)",
+              "/el aˈsjento/",
+              "Mi asiento es el 14A."
+            ],
+            [
+              "la ventanilla",
+              "window (seat/pane)",
+              "noun (f.)",
+              "/la βentaˈniʎa/",
+              "Quiero un asiento de ventanilla."
+            ],
+            [
+              "el pasillo",
+              "aisle",
+              "noun (m.)",
+              "/el paˈsiʎo/",
+              "Mi amigo prefiere pasillo."
+            ],
+            [
+              "el control de seguridad",
+              "security check",
+              "noun (m.)",
+              "/el konˈtɾol de seɣuɾiˈðað/",
+              "El control de seguridad está a la derecha."
+            ],
+            [
+              "tener",
+              "to have",
+              "verb (-er)",
+              "/teˈneɾ/",
+              "¿Tienes tu pasaporte?"
+            ],
+            [
+              "necesitar",
+              "to need",
+              "verb (-ar)",
+              "/neθesiˈtaɾ/",
+              "Necesito ayuda, por favor."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Why «la ventanilla» Instead of «la ventana»?",
+        "body": "A house window is <code>la ventana</code>, while a smaller window on a plane, train, bus, or ticket booth is always <code>la ventanilla</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Checking In at Madrid-Barajas Airport (Terminal 4)",
+      "notes": [
+        "Olena is flying from Madrid to Seville and approaches the check-in desk (<code>el mostrador</code>). Notice how clear and polite real-world A1 Spanish sounds."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Agente",
+          "target": "¡Buenos días! Bienvenida al aeropuerto de Madrid. ¿A dónde vuela hoy?",
+          "translation": "Good morning! Welcome to Madrid airport. Where are you flying today?",
+          "note": "Polite <code>usted</code> address: <code>¿A dónde vuela?</code>"
+        },
+        {
+          "speaker": "Olena",
+          "target": "Buenos días. Tengo un vuelo a Sevilla a las once y media.",
+          "translation": "Good morning. I have a flight to Seville at eleven thirty.",
+          "note": "<code>Tengo un vuelo a…</code> — 'I have a flight to…'"
+        },
+        {
+          "speaker": "Agente",
+          "target": "Perfecto. ¿Tiene su pasaporte, por favor?",
+          "translation": "Great. Do you have your passport, please?",
+          "note": "<code>¿Tiene…?</code> — polite form of <code>tener</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Sí, aquí tiene mi pasaporte. También necesito mi tarjeta de embarque en papel.",
+          "translation": "Yes, here is my passport. I also need a paper boarding pass.",
+          "note": "<code>Necesito…</code> + noun."
+        },
+        {
+          "speaker": "Agente",
+          "target": "Claro. ¿Quiere facturar esta maleta o lleva solo equipaje de mano?",
+          "translation": "Of course. Would you like to check this suitcase or do you only have carry-on luggage?",
+          "note": "<code>¿Quiere facturar…?</code> — <code>querer + infinitive</code> pattern."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Quiero facturar la maleta grande. La mochila pequeña es mi equipaje de mano.",
+          "translation": "I want to check the large suitcase. The small backpack is my carry-on luggage.",
+          "note": "<code>Quiero facturar…</code> — clear, natural answer."
+        },
+        {
+          "speaker": "Agente",
+          "target": "Muy bien. ¿Prefiere asiento de ventanilla o de pasillo?",
+          "translation": "Very well. Do you prefer a window or aisle seat?",
+          "note": "<code>asiento de ventanilla / de pasillo</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "De ventanilla, por favor. Perdone, ¿dónde está el control de seguridad?",
+          "translation": "Window, please. Excuse me, where is the security check?",
+          "note": "Polite <code>Perdone</code> + <code>¿dónde está…?</code>"
+        },
+        {
+          "speaker": "Agente",
+          "target": "El control de seguridad está al final del mostrador, a la derecha. Aquí tiene su tarjeta de embarque: asiento 12A y puerta de embarque H18. ¡Buen viaje!",
+          "translation": "The security check is at the end of the counters, on the right. Here is your boarding pass: seat 12A and boarding gate H18. Have a good trip!",
+          "note": "<code>¡Buen viaje!</code> — 'Have a good trip!'"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Madrid-Barajas Airport (MAD) & Iconic Terminal 4",
+        "body": "<code>Adolfo Suárez Madrid-Barajas</code> is Spain's main international gateway. Its Terminal 4 (<code>T4</code>) features a famous undulating bamboo ceiling and color-coded gate pillars—from warm yellow to cool blue—designed to help travelers locate their <code>puerta de embarque</code> effortlessly."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el aeropuerto",
+      "el vuelo",
+      "la tarjeta de embarque",
+      "la puerta de embarque",
+      "el pasaporte",
+      "la maleta",
+      "el equipaje de mano",
+      "facturar",
+      "el mostrador",
+      "el asiento",
+      "la ventanilla",
+      "el pasillo"
+    ],
+    "gaps": [
+      {
+        "prompt": "Buenos días, ___ un vuelo a Sevilla a las once. (yo, tener)",
+        "solution": "tengo",
+        "accepted": [
+          "tengo"
+        ],
+        "hint": "The <code>yo</code> form of <code>tener</code> ends in <code>-go</code>.",
+        "explanation": "<code>tener</code> has an irregular first-person singular form: <code>tengo</code>."
+      },
+      {
+        "prompt": "___ facturar esta maleta grande, por favor. (yo, querer)",
+        "solution": "Quiero",
+        "accepted": [
+          "Quiero",
+          "quiero"
+        ],
+        "hint": "In <code>querer</code>, the stem vowel <code>e</code> changes to <code>ie</code> for <code>yo</code>.",
+        "explanation": "Use <code>Quiero + infinitive</code>: <code>Quiero facturar esta maleta</code>."
+      },
+      {
+        "prompt": "Perdone, ___ encontrar la puerta de embarque B14. (nosotros, necesitar)",
+        "solution": "necesitamos",
+        "accepted": [
+          "necesitamos"
+        ],
+        "hint": "<code>necesitar</code> is a regular <code>-ar</code> verb; add <code>-amos</code> for <code>nosotros</code>.",
+        "explanation": "The regular <code>nosotros</code> form is <code>necesitamos</code>."
+      },
+      {
+        "prompt": "¿Vosotros ___ solo equipaje de mano o una maleta grande? (vosotros, tener)",
+        "solution": "tenéis",
+        "accepted": [
+          "tenéis"
+        ],
+        "hint": "There is NO <code>e → ie</code> stem change in <code>vosotros</code>, and it needs an accent on <code>é</code>.",
+        "explanation": "In Spain, the informal plural form is <code>tenéis</code> (with a tilde on <code>é</code>)."
+      },
+      {
+        "prompt": "Prefiero un asiento de ___, no de pasillo. (window seat)",
+        "solution": "ventanilla",
+        "accepted": [
+          "ventanilla"
+        ],
+        "hint": "An airplane window is called <code>ventanilla</code> in Spanish.",
+        "explanation": "Standard seat pair on a plane: <code>asiento de ventanilla</code> (window) vs. <code>asiento de pasillo</code> (aisle)."
+      },
+      {
+        "prompt": "El ___ de seguridad está después del mostrador número diez. (security check)",
+        "solution": "control",
+        "accepted": [
+          "control"
+        ],
+        "hint": "The full phrase is <code>el control de seguridad</code>.",
+        "explanation": "Airport security check in Spanish is <code>el control de seguridad</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I have my passport and my boarding pass.",
+        "solution": "Tengo el pasaporte y la tarjeta de embarque.",
+        "accepted": [
+          "Tengo el pasaporte y la tarjeta de embarque.",
+          "Tengo mi pasaporte y mi tarjeta de embarque."
+        ],
+        "hint": "<code>Tengo</code> + <code>el pasaporte</code> + <code>y la tarjeta de embarque</code>.",
+        "explanation": "Watch noun genders: <code>el pasaporte</code> (m.) and <code>la tarjeta de embarque</code> (f.)."
+      },
+      {
+        "prompt": "I want to check in this suitcase, please.",
+        "solution": "Quiero facturar esta maleta, por favor.",
+        "accepted": [
+          "Quiero facturar esta maleta, por favor.",
+          "Yo quiero facturar esta maleta, por favor."
+        ],
+        "hint": "<code>Quiero</code> + <code>facturar</code> + <code>esta maleta, por favor</code>.",
+        "explanation": "<code>facturar una maleta</code> means to check a suitcase at the check-in desk."
+      },
+      {
+        "prompt": "Where is the boarding gate?",
+        "solution": "¿Dónde está la puerta de embarque?",
+        "accepted": [
+          "¿Dónde está la puerta de embarque?"
+        ],
+        "hint": "<code>¿Dónde está…?</code> + <code>la puerta de embarque</code>.",
+        "explanation": "Always use <code>estar</code> for locations: <code>¿Dónde está…?</code>"
+      },
+      {
+        "prompt": "I need a window seat.",
+        "solution": "Necesito un asiento de ventanilla.",
+        "accepted": [
+          "Necesito un asiento de ventanilla.",
+          "Yo necesito un asiento de ventanilla."
+        ],
+        "hint": "<code>Necesito</code> + <code>un asiento de ventanilla</code>.",
+        "explanation": "<code>necesitar + noun</code>: <code>Necesito un asiento de ventanilla</code>."
+      },
+      {
+        "prompt": "We only have carry-on luggage.",
+        "solution": "Solo tenemos equipaje de mano.",
+        "accepted": [
+          "Solo tenemos equipaje de mano.",
+          "Tenemos solo equipaje de mano.",
+          "Nosotros solo tenemos equipaje de mano."
+        ],
+        "hint": "<code>Solo</code> + <code>tenemos</code> + <code>equipaje de mano</code>.",
+        "explanation": "<code>tenemos</code> is the <code>nosotros</code> form of <code>tener</code>, and <code>equipaje de mano</code> is carry-on luggage."
+      },
+      {
+        "prompt": "Where is the check-in desk?",
+        "solution": "¿Dónde está el mostrador?",
+        "accepted": [
+          "¿Dónde está el mostrador?",
+          "¿Dónde está el mostrador de facturación?"
+        ],
+        "hint": "<code>¿Dónde está</code> + <code>el mostrador</code>?",
+        "explanation": "The check-in desk is <code>el mostrador</code> (or in full, <code>el mostrador de facturación</code>)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Three Core Verbs: tener, necesitar, querer",
+      "items": [
+        {
+          "term": "tengo, tienes, tiene, tenemos, tenéis, tienen",
+          "meaning": "to have (tener)"
+        },
+        {
+          "term": "necesito, necesitas, necesita, necesitamos, necesitáis, necesitan",
+          "meaning": "to need (necesitar)"
+        },
+        {
+          "term": "quiero, quieres, quiere, queremos, queréis, quieren",
+          "meaning": "to want (querer)"
+        },
+        {
+          "term": "Quiero + infinitive",
+          "meaning": "I want to + action (Quiero facturar mi maleta)"
+        },
+        {
+          "term": "Aquí tiene mi pasaporte",
+          "meaning": "Here is my passport (polite, usted)"
+        },
+        {
+          "term": "¿Dónde está…?",
+          "meaning": "Where is…?"
+        }
+      ]
+    },
+    {
+      "title": "Airport From Entrance to Boarding",
+      "items": [
+        {
+          "term": "el aeropuerto · el vuelo",
+          "meaning": "airport · flight"
+        },
+        {
+          "term": "el mostrador · facturar la maleta",
+          "meaning": "check-in desk · to check a suitcase"
+        },
+        {
+          "term": "el equipaje de mano",
+          "meaning": "carry-on luggage"
+        },
+        {
+          "term": "la tarjeta de embarque · la puerta de embarque",
+          "meaning": "boarding pass · boarding gate"
+        },
+        {
+          "term": "asiento de ventanilla / de pasillo",
+          "meaning": "window seat / aisle seat"
+        },
+        {
+          "term": "el control de seguridad",
+          "meaning": "security check"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "How do you say 'boarding pass' in Spanish?",
+      "options": [
+        "el pasaporte",
+        "la tarjeta de embarque",
+        "el mostrador",
+        "la puerta de embarque"
+      ],
+      "answer": 1,
+      "why": "<code>la tarjeta de embarque</code> is the boarding pass, whereas <code>la puerta de embarque</code> is the boarding gate."
+    },
+    {
+      "prompt": "Choose the correct Spain Spanish «vosotros» form of «tener»:",
+      "options": [
+        "tienéis",
+        "tenéis",
+        "teneis",
+        "tienen"
+      ],
+      "answer": 1,
+      "why": "There is no <code>e → ie</code> stem change in <code>vosotros</code>, and the written accent on <code>é</code> is mandatory: <code>tenéis</code>."
+    },
+    {
+      "prompt": "A check-in agent asks: «¿Prefiere ventanilla o pasillo?» What are they asking?",
+      "options": [
+        "Which terminal you are looking for",
+        "Whether you have liquids in your carry-on",
+        "Whether you prefer a window or aisle seat",
+        "Whether you have your passport"
+      ],
+      "answer": 2,
+      "why": "<code>ventanilla</code> means a window seat and <code>pasillo</code> means an aisle seat."
+    },
+    {
+      "prompt": "Fill in the blank: «Nosotros ___ facturar dos maletas grandes.» (to want)",
+      "options": [
+        "quieremos",
+        "queremos",
+        "quieren",
+        "queréis"
+      ],
+      "answer": 1,
+      "why": "In <code>querer</code>, <code>nosotros</code> and <code>vosotros</code> keep the stem vowel <code>e</code> without a diphthong: <code>queremos</code>."
+    },
+    {
+      "prompt": "What does the verb «facturar» mean at an airport?",
+      "options": [
+        "To go through security",
+        "To buy water at a café",
+        "To check luggage at the counter",
+        "To get off the plane"
+      ],
+      "answer": 2,
+      "why": "<code>facturar una maleta</code> is the standard Spanish airport phrase for checking luggage at the desk (<code>el mostrador</code>)."
+    },
+    {
+      "prompt": "Choose the most natural way to ask where the security check is:",
+      "options": [
+        "Perdone, ¿dónde está el control de seguridad?",
+        "Perdone, ¿cuánto cuesta el aeropuerto?",
+        "Perdone, ¿qué eres el control de seguridad?",
+        "Perdone, ¿tengo el pasillo?"
+      ],
+      "answer": 0,
+      "why": "Always use <code>¿Dónde está…?</code> for locations, paired with polite <code>Perdone</code>."
+    }
+  ],
+  "mission": {
+    "title": "Checking In for My Flight in Madrid",
+    "prompt": "<p>Imagine you are at the check-in desk (<code>el mostrador</code>) at Madrid-Barajas Airport. Write a short dialogue with the agent (6–8 lines):</p><ol><li><strong>Greeting & flight:</strong> say hello and state your destination flight (<code>Tengo un vuelo a…</code>).</li><li><strong>Documents & luggage:</strong> hand over your passport (<code>Aquí tiene…</code>) and say whether you are checking a suitcase (<code>Quiero facturar…</code>) or traveling with only <code>equipaje de mano</code>.</li><li><strong>Seat & wayfinding:</strong> request a window or aisle seat (<code>ventanilla / pasillo</code>) and ask where the <code>control de seguridad</code> or <code>puerta de embarque</code> is.</li></ol>",
+    "criteria": [
+      "Correctly conjugates 'tener', 'querer', and 'necesitar' in the present tense.",
+      "Includes at least 5 key lesson terms (vuelo, pasaporte, tarjeta de embarque, maleta, facturar, ventanilla/pasillo, puerta de embarque).",
+      "Maintains polite 'usted' tone (Perdone, por favor, Aquí tiene).",
+      "Correctly asks for a location using '¿Dónde está…?'."
+    ]
+  }
+}

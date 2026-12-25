@@ -12,7 +12,10 @@ import type { HandbookCategorizeData } from './handbook.models';
   host: { class: 'block min-w-0' },
   template: `
     @let cat = data();
-    <div id="handbook-categorize" class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 sm:p-6 shadow-2xs space-y-4 text-left">
+    <div
+      [id]="'handbook-categorize-' + blockIndex()"
+      class="scroll-mt-24 rounded-3xl border border-[var(--color-border)] bg-[var(--color-surface-card)] p-4 sm:p-6 shadow-2xs space-y-4 text-left"
+    >
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border)] pb-3">
         <div class="flex items-center gap-3">
           <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-pastel-sky)] text-[var(--color-info)]">
@@ -29,12 +32,12 @@ import type { HandbookCategorizeData } from './handbook.models';
         </div>
 
         <div class="flex items-center gap-2">
-          @if (checked()) {
-            <ll-badge [tone]="score() === cat.items.length ? 'success' : 'primary'">
-              {{ score() }} / {{ cat.items.length }}
+          @if (isSolved() || checked()) {
+            <ll-badge [tone]="isSolved() || score() === cat.items.length ? 'success' : 'primary'">
+              {{ isSolved() ? cat.items.length : score() }} / {{ cat.items.length }}
             </ll-badge>
           }
-          @if (placedCount() > 0) {
+          @if (placedCount() > 0 || isSolved()) {
             <ll-button size="sm" variant="secondary" (clicked)="reset()">
               <ll-icon name="rotate-ccw" [size]="12" />
               {{ 'lesson.retryQuiz' | t }}
@@ -98,18 +101,18 @@ import type { HandbookCategorizeData } from './handbook.models';
                   type="button"
                   (click)="$event.stopPropagation(); unplace(itemIdx)"
                   class="inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-bold transition-colors cursor-pointer"
-                  [class.border-[var(--color-success)]]="checked() && isRight"
-                  [class.bg-[var(--color-success-soft)]]="checked() && isRight"
-                  [class.text-[var(--color-success)]]="checked() && isRight"
+                  [class.border-[var(--color-success)]]="(checked() || isSolved()) && isRight"
+                  [class.bg-[var(--color-success-soft)]]="(checked() || isSolved()) && isRight"
+                  [class.text-[var(--color-success)]]="(checked() || isSolved()) && isRight"
                   [class.border-[var(--color-danger)]]="checked() && !isRight"
                   [class.bg-[var(--color-danger-soft)]]="checked() && !isRight"
                   [class.text-[var(--color-danger)]]="checked() && !isRight"
-                  [class.border-[var(--color-border)]]="!checked()"
-                  [class.bg-[var(--color-surface-card)]]="!checked()"
-                  [class.text-[var(--color-text-primary)]]="!checked()"
+                  [class.border-[var(--color-border)]]="!checked() && !isSolved()"
+                  [class.bg-[var(--color-surface-card)]]="!checked() && !isSolved()"
+                  [class.text-[var(--color-text-primary)]]="!checked() && !isSolved()"
                 >
                   <span [attr.lang]="targetLanguage()">{{ item.text }}</span>
-                  @if (!checked()) {
+                  @if (!checked() && !isSolved()) {
                     <ll-icon name="x" [size]="11" class="opacity-60" />
                   }
                 </button>
@@ -123,9 +126,9 @@ import type { HandbookCategorizeData } from './handbook.models';
         }
       </div>
 
-      @if (unplacedIndices().length === 0 && cat.items.length > 0 && !checked()) {
+      @if (unplacedIndices().length === 0 && cat.items.length > 0 && !checked() && !isSolved()) {
         <div class="flex justify-end">
-          <ll-button size="sm" variant="primary" (clicked)="checked.set(true)">
+          <ll-button size="sm" variant="primary" (clicked)="check()">
             <ll-icon name="check" [size]="14" />
             {{ 'lesson.checkAnswer' | t }}
           </ll-button>
@@ -136,6 +139,7 @@ import type { HandbookCategorizeData } from './handbook.models';
 })
 export class HandbookCategorizeBlock extends HandbookPart {
   readonly data = input.required<HandbookCategorizeData>();
+  readonly blockIndex = input(0);
   readonly heading = input<string>('');
   readonly customIcon = input<UiIconName | null>(null);
 
@@ -143,20 +147,35 @@ export class HandbookCategorizeBlock extends HandbookPart {
   protected readonly selectedItemIdx = signal<number | null>(null);
   protected readonly checked = signal(false);
 
+  protected readonly isSolved = computed(() =>
+    this.state().categorizeSolved.includes(this.blockIndex()),
+  );
+
+  private readonly effectivePlacements = computed<Readonly<Record<number, number>>>(() => {
+    if (this.isSolved() && Object.keys(this.placements()).length === 0) {
+      const solved: Record<number, number> = {};
+      this.data().items.forEach((item, idx) => {
+        solved[idx] = item.categoryIndex;
+      });
+      return solved;
+    }
+    return this.placements();
+  });
+
   protected readonly unplacedIndices = computed(() => {
-    const map = this.placements();
+    const map = this.effectivePlacements();
     return this.data().items.map((_, i) => i).filter((i) => map[i] === undefined);
   });
 
-  protected readonly placedCount = computed(() => Object.keys(this.placements()).length);
+  protected readonly placedCount = computed(() => Object.keys(this.effectivePlacements()).length);
 
   protected readonly score = computed(() => {
-    const map = this.placements();
+    const map = this.effectivePlacements();
     return this.data().items.filter((item, idx) => map[idx] === item.categoryIndex).length;
   });
 
   protected itemsInBucket(bucketIdx: number): readonly number[] {
-    const map = this.placements();
+    const map = this.effectivePlacements();
     return this.data().items.map((_, i) => i).filter((i) => map[i] === bucketIdx);
   }
 
@@ -181,9 +200,36 @@ export class HandbookCategorizeBlock extends HandbookPart {
     });
   }
 
+  protected check(): void {
+    this.checked.set(true);
+    const items = this.data().items;
+    if (items.length > 0 && this.score() === items.length) {
+      const idx = this.blockIndex();
+      this.updateState(
+        (prev) => ({
+          ...prev,
+          categorizeSolved: prev.categorizeSolved.includes(idx)
+            ? prev.categorizeSolved
+            : [...prev.categorizeSolved, idx],
+        }),
+        `handbook-categorize-${idx}`,
+      );
+    }
+  }
+
   protected reset(): void {
     this.placements.set({});
     this.selectedItemIdx.set(null);
     this.checked.set(false);
+    const idx = this.blockIndex();
+    if (this.isSolved()) {
+      this.updateState(
+        (prev) => ({
+          ...prev,
+          categorizeSolved: prev.categorizeSolved.filter((i) => i !== idx),
+        }),
+        `handbook-categorize-${idx}`,
+      );
+    }
   }
 }

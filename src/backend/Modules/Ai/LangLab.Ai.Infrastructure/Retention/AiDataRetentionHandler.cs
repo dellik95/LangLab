@@ -28,27 +28,14 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
         CancellationToken cancellationToken = default)
     {
         var batchSize = Math.Clamp(policy.BatchSize, 50, 2000);
-        var deleted = await GenerationWork.PurgeExpiredAsync(dbContext, nowUtc, batchSize, cancellationToken);
-        var translationCutoff = nowUtc.AddDays(-Math.Max(1, policy.AiTranslationHistoryDays));
+        var deleted = 0;
+        var historyCutoff = nowUtc.AddDays(-Math.Max(1, policy.AiTranslationHistoryDays));
         var reservationCutoff = nowUtc - AiLimits.ReservationRetention;
-        await new EfAiRepository(dbContext).ReleaseExpiredAsync(nowUtc, null, batchSize, cancellationToken);
-
-        // 1. Purge translation history older than 180 days (#117)
-        var oldTranslations = await dbContext.TranslationEntries
-            .Where(t => t.IdentityKey == null && t.CreatedAtUtc < translationCutoff)
-            .OrderBy(t => t.CreatedAtUtc)
-            .Take(batchSize)
-            .ToListAsync(cancellationToken);
-
-        if (oldTranslations.Count > 0)
-        {
-            dbContext.TranslationEntries.RemoveRange(oldTranslations);
-            deleted += oldTranslations.Count;
-        }
+        await new AiRepository(dbContext).ReleaseExpiredAsync(nowUtc, null, batchSize, cancellationToken);
 
         // 1b. Purge AI Tutor conversations & exercise generation jobs older than retention window (#40, #117)
         var oldConversations = await dbContext.AiConversations
-            .Where(c => c.UpdatedAtUtc < translationCutoff)
+            .Where(c => c.UpdatedAtUtc < historyCutoff)
             .OrderBy(c => c.UpdatedAtUtc)
             .Take(batchSize)
             .ToListAsync(cancellationToken);
@@ -60,7 +47,7 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
         }
 
         var oldJobs = await dbContext.GenerationJobs
-            .Where(j => j.Status != GenerationJobStatus.Pending && j.CreatedAtUtc < translationCutoff)
+            .Where(j => j.Status != GenerationJobStatus.Pending && j.CreatedAtUtc < historyCutoff)
             .OrderBy(j => j.CreatedAtUtc)
             .Take(batchSize)
             .ToListAsync(cancellationToken);
@@ -72,7 +59,7 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
         }
 
         var oldRoleplays = await dbContext.RoleplaySessions
-            .Where(r => r.UpdatedAtUtc < translationCutoff)
+            .Where(r => r.UpdatedAtUtc < historyCutoff)
             .OrderBy(r => r.UpdatedAtUtc)
             .Take(batchSize)
             .ToListAsync(cancellationToken);
@@ -84,7 +71,7 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
         }
 
         var oldReviews = await dbContext.WritingReviews
-            .Where(w => w.CreatedAtUtc < translationCutoff)
+            .Where(w => w.CreatedAtUtc < historyCutoff)
             .OrderBy(w => w.CreatedAtUtc)
             .Take(batchSize)
             .ToListAsync(cancellationToken);
@@ -136,26 +123,6 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
         Guid userId,
         CancellationToken cancellationToken = default)
     {
-        var translations = await dbContext.TranslationEntries
-            .AsNoTracking()
-            .Where(t => t.UserId == userId)
-            .OrderByDescending(t => t.CreatedAtUtc)
-            .Select(t => new
-            {
-                t.Id,
-                t.SourceLanguage,
-                t.TargetLanguage,
-                t.LevelCode,
-                t.SourceText,
-                t.TranslatedText,
-                t.Context,
-                t.ExplanationJson,
-                t.Provider,
-                t.UpdatedAtUtc,
-                t.CreatedAtUtc
-            })
-            .ToListAsync(cancellationToken);
-
         var quotas = await dbContext.AiQuotas
             .AsNoTracking()
             .Where(q => q.UserId == userId)
@@ -184,7 +151,6 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
 
         return new UserDataExportSection(ModuleName, new
         {
-            translations,
             quotas,
             safetyReports = reports,
             workflows = await dbContext.AgentWorkflowRuns.AsNoTracking().Where(x => x.UserId == userId)
@@ -212,9 +178,6 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
         dbContext.AgentWorkflowRuns.RemoveRange(workflows);
         deleted += workflows.Count;
 
-        var translations = await dbContext.TranslationEntries.Where(t => t.UserId == userId).ToListAsync(cancellationToken);
-        if (translations.Count > 0) { dbContext.TranslationEntries.RemoveRange(translations); deleted += translations.Count; }
-
         var conversations = await dbContext.AiConversations.Where(c => c.OwnerId == userId).ToListAsync(cancellationToken);
         if (conversations.Count > 0) { dbContext.AiConversations.RemoveRange(conversations); deleted += conversations.Count; }
 
@@ -241,10 +204,6 @@ public sealed class AiDataRetentionHandler(AiDbContext dbContext) : IDataRetenti
 
         var reports = await dbContext.AiSafetyReports.Where(r => r.UserId == userId).ToListAsync(cancellationToken);
         if (reports.Count > 0) { dbContext.AiSafetyReports.RemoveRange(reports); deleted += reports.Count; }
-
-        var attempts = await dbContext.Set<TranslationAttempt>().Where(x => x.UserId == userId).ToListAsync(cancellationToken);
-        foreach (var attempt in attempts) attempt.UserId = null;
-        anonymized += attempts.Count;
 
         // Anonymize execution cost logs while retaining aggregate model/cost accounting (GDPR-compliant)
         var logs = await dbContext.AiExecutionLogs.Where(l => l.UserId == userId).ToListAsync(cancellationToken);

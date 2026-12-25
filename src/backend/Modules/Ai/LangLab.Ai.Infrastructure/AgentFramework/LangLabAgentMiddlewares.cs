@@ -1,6 +1,7 @@
+using LangLab.Ai.Contracts;
 using System.Diagnostics;
-using LangLab.Ai.Application.Abstractions;
-using LangLab.Ai.Application.Safety;
+using LangLab.Ai.Application.Common.Abstractions;
+using LangLab.Ai.Application.Features.Safety;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Logging;

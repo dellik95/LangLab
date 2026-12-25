@@ -1,0 +1,659 @@
+{
+  "place": "Cádiz, España",
+  "heroImage": "/images/cities/cadiz.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 60,
+  "objectives": [
+    "Безпомилково обирати між <code>Pretérito Perfecto</code> та <code>Pretérito Indefinido</code> за іспанською нормою (відкритий vs закритий проміжок часу).",
+    "Упевнено поєднувати часові маркери відкритого періоду (<code>hoy, esta mañana, este verano, últimamente</code>) із <code>Perfecto</code> та маркери завершеного минулого (<code>ayer, anoche, el verano pasado, en 2023</code>) з <code>Indefinido</code>.",
+    "Оживляти розповіді 10 природними конекторами зв’язності й емоції (<code>primero, luego, después, entonces, de repente, mientras tanto, al final, al día siguiente, por suerte, menos mal</code>).",
+    "Розповідати про пригоди вчорашнього дня та враження сьогоднішнього ранку на прикладі сонячного Кадіса."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Pretérito Perfecto проти Pretérito Indefinido в Іспанії",
+      "notes": [
+        "У континентальній Іспанії вибір між <code>Pretérito Perfecto</code> (<code>he ido</code>) та <code>Pretérito Indefinido</code> (<code>fui</code>) підпорядковується чіткому правилу <mark>часової рамки</mark>. Запитайте себе: <strong>чи триває ще названий період часу просто зараз?</strong>",
+        "Якщо часова рамка <mark>ЩЕ ВІДКРИТА</mark> (сьогодні, цього ранку, цього тижня, цього літа, цього року, або «за все моє життя дотепер» — <code>ya, todavía no, alguna vez, nunca, últimamente</code>), в Іспанії вживають <code>Pretérito Perfecto</code>: <code>Esta mañana he ido a la playa</code>, <code>Este verano hemos visitado Cádiz</code>.",
+        "Якщо часова рамка <mark>ВЖЕ ЗАКРИТА</mark> і відокремлена від теперішнього моменту (<code>ayer, anoche, anteayer, el martes pasado, la semana pasada, el verano pasado, en 2022, hace tres días</code>), завжди потрібен <code>Pretérito Indefinido</code>: <code>Ayer fui al mercado</code>, <code>El verano pasado visitamos Cádiz</code>.",
+        "Цікавий іспанський нюанс: навіть о дев’ятій вечора іспанець скаже <code>Esta mañana he desayunado tostadas</code> (через <code>Perfecto</code>), тому що «сьогоднішній день» іще не закінчився!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Критерій",
+            "Pretérito Perfecto (відкритий час)",
+            "Pretérito Indefinido (закритий час)"
+          ],
+          "rows": [
+            [
+              "Сьогодні vs Учора",
+              "hoy, esta mañana, esta tarde → Hoy he trabajado mucho.",
+              "ayer, anoche, ayer por la mañana → Ayer trabajé mucho."
+            ],
+            [
+              "Цей період vs Минулий",
+              "esta semana, este mes, este verano → Este verano hemos ido a Cádiz.",
+              "la semana pasada, el mes pasado, el verano pasado → El verano pasado fuimos a Cádiz."
+            ],
+            [
+              "Досвід життя vs Конкретна дата",
+              "alguna vez, nunca, ya, todavía no → ¿Habéis probado el pescaíto frito?",
+              "en 2021, el 10 de julio, hace dos días → Lo probamos hace dos días."
+            ],
+            [
+              "Нещодавно vs Конкретний момент",
+              "últimamente, hace un rato → Últimamente he dormido mejor.",
+              "el otro día, aquel día → El otro día dormí fatal."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Esta mañana he ido al Mercado Central, pero ayer fui a la playa de La Caleta.",
+          "Сьогодні вранці я ходив(ла) на Центральний ринок, а вчора ходив(ла) на пляж Ла-Калета.",
+          "",
+          "/ˈesta maˈɲana ˈe ˈiðo al meɾˈkaðo θenˈtɾal ˈpeɾo aˈʝeɾ ˈfwi a la ˈplaʝa ðe la kaˈleta/"
+        ],
+        [
+          "Este año hemos viajado dos veces; el año pasado solo viajamos una vez.",
+          "Цього року ми подорожували двічі; минулого року ми подорожували лише один раз.",
+          "",
+          "/ˈeste ˈaɲo ˈemos bjaˈxaðo ðos ˈβeθes el ˈaɲo paˈsaðo ˈsolo βjaˈxamos ˈuna ˈβeθ/"
+        ],
+        [
+          "¿Todavía no habéis visto el atardecer en Cádiz? Yo lo vi anoche y fue mágico.",
+          "Ви (друзі) ще не бачили заходу сонця в Кадісі? Я бачив(ла) його вчора ввечері, і це було чарівно.",
+          "",
+          "/toðaˈβia no aˈβejs ˈβisto el ataɾðeˈθeɾ en ˈkaðið ˈʝo lo ˈβi aˈnotʃe i ˈfwe ˈmaxiko/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Іспанія проти Латинської Америки",
+        "body": "Чітке розрізнення <code>esta mañana he ido</code> vs <code>ayer fui</code> — візитівка саме континентальної Іспанії (окрім частини Галісії, Астурії та Канарських островів). У більшості країн Латинської Америки <code>Indefinido</code> вживають навіть для «сьогодні вранці» (<code>Esta mañana fui</code>)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-latin-plaza-chat.webp",
+        "caption": "Сонячний Кадіс: вибір між Perfecto та Indefinido і конектори живої розповіді.",
+        "altText": "Друзі розповідають історії на площі в Іспанії"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Конектори живої розповіді: ритм, повороти сюжету й емоції",
+      "notes": [
+        "Щоб ваша історія не звучала як сухий список коротких фраз («Я пішов. Я побачив. Я купив.»), іспанці щедро вживають <mark>дискурсивні конектори</mark>, які задають темп і показують емоцію мовця.",
+        "Для послідовності подій працює базова трійка: <code>primero</code> (спочатку), <code>luego / después</code> (потім / опісля), <code>entonces</code> (тоді, і ось тоді) та <code>al final</code> (зрештою, наприкінці). Коли події переносяться на наступний день, кажіть <code>al día siguiente</code> (наступного дня — зверніть увагу на <code>al</code>!).",
+        "Для драматизму й паралельних сюжетних ліній використовуйте <code>de repente</code> (раптом — зазвичай запускає <code>Indefinido</code>) та <code>mientras tanto</code> (тим часом — часто супроводжує <code>Imperfecto</code>).",
+        "Живого іспанського колориту додають конектори полегшення: <code>por suerte</code> (на щастя) і розмовний хіт усієї Іспанії <code>menos mal (que…)</code> («слава богу / добре хоч…»): <code>Perdimos el autobús, pero menos mal que salió otro en diez minutos</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Функція в історії",
+            "Конектор (ES)",
+            "Переклад (UK)",
+            "Приклад у фразі"
+          ],
+          "rows": [
+            [
+              "Початок",
+              "primero",
+              "спочатку",
+              "Primero tomamos un café en el puerto."
+            ],
+            [
+              "Наступний крок",
+              "luego / después",
+              "потім, опісля",
+              "Luego paseamos por el casco antiguo."
+            ],
+            [
+              "Наслідок / перехід",
+              "entonces",
+              "тоді, і от тоді",
+              "Empezó a llover; entonces entramos en un bar."
+            ],
+            [
+              "Раптовий поворот",
+              "de repente",
+              "раптом",
+              "De repente sonó música de guitarra."
+            ],
+            [
+              "Паралельна дія",
+              "mientras tanto",
+              "тим часом",
+              "Mientras tanto, mis amigos compraban entradas."
+            ],
+            [
+              "Стрибок у часі",
+              "al día siguiente",
+              "наступного дня",
+              "Al día siguiente fuimos en barco."
+            ],
+            [
+              "Фінал історії",
+              "al final",
+              "зрештою, у підсумку",
+              "Al final encontramos un sitio estupendo."
+            ],
+            [
+              "Полегшення",
+              "por suerte / menos mal (que)",
+              "на щастя / добре хоч",
+              "Por suerte llegamos a tiempo. ¡Menos mal!"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Primero perdimos el tren, pero por suerte pudimos coger el siguiente media hora después.",
+          "Спочатку ми запізнилися на потяг, але, на щастя, змогли сісти на наступний через пів години.",
+          "",
+          "/pɾiˈmeɾo peɾˈðimos el ˈtɾen ˈpeɾo poɾ ˈsweɾte puˈðimos koˈxeɾ el siˈɣjente ˈmeðja ˈoɾa ðesˈpwes/"
+        ],
+        [
+          "Se me olvidó el paraguas en casa; ¡menos mal que paró de llover enseguida!",
+          "Я забув(ла) парасолю вдома; добре хоч дощ одразу припинився!",
+          "",
+          "/se me olβiˈðo el paˈɾaɣwas en ˈkasa ˈmenos ˈmal ke paˈɾo ðe ʎoˈβeɾ enseˈɣiða/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«Al final» проти «finalmente»",
+        "body": "У живій розмовній іспанській <code>al final</code> звучить значно природніше за книжне <code>finalmente</code>. А вигук <code>¡Menos mal!</code> може стояти й сам по собі як реакція «Слава богу! / От і добре!»."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 маркерів часу, конекторів і слів Кадіса",
+      "notes": [
+        "Вивчіть 15 високочастотних маркерів часу, конекторів розповіді та колоритних слів для історій про подорожі й відпочинок на узбережжі Іспанії.",
+        "Зверніть увагу на звук <code>/θ/</code> у <code>hace</code>, <code>atardecer</code> і фінальному <code>-z</code> слова <code>Cádiz</code> (у стандартній вимові <code>/ˈkaðið/</code> або <code>/ˈkaðiθ/</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "esta mañana",
+              "сьогодні вранці (тригер Perfecto)",
+              "присл. вираз",
+              "/ˈesta maˈɲana/",
+              "Esta mañana he desayunado churros."
+            ],
+            [
+              "el verano pasado",
+              "минулого літа (тригер Indefinido)",
+              "присл. вираз",
+              "/el βeˈɾano paˈsaðo/",
+              "El verano pasado estuvimos en Cádiz."
+            ],
+            [
+              "últimamente",
+              "останнім часом (тригер Perfecto)",
+              "присл.",
+              "/ultimaˈmente/",
+              "Últimamente he leído muchas novelas."
+            ],
+            [
+              "hace (+ час)",
+              "… тому (тригер Indefinido)",
+              "вираз",
+              "/ˈaθe/",
+              "Llegamos a Cádiz hace tres días."
+            ],
+            [
+              "primero",
+              "спочатку",
+              "присл.",
+              "/pɾiˈmeɾo/",
+              "Primero dejamos las maletas en el hotel."
+            ],
+            [
+              "luego / después",
+              "потім, опісля",
+              "присл.",
+              "/ˈlweɣo/ · /desˈpwes/",
+              "Después fuimos a cenar al centro."
+            ],
+            [
+              "entonces",
+              "тоді, і от тоді",
+              "присл.",
+              "/enˈtonθes/",
+              "No había mesas; entonces cambiamos de bar."
+            ],
+            [
+              "mientras tanto",
+              "тим часом",
+              "присл. вираз",
+              "/ˈmjentɾas ˈtanto/",
+              "Yo pedía el café; mientras tanto, él llamaba."
+            ],
+            [
+              "al día siguiente",
+              "наступного дня",
+              "присл. вираз",
+              "/al ˈdia siˈɣjente/",
+              "Al día siguiente salió el sol."
+            ],
+            [
+              "al final",
+              "зрештою, наприкінці",
+              "присл. вираз",
+              "/al fiˈnal/",
+              "Al final todo salió fenomenal."
+            ],
+            [
+              "por suerte",
+              "на щастя",
+              "присл. вираз",
+              "/poɾ ˈsweɾte/",
+              "Por suerte encontré mis llaves."
+            ],
+            [
+              "menos mal (que)",
+              "добре хоч, слава богу",
+              "вираз",
+              "/ˈmenos ˈmal/",
+              "¡Menos mal que reservamos mesa!"
+            ],
+            [
+              "perder el tren / el autobús",
+              "запізнитися на потяг / автобус",
+              "дієсл. вираз",
+              "/peɾˈðeɾ el ˈtɾen/",
+              "Ayer perdí el tren por dos minutos."
+            ],
+            [
+              "el atardecer",
+              "захід сонця",
+              "ім. ч. р.",
+              "/ataɾðeˈθeɾ/",
+              "El atardecer en La Caleta es famoso."
+            ],
+            [
+              "el pescaíto frito",
+              "смажена дрібна рибка (андалузька страва)",
+              "ім. ч. р.",
+              "/peskaˈito ˈfɾito/",
+              "Hemos pedido una ración de pescaíto frito."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "«Hace dos días» завжди тягне Indefinido!",
+        "body": "Коли ви називаєте конкретну дистанцію в минулому (<code>hace dos días</code>, <code>hace un mes</code>, <code>hace cinco años</code>), в Іспанії ставимо <code>Indefinido</code>: <code>Vine hace tres días</code>. Лише зовсім свіже <code>hace un momento / hace cinco minutos</code> часто вживають із <code>Perfecto</code> (<code>Ha llamado hace cinco minutos</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Тапас після пляжу Ла-Калета в Кадісі",
+      "notes": [
+        "Лусія та Андрес зустрілися ввечері біля Центрального ринку в Кадісі. Зверніть увагу, як природно вони перемикаються між <code>Pretérito Perfecto</code> (сьогоднішні події: <code>esta mañana he ido</code>, <code>hemos probado</code>) та <code>Pretérito Indefinido</code> (вчорашня пригода: <code>ayer perdí</code>, <code>fui</code>), склеюючи історію живими конекторами."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Lucía",
+          "target": "¡Hola, Andrés! ¿Qué tal el día? ¿Habéis ido hoy a la playa de La Caleta?",
+          "translation": "Привіт, Андресе! Як день? Ви (друзі) ходили сьогодні на пляж Ла-Калета?",
+          "note": "<code>hoy</code> = відкритий день → <code>Perfecto</code> (<code>habéis ido</code>)."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "¡Sí! Esta mañana he ido muy temprano con mi hermana y hemos nadado casi una hora. Luego hemos desayunado churros cerca del mercado.",
+          "translation": "Так! Сьогодні вранці я пішов дуже рано із сестрою, і ми плавали майже годину. Потім ми поснідали чурос біля ринку.",
+          "note": "<code>Esta mañana</code> → <code>he ido</code>, <code>hemos nadado</code>, <code>hemos desayunado</code> + конектор <code>luego</code>."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "¡Qué planazo! Yo todavía no he ido a La Caleta esta semana, pero ayer viví una pequeña aventura en el centro.",
+          "translation": "Який крутий план! Я ще не ходила на Ла-Калету цього тижня, зате вчора пережила маленьку пригоду в центрі.",
+          "note": "Контраст в одному реченні: <code>todavía no he ido esta semana</code> (<code>Perfecto</code>) vs <code>ayer viví</code> (<code>Indefinido</code>)."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "¿Qué pasó ayer? ¡Cuéntame!",
+          "translation": "Що сталося вчора? Розкажи!",
+          "note": "<code>ayer</code> → <code>Indefinido</code> (<code>pasó</code>)."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Primero visité la Torre Tavira para ver la ciudad desde arriba. Después bajé a una tienda de recuerdos y, de repente, me di cuenta de que no tenía el móvil en el bolso.",
+          "translation": "Спочатку я відвідала вежу Тавіра, щоб подивитися на місто згори. Потім спустилася до сувенірної крамниці й раптом усвідомила, що в сумці немає телефона.",
+          "note": "Конектори сюжету: <code>Primero</code> → <code>Después</code> → <code>de repente</code>."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "¡Ostras! ¿Y qué hiciste entonces?",
+          "translation": "Ого! І що ж ти тоді зробила?",
+          "note": "Іспанський вигук здивування <code>¡Ostras!</code> + <code>entonces</code>."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Volví corriendo a la torre. Mientras tanto, el chico de la recepción buscaba a la dueña del teléfono. Por suerte lo había dejado junto a la taquilla y me lo devolvió enseguida.",
+          "translation": "Я побігла назад до вежі. Тим часом хлопець на рецепції шукав власницю телефона. На щастя, я залишила його біля каси, і він одразу мені його повернув.",
+          "note": "<code>Mientras tanto</code> (паралельна дія) + <code>Por suerte</code> (на щастя)."
+        },
+        {
+          "speaker": "Andrés",
+          "target": "¡Menos mal! Qué susto, ¿no? Bueno, al final todo salió bien. ¿Has probado ya el pescaíto frito hoy?",
+          "translation": "Слава богу! От переляк, правда? Ну, зрештою все минулося добре. Ти вже куштувала сьогодні смажену рибку?",
+          "note": "<code>¡Menos mal!</code> + <code>al final</code> + повернення в <code>Perfecto</code> з маркером <code>hoy</code>."
+        },
+        {
+          "speaker": "Lucía",
+          "target": "Todavía no, así que vamos ahora mismo al bar de la esquina. ¡Y al día siguiente de cada susto hay que celebrarlo!",
+          "translation": "Ще ні, тож ходімо просто зараз до бару на розі. А наступного дня після кожного переляку це треба відсвяткувати!",
+          "note": "<code>Todavía no</code> + <code>al día siguiente</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Кадіс — найдавніше місто Західної Європи",
+        "body": "Кадіс (<code>La Tacita de Plata</code> — «Срібна чашечка») заснували фінікійці понад 3000 років тому. З вежі <code>Torre Tavira</code> видно всі білі тераси старого міста, а на пляж <code>La Caleta</code> жителі щовечора приходять проводжати захід сонця оплесками."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "esta mañana",
+      "este verano",
+      "el verano pasado",
+      "ayer / anoche",
+      "últimamente",
+      "primero",
+      "luego / después",
+      "entonces",
+      "de repente",
+      "mientras tanto",
+      "al día siguiente",
+      "por suerte / menos mal"
+    ],
+    "gaps": [
+      {
+        "prompt": "Esta mañana yo ___ al Mercado Central de Cádiz. (ir)",
+        "solution": "he ido",
+        "accepted": [
+          "he ido"
+        ],
+        "hint": "<code>Esta mañana</code> належить до сьогоднішнього відкритого дня → в Іспанії це <code>Pretérito Perfecto</code>.",
+        "explanation": "З маркером відкритого часу <code>esta mañana</code> в Іспанії ставимо <code>Perfecto</code>: <code>he ido</code>."
+      },
+      {
+        "prompt": "El verano pasado nosotros ___ tres semanas en Andalucía. (pasar)",
+        "solution": "pasamos",
+        "accepted": [
+          "pasamos"
+        ],
+        "hint": "<code>El verano pasado</code> — закритий період у минулому → <code>Pretérito Indefinido</code>.",
+        "explanation": "Закритий період (<code>el verano pasado</code>) вимагає <code>Indefinido</code>: <code>pasamos</code>."
+      },
+      {
+        "prompt": "¿Vosotros ___ ya la playa de La Caleta este año? (visitar)",
+        "solution": "habéis visitado",
+        "accepted": [
+          "habéis visitado"
+        ],
+        "hint": "<code>ya</code> та <code>este año</code> вимагають <code>Perfecto</code> у формі <code>vosotros</code> (не забудьте тильду!).",
+        "explanation": "Форма <code>vosotros</code> у <code>Pretérito Perfecto</code>: <code>habéis visitado</code>."
+      },
+      {
+        "prompt": "Ayer por la noche ___ un atardecer increíble en el malecón. (ver, yo)",
+        "solution": "vi",
+        "accepted": [
+          "vi"
+        ],
+        "hint": "<code>Ayer por la noche</code> → <code>Indefinido</code> від <code>ver</code> (односкладове слово без тильди!).",
+        "explanation": "<code>ver</code> у 1-й ос. одн. <code>Indefinido</code> — <code>vi</code> (без наголосу)."
+      },
+      {
+        "prompt": "Perdimos el autobús, pero ___ llegó un taxi enseguida. (на щастя)",
+        "solution": "por suerte",
+        "accepted": [
+          "por suerte"
+        ],
+        "hint": "Двослівний конектор, що означає «на щастя».",
+        "explanation": "«На щастя» іспанською — <code>por suerte</code>."
+      },
+      {
+        "prompt": "Primero desayunamos en el puerto y ___ subimos a la Torre Tavira. (потім)",
+        "solution": "luego",
+        "accepted": [
+          "luego",
+          "después"
+        ],
+        "hint": "Конектор наступного кроку в історії після <code>primero</code>.",
+        "explanation": "Після <code>primero</code> для наступного кроку вживаємо <code>luego</code> (або <code>después</code>)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Сьогодні вранці я ходив(ла) на пляж Ла-Калета.",
+        "solution": "Esta mañana he ido a la playa de La Caleta.",
+        "accepted": [
+          "Esta mañana he ido a la playa de La Caleta.",
+          "Esta mañana yo he ido a la playa de La Caleta."
+        ],
+        "hint": "<code>Esta mañana</code> → <code>Pretérito Perfecto</code> (<code>he ido</code>).",
+        "explanation": "В Іспанії <code>esta mañana</code> входить у незавершений день, тому беремо <code>he ido</code>."
+      },
+      {
+        "prompt": "Учора я ходив(ла) на ринок і купив(ла) свіжої риби.",
+        "solution": "Ayer fui al mercado y compré pescado fresco.",
+        "accepted": [
+          "Ayer fui al mercado y compré pescado fresco.",
+          "Ayer fui al mercado y compré pescado fresco"
+        ],
+        "hint": "<code>Ayer</code> → обидва дієслова в <code>Indefinido</code> (<code>fui</code>, <code>compré</code>).",
+        "explanation": "Закритий день <code>ayer</code> вимагає <code>Indefinido</code>: <code>fui</code> і <code>compré</code>."
+      },
+      {
+        "prompt": "Цього літа ми багато подорожували, а минулого літа залишилися вдома.",
+        "solution": "Este verano hemos viajado mucho, pero el verano pasado nos quedamos en casa.",
+        "accepted": [
+          "Este verano hemos viajado mucho, pero el verano pasado nos quedamos en casa."
+        ],
+        "hint": "Контраст: <code>Este verano</code> (<code>Perfecto</code>) vs <code>el verano pasado</code> (<code>Indefinido</code>).",
+        "explanation": "<code>Este verano hemos viajado</code> (відкритий час) проти <code>el verano pasado nos quedamos</code> (закритий час)."
+      },
+      {
+        "prompt": "Раптом почав дути вітер, але добре хоч ми мали із собою куртку.",
+        "solution": "De repente empezó a soplar el viento, pero menos mal que llevábamos chaqueta.",
+        "accepted": [
+          "De repente empezó a soplar el viento, pero menos mal que llevábamos chaqueta.",
+          "De repente empezó a hacer viento, pero menos mal que llevábamos chaqueta."
+        ],
+        "hint": "<code>De repente</code> + <code>empezó</code>; «добре хоч» = <code>menos mal que</code>.",
+        "explanation": "Раптова подія (<code>de repente empezó</code>) і полегшення (<code>menos mal que llevábamos</code>)."
+      },
+      {
+        "prompt": "Спочатку ми повечеряли тапас, потім прогулялися портом і зрештою з’їли морозиво.",
+        "solution": "Primero cenamos tapas, luego paseamos por el puerto y al final tomamos un helado.",
+        "accepted": [
+          "Primero cenamos tapas, luego paseamos por el puerto y al final tomamos un helado.",
+          "Primero cenamos tapas, después paseamos por el puerto y al final tomamos un helado."
+        ],
+        "hint": "Ланцюжок конекторів: <code>Primero</code>…, <code>luego</code>… <code>y al final</code>…",
+        "explanation": "Класична послідовність завершених дій із конекторами <code>primero, luego, al final</code>."
+      },
+      {
+        "prompt": "Чи ви (друзі) коли-небудь бували в Кадісі?",
+        "solution": "¿Habéis visitado alguna vez Cádiz?",
+        "accepted": [
+          "¿Habéis visitado alguna vez Cádiz?",
+          "¿Vosotros habéis visitado alguna vez Cádiz?",
+          "¿Habéis estado alguna vez en Cádiz?"
+        ],
+        "hint": "Життєвий досвід (<code>alguna vez</code>) завжди потребує <code>Perfecto</code> (<code>habéis visitado</code>).",
+        "explanation": "Питання про досвід до сьогоднішнього моменту вживаються в <code>Perfecto</code>: <code>¿Habéis visitado alguna vez Cádiz?</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Perfecto vs Indefinido (маркери Іспанії)",
+      "items": [
+        {
+          "term": "hoy · esta mañana · esta semana · este verano",
+          "meaning": "відкриті проміжки часу → Pretérito Perfecto (he ido)"
+        },
+        {
+          "term": "ya · todavía no · alguna vez · nunca · últimamente",
+          "meaning": "досвід і зв’язок із теперішнім → Pretérito Perfecto"
+        },
+        {
+          "term": "ayer · anoche · anteayer · el lunes pasado",
+          "meaning": "завершені дні в минулому → Pretérito Indefinido (fui)"
+        },
+        {
+          "term": "la semana pasada · el verano pasado · en 2022",
+          "meaning": "закриті періоди → Pretérito Indefinido"
+        },
+        {
+          "term": "hace tres días / hace un año",
+          "meaning": "три дні тому / рік тому → Pretérito Indefinido"
+        },
+        {
+          "term": "Esta mañana he ido vs Ayer fui",
+          "meaning": "еталонний іспанський контраст двох часів"
+        }
+      ]
+    },
+    {
+      "title": "10 конекторів яскравої розповіді",
+      "items": [
+        {
+          "term": "primero · luego · después",
+          "meaning": "спочатку · потім · опісля"
+        },
+        {
+          "term": "entonces · al final",
+          "meaning": "тоді (і от тоді) · зрештою, наприкінці"
+        },
+        {
+          "term": "de repente",
+          "meaning": "раптом (різкий поворот сюжету)"
+        },
+        {
+          "term": "mientras tanto",
+          "meaning": "тим часом (паралельна лінія подій)"
+        },
+        {
+          "term": "al día siguiente",
+          "meaning": "наступного дня (перехід до нового дня)"
+        },
+        {
+          "term": "por suerte · ¡menos mal (que)!",
+          "meaning": "на щастя · добре хоч / слава богу!"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Заповніть пропуск за нормою Іспанії: «Esta mañana yo ___ en una cafetería muy bonita.»",
+      "options": [
+        "he desayunado",
+        "desayuné",
+        "desayunaba",
+        "he desayunando"
+      ],
+      "answer": 0,
+      "why": "Маркер <code>esta mañana</code> належить до ще відкритого дня, тому в Іспанії вживається <code>Pretérito Perfecto</code>: <code>he desayunado</code>."
+    },
+    {
+      "prompt": "Оберіть правильне дієслово: «El domingo pasado ___ con mis primos a la playa.»",
+      "options": [
+        "he ido",
+        "he sido",
+        "fui",
+        "iba"
+      ],
+      "answer": 2,
+      "why": "<code>El domingo pasado</code> — закритий момент у минулому, тому потрібен <code>Pretérito Indefinido</code>: <code>fui</code>."
+    },
+    {
+      "prompt": "Який конектор означає «тим часом» (для паралельної дії)?",
+      "options": [
+        "al final",
+        "mientras tanto",
+        "al día siguiente",
+        "de repente"
+      ],
+      "answer": 1,
+      "why": "<code>mientras tanto</code> означає «тим часом» і вводить дію, що відбувається паралельно."
+    },
+    {
+      "prompt": "Ваш друг ледь не загубив паспорт, але знайшов його в рюкзаку. Яка реакція прозвучить найприродніше по-іспанськи?",
+      "options": [
+        "¡Al día siguiente!",
+        "¡Primero!",
+        "¡Mientras tanto!",
+        "¡Menos mal!"
+      ],
+      "answer": 3,
+      "why": "<code>¡Menos mal!</code> — найпопулярніший в Іспанії вигук полегшення («Слава богу! / От і добре!»)."
+    },
+    {
+      "prompt": "У якому реченні ПРАВИЛЬНО поєднано обидва минулі часи за нормою Іспанії?",
+      "options": [
+        "Este año he leído diez libros; el año pasado leí seis.",
+        "Este año leí diez libros; el año pasado he leído seis.",
+        "Ayer he ido al cine y hoy fui al teatro.",
+        "Últimamente viajé mucho, pero en 2020 he viajado poco."
+      ],
+      "answer": 0,
+      "why": "<code>Este año</code> (відкритий рік) поєднується з <code>he leído</code>, а <code>el año pasado</code> (закритий рік) — з <code>leí</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Llegamos muy tarde al hotel y ___ visitamos todo el casco antiguo.» (наступного дня)",
+      "options": [
+        "en el día siguiente",
+        "el día próximo",
+        "al día siguiente",
+        "por el día siguiente"
+      ],
+      "answer": 2,
+      "why": "Стала іспанська формула «наступного дня» — завжди <code>al día siguiente</code> (<code>a + el</code>)."
+    }
+  ],
+  "mission": {
+    "title": "Дві історії з Кадіса: «минулого разу» проти «сьогодні»",
+    "prompt": "<p>Складіть письмово та розкажіть уголос мініісторію на 6–8 речень, поєднавши обидва минулі часи й живі конектори:</p><ol><li><strong>Минула пригода (3–4 речення в <code>Indefinido</code>):</strong> розкажіть про випадок із минулого тижня чи минулого літа (<code>ayer</code> / <code>el verano pasado</code>), використавши щонайменше 4 конектори з набору <code>primero, luego, de repente, mientras tanto, por suerte, menos mal, al final</code>.</li><li><strong>Сьогоднішній день (3–4 речення в <code>Perfecto</code>):</strong> розкажіть, що ви вже зробили сьогодні або цього тижня (<code>esta mañana</code>, <code>hoy</code>, <code>esta semana</code>, <code>todavía no</code>), і порівняйте це з минулим досвідом.</li></ol>",
+    "criteria": [
+      "Для закритих маркерів минулого (ayer, el verano pasado тощо) використано Pretérito Indefinido.",
+      "Для відкритих маркерів (esta mañana, hoy, esta semana, todavía no) використано Pretérito Perfecto.",
+      "В історію природно вплетено щонайменше 4 різні конектори розповіді (зокрема por suerte або menos mal).",
+      "Розповідь має чіткий початок, поворот сюжету й логічний фінал."
+    ]
+  }
+}

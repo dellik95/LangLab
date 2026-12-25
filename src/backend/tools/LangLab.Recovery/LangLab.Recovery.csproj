@@ -6,8 +6,12 @@
   <ItemGroup>
     <ProjectReference Include="..\..\BuildingBlocks\LangLab.BuildingBlocks.Infrastructure\LangLab.BuildingBlocks.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Modules\Identity\LangLab.Identity.Infrastructure\LangLab.Identity.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Modules\Notifications\LangLab.Notifications.Infrastructure\LangLab.Notifications.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Modules\Content\LangLab.Content.Infrastructure\LangLab.Content.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Modules\Placement\LangLab.Placement.Infrastructure\LangLab.Placement.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Modules\Community\LangLab.Community.Infrastructure\LangLab.Community.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Modules\Ai\LangLab.Ai.Infrastructure\LangLab.Ai.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Modules\Translation\LangLab.Translation.Infrastructure\LangLab.Translation.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Modules\Billing\LangLab.Billing.Infrastructure\LangLab.Billing.Infrastructure.csproj" />
   </ItemGroup>
   <ItemGroup>

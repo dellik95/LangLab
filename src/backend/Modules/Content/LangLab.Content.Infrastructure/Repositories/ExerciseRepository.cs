@@ -1,7 +1,7 @@
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using Microsoft.Data.SqlClient;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
-using LangLab.Content.Application.Exercises;
+using LangLab.Content.Application.Features.Learning.Exercises;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;
 using LangLab.Content.Infrastructure.Persistence;

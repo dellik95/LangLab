@@ -1,5 +1,6 @@
+using LangLab.BuildingBlocks.Application.Abstractions;
 using System.Collections.Concurrent;
-using LangLab.Ai.Application.Abstractions;
+using LangLab.Ai.Application.Common.Abstractions;
 using Microsoft.ML.Tokenizers;
 
 namespace LangLab.Ai.Infrastructure.Tokenization;

@@ -1,10 +1,15 @@
 using LangLab.TestFixtures;
-using LangLab.Billing.Application.Webhooks;
+using LangLab.Billing.Application.Features.Webhooks.HandlePaymentWebhook;
+using LangLab.Billing.Application.Features.Webhooks.ReconcileStripeEvent;
 using LangLab.Billing.Domain.Enums;
 using System.Text.Json;
-using LangLab.Billing.Application.Checkout;
-using LangLab.Billing.Application.Invoices;
-using LangLab.Billing.Application.Payments;
+using LangLab.Billing.Application.Features.Checkout.CreateCheckoutSession;
+using LangLab.Billing.Application.Features.Checkout.GetBillingStatus;
+using LangLab.Billing.Application.Features.Invoices.AdminIssueRefund;
+using LangLab.Billing.Application.Features.Invoices.DownloadInvoicePdf;
+using LangLab.Billing.Application.Features.Invoices.GetMyInvoices;
+using LangLab.Billing.Application.Features.Payments;
+using LangLab.Billing.Application.Features.Payments.ConfirmCancellation;
 using System.Security.Cryptography;
 using System.Text;
 using LangLab.Billing.Application;
@@ -71,7 +76,7 @@ public sealed class SubscriptionBillingTests
     public async Task Checkout_RequiresEuWithdrawalWaiver_ThenActivatesIssuesPdfAndHandlesRefundWithCreditNote()
     {
         await using var db = CreateDb();
-        var repo = new EfBillingRepository(db);
+        var repo = new BillingRepository(db);
         var planSync = new FakePlanSync();
         var clock = new FixedClock(new DateTimeOffset(2026, 12, 6, 16, 0, 0, TimeSpan.Zero));
         var dispatcher = new BillingPlanDispatcher(db, planSync, clock, NullLogger<BillingPlanDispatcher>.Instance);
@@ -175,7 +180,7 @@ public sealed class SubscriptionBillingTests
             .Options;
         await using var db = new BillingDbContext(opts);
         var planSync = new FakePlanSync();
-        var repo = new EfBillingRepository(db);
+        var repo = new BillingRepository(db);
         var clock = new FixedClock(DateTimeOffset.UtcNow);
         var getBillingStatusQuery = new GetBillingStatusQueryHandler(new DisabledPaymentGateway(), new TeamSalesContact("test@example.com"));
         var createCheckoutSessionCommand = new CreateCheckoutSessionCommandHandler(repo, new DisabledPaymentGateway(), clock);

@@ -6,15 +6,6 @@ public static class AiSchema
     public const string MigrationsHistoryTable = "__EFMigrationsHistory";
 }
 
-public static class TranslationContentTypes
-{
-    public const string Word = "word";
-    public const string Phrase = "phrase";
-    public const string Sentence = "sentence";
-    public const string Block = "block";
-    public static IReadOnlyList<string> All { get; } = [Word, Phrase, Sentence, Block];
-}
-
 public static class AgentGenerationLimits
 {
     public const float MinTemperature = 0f;
@@ -76,10 +67,7 @@ public static class AiErrorCodes
     public const string ProviderRateLimited = "ai.provider_rate_limited";
     public const string ProviderUnavailable = "ai.provider_unavailable";
     public const string NonEuRegionRejected = "ai.non_eu_region_rejected";
-    public const string TranslationQuotaExceeded = "translation_quota_exceeded";
     public const string TranslationUnavailable = "translation_unavailable";
-    public const string TranslationProviderUnavailable = "translation_provider_unavailable";
-    public const string TranslationNotFound = "ai.translation_not_found";
     public const string ConversationNotFound = "ai.conversation_not_found";
     public const string ConversationForbidden = "ai.conversation_forbidden";
     public const string ConversationHistoryLimit = "ai.conversation_history_limit";
@@ -114,7 +102,6 @@ public static class AiErrorCodes
 
 public static class AiLimits
 {
-    public const int TranslationPriceScale = 4;
     public const int GenerationPromptTokens = 1_200;
     public const int GenerationTokensPerExercise = 250;
     public const int GenerationMaxOutputTokens = 2_000;
@@ -137,9 +124,7 @@ public static class AiLimits
     public const int LevelCodeMaxLength = 16;
     public const int CurrencyMaxLength = 8;
     public const int ErrorCodeMaxLength = 64;
-    public const int TranslationTextMaxLength = 4000;
     public const int TranslationOutputMaxLength = 12000;
-    public const int TranslationContextMaxLength = 300;
     public const int TutorMessageMaxLength = 1200;
     public const int TutorTitleMaxLength = 160;
     public const int TutorModeMaxLength = 32;

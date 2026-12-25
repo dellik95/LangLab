@@ -1,10 +1,19 @@
 using Microsoft.Extensions.Options;
-using LangLab.Api.Constants;
+using LangLab.Ai.Application;
 using LangLab.Api.Endpoints;
 using LangLab.Api.Health;
-using LangLab.Api.Hubs;
 using LangLab.Api.Middleware;
+using LangLab.Billing.Application;
 using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Presentation.Constants;
+using LangLab.Community.Application;
+using LangLab.Content.Application;
+using LangLab.Identity.Application;
+using LangLab.Knowledge.Application;
+using LangLab.Notifications.Application;
+using LangLab.Placement.Application;
+using LangLab.Speech.Application;
+using LangLab.Translation.Application;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 namespace LangLab.Api.Configuration;
@@ -111,40 +120,19 @@ internal static class ApiPipeline
 
     private static void MapModules(WebApplication app)
     {
-        app.MapLanguageEndpoints();
-        app.MapCatalogEndpoints();
-        app.MapProgressEndpoints();
-        app.MapPracticeEndpoints();
-        app.MapVocabularyEndpoints();
-        app.MapGrammarEndpoints();
-        app.MapGamificationEndpoints();
-        app.MapPlacementEndpoints();
-        app.MapAiEndpoints();
-        app.MapHub<AiTutorHub>(AiTutorHub.HubRoute);
-        app.MapSpeechEndpoints();
-        app.MapAuthEndpoints();
-        app.MapSessionEndpoints();
-        app.MapProfileEndpoints();
-        app.MapPrivacyEndpoints();
-        app.MapAdminUserEndpoints();
+        app.MapIdentityModule();
+        app.MapNotificationsModule();
+        app.MapContentModule();
+        app.MapPlacementModule();
+        app.MapSpeechModule();
+        app.MapCommunityModule();
+        app.MapAiModule();
+        app.MapKnowledgeModule();
+        app.MapTranslationModule();
+        app.MapBillingModule();
+
+        // Cross-module Host read-only composition endpoints (via *.Contracts only)
         app.MapAdminAnalyticsEndpoints();
-        app.MapAdminAiEndpoints();
-        app.MapAdminCourseEndpoints();
-        app.MapAdminModuleEndpoints();
-        app.MapAdminLessonEndpoints();
-        app.MapAdminExerciseEndpoints();
-        app.MapAdminMediaEndpoints();
-        app.MapAdminContentOpsEndpoints();
-        app.MapAdminCourseStudioEndpoints();
-        app.MapAdminTaxonomyEndpoints();
-        app.MapAiRagWorkflowEndpoints();
-        app.MapTeamEndpoints();
-        app.MapLeaderboardEndpoints();
-        app.MapMfaAndExternalAuthEndpoints();
         app.MapAdminSystemOpsEndpoints();
-        app.MapOfflineEndpoints();
-        app.MapBillingEndpoints();
-        app.MapNotificationEndpoints();
-        app.MapPublicDemoEndpoints();
     }
 }

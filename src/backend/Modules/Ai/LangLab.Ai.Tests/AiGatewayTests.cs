@@ -1,9 +1,9 @@
+using LangLab.Ai.Contracts;
 using LangLab.Billing.Contracts;
-using LangLab.Ai.Application.Abstractions;
-using LangLab.Ai.Application.Gateway;
-using LangLab.Ai.Application.Prompts;
-using LangLab.Ai.Application.Safety;
-using LangLab.Ai.Application.Translation;
+using LangLab.Ai.Application.Common.Abstractions;
+using LangLab.Ai.Application.Features.Gateway;
+using LangLab.Ai.Application.Common.Prompts;
+using LangLab.Ai.Application.Features.Safety;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Entities;
 using LangLab.Ai.Domain.Enums;
@@ -85,7 +85,7 @@ public sealed class AiGatewayTests
         };
 
         var provider = new MockLlmProvider();
-        var repo = new EfAiRepository(db);
+        var repo = new AiRepository(db);
         var runner = new AgentRunner(new PlanTokenLimits { Pro = monthlyTokenLimit, Ultra = 300_000, Team = 500_000 },
             repo,
             provider,
@@ -105,7 +105,7 @@ public sealed class AiGatewayTests
         var (db, runner, provider, options) = await CreateHarnessAsync(monthlyTokenLimit: 100_000, access: access);
         var user = Guid.NewGuid();
         var clock = new FixedClock(new DateTimeOffset(2026, 12, 1, 12, 0, 0, TimeSpan.Zero));
-        var repo = new EfAiRepository(db);
+        var repo = new AiRepository(db);
         var summary = new GetAiQuotaQueryHandler(new PlanTokenLimits { Pro = 100_000, Ultra = 300_000, Team = 500_000 }, repo, options, clock, access);
         Assert.Equal(100_000, (await summary.HandleAsync(user)).RemainingTokens);
         Assert.Empty(await db.AiQuotas.ToArrayAsync());
@@ -115,16 +115,16 @@ public sealed class AiGatewayTests
         Assert.Equal(0, (await summary.HandleAsync(user)).RemainingTokens);
 
         access.Plan = "ultra";
-        var run = await runner.RunStructuredAsync<TranslationAgentOutput>(
+        var run = await runner.RunStructuredAsync<AiTranslationAgentOutput>(
             BuildRequest(user, "upgrade"), _ => true);
-        Assert.IsType<AgentRunResult<TranslationAgentOutput>>(run.Value);
+        Assert.IsType<AgentRunResult<AiTranslationAgentOutput>>(run.Value);
         var upgraded = await summary.HandleAsync(user);
         Assert.Equal(300_000, upgraded.MonthlyTokenLimit);
         Assert.Equal(100_000, upgraded.ReservedTokens);
         Assert.True(upgraded.UsedTokens > 0);
 
         access.Plan = "pro";
-        await runner.RunStructuredAsync<TranslationAgentOutput>(BuildRequest(user, "downgrade"), _ => true);
+        await runner.RunStructuredAsync<AiTranslationAgentOutput>(BuildRequest(user, "downgrade"), _ => true);
         Assert.Equal(1, provider.CallCount);
         Assert.Equal(0, (await summary.HandleAsync(user)).RemainingTokens);
         access.Plan = "free";
@@ -155,12 +155,12 @@ public sealed class AiGatewayTests
         var faults = new LostAcknowledgement();
         var (db, runner, provider, _) = await CreateHarnessAsync(fault: faults);
         var request = BuildRequest(Guid.NewGuid(), "lost-ack");
-        var first = await runner.RunStructuredAsync<TranslationAgentOutput>(request, _ => true);
-        Assert.IsType<AgentRunResult<TranslationAgentOutput>>(first.Value);
+        var first = await runner.RunStructuredAsync<AiTranslationAgentOutput>(request, _ => true);
+        Assert.IsType<AgentRunResult<AiTranslationAgentOutput>>(first.Value);
         Assert.True(faults.Triggered);
         db.ChangeTracker.Clear();
-        var replay = await runner.RunStructuredAsync<TranslationAgentOutput>(request, _ => true);
-        Assert.True(Assert.IsType<AgentRunResult<TranslationAgentOutput>>(replay.Value).FromIdempotentCache);
+        var replay = await runner.RunStructuredAsync<AiTranslationAgentOutput>(request, _ => true);
+        Assert.True(Assert.IsType<AgentRunResult<AiTranslationAgentOutput>>(replay.Value).FromIdempotentCache);
         Assert.Equal(1, provider.CallCount);
         Assert.Empty(db.AiExecutionLogs);
         Assert.Equal(ReservationState.Committed, (await db.UsageReservations.SingleAsync()).State);
@@ -209,8 +209,8 @@ public sealed class AiGatewayTests
         options.Ollama.Model = "local-chat";
         options.Ollama.Region = options.Region;
         var request = BuildRequest(Guid.NewGuid(), "local-run");
-        var outcome = await runner.RunStructuredAsync<TranslationAgentOutput>(request, _ => true);
-        var result = Assert.IsType<AgentRunResult<TranslationAgentOutput>>(outcome.Value);
+        var outcome = await runner.RunStructuredAsync<AiTranslationAgentOutput>(request, _ => true);
+        var result = Assert.IsType<AgentRunResult<AiTranslationAgentOutput>>(outcome.Value);
         Assert.Equal("local-chat", result.Model);
         var log = await db.AiExecutionLogs.SingleAsync();
         Assert.Equal(result.Model, log.Model);
@@ -228,11 +228,11 @@ public sealed class AiGatewayTests
         var (db, runner, provider, _) = await CreateHarnessAsync();
         var userId = Guid.NewGuid();
 
-        var outcome = await runner.RunStructuredAsync<TranslationAgentOutput>(
+        var outcome = await runner.RunStructuredAsync<AiTranslationAgentOutput>(
             BuildRequest(userId, "req-ok-1"),
             o => !string.IsNullOrWhiteSpace(o.Translation) && !string.IsNullOrWhiteSpace(o.Explanation));
 
-        var result = Assert.IsType<AgentRunResult<TranslationAgentOutput>>(outcome.Value);
+        var result = Assert.IsType<AgentRunResult<AiTranslationAgentOutput>>(outcome.Value);
         Assert.Contains("Hola", result.Output.Translation);
         Assert.False(result.FromIdempotentCache);
         Assert.Equal(1, provider.CallCount);
@@ -255,7 +255,7 @@ public sealed class AiGatewayTests
         provider.FaultMode = MockLlmFaultMode.InvalidJsonSchema;
         var userId = Guid.NewGuid();
 
-        var outcome = await runner.RunStructuredAsync<TranslationAgentOutput>(
+        var outcome = await runner.RunStructuredAsync<AiTranslationAgentOutput>(
             BuildRequest(userId, "req-bad-schema"),
             o => !string.IsNullOrWhiteSpace(o.Translation) && !string.IsNullOrWhiteSpace(o.Explanation));
 
@@ -278,7 +278,7 @@ public sealed class AiGatewayTests
         provider.FaultMode = MockLlmFaultMode.Timeout;
         var userId = Guid.NewGuid();
 
-        var outcome = await runner.RunStructuredAsync<TranslationAgentOutput>(
+        var outcome = await runner.RunStructuredAsync<AiTranslationAgentOutput>(
             BuildRequest(userId, "req-timeout"),
             o => !string.IsNullOrWhiteSpace(o.Translation));
 
@@ -313,11 +313,11 @@ public sealed class AiGatewayTests
         var userId = Guid.NewGuid();
         var clock = new FixedClock(new DateTimeOffset(2026, 12, 1, 12, 0, 0, TimeSpan.Zero));
 
-        async Task<Outcome<AgentRunResult<TranslationAgentOutput>>> InvokeAsync(string reqId)
+        async Task<Outcome<AgentRunResult<AiTranslationAgentOutput>>> InvokeAsync(string reqId)
         {
             await using var db = new AiDbContext(dbOptions);
             var runner = new AgentRunner(new PlanTokenLimits { Pro = 600, Ultra = 300_000, Team = 500_000 },
-                new EfAiRepository(db),
+                new AiRepository(db),
                 provider,
                 new RuleBasedAiContentModerator(),
                 new PromptTemplateRenderer(),
@@ -325,14 +325,14 @@ public sealed class AiGatewayTests
                 clock,
                 NullLogger<AgentRunner>.Instance, new TestEntitlements());
 
-            return await runner.RunStructuredAsync<TranslationAgentOutput>(
+            return await runner.RunStructuredAsync<AiTranslationAgentOutput>(
                 BuildRequest(userId, reqId, estimatedTokens: 500),
                 o => !string.IsNullOrWhiteSpace(o.Translation));
         }
 
         var results = await Task.WhenAll(InvokeAsync("parallel-1"), InvokeAsync("parallel-2"));
 
-        var succeeded = results.Count(r => r.Value is AgentRunResult<TranslationAgentOutput>);
+        var succeeded = results.Count(r => r.Value is AgentRunResult<AiTranslationAgentOutput>);
         var rateLimited = results.Count(r => r.Value is DomainFailure { Value: TooManyRequestsFailure });
 
         Assert.Equal(1, succeeded);
@@ -346,15 +346,15 @@ public sealed class AiGatewayTests
         var (db, runner, provider, _) = await CreateHarnessAsync();
         var userId = Guid.NewGuid();
 
-        var first = await runner.RunStructuredAsync<TranslationAgentOutput>(
+        var first = await runner.RunStructuredAsync<AiTranslationAgentOutput>(
             BuildRequest(userId, "idem-key-1"),
             o => !string.IsNullOrWhiteSpace(o.Translation));
-        var second = await runner.RunStructuredAsync<TranslationAgentOutput>(
+        var second = await runner.RunStructuredAsync<AiTranslationAgentOutput>(
             BuildRequest(userId, "idem-key-1"),
             o => !string.IsNullOrWhiteSpace(o.Translation));
 
-        var firstRes = Assert.IsType<AgentRunResult<TranslationAgentOutput>>(first.Value);
-        var secondRes = Assert.IsType<AgentRunResult<TranslationAgentOutput>>(second.Value);
+        var firstRes = Assert.IsType<AgentRunResult<AiTranslationAgentOutput>>(first.Value);
+        var secondRes = Assert.IsType<AgentRunResult<AiTranslationAgentOutput>>(second.Value);
 
         Assert.False(firstRes.FromIdempotentCache);
         Assert.True(secondRes.FromIdempotentCache);
@@ -368,8 +368,8 @@ public sealed class AiGatewayTests
     {
         var (_, runner, provider, _) = await CreateHarnessAsync();
         var user = Guid.NewGuid();
-        await runner.RunStructuredAsync<TranslationAgentOutput>(BuildRequest(user, "same"), _ => true);
-        var other = await runner.RunStructuredAsync<TranslationAgentOutput>(BuildRequest(user, "same", "Інший текст"), _ => true);
+        await runner.RunStructuredAsync<AiTranslationAgentOutput>(BuildRequest(user, "same"), _ => true);
+        var other = await runner.RunStructuredAsync<AiTranslationAgentOutput>(BuildRequest(user, "same", "Інший текст"), _ => true);
         Assert.IsType<ConflictFailure>(Assert.IsType<DomainFailure>(other.Value).Value);
         Assert.Equal(1, provider.CallCount);
     }
@@ -378,7 +378,7 @@ public sealed class AiGatewayTests
     public async Task An_abandoned_reservation_releases_its_original_month_and_does_not_reopen_the_key()
     {
         var (db, _, _, _) = await CreateHarnessAsync();
-        var repo = new EfAiRepository(db);
+        var repo = new AiRepository(db);
         var user = Guid.NewGuid();
         var now = new DateTimeOffset(2026, 12, 31, 23, 55, 0, TimeSpan.Zero);
         Task<BudgetReservationResult> Reserve(string key, DateTimeOffset time) =>
@@ -399,7 +399,7 @@ public sealed class AiGatewayTests
         var (_, runner, provider, _) = await CreateHarnessAsync(monthlyTokenLimit: 1_000_000, monthlySpendCapUsd: 0.00001m);
         var userId = Guid.NewGuid();
 
-        var outcome = await runner.RunStructuredAsync<TranslationAgentOutput>(
+        var outcome = await runner.RunStructuredAsync<AiTranslationAgentOutput>(
             BuildRequest(userId, "spend-cap-1", estimatedTokens: 500),
             o => !string.IsNullOrWhiteSpace(o.Translation));
 
@@ -444,7 +444,7 @@ public sealed class AiGatewayTests
             .Use(inner => new LangLabSafetyAgentMiddleware(inner, new RuleBasedAiContentModerator(), mwContext))
             .Build();
 
-        var typedResponse = await pipeline.RunAsync<TranslationAgentOutput>(
+        var typedResponse = await pipeline.RunAsync<AiTranslationAgentOutput>(
             "Привіт",
             serializerOptions: new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web));
 

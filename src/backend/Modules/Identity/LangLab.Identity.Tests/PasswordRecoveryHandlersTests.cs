@@ -2,7 +2,7 @@ using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
-using LangLab.Identity.Application.PasswordRecovery;
+using LangLab.Identity.Application.Features.PasswordRecovery;
 using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Domain.Enums;
 using LangLab.Identity.Infrastructure.Persistence;

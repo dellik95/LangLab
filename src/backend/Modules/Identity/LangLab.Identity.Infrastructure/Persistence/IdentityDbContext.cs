@@ -20,9 +20,6 @@ public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> option
     public DbSet<UserConsent> UserConsents => Set<UserConsent>();
     public DbSet<AuditEntry> AuditEntries => Set<AuditEntry>();
     public DbSet<DataRequest> DataRequests => Set<DataRequest>();
-    public DbSet<ReminderPreference> ReminderPreferences => Set<ReminderPreference>();
-    public DbSet<PushSubscription> PushSubscriptions => Set<PushSubscription>();
-    public DbSet<ReminderDelivery> ReminderDeliveries => Set<ReminderDelivery>();
     public DbSet<ExternalLogin> ExternalLogins => Set<ExternalLogin>();
     public DbSet<MfaCredential> MfaCredentials => Set<MfaCredential>();
     public DbSet<MfaRecoveryCode> MfaRecoveryCodes => Set<MfaRecoveryCode>();
@@ -48,9 +45,6 @@ public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> option
         modelBuilder.ApplyConfiguration(new UserConsentConfiguration());
         modelBuilder.ApplyConfiguration(new AuditEntryConfiguration());
         modelBuilder.ApplyConfiguration(new DataRequestConfiguration());
-        modelBuilder.ApplyConfiguration(new ReminderPreferenceConfiguration());
-        modelBuilder.ApplyConfiguration(new PushSubscriptionConfiguration());
-        modelBuilder.ApplyConfiguration(new ReminderDeliveryConfiguration());
         modelBuilder.ApplyConfiguration(new ExternalLoginConfiguration());
         modelBuilder.ApplyConfiguration(new MfaCredentialConfiguration());
         modelBuilder.ApplyConfiguration(new MfaRecoveryCodeConfiguration());

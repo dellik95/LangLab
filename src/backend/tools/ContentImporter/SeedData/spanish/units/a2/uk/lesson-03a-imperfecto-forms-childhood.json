@@ -1,0 +1,722 @@
+{
+  "place": "Ronda, España",
+  "heroImage": "/images/cities/ronda.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Безпомилково відмінювати всі правильні дієслова на <code>-ar</code> (<code>-aba, -abas, -aba, -ábamos, -abais, -aban</code>) та <code>-er / -ir</code> (<code>-ía, -ías, -ía, -íamos, -íais, -ían</code>) у <code>Pretérito Imperfecto</code>.",
+    "Запам’ятати єдині ТРИ неправильні дієслова цього часу в усій іспанській мові: <code>ser</code> (<code>era</code>), <code>ir</code> (<code>iba</code>) і <code>ver</code> (<code>veía</code>).",
+    "Розповідати про дитячі звички, повторювані дії в минулому та ностальгію за допомогою маркерів <code>antes, de niño/a, todos los veranos, siempre, a menudo, en aquella época</code> і контрасту <code>antes … / ahora ya no …</code>.",
+    "Природно вживати конструкцію <code>solía + infinitivo</code> («я зазвичай робив / мав звичку») для опису звичок минулого."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Pretérito Imperfecto: найпростіші закінчення та єдині 3 винятки (SER, IR, VER)",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-vintage-memories.webp",
+        "caption": "Старі фотографії дитинства й літніх канікул: звички минулого у Pretérito Imperfecto.",
+        "altText": "Вінтажні спогади дитинства в Іспанії"
+      },
+      "notes": [
+        "Після насиченого неправильними основами <code>Indefinido</code> на вас чекає справжній подарунок: <code>Pretérito Imperfecto</code> — <mark>найрегулярніший час у всій іспанській мові</mark>! Тут немає жодних змін кореня, жодних орфографічних замін і <mark>ЛИШЕ ТРИ неправильні дієслова</mark> на всю мову: <code>ser</code>, <code>ir</code> та <code>ver</code>!",
+        "Усі дієслова на <code>-ar</code> отримують мелодійні закінчення <code>-aba, -abas, -aba, -ábamos, -abais, -aban</code> (зверніть увагу: тильда стоїть ЛИШЕ у формі <code>nosotros</code> — <code>hablábamos, jugábamos</code>!). Усі дієслова на <code>-er</code> і <code>-ir</code> мають спільні закінчення <code>-ía, -ías, -ía, -íamos, -íais, -ían</code> — і тут тильда на <code>í</code> стоїть в <mark>УСІХ 6 особах</mark>!",
+        "Важлива особливість: у <code>Pretérito Imperfecto</code> форми <code>yo</code> та <code>él / ella / usted</code> абсолютно однакові (<code>yo hablaba = ella hablaba</code>; <code>yo era = él era</code>; <code>yo iba = usted iba</code>). Тому якщо з контексту не зрозуміло, про кого йдеться, сміливо додавайте займенник: <code>Cuando yo era niño, mi padre trabajaba en Ronda.</code>",
+        "Лише три винятки на всю мову легко запам’ятати за 30 секунд: <code>ser → era, eras, era, éramos, erais, eran</code>; <code>ir → iba, ibas, iba, íbamos, ibais, iban</code> (тильди теж тільки в <code>éramos</code> та <code>íbamos</code>!); і <code>ver → veía, veías, veía, veíamos, veíais, veían</code> (просто зберігає літеру <code>e</code> з інфінітива <code>ver</code>!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "-AR: HABLAR",
+            "-ER: COMER",
+            "-IR: VIVIR",
+            "Наголос / тильда"
+          ],
+          "rows": [
+            [
+              "yo",
+              "hablaba",
+              "comía",
+              "vivía",
+              "Збігається з él/ella/usted!"
+            ],
+            [
+              "tú",
+              "hablabas",
+              "comías",
+              "vivías",
+              "/aˈβlaβas/ · /koˈmias/"
+            ],
+            [
+              "él / ella / usted",
+              "hablaba",
+              "comía",
+              "vivía",
+              "Збігається з yo!"
+            ],
+            [
+              "nosotros / nosotras",
+              "hablábamos",
+              "comíamos",
+              "vivíamos",
+              "Тильда в -ábamos і -íamos!"
+            ],
+            [
+              "vosotros / vosotras",
+              "hablabais",
+              "comíais",
+              "vivíais",
+              "-abais БЕЗ тильди, -íais З тильдою!"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "hablaban",
+              "comían",
+              "vivían",
+              "/aˈβlaβan/ · /biˈβian/"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Особа",
+            "SER (бути)",
+            "IR (іти / їхати)",
+            "VER (бачити / дивитися)",
+            "Вимова (IPA es-ES)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "era",
+              "iba",
+              "veía",
+              "/ˈeɾa/ · /ˈiβa/ · /beˈia/"
+            ],
+            [
+              "tú",
+              "eras",
+              "ibas",
+              "veías",
+              "/ˈeɾas/ · /ˈiβas/ · /beˈias/"
+            ],
+            [
+              "él / ella / usted",
+              "era",
+              "iba",
+              "veía",
+              "/ˈeɾa/ · /ˈiβa/ · /beˈia/"
+            ],
+            [
+              "nosotros / nosotras",
+              "éramos",
+              "íbamos",
+              "veíamos",
+              "/ˈeɾamos/ · /ˈiβamos/ · /beˈiamos/"
+            ],
+            [
+              "vosotros / vosotras",
+              "erais",
+              "ibais",
+              "veíais",
+              "/ˈeɾajs/ · /ˈiβajs/ · /beˈiajs/"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "eran",
+              "iban",
+              "veían",
+              "/ˈeɾan/ · /ˈiβan/ · /beˈian/"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "De niño vivía en un pueblo blanco de Andalucía y jugaba en la plaza hasta la noche.",
+          "У дитинстві я жив(ла) у білому селищі Андалусії й грався(лася) на площі до самого вечора.",
+          "",
+          "/de ˈniɲo βiˈβia en um ˈpweβlo ˈβlaŋko ðe andaluˈθia i xuˈɣaβa en la ˈplaθa ˈasta la ˈnotʃe/"
+        ],
+        [
+          "Todos los veranos íbamos a Ronda y pasábamos el mes de agosto con nuestros abuelos.",
+          "Щоліта ми їздили до Ронди й проводили серпень у наших дідуся та бабусі.",
+          "",
+          "/ˈtoðos los βeˈɾanos ˈiβamos a ˈronda i paˈsaβamos el ˈmes ðe aˈɣosto kon ˈnwestɾos aˈβwelos/"
+        ],
+        [
+          "Cuando era pequeña, mi hermana veía dibujos animados todos los días después del colegio.",
+          "Коли моя сестра була маленькою, вона щодня дивилася мультфільми після школи.",
+          "",
+          "/ˈkwando ˈeɾa peˈkeɲa mi eɾˈmana βeˈia ðiˈβuxos aniˈmaðos ˈtoðos los ˈðias desˈpwes del koˈlexjo/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Жодних інших неправильних дієслів!",
+        "body": "Навіть «монстри» з <code>Indefinido</code> у <code>Pretérito Imperfecto</code> стають 100% слухняними й правильними: <code>tener → tenía</code>, <code>hacer → hacía</code>, <code>poder → podía</code>, <code>poner → ponía</code>, <code>decir → decía</code>, <code>estar → estaba</code>, <code>dar → daba</code>, <code>dormir → dormía</code>!"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Звички минулого, дитинство, ностальгія та конструкція «solía + infinitivo»",
+      "notes": [
+        "Якщо <code>Indefinido</code> показує завершену подію-точку («учора я поїхав у Ронду»), то <code>Pretérito Imperfecto</code> — це <mark>відеозапис повторюваних звичок і ритму життя в минулому</mark> («щоліта ми їздили в Ронду», «раніше я щодня ходив пішки до школи»). Саме тому це головний час для спогадів про дитинство!",
+        "Типові маркери звички й повторюваності, які майже автоматично вмикають <code>Imperfecto</code>: <code>antes</code> (раніше), <code>de niño / de niña</code> (у дитинстві), <code>cuando era pequeño/a</code> (коли я був маленьким / була маленькою), <code>todos los días / todos los veranos / todos los domingos</code> (щодня / щоліта / щонеділі), <code>siempre</code> (завжди), <code>a menudo</code> (часто), <code>normalmente</code> (зазвичай), <code>a veces</code> (іноді), <code>en aquella época</code> (у ту епоху / у той час).",
+        "Особливий шарм ностальгійним розповідям надає контраст <code>antes … / ahora ya no …</code> («раніше…, а тепер уже ні»): <code>Antes vivíamos sin internet, ahora todo el mundo lleva móvil.</code> / <code>Antes tocaba el piano, pero ya no toco.</code>",
+        "Для ще точнішого перекладу значення «мав звичку / зазвичай робив» (англ. <em>used to</em>) іспанці обожнюють дієслово <code>soler</code> в Imperfecto + інфінітив: <code>solía, solías, solía, solíamos, solíais, solían + inf.</code> Наприклад: <code>En verano solíamos cenar en el patio de los abuelos.</code> (Увага: не дублюйте <code>solía</code> зі словом <code>siempre</code> в одному реченні — <code>soler</code> уже означає «зазвичай»!)"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Маркер / формула",
+            "Переклад (UK)",
+            "Приклад у Pretérito Imperfecto (ES)"
+          ],
+          "rows": [
+            [
+              "antes",
+              "раніше",
+              "Antes las calles del centro eran mucho más tranquilas."
+            ],
+            [
+              "de niño / de niña",
+              "у дитинстві (будучи дитиною)",
+              "De niña leía cuentos de aventuras todas las noches."
+            ],
+            [
+              "todos los veranos / todos los días",
+              "щоліта / щодня",
+              "Todos los veranos veraneábamos cerca del mar."
+            ],
+            [
+              "siempre / a menudo",
+              "завжди / часто",
+              "Siempre comíamos gazpacho y a menudo íbamos al río."
+            ],
+            [
+              "en aquella época",
+              "у той час, у ту епоху",
+              "En aquella época nadie tenía teléfono móvil."
+            ],
+            [
+              "solía + infinitivo",
+              "зазвичай робив(ла), мав(ла) звичку",
+              "Los sábados por la mañana solía montar en bici."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Antes no teníamos ordenador en casa y escribíamos las cartas a mano.",
+          "Раніше в нас удома не було комп’ютера, і ми писали листи від руки.",
+          "",
+          "/ˈantes ˈno teˈniamos oɾðenaˈðoɾ eŋ ˈkasa i eskɾiˈβiamos las ˈkaɾtas a ˈmano/"
+        ],
+        [
+          "De niño solía ir al parque con mi perro todos los domingos por la mañana.",
+          "У дитинстві я зазвичай ходив у парк зі своїм собакою щонеділі вранці.",
+          "",
+          "/de ˈniɲo soˈlia ˈiɾ al ˈpaɾke kom mi ˈpero ˈtoðos los doˈmiŋɡos poɾ la maˈɲana/"
+        ],
+        [
+          "Antes bebía mucho café por la tarde, pero ahora ya no tomo cafeína después de comer.",
+          "Раніше я пив(ла) багато кави по обіді, але тепер уже не п’ю кофеїну після обіду.",
+          "",
+          "/ˈantes βeˈβia ˈmutʃo kaˈfe poɾ la ˈtaɾðe ˈpeɾo aˈoɾa ˈʝa ˈno ˈtomo kafeˈina desˈpwes ðe koˈmeɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Головна підказка для «solía»",
+        "body": "Дієслово <code>soler</code> ніколи не вживається в <code>Indefinido</code> — лише в <code>Presente</code> (<code>suelo</code> — зазвичай роблю зараз) та <code>Imperfecto</code> (<code>solía</code> — зазвичай робив раніше). Це найчистіший еквівалент ностальгійного «бувало / мав звичку»!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів дитинства, звичок і ностальгії",
+      "notes": [
+        "Вивчіть 15 слів, які миттєво оживлять ваші спогади про дитинство, літо в бабусі та часи «до смартфонів».",
+        "Зверніть увагу на чудове іспанське дієслово <code>veranear</code> («проводити літо / відпочивати влітку в певному місці») — у ньому заховане слово <code>verano</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "antes",
+              "раніше",
+              "присл.",
+              "/ˈantes/",
+              "Antes vivía en un piso muy pequeño."
+            ],
+            [
+              "de niño / de niña",
+              "у дитинстві, коли був(ла) дитиною",
+              "присл. вираз",
+              "/de ˈniɲo/ · /de ˈniɲa/",
+              "De niño me encantaba montar en bicicleta."
+            ],
+            [
+              "todos los veranos",
+              "щоліта",
+              "присл. вираз",
+              "/ˈtoðos los βeˈɾanos/",
+              "Todos los veranos íbamos a Andalucía."
+            ],
+            [
+              "siempre",
+              "завжди",
+              "присл.",
+              "/ˈsjempɾe/",
+              "Mi abuela siempre hacía bizcocho casero."
+            ],
+            [
+              "a menudo",
+              "часто",
+              "присл. вираз",
+              "/a meˈnuðo/",
+              "A menudo cenábamos en la terraza."
+            ],
+            [
+              "en aquella época",
+              "у ту епоху, у той час",
+              "присл. вираз",
+              "/en aˈkeʎa ˈepoka/",
+              "En aquella época todo era más lento."
+            ],
+            [
+              "ya no",
+              "вже не",
+              "присл. вираз",
+              "/ˈʝa ˈno/",
+              "Antes fumaba, pero ya no fuma."
+            ],
+            [
+              "soler (solía + inf.)",
+              "мати звичку, зазвичай робити",
+              "дієсл. (-er)",
+              "/soˈleɾ/ · /soˈlia/",
+              "Solíamos jugar al escondite en la plaza."
+            ],
+            [
+              "jugar (jugaba)",
+              "грати, гратися",
+              "дієсл. (-ar)",
+              "/xuˈɣaɾ/ · /xuˈɣaβa/",
+              "Jugábamos al fútbol con los vecinos."
+            ],
+            [
+              "veranear (veraneaba)",
+              "проводити літо (на відпочинку)",
+              "дієсл. (-ar)",
+              "/beɾaneˈaɾ/",
+              "Mi familia veraneaba en un pueblo de Málaga."
+            ],
+            [
+              "recordar (recordaba)",
+              "пам’ятати, згадувати",
+              "дієсл. (-ar)",
+              "/rekoɾˈðaɾ/",
+              "Siempre recuerdo aquellos veranos con cariño."
+            ],
+            [
+              "la infancia",
+              "дитинство",
+              "ім. ж. р.",
+              "/imˈfanθja/",
+              "Tuve una infancia muy feliz en el pueblo."
+            ],
+            [
+              "el pueblo",
+              "селище, містечко (батьківщина родини)",
+              "ім. ч. р.",
+              "/ˈpweβlo/",
+              "En agosto todo el mundo iba al pueblo."
+            ],
+            [
+              "los abuelos",
+              "дідусь і бабуся",
+              "ім. мн.",
+              "/aˈβwelos/",
+              "Mis abuelos tenían una huerta con naranjos."
+            ],
+            [
+              "los dibujos animados",
+              "мультфільми",
+              "ім. мн.",
+              "/diˈβuxos aniˈmaðos/",
+              "De pequeña veía dibujos animados cada tarde."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Іспанський феномен «ir al pueblo»",
+        "body": "В Іспанії вираз <code>el pueblo</code> означає не просто «село», а родинне містечко бабусі й дідуся. Навіть мешканці великих міст у третьому поколінні кажуть <code>En verano íbamos al pueblo</code> — там діти цілими днями ганяли на велосипедах, купалися в басейні й засинали під цикад!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Спогади дитинства на оглядовому майданчику Puente Nuevo в Ронді",
+      "notes": [
+        "Катерина й Антоніо стоять на оглядовому майданчику біля знаменитого мосту Puente Nuevo в Ронді. Антоніо показує білий будинок унизу й поринає у теплі спогади свого дитинства у <code>Pretérito Imperfecto</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Kateryna",
+          "target": "¡Qué vistas tan impresionantes tiene Ronda, Antonio! ¿Es verdad que venías aquí de niño?",
+          "translation": "Які вражаючі краєвиди в Ронді, Антоніо! Правда, що ти приїжджав сюди в дитинстві?",
+          "note": "Регулярне <code>-ir</code> в Imperfecto: <code>venías</code> + маркер <code>de niño</code>."
+        },
+        {
+          "speaker": "Antonio",
+          "target": "¡Sí! Todos los veranos mis padres, mi hermana y yo íbamos a casa de mis abuelos, justo detrás de aquella iglesia.",
+          "translation": "Так! Щоліта мої батьки, сестра і я їздили в дім моїх дідуся та бабусі, прямо за тією церквою.",
+          "note": "Неправильне <code>ir → íbamos</code> (з тильдою на <code>í</code>!) + <code>todos los veranos</code>."
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "¡Qué suerte! ¿Y qué hacíais normalmente durante el verano? ¿No os aburríais sin internet?",
+          "translation": "Яке везіння! А що ви зазвичай робили влітку? Вам не було нудно без інтернету?",
+          "note": "<code>vosotros</code> для <code>-er/-ir</code>: <code>hacíais</code> і <code>os aburríais</code> (з тильдою!)."
+        },
+        {
+          "speaker": "Antonio",
+          "target": "¡Para nada! En aquella época nadie tenía móvil y siempre estábamos en la calle. Por la mañana solíamos montar en bicicleta y por la tarde jugábamos al escondite con todos los primos.",
+          "translation": "Анітрохи! У той час ні в кого не було мобільного, і ми завжди були на вулиці. Уранці ми зазвичай каталися на велосипедах, а ввечері грали в хованки з усіма двоюрідними.",
+          "note": "<code>en aquella época</code>, <code>estábamos</code>, <code>solíamos + inf.</code>, <code>jugábamos</code>."
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "¿Y cómo eran tus abuelos?",
+          "translation": "А якими були твої дідусь і бабуся?",
+          "note": "Неправильне <code>ser → eran</code>."
+        },
+        {
+          "speaker": "Antonio",
+          "target": "Eran maravillosos. Mi abuela cocinaba un gazpacho increíble todos los días y mi abuelo tenía una pequeña huerta con tomates y limones. A menudo cenábamos en el patio bajo las estrellas.",
+          "translation": "Вони були чудові. Бабуся щодня готувала неймовірний гаспачо, а дідусь мав маленький город із помідорами й лимонами. Ми часто вечеряли у дворику під зорями.",
+          "note": "<code>cocinaba</code>, <code>tenía</code> (правильне в Imperfecto!), <code>a menudo cenábamos</code>."
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "Suena como una película. Yo también recuerdo mucho mi infancia: de niña veía dibujos animados con mi hermano y leía tebeos antes de dormir.",
+          "translation": "Звучить як у кіно. Я теж добре пам’ятаю своє дитинство: у дитинстві я дивилася мультфільми з братом і читала комікси перед сном.",
+          "note": "Неправильне <code>ver → veía</code> + правильне <code>leer → leía</code>."
+        },
+        {
+          "speaker": "Antonio",
+          "target": "Antes todo era más sencillo, ¿verdad? Ahora ya no paso dos meses enteros aquí, pero siempre que vuelvo a Ronda siento la misma magia.",
+          "translation": "Раніше все було простішим, правда? Тепер я вже не проводжу тут два місяці поспіль, але щоразу, коли повертаюся до Ронди, відчуваю ту саму магію.",
+          "note": "Класичний контраст <code>Antes todo era… / Ahora ya no…</code>"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Ронда: місто над прірвою в серці Андалусії",
+        "body": "Ронда (провінція Малага) — перлина маршруту <code>Pueblos Blancos</code> («Білих селищ» Андалусії). Її символ — монументальний міст <code>Puente Nuevo</code> XVIII століття заввишки майже 100 метрів над ущелиною <code>El Tajo</code>, який свого часу зачарував Ернеста Гемінґвея, Райнера Марію Рільке й Орсона Веллса."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "hablaba / hablábamos",
+      "comía / comíamos",
+      "vivía / vivíais",
+      "ser: era / éramos",
+      "ir: iba / íbamos",
+      "ver: veía / veíamos",
+      "solía + infinitivo",
+      "antes / ya no",
+      "de niño / de niña",
+      "todos los veranos",
+      "en aquella época",
+      "a menudo / siempre"
+    ],
+    "gaps": [
+      {
+        "prompt": "De niño yo siempre ___ al fútbol en la plaza con mis vecinos. (yo, jugar)",
+        "solution": "jugaba",
+        "accepted": [
+          "jugaba"
+        ],
+        "hint": "У <code>Pretérito Imperfecto</code> дієслова на <code>-ar</code> не змінюють корінь і отримують <code>-aba</code>!",
+        "explanation": "<code>jugar</code> абсолютно правильне в Imperfecto: <code>yo → jugaba</code>."
+      },
+      {
+        "prompt": "¿Qué ___ tú normalmente para merendar cuando eras pequeño? (tú, comer)",
+        "solution": "comías",
+        "accepted": [
+          "comías"
+        ],
+        "hint": "Дієслова на <code>-er</code> у <code>tú</code> отримують <code>-ías</code> (обов’язково з тильдою!).",
+        "explanation": "У всіх 6 формах <code>-er/-ir</code> на <code>í</code> стоїть тильда: <code>tú → comías</code>."
+      },
+      {
+        "prompt": "Antes el pueblo ___ mucho más pequeño y tranquilo. (él, ser)",
+        "solution": "era",
+        "accepted": [
+          "era"
+        ],
+        "hint": "Одне з єдиних трьох неправильних дієслів в Imperfecto: <code>ser</code>!",
+        "explanation": "3-тя особа однини від <code>ser</code> в Imperfecto — <code>era</code> (без тильди)."
+      },
+      {
+        "prompt": "Todos los veranos nosotros ___ a Ronda a ver a nuestros abuelos. (nosotros, ir)",
+        "solution": "íbamos",
+        "accepted": [
+          "íbamos"
+        ],
+        "hint": "Неправильне дієслово <code>ir</code> у <code>nosotros</code> обов’язково має тильду на першому складі!",
+        "explanation": "<code>ir</code> в Imperfecto для <code>nosotros</code> — <code>íbamos</code> (з тильдою на <code>í</code>!)."
+      },
+      {
+        "prompt": "¿Qué series ___ vosotros cuando erais adolescentes? (vosotros, ver)",
+        "solution": "veíais",
+        "accepted": [
+          "veíais"
+        ],
+        "hint": "Неправильне <code>ver</code> зберігає літеру <code>e</code> в основі + <code>-íais</code>!",
+        "explanation": "<code>ver</code> у <code>vosotros</code> дає <code>veíais</code> (з тильдою на <code>í</code>)."
+      },
+      {
+        "prompt": "En aquella época mis abuelos ___ cenar en el patio todas las noches. (ellos, soler)",
+        "solution": "solían",
+        "accepted": [
+          "solían"
+        ],
+        "hint": "Дієслово звички <code>soler</code> правильне в Imperfecto (<code>-ían</code> з тильдою!).",
+        "explanation": "<code>soler</code> у 3-й особі множини — <code>solían</code> + інфінітив <code>cenar</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "У дитинстві я жив(ла) у маленькому селищі й грався(лася) на вулиці.",
+        "solution": "De niño vivía en un pueblo pequeño y jugaba en la calle.",
+        "accepted": [
+          "De niño vivía en un pueblo pequeño y jugaba en la calle.",
+          "De niña vivía en un pueblo pequeño y jugaba en la calle."
+        ],
+        "hint": "<code>De niño/a</code> + <code>vivía</code> (з тильдою!) + <code>jugaba en la calle</code>.",
+        "explanation": "Обидві дії — звичний стан і регулярна дія в дитинстві: <code>vivía</code> і <code>jugaba</code>."
+      },
+      {
+        "prompt": "Щоліта ми їздили в гості до наших дідуся та бабусі в Ронді.",
+        "solution": "Todos los veranos íbamos a casa de nuestros abuelos en Ronda.",
+        "accepted": [
+          "Todos los veranos íbamos a casa de nuestros abuelos en Ronda.",
+          "Todos los veranos nosotros íbamos a casa de nuestros abuelos en Ronda."
+        ],
+        "hint": "<code>Todos los veranos</code> + неправильне <code>íbamos</code> (з тильдою!).",
+        "explanation": "<code>ir</code> в Imperfecto для <code>nosotros</code> — <code>íbamos</code>."
+      },
+      {
+        "prompt": "Раніше в нас не було мобільного, і ми більше спілкувалися із сусідами.",
+        "solution": "Antes no teníamos móvil y hablábamos más con los vecinos.",
+        "accepted": [
+          "Antes no teníamos móvil y hablábamos más con los vecinos.",
+          "Antes no teníamos teléfono móvil y hablábamos más con los vecinos."
+        ],
+        "hint": "<code>teníamos</code> і <code>hablábamos</code> — обидві форми <code>nosotros</code> мають тильду!",
+        "explanation": "<code>Antes</code> + <code>teníamos</code> + <code>hablábamos</code> (тильда на <code>á</code> в <code>-ábamos</code>!)."
+      },
+      {
+        "prompt": "Коли моя сестра була маленькою, вона дивилася мультфільми щодня ввечері.",
+        "solution": "Cuando era pequeña, mi hermana veía dibujos animados todas las tardes.",
+        "accepted": [
+          "Cuando era pequeña, mi hermana veía dibujos animados todas las tardes.",
+          "Mi hermana veía dibujos animados todas las tardes cuando era pequeña."
+        ],
+        "hint": "Два винятки в одному реченні: <code>ser → era</code> та <code>ver → veía</code>!",
+        "explanation": "<code>Cuando era pequeña, mi hermana veía dibujos animados todas las tardes.</code>"
+      },
+      {
+        "prompt": "У той час я зазвичай читав(ла) багато коміксів перед сном.",
+        "solution": "En aquella época solía leer muchos cómics antes de dormir.",
+        "accepted": [
+          "En aquella época solía leer muchos cómics antes de dormir.",
+          "En aquella época solía leer muchos tebeos antes de dormir."
+        ],
+        "hint": "<code>En aquella época</code> + <code>solía leer</code> + <code>muchos cómics antes de dormir</code>.",
+        "explanation": "Конструкція <code>solía + infinitivo</code> ідеально передає звичку минулого."
+      },
+      {
+        "prompt": "Що ви (друзі) робили по неділях уранці?",
+        "solution": "¿Qué hacíais vosotros los domingos por la mañana?",
+        "accepted": [
+          "¿Qué hacíais vosotros los domingos por la mañana?",
+          "¿Qué hacíais los domingos por la mañana?"
+        ],
+        "hint": "<code>hacer</code> правильне в Imperfecto: <code>vosotros → hacíais</code> (з тильдою!).",
+        "explanation": "<code>¿Qué hacíais vosotros los domingos por la mañana?</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Форми Pretérito Imperfecto + 3 винятки",
+      "items": [
+        {
+          "term": "-ar: -aba, -abas, -aba, -ábamos, -abais, -aban",
+          "meaning": "тильда ЛИШЕ у nosotros (-ábamos); жодних змін кореня!"
+        },
+        {
+          "term": "-er / -ir: -ía, -ías, -ía, -íamos, -íais, -ían",
+          "meaning": "тильда на í в УСІХ 6 формах; жодних змін кореня!"
+        },
+        {
+          "term": "ser: era, eras, era, éramos, erais, eran",
+          "meaning": "виняток №1 (тильда лише в éramos)"
+        },
+        {
+          "term": "ir: iba, ibas, iba, íbamos, ibais, iban",
+          "meaning": "виняток №2 (тильда лише в íbamos)"
+        },
+        {
+          "term": "ver: veía, veías, veía, veíamos, veíais, veían",
+          "meaning": "виняток №3 (зберігає «e» і має тильду в усіх 6 формах)"
+        },
+        {
+          "term": "yo = él / ella / usted",
+          "meaning": "1-ша і 3-тя особи однини однакові — додавайте займенник за потреби!"
+        }
+      ]
+    },
+    {
+      "title": "Звички дитинства та маркери ностальгії",
+      "items": [
+        {
+          "term": "antes … / ahora ya no …",
+          "meaning": "раніше … / а тепер уже не …"
+        },
+        {
+          "term": "de niño / de niña · cuando era pequeño/a",
+          "meaning": "у дитинстві · коли я був маленьким / була маленькою"
+        },
+        {
+          "term": "todos los veranos · todos los días · los domingos",
+          "meaning": "щоліта · щодня · по неділях"
+        },
+        {
+          "term": "siempre · a menudo · normalmente · en aquella época",
+          "meaning": "завжди · часто · зазвичай · у той час"
+        },
+        {
+          "term": "solía + infinitivo",
+          "meaning": "зазвичай робив(ла) / мав(ла) звичку (у минулому)"
+        },
+        {
+          "term": "veranear · el pueblo · los dibujos animados",
+          "meaning": "проводити літо · родинне селище · мультфільми"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Скільки неправильних дієслів існує в Pretérito Imperfecto у всій іспанській мові?",
+      "options": [
+        "Жодного — усі дієслова правильні",
+        "Лише три: ser, ir, ver",
+        "Десять, як у Pretérito Indefinido",
+        "Усі дієслова на -ir неправильні"
+      ],
+      "answer": 1,
+      "why": "У всій іспанській мові Pretérito Imperfecto має ЛИШЕ 3 неправильні дієслова: <code>ser (era)</code>, <code>ir (iba)</code> і <code>ver (veía)</code>."
+    },
+    {
+      "prompt": "У якому рядку ВСІ тильди розставлені ПРАВИЛЬНО?",
+      "options": [
+        "hablábamos, íbamos, éramos, veíamos",
+        "hablabámos, ibámos, erámos, veiamos",
+        "hablábais, íbais, érais, veíais",
+        "hablába, íba, éra, veía"
+      ],
+      "answer": 0,
+      "why": "У <code>-aba</code>, <code>ser</code> та <code>ir</code> тильда ставиться ЛИШЕ у формі <code>nosotros</code> (<code>hablábamos, íbamos, éramos</code>), а в <code>ver</code> — у всіх 6 формах (<code>veíamos</code>)."
+    },
+    {
+      "prompt": "Заповніть пропуски: «Cuando ___ pequeña, mi hermana ___ dibujos animados y ___ al parque cada tarde.» (ser / ver / ir)",
+      "options": [
+        "fue / vio / fue",
+        "era / vía / iba",
+        "era / veía / iba",
+        "eraba / veía / iría"
+      ],
+      "answer": 2,
+      "why": "Усі три неправильні дієслова в Imperfecto для <code>ella</code>: <code>era</code>, <code>veía</code> (зі збереженим <code>e</code>!) та <code>iba</code>."
+    },
+    {
+      "prompt": "Яка форма дієслова «tener» правильна в Pretérito Imperfecto для «nosotros»?",
+      "options": [
+        "tuvíamos",
+        "teníamos",
+        "teniamos",
+        "tenábamos"
+      ],
+      "answer": 1,
+      "why": "<code>tener</code> абсолютно правильне в Imperfecto: основа <code>ten-</code> + <code>-íamos</code> = <code>teníamos</code> (із тильдою!)."
+    },
+    {
+      "prompt": "Як природно сказати іспанською «У дитинстві я мав(ла) звичку грати у дворі»?",
+      "options": [
+        "De niño solí jugar en el patio.",
+        "De niño suelo jugar en el patio.",
+        "De niño he solido jugar en el patio.",
+        "De niño solía jugar en el patio."
+      ],
+      "answer": 3,
+      "why": "Для звичок минулого дієслово <code>soler</code> вживається в Imperfecto + інфінітив: <code>De niño solía jugar en el patio.</code>"
+    },
+    {
+      "prompt": "Заповніть пропуск: «¿Dónde ___ vosotros de vacaciones cuando erais niños?» (ir)",
+      "options": [
+        "ibais",
+        "íbais",
+        "íais",
+        "fuisteis"
+      ],
+      "answer": 0,
+      "why": "У дієслова <code>ir</code> форма <code>vosotros</code> в Imperfecto — <code>ibais</code> (БЕЗ тильди!)."
+    }
+  ],
+  "mission": {
+    "title": "Ностальгійна листівка з мого дитинства",
+    "prompt": "<p>Напишіть теплу розповідь про своє дитинство та улюблені звички минулого (7–8 речень) у <code>Pretérito Imperfecto</code>:</p><ol><li><strong>Де ви жили і якими були (2–3 речення):</strong> почніть із <code>De niño/a</code> або <code>Cuando era pequeño/a</code>, використавши <code>ser (era)</code> та дієслова на <code>-ar</code> і <code>-er/-ir</code>.</li><li><strong>Улюблені звички й канікули (3 речення):</strong> обов’язково включіть <code>ir (iba / íbamos)</code>, <code>ver (veía / veíamos)</code> та щонайменше одне речення з конструкцією <code>solía + infinitivo</code>.</li><li><strong>Контраст «тоді і зараз» (2 речення):</strong> завершіть порівнянням <code>Antes …, pero ahora ya no …</code></li></ol>",
+    "criteria": [
+      "Правильно вжито закінчення -aba/-ábamos (тильда лише в nosotros) і -ía/-íamos (тильда в усіх особах).",
+      "Коректно використано всі три неправильні дієслова Pretérito Imperfecto: ser (era), ir (iba/íbamos) і ver (veía).",
+      "Включено конструкцію «solía + infinitivo» та щонайменше три маркери звички (antes, de niño/a, todos los veranos, siempre, a menudo, en aquella época).",
+      "Додано контраст між минулим і теперішнім («antes …, ahora ya no …»)."
+    ]
+  }
+}

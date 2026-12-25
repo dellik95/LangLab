@@ -2,12 +2,17 @@ using System.Net;
 using System.Security.Cryptography;
 using System.Text;
 using LangLab.Billing.Application;
-using LangLab.Billing.Application.Payments;
-using LangLab.Billing.Application.Subscriptions;
+using LangLab.Billing.Application.Features.Payments;
+using LangLab.Billing.Application.Features.Payments.ConfirmCancellation;
+using LangLab.Billing.Application.Features.Subscriptions.CancelMySubscription;
+using LangLab.Billing.Application.Features.Subscriptions.CreatePortalSession;
+using LangLab.Billing.Application.Features.Subscriptions.GetMySubscription;
+using LangLab.Billing.Application.Features.Subscriptions.ResumeMySubscription;
 using LangLab.Billing.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.TestFixtures;
-using LangLab.Billing.Application.Webhooks;
+using LangLab.Billing.Application.Features.Webhooks.HandlePaymentWebhook;
+using LangLab.Billing.Application.Features.Webhooks.ReconcileStripeEvent;
 using LangLab.Billing.Domain.Entities;
 using LangLab.Billing.Domain.Enums;
 using LangLab.Billing.Infrastructure;
@@ -88,7 +93,7 @@ public sealed class StripePaymentGatewayTests
             await db.SaveChangesAsync();
         }
 
-        var handler = new CreatePortalSessionCommandHandler(new EfBillingRepository(db), StripeFixture.Gateway());
+        var handler = new CreatePortalSessionCommandHandler(new BillingRepository(db), StripeFixture.Gateway());
         var result = await handler.HandleAsync(userId, "https://app.example.org");
         var failure = Assert.IsType<DomainFailure>(result.Value);
         Assert.Equal(BillingErrorCodes.CustomerNotLinked, Assert.IsType<ConflictFailure>(failure.Value).Code);
@@ -238,7 +243,7 @@ public sealed class StripePaymentGatewayTests
             .UseInMemoryDatabase($"StripeLifecycle_{Guid.NewGuid():N}")
             .Options;
         await using var db = new BillingDbContext(dbOptions);
-        var repo = new EfBillingRepository(db);
+        var repo = new BillingRepository(db);
 
         var userId = Guid.NewGuid();
         await repo.AddCustomerAsync(BillingCustomer.Create(userId, "stripe", BillingCustomer.PendingReference(userId), "ES", null, "Maria", "maria@langlab.local", now));

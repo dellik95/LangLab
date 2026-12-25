@@ -623,10 +623,13 @@
       <!-- True / False Blitz Block -->
       @if (kind() === 'true-false' && blk.trueFalse && blk.trueFalse.length > 0) {
         <ll-handbook-true-false-block
+          [context]="context()"
           [items]="blk.trueFalse"
+          [itemOffset]="offsets().trueFalseOffset"
           [heading]="blk.title"
           [variant]="trueFalseVariant()"
           [customIcon]="customIcon()"
+          (action)="action.emit($event)"
         />
       }
 
@@ -635,8 +638,10 @@
         <ll-handbook-categorize-block
           [context]="context()"
           [data]="cat"
+          [blockIndex]="offsets().categorizeIndex"
           [heading]="blk.title"
           [customIcon]="customIcon()"
+          (action)="action.emit($event)"
         />
       }
 
@@ -645,8 +650,10 @@
         <ll-handbook-listening-block
           [context]="context()"
           [data]="listen"
+          [questionOffset]="offsets().listeningOffset"
           [heading]="blk.title"
           [customIcon]="customIcon()"
+          (action)="action.emit($event)"
         />
       }
 

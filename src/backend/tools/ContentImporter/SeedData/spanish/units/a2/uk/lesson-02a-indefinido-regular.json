@@ -1,0 +1,678 @@
+{
+  "place": "León, España",
+  "heroImage": "/images/cities/leon.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 60,
+  "objectives": [
+    "Безпомилково відмінювати правильні дієслова на <code>-ar</code> (<code>-é, -aste, -ó, -amos, -asteis, -aron</code>) та <code>-er / -ir</code> (<code>-í, -iste, -ió, -imos, -isteis, -ieron</code>) у <code>Pretérito Indefinido</code>.",
+    "Обов’язково ставити графічний наголос (тильду) в 1-й та 3-й особах однини (<code>hablé / habló</code>, <code>comí / comió</code>) і не плутати <code>hablo</code> (я говорю) з <code>habló</code> (він/вона говорив/ла).",
+    "Розпізнавати збіг форми <code>nosotros</code> із Presente у дієслів на <code>-ar</code> та <code>-ir</code> (<code>hablamos, vivimos</code>) і відрізняти його за часовим маркером та контрастом із <code>-er</code> (<code>comemos → comimos</code>).",
+    "Впевнено вживати маркери завершеного минулого (<code>ayer, anoche, el lunes pasado, la semana pasada, en 2022, hace tres días</code>) для розповіді про завершені події та подорожі."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Pretérito Indefinido: правильні дієслова (-ar та -er / -ir)",
+      "notes": [
+        "<code>Pretérito Indefinido</code> (також відомий як <code>Pretérito Perfecto Simple</code>) — це головний час для <mark>завершених дій у закритому минулому</mark> (вчора, минулого тижня, у 2022 році). На відміну від <code>Pretérito Perfecto</code>, він складається лише з одного слова! І чудова новина: дієслова на <code>-er</code> та <code>-ir</code> мають абсолютно <mark>ОДНАКОВІ</mark> закінчення (<code>-í, -iste, -ió, -imos, -isteis, -ieron</code>).",
+        "Критичне правило тильди: у всіх правильних дієслів у 1-й особі однини (<code>yo</code>) та 3-й особі однини (<code>él/ella/usted</code>) наголос падає на ОСТАННІЙ склад і <mark>ЗАВЖДИ</mark> позначається тильдою: <code>hablé, habló</code>, <code>comí, comió</code>, <code>viví, vivió</code>. Одна пропущена тильда змінює час і особу: <code>hablo</code> («я говорю» в Presente) проти <code>habló</code> («він/вона говорив(ла)» в Indefinido)!",
+        "Дві дуже поширені орфографічні пастки: 1) у формі <code>tú</code> на кінці <mark>НІКОЛИ</mark> немає літери <code>-s</code>: тільки <code>hablaste, comiste, viviste</code> (ніколи <code>hablastes</code> чи <code>comistes</code>!); 2) у формі <code>vosotros</code> (<code>-asteis, -isteis</code>) тильди <mark>НЕМАЄ</mark> (<code>hablasteis, comisteis</code>).",
+        "Зверніть увагу на <code>nosotros</code>: у дієслів на <code>-ar</code> (<code>hablamos</code>) та <code>-ir</code> (<code>vivimos</code>) форма <code>Indefinido</code> повністю збігається з <code>Presente</code>! Усе вирішує контекст або маркер часу (<code>Todos los días hablamos</code> — теперішній, <code>Ayer hablamos</code> — минулий). А от у дієслів на <code>-er</code> форми різні: <code>comemos</code> (Presente) проти <code>comimos</code> (Indefinido)!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "-AR: HABLAR",
+            "-ER: COMER",
+            "-IR: VIVIR",
+            "Наголос / підказка"
+          ],
+          "rows": [
+            [
+              "yo",
+              "hablé",
+              "comí",
+              "viví",
+              "Обов’язкова тильда на останній склад! (/aˈβle/, /koˈmi/)"
+            ],
+            [
+              "tú",
+              "hablaste",
+              "comiste",
+              "viviste",
+              "Без «-s» на кінці! (/aˈβlaste/, /koˈmiste/)"
+            ],
+            [
+              "él / ella / usted",
+              "habló",
+              "comió",
+              "vivió",
+              "Обов’язкова тильда! (/aˈβlo/, /koˈmjo/)"
+            ],
+            [
+              "nosotros / nosotras",
+              "hablamos",
+              "comimos",
+              "vivimos",
+              "-ar/-ir = Presente; -er змінюється на -imos!"
+            ],
+            [
+              "vosotros / vosotras",
+              "hablasteis",
+              "comisteis",
+              "vivisteis",
+              "Без тильди! (/aˈβlastejs/, /koˈmistejs/)"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "hablaron",
+              "comieron",
+              "vivieron",
+              "/aˈβlaɾon/, /koˈmjeɾon/, /biˈβjeɾon/"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Ayer viajé a León en tren y visité la catedral gótica por la tarde.",
+          "Учора я поїхав(ла) до Леона потягом і вдень відвідав(ла) готичний собор.",
+          "",
+          "/aˈʝeɾ βjaˈxe a leˈon en ˈtɾen i βisiˈte la kateˈðɾal ˈɣotika poɾ la ˈtaɾðe/"
+        ],
+        [
+          "Anoche cenamos tapas riquísimas en el Barrio Húmedo y bebimos vino de la región.",
+          "Учора ввечері ми повечеряли надзвичайно смачними тапас у кварталі Барріо-Умедо й випили місцевого вина.",
+          "",
+          "/aˈnotʃe θeˈnamos ˈtapas riˈkisimas en el ˈβarjo ˈumeðo i βeˈβimos ˈβino ðe la reˈxjon/"
+        ],
+        [
+          "¿A qué hora salisteis vosotros del concierto el sábado pasado?",
+          "О котрій годині ви (друзі) вийшли з концерту минулої суботи?",
+          "",
+          "/a ˈke ˈoɾa saˈlistejs boˈsotɾos del konˈθjeɾto el ˈsaβaðo paˈsaðo/"
+        ],
+        [
+          "En 2022 mis primos vivieron seis meses en Salamanca y aprendieron muchísimo español.",
+          "У 2022 році мої двоюрідні брат і сестра прожили шість місяців у Саламанці й вивчили дуже багато іспанської.",
+          "",
+          "/en ˈdos ˈmil βejntiˈðos mis ˈpɾimos biˈβjeɾon ˈsejs ˈmeses en salaˈmaŋka i apɾenˈdjeɾon muˈtʃisimo espaˈɲol/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Тильда вирішує все: «hablo» ≠ «habló»!",
+        "body": "Порівняйте: <code>Yo compro el billete</code> (Я купую квиток) проти <code>Él compró el billete</code> (Він купив квиток); <code>Yo paso por allí</code> (Я проходжу там) проти <code>Algo pasó ayer</code> (Учора щось сталося). Завжди пишіть і чітко наголошуйте тильду в <code>yo</code> (-é/-í) та <code>él/ella</code> (-ó/-ió)!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-vintage-memories.webp",
+        "caption": "Минулі вихідні в Леоні: завершені події у Pretérito Indefinido.",
+        "altText": "Ілюстрація до завершених подій минулого в Леоні"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Закрите минуле: часові маркери Indefinido та послідовність дій",
+      "notes": [
+        "<code>Pretérito Indefinido</code> вживається тоді, коли момент або період у минулому вже <mark>повністю закритий і відокремлений від теперішнього</mark>. Це як фотознімок завершеної події в минулому: вчора скінчилося, минулий тиждень скінчився, 2022 рік скінчився.",
+        "Головні маркери закритого минулого: <code>ayer</code> (учора), <code>anteayer</code> (позавчора), <code>anoche</code> (учора ввечері / минулої ночі), <code>el lunes pasado / el fin de semana pasado / la semana pasada / el mes pasado / el año pasado</code> (минулого…), конкретні дати й роки (<code>en 2022</code>, <code>el 12 de octubre</code>), а також <code>hace + кількість днів/місяців/років</code> (<code>hace tres días</code>, <code>hace un mes</code>, <code>hace dos años</code>).",
+        "Порівняйте з Модулем 1 (іспанська норма): <code>Esta semana he trabajado mucho</code> (тиждень ще триває → Perfecto) проти <code>La semana pasada trabajé mucho</code> (тиждень закінчився → Indefinido); <code>Hoy he comido paella</code> проти <code>Ayer comí paella</code>.",
+        "Крім того, <code>Pretérito Indefinido</code> ідеально передає <mark>ланцюжок послідовних завершених дій</mark> у розповіді: <code>Llegué al hotel, dejé la maleta, subí a la habitación, descansé diez minutos y salí a pasear por León.</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Маркер закритого минулого",
+            "Переклад (UK)",
+            "Приклад в Indefinido (ES)"
+          ],
+          "rows": [
+            [
+              "ayer / anteayer",
+              "учора / позавчора",
+              "Ayer compré un mapa del centro histórico."
+            ],
+            [
+              "anoche",
+              "учора ввечері, минулої ночі",
+              "Anoche cenamos en un bar de tapas."
+            ],
+            [
+              "el lunes pasado / la semana pasada",
+              "минулого понеділка / минулого тижня",
+              "El lunes pasado terminé el curso de A1."
+            ],
+            [
+              "el mes pasado / el año pasado",
+              "минулого місяця / минулого року",
+              "El año pasado viajamos por el norte de España."
+            ],
+            [
+              "en 2022 / el 5 de mayo",
+              "у 2022 році / 5 травня",
+              "En 2022 abrieron ese museo de arte contemporáneo."
+            ],
+            [
+              "hace tres días / hace un mes",
+              "три дні тому / місяць тому",
+              "Hace tres días recibí tu postal desde León."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El sábado pasado subimos a la torre, sacamos fotos y luego comimos cocido leonés.",
+          "Минулої суботи ми піднялися на вежу, зробили фото, а потім поїли леонського косідо.",
+          "",
+          "/el ˈsaβaðo paˈsaðo suˈβimos a la ˈtore saˈkamos ˈfotos i ˈlweɣo koˈmimos koˈθiðo leoˈnes/"
+        ],
+        [
+          "Hace dos semanas Marta vendió su bici vieja y compró una nueva.",
+          "Два тижні тому Марта продала свій старий велосипед і купила новий.",
+          "",
+          "/ˈaθe ˈðos seˈmanas ˈmaɾta βenˈdjo su ˈβiθi ˈβjexa i komˈpɾo ˈuna ˈnweβa/"
+        ],
+        [
+          "Anoche volví tarde a casa, pero descansé muy bien.",
+          "Учора ввечері я пізно повернувся(лася) додому, але дуже добре відпочив(ла).",
+          "",
+          "/aˈnotʃe βolˈβi ˈtaɾðe a ˈkasa ˈpeɾo deskanˈse ˈmuj ˈβjen/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Зверніть увагу на «volver» в Indefinido!",
+        "body": "Чудовий бонус: дієслова на <code>-ar</code> та <code>-er</code>, які в Presente змінюють корінь (<code>volver → vuelvo</code>, <code>pensar → pienso</code>, <code>encontrar → encuentro</code>), у <code>Pretérito Indefinido</code> є <mark>100% ПРАВИЛЬНИМИ</mark>: <code>volví, volviste, volvió</code>; <code>pensé, pensó</code>; <code>encontré, encontró</code>!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 маркерів минулого та правильних дієслів для розповідей",
+      "notes": [
+        "Вивчіть 7 ключових маркерів закритого минулого та 8 правильних дієслів, які дозволять вам уже сьогодні вільно розповісти про свої вихідні чи останню подорож.",
+        "Запам’ятайте точне узгодження слова <code>pasado / pasada</code>: чоловічий рід — <code>el lunes pasado, el mes pasado, el año pasado</code>; жіночий рід — <code>la semana pasada</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "ayer",
+              "учора",
+              "присл.",
+              "/aˈʝeɾ/",
+              "Ayer hablé con mis padres por teléfono."
+            ],
+            [
+              "anteayer",
+              "позавчора",
+              "присл.",
+              "/anteaˈʝeɾ/",
+              "Anteayer llovió toda la tarde en León."
+            ],
+            [
+              "anoche",
+              "учора ввечері, минулої ночі",
+              "присл.",
+              "/aˈnotʃe/",
+              "Anoche cenamos en una terraza preciosa."
+            ],
+            [
+              "el lunes pasado",
+              "минулого понеділка",
+              "присл. вираз",
+              "/el ˈlunes paˈsaðo/",
+              "El lunes pasado volví a la oficina."
+            ],
+            [
+              "la semana pasada",
+              "минулого тижня",
+              "присл. вираз",
+              "/la seˈmana paˈsaða/",
+              "La semana pasada visitamos la catedral."
+            ],
+            [
+              "el año pasado",
+              "минулого року",
+              "присл. вираз",
+              "/el ˈaɲo paˈsaðo/",
+              "El año pasado viajé solo por Galicia."
+            ],
+            [
+              "hace tres días",
+              "три дні тому",
+              "присл. вираз",
+              "/ˈaθe ˈtɾes ˈðias/",
+              "Hace tres días compré las entradas."
+            ],
+            [
+              "viajar (viajé / viajó)",
+              "подорожувати",
+              "дієсл. (-ar)",
+              "/bjaˈxaɾ/",
+              "En agosto viajaron en coche por el norte."
+            ],
+            [
+              "comprar (compré / compró)",
+              "купувати",
+              "дієсл. (-ar)",
+              "/komˈpɾaɾ/",
+              "Compré cecina y queso en el mercado."
+            ],
+            [
+              "visitar (visité / visitó)",
+              "відвідувати",
+              "дієсл. (-ar)",
+              "/bisiˈtaɾ/",
+              "¿Visitasteis el museo MUSAC en León?"
+            ],
+            [
+              "cenar (cené / cenó)",
+              "вечеряти",
+              "дієсл. (-ar)",
+              "/θeˈnaɾ/",
+              "Anoche cené pescado a la plancha."
+            ],
+            [
+              "beber (bebí / bebió)",
+              "пити",
+              "дієсл. (-er)",
+              "/beˈβeɾ/",
+              "Bebimos un vino tinto del Bierzo."
+            ],
+            [
+              "comer (comí / comió)",
+              "їсти, обідати",
+              "дієсл. (-er)",
+              "/koˈmeɾ/",
+              "El domingo comimos en casa de mi abuela."
+            ],
+            [
+              "salir (salí / salió)",
+              "виходити, вирушати",
+              "дієсл. (-ir)",
+              "/saˈliɾ/",
+              "El tren salió puntual a las nueve."
+            ],
+            [
+              "subir (subí / subió)",
+              "підніматися",
+              "дієсл. (-ir)",
+              "/suˈβiɾ/",
+              "Subí al tren en el último minuto."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Смачний термін Леона: «la cecina» і «ir de tapas»",
+        "body": "У Леоні тапас — це справжній культ: у кварталах <code>Barrio Húmedo</code> та <code>Barrio Romántico</code> до кожного напою (<code>corto</code> пива чи келиха вина з регіону <code>El Bierzo</code>) безкоштовно подають порцію легендарної в’яленої яловичини <code>cecina de León</code>, <code>morcilla</code> або сиру!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Враження від вікенду в Леоні та Barrio Húmedo",
+      "notes": [
+        "Ірина щойно повернулася з вікенду в Леоні й розповідає своєму другу Пабло про подорож. Слідкуйте за чіткими закінченнями <code>Pretérito Indefinido</code>, наголосами на <code>-é / -ó / -í / -ió</code> та маркерами закритого минулого."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Pablo",
+          "target": "¡Hola, Iryna! ¿Qué tal el fin de semana pasado en León? ¿Viajaste en tren o en coche?",
+          "translation": "Привіт, Ірино! Як пройшли минулі вихідні в Леоні? Ти їздила потягом чи машиною?",
+          "note": "Маркер <code>el fin de semana pasado</code> + <code>tú: viajaste</code> (без -s!)."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Hola, Pablo! Viajé en AVE desde Madrid con mi amiga Sofía. Salimos el viernes por la tarde y llegamos a León en dos horas.",
+          "translation": "Привіт, Пабло! Я їздила на AVE з Мадрида зі своєю подругою Софією. Ми виїхали в п’ятницю ввечері й прибули до Леона за дві години.",
+          "note": "<code>Viajé</code> (тильда!) + <code>salimos</code> (збіг із Presente, але контекст минулий!)."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Qué rápido! ¿Y qué visitasteis el sábado?",
+          "translation": "Як швидко! А що ви відвідали в суботу?",
+          "note": "<code>vosotros: visitasteis</code> (без тильди!)."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Por la mañana visitamos la Catedral de León. ¡Entré y me quedé sin palabras! La luz de las vidrieras iluminó toda la nave.",
+          "translation": "Уранці ми відвідали Кафедральний собор Леона. Я зайшла й просто втратила дар мови! Світло вітражів освітило всю наву.",
+          "note": "<code>Entré</code> і <code>iluminó</code> — чіткі наголоси на 1-й і 3-й особах однини."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Es una de las catedrales más bonitas de Europa. ¿Y comisteis bien? Seguro que pasasteis por el Barrio Húmedo.",
+          "translation": "Це один із найкрасивіших соборів Європи. А ви добре поїли? Певно, зазирнули в Барріо-Умедо.",
+          "note": "<code>comisteis</code> і <code>pasasteis</code> — <code>vosotros</code> у <code>-er</code> і <code>-ar</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "¡Claro! El sábado por la noche cenamos en tres bares diferentes: probamos la cecina, bebimos vino del Bierzo y hablamos con unos peregrinos del Camino de Santiago.",
+          "translation": "Звісно! У суботу ввечері ми повечеряли в трьох різних барах: скуштували сесіну, випили вина з Б’єрсо й поговорили з паломниками Шляху Святого Якова.",
+          "note": "Послідовність дій у <code>nosotros</code>: <code>cenamos, probamos, bebimos, hablamos</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡Qué planazo! ¿Y ayer domingo compraste algo típico antes de volver?",
+          "translation": "Який крутий план! А вчора в неділю ти купила щось типове перед поверненням?",
+          "note": "<code>ayer domingo</code> + <code>compraste</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Sí, compré cecina para mi familia y una guía del Camino de Santiago. Luego subimos al tren de las seis y volvimos a Madrid anoche.",
+          "translation": "Так, я купила сесіну для своєї родини й путівник Шляхом Святого Якова. Потім ми сіли на потяг о шостій і вчора ввечері повернулися до Мадрида.",
+          "note": "<code>volver</code> правильний в Indefinido: <code>volvimos</code>; <code>anoche</code> — маркер закритого минулого."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Me despertaste las ganas de volver a León. ¡La última vez que visité esa ciudad fue hace cuatro años!",
+          "translation": "Ти розбудила в мене бажання знову поїхати в Леон. Востаннє я відвідував це місто чотири роки тому!",
+          "note": "<code>hace cuatro años</code> + <code>visité</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Леон: «Pulchra Leonina» та Шлях Святого Якова",
+        "body": "Кафедральний собор Леона XIII століття називають <code>Pulchra Leonina</code> («Прекрасна леонка»): його майже 1800 м² середньовічних вітражів перетворюють інтер’єр на справжній калейдоскоп світла. Леон також є однією з найважливіших зупинок легендарного паломницького маршруту <code>Camino de Santiago</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "hablé / habló",
+      "comí / comió",
+      "viví / vivió",
+      "hablaste / comiste",
+      "hablasteis / comisteis",
+      "hablaron / vivieron",
+      "ayer",
+      "anteayer",
+      "anoche",
+      "la semana pasada",
+      "el año pasado",
+      "hace tres días"
+    ],
+    "gaps": [
+      {
+        "prompt": "El mes pasado ___ a León en tren desde Madrid. (yo, viajar)",
+        "solution": "viajé",
+        "accepted": [
+          "viajé"
+        ],
+        "hint": "1-ша особа однини дієслова на <code>-ar</code> має закінчення <code>-é</code> з обов’язковою тильдою!",
+        "explanation": "<code>yo</code> від правильного <code>-ar</code> дієслова <code>viajar</code> дає <code>viajé</code>."
+      },
+      {
+        "prompt": "¿Dónde ___ ayer con tus amigos? (tú, comer)",
+        "solution": "comiste",
+        "accepted": [
+          "comiste"
+        ],
+        "hint": "2-га особа однини (<code>tú</code>) для <code>-er</code> закінчується на <code>-iste</code> — БЕЗ «-s» на кінці!",
+        "explanation": "Правильна форма <code>tú</code> від <code>comer</code> — <code>comiste</code> (ніколи <code>comistes</code>)."
+      },
+      {
+        "prompt": "La semana pasada Marta ___ la catedral de León. (ella, visitar)",
+        "solution": "visitó",
+        "accepted": [
+          "visitó"
+        ],
+        "hint": "3-тя особа однини для <code>-ar</code> закінчується на <code>-ó</code> з обов’язковою тильдою!",
+        "explanation": "<code>ella</code> від <code>visitar</code> — <code>visitó</code> (без тильди це було б <code>visito</code> — «я відвідую»!)."
+      },
+      {
+        "prompt": "Anoche nosotros ___ tapas en el Barrio Húmedo. (nosotros, cenar)",
+        "solution": "cenamos",
+        "accepted": [
+          "cenamos"
+        ],
+        "hint": "У <code>nosotros</code> дієслова на <code>-ar</code> мають закінчення <code>-amos</code> (збігається з Presente!).",
+        "explanation": "<code>Anoche</code> вказує на закрите минуле, а форма <code>nosotros</code> від <code>cenar</code> — <code>cenamos</code>."
+      },
+      {
+        "prompt": "¿A qué hora ___ vosotros del hotel ayer? (vosotros, salir)",
+        "solution": "salisteis",
+        "accepted": [
+          "salisteis"
+        ],
+        "hint": "<code>vosotros</code> для <code>-er/-ir</code> закінчується на <code>-isteis</code> — БЕЗ тильди!",
+        "explanation": "Правильна форма <code>vosotros</code> від <code>salir</code> — <code>salisteis</code>."
+      },
+      {
+        "prompt": "En 2022 mis primos ___ un año entero en España. (ellos, vivir)",
+        "solution": "vivieron",
+        "accepted": [
+          "vivieron"
+        ],
+        "hint": "3-тя особа множини для <code>-er/-ir</code> має закінчення <code>-ieron</code>.",
+        "explanation": "<code>ellos</code> від <code>vivir</code> в Indefinido дає <code>vivieron</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Учора я купив(ла) два квитки на потяг до Леона.",
+        "solution": "Ayer compré dos billetes de tren para León.",
+        "accepted": [
+          "Ayer compré dos billetes de tren para León.",
+          "Ayer compré dos billetes de tren a León.",
+          "Ayer yo compré dos billetes de tren para León."
+        ],
+        "hint": "<code>Ayer</code> + <code>compré</code> (з тильдою!) + <code>dos billetes de tren para León</code>.",
+        "explanation": "Маркер <code>ayer</code> вимагає Indefinido: <code>yo → compré</code>."
+      },
+      {
+        "prompt": "Учора ввечері ми повечеряли тапас у Барріо-Умедо.",
+        "solution": "Anoche cenamos tapas en el Barrio Húmedo.",
+        "accepted": [
+          "Anoche cenamos tapas en el Barrio Húmedo.",
+          "Anoche nosotros cenamos tapas en el Barrio Húmedo."
+        ],
+        "hint": "<code>Anoche</code> + <code>cenamos tapas en el Barrio Húmedo</code>.",
+        "explanation": "<code>Anoche</code> позначає закритий учорашній вечір; <code>nosotros → cenamos</code>."
+      },
+      {
+        "prompt": "О котрій годині ти вийшов(ла) з готелю вчора?",
+        "solution": "¿A qué hora saliste del hotel ayer?",
+        "accepted": [
+          "¿A qué hora saliste del hotel ayer?",
+          "¿A qué hora saliste ayer del hotel?"
+        ],
+        "hint": "<code>¿A qué hora…?</code> + <code>saliste</code> (без «-s»!) + <code>del hotel ayer</code>.",
+        "explanation": "Форма <code>tú</code> від <code>salir</code> — <code>saliste</code>, плюс злиття <code>de + el = del</code>."
+      },
+      {
+        "prompt": "Минулого тижня Марта відвідала собор Леона.",
+        "solution": "La semana pasada Marta visitó la catedral de León.",
+        "accepted": [
+          "La semana pasada Marta visitó la catedral de León.",
+          "Marta visitó la catedral de León la semana pasada."
+        ],
+        "hint": "<code>La semana pasada</code> (жіночий рід!) + <code>visitó</code> (з тильдою!).",
+        "explanation": "<code>La semana pasada</code> + <code>visitó</code> (3-тя особа однини з обов’язковою тильдою)."
+      },
+      {
+        "prompt": "У 2022 році вони прожили один рік в Іспанії.",
+        "solution": "En 2022 vivieron un año en España.",
+        "accepted": [
+          "En 2022 vivieron un año en España.",
+          "En 2022 ellos vivieron un año en España."
+        ],
+        "hint": "<code>En 2022</code> + <code>vivieron</code> (3-тя особа множини від <code>vivir</code>).",
+        "explanation": "Конкретний завершений рік (<code>en 2022</code>) вимагає Indefinido: <code>vivieron</code>."
+      },
+      {
+        "prompt": "Ви (друзі) пили місцеве вино минулої суботи?",
+        "solution": "¿Vosotros bebisteis vino de la región el sábado pasado?",
+        "accepted": [
+          "¿Vosotros bebisteis vino de la región el sábado pasado?",
+          "¿Bebisteis vino de la región el sábado pasado?",
+          "¿Bebisteis vosotros vino de la región el sábado pasado?"
+        ],
+        "hint": "<code>vosotros</code> від <code>beber</code> = <code>bebisteis</code> (без тильди!) + <code>el sábado pasado</code>.",
+        "explanation": "Для <code>vosotros</code> в Indefinido дієслова на <code>-er</code> мають закінчення <code>-isteis</code>: <code>bebisteis</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Закінчення правильних дієслів в Indefinido",
+      "items": [
+        {
+          "term": "-ar: -é, -aste, -ó, -amos, -asteis, -aron",
+          "meaning": "hablé, hablaste, habló, hablamos, hablasteis, hablaron"
+        },
+        {
+          "term": "-er / -ir: -í, -iste, -ió, -imos, -isteis, -ieron",
+          "meaning": "comí, comiste, comió, comimos, comisteis, comieron"
+        },
+        {
+          "term": "Тильди в 1-й і 3-й ос. одн.",
+          "meaning": "hablo (я кажу) ≠ habló (він сказав); compro ≠ compró"
+        },
+        {
+          "term": "tú: БЕЗ «-s» на кінці",
+          "meaning": "hablaste, comiste, viviste (ніколи hablastes!)"
+        },
+        {
+          "term": "vosotros: БЕЗ тильди",
+          "meaning": "hablasteis, comisteis, vivisteis"
+        },
+        {
+          "term": "nosotros: збіг і контраст",
+          "meaning": "hablamos/vivimos (= Presente), але comemos → comimos!"
+        }
+      ]
+    },
+    {
+      "title": "Маркери закритого минулого (Indefinido)",
+      "items": [
+        {
+          "term": "ayer · anteayer · anoche",
+          "meaning": "учора · позавчора · учора ввечері / минулої ночі"
+        },
+        {
+          "term": "el lunes pasado · el fin de semana pasado",
+          "meaning": "минулого понеділка · минулих вихідних"
+        },
+        {
+          "term": "la semana pasada · el mes pasado · el año pasado",
+          "meaning": "минулого тижня · минулого місяця · минулого року"
+        },
+        {
+          "term": "en 2022 · el 15 de mayo",
+          "meaning": "у 2022 році · 15 травня (конкретні дати)"
+        },
+        {
+          "term": "hace tres días · hace dos semanas · hace un año",
+          "meaning": "три дні тому · два тижні тому · рік тому"
+        },
+        {
+          "term": "volver → volví, volviste, volvió",
+          "meaning": "дієслова -ar/-er зі зміною кореня в Presente правильні в Indefinido!"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яка різниця між «hablo» і «habló»?",
+      "options": [
+        "hablo = він говорив (Indefinido), habló = я говорю (Presente)",
+        "hablo = я говорю (Presente), habló = він/вона говорив(ла) (Indefinido)",
+        "Обидві форми означають те саме, тильда необов’язкова",
+        "hablo = ми говоримо, habló = вони говорили"
+      ],
+      "answer": 1,
+      "why": "Тильда в <code>habló</code> критична: <code>hablo</code> — це <code>yo</code> у Presente, а <code>habló</code> — <code>él/ella/usted</code> у Pretérito Indefinido."
+    },
+    {
+      "prompt": "Заповніть пропуск: «¿Dónde ___ tú anoche?» (cenar)",
+      "options": [
+        "cenastes",
+        "cenaste",
+        "cenó",
+        "cenasteis"
+      ],
+      "answer": 1,
+      "why": "Форма <code>tú</code> у Pretérito Indefinido для <code>-ar</code> завжди <code>-aste</code> без «-s» на кінці: <code>cenaste</code>."
+    },
+    {
+      "prompt": "Яка форма «nosotros» ВІДРІЗНЯЄТЬСЯ в Indefinido від Presente?",
+      "options": [
+        "hablamos",
+        "vivimos",
+        "comimos",
+        "viajamos"
+      ],
+      "answer": 2,
+      "why": "Для <code>-ar</code> (<code>hablamos, viajamos</code>) та <code>-ir</code> (<code>vivimos</code>) форми збігаються з Presente, а для <code>-er</code> Presente дає <code>comemos</code>, тоді як Indefinido — <code>comimos</code>!"
+    },
+    {
+      "prompt": "Заповніть пропуск: «¿A qué hora ___ vosotros de la catedral el sábado pasado?» (salir)",
+      "options": [
+        "salisteis",
+        "salísteis",
+        "salieron",
+        "saliste"
+      ],
+      "answer": 0,
+      "why": "Для <code>vosotros</code> у дієслів на <code>-er/-ir</code> закінчення <code>-isteis</code> пишеться БЕЗ тильди: <code>salisteis</code>."
+    },
+    {
+      "prompt": "Який маркер часу однозначно вимагає Pretérito Indefinido (закрите минуле)?",
+      "options": [
+        "esta semana",
+        "hoy por la mañana",
+        "todavía no",
+        "la semana pasada"
+      ],
+      "answer": 3,
+      "why": "<code>La semana pasada</code> — повністю завершений період минулого; усі інші маркери належать до відкритого часу (<code>Pretérito Perfecto</code>)."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Ayer mi hermana ___ muy tarde del viaje.» (volver)",
+      "options": [
+        "vuelvió",
+        "volvió",
+        "volvio",
+        "volvó"
+      ],
+      "answer": 1,
+      "why": "Дієслова на <code>-er</code> не змінюють корінь в Indefinido (<code>volv-</code>), а 3-тя ос. одн. має закінчення <code>-ió</code> з тильдою: <code>volvió</code>."
+    }
+  ],
+  "mission": {
+    "title": "Мій минулий вікенд у Pretérito Indefinido",
+    "prompt": "<p>Розкажіть іспанською про свої минулі вихідні або останню поїздку (7–8 речень) у <code>Pretérito Indefinido</code>, використовуючи правильні дієслова на <code>-ar</code>, <code>-er</code> і <code>-ir</code>:</p><ol><li><strong>Коли й куди ви поїхали / пішли (2 речення):</strong> почніть із маркера закритого минулого (<code>el fin de semana pasado</code>, <code>ayer</code>, <code>el sábado pasado</code> або <code>hace dos semanas</code>).</li><li><strong>Послідовність дій (3–4 речення):</strong> опишіть ланцюжок подій у <code>yo</code> та <code>nosotros</code> (наприклад, <code>viajé, visitamos, comimos, bebimos, compré, volví</code>).</li><li><strong>Про іншу людину й питання другу (2 речення):</strong> напишіть одне речення у 3-й особі (<code>-ó / -ió / -aron / -ieron</code>) та одне запитання у <code>tú</code> (<code>-aste / -iste</code>) або <code>vosotros</code> (<code>-asteis / -isteis</code>).</li></ol>",
+    "criteria": [
+      "Усі форми 1-ї та 3-ї особи однини містять обов’язкові тильди (-é, -ó, -í, -ió).",
+      "Форми «tú» (-aste / -iste) написані без «-s», а форми «vosotros» (-asteis / -isteis) — без тильди.",
+      "Використано щонайменше три маркери закритого минулого (ayer, anoche, la semana pasada, hace… тощо).",
+      "Залучено правильні дієслова всіх трьох груп (-ar, -er, -ir), зокрема коректне «-imos» для «-er» у «nosotros»."
+    ]
+  }
+}

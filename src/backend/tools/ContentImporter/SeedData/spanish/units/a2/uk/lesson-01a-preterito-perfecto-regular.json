@@ -1,0 +1,690 @@
+{
+  "place": "Alcalá de Henares, España",
+  "heroImage": "/images/cities/alcala.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Утворювати <code>Pretérito Perfecto Compuesto</code> за формулою <code>haber</code> (<code>he, has, ha, hemos, habéis, han</code>) + правильний дієприкметник минулого часу (<code>-ado / -ido</code>) без узгодження за родом і числом.",
+    "Упевнено вживати часові маркери незавершеного періоду (<code>hoy, esta mañana, esta tarde, esta semana, este mes, este año, últimamente</code>) для подій, пов’язаних із теперішнім моментом.",
+    "Правильно будувати речення з прислівниками <code>ya</code> (вже) та <code>todavía no / aún no</code> (ще ні), не розриваючи допоміжне дієслово <code>haber</code> і дієприкметник.",
+    "Розповідати про свій день і тиждень у розмовній іспанській Іспанії, включно з формою <code>vosotros</code> (<code>habéis + -ado/-ido</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Pretérito Perfecto Compuesto: дієслово HABER + правильні дієприкметники (-ado / -ido)",
+      "notes": [
+        "Ласкаво просимо на рівень A2! Перший і найживіший минулий час в Іспанії — <code>Pretérito Perfecto Compuesto</code>. Він складається з двох частин: допоміжного дієслова <code>haber</code> у теперішньому часі (<code>he, has, ha, hemos, habéis, han</code>) + незмінного дієприкметника минулого часу (<code>participio</code>). Літера <code>h</code> у всіх формах <code>haber</code> повністю німа!",
+        "Правильний <code>participio</code> утворюється максимально просто: у дієслів на <code>-ar</code> відкидаємо <code>-ar</code> і додаємо <code>-ado</code> (<code>hablar → hablado</code>, <code>desayunar → desayunado</code>, <code>trabajar → trabajado</code>); у дієслів на <code>-er</code> та <code>-ir</code> додаємо <code>-ido</code> (<code>comer → comido</code>, <code>beber → bebido</code>, <code>vivir → vivido</code>, <code>recibir → recibido</code>).",
+        "Головне правило без винятків: у складі <code>Pretérito Perfecto</code> дієприкметник <mark>НІКОЛИ</mark> не змінюється за родом чи числом! Він завжди закінчується на <code>-o</code>: <code>Marta ha llegado</code> (ніколи <code>ha llegada</code>), <code>Nosotros hemos comido</code> (ніколи <code>hemos comidos</code>), <code>Ellas han vivido</code> (ніколи <code>han vividas</code>).",
+        "Дієслово <code>haber</code> і дієприкметник утворюють неподільну зв’язку: між ними <mark>НЕ МОЖНА</mark> вставляти жодних слів — ні <code>no</code>, ні <code>ya</code>, ні підмет! Заперечення <code>no</code> завжди стоїть ПЕРЕД <code>haber</code>: <code>No he terminado todavía</code>, <code>¿Habéis comido ya?</code> (ніколи <code>¿Habéis ya comido?</code> або <code>He no terminado</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "HABER (Presente)",
+            "Вимова (IPA es-ES)",
+            "HABLAR → hablado",
+            "COMER → comido",
+            "VIVIR → vivido"
+          ],
+          "rows": [
+            [
+              "yo",
+              "he",
+              "/ˈe/",
+              "he hablado",
+              "he comido",
+              "he vivido"
+            ],
+            [
+              "tú",
+              "has",
+              "/ˈas/",
+              "has hablado",
+              "has comido",
+              "has vivido"
+            ],
+            [
+              "él / ella / usted",
+              "ha",
+              "/ˈa/",
+              "ha hablado",
+              "ha comido",
+              "ha vivido"
+            ],
+            [
+              "nosotros / nosotras",
+              "hemos",
+              "/ˈemos/",
+              "hemos hablado",
+              "hemos comido",
+              "hemos vivido"
+            ],
+            [
+              "vosotros / vosotras",
+              "habéis (тильда!)",
+              "/aˈβejs/",
+              "habéis hablado",
+              "habéis comido",
+              "habéis vivido"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "han",
+              "/ˈan/",
+              "han hablado",
+              "han comido",
+              "han vivido"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Esta mañana he desayunado café con leche y tostadas en la plaza.",
+          "Сьогодні вранці я поснідав(ла) кавою з молоком і тостами на площі.",
+          "",
+          "/ˈesta maˈɲana ˈe ðesajuˈnaðo kaˈfe kon ˈletʃe i tosˈtaðas en la ˈplaθa/"
+        ],
+        [
+          "Esta semana hemos trabajado muchísimo, pero ya hemos terminado el proyecto.",
+          "Цього тижня ми дуже багато працювали, але вже завершили проєкт.",
+          "",
+          "/ˈesta seˈmana ˈemos tɾaβaˈxaðo muˈtʃisimo ˈpeɾo ˈʝa ˈemos teɾmiˈnaðo el pɾoˈʝekto/"
+        ],
+        [
+          "¿Vosotros habéis visitado ya la casa natal de Cervantes?",
+          "Ви (друзі) вже відвідали будинок, де народився Сервантес?",
+          "",
+          "/boˈsotɾos aˈβejs bisiˈtaðo ˈʝa la ˈkasa naˈtal de θeɾˈβantes/"
+        ],
+        [
+          "Mis padres han reservado una mesa para cenar esta noche.",
+          "Мої батьки забронювали столик на вечерю сьогодні ввечері.",
+          "",
+          "/mis ˈpaðɾes ˈan reseɾˈβaðo ˈuna ˈmesa ˈpaɾa θeˈnaɾ ˈesta ˈnotʃe/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Увага на дві типові помилки початківців!",
+        "body": "1) Не плутайте <code>haber</code> («мати» як допоміжне дієслово) із <code>tener</code>: ніколи не кажіть <code>tengo comido</code>! Тільки <code>he comido</code>.<br>2) Дієприкметники з основою на голосний <code>a, e, o</code> отримують тильду на <code>í</code>, щоб не зливатися в дифтонг: <code>leer → leído</code>, <code>oír → oído</code>, <code>traer → traído</code>, <code>caer → caído</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-vintage-memories.webp",
+        "caption": "Університетське місто Алькала-де-Енарес: розповідаємо про події цього дня у Pretérito Perfecto.",
+        "altText": "Ілюстрація до уроку про Pretérito Perfecto в Алькала-де-Енарес"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Коли вживати Pretérito Perfecto: відкритий проміжок часу, «ya» і «todavía no»",
+      "notes": [
+        "У континентальній Іспанії (<code>Castellano</code>) правило вживання <code>Pretérito Perfecto</code> базується на понятті <mark>незавершеного («відкритого») проміжку часу</mark>: якщо період, у якому відбулася дія, ще триває прямо зараз (сьогодні, цього тижня, цього місяця, цього року, у цьому столітті), іспанці обирають <code>Pretérito Perfecto</code>.",
+        "Найголовніші маркери відкритого часу майже завжди містять слово <code>hoy</code> або вказівний прикметник <code>este / esta</code>: <code>hoy</code> (сьогодні), <code>esta mañana</code> (сьогодні вранці — навіть якщо зараз уже вечір, день «сьогодні» ще не скінчився!), <code>esta tarde</code>, <code>esta semana</code>, <code>este fin de semana</code>, <code>este mes</code>, <code>este año</code>, <code>últimamente</code> (останнім часом), <code>hasta ahora</code> (до цього часу).",
+        "Особливу роль у діалогах відіграють прислівники <code>ya</code> («вже») і <code>todavía no</code> / <code>aún no</code> («ще ні»). Запам’ятайте їхню позицію: <code>ya</code> ставиться ПЕРЕД <code>haber</code> (<code>Ya he comido</code>) або в кінці питання/речення (<code>¿Has comido ya?</code>). А <code>todavía no</code> завжди йде ПЕРЕД <code>haber</code> (<code>Todavía no he recibido el correo</code>) або <code>no</code> перед <code>haber</code> і <code>todavía</code> в кінці (<code>No he recibido el correo todavía</code>).",
+        "Ніколи не вживайте <code>Pretérito Perfecto</code> з маркерами повністю закритого минулого, як-от <code>ayer</code> (вчора), <code>la semana pasada</code> чи <code>en 2020</code> — для них існує <code>Pretérito Indefinido</code>, який ми вивчимо вже в Модулі 2!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Маркер / формула",
+            "Значення (UK)",
+            "Приклад у Pretérito Perfecto (ES)"
+          ],
+          "rows": [
+            [
+              "hoy",
+              "сьогодні",
+              "Hoy he caminado diez kilómetros por el centro."
+            ],
+            [
+              "esta mañana / esta tarde",
+              "сьогодні вранці / вдень",
+              "Esta mañana ha llovido un poco en Alcalá."
+            ],
+            [
+              "esta semana",
+              "цього тижня",
+              "Esta semana hemos estudiado español todos los días."
+            ],
+            [
+              "este mes / este año",
+              "цього місяця / цього року",
+              "Este año Elena ha viajado mucho por trabajo."
+            ],
+            [
+              "últimamente",
+              "останнім часом",
+              "Últimamente han abierto varias cafeterías nuevas."
+            ],
+            [
+              "ya + haber + participio",
+              "вже + дія",
+              "¿Ya habéis comprado las entradas del teatro?"
+            ],
+            [
+              "todavía no / aún no",
+              "ще ні (досі не)",
+              "Todavía no he decidido qué estudiar el año que viene."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "—¿Has enviado ya el informe al jefe? —No, todavía no lo he enviado.",
+          "—Ти вже надіслав(ла) звіт шефу? —Ні, я ще його не надіслав(ла).",
+          "",
+          "/ˈas emˈbjaðo ˈʝa el imˈfoɾme al ˈxefe | ˈno toðaˈβia ˈno lo ˈe emˈbjaðo/"
+        ],
+        [
+          "Este mes no hemos gastado mucho dinero porque hemos cocinado en casa.",
+          "Цього місяця ми не витратили багато грошей, бо готували вдома.",
+          "",
+          "/ˈeste ˈmes ˈno ˈemos ɣasˈtaðo ˈmutʃo ðiˈneɾo ˈpoɾke ˈemos koθiˈnaðo en ˈkasa/"
+        ],
+        [
+          "Últimamente he dormido mejor y he tenido más energía.",
+          "Останнім часом я краще спав(ла) і мав(ла) більше енергії.",
+          "",
+          "/ultimaˈmente ˈe ðoɾˈmiðo meˈxoɾ i ˈe teˈniðo ˈmas eneɾˈxia/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Перевірка на 3 секунди: чи «живе» ще цей період?",
+        "body": "Поставте собі одне запитання: «Чи закінчився вже названий відрізок часу?» Якщо зараз середа 19:00, то «сьогодні» (<code>hoy</code>), «цей тиждень» (<code>esta semana</code>) і «цей місяць» (<code>este mes</code>) ще тривають — отже, в Іспанії це однозначно <code>Pretérito Perfecto</code>!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для розповіді про сьогодні і цей тиждень",
+      "notes": [
+        "Опануйте 15 ключових маркерів незавершеного часу та правильних дієслів рівня A2. Усі дієслова в таблиці утворюють правильні дієприкметники на <code>-ado</code> або <code>-ido</code>.",
+        "Звертайте увагу на типово іспанську вимову <code>/θ/</code> у <code>recibir</code>, <code>decidir</code> і <code>empezar</code>, а також на розрізнення <code>aprobar</code> (скласти іспит) і <code>suspender</code> (провалити іспит)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "hoy",
+              "сьогодні",
+              "присл.",
+              "/ˈoj/",
+              "Hoy he empezado a trabajar a las nueve."
+            ],
+            [
+              "esta mañana",
+              "сьогодні вранці",
+              "присл. вираз",
+              "/ˈesta maˈɲana/",
+              "Esta mañana hemos hablado con el director."
+            ],
+            [
+              "esta semana",
+              "цього тижня",
+              "присл. вираз",
+              "/ˈesta seˈmana/",
+              "Esta semana he ido al gimnasio tres veces."
+            ],
+            [
+              "este mes",
+              "цього місяця",
+              "присл. вираз",
+              "/ˈeste ˈmes/",
+              "Este mes han pagado el alquiler puntualmente."
+            ],
+            [
+              "este año",
+              "цього року",
+              "присл. вираз",
+              "/ˈeste ˈaɲo/",
+              "Este año hemos aprendido muchísimo español."
+            ],
+            [
+              "ya",
+              "вже",
+              "присл.",
+              "/ˈʝa/",
+              "¿Ya habéis comido?"
+            ],
+            [
+              "todavía no / aún no",
+              "ще ні, досі не",
+              "присл. вираз",
+              "/toðaˈβia ˈno/ · /aˈun ˈno/",
+              "Todavía no he terminado el libro."
+            ],
+            [
+              "últimamente",
+              "останнім часом",
+              "присл.",
+              "/ultimaˈmente/",
+              "Últimamente ha llovido bastante en Madrid."
+            ],
+            [
+              "desayunar (desayunado)",
+              "снідати",
+              "дієсл. (-ar)",
+              "/desajuˈnaɾ/",
+              "¿Has desayunado hoy en casa?"
+            ],
+            [
+              "terminar (terminado)",
+              "закінчувати, завершувати",
+              "дієсл. (-ar)",
+              "/teɾmiˈnaɾ/",
+              "Por fin he terminado todos los correos."
+            ],
+            [
+              "visitar (visitado)",
+              "відвідувати",
+              "дієсл. (-ar)",
+              "/bisiˈtaɾ/",
+              "Hemos visitado la Universidad de Alcalá."
+            ],
+            [
+              "reservar (reservado)",
+              "бронювати",
+              "дієсл. (-ar)",
+              "/reseɾˈβaɾ/",
+              "¿Habéis reservado las entradas por internet?"
+            ],
+            [
+              "aprobar (aprobado)",
+              "скласти іспит / схвалити",
+              "дієсл. (-ar)",
+              "/apɾoˈβaɾ/",
+              "¡Marta ha aprobado el examen de conducir!"
+            ],
+            [
+              "recibir (recibido)",
+              "отримувати",
+              "дієсл. (-ir)",
+              "/reθiˈβiɾ/",
+              "Todavía no hemos recibido tu mensaje."
+            ],
+            [
+              "decidir (decidido)",
+              "вирішувати",
+              "дієсл. (-ir)",
+              "/deθiˈðiɾ/",
+              "¿Ya has decidido adónde vas en vacaciones?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанський хіт-вираз: «aprobar un examen»",
+        "body": "В Іспанії «скласти іспит» — це <code>aprobar un examen</code> (<code>He aprobado el examen de A1</code>), а «не скласти / завалити» — <code>suspender un examen</code> (<code>He suspendido matemáticas</code>). Обидва дієслова мають правильні дієприкметники: <code>aprobado</code> і <code>suspendido</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Зустріч друзів на Plaza de Cervantes в Алькала-де-Енарес",
+      "notes": [
+        "Дмитро приїхав в Алькала-де-Енарес із Мадрида електричкою Cercanías, щоб зустрітися зі своєю іспанською подругою Мартою та її братом Хав’єром. Зверніть увагу, як природно вони обмінюються новинами за сьогодні й цей тиждень у <code>Pretérito Perfecto</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Marta",
+          "target": "¡Hola, Dmytro! Qué alegría verte. ¿Has llegado bien desde Madrid?",
+          "translation": "Привіт, Дмитре! Яка радість тебе бачити. Ти добре доїхав із Мадрида?",
+          "note": "<code>¿Has llegado…?</code> — подія, що відбулася щойно сьогодні."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "¡Hola, Marta! Sí, fenomenal. He cogido el Cercanías en Atocha y he llegado hace diez minutos.",
+          "translation": "Привіт, Марто! Так, чудово. Я сів на Серканіас на Аточі й прибув десять хвилин тому.",
+          "note": "Правильні дієприкметники <code>cogido</code> і <code>llegado</code>."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¿Has desayunado ya o todavía no has comido nada?",
+          "translation": "Ти вже поснідав чи ще нічого не їв?",
+          "note": "Контраст <code>ya</code> у кінці питання та <code>todavía no</code> перед <code>has comido</code>."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Esta mañana he desayunado un café rápido en casa, pero tengo un poco de hambre. ¿Y Javier? ¿No ha venido contigo?",
+          "translation": "Сьогодні вранці я швидко випив кави на сніданок удома, але трохи зголоднів. А Хав’єр? Він не прийшов із тобою?",
+          "note": "Маркер <code>esta mañana</code> + <code>No ha venido</code> (<code>no</code> завжди перед <code>haber</code>)."
+        },
+        {
+          "speaker": "Marta",
+          "target": "Todavía no ha salido de clase, pero me ha enviado un mensaje hace un momento: llega en cinco minutos.",
+          "translation": "Він ще не вийшов із пари, але хвилину тому надіслав мені повідомлення: буде за п’ять хвилин.",
+          "note": "<code>Todavía no ha salido</code> + <code>ha enviado</code>."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "¡Genial! Últimamente no hemos hablado mucho. ¿Habéis terminado ya los exámenes de este año en la universidad?",
+          "translation": "Чудово! Останнім часом ми мало спілкувалися. Ви вже закінчили цьогорічні іспити в університеті?",
+          "note": "Маркери <code>últimamente</code>, <code>este año</code> і форма <code>vosotros</code>: <code>¿Habéis terminado ya…?</code>"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Sí, por fin. Esta semana hemos estudiado muchísimo, pero hoy he recibido las notas de este mes: ¡he aprobado todo!",
+          "translation": "Так, нарешті. Цього тижня ми дуже багато вчилися, але сьогодні я отримала оцінки за цей місяць: я склала все!",
+          "note": "Маркери відкритого часу <code>esta semana</code>, <code>hoy</code> і <code>este mes</code>."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "¡Enhorabuena! Qué buena noticia. ¿Ya habéis visitado la casa de Cervantes o habéis decidido ir de tapas por la calle Mayor?",
+          "translation": "Вітаю! Яка чудова новина. Ви вже відвідали будинок Сервантеса чи вирішили піти по тапас на вулицю Майор?",
+          "note": "<code>ya</code> + <code>habéis visitado</code> і <code>habéis decidido</code> + <code>¡Enhorabuena!</code>"
+        },
+        {
+          "speaker": "Marta",
+          "target": "Hemos decidido ir de tapas y no hemos reservado nada porque aquí en Alcalá las tapas con la bebida son enormes. ¡Hoy invito yo para celebrar!",
+          "translation": "Ми вирішили піти по тапас і нічого не бронювали, бо тут в Алькалі тапас до напою величезні. Сьогодні пригощаю я, щоб відсвяткувати!",
+          "note": "Незмінні дієприкметники <code>hemos decidido</code> і <code>no hemos reservado</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Алькала-де-Енарес: місто Сервантеса і щедрих тапас",
+        "body": "Алькала-де-Енарес (за 35 км на схід від Мадрида) — об’єкт Світової спадщини ЮНЕСКО, батьківщина Мігеля де Сервантеса й одне з найдавніших університетських міст Європи (1499). У місцевих барах на історичній <code>Calle Mayor</code> (найдовшій аркадній вулиці Іспанії) до кожного напою традиційно подають безкоштовну і дуже ситну <code>tapa</code>!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "he / has / ha",
+      "hemos / habéis / han",
+      "hoy / esta mañana",
+      "esta semana",
+      "este mes / este año",
+      "ya",
+      "todavía no",
+      "últimamente",
+      "desayunar / terminar",
+      "visitar / reservar",
+      "aprobar un examen",
+      "recibir / decidir"
+    ],
+    "gaps": [
+      {
+        "prompt": "Hoy ___ en una cafetería cerca de la plaza. (yo, desayunar)",
+        "solution": "he desayunado",
+        "accepted": [
+          "he desayunado"
+        ],
+        "hint": "<code>yo → he</code> + правильний дієприкметник від <code>-ar</code> (<code>-ado</code>).",
+        "explanation": "У 1-й особі однини <code>haber</code> має форму <code>he</code>, а <code>desayunar → desayunado</code>: <code>he desayunado</code>."
+      },
+      {
+        "prompt": "¿Ya ___ el proyecto esta mañana? (tú, terminar)",
+        "solution": "has terminado",
+        "accepted": [
+          "has terminado"
+        ],
+        "hint": "<code>tú → has</code> + дієприкметник від <code>terminar</code>.",
+        "explanation": "Для <code>tú</code> використовуємо <code>has</code> + <code>terminado</code>: <code>¿Ya has terminado…?</code>"
+      },
+      {
+        "prompt": "Este mes Marta ___ todos sus exámenes con muy buena nota. (ella, aprobar)",
+        "solution": "ha aprobado",
+        "accepted": [
+          "ha aprobado"
+        ],
+        "hint": "<code>ella → ha</code>; пам’ятайте, що дієприкметник НЕ змінюється за родом!",
+        "explanation": "<code>ella ha aprobado</code> — дієприкметник завжди закінчується на <code>-o</code>, ніколи <code>aprobada</code>."
+      },
+      {
+        "prompt": "Este año nosotros ___ la Universidad de Alcalá dos veces. (nosotros, visitar)",
+        "solution": "hemos visitado",
+        "accepted": [
+          "hemos visitado"
+        ],
+        "hint": "<code>nosotros → hemos</code> + <code>visitar → visitado</code>.",
+        "explanation": "Для <code>nosotros</code> форма <code>haber</code> — <code>hemos</code>, плюс незмінний дієприкметник <code>visitado</code>."
+      },
+      {
+        "prompt": "¿Vosotros ya ___ adónde viajar este verano? (vosotros, decidir)",
+        "solution": "habéis decidido",
+        "accepted": [
+          "habéis decidido"
+        ],
+        "hint": "<code>vosotros → habéis</code> (з тильдою!) + дієприкметник від <code>-ir</code> (<code>-ido</code>).",
+        "explanation": "Для <code>vosotros</code> завжди <code>habéis</code> (із тильдою на <code>é</code>) + <code>decidido</code>."
+      },
+      {
+        "prompt": "Últimamente trabajan mucho y todavía no ___ el correo de la universidad. (ellos, recibir)",
+        "solution": "han recibido",
+        "accepted": [
+          "han recibido"
+        ],
+        "hint": "<code>ellos → han</code> + дієприкметник від <code>-ir</code> (<code>-ido</code>).",
+        "explanation": "У 3-й особі множини <code>haber</code> дає <code>han</code>, а <code>recibir → recibido</code>: <code>han recibido</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Сьогодні я поснідав(ла) у кав’ярні біля площі.",
+        "solution": "Hoy he desayunado en una cafetería cerca de la plaza.",
+        "accepted": [
+          "Hoy he desayunado en una cafetería cerca de la plaza.",
+          "Hoy yo he desayunado en una cafetería cerca de la plaza."
+        ],
+        "hint": "<code>Hoy</code> + <code>he desayunado</code> + <code>en una cafetería cerca de la plaza</code>.",
+        "explanation": "Маркер відкритого часу <code>hoy</code> вимагає <code>Pretérito Perfecto</code>: <code>he desayunado</code>."
+      },
+      {
+        "prompt": "Ти вже закінчив(ла) роботу сьогодні вранці?",
+        "solution": "¿Ya has terminado el trabajo esta mañana?",
+        "accepted": [
+          "¿Ya has terminado el trabajo esta mañana?",
+          "¿Has terminado ya el trabajo esta mañana?"
+        ],
+        "hint": "<code>ya</code> стоїть перед <code>has terminado</code> або після дієприкметника, ніколи між ними!",
+        "explanation": "Обидва варіанти правильні: <code>¿Ya has terminado…?</code> або <code>¿Has terminado ya…?</code>"
+      },
+      {
+        "prompt": "Цього тижня ми відвідали Університет Алькали.",
+        "solution": "Esta semana hemos visitado la Universidad de Alcalá.",
+        "accepted": [
+          "Esta semana hemos visitado la Universidad de Alcalá.",
+          "Esta semana nosotros hemos visitado la Universidad de Alcalá."
+        ],
+        "hint": "<code>Esta semana</code> + <code>hemos visitado</code>.",
+        "explanation": "Тиждень ще триває (<code>esta semana</code>), тому в Іспанії вживаємо <code>hemos visitado</code>."
+      },
+      {
+        "prompt": "Ми ще не отримали електронного листа.",
+        "solution": "Todavía no hemos recibido el correo.",
+        "accepted": [
+          "Todavía no hemos recibido el correo.",
+          "Aún no hemos recibido el correo.",
+          "No hemos recibido el correo todavía."
+        ],
+        "hint": "«Ще ні» = <code>todavía no</code> (або <code>aún no</code>) ПЕРЕД <code>hemos recibido</code>.",
+        "explanation": "<code>Todavía no</code> завжди стоїть перед <code>haber</code>, не розриваючи <code>hemos recibido</code>."
+      },
+      {
+        "prompt": "Останнім часом ми вирішили більше подорожувати цього року.",
+        "solution": "Últimamente hemos decidido viajar más este año.",
+        "accepted": [
+          "Últimamente hemos decidido viajar más este año.",
+          "Últimamente nosotros hemos decidido viajar más este año."
+        ],
+        "hint": "<code>Últimamente</code> + <code>hemos decidido</code> + <code>viajar más este año</code>.",
+        "explanation": "Обидва маркери відкритого часу (<code>últimamente</code>, <code>este año</code>) поєднуються з <code>hemos decidido</code>."
+      },
+      {
+        "prompt": "Цього місяця Марта склала всі свої іспити.",
+        "solution": "Este mes Marta ha aprobado todos sus exámenes.",
+        "accepted": [
+          "Este mes Marta ha aprobado todos sus exámenes.",
+          "Marta ha aprobado todos sus exámenes este mes."
+        ],
+        "hint": "<code>Este mes</code> + <code>ha aprobado</code> (незмінний дієприкметник!) + <code>todos sus exámenes</code>.",
+        "explanation": "Дієприкметник <code>aprobado</code> не змінюється на жіночий рід навіть із підметом <code>Marta</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Форми HABER і правильний дієприкметник",
+      "items": [
+        {
+          "term": "he, has, ha, hemos, habéis, han",
+          "meaning": "6 форм допоміжного дієслова haber (німе h, тильда в habéis!)"
+        },
+        {
+          "term": "-ar → -ado (hablar → hablado)",
+          "meaning": "правильний дієприкметник 1-ї дієвідміни"
+        },
+        {
+          "term": "-er / -ir → -ido (comer → comido, vivir → vivido)",
+          "meaning": "правильний дієприкметник 2-ї та 3-ї дієвідмін"
+        },
+        {
+          "term": "leído, oído, traído, caído",
+          "meaning": "дієприкметники з тильдою на í після голосного основи"
+        },
+        {
+          "term": "Незмінність дієприкметника",
+          "meaning": "завжди -o: Elena ha llegado, ellas han comido"
+        },
+        {
+          "term": "Неподільність «haber + participio»",
+          "meaning": "між ними нічого не вставляємо: No he comido ya / Ya he comido"
+        }
+      ]
+    },
+    {
+      "title": "Маркери відкритого часу та ключові вирази",
+      "items": [
+        {
+          "term": "hoy · esta mañana · esta tarde",
+          "meaning": "сьогодні · сьогодні вранці · сьогодні вдень"
+        },
+        {
+          "term": "esta semana · este mes · este año",
+          "meaning": "цього тижня · цього місяця · цього року"
+        },
+        {
+          "term": "últimamente · hasta ahora",
+          "meaning": "останнім часом · до цього часу"
+        },
+        {
+          "term": "ya · todavía no / aún no",
+          "meaning": "вже · ще ні (досі не)"
+        },
+        {
+          "term": "aprobar / suspender un examen",
+          "meaning": "скласти / не скласти іспит"
+        },
+        {
+          "term": "recibir un correo / reservar una mesa",
+          "meaning": "отримати лист / забронювати столик"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть єдине ГРАМАТИЧНО ПРАВИЛЬНЕ речення в Pretérito Perfecto:",
+      "options": [
+        "Laura ha llegada hoy por la mañana.",
+        "Laura ha llegado hoy por la mañana.",
+        "Laura tiene llegado hoy por la mañana.",
+        "Laura hemos llegado hoy por la mañana."
+      ],
+      "answer": 1,
+      "why": "Допоміжне дієслово завжди <code>haber</code> (<code>ha</code> для <code>Laura</code>), а дієприкметник ніколи не змінюється за родом: <code>ha llegado</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «¿Vosotros ___ ya las entradas para el museo?» (reservar)",
+      "options": [
+        "habéis reservado",
+        "habeis reservado",
+        "habéis reservados",
+        "hemos reservado"
+      ],
+      "answer": 0,
+      "why": "Для <code>vosotros</code> обов’язкова тильда в <code>habéis</code>, а дієприкметник <code>reservado</code> залишається незмінним у формі на <code>-o</code>."
+    },
+    {
+      "prompt": "Де ПРАВИЛЬНО розташоване слово «ya» в питанні «Ти вже пообідав(ла)?»",
+      "options": [
+        "¿Has ya comido?",
+        "¿Has comido ya?",
+        "¿Ya comido has?",
+        "¿Comido ya has?"
+      ],
+      "answer": 1,
+      "why": "Зв’язку <code>haber + participio</code> не можна розривати; <code>ya</code> ставиться або перед <code>haber</code> (<code>¿Ya has comido?</code>), або після дієприкметника (<code>¿Has comido ya?</code>)."
+    },
+    {
+      "prompt": "Який часовий маркер природно вимагає Pretérito Perfecto в Іспанії?",
+      "options": [
+        "ayer",
+        "el año pasado",
+        "últimamente",
+        "en 2019"
+      ],
+      "answer": 2,
+      "why": "<code>Últimamente</code> («останнім часом») охоплює відкритий період до теперішнього моменту, тоді як <code>ayer</code>, <code>el año pasado</code> та <code>en 2019</code> належать до закритого минулого."
+    },
+    {
+      "prompt": "Як правильно утворити дієприкметник минулого часу від дієслова «leer»?",
+      "options": [
+        "leado",
+        "leido",
+        "leído",
+        "leyido"
+      ],
+      "answer": 2,
+      "why": "Коли основа дієслова на <code>-er/-ir</code> закінчується на голосний <code>a, e, o</code>, на <code>í</code> ставиться тильда: <code>leer → leído</code>."
+    },
+    {
+      "prompt": "Як природно сказати іспанською «Ми ще не отримали повідомлення»?",
+      "options": [
+        "Hemos todavía no recibido el mensaje.",
+        "No hemos todavía recibido el mensaje.",
+        "Todavía no tenemos recibido el mensaje.",
+        "Todavía no hemos recibido el mensaje."
+      ],
+      "answer": 3,
+      "why": "Заперечення <code>todavía no</code> ставиться ПЕРЕД допоміжним дієсловом <code>haber</code>: <code>Todavía no hemos recibido el mensaje.</code>"
+    }
+  ],
+  "mission": {
+    "title": "Мій день і тиждень у Pretérito Perfecto",
+    "prompt": "<p>Напишіть короткий щоденник-звіт другу в Іспанії (6–8 речень) про те, що ви вже зробили й чого ще не встигли зробити сьогодні та цього тижня:</p><ol><li><strong>Сьогодні (3 речення):</strong> використайте маркери <code>hoy</code> і <code>esta mañana</code> з дієсловами на <code>-ar</code>, <code>-er</code> та <code>-ir</code> (наприклад, <code>desayunar, trabajar, estudiar, comer, recibir</code>).</li><li><strong>Цього тижня (2–3 речення):</strong> розкажіть про спільні справи у формі <code>hemos + participio</code> і додайте принаймні одне речення з <code>ya</code> та одне з <code>todavía no</code>.</li><li><strong>Питання друзям (1–2 речення):</strong> поставте запитання у формі <code>tú</code> (<code>¿Has…?</code>) або <code>vosotros</code> (<code>¿Habéis…?</code>).</li></ol>",
+    "criteria": [
+      "Правильно провідміняно дієслово «haber» (he, has, ha, hemos, habéis, han) і збережено тильду в «habéis».",
+      "Усі дієприкметники (-ado / -ido) вжито без зміни за родом і числом, без розриву зв’язки «haber + participio».",
+      "Використано щонайменше три маркери відкритого часу (hoy, esta mañana, esta semana, este mes тощо).",
+      "Органічно включено конструкції з «ya» та «todavía no»."
+    ]
+  }
+}

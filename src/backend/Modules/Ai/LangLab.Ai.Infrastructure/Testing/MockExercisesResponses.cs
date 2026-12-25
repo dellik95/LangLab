@@ -1,5 +1,5 @@
 using System.Text.RegularExpressions;
-using LangLab.Ai.Application.ExerciseGenerator;
+using LangLab.Ai.Application.Features.ExerciseGenerator;
 using LangLab.Ai.Contracts;
 
 namespace LangLab.Ai.Infrastructure.Testing;

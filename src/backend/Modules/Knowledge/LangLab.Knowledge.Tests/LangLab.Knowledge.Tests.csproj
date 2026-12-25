@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>LangLab.Knowledge.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LangLab.Knowledge.Domain\LangLab.Knowledge.Domain.csproj" />
+    <ProjectReference Include="..\LangLab.Knowledge.Application\LangLab.Knowledge.Application.csproj" />
+    <ProjectReference Include="..\LangLab.Knowledge.Infrastructure\LangLab.Knowledge.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

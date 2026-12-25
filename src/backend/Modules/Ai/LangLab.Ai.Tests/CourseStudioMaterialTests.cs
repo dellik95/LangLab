@@ -1,4 +1,4 @@
-using LangLab.Ai.Application.CourseArchitect;
+using LangLab.Ai.Application.Features.CourseArchitect;
 using Xunit;
 
 namespace LangLab.Ai.Tests;

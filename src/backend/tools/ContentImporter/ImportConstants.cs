@@ -24,6 +24,6 @@ public static class ImportConstants
     public const string DefaultFluencyCourseSummary = "Повний ілюстрований курс середнього рівня (8 модулів · 24 інтерактивні уроки): перифрази змін, Indefinido/Imperfecto/Pluscuamperfecto, культурний шок, Presente de Subjuntivo, непряма мова, дизайн, екологія, гіпотези та кар’єра іспанською.";
     public const string DefaultFluencyLevelCode = "B1";
     public const string DefaultFluencyCoverUrl = "/images/auth-tower.jpg";
-    public const string HandbookSchemaVersion = LangLab.Content.Application.Import.ImportLesson.HandbookSchema;
+    public const string HandbookSchemaVersion = LangLab.Content.Application.Features.Curriculum.Import.ImportLesson.HandbookSchema;
     public const int DefaultLessonXpReward = 50;
 }

@@ -1,11 +1,11 @@
-using LangLab.Ai.Application.Abstractions;
-using LangLab.Ai.Application.Retrieval;
-using LangLab.Ai.Contracts;
 using LangLab.Ai.Infrastructure;
-using LangLab.Ai.Infrastructure.Persistence;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.Content.Infrastructure.Catalog;
 using LangLab.Content.Infrastructure.Persistence;
+using LangLab.Knowledge.Application.Features.Retrieval;
+using LangLab.Knowledge.Contracts;
+using LangLab.Knowledge.Infrastructure;
+using LangLab.Knowledge.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -45,12 +45,12 @@ public sealed class LiveKnowledgeTests(ITestOutputHelper output)
             ["AI:Ollama:EmbeddingDimensions"] = "768",
             ["AI:Ollama:EmbeddingModel"] = "langlab-embed"
         };
-        await using var services = new ServiceCollection().AddLogging().AddAiModule(config).BuildServiceProvider();
-        await using var ai = new AiDbContext(new DbContextOptionsBuilder<AiDbContext>().UseSqlServer(connection).Options);
+        await using var services = new ServiceCollection().AddLogging().AddAiModule(config).AddKnowledgeModule(config).BuildServiceProvider();
+        await using var ai = new KnowledgeDbContext(new DbContextOptionsBuilder<KnowledgeDbContext>().UseSqlServer(connection).Options);
         await using var content = new ContentDbContext(new DbContextOptionsBuilder<ContentDbContext>().UseSqlServer(connection).Options);
         var index = services.GetRequiredService<IKnowledgeVectorIndex>();
         var tokens = services.GetRequiredService<ITokenCounter>();
-        var repo = new EfKnowledgeRepository(ai);
+        var repo = new KnowledgeRepository(ai);
         var reader = new KnowledgeSearchReader(ai, new CatalogOperations(content), tokens);
         var retrieval = new KnowledgeRetrievalService(repo, new Clock(), reader, index, tokens);
         // Only populate the private in-process store. Never acknowledge or change the supplied database.

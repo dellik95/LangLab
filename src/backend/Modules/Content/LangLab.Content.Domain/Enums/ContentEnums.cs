@@ -56,13 +56,6 @@ public enum ExerciseType
     SpokenResponse = 12
 }
 
-public enum PlacementAttemptStatus
-{
-    InProgress = 0,
-    Completed = 1,
-    Abandoned = 2
-}
-
 public enum ExerciseDifficulty
 {
     Easy = 1,

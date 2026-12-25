@@ -3,18 +3,22 @@ using System.Text.Json.Serialization;
 using LangLab.Ai.Infrastructure;
 using LangLab.Api.Analytics;
 using LangLab.Api.Configuration;
-using LangLab.Api.Constants;
+using LangLab.BuildingBlocks.Presentation.Constants;
 using LangLab.Api.Endpoints;
 using LangLab.Api.Health;
-using LangLab.Api.Hubs;
 using LangLab.Api.Middleware;
-using LangLab.Api.Notifications;
-using LangLab.Api.Telemetry;
 using LangLab.Billing.Infrastructure;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Infrastructure;
+using LangLab.BuildingBlocks.Observability;
+using LangLab.Community.Infrastructure;
 using LangLab.Content.Infrastructure;
 using LangLab.Identity.Infrastructure;
+using LangLab.Knowledge.Infrastructure;
+using LangLab.Notifications.Infrastructure;
+using LangLab.Placement.Infrastructure;
+using LangLab.Speech.Infrastructure;
+using LangLab.Translation.Infrastructure;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 
@@ -41,10 +45,15 @@ builder.Services.ConfigureHttpJsonOptions(options =>
 builder.Services.AddMemoryCache();
 builder.Services.AddBuildingBlocksInfrastructure(configureOpenTelemetry: false);
 builder.Services.AddIdentityModule(builder.Configuration);
+builder.Services.AddNotificationsModule(builder.Configuration);
 builder.Services.AddContentModule(builder.Configuration);
+builder.Services.AddPlacementModule(builder.Configuration);
+builder.Services.AddSpeechModule(builder.Configuration);
+builder.Services.AddCommunityModule(builder.Configuration);
 builder.Services.AddAiModule(builder.Configuration);
+builder.Services.AddKnowledgeModule(builder.Configuration);
+builder.Services.AddTranslationModule(builder.Configuration);
 builder.Services.AddBillingModule(builder.Configuration);
-builder.Services.AddHostedService<ReminderDispatchHostedService>();
 
 builder.Services.AddOptions<ApiDocumentationOptions>()
     .BindConfiguration(ApiDocumentationOptions.SectionName)
@@ -57,7 +66,6 @@ builder.Services.AddLangLabRateLimiting(builder.Configuration);
 builder.Services.AddLangLabTelemetry(builder.Configuration);
 builder.Services.AddScoped<AdminAnalyticsService>();
 builder.Services.AddScoped<SystemOperationsReader>();
-builder.Services.AddScoped<OptionalDependencyChecks>();
 
 builder.Services.AddHealthChecks()
     .AddCheck<DatabaseReadinessHealthCheck>(

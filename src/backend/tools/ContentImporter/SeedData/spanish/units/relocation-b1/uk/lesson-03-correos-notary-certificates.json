@@ -1,0 +1,662 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Упевнено користуватися іспанською поштою <code>Correos</code>: відправляти <code>correo certificado</code>, отримувати <code>paquete</code> за повідомленням (<code>aviso de llegada</code>) і відстежувати відправлення (<code>código de seguimiento</code>).",
+    "Замовляти й обговорювати нотаріальні та легалізаційні послуги в Іспанії: <code>notaría, traducción jurada, apostilla de La Haya, compulsar una copia, poder notarial</code>.",
+    "Вільно вживати дієслівні перифрази <code>acabar de + infinitivo</code> (щойно зробити) і <code>volver a + infinitivo</code> (знову зробити) у розповідях про документи та посилки.",
+    "Поєднувати перифрази з пасивом на <code>se</code> (<code>Aquí se compulsan copias</code>, <code>La apostilla se tramita en el Ministerio</code>) для пояснення процедур."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Перифрази «acabar de + inf.» і «volver a + inf.» + пасив із «se»",
+      "notes": [
+        "В іспанській рівня B1 два дієслівні перифрази роблять мовлення миттєво природним: <code>acabar de + infinitivo</code> означає дію, яка <mark>щойно завершилася</mark> (<code>Acabo de recoger el paquete en Correos</code> — «Я щойно забрав посилку на пошті»). У минулому (<code>acababa de + inf.</code>) це означає «щойно зробив (перед іншою подією)».",
+        "Перифраз <code>volver a + infinitivo</code> означає <mark>повторення дії</mark> («знову щось зробити») і замінює надлишкове <code>otra vez</code>: замість <code>Tengo que enviar el documento otra vez</code> іспанці кажуть <code>Tengo que volver a enviar el documento</code>.",
+        "Зверніть увагу на відмінювання: <code>acabar</code> — правильне дієслово (<code>acabo, acabas, acaba, acabamos, acabáis, acaban</code>), а <code>volver</code> має чергування <code>o → ue</code> у корені під наголосом (<code>vuelvo, vuelves, vuelve, volvemos, volvéis, vuelven</code>)!",
+        "Коли пояснюємо, <em>як</em> і <em>де</em> виконуються поштові й нотаріальні дії в Іспанії, поєднуємо це з <code>pasiva refleja</code> (<code>se + 3-тя ос. одн./мн.</code>): <code>Aquí se compulsa la copia</code>, <code>En Correos se envían cartas certificadas</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція",
+            "Значення",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "acabar de + infinitivo",
+              "щойно зробити щось (теперішній момент)",
+              "Acabo de recoger un correo certificado en Correos.",
+              "Я щойно забрав(ла) рекомендований лист на пошті."
+            ],
+            [
+              "acababa de + infinitivo",
+              "щойно зробив(ла) (у минулому)",
+              "Acababa de salir de la notaría cuando me llamaste.",
+              "Я щойно вийшов(ла) з нотаріальної контори, коли ти подзвонив(ла)."
+            ],
+            [
+              "volver a + infinitivo",
+              "знову / повторно зробити щось",
+              "He tenido que volver a pedir la apostilla del certificado.",
+              "Мені довелося знову замовляти апостиль на свідоцтво."
+            ],
+            [
+              "vuelvo / vuelves / vuelve / volvéis",
+              "відмінювання volver (o → ue)",
+              "¿Volvéis a ir a Correos esta tarde para recoger el paquete?",
+              "Ви (друзі) знову йдете на пошту сьогодні вдень забрати посилку?"
+            ],
+            [
+              "se + 3-тя ос. одн.",
+              "пасивна процедура (однина)",
+              "La traducción jurada se entrega en papel y firmada.",
+              "Присяжний переклад видається на папері й із підписом."
+            ],
+            [
+              "se + 3-тя ос. мн.",
+              "пасивна процедура (множина)",
+              "En esta notaría se compulsan copias oficiales en el acto.",
+              "У цій нотаріальній конторі офіційні копії завіряють одразу."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Acabo de recibir un aviso de llegada y tengo que pasar por Correos para recoger el paquete.",
+          "Я щойно отримав(ла) поштове повідомлення і мушу зайти в Correos забрати посилку.",
+          "",
+          "/aˈkaβo ðe reθiˈβiɾ un aˈβiso ðe ʎeˈɣaða i ˈteŋɡo ke paˈsaɾ poɾ koˈreos ˈpaɾa rekoˈxeɾ el paˈkete/"
+        ],
+        [
+          "Si el sello no se lee bien, habrá que volver a compulsar el documento en la notaría.",
+          "Якщо печатку погано видно, доведеться знову завірити копію документа в нотаріуса.",
+          "",
+          "/si el ˈseʎo ˈno se ˈlee ˈβjen aˈβɾa ke βolˈβeɾ a kompulˈsaɾ el dokuˈmento en la notaˈɾia/"
+        ],
+        [
+          "En España, los documentos extranjeros se legalizan con la apostilla de La Haya.",
+          "В Іспанії іноземні документи легалізуються за допомогою Гаазького апостиля.",
+          "",
+          "/en esˈpaɲa los dokuˈmentos ekstɾaŋˈxeɾos se leɣaˈliθan kon la aposˈtiʎa ðe la ˈaʝa/"
+        ],
+        [
+          "Acabamos de enviar el sobre por correo certificado con acuse de recibo.",
+          "Ми щойно відправили конверт рекомендованим листом із повідомленням про вручення.",
+          "",
+          "/akaˈβamos ðe emˈbjaɾ el ˈsoβɾe poɾ koˈreo θeɾtifiˈkaðo kon aˈkuse ðe reˈθiβo/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Типові помилки з «acabar de» і «volver a»!",
+        "body": "1) Не додавайте <code>otra vez</code> чи <code>de nuevo</code> після <code>volver a</code>: кажіть просто <code>vuelvo a enviar</code>, а не <code>vuelvo a enviar otra vez</code>.<br>2) Для «щойно» вживайте <code>acabar de</code> у <code>Presente</code> (<code>Acabo de llegar</code>), а НЕ в <code>Indefinido</code> (<code>Acabé de llegar</code> означало б зовсім інше — «я закінчив робити дію»)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Валенсія: пошта Correos, нотаріальна контора та оформлення офіційних довідок і перекладів.",
+        "altText": "Ілюстрація до уроку про Correos, нотаріуса та апостиль у Валенсії"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Correos, нотаріус та офіційні свідоцтва в Іспанії: що потрібно знати",
+      "notes": [
+        "<code>Correos</code> — державна пошта Іспанії — це не лише листи й посилки. Через систему <code>ORVE</code> у багатьох відділеннях <code>Correos</code> можна навіть офіційно подавати документи в держоргани (<code>registro electrónico</code>), а також надсилати <code>correo certificado</code> і <code>burofax</code> (юридично значущий лист для суперечок з орендодавцем чи компаніями).",
+        "Якщо кур’єр не застав вас удома, у поштовій скриньці (<code>buzón</code>) залишають жовте повідомлення <code>aviso de llegada</code>. У вас зазвичай є 15 календарних днів, щоб <code>recoger el paquete</code> у відділенні, пред’явивши паспорт або TIE.",
+        "Для подачі українських чи інших іноземних свідоцтв (про народження, шлюб, диплом, довідка про несудимість) в іспанські органи майже завжди потрібні два кроки: спершу <code>apostilla de La Haya</code> (ставиться в країні видачі документа), а потім <code>traducción jurada</code> — офіційний переклад, виконаний присяжним перекладачем (<code>traductor jurado</code>), акредитованим МЗС Іспанії.",
+        "Коли установа вимагає засвідчену копію без передачі оригіналу, вам потрібна процедура <code>compulsar una copia</code> (завірити копію відповідно до оригіналу) — це роблять у <code>notaría</code> або безпосередньо у віконці установи, яка приймає документи."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація",
+            "Іспанський термін",
+            "Практична порада"
+          ],
+          "rows": [
+            [
+              "Надійно надіслати важливий документ",
+              "correo certificado / burofax",
+              "Завжди зберігайте квитанцію з código de seguimiento."
+            ],
+            [
+              "Забрати посилку чи лист після пропущеної доставки",
+              "aviso de llegada · recoger en Correos",
+              "Візьміть паспорт / TIE та повідомлення зі скриньки."
+            ],
+            [
+              "Підтвердити справжність іноземного документа",
+              "la apostilla de La Haya",
+              "Ставиться на оригінал до виконання перекладу."
+            ],
+            [
+              "Офіційний переклад для іспанських держорганів",
+              "la traducción jurada",
+              "Має печатку й підпис акредитованого traductor jurado."
+            ],
+            [
+              "Завірити копію або оформити довіреність",
+              "la notaría · compulsar · poder notarial",
+              "Завірена копія називається copia compulsada."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me han dejado un aviso de llegada en el buzón porque no estaba en casa cuando pasó el cartero.",
+          "Мені залишили повідомлення в поштовій скриньці, бо мене не було вдома, коли приходив листоноша.",
+          "",
+          "/me ˈan deˈxaðo un aˈβiso ðe ʎeˈɣaða en el βuˈθon ˈpoɾke ˈno esˈtaβa en ˈkasa ˈkwando paˈso el kaɾˈteɾo/"
+        ],
+        [
+          "Para homologar el título universitario se necesita la apostilla y una traducción jurada al español.",
+          "Для нострифікації університетського диплома потрібен апостиль і присяжний переклад іспанською.",
+          "",
+          "/ˈpaɾa omoloˈɣaɾ el ˈtitulo uniβeɾsiˈtaɾjo se neθeˈsita la aposˈtiʎa i ˈuna tɾaðukˈθjon xuˈɾaða al espaˈɲol/"
+        ],
+        [
+          "¿En esta notaría se puede compulsar el pasaporte hoy mismo o hay que volver mañana?",
+          "У цій нотаріальній конторі можна завірити копію паспорта вже сьогодні чи треба прийти знову завтра?",
+          "",
+          "/en ˈesta notaˈɾia se ˈpweðe kompulˈsaɾ el pasaˈpoɾte ˈoj ˈmizmo o ˈaj ke βolˈβeɾ maˈɲana/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Валенсія: легендарна будівля Correos на Plaza del Ayuntamiento",
+        "body": "У самому серці Валенсії на <code>Plaza del Ayuntamiento</code> стоїть історичний Палац зв’язку (<code>Edificio de Correos</code>) 1922 року — один із символів міста. А звичайні відділення <code>Correos</code> розкидані по кожному району і працюють здебільшого з 08:30 до 20:30 без сієсти!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для Correos, нотаріуса й офіційних свідоцтв",
+      "notes": [
+        "Вивчіть 15 практичних термінів для поштових відправлень, перекладів та нотаріальних процедур в Іспанії.",
+        "Звертайте увагу на вимову <code>/θ/</code> у <code>correo certificado, traducción, buzón, acuse de recibo</code> і <code>/x/</code> у <code>recoger, jurada</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el correo certificado",
+              "рекомендований лист / відправлення",
+              "ім. ч. р.",
+              "/el koˈreo θeɾtifiˈkaðo/",
+              "Envié el contrato por correo certificado."
+            ],
+            [
+              "el paquete",
+              "посилка",
+              "ім. ч. р.",
+              "/el paˈkete/",
+              "Acabo de recoger un paquete en Correos."
+            ],
+            [
+              "recoger",
+              "забирати (посилку, документ)",
+              "дієсл. (-er)",
+              "/rekoˈxeɾ/",
+              "Vengo a recoger una carta a mi nombre."
+            ],
+            [
+              "la notaría",
+              "нотаріальна контора",
+              "ім. ж. р.",
+              "/la notaˈɾia/",
+              "En la notaría se firman escrituras y poderes."
+            ],
+            [
+              "la traducción jurada",
+              "присяжний (офіційний) переклад",
+              "ім. ж. р.",
+              "/la tɾaðukˈθjon xuˈɾaða/",
+              "Me pidieron una traducción jurada del diploma."
+            ],
+            [
+              "la apostilla",
+              "апостиль (легалізація)",
+              "ім. ж. р.",
+              "/la aposˈtiʎa/",
+              "El certificado de nacimiento ya lleva la apostilla."
+            ],
+            [
+              "compulsar",
+              "завіряти копію (звіряти з оригіналом)",
+              "дієсл. (-ar)",
+              "/kompulˈsaɾ/",
+              "Necesito compulsar una copia de mi título."
+            ],
+            [
+              "el aviso de llegada",
+              "поштове повідомлення про прибуття",
+              "ім. ч. р.",
+              "/el aˈβiso ðe ʎeˈɣaða/",
+              "He encontrado un aviso de llegada en el buzón."
+            ],
+            [
+              "el código de seguimiento",
+              "трек-номер відстеження",
+              "ім. ч. р.",
+              "/el ˈkoðiɣo ðe seɣiˈmjento/",
+              "Con el código de seguimiento puedes ver dónde está el paquete."
+            ],
+            [
+              "el sobre",
+              "конверт",
+              "ім. ч. р.",
+              "/el ˈsoβɾe/",
+              "Mete todos los documentos en un sobre acolchado."
+            ],
+            [
+              "el acuse de recibo",
+              "повідомлення про вручення",
+              "ім. ч. р.",
+              "/el aˈkuse ðe reˈθiβo/",
+              "Envíalo por correo certificado con acuse de recibo."
+            ],
+            [
+              "el buzón",
+              "поштова скринька",
+              "ім. ч. р.",
+              "/el βuˈθon/",
+              "Mira el buzón, quizá haya llegado la carta del banco."
+            ],
+            [
+              "el traductor jurado",
+              "присяжний перекладач",
+              "ім. ч. р.",
+              "/el tɾaðukˈtoɾ xuˈɾaðo/",
+              "El traductor jurado me entregó el documento sellado."
+            ],
+            [
+              "la copia compulsada",
+              "завірена копія",
+              "ім. ж. р.",
+              "/la ˈkopja kompulˈsaða/",
+              "No envíes el original, manda una copia compulsada."
+            ],
+            [
+              "el poder notarial",
+              "нотаріальна довіреність",
+              "ім. ч. р.",
+              "/el poˈðeɾ notaˈɾjal/",
+              "Hicimos un poder notarial para que mi hermana firme por mí."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Офіційна пошта з юридичною силою: «burofax»",
+        "body": "Окрім <code>correo certificado con acuse de recibo</code> (який підтверджує факт доставки конверта), у <code>Correos</code> існує <code>burofax</code> — він юридично засвідчує не лише доставку, а й точний <em>текст</em> листа. Саме його використовують в Іспанії при важливих повідомленнях орендодавцю чи компанії."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: У відділенні Correos у районі Ruzafa у Валенсії",
+      "notes": [
+        "Ірина прийшла у відділення <code>Correos</code> у Валенсії, щоб забрати <code>paquete</code> з документами від <code>traductor jurado</code> та відправити <code>correo certificado</code> до Мадрида. Зверніть увагу на <code>acabar de</code>, <code>volver a</code> та пасив із <code>se</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Empleado de Correos",
+          "target": "¡Buenas tardes! Número B-42. ¿Qué desea gestionar hoy?",
+          "translation": "Доброго дня! Номер B-42. Що Ви бажаєте оформити сьогодні?",
+          "note": "Типове вітання на віконці пошти з номером електронної черги."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Buenas tardes. Acabo de recibir este aviso de llegada en el buzón y vengo a recoger un paquete a mi nombre.",
+          "translation": "Доброго дня. Я щойно отримала це повідомлення в поштовій скриньці й прийшла забрати посилку на своє ім’я.",
+          "note": "<code>Acabo de recibir</code> + <code>aviso de llegada, buzón, recoger, paquete</code>."
+        },
+        {
+          "speaker": "Empleado de Correos",
+          "target": "Muy bien, ¿me enseña su TIE o pasaporte, por favor? Ah, aquí está el sobre grande de Madrid. Firme en la pantalla, por favor.",
+          "translation": "Дуже добре, покажіть, будь ласка, Вашу TIE або паспорт? О, ось великий конверт із Мадрида. Підпишіться на екрані, будь ласка.",
+          "note": "<code>el sobre</code> — великий картонний конверт для документів."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Gracias. ¡Qué alivio! Es la traducción jurada de mi título con la apostilla. La semana pasada se perdió una carta y tuve que volver a pedirla.",
+          "translation": "Дякую. Яке полегшення! Це присяжний переклад мого диплома з апостилем. Минулого тижня загубився лист, і мені довелося знову його замовляти.",
+          "note": "<code>traducción jurada, apostilla</code> + перифраз <code>volver a pedirla</code>."
+        },
+        {
+          "speaker": "Empleado de Correos",
+          "target": "Qué faena… Por eso, para documentos oficiales siempre se recomienda enviarlos por correo certificado.",
+          "translation": "Яка прикрість… Саме тому офіційні документи завжди рекомендується відправляти рекомендованим листом.",
+          "note": "Іспанське розмовне <code>¡Qué faena!</code> («Оце халепа!») + пасив <code>se recomienda</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Justo por eso necesito enviar ahora esta copia compulsada a un ministerio en Madrid. ¿La mando por correo certificado con acuse de recibo?",
+          "translation": "Саме тому мені потрібно надіслати зараз цю завірену копію в міністерство в Мадрид. Мені відправити її рекомендованим листом із повідомленням про вручення?",
+          "note": "Лексика: <code>copia compulsada, correo certificado, acuse de recibo</code>."
+        },
+        {
+          "speaker": "Empleado de Correos",
+          "target": "Sí, es la mejor opción. Además, con el código de seguimiento sabrá en todo momento cuándo se entrega el sobre.",
+          "translation": "Так, це найкращий варіант. До того ж за трек-номером Ви щомиті знатимете, коли доставлять конверт.",
+          "note": "<code>código de seguimiento</code> + пасив <code>cuándo se entrega el sobre</code>."
+        },
+        {
+          "speaker": "Iryna",
+          "target": "Estupendo. Y una duda rápida: ¿aquí también se compulsan documentos o tengo que ir a una notaría?",
+          "translation": "Чудово. І швидке запитання: тут також завіряють документи чи мені треба йти до нотаріальної контори?",
+          "note": "Пасив у множині <code>¿se compulsan documentos?</code> + <code>notaría</code>."
+        },
+        {
+          "speaker": "Empleado de Correos",
+          "target": "Si va dirigido a la administración pública, aquí se digitaliza el original con validez oficial. Para un poder notarial o compulsas privadas, sí hace falta ir a la notaría.",
+          "translation": "Якщо це для державного органу, тут оцифровують оригінал із офіційною чинністю. А для нотаріальної довіреності чи приватного завірення справді потрібно йти до нотаріуса.",
+          "note": "Справжня іспанська реалія (сервіс ORVE у Correos) + <code>poder notarial</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Іспанський вигук співчуття: «¡Qué faena!»",
+        "body": "Коли щось пішло не за планом (загубився лист, перенесли прийом, треба знову стояти в черзі), в Іспанії дуже часто кажуть дружнє й цілком культурне <code>¡Qué faena!</code> («Оце прикрість / халепа!»). Чудовий маркер живого володіння іспанською B1!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el correo certificado",
+      "el paquete",
+      "recoger",
+      "la notaría",
+      "la traducción jurada",
+      "la apostilla",
+      "compulsar",
+      "el aviso de llegada",
+      "el código de seguimiento",
+      "el acuse de recibo",
+      "la copia compulsada",
+      "el poder notarial"
+    ],
+    "gaps": [
+      {
+        "prompt": "___ de recoger el paquete con mi traducción jurada en Correos hace cinco minutos. (yo, acabar)",
+        "solution": "Acabo",
+        "accepted": [
+          "Acabo"
+        ],
+        "hint": "Перифраз «щойно зробити» вживається в <code>Presente</code>: <code>acabar de + inf.</code>",
+        "explanation": "Для дії, що щойно відбулася, ставимо <code>Acabo de recoger</code> (ніколи не <code>Acabé de</code>!)."
+      },
+      {
+        "prompt": "Como faltaba la apostilla, he tenido que ___ a enviar el sobre por correo certificado. (volver)",
+        "solution": "volver",
+        "accepted": [
+          "volver"
+        ],
+        "hint": "Після <code>he tenido que</code> потрібен інфінітив перифразу повторення дії (<code>___ a enviar</code>).",
+        "explanation": "<code>Volver a + infinitivo</code> означає «знову / повторно виконати дію»."
+      },
+      {
+        "prompt": "En esta notaría se ___ copias oficiales de pasaportes y títulos universitarios. (compulsar)",
+        "solution": "compulsan",
+        "accepted": [
+          "compulsan"
+        ],
+        "hint": "<code>Pasiva refleja</code>: підмет <code>copias oficiales</code> у множині!",
+        "explanation": "Із множинним підметом <code>copias oficiales</code> дієслово стоїть у 3-й особі множини: <code>se compulsan</code>."
+      },
+      {
+        "prompt": "No estaba en casa cuando pasó el cartero, así que dejó un ___ de llegada en el buzón. (повідомлення)",
+        "solution": "aviso",
+        "accepted": [
+          "aviso"
+        ],
+        "hint": "Стійкий поштовий вираз: <code>el ___ de llegada</code>.",
+        "explanation": "<code>El aviso de llegada</code> — поштове повідомлення про те, що посилка чекає у відділенні."
+      },
+      {
+        "prompt": "Para que el diploma extranjero tenga validez en España, necesita la ___ de La Haya y una traducción jurada. (апостиль)",
+        "solution": "apostilla",
+        "accepted": [
+          "apostilla"
+        ],
+        "hint": "Міжнародна печатка легалізації документа.",
+        "explanation": "<code>La apostilla de La Haya</code> підтверджує справжність іноземних офіційних документів."
+      },
+      {
+        "prompt": "Con el código de seguimiento se ___ en internet en qué momento se entrega el paquete. (comprobar)",
+        "solution": "comprueba",
+        "accepted": [
+          "comprueba"
+        ],
+        "hint": "<code>Pasiva refleja</code> в однині від <code>comprobar</code> (чергування <code>o → ue</code>).",
+        "explanation": "<code>Comprobar</code> змінює <code>o → ue</code> під наголосом: <code>se comprueba</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я щойно забрав(ла) посилку на пошті (Correos).",
+        "solution": "Acabo de recoger el paquete en Correos.",
+        "accepted": [
+          "Acabo de recoger el paquete en Correos.",
+          "Acabo de recoger un paquete en Correos."
+        ],
+        "hint": "<code>Acabo de recoger</code> + <code>el paquete en Correos</code>.",
+        "explanation": "<code>Acabo de + infinitivo</code> точно передає значення «щойно зробив(ла)»."
+      },
+      {
+        "prompt": "Мені довелося знову надіслати документи рекомендованим листом.",
+        "solution": "Tuve que volver a enviar los documentos por correo certificado.",
+        "accepted": [
+          "Tuve que volver a enviar los documentos por correo certificado.",
+          "He tenido que volver a enviar los documentos por correo certificado."
+        ],
+        "hint": "<code>Tuve que volver a enviar</code> (без зайвого <code>otra vez</code>!) + <code>los documentos por correo certificado</code>.",
+        "explanation": "Перифраз <code>volver a enviar</code> вже містить значення «знову»."
+      },
+      {
+        "prompt": "У цій нотаріальній конторі завіряють офіційні копії (compulsar).",
+        "solution": "En esta notaría se compulsan copias oficiales.",
+        "accepted": [
+          "En esta notaría se compulsan copias oficiales.",
+          "En esta notaría se compulsan las copias oficiales."
+        ],
+        "hint": "<code>En esta notaría se compulsan</code> + <code>copias oficiales</code>.",
+        "explanation": "Підмет <code>copias oficiales</code> у множині, тому вживаємо <code>se compulsan</code>."
+      },
+      {
+        "prompt": "Присяжний переклад і апостиль потрібні для цієї процедури.",
+        "solution": "La traducción jurada y la apostilla son necesarias para este trámite.",
+        "accepted": [
+          "La traducción jurada y la apostilla son necesarias para este trámite.",
+          "Se necesitan la traducción jurada y la apostilla para este trámite."
+        ],
+        "hint": "<code>La traducción jurada y la apostilla</code> + <code>son necesarias para este trámite</code>.",
+        "explanation": "Зверніть увагу на жіночий рід обох іменників: <code>son necesarias</code>."
+      },
+      {
+        "prompt": "Я відправив(ла) завірену копію з повідомленням про вручення та трек-номером.",
+        "solution": "He enviado la copia compulsada con acuse de recibo y código de seguimiento.",
+        "accepted": [
+          "He enviado la copia compulsada con acuse de recibo y código de seguimiento.",
+          "Envié la copia compulsada con acuse de recibo y código de seguimiento."
+        ],
+        "hint": "<code>la copia compulsada</code> + <code>con acuse de recibo y código de seguimiento</code>.",
+        "explanation": "Ключова поштова формула для безпечної відправки документів в Іспанії."
+      },
+      {
+        "prompt": "Ми щойно оформили нотаріальну довіреність у нотаріуса.",
+        "solution": "Acabamos de hacer un poder notarial en la notaría.",
+        "accepted": [
+          "Acabamos de hacer un poder notarial en la notaría.",
+          "Acabamos de firmar un poder notarial en la notaría."
+        ],
+        "hint": "<code>Acabamos de hacer / firmar</code> + <code>un poder notarial en la notaría</code>.",
+        "explanation": "<code>Hacer / firmar un poder notarial</code> — стандартне словосполучення для оформлення довіреності."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Перифрази та пасив у процедурах",
+      "items": [
+        {
+          "term": "acabar de + infinitivo (Presente)",
+          "meaning": "щойно зробити: Acabo de recoger el paquete"
+        },
+        {
+          "term": "acababa de + infinitivo (Imperfecto)",
+          "meaning": "щойно зробив(ла) перед іншою подією в минулому"
+        },
+        {
+          "term": "volver a + infinitivo (vuelvo, vuelves…)",
+          "meaning": "знову зробити (без зайвого «otra vez»!)"
+        },
+        {
+          "term": "se + 3-тя ос. одн. (Se entrega el sobre)",
+          "meaning": "пасивна конструкція з підметом в однині"
+        },
+        {
+          "term": "se + 3-тя ос. мн. (Se compulsan copias)",
+          "meaning": "пасивна конструкція з підметом у множині"
+        },
+        {
+          "term": "¡Qué faena!",
+          "meaning": "живий іспанський вигук співчуття («Оце прикрість!»)"
+        }
+      ]
+    },
+    {
+      "title": "Correos, нотаріус і легалізація документів",
+      "items": [
+        {
+          "term": "el correo certificado · el acuse de recibo",
+          "meaning": "рекомендований лист · повідомлення про вручення"
+        },
+        {
+          "term": "el paquete · recoger · el sobre",
+          "meaning": "посилка · забирати · конверт"
+        },
+        {
+          "term": "el aviso de llegada · el buzón · el código de seguimiento",
+          "meaning": "повідомлення про прибуття · скринька · трек-номер"
+        },
+        {
+          "term": "la notaría · el poder notarial",
+          "meaning": "нотаріальна контора · нотаріальна довіреність"
+        },
+        {
+          "term": "compulsar · la copia compulsada",
+          "meaning": "завіряти копію · завірена копія"
+        },
+        {
+          "term": "la apostilla · la traducción jurada · el traductor jurado",
+          "meaning": "апостиль · присяжний переклад · присяжний перекладач"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть єдиний граматично правильний переклад речення «Я щойно забрав посилку на пошті»:",
+      "options": [
+        "Acabé de recoger el paquete en Correos.",
+        "Acabo de recoger el paquete en Correos.",
+        "Acabo recoger el paquete en Correos.",
+        "He acabado de recoger el paquete en Correos."
+      ],
+      "answer": 1,
+      "why": "Значення «щойно зробив(ла)» в іспанській передається саме формою <code>Presente</code>: <code>Acabo de + infinitivo</code> (обов’язково з прийменником <code>de</code>)."
+    },
+    {
+      "prompt": "Яке речення природно й без зайвих повторів передає «Мені треба знову надіслати лист»?",
+      "options": [
+        "Tengo que volver a enviar la carta otra vez.",
+        "Tengo que volver enviar la carta.",
+        "Tengo que volver a enviar la carta.",
+        "Vuelvo de enviar la carta."
+      ],
+      "answer": 2,
+      "why": "Конструкція <code>volver a + infinitivo</code> вимагає прийменника <code>a</code> і вже означає «знову», тому <code>otra vez</code> є зайвим."
+    },
+    {
+      "prompt": "Що означає дієслово «compulsar» у контексті іспанських держустанов і нотаріату?",
+      "options": [
+        "Перекласти документ іншою мовою.",
+        "Офіційно звірити копію з оригіналом і завірити її печаткою.",
+        "Відправити посилку за кордон.",
+        "Анулювати старий документ."
+      ],
+      "answer": 1,
+      "why": "<code>Compulsar una copia</code> — засвідчити, що копія повністю відповідає оригіналу (результат — <code>copia compulsada</code>)."
+    },
+    {
+      "prompt": "У якій послідовності оформлюють іноземне свідоцтво для подачі в іспанські органи?",
+      "options": [
+        "Спочатку traducción jurada, а потім apostilla в Іспанії.",
+        "Спочатку apostilla de La Haya в країні видачі, а потім traducción jurada в акредитованого перекладача.",
+        "Достатньо звичайної фотокопії без перекладу.",
+        "Апостиль ставлять у поштовому відділенні Correos."
+      ],
+      "answer": 1,
+      "why": "Спочатку на оригінал ставлять <code>apostilla</code> в країні видачі, а потім <code>traductor jurado</code> перекладає документ разом із текстом апостиля."
+    },
+    {
+      "prompt": "Оберіть правильну форму пасиву на «se»: «En esta oficina ___ todos los sobres certificados.» (registrar)",
+      "options": [
+        "se registra",
+        "se registran",
+        "registran se",
+        "se registrar"
+      ],
+      "answer": 1,
+      "why": "Підмет <code>todos los sobres certificados</code> у множині, тому дієслово стоїть у 3-й особі множини: <code>se registran</code>."
+    },
+    {
+      "prompt": "Що ви знаходите в поштовій скриньці (buzón), якщо листоноша не застав вас удома з посилкою?",
+      "options": [
+        "un poder notarial",
+        "una traducción jurada",
+        "un aviso de llegada",
+        "un volante municipal"
+      ],
+      "answer": 2,
+      "why": "<code>El aviso de llegada</code> — поштове повідомлення, з яким ви приходите в <code>Correos</code> забирати посилку чи рекомендований лист."
+    }
+  ],
+  "mission": {
+    "title": "День документів у Валенсії: пошта Correos і нотаріус",
+    "prompt": "<p>Напишіть коротке повідомлення другу або колезі про те, як ви сьогодні впоралися з офіційними документами у Валенсії (8–10 речень):</p><ol><li><strong>Що ви щойно зробили:</strong> використайте щонайменше дві фрази з <code>acabar de + infinitivo</code> (наприклад, щойно забрали <code>paquete</code> за <code>aviso de llegada</code> або щойно надіслали <code>correo certificado</code>).</li><li><strong>Що довелося повторити:</strong> додайте щонайменше одну конструкцію з <code>volver a + infinitivo</code> (наприклад, довелося знову зайти в <code>notaría</code> або повторно надіслати <code>copia compulsada</code>).</li><li><strong>Як це працює в Іспанії:</strong> опишіть два правила через <code>pasiva refleja</code> (<code>se + 3-тя ос.</code>), згадавши <code>traducción jurada</code>, <code>apostilla</code> та <code>código de seguimiento</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито «acabar de + infinitivo» (у Presente або Imperfecto) із прийменником «de».",
+      "Правильно вжито «volver a + infinitivo» без зайвого «otra vez».",
+      "Коректно узгоджено число дієслова в «pasiva refleja» (однина і/або множина).",
+      "Органічно використано щонайменше шість ключових термінів уроку (correo certificado, paquete, recoger, notaría, traducción jurada, apostilla, compulsar, aviso de llegada, código de seguimiento)."
+    ]
+  }
+}

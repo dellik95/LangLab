@@ -30,7 +30,7 @@ flowchart TB
         end
     end
 
-    SQL[("Azure SQL / SQL Server 2022\nEF Core 11 (4 schemas)")]
+    SQL[("Azure SQL / SQL Server 2025\nEF Core 11 (4 schemas)")]
     Media[("Media Storage\nLocal App_Data / Azure Blob")]
     ExtAI["Azure OpenAI (swedencentral)\nor MockLlmProvider in Dev"]
     ExtTTS["Piper Neural TTS (Dev)\nor Azure AI Speech (Prod)"]

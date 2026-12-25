@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>LangLab.Community.Application</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\LangLab.BuildingBlocks.Application\LangLab.BuildingBlocks.Application.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\LangLab.BuildingBlocks.Presentation\LangLab.BuildingBlocks.Presentation.csproj" />
+    <ProjectReference Include="..\..\Content\LangLab.Content.Contracts\LangLab.Content.Contracts.csproj" />
+    <ProjectReference Include="..\..\Identity\LangLab.Identity.Contracts\LangLab.Identity.Contracts.csproj" />
+    <ProjectReference Include="..\LangLab.Community.Contracts\LangLab.Community.Contracts.csproj" />
+    <ProjectReference Include="..\LangLab.Community.Domain\LangLab.Community.Domain.csproj" />
+  </ItemGroup>
+</Project>

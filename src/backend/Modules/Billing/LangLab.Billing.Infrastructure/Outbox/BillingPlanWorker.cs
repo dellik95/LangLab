@@ -1,7 +1,8 @@
 using LangLab.Billing.Domain.Enums;
 using System.Diagnostics;
 using LangLab.Billing.Application;
-using LangLab.Billing.Application.Payments;
+using LangLab.Billing.Application.Features.Payments;
+using LangLab.Billing.Application.Features.Payments.ConfirmCancellation;
 using LangLab.Billing.Infrastructure.Persistence;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using Microsoft.EntityFrameworkCore;

@@ -3,14 +3,12 @@ using System.Text.Json;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Infrastructure.Outbox;
-using LangLab.Identity.Application.Abstractions;
-using LangLab.Identity.Application.Constants;
-using LangLab.Identity.Application.Register;
-using LangLab.Identity.Application.Reminders;
+using LangLab.Identity.Application.Common.Abstractions;
+using LangLab.Identity.Application.Common.Constants;
+using LangLab.Identity.Application.Features.Register;
 using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Domain.Enums;
 using LangLab.Identity.Infrastructure.Persistence;
-using LangLab.Identity.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -81,7 +79,6 @@ public sealed class IdentityOutboxProcessor(
         }
 
         string? failure = null;
-        ReminderDelivery? delivery = null;
         if (!handled && uncertain)
         {
             failure = EmailDeliveryPolicy.Uncertain;
@@ -90,15 +87,7 @@ public sealed class IdentityOutboxProcessor(
         {
             try
             {
-                TransactionalEmailMessage? email;
-                if (message.Type == OutboxMessageTypes.StudyReminder)
-                {
-                    (email, delivery) = await PrepareReminderAsync(message, ct);
-                }
-                else
-                {
-                    email = BuildEmail(message);
-                }
+                var email = BuildEmail(message);
 
                 if (email is not null)
                 {
@@ -130,7 +119,6 @@ public sealed class IdentityOutboxProcessor(
         {
             message.ProcessedAtUtc = now;
             message.Error = null;
-            if (delivery is not null) dbContext.ReminderDeliveries.Add(delivery);
             if (!handled)
                 dbContext.ProcessedMessages.Add(new ProcessedMessage
                     { MessageId = message.Id, HandlerName = EmailHandlerName, ProcessedAtUtc = now });
@@ -156,25 +144,6 @@ public sealed class IdentityOutboxProcessor(
         // Never reinterpret a lost acknowledgement as a pre-send failure.
         await dbContext.SaveChangesAsync(CancellationToken.None);
         return failure is null && !handled;
-    }
-
-    private async Task<(TransactionalEmailMessage?, ReminderDelivery?)> PrepareReminderAsync(
-        OutboxMessage message, CancellationToken ct)
-    {
-        var payload = JsonSerializer.Deserialize<StudyReminder>(message.PayloadJson)
-            ?? throw new JsonException("Missing reminder.");
-        var pref = await dbContext.ReminderPreferences.AsNoTracking()
-            .SingleOrDefaultAsync(p => p.UserId == payload.UserId && p.EmailEnabled, ct);
-        var now = clock.UtcNow;
-        if (pref is null || message.OccurredAtUtc < now - EmailDeliveryPolicy.ReminderLifetime ||
-            ReminderSchedule.DueDate(message.OccurredAtUtc, pref.Timezone, pref.PreferredLocalTime, pref.DaysOfWeekCsv) != payload.ScheduledDate ||
-            ReminderSchedule.IsQuiet(now, pref)) return (null, null);
-        var recipient = await new RemindersRepository(dbContext).FindUserRecipientAsync(payload.UserId, ct);
-        if (recipient is not { } target) return (null, null);
-        var url = publicAppOptions.Value.BaseUrl;
-        var email = RemindersRules.BuildStudyReminderEmail(target.Email, target.DisplayName, target.UiLocale,
-            url, RemindersRules.BuildUnsubscribeUrl(url, pref.UnsubscribeToken));
-        return (email, ReminderDelivery.ForStudyEmail(payload.UserId, payload.ScheduledDate, clock.UtcNow));
     }
 
     private TransactionalEmailMessage? BuildEmail(OutboxMessage message)

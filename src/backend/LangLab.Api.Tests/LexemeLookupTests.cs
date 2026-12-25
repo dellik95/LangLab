@@ -1,12 +1,12 @@
-using LangLab.Ai.Contracts;
+using LangLab.Translation.Contracts;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;
-using LangLab.Content.Application.Vocabulary.Lexemes;
-using LangLab.Content.Application.Vocabulary.Lookup;
-using LangLab.Content.Application.Vocabulary.PersonalDictionary;
+using LangLab.Content.Application.Features.Learning.Vocabulary.Lexemes;
+using LangLab.Content.Application.Features.Learning.Vocabulary.Lookup;
+using LangLab.Content.Application.Features.Learning.Vocabulary.PersonalDictionary;
 using LangLab.Content.Infrastructure.Persistence;
 using LangLab.Identity.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -30,7 +30,7 @@ public sealed class LexemeLookupTests
     [Fact]
     public async Task LookupUsesAiContractOnlyAfterLocalMiss()
     {
-        await using var sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
+        await using var sql = TestContainers.CreateSqlServer();
         await sql.StartAsync();
         var translator = new UnavailableTranslator();
         await using var app = CreateApp(sql, translator);
@@ -75,7 +75,7 @@ public sealed class LexemeLookupTests
     [Fact]
     public async Task PublishedCardsUseExactLocalizedLessonTextBeforeAi()
     {
-        await using var sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
+        await using var sql = TestContainers.CreateSqlServer();
         await sql.StartAsync();
         var translator = new UnavailableTranslator();
         await using var app = CreateApp(sql, translator);

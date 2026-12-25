@@ -1,4 +1,4 @@
-using LangLab.Ai.Application.Abstractions;
+using LangLab.Ai.Application.Common.Abstractions;
 using LangLab.Ai.Infrastructure;
 using LangLab.Ai.Infrastructure.AgentFramework;
 using LangLab.Ai.Infrastructure.Options;
@@ -56,14 +56,6 @@ public sealed class AiOptionsTests
     [InlineData("AI:Retry:MaxDelayMs", "200", "AI:Retry:MaxDelayMs")]
     [InlineData("AI:Retry:JitterFactor", "NaN", "AI:Retry:JitterFactor")]
     [InlineData("AI:DefaultMonthlySpendCapUsd", "-1", "AI:DefaultMonthlySpendCapUsd")]
-    [InlineData("Knowledge:Provider", "unknown", "Knowledge:Provider")]
-    [InlineData("Knowledge:Provider", "CosmosNoSql", "Knowledge:CosmosEndpoint")]
-    [InlineData("Knowledge:CosmosEndpoint", "invalid", "Knowledge:CosmosEndpoint")]
-    [InlineData("Knowledge:SyncInterval", "00:00:00", "Knowledge:SyncInterval")]
-    [InlineData("Knowledge:SyncInterval", "50.00:00:00", "Knowledge:SyncInterval")]
-    [InlineData("Knowledge:CollectionName", " ", "Knowledge:CollectionName")]
-    [InlineData("Translation:CacheSeconds", "0", "Translation:CacheSeconds")]
-    [InlineData("Translation:CacheSeconds", "86401", "Translation:CacheSeconds")]
     public async Task Invalid_settings_fail_before_a_provider_call(string key, string value, string expectedField)
     {
         using var config = new ConfigurationManager { [key] = value };
@@ -93,20 +85,14 @@ public sealed class AiOptionsTests
     }
 
     [Fact]
-    public async Task Inactive_sections_are_optional_but_a_configured_google_project_requires_a_location()
+    public async Task Inactive_sections_are_optional()
     {
         using var config = new ConfigurationManager
         {
-            ["AI:OpenAI:Endpoint"] = "invalid",
-            ["Translation:Google:Location"] = ""
+            ["AI:OpenAI:Endpoint"] = "invalid"
         };
         using var services = new ServiceCollection().AddLogging().AddAiModule(config).BuildServiceProvider();
         await ValidateOnStartAsync(services);
-
-        config["Translation:Google:Project"] = "sample-project";
-        using var configured = new ServiceCollection().AddLogging().AddAiModule(config).BuildServiceProvider();
-        var error = await Assert.ThrowsAsync<OptionsValidationException>(() => ValidateOnStartAsync(configured));
-        Assert.Contains("Translation:Google:Location", error.Message);
     }
 
     [Theory]

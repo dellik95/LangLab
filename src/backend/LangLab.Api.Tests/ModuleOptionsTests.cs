@@ -1,5 +1,5 @@
 using LangLab.Billing.Contracts;
-using LangLab.Content.Application.Speech;
+using LangLab.Speech.Application.Features.Synthesis;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;

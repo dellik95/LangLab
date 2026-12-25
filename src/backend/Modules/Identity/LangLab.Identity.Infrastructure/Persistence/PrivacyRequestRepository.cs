@@ -1,5 +1,5 @@
 using Microsoft.Data.SqlClient;
-using LangLab.Identity.Application.Privacy;
+using LangLab.Identity.Application.Features.Privacy;
 using LangLab.Identity.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using LangLab.Identity.Domain.Enums;

@@ -1,0 +1,672 @@
+{
+  "place": "Sevilla, España",
+  "heroImage": "/images/cities/sevilla.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 65,
+  "objectives": [
+    "Вільно розбиратися в умовах довгострокової оренди житла в Іспанії (<code>LAU</code>): <code>contrato de arrendamiento, fianza, aval, prórroga, preaviso, cláusula, agencia inmobiliaria</code>.",
+    "Ввічливо обговорювати й переглядати умови договору за допомогою <code>Condicional Simple</code> (<code>Me gustaría revisar esta cláusula</code>, <code>¿Podríamos añadir…?</code>, <code>Preferiría pagar…</code>).",
+    "Утворювати правильні та ключові неправильні форми <code>Condicional Simple</code> (<code>podría, tendría, haría, pondría, saldría, querría</code>) для всіх осіб, включно з <code>vosotros</code> (<code>podríais</code>).",
+    "Застосовувати часову конструкцію <code>antes de + infinitivo</code> (<code>antes de firmar</code>) та <code>antes de que + Subjuntivo</code> для захисту прав орендаря та повернення застави (<code>devolver la fianza</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Condicional Simple для переговорів про оренду + «antes de firmar» vs «antes de que + Subjuntivo»",
+      "notes": [
+        "Під час обговорення договору оренди з власником (<code>propietario / casero</code>) або <code>agencia inmobiliaria</code> прямі накази звучать надто різко. Саме тому на рівні B1 ключовим інструментом стає <code>Condicional Simple</code>: він додає дипломатичності (<code>Querría aclarar esta cláusula</code>, <code>¿Aceptaría usted un mes de fianza?</code>).",
+        "Утворення <code>Condicional Simple</code> просте: до <mark>цілого інфінітива</mark> (для всіх дієвідмін <code>-ar, -er, -ir</code>!) додаємо єдині закінчення: <code>-ía, -ías, -ía, -íamos, -íais, -ían</code> (<code>firmar → firmaría</code>, <code>devolver → devolvería</code>, <code>pedir → pediría</code>).",
+        "Дієслова з неправильною основою — ті самі, що й у <code>Futuro Simple</code>: <code>poder → podría</code>, <code>querer → querría</code>, <code>tener → tendría</code>, <code>poner → pondría</code>, <code>hacer → haría</code>, <code>salir → saldría</code>, <code>venir → vendría</code>, <code>haber → habría</code>.",
+        "Не менш важлива пара для юридичних текстів: коли підмет один, ставимо <code>antes de + infinitivo</code> (<code>Antes de firmar el contrato, leería todas las cláusulas</code>). Коли підмети різні, обов’язкове <code>antes de que + Subjuntivo</code> (<code>Hay que dar el preaviso antes de que termine el contrato</code>)!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Інфінітив / основа",
+            "yo / él / usted",
+            "nosotros",
+            "vosotros",
+            "Приклад у переговорах про оренду (ES)"
+          ],
+          "rows": [
+            [
+              "firmar (прав.)",
+              "firmaría",
+              "firmaríamos",
+              "firmaríais",
+              "Yo no firmaría sin leer cada cláusula."
+            ],
+            [
+              "devolver (прав.)",
+              "devolvería",
+              "devolveríamos",
+              "devolveríais",
+              "¿En qué plazo nos devolvería la fianza?"
+            ],
+            [
+              "poder → podr-",
+              "podría",
+              "podríamos",
+              "podríais",
+              "¿Podríamos incluir el inventario en el anexo?"
+            ],
+            [
+              "tener → tendr-",
+              "tendría",
+              "tendríamos",
+              "tendríais",
+              "¿Tendría que presentar un aval bancario?"
+            ],
+            [
+              "querer → querr-",
+              "querría",
+              "querríamos",
+              "querríais",
+              "Querría confirmar cómo funciona la prórroga."
+            ],
+            [
+              "antes de + inf. / antes de que + Subj.",
+              "1 підмет / 2 підмети",
+              "—",
+              "—",
+              "Antes de firmar, revisa todo · Antes de que venza el plazo…"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Antes de firmar el contrato de arrendamiento, me gustaría revisar todas las cláusulas con calma.",
+          "Перш ніж підписувати договір оренди, я хотів(ла) би спокійно переглянути всі пункти.",
+          "",
+          "/ˈantes ðe fiɾˈmaɾ el konˈtɾato ðe arendaˈmjento me ɣustaˈɾia reβiˈsaɾ ˈtoðas las ˈklawsulas koŋ ˈkalma/"
+        ],
+        [
+          "¿Podría explicarme cuándo se devolvería la fianza al finalizar la estancia?",
+          "Чи не могли б Ви пояснити, коли повертатиметься застава після завершення проживання?",
+          "",
+          "/poˈðɾia ekspliˈkaɾme ˈkwando se ðeβolβeˈɾia la ˈfjanθa al finaliˈθaɾ la esˈtanθja/"
+        ],
+        [
+          "Si no tuviera nómina española, ¿aceptaría el propietario un aval o un depósito adicional?",
+          "Якби в мене не було іспанської зарплати, чи погодився б власник на поруку чи додатковий депозит?",
+          "",
+          "/si ˈno tuˈβjeɾa ˈnomina espaˈɲola aθeptaˈɾia el pɾopjeˈtaɾjo un aˈβal o un deˈposito aðiθjoˈnal/"
+        ],
+        [
+          "Debes avisar por escrito con treinta días de preaviso antes de que cumpla el año.",
+          "Ти маєш попередити письмово за тридцять днів до завершення року.",
+          "",
+          "/ˈdeβes aβiˈsaɾ poɾ esˈkɾito kon ˈtɾejnta ˈðias ðe pɾeaˈβiso ˈantes ðe ke ˈkumpla el ˈaɲo/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Перевірка на помилку №1: «antes de que» ЗАВЖДИ вимагає Subjuntivo!",
+        "body": "Ніколи не кажіть <code>antes de que termina el contrato</code>! Сполучник <code>antes de que</code> <strong>завжди</strong> запускає <code>Subjuntivo</code>: <code>antes de que termine el contrato</code>. А якщо підмет у обох частинах однаковий, не ставте <code>que</code> — вживайте <code>antes de + infinitivo</code>: <code>antes de firmar</code>, <code>antes de entregar las llaves</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-spanish-apartment.webp",
+        "caption": "Севілья: підписання довгострокового договору оренди та захист прав орендаря в Іспанії.",
+        "altText": "Ілюстрація до уроку про договір оренди житла в Севільї"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Права орендаря в Іспанії (LAU): fianza, prórroga, preaviso та комісія агентства",
+      "notes": [
+        "Довгострокова оренда житла в Іспанії (<code>vivienda habitual</code>) регулюється Законом про міську оренду — <code>LAU (Ley de Arrendamientos Urbanos)</code>. На відміну від тимчасової оренди (<code>alquiler de temporada</code>), стандартний <code>contrato de arrendamiento</code> гарантує орендареві право на щорічне продовження (<code>prórroga obligatoria</code>) до 5 років (якщо власник — фізична особа) або до 7 років (якщо власник — компанія).",
+        "За законом обов’язкова застава — <code>fianza legal</code> — становить рівно <mark>один місяць оренди</mark>, і власник зобов’язаний покласти її на спеціальний рахунок автономної спільноти (в Андалусії це <code>AVRA</code>). Додатково власник може попросити <code>garantía adicional</code> (зазвичай максимум ще до 2 місяців або <code>aval bancario</code> — банківську гарантію).",
+        "Після виїзду й передачі ключів власник має <mark>30 днів</mark>, щоб <code>devolver la fianza</code> (повернути заставу), якщо квартира у належному стані й немає боргів за комунальні послуги. Завжди підписуйте акт огляду й інвентар (<code>inventario</code>) із фотографіями перед заїздом!",
+        "Щоб розірвати договір після перших 6 місяців, орендар повинен надати письмове попередження — <code>preaviso</code> — щонайменше за 30 днів. А за оновленим житловим законом (<code>Ley de Vivienda</code>) комісію <code>agencia inmobiliaria</code> при довгостроковій оренді основного житла має оплачувати орендодавець, а не орендар!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Правовий елемент (ES)",
+            "Правило за LAU в Іспанії",
+            "На що звернути увагу перед підписом"
+          ],
+          "rows": [
+            [
+              "fianza legal",
+              "1 місяць оренди (обов’язкова за законом)",
+              "Має зберігатися в регіональному органі; повернення до 30 днів."
+            ],
+            [
+              "garantía adicional / aval",
+              "Максимум +2 місяці для житла або банківська порука",
+              "Перевіряйте умови повернення в окремій cláusula."
+            ],
+            [
+              "prórroga obligatoria",
+              "Право продовжувати договір до 5 (або 7) років",
+              "Остерігайтеся фейкових договорів «de temporada» на 11 місяців."
+            ],
+            [
+              "preaviso",
+              "Письмове попередження за 30 днів (після 6 міс.)",
+              "Надсилайте письмово (email або burofax), щоб мати доказ."
+            ],
+            [
+              "honorarios de agencia inmobiliaria",
+              "Сплачує власник при довгостроковій оренді житла",
+              "Уточнюйте заздалегідь, щоб уникнути незаконної комісії."
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Según la ley, el propietario dispone de un mes para devolver la fianza tras la entrega de llaves.",
+          "За законом власник має один місяць, щоб повернути заставу після передачі ключів.",
+          "",
+          "/seˈɣun la ˈlej el pɾopjeˈtaɾjo ðisˈpone ðe um ˈmes ˈpaɾa ðeβolˈβeɾ la ˈfjanθa tɾas la enˈtɾeɣa ðe ˈʎaβes/"
+        ],
+        [
+          "Antes de firmar, conviene comprobar si la agencia inmobiliaria cobra algún gasto indebido.",
+          "Перед підписанням варто перевірити, чи не стягує агентство нерухомості якихось неправомірних витрат.",
+          "",
+          "/ˈantes ðe fiɾˈmaɾ komˈbjene kompɾoˈβaɾ si la aˈxenθja inmoβiˈljaɾja ˈkoβɾa alˈɣuŋ ˈɡasto indeˈβiðo/"
+        ],
+        [
+          "El contrato de arrendamiento incluye una cláusula sobre la prórroga automática cada año.",
+          "Договір оренди містить пункт про автоматичне продовження щороку.",
+          "",
+          "/el konˈtɾato ðe arendaˈmjento iŋˈkluʝe ˈuna ˈklawsula ˈsoβɾe la ˈpɾoroɣa awtoˈmatika ˈkaða ˈaɲo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Золота звичка орендаря в Іспанії: «el inventario con fotos»",
+        "body": "Перед тим як підписати договір або в перший день заїзду сфотографуйте кожен дефект (подряпину, пляму, стан техніки) і надішліть ці фото власнику на email (наприклад, <code>test@example.com</code>) із коротким описом — це найкраща страховка, що вам без суперечок повернуть <code>fianza</code>!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для договору оренди та прав орендаря",
+      "notes": [
+        "Вивчіть юридично точну лексику іспанського ринку оренди — вона захистить ваші гроші та нерви під час переговорів.",
+        "Зверніть увагу на вимову <code>/θ/</code> у <code>fianza, agencia, plazo</code> і подвійне <code>r</code> у <code>arrendamiento, prórroga</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el contrato de arrendamiento",
+              "договір оренди (офіційна назва)",
+              "ім. ч. р.",
+              "/el konˈtɾato ðe arendaˈmjento/",
+              "Hemos revisado el contrato de arrendamiento punto por punto."
+            ],
+            [
+              "la fianza",
+              "застава, гарантійний депозит",
+              "ім. ж. р.",
+              "/la ˈfjanθa/",
+              "La fianza legal equivale a un mes de alquiler."
+            ],
+            [
+              "el aval",
+              "порука, банківська гарантія",
+              "ім. ч. р.",
+              "/el aˈβal/",
+              "Algunos caseros piden un aval bancario adicional."
+            ],
+            [
+              "la prórroga",
+              "продовження строку договору",
+              "ім. ж. р.",
+              "/la ˈpɾoroɣa/",
+              "El inquilino tiene derecho a la prórroga anual."
+            ],
+            [
+              "el preaviso",
+              "завчасне попередження про виїзд",
+              "ім. ч. р.",
+              "/el pɾeaˈβiso/",
+              "El preaviso obligatorio es de treinta días."
+            ],
+            [
+              "la cláusula",
+              "пункт, умова договору",
+              "ім. ж. р.",
+              "/la ˈklawsula/",
+              "Me gustaría modificar la cláusula sobre las mascotas."
+            ],
+            [
+              "devolver la fianza",
+              "повернути заставу",
+              "дієсл. вираз",
+              "/deβolˈβeɾ la ˈfjanθa/",
+              "El propietario debe devolver la fianza en treinta días."
+            ],
+            [
+              "la agencia inmobiliaria",
+              "агентство нерухомості",
+              "ім. ж. р.",
+              "/la aˈxenθja inmoβiˈljaɾja/",
+              "Visitamos el piso con una agencia inmobiliaria de Sevilla."
+            ],
+            [
+              "el inquilino / la inquilina",
+              "орендар / орендарка",
+              "ім. ч./ж. р.",
+              "/el iŋkiˈlino/",
+              "La ley protege al inquilino en contratos de vivienda habitual."
+            ],
+            [
+              "el propietario / el casero",
+              "власник житла / орендодавець",
+              "ім. ч. р.",
+              "/el pɾopjeˈtaɾjo/",
+              "Hablaría directamente con el propietario antes de firmar."
+            ],
+            [
+              "la mensualidad",
+              "щомісячний платіж за оренду",
+              "ім. ж. р.",
+              "/la menswaliˈðað/",
+              "La mensualidad se abona del uno al cinco de cada mes."
+            ],
+            [
+              "el inventario",
+              "опис майна та меблів (інвентар)",
+              "ім. ч. р.",
+              "/el imbenˈtaɾjo/",
+              "Antes de firmar, comprueba el inventario del piso."
+            ],
+            [
+              "la vivienda habitual",
+              "основне (постійне) житло",
+              "ім. ж. р.",
+              "/la βiˈβjenda aβiˈtwal/",
+              "Este contrato es de vivienda habitual, no de temporada."
+            ],
+            [
+              "rescindir el contrato",
+              "розірвати договір",
+              "дієсл. вираз",
+              "/resθinˈdiɾ el konˈtɾato/",
+              "Puedes rescindir el contrato tras seis meses con preaviso."
+            ],
+            [
+              "firmar",
+              "підписувати",
+              "дієсл. (-ar)",
+              "/fiɾˈmaɾ/",
+              "¿Cuándo podríamos quedar para firmar el contrato?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Стережіться пастки «contrato de temporada»!",
+        "body": "Деякі недобросовісні орендодавці пропонують <code>contrato de temporada</code> (на 11 місяців) замість <code>vivienda habitual</code>, щоб обійти право на <code>prórroga</code> та перекласти комісію агентства на орендаря. Якщо ви живете в місті постійно, завжди наполягайте на договорі <code>vivienda habitual</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Перевірка договору оренди в районі Triana у Севільї",
+      "notes": [
+        "Андрій оглянув світлу квартиру в районі Тріана в Севільї й тепер обговорює проєкт <code>contrato de arrendamiento</code> з агентом <code>agencia inmobiliaria</code>. Зверніть увагу на ввічливі запитання в <code>Condicional Simple</code> та <code>antes de firmar</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Agente inmobiliaria",
+          "target": "Hola, Andriy. Aquí tienes el borrador del contrato de arrendamiento para el piso de la calle Betis. Si todo te parece bien, podríamos firmarlo mañana.",
+          "translation": "Привіт, Андрію. Ось проєкт договору оренди квартири на вулиці Бетіс. Якщо все здається тобі нормальним, ми могли б підписати його завтра.",
+          "note": "Умовний спосіб <code>podríamos firmarlo</code> робить пропозицію м’якою."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Muchas gracias, Carmen. Antes de firmar, me gustaría revisar con detalle varias cláusulas para asegurarme de que es un contrato de vivienda habitual.",
+          "translation": "Дуже дякую, Кармен. Перед підписанням я хотів би детально переглянути кілька пунктів, щоб переконатися, що це договір постійного житла.",
+          "note": "<code>Antes de firmar</code> + <code>me gustaría revisar</code> + <code>cláusulas, vivienda habitual</code>."
+        },
+        {
+          "speaker": "Agente inmobiliaria",
+          "target": "Por supuesto, es un contrato de vivienda habitual de un año con prórroga automática hasta cinco años, tal como marca la ley.",
+          "translation": "Звісно, це договір постійного житла на один рік з автоматичним продовженням до п’яти років, як передбачено законом.",
+          "note": "<code>prórroga automática</code> — головна гарантія для орендаря."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Perfecto. Respecto a las garantías: aquí pone un mes de fianza legal y otro de depósito adicional. ¿El propietario aceptaría mi nómina española en lugar de un aval bancario?",
+          "translation": "Чудово. Щодо гарантій: тут зазначено один місяць законної застави і ще один додаткового депозиту. Чи прийняв би власник мою іспанську зарплатну довідку замість банківської поруки?",
+          "note": "<code>fianza, propietario, aval</code> + дипломатичне <code>¿aceptaría…?</code>"
+        },
+        {
+          "speaker": "Agente inmobiliaria",
+          "target": "Sí, con tu contrato indefinido y las últimas tres nóminas no haría falta ningún aval. Además, los gastos de la agencia inmobiliaria los paga el propietario.",
+          "translation": "Так, із твоїм безстроковим контрактом і трьома останніми зарплатними листами жодна порука не знадобиться. До того ж послуги агентства нерухомості сплачує власник.",
+          "note": "<code>no haría falta</code> (Condicional від <code>hacer</code>) + <code>agencia inmobiliaria</code>."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Genial. También querría confirmar el tema del preaviso: si tuviera que rescindir el contrato después de seis meses, ¿bastaría con avisar con treinta días?",
+          "translation": "Чудово. Я також хотів би уточнити питання завчасного попередження: якби мені довелося розірвати договір після шести місяців, чи вистачило б попередити за тридцять днів?",
+          "note": "B1-умова: <code>si tuviera que rescindir… ¿bastaría…?</code> + <code>preaviso</code>."
+        },
+        {
+          "speaker": "Agente inmobiliaria",
+          "target": "Exacto, mandas un correo o un burofax con treinta días de preaviso antes de que acabe el mes correspondiente y no hay penalización.",
+          "translation": "Саме так, надсилаєш email або burofax із попередженням за тридцять днів до кінця відповідного місяця — і жодного штрафу немає.",
+          "note": "<code>antes de que acabe</code> — <code>Subjuntivo</code> після <code>antes de que</code>!"
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Una última cosa: ¿podríamos adjuntar el inventario con fotos para que luego no haya dudas al devolver la fianza?",
+          "translation": "Останнє питання: чи могли б ми додати інвентар із фотографіями, щоб потім не було сумнівів під час повернення застави?",
+          "note": "<code>inventario</code> + <code>devolver la fianza</code> + <code>para que no haya</code> (Subjuntivo)."
+        },
+        {
+          "speaker": "Agente inmobiliaria",
+          "target": "¡Claro que sí! Mañana hacemos las fotos juntos antes de entregar las llaves y lo firmamos todo como anexo.",
+          "translation": "Звісно! Завтра зробимо фото разом перед передачею ключів і підпишемо все як додаток.",
+          "note": "<code>antes de entregar</code> (інфінітив при спільному підметі)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Севільський район Triana і сезонний ринок оренди",
+        "body": "В Іспанії попит на оренду в студентських і туристичних містах на кшталт Севільї різко зростає у вересні й навесні (під час <code>Semana Santa</code> та <code>Feria de Abril</code>). Маючи готову папку документів (<code>NIE/pasaporte, contrato de trabajo, tres últimas nóminas</code>), ви зможете упевнено вести переговори й вибороти прозорий договір."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el contrato de arrendamiento",
+      "la fianza",
+      "el aval",
+      "la prórroga",
+      "el preaviso",
+      "la cláusula",
+      "devolver la fianza",
+      "la agencia inmobiliaria",
+      "el inquilino",
+      "el propietario",
+      "el inventario",
+      "rescindir el contrato"
+    ],
+    "gaps": [
+      {
+        "prompt": "Antes de firmar el contrato de arrendamiento, yo ___ todas las cláusulas con mucho cuidado. (revisar, Condicional)",
+        "solution": "revisaría",
+        "accepted": [
+          "revisaría"
+        ],
+        "hint": "Правильний <code>Condicional Simple</code>: інфінітив <code>revisar</code> + <code>-ía</code>.",
+        "explanation": "<code>revisar + -ía → revisaría</code> — ввічлива порада або гіпотетична дія."
+      },
+      {
+        "prompt": "¿___ usted incluir el inventario del piso como anexo del contrato? (poder, Condicional)",
+        "solution": "Podría",
+        "accepted": [
+          "Podría"
+        ],
+        "hint": "Неправильна основа <code>Condicional</code> від <code>poder</code> = <code>podr-</code> + <code>-ía</code>.",
+        "explanation": "<code>¿Podría usted incluir…?</code> — дипломатичне прохання на переговорах."
+      },
+      {
+        "prompt": "El inquilino debe enviar el preaviso por escrito antes de que ___ el plazo legal. (terminar)",
+        "solution": "termine",
+        "accepted": [
+          "termine"
+        ],
+        "hint": "Після <code>antes de que</code> ЗАВЖДИ вживається <code>Subjuntivo</code>!",
+        "explanation": "<code>antes de que termine</code> — обов’язковий <code>Presente de Subjuntivo</code> після <code>antes de que</code>."
+      },
+      {
+        "prompt": "Al entregar las llaves, el propietario tiene treinta días para devolver la ___. (застава)",
+        "solution": "fianza",
+        "accepted": [
+          "fianza"
+        ],
+        "hint": "Обов’язковий гарантійний депозит при оренді житла.",
+        "explanation": "<code>Devolver la fianza</code> — повернути гарантійну заставу після завершення оренди."
+      },
+      {
+        "prompt": "Con tres nóminas españolas no ___ falta presentar ningún aval bancario. (hacer, Condicional)",
+        "solution": "haría",
+        "accepted": [
+          "haría"
+        ],
+        "hint": "Неправильна основа <code>Condicional</code> від <code>hacer</code> = <code>har-</code> + <code>-ía</code>.",
+        "explanation": "<code>hacer → haría</code>: <code>no haría falta</code> («не знадобилося б»)."
+      },
+      {
+        "prompt": "Según la ley de vivienda habitual, el contrato incluye una ___ anual hasta cinco años. (продовження)",
+        "solution": "prórroga",
+        "accepted": [
+          "prórroga"
+        ],
+        "hint": "Право на щорічне продовження договору оренди (не забудьте тильду на першому <code>ó</code>!).",
+        "explanation": "<code>La prórroga</code> — щорічне продовження договору оренди, гарантоване законом LAU."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Перш ніж підписувати договір оренди, я хотів(ла) би переглянути цю умову (cláusula).",
+        "solution": "Antes de firmar el contrato de arrendamiento, me gustaría revisar esta cláusula.",
+        "accepted": [
+          "Antes de firmar el contrato de arrendamiento, me gustaría revisar esta cláusula.",
+          "Antes de firmar el contrato de arrendamiento, querría revisar esta cláusula."
+        ],
+        "hint": "<code>Antes de firmar el contrato de arrendamiento</code> + <code>me gustaría / querría revisar esta cláusula</code>.",
+        "explanation": "Один підмет → <code>antes de firmar</code> + ввічливий <code>Condicional</code>."
+      },
+      {
+        "prompt": "Чи не могли б Ви пояснити, коли повернуть заставу?",
+        "solution": "¿Podría explicarme cuándo devolverían la fianza?",
+        "accepted": [
+          "¿Podría explicarme cuándo devolverían la fianza?",
+          "¿Podría explicarme cuándo devolverán la fianza?",
+          "¿Podría explicarme cuándo me devolverían la fianza?",
+          "¿Podría explicarme cuándo se devuelve la fianza?"
+        ],
+        "hint": "<code>¿Podría explicarme cuándo…</code> + <code>devolverían la fianza</code>.",
+        "explanation": "Умовний спосіб <code>¿Podría…?</code> і <code>devolverían</code> пом’якшують делікатне фінансове запитання."
+      },
+      {
+        "prompt": "Чи знадобиться мені банківська порука (aval), якщо в мене є іспанська зарплата?",
+        "solution": "¿Tendría que presentar un aval bancario si tengo nómina española?",
+        "accepted": [
+          "¿Tendría que presentar un aval bancario si tengo nómina española?",
+          "¿Necesitaría un aval bancario si tengo nómina española?",
+          "¿Haría falta un aval bancario si tengo nómina española?"
+        ],
+        "hint": "<code>tener → tendría</code> + <code>un aval bancario</code> + <code>si tengo nómina española</code>.",
+        "explanation": "<code>Tendría que presentar</code> — неправильна основа <code>tendr-</code> у <code>Condicional</code>."
+      },
+      {
+        "prompt": "Ти повинен(на) надіслати попередження за тридцять днів до розірвання договору.",
+        "solution": "Debes enviar un preaviso de treinta días antes de rescindir el contrato.",
+        "accepted": [
+          "Debes enviar un preaviso de treinta días antes de rescindir el contrato.",
+          "Tienes que enviar un preaviso de treinta días antes de rescindir el contrato."
+        ],
+        "hint": "<code>un preaviso de treinta días</code> + <code>antes de rescindir el contrato</code>.",
+        "explanation": "Один підмет дозволяє чітку конструкцію <code>antes de rescindir</code>."
+      },
+      {
+        "prompt": "Агентство нерухомості підтвердило, що договір передбачає щорічне продовження (prórroga).",
+        "solution": "La agencia inmobiliaria confirmó que el contrato incluye una prórroga anual.",
+        "accepted": [
+          "La agencia inmobiliaria confirmó que el contrato incluye una prórroga anual.",
+          "La agencia inmobiliaria ha confirmado que el contrato incluye una prórroga anual."
+        ],
+        "hint": "<code>La agencia inmobiliaria confirmó que</code> + <code>el contrato incluye una prórroga anual</code>.",
+        "explanation": "<code>Prórroga anual</code> — стандартна формула договору <code>vivienda habitual</code>."
+      },
+      {
+        "prompt": "Ми хотіли б додати інвентар із фотографіями перед тим, як власник передасть ключі.",
+        "solution": "Querríamos añadir el inventario con fotos antes de que el propietario entregue las llaves.",
+        "accepted": [
+          "Querríamos añadir el inventario con fotos antes de que el propietario entregue las llaves.",
+          "Nos gustaría añadir el inventario con fotos antes de que el propietario entregue las llaves."
+        ],
+        "hint": "Різні підмети → <code>antes de que el propietario entregue</code> (<code>Subjuntivo</code>!).",
+        "explanation": "Зміна підмета вимагає <code>antes de que + Subjuntivo</code> (<code>entregar → entregue</code>)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Condicional Simple та «antes de (que)»",
+      "items": [
+        {
+          "term": "інфінітив + -ía, -ías, -ía, -íamos, -íais, -ían",
+          "meaning": "єдині закінчення Condicional Simple для -ar/-er/-ir"
+        },
+        {
+          "term": "podría · querría · tendría · haría",
+          "meaning": "топ-4 неправильні основи в Condicional"
+        },
+        {
+          "term": "pondría · saldría · vendría · habría",
+          "meaning": "інші важливі неправильні форми Condicional"
+        },
+        {
+          "term": "antes de + infinitivo",
+          "meaning": "один підмет: Antes de firmar, lee el inventario"
+        },
+        {
+          "term": "antes de que + Subjuntivo",
+          "meaning": "різні підмети: antes de que termine el contrato"
+        },
+        {
+          "term": "¿Podríamos añadir…? / Me gustaría revisar…",
+          "meaning": "дипломатичні формули переговорів рівня B1"
+        }
+      ]
+    },
+    {
+      "title": "Довгострокова оренда житла в Іспанії",
+      "items": [
+        {
+          "term": "el contrato de arrendamiento · la vivienda habitual",
+          "meaning": "договір оренди · постійне житло (захищене LAU)"
+        },
+        {
+          "term": "la fianza · devolver la fianza",
+          "meaning": "законна застава (1 міс.) · повернути заставу"
+        },
+        {
+          "term": "el aval · la cláusula",
+          "meaning": "порука / банківська гарантія · пункт договору"
+        },
+        {
+          "term": "la prórroga · el preaviso",
+          "meaning": "щорічне продовження · попередження за 30 днів"
+        },
+        {
+          "term": "la agencia inmobiliaria · el propietario · el inquilino",
+          "meaning": "агентство нерухомості · власник · орендар"
+        },
+        {
+          "term": "el inventario · rescindir el contrato",
+          "meaning": "опис меблів/стану · розірвати договір"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильну форму Condicional Simple для речення: «¿___ usted aceptar una transferencia en lugar de un aval?» (poder)",
+      "options": [
+        "Podería",
+        "Podría",
+        "Podrá",
+        "Pudiera"
+      ],
+      "answer": 1,
+      "why": "Дієслово <code>poder</code> має неправильну основу <code>podr-</code> у <code>Condicional Simple</code>: <code>podría</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Debemos revisar el inventario antes de que el propietario ___ las llaves.» (entregar)",
+      "options": [
+        "entrega",
+        "entregará",
+        "entregue",
+        "entregar"
+      ],
+      "answer": 2,
+      "why": "Сполучник <code>antes de que</code> зі зміною підмета завжди вимагає <code>Subjuntivo</code>: <code>entregar → entregue</code>."
+    },
+    {
+      "prompt": "Який стандартний розмір законної застави («fianza legal») для довгострокової оренди житла в Іспанії?",
+      "options": [
+        "Один місяць оренди.",
+        "Чотири місяці оренди.",
+        "Половина місяця оренди.",
+        "Застава законом заборонена."
+      ],
+      "answer": 0,
+      "why": "За законом <code>LAU</code> обов’язкова <code>fianza legal</code> для <code>vivienda habitual</code> становить рівно один місяць оренди (плюс за потреби додаткова гарантія до 2 місяців)."
+    },
+    {
+      "prompt": "Оберіть речення, де правильно вжито «antes de + infinitivo»:",
+      "options": [
+        "Antes de que firmar el contrato, pregunta por la prórroga.",
+        "Antes de firmar el contrato, conviene leer cada cláusula.",
+        "Antes firmar el contrato, habla con la agencia.",
+        "Antes de firmes el contrato, haz fotos del piso."
+      ],
+      "answer": 1,
+      "why": "Без зміни підмета конструкція завжди має вигляд <code>antes de + infinitivo</code> (з прийменником <code>de</code> і без <code>que</code>)."
+    },
+    {
+      "prompt": "Що гарантує орендареві «la prórroga obligatoria» у договорі постійного житла?",
+      "options": [
+        "Безкоштовний ремонт меблів щомісяця.",
+        "Право продовжувати договір оренди щороку до 5 років (або 7, якщо власник — компанія).",
+        "Знижку 50% на комунальні послуги.",
+        "Можливість не платити заставу."
+      ],
+      "answer": 1,
+      "why": "<code>Prórroga obligatoria</code> захищає орендаря від дострокового виселення, даючи право продовжувати оренду до 5 (чи 7) років."
+    },
+    {
+      "prompt": "Яку неправильну форму Condicional Simple має дієслово «querer» для «nosotros»?",
+      "options": [
+        "quereríamos",
+        "queríamos",
+        "querríamos",
+        "quisiríamos"
+      ],
+      "answer": 2,
+      "why": "У <code>Condicional</code> дієслово <code>querer</code> має основу <code>querr-</code> (з подвійним <code>rr</code>): <code>querríamos</code>."
+    }
+  ],
+  "mission": {
+    "title": "Переговори щодо договору оренди в Севільї",
+    "prompt": "<p>Ви отримали чернетку <code>contrato de arrendamiento</code> на квартиру в Севільї і пишете ввічливого ділового листа агенту або власнику (8–10 речень), щоб узгодити деталі до підписання:</p><ol><li><strong>Дипломатичний тон (Condicional):</strong> використайте щонайменше три дієслова в <code>Condicional Simple</code> (<code>me gustaría, querría, podríamos, aceptaría, haría falta</code>), щоб поставити запитання про <code>fianza</code>, <code>aval</code> і <code>prórroga</code>.</li><li><strong>Умови до підписання:</strong> додайте одне речення з <code>antes de + infinitivo</code> (<code>antes de firmar</code>) та одне з <code>antes de que + Subjuntivo</code>.</li><li><strong>Захист прав орендаря:</strong> попросіть додати <code>inventario</code> з фотографіями, уточніть строк <code>preaviso</code> і порядок <code>devolver la fianza</code>.</li></ol>",
+    "criteria": [
+      "Правильно утворено й дипломатично використано щонайменше три форми Condicional Simple (включно з неправильними основами).",
+      "Коректно розмежовано «antes de + infinitivo» та «antes de que + Subjuntivo».",
+      "Активно вжито щонайменше сім слів із орендної лексики уроку (contrato de arrendamiento, fianza, aval, prórroga, preaviso, cláusula, agencia inmobiliaria, inventario).",
+      "Тон листа відповідає професійній діловій етиці в Іспанії."
+    ]
+  }
+}

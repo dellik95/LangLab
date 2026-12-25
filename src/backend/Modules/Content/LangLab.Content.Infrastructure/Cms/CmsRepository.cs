@@ -1,4 +1,4 @@
-using LangLab.Content.Application.Cms;
+using LangLab.Content.Application.Features.Curriculum.Cms;
 using LangLab.Content.Domain.Authoring;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;

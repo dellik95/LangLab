@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>LangLab.Translation.Application</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="LangLab.Translation.Infrastructure" />
+    <InternalsVisibleTo Include="LangLab.Translation.Tests" />
+    <InternalsVisibleTo Include="LangLab.Api.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Ai\LangLab.Ai.Contracts\LangLab.Ai.Contracts.csproj" />
+    <ProjectReference Include="..\..\Billing\LangLab.Billing.Contracts\LangLab.Billing.Contracts.csproj" />
+    <ProjectReference Include="..\..\Content\LangLab.Content.Contracts\LangLab.Content.Contracts.csproj" />
+    <ProjectReference Include="..\..\Identity\LangLab.Identity.Contracts\LangLab.Identity.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\LangLab.BuildingBlocks.Application\LangLab.BuildingBlocks.Application.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\LangLab.BuildingBlocks.Presentation\LangLab.BuildingBlocks.Presentation.csproj" />
+    <ProjectReference Include="..\LangLab.Translation.Contracts\LangLab.Translation.Contracts.csproj" />
+    <ProjectReference Include="..\LangLab.Translation.Domain\LangLab.Translation.Domain.csproj" />
+  </ItemGroup>
+</Project>

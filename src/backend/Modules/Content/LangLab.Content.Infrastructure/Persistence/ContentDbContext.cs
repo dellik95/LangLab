@@ -5,10 +5,8 @@ using LangLab.Content.Domain.Authoring;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;
-using LangLab.Content.Domain.Leaderboards;
 using LangLab.Content.Domain.Offline;
 using LangLab.Content.Domain.Taxonomy;
-using LangLab.Content.Domain.Teams;
 using LangLab.Content.Infrastructure.Persistence.Configurations;
 using Microsoft.EntityFrameworkCore;
 
@@ -38,7 +36,6 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
     public DbSet<UserWordReviewState> UserWordReviewStates => Set<UserWordReviewState>();
     public DbSet<WordReviewEvent> WordReviewEvents => Set<WordReviewEvent>();
     public DbSet<UserMistake> UserMistakes => Set<UserMistake>();
-    public DbSet<SpeechAudioAsset> SpeechAudioAssets => Set<SpeechAudioAsset>();
     public DbSet<GrammarTopic> GrammarTopics => Set<GrammarTopic>();
     public DbSet<GrammarExample> GrammarExamples => Set<GrammarExample>();
     public DbSet<GrammarExerciseLink> GrammarExerciseLinks => Set<GrammarExerciseLink>();
@@ -47,8 +44,6 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
     public DbSet<DailyChallenge> DailyChallenges => Set<DailyChallenge>();
     public DbSet<UserDailyChallenge> UserDailyChallenges => Set<UserDailyChallenge>();
     public DbSet<RewardRuleVersion> RewardRuleVersions => Set<RewardRuleVersion>();
-    public DbSet<PlacementAttempt> PlacementAttempts => Set<PlacementAttempt>();
-    public DbSet<PlacementAnswer> PlacementAnswers => Set<PlacementAnswer>();
     public DbSet<LessonRevision> LessonRevisions => Set<LessonRevision>();
     public DbSet<MediaAsset> MediaAssets => Set<MediaAsset>();
     public DbSet<ContentImportJob> ContentImportJobs => Set<ContentImportJob>();
@@ -59,12 +54,6 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
     public DbSet<ContentTagLink> ContentTagLinks => Set<ContentTagLink>();
     public DbSet<ContentCategoryLink> ContentCategoryLinks => Set<ContentCategoryLink>();
     public DbSet<LocalizedText> LocalizedTexts => Set<LocalizedText>();
-    public DbSet<Team> Teams => Set<Team>();
-    public DbSet<TeamMember> TeamMembers => Set<TeamMember>();
-    public DbSet<TeamInvitation> TeamInvitations => Set<TeamInvitation>();
-    public DbSet<TeamCourseAssignment> TeamCourseAssignments => Set<TeamCourseAssignment>();
-    public DbSet<LeaderboardOptIn> LeaderboardOptIns => Set<LeaderboardOptIn>();
-    public DbSet<GroupChallenge> GroupChallenges => Set<GroupChallenge>();
     public DbSet<OfflineSyncEvent> OfflineSyncEvents => Set<OfflineSyncEvent>();
     public DbSet<ImportMap> ImportMaps => Set<ImportMap>();
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
@@ -101,8 +90,6 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
         modelBuilder.ApplyConfiguration(new UserWordReviewStateConfiguration());
         modelBuilder.ApplyConfiguration(new WordReviewEventConfiguration());
         modelBuilder.ApplyConfiguration(new UserMistakeConfiguration());
-        modelBuilder.ApplyConfiguration(new SpeechAudioAssetConfiguration());
-        modelBuilder.ApplyConfiguration(new SpeechGenerationConfiguration());
         modelBuilder.ApplyConfiguration(new GrammarTopicConfiguration());
         modelBuilder.ApplyConfiguration(new GrammarExampleConfiguration());
         modelBuilder.ApplyConfiguration(new GrammarExerciseLinkConfiguration());
@@ -111,8 +98,6 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
         modelBuilder.ApplyConfiguration(new DailyChallengeConfiguration());
         modelBuilder.ApplyConfiguration(new UserDailyChallengeConfiguration());
         modelBuilder.ApplyConfiguration(new RewardRuleVersionConfiguration());
-        modelBuilder.ApplyConfiguration(new PlacementAttemptConfiguration());
-        modelBuilder.ApplyConfiguration(new PlacementAnswerConfiguration());
         modelBuilder.ApplyConfiguration(new LessonRevisionConfiguration());
         modelBuilder.ApplyConfiguration(new MediaAssetConfiguration());
         modelBuilder.ApplyConfiguration(new ContentImportJobConfiguration());
@@ -123,13 +108,7 @@ public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options)
         modelBuilder.ApplyConfiguration(new ContentTagLinkConfiguration());
         modelBuilder.ApplyConfiguration(new ContentCategoryLinkConfiguration());
         modelBuilder.ApplyConfiguration(new LocalizedTextConfiguration());
-        modelBuilder.ApplyConfiguration(new TeamConfiguration());
-        modelBuilder.ApplyConfiguration(new TeamMemberConfiguration());
-        modelBuilder.ApplyConfiguration(new TeamInvitationConfiguration());
         modelBuilder.ApplyConfiguration(new OfflineSyncEventConfiguration());
-        modelBuilder.ApplyConfiguration(new TeamCourseAssignmentConfiguration());
-        modelBuilder.ApplyConfiguration(new LeaderboardOptInConfiguration());
-        modelBuilder.ApplyConfiguration(new GroupChallengeConfiguration());
         modelBuilder.ApplyConfiguration(new DeletionReceiptConfiguration());
         modelBuilder.ConfigureOutboxTables(ContentSchema.Name);
     }

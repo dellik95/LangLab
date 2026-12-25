@@ -1,0 +1,657 @@
+{
+  "place": "Tarragona, España",
+  "heroImage": "/images/cities/tarragona.webp",
+  "estimatedMinutes": 24,
+  "xpReward": 60,
+  "objectives": [
+    "Clearly distinguish the background scene (<code>Pretérito Imperfecto</code>) from the main or interrupting event (<code>Pretérito Indefinido</code>) inside the same sentence.",
+    "Build natural storytelling sentences using <code>mientras + Imperfecto</code> and <code>cuando + Indefinido</code> (<code>Mientras cocinaba, sonó el teléfono</code>).",
+    "Master the meaning shifts of four classic verbs across both past tenses: <code>saber</code> (<code>sabía</code> vs <code>supe</code>), <code>conocer</code> (<code>conocía</code> vs <code>conocí</code>), <code>querer</code> (<code>quería</code> vs <code>quise / no quise</code>), and <code>poder</code> (<code>podía</code> vs <code>pude</code>).",
+    "Describe atmosphere, weather, time, and unexpected turns in a vivid story set in Tarragona."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Background Scene (Imperfecto) vs. Action (Indefinido): 'mientras' & 'cuando'",
+      "notes": [
+        "Picture a movie about the past. <code>Pretérito Imperfecto</code> is the <mark>scenery and backdrop</mark>: weather, time of day, mood, and ongoing actions in progress (<code>Hacía sol</code>, <code>Eran las ocho</code>, <code>Cocinaba</code>). By contrast, <code>Pretérito Indefinido</code> is the <mark>plot beat</mark>: a specific completed event that moves the story forward or cuts across the background (<code>sonó el teléfono</code>, <code>llegó el tren</code>).",
+        "The classic interruption pattern combines both tenses in one sentence: <code>mientras</code> ('while') introduces the background action in <code>Imperfecto</code>, and the sudden event lands in <code>Indefinido</code> — <code>Mientras cocinaba, sonó el teléfono</code>. The exact same idea works with <code>cuando</code> before the interrupting event: <code>Estaba cocinando / Cocinaba cuando sonó el teléfono</code>.",
+        "When two ongoing background actions unfold <mark>in parallel</mark> without interrupting each other, both stay in <code>Imperfecto</code>: <code>Mientras yo leía en el balcón, vosotros preparabais la cena</code>.",
+        "When completed events happen <mark>one after another</mark> like steps in a sequence, all of them take <code>Indefinido</code>: <code>Llegué a Tarragona, dejé la maleta y bajé a la playa</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Story Pattern",
+            "Tense Formula",
+            "Example (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "Background + sudden interruption",
+              "Mientras + Imperfecto, Indefinido",
+              "Mientras cocinaba, sonó el teléfono.",
+              "While I was cooking, the phone rang."
+            ],
+            [
+              "Background + interruption with 'cuando'",
+              "Imperfecto + cuando + Indefinido",
+              "Paseábamos por la Rambla cuando empezó a llover.",
+              "We were strolling down the Rambla when it started to rain."
+            ],
+            [
+              "Two parallel ongoing actions",
+              "Mientras + Imperfecto, Imperfecto",
+              "Mientras tú estudiabas, yo escuchaba música.",
+              "While you were studying, I was listening to music."
+            ],
+            [
+              "Chain of completed events",
+              "Indefinido + Indefinido + Indefinido",
+              "Entró en el bar, pidió un café y leyó el periódico.",
+              "He walked into the bar, ordered a coffee, and read the paper."
+            ],
+            [
+              "Setting the scene (time, weather, state)",
+              "Imperfecto (always!)",
+              "Eran las nueve, hacía viento y estábamos cansados.",
+              "It was nine o'clock, it was windy, and we were tired."
+            ]
+          ],
+          "readingColumns": [
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Mientras cocinaba la pasta, se fue la luz en todo el edificio.",
+          "While I was cooking pasta, the power went out in the whole building.",
+          "",
+          "/ˈmjentɾas koθiˈnaβa la ˈpasta se ˈfwe la ˈluθ en ˈtoðo el eðiˈfiθjo/"
+        ],
+        [
+          "Cuando llegamos a Tarragona, hacía mucho calor y la playa estaba llena.",
+          "When we arrived in Tarragona, it was very hot and the beach was packed.",
+          "",
+          "/ˈkwando ʎeˈɣamos a taraˈɣona aˈθia ˈmutʃo kaˈloɾ i la ˈplaʝa esˈtaβa ˈʎena/"
+        ],
+        [
+          "Mientras vosotros cenabais en la terraza, nosotros buscábamos aparcamiento.",
+          "While you (all, Spain) were having dinner on the terrace, we were looking for parking.",
+          "",
+          "/ˈmjentɾas boˈsotɾos θeˈnaβajs en la teˈraθa noˈsotɾos busˈkaβamos apaɾkaˈmjento/"
+        ],
+        [
+          "Abrí la ventana, miré al mar y decidí salir a correr.",
+          "I opened the window, looked out at the sea, and decided to go for a run.",
+          "",
+          "/aˈβɾi la βenˈtana miˈɾe al ˈmaɾ i deθiˈði saˈliɾ a koˈreɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "The Golden 'Camera' Test",
+        "body": "Ask yourself: is this a <strong>background video clip</strong> (already in progress — <code>Imperfecto</code>) or a <strong>camera flash</strong> (a single event that happened and moved the plot — <code>Indefinido</code>)? That one question solves 90% of past-tense doubts instantly!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-vintage-memories.webp",
+        "caption": "Mediterranean Tarragona: weaving Imperfecto background with Indefinido main events.",
+        "altText": "Illustration contrasting background scene and plot action"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Four Verbs That Shift Meaning: saber, conocer, querer, poder",
+      "notes": [
+        "With four high-frequency verbs, choosing <code>Imperfecto</code> vs. <code>Indefinido</code> changes not just aspect, but the <mark>English translation itself</mark>! The logic is crystal clear: <code>Imperfecto</code> describes an <strong>ongoing state</strong> (knew, wanted, could), whereas <code>Indefinido</code> marks the <strong>starting point or outcome</strong> (found out, met, tried / refused, managed to).",
+        "<code>SABER</code>: <code>sabía</code> means 'knew (already as a state)', while <code>supe</code> means 'found out / learned' at a specific moment (<code>No sabía la noticia; la supe ayer por la tarde</code>). Watch the irregular stem <code>sup-</code> in Indefinido!",
+        "<code>CONOCER</code>: <code>conocía</code> means 'knew a person or place (was familiar with)', whereas <code>conocí</code> means 'met for the first time' or 'visited for the first time' (<code>Ya conocía Barcelona, pero el año pasado conocí Tarragona</code>).",
+        "<code>QUERER</code> and <code>PODER</code>: <code>quería</code> means 'wanted (felt a desire)', while <code>quise</code> conveys 'tried', and the negative <code>no quise</code> very often means <mark>'refused'</mark> (<code>Le ofrecí ayuda, pero no quiso</code>). Likewise, <code>podía</code> means 'could / was able in general', while <code>pude / no pude</code> means 'managed to / failed to' on a specific occasion."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Verb",
+            "Imperfecto (state)",
+            "Indefinido (event / outcome)",
+            "Contrast in Context (ES)"
+          ],
+          "rows": [
+            [
+              "saber",
+              "sabía — knew",
+              "supe — found out",
+              "Antes no sabía nada, pero ayer supe la verdad."
+            ],
+            [
+              "conocer",
+              "conocía — knew (person/place)",
+              "conocí — met (first time)",
+              "Conocí a Marta en 2023; antes no la conocía."
+            ],
+            [
+              "querer",
+              "quería — wanted",
+              "quise — tried / no quise — refused",
+              "Quería ir al cine, pero mis amigos no quisieron."
+            ],
+            [
+              "poder",
+              "podía — could (in general)",
+              "pude — managed to / no pude — couldn't (failed)",
+              "Antes podía correr mucho; ayer no pude llegar a tiempo."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Cómo supisteis que nos mudábamos a Tarragona?",
+          "How did you (all, Spain) find out that we were moving to Tarragona?",
+          "",
+          "/ˈkomo suˈpistejs ke nos muˈðaβamos a taraˈɣona/"
+        ],
+        [
+          "Quise llamarte anoche, pero no pude porque me quedé sin batería.",
+          "I tried to call you last night, but I couldn't because my battery died.",
+          "",
+          "/ˈkise ʎaˈmaɾte aˈnotʃe ˈpeɾo no ˈpuðe ˈpoɾke me keˈðe sim bateˈɾia/"
+        ],
+        [
+          "Conocí a Paula cuando estudiábamos en la universidad.",
+          "I met Paula when we were studying at university.",
+          "",
+          "/konoˈθi a ˈpawla ˈkwando estuˈðjaβamos en la uniβeɾsiˈðað/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Watch Out: 'no sabía' vs. 'no supe'!",
+        "body": "'I didn't know you were here!' is almost always <code>¡No sabía que estabas aquí!</code> (an ongoing state of not knowing), never <code>no supe</code>. By contrast, <code>no supe qué decir</code> means 'I didn't know what to say / I was at a loss for words in that moment'."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Words & Phrases for Vivid Past Stories",
+      "notes": [
+        "Learn 15 high-frequency storytelling words and expressions that naturally trigger <code>Imperfecto</code> and <code>Indefinido</code> in everyday Spanish. Listen for the European Spanish <code>/θ/</code> sound in <code>conocer</code>, <code>anochecer</code>, and <code>luz</code>.",
+        "Two super-idiomatic phrases you will hear all over Spain are <code>irse la luz</code> (the power went out) and <code>quedarse sin batería</code> (to run out of battery)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA",
+            "Example"
+          ],
+          "rows": [
+            [
+              "mientras",
+              "while",
+              "conj.",
+              "/ˈmjentɾas/",
+              "Mientras llovía, tomábamos un té."
+            ],
+            [
+              "cuando",
+              "when",
+              "conj.",
+              "/ˈkwando/",
+              "Dormía cuando llamaron a la puerta."
+            ],
+            [
+              "de repente",
+              "suddenly",
+              "adv. phrase",
+              "/de reˈpente/",
+              "De repente se apagó toda la calle."
+            ],
+            [
+              "en aquel momento",
+              "at that moment",
+              "adv. phrase",
+              "/en aˈkel moˈmento/",
+              "En aquel momento supe la verdad."
+            ],
+            [
+              "sonar (o → ue)",
+              "to ring, to sound",
+              "verb",
+              "/soˈnaɾ/",
+              "Sonó el móvil justo en la cena."
+            ],
+            [
+              "irse la luz",
+              "for the power / lights to go out",
+              "verb phrase",
+              "/ˈiɾse la ˈluθ/",
+              "Se fue la luz en todo el barrio."
+            ],
+            [
+              "el apagón",
+              "blackout, power outage",
+              "m. noun",
+              "/apaˈɣon/",
+              "El apagón duró media hora."
+            ],
+            [
+              "enterarse (de)",
+              "to find out (about)",
+              "refl. verb",
+              "/enteˈɾaɾse/",
+              "Me enteré de la boda ayer."
+            ],
+            [
+              "darse cuenta (de)",
+              "to realize, to notice",
+              "refl. verb",
+              "/ˈdaɾse ˈkwenta/",
+              "Me di cuenta de que no tenía llaves."
+            ],
+            [
+              "quedarse sin (+ noun)",
+              "to run out of (something)",
+              "verb phrase",
+              "/keˈðaɾse sin/",
+              "Me quedé sin batería en el tren."
+            ],
+            [
+              "anochecer",
+              "to get dark / dusk falls",
+              "verb",
+              "/anotʃeˈθeɾ/",
+              "Ya anochecía cuando llegamos."
+            ],
+            [
+              "el anfiteatro",
+              "amphitheatre",
+              "m. noun",
+              "/amfiteˈatɾo/",
+              "El anfiteatro romano mira al mar."
+            ],
+            [
+              "el paseo marítimo",
+              "seafront promenade",
+              "m. noun",
+              "/paˈseo maˈɾitimo/",
+              "Caminábamos por el paseo marítimo."
+            ],
+            [
+              "la vela",
+              "candle",
+              "f. noun",
+              "/ˈbela/",
+              "Encendimos dos velas en la terraza."
+            ],
+            [
+              "la casualidad",
+              "coincidence",
+              "f. noun",
+              "/kaswaliˈðað/",
+              "¡Qué casualidad encontrarte aquí!"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Everyday Synonym for 'supe': 'me enteré'",
+        "body": "In spoken Peninsular Spanish, <code>me enteré (de)</code> is just as common as <code>supe</code> for 'I found out': <code>¿Cómo te enteraste?</code> = <code>¿Cómo lo supiste?</code> ('How did you find out?')."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: An Evening Blackout Near Tarragona's Amphitheatre",
+      "notes": [
+        "Marta and Pablo grab a coffee on a terrace near Tarragona's Roman Amphitheatre and talk about Pablo's unexpected evening yesterday. Notice how <code>Imperfecto</code> (background) and <code>Indefinido</code> (plot events) weave together alongside <code>supe</code>, <code>conocí</code>, <code>no quiso</code>, and <code>pude</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Marta",
+          "target": "¡Pablo! Al final ayer no viniste al cine con nosotros. ¿Qué te pasó?",
+          "translation": "Pablo! You didn't make it to the cinema with us last night after all. What happened to you?",
+          "note": "Completed events from yesterday in <code>Indefinido</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "¡No te lo vas a creer! Eran las ocho y estaba duchándome para salir cuando, de repente, se fue la luz en toda la calle.",
+          "translation": "You're not going to believe it! It was eight o'clock and I was taking a shower to head out when suddenly the power went out on the whole street.",
+          "note": "Background (<code>Eran las ocho</code>, <code>estaba duchándome</code>) + interruption (<code>cuando… se fue la luz</code>)."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¿En serio? Mientras vosotros teníais un apagón, nosotros esperábamos en la puerta del cine sin saber nada.",
+          "translation": "Seriously? While you all were having a blackout, we were waiting at the cinema entrance without knowing a thing.",
+          "note": "Two parallel background actions in <code>Imperfecto</code> + Spain's <code>vosotros</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Quise llamarte enseguida, pero no pude porque me quedé sin batería justo a las siete y media.",
+          "translation": "I tried to call you right away, but I couldn't because my battery died right at seven-thirty.",
+          "note": "Meaning shifts: <code>quise</code> (tried) + <code>no pude</code> (failed to)."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¡Qué mala suerte! ¿Y qué hiciste entonces?",
+          "translation": "What bad luck! So what did you do then?",
+          "note": "Next plot beat in <code>Indefinido</code> (<code>hiciste</code>)."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Bajé al portal a preguntar a los vecinos y allí conocí a Javier, el chico nuevo del cuarto piso. Antes no lo conocía de nada.",
+          "translation": "I went down to the lobby to ask the neighbours and met Javier there, the new guy from the fourth floor. I didn't know him at all before.",
+          "note": "Contrast <code>conocí</code> (met) vs. <code>no lo conocía</code> (didn't know beforehand)."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¿Ah, sí? ¿Y qué tal es?",
+          "translation": "Oh yeah? What's he like?",
+          "note": "Natural everyday Spanish reaction."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Supermajo. Mientras charlábamos con unas velas en la terraza, supe que estudia arquitectura y que adora Tarragona. Le invité a cenar después, pero no quiso molestar y se fue a casa cuando volvió la luz.",
+          "translation": "Super nice. While we were chatting by candlelight on the terrace, I found out he studies architecture and loves Tarragona. I invited him to dinner afterwards, but he refused to intrude and went home when the power came back on.",
+          "note": "<code>Mientras charlábamos</code> + <code>supe</code> (found out) + <code>no quiso</code> (refused)."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¡Qué casualidad! Bueno, esta noche sí que puedes venir: vamos a pasear por el anfiteatro romano.",
+          "translation": "What a coincidence! Well, tonight you definitely can come: we're going for a walk by the Roman amphitheatre.",
+          "note": "Emphatic Spanish <code>sí que</code> ('definitely / really')."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Roman Tarragona (Tarraco) & Spanish Floor Numbering",
+        "body": "Tarragona on the Catalan coast is famous for its UNESCO-listed Roman amphitheatre overlooking the Mediterranean Sea. Also note that in Spain, street level is <code>la planta baja</code> (ground floor), so <code>el cuarto piso</code> is four flights up—the American 5th floor!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "mientras + Imperfecto",
+      "cuando + Indefinido",
+      "sabía / supe",
+      "conocía / conocí",
+      "quería / quise",
+      "no quise",
+      "podía / pude",
+      "de repente",
+      "irse la luz",
+      "enterarse de",
+      "darse cuenta",
+      "quedarse sin batería"
+    ],
+    "gaps": [
+      {
+        "prompt": "Mientras yo ___ la cena, sonó el teléfono. (cocinar)",
+        "solution": "cocinaba",
+        "accepted": [
+          "cocinaba"
+        ],
+        "hint": "An ongoing background action after <code>mientras</code> takes <code>Imperfecto</code>.",
+        "explanation": "The action in progress that gets interrupted goes in <code>Imperfecto</code>: <code>yo cocinaba</code>."
+      },
+      {
+        "prompt": "Estábamos paseando por la playa cuando ___ a llover. (empezar)",
+        "solution": "empezó",
+        "accepted": [
+          "empezó"
+        ],
+        "hint": "A sudden event interrupting the walk after <code>cuando</code> requires <code>Indefinido</code>.",
+        "explanation": "The interrupting action after <code>cuando</code> takes <code>Indefinido</code> (3rd sg.): <code>empezó</code>."
+      },
+      {
+        "prompt": "Ayer ___ la verdad sobre el viaje gracias a Marta. (saber, yo)",
+        "solution": "supe",
+        "accepted": [
+          "supe"
+        ],
+        "hint": "'I found out yesterday' uses <code>saber</code> in <code>Indefinido</code> (irregular stem!).",
+        "explanation": "In <code>Indefinido</code>, <code>saber</code> (<code>yo supe</code>) shifts meaning to 'found out'."
+      },
+      {
+        "prompt": "En aquella fiesta en Tarragona ___ a mi mejor amigo. (conocer, yo)",
+        "solution": "conocí",
+        "accepted": [
+          "conocí"
+        ],
+        "hint": "'I met for the first time' uses <code>conocer</code> in <code>Indefinido</code>.",
+        "explanation": "Meeting someone for the first time always takes <code>Indefinido</code>: <code>conocí</code>."
+      },
+      {
+        "prompt": "Lo siento, intenté abrir la puerta pero no ___ . (poder, yo)",
+        "solution": "pude",
+        "accepted": [
+          "pude"
+        ],
+        "hint": "A specific failed attempt ('I couldn't / failed to') requires <code>Indefinido</code> of <code>poder</code>.",
+        "explanation": "<code>no pude</code> (<code>Indefinido</code>) conveys a specific failed attempt."
+      },
+      {
+        "prompt": "Le ofrecimos ayuda, pero él no ___ aceptarla. (querer)",
+        "solution": "quiso",
+        "accepted": [
+          "quiso"
+        ],
+        "hint": "'He refused' is expressed with <code>no</code> + <code>querer</code> in <code>Indefinido</code> (3rd sg.).",
+        "explanation": "<code>no quiso</code> expresses an active refusal at a specific moment ('refused')."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "While I was cooking, the phone rang.",
+        "solution": "Mientras cocinaba, sonó el teléfono.",
+        "accepted": [
+          "Mientras cocinaba, sonó el teléfono.",
+          "Mientras yo cocinaba, sonó el teléfono."
+        ],
+        "hint": "<code>Mientras</code> + <code>Imperfecto</code> (background), <code>Indefinido</code> (interruption).",
+        "explanation": "Classic interruption structure: <code>Mientras cocinaba, sonó el teléfono.</code>"
+      },
+      {
+        "prompt": "It was very hot when we arrived in Tarragona.",
+        "solution": "Hacía mucho calor cuando llegamos a Tarragona.",
+        "accepted": [
+          "Hacía mucho calor cuando llegamos a Tarragona.",
+          "Cuando llegamos a Tarragona, hacía mucho calor."
+        ],
+        "hint": "Weather backdrop = <code>hacía mucho calor</code> (<code>Imperfecto</code>); arrival = <code>llegamos</code> (<code>Indefinido</code>).",
+        "explanation": "Weather descriptions always take <code>Imperfecto</code>, while the arrival takes <code>Indefinido</code>."
+      },
+      {
+        "prompt": "I met Marta last summer on the beach.",
+        "solution": "Conocí a Marta el verano pasado en la playa.",
+        "accepted": [
+          "Conocí a Marta el verano pasado en la playa.",
+          "El verano pasado conocí a Marta en la playa."
+        ],
+        "hint": "'Met' = <code>conocer</code> in <code>Indefinido</code> + personal <code>a</code> before a person's name.",
+        "explanation": "<code>Conocí a Marta</code> expresses a first meeting, with mandatory personal <code>a</code>."
+      },
+      {
+        "prompt": "Yesterday I found out that you (all, Spain) live near the city center.",
+        "solution": "Ayer supe que vosotros vivís cerca del centro.",
+        "accepted": [
+          "Ayer supe que vosotros vivís cerca del centro.",
+          "Ayer supe que vivís cerca del centro."
+        ],
+        "hint": "'Found out' = <code>supe</code>; plural informal 'you' in Spain = <code>vosotros vivís</code>.",
+        "explanation": "<code>saber</code> in <code>Indefinido</code> (<code>supe</code>) means 'found out'."
+      },
+      {
+        "prompt": "In the end I managed to buy tickets for the amphitheatre.",
+        "solution": "Al final pude comprar las entradas para el anfiteatro.",
+        "accepted": [
+          "Al final pude comprar las entradas para el anfiteatro.",
+          "Al final pude comprar entradas para el anfiteatro."
+        ],
+        "hint": "'I managed to' = <code>pude</code>; monument/venue tickets = <code>las entradas</code>.",
+        "explanation": "A successful outcome after trying is expressed with <code>pude + infinitive</code>."
+      },
+      {
+        "prompt": "I refused to go out because I was very tired.",
+        "solution": "No quise salir porque estaba muy cansado.",
+        "accepted": [
+          "No quise salir porque estaba muy cansado.",
+          "No quise salir porque estaba muy cansada."
+        ],
+        "hint": "Refusal = <code>no quise</code> (<code>Indefinido</code>); background state = <code>estaba cansado/a</code> (<code>Imperfecto</code>).",
+        "explanation": "<code>No quise salir</code> expresses refusal, while <code>estaba muy cansado</code> sets the background state."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Combining Imperfecto & Indefinido",
+      "items": [
+        {
+          "term": "Mientras + Imperfecto, Indefinido",
+          "meaning": "background action interrupted by a sudden event (Mientras cocinaba, sonó el teléfono)"
+        },
+        {
+          "term": "Imperfecto + cuando + Indefinido",
+          "meaning": "same interruption pattern with 'when' (Paseábamos cuando empezó a llover)"
+        },
+        {
+          "term": "Mientras + Imperfecto, Imperfecto",
+          "meaning": "two parallel ongoing background actions with no interruption"
+        },
+        {
+          "term": "Indefinido + Indefinido",
+          "meaning": "sequential completed plot steps (Llegué, abrí y encendí)"
+        },
+        {
+          "term": "Eran las… / Hacía sol / Estaba cansado",
+          "meaning": "time, weather, and states — scenery always in Imperfecto"
+        },
+        {
+          "term": "de repente / en aquel momento",
+          "meaning": "suddenly / at that moment — strong Indefinido triggers"
+        }
+      ]
+    },
+    {
+      "title": "4 Verbs That Shift Meaning",
+      "items": [
+        {
+          "term": "sabía vs supe",
+          "meaning": "knew (state) vs found out (moment of learning news)"
+        },
+        {
+          "term": "conocía vs conocí",
+          "meaning": "knew a person/place (state) vs met for the first time (event)"
+        },
+        {
+          "term": "quería vs quise / no quise",
+          "meaning": "wanted (desire) vs tried / refused (decision)"
+        },
+        {
+          "term": "podía vs pude / no pude",
+          "meaning": "could in general (ability) vs managed to / failed to (outcome)"
+        },
+        {
+          "term": "me enteré (de) / me di cuenta (de)",
+          "meaning": "found out (everyday synonym for supe) / realized"
+        },
+        {
+          "term": "se fue la luz / me quedé sin batería",
+          "meaning": "the power went out / I ran out of battery"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Fill in the blanks: 'Mientras yo ___ por el paseo marítimo, de repente ___ a llover.'",
+      "options": [
+        "caminé / empezaba",
+        "caminaba / empezó",
+        "caminaba / empezaba",
+        "caminé / empezó"
+      ],
+      "answer": 1,
+      "why": "The ongoing walk is background <code>Imperfecto</code> (<code>caminaba</code>), and the sudden start of rain is <code>Indefinido</code> (<code>empezó</code>)."
+    },
+    {
+      "prompt": "How do you translate 'I met Ana at university'?",
+      "options": [
+        "Conocía a Ana en la universidad.",
+        "Sabía a Ana en la universidad.",
+        "Conocí a Ana en la universidad.",
+        "Supe a Ana en la universidad."
+      ],
+      "answer": 2,
+      "why": "Meeting someone for the first time requires <code>conocer</code> in <code>Indefinido</code> (<code>conocí</code>) plus personal <code>a</code>."
+    },
+    {
+      "prompt": "Choose the right verb: 'Ayer ___ que Marta se muda a Valencia.' (Yesterday I found out…)",
+      "options": [
+        "supe",
+        "sabía",
+        "conocí",
+        "conocía"
+      ],
+      "answer": 0,
+      "why": "Learning a piece of news at a specific moment ('found out') uses <code>saber</code> in <code>Indefinido</code>: <code>supe</code>."
+    },
+    {
+      "prompt": "What does 'Le invitamos a cenar, pero no quiso venir' mean?",
+      "options": [
+        "He didn't know how to cook dinner.",
+        "He found out about dinner too late.",
+        "He used to want to come every night.",
+        "He refused to come."
+      ],
+      "answer": 3,
+      "why": "<code>no querer</code> in <code>Indefinido</code> (<code>no quiso</code>) expresses a concrete refusal ('refused')."
+    },
+    {
+      "prompt": "Which sentence shows two parallel ongoing background actions with no interruption?",
+      "options": [
+        "Cuando abrí la puerta, vi a mi vecino.",
+        "Mientras yo leía en el sofá, mi hermana estudiaba en su cuarto.",
+        "Estábamos cenando cuando sonó la alarma.",
+        "Llegué a casa y preparé un café."
+      ],
+      "answer": 1,
+      "why": "Two simultaneous background actions that do not interrupt each other both take <code>Imperfecto</code>: <code>leía / estudiaba</code>."
+    },
+    {
+      "prompt": "Fill in the blank: 'El autobús iba llenísimo, pero al final ___ subir.' (in the end I managed to get on)",
+      "options": [
+        "podía",
+        "quise",
+        "pude",
+        "supe"
+      ],
+      "answer": 2,
+      "why": "A specific successful outcome ('managed to') takes <code>poder</code> in <code>Indefinido</code>: <code>pude</code>."
+    }
+  ],
+  "mission": {
+    "title": "An Unexpected Evening in Tarragona: Scene & Plot",
+    "prompt": "<p>Write and speak aloud a short story about an unexpected past evening (6–8 sentences) weaving <code>Imperfecto</code> scenery together with <code>Indefinido</code> plot beats:</p><ol><li><strong>Set the stage (2 sentences in <code>Imperfecto</code>):</strong> describe the time, weather, and where you were (e.g., <code>Eran las…</code>, <code>Hacía…</code>, <code>Estábamos en…</code>).</li><li><strong>Interruptions (2 sentences):</strong> use at least one <code>Mientras + Imperfecto, Indefinido</code> sentence and one <code>Imperfecto + cuando + Indefinido</code> sentence.</li><li><strong>Meaning shifts (2–4 sentences):</strong> naturally include at least two of the four shift verbs in <code>Indefinido</code> (<code>supe</code>, <code>conocí</code>, <code>no quise</code>, or <code>pude / no pude</code>) and wrap up how the evening ended.</li></ol>",
+    "criteria": [
+      "Described weather, time, and initial background state in Pretérito Imperfecto.",
+      "Correctly paired background actions (Imperfecto) with interrupting events (Indefinido) via mientras and cuando.",
+      "Accurately used at least two meaning-shift verbs (supe, conocí, quise/no quise, pude/no pude).",
+      "Matched all verb endings to person and number without confusing sabía/supe or conocía/conocí."
+    ]
+  }
+}

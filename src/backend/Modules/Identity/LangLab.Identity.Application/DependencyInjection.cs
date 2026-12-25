@@ -1,14 +1,13 @@
 using FluentValidation;
-using LangLab.Identity.Application.AdminUsers;
-using LangLab.Identity.Application.PasswordRecovery;
-using LangLab.Identity.Application.Profile;
-using LangLab.Identity.Application.Register;
-using LangLab.Identity.Application.Reminders;
-using LangLab.Identity.Application.Security.ExternalLogins;
-using LangLab.Identity.Application.Security.Mfa;
-using LangLab.Identity.Application.Sessions;
-using LangLab.Identity.Application.SystemOps;
-using LangLab.Identity.Application.Verification;
+using LangLab.Identity.Application.Features.AdminUsers;
+using LangLab.Identity.Application.Features.PasswordRecovery;
+using LangLab.Identity.Application.Features.Profile;
+using LangLab.Identity.Application.Features.Register;
+using LangLab.Identity.Application.Features.Security.ExternalLogins;
+using LangLab.Identity.Application.Features.Security.Mfa;
+using LangLab.Identity.Application.Features.Sessions;
+using LangLab.Identity.Application.Features.SystemOps;
+using LangLab.Identity.Application.Features.Verification;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace LangLab.Identity.Application;
@@ -17,7 +16,7 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddIdentityApplication(this IServiceCollection services)
     {
-        services.AddScoped<LangLab.Identity.Application.Privacy.PrivacyDataRequestService>();
+        services.AddScoped<LangLab.Identity.Application.Features.Privacy.PrivacyDataRequestService>();
         services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly);
         services.AddScoped<RegisterUserHandler>();
         services.AddScoped<VerifyEmailHandler>();
@@ -42,13 +41,6 @@ public static class DependencyInjection
         services.AddScoped<GetProfileQueryHandler>();
         services.AddScoped<UpdateProfileCommandHandler>();
         services.AddScoped<UpdateUiLocaleCommandHandler>();
-        services.AddScoped<GetOrCreatePreferenceCommandHandler>();
-        services.AddScoped<UpdatePreferenceCommandHandler>();
-        services.AddScoped<RegisterPushSubscriptionCommandHandler>();
-        services.AddScoped<DeletePushSubscriptionCommandHandler>();
-        services.AddScoped<DispatchDueReminders>();
-        services.AddScoped<SendTestReminderCommandHandler>();
-        services.AddScoped<UnsubscribeByTokenCommandHandler>();
         services.AddScoped<TryCreateChallengeIfMfaEnabledCommandHandler>();
         services.AddScoped<GetMfaStatusQueryHandler>();
         services.AddScoped<BeginMfaEnrollmentCommandHandler>();

@@ -1,0 +1,661 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Present your CV and career background confidently in a Spanish job interview (<code>currículum</code>, <code>entrevista de trabajo</code>, <code>experiencia laboral</code>, <code>solicitar un puesto</code>, <code>gestionar</code>).",
+    "Combine <code>Pretérito Indefinido</code> (completed past roles with dates) and <code>Pretérito Perfecto / Presente</code> (general relevant experience and ongoing roles) accurately.",
+    "Discuss key Spanish employment terms: <code>jornada completa / media jornada</code>, <code>teletrabajo</code>, <code>modelo híbrido</code>, <code>sueldo</code>, <code>contrato indefinido</code>, <code>incorporación inmediata</code>, and <code>vacaciones pagadas</code>.",
+    "Ask diplomatic questions about salary and contract details using <code>Condicional Simple</code> (<code>¿Cuál sería el sueldo…?</code>, <code>¿Podría indicarme…?</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Job Interviews in Spain: Indefinido vs. Perfecto & Diplomatic Questions",
+      "notes": [
+        "In a Spanish <code>entrevista de trabajo</code>, an essential A2 superpower is switching cleanly between past tenses. Whenever you name a <strong>completed past period with a finished date</strong> (<code>en 2022</code>, <code>durante tres años</code>, <code>en mi empresa anterior</code>), use <strong>Pretérito Indefinido</strong>: <code>Trabajé tres años en una agencia de diseño</code>, <code>Estudié informática en Londres</code>.",
+        "Whenever you talk about <strong>accumulated life/career experience</strong> (without a fixed past date) or achievements still relevant today, use <strong>Pretérito Perfecto</strong> (<code>He trabajado con clientes internacionales</code>, <code>He gestionado equipos remotos</code>). And for how long you have been in your current role, use <code>Llevo + time + gerund</code>: <code>Llevo dos años viviendo en Barcelona</code>.",
+        "To ask about pay (<code>sueldo</code>), remote-work policy (<code>teletrabajo</code> / <code>modelo híbrido</code>), or contract type (<code>contrato indefinido</code>) diplomatically, lean on <strong>Condicional Simple</strong>: <code>¿Cuál sería el sueldo bruto anual?</code>, <code>¿Podría confirmarme si el puesto es de jornada completa?</code>.",
+        "Watch the classic false friend: a job resume/CV is always <code>el currículum</code> (or <code>el CV</code>, pronounced /θe ˈuβe/). <code>El resumen</code> means a summary of an article or movie—never a resume!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Interview Stage",
+            "Tense / Pattern",
+            "Natural Spanish Formula (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "Applying for a role",
+              "Presente / Perfecto",
+              "He enviado mi currículum para solicitar el puesto.",
+              "I sent my CV to apply for the position."
+            ],
+            [
+              "Past role (with date)",
+              "Pretérito Indefinido",
+              "En 2022 trabajé en atención al cliente.",
+              "In 2022 I worked in customer support."
+            ],
+            [
+              "General experience",
+              "Pretérito Perfecto",
+              "He gestionado proyectos con clientes europeos.",
+              "I have managed projects with European clients."
+            ],
+            [
+              "Current tenure",
+              "Llevo + time + -ndo",
+              "Llevo tres años trabajando en marketing digital.",
+              "I've been working in digital marketing for three years."
+            ],
+            [
+              "Contract & setup",
+              "Presente / Condicional",
+              "¿Ofrecen contrato indefinido y modelo híbrido?",
+              "Do you offer a permanent contract and a hybrid setup?"
+            ],
+            [
+              "Asking about pay",
+              "Condicional Simple",
+              "¿Cuál sería el sueldo aproximado para este puesto?",
+              "What would the approximate salary for this role be?"
+            ]
+          ],
+          "readingColumns": [
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Tengo cinco años de experiencia laboral: estudié ingeniería en 2019 y he trabajado con equipos internacionales.",
+          "I have five years of work experience: I studied engineering in 2019 and have worked with international teams.",
+          "",
+          "/ˈteŋɡo ˈθiŋko ˈaɲos de ekspeˈɾjenθja laβoˈɾal estuˈðje inxeneˈɾia en doz ˈmil djeθiˈnweβe i ˈe tɾaβaˈxaðo kon eˈkipos inteɾnaθjoˈnales/"
+        ],
+        [
+          "Me interesa solicitar este puesto porque ofrece jornada completa, tres días de teletrabajo y contrato indefinido.",
+          "I'm interested in applying for this role because it offers full-time hours, three remote days, and a permanent contract.",
+          "",
+          "/me inteˈɾesa soliθiˈtaɾ ˈeste ˈpwesto ˈpoɾke oˈfɾeθe xoɾˈnaða komˈpleta ˈtɾez ˈðias de teletɾaˈβaxo i konˈtɾato indefiˈniðo/"
+        ],
+        [
+          "Tengo disponibilidad de incorporación inmediata y puedo empezar el próximo lunes.",
+          "I'm available for an immediate start and can begin next Monday.",
+          "",
+          "/ˈteŋɡo disponiβiliˈðað ðe iŋkoɾpoɾaˈθjon immeˈðjata i ˈpweðo empeˈθaɾ el ˈpɾoksimo ˈlunes/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "False Friend Alert: 'currículum', Not 'resumen'!",
+        "body": "In Spanish, a job resume is always <code>el currículum</code> (or <code>el CV</code>). <code>El resumen</code> means a brief summary of a book, article, or film. Never say <code>Aquí tiene mi resumen</code> in an interview!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Barcelona: preparing for job interviews, CVs, and international careers in Spain.",
+        "altText": "International study and career interview preparation"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "How Spain's Job Market Works: Contracts, 14 Paychecks & Paid Leave",
+      "notes": [
+        "Spanish job ads highlight two main contract types: <strong><code>contrato indefinido</code></strong> (permanent open-ended contract—the gold standard of job security in Spain) versus <code>contrato temporal</code> (fixed-term contract).",
+        "Standard <strong><code>jornada completa</code></strong> (full-time) in Spain is 40 hours per week, often featuring shorter summer Fridays (<code>jornada intensiva</code>, e.g., 08:00–15:00). Students or freelancers often look for <strong><code>media jornada</code></strong> (part-time, around 20 hours/week).",
+        "By law, Spanish employees receive at least <strong>22–23 working days</strong> (30 calendar days) of paid vacation per year—<code>vacaciones pagadas</code>. Annual pay (<code>sueldo</code>) is negotiated as gross annual salary (<code>salario bruto anual</code>) and is often split into <strong>14 instalments</strong> (<code>catorce pagas</code>: 12 monthly paychecks plus extra bonus payments in June and December).",
+        "When the HR team (<code>departamento de RRHH</code> — <em>Recursos Humanos</em>) needs someone ready right away, the listing states <strong><code>incorporación inmediata</code></strong> ('immediate start')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Job-Ad Term (ES)",
+            "What It Means in Spain",
+            "Useful Interview Phrase"
+          ],
+          "rows": [
+            [
+              "contrato indefinido",
+              "Permanent open-ended contract",
+              "¿El puesto ofrece contrato indefinido?"
+            ],
+            [
+              "jornada completa / media jornada",
+              "Full-time (40 h) / part-time (~20 h)",
+              "Busco un empleo de jornada completa."
+            ],
+            [
+              "teletrabajo / modelo híbrido",
+              "Fully remote / 2–3 days from home",
+              "Me adapto muy bien al modelo híbrido."
+            ],
+            [
+              "incorporación inmediata",
+              "Available to start right away",
+              "Cuento con incorporación inmediata."
+            ],
+            [
+              "sueldo (12 o 14 pagas)",
+              "Annual pay split into 12 or 14 payments",
+              "¿El sueldo se divide en doce o catorce pagas?"
+            ],
+            [
+              "vacaciones pagadas",
+              "Paid leave (min. 30 calendar days/year)",
+              "¿Cuántos días de vacaciones pagadas tienen?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El departamento de RRHH me confirmó que el contrato es indefinido con veintitrés días de vacaciones pagadas.",
+          "The HR department confirmed to me that the contract is permanent with twenty-three days of paid vacation.",
+          "",
+          "/el depaɾtaˈmento ðe ˈere ˈere ˈatʃe me komfiɾˈmo ke el konˈtɾato ˈes indefiˈniðo kom bejntiˈtɾez ˈðias de βakaˈθjones paˈɣaðas/"
+        ],
+        [
+          "Cuando estudiaba en la universidad, trabajé a media jornada, pero ahora busco jornada completa.",
+          "When I was studying at university, I worked part-time, but now I'm looking for full-time work.",
+          "",
+          "/ˈkwando estuˈðjaβa en la uniβeɾsiˈðað tɾaβaˈxe a ˈmeðja xoɾˈnaða ˈpeɾo aˈoɾa ˈβusko xoɾˈnaða komˈpleta/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "14 Monthly Paychecks a Year in Spain?",
+        "body": "In Spain, annual salary (<code>sueldo</code>) is often split into <strong>14 instalments</strong> (<code>catorce pagas</code>): 12 regular months plus two extra <code>pagas extraordinarias</code> in June (before summer holidays) and December (before Christmas). Always clarify the gross annual figure — <code>salario bruto anual</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Terms for CVs, Interviews & Careers in Spain",
+      "notes": [
+        "Master 15 high-frequency terms from Spain's job market so you can read InfoJobs / LinkedIn listings and interview smoothly in Barcelona.",
+        "Note the stress on <code>currículum</code> and <code>modelo híbrido</code>, plus the abbreviation <code>RRHH</code> (Recursos Humanos)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el currículum (CV)",
+              "CV, resume",
+              "noun (m.)",
+              "/kuˈrikulum/",
+              "Ya he actualizado mi currículum en español."
+            ],
+            [
+              "la entrevista de trabajo",
+              "job interview",
+              "noun (f.)",
+              "/entɾeˈβista ðe tɾaˈβaxo/",
+              "Mañana tengo una entrevista de trabajo en Barcelona."
+            ],
+            [
+              "la experiencia laboral",
+              "work experience",
+              "noun (f.)",
+              "/ekspeˈɾjenθja laβoˈɾal/",
+              "Cuento con cuatro años de experiencia laboral."
+            ],
+            [
+              "la jornada completa",
+              "full-time schedule",
+              "noun (f.)",
+              "/xoɾˈnaða komˈpleta/",
+              "Busco un empleo de jornada completa."
+            ],
+            [
+              "la media jornada",
+              "part-time schedule",
+              "noun (f.)",
+              "/ˈmeðja xoɾˈnaða/",
+              "Mientras estudiaba, trabajé a media jornada."
+            ],
+            [
+              "el teletrabajo",
+              "remote work",
+              "noun (m.)",
+              "/teletɾaˈβaxo/",
+              "La empresa ofrece tres días de teletrabajo."
+            ],
+            [
+              "el sueldo",
+              "salary, pay",
+              "noun (m.)",
+              "/ˈsweldo/",
+              "¿Cuál sería el sueldo bruto anual?"
+            ],
+            [
+              "solicitar un puesto",
+              "to apply for a position",
+              "phrase",
+              "/soliθiˈtaɾ um ˈpwesto/",
+              "He decidido solicitar este puesto en el 22@."
+            ],
+            [
+              "el contrato indefinido",
+              "permanent contract",
+              "noun (m.)",
+              "/konˈtɾato indefiˈniðo/",
+              "Ofrecemos un contrato indefinido desde el primer día."
+            ],
+            [
+              "la incorporación inmediata",
+              "immediate start",
+              "noun (f.)",
+              "/iŋkoɾpoɾaˈθjon immeˈðjata/",
+              "Tengo disponibilidad de incorporación inmediata."
+            ],
+            [
+              "el departamento de RRHH",
+              "HR department",
+              "noun (m.)",
+              "/depaɾtaˈmento ðe ˈere ˈere ˈatʃe/",
+              "Me escribió el departamento de RRHH ayer."
+            ],
+            [
+              "el modelo híbrido",
+              "hybrid work model",
+              "noun (m.)",
+              "/moˈðelo ˈiβɾiðo/",
+              "Trabajamos con un modelo híbrido muy flexible."
+            ],
+            [
+              "el candidato / la candidata",
+              "candidate, applicant",
+              "noun (m./f.)",
+              "/kandiˈðato/",
+              "Eres un candidato excelente para el equipo."
+            ],
+            [
+              "gestionar",
+              "to manage, handle (projects/clients)",
+              "verb (-ar)",
+              "/xestjoˈnaɾ/",
+              "He gestionado campañas en español e inglés."
+            ],
+            [
+              "las vacaciones pagadas",
+              "paid vacation / leave",
+              "noun (f. pl.)",
+              "/bakaˈθjones paˈɣaðas/",
+              "El contrato incluye veintitrés días de vacaciones pagadas."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Barcelona's 22@ Innovation Hub",
+        "body": "Barcelona's <code>22@</code> district in Poblenou is one of Europe's liveliest tech and startup hubs. Many modern companies here use friendly <code>tú</code> right from the interview stage—though starting your first email with <code>usted</code> is always the safest move."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Job Interview at a Tech Office in Barcelona's 22@ District",
+      "notes": [
+        "Maksym is interviewing with Laura from the HR department (<code>RRHH</code>) of a tech company in Barcelona. Listen to how he weaves together <strong>Pretérito Indefinido</strong> (completed roles with dates) and <strong>Pretérito Perfecto</strong> (general experience), while diplomatically checking contract type, salary, and hybrid work."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Laura (RRHH)",
+          "target": "¡Buenos días, Maksym! Bienvenido al departamento de RRHH. Hemos leído tu currículum con mucho interés; gracias por solicitar este puesto.",
+          "translation": "Good morning, Maksym! Welcome to the HR department. We read your CV with great interest; thank you for applying for this position.",
+          "note": "<code>departamento de RRHH</code> + <code>currículum</code> + <code>solicitar este puesto</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Muchas gracias por la oportunidad, Laura. Me hace mucha ilusión estar en esta entrevista de trabajo aquí en Barcelona.",
+          "translation": "Thank you very much for the opportunity, Laura. I'm really excited to be at this job interview here in Barcelona.",
+          "note": "<code>entrevista de trabajo</code> — job interview."
+        },
+        {
+          "speaker": "Laura (RRHH)",
+          "target": "Cuéntame un poco sobre tu experiencia laboral. ¿Qué proyectos has llevado en los últimos años?",
+          "translation": "Tell me a bit about your work experience. What projects have you led in recent years?",
+          "note": "Pretérito Perfecto (<code>has llevado</code>) for experience leading up to now."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Cuando estudiaba en la universidad trabajé a media jornada en soporte técnico. Luego, en 2022, entré en una agencia digital y trabajé allí dos años a jornada completa.",
+          "translation": "While I was studying at university I worked part-time in tech support. Then, in 2022, I joined a digital agency and worked there full-time for two years.",
+          "note": "Indefinido (<code>trabajé, entré</code>) for dated past roles; contrast <code>media jornada</code> vs. <code>jornada completa</code>."
+        },
+        {
+          "speaker": "Laura (RRHH)",
+          "target": "Qué buen recorrido. ¿Y has trabajado también con equipos internacionales?",
+          "translation": "What a solid background. And have you worked with international teams as well?",
+          "note": "Perfecto (<code>has trabajado</code>) for general experience."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Sí, he gestionado proyectos con clientes de España y Reino Unido, tanto en oficina como en teletrabajo.",
+          "translation": "Yes, I have managed projects with clients in Spain and the UK, both in the office and remotely.",
+          "note": "<code>he gestionado</code> + <code>teletrabajo</code>."
+        },
+        {
+          "speaker": "Laura (RRHH)",
+          "target": "Genial, eres un candidato muy sólido. Por cierto, ¿tendrías disponibilidad de incorporación inmediata?",
+          "translation": "Great, you're a very strong candidate. By the way, would you be available for an immediate start?",
+          "note": "<code>candidato</code> + <code>incorporación inmediata</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Sí, puedo empezar la próxima semana. Si no te importa, ¿podrías confirmarme si el contrato es indefinido y si trabajáis con modelo híbrido?",
+          "translation": "Yes, I can start next week. If you don't mind, could you confirm whether the contract is permanent and whether you use a hybrid setup?",
+          "note": "Polite <code>¿podrías confirmarme…?</code> + <code>contrato indefinido</code> + <code>modelo híbrido</code>."
+        },
+        {
+          "speaker": "Laura (RRHH)",
+          "target": "Sí, es un contrato indefinido de jornada completa, con tres días de teletrabajo a la semana y veintitrés días de vacaciones pagadas.",
+          "translation": "Yes, it's a full-time permanent contract, with three remote days a week and twenty-three days of paid vacation.",
+          "note": "<code>vacaciones pagadas</code> — paid vacation."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Suena estupendo. Y una última pregunta: ¿cuál sería el sueldo bruto anual para este puesto?",
+          "translation": "That sounds wonderful. And one last question: what would the gross annual salary for this position be?",
+          "note": "Diplomatic salary question via Condicional Simple: <code>¿cuál sería el sueldo…?</code>"
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Closing a Spanish Interview on a Strong Note",
+        "body": "Spanish recruiters appreciate genuine interest in the team. Great closing lines include: <code>Muchas gracias por tu/su tiempo</code> and <code>¿Cuáles serían los próximos pasos del proceso?</code> ('What would the next steps in the process be?')."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el currículum",
+      "la entrevista de trabajo",
+      "la experiencia laboral",
+      "jornada completa",
+      "media jornada",
+      "el teletrabajo",
+      "el sueldo",
+      "solicitar un puesto",
+      "el contrato indefinido",
+      "incorporación inmediata",
+      "el modelo híbrido",
+      "vacaciones pagadas"
+    ],
+    "gaps": [
+      {
+        "prompt": "Busco un empleo de ___ (40 horas a la semana), no de media jornada.",
+        "solution": "jornada completa",
+        "accepted": [
+          "jornada completa"
+        ],
+        "hint": "Spanish term for a full-time schedule.",
+        "explanation": "Full-time employment (40 h/week) is <code>jornada completa</code>."
+      },
+      {
+        "prompt": "Estoy preparando mis respuestas porque mañana tengo una ___ en Barcelona. (job interview)",
+        "solution": "entrevista de trabajo",
+        "accepted": [
+          "entrevista de trabajo",
+          "entrevista"
+        ],
+        "hint": "Three words meaning 'job interview'.",
+        "explanation": "<code>una entrevista de trabajo</code> = a job interview."
+      },
+      {
+        "prompt": "La empresa me ofrece estabilidad desde el primer día con un ___. (permanent contract)",
+        "solution": "contrato indefinido",
+        "accepted": [
+          "contrato indefinido"
+        ],
+        "hint": "Two words meaning 'permanent contract'.",
+        "explanation": "<code>un contrato indefinido</code> is a permanent open-ended contract in Spain."
+      },
+      {
+        "prompt": "Trabajamos con modelo híbrido: dos días en la oficina y tres días de ___ desde casa.",
+        "solution": "teletrabajo",
+        "accepted": [
+          "teletrabajo"
+        ],
+        "hint": "Masculine noun meaning 'remote work'.",
+        "explanation": "Remote working in Spanish is <code>el teletrabajo</code>."
+      },
+      {
+        "prompt": "En 2023 ___ en una empresa de logística en Madrid, pero ahora vivo en Barcelona. (trabajar)",
+        "solution": "trabajé",
+        "accepted": [
+          "trabajé"
+        ],
+        "hint": "A completed past year (<code>En 2023</code>) requires <code>Pretérito Indefinido</code>!",
+        "explanation": "Finished time frames take Indefinido: <code>trabajé</code>."
+      },
+      {
+        "prompt": "En los últimos años ___ proyectos con clientes de toda Europa. (gestionar — experience up to now)",
+        "solution": "he gestionado",
+        "accepted": [
+          "he gestionado"
+        ],
+        "hint": "General experience without a finished past date uses <code>Pretérito Perfecto</code> of <code>gestionar</code>.",
+        "explanation": "Relevant experience up to the present uses Perfecto: <code>he gestionado</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I have sent my CV to apply for this position in Barcelona.",
+        "solution": "He enviado mi currículum para solicitar este puesto en Barcelona.",
+        "accepted": [
+          "He enviado mi currículum para solicitar este puesto en Barcelona.",
+          "Envié mi currículum para solicitar este puesto en Barcelona.",
+          "He mandado mi currículum para solicitar este puesto en Barcelona."
+        ],
+        "hint": "<code>currículum</code> + <code>para solicitar este puesto</code>.",
+        "explanation": "<code>He enviado mi currículum para solicitar este puesto en Barcelona.</code>"
+      },
+      {
+        "prompt": "I have three years of work experience and I have managed international projects.",
+        "solution": "Tengo tres años de experiencia laboral y he gestionado proyectos internacionales.",
+        "accepted": [
+          "Tengo tres años de experiencia laboral y he gestionado proyectos internacionales."
+        ],
+        "hint": "<code>experiencia laboral</code> + Perfecto <code>he gestionado</code>.",
+        "explanation": "<code>Tengo tres años de experiencia laboral y he gestionado proyectos internacionales.</code>"
+      },
+      {
+        "prompt": "In 2022 I worked part-time while I was studying.",
+        "solution": "En 2022 trabajé a media jornada mientras estudiaba.",
+        "accepted": [
+          "En 2022 trabajé a media jornada mientras estudiaba."
+        ],
+        "hint": "Indefinido <code>trabajé</code> + <code>a media jornada</code> + Imperfecto <code>mientras estudiaba</code>.",
+        "explanation": "<code>En 2022 trabajé a media jornada mientras estudiaba.</code>"
+      },
+      {
+        "prompt": "I am looking for a full-time permanent contract with a hybrid model.",
+        "solution": "Busco un contrato indefinido de jornada completa con modelo híbrido.",
+        "accepted": [
+          "Busco un contrato indefinido de jornada completa con modelo híbrido.",
+          "Busco un contrato indefinido a jornada completa con modelo híbrido."
+        ],
+        "hint": "<code>contrato indefinido</code> + <code>jornada completa</code> + <code>modelo híbrido</code>.",
+        "explanation": "<code>Busco un contrato indefinido de jornada completa con modelo híbrido.</code>"
+      },
+      {
+        "prompt": "What would the approximate salary for this position be?",
+        "solution": "¿Cuál sería el sueldo aproximado para este puesto?",
+        "accepted": [
+          "¿Cuál sería el sueldo aproximado para este puesto?",
+          "¿Cuál sería el salario aproximado para este puesto?"
+        ],
+        "hint": "Diplomatic Condicional Simple question: <code>¿Cuál sería el sueldo…?</code>",
+        "explanation": "<code>¿Cuál sería el sueldo aproximado para este puesto?</code>"
+      },
+      {
+        "prompt": "I have immediate availability and the contract includes paid vacation.",
+        "solution": "Tengo incorporación inmediata y el contrato incluye vacaciones pagadas.",
+        "accepted": [
+          "Tengo incorporación inmediata y el contrato incluye vacaciones pagadas.",
+          "Tengo disponibilidad de incorporación inmediata y el contrato incluye vacaciones pagadas."
+        ],
+        "hint": "<code>incorporación inmediata</code> + <code>vacaciones pagadas</code>.",
+        "explanation": "<code>Tengo incorporación inmediata y el contrato incluye vacaciones pagadas.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "CV, Interview & Past Tenses",
+      "items": [
+        {
+          "term": "el currículum (CV)",
+          "meaning": "CV / resume (NOT el resumen!)"
+        },
+        {
+          "term": "la entrevista de trabajo · solicitar un puesto",
+          "meaning": "job interview · to apply for a position"
+        },
+        {
+          "term": "la experiencia laboral · gestionar",
+          "meaning": "work experience · to manage projects"
+        },
+        {
+          "term": "el departamento de RRHH · el/la candidato/a",
+          "meaning": "HR department · candidate / applicant"
+        },
+        {
+          "term": "En 2022 trabajé… (Indefinido)",
+          "meaning": "completed past role with a finished date"
+        },
+        {
+          "term": "He gestionado… / Llevo 2 años trabajando…",
+          "meaning": "relevant general experience / ongoing tenure"
+        }
+      ]
+    },
+    {
+      "title": "Spanish Contract Terms",
+      "items": [
+        {
+          "term": "el contrato indefinido",
+          "meaning": "permanent open-ended contract"
+        },
+        {
+          "term": "jornada completa / media jornada",
+          "meaning": "full-time (40 h) / part-time"
+        },
+        {
+          "term": "el teletrabajo · el modelo híbrido",
+          "meaning": "remote work · hybrid setup"
+        },
+        {
+          "term": "el sueldo (12 o 14 pagas)",
+          "meaning": "salary (12 or 14 annual instalments in Spain)"
+        },
+        {
+          "term": "la incorporación inmediata",
+          "meaning": "immediate start / availability"
+        },
+        {
+          "term": "las vacaciones pagadas",
+          "meaning": "paid vacation (min. 30 calendar days/year)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which Spanish noun means 'CV / resume' when applying for a job?",
+      "options": [
+        "el currículum",
+        "el resumen",
+        "la receta",
+        "la fianza"
+      ],
+      "answer": 0,
+      "why": "A job resume in Spanish is <code>el currículum</code> (or <code>el CV</code>); <code>el resumen</code> means a text summary."
+    },
+    {
+      "prompt": "A student wants to work only 20 hours a week alongside university classes. Which schedule are they looking for?",
+      "options": [
+        "jornada completa",
+        "incorporación inmediata",
+        "media jornada",
+        "contrato indefinido"
+      ],
+      "answer": 2,
+      "why": "Part-time work is called <code>media jornada</code>."
+    },
+    {
+      "prompt": "How do you ask diplomatically about approximate salary in a Spanish interview?",
+      "options": [
+        "¿Cuánto dinero me das ya?",
+        "¿Cuál sería el sueldo aproximado para este puesto?",
+        "¿Dónde está tu currículum?",
+        "¿Cuándo terminas la entrevista?"
+      ],
+      "answer": 1,
+      "why": "Using <code>Condicional Simple</code> (<code>¿Cuál sería el sueldo…?</code>) sounds polite and professional."
+    },
+    {
+      "prompt": "Choose the sentence that uses the CORRECT past tense for a finished past job:",
+      "options": [
+        "En 2023 he trabajado en una oficina de diseño.",
+        "En 2023 trabajaba una vez y solicito el puesto.",
+        "En 2023 trabajé en una agencia de diseño en Madrid.",
+        "En 2023 trabajo tres años en Madrid."
+      ],
+      "answer": 2,
+      "why": "A finished past year (<code>En 2023</code>) requires <code>Pretérito Indefinido</code>: <code>trabajé</code>."
+    },
+    {
+      "prompt": "What does 'contrato indefinido e incorporación inmediata' mean in a Spanish job posting?",
+      "options": [
+        "A temporary contract and an internship in six months.",
+        "A permanent contract and availability to start immediately.",
+        "Weekend-only work with no paid leave.",
+        "Unpaid part-time work."
+      ],
+      "answer": 1,
+      "why": "<code>contrato indefinido</code> = permanent contract; <code>incorporación inmediata</code> = immediate start."
+    },
+    {
+      "prompt": "Which sentence CORRECTLY describes relevant career experience without a specific past date (Pretérito Perfecto)?",
+      "options": [
+        "He gestionado proyectos con clientes internacionales.",
+        "Gestioné proyectos hoy en la entrevista.",
+        "Gestionaba proyectos mañana por la tarde.",
+        "Gestionaré experiencia laboral ayer."
+      ],
+      "answer": 0,
+      "why": "Accumulated experience with no fixed past date takes <code>Pretérito Perfecto</code>: <code>He gestionado…</code>"
+    }
+  ],
+  "mission": {
+    "title": "60-Second Job Interview Pitch in Barcelona",
+    "prompt": "<p>Prepare a short self-introduction for a Spanish job interview (7–9 sentences) and read it aloud:</p><ol><li><strong>Background & CV (4–5 sentences):</strong> present your experience (<code>currículum</code>, <code>experiencia laboral</code>, <code>gestionar</code>), combining at least 1 dated past role in <code>Pretérito Indefinido</code> with 1 general achievement in <code>Pretérito Perfecto</code> (or <code>Llevo + time + -ndo</code>).</li><li><strong>Expectations & polite questions for HR (3–4 sentences):</strong> state whether you offer <code>incorporación inmediata</code>, your preferred schedule (<code>jornada completa / media jornada</code>, <code>teletrabajo / modelo híbrido</code>), and ask 2 diplomatic questions in <code>Condicional Simple</code> about <code>contrato indefinido</code>, <code>sueldo</code>, or <code>vacaciones pagadas</code>.</li></ol>",
+    "criteria": [
+      "Accurately contrasts Pretérito Indefinido (dated past role) with Pretérito Perfecto / Presente (ongoing or general experience).",
+      "Uses at least 6 career terms (currículum, entrevista de trabajo, experiencia laboral, jornada completa / media jornada, teletrabajo, contrato indefinido, incorporación inmediata, sueldo).",
+      "Asks at least 2 polite questions to the recruiter using Condicional Simple (¿Cuál sería…?, ¿Podría indicarme…?).",
+      "Avoids the false friend el resumen in place of el currículum and maintains a professional tone."
+    ]
+  }
+}

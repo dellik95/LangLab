@@ -1,6 +1,7 @@
 import type { LessonProgressState } from './handbook.models';
 
 const text = (value: unknown): value is string => typeof value === 'string';
+const bool = (value: unknown): value is boolean => typeof value === 'boolean';
 const index = (value: unknown): value is number => typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
 const uniqueStrings = (value: unknown) => Array.isArray(value) ? [...new Set(value.filter(text))] : [];
 const uniqueIndices = (value: unknown) => Array.isArray(value) ? [...new Set(value.filter(index))] : [];
@@ -22,6 +23,9 @@ export const EMPTY_PROGRESS_STATE: LessonProgressState = {
   gapSolved: [],
   translationInputs: {},
   translationSolved: [],
+  trueFalseAnswers: {},
+  categorizeSolved: [],
+  listeningAnswers: {},
   checklistDone: [],
   missionCriteria: [],
   missionText: '',
@@ -44,6 +48,9 @@ export function parseProgressState(raw: string | null | undefined): LessonProgre
       gapSolved: uniqueIndices(parsed.gapSolved),
       translationInputs: fields(parsed.translationInputs, text),
       translationSolved: uniqueIndices(parsed.translationSolved),
+      trueFalseAnswers: fields(parsed.trueFalseAnswers, bool),
+      categorizeSolved: uniqueIndices(parsed.categorizeSolved),
+      listeningAnswers: fields(parsed.listeningAnswers, index),
       checklistDone: uniqueStrings(parsed.checklistDone),
       missionCriteria: uniqueIndices(parsed.missionCriteria),
       missionText: typeof parsed.missionText === 'string' ? parsed.missionText : '',

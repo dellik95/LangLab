@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using LangLab.Ai.Application.Abstractions;
-using LangLab.Ai.Application.Safety;
+using LangLab.Ai.Application.Common.Abstractions;
+using LangLab.Ai.Application.Features.Safety;
 using LangLab.Ai.Contracts;
 using LangLab.Ai.Domain.Constants;
 

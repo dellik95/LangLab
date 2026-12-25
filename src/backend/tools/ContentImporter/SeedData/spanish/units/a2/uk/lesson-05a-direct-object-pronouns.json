@@ -1,0 +1,681 @@
+{
+  "place": "Murcia, España",
+  "heroImage": "/images/cities/murcia.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 60,
+  "objectives": [
+    "Замінювати прямий додаток (кого? що?) відповідним займенником (<code>me, te, lo, la, nos, os, los, las</code>), щоб уникати повторів і звучати природно.",
+    "Безпомилково узгоджувати <code>lo, la, los, las</code> за родом і числом іменника (<code>el pan → lo</code>, <code>la receta → la</code>, <code>los limones → los</code>, <code>las tapas → las</code>).",
+    "Правильно ставити займенник перед відмінюваним дієсловом (<code>Lo tengo</code>, <code>No la he visto</code>) та знати обидві позиції з інфінітивом і герундієм (<code>Voy a comprarlo / Lo voy a comprar</code>; <code>Estoy leyéndolo / Lo estoy leyendo</code>).",
+    "Розуміти іспанський <code>leísmo</code> у живому мовленні (<code>Le veo</code> щодо чоловіка) та впевнено орієнтуватися на продуктовому ринку в Мурсії."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Займенники прямого додатка (Pronombres de Objeto Directo)",
+      "notes": [
+        "<mark>Прямий додаток (Objeto Directo)</mark> — це предмет або людина, на яку безпосередньо спрямована дія дієслова (відповідає на питання «кого? що?» без прийменника, або з особистим <code>a</code> перед людьми): <code>Compro el pan</code>, <code>Veo a Marta</code>.",
+        "Щоб не повторювати те саме слово двічі поспіль («Ти купуєш хліб? — Так, я купую хліб»), іспанська замінює прямий додаток коротким займенником: <code>¿Compras el pan? — Sí, lo compro</code>. Він <mark>завжди</mark> узгоджується в роді й числі з іменником, який замінює!",
+        "Запам’ятайте просту візуальну підказку: форми 3-ї особи <code>la, los, las</code> збігаються з означеними артиклями (<code>la casa → la</code>, <code>los libros → los</code>, <code>las llaves → las</code>), і лише чоловічий рід однини змінює <code>el</code> на <code>lo</code> (<code>el pan → lo</code>)!",
+        "Форми 1-ї та 2-ї особи не змінюються за родом: <code>me</code> (мене), <code>te</code> (тебе), <code>nos</code> (нас) та іспанське <code>os</code> (вас — для <code>vosotros</code>): <code>Chicos, os espero en la plaza</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Кого / що замінює",
+            "Займенник (OD)",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "a mí (мене)",
+              "me",
+              "¿Me escuchas bien?",
+              "Ти мене добре чуєш?"
+            ],
+            [
+              "a ti (тебе)",
+              "te",
+              "Te llamo esta tarde.",
+              "Я тобі зателефоную сьогодні ввечері."
+            ],
+            [
+              "ч. р. одн. (el pan / a Juan / a usted)",
+              "lo",
+              "¿El pan? Sí, lo compro ahora.",
+              "Хліб? Так, я його зараз куплю."
+            ],
+            [
+              "ж. р. одн. (la receta / a Ana / a usted)",
+              "la",
+              "¿La receta? La tengo en el móvil.",
+              "Рецепт? Я його (її) маю в телефоні."
+            ],
+            [
+              "a nosotros/as (нас)",
+              "nos",
+              "Nos invitaron a cenar en Murcia.",
+              "Нас запросили на вечерю в Мурсії."
+            ],
+            [
+              "a vosotros/as (вас, Іспанія)",
+              "os",
+              "¿Os llevo al aeropuerto en coche?",
+              "Підвезти вас до аеропорту машиною?"
+            ],
+            [
+              "ч. р. мн. / змішана група (los limones)",
+              "los",
+              "Estos limones los compramos ayer.",
+              "Ці лимони ми купили вчора."
+            ],
+            [
+              "ж. р. мн. (las entradas / a ellas)",
+              "las",
+              "¿Las entradas? Ya las imprimí.",
+              "Квитки? Я їх уже роздрукував(ла)."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Tienes mi número de teléfono? — Sí, lo tengo guardado.",
+          "У тебе є мій номер телефона? — Так, я його зберіг(ла).",
+          "",
+          "/ˈtjenes mi ˈnumeɾo ðe teˈlefono ˈsi lo ˈteŋɡo ɣwaɾˈðaðo/"
+        ],
+        [
+          "¿Has probado la paella de verduras? — Sí, la probé el domingo.",
+          "Ти куштував(ла) овочеву паелью? — Так, я її куштував(ла) у неділю.",
+          "",
+          "/ˈas pɾoˈβaðo la paˈeʎa ðe βeɾˈðuɾas ˈsi la pɾoˈβe el doˈmiŋɡo/"
+        ],
+        [
+          "Chicos, os veo mañana a las diez en la catedral.",
+          "Друзі, побачу вас завтра о десятій біля собору.",
+          "",
+          "/ˈtʃikos os ˈβeo maˈɲana a las ˈdjeθ en la kateˈðɾal/"
+        ],
+        [
+          "Compré unas fresas de la huerta y las lavé enseguida.",
+          "Я купив(ла) полуниці з мурсійської уерти й одразу її помив(ла).",
+          "",
+          "/komˈpɾe ˈunas ˈfɾesas ðe la ˈweɾta i las laˈβe enseˈɣiða/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Рід визначає ІСПАНСЬКЕ слово, а не українське!",
+        "body": "В українській «книжка» — жіночого роду, а в іспанській <code>el libro</code> — чоловічого, тому <code>lo leo</code>! І навпаки: «рецепт» — чоловічого роду в українській, але <code>la receta</code> — жіночого в іспанській, тому <code>la tengo</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-market-spain.webp",
+        "caption": "Покупки в Мурсії: уникаємо повторів за допомогою lo, la, los, las.",
+        "altText": "Іспанський ринок для практики прямого додатка"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Місце займенника в реченні + іспанський «leísmo»",
+      "notes": [
+        "<strong>Правило 1 (одне відмінюване дієслово):</strong> займенник прямого додатка <mark>ЗАВЖДИ</mark> стоїть <strong>перед</strong> дієсловом окремим словом, а заперечення <code>no</code> — ще раніше: <code>Lo conozco</code>, <code>No la entiendo</code>. У складному часі <code>Pretérito Perfecto</code> займенник стоїть перед <code>haber</code> — <mark>НІКОЛИ</mark> між <code>haber</code> і дієприкметником: <code>Lo he comprado</code> (ніколи <code>*He lo comprado</code>!).",
+        "<strong>Правило 2 (дієслово + інфінітив):</strong> у конструкціях на зразок <code>ir a + inf.</code>, <code>querer + inf.</code>, <code>poder + inf.</code>, <code>tener que + inf.</code> є <mark>ДВІ</mark> однаково правильні позиції: <strong>перед</strong> відмінюваним дієсловом (<code>Lo voy a comprar</code>) АБО <strong>злито в кінці інфінітива</strong> (<code>Voy a comprarlo</code>).",
+        "<strong>Правило 3 (<code>estar</code> + герундій):</strong> так само працюють обидві позиції — <code>Lo estoy leyendo</code> АБО <code>Estoy leyéndolo</code>. Увага на наголос! Коли займенник приклеюється в кінець герундія, майже завжди з’являється <mark>тильда</mark> на ударному голосному основи: <code>comiendo → comiéndolo</code>, <code>preparando → preparándola</code>, <code>leyendo → leyéndolo</code>!",
+        "<strong>Іспанський культурний нюанс — <code>leísmo</code>:</strong> у центральній та північній Іспанії ви часто почуєте <code>le</code> замість <code>lo</code>, коли йдеться про <strong>одну особу чоловічої статі</strong> (<code>¿Has visto a Carlos? — Sí, le vi ayer</code>). Королівська академія (RAE) допускає це виключно для однини чоловіків, але форма <code>lo</code> (<code>Sí, lo vi ayer</code>) 100% правильна в усьому іспаномовному світі, а для неживих предметів <strong>завжди</strong> вживається тільки <code>lo</code> (<code>El pan lo compro</code> — ніколи <code>*le compro</code>!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Тип конструкції",
+            "Позиція перед дієсловом",
+            "Позиція злито в кінці",
+            "Коментар"
+          ],
+          "rows": [
+            [
+              "Звичайне дієслово",
+              "Lo compro ahora.",
+              "— (неможливо!)",
+              "Завжди перед дієсловом."
+            ],
+            [
+              "Заперечення",
+              "No la conozco.",
+              "— (неможливо!)",
+              "<code>no</code> завжди перед займенником."
+            ],
+            [
+              "Pretérito Perfecto",
+              "Los hemos visto hoy.",
+              "— (неможливо!)",
+              "Перед <code>he/has/hemos</code>, ніколи всередині!"
+            ],
+            [
+              "Дієслово + інфінітив",
+              "Lo voy a comprar.",
+              "Voy a comprarlo.",
+              "Обидва варіанти 100% рівноправні."
+            ],
+            [
+              "Estar + герундій",
+              "Lo estoy leyendo.",
+              "Estoy leyéndolo.",
+              "При злитті з герундієм додаємо тильду!"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Dónde está tu maleta? — La voy a subir ahora / Voy a subirla ahora.",
+          "Де твоя валіза? — Я зараз її занесу нагору.",
+          "",
+          "/ˈdonde esˈta tu maˈleta la ˈβoj a suˈβiɾ aˈoɾa ˈβoj a suˈβiɾla aˈoɾa/"
+        ],
+        [
+          "No me molestes ahora, por favor: estoy preparándolo todo para la cena.",
+          "Не відволікай мене зараз, будь ласка: я готую все до вечері.",
+          "",
+          "/no me moˈlestes aˈoɾa poɾ faˈβoɾ esˈtoj pɾepaˈɾandolo ˈtoðo ˈpaɾa la ˈθena/"
+        ],
+        [
+          "¿Has visto a Mateo hoy? — Sí, lo vi esta mañana (у Мадриді також: le vi).",
+          "Ти бачив(ла) Матео сьогодні? — Так, я його бачив(ла) цього ранку.",
+          "",
+          "/ˈas ˈβisto a maˈteo ˈoj ˈsi lo ˈβi ˈesta maˈɲana/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Про іспанський «leísmo» у двох словах",
+        "body": "Якщо ваш іспанський друг із Мадрида чи Вальядоліда скаже <code>A Pedro le llamo luego</code> — не дивуйтеся, це знаменитий іспанський <code>leísmo</code>. Вам достатньо розпізнавати його на слух, а самим сміливо триматися надійної системи <code>lo / la / los / las</code>!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 перехідних дієслів і слів ринку в Мурсії",
+      "notes": [
+        "Усі дієслова в таблиці нижче — перехідні: вони природно поєднуються з прямим додатком (<code>lo / la / los / las</code>).",
+        "Мурсія відома як «город Іспанії» (<code>la huerta de Europa</code>) завдяки соковитим лимонам, овочам і традиційній випічці."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "probar (o → ue)",
+              "куштувати, пробувати; приміряти",
+              "дієсл.",
+              "/pɾoˈβaɾ/",
+              "¿Ese plato? Todavía no lo he probado."
+            ],
+            [
+              "preparar",
+              "готувати (страву, речі)",
+              "дієсл.",
+              "/pɾepaˈɾaɾ/",
+              "Estoy preparándola con aceite de oliva."
+            ],
+            [
+              "buscar",
+              "шукати (БЕЗ прийменника!)",
+              "дієсл.",
+              "/busˈkaɾ/",
+              "¿Las llaves? Las busco desde ayer."
+            ],
+            [
+              "encontrar (o → ue)",
+              "знаходити",
+              "дієсл.",
+              "/eŋkonˈtɾaɾ/",
+              "Por suerte lo encontré en el bolso."
+            ],
+            [
+              "guardar",
+              "зберігати, ховати на місце",
+              "дієсл.",
+              "/ɡwaɾˈðaɾ/",
+              "Guarda la leche en la nevera."
+            ],
+            [
+              "devolver (o → ue)",
+              "повертати (річ)",
+              "дієсл.",
+              "/deβolˈβeɾ/",
+              "Mañana te devuelvo el libro."
+            ],
+            [
+              "entender (e → ie)",
+              "розуміти",
+              "дієсл.",
+              "/entenˈdeɾ/",
+              "¿Entiendes la regla? — Sí, la entiendo."
+            ],
+            [
+              "escuchar",
+              "слухати (БЕЗ прийменника!)",
+              "дієсл.",
+              "/eskuˈtʃaɾ/",
+              "Esa canción la escucho todos los días."
+            ],
+            [
+              "invitar (a)",
+              "запрошувати; пригощати",
+              "дієсл.",
+              "/imbiˈtaɾ/",
+              "Os invito a comer en mi casa."
+            ],
+            [
+              "llevar",
+              "нести, везти; носити одяг",
+              "дієсл.",
+              "/ʎeˈβaɾ/",
+              "¿Esta bolsa? Yo la llevo, no pesa."
+            ],
+            [
+              "la receta",
+              "рецепт (кулінарний або медичний)",
+              "ім. ж. р.",
+              "/reˈθeta/",
+              "La receta la aprendí de mi abuela."
+            ],
+            [
+              "la huerta",
+              "город, родючі сади й плантації",
+              "ім. ж. р.",
+              "/ˈweɾta/",
+              "Las verduras de la huerta murciana son famosas."
+            ],
+            [
+              "el limón (los limones)",
+              "лимон (лимони)",
+              "ім. ч. р.",
+              "/liˈmon/ · /liˈmones/",
+              "Estos limones los compramos en el mercado."
+            ],
+            [
+              "el pastel de carne",
+              "мурсійський листковий пиріг із м’ясом",
+              "ім. ч. р.",
+              "/pasˈtel de ˈkaɾne/",
+              "Tienes que probarlo en Murcia."
+            ],
+            [
+              "la lista de la compra",
+              "список покупок",
+              "ім. ж. р.",
+              "/ˈlista ðe la ˈkompɾa/",
+              "¿Traes la lista de la compra? — Sí, la traigo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Дієслова «buscar» та «esperar» БЕЗ прийменника «por»!",
+        "body": "В іспанській <code>buscar</code> («шукати») та <code>esperar</code> («чекати») беруть прямий додаток напряму: <code>Busco el coche → Lo busco</code>, <code>Espero a Ana → La espero</code> (ніколи <code>*buscar por</code> чи <code>*esperar por</code>!)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Закупи на ринку Mercado de Verónicas у Мурсії",
+      "notes": [
+        "Елена й Карлос закуповують свіжі продукти на знаменитому ринку Мурсії до вечірньої вечері з друзями. Простежте за роботою всіх займенників прямого додатка (<code>la</code>, <code>los</code>, <code>lo</code>, <code>las</code>, <code>os</code>), злиттям з інфінітивом (<code>comprarlos</code>) і герундієм (<code>preparándolo</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Elena",
+          "target": "Carlos, ¿tienes la lista de la compra? La he buscado por toda la cocina y no la encuentro.",
+          "translation": "Карлосе, у тебе є список покупок? Я шукала його по всій кухні й не знаходжу.",
+          "note": "<code>la lista</code> (ж. р. одн.) → <code>la he buscado</code> (без <code>por</code>!) і <code>no la encuentro</code>."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "Tranquila, la guardé aquí en el bolsillo. A ver… primero necesitamos tomates y limones de la huerta.",
+          "translation": "Спокійно, я сховав його тут у кишені. Подивимося… спочатку нам потрібні помідори й лимони з мурсійських садів.",
+          "note": "Відповідь без повтору: <code>la guardé</code> (зберігати/ховати)."
+        },
+        {
+          "speaker": "Elena",
+          "target": "Mira aquel puesto: ¡qué buena pinta tienen los limones! Vamos a comprarlos allí; dame la bolsa, que yo la llevo.",
+          "translation": "Поглянь на ту ятку: який чудовий вигляд мають лимони! Ходімо купимо їх там; дай мені сумку, я її понесу.",
+          "note": "Інфінітив + злитий займенник: <code>Vamos a comprarlos</code> + <code>la llevo</code> (<code>la bolsa</code>)."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "Perfecto. ¿Y el pan? ¿Lo compramos aquí o en la panadería del barrio?",
+          "translation": "Чудово. А хліб? Купимо його тут чи в пекарні біля дому?",
+          "note": "<code>el pan</code> (ч. р. одн.) → <code>Lo compramos</code>."
+        },
+        {
+          "speaker": "Elena",
+          "target": "Mejor en la panadería, que a esta hora lo sacan recién hecho. Oye, ¿has escuchado ya el audio de Laura? Yo lo escuché rápido y no lo entendí bien.",
+          "translation": "Краще в пекарні, бо в цей час його дістають свіжоспеченим. Слухай, ти вже послухав аудіо від Лаури? Я послухала його швидко й не дуже зрозуміла.",
+          "note": "<code>escuchar</code> і <code>entender</code> напряму з <code>lo</code>: <code>lo escuché</code>, <code>no lo entendí</code>."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "Sí, lo escuché y luego llamé a Laura y a Pablo; los llamé hace diez minutos. Vienen a las ocho y media y devuelven tu paraguas.",
+          "translation": "Так, я його послухав, а потім зателефонував Лаурі й Пабло; я їм дзвонив десять хвилин тому. Вони прийдуть о пів на дев’яту і повернуть твою парасольку.",
+          "note": "Змішана група → чоловіча множина <code>los llamé</code> + <code>devolver → devuelven</code>."
+        },
+        {
+          "speaker": "Elena",
+          "target": "¡Genial! Mira, me acaba de escribir Laura: pregunta si queremos probar los pasteles de carne de su barrio.",
+          "translation": "Супер! Дивись, мені щойно написала Лаура: питає, чи хочемо ми скуштувати м’ясні пироги з її району.",
+          "note": "Займенник <code>me</code> перед дієслівною конструкцією + <code>probar</code>."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "¡Claro! Dile que nos encantan y que yo ya estoy preparándolo todo con la receta de tu abuela.",
+          "translation": "Звісно! Скажи їй, що ми їх обожнюємо і що я вже все готую за рецептом твоєї бабусі.",
+          "note": "Герундій + <code>lo</code> з обов’язковою тильдою: <code>estoy preparándolo</code> + <code>la receta</code>."
+        },
+        {
+          "speaker": "Elena",
+          "target": "Ya le he contestado: «Chicos, os invitamos a cenar y os esperamos con mucha hambre».",
+          "translation": "Я вже їй відповіла: «Друзі, запрошуємо вас на вечерю й чекаємо на вас дуже голодні».",
+          "note": "Іспанське <code>os</code> (вас — для <code>vosotros</code>) із <code>invitar</code> та <code>esperar</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Ринок Verónicas і мурсійська кухня",
+        "body": "Модерністський <code>Mercado de Verónicas</code> у центрі Мурсії — справжній храм свіжих продуктів знаменитої <code>Huerta de Murcia</code>. Якщо будете тут, обов’язково скуштуйте <code>el pastel de carne</code> (хрусткий листковий пиріг із телятиною та спеціями) і <code>la ensalada murciana</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "me / te",
+      "lo / la",
+      "nos / os",
+      "los / las",
+      "lo busco / lo encuentro",
+      "la guardo / la llevo",
+      "no la entiendo",
+      "lo he escuchado",
+      "voy a devolverlo",
+      "estoy preparándolo",
+      "la receta",
+      "la lista de la compra"
+    ],
+    "gaps": [
+      {
+        "prompt": "¿Dónde está el pan? — Ya ___ guardé en la cocina. (el pan)",
+        "solution": "lo",
+        "accepted": [
+          "lo"
+        ],
+        "hint": "<code>el pan</code> — іменник чоловічого роду в однині.",
+        "explanation": "Прямий додаток чоловічого роду однини (<code>el pan</code>) замінюється на <code>lo</code>: <code>lo guardé</code>."
+      },
+      {
+        "prompt": "¿Encontraste las llaves del coche? — Sí, ___ encontré encima de la mesa.",
+        "solution": "las",
+        "accepted": [
+          "las"
+        ],
+        "hint": "<code>las llaves</code> — жіночий рід, множина.",
+        "explanation": "Жіночий рід множини (<code>las llaves</code>) вимагає займенника <code>las</code>: <code>las encontré</code>."
+      },
+      {
+        "prompt": "¿Entiendes bien esta receta? — No, todavía no ___ entiendo del todo.",
+        "solution": "la",
+        "accepted": [
+          "la"
+        ],
+        "hint": "<code>la receta</code> — жіночий рід, однина.",
+        "explanation": "Для іменника жіночого роду однини (<code>la receta</code>) прямий додаток — завжди <code>la</code>."
+      },
+      {
+        "prompt": "Esos limones de la huerta están buenísimos; voy a llevar___ a casa.",
+        "solution": "los",
+        "accepted": [
+          "los"
+        ],
+        "hint": "<code>esos limones</code> — чоловічий рід, множина; приєднується злито до інфінітива <code>llevar</code>.",
+        "explanation": "Чоловічий рід множини (<code>los limones</code>) → <code>llevarlos</code>."
+      },
+      {
+        "prompt": "¿Ya has escuchado mi mensaje de voz? — No, ___ estoy escuchando justo ahora.",
+        "solution": "lo",
+        "accepted": [
+          "lo"
+        ],
+        "hint": "<code>el mensaje</code> — чоловічий рід, однина; стоїть перед <code>estoy escuchando</code>.",
+        "explanation": "<code>el mensaje</code> (ч. р. одн.) замінюється на <code>lo</code>: <code>lo estoy escuchando</code>."
+      },
+      {
+        "prompt": "Chicos, si tenéis tiempo esta tarde, ___ invito a probar pasteles de carne.",
+        "solution": "os",
+        "accepted": [
+          "os"
+        ],
+        "hint": "Займенник прямого додатка «вас» для <code>vosotros</code> (друзів в Іспанії).",
+        "explanation": "Для звертання до групи друзів <code>vosotros</code> займенник прямого додатка — <code>os</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Ти шукаєш книжку? — Так, я шукаю її з учорашнього дня.",
+        "solution": "¿Buscas el libro? — Sí, lo busco desde ayer.",
+        "accepted": [
+          "¿Buscas el libro? — Sí, lo busco desde ayer.",
+          "¿Buscas el libro? Sí, lo busco desde ayer."
+        ],
+        "hint": "<code>el libro</code> (ч. р.) → <code>lo busco</code> (БЕЗ прийменника <code>por</code>!).",
+        "explanation": "Дієслово <code>buscar</code> бере прямий додаток напряму: <code>Sí, lo busco desde ayer.</code>"
+      },
+      {
+        "prompt": "У тебе є рецепт? — Так, я зберіг(ла) його в телефоні.",
+        "solution": "¿Tienes la receta? — Sí, la guardé en el móvil.",
+        "accepted": [
+          "¿Tienes la receta? — Sí, la guardé en el móvil.",
+          "¿Tienes la receta? Sí, la guardé en el móvil."
+        ],
+        "hint": "Іспанське слово <code>la receta</code> жіночого роду → <code>la guardé</code>!",
+        "explanation": "<code>la receta</code> (ж. р. одн.) вимагає <code>la</code>: <code>Sí, la guardé en el móvil.</code>"
+      },
+      {
+        "prompt": "Я збираюся повернути його (книжку) завтра вранці.",
+        "solution": "Voy a devolverlo mañana por la mañana.",
+        "accepted": [
+          "Voy a devolverlo mañana por la mañana.",
+          "Lo voy a devolver mañana por la mañana."
+        ],
+        "hint": "З інфінітивом <code>devolver</code> можливі обидві позиції: <code>Voy a devolverlo</code> або <code>Lo voy a devolver</code>.",
+        "explanation": "У конструкції <code>ir a + infinitivo</code> займенник <code>lo</code> ставиться або перед <code>voy</code>, або злито наприкінці інфінітива."
+      },
+      {
+        "prompt": "Ми ще їх (пироги) не куштували.",
+        "solution": "Todavía no los hemos probado.",
+        "accepted": [
+          "Todavía no los hemos probado.",
+          "Aún no los hemos probado."
+        ],
+        "hint": "У <code>Pretérito Perfecto</code> займенник <code>los</code> стоїть строго перед <code>hemos probado</code>!",
+        "explanation": "У складному часі займенник завжди стоїть перед допоміжним <code>haber</code>: <code>no los hemos probado</code>."
+      },
+      {
+        "prompt": "Я готую його (пиріг) просто зараз.",
+        "solution": "Estoy preparándolo ahora mismo.",
+        "accepted": [
+          "Estoy preparándolo ahora mismo.",
+          "Lo estoy preparando ahora mismo."
+        ],
+        "hint": "<code>Estoy preparándolo</code> (з тильдою на <code>á</code>!) або <code>Lo estoy preparando</code>.",
+        "explanation": "Обидві позиції з герундієм правильні; у злитій формі <code>preparándolo</code> обов’язкова тильда."
+      },
+      {
+        "prompt": "Чи ви (друзі) нас чуєте звідти?",
+        "solution": "¿Vosotros nos escucháis desde allí?",
+        "accepted": [
+          "¿Vosotros nos escucháis desde allí?",
+          "¿Nos escucháis desde allí?"
+        ],
+        "hint": "«Нас» = <code>nos</code>; <code>escuchar</code> у <code>vosotros</code> = <code>escucháis</code> (з тильдою!).",
+        "explanation": "<code>nos</code> стоїть перед відмінюваним дієсловом <code>escucháis</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "8 займенників прямого додатка",
+      "items": [
+        {
+          "term": "me · te",
+          "meaning": "мене · тебе"
+        },
+        {
+          "term": "lo · la",
+          "meaning": "його (ч. р. одн.) · її (ж. р. одн.)"
+        },
+        {
+          "term": "nos · os",
+          "meaning": "нас · вас (vosotros, Іспанія)"
+        },
+        {
+          "term": "los · las",
+          "meaning": "їх (ч. р. або змішана група) · їх (тільки ж. р. мн.)"
+        },
+        {
+          "term": "el libro → lo · la receta → la",
+          "meaning": "рід завжди береться за іспанським іменником"
+        },
+        {
+          "term": "leísmo (Іспанія)",
+          "meaning": "розмовне «le» замість «lo» лише для однієї особи чоловічої статі (le vi)"
+        }
+      ]
+    },
+    {
+      "title": "Правила позиції займенника",
+      "items": [
+        {
+          "term": "Перед відмінюваним дієсловом",
+          "meaning": "Lo tengo · No la conozco (єдина позиція!)"
+        },
+        {
+          "term": "У Pretérito Perfecto",
+          "meaning": "Los hemos comprado (перед haber, ніколи всередині!)"
+        },
+        {
+          "term": "Із дієсловом + інфінітив",
+          "meaning": "Lo voy a comprar = Voy a comprarlo (обидві позиції правильні)"
+        },
+        {
+          "term": "Із estar + герундій",
+          "meaning": "Lo estoy leyendo = Estoy leyéndolo (тильда при злитті!)"
+        },
+        {
+          "term": "buscar / esperar + OD",
+          "meaning": "без прийменника por: Lo busco, La espero"
+        },
+        {
+          "term": "la huerta · el pastel de carne",
+          "meaning": "родючі сади Мурсії · мурсійський м’ясний пиріг"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Замініть підкреслене слово займенником: «¿Has encontrado ya las entradas? — Sí, ___ encontré ayer.»",
+      "options": [
+        "los",
+        "la",
+        "las",
+        "lo"
+      ],
+      "answer": 2,
+      "why": "<code>las entradas</code> — іменник жіночого роду множини, тому потрібен займенник <code>las</code>."
+    },
+    {
+      "prompt": "Оберіть граматично ПРАВИЛЬНЕ речення в Pretérito Perfecto:",
+      "options": [
+        "No he lo guardado todavía.",
+        "No lo he guardado todavía.",
+        "He no lo guardado todavía.",
+        "No he guardádolo todavía."
+      ],
+      "answer": 1,
+      "why": "У <code>Pretérito Perfecto</code> займенник прямого додатка завжди стоїть між <code>no</code> та <code>haber</code>: <code>No lo he guardado</code>."
+    },
+    {
+      "prompt": "Як ще можна сказати «La voy a llevar esta tarde» без зміни значення?",
+      "options": [
+        "Voy a llevarla esta tarde.",
+        "Voy la a llevar esta tarde.",
+        "Voy a la llevar esta tarde.",
+        "Llevarla voy a esta tarde."
+      ],
+      "answer": 0,
+      "why": "З інфінітивом займенник може стояти або перед <code>voy</code> (<code>La voy a llevar</code>), або злито наприкінці інфінітива (<code>Voy a llevarla</code>)."
+    },
+    {
+      "prompt": "Оберіть правильне написання злитої форми герундія для «Estoy preparando el pastel»:",
+      "options": [
+        "Estoy preparandolo.",
+        "Estoy lo preparando.",
+        "Estoy preparando lo.",
+        "Estoy preparándolo."
+      ],
+      "answer": 3,
+      "why": "При злитті <code>preparando + lo</code> утворюється слово з наголосом на третій склад із кінця, тому обов’язкова тильда: <code>preparándolo</code>."
+    },
+    {
+      "prompt": "Який займенник прямого додатка підходить у реченні: «Chicos, ¿a qué hora ___ recojo en la estación?» (вас, друзі)",
+      "options": [
+        "nos",
+        "os",
+        "los",
+        "les"
+      ],
+      "answer": 1,
+      "why": "Для групи друзів <code>vosotros</code> в Іспанії прямий додаток «вас» — це <code>os</code>."
+    },
+    {
+      "prompt": "Що таке іспанський «leísmo», який допускає Королівська академія (RAE)?",
+      "options": [
+        "Вживання «le» замість «la» для жінок і предметів.",
+        "Пропуск усіх займенників у розмовній мові.",
+        "Вживання «le» замість «lo» виключно для однієї особи чоловічої статі.",
+        "Постановка займенника після будь-якого дієслова."
+      ],
+      "answer": 2,
+      "why": "RAE допускає <code>leísmo</code> лише для однини чоловіків (<code>A Juan le vi ayer</code>), але ніколи для предметів чи жінок."
+    }
+  ],
+  "mission": {
+    "title": "Список покупок у Мурсії без жодного зайвого повтору",
+    "prompt": "<p>Складіть короткий мінідіалог або записку для сусіда по квартирі в Мурсії (6–8 речень), тренуючи займенники прямого додатка <code>lo, la, los, las, os</code>:</p><ol><li><strong>Питання та відповіді без повторів (4 речення):</strong> згадайте 4 різні покупки різних родів і чисел (наприклад, <code>el pan</code>, <code>la leche</code>, <code>los limones</code>, <code>las verduras</code>) і в другій частині замініть кожну на <code>lo / la / los / las</code>.</li><li><strong>Інфінітив і герундій (2–4 речення):</strong> використайте принаймні один раз конструкцію з інфінітивом (<code>voy a comprarlo / lo voy a comprar</code>), один раз — із герундієм (<code>estoy preparándolo / lo estoy preparando</code>) і один раз — форму <code>Pretérito Perfecto</code> (<code>ya los hemos comprado</code>).</li></ol>",
+    "criteria": [
+      "Правильно узгоджено всі 4 форми 3-ї особи (lo, la, los, las) за родом і числом іспанських іменників.",
+      "Жодного займенника не поставлено між haber і дієприкметником (правильно: lo he comprado).",
+      "Коректно використано обидві моделі з інфінітивом або герундієм (із тильдою у злитому герундії, якщо обрано цей варіант).",
+      "Дієслова buscar або esperar (якщо вжиті) використано без зайвого прийменника por."
+    ]
+  }
+}

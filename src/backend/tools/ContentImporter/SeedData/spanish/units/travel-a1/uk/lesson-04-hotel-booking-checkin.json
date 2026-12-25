@@ -1,0 +1,658 @@
+{
+  "place": "Sevilla, España",
+  "heroImage": "/images/cities/sevilla.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 55,
+  "objectives": [
+    "Заселятися в іспанський готель за допомогою чітких фраз A1: <code>Tengo una reserva a nombre de…</code>, <code>habitación doble / individual</code>, <code>desayuno incluido</code>.",
+    "Впевнено розрізняти <code>ser</code> і <code>estar</code> у готельних ситуаціях: розклад і характеристики (<code>El desayuno es a las ocho</code>) проти розташування й стану (<code>La habitación está en la segunda planta</code>).",
+    "Уточнювати час сніданку, номер поверху, роботу ліфта (<code>ascensor</code>) та отримувати ключ чи картку (<code>la llave / la tarjeta</code>).",
+    "Правильно рахувати поверхи в Іспанії (<code>planta baja → primera planta</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "SER проти ESTAR у готелі: час, тип номера та розташування",
+      "notes": [
+        "На рецепції готелю ви постійно стикатиметеся з двома дієсловами «бути» — <code>ser</code> та <code>estar</code>. На рівні A1 правило просте й надійне:",
+        "Вживайте <code>ser</code> для: 1) годин та розкладу подій (<code>¿A qué hora es el desayuno? — Es de siete a diez</code>); 2) характеристик і типу номера (<code>La habitación es doble y muy luminosa</code>).",
+        "Вживайте <code>estar</code> для: 1) розташування всього, що має місце у просторі (<code>El ascensor está a la izquierda</code>, <code>Tu habitación está en la tercera planta</code>); 2) поточного стану (<code>El desayuno está incluido</code>, <code>La habitación está libre</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "SER (бути: тип / час)",
+            "ESTAR (бути: місце / стан)",
+            "IPA (es-ES)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "soy",
+              "estoy",
+              "/ˈsoj/ · /esˈtoj/"
+            ],
+            [
+              "tú",
+              "eres",
+              "estás",
+              "/ˈeɾes/ · /esˈtas/"
+            ],
+            [
+              "él / ella / usted",
+              "es",
+              "está",
+              "/ˈes/ · /esˈta/"
+            ],
+            [
+              "nosotros / nosotras",
+              "somos",
+              "estamos",
+              "/ˈsomos/ · /esˈtamos/"
+            ],
+            [
+              "vosotros / vosotras",
+              "sois",
+              "estáis",
+              "/ˈsojs/ · /esˈtajs/"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "son",
+              "están",
+              "/ˈson/ · /esˈtan/"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿A qué hora es el desayuno en el hotel? — Es de siete a diez.",
+          "О котрій годині сніданок у готелі? — Із сьомої до десятої.",
+          "",
+          "/a ˈke ˈoɾa ˈes el desaˈʝuno en el oˈtel | ˈes ðe ˈsjete a ˈðjeθ/"
+        ],
+        [
+          "Su habitación está en la segunda planta, número 204.",
+          "Ваш номер на другому (фактично третьому) поверсі, номер 204.",
+          "",
+          "/su aβitaˈθjon esˈta en la seˈɣunda ˈplanta ˈnumeɾo ðosˈθjentos ˈkwatɾo/"
+        ],
+        [
+          "El desayuno está incluido en el precio de la reserva.",
+          "Сніданок включено у вартість бронювання.",
+          "",
+          "/el desaˈʝuno esˈta iŋkluˈiðo en el ˈpɾeθjo ðe la reˈseɾβa/"
+        ],
+        [
+          "¿Tienen una habitación doble libre para esta noche?",
+          "У вас є вільний двомісний номер на сьогоднішню ніч?",
+          "",
+          "/ˈtjenen ˈuna aβitaˈθjon ˈdoβle ˈliβɾe ˈpaɾa ˈesta ˈnotʃe/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Обережно з поверхами в Іспанії: «Planta baja»!",
+        "body": "В Іспанії перший поверх на рівні вулиці називається <code>la planta baja</code> (на кнопці в ліфті — <code>PB</code> або <code>0</code>). Тому <code>la primera planta</code> (кнопка <code>1</code>) відповідає нашому 2-му поверху, а <code>la segunda planta</code> (кнопка <code>2</code>) — 3-му!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-hotel-reception.webp",
+        "caption": "На рецепції готелю в Севільї: перевіряємо бронювання та отримуємо ключ від номера.",
+        "altText": "Ілюстрація до уроку про заселення в готель у Севільї"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Заселення в готель у Севільї: формули для рецепції",
+      "notes": [
+        "Найперша й найголовніша фраза на рецепції: <code>Buenos días, tengo una reserva a nombre de…</code> («Доброго ранку, у мене бронювання на ім’я…»). Рецепціоніст обов’язково попросить документ (<code>DNI o pasaporte</code>) для реєстрації гостей — в Іспанії це вимога закону для всіх готелів.",
+        "Основні типи номерів: <code>habitación individual</code> (одномісний), <code>habitación doble</code> (двомісний: уточнюйте <code>con cama de matrimonio</code> — одне велике ліжко, або <code>con dos camas</code> — два окремі ліжка) і <code>con baño privado</code> (із власною ванною кімнатою).",
+        "Якщо ви прийшли без бронювання, запитайте: <code>¿Tienen una habitación libre para dos noches?</code> («Чи є у вас вільний номер на дві ночі?»). Також завжди корисно уточнити: <code>¿El desayuno está incluido?</code> («Сніданок включено?»).",
+        "Наприкінці рецепціоніст видасть ключ (<code>la llave</code>) або електронну ключ-картку (<code>la tarjeta de la habitación</code>) і покаже дорогу до ліфта (<code>el ascensor</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Мета на рецепції",
+            "Готова фраза A1 (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Підтвердити бронь",
+              "Tengo una reserva a nombre de Kovalenko.",
+              "У мене бронювання на ім’я Коваленко."
+            ],
+            [
+              "Перевірити вільні номери",
+              "¿Tienen una habitación doble libre?",
+              "У вас є вільний двомісний номер?"
+            ],
+            [
+              "Дізнатися про сніданок",
+              "¿El desayuno está incluido? ¿A qué hora es?",
+              "Сніданок включено? О котрій він?"
+            ],
+            [
+              "Попросити ключ-картку",
+              "¿Puedo tener otra llave, por favor?",
+              "Чи можу я отримати ще один ключ, будь ласка?"
+            ],
+            [
+              "Знайти ліфт",
+              "Perdone, ¿dónde está el ascensor?",
+              "Перепрошую, де знаходиться ліфт?"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Tengo una reserva para tres noches a nombre de Natalia Bondar.",
+          "У мене бронювання на три ночі на ім’я Наталії Бондар.",
+          "",
+          "/ˈteŋɡo ˈuna reˈseɾβa ˈpaɾa ˈtɾes ˈnotʃes a ˈnombɾe ðe naˈtalja ˈbondaɾ/"
+        ],
+        [
+          "Quiero una habitación individual con baño privado.",
+          "Я хочу одномісний номер із власною ванною кімнатою.",
+          "",
+          "/ˈkjeɾo ˈuna aβitaˈθjon indiβiˈðwal kom ˈbaɲo pɾiˈβaðo/"
+        ],
+        [
+          "El ascensor está al fondo de la recepción, a la derecha.",
+          "Ліфт у глибині рецепції, праворуч.",
+          "",
+          "/el asθenˈsoɾ esˈta al ˈfondo ðe la reθepˈθjon a la ðeˈɾetʃa/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Німа літера «h» у «hotel» і «habitación»",
+        "body": "В іспанській літера <code>h</code> НІКОЛИ не читається! Вимовляйте <code>hotel</code> як /oˈtel/, а <code>habitación</code> як /aβitaˈθjon/ — без жодного придиху на початку."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 головних слів для бронювання та заселення в готель",
+      "notes": [
+        "Вивчіть ці 15 слів із артиклями — вони дозволять вам вільно заселитися в будь-який готель Іспанії.",
+        "Звертайте увагу на глухий звук <code>/θ/</code> у словах <code>recepción</code>, <code>habitación</code> та <code>ascensor</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанська (ES)",
+            "Українська (UK)",
+            "Частина мови",
+            "IPA (es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el hotel",
+              "готель",
+              "ім. (ч. р.)",
+              "/el oˈtel/",
+              "El hotel está en el centro de Sevilla."
+            ],
+            [
+              "la recepción",
+              "рецепція",
+              "ім. (ж. р.)",
+              "/la reθepˈθjon/",
+              "La recepción está abierta todo el día."
+            ],
+            [
+              "la reserva",
+              "бронювання",
+              "ім. (ж. р.)",
+              "/la reˈseɾβa/",
+              "Tengo una reserva para dos noches."
+            ],
+            [
+              "la habitación",
+              "номер, кімната",
+              "ім. (ж. р.)",
+              "/la aβitaˈθjon/",
+              "Mi habitación es muy tranquila."
+            ],
+            [
+              "doble",
+              "двомісний",
+              "прикм.",
+              "/ˈdoβle/",
+              "Queremos una habitación doble."
+            ],
+            [
+              "individual",
+              "одномісний",
+              "прикм.",
+              "/indiβiˈðwal/",
+              "Necesito una habitación individual."
+            ],
+            [
+              "la noche",
+              "ніч",
+              "ім. (ж. р.)",
+              "/la ˈnotʃe/",
+              "Es una reserva para tres noches."
+            ],
+            [
+              "el desayuno",
+              "сніданок",
+              "ім. (ч. р.)",
+              "/el desaˈʝuno/",
+              "¿A qué hora es el desayuno?"
+            ],
+            [
+              "incluido",
+              "включений (у ціну)",
+              "прикм.",
+              "/iŋkluˈiðo/",
+              "El desayuno está incluido."
+            ],
+            [
+              "la llave",
+              "ключ",
+              "ім. (ж. р.)",
+              "/la ˈʎaβe/",
+              "Aquí tiene la llave de su habitación."
+            ],
+            [
+              "la planta",
+              "поверх",
+              "ім. (ж. р.)",
+              "/la ˈplanta/",
+              "Nuestra habitación está en la primera planta."
+            ],
+            [
+              "el ascensor",
+              "ліфт",
+              "ім. (ч. р.)",
+              "/el asθenˈsoɾ/",
+              "¿Dónde está el ascensor?"
+            ],
+            [
+              "el nombre",
+              "ім’я, прізвище (у броні)",
+              "ім. (ч. р.)",
+              "/el ˈnombɾe/",
+              "Tengo una reserva a nombre de Marta."
+            ],
+            [
+              "el baño",
+              "ванна кімната",
+              "ім. (ч. р.)",
+              "/el ˈbaɲo/",
+              "La habitación tiene baño privado."
+            ],
+            [
+              "libre",
+              "вільний",
+              "прикм.",
+              "/ˈliβɾe/",
+              "¿Tiene una habitación libre hoy?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Різниця між «a nombre de» та «mi nombre»",
+        "body": "Для бронювання в готелі чи ресторані завжди вживайте сталий вираз <code>a nombre de + ім’я/прізвище</code>: <code>Tengo una reserva a nombre de Olena</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Заселення в бутик-готель у кварталі Санта-Крус (Севілья)",
+      "notes": [
+        "Максим приїхав до сонячної Севільї і підходить до стійки рецепції затишного готелю в історичному центрі."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Recepcionista",
+          "target": "¡Buenas tardes! Bienvenido al Hotel Santa Cruz. ¿En qué puedo ayudarle?",
+          "translation": "Доброго дня! Ласкаво просимо до готелю «Санта-Крус». Чим я можу вам допомогти?",
+          "note": "Класичне привітання в іспанських готелях: <code>¿En qué puedo ayudarle?</code>"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Buenas tardes. Tengo una reserva a nombre de Maksym Petrenko para tres noches.",
+          "translation": "Доброго дня. У мене бронювання на ім’я Максима Петренка на три ночі.",
+          "note": "<code>Tengo una reserva a nombre de… para tres noches.</code>"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Un momento… Sí, aquí está su reserva: una habitación doble con baño privado. ¿Su pasaporte, por favor?",
+          "translation": "Хвилинку… Так, ось ваше бронювання: двомісний номер із власною ванною. Ваш паспорт, будь ласка?",
+          "note": "Реєстрація паспорта обов’язкова в готелях Іспанії."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Aquí tiene. Perdone, ¿mi amigo también puede reservar una habitación individual libre para esta noche?",
+          "translation": "Ось, будь ласка. Перепрошую, чи мій друг також може забронювати вільний одномісний номер на сьогоднішню ніч?",
+          "note": "Поєднання <code>habitación individual</code> + <code>libre</code>."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Sí, hoy tenemos una habitación individual libre en la misma planta.",
+          "translation": "Так, сьогодні у нас є вільний одномісний номер на тому самому поверсі.",
+          "note": "<code>en la misma planta</code> — «на тому самому поверсі»."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡Genial! ¿El desayuno está incluido en el precio? ¿Y a qué hora es el desayuno?",
+          "translation": "Чудово! Сніданок включено у ціну? І о котрій годині сніданок?",
+          "note": "<code>está incluido</code> (стан — <code>estar</code>) проти <code>es el desayuno</code> (розклад — <code>ser</code>)!"
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Sí, el desayuno está incluido. Es de siete y media a diez y media en la planta baja, junto a la recepción.",
+          "translation": "Так, сніданок включено. Він із сьомої тридцять до десятої тридцять на першому поверсі (planta baja), біля рецепції.",
+          "note": "<code>en la planta baja</code> — рівень вулиці."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Perfecto. ¿Dónde está el ascensor?",
+          "translation": "Чудово. Де знаходиться ліфт?",
+          "note": "Локація через <code>estar</code>."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "El ascensor está a la izquierda. Aquí tiene la llave y la tarjeta de la habitación 205, en la segunda planta. ¡Que disfrute de Sevilla!",
+          "translation": "Ліфт ліворуч. Ось ключ і картка від номера 205, на другому поверсі (кнопка 2). Гарного відпочинку в Севільї!",
+          "note": "<code>la llave y la tarjeta</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Андалузькі патіо в готелях Севільї",
+        "body": "Багато готелів у старому кварталі <code>Barrio de Santa Cruz</code> у Севільї розташовані в традиційних будинках із внутрішнім двориком (<code>el patio</code>) — із фонтаном, керамічною плиткою (<code>azulejos</code>) та апельсиновими деревами. Сніданок (<code>el desayuno</code>) там часто подають просто в патіо з андалузьким тостом з оливковою олією й томатом (<code>tostada con tomate y aceite</code>)!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el hotel",
+      "la recepción",
+      "la reserva",
+      "la habitación",
+      "doble",
+      "individual",
+      "la noche",
+      "el desayuno",
+      "incluido",
+      "la llave",
+      "la planta",
+      "el ascensor"
+    ],
+    "gaps": [
+      {
+        "prompt": "Buenos días, tengo una ___ a nombre de Elena Morales. (бронювання)",
+        "solution": "reserva",
+        "accepted": [
+          "reserva"
+        ],
+        "hint": "Бронювання іспанською — <code>la reserva</code>.",
+        "explanation": "Стала фраза заселення: <code>Tengo una reserva a nombre de…</code>"
+      },
+      {
+        "prompt": "¿A qué hora ___ el desayuno en este hotel? (ser / estar)",
+        "solution": "es",
+        "accepted": [
+          "es"
+        ],
+        "hint": "Для часу та розкладу подій вживаємо дієслово <code>ser</code>.",
+        "explanation": "Розклад події (сніданку) завжди вимагає <code>ser</code>: <code>¿A qué hora es el desayuno?</code>"
+      },
+      {
+        "prompt": "Su habitación ___ en la segunda planta, junto al ascensor. (ser / estar)",
+        "solution": "está",
+        "accepted": [
+          "está"
+        ],
+        "hint": "Для розташування в просторі завжди використовуємо <code>estar</code>.",
+        "explanation": "Місцезнаходження номера передаємо через <code>estar</code>: <code>está en la segunda planta</code>."
+      },
+      {
+        "prompt": "El desayuno está ___ en el precio de la habitación doble. (включений)",
+        "solution": "incluido",
+        "accepted": [
+          "incluido"
+        ],
+        "hint": "Чоловічий рід однини прикметника «включений» (узгоджуємо з <code>el desayuno</code>).",
+        "explanation": "<code>El desayuno está incluido</code> — сніданок включено у вартість."
+      },
+      {
+        "prompt": "Aquí tiene la ___ de su habitación, número 108. (ключ)",
+        "solution": "llave",
+        "accepted": [
+          "llave"
+        ],
+        "hint": "Ключ від номера — <code>la llave</code> (жіночий рід).",
+        "explanation": "<code>la llave de la habitación</code> — ключ від номера."
+      },
+      {
+        "prompt": "Perdone, ¿tienen una habitación ___ libre para dos noches? (одномісний)",
+        "solution": "individual",
+        "accepted": [
+          "individual"
+        ],
+        "hint": "Одномісний номер — <code>habitación individual</code>.",
+        "explanation": "Два головні типи номерів: <code>habitación doble</code> (двомісний) і <code>habitación individual</code> (одномісний)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "У мене є бронювання на ім’я Анни.",
+        "solution": "Tengo una reserva a nombre de Anna.",
+        "accepted": [
+          "Tengo una reserva a nombre de Anna.",
+          "Tengo una reserva a nombre de Ana."
+        ],
+        "hint": "<code>Tengo una reserva</code> + <code>a nombre de Anna</code>.",
+        "explanation": "Усталений зворот для готелів: <code>a nombre de…</code>"
+      },
+      {
+        "prompt": "О котрій годині сніданок?",
+        "solution": "¿A qué hora es el desayuno?",
+        "accepted": [
+          "¿A qué hora es el desayuno?"
+        ],
+        "hint": "<code>¿A qué hora es</code> + <code>el desayuno?</code>",
+        "explanation": "Для часу проведення події вживаємо <code>es</code> (від <code>ser</code>)."
+      },
+      {
+        "prompt": "Сніданок включено у ціну?",
+        "solution": "¿El desayuno está incluido en el precio?",
+        "accepted": [
+          "¿El desayuno está incluido en el precio?",
+          "¿Está incluido el desayuno en el precio?"
+        ],
+        "hint": "<code>¿El desayuno está incluido</code> + <code>en el precio?</code>",
+        "explanation": "<code>está incluido</code> описує стан/умову тарифу."
+      },
+      {
+        "prompt": "Де знаходиться ліфт?",
+        "solution": "¿Dónde está el ascensor?",
+        "accepted": [
+          "¿Dónde está el ascensor?"
+        ],
+        "hint": "<code>¿Dónde está</code> + <code>el ascensor?</code>",
+        "explanation": "Для пошуку місця завжди вживаємо <code>¿Dónde está…?</code>"
+      },
+      {
+        "prompt": "Ми хочемо двомісний номер на дві ночі.",
+        "solution": "Queremos una habitación doble para dos noches.",
+        "accepted": [
+          "Queremos una habitación doble para dos noches.",
+          "Nosotros queremos una habitación doble para dos noches."
+        ],
+        "hint": "<code>Queremos</code> + <code>una habitación doble</code> + <code>para dos noches</code>.",
+        "explanation": "Для кількості ночей використовуємо прийменник <code>para</code>: <code>para dos noches</code>."
+      },
+      {
+        "prompt": "Наш номер на першому поверсі (planta 1).",
+        "solution": "Nuestra habitación está en la primera planta.",
+        "accepted": [
+          "Nuestra habitación está en la primera planta."
+        ],
+        "hint": "<code>Nuestra habitación está</code> + <code>en la primera planta</code>.",
+        "explanation": "Локація номера — через <code>está</code> + <code>en la primera planta</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "SER vs ESTAR і ключові фрази на рецепції",
+      "items": [
+        {
+          "term": "Tengo una reserva a nombre de…",
+          "meaning": "У мене бронювання на ім’я…"
+        },
+        {
+          "term": "¿A qué hora es el desayuno? (SER)",
+          "meaning": "О котрій годині сніданок? (час події)"
+        },
+        {
+          "term": "La habitación está en la segunda planta (ESTAR)",
+          "meaning": "Номер на другому поверсі (розташування)"
+        },
+        {
+          "term": "El desayuno está incluido (ESTAR)",
+          "meaning": "Сніданок включено (стан)"
+        },
+        {
+          "term": "la planta baja (PB / 0)",
+          "meaning": "перший поверх на рівні вулиці в Іспанії"
+        },
+        {
+          "term": "¿Tienen una habitación libre?",
+          "meaning": "Чи є у вас вільний номер?"
+        }
+      ]
+    },
+    {
+      "title": "Готельний словник уроку",
+      "items": [
+        {
+          "term": "el hotel · la recepción · la reserva",
+          "meaning": "готель · рецепція · бронювання"
+        },
+        {
+          "term": "habitación doble / individual",
+          "meaning": "двомісний / одномісний номер"
+        },
+        {
+          "term": "el baño privado · el ascensor",
+          "meaning": "власна ванна · ліфт"
+        },
+        {
+          "term": "la llave · la tarjeta",
+          "meaning": "ключ · ключ-картка"
+        },
+        {
+          "term": "el desayuno · la noche",
+          "meaning": "сніданок · ніч"
+        },
+        {
+          "term": "el nombre · libre · incluido",
+          "meaning": "ім’я · вільний · включений"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як правильно запитати на рецепції «О котрій годині сніданок?»",
+      "options": [
+        "¿A qué hora está el desayuno?",
+        "¿A qué hora es el desayuno?",
+        "¿Dónde es el desayuno?",
+        "¿Cuánto tarda el desayuno?"
+      ],
+      "answer": 1,
+      "why": "Для часу та розкладу подій в іспанській завжди вживаємо <code>ser</code>: <code>¿A qué hora es el desayuno?</code>"
+    },
+    {
+      "prompt": "Яку кнопку в іспанському ліфті потрібно натиснути, щоб спуститися на поверх рецепції на рівні вулиці?",
+      "options": [
+        "La primera planta (1)",
+        "La segunda planta (2)",
+        "La planta baja (PB / 0)",
+        "La tercera planta (3)"
+      ],
+      "answer": 2,
+      "why": "Поверх на рівні вулиці в Іспанії — це <code>la planta baja</code> (кнопка <code>PB</code> або <code>0</code>)."
+    },
+    {
+      "prompt": "Оберіть правильне речення для розташування ліфта:",
+      "options": [
+        "El ascensor es a la derecha.",
+        "El ascensor está a la derecha.",
+        "El ascensor son a la derecha.",
+        "El ascensor tiene a la derecha."
+      ],
+      "answer": 1,
+      "why": "Розташування будь-якого об’єкта в просторі завжди передається через <code>estar</code>: <code>El ascensor está…</code>"
+    },
+    {
+      "prompt": "Заповніть пропуск: «Tengo una reserva ___ nombre de Carlos Silva.»",
+      "options": [
+        "en",
+        "de",
+        "a",
+        "con"
+      ],
+      "answer": 2,
+      "why": "Стійкий вираз для бронювання — <code>a nombre de…</code> («на ім’я…»)."
+    },
+    {
+      "prompt": "Як вимовляється перша літера в словах «hotel» і «habitación»?",
+      "options": [
+        "Як українське «г»",
+        "Як українське «х»",
+        "Не вимовляється взагалі (німа літера)",
+        "Як англійське «h» із придихом"
+      ],
+      "answer": 2,
+      "why": "В іспанській мові літера <code>h</code> завжди повністю німа: /oˈtel/, /aβitaˈθjon/."
+    },
+    {
+      "prompt": "Що означає запитання «¿Tiene una habitación individual con baño privado?»",
+      "options": [
+        "У вас є двомісний номер зі сніданком?",
+        "У вас є одномісний номер із власною ванною кімнатою?",
+        "Де ключ від мого номера?",
+        "На якому поверсі рецепція?"
+      ],
+      "answer": 1,
+      "why": "<code>habitación individual</code> — одномісний номер, <code>con baño privado</code> — із власною ванною кімнатою."
+    }
+  ],
+  "mission": {
+    "title": "Заселення в готель у Севільї",
+    "prompt": "<p>Напишіть діалог заселення на рецепції готелю в Севільї (6–8 реплік):</p><ol><li><strong>Бронювання:</strong> привітайтеся й повідомте про бронювання (<code>Tengo una reserva a nombre de…</code>), кількість ночей (<code>para… noches</code>) і тип номера (<code>doble / individual</code>).</li><li><strong>Сніданок:</strong> уточніть, чи <code>el desayuno está incluido</code> і о котрій він годині (<code>¿A qué hora es…?</code>).</li><li><strong>Ключ і поверх:</strong> отримайте <code>la llave / la tarjeta</code>, уточніть поверх (<code>la planta</code>) та розташування ліфта (<code>¿Dónde está el ascensor?</code>).</li></ol>",
+    "criteria": [
+      "Правильно розмежовано «ser» (час сніданку, характеристики) та «estar» (розташування ліфта/номера, стан «está incluido»).",
+      "Вжито сталу формулу «Tengo una reserva a nombre de…».",
+      "Використано щонайменше 6 слів уроку (recepción, habitación doble/individual, desayuno, llave, planta, ascensor, baño, libre).",
+      "Дотримано ввічливого готельного регістру (usted, por favor, muchas gracias)."
+    ]
+  }
+}

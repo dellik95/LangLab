@@ -1,0 +1,653 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 55,
+  "objectives": [
+    "Вільно спілкуватися з господарем апартаментів чи Airbnb в Іспанії: забирати ключі (<code>recoger las llaves</code>), дізнаватися код входу (<code>código</code>) і пароль від Wi-Fi (<code>contraseña del wifi</code>).",
+    "Правильно узгоджувати в однині та множині три базові питання рівня A1: <code>¿Dónde está / están…?</code>, <code>¿Hay…?</code> і <code>¿Cuál es…?</code>.",
+    "Розуміти правила заселення й виїзду (<code>la entrada / la salida</code>), де залишити ключі (<code>dejar las llaves</code>) та куди виносити сміття (<code>la basura</code>).",
+    "Називати основні зручності іспанської квартири (<code>cocina, nevera, lavadora, balcón</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Три формули для апартаментів: ¿DÓNDE ESTÁ/ESTÁN…?, ¿HAY…? і ¿CUÁL ES…?",
+      "notes": [
+        "У квартирі чи апартаментах Airbnb вам знадобляться всього три чіткі запитальні моделі рівня A1.",
+        "1) <code>¿Dónde está…?</code> (однина) і <code>¿Dónde están…?</code> (множина) — коли ви шукаєте конкретну річ, яка точно є у квартирі (<code>¿Dónde está la lavadora?</code>, <code>¿Dónde están las llaves?</code>).",
+        "2) <code>¿Hay…?</code> — незмінна форма (завжди однакова для однини й множини!), коли ви запитуєте про наявність зручностей без артикля або з неозначеним артиклем (<code>¿Hay wifi?</code>, <code>¿Hay balcón?</code>, <code>¿Hay toallas?</code>).",
+        "3) <code>¿Cuál es…?</code> — коли ви питаєте конкретну інформацію, назву, код чи пароль (<code>¿Cuál es la contraseña del wifi?</code>, <code>¿Cuál es el código de la puerta?</code>). Ніколи не кажіть <code>¿Qué es la contraseña?</code> — для паролів і кодів завжди <code>¿Cuál es…?</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція",
+            "Коли вживаємо",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "¿Dónde está + однина?",
+              "Де знаходиться 1 предмет?",
+              "¿Dónde está la cocina?",
+              "Де знаходиться кухня?"
+            ],
+            [
+              "¿Dónde están + множина?",
+              "Де знаходяться 2+ предмети?",
+              "¿Dónde están las llaves?",
+              "Де знаходяться ключі?"
+            ],
+            [
+              "¿Hay + предмет(и)?",
+              "Чи є взагалі (наявність)?",
+              "¿Hay lavadora en el apartamento?",
+              "Чи є пральна машина в апартаментах?"
+            ],
+            [
+              "¿Cuál es + назва/код?",
+              "Який саме (код, пароль, номер)?",
+              "¿Cuál es la contraseña del wifi?",
+              "Який пароль від Wi-Fi?"
+            ],
+            [
+              "¿A qué hora es…?",
+              "О котрій годині (заїзд/виїзд)?",
+              "¿A qué hora es la salida?",
+              "О котрій годині виїзд?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hola, ¿cuál es el código de la puerta principal?",
+          "Привіт, який код від вхідних дверей?",
+          "",
+          "/ˈola | ˈkwal ˈes el ˈkoðiɣo ðe la ˈpweɾta pɾinθiˈpal/"
+        ],
+        [
+          "¿Dónde podemos recoger las llaves del apartamento?",
+          "Де ми можемо забрати ключі від апартаментів?",
+          "",
+          "/ˈdonde poˈðemos rekoˈxeɾ las ˈʎaβes ðel apaɾtaˈmento/"
+        ],
+        [
+          "¿Hay nevera y lavadora en la cocina?",
+          "Чи є холодильник і пральна машина на кухні?",
+          "",
+          "/ˈaj neˈβeɾa i laβaˈðoɾa en la koˈθina/"
+        ],
+        [
+          "El día de la salida dejamos las llaves en la mesa.",
+          "У день виїзду ми залишаємо ключі на столі.",
+          "",
+          "/el ˈdia ðe la saˈliða ðeˈxamos las ˈʎaβes en la ˈmesa/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Запам’ятайте: «¿Cuál es la contraseña?» (НЕ «¿Qué es…?»)",
+        "body": "В іспанській для конкретних даних — імені, адреси, номера телефону, коду дверей і пароля Wi-Fi — завжди вживаємо <code>¿Cuál es…?</code>: <code>¿Cuál es el código?</code>, <code>¿Cuál es la contraseña del wifi?</code>"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-spanish-apartment.webp",
+        "caption": "Сонячні апартаменти у Валенсії з балконом: усе про ключі, Wi-Fi та правила проживання.",
+        "altText": "Ілюстрація до уроку про проживання в апартаментах у Валенсії"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Іспанські апартаменти та Airbnb: ключі, Wi-Fi та правила дому",
+      "notes": [
+        "В Іспанії багато туристичних квартир (<code>apartamento</code> або <code>piso</code>) мають самостійне заселення: господар (<code>el anfitrión / la anfitriona</code>) надсилає код від під’їзду й сейфа для ключів (<code>el código</code>) або домовляється, де ви можете забрати ключі (<code>recoger las llaves</code>).",
+        "Перевірте два ключові часи: <code>la entrada</code> (заселення / check-in, зазвичай з 15:00) і <code>la salida</code> (виїзд / check-out, зазвичай до 11:00). Перед від’їздом уточніть: <code>¿Dónde dejamos las llaves al salir?</code> («Де нам залишити ключі при виїзді?»).",
+        "Важливе іспанське побутове правило: в Іспанії сміття (<code>la basura</code>) виносять у великі вуличні контейнери ввечері, зазвичай після 20:00 (окремо скло, папір, пластик і органіка). Фраза <code>¿Dónde tiramos la basura?</code> або <code>¿Dónde está el contenedor de basura?</code> одразу справить чудове враження на господаря!",
+        "В Іспанії слово <code>wifi</code> вимовляють просто як «віфі» (/ˈwifi/) і вживають зазвичай у чоловічому роді: <code>el wifi</code> (<code>la contraseña del wifi</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Етап проживання",
+            "Корисна фраза для господаря (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Забір ключів",
+              "¿Dónde puedo recoger las llaves?",
+              "Де я можу забрати ключі?"
+            ],
+            [
+              "Вхід і код",
+              "¿Cuál es el código de la puerta?",
+              "Який код від дверей?"
+            ],
+            [
+              "Інтернет",
+              "¿Cuál es la contraseña del wifi?",
+              "Який пароль від Wi-Fi?"
+            ],
+            [
+              "Побут і сміття",
+              "¿Dónde está la basura / la lavadora?",
+              "Де смітник / пральна машина?"
+            ],
+            [
+              "Виїзд",
+              "¿Podemos dejar las llaves dentro del piso?",
+              "Чи можемо ми залишити ключі всередині квартири?"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El anfitrión es muy amable y explica todo sobre el apartamento.",
+          "Господар дуже привітний і пояснює все про апартаменти.",
+          "",
+          "/el amfiˈtɾjon ˈes ˈmuj aˈmaβle i eksˈplika ˈtoðo ˈsoβɾe el apaɾtaˈmento/"
+        ],
+        [
+          "La entrada es a las tres de la tarde y la salida a las once.",
+          "Заселення о третій годині дня, а виїзд об одинадцятій.",
+          "",
+          "/la enˈtɾaða ˈes a las ˈtɾes ðe la ˈtaɾðe i la saˈliða a las ˈonθe/"
+        ],
+        [
+          "El apartamento tiene una cocina moderna y un balcón con sol.",
+          "В апартаментах є сучасна кухня і сонячний балкон.",
+          "",
+          "/el apaɾtaˈmento ˈtjene ˈuna koˈθina moˈðeɾna i um balˈkoŋ kon ˈsol/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«Recoger» vs «Dejar» — пара для будь-якої оренди",
+        "body": "Запам’ятайте просту пару дієслів: <code>recoger las llaves</code> (забрати ключі при заїзді) і <code>dejar las llaves</code> (залишити ключі при виїзді). У формі <code>yo</code>: <code>recojo</code> (як <code>cojo</code>!), <code>dejo</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 базових слів для Airbnb та апартаментів",
+      "notes": [
+        "Усі 15 слів ви одразу використаєте в листуванні з господарем або під час заселення в іспанську квартиру.",
+        "Зверніть увагу на звук <code>/θ/</code> у слові <code>cocina</code> (/koˈθina/) та іспанську вимову <code>el wifi</code> (/el ˈwifi/)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанська (ES)",
+            "Українська (UK)",
+            "Частина мови",
+            "IPA (es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el apartamento",
+              "апартаменти, квартира",
+              "ім. (ч. р.)",
+              "/el apaɾtaˈmento/",
+              "El apartamento está cerca de la playa."
+            ],
+            [
+              "el anfitrión",
+              "господар (житла)",
+              "ім. (ч. р.)",
+              "/el amfiˈtɾjon/",
+              "Nuestro anfitrión vive en Valencia."
+            ],
+            [
+              "la contraseña",
+              "пароль",
+              "ім. (ж. р.)",
+              "/la kontɾaˈseɲa/",
+              "¿Cuál es la contraseña del wifi?"
+            ],
+            [
+              "el wifi",
+              "Wi-Fi",
+              "ім. (ч. р.)",
+              "/el ˈwifi/",
+              "El wifi funciona muy rápido."
+            ],
+            [
+              "el código",
+              "код (доступу)",
+              "ім. (ч. р.)",
+              "/el ˈkoðiɣo/",
+              "Tengo el código de la puerta."
+            ],
+            [
+              "la entrada",
+              "заїзд (check-in) / вхід",
+              "ім. (ж. р.)",
+              "/la enˈtɾaða/",
+              "La entrada es a partir de las tres."
+            ],
+            [
+              "la salida",
+              "виїзд (check-out)",
+              "ім. (ж. р.)",
+              "/la saˈliða/",
+              "La salida es antes de las once."
+            ],
+            [
+              "la cocina",
+              "кухня",
+              "ім. (ж. р.)",
+              "/la koˈθina/",
+              "La cocina tiene todo lo necesario."
+            ],
+            [
+              "la lavadora",
+              "пральна машина",
+              "ім. (ж. р.)",
+              "/la laβaˈðoɾa/",
+              "¿Hay lavadora en el piso?"
+            ],
+            [
+              "la nevera",
+              "холодильник (Іспанія)",
+              "ім. (ж. р.)",
+              "/la neˈβeɾa/",
+              "Hay agua fría en la nevera."
+            ],
+            [
+              "el balcón",
+              "балкон",
+              "ім. (ч. р.)",
+              "/el balˈkon/",
+              "Desayunamos en el balcón."
+            ],
+            [
+              "la basura",
+              "сміття",
+              "ім. (ж. р.)",
+              "/la βaˈsuɾa/",
+              "¿Dónde dejamos la basura?"
+            ],
+            [
+              "la puerta",
+              "двері",
+              "ім. (ж. р.)",
+              "/la ˈpweɾta/",
+              "Cierra bien la puerta al salir."
+            ],
+            [
+              "dejar",
+              "залишати",
+              "дієсл. (-ar)",
+              "/deˈxaɾ/",
+              "Dejamos las llaves en la mesa."
+            ],
+            [
+              "recoger",
+              "забирати",
+              "дієсл. (-er)",
+              "/rekoˈxeɾ/",
+              "¿Dónde puedo recoger las llaves?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "В Іспанії холодильник — «la nevera»!",
+        "body": "У континентальній Іспанії холодильник завжди називають <code>la nevera</code> (або офіційно <code>el frigorífico</code>), а не <code>el refrigerador</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Заселення в апартаменти в районі Русафа (Валенсія)",
+      "notes": [
+        "Софія щойно приїхала до Валенсії й зустрічається біля будинку зі своїм господарем Карлосом, який показує їй апартаменти."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Carlos",
+          "target": "¡Hola, Sofía! Bienvenida a Valencia. Soy Carlos, tu anfitrión. ¡Pasa, pasa!",
+          "translation": "Привіт, Софіє! Ласкаво просимо до Валенсії. Я Карлос, твій господар. Заходь, заходь!",
+          "note": "У неформальному Airbnb господарі в Іспанії часто одразу переходять на <code>tú</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Hola, Carlos! Qué apartamento tan bonito, y tiene un balcón precioso.",
+          "translation": "Привіт, Карлосе! Які гарні апартаменти, ще й чудовий балкон є.",
+          "note": "<code>¡Qué apartamento tan bonito!</code> — щирий комплімент житлу."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "Gracias. Aquí puedes recoger las llaves. Y para la puerta del edificio también hay un código: 4820.",
+          "translation": "Дякую. Ось тут можеш забрати ключі. А для дверей будинку також є код: 4820.",
+          "note": "<code>recoger las llaves</code> + <code>el código de la puerta</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Perfecto, lo apunto. ¿Cuál es la contraseña del wifi?",
+          "translation": "Чудово, я записую. Який пароль від Wi-Fi?",
+          "note": "<code>¿Cuál es la contraseña del wifi?</code> — найважливіше питання мандрівника!"
+        },
+        {
+          "speaker": "Carlos",
+          "target": "El wifi se llama RuzafaSol y la contraseña está en la nevera, en la cocina.",
+          "translation": "Wi-Fi називається RuzafaSol, а пароль на холодильнику, на кухні.",
+          "note": "<code>la nevera</code> — холодильник в Іспанії."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Genial. ¿Hay lavadora en el apartamento?",
+          "translation": "Супер. Чи є пральна машина в апартаментах?",
+          "note": "<code>¿Hay lavadora…?</code> — запитання про наявність без артикля."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "Sí, la lavadora está en el baño pequeño, junto a la cocina. Y los cubos de basura están debajo del fregadero.",
+          "translation": "Так, пральна машина в маленькій ванній, біля кухні. А відра для сміття під мийкою.",
+          "note": "<code>la lavadora está…</code> + <code>basura</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Muy claro todo. Una última pregunta: ¿a qué hora es la salida el domingo y dónde debo dejar las llaves?",
+          "translation": "Усе дуже зрозуміло. Останнє запитання: о котрій годині виїзд у неділю і де мені залишити ключі?",
+          "note": "<code>la salida</code> (виїзд) + <code>dejar las llaves</code>."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "La entrada es flexible y la salida es a las once. Solo tienes que dejar las llaves encima de la mesa y cerrar la puerta.",
+          "translation": "Заїзд гнучкий, а виїзд об одинадцятій. Тобі просто потрібно залишити ключі на столі й зачинити двері.",
+          "note": "<code>dejar las llaves encima de la mesa</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Район Русафа у Валенсії та іспанські балкони",
+        "body": "<code>Ruzafa</code> (кат. <code>Russafa</code>) — наймодніший квартал Валенсії зі старовинними модерністськими фасадами, маленькими балконами (<code>balcones</code>), кав’ярнями й великим ринком. В Іспанії у багатоквартирних будинках зазвичай є зовнішні ролети (<code>persianas</code>), які влітку опускають удень, щоб зберегти прохолоду в апартаментах!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el apartamento",
+      "el anfitrión",
+      "la contraseña",
+      "el wifi",
+      "el código",
+      "la entrada",
+      "la salida",
+      "la cocina",
+      "la lavadora",
+      "la nevera",
+      "el balcón",
+      "la basura"
+    ],
+    "gaps": [
+      {
+        "prompt": "Hola, ¿___ es la contraseña del wifi? (який)",
+        "solution": "cuál",
+        "accepted": [
+          "cuál",
+          "Cuál"
+        ],
+        "hint": "Для паролів, кодів і номерів завжди вживаємо <code>¿cuál es…?</code> (із тильдою!).",
+        "explanation": "Перед <code>es</code> для запиту конкретної інформації (пароля, коду) вживаємо <code>¿cuál es…?</code>."
+      },
+      {
+        "prompt": "¿___ lavadora y nevera en este apartamento? (чи є)",
+        "solution": "Hay",
+        "accepted": [
+          "Hay",
+          "hay"
+        ],
+        "hint": "Для запитання про наявність зручностей використовуємо <code>hay</code>.",
+        "explanation": "<code>¿Hay lavadora y nevera…?</code> — форма <code>hay</code> незмінна навіть для двох предметів."
+      },
+      {
+        "prompt": "Perdone, ¿dónde ___ las llaves del apartamento? (estar, множина)",
+        "solution": "están",
+        "accepted": [
+          "están"
+        ],
+        "hint": "<code>las llaves</code> — множина, тому потрібна форма 3-ї особи множини від <code>estar</code>.",
+        "explanation": "Для розташування кількох предметів вживаємо <code>están</code>: <code>¿Dónde están las llaves?</code>"
+      },
+      {
+        "prompt": "El código de la ___ principal es 2590. (двері)",
+        "solution": "puerta",
+        "accepted": [
+          "puerta"
+        ],
+        "hint": "Вхідні двері — <code>la puerta principal</code>.",
+        "explanation": "<code>el código de la puerta</code> — код від вхідних дверей."
+      },
+      {
+        "prompt": "El domingo por la mañana podemos ___ las llaves en la mesa. (залишити)",
+        "solution": "dejar",
+        "accepted": [
+          "dejar"
+        ],
+        "hint": "Інфінітив дієслова «залишати» після <code>podemos</code>.",
+        "explanation": "<code>dejar las llaves</code> — залишити ключі при виїзді."
+      },
+      {
+        "prompt": "¿Dónde puedo ___ las llaves antes de las tres? (забрати)",
+        "solution": "recoger",
+        "accepted": [
+          "recoger"
+        ],
+        "hint": "Інфінітив дієслова «забирати» (антонім до <code>dejar</code>).",
+        "explanation": "<code>recoger las llaves</code> — забрати ключі при заселенні."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Який пароль від Wi-Fi?",
+        "solution": "¿Cuál es la contraseña del wifi?",
+        "accepted": [
+          "¿Cuál es la contraseña del wifi?"
+        ],
+        "hint": "<code>¿Cuál es</code> + <code>la contraseña del wifi?</code>",
+        "explanation": "Для пароля завжди вживаємо <code>¿Cuál es…?</code> і <code>la contraseña del wifi</code>."
+      },
+      {
+        "prompt": "Який код від дверей?",
+        "solution": "¿Cuál es el código de la puerta?",
+        "accepted": [
+          "¿Cuál es el código de la puerta?"
+        ],
+        "hint": "<code>¿Cuál es</code> + <code>el código de la puerta?</code>",
+        "explanation": "<code>el código</code> має наголос на першому складі (<code>ó</code>)."
+      },
+      {
+        "prompt": "Де ми можемо забрати ключі?",
+        "solution": "¿Dónde podemos recoger las llaves?",
+        "accepted": [
+          "¿Dónde podemos recoger las llaves?"
+        ],
+        "hint": "<code>¿Dónde podemos</code> + <code>recoger las llaves?</code>",
+        "explanation": "<code>recoger las llaves</code> — стандартна фраза для Airbnb."
+      },
+      {
+        "prompt": "Чи є пральна машина в апартаментах?",
+        "solution": "¿Hay lavadora en el apartamento?",
+        "accepted": [
+          "¿Hay lavadora en el apartamento?",
+          "¿Hay una lavadora en el apartamento?"
+        ],
+        "hint": "<code>¿Hay lavadora</code> + <code>en el apartamento?</code>",
+        "explanation": "Для наявності побутової техніки використовуємо <code>¿Hay…?</code>."
+      },
+      {
+        "prompt": "О котрій годині виїзд?",
+        "solution": "¿A qué hora es la salida?",
+        "accepted": [
+          "¿A qué hora es la salida?"
+        ],
+        "hint": "<code>¿A qué hora es</code> + <code>la salida?</code>",
+        "explanation": "<code>la salida</code> в контексті житла означає виїзд (check-out)."
+      },
+      {
+        "prompt": "Де знаходиться сміття (смітник)?",
+        "solution": "¿Dónde está la basura?",
+        "accepted": [
+          "¿Dónde está la basura?"
+        ],
+        "hint": "<code>¿Dónde está</code> + <code>la basura?</code>",
+        "explanation": "<code>la basura</code> — сміття; локація завжди через <code>está</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Питання A1 для апартаментів",
+      "items": [
+        {
+          "term": "¿Cuál es la contraseña del wifi?",
+          "meaning": "Який пароль від Wi-Fi? (завжди cuál!)"
+        },
+        {
+          "term": "¿Cuál es el código de la puerta?",
+          "meaning": "Який код від дверей?"
+        },
+        {
+          "term": "¿Dónde está la cocina? / ¿Dónde están las llaves?",
+          "meaning": "Де кухня? / Де ключі? (однина / множина)"
+        },
+        {
+          "term": "¿Hay lavadora? / ¿Hay balcón?",
+          "meaning": "Чи є пральна машина? / Чи є балкон?"
+        },
+        {
+          "term": "¿A qué hora es la entrada / la salida?",
+          "meaning": "О котрій годині заїзд / виїзд?"
+        },
+        {
+          "term": "recoger las llaves · dejar las llaves",
+          "meaning": "забрати ключі · залишити ключі"
+        }
+      ]
+    },
+    {
+      "title": "Обладнання та побут в іспанській квартирі",
+      "items": [
+        {
+          "term": "el apartamento · el anfitrión",
+          "meaning": "апартаменти · господар"
+        },
+        {
+          "term": "el wifi · la contraseña · el código",
+          "meaning": "Wi-Fi · пароль · код"
+        },
+        {
+          "term": "la entrada · la salida · la puerta",
+          "meaning": "заїзд · виїзд · двері"
+        },
+        {
+          "term": "la cocina · la nevera · la lavadora",
+          "meaning": "кухня · холодильник · пральна машина"
+        },
+        {
+          "term": "el balcón · la basura",
+          "meaning": "балкон · сміття"
+        },
+        {
+          "term": "la nevera (Іспанія)",
+          "meaning": "холодильник у повсякденній іспанській Іспанії"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як граматично ПРАВИЛЬНО запитати «Який пароль від Wi-Fi?»",
+      "options": [
+        "¿Qué es la contraseña del wifi?",
+        "¿Cuál es la contraseña del wifi?",
+        "¿Dónde está el código del wifi?",
+        "¿Cuánto cuesta la contraseña del wifi?"
+      ],
+      "answer": 1,
+      "why": "Для запиту конкретної інформації (пароля, коду, адреси, номера) перед <code>es</code> вживаємо <code>¿Cuál es…?</code>."
+    },
+    {
+      "prompt": "Як в Іспанії найчастіше називають холодильник на кухні?",
+      "options": [
+        "la lavadora",
+        "la nevera",
+        "la basura",
+        "la entrada"
+      ],
+      "answer": 1,
+      "why": "<code>la nevera</code> — найуживаніше слово для холодильника в Іспанії."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Perdone, ¿dónde ___ las llaves del apartamento?»",
+      "options": [
+        "está",
+        "están",
+        "es",
+        "hay"
+      ],
+      "answer": 1,
+      "why": "<code>las llaves</code> стоїть у множині, тому дієслово розташування <code>estar</code> має форму <code>están</code>."
+    },
+    {
+      "prompt": "Що означає фраза господаря «Puedes dejar las llaves encima de la mesa»?",
+      "options": [
+        "Ти можеш забрати ключі у сусіда",
+        "Ти можеш залишити ключі на столі",
+        "Ти маєш заплатити за ключі",
+        "Ключі всередині холодильника"
+      ],
+      "answer": 1,
+      "why": "<code>dejar las llaves</code> означає «залишити ключі» (зазвичай при виїзді)."
+    },
+    {
+      "prompt": "Хто такий «el anfitrión» в оголошенні про оренду квартири?",
+      "options": [
+        "Водій таксі",
+        "Господар апартаментів",
+        "Сусід по балкону",
+        "Працівник аеропорту"
+      ],
+      "answer": 1,
+      "why": "<code>el anfitrión</code> (ж. р. <code>la anfitriona</code>) — господар/господиня апартаментів або Airbnb."
+    },
+    {
+      "prompt": "Яке дієслово означає «забрати ключі» при заселенні?",
+      "options": [
+        "dejar",
+        "recoger",
+        "aparcar",
+        "facturar"
+      ],
+      "answer": 1,
+      "why": "<code>recoger las llaves</code> — «забрати ключі», антонім до <code>dejar las llaves</code>."
+    }
+  ],
+  "mission": {
+    "title": "Повідомлення господарю Airbnb у Валенсії",
+    "prompt": "<p>Напишіть коротке ввічливе повідомлення господарю (<code>el anfitrión</code>) перед приїздом у ваші апартаменти у Валенсії (6–8 речень):</p><ol><li><strong>Заїзд і ключі:</strong> привітайтеся, назвіть час приїзду й запитайте, де можна <code>recoger las llaves</code> та який <code>código de la puerta</code>.</li><li><strong>Зручності:</strong> запитайте пароль від Wi-Fi (<code>¿Cuál es la contraseña del wifi?</code>) і уточніть через <code>¿Hay…?</code> наявність <code>lavadora</code>, <code>nevera</code> або <code>balcón</code>.</li><li><strong>Виїзд і правила:</strong> дізнайтеся час виїзду (<code>¿A qué hora es la salida?</code>), де <code>dejar las llaves</code> і куди виносити <code>la basura</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито «¿Cuál es…?» для пароля Wi-Fi та коду дверей.",
+      "Використано «¿Hay…?» і «¿Dónde está / están…?» з правильним узгодженням числа.",
+      "Задіяно пару дієслів «recoger las llaves» та «dejar las llaves».",
+      "Включено щонайменше 6 слів уроку (apartamento, anfitrión, contraseña, wifi, código, entrada, salida, cocina, lavadora, nevera, balcón, basura)."
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-using LangLab.Content.Application.Exercises;
+using LangLab.Content.Application.Features.Learning.Exercises;
 using LangLab.Content.Contracts;
 
 namespace LangLab.Content.Infrastructure.Exercises;

@@ -1,0 +1,665 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 65,
+  "objectives": [
+    "Упевнено орієнтуватися в іспанській муніципальній бюрократії: записуватися на <code>cita previa</code>, оформлювати <code>empadronamiento</code> у <code>ayuntamiento</code> та замовляти <code>volante</code> або <code>certificado de empadronamiento</code>.",
+    "Ввічливо звертатися на <code>usted</code> на прийомі біля <code>ventanilla</code> й формулювати прохання за конструкціями <code>necesito que me + Subjuntivo</code>, <code>querría que me + Subjuntivo</code> та <code>¿podría + infinitivo?</code>.",
+    "Правильно утворювати та вживати <code>Presente de Subjuntivo</code> після дієслів потреби, прохання й вимоги (<code>necesitar que, pedir que, rogar que, solicitar que</code>) зі зміною підмета.",
+    "Заповнювати офіційний <code>formulario</code>, звіряти пакет документів (<code>original y copia</code>) і ставити уточнювальні запитання працівникам держустанов Мадрида."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Ввічливі прохання в установах: usted + necesito que me + Presente de Subjuntivo",
+      "notes": [
+        "У держустановах Іспанії (<code>ayuntamiento</code>, <code>oficina de atención al ciudadano</code>, <code>registro civil</code>) офіційним стандартом залишається ввічливе звертання на <code>usted</code> (дієслово у 3-й особі однини) або безособове <code>ustedes / ellos</code>, коли ви звертаєтеся до установи загалом.",
+        "Коли в реченні <mark>різні підмети</mark> — ви просите, щоб інша людина або установа виконала дію (<code>yo necesito que usted / ellos…</code>), після сполучника <code>que</code> обов’язково вживається <code>Presente de Subjuntivo</code>! Якщо підмет один (<code>yo necesito presentar el formulario</code>), ставимо звичайний інфінітив.",
+        "Запам’ятайте золоте правило утворення <code>Presente de Subjuntivo</code>: беремо основу 1-ї особи однини <code>Presente de Indicativo</code> і міняємо тематичний голосний — дієслова на <code>-ar</code> отримують закінчення <code>-e, -es, -e, -emos, -éis, -en</code> (<code>sellar → selle / sellen</code>, <code>entregar → entregue / entreguen</code>), а дієслова на <code>-er / -ir</code> — <code>-a, -as, -a, -amos, -áis, -an</code> (<code>emitir → emita / emitan</code>, <code>corregir → corrija / corrijan</code>).",
+        "Для ще м’якшого тону рівня B1 поєднуйте <code>usted</code> із умовним способом: <code>¿Podría indicarme…?</code>, <code>Querría que me revisara este formulario</code>, <code>Le agradecería que me diera un justificante</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція / дієслово",
+            "Коли вживаємо",
+            "Приклад на usted / ellos (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "necesitar + infinitivo",
+              "Один підмет (я сам маю зробити)",
+              "Necesito rellenar este formulario hoy.",
+              "Мені потрібно заповнити цю анкету сьогодні."
+            ],
+            [
+              "necesitar que + Subjuntivo",
+              "Різні підмети (прошу установу / службовця)",
+              "Necesito que me sellen este documento.",
+              "Мені потрібно, щоб мені поставили печатку на цей документ."
+            ],
+            [
+              "pedir que + Subjuntivo",
+              "Офіційне прохання про видачу документа",
+              "Le pido que me emita un volante de empadronamiento.",
+              "Прошу Вас видати мені довідку про реєстрацію."
+            ],
+            [
+              "querría que + Subjuntivo",
+              "Максимально ввічливе прохання (B1)",
+              "Querría que me confirmara si falta alguna copia.",
+              "Я хотів(ла) би, щоб Ви підтвердили, чи бракує якоїсь копії."
+            ],
+            [
+              "¿podría + infinitivo?",
+              "Делікатне прохання на віконці",
+              "¿Podría indicarme en qué ventanilla se presenta el padrón?",
+              "Чи не могли б Ви підказати, у яке віконце подається реєстрація?"
+            ],
+            [
+              "sellar / entregar / emitir / corregir",
+              "Топ-4 дієслова в Subjuntivo (usted / ellos)",
+              "selle(n) · entregue(n) · emita(n) · corrija(n)",
+              "поставити печатку · видати · виписати · виправити"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, tengo cita previa a las diez y necesito que me sellen este justificante.",
+          "Доброго дня, у мене запис на десяту, і мені потрібно, щоб мені поставили печатку на цю квитанцію.",
+          "",
+          "/ˈbwenos ˈðias ˈteŋɡo ˈθita ˈpɾeβja a las ˈdjeθ i neθeˈsito ke me ˈseʎen ˈeste xustifiˈkante/"
+        ],
+        [
+          "¿Podría decirme si hace falta pedir cita previa para renovar el padrón municipal?",
+          "Чи не могли б Ви сказати, чи потрібно записуватися на прийом для оновлення муніципальної реєстрації?",
+          "",
+          "/poˈðɾia ðeˈθiɾme si ˈaθe ˈfalta peˈðiɾ ˈθita ˈpɾeβja ˈpaɾa renoˈβaɾ el paˈðɾon muniθiˈpal/"
+        ],
+        [
+          "Necesito que me entreguen un volante de empadronamiento actualizado para el banco.",
+          "Мені потрібно, щоб мені видали актуальну довідку про прописку для банку.",
+          "",
+          "/neθeˈsito ke me enˈtɾeɣen um boˈlante ðe empaðɾonaˈmjento aktwaliˈθaðo ˈpaɾa el ˈbaŋko/"
+        ],
+        [
+          "Le agradecería que me revisara el formulario antes de registrarlo en la ventanilla.",
+          "Був(ла) би вдячний(а), якби Ви перевірили мені анкету перед реєстрацією у віконці.",
+          "",
+          "/le aɣɾaðeθeˈɾia ke me reβiˈsaɾa el foɾmuˈlaɾjo ˈantes ðe rexistˈɾaɾlo en la βentaˈniʎa/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Обережно з орфографічними змінами в Subjuntivo!",
+        "body": "У дієсловах на <code>-car, -gar, -zar</code> та <code>-ger/-gir</code> перед голосним змінюється написання, щоб зберегти звук: <code>entregar → entregue(n)</code>, <code>justificar → justifique(n)</code>, <code>actualizar → actualice(n)</code>, <code>corregir → corrija(n)</code>. А в <code>usted</code> завжди перевіряйте займенники: <code>le pido</code>, <code>su firma</code>, <code>usted tiene</code> — не переходьте випадково на <code>tú</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Мадрид, міська адміністрація: оформлення cita previa та empadronamiento у районній управі.",
+        "altText": "Ілюстрація до уроку про іспанську бюрократію та empadronamiento в Мадриді"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Як працює система cita previa та empadronamiento в Іспанії",
+      "notes": [
+        "<code>El empadronamiento</code> (реєстрація за місцем проживання в реєстрі <code>padrón municipal</code>) — це перший і найголовніший адміністративний крок після переїзду до Іспанії. Без нього неможливо оформити державну медичну картку, записати дітей до школи чи податися на низку міграційних процедур.",
+        "У великих містах на кшталт Мадрида прийом у відділеннях <code>Ayuntamiento</code> (у Мадриді це мережа <code>Oficinas de Atención a la Ciudadanía — Línea Madrid</code>) майже завжди відбувається за попереднім записом — <code>cita previa</code>, який бронюють онлайн або телефоном 010.",
+        "Розрізняйте два документи: <code>volante de empadronamiento</code> (швидка інформаційна довідка, яку часто видають одразу або онлайн — її вистачає для поліклініки чи школи) та <code>certificado de empadronamiento</code> (офіційний документ із підписом секретаря й печаткою, потрібний для суду, РАЦСу, шлюбу чи іноземних органів).",
+        "На прийом завжди беріть <code>original y fotocopia</code>: паспорт або NIE, договір оренди житла (<code>contrato de alquiler</code>) або письмову згоду власника (<code>autorización del propietario</code>) та заповнений <code>formulario de inscripción</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Етап процедури",
+            "Ключові слова (ES)",
+            "Що саме відбувається"
+          ],
+          "rows": [
+            [
+              "1. Запис на прийом",
+              "pedir cita previa · código de confirmación",
+              "Бронюєте дату й час на сайті мерії та отримуєте SMS або email із кодом."
+            ],
+            [
+              "2. Підготовка пакета",
+              "formulario · pasaporte · contrato de alquiler · fotocopia",
+              "Заповнюєте анкету, берете оригінал договору оренди та копії всіх сторінок."
+            ],
+            [
+              "3. Візит до мерії",
+              "ayuntamiento · ventanilla · turno · funcionario",
+              "Берете талончик електронної черги та підходите до потрібного віконця."
+            ],
+            [
+              "4. Подача та печатка",
+              "sellar · registrar · justificante",
+              "Службовець перевіряє дані, реєструє заяву й ставить печатку на копії."
+            ],
+            [
+              "5. Отримання довідки",
+              "volante / certificado de empadronamiento",
+              "Отримуєте готовий документ на руки або поштою протягом кількох днів."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "He pedido cita previa en el ayuntamiento de mi distrito para gestionar el alta en el padrón.",
+          "Я записався(лася) на прийом у мерії свого району, щоб оформити первинну реєстрацію в реєстрі.",
+          "",
+          "/ˈe peˈðiðo ˈθita ˈpɾeβja en el ajuntaˈmjento ðe mi ðisˈtɾito ˈpaɾa xestjoˈnaɾ el ˈalta en el paˈðɾon/"
+        ],
+        [
+          "En la ventanilla cuatro me han pedido el original y una fotocopia del contrato de alquiler.",
+          "У четвертому віконці в мене попросили оригінал і ксерокопію договору оренди.",
+          "",
+          "/en la βentaˈniʎa ˈkwatɾo me ˈam peˈðiðo el oɾixiˈnal i ˈuna fotokoˈpja ðel konˈtɾato ðe alkiˈleɾ/"
+        ],
+        [
+          "¿Para este trámite sirve un volante o necesito un certificado con sello oficial?",
+          "Для цієї процедури підійде інформаційна довідка чи мені потрібен офіційний сертифікат із печаткою?",
+          "",
+          "/ˈpaɾa ˈeste ˈtɾamite ˈsiɾβe um boˈlante o neθeˈsito un θeɾtifiˈkaðo kon ˈseʎo ofiˈθjal/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Практична порада для Мадрида: «Línea Madrid» і ключ Cl@ve",
+        "body": "Після першого <code>empadronamiento</code> варто оформити цифровий сертифікат (<code>certificado digital</code>) або систему <code>Cl@ve</code>: тоді кожен наступний <code>volante de empadronamiento</code> ви зможете завантажувати за дві хвилини онлайн без нової <code>cita previa</code>!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 ключових слів для бюрократії та empadronamiento",
+      "notes": [
+        "Вивчіть базову адміністративну лексику Іспанії. Більшість цих термінів супроводжуватимуть вас у кожній установі — від мерії до податкової.",
+        "Зверніть увагу на вимову <code>/θ/</code> у <code>cita, padrón municipal, certificado, justificante</code> та м’який звук <code>/ʎ/</code> або <code>/ʝ/</code> у <code>ventanilla, sellar, rellenar</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la cita previa",
+              "попередній запис на прийом",
+              "ім. ж. р.",
+              "/la ˈθita ˈpɾeβja/",
+              "Sin cita previa no atienden en esta oficina."
+            ],
+            [
+              "el ayuntamiento",
+              "мерія, міська рада",
+              "ім. ч. р.",
+              "/el ajuntaˈmjento/",
+              "Tengo que ir al ayuntamiento para empadronarme."
+            ],
+            [
+              "el empadronamiento",
+              "реєстрація за місцем проживання",
+              "ім. ч. р.",
+              "/el empaðɾonaˈmjento/",
+              "El empadronamiento es gratuito en toda España."
+            ],
+            [
+              "el padrón municipal",
+              "муніципальний реєстр мешканців",
+              "ім. ч. р.",
+              "/el paˈðɾon muniθiˈpal/",
+              "Ya estoy inscrito en el padrón municipal de Madrid."
+            ],
+            [
+              "el volante",
+              "інформаційна довідка (з реєстру)",
+              "ім. ч. р.",
+              "/el boˈlante/",
+              "Necesito que me emitan un volante de empadronamiento."
+            ],
+            [
+              "el formulario",
+              "анкета, бланк заяви",
+              "ім. ч. р.",
+              "/el foɾmuˈlaɾjo/",
+              "Por favor, rellene este formulario con letras mayúsculas."
+            ],
+            [
+              "la ventanilla",
+              "віконце прийому громадян",
+              "ім. ж. р.",
+              "/la βentaˈniʎa/",
+              "Pase a la ventanilla número tres con su documentación."
+            ],
+            [
+              "el trámite",
+              "адміністративна процедура, оформлення",
+              "ім. ч. р.",
+              "/el ˈtɾamite/",
+              "Este trámite tarda aproximadamente diez minutos."
+            ],
+            [
+              "el funcionario / la funcionaria",
+              "держслужбовець / держслужбовиця",
+              "ім. ч./ж. р.",
+              "/el funθjoˈnaɾjo/",
+              "La funcionaria fue muy amable y me explicó los pasos."
+            ],
+            [
+              "sellar",
+              "ставити печатку, завіряти печаткою",
+              "дієсл. (-ar)",
+              "/seˈʎaɾ/",
+              "Necesito que me sellen esta copia del formulario."
+            ],
+            [
+              "rellenar",
+              "заповнювати (бланк, анкету)",
+              "дієсл. (-ar)",
+              "/reʎeˈnaɾ/",
+              "¿Ya ha rellenado el formulario de inscripción?"
+            ],
+            [
+              "el justificante",
+              "підтвердження, квитанція про подачу",
+              "ім. ч. р.",
+              "/el xustifiˈkante/",
+              "Guarde bien el justificante de su cita previa."
+            ],
+            [
+              "el certificado",
+              "офіційний сертифікат, свідоцтво",
+              "ім. ч. р.",
+              "/el θeɾtifiˈkaðo/",
+              "Para el juzgado piden un certificado firmado y sellado."
+            ],
+            [
+              "la fotocopia",
+              "ксерокопія",
+              "ім. ж. р.",
+              "/la fotokoˈpja/",
+              "Traiga el original y una fotocopia del pasaporte."
+            ],
+            [
+              "entregar",
+              "подавати, вручати, видавати",
+              "дієсл. (-ar)",
+              "/entɾeˈɣaɾ/",
+              "¿Cuándo me pueden entregar el documento definitivo?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Не плутайте: «rellenar» vs «llenar»",
+        "body": "В Іспанії анкети, форми та бланки завжди <strong>заповнюють</strong> дієсловом <code>rellenar</code> (<code>rellenar un formulario / una solicitud</code>), а <code>llenar</code> означає фізично наповнювати (наприклад, склянку водою: <code>llenar el vaso</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: У відділенні мерії Мадрида (Oficina de Atención a la Ciudadanía)",
+      "notes": [
+        "Олена щойно переїхала до району Чамбері в Мадриді та прийшла за попереднім записом (<code>cita previa</code>) до районної управи, щоб оформити <code>empadronamiento</code>. Зверніть увагу на ввічливе звертання <code>usted</code> і конструкції з <code>Subjuntivo</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Funcionaria",
+          "target": "Buenos días. ¿Tiene usted cita previa para este trámite en la ventanilla cuatro?",
+          "translation": "Доброго дня. У Вас є попередній запис на цю процедуру у четверте віконце?",
+          "note": "Формальне звертання <code>¿Tiene usted…?</code> у держустанові."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Buenos días. Sí, aquí tiene el justificante de la cita. Vengo al ayuntamiento para hacer el empadronamiento en el padrón municipal.",
+          "translation": "Доброго дня. Так, ось підтвердження запису. Я прийшла до мерії, щоб оформити реєстрацію в муніципальному реєстрі.",
+          "note": "Лексика: <code>justificante, ayuntamiento, empadronamiento, padrón municipal</code>."
+        },
+        {
+          "speaker": "Funcionaria",
+          "target": "Perfecto. ¿Ha traído el formulario ya rellenado, el pasaporte original y una fotocopia del contrato de alquiler?",
+          "translation": "Чудово. Ви принесли вже заповнену анкету, оригінал паспорта й ксерокопію договору оренди?",
+          "note": "Дієприкметник <code>rellenado</code> + стандартна пара <code>original y fotocopia</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Sí, he intentado rellenar el formulario en casa, pero tenía una duda con el código postal. ¿Podría revisármelo antes de registrarlo?",
+          "translation": "Так, я спробувала заповнити анкету вдома, але мала сумнів щодо поштового індексу. Чи не могли б Ви перевірити її перед реєстрацією?",
+          "note": "Ввічливе прохання через умовний спосіб: <code>¿Podría revisármelo…?</code>"
+        },
+        {
+          "speaker": "Funcionaria",
+          "target": "Por supuesto, déjeme verlo. Todo está correcto, solo falta su firma abajo. ¿Necesita un volante de empadronamiento o un certificado oficial?",
+          "translation": "Звісно, дайте подивитися. Усе правильно, бракує лише Вашого підпису внизу. Вам потрібна інформаційна довідка чи офіційний сертифікат?",
+          "note": "Ключове розрізнення <code>volante</code> vs <code>certificado</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "De momento necesito que me entreguen un volante para el centro de salud, pero también necesito que me sellen esta copia para mi archivo.",
+          "translation": "Наразі мені потрібно, щоб мені видали довідку для поліклініки, але також мені потрібно, щоб мені поставили печатку на цю копію для мого архіву.",
+          "note": "Дві B1-конструкції <code>necesito que me + Subjuntivo</code> (<code>entreguen</code>, <code>sellen</code>)."
+        },
+        {
+          "speaker": "Funcionaria",
+          "target": "Sin problema. Ahora mismo se lo imprimo y le sello la copia. Si más adelante necesita un certificado con firma electrónica, puede pedirlo por internet.",
+          "translation": "Без проблем. Просто зараз я Вам її роздрукую й поставлю печатку на копії. Якщо пізніше знадобиться сертифікат із електронним підписом, можете замовити його онлайн.",
+          "note": "Зверніть увагу на <code>se lo imprimo</code> (<code>le</code> → <code>se</code> перед <code>lo</code>)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Muchísimas gracias por su ayuda. ¿Me recomienda que guarde algún otro documento de este trámite?",
+          "translation": "Щиро дякую за Вашу допомогу. Ви порадите мені зберегти ще якийсь документ із цієї процедури?",
+          "note": "Непряме прохання поради через <code>Subjuntivo</code>: <code>¿Me recomienda que guarde…?</code>"
+        },
+        {
+          "speaker": "Funcionaria",
+          "target": "Sí, conserve bien el volante y el justificante de registro. ¡Bienvenida al barrio y que tenga un buen día!",
+          "translation": "Так, добре збережіть довідку та квитанцію про реєстрацію. Ласкаво просимо до району і гарного Вам дня!",
+          "note": "Побажання на <code>usted</code> у <code>Subjuntivo</code>: <code>¡que tenga un buen día!</code>"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Мадридська культура спілкування в установах: «usted» із посмішкою",
+        "body": "Хоча в повсякденному житті іспанці швидко переходять на <code>tú</code>, на початку розмови з <code>funcionario</code> у мерії чи міністерстві вживання <code>usted</code> і фрази <code>Buenos días, ¿podría ayudarme?</code> одразу формують поважний тон і помітно прискорюють вирішення бюрократичних питань."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la cita previa",
+      "el ayuntamiento",
+      "el empadronamiento",
+      "el padrón municipal",
+      "el volante",
+      "el certificado",
+      "el formulario",
+      "la ventanilla",
+      "el trámite",
+      "el justificante",
+      "sellar un documento",
+      "rellenar el formulario"
+    ],
+    "gaps": [
+      {
+        "prompt": "Buenos días, necesito que me ___ este documento para el banco, por favor. (ustedes, sellar)",
+        "solution": "sellen",
+        "accepted": [
+          "sellen"
+        ],
+        "hint": "Різні підмети (<code>yo necesito que ustedes…</code>) → <code>Presente de Subjuntivo</code> від <code>sellar</code> (-ar → -en).",
+        "explanation": "Після <code>necesito que</code> зі зміною підмета ставимо <code>Subjuntivo</code>: <code>sellar → sellen</code>."
+      },
+      {
+        "prompt": "Para hacer el empadronamiento en el ___, primero hay que pedir cita previa por internet. (міська рада / мерія)",
+        "solution": "ayuntamiento",
+        "accepted": [
+          "ayuntamiento"
+        ],
+        "hint": "Іспанське слово на позначення міської ради / мерії.",
+        "explanation": "Реєстрацію за місцем проживання (<code>empadronamiento</code>) оформлюють у <code>ayuntamiento</code>."
+      },
+      {
+        "prompt": "Le pido que me ___ un volante de empadronamiento actualizado hoy mismo. (usted, entregar)",
+        "solution": "entregue",
+        "accepted": [
+          "entregue"
+        ],
+        "hint": "<code>Subjuntivo</code> (usted) від <code>entregar</code>: не забудьте орфографічну зміну <code>g → gu</code> перед <code>e</code>!",
+        "explanation": "Щоб зберегти звук <code>/ɡ/</code> перед <code>e</code>, пишемо <code>entregue</code>: <code>Le pido que me entregue…</code>"
+      },
+      {
+        "prompt": "Por favor, pase a la ___ número cinco con el pasaporte y la fotocopia del contrato. (віконце прийому)",
+        "solution": "ventanilla",
+        "accepted": [
+          "ventanilla"
+        ],
+        "hint": "Віконце обслуговування в держустанові.",
+        "explanation": "<code>La ventanilla</code> — стандартний термін для віконця прийому громадян."
+      },
+      {
+        "prompt": "Antes de entregar la solicitud, tengo que ___ este formulario con mis datos personales. (заповнити)",
+        "solution": "rellenar",
+        "accepted": [
+          "rellenar"
+        ],
+        "hint": "Підмет один (<code>tengo que…</code>), тому потрібен інфінітив «заповнити бланк».",
+        "explanation": "Анкету чи бланк в Іспанії заповнюють дієсловом <code>rellenar</code> (<code>rellenar el formulario</code>)."
+      },
+      {
+        "prompt": "Querría que la funcionaria me ___ si hace falta traer un certificado oficial o basta con un volante. (confirmar)",
+        "solution": "confirmara",
+        "accepted": [
+          "confirmara",
+          "confirme"
+        ],
+        "hint": "Після ввічливого <code>querría que</code> класично вживається <code>Imperfecto de Subjuntivo</code> (<code>-ara</code>) або розмовне <code>confirme</code>.",
+        "explanation": "<code>Querría que me confirmara…</code> — зразкова ввічлива формула рівня B1 для держустанов."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Мені потрібно, щоб мені поставили печатку на цей документ.",
+        "solution": "Necesito que me sellen este documento.",
+        "accepted": [
+          "Necesito que me sellen este documento.",
+          "Necesito que me selle este documento."
+        ],
+        "hint": "<code>Necesito que me</code> + <code>sellen</code> (<code>Subjuntivo</code> від <code>sellar</code>) + <code>este documento</code>.",
+        "explanation": "Коли ви звертаєтеся до установи загалом, природно використовувати 3-тю особу множини: <code>Necesito que me sellen este documento.</code>"
+      },
+      {
+        "prompt": "У мене є попередній запис у мерії, щоб оформити реєстрацію (empadronamiento).",
+        "solution": "Tengo cita previa en el ayuntamiento para hacer el empadronamiento.",
+        "accepted": [
+          "Tengo cita previa en el ayuntamiento para hacer el empadronamiento.",
+          "Tengo una cita previa en el ayuntamiento para hacer el empadronamiento.",
+          "Tengo cita previa en el ayuntamiento para el empadronamiento."
+        ],
+        "hint": "<code>Tengo cita previa en el ayuntamiento</code> + <code>para hacer el empadronamiento</code>.",
+        "explanation": "З <code>tener</code> словосполучення <code>cita previa</code> зазвичай уживається без артикля: <code>Tengo cita previa</code>."
+      },
+      {
+        "prompt": "Чи не могли б Ви перевірити цю анкету перед процедурою?",
+        "solution": "¿Podría revisar este formulario antes del trámite?",
+        "accepted": [
+          "¿Podría revisar este formulario antes del trámite?",
+          "¿Podría revisarme este formulario antes del trámite?"
+        ],
+        "hint": "Ввічливе <code>usted</code>: <code>¿Podría revisar…?</code> + <code>este formulario</code> + <code>antes del trámite</code>.",
+        "explanation": "Умовний спосіб <code>¿Podría…?</code> на <code>usted</code> — найуніверсальніша формула ввічливості в Іспанії."
+      },
+      {
+        "prompt": "Мені потрібно, щоб мені видали довідку про реєстрацію в муніципальному реєстрі.",
+        "solution": "Necesito que me entreguen un volante del padrón municipal.",
+        "accepted": [
+          "Necesito que me entreguen un volante del padrón municipal.",
+          "Necesito que me entreguen un volante de empadronamiento.",
+          "Necesito que me emitan un volante del padrón municipal."
+        ],
+        "hint": "<code>Necesito que me entreguen</code> + <code>un volante del padrón municipal</code>.",
+        "explanation": "Зверніть увагу на <code>entreguen</code> (<code>Subjuntivo</code> із орфографічним <code>gu</code>)."
+      },
+      {
+        "prompt": "Чи потрібно приносити ксерокопію паспорта у віконце?",
+        "solution": "¿Hace falta traer una fotocopia del pasaporte a la ventanilla?",
+        "accepted": [
+          "¿Hace falta traer una fotocopia del pasaporte a la ventanilla?",
+          "¿Es necesario traer una fotocopia del pasaporte a la ventanilla?"
+        ],
+        "hint": "<code>¿Hace falta traer…?</code> + <code>una fotocopia del pasaporte</code> + <code>a la ventanilla</code>.",
+        "explanation": "<code>Hacer falta + infinitivo</code> — жива й точна іспанська конструкція для вираження вимоги."
+      },
+      {
+        "prompt": "Збережіть підтвердження запису та офіційний сертифікат.",
+        "solution": "Guarde el justificante de la cita y el certificado oficial.",
+        "accepted": [
+          "Guarde el justificante de la cita y el certificado oficial.",
+          "Conserve el justificante de la cita y el certificado oficial."
+        ],
+        "hint": "Наказовий спосіб на <code>usted</code> від <code>guardar</code> = <code>guarde</code>.",
+        "explanation": "Ввічливий імператив на <code>usted</code> збігається з <code>Presente de Subjuntivo</code>: <code>guarde</code> / <code>conserve</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Граматика ввічливості та прохань (B1)",
+      "items": [
+        {
+          "term": "necesito + infinitivo",
+          "meaning": "один підмет: Necesito rellenar el formulario"
+        },
+        {
+          "term": "necesito que me + Subjuntivo",
+          "meaning": "різні підмети: Necesito que me sellen este documento"
+        },
+        {
+          "term": "le pido que + Subjuntivo (usted)",
+          "meaning": "офіційне прохання: Le pido que me entregue el volante"
+        },
+        {
+          "term": "¿podría + infinitivo?",
+          "meaning": "ввічливе прохання на віконці: ¿Podría indicarme…?"
+        },
+        {
+          "term": "sellar → selle(n) · entregar → entregue(n)",
+          "meaning": "дієслова -ar у Subjuntivo (-e / -en) та орфографія g → gu"
+        },
+        {
+          "term": "emitir → emita(n) · corregir → corrija(n)",
+          "meaning": "дієслова -ir у Subjuntivo (-a / -an) та орфографія g → j"
+        }
+      ]
+    },
+    {
+      "title": "Бюрократія Іспанії: ключова лексика",
+      "items": [
+        {
+          "term": "la cita previa · el justificante",
+          "meaning": "попередній запис · підтвердження запису/подачі"
+        },
+        {
+          "term": "el ayuntamiento · la ventanilla",
+          "meaning": "мерія · віконце прийому громадян"
+        },
+        {
+          "term": "el empadronamiento · el padrón municipal",
+          "meaning": "реєстрація за адресою · муніципальний реєстр"
+        },
+        {
+          "term": "el volante vs el certificado",
+          "meaning": "інформаційна довідка vs офіційний сертифікат із печаткою"
+        },
+        {
+          "term": "rellenar el formulario · la fotocopia",
+          "meaning": "заповнити анкету · ксерокопія"
+        },
+        {
+          "term": "el trámite · el/la funcionario/a",
+          "meaning": "процедура/оформлення · держслужбовець"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильне продовження речення: «Buenos días, necesito que me ___ este formulario hoy.»",
+      "options": [
+        "sellan",
+        "sellen",
+        "sellar",
+        "han sellado"
+      ],
+      "answer": 1,
+      "why": "У конструкції <code>necesito que + інший підмет</code> обов’язково вживається <code>Presente de Subjuntivo</code>: <code>sellar → sellen</code>."
+    },
+    {
+      "prompt": "У якому реченні правильно використано орфографію дієслова «entregar» у Subjuntivo?",
+      "options": [
+        "Le pido que me entrege el volante hoy.",
+        "Le pido que me entrega el volante hoy.",
+        "Le pido que me entregue el volante hoy.",
+        "Le pido que me entregar el volante hoy."
+      ],
+      "answer": 2,
+      "why": "Дієслова на <code>-gar</code> змінюють <code>g → gu</code> перед <code>e</code>, щоб зберегти твердий звук <code>/ɡ/</code>: <code>entregue</code>."
+    },
+    {
+      "prompt": "Чим в іспанській бюрократії відрізняється «volante» від «certificado de empadronamiento»?",
+      "options": [
+        "Volante — це інформаційна довідка, а certificado — офіційний документ із печаткою для суду чи РАЦСу.",
+        "Volante видають лише іноземцям, а certificado — лише громадянам Іспанії.",
+        "Volante платний, а certificado завжди безкоштовний.",
+        "Між ними немає жодної різниці, це повні синоніми."
+      ],
+      "answer": 0,
+      "why": "<code>Volante</code> підходить для швидких інформаційних потреб (поліклініка, школа), а <code>certificado</code> має повну юридичну силу для суду, РАЦСу й іноземних органів."
+    },
+    {
+      "prompt": "Оберіть варіант, де правильно розмежовано один підмет (інфінітив) і різні підмети (Subjuntivo):",
+      "options": [
+        "Necesito que rellene yo mismo el formulario.",
+        "Necesito rellenar el formulario antes de ir a la ventanilla.",
+        "Necesito sellar usted este justificante.",
+        "Necesito que usted rellenar el formulario."
+      ],
+      "answer": 1,
+      "why": "Коли підмет один (<code>yo necesito…</code>), після <code>necesitar</code> ставимо прямий інфінітив без <code>que</code>: <code>Necesito rellenar el formulario</code>."
+    },
+    {
+      "prompt": "Яке дієслово природно вживають в Іспанії зі словом «formulario» у значенні «заповнити анкету»?",
+      "options": [
+        "llenar el formulario",
+        "rellenar el formulario",
+        "cubrir el formulario",
+        "cerrar el formulario"
+      ],
+      "answer": 1,
+      "why": "В Іспанії для бланків та анкет стандартом є <code>rellenar</code>: <code>rellenar el formulario</code>."
+    },
+    {
+      "prompt": "Як максимально ввічливо звернутися до держслужбовця на «usted» біля віконця?",
+      "options": [
+        "Oye, dime dónde está la ventanilla del padrón.",
+        "Quiero que me das el certificado ahora.",
+        "Disculpe, ¿podría indicarme en qué ventanilla se tramita el empadronamiento?",
+        "¿Puedes darme el papel del ayuntamiento?"
+      ],
+      "answer": 2,
+      "why": "<code>Disculpe</code> (імператив на <code>usted</code>) + <code>¿podría indicarme…?</code> (умовний спосіб) — взірець ввічливої ділової іспанської рівня B1."
+    }
+  ],
+  "mission": {
+    "title": "Оформлюємо empadronamiento в мерії Мадрида",
+    "prompt": "<p>Уявіть, що ви щойно підписали договір оренди в Мадриді й пишете короткий офіційний запит до районної управи (<code>Ayuntamiento</code>) або готуєте сценарій візиту до віконця (8–10 речень):</p><ol><li><strong>Вітання та мета візиту:</strong> привітайтеся на <code>usted</code>, повідомте про свою <code>cita previa</code> та мету (<code>alta en el padrón municipal</code>).</li><li><strong>Перелік документів:</strong> перелічіть, що ви вже підготували (<code>formulario rellenado, pasaporte, original y fotocopia del contrato</code>).</li><li><strong>Два прохання з Subjuntivo:</strong> використайте щонайменше дві конструкції типу <code>Necesito que me…</code> / <code>Le pido que me…</code> / <code>Querría que me…</code> (наприклад, видати <code>volante</code> і поставити печатку <code>sellar el justificante</code>).</li><li><strong>Уточнювальне запитання та подяка:</strong> ввічливо запитайте через <code>¿Podría indicarme…?</code>, скільки часу триває <code>trámite</code>, і подякуйте.</li></ol>",
+    "criteria": [
+      "Послідовно дотримано ввічливого звертання на «usted» без випадкових переходів на «tú».",
+      "Правильно вжито щонайменше дві конструкції «necesito / pido / querría que + Subjuntivo» зі зміною підмета.",
+      "Активно використано не менше шести слів із бюрократичного словника уроку (cita previa, ayuntamiento, empadronamiento, padrón, volante, formulario, ventanilla, sellar, justificante).",
+      "Грамотно розмежовано інфінітив (один підмет) та Subjuntivo (різні підмети)."
+    ]
+  }
+}

@@ -1,18 +1,18 @@
 extern alias Importer;
 
-using LangLab.Content.Application.Import;
+using LangLab.Content.Application.Features.Curriculum.Import;
 using LangLab.Content.Infrastructure.Import;
 using DotNet.Testcontainers.Builders;
-using LangLab.Ai.Application.Retrieval;
-using LangLab.Ai.Domain.Constants;
-using LangLab.Ai.Domain.Entities;
-using LangLab.Ai.Infrastructure.Persistence;
+using LangLab.Knowledge.Application.Features.Retrieval;
+using LangLab.Knowledge.Domain.Constants;
+using LangLab.Knowledge.Domain.Entities;
+using LangLab.Knowledge.Infrastructure.Persistence;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Domain.Enums;
 using LangLab.Content.Infrastructure.Catalog;
 using Importer::LangLab.ContentImporter;
-using LangLab.Content.Application.Languages;
+using LangLab.Content.Application.Features.Curriculum.Languages;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Infrastructure.Languages;
 using LangLab.Content.Infrastructure.Persistence;
@@ -34,7 +34,7 @@ public sealed class ContentImportTransactionTests
     [Fact]
     public async Task Package_images_are_scoped_to_references_and_commit_with_the_course()
     {
-        await using var sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
+        await using var sql = TestContainers.CreateSqlServer();
         await sql.StartAsync();
         var options = new DbContextOptionsBuilder<ContentDbContext>().UseSqlServer(sql.GetConnectionString(),
             builder => builder.MigrationsHistoryTable(ContentSchema.MigrationsHistoryTable, ContentSchema.Name)).Options;
@@ -56,7 +56,7 @@ public sealed class ContentImportTransactionTests
             await File.WriteAllTextAsync(Path.Combine(images.FullName, "unrelated.png"), "unrelated");
 
             Task<ImportSummaryReport> Import(ContentDbContext context, bool preview = false) =>
-                new ContentImportEngine(new EfContentImportRepository(context, catalog),
+                new ContentImportEngine(new ContentImportRepository(context, catalog),
                     new TargetLanguageValidator(new LanguageRegistryReader(context, cache)), TimeProvider.System)
                     .RunAsync(new Package(false, "/images/cover.png"), directory.FullName, SpanishLanguageSeed.Code, preview);
 
@@ -92,7 +92,7 @@ public sealed class ContentImportTransactionTests
     [Fact]
     public async Task Reorder_rolls_back_after_first_save_and_rejects_a_stale_plan()
     {
-        await using var container = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
+        await using var container = TestContainers.CreateSqlServer();
         await container.StartAsync();
         var connection = container.GetConnectionString();
         ContentDbContext Open(params IInterceptor[] interceptors) => new(
@@ -106,7 +106,7 @@ public sealed class ContentImportTransactionTests
         var cache = provider.GetRequiredService<HybridCache>();
         var catalog = new CatalogCache(Options.Create(new CatalogCacheOptions()), cache, NullLogger<CatalogCache>.Instance);
         Task<ImportSummaryReport> Import(ContentDbContext db, bool swap = true) =>
-            new ContentImportEngine(new EfContentImportRepository(db, catalog),
+            new ContentImportEngine(new ContentImportRepository(db, catalog),
                 new TargetLanguageValidator(new LanguageRegistryReader(db, cache)), TimeProvider.System)
                 .RunAsync(new Package(swap), "", SpanishLanguageSeed.Code, dryRun: false);
 
@@ -137,9 +137,8 @@ public sealed class ContentImportTransactionTests
     [Fact]
     public async Task Committed_import_and_cms_changes_converge_after_a_crash_and_lost_vector_acknowledgement()
     {
-        await using var container = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
-        await using var redis = new ContainerBuilder("redis:7-alpine").WithPortBinding(6379, true)
-            .WithWaitStrategy(Wait.ForUnixContainer().UntilInternalTcpPortIsAvailable(6379)).Build();
+        await using var container = TestContainers.CreateSqlServer();
+        await using var redis = TestContainers.CreateRedis();
         await Task.WhenAll(container.StartAsync(), redis.StartAsync());
         var connection = container.GetConnectionString();
         var config = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
@@ -157,25 +156,25 @@ public sealed class ContentImportTransactionTests
             new DbContextOptionsBuilder<ContentDbContext>().UseSqlServer(connection,
                 s => s.MigrationsHistoryTable(ContentSchema.MigrationsHistoryTable, ContentSchema.Name))
                 .AddInterceptors(interceptors).Options);
-        AiDbContext Ai(params IInterceptor[] interceptors) => new(
-            new DbContextOptionsBuilder<AiDbContext>().UseSqlServer(connection,
-                s => s.MigrationsHistoryTable(AiSchema.MigrationsHistoryTable, AiSchema.Name))
+        KnowledgeDbContext Knowledge(params IInterceptor[] interceptors) => new(
+            new DbContextOptionsBuilder<KnowledgeDbContext>().UseSqlServer(connection,
+                s => s.MigrationsHistoryTable(KnowledgeSchema.MigrationsHistoryTable, KnowledgeSchema.Name))
                 .AddInterceptors(interceptors).Options);
         Task<ImportSummaryReport> Import(ContentDbContext db, bool preview = false) =>
-            new ContentImportEngine(new EfContentImportRepository(db, catalog),
+            new ContentImportEngine(new ContentImportRepository(db, catalog),
                 new TargetLanguageValidator(new LanguageRegistryReader(db, cache)), TimeProvider.System)
                 .RunAsync(new Package(false), "", SpanishLanguageSeed.Code, dryRun: preview, publishImported: true);
 
         await using var content = Content();
-        await using var ai = Ai();
+        await using var ai = Knowledge();
         await content.Database.MigrateAsync();
         await ai.Database.MigrateAsync();
         var source = new CatalogOperations(content);
         var vectors = new TestVectors();
         async Task<ReindexResult> Restart(params IInterceptor[] interceptors)
         {
-            await using var db = Ai(interceptors);
-            return await new KnowledgeReindexHandler(source, new EfKnowledgeRepository(db), new Clock()).HandleAsync(default);
+            await using var db = Knowledge(interceptors);
+            return await new KnowledgeReindexHandler(source, new KnowledgeRepository(db), new Clock()).HandleAsync(default);
         }
 
         Assert.Empty((await Import(content, preview: true)).Errors);
@@ -189,10 +188,10 @@ public sealed class ContentImportTransactionTests
         await Assert.ThrowsAsync<DbUpdateConcurrencyException>(() => Restart(new BeforeSave(async () =>
             Assert.Equal(2, (await Restart()).IndexedLessons))));
         Assert.Equal(2, (await Restart()).IndexedLessons);
-        var delivery = new KnowledgeVectorDelivery(new EfKnowledgeRepository(ai), vectors);
-        await using (var broken = Ai(new BeforeSave(() => throw new IOException("lost acknowledgement"))))
+        var delivery = new KnowledgeVectorDelivery(new KnowledgeRepository(ai), vectors);
+        await using (var broken = Knowledge(new BeforeSave(() => throw new IOException("lost acknowledgement"))))
             await Assert.ThrowsAsync<IOException>(() =>
-                new KnowledgeVectorDelivery(new EfKnowledgeRepository(broken), vectors).DeliverAsync(null, default));
+                new KnowledgeVectorDelivery(new KnowledgeRepository(broken), vectors).DeliverAsync(null, default));
         Assert.Equal(2, vectors.Ids.Count);
         Assert.Equal(2, await delivery.DeliverAsync(null, default));
         Assert.Equal(2, vectors.Ids.Count);
@@ -228,8 +227,8 @@ public sealed class ContentImportTransactionTests
         await content.SaveChangesAsync();
         Assert.Empty(await reader.FullTextAsync("Nuevotexto", "es", true, 5, default));
         Assert.Equal(2, (await Restart()).ArchivedLessons);
-        await using var retry = Ai();
-        await new KnowledgeVectorDelivery(new EfKnowledgeRepository(retry), vectors).DeliverAsync(null, default);
+        await using var retry = Knowledge();
+        await new KnowledgeVectorDelivery(new KnowledgeRepository(retry), vectors).DeliverAsync(null, default);
         Assert.Empty(vectors.Ids);
         Assert.False(await retry.KnowledgeChunks.AnyAsync(c => c.IsActive || !c.VectorSynced));
     }

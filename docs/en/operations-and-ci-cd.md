@@ -12,7 +12,7 @@ This document explains how **LangLab** is built, verified, containerized, and de
 |---|---|---|
 | **[`ci.yml`](../../.github/workflows/ci.yml)** | Manual `workflow_dispatch` | [Local CI](../../infrastructure/ci/README.md) runs the same .NET, Pulumi, Angular, Docker and browser checks. |
 | **[`cd.yml`](../../.github/workflows/cd.yml)** | Manual from `develop` for dev | Run `./deploy.ps1 dev` for preview. After review, `./deploy.ps1 dev -Apply` builds the image, stops dev, runs migrations, updates Pulumi, resumes the app and checks the API and SPA. Staging and production retain manual dispatch from `main` or `develop`. |
-| **[`a11y.yml`](../../.github/workflows/a11y.yml)** | Manual `workflow_dispatch` | Builds Angular into `wwwroot`, starts SQL Server 2022 + `LangLab.Migrator` + live `LangLab.Api`, polls `/health/ready`, and runs Playwright WCAG 2.1 AA `axe-core` audit across public & authenticated routes. |
+| **[`a11y.yml`](../../.github/workflows/a11y.yml)** | Manual `workflow_dispatch` | Builds Angular into `wwwroot`, starts SQL Server 2025 + `LangLab.Migrator` + live `LangLab.Api`, polls `/health/ready`, and runs Playwright WCAG 2.1 AA `axe-core` audit across public & authenticated routes. |
 
 ```mermaid
 flowchart LR

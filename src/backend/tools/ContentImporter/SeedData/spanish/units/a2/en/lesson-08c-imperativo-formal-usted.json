@@ -1,0 +1,779 @@
+{
+  "place": "Burgos, España",
+  "heroImage": "/images/cities/burgos.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Form the <strong>polite affirmative imperative</strong> (<code>usted / ustedes</code>) using the 'vowel-swap' rule from the <code>yo</code> Presente stem (<code>hablo → hable/hablen</code>, <code>como → coma/coman</code>, <code>tengo → tenga/tengan</code>, <code>salgo → salga</code>, <code>digo → diga</code>, <code>pongo → ponga</code>, <code>cojo → coja</code>).",
+    "Use the 5 core irregular formal imperative stems effortlessly (<code>ir → vaya/vayan</code>, <code>ser → sea/sean</code>, <code>saber → sepa/sepan</code>, <code>dar → dé/den</code>, <code>estar → esté/estén</code>).",
+    "Apply <code>-car / -gar / -zar</code> spelling protection before <code>-e</code> (<code>buscar → busque</code>, <code>llegar → llegue</code>, <code>empezar → empiece</code>) to preserve consonant sounds.",
+    "Attach object and reflexive pronouns to the end of affirmative <code>usted / ustedes</code> commands with accurate tildes (<code>dígame, siéntese, páselo, tráigame, cójala</code>) in hotels, offices, and museums."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Formal Imperative (usted / ustedes): The 'Vowel-Swap' Rule & 5 Irregulars",
+      "notes": [
+        "Whenever you give polite instructions to one person (<code>usted</code>) or a group (<code>ustedes</code>) in a hotel, museum, office, or on the street, Spanish uses one clean engine: the <strong>'vowel-swap' rule</strong> (built on the Present Subjunctive).",
+        "<strong>The 3-Step Formula:</strong><br>1) Take the <strong><code>yo</code> Presente</strong> form and drop the final <code>-o</code>: <code>hablo → habl-</code>, <code>como → com-</code>, <code>tengo → teng-</code>, <code>salgo → salg-</code>, <code>digo → dig-</code>, <code>pongo → pong-</code>, <code>cojo → coj-</code> (in <code>coger / recoger</code>, keep the <code>j</code>!).<br>2) Swap the theme vowel to the opposite team: <strong><code>-ar</code> verbs take <code>-e / -en</code></strong> (<code>hable / hablen</code>), while <strong><code>-er / -ir</code> verbs take <code>-a / -an</code></strong> (<code>coma / coman</code>, <code>escriba / escriban</code>)!<br>3) Every stem change from <code>yo</code> carries straight over: <code>cierro → cierre</code>, <code>vuelvo → vuelva</code>, <code>pido → pida</code>, <code>traigo → traiga</code>.",
+        "<strong>The 5 Core Irregulars</strong> (their <code>yo</code> Presente does not end in <code>-o</code>, so memorize these 5 stems): <code>ir → vaya / vayan</code>, <code>ser → sea / sean</code>, <code>saber → sepa / sepan</code>, <code>dar → dé (with tilde!) / den</code>, <code>estar → esté / estén</code>.",
+        "<strong>Spelling protection before <code>-e</code> (<code>-ar</code> verbs only):</strong> to protect pronunciation, adjust the consonant before <code>e</code>: <code>-car → -que/-quen</code> (<code>buscar → busque</code>), <code>-gar → -gue/-guen</code> (<code>llegar → llegue</code>, <code>entregar → entregue</code>), <code>-zar → -ce/-cen</code> (<code>empezar → empiece</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Infinitive (yo Presente)",
+            "usted (formal sg.)",
+            "ustedes (formal pl.)",
+            "Pattern",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "hablar (hablo)",
+              "hable",
+              "hablen",
+              "-ar → -e / -en",
+              "speak"
+            ],
+            [
+              "comer (como)",
+              "coma",
+              "coman",
+              "-er → -a / -an",
+              "eat"
+            ],
+            [
+              "tener (tengo)",
+              "tenga",
+              "tengan",
+              "from yo-go stem",
+              "have / take"
+            ],
+            [
+              "salir (salgo)",
+              "salga",
+              "salgan",
+              "from yo-go stem",
+              "leave / go out"
+            ],
+            [
+              "decir (digo)",
+              "diga",
+              "digan",
+              "from yo-go stem",
+              "say / tell"
+            ],
+            [
+              "poner (pongo)",
+              "ponga",
+              "pongan",
+              "from yo-go stem",
+              "put / place"
+            ],
+            [
+              "coger (cojo)",
+              "coja",
+              "cojan",
+              "g → j before a!",
+              "take / pick up"
+            ],
+            [
+              "traer (traigo)",
+              "traiga",
+              "traigan",
+              "from yo stem",
+              "bring"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        },
+        {
+          "headers": [
+            "5 Irregulars / -car,-gar,-zar",
+            "usted",
+            "ustedes",
+            "Example (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "ir",
+              "vaya",
+              "vayan",
+              "Vaya al mostrador de la derecha.",
+              "Go to the counter on the right."
+            ],
+            [
+              "ser",
+              "sea",
+              "sean",
+              "Sean puntuales, por favor.",
+              "Please be punctual."
+            ],
+            [
+              "saber",
+              "sepa",
+              "sepan",
+              "Sepa que el museo cierra a las ocho.",
+              "Please note that the museum closes at eight."
+            ],
+            [
+              "dar",
+              "dé (tilde!)",
+              "den",
+              "Dé su nombre en la taquilla.",
+              "Give your name at the ticket office."
+            ],
+            [
+              "estar",
+              "esté",
+              "estén",
+              "Esté tranquilo, todo está listo.",
+              "Rest assured, everything is ready."
+            ],
+            [
+              "buscar (-car → qu)",
+              "busque",
+              "busquen",
+              "Busque el número de su reserva.",
+              "Look up your booking number."
+            ],
+            [
+              "llegar (-gar → gu)",
+              "llegue",
+              "lleguen",
+              "Lleguen diez minutos antes.",
+              "Arrive ten minutes early."
+            ],
+            [
+              "empezar (-zar → c)",
+              "empiece",
+              "empiecen",
+              "Empiece por la primera página.",
+              "Start from the first page."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, pasen por esta puerta y enseñen sus entradas en la taquilla.",
+          "Good morning, come through this door and show your tickets at the box office.",
+          "",
+          "/ˈbwenoz ˈðias ˈpasen poɾ ˈesta ˈpweɾta i enˈseɲen sus enˈtɾaðas en la taˈkiʎa/"
+        ],
+        [
+          "Disculpe, señor, siga recto hasta la plaza y gire a la derecha para ver la catedral.",
+          "Excuse me, sir, go straight to the square and turn right to see the cathedral.",
+          "",
+          "/disˈkulpe seˈɲoɾ ˈsiɣa ˈrekto ˈasta la ˈplaθa i ˈxiɾe a la ðeˈɾetʃa ˈpaɾa ˈβeɾ la kateˈðɾal/"
+        ],
+        [
+          "Por favor, recoja su audioguía en el mostrador y empiece el recorrido por el claustro.",
+          "Please collect your audio guide at the desk and begin the tour in the cloister.",
+          "",
+          "/poɾ faˈβoɾ reˈkoxa su awðjoˈɣia en el mostɾaˈðoɾ i emˈpjeθe el rekoˈriðo poɾ el ˈklawstɾo/"
+        ],
+        [
+          "Tengan paciencia, busquen sus asientos y entreguen el formulario firmado.",
+          "Please be patient, find your seats, and hand in the signed form.",
+          "",
+          "/ˈteŋɡam paˈθjenθja ˈβusken sus aˈsjentos i enˈtɾeɣen el foɾmuˈlaɾjo fiɾˈmaðo/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Why Does 'dé' Have a Tilde While 'den' Does Not?",
+        "body": "One-syllable <code>dé</code> (<code>usted</code> of <code>dar</code>) wears a diacritical tilde to distinguish it from the preposition <code>de</code> ('of / from'). Plural <code>den</code> has no homonym to confuse it with, so it needs no tilde!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Burgos: polite usted and ustedes instructions on the street, at the cathedral, and in offices.",
+        "altText": "Spanish street scene illustrating formal usted and ustedes imperatives"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Attaching Pronouns to Affirmative usted / ustedes Commands (with Tildes!)",
+      "notes": [
+        "In affirmative formal imperatives, the exact same pronoun placement rule from Lesson 08b applies: <strong>ALL pronouns (<code>me, lo, la, los, las, se, nos</code>) attach to the END of the verb as one single word</strong>! For example: <code>diga + me → dígame</code> ('tell me / hello?'), <code>siente + se → siéntese</code> ('please have a seat'), <code>pase + lo → páselo</code> ('pass it / have a good time'), <code>traiga + me → tráigame</code> ('bring me').",
+        "<strong>The tilde rule:</strong> because almost all <code>usted / ustedes</code> commands already have 2+ syllables (<code>diga, siente, pase, traiga, coja, firmen</code>), attaching even ONE pronoun shifts stress to the 3rd syllable from the end—so <strong>you almost always add a tilde</strong>! Compare: <code>diga → dígame</code>, <code>coja → cójala</code>, <code>pongan → pónganse</code>, <code>sienten → siéntense</code>, <code>traiga → tráigame</code>.",
+        "The lone 1-pronoun exception without a tilde is monosyllabic <code>dé + me / lo → deme / delo</code> (2 syllables ending in a vowel, so the tilde drops!). Add two pronouns and the tilde comes right back: <code>dé + me + lo → démelo</code> ('give it to me!').",
+        "Spain's most useful polite customer-service formulas all use <code>usted</code>: <code>¿Dígame?</code> (answering the phone or 'How may I help you?'), <code>¡Siéntese, por favor!</code> ('Please sit down!'), <code>¡Páselo bien!</code> ('Have a wonderful time!'), and <code>Disculpe / Perdone</code> ('Excuse me')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Base Form (usted / ustedes)",
+            "+ 1 Pronoun",
+            "+ 2 Pronouns",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "diga (decir)",
+              "dígame",
+              "dígamelo",
+              "tell me / tell me it"
+            ],
+            [
+              "siente / sienten (sentarse)",
+              "siéntese / siéntense",
+              "—",
+              "please sit down (sg. / pl.)"
+            ],
+            [
+              "pase (pasar)",
+              "páselo (bien)",
+              "pásemelo",
+              "have a (good) time / pass it to me"
+            ],
+            [
+              "traiga (traer)",
+              "tráigame",
+              "tráigamelo",
+              "bring me / bring it to me"
+            ],
+            [
+              "coja (coger)",
+              "cójala / cójalo",
+              "—",
+              "take it / pick it up (f. / m.)"
+            ],
+            [
+              "dé (dar)",
+              "deme (no tilde!)",
+              "démelo (tilde!)",
+              "give me / give it to me"
+            ],
+            [
+              "ponga / pongan (ponerse)",
+              "póngase / pónganse",
+              "póngamelo",
+              "put on / make yourself comfortable / put it for me"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, siéntese aquí, rellene este formulario y fírmelo abajo, por favor.",
+          "Good morning, please have a seat here, fill out this form, and sign it at the bottom.",
+          "",
+          "/ˈbwenoz ˈðias ˈsjentese aˈki reˈʎene ˈeste foɾmuˈlaɾjo i ˈfiɾmelo aˈβaxo poɾ faˈβoɾ/"
+        ],
+        [
+          "¿Dígame? Sí, tráigame el pasaporte al mostrador y deme un minuto, por favor.",
+          "How can I help? Yes, bring me your passport to the counter and give me one minute, please.",
+          "",
+          "/ˈdiɣame ˈsi ˈtɾajɣame el pasaˈpoɾte al mostɾaˈðoɾ i ˈdeme um miˈnuto poɾ faˈβoɾ/"
+        ],
+        [
+          "Pónganse cómodos en la sala y pásenlo muy bien durante la visita a Burgos.",
+          "Make yourselves comfortable in the hall and have a wonderful time visiting Burgos.",
+          "",
+          "/ˈpoŋɡanse ˈkomoðos en la ˈsala i ˈpasenlo ˈmuj ˈβjen duˈɾante la βiˈsita a ˈβuɾɣos/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spanish Signs, Doors & Forms All Speak 'usted'!",
+        "body": "Public signs, ATMs, and official forms across Spain use formal <code>usted</code> imperatives: <code>Empuje</code> ('Push'), <code>Tire</code> ('Pull'), <code>Firme aquí</code> ('Sign here'), <code>Introduzca su tarjeta</code> ('Insert your card')."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Customer Service, Office & Museum Essentials",
+      "notes": [
+        "Learn 15 everyday verbs and nouns used constantly with formal <code>usted / ustedes</code> instructions in Burgos's hotels, offices, and museums.",
+        "Pay close attention to the spelling shifts in <code>buscar (-car → qu)</code>, <code>entregar (-gar → gu)</code>, <code>empezar (-zar → c)</code>, and <code>recoger (g → j)</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "Pronunciation (IPA)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "pasar",
+              "to come in, pass through; to hand over",
+              "verb (-ar)",
+              "/paˈsaɾ/",
+              "Pase, por favor, y páselo muy bien."
+            ],
+            [
+              "rellenar",
+              "to fill in / fill out (a form)",
+              "verb (-ar)",
+              "/reʎeˈnaɾ/",
+              "Rellene este formulario con sus datos."
+            ],
+            [
+              "firmar",
+              "to sign",
+              "verb (-ar)",
+              "/fiɾˈmaɾ/",
+              "Firme aquí abajo, donde pone la fecha."
+            ],
+            [
+              "enseñar",
+              "to show; to teach",
+              "verb (-ar)",
+              "/enseˈɲaɾ/",
+              "Enseñen sus entradas al entrar."
+            ],
+            [
+              "recoger (g → j)",
+              "to pick up, collect",
+              "verb (-er)",
+              "/rekoˈxeɾ/",
+              "Recoja su audioguía en el mostrador."
+            ],
+            [
+              "buscar (-car → qu)",
+              "to look for, search",
+              "verb (-ar)",
+              "/busˈkaɾ/",
+              "Busque el número de puerta en el billete."
+            ],
+            [
+              "entregar (-gar → gu)",
+              "to hand in, deliver",
+              "verb (-ar)",
+              "/entɾeˈɣaɾ/",
+              "Entregue el pasaporte en recepción."
+            ],
+            [
+              "empezar (-zar → c)",
+              "to begin, start",
+              "verb (-ar)",
+              "/empeˈθaɾ/",
+              "Empiece la visita por la capilla mayor."
+            ],
+            [
+              "girar",
+              "to turn (directions)",
+              "verb (-ar)",
+              "/xiˈɾaɾ/",
+              "Siga recto y gire a la izquierda."
+            ],
+            [
+              "la taquilla",
+              "ticket office, box office",
+              "noun (f.)",
+              "/taˈkiʎa/",
+              "Compre las entradas en la taquilla."
+            ],
+            [
+              "la audioguía",
+              "audio guide",
+              "noun (f.)",
+              "/awðjoˈɣia/",
+              "Cójala allí mismo; la audioguía es gratuita."
+            ],
+            [
+              "el mostrador",
+              "counter, reception desk",
+              "noun (m.)",
+              "/mostɾaˈðoɾ/",
+              "Vaya al mostrador de la derecha."
+            ],
+            [
+              "el formulario",
+              "form (paper / online)",
+              "noun (m.)",
+              "/foɾmuˈlaɾjo/",
+              "Fírmelo y entregue el formulario aquí."
+            ],
+            [
+              "la catedral",
+              "cathedral",
+              "noun (f.)",
+              "/kateˈðɾal/",
+              "La Catedral de Burgos es Patrimonio Mundial."
+            ],
+            [
+              "disculpe / perdone",
+              "excuse me, pardon me (usted)",
+              "phrase",
+              "/disˈkulpe/",
+              "Disculpe, ¿dónde está la oficina de turismo?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "When Do Spaniards Use 'usted / ustedes'?",
+        "body": "Even though everyday Spain shifts quickly to <code>tú</code>, formal <code>usted / ustedes</code> commands remain the gold standard of courtesy in hotels, banks, museums, public offices, and when addressing older strangers."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Checking In at Burgos Cathedral & Joining a Guided Tour",
+      "notes": [
+        "Andrii and his parents are visiting Burgos's famous Gothic cathedral. Notice how the receptionist and tour guide use polite <code>usted / ustedes</code> commands—featuring the vowel-swap rule, the 5 irregulars (<code>vaya, dé, esté</code>), <code>-car/-gar/-zar</code> shifts, and attached pronouns with tildes (<code>dígame, siéntense, cójala, tráigame, páselo</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Recepcionista",
+          "target": "Buenos días, ¡bienvenidos a la Catedral de Burgos! Pasen por aquí y siéntense un momento, por favor.",
+          "translation": "Good morning, welcome to Burgos Cathedral! Please come through here and have a seat for a moment.",
+          "note": "<code>Pasen</code> (<code>-ar → -en</code>) and reflexive <code>siéntense</code> with tilde."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Buenos días. Disculpe, tenemos reserva para la visita guiada de las once.",
+          "translation": "Good morning. Excuse me, we have a reservation for the eleven o'clock guided tour.",
+          "note": "Polite opener <code>Disculpe</code> (<code>usted</code>)."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Muy bien, dígame su apellido y busque el código en el móvil, por favor.",
+          "translation": "Very good, please tell me your last name and look up the code on your phone.",
+          "note": "<code>dígame</code> (<code>diga + me</code> with tilde) and <code>busque</code> (<code>c → qu</code>)."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Aquí está el código y nuestras entradas de la taquilla.",
+          "translation": "Here is the code and our tickets from the ticket office.",
+          "note": "<code>la taquilla</code> — ticket office."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Perfecto. Rellene este formulario rápido, fírmelo abajo y entréguelo en el mostrador de la derecha.",
+          "translation": "Perfect. Fill out this quick form, sign it at the bottom, and hand it in at the counter on the right.",
+          "note": "<code>rellene</code>, <code>fírmelo</code>, <code>entréguelo</code> (<code>g → gu</code> + tilde!)."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Perdone, ¿dónde recogemos la audioguía en español y ucraniano?",
+          "translation": "Excuse me, where do we pick up the audio guide in Spanish and Ukrainian?",
+          "note": "<code>Perdone</code> — formal synonym of <code>Disculpe</code>."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Vaya al mostrador de allí, dé su nombre, recoja la audioguía y cójala con los auriculares. Si necesitan un mapa, díganmelo y tráigame su entrada para sellarla.",
+          "translation": "Go over to that counter, give your name, collect the audio guide, and take it with the headphones. If you need a map, let me know and bring me your ticket so I can stamp it.",
+          "note": "Irregulars <code>vaya, dé</code> + <code>recoja, cójala</code> (<code>g → j</code>) + <code>díganmelo, tráigame</code>!"
+        },
+        {
+          "speaker": "Guía",
+          "target": "Señores, enseñen sus entradas en la puerta, empiecen el recorrido por la nave central y sigan recto; después giren a la izquierda hacia el claustro.",
+          "translation": "Ladies and gentlemen, show your tickets at the door, begin the tour in the central nave and go straight; then turn left toward the cloister.",
+          "note": "<code>enseñen, empiecen</code> (<code>z → c</code>), <code>sigan, giren</code>."
+        },
+        {
+          "speaker": "Guía",
+          "target": "Estén tranquilos, tenemos tiempo de sobra. ¡Pónganse cómodos los auriculares y pásenlo estupendamente en Burgos!",
+          "translation": "Rest assured, we have plenty of time. Adjust your headphones comfortably and have a wonderful time in Burgos!",
+          "note": "Irregular <code>estén</code> + attached pronouns <code>pónganse, pásenlo</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Burgos Cathedral — A Masterpiece of Spanish Gothic",
+        "body": "<code>La Catedral de Santa María de Burgos</code> (13th century) is the only Spanish cathedral designated a UNESCO World Heritage Site in its own right. Inside rests Spain's legendary medieval hero Rodrigo Díaz de Vivar — <em>El Cid Campeador</em>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "hable / hablen",
+      "coma / coman",
+      "tenga / tengan",
+      "salga / diga / ponga",
+      "coja / recoja",
+      "vaya / sea / sepa",
+      "dé / esté",
+      "busque / llegue / empiece",
+      "dígame",
+      "siéntese / siéntense",
+      "páselo bien",
+      "tráigame"
+    ],
+    "gaps": [
+      {
+        "prompt": "Buenos días, ___ este formulario y fírmelo abajo, por favor. (rellenar, usted)",
+        "solution": "rellene",
+        "accepted": [
+          "rellene"
+        ],
+        "hint": "Vowel-swap for an <code>-ar</code> verb in <code>usted</code>: <code>-ar → -e</code>.",
+        "explanation": "<code>rellenar → yo rellen(o) + e → rellene</code>."
+      },
+      {
+        "prompt": "Por favor, ___ al mostrador de la derecha para recoger su audioguía. (ir, usted)",
+        "solution": "vaya",
+        "accepted": [
+          "vaya"
+        ],
+        "hint": "One of the 5 core irregular verbs (<code>ir</code> for <code>usted</code>).",
+        "explanation": "The irregular <code>usted</code> command of <code>ir</code> is <code>vaya</code>."
+      },
+      {
+        "prompt": "Señores, ___ sus entradas en la taquilla y entren por la puerta norte. (enseñar, ustedes)",
+        "solution": "enseñen",
+        "accepted": [
+          "enseñen"
+        ],
+        "hint": "Plural <code>ustedes</code> for an <code>-ar</code> verb: swap to <code>-en</code>.",
+        "explanation": "<code>enseñar → enseñen</code> (<code>ustedes</code>)."
+      },
+      {
+        "prompt": "Disculpe, ___ el número de su reserva en el correo y empiece el recorrido ahora. (buscar, usted)",
+        "solution": "busque",
+        "accepted": [
+          "busque"
+        ],
+        "hint": "Spelling change <code>-car → -que</code> before <code>e</code>!",
+        "explanation": "To keep the hard <code>/k/</code> sound before <code>e</code>, <code>c</code> becomes <code>qu</code>: <code>busque</code>."
+      },
+      {
+        "prompt": "Por favor, ___ su nombre en el mostrador para recoger la audioguía. (dar, usted)",
+        "solution": "dé",
+        "accepted": [
+          "dé"
+        ],
+        "hint": "Irregular <code>usted</code> of <code>dar</code> — don't forget the diacritical tilde!",
+        "explanation": "<code>dar → dé</code> takes a tilde to distinguish it from the preposition <code>de</code>."
+      },
+      {
+        "prompt": "Señora, por favor, ___ aquí un momento; ahora le traigo el mapa de la catedral. (sentarse, usted)",
+        "solution": "siéntese",
+        "accepted": [
+          "siéntese"
+        ],
+        "hint": "<code>sentar (e→ie) → siente</code> + attached <code>se</code> + tilde on the 3rd syllable from the end!",
+        "explanation": "In affirmative <code>usted</code>, attach the pronoun with a tilde: <code>siéntese</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Excuse me, tell me, please, where the ticket office is. (usted: disculpar, decir + me)",
+        "solution": "Disculpe, dígame, por favor, dónde está la taquilla.",
+        "accepted": [
+          "Disculpe, dígame, por favor, dónde está la taquilla.",
+          "Perdone, dígame, por favor, dónde está la taquilla.",
+          "Disculpe, dígame dónde está la taquilla, por favor.",
+          "Perdone, dígame dónde está la taquilla, por favor."
+        ],
+        "hint": "<code>Disculpe</code> + <code>diga + me → dígame</code> (with tilde!).",
+        "explanation": "<code>decir → diga</code> + attached pronoun <code>me</code> → <code>dígame</code>."
+      },
+      {
+        "prompt": "Please sit down and fill out this form. (usted: sentarse, rellenar)",
+        "solution": "Por favor, siéntese y rellene este formulario.",
+        "accepted": [
+          "Por favor, siéntese y rellene este formulario.",
+          "Siéntese y rellene este formulario, por favor."
+        ],
+        "hint": "<code>siéntese</code> (with tilde) + <code>rellene</code> (<code>-ar → -e</code>).",
+        "explanation": "Attach the reflexive pronoun (<code>siéntese</code>) and swap <code>a → e</code> in <code>rellene</code>."
+      },
+      {
+        "prompt": "Bring me the bill, please! (usted: traer + me)",
+        "solution": "Tráigame la cuenta, por favor.",
+        "accepted": [
+          "Tráigame la cuenta, por favor.",
+          "¡Tráigame la cuenta, por favor!",
+          "Por favor, tráigame la cuenta."
+        ],
+        "hint": "<code>yo</code> stem <code>traigo → traiga</code> + <code>me</code> → <code>tráigame</code> (tilde on <code>á</code>!).",
+        "explanation": "<code>traer → traiga + me → tráigame</code>."
+      },
+      {
+        "prompt": "Go to the counter and pick up the audio guide. (usted: ir, recoger)",
+        "solution": "Vaya al mostrador y recoja la audioguía.",
+        "accepted": [
+          "Vaya al mostrador y recoja la audioguía.",
+          "Vaya al mostrador y coja la audioguía."
+        ],
+        "hint": "Irregular <code>ir → vaya</code> and <code>yo</code> stem <code>recojo → recoja</code> (with <code>j</code>!).",
+        "explanation": "<code>vaya</code> (irregular) + <code>recoja</code> (<code>g → j</code> before <code>a</code>)."
+      },
+      {
+        "prompt": "Turn right and start the tour at the cathedral. (usted: girar, empezar)",
+        "solution": "Gire a la derecha y empiece la visita en la catedral.",
+        "accepted": [
+          "Gire a la derecha y empiece la visita en la catedral.",
+          "Gire a la derecha y empiece la visita cerca de la catedral.",
+          "Gire a la derecha y empiece la excursión en la catedral."
+        ],
+        "hint": "<code>girar → gire</code>; <code>empezar</code> combines <code>e→ie</code> and <code>z→c</code>: <code>empiece</code>!",
+        "explanation": "<code>empezar</code> shifts both <code>e→ie</code> and <code>z→c</code> before <code>e</code>: <code>empiece</code>."
+      },
+      {
+        "prompt": "Hand in the form at the counter and have a great time! (ustedes: entregar, pasar + lo)",
+        "solution": "Entreguen el formulario en el mostrador y pásenlo bien.",
+        "accepted": [
+          "Entreguen el formulario en el mostrador y pásenlo bien.",
+          "Entreguen el formulario en el mostrador y ¡pásenlo bien!",
+          "¡Entreguen el formulario en el mostrador y pásenlo bien!"
+        ],
+        "hint": "<code>entregar (-gar → gu) → entreguen</code>; <code>pasar + lo → pásenlo</code> (tilde!).",
+        "explanation": "<code>g → gu</code> before <code>e</code> (<code>entreguen</code>) and attached <code>lo</code> with tilde (<code>pásenlo</code>)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Forming usted / ustedes & Irregulars",
+      "items": [
+        {
+          "term": "-ar → -e / -en",
+          "meaning": "hable / hablen · firme / firmen · pase / pasen"
+        },
+        {
+          "term": "-er / -ir → -a / -an",
+          "meaning": "coma / coman · escriba / escriban · viva / vivan"
+        },
+        {
+          "term": "from yo stem (tengo, salgo, digo, pongo, cojo)",
+          "meaning": "tenga · salga · diga · ponga · coja · traiga"
+        },
+        {
+          "term": "vaya · sea · sepa · dé · esté",
+          "meaning": "5 irregulars: ir · ser · saber · dar (tilde!) · estar"
+        },
+        {
+          "term": "-car → qu · -gar → gu · -zar → c",
+          "meaning": "busque · llegue / entregue · empiece"
+        },
+        {
+          "term": "Disculpe / Perdone",
+          "meaning": "Excuse me / Pardon me (formal usted)"
+        }
+      ]
+    },
+    {
+      "title": "Attaching Pronouns on usted / ustedes",
+      "items": [
+        {
+          "term": "dígame · díganme · dígamelo",
+          "meaning": "tell me / hello? (tilde on í!)"
+        },
+        {
+          "term": "siéntese · siéntense",
+          "meaning": "please sit down (sg. / pl., tilde on é!)"
+        },
+        {
+          "term": "tráigame · páselo bien",
+          "meaning": "bring me · have a great time"
+        },
+        {
+          "term": "cójala · fírmelo · entréguelo",
+          "meaning": "take it · sign it · hand it in"
+        },
+        {
+          "term": "deme (no tilde) vs. démelo (tilde!)",
+          "meaning": "give me (2 syllables) vs. give it to me (3 syllables)"
+        },
+        {
+          "term": "la taquilla · el mostrador · el formulario",
+          "meaning": "ticket office · counter · form"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Fill in the blanks (<code>usted</code>): 'Por favor, ___ su pasaporte y ___ aquí.' (enseñar / firmar)",
+      "options": [
+        "enseña / firma",
+        "enseñe / firme",
+        "enseñes / firmes",
+        "enseñad / firmad"
+      ],
+      "answer": 1,
+      "why": "In formal <code>usted</code>, <code>-ar</code> verbs swap their vowel to <code>-e</code>: <code>enseñe</code>, <code>firme</code>."
+    },
+    {
+      "prompt": "Choose the row where ALL three <code>usted</code> forms from 'yo-go' verbs (<code>tener, salir, poner</code>) are correct:",
+      "options": [
+        "tene / sale / pone",
+        "tenga / salga / ponga",
+        "tengas / salgas / pongas",
+        "tiene / sali / pono"
+      ],
+      "answer": 1,
+      "why": "The <code>yo</code> Presente stem (<code>teng-, salg-, pong-</code>) + vowel-swap <code>-er/-ir → -a</code> gives <code>tenga, salga, ponga</code>."
+    },
+    {
+      "prompt": "How do you correctly tell a client (<code>usted</code>) 'Look for, arrive, and start' (<code>buscar, llegar, empezar</code>)?",
+      "options": [
+        "busce / llege / empieze",
+        "busca / llega / empieza",
+        "busque / llegue / empiece",
+        "busquen / lleguen / empiecen"
+      ],
+      "answer": 2,
+      "why": "Before <code>-e</code>, apply <code>c→qu</code>, <code>g→gu</code>, <code>z→c</code>: <code>busque, llegue, empiece</code>."
+    },
+    {
+      "prompt": "Choose the row with the CORRECT <code>usted</code> forms of <code>ir, ser, dar</code>:",
+      "options": [
+        "va / es / da",
+        "vaya / sea / dé",
+        "vaye / see / de",
+        "ira / sera / dara"
+      ],
+      "answer": 1,
+      "why": "<code>ir → vaya</code>, <code>ser → sea</code>, <code>dar → dé</code> (with its diacritical tilde!)."
+    },
+    {
+      "prompt": "Which sentence has CORRECT pronoun placement and tilde for affirmative <code>usted</code> ('Bring me the audio guide' — <code>traer + me</code>)?",
+      "options": [
+        "Me traiga la audioguía.",
+        "Traigame la audioguía.",
+        "Tráigame la audioguía.",
+        "Tráeme la audioguía."
+      ],
+      "answer": 2,
+      "why": "In affirmative <code>usted</code>, attach the pronoun at the end with a tilde: <code>Tráigame</code> (<code>Tráeme</code> is informal <code>tú</code>)."
+    },
+    {
+      "prompt": "How do you politely tell a visitor (<code>usted</code>) 'Take it (the audio guide) at the counter' (<code>coger + la</code>)?",
+      "options": [
+        "Cogala en el mostrador.",
+        "La coja en el mostrador.",
+        "Cógala en el mostrador.",
+        "Cójala en el mostrador."
+      ],
+      "answer": 3,
+      "why": "The <code>yo</code> stem <code>cojo</code> uses <code>j</code> (<code>coja</code>), and attaching <code>la</code> requires a tilde on the 3rd syllable from the end: <code>Cójala</code>!"
+    }
+  ],
+  "mission": {
+    "title": "Polite Guide & Receptionist in Burgos (usted / ustedes)",
+    "prompt": "<p>Imagine working at the tourist desk beside Burgos Cathedral. Write a polite set of instructions (7–8 sentences) for a guest (<code>usted</code>) or a group of visitors (<code>ustedes</code>):</p><ol><li><strong>Check-in & paperwork (3–4 sentences):</strong> welcome the visitors and ask them to step in, sit down, fill out and sign a form, and hand it in at the counter (use at least 2 attached pronouns with tildes, e.g., <code>siéntese / siéntense, fírmelo, entréguelo, dígame</code>).</li><li><strong>Directions & tips (4 sentences):</strong> give polite directions using at least 2 <code>yo</code>-stem or core irregular verbs (<code>vaya, dé, tenga, salga, coja/recoja, esté</code>) and 1 <code>-car/-gar/-zar</code> verb (<code>busque, llegue, empiece, entregue</code>), ending with a warm wish (<code>¡Páselo / Pásenlo bien!</code>).</li></ol>",
+    "criteria": [
+      "Accurately applies the vowel-swap rule (-ar → -e/-en, -er/-ir → -a/-an) for usted or ustedes.",
+      "Correctly conjugates at least 2 yo-stem or 5-irregular forms (vaya, dé, sea, esté, tenga, diga, coja/recoja, traiga).",
+      "Applies -car/-gar/-zar spelling changes accurately (busque/busquen, llegue/lleguen, entregue/entreguen, empiece/empiecen).",
+      "Attaches at least 2 pronouns at the end of affirmative verbs with accurate tildes (dígame, siéntese, fírmelo, cójala, tráigame, páselo)."
+    ]
+  }
+}

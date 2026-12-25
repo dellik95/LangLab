@@ -1,8 +1,10 @@
 using LangLab.TestFixtures;
 using System.Text.Json;
 using LangLab.Billing.Application;
-using LangLab.Billing.Application.Payments;
-using LangLab.Billing.Application.Webhooks;
+using LangLab.Billing.Application.Features.Payments;
+using LangLab.Billing.Application.Features.Payments.ConfirmCancellation;
+using LangLab.Billing.Application.Features.Webhooks.HandlePaymentWebhook;
+using LangLab.Billing.Application.Features.Webhooks.ReconcileStripeEvent;
 using LangLab.Billing.Domain.Constants;
 using LangLab.Billing.Domain.Entities;
 using LangLab.Billing.Domain.Enums;
@@ -30,7 +32,7 @@ public sealed partial class BillingWebhookSqlTests : IClassFixture<BillingWebhoo
 {
     public sealed class Database : IAsyncLifetime
     {
-        private readonly MsSqlContainer sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
+        private readonly MsSqlContainer sql = TestContainers.CreateSqlServer();
 
         public BillingDbContext Open(SaveChangesInterceptor? interceptor = null, string? catalog = null)
         {
@@ -211,7 +213,7 @@ public sealed partial class BillingWebhookSqlTests : IClassFixture<BillingWebhoo
     private async Task<Outcome<WebhookHandleResultDto>> SendAsync(string id, string type, object data, BeforeFirstSave? beforeSave = null)
     {
         await using var db = database.Open(beforeSave);
-        var repo = new EfBillingRepository(db);
+        var repo = new BillingRepository(db);
         var dispatcher = new BillingPlanDispatcher(db, sync, clock, NullLogger<BillingPlanDispatcher>.Instance);
         var handler = new PaymentWebhookHandler(repo, StripeFixture.Gateway(), clock, new PaymentSettlement(repo, dispatcher, clock));
         var payload = JsonSerializer.Serialize(new { id, type, data = new { @object = data } });

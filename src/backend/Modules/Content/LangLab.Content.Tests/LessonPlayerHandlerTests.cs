@@ -1,10 +1,10 @@
-using LangLab.Content.Application.Progress;
+using LangLab.Content.Application.Features.Learning.Progress;
 using System.Reflection;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
-using LangLab.Content.Application.Catalog;
+using LangLab.Content.Application.Features.Curriculum.Catalog;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;

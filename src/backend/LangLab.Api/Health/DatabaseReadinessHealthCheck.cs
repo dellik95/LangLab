@@ -1,10 +1,9 @@
-using LangLab.Api.Constants;
-using LangLab.Identity.Infrastructure.Persistence;
+using LangLab.Identity.Contracts;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 namespace LangLab.Api.Health;
 
-public sealed class DatabaseReadinessHealthCheck(IdentityDbContext identityDbContext) : IHealthCheck
+public sealed class DatabaseReadinessHealthCheck(IIdentityOperations identityOperations) : IHealthCheck
 {
     public async Task<HealthCheckResult> CheckHealthAsync(
         HealthCheckContext context,
@@ -12,7 +11,7 @@ public sealed class DatabaseReadinessHealthCheck(IdentityDbContext identityDbCon
     {
         try
         {
-            var canConnect = await identityDbContext.Database.CanConnectAsync(cancellationToken);
+            var canConnect = await identityOperations.CanConnectAsync(cancellationToken);
             return canConnect
                 ? HealthCheckResult.Healthy("SQL Server is reachable.")
                 : HealthCheckResult.Unhealthy("SQL Server connection check returned false.");

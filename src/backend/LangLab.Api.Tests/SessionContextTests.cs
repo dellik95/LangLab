@@ -2,7 +2,6 @@ using LangLab.Api.Middleware;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Identity.Contracts;
-using LangLab.Identity.Contracts.Authorization;
 using Microsoft.AspNetCore.Http;
 using Xunit;
 

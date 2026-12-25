@@ -1,10 +1,10 @@
 using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using LangLab.Content.Application.Cms;
+using LangLab.Content.Application.Features.Curriculum.Cms;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;
-using LangLab.Content.Application.Import;
+using LangLab.Content.Application.Features.Curriculum.Import;
 
 namespace LangLab.ContentImporter;
 

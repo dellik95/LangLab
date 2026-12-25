@@ -82,8 +82,11 @@ import type { HandbookListeningData } from './handbook.models';
       @if (listen.questions.length > 0) {
         <div class="space-y-3">
           @for (q of listen.questions; track $index; let qIdx = $index) {
-            @let chosen = answers()[qIdx];
-            <div class="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3.5 space-y-2.5">
+            @let chosen = choiceFor(qIdx);
+            <div
+              [id]="'handbook-listening-' + (questionOffset() + qIdx)"
+              class="scroll-mt-24 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-canvas)] p-3.5 space-y-2.5"
+            >
               <p class="text-sm font-bold text-[var(--color-text-primary)]">
                 {{ qIdx + 1 }}. {{ q.prompt }}
               </p>
@@ -122,22 +125,34 @@ import type { HandbookListeningData } from './handbook.models';
 })
 export class HandbookListeningBlock extends HandbookPart {
   readonly data = input.required<HandbookListeningData>();
+  readonly questionOffset = input(0);
   readonly heading = input<string>('');
   readonly customIcon = input<UiIconName | null>(null);
 
   protected readonly showTranscript = signal(false);
-  protected readonly answers = signal<Readonly<Record<number, number>>>({});
 
   protected readonly score = computed(() => {
-    const map = this.answers();
+    const offset = this.questionOffset();
+    const map = this.state().listeningAnswers;
     let correct = 0;
     this.data().questions.forEach((q, idx) => {
-      if (map[idx] === q.answer) correct++;
+      if (map[String(offset + idx)] === q.answer) correct++;
     });
     return { correct };
   });
 
-  protected pick(qIdx: number, oIdx: number): void {
-    this.answers.update((prev) => ({ ...prev, [qIdx]: oIdx }));
+  protected choiceFor(localIdx: number): number | undefined {
+    return this.state().listeningAnswers[String(this.questionOffset() + localIdx)];
+  }
+
+  protected pick(localIdx: number, oIdx: number): void {
+    const globalIdx = this.questionOffset() + localIdx;
+    this.updateState(
+      (prev) => ({
+        ...prev,
+        listeningAnswers: { ...prev.listeningAnswers, [String(globalIdx)]: oIdx },
+      }),
+      `handbook-listening-${globalIdx}`,
+    );
   }
 }

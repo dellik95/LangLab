@@ -1,6 +1,6 @@
-using LangLab.Content.Application.Import;
+using LangLab.Content.Application.Features.Curriculum.Import;
 using LangLab.BuildingBlocks.Domain.Outcomes;
-using LangLab.Content.Application.Languages;
+using LangLab.Content.Application.Features.Curriculum.Languages;
 
 namespace LangLab.ContentImporter;
 

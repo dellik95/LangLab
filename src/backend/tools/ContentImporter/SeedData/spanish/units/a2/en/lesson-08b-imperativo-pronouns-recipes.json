@@ -1,0 +1,759 @@
+{
+  "place": "Logroño, España",
+  "heroImage": "/images/cities/logrono.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 60,
+  "objectives": [
+    "Attach object pronouns (direct <code>lo/la/los/las</code>, indirect <code>me/te/le/nos/os/les</code>) and reflexive pronouns (<code>te/os</code>) directly to the <strong>end</strong> of affirmative imperatives as ONE single word (<code>dime, hazlo, cómpralo, dámelo, siéntate</code>).",
+    "Apply the clean tilde rule to protect the verb's original stressed syllable whenever adding pronouns pushes stress to the 3rd or 4th syllable from the end (<code>compra → cómpralo</code>, <code>da → dámelo</code>, <code>sienta → siéntate</code>).",
+    "Drop the final <code>-d</code> before <code>os</code> in reflexive <code>vosotros</code> imperatives (<code>sentad + os → sentaos</code>, <code>levantad + os → levantaos</code>, <code>poned + os → poneos</code>), while remembering the ONLY exception in Spanish: <code>irse → ¡idos!</code>",
+    "Follow and narrate real Spanish recipes (tortilla, patatas a la riojana) and give warm everyday tips along Logroño's famous Calle Laurel."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Pronouns on Affirmative Imperatives, Tilde Rules & the '-d + os' Drop",
+      "notes": [
+        "With affirmative imperatives, object and reflexive pronouns (<code>me, te, lo, la, nos, os, los, las, se</code>) <mark>ALWAYS</mark> attach to the <strong>end of the verb as one single word</strong>! Never place them before an affirmative command: <code>¡Dime!</code> (never <code>*Me di</code>), <code>¡Hazlo!</code> (never <code>*Lo haz</code>), <code>¡Siéntate!</code> (never <code>*Te sienta</code>).",
+        "<strong>The stress-protection tilde rule:</strong> adding one or two pronouns never changes which syllable you stress when speaking—so Spanish adds a written tilde to keep that stress locked in place! <strong>One-syllable commands + 1 pronoun</strong> (<code>dime, hazlo, ponlo, dalo, ponte</code>) become two syllables ending in a vowel, so they take <strong>NO tilde</strong>. However, <strong>any 2+-syllable command + pronoun</strong> (<code>cómpralo, córtalas, pruébalo, siéntate, levántate</code>) OR <strong>any 1-syllable command + 2 pronouns</strong> (<code>dámelo, dímelo, pónmelo, házselo</code>) ALWAYS takes a tilde!",
+        "When <strong>two pronouns</strong> attach together, the order is always <strong>indirect (to whom) + direct (what)</strong>—and remember the classic <code>le / les + lo / la / los / las → se lo / se la / se los / se las</code> rule: <code>¡Dáselo!</code> ('Give it to him/her!'), <code>¡Explícaselo!</code> ('Explain it to them!').",
+        "<strong>The golden reflexive <code>vosotros</code> rule:</strong> when reflexive <code>os</code> attaches to a <code>vosotros</code> command ending in <code>-d</code>, the <code>-d</code> <mark>DROPS</mark>: <code>sentad + os → sentaos</code> ('sit down!'), <code>levantad + os → levantaos</code> ('get up!'), <code>poned + os → poneos</code> ('put on!'), <code>vestid + os → vestíos</code> (note the tilde on <code>í</code> for <code>-ir</code> verbs!). There is <strong>ONLY ONE exception</strong> in the entire Spanish language that keeps the <code>-d</code>: <code>irse → ¡Idos!</code> ('Go away / Head off!')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Base Imperative",
+            "+ 1 Pronoun",
+            "+ 2 Pronouns",
+            "Why Tilde / No Tilde?",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "di (1 syl.)",
+              "dime (no tilde)",
+              "dímelo (tilde!)",
+              "2 syl. ending in vowel vs. 3 syl.",
+              "tell me / tell me it"
+            ],
+            [
+              "haz (1 syl.)",
+              "hazlo (no tilde)",
+              "házmelo (tilde!)",
+              "2 syl. ending in vowel vs. 3 syl.",
+              "do it / do it for me"
+            ],
+            [
+              "da (1 syl.)",
+              "dame (no tilde)",
+              "dámelo (tilde!)",
+              "2 syl. ending in vowel vs. 3 syl.",
+              "give me / give it to me"
+            ],
+            [
+              "compra (2 syl.)",
+              "cómpralo (tilde!)",
+              "cómpramelo (tilde!)",
+              "stress on 3rd / 4th from end",
+              "buy it / buy it for me"
+            ],
+            [
+              "corta (2 syl.)",
+              "córtalas (tilde!)",
+              "—",
+              "stress on 3rd from end",
+              "chop them (e.g. potatoes)"
+            ],
+            [
+              "sienta (2 syl.)",
+              "siéntate (tilde!)",
+              "—",
+              "stress on 3rd from end",
+              "sit down!"
+            ],
+            [
+              "levanta (3 syl.)",
+              "levántate (tilde!)",
+              "—",
+              "stress on 3rd from end",
+              "get up!"
+            ],
+            [
+              "pon (1 syl.)",
+              "ponte (no tilde)",
+              "póntelo (tilde!)",
+              "ponte = 2 syl.; póntelo = 3 syl.",
+              "put on / put it on"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        },
+        {
+          "headers": [
+            "Reflexive Verb",
+            "tú (+ te)",
+            "vosotros (-d drops + os!)",
+            "Example (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "sentarse",
+              "siéntate",
+              "sentaos",
+              "¡Sentaos aquí, junto a la barra!",
+              "Sit down here by the bar!"
+            ],
+            [
+              "levantarse",
+              "levántate",
+              "levantaos",
+              "¡Levantaos pronto mañana!",
+              "Get up early tomorrow!"
+            ],
+            [
+              "ponerse",
+              "ponte",
+              "poneos",
+              "¡Poneos el delantal para cocinar!",
+              "Put on your aprons to cook!"
+            ],
+            [
+              "lavarse",
+              "lávate",
+              "lavaos",
+              "Lavaos las manos antes de comer.",
+              "Wash your hands before eating."
+            ],
+            [
+              "vestirse (-ir)",
+              "vístete",
+              "vestíos (tilde!)",
+              "¡Vestíos rápido, que llegamos tarde!",
+              "Get dressed fast, we're running late!"
+            ],
+            [
+              "irse (EXCEPTION!)",
+              "vete",
+              "idos (keeps -d!)",
+              "¡Idos ya o perderéis el autobús!",
+              "Head off now or you'll miss the bus!"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Pela las patatas, córtalas en rodajas finas y fríelas lentamente en aceite de oliva.",
+          "Peel the potatoes, slice them thinly, and fry them slowly in olive oil.",
+          "",
+          "/ˈpela las paˈtatas ˈkoɾtalas en roˈðaxas ˈfinas i ˈfɾielas lentaˈmente en aˈθejte ðe oˈliβa/"
+        ],
+        [
+          "¿Has traído la receta de tu abuela? ¡Dámela ahora mismo, por favor!",
+          "Did you bring your grandmother's recipe? Give it to me right now, please!",
+          "",
+          "/ˈas tɾaˈiðo la reˈθeta ðe tu aˈβwela ˈdamela aˈoɾa ˈmizmo poɾ faˈβoɾ/"
+        ],
+        [
+          "¡Chicos, lavaos las manos, sentaos en la mesa y servíos un poco de vino de Rioja!",
+          "Guys, wash your hands, sit down at the table, and pour yourselves some Rioja wine!",
+          "",
+          "/ˈtʃikos laˈβaos laz ˈmanos senˈtaos en la ˈmesa i seɾˈβios um ˈpoko ðe ˈβino ðe ˈrjoxa/"
+        ],
+        [
+          "Si hace frío en Logroño, ponte el abrigo y llévate una bufanda.",
+          "If it's cold in Logroño, put on your coat and take a scarf with you.",
+          "",
+          "/si ˈaθe ˈfɾio en loˈɣɾoɲo ˈponte el aˈβɾiɣo i ˈʎeβate ˈuna βuˈfanda/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Heads Up: '-d' Drops ONLY Before 'os'!",
+        "body": "Before direct or non-reflexive pronouns like <code>lo / la / los / las</code> and <code>me / nos</code>, the <code>vosotros</code> <code>-d</code> STAYS right where it is: <code>¡Compradlo!</code> ('Buy it!'), <code>¡Probadla!</code> ('Taste it!'), <code>¡Decidme!</code> ('Tell me!'). Drop <code>-d</code> ONLY before <code>os</code> (<code>sentaos, levantaos, lavaos, poneos</code>—sole exception <code>idos</code>!)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-paella-kitchen.webp",
+        "caption": "Kitchen in Logroño: recipes and tips using imperatives with attached pronouns.",
+        "altText": "Cooking an authentic Spanish dish in the kitchen"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "The Language of Spanish Recipes & Warm Everyday Tips",
+      "notes": [
+        "Imagine a Spanish recipe without attached pronouns: <em>'Peel the potatoes, chop the potatoes, salt the potatoes, fry the potatoes…'</em>—it sounds robotic! That is why real Spanish cookbooks and cooking reels rely on sleek imperative + pronoun chains: <code>Pela las patatas, córtalas, sálalas y fríelas</code>.",
+        "Keep gender and number crystal clear for your ingredients: <code>la cebolla → pícala</code> (f. sg.), <code>los huevos → bátelos</code> (m. pl.), <code>el chorizo → añádelo</code> (m. sg.), <code>las patatas → cuécelas</code> (f. pl.).",
+        "For warm everyday encouragement in Spain, reflexive imperatives are everywhere: <code>¡Cuídate! / ¡Cuidaos!</code> ('Take care!'), <code>¡Diviértete! / ¡Divertíos!</code> ('Have fun!'), <code>¡Relájate! / ¡Relajaos!</code> ('Relax!'), and <code>¡Ponte cómodo / cómoda!</code> ('Make yourself comfortable!').",
+        "Double-check the tilde on <code>-ir</code> reflexive <code>vosotros</code> commands: <code>vestíos, divertíos, sentíos, dormíos</code>—the tilde on <code>í</code> is mandatory because a stressed weak vowel <code>i</code> stands next to a strong vowel <code>o</code> (hiatus)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Recipe Step / Friendly Tip",
+            "With Full Noun",
+            "With Pronoun (tú)",
+            "With Pronoun (vosotros)"
+          ],
+          "rows": [
+            [
+              "Dice the onion",
+              "Pica la cebolla.",
+              "Pícala fina.",
+              "Picadla fina."
+            ],
+            [
+              "Beat the eggs",
+              "Bate los huevos.",
+              "Bátelos bien.",
+              "Batidlos bien."
+            ],
+            [
+              "Add the chorizo",
+              "Añade el chorizo.",
+              "Añádelo al final.",
+              "Añadidlo al final."
+            ],
+            [
+              "Flip the omelette",
+              "Da la vuelta a la tortilla.",
+              "Dale la vuelta.",
+              "Dadle la vuelta."
+            ],
+            [
+              "Serve it hot",
+              "Sirve el plato caliente.",
+              "Sírvelo caliente.",
+              "Servidlo caliente."
+            ],
+            [
+              "Take care / have fun",
+              "— (reflexive)",
+              "¡Cuídate! / ¡Diviértete!",
+              "¡Cuidaos! / ¡Divertíos!"
+            ]
+          ],
+          "readingColumns": [
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Bate cuatro huevos en un bol, échales una pizca de sal y mézclalos con las patatas.",
+          "Beat four eggs in a bowl, add a pinch of salt to them, and mix them with the potatoes.",
+          "",
+          "/ˈbate ˈkwatɾo ˈweβos en um ˈbol ˈetʃales ˈuna ˈpiθka ðe ˈsal i ˈmeθklalos kon las paˈtatas/"
+        ],
+        [
+          "¡Buen viaje a La Rioja, chicos! ¡Divertíos mucho, cuidaos y mandadnos fotos!",
+          "Have a great trip to La Rioja, guys! Have tons of fun, take care, and send us photos!",
+          "",
+          "/ˈbwem ˈbjaxe a la ˈrjoxa ˈtʃikos diβeɾˈtios ˈmutʃo kwiˈðaos i manˈdaznos ˈfotos/"
+        ],
+        [
+          "Si te gusta este pincho de champiñones, pídelo también con una copa de crianza.",
+          "If you like this mushroom pincho, order it with a glass of crianza red wine too.",
+          "",
+          "/si te ˈɣusta ˈeste ˈpintʃo ðe tʃampiˈɲones ˈpiðelo tamˈbjen kon ˈuna ˈkopa ðe kɾiˈanθa/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Check Your Tilde: 'dame' vs. 'dámelo'",
+        "body": "A classic spelling slip is writing <code>*dáme</code> or <code>*díme</code>. Stop! Two-syllable words ending in a vowel (<code>dame, dime, hazlo, ponlo, vete</code>) NEVER take a tilde! The tilde appears only when stress falls on the 3rd (or 4th) syllable from the end: <code>dámelo, dímelo, házmelo, póntelo, cómpralo</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Culinary & Everyday Words for Recipes & Logroño",
+      "notes": [
+        "Learn 15 tasty kitchen verbs and essentials for reading authentic Spanish recipes and enjoying a tapas crawl in Logroño.",
+        "Watch out for <code>la sartén</code> ('frying pan')—in Spain it is <strong>feminine</strong>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "Pronunciation (IPA)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "pelar",
+              "to peel",
+              "verb (-ar)",
+              "/peˈlaɾ/",
+              "Pela las patatas y lávalas bien."
+            ],
+            [
+              "picar",
+              "to mince, finely chop",
+              "verb (-ar)",
+              "/piˈkaɾ/",
+              "Pica la cebolla muy fina."
+            ],
+            [
+              "batir",
+              "to beat, whisk (eggs)",
+              "verb (-ir)",
+              "/baˈtiɾ/",
+              "Bate los huevos en un bol grande."
+            ],
+            [
+              "freír (e → i)",
+              "to fry",
+              "verb (-ir)",
+              "/fɾeˈiɾ/",
+              "Fríelas a fuego medio cinco minutos."
+            ],
+            [
+              "cocer (o → ue)",
+              "to boil, simmer, stew",
+              "verb (-er)",
+              "/koˈθeɾ/",
+              "Cuece las patatas con el chorizo."
+            ],
+            [
+              "dar la vuelta",
+              "to flip over",
+              "phrase",
+              "/ˈdaɾ la ˈβwelta/",
+              "Dale la vuelta a la tortilla con un plato."
+            ],
+            [
+              "la sartén",
+              "frying pan",
+              "noun (f.)",
+              "/saɾˈten/",
+              "Calienta el aceite en la sartén."
+            ],
+            [
+              "el delantal",
+              "apron",
+              "noun (m.)",
+              "/delanˈtal/",
+              "¡Poneos el delantal antes de empezar!"
+            ],
+            [
+              "la rodaja",
+              "slice, round",
+              "noun (f.)",
+              "/roˈðaxa/",
+              "Córtalas en rodajas finas."
+            ],
+            [
+              "la pizca (de sal)",
+              "pinch (of salt)",
+              "noun (f.)",
+              "/ˈpiθka/",
+              "Añádele una pizca de pimentón."
+            ],
+            [
+              "el pimentón",
+              "Spanish paprika",
+              "noun (m.)",
+              "/pimenˈton/",
+              "El pimentón da sabor a las patatas a la riojana."
+            ],
+            [
+              "el chorizo",
+              "chorizo sausage",
+              "noun (m.)",
+              "/tʃoˈɾiθo/",
+              "Corta el chorizo y añádelo a la cazuela."
+            ],
+            [
+              "cuidarse",
+              "to take care of oneself",
+              "reflex. verb",
+              "/kwiˈðaɾse/",
+              "¡Cuídate mucho y escríbenos pronto!"
+            ],
+            [
+              "divertirse (e → ie)",
+              "to have fun, enjoy oneself",
+              "reflex. verb",
+              "/diβeɾˈtiɾse/",
+              "¡Divertíos en la Calle Laurel!"
+            ],
+            [
+              "ponerse cómodo / a",
+              "to make oneself comfortable",
+              "phrase",
+              "/poˈneɾse ˈkomoðo/",
+              "¡Poneos cómodos en el salón!"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Spain's Eternal Debate: '¿Tortilla con cebolla o sin cebolla?'",
+        "body": "No culinary debate divides Spain more passionately than whether <code>tortilla de patatas</code> belongs <code>con cebolla</code> ('concebollistas') or <code>sin cebolla</code> ('sincebollistas'). In Logroño, as anywhere in Spain, the wisest solution is to order a slice of both!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Cooking 'Patatas a la riojana' & Heading to Calle Laurel in Logroño",
+      "notes": [
+        "Daryna and her friends are visiting home-cook Álvaro in Logroño (La Rioja) to learn the region's signature comfort dish—<em>patatas a la riojana</em> (potato stew with chorizo and paprika). Watch attached pronouns, tildes, and reflexive <code>vosotros</code> forms (<code>lavaos, poneos, sentaos, servíos, divertíos</code>) plus the lone exception <code>idos</code>!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Álvaro",
+          "target": "¡Bienvenidos a Logroño, chicos! Quitaos los abrigos, lavaos las manos y poneos estos delantales.",
+          "translation": "Welcome to Logroño, guys! Take off your coats, wash your hands, and put on these aprons.",
+          "note": "Three reflexive <code>vosotros</code> forms dropping <code>-d</code>: <code>quitaos, lavaos, poneos</code>!"
+        },
+        {
+          "speaker": "Daryna",
+          "target": "¡Qué ilusión aprender a cocinar patatas a la riojana! Dime, ¿qué hacemos con las patatas y el chorizo?",
+          "translation": "How exciting to learn how to cook patatas a la riojana! Tell me, what do we do with the potatoes and chorizo?",
+          "note": "<code>dime</code> — 2 syllables, no tilde."
+        },
+        {
+          "speaker": "Álvaro",
+          "target": "Pela las patatas, córtalas en trozos medianos y pica bien la cebolla; pícala muy fina. Y el chorizo, córtalo en rodajas.",
+          "translation": "Peel the potatoes, cut them into medium chunks, and chop the onion well; mince it really finely. And the chorizo, slice it into rounds.",
+          "note": "Tilde on the 3rd syllable from the end: <code>córtalas, pícala, córtalo</code>."
+        },
+        {
+          "speaker": "Daryna",
+          "target": "¡Hecho! ¿Y ahora las frío en la sartén o las cuezo directamente en la cazuela con el pimentón?",
+          "translation": "Done! And now do I fry them in the frying pan or simmer them straight in the pot with the paprika?",
+          "note": "Kitchen verbs <code>freír</code> and <code>cocer</code> + feminine <code>la sartén</code>."
+        },
+        {
+          "speaker": "Álvaro",
+          "target": "Primero fríelas dos minutos en la sartén con el chorizo, añade el pimentón rápido, remuévelo para que no se queme y cuécelas a fuego lento. Luego pásame la cucharita, ¡dámela!",
+          "translation": "First fry them for two minutes in the pan with the chorizo, add the paprika quickly, stir it so it doesn't burn, and simmer them over low heat. Then pass me the little spoon—hand it to me!",
+          "note": "Attached pronouns with tildes: <code>fríelas, remuévelo, cuécelas, pásame, dámela</code>!"
+        },
+        {
+          "speaker": "Daryna",
+          "target": "Tómala. Oye, ¡qué aroma! ¿Cuándo probamos el caldo?",
+          "translation": "Here you go. Wow, what an aroma! When do we taste the broth?",
+          "note": "<code>Tómala</code> (<code>toma + la</code>, tilde!)."
+        },
+        {
+          "speaker": "Álvaro",
+          "target": "Pruébalo ahora mismo y dímelo con sinceridad: ¿le falta una pizca de sal?",
+          "translation": "Taste it right now and tell me honestly: does it need a pinch of salt?",
+          "note": "<code>Pruébalo</code> and double-pronoun <code>dímelo</code> (both with tildes)."
+        },
+        {
+          "speaker": "Daryna",
+          "target": "¡Está espectacular, no le falta nada! Mientras tanto preparo también una tortilla: bato los huevos y le doy la vuelta en la sartén grande.",
+          "translation": "It's spectacular, it doesn't need a thing! Meanwhile I'll also make a tortilla: I'll beat the eggs and flip it in the big frying pan.",
+          "note": "<code>batir</code> + <code>dar la vuelta</code> + <code>la sartén</code>."
+        },
+        {
+          "speaker": "Álvaro",
+          "target": "¡Genial, bátelos bien y dale la vuelta con este plato! Chicos, sentaos todos, poneos cómodos y servíos un buen plato. Esta noche, idos de paseo por la Calle Laurel, divertíos muchísimo y ¡cuidaos mucho!",
+          "translation": "Awesome, beat them well and flip it with this plate! Guys, sit down everyone, get comfortable, and help yourselves to a hearty plate. Tonight, head out for a stroll down Calle Laurel, have an amazing time, and take good care!",
+          "note": "<code>bátelos, dale la vuelta</code> + <code>sentaos, poneos, servíos, cuidaos</code> (<code>-d</code> drops), sole exception <code>idos</code>, and <code>divertíos</code>!"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Logroño & the Legendary 'Calle Laurel'",
+        "body": "Logroño is the capital of Spain's famed La Rioja wine region. Its beating heart is pedestrian <code>Calle Laurel</code>, where over 60 tiny bars each specialize in one signature <code>pincho</code> (like sizzling garlic mushrooms, <code>champis</code>) served alongside a glass of Rioja red."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "dime / dímelo",
+      "hazlo / házmelo",
+      "cómpralo",
+      "dámelo / dáselo",
+      "córtalas",
+      "pruébalo",
+      "siéntate / sentaos",
+      "levántate / levantaos",
+      "ponte / poneos",
+      "lavaos",
+      "divertíos",
+      "idos"
+    ],
+    "gaps": [
+      {
+        "prompt": "Estas patatas están peladas; ahora ___ en rodajas finas antes de freírlas en la sartén. (cortar + las, tú)",
+        "solution": "córtalas",
+        "accepted": [
+          "córtalas"
+        ],
+        "hint": "Attach <code>las</code> to <code>corta</code> and add a tilde on stressed <code>ó</code>.",
+        "explanation": "<code>corta + las → córtalas</code>: the tilde preserves the original stress on the first syllable."
+      },
+      {
+        "prompt": "Necesito el delantal para picar la cebolla: ___, por favor. (dar + me + lo, tú)",
+        "solution": "dámelo",
+        "accepted": [
+          "dámelo"
+        ],
+        "hint": "Two pronouns (indirect + direct): <code>da + me + lo</code> — 3 syllables, needs a tilde!",
+        "explanation": "Pronoun order is <code>me + lo</code>, and 3rd-from-end stress requires a tilde: <code>dámelo</code>."
+      },
+      {
+        "prompt": "¡Chicos, ___ aquí cerca de la mesa mientras cuezo las patatas con chorizo! (sentarse, vosotros)",
+        "solution": "sentaos",
+        "accepted": [
+          "sentaos"
+        ],
+        "hint": "Reflexive <code>vosotros</code>: <code>sentad + os</code> — drop the <code>-d</code>!",
+        "explanation": "Before <code>os</code>, final <code>-d</code> drops: <code>sentad + os → sentaos</code>."
+      },
+      {
+        "prompt": "Hace mucho viento fuera: ___ el abrigo antes de salir. (ponerse, tú)",
+        "solution": "ponte",
+        "accepted": [
+          "ponte"
+        ],
+        "hint": "Short irregular <code>pon</code> + <code>te</code> = 2 syllables ending in a vowel (no tilde!).",
+        "explanation": "<code>pon + te → ponte</code> (a 2-syllable word ending in a vowel needs no tilde)."
+      },
+      {
+        "prompt": "Amigos, ya es tardísimo: ¡___ ahora mismo o perderéis el último tren! (irse, vosotros)",
+        "solution": "idos",
+        "accepted": [
+          "idos"
+        ],
+        "hint": "Remember the ONLY verb in Spanish that KEEPS <code>-d</code> before <code>os</code>!",
+        "explanation": "<code>irse</code> is the sole exception that keeps <code>-d</code> in <code>vosotros</code>: <code>id + os → idos</code>!"
+      },
+      {
+        "prompt": "¡Buen fin de semana en Logroño, chicos! ¡___ mucho y cuidaos! (divertirse, vosotros)",
+        "solution": "Divertíos",
+        "accepted": [
+          "Divertíos",
+          "divertíos"
+        ],
+        "hint": "Drop <code>-d</code> from <code>divertid</code> before <code>os</code> and put a tilde on <code>í</code>!",
+        "explanation": "<code>-ir</code> reflexive verbs in <code>vosotros + os</code> drop <code>-d</code> and add a tilde on <code>í</code>: <code>divertíos</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Tell it to me now, please! (tú: decir + me + lo)",
+        "solution": "¡Dímelo ahora, por favor!",
+        "accepted": [
+          "¡Dímelo ahora, por favor!",
+          "Dímelo ahora, por favor."
+        ],
+        "hint": "<code>di + me + lo</code> needs a tilde on <code>í</code>: <code>dímelo</code>.",
+        "explanation": "With two pronouns, <code>di</code> becomes 3 syllables and requires a tilde: <code>Dímelo</code>."
+      },
+      {
+        "prompt": "Sit down, make yourself comfortable, and take care! (tú)",
+        "solution": "¡Siéntate, ponte cómodo y cuídate!",
+        "accepted": [
+          "¡Siéntate, ponte cómodo y cuídate!",
+          "Siéntate, ponte cómodo y cuídate.",
+          "¡Siéntate, ponte cómoda y cuídate!",
+          "Siéntate, ponte cómoda y cuídate."
+        ],
+        "hint": "<code>siéntate</code> and <code>cuídate</code> (with tildes!) plus <code>ponte</code> (2 syllables — no tilde!).",
+        "explanation": "Great tilde contrast: 3-syllable <code>siéntate, cuídate</code> vs. 2-syllable <code>ponte</code>."
+      },
+      {
+        "prompt": "Guys, wash your hands and sit down at the table! (vosotros)",
+        "solution": "¡Chicos, lavaos las manos y sentaos a la mesa!",
+        "accepted": [
+          "¡Chicos, lavaos las manos y sentaos a la mesa!",
+          "¡Chicos, lavaos las manos y sentaos en la mesa!",
+          "¡Amigos, lavaos las manos y sentaos a la mesa!",
+          "¡Amigos, lavaos las manos y sentaos en la mesa!"
+        ],
+        "hint": "Drop <code>-d</code> before <code>os</code> in both verbs: <code>lavaos</code>, <code>sentaos</code>.",
+        "explanation": "Reflexive <code>vosotros</code> commands: <code>lavad + os → lavaos</code>, <code>sentad + os → sentaos</code>."
+      },
+      {
+        "prompt": "Beat the eggs and mix them with the potatoes. (tú: batir, mezclar)",
+        "solution": "Bate los huevos y mézclalos con las patatas.",
+        "accepted": [
+          "Bate los huevos y mézclalos con las patatas.",
+          "Bate los huevos y mézclalos con patatas."
+        ],
+        "hint": "<code>los huevos</code> (m. pl.) becomes <code>los</code>: <code>mezcla + los → mézclalos</code>.",
+        "explanation": "Attach <code>los</code> to <code>mezcla</code> and protect the stress with a tilde: <code>mézclalos</code>."
+      },
+      {
+        "prompt": "Finely chop the onion and fry it in the frying pan! (tú: picar, freír + la)",
+        "solution": "¡Pica la cebolla y fríela en la sartén!",
+        "accepted": [
+          "¡Pica la cebolla y fríela en la sartén!",
+          "Pica la cebolla y fríela en la sartén."
+        ],
+        "hint": "<code>picar → pica</code>; <code>freír (e→i) + la → fríela</code>; <code>la sartén</code> is feminine!",
+        "explanation": "<code>fríe + la → fríela</code> (tilde on <code>í</code> preserves stress and breaks the hiatus)."
+      },
+      {
+        "prompt": "Flip the omelette and do it carefully! (tú: dar la vuelta, hacer + lo)",
+        "solution": "¡Dale la vuelta a la tortilla y hazlo con cuidado!",
+        "accepted": [
+          "¡Dale la vuelta a la tortilla y hazlo con cuidado!",
+          "Dale la vuelta a la tortilla y hazlo con cuidado."
+        ],
+        "hint": "<code>da + le → dale</code> and <code>haz + lo → hazlo</code> — both 2 syllables, NO tilde!",
+        "explanation": "One-syllable <code>da</code> and <code>haz</code> with one pronoun take no tilde: <code>dale</code>, <code>hazlo</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Attaching Pronouns & the Tilde Rule",
+      "items": [
+        {
+          "term": "dime · hazlo · ponlo · ponte · vete",
+          "meaning": "1 syllable + 1 pronoun = 2 syllables → NO tilde!"
+        },
+        {
+          "term": "dímelo · házmelo · dámelo · póntelo",
+          "meaning": "1 syllable + 2 pronouns = 3 syllables → ALWAYS tilde!"
+        },
+        {
+          "term": "cómpralo · córtalas · pruébalo · siéntate",
+          "meaning": "2+ syllables + pronoun → ALWAYS tilde!"
+        },
+        {
+          "term": "indirect + direct (le/les → se)",
+          "meaning": "dáselo (give it to him/her), explícaselo (explain it to them)"
+        },
+        {
+          "term": "compradlo · probadla · decidme",
+          "meaning": "before NON-reflexive pronouns, vosotros -d STAYS!"
+        },
+        {
+          "term": "¡Cuídate! · ¡Relájate! · ¡Diviértete!",
+          "meaning": "Take care! · Relax! · Have fun!"
+        }
+      ]
+    },
+    {
+      "title": "Reflexive 'vosotros' Imperative & Kitchen Vocab",
+      "items": [
+        {
+          "term": "sentaos · levantaos · lavaos · poneos",
+          "meaning": "-d drops before os! (sentad + os → sentaos)"
+        },
+        {
+          "term": "vestíos · divertíos · sentíos",
+          "meaning": "-ir verbs add a tilde on í!"
+        },
+        {
+          "term": "idos (irse)",
+          "meaning": "ONLY exception in Spanish: keeps -d before os!"
+        },
+        {
+          "term": "pelar · picar · batir · freír · cocer",
+          "meaning": "to peel · to chop · to beat · to fry · to simmer"
+        },
+        {
+          "term": "dar la vuelta · la sartén · la pizca",
+          "meaning": "to flip · frying pan (f.) · pinch"
+        },
+        {
+          "term": "el pimentón · el chorizo · el delantal",
+          "meaning": "paprika · chorizo · apron"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which row has 100% CORRECT tilde placement?",
+      "options": [
+        "díme / hazlo / compralo / damelo",
+        "dime / hazlo / cómpralo / dámelo",
+        "dime / házlo / cómpralo / damelo",
+        "díme / házlo / comprálo / dámelo"
+      ],
+      "answer": 1,
+      "why": "Two-syllable <code>dime</code> and <code>hazlo</code> take no tilde; 3-syllable <code>cómpralo</code> and <code>dámelo</code> must carry a tilde."
+    },
+    {
+      "prompt": "How do you correctly tell friends (<code>vosotros</code>) 'Take care and wash your hands'?",
+      "options": [
+        "¡Cuidados y lavados las manos!",
+        "¡Cuidaos y lavaos las manos!",
+        "¡Cuídados y lavaos las manos!",
+        "¡Cuidad os y lavad os las manos!"
+      ],
+      "answer": 1,
+      "why": "In reflexive <code>vosotros</code> imperatives, final <code>-d</code> drops before <code>os</code>: <code>cuidaos</code>, <code>lavaos</code>."
+    },
+    {
+      "prompt": "Which verb is the ONLY exception in Spanish that keeps <code>-d</code> before <code>os</code> in <code>vosotros</code>?",
+      "options": [
+        "ponerse → ponedos",
+        "sentarse → sentados",
+        "irse → idos",
+        "vestirse → vestidos"
+      ],
+      "answer": 2,
+      "why": "Only <code>irse</code> retains <code>-d</code> before <code>os</code>: <code>¡Idos!</code>"
+    },
+    {
+      "prompt": "Fill in the blank: 'Si ves a Marta, dale este libro = ¡___ ahora mismo!' (dar + le + lo)",
+      "options": [
+        "Dálelo",
+        "Dáselo",
+        "Lódase",
+        "Daselo"
+      ],
+      "answer": 1,
+      "why": "<code>le + lo</code> shifts to <code>se lo</code>; attached to <code>da</code>, the 3-syllable word takes a tilde: <code>Dáselo</code>!"
+    },
+    {
+      "prompt": "Choose the CORRECT <code>vosotros</code> command for 'Taste it (la paella)' (<code>probar + la</code>):",
+      "options": [
+        "Probaosla",
+        "Probadla",
+        "Probala",
+        "Pruebadla"
+      ],
+      "answer": 1,
+      "why": "Before <code>la</code> (not <code>os</code>!), <code>-d</code> stays intact and there is no stem change: <code>Probadla</code>."
+    },
+    {
+      "prompt": "Which <code>vosotros</code> command for <code>vestirse</code> ('Get dressed!') is spelled CORRECTLY?",
+      "options": [
+        "vestidos",
+        "vestios",
+        "vestíos",
+        "vistíos"
+      ],
+      "answer": 2,
+      "why": "Drop <code>-d</code> before <code>os</code> and place a tilde on <code>í</code> for <code>-ir</code> verbs (with no stem change): <code>vestíos</code>."
+    }
+  ],
+  "mission": {
+    "title": "My Cooking Reel from Logroño (Imperative + Pronouns)",
+    "prompt": "<p>Imagine recording a 1-minute Spanish cooking reel for a classic dish (tortilla, gazpacho, or patatas a la riojana) speaking to your viewers (7–9 sentences):</p><ol><li><strong>Welcome your audience (<code>vosotros</code>, 2–3 sentences):</strong> include at least 3 reflexive commands dropping <code>-d</code> (e.g., <code>poneos el delantal, lavaos las manos, sentaos, divertíos</code>) plus 1 command with a direct object pronoun keeping <code>-d</code> (<code>probadlo / compradla</code>).</li><li><strong>Step-by-step recipe (<code>tú</code>, 4–5 sentences):</strong> name ingredients and replace them with attached pronouns in follow-up steps (<code>pélalas, córtalas, fríelas, bátelos, añádelo, pruébalo</code>), including at least 1 no-tilde command (<code>hazlo / ponlo / dime</code>) and 1 double-pronoun command (<code>dímelo / pásamelo / dámelo</code>).</li></ol>",
+    "criteria": [
+      "Uses at least 4 affirmative tú imperatives with attached pronouns and accurate tildes (e.g., córtalas, pruébalo, hazlo, dímelo).",
+      "Direct object pronouns (lo/la/los/las) match the gender and number of the ingredients introduced.",
+      "Includes at least 3 reflexive vosotros commands without -d (sentaos, lavaos, poneos, divertíos) and 1 vosotros command keeping -d before lo/la (probadlo / servidla).",
+      "No pronoun is placed BEFORE an affirmative imperative."
+    ]
+  }
+}

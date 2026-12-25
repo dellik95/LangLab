@@ -1,10 +1,10 @@
 using System.Data.Common;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
-using LangLab.Content.Application.Exercises;
-using LangLab.Content.Application.Offline;
-using LangLab.Content.Application.Progress;
-using LangLab.Content.Application.Vocabulary.Reviews;
+using LangLab.Content.Application.Features.Learning.Exercises;
+using LangLab.Content.Application.Features.Learning.Offline;
+using LangLab.Content.Application.Features.Learning.Progress;
+using LangLab.Content.Application.Features.Learning.Vocabulary.Reviews;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;
@@ -60,7 +60,7 @@ public sealed partial class MigrationsIntegrationTests
         var clock = new TestClock();
         var progress = new StudentProgressRepository(db);
         var writer = new LessonProgressWriter(progress, new StudentRewards(progress), new LearningContext());
-        var sync = new SyncActionsCommandHandler(new EfOfflineSyncRepository(db, writer), clock);
+        var sync = new SyncActionsCommandHandler(new OfflineSyncRepository(db, writer), clock);
         var user = Guid.NewGuid();
 
         foreach (var size in new[] { 1, 10, ContentLimits.OfflineBatchMaxSize })
@@ -221,7 +221,7 @@ public sealed partial class MigrationsIntegrationTests
         var clock = new TestClock();
         var repo = new StudentProgressRepository(db);
         var writer = new LessonProgressWriter(repo, new StudentRewards(repo), new LearningContext());
-        var offline = new EfOfflineSyncRepository(db, writer);
+        var offline = new OfflineSyncRepository(db, writer);
         var sync = new SyncActionsCommandHandler(offline, clock);
         var generation = Guid.NewGuid();
         var timestamp = clock.UtcNow.AddMinutes(-1);

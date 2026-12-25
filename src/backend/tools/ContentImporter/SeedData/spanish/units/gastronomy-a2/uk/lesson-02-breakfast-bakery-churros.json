@@ -1,0 +1,680 @@
+{
+  "place": "Sevilla, España",
+  "heroImage": "/images/cities/sevilla.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 55,
+  "objectives": [
+    "Замовляти автентичний іспанський сніданок у барі чи пекарні: <code>tostada con tomate y aceite, jamón serrano, churros con chocolate, zumo de naranja natural, bocadillo</code>.",
+    "Правильно вживати три головні дієслова обслуговування — <code>pedir</code> (e→i), <code>poner</code> (біля стійки) та <code>traer</code> (за столиком) — разом із ввічливим <code>Imperfecto</code> (<code>Quería…</code>).",
+    "Розрізняти <code>entera / media tostada</code>, андалузькі назви хліба (<code>mollete</code>) та ранковий ритм Севільї (<code>primer desayuno</code> і <code>segundo desayuno</code>).",
+    "Вільно вживати <code>Pretérito Perfecto</code> і <code>gustar / encantar</code>, обговорюючи ранкові звички та вибір випічки."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Три ключові дієслова сніданку: PEDIR (e→i), PONER і TRAER + «Quería…»",
+      "notes": [
+        "Щоб звучати природно на рівні A2 під час сніданку в Іспанії, важливо розрізняти три дієслова. <code>Pedir</code> («замовляти / просити») — це те, що робить гість: <code>Yo siempre pido una tostada con tomate</code>. Пам’ятайте про чергування кореня <code>e → i</code> у всіх формах, крім <code>nosotros</code> і <code>vosotros</code> (<code>pido, pides, pide, pedimos, pedís, piden</code>)!",
+        "<code>Poner</code> («наливати / ставити / подавати») використовуємо як біля стійки, так і в замовленнях загалом: <code>¿Me pones una media tostada con jamón serrano?</code> Форма <code>yo</code> неправильна: <code>pongo</code>.",
+        "<code>Traer</code> («приносити») ідеально пасує, коли ви сидите за столиком або на терасі: <code>¿Nos traes dos zumos de naranja natural, por favor?</code> Форма <code>yo</code> має <code>-ig-</code> (<code>traigo</code>), а дієприкметник минулого часу — тильду (<code>traído</code>: <code>El camarero ya nos ha traído los churros</code>!).",
+        "Поєднуйте ці дієслова з ввічливим <code>Quería…</code> (<code>Quería una barra de pan y dos cruasanes</code>), особливо в пекарні (<code>panadería</code>) або чурерії (<code>churrería</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "PEDIR (e→i)",
+            "PONER (yo -go)",
+            "TRAER (yo -igo)",
+            "QUERRÍA / QUERÍA (Imperfecto)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "pido",
+              "pongo",
+              "traigo",
+              "quería"
+            ],
+            [
+              "tú",
+              "pides",
+              "pones",
+              "traes",
+              "querías"
+            ],
+            [
+              "él / ella / usted",
+              "pide",
+              "pone",
+              "trae",
+              "quería"
+            ],
+            [
+              "nosotros / nosotras",
+              "pedimos",
+              "ponemos",
+              "traemos",
+              "queríamos"
+            ],
+            [
+              "vosotros / vosotras",
+              "pedís",
+              "ponéis",
+              "traéis",
+              "queríais"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "piden",
+              "ponen",
+              "traen",
+              "querían"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En Sevilla siempre pido una tostada con tomate, aceite de oliva y jamón serrano.",
+          "У Севільї я завжди замовляю тост із тертим помідором, оливковою олією та хамоном серрано.",
+          "",
+          "/en seˈβiʎa ˈsjempɾe ˈpiðo ˈuna tosˈtaða kon toˈmate aˈθejte ðe oˈliβa i xaˈmon seˈrano/"
+        ],
+        [
+          "Perdona, ¿nos traes un zumo de naranja natural y una ración de churros con chocolate?",
+          "Перепрошую, принесеш нам свіжовичавлений апельсиновий сік і порцію чурос із шоколадом?",
+          "",
+          "/peɾˈðona nos ˈtɾaes un ˈθumo ðe naˈɾaŋxa natuˈɾal i ˈuna raˈθjon de ˈtʃuros kon tʃokoˈlate/"
+        ],
+        [
+          "Quería un bocadillo de tortilla de patatas para llevar, por favor.",
+          "Я б хотів(ла) бутерброд із картопляною тортильєю із собою, будь ласка.",
+          "",
+          "/keˈɾia um bokaˈðiʎo ðe toɾˈtiʎa ðe paˈtatas ˈpaɾa ʎeˈβaɾ poɾ faˈβoɾ/"
+        ],
+        [
+          "¿Ya habéis pedido el desayuno o todavía estáis mirando la carta?",
+          "Ви (друзі) вже замовили сніданок чи ще дивитеся меню?",
+          "",
+          "/ˈʝa aˈβejs peˈðiðo el desaˈjuno o toðaˈβia esˈtajs miˈɾando la ˈkaɾta/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Іспанія: тільки «zumo», а не «jugo»!",
+        "body": "У континентальній Іспанії фруктовий сік завжди називається <code>el zumo</code> (<code>zumo de naranja natural</code> — свіжовичавлений апельсиновий сік), тоді як <code>jugo</code> — латиноамериканський варіант. І не забудьте: у Севільї на <code>barra</code> (багет) чи <code>mollete</code> тост можна замовити цілий (<code>entera</code>) або половинку (<code>media</code>)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-cafe-greetings.webp",
+        "caption": "Сонячний сніданок у Севільї: тост із помідором і хамоном, свіжий сік і гарячі чурос.",
+        "altText": "Ілюстрація іспанського сніданку з кавою та випічкою"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Що їдять на сніданок в Іспанії: солона класика, пекарня та чурерія",
+      "notes": [
+        "Іспанці часто мають два ранкові прийоми їжі: легкий <code>primer desayuno</code> удома о 7:30–8:00 (кава та печиво) і повноцінний <code>segundo desayuno</code> (або <code>almuerzo</code>) у барі близько 10:30–11:00. Саме тоді тераси Севільї заповнюються запахом свіжопідсмаженого хліба.",
+        "Королева сніданку — <code>tostada con tomate y aceite</code> (підсмажений хліб із тертим свіжим помідором, <code>tomate triturado</code>, і краплею оливкової олії). Додайте кілька скибок в’яленого хамону (<code>jamón serrano</code>) — і отримаєте улюблений сніданок усієї Іспанії! В Андалусії часто подають м’яку білу булочку <code>mollete</code>.",
+        "Якщо хочеться ситніше, оберіть <code>bocadillo</code> (хрусткий багет із начинкою — <code>de jamón</code>, <code>de queso</code>, <code>de tortilla</code>) або <code>pincho de tortilla</code> (шматок іспанської картопляної тортильї). А для ласунів у вихідні відкривають двері <code>churrerías</code> із гарячими <code>churros con chocolate</code> (густим гарячим шоколадом, у який вмочують хрустке тісто) та пекарні (<code>panadería</code>) зі свіжими круасанами (<code>cruasán</code>) і <code>magdalenas</code>.",
+        "Щоб описати смак сніданку, використовуйте <code>estar recién hecho/a</code> («щойно спечений / свіжоприготований»): <code>Estos churros están recién hechos</code> або <code>El zumo está recién exprimido</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Страва / позиція (ES)",
+            "Що це таке",
+            "Як зазвичай замовляють"
+          ],
+          "rows": [
+            [
+              "tostada con tomate y aceite",
+              "Тост із тертим помідором та оливковою олією",
+              "Una media tostada con tomate y aceite"
+            ],
+            [
+              "jamón serrano",
+              "В’ялений гірський хамон",
+              "Una tostada de tomate y jamón serrano"
+            ],
+            [
+              "churros con chocolate",
+              "Смажене хрустке тісто з густим гарячим шоколадом",
+              "Una ración de churros y un chocolate a la taza"
+            ],
+            [
+              "zumo de naranja natural",
+              "Свіжовичавлений апельсиновий сік",
+              "Un zumo de naranja natural, por favor"
+            ],
+            [
+              "bocadillo",
+              "Бутерброд із хрусткого багета",
+              "Un bocadillo de queso y jamón para llevar"
+            ],
+            [
+              "mantequilla y mermelada",
+              "Вершкове масло і джем до тосту",
+              "Una tostada con mantequilla y mermelada"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Los domingos por la mañana nos encanta desayunar churros con chocolate en Triana.",
+          "У неділю вранці ми обожнюємо снідати чурос із шоколадом у районі Тріана.",
+          "",
+          "/los doˈmiŋɡos poɾ la maˈɲana nos eŋˈkanta ðesajuˈnaɾ ˈtʃuros kon tʃokoˈlate en tɾiˈana/"
+        ],
+        [
+          "¿La tostada la quieres entera o media?",
+          "Ти хочеш цілий тост чи половинку?",
+          "",
+          "/la tosˈtaða la ˈkjeɾes enˈteɾa o ˈmeðja/"
+        ],
+        [
+          "En la panadería de la esquina el pan siempre está recién hecho.",
+          "У пекарні на розі хліб завжди щойно спечений.",
+          "",
+          "/en la panaðeˈɾia ðe la esˈkina el ˈpan ˈsjempɾe esˈta reˈθjen ˈetʃo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«Entera» чи «media»?",
+        "body": "В Андалусії ціла <code>tostada entera</code> — це величезний шматок багета або цілий <code>mollete</code>. Якщо ви не надто голодні, сміливо просіть <code>una media</code> (половину тосту) — офіціант миттєво вас зрозуміє!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для сніданку, пекарні та чурерії",
+      "notes": [
+        "Запам’ятайте 15 основних слів для ранкового замовлення в барах, <code>panaderías</code> та <code>churrerías</code> Іспанії.",
+        "Зверніть увагу на дієслово <code>pedir</code> (e→i), вимову <code>/θ/</code> у <code>zumo</code> і <code>aceite</code>, а також <code>/x/</code> у <code>jamón</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el desayuno",
+              "сніданок",
+              "ім. ч.р.",
+              "/el desaˈjuno/",
+              "¿Qué pides para el desayuno?"
+            ],
+            [
+              "la tostada",
+              "тост, підсмажений хліб",
+              "ім. ж.р.",
+              "/la tosˈtaða/",
+              "Quería una tostada con tomate y aceite."
+            ],
+            [
+              "el tomate triturado",
+              "тертий свіжий помідор",
+              "ім. ч.р.",
+              "/el toˈmate tɾituˈɾaðo/",
+              "En Andalucía sirven el tomate triturado en un cuenco."
+            ],
+            [
+              "el aceite de oliva",
+              "оливкова олія",
+              "ім. ч.р.",
+              "/el aˈθejte ðe oˈliβa/",
+              "Me encanta el pan con aceite de oliva."
+            ],
+            [
+              "el jamón serrano",
+              "хамон серрано (в’ялений окіст)",
+              "ім. ч.р.",
+              "/el xaˈmon seˈrano/",
+              "¿Me pones una media tostada con jamón serrano?"
+            ],
+            [
+              "los churros con chocolate",
+              "чурос із гарячим шоколадом",
+              "ім. мн.",
+              "/los ˈtʃuros kon tʃokoˈlate/",
+              "Hoy hemos pedido churros con chocolate."
+            ],
+            [
+              "el zumo de naranja natural",
+              "свіжовичавлений апельсиновий сік",
+              "ім. ч.р.",
+              "/el ˈθumo ðe naˈɾaŋxa natuˈɾal/",
+              "¿Nos traes dos zumos de naranja natural?"
+            ],
+            [
+              "el bocadillo",
+              "бутерброд із багета",
+              "ім. ч.р.",
+              "/el bokaˈðiʎo/",
+              "Para almorzar prefiero un bocadillo de queso."
+            ],
+            [
+              "la panadería",
+              "пекарня, булочна",
+              "ім. ж.р.",
+              "/la panaðeˈɾia/",
+              "He comprado pan recién hecho en la panadería."
+            ],
+            [
+              "la mantequilla",
+              "вершкове масло",
+              "ім. ж.р.",
+              "/la manteˈkiʎa/",
+              "Mi hermana toma la tostada con mantequilla y mermelada."
+            ],
+            [
+              "la mermelada",
+              "джем, варення",
+              "ім. ж.р.",
+              "/la meɾmeˈlaða/",
+              "¿Tenéis mermelada de fresa o de melocotón?"
+            ],
+            [
+              "entera / media",
+              "цілий / половина (про тост)",
+              "прикм.",
+              "/enˈteɾa/ · /ˈmeðja/",
+              "Una media de tomate y aceite, por favor."
+            ],
+            [
+              "recién hecho / hecha",
+              "щойно спечений / свіжоприготований",
+              "прикм.",
+              "/reˈθjen ˈetʃo/",
+              "Estos churros están recién hechos y crujientes."
+            ],
+            [
+              "pedir (e→i)",
+              "замовляти, просити",
+              "дієсл. (-ir)",
+              "/peˈðiɾ/",
+              "Siempre pido el desayuno en esta terraza."
+            ],
+            [
+              "traer (yo traigo)",
+              "приносити",
+              "дієсл. (-er)",
+              "/tɾaˈeɾ/",
+              "¿Nos traes la carta de desayunos, por favor?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Увага на слова «el pan» і «la barra de pan»",
+        "body": "У пекарні (<code>panadería</code>) хліб не купують «одним хлібом» — просять <code>una barra de pan</code> (багет) або <code>una hogaza</code> (круглий селянський хліб): <code>Quería una barra de pan recién hecha, por favor</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Сніданок на терасі біля річки Гвадалківір у Севільї",
+      "notes": [
+        "Максим і його іспанська знайома Кармен снідають у неділю вранці в севільському районі Тріана. Зверніть увагу на чергування <code>pedir</code>, <code>poner</code>, <code>traer</code>, ввічливе <code>quería</code> і точні слова сніданку."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Camarera",
+          "target": "¡Buenos días! Qué buena mañana hace hoy en Sevilla. ¿Sabéis ya qué vais a pedir para el desayuno?",
+          "translation": "Доброго ранку! Який гарний ранок сьогодні в Севільї. Ви вже знаєте, що будете замовляти на сніданок?",
+          "note": "<code>vosotros</code> (<code>sabéis</code>, <code>vais a pedir</code>) — дружнє звернення офіціантки."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "¡Hola! Sí, yo siempre pido lo mismo: una tostada con tomate triturado, aceite de oliva y jamón serrano.",
+          "translation": "Привіт! Так, я завжди замовляю те саме: тост із тертим помідором, оливковою олією та хамоном серрано.",
+          "note": "<code>pido</code> (e→i від <code>pedir</code>) + головний андалузький сніданок."
+        },
+        {
+          "speaker": "Camarera",
+          "target": "Fenomenal. ¿La tostada la quieres entera o media?",
+          "translation": "Чудово. Тост хочеш цілий чи половинку?",
+          "note": "Прямий займенник <code>la</code> замінює <code>la tostada</code>."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "Media, por favor. Y ¿me pones un zumo de naranja natural?",
+          "translation": "Половинку, будь ласка. І наллєш мені свіжовичавлений апельсиновий сік?",
+          "note": "<code>media</code> (половина тосту) + <code>zumo de naranja natural</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Yo hoy quería probar algo dulce: ¿tenéis churros con chocolate recién hechos?",
+          "translation": "Я сьогодні хотів би спробувати щось солодке: у вас є щойно приготовані чурос із шоколадом?",
+          "note": "Ввічливий <code>Imperfecto</code> (<code>quería</code>) + <code>recién hechos</code>."
+        },
+        {
+          "speaker": "Camarera",
+          "target": "¡Claro! Acaban de salir y están buenísimos. También tenemos tostadas con mantequilla y mermelada si prefieres.",
+          "translation": "Звісно! Вони щойно готові й неймовірно смачні. Також у нас є тости з маслом і джемом, якщо хочеш.",
+          "note": "<code>acabar de + inf.</code> («щойно зробили») + <code>mantequilla y mermelada</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Los churros con chocolate suenan genial. ¿Nos traes también un bocadillo de jamón serrano para llevar? Luego vamos de excursión.",
+          "translation": "Чурос із шоколадом звучать чудово. Принесеш нам також бутерброд із хамоном серрано із собою? Потім ми йдемо на екскурсію.",
+          "note": "<code>¿Nos traes…?</code> (принести до столика) + <code>bocadillo</code>."
+        },
+        {
+          "speaker": "Camarera",
+          "target": "Sin problema, el pan de la panadería de al lado acaba de llegar. En cinco minutos os traigo todo.",
+          "translation": "Без проблем, хліб із сусідньої пекарні щойно привезли. За п’ять хвилин я вам усе принесу.",
+          "note": "<code>os traigo</code> — 1-а особа однини <code>traer</code> (<code>traigo</code>) із займенником <code>os</code>."
+        },
+        {
+          "speaker": "Carmen",
+          "target": "¡Muchas gracias! Qué rico huele todo hoy.",
+          "translation": "Щиро дякуємо! Як смачно сьогодні все пахне.",
+          "note": "<code>¡Qué rico huele!</code> — жива емоційна реакція на аромат свіжого сніданку."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Андалузький сніданок у Севільї: оливкова олія та «mollete»",
+        "body": "В Андалусії — світовому центрі виробництва оливкової олії — пляшечка <code>aceite de oliva virgen extra</code> стоїть на кожному столику ще з восьмої ранку. Місцеві часто обирають теплий м’який хліб <code>mollete de Antequera</code>, намазують його свіжим <code>tomate triturado</code>, поливають олією і викладають зверху тонкі скибочки <code>jamón serrano</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el desayuno",
+      "la tostada",
+      "el tomate triturado",
+      "el aceite de oliva",
+      "el jamón serrano",
+      "los churros con chocolate",
+      "el zumo de naranja natural",
+      "el bocadillo",
+      "la panadería",
+      "la mantequilla y mermelada",
+      "entera / media",
+      "recién hecho"
+    ],
+    "gaps": [
+      {
+        "prompt": "En este bar yo siempre ___ una media tostada con tomate y aceite. (yo, pedir)",
+        "solution": "pido",
+        "accepted": [
+          "pido"
+        ],
+        "hint": "<code>pedir</code> — дієслово з чергуванням <code>e → i</code> у 1-й особі однини.",
+        "explanation": "У формі <code>yo</code> дієслово <code>pedir</code> змінює <code>e → i</code>: <code>yo pido</code>."
+      },
+      {
+        "prompt": "Perdona, ¿nos ___ dos zumos de naranja natural a la terraza? (tú, traer)",
+        "solution": "traes",
+        "accepted": [
+          "traes"
+        ],
+        "hint": "Форма <code>tú</code> від дієслова <code>traer</code> («приносити»).",
+        "explanation": "За столиком або на терасі використовуємо <code>traer</code>: <code>¿nos traes…?</code>"
+      },
+      {
+        "prompt": "Hola, ___ una ración de churros con chocolate, por favor. (yo, querer — Imperfecto)",
+        "solution": "quería",
+        "accepted": [
+          "quería"
+        ],
+        "hint": "Ввічливий <code>Imperfecto</code> від <code>querer</code> (із тильдою).",
+        "explanation": "<code>Quería</code> — м’яке й природне прохання в пекарні чи барі."
+      },
+      {
+        "prompt": "He comprado un bocadillo de jamón serrano en la ___ de la esquina.",
+        "solution": "panadería",
+        "accepted": [
+          "panadería"
+        ],
+        "hint": "Місце, де печуть і продають хліб (<code>pan</code> → <code>___</code>).",
+        "explanation": "<code>La panadería</code> — пекарня, булочна (не забудьте тильду на <code>í</code>)."
+      },
+      {
+        "prompt": "No tengo mucha hambre: quiero solo ___ tostada con mantequilla y mermelada.",
+        "solution": "media",
+        "accepted": [
+          "media",
+          "una media"
+        ],
+        "hint": "Половина тосту (жіночий рід, узгоджено з <code>tostada</code>).",
+        "explanation": "<code>Media tostada</code> означає «половина тосту», на відміну від <code>entera</code> («цілий»)."
+      },
+      {
+        "prompt": "El camarero ya nos ___ el desayuno hace dos minutos. (él, traer — Pretérito Perfecto)",
+        "solution": "ha traído",
+        "accepted": [
+          "ha traído"
+        ],
+        "hint": "<code>él → ha</code> + дієприкметник від <code>traer</code> (із тильдою на <code>í</code>!).",
+        "explanation": "Основа <code>tra-</code> закінчується на голосний, тому дієприкметник має тильду: <code>ha traído</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я завжди замовляю половинку тосту з тертим помідором і оливковою олією.",
+        "solution": "Siempre pido una media tostada con tomate triturado y aceite de oliva.",
+        "accepted": [
+          "Siempre pido una media tostada con tomate triturado y aceite de oliva.",
+          "Yo siempre pido una media tostada con tomate triturado y aceite de oliva.",
+          "Siempre pido media tostada con tomate triturado y aceite de oliva."
+        ],
+        "hint": "<code>Siempre pido</code> + <code>una media tostada</code> + <code>con tomate triturado y aceite de oliva</code>.",
+        "explanation": "Зверніть увагу на чергування <code>pido</code> (e→i) і точний іспанський опис сніданку."
+      },
+      {
+        "prompt": "Принесеш нам два свіжовичавлені апельсинові соки, будь ласка?",
+        "solution": "¿Nos traes dos zumos de naranja natural, por favor?",
+        "accepted": [
+          "¿Nos traes dos zumos de naranja natural, por favor?",
+          "¿Nos traes dos zumos de naranja natural?"
+        ],
+        "hint": "<code>¿Nos traes…</code> + <code>dos zumos de naranja natural</code> (в Іспанії саме <code>zumo</code>!).",
+        "explanation": "Для прохання до офіціанта біля столика використовуємо <code>¿Nos traes…?</code> та іспанське <code>zumo</code>."
+      },
+      {
+        "prompt": "Я б хотів(ла) бутерброд із хамоном серрано із собою.",
+        "solution": "Quería un bocadillo de jamón serrano para llevar.",
+        "accepted": [
+          "Quería un bocadillo de jamón serrano para llevar.",
+          "Quería un bocadillo de jamón serrano para llevar, por favor."
+        ],
+        "hint": "<code>Quería</code> + <code>un bocadillo de jamón serrano</code> + <code>para llevar</code>.",
+        "explanation": "Начинка бутерброда приєднується прийменником <code>de</code>: <code>bocadillo de jamón serrano</code>."
+      },
+      {
+        "prompt": "Ці чурос із шоколадом щойно приготовані.",
+        "solution": "Estos churros con chocolate están recién hechos.",
+        "accepted": [
+          "Estos churros con chocolate están recién hechos.",
+          "Los churros con chocolate están recién hechos."
+        ],
+        "hint": "<code>Estos churros con chocolate</code> + <code>están</code> + <code>recién hechos</code> (множина!).",
+        "explanation": "Стан свіжості передається дієсловом <code>estar</code>, а <code>recién hecho</code> узгоджується у множині: <code>recién hechos</code>."
+      },
+      {
+        "prompt": "У пекарні я купив(ла) хліб і тост із маслом та джемом.",
+        "solution": "En la panadería he comprado pan y una tostada con mantequilla y mermelada.",
+        "accepted": [
+          "En la panadería he comprado pan y una tostada con mantequilla y mermelada.",
+          "He comprado pan y una tostada con mantequilla y mermelada en la panadería."
+        ],
+        "hint": "<code>En la panadería</code> + <code>he comprado</code> + <code>pan y una tostada con mantequilla y mermelada</code>.",
+        "explanation": "<code>Pretérito Perfecto</code> (<code>he comprado</code>) + лексика пекарні <code>panadería, mantequilla, mermelada</code>."
+      },
+      {
+        "prompt": "Ви (друзі) вже замовили сніданок?",
+        "solution": "¿Ya habéis pedido el desayuno?",
+        "accepted": [
+          "¿Ya habéis pedido el desayuno?",
+          "¿Habéis pedido ya el desayuno?",
+          "¿Vosotros ya habéis pedido el desayuno?"
+        ],
+        "hint": "<code>vosotros</code> у <code>Pretérito Perfecto</code>: <code>habéis pedido</code>.",
+        "explanation": "Правильний дієприкметник від <code>pedir</code> — <code>pedido</code> (без чергування голосної!)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Класика іспанського сніданку",
+      "items": [
+        {
+          "term": "tostada con tomate triturado y aceite de oliva",
+          "meaning": "тост із тертим помідором та оливковою олією"
+        },
+        {
+          "term": "jamón serrano",
+          "meaning": "в’ялений хамон серрано"
+        },
+        {
+          "term": "churros con chocolate",
+          "meaning": "чурос із гарячим шоколадом"
+        },
+        {
+          "term": "zumo de naranja natural",
+          "meaning": "свіжовичавлений апельсиновий сік"
+        },
+        {
+          "term": "bocadillo (de jamón / de queso / de tortilla)",
+          "meaning": "бутерброд із багета з начинкою"
+        },
+        {
+          "term": "mantequilla y mermelada",
+          "meaning": "вершкове масло та джем"
+        }
+      ]
+    },
+    {
+      "title": "Дієслова та уточнення замовлення",
+      "items": [
+        {
+          "term": "pedir (pido, pides, pide, pedimos, pedís, piden)",
+          "meaning": "замовляти (чергування e→i)"
+        },
+        {
+          "term": "poner (yo pongo · ¿me pones…?)",
+          "meaning": "подавати / наливати біля стійки"
+        },
+        {
+          "term": "traer (yo traigo · ha traído)",
+          "meaning": "приносити (за столик)"
+        },
+        {
+          "term": "Quería + іменник / інфінітив",
+          "meaning": "Я б хотів(ла)… (Imperfecto ввічливості)"
+        },
+        {
+          "term": "tostada entera / media",
+          "meaning": "цілий тост / половина тосту"
+        },
+        {
+          "term": "recién hecho / recién hecha",
+          "meaning": "щойно спечений / свіжоприготований"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильну форму дієслова «pedir» (e→i): «En Sevilla yo siempre ___ una tostada con tomate y aceite.»",
+      "options": [
+        "pedo",
+        "pido",
+        "piedo",
+        "pedio"
+      ],
+      "answer": 1,
+      "why": "Дієслово <code>pedir</code> має чергування <code>e → i</code> у корені: <code>yo pido</code>."
+    },
+    {
+      "prompt": "Офіціант запитує вас про тост: «¿La quieres entera o media?». Що означає «media»?",
+      "options": [
+        "Тост середньої просмажки",
+        "Половина тосту (менша порція)",
+        "Тост із сиром і маслом",
+        "Тост із собою"
+      ],
+      "answer": 1,
+      "why": "<code>Entera</code> — цілий тост, а <code>media</code> — половина тосту, ідеальна для помірного сніданку."
+    },
+    {
+      "prompt": "Яке слово в Іспанії використовують для апельсинового соку?",
+      "options": [
+        "zumo de naranja natural",
+        "jugo de naranja fresca",
+        "agua de naranja",
+        "sopa de naranja"
+      ],
+      "answer": 0,
+      "why": "У континентальній Іспанії (Castellano) фруктовий сік завжди називається <code>zumo</code>, зокрема <code>zumo de naranja natural</code>."
+    },
+    {
+      "prompt": "Як правильно утворити «Pretérito Perfecto» від дієслова «traer» у реченні «El camarero ya nos ___ el desayuno»?",
+      "options": [
+        "ha trado",
+        "ha traigo",
+        "ha traído",
+        "ha traido"
+      ],
+      "answer": 2,
+      "why": "Основа <code>tra-</code> закінчується на голосний, тому на <code>í</code> обов’язково ставиться тильда: <code>ha traído</code>."
+    },
+    {
+      "prompt": "Яке речення ПРАВИЛЬНО описує щойно приготовані чурос?",
+      "options": [
+        "Estos churros son recién hecho.",
+        "Estos churros están recién hechos.",
+        "Estos churros tienen recién hechos.",
+        "Estos churros hacen recién hechos."
+      ],
+      "answer": 1,
+      "why": "Стан свіжості передається дієсловом <code>estar</code> + узгодженим у множині прикметником: <code>están recién hechos</code>."
+    },
+    {
+      "prompt": "Де ви зазвичай купуєте свіжу «barra de pan» вранці?",
+      "options": [
+        "En la farmacia",
+        "En la pescadería",
+        "En la panadería",
+        "En la librería"
+      ],
+      "answer": 2,
+      "why": "<code>La panadería</code> (від <code>pan</code> — хліб) — це пекарня, де продають свіжий хліб і ранкову випічку."
+    }
+  ],
+  "mission": {
+    "title": "Недільний сніданок у районі Тріана (Севілья)",
+    "prompt": "<p>Складіть невеликий сценарій сніданку в Севільї (6–8 речень або реплік діалогу), у якому ви та ваш друг замовляєте і солоне, і солодке:</p><ol><li><strong>Солоний сніданок:</strong> замовте <code>media tostada con tomate triturado, aceite de oliva y jamón serrano</code> або <code>bocadillo</code> за допомогою <code>pedir</code> (<code>yo pido</code>) або <code>Quería…</code>.</li><li><strong>Солодкий сніданок і напої:</strong> попросіть <code>churros con chocolate recién hechos</code> (або <code>tostada con mantequilla y mermelada</code>) і <code>zumo de naranja natural</code>, використавши <code>¿Me pones…?</code> або <code>¿Nos traes…?</code>.</li><li><strong>Реакція після подачі:</strong> напишіть 1–2 речення у <code>Pretérito Perfecto</code> (наприклад, <code>El camarero ya nos ha traído…</code>) та оцініть смак через <code>estar</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито дієслова «pedir» (pido), «poner» та «traer» (включно з «ha traído» або «¿nos traes…?»).",
+      "Використано ввічливий «Imperfecto» («Quería…») і уточнення порції («entera / media»).",
+      "Точно застосовано іспанську лексику сніданку (tostada, tomate triturado, aceite de oliva, jamón serrano, churros con chocolate, zumo de naranja natural).",
+      "Коректно узгоджено «estar + recién hecho/a/os/as»."
+    ]
+  }
+}

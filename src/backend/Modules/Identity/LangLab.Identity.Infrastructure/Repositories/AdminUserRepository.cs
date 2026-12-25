@@ -1,5 +1,5 @@
 using LangLab.BuildingBlocks.Domain.Constants;
-using LangLab.Identity.Application.AdminUsers;
+using LangLab.Identity.Application.Features.AdminUsers;
 using LangLab.Identity.Contracts;
 using LangLab.Identity.Domain.Constants;
 using LangLab.Identity.Domain.Entities;

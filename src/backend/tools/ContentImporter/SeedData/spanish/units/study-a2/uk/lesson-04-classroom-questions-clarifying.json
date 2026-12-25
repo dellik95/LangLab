@@ -1,0 +1,666 @@
+{
+  "place": "Granada, España",
+  "heroImage": "/images/cities/granada.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Активно брати участь у заняттях в іспанському університеті: перепитувати, просити повторити (<code>¿Puede repetir eso, por favor?</code>) і пояснювати незрозуміле (<code>No me queda claro</code>).",
+    "Вживати ввічливий <code>Condicional Simple</code> (<code>¿Podría explicar…?</code>, <code>¿Podría dar un ejemplo?</code>, <code>Me gustaría preguntar…</code>) у звертанні до викладача.",
+    "Правильно формулювати запитання про значення, правопис і вимову нових слів: <code>¿Qué significa…?</code>, <code>¿Cómo se escribe…?</code>, <code>¿Cómo se pronuncia…?</code>.",
+    "Вільно оперувати лексикою аудиторії: <code>duda, ejemplo, significado, pizarra, explicar, aclarar, repetir, despacio</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Ввічливий Condicional Simple на парі: ¿Podría…? та Me gustaría…",
+      "notes": [
+        "В іспанських університетах викладачі дуже цінують активних студентів, які піднімають руку (<code>levantar la mano</code>) і ставлять запитання під час лекції чи семінару. Щоб звучати чемно й академічно, використовуйте <code>Condicional Simple</code>!",
+        "<code>Condicional Simple</code> утворюється додаванням однакових закінчень (<code>-ía, -ías, -ía, -íamos, -íais, -ían</code>) до повного інфінітива: <code>hablar → hablaría</code>, <code>explicar → explicaría</code>, <code>gustar → gustaría</code>. Зверніть увагу: в усіх особах на <code>í</code> стоїть тильда!",
+        "Найголовніше неправильне дієслово для аудиторії — <code>poder</code> (усічена основа <code>podr-</code>): <code>yo podría, tú podrías, usted podría, nosotros podríamos, vosotros podríais, ustedes podrían</code>. Саме форма <code>¿Podría + інфінітив?</code> є золотим стандартом ввічливого прохання до професора: <code>¿Podría repetir eso, por favor?</code>, <code>¿Podría dar un ejemplo?</code>.",
+        "Для формулювання власного запитання чи прохання незамінна конструкція <code>Me gustaría + інфінітив</code> («Мені хотілося б…»): <code>Me gustaría aclarar una duda sobre el ejercicio</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово",
+            "Основа Condicional",
+            "tú / usted",
+            "Аудиторний приклад (ES)"
+          ],
+          "rows": [
+            [
+              "poder (неправ.)",
+              "podr-",
+              "podrías / podría",
+              "¿Podría dar un ejemplo más concreto, por favor?"
+            ],
+            [
+              "gustar (me)",
+              "gustar-",
+              "me gustaría",
+              "Me gustaría hacer una pregunta sobre este tema."
+            ],
+            [
+              "repetir",
+              "repetir-",
+              "repetirías / repetiría",
+              "¿Repetiría la última frase más despacio, por favor?"
+            ],
+            [
+              "explicar",
+              "explicar-",
+              "explicarías / explicaría",
+              "¿Me explicaría otra vez la diferencia entre por y para?"
+            ],
+            [
+              "escribir",
+              "escribir-",
+              "escribirías / escribiría",
+              "¿Podría escribir esa palabra en la pizarra?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, profesor, ¿podría repetir eso más despacio, por favor?",
+          "Вибачте, професоре, чи не могли б Ви повторити це повільніше, будь ласка?",
+          "",
+          "/peɾˈðone pɾofeˈsoɾ poˈðɾia repeˈtiɾ ˈeso ˈmas desˈpaθjo poɾ faˈβoɾ/"
+        ],
+        [
+          "Disculpe, no me queda claro este concepto. ¿Podría dar un ejemplo?",
+          "Перепрошую, мені не зовсім зрозуміле це поняття. Чи не могли б Ви навести приклад?",
+          "",
+          "/disˈkulpe ˈno me ˈkeða ˈklaɾo ˈeste konˈθepto poˈðɾia ˈðaɾ un eˈxemplo/"
+        ],
+        [
+          "Me gustaría preguntar qué significa esta palabra en el texto.",
+          "Я хотів(ла) б запитати, що означає це слово в тексті.",
+          "",
+          "/me ɣustaˈɾia pɾeɣunˈtaɾ ˈke siɣniˈfika ˈesta paˈlaβɾa en el ˈteksto/"
+        ],
+        [
+          "¿Podría escribir el término en la pizarra para copiarlo bien?",
+          "Чи не могли б Ви написати цей термін на дошці, щоб я його правильно переписав(ла)?",
+          "",
+          "/poˈðɾia eskɾiˈβiɾ el ˈteɾmino en la piˈθara ˈpaɾa koˈpjaɾlo ˈβjen/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Уникайте дослівного перекладу «No entiendo nada»!",
+        "body": "Фраза <code>No entiendo nada</code> («Я нічого не розумію») звучить занадто різко й розгублено. Значно природніше й академічніше сказати <code>No me queda claro este punto</code> («Мені не зовсім зрозумілий цей момент») або <code>Tengo una duda sobre…</code> («У мене є запитання щодо…»)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Університет Гранади: ставимо запитання на семінарі, просимо приклад і уточнюємо значення слів.",
+        "altText": "Ілюстрація до уроку про запитання та уточнення в аудиторії в Гранаді"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Набір виживання в аудиторії: як уточнити, перепитати й перевірити розуміння",
+      "notes": [
+        "Щоб не загубитися на лекції в Іспанії, коли викладач говорить швидко, тримайте напоготові чотири групи фраз: 1) прохання повторити або сповільнити темп; 2) запитання про значення й правопис; 3) вираження сумніву; 4) перевірка власного розуміння.",
+        "Зверніть увагу на безособову форму з <code>se</code> у питаннях про мову: <code>¿Cómo se escribe…?</code> («Як пишеться…?»), <code>¿Cómo se pronuncia…?</code> («Як вимовляється…?»), <code>¿Cómo se dice … en español?</code> («Як сказати … іспанською?»). Але значення слова запитуємо БЕЗ <code>se</code>: <code>¿Qué significa esta expresión?</code>!",
+        "Чудовий вираз рівня A2 — <code>quedar claro</code> («ставати зрозумілим»). Він працює як <code>gustar</code>: в однині — <code>No me queda claro este punto</code> (один момент), у множині — <code>No me quedan claros los ejemplos</code> (кілька прикладів). Коли ви все зрозуміли, відповідайте: <code>¡Ahora sí, me queda clarísimo!</code>",
+        "Не плутайте <code>una pregunta</code> (конкретне запитання) і <code>una duda</code> (сумнів / незрозуміле місце): викладач наприкінці теми зазвичай питає <code>¿Tenéis alguna duda?</code> («У вас є якісь запитання/сумніви?»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація на парі",
+            "Природна іспанська фраза (ES)",
+            "Значення (UK)"
+          ],
+          "rows": [
+            [
+              "Викладач говорить швидко",
+              "¿Puede hablar un poco más despacio, por favor?",
+              "Чи можете Ви говорити трохи повільніше, будь ласка?"
+            ],
+            [
+              "Не розчули фразу",
+              "¿Puede repetir eso, por favor?",
+              "Чи можете Ви повторити це, будь ласка?"
+            ],
+            [
+              "Незнайоме слово",
+              "¿Qué significa «convocatoria»? ¿Cómo se escribe?",
+              "Що означає «convocatoria»? Як це пишеться?"
+            ],
+            [
+              "Незрозуміле правило",
+              "No me queda claro este punto. ¿Podría dar un ejemplo?",
+              "Мені не зрозумілий цей момент. Не могли б Ви навести приклад?"
+            ],
+            [
+              "Перевірка розуміння",
+              "Entonces, ¿quiere decir que esto entra en el examen?",
+              "Отже, Ви маєте на увазі, що це входить до іспиту?"
+            ],
+            [
+              "Усе стало зрозуміло",
+              "¡Perfecto, ahora sí me queda claro! Muchas gracias.",
+              "Чудово, тепер мені справді зрозуміло! Дуже дякую."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Tenéis alguna duda antes de pasar al siguiente tema?",
+          "У вас є якісь запитання перед тим, як перейти до наступної теми?",
+          "",
+          "/teˈnejs alˈɣuna ˈðuða ˈantes de paˈsaɾ al siˈɣjente ˈtema/"
+        ],
+        [
+          "Disculpe, ¿cómo se pronuncia el nombre de este autor?",
+          "Перепрошую, як вимовляється ім’я цього автора?",
+          "",
+          "/disˈkulpe ˈkomo se pɾoˈnunθja el ˈnombɾe ðe ˈeste awˈtoɾ/"
+        ],
+        [
+          "Ahora me queda mucho más claro gracias a su ejemplo.",
+          "Тепер мені стало значно зрозуміліше завдяки Вашому прикладу.",
+          "",
+          "/aˈoɾa me ˈkeða ˈmutʃo ˈmas ˈklaɾo ˈɣɾaθjas a su eˈxemplo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«Querer decir» — як перепитати суть",
+        "body": "Вираз <code>querer decir</code> означає «мати на увазі / означати»: <code>¿Qué quiere decir esta frase?</code> або <code>¿Quiere decir que lo entregamos el lunes?</code> — ідеальний інструмент для уточнення завдань!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів і виразів для запитань та уточнень в аудиторії",
+      "notes": [
+        "Вивчіть 15 базових слів, які зроблять вашу участь у лекціях і семінарах упевненою й природною.",
+        "Звертайте увагу на звук <code>/θ/</code> у <code>pizarra</code>, <code>despacio</code>, <code>pronunciar</code> та на чергування <code>e → i</code> у <code>repetir</code> (<code>repito, repites, repite</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "repetir",
+              "повторювати (e → i)",
+              "дієсл. (-ir)",
+              "/repeˈtiɾ/",
+              "¿Puede repetir eso, por favor?"
+            ],
+            [
+              "significar",
+              "означати",
+              "дієсл. (-ar)",
+              "/siɣnifiˈkaɾ/",
+              "¿Qué significa esta palabra en español?"
+            ],
+            [
+              "quedar claro",
+              "бути/ставати зрозумілим",
+              "дієсл. вираз",
+              "/keˈðaɾ ˈklaɾo/",
+              "No me queda claro el segundo apartado."
+            ],
+            [
+              "dar un ejemplo",
+              "наводити приклад",
+              "дієсл. вираз",
+              "/ˈdaɾ un eˈxemplo/",
+              "¿Podría dar un ejemplo más sencillo?"
+            ],
+            [
+              "la duda",
+              "сумнів, незрозуміле питання",
+              "ім. (ж.)",
+              "/la ˈðuða/",
+              "Profesor, tengo una duda sobre el ejercicio."
+            ],
+            [
+              "aclarar",
+              "прояснювати, уточнювати",
+              "дієсл. (-ar)",
+              "/aklaˈɾaɾ/",
+              "¿Podría aclarar esta regla, por favor?"
+            ],
+            [
+              "explicar",
+              "пояснювати",
+              "дієсл. (-ar)",
+              "/ekspliˈkaɾ/",
+              "La profesora explica los temas con mucha claridad."
+            ],
+            [
+              "despacio",
+              "повільно",
+              "присл.",
+              "/desˈpaθjo/",
+              "¿Puede hablar un poco más despacio?"
+            ],
+            [
+              "la pizarra",
+              "дошка (в аудиторії)",
+              "ім. (ж.)",
+              "/la piˈθara/",
+              "El profesor escribe el esquema en la pizarra."
+            ],
+            [
+              "levantar la mano",
+              "піднімати руку",
+              "дієсл. вираз",
+              "/leβanˈtaɾ la ˈmano/",
+              "Si tenéis una pregunta, levantad la mano."
+            ],
+            [
+              "pronunciar",
+              "вимовляти",
+              "дієсл. (-ar)",
+              "/pɾonunˈθjaɾ/",
+              "¿Cómo se pronuncia esta palabra?"
+            ],
+            [
+              "deletrear",
+              "називати по літерах",
+              "дієсл. (-ar)",
+              "/deleteˈaɾ/",
+              "¿Podría deletrear el apellido del autor?"
+            ],
+            [
+              "el significado",
+              "значення (слова/виразу)",
+              "ім. (ч.)",
+              "/el siɣnifiˈkaðo/",
+              "No conozco el significado de este término."
+            ],
+            [
+              "querer decir",
+              "мати на увазі, означати",
+              "дієсл. вираз",
+              "/keˈɾeɾ deˈθiɾ/",
+              "¿Quiere decir que el trabajo es individual?"
+            ],
+            [
+              "el concepto",
+              "поняття, концепція",
+              "ім. (ч.)",
+              "/el konˈθepto/",
+              "Este concepto es clave para el examen."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Не бійтеся перепитувати на лекціях в Іспанії!",
+        "body": "В іспанських університетах інтерактивність у класі — норма. Навіть іспанські студенти постійно піднімають руку зі словами <code>Perdone, profe, no me ha quedado claro eso…</code> (у невимушеній мові <code>profe</code> — скорочення від <code>profesor/a</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Активне обговорення на семінарі в Університеті Гранади",
+      "notes": [
+        "Максим відвідує семінар з іспанської літератури в <code>Universidad de Granada</code> (UGR). Викладачка говорить досить жваво, і Максим чемно перепитує, уточнює термін і просить навести приклад."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Profesora",
+          "target": "Bueno, chicos, hoy analizamos el concepto de «generación literaria» en la poesía de Lorca. ¿Tenéis alguna duda hasta aquí?",
+          "translation": "Отже, друзі, сьогодні ми аналізуємо поняття «літературного покоління» в поезії Лорки. У вас є якісь запитання до цього моменту?",
+          "note": "<code>el concepto</code> + типове запитання викладача <code>¿Tenéis alguna duda?</code>"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Perdone, profesora, levanto la mano porque no me queda claro el último concepto. ¿Podría repetir eso más despacio, por favor?",
+          "translation": "Вибачте, пані професорко, я піднімаю руку, бо мені не зовсім зрозуміле останнє поняття. Чи не могли б Ви повторити це повільніше, будь ласка?",
+          "note": "<code>levantar la mano</code> + <code>no me queda claro</code> + <code>¿Podría repetir eso más despacio?</code>"
+        },
+        {
+          "speaker": "Profesora",
+          "target": "¡Claro, Maksym! Sin problema. Decía que los poetas de la Generación del 27 compartían una misma estética y amistad.",
+          "translation": "Звісно, Максиме! Без проблем. Я казала, що поети Покоління 27-го року поділяли спільну естетику та дружбу.",
+          "note": "Доброзичлива реакція викладача в іспанській аудиторії."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Gracias. Me gustaría preguntar qué significa la palabra «vanguardia» en este texto. No conozco su significado exacto.",
+          "translation": "Дякую. Я хотів би запитати, що означає слово «vanguardia» в цьому тексті. Я не знаю його точного значення.",
+          "note": "<code>Me gustaría preguntar</code> + <code>qué significa</code> + <code>el significado</code>."
+        },
+        {
+          "speaker": "Profesora",
+          "target": "Buena pregunta. «Vanguardia» significa un movimiento artístico nuevo e innovador. Lo escribo ahora mismo en la pizarra.",
+          "translation": "Гарне запитання. «Авангард» означає новий та інноваційний мистецький рух. Я зараз же запишу це на дошці.",
+          "note": "<code>significa</code> + <code>en la pizarra</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Disculpe, ¿podría dar un ejemplo de una obra de Lorca con ese estilo y explicar por qué es importante?",
+          "translation": "Перепрошую, чи не могли б Ви навести приклад твору Лорки в цьому стилі й пояснити, чому він важливий?",
+          "note": "<code>¿podría dar un ejemplo … y explicar…?</code>"
+        },
+        {
+          "speaker": "Profesora",
+          "target": "Por supuesto: «Poeta en Nueva York» es el mejor ejemplo, porque usa metáforas surrealistas muy originales.",
+          "translation": "Звісно: «Поет у Нью-Йорку» — найкращий приклад, бо там використано дуже оригінальні сюрреалістичні метафори.",
+          "note": "Конкретне пояснення через приклад."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Entonces, ¿quiere decir que tenemos que leer ese poemario para el comentario? ¿Cómo se pronuncia «surrealista»?",
+          "translation": "Отже, Ви маєте на увазі, що ми маємо прочитати цю збірку для коментаря? І як вимовляється «surrealista»?",
+          "note": "<code>¿quiere decir que…?</code> + <code>¿Cómo se pronuncia…?</code>"
+        },
+        {
+          "speaker": "Profesora",
+          "target": "Se pronuncia /sureaˈlista/, con erre fuerte. Y sí, leed dos poemas para el jueves. ¿Os ha quedado todo aclarado?",
+          "translation": "Вимовляється /sureaˈlista/, із сильним «р». І так, прочитайте два вірші на четвер. Тепер усе стало зрозуміло?",
+          "note": "<code>aclarar</code> + форма <code>vosotros</code> (<code>leed</code>, <code>¿Os ha quedado…?</code>)."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡Sí, ahora me queda clarísimo! Muchas gracias por aclararlo.",
+          "translation": "Так, тепер мені абсолютно зрозуміло! Дуже дякую, що прояснили це.",
+          "note": "<code>me queda clarísimo</code> — природне підтвердження розуміння."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Гранада: студентська столиця Андалусії та місто Лорки",
+        "body": "<code>Universidad de Granada</code> (1531) приймає найбільше студентів Erasmus у всій Європі! Її факультети розкидані по всьому історичному центру поруч із палацом Альгамбра, а поет Федеріко Гарсія Лорка, який виріс у Гранаді, — улюблений герой місцевих гуманітарних семінарів."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "¿Puede repetir eso?",
+      "¿Qué significa…?",
+      "No me queda claro",
+      "¿Podría dar un ejemplo?",
+      "tengo una duda",
+      "aclarar / explicar",
+      "más despacio",
+      "la pizarra",
+      "levantar la mano",
+      "¿Cómo se pronuncia?",
+      "deletrear",
+      "querer decir"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdone, profesor, ¿___ dar un ejemplo de esta regla, por favor? (usted, poder — Condicional)",
+        "solution": "podría",
+        "accepted": [
+          "podría"
+        ],
+        "hint": "Ввічливий <code>Condicional</code> від <code>poder</code> для <code>usted</code>.",
+        "explanation": "<code>¿Podría dar un ejemplo…?</code> — ввічливе прохання на <code>usted</code>."
+      },
+      {
+        "prompt": "Me ___ hacer una pregunta sobre el concepto del tema tres. (gustar — Condicional)",
+        "solution": "gustaría",
+        "accepted": [
+          "gustaría"
+        ],
+        "hint": "<code>Condicional</code> від <code>gustar</code> (3-тя ос. одн.): не забудьте тильду на <code>í</code>!",
+        "explanation": "<code>Me gustaría + інфінітив</code> означає «Я хотів(ла) б…»."
+      },
+      {
+        "prompt": "Disculpe, no me ___ claro este apartado; ¿puede explicarlo otra vez? (quedar — Presente)",
+        "solution": "queda",
+        "accepted": [
+          "queda"
+        ],
+        "hint": "<code>este apartado</code> — однина, тому 3-тя особа однини від <code>quedar</code>.",
+        "explanation": "<code>No me queda claro</code> (одн.) / <code>No me quedan claros</code> (мн.)."
+      },
+      {
+        "prompt": "¿Qué ___ esta palabra en el texto de literatura? (significar — Presente)",
+        "solution": "significa",
+        "accepted": [
+          "significa"
+        ],
+        "hint": "У запитанні про значення дієслово <code>significar</code> вживається БЕЗ <code>se</code>.",
+        "explanation": "Завжди питаємо <code>¿Qué significa…?</code> (3-тя особа однини)."
+      },
+      {
+        "prompt": "Profesor, ¿cómo se ___ el nombre de este escritor? (pronunciar — Presente)",
+        "solution": "pronuncia",
+        "accepted": [
+          "pronuncia"
+        ],
+        "hint": "Безособове <code>se</code> + 3-тя особа однини від <code>pronunciar</code>.",
+        "explanation": "<code>¿Cómo se pronuncia…?</code> — «Як вимовляється…?»."
+      },
+      {
+        "prompt": "Disculpe, ¿puede ___ la última frase un poco más despacio? (повторити)",
+        "solution": "repetir",
+        "accepted": [
+          "repetir"
+        ],
+        "hint": "Після <code>puede</code> стоїть інфінітив дієслова «повторювати».",
+        "explanation": "<code>¿Puede repetir…?</code> — базове запитання в аудиторії."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Вибачте, чи можете Ви повторити це повільніше, будь ласка?",
+        "solution": "Perdone, ¿puede repetir eso más despacio, por favor?",
+        "accepted": [
+          "Perdone, ¿puede repetir eso más despacio, por favor?",
+          "Disculpe, ¿puede repetir eso más despacio, por favor?",
+          "Perdone, ¿podría repetir eso más despacio, por favor?",
+          "Disculpe, ¿podría repetir eso más despacio, por favor?"
+        ],
+        "hint": "<code>Perdone/Disculpe</code> + <code>¿puede/podría repetir eso más despacio, por favor?</code>",
+        "explanation": "<code>más despacio</code> означає «повільніше»."
+      },
+      {
+        "prompt": "Мені не зовсім зрозуміле це поняття; чи не могли б Ви навести приклад?",
+        "solution": "No me queda claro este concepto; ¿podría dar un ejemplo?",
+        "accepted": [
+          "No me queda claro este concepto; ¿podría dar un ejemplo?",
+          "No me queda claro este concepto, ¿podría dar un ejemplo?"
+        ],
+        "hint": "<code>No me queda claro este concepto</code> + <code>¿podría dar un ejemplo?</code>",
+        "explanation": "Ідеальна академічна пара для уточнення на лекції."
+      },
+      {
+        "prompt": "Що означає це слово і як воно вимовляється?",
+        "solution": "¿Qué significa esta palabra y cómo se pronuncia?",
+        "accepted": [
+          "¿Qué significa esta palabra y cómo se pronuncia?"
+        ],
+        "hint": "<code>¿Qué significa esta palabra</code> + <code>y cómo se pronuncia?</code>",
+        "explanation": "<code>significa</code> без <code>se</code>, а <code>se pronuncia</code> із <code>se</code>!"
+      },
+      {
+        "prompt": "У мене є запитання: чи не могли б Ви написати це на дошці?",
+        "solution": "Tengo una duda: ¿podría escribir esto en la pizarra?",
+        "accepted": [
+          "Tengo una duda: ¿podría escribir esto en la pizarra?",
+          "Tengo una duda: ¿podría escribirlo en la pizarra?"
+        ],
+        "hint": "<code>Tengo una duda</code> + <code>¿podría escribir esto en la pizarra?</code>",
+        "explanation": "<code>tener una duda</code> — природний іспанський спосіб попросити пояснення."
+      },
+      {
+        "prompt": "Я хотів(ла) б уточнити значення цього виразу.",
+        "solution": "Me gustaría aclarar el significado de esta expresión.",
+        "accepted": [
+          "Me gustaría aclarar el significado de esta expresión."
+        ],
+        "hint": "<code>Me gustaría aclarar</code> + <code>el significado de esta expresión</code>.",
+        "explanation": "<code>Me gustaría + інфінітив</code> + <code>aclarar el significado</code>."
+      },
+      {
+        "prompt": "Отже, Ви маєте на увазі, що ми маємо прочитати цей текст?",
+        "solution": "Entonces, ¿quiere decir que tenemos que leer este texto?",
+        "accepted": [
+          "Entonces, ¿quiere decir que tenemos que leer este texto?"
+        ],
+        "hint": "<code>Entonces, ¿quiere decir que</code> + <code>tenemos que leer este texto?</code>",
+        "explanation": "<code>querer decir</code> (<code>usted quiere decir</code>) — точний вираз для перевірки розуміння."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Ввічливий Condicional і формули уточнення",
+      "items": [
+        {
+          "term": "¿Podría repetir eso, por favor?",
+          "meaning": "Чи не могли б Ви повторити це, будь ласка?"
+        },
+        {
+          "term": "¿Podría dar un ejemplo?",
+          "meaning": "Чи не могли б Ви навести приклад?"
+        },
+        {
+          "term": "Me gustaría preguntar / aclarar…",
+          "meaning": "Я хотів(ла) б запитати / уточнити…"
+        },
+        {
+          "term": "No me queda claro / Ahora sí me queda claro",
+          "meaning": "Мені не зрозуміло / Тепер мені зрозуміло"
+        },
+        {
+          "term": "¿Quiere decir que…?",
+          "meaning": "Ви маєте на увазі, що…?"
+        },
+        {
+          "term": "Tengo una duda sobre…",
+          "meaning": "У мене є сумнів / запитання щодо…"
+        }
+      ]
+    },
+    {
+      "title": "Мова й робота в аудиторії",
+      "items": [
+        {
+          "term": "¿Qué significa…? · el significado",
+          "meaning": "Що означає…? · значення"
+        },
+        {
+          "term": "¿Cómo se escribe / pronuncia…?",
+          "meaning": "Як пишеться / вимовляється…?"
+        },
+        {
+          "term": "deletrear · hablar más despacio",
+          "meaning": "називати по літерах · говорити повільніше"
+        },
+        {
+          "term": "la pizarra · levantar la mano",
+          "meaning": "дошка · піднімати руку"
+        },
+        {
+          "term": "explicar · aclarar · repetir",
+          "meaning": "пояснювати · прояснювати · повторювати"
+        },
+        {
+          "term": "el concepto · el ejemplo",
+          "meaning": "поняття · приклад"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як граматично ПРАВИЛЬНО запитати про значення слова «beca»?",
+      "options": [
+        "¿Qué se significa «beca»?",
+        "¿Qué significa «beca»?",
+        "¿Cómo significa «beca»?",
+        "¿Cuál significa «beca»?"
+      ],
+      "answer": 1,
+      "why": "Дієслово <code>significar</code> у цьому питанні вживається з <code>qué</code> і БЕЗ займенника <code>se</code>: <code>¿Qué significa…?</code>"
+    },
+    {
+      "prompt": "Оберіть правильний варіант для множини з виразом «quedar claro»:",
+      "options": [
+        "No me queda claros estos dos ejemplos.",
+        "No me quedan claros estos dos ejemplos.",
+        "No me quedo claros estos dos ejemplos.",
+        "No me quedan claro estos dos ejemplos."
+      ],
+      "answer": 1,
+      "why": "Узгоджуємо з підметом у множині (<code>estos dos ejemplos</code>): <code>No me quedan claros</code>."
+    },
+    {
+      "prompt": "Яка форма Condicional від дієслова «poder» правильна для звертання на «usted»?",
+      "options": [
+        "¿Podería explicar esto otra vez?",
+        "¿Podría explicar esto otra vez?",
+        "¿Podrías explicar esto otra vez?",
+        "¿Pudría explicar esto otra vez?"
+      ],
+      "answer": 1,
+      "why": "Основа Condicional дієслова <code>poder</code> — <code>podr-</code>; для <code>usted</code> додаємо <code>-ía</code>: <code>podría</code>."
+    },
+    {
+      "prompt": "Що ви просите зробити, коли кажете викладачу «¿Podría deletrear ese apellido?»?",
+      "options": [
+        "Перекласти це прізвище",
+        "Продиктувати це прізвище по літерах",
+        "Видалити це прізвище з дошки",
+        "Навести приклад до цього прізвища"
+      ],
+      "answer": 1,
+      "why": "Дієслово <code>deletrear</code> означає «називати слово по літерах»."
+    },
+    {
+      "prompt": "Яка фраза найкраще перевіряє, чи ви правильно зрозуміли вимогу викладача?",
+      "options": [
+        "¿Quiere decir que el trabajo es para el lunes?",
+        "¿Qué deletrea el trabajo para el lunes?",
+        "¿Cómo se pronuncia el lunes?",
+        "No entiendo nada del lunes."
+      ],
+      "answer": 0,
+      "why": "<code>¿Quiere decir que…?</code> («Ви маєте на увазі, що…?») — ідеальний спосіб перевірити розуміння."
+    },
+    {
+      "prompt": "Як іспанською ввічливо сказати «Мені хотілося б уточнити одну річ»?",
+      "options": [
+        "Me gusta aclarar una duda.",
+        "Me gustaría aclarar una duda.",
+        "Quiero gustar aclarar una duda.",
+        "Me gustarías aclarar una duda."
+      ],
+      "answer": 1,
+      "why": "<code>Me gustaría + інфінітив</code> — ввічлива форма умовного способу (<code>Condicional</code>)."
+    }
+  ],
+  "mission": {
+    "title": "Запитання на семінарі в Гранаді",
+    "prompt": "<p>Уявіть, що ви на лекції в Університеті Гранади й не встигли зрозуміти частину пояснення викладача. Напишіть 6–7 речень — короткий сценарій вашого звернення до професора на <code>usted</code>:</p><ol><li><strong>Прохання повторити (2 речення):</strong> ввічливо перепросіть і попросіть через <code>¿Podría…?</code> повторити останнє поняття <code>más despacio</code> або написати слово на <code>la pizarra</code>.</li><li><strong>Уточнення значення й приклад (2–3 речення):</strong> запитайте <code>¿Qué significa…?</code> або <code>¿Cómo se pronuncia…?</code>, скажіть <code>No me queda claro…</code> і попросіть <code>dar un ejemplo</code>.</li><li><strong>Підтвердження розуміння (2 речення):</strong> уточніть завдання через <code>¿Quiere decir que…?</code> і подякуйте, сказавши, що тепер усе зрозуміло.</li></ol>",
+    "criteria": [
+      "Використано щонайменше два запитання у ввічливому Condicional (¿Podría…? / Me gustaría…).",
+      "Правильно вжито «No me queda claro» та «¿Qué significa…?» або «¿Cómo se pronuncia…?».",
+      "Задіяно принаймні 5 аудиторних слів уроку (repetir, despacio, ejemplo, duda, aclarar, pizarra, concepto).",
+      "Витримано чемний академічний тон на «usted»."
+    ]
+  }
+}

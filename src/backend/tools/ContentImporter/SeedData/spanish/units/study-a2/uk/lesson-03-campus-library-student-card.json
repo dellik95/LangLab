@@ -1,0 +1,658 @@
+{
+  "place": "Valladolid, España",
+  "heroImage": "/images/cities/valladolid.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 55,
+  "objectives": [
+    "Вільно орієнтуватися в кампусі та бібліотеці іспанського університету: <code>biblioteca, carné universitario, tomar prestado, devolver, sala de estudio, comedor universitario, taquilla</code>.",
+    "Безпомилково розрізняти прийменники <code>por</code> і <code>para</code> у щоденній навчальній рутині (причина, тривалість, час доби, місце руху vs мета, адресат, дедлайн).",
+    "Запитувати правила користування бібліотекою, строк позики книжок (<code>préstamo</code>) і продовження терміну (<code>renovar</code>).",
+    "Правильно вживати дієслово <code>devolver</code> (чергування <code>o → ue</code> і неправильний дієприкметник <code>devuelto</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "POR vs PARA у студентському житті та кампусі",
+      "notes": [
+        "Одна з головних тем рівня A2 — розрізнення <code>por</code> і <code>para</code>. У студентському розпорядку ця пара трапляється щокроку, але запам’ятати її просто: <mark>PARA дивиться вперед</mark> (мета, призначення, дедлайн, адресат), а <mark>POR пояснює причину або шлях</mark> (причина, тривалість, час доби, маршрут/місце «через / по»).",
+        "Вживайте <code>para</code> для: 1) мети дії (<code>Voy a la sala de estudio para repasar</code> — «щоб повторити»); 2) дедлайну (<code>Tengo que devolver el libro para el lunes</code> — «до понеділка»); 3) призначення/адресата (<code>Necesito el carné universitario para la biblioteca</code>).",
+        "Вживайте <code>por</code> для: 1) часу доби (<code>Estudio por la mañana / por la tarde</code>); 2) тривалості часу (<code>Tomo prestado el manual por quince días</code> — «на п’ятнадцять днів»); 3) причини (<code>Voy al comedor por el menú económico</code> — «через вигідне меню»); 4) місця руху чи пошуку (<code>Paso por la taquilla</code> — «проходжу повз / заходжу до шафки»); 5) подяки (<code>Gracias por tu ayuda</code>).",
+        "Зверніть увагу на часту помилку: «на два тижні» (тривалість позики книжки в бібліотеці) в іспанській — це <code>por dos semanas</code> (або <code>durante dos semanas</code>), але «до п’ятниці» (кінцева дата повернення) — <code>para el viernes</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Прийменник",
+            "Функція у студентській рутині",
+            "Приклад у кампусі (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "para",
+              "мета (+ інфінітив)",
+              "Voy a la biblioteca para buscar un manual.",
+              "Я йду до бібліотеки, щоб знайти підручник."
+            ],
+            [
+              "para",
+              "дедлайн (кінцевий термін)",
+              "Debo devolver estos libros para el jueves.",
+              "Я маю повернути ці книжки до четверга."
+            ],
+            [
+              "para",
+              "адресат / призначення",
+              "Esta taquilla es para dejar las mochilas.",
+              "Ця шафка призначена для того, щоб залишати рюкзаки."
+            ],
+            [
+              "por",
+              "час доби",
+              "La sala de estudio está llena por la tarde.",
+              "Читальна зала переповнена після обіду."
+            ],
+            [
+              "por",
+              "тривалість / строк позики",
+              "Puedo tomar prestado el diccionario por una semana.",
+              "Я можу взяти словник на тиждень."
+            ],
+            [
+              "por",
+              "причина / подяка / маршрут",
+              "Gracias por enseñarme el campus; paso por el comedor.",
+              "Дякую, що показав кампус; я зайду до їдальні."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Necesito el carné universitario para tomar prestado un libro en la biblioteca.",
+          "Мені потрібен студентський квиток, щоб узяти книжку в бібліотеці.",
+          "",
+          "/neθeˈsito el kaɾˈne uniβeɾsiˈtaɾjo ˈpaɾa toˈmaɾ pɾesˈtaðo un ˈliβɾo en la βiβljoˈteka/"
+        ],
+        [
+          "Estudio en la sala de estudio por la mañana y como en el comedor universitario.",
+          "Я вчуся в читальній залі вранці й обідаю в університетській їдальні.",
+          "",
+          "/esˈtuðjo en la ˈsala ðe esˈtuðjo poɾ la maˈɲana i ˈkomo en el komeˈðoɾ uniβeɾsiˈtaɾjo/"
+        ],
+        [
+          "He dejado mi mochila en la taquilla por dos horas.",
+          "Я залишив(ла) свій рюкзак у камері схову на дві години.",
+          "",
+          "/ˈe ðeˈxaðo mi moˈtʃila en la taˈkiʎa poɾ ˈdos ˈoɾas/"
+        ],
+        [
+          "Tengo que devolver el manual para el viernes o pagar una multa.",
+          "Я маю повернути підручник до п’ятниці або сплатити штраф.",
+          "",
+          "/ˈteŋɡo ke ðeβolˈβeɾ el maˈnwal ˈpaɾa el ˈβjeɾnes o paˈɣaɾ ˈuna ˈmulta/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Увага на дієслово «devolver»!",
+        "body": "Дієслово <code>devolver</code> («повертати книжку/річ») має подвійну особливість: у теперішньому часі чергується <code>o → ue</code> (<code>devuelvo, devuelves, devuelve, devolvemos, devolvéis, devuelven</code>), а в <code>Pretérito Perfecto</code> має неправильний дієприкметник <code>devuelto</code>: <code>Ya he devuelto el libro</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Кампус Університету Вальядоліда: бібліотека, carné universitario, sala de estudio та comedor.",
+        "altText": "Ілюстрація до уроку про кампус, бібліотеку та студентський квиток у Вальядоліді"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Життя в іспанському кампусі: бібліотека, студентський квиток та їдальня",
+      "notes": [
+        "Головний «ключ» студента в Іспанії — <code>el carné universitario</code> (студентський квиток, часто тепер і в мобільному додатку). Він потрібен майже всюди: щоб зайти в <code>la biblioteca</code>, взяти книжку додому (<code>tomar prestado / sacar un libro</code>), відкрити <code>la taquilla</code> (шафку для речей) і скористатися знижкою в <code>el comedor universitario</code> (студентській їдальні).",
+        "В іспанській бібліотеці розрізняють <code>el préstamo</code> (позика книжок додому — зазвичай на 15 днів) і <code>la sala de estudio</code> (читальна зала, де потрібно дотримуватися тиші — <code>guardar silencio</code>). Якщо ви не встигли дочитати підручник, позику можна продовжити онлайн: <code>renovar el préstamo</code>.",
+        "Слова для базових дій у кампусі: <code>buscar en el catálogo</code> (шукати в каталозі), <code>hacer fotocopias / imprimir</code> (робити копії / друкувати в <code>la copistería</code>), <code>conectarse al wifi</code> (підключитися до Wi-Fi).",
+        "У багатьох іспанських університетах <code>el comedor universitario</code> пропонує повноцінний гарячий <code>menú del día</code> (перше, друге, хліб, вода й десерт) за дуже доступною студентською ціною (часто 5–7 євро)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Місце в кампусі",
+            "Що там роблять студенти (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "la biblioteca",
+              "buscar en el catálogo, tomar prestado y devolver libros",
+              "шукати в каталозі, брати на абонемент і повертати книжки"
+            ],
+            [
+              "la sala de estudio",
+              "estudiar en silencio y conectar el portátil",
+              "вчитися в тиші й підключати ноутбук"
+            ],
+            [
+              "la taquilla",
+              "guardar la mochila y el abrigo con llave o tarjeta",
+              "зберігати рюкзак і куртку на ключ чи картку"
+            ],
+            [
+              "el comedor universitario",
+              "comer el menú del día a precio económico",
+              "обідати комплексним меню за вигідною ціною"
+            ],
+            [
+              "la copistería",
+              "imprimir apuntes y hacer fotocopias",
+              "друкувати конспекти й робити ксерокопії"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Con el carné universitario puedes sacar hasta cinco libros en préstamo.",
+          "Зі студентським квитком ти можеш узяти на абонемент до п’яти книжок.",
+          "",
+          "/kon el kaɾˈne uniβeɾsiˈtaɾjo ˈpweðes saˈkaɾ ˈasta ˈθiŋko ˈliβɾos em ˈpɾestamo/"
+        ],
+        [
+          "¿Puedo renovar el préstamo por una semana más en la web?",
+          "Чи можу я продовжити строк позики ще на один тиждень на сайті?",
+          "",
+          "/ˈpweðo renoˈβaɾ el ˈpɾestamo poɾ ˈuna seˈmana ˈmas en la ˈweβ/"
+        ],
+        [
+          "En la sala de estudio hay enchufes para el ordenador y wifi gratuito.",
+          "У читальній залі є розетки для комп’ютера і безкоштовний Wi-Fi.",
+          "",
+          "/en la ˈsala ðe esˈtuðjo ˈaj enˈtʃufes ˈpaɾa el oɾðenaˈðoɾ i ˈwifi ɣɾaˈtwito/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«Tomar prestado» vs «sacar un libro»",
+        "body": "В офіційних правилах бібліотеки пишуть <code>tomar prestado un libro</code> («взяти книжку в позику»), а в живій студентській мові в Іспанії дуже часто кажуть просто <code>sacar un libro de la biblioteca</code>. Обидва варіанти — чудовий A2!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для кампусу, бібліотеки та студентського квитка",
+      "notes": [
+        "Опануйте 15 щоденних слів кампусу, щоб почуватися в іспанському університеті як удома.",
+        "Зверніть увагу на наголос у <code>carné</code> (Іспанія пише <code>carné</code>, без <code>-t</code>!), <code>catálogo</code>, <code>préstamo</code> і <code>silencio</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la biblioteca",
+              "бібліотека",
+              "ім. (ж.)",
+              "/la βiβljoˈteka/",
+              "La biblioteca central abre hasta las nueve."
+            ],
+            [
+              "el carné universitario",
+              "студентський квиток",
+              "ім. вираз",
+              "/el kaɾˈne uniβeɾsiˈtaɾjo/",
+              "Sin el carné universitario no puedes sacar libros."
+            ],
+            [
+              "tomar prestado",
+              "брати в позику / на абонемент",
+              "дієсл. вираз",
+              "/toˈmaɾ pɾesˈtaðo/",
+              "Voy a tomar prestado este manual de economía."
+            ],
+            [
+              "devolver",
+              "повертати (o → ue; devuelto)",
+              "дієсл. (-er)",
+              "/deβolˈβeɾ/",
+              "Tengo que devolver el libro para el lunes."
+            ],
+            [
+              "la sala de estudio",
+              "читальна зала / зала для навчання",
+              "ім. вираз",
+              "/la ˈsala ðe esˈtuðjo/",
+              "Estudiamos en la sala de estudio por la tarde."
+            ],
+            [
+              "el comedor universitario",
+              "університетська їдальня",
+              "ім. вираз",
+              "/el komeˈðoɾ uniβeɾsiˈtaɾjo/",
+              "El menú del comedor universitario es muy barato."
+            ],
+            [
+              "la taquilla",
+              "шафка для речей / камера схову",
+              "ім. (ж.)",
+              "/la taˈkiʎa/",
+              "Guardo mi mochila en la taquilla antes de entrar."
+            ],
+            [
+              "el préstamo",
+              "позика книжок / абонемент",
+              "ім. (ч.)",
+              "/el ˈpɾestamo/",
+              "El préstamo dura quince días."
+            ],
+            [
+              "renovar",
+              "продовжувати строк (o → ue)",
+              "дієсл. (-ar)",
+              "/renoˈβaɾ/",
+              "¿Puedo renovar el préstamo una semana más?"
+            ],
+            [
+              "el catálogo",
+              "каталог бібліотеки",
+              "ім. (ч.)",
+              "/el kaˈtaloɣo/",
+              "He buscado el título en el catálogo en línea."
+            ],
+            [
+              "la estantería",
+              "книжкова полиця / стелаж",
+              "ім. (ж.)",
+              "/la estanteˈɾia/",
+              "Los diccionarios están en la segunda estantería."
+            ],
+            [
+              "la copistería",
+              "копіцентр (друк і ксерокопії)",
+              "ім. (ж.)",
+              "/la kopisteˈɾia/",
+              "Paso por la copistería para imprimir el texto."
+            ],
+            [
+              "imprimir",
+              "друкувати (на принтері)",
+              "дієсл. (-ir)",
+              "/impɾiˈmiɾ/",
+              "Necesito imprimir diez páginas para clase."
+            ],
+            [
+              "el silencio",
+              "тиша",
+              "ім. (ч.)",
+              "/el siˈlenθjo/",
+              "En la sala de estudio hay que guardar silencio."
+            ],
+            [
+              "el campus",
+              "університетський кампус",
+              "ім. (ч.)",
+              "/el ˈkampus/",
+              "El campus de Valladolid es muy cómodo para ir a pie."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«Carné» у сучасній іспанській Іспанії",
+        "body": "Королівська академія іспанської мови (RAE) рекомендує написання <code>carné</code> (множина <code>carnés</code>) без кінцевої <code>t</code>: <code>carné universitario</code>, <code>carné de biblioteca</code>, <code>carné de conducir</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Перший день у бібліотеці кампусу Вальядоліда",
+      "notes": [
+        "Ірина тільки-но приїхала до <code>Universidad de Valladolid</code> (UVa), і її однокурсник Альваро проводить коротку екскурсію кампусом: бібліотека, читальна зала, шафки, копіцентр та їдальня."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Álvaro",
+          "target": "¡Bienvenida al campus de Valladolid, Irina! ¿Te enseño la biblioteca y el comedor universitario antes de comer?",
+          "translation": "Ласкаво просимо до кампусу Вальядоліда, Ірино! Показати тобі бібліотеку та університетську їдальню перед обідом?",
+          "note": "<code>campus</code>, <code>biblioteca</code> і <code>comedor universitario</code>."
+        },
+        {
+          "speaker": "Irina",
+          "target": "¡Sí, por favor! Gracias por tu ayuda. Ya tengo mi carné universitario, así que quiero sacar un manual para clase.",
+          "translation": "Так, будь ласка! Дякую за твою допомогу. У мене вже є студентський квиток, тож я хочу взяти підручник для пари.",
+          "note": "<code>por tu ayuda</code> (подяка) vs <code>para clase</code> (призначення)."
+        },
+        {
+          "speaker": "Álvaro",
+          "target": "Genial. Primero deja la mochila aquí en la taquilla; no dejan entrar con bolsos grandes a la sala de estudio.",
+          "translation": "Супер. Спочатку залиш рюкзак тут у шафці; із великими сумками не пускають до читальної зали.",
+          "note": "<code>taquilla</code> і <code>sala de estudio</code>."
+        },
+        {
+          "speaker": "Irina",
+          "target": "¡Entendido! ¿Dónde busco si tienen el libro que necesito? ¿En el catálogo o directamente en la estantería?",
+          "translation": "Зрозуміло! Де мені перевірити, чи є потрібна книжка? У каталозі чи одразу на полиці?",
+          "note": "<code>catálogo</code> і <code>estantería</code>."
+        },
+        {
+          "speaker": "Álvaro",
+          "target": "Mejor busca primero en el catálogo del ordenador. Con tu carné puedes tomar prestado un libro por quince días.",
+          "translation": "Краще спочатку пошукай у каталозі на комп’ютері. Зі своїм квитком ти можеш узяти книжку на п’ятнадцять днів.",
+          "note": "<code>tomar prestado … por quince días</code> — тривалість завжди з <code>por</code>!"
+        },
+        {
+          "speaker": "Irina",
+          "target": "¿Y si no termino de leerlo para esa fecha? ¿Puedo renovar el préstamo?",
+          "translation": "А якщо я не встигну дочитати її до тієї дати? Чи можу я продовжити строк позики?",
+          "note": "<code>para esa fecha</code> (дедлайн) + <code>renovar el préstamo</code>."
+        },
+        {
+          "speaker": "Álvaro",
+          "target": "Sí, lo renuevas en internet en dos segundos, pero recuerda devolver los manuales a tiempo. ¡Ah, y aquí dentro hay que guardar silencio!",
+          "translation": "Так, ти продовжуєш його в інтернеті за дві секунди, але пам’ятай повертати підручники вчасно. А, і тут усередині треба дотримуватися тиші!",
+          "note": "<code>devolver</code> + <code>guardar silencio</code>."
+        },
+        {
+          "speaker": "Irina",
+          "target": "Perfecto. Después paso por la copistería para imprimir unas páginas y nos vemos en el comedor universitario, ¿vale?",
+          "translation": "Чудово. Потім я зайду до копіцентру, щоб роздрукувати кілька сторінок, і зустрінемося в університетській їдальні, гаразд?",
+          "note": "<code>paso por la copistería</code> (маршрут) + <code>para imprimir</code> (мета)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Університет Вальядоліда й «Biblioteca Histórica de Santa Cruz»",
+        "body": "<code>Universidad de Valladolid</code> (заснований у XIII столітті) пишається своєю <code>Biblioteca Histórica de Santa Cruz</code> із дерев’яними бароковими стелажами, де зберігаються рукописи X століття. Водночас у сучасному кампусі діють просторі <code>salas de estudio</code>, які під час сесії працюють навіть уночі!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la biblioteca",
+      "el carné universitario",
+      "tomar prestado",
+      "devolver (devuelto)",
+      "la sala de estudio",
+      "el comedor universitario",
+      "la taquilla",
+      "renovar el préstamo",
+      "el catálogo",
+      "la copistería / imprimir",
+      "por (час / тривалість)",
+      "para (мета / дедлайн)"
+    ],
+    "gaps": [
+      {
+        "prompt": "Voy a la biblioteca ___ buscar un libro de historia en el catálogo. (por / para)",
+        "solution": "para",
+        "accepted": [
+          "para"
+        ],
+        "hint": "Перед інфінітивом, який виражає мету («щоб знайти»), завжди стоїть <code>para</code>.",
+        "explanation": "Мета дії завжди передається прийменником <code>para + інфінітив</code>."
+      },
+      {
+        "prompt": "Normalmente estudio en la sala de estudio ___ la tarde porque hay silencio. (por / para)",
+        "solution": "por",
+        "accepted": [
+          "por"
+        ],
+        "hint": "Час доби (вранці / після обіду / ввечері) завжди вживається з <code>por</code>.",
+        "explanation": "Сталий вираз часу доби: <code>por la mañana / por la tarde / por la noche</code>."
+      },
+      {
+        "prompt": "Puedes tomar prestado este diccionario ___ quince días con tu carné universitario. (por / para)",
+        "solution": "por",
+        "accepted": [
+          "por"
+        ],
+        "hint": "Тривалість часу (на 15 днів) передаємо через <code>por</code>.",
+        "explanation": "Строк тривалості позики — <code>por quince días</code>."
+      },
+      {
+        "prompt": "Tengo que devolver los manuales ___ el viernes sin falta. (por / para)",
+        "solution": "para",
+        "accepted": [
+          "para"
+        ],
+        "hint": "Кінцевий термін (дедлайн «до п’ятниці») вимагає <code>para</code>.",
+        "explanation": "Для дедлайнів завжди використовуємо <code>para</code>: <code>para el viernes</code>."
+      },
+      {
+        "prompt": "Hoy ya he ___ los tres libros en la biblioteca del campus. (devolver — participio)",
+        "solution": "devuelto",
+        "accepted": [
+          "devuelto"
+        ],
+        "hint": "<code>devolver</code> має неправильний дієприкметник минулого часу (як <code>volver → vuelto</code>).",
+        "explanation": "Неправильний дієприкметник від <code>devolver</code> — <code>devuelto</code>."
+      },
+      {
+        "prompt": "Antes de ir al comedor universitario, paso ___ la copistería para imprimir mis apuntes. (por / para)",
+        "solution": "por",
+        "accepted": [
+          "por"
+        ],
+        "hint": "Дієслово <code>pasar</code> («зайти по дорозі до…») поєднується з <code>por</code>.",
+        "explanation": "<code>Pasar por + місце</code> означає «зайти дорогою / пройти через»."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Мені потрібен студентський квиток, щоб узяти книжку в бібліотеці.",
+        "solution": "Necesito el carné universitario para tomar prestado un libro en la biblioteca.",
+        "accepted": [
+          "Necesito el carné universitario para tomar prestado un libro en la biblioteca.",
+          "Necesito el carné universitario para sacar un libro de la biblioteca.",
+          "Necesito mi carné universitario para tomar prestado un libro en la biblioteca."
+        ],
+        "hint": "<code>Necesito el carné universitario para</code> + <code>tomar prestado un libro</code>.",
+        "explanation": "Мета («щоб узяти») вимагає прийменника <code>para</code>."
+      },
+      {
+        "prompt": "Я маю повернути цей підручник до понеділка.",
+        "solution": "Tengo que devolver este manual para el lunes.",
+        "accepted": [
+          "Tengo que devolver este manual para el lunes.",
+          "Debo devolver este manual para el lunes."
+        ],
+        "hint": "<code>Tengo que devolver este manual</code> + <code>para el lunes</code>.",
+        "explanation": "Дедлайн («до понеділка») — завжди <code>para el lunes</code>."
+      },
+      {
+        "prompt": "Ми залишаємо рюкзаки в шафці й вчимося в читальній залі вранці.",
+        "solution": "Dejamos las mochilas en la taquilla y estudiamos en la sala de estudio por la mañana.",
+        "accepted": [
+          "Dejamos las mochilas en la taquilla y estudiamos en la sala de estudio por la mañana.",
+          "Guardamos las mochilas en la taquilla y estudiamos en la sala de estudio por la mañana."
+        ],
+        "hint": "<code>en la taquilla</code> + <code>en la sala de estudio por la mañana</code>.",
+        "explanation": "Час доби «вранці» — завжди <code>por la mañana</code>."
+      },
+      {
+        "prompt": "Чи можу я продовжити позику ще на один тиждень?",
+        "solution": "¿Puedo renovar el préstamo por una semana más?",
+        "accepted": [
+          "¿Puedo renovar el préstamo por una semana más?",
+          "¿Puedo renovar el préstamo una semana más?"
+        ],
+        "hint": "<code>¿Puedo renovar el préstamo</code> + <code>por una semana más?</code>",
+        "explanation": "Тривалість («ще на тиждень») передається через <code>por una semana más</code>."
+      },
+      {
+        "prompt": "Дякую, що показав мені університетську їдальню і копіцентр.",
+        "solution": "Gracias por enseñarme el comedor universitario y la copistería.",
+        "accepted": [
+          "Gracias por enseñarme el comedor universitario y la copistería.",
+          "Gracias por mostrarme el comedor universitario y la copistería."
+        ],
+        "hint": "Після <code>gracias</code> завжди стоїть <code>por</code>!",
+        "explanation": "Подяка в іспанській мові завжди вимагає прийменника <code>por</code>: <code>gracias por…</code>"
+      },
+      {
+        "prompt": "Я шукаю книжку в каталозі, щоб знайти правильну полицю.",
+        "solution": "Busco el libro en el catálogo para encontrar la estantería correcta.",
+        "accepted": [
+          "Busco el libro en el catálogo para encontrar la estantería correcta.",
+          "Estoy buscando el libro en el catálogo para encontrar la estantería correcta."
+        ],
+        "hint": "<code>en el catálogo</code> + <code>para encontrar la estantería correcta</code>.",
+        "explanation": "<code>para encontrar</code> позначає мету пошуку."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "POR vs PARA у кампусі",
+      "items": [
+        {
+          "term": "para + інфінітив (мета)",
+          "meaning": "Voy a la biblioteca para estudiar."
+        },
+        {
+          "term": "para + дата/день (дедлайн)",
+          "meaning": "Debo devolver el libro para el lunes."
+        },
+        {
+          "term": "para + призначення/адресат",
+          "meaning": "La taquilla es para los estudiantes."
+        },
+        {
+          "term": "por la mañana / tarde / noche",
+          "meaning": "час доби (вранці / після обіду / ввечері)"
+        },
+        {
+          "term": "por + тривалість",
+          "meaning": "Tomo prestado el libro por quince días."
+        },
+        {
+          "term": "gracias por / pasar por",
+          "meaning": "подяка за щось / зайти дорогою кудись"
+        }
+      ]
+    },
+    {
+      "title": "Бібліотека і кампус",
+      "items": [
+        {
+          "term": "el carné universitario",
+          "meaning": "студентський квиток"
+        },
+        {
+          "term": "tomar prestado / sacar un libro",
+          "meaning": "взяти книжку в позику / на абонемент"
+        },
+        {
+          "term": "devolver (devuelvo · devuelto)",
+          "meaning": "повертати (книжку)"
+        },
+        {
+          "term": "renovar el préstamo · el catálogo",
+          "meaning": "продовжити позику · каталог"
+        },
+        {
+          "term": "la sala de estudio · la taquilla",
+          "meaning": "читальна зала · шафка для речей"
+        },
+        {
+          "term": "el comedor universitario · la copistería",
+          "meaning": "студентська їдальня · копіцентр"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильний прийменник: «Tengo que devolver este libro ___ el jueves.»",
+      "options": [
+        "por",
+        "para",
+        "en",
+        "desde"
+      ],
+      "answer": 1,
+      "why": "Для кінцевого терміну (дедлайну) завжди вживаємо <code>para</code>: <code>para el jueves</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Estudio en la sala de estudio ___ la mañana.»",
+      "options": [
+        "para",
+        "a",
+        "por",
+        "hacia"
+      ],
+      "answer": 2,
+      "why": "Час доби завжди поєднується з <code>por</code>: <code>por la mañana, por la tarde, por la noche</code>."
+    },
+    {
+      "prompt": "Який правильний дієприкметник минулого часу від дієслова «devolver»?",
+      "options": [
+        "devolvido",
+        "devolvado",
+        "devuelto",
+        "devolvido"
+      ],
+      "answer": 2,
+      "why": "Дієслово <code>devolver</code> має неправильний дієприкметник <code>devuelto</code>: <code>Ya he devuelto el manual</code>."
+    },
+    {
+      "prompt": "Де студенти в кампусі залишають рюкзаки перед входом до читальної зали?",
+      "options": [
+        "En la taquilla",
+        "En la copistería",
+        "En la estantería",
+        "En el catálogo"
+      ],
+      "answer": 0,
+      "why": "<code>La taquilla</code> — це шафка / камера схову для речей у бібліотеці або спортзалі."
+    },
+    {
+      "prompt": "Як іспанською сказати «продовжити строк позики книжки»?",
+      "options": [
+        "imprimir el préstamo",
+        "renovar el préstamo",
+        "coincidir el préstamo",
+        "sellar el préstamo"
+      ],
+      "answer": 1,
+      "why": "<code>Renovar el préstamo</code> — точний бібліотечний термін для продовження строку користування книжкою."
+    },
+    {
+      "prompt": "Оберіть речення, де обидва прийменники «por» і «para» вжито ПРАВИЛЬНО:",
+      "options": [
+        "Paso para la copistería por imprimir unos apuntes.",
+        "Paso por la copistería para imprimir unos apuntes.",
+        "Paso por la copistería por imprimir unos apuntes.",
+        "Paso para la copistería para imprimir unos apuntes."
+      ],
+      "answer": 1,
+      "why": "<code>Pasar por</code> позначає маршрут («зайти до копіцентру»), а <code>para + інфінітив</code> — мету («щоб роздрукувати»)."
+    }
+  ],
+  "mission": {
+    "title": "Мій день у кампусі Вальядоліда",
+    "prompt": "<p>Опишіть свій типовий навчальний день у кампусі (6–8 речень) для блогу студентів, використовуючи <code>por</code> і <code>para</code>:</p><ol><li><strong>Ранок у бібліотеці (2–3 речення):</strong> розкажіть, коли ви приходите в <code>la biblioteca</code> або <code>la sala de estudio</code> (<code>por la mañana</code>), де залишаєте рюкзак (<code>taquilla</code>) і навіщо берете <code>carné universitario</code> (<code>para + inf.</code>).</li><li><strong>Книжки та строки (2–3 речення):</strong> згадайте, що ви берете книжки (<code>tomar prestado</code>) <code>por quince días</code> і до якого дня маєте їх повернути (<code>devolver para…</code>) або продовжити (<code>renovar</code>).</li><li><strong>Обід і копіцентр (2 речення):</strong> напишіть, коли ви заходите в <code>comedor universitario</code> або <code>copistería</code> (<code>pasar por… para…</code>).</li></ol>",
+    "criteria": [
+      "Правильно використано щонайменше 3 випадки «por» (час доби, тривалість, маршрут/подяка).",
+      "Правильно використано щонайменше 3 випадки «para» (мета + інфінітив, дедлайн, призначення).",
+      "Задіяно принаймні 5 термінів кампусу та бібліотеки (biblioteca, carné universitario, taquilla, sala de estudio, devolver, comedor universitario).",
+      "Природна іспанська рівня A2 з правильним відмінюванням «devolver» або «renovar»."
+    ]
+  }
+}

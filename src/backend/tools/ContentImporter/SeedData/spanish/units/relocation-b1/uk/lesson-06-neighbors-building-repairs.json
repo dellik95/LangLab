@@ -1,0 +1,660 @@
+{
+  "place": "Bilbao, España",
+  "heroImage": "/images/cities/bilbao.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Розуміти життя в іспанському багатоквартирному будинку (<code>comunidad de vecinos</code>): <code>junta de vecinos, presidente, administrador de fincas, ascensor, ruido, convivencia</code>.",
+    "Описувати побутові поломки й викликати майстрів (<code>avería, fontanero, electricista, presupuesto, caldera, fuga de agua, persiana</code>).",
+    "Бездоганно вживати конструкцію випадкового / непередбаченого <code>se</code> (<code>se accidental</code>): <code>Se me ha averiado la caldera</code>, <code>Se nos han roto las llaves</code>, <code>Se les fue la luz</code>.",
+    "Формулювати дипломатичні прохання до сусідів і майстрів без конфлікту (<code>¿Os importaría…?</code>, <code>¿Le importaría bajar un poco…?</code>, <code>¿Podría mandarme un presupuesto?</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Випадкове «se» (Se me ha averiado…) + ввічливі прохання до сусідів і майстрів",
+      "notes": [
+        "Одна з найяскравіших конструкцій іспанської рівня B1 — <code>se accidental</code> («випадкове se»). Вона підкреслює, що поломка чи неприємність сталася <mark>ненавмисно, не з вашої вини</mark>! Формула: <code>se + непрямий займенник (me, te, le, nos, os, les) + дієслово у 3-й особі однини або множини + підмет-предмет</code>.",
+        "Найголовніше правило узгодження: дієслово узгоджується НЕ з людиною, а з <mark>предметом, із яким сталася подія</mark>! Порівняйте: <code>Se me ha averiado la caldera</code> (однина: котел) vs <code>Se me han estropeado los radiadores</code> (множина: батареї); <code>Se nos ha roto el ascensor</code> vs <code>Se nos han atascado las tuberías</code>.",
+        "Зверніть увагу на порядок займенників: <code>se</code> ЗАВЖДИ стоїть першим, а одразу за ним іде <code>me / te / le / nos / os / les</code>! Ніколи не кажіть <code>Me se ha roto</code> — тільки <code>Se me ha roto</code>.",
+        "Коли звертаєтеся до сусідів щодо <code>ruido</code> чи <code>convivencia</code>, пом’якшуйте прохання формулою <code>¿Te / Le / Os importaría + infinitivo?</code> («Чи не заперечували б ви…?») — у Іспанії це звучить набагато дружелюбніше й ефективніше, ніж прямий наказ."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа (потерпілий)",
+            "Формула (однина предмета)",
+            "Формула (множина предметів)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "a mí (yo)",
+              "Se me ha averiado la caldera.",
+              "Se me han fundido las bombillas.",
+              "У мене зламався котел. / Перегоріли лампочки."
+            ],
+            [
+              "a ti (tú)",
+              "¿Se te ha atascado el fregadero?",
+              "¿Se te han caído las llaves?",
+              "У тебе засмітилася раковина? / Упали ключі?"
+            ],
+            [
+              "a él / ella / usted",
+              "Se le ha roto la persiana.",
+              "Se le han mojado las paredes.",
+              "У нього/неї/Вас зламалася ролета. / Змокли стіни."
+            ],
+            [
+              "a nosotros",
+              "Se nos ha ido la luz en el piso.",
+              "Se nos han estropeado los enchufes.",
+              "У нас вимкнулося світло. / Зламалися розетки."
+            ],
+            [
+              "a vosotros",
+              "¿Se os ha parado el ascensor?",
+              "¿Se os han roto los fusibles?",
+              "У вас зупинився ліфт? / Перегоріли запобіжники?"
+            ],
+            [
+              "a ellos / ustedes",
+              "Se les ha inundado el baño.",
+              "Se les han quemado los cables.",
+              "У них затопило ванну. / Перегоріли дроти."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hola, llamo porque se me ha averiado la caldera y no tengo agua caliente en casa.",
+          "Привіт, я телефоную, бо в мене вийшов з ладу котел і вдома немає гарячої води.",
+          "",
+          "/ˈola ˈʎamo ˈpoɾke se me ˈa aβeˈɾjaðo la kalˈdeɾa i ˈno ˈteŋɡo ˈaɣwa kaˈljente en ˈkasa/"
+        ],
+        [
+          "A los vecinos del cuarto se les ha producido una fuga de agua y han llamado al fontanero.",
+          "У сусідів із четвертого поверху стався протік води, і вони викликали сантехніка.",
+          "",
+          "/a los βeˈθinos ðel ˈkwaɾto se les ˈa pɾoðuˈθiðo ˈuna ˈfuɣa ðe ˈaɣwa i ˈan ʎaˈmaðo al fontaˈneɾo/"
+        ],
+        [
+          "Disculpad, vecinos, ¿os importaría bajar un poco la música a partir de las once?",
+          "Перепрошую, сусіди, чи не могли б ви трохи притишити музику після одинадцятої?",
+          "",
+          "/diskulˈpað βeˈθinos os impoɾtaˈɾia βaˈxaɾ um ˈpoko la ˈmusika a paɾˈtiɾ ðe las ˈonθe/"
+        ],
+        [
+          "¿Podría enviarme un presupuesto detallado por escrito antes de empezar la reparación?",
+          "Чи не могли б Ви надіслати мені детальний кошторис письмово перед початком ремонту?",
+          "",
+          "/poˈðɾia emˈbjaɾme um pɾesuˈpwesto ðetaˈʎaðo poɾ esˈkɾito ˈantes ðe empeˈθaɾ la repaɾaˈθjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Заборонена помилка: «Me se ha roto»!",
+        "body": "В іспанській літературній мові займенник <code>se</code> <mark>ЗАВЖДИ</mark> стоїть першим: <code>Se me ha roto el grifo</code>, <code>Se nos han estropeado las luces</code>. І обов’язково перевіряйте множину: якщо зламалися дві речі, вживайте <code>han</code> (<code>se me han roto</code>), а не <code>ha</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-spanish-apartment.webp",
+        "caption": "Більбао: сусіди, збори мешканців та виклик сантехніка й електрика.",
+        "altText": "Ілюстрація до уроку про сусідів, comunidad de vecinos та ремонт у Більбао"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Comunidad de vecinos та домашній ремонт в Іспанії: хто за що платить?",
+      "notes": [
+        "У кожному багатоквартирному будинку Іспанії діє <code>comunidad de vecinos</code> (об’єднання мешканців), яким керує обраний на рік <code>presidente</code> та професійний управитель — <code>administrador de fincas</code>. Усі важливі рішення щодо ліфта (<code>ascensor</code>), фасаду, прибирання під’їзду (<code>portal / escalera</code>) та правил тиші ухвалюють на загальних зборах — <code>junta de vecinos</code>.",
+        "Орендарю важливо знати розподіл відповідальності за ремонт (<code>reparaciones</code>) за законом <code>LAU</code>: великі поломки, необхідні для придатності житла (<code>caldera</code>, труби, електропроводка, зламаний від старості холодильник чи пральна машина), оплачує <mark>власник (propietario)</mark>. Дрібний поточний знос від щоденного користування (перегоріла лампочка, дрібна прокладка крана) зазвичай лежить на орендарі.",
+        "Перш ніж погоджуватися на візит майстра — <code>fontanero</code> (сантехнік), <code>electricista</code> (електрик) або <code>cerrajero</code> (слюсар із замків) — завжди просіть <code>presupuesto previo</code> (попередній кошторис) і попереджайте власника або страхову компанію!",
+        "Щодо тиші (<code>ruido</code>) та добросусідства (<code>convivencia</code>): у більшості муніципалітетів Іспанії (включно з Більбао) суворі правила тиші діють орієнтовно з <code>22:00 / 23:00 до 08:00</code> (а в неділю — ще довше). Доброзичлива розмова в під’їзді або повідомлення в чаті будинку вирішує 90% питань без конфліктів."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Проблема вдома",
+            "Кого викликати / куди звернутися",
+            "Ключова фраза (ES)"
+          ],
+          "rows": [
+            [
+              "Зламався котел або протікає труба",
+              "propietario + fontanero / técnico de calderas",
+              "Se me ha averiado la caldera / Hay una fuga de agua."
+            ],
+            [
+              "Вибиває світло або іскрить розетка",
+              "electricista (+ перевірка страхового поліса)",
+              "Se nos ha ido la luz y necesitamos un electricista."
+            ],
+            [
+              "Зламався ліфт або світло на сходах",
+              "administrador de fincas / presidente de la comunidad",
+              "El ascensor está averiado desde ayer por la tarde."
+            ],
+            [
+              "Гучна музика або ремонт пізно ввечері",
+              "ввічливе прохання до сусідів",
+              "¿Os importaría bajar el volumen para respetar la convivencia?"
+            ],
+            [
+              "Планові роботи в будинку",
+              "junta de vecinos · tablón de anuncios",
+              "Mañana hay junta de vecinos en el portal a las siete."
+            ]
+          ],
+          "readingColumns": [
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El administrador de fincas ha colgado un aviso en el portal sobre la próxima junta de vecinos.",
+          "Управитель будинку повісив оголошення в під’їзді про наступні збори мешканців.",
+          "",
+          "/el administɾaˈðoɾ ðe ˈfiŋkas ˈa kolˈɣaðo un aˈβiso en el poɾˈtal ˈsoβɾe la ˈpɾoksima ˈxunta ðe βeˈθinos/"
+        ],
+        [
+          "Antes de que venga el electricista, el propietario quiere ver el presupuesto completo.",
+          "Перш ніж прийде електрик, власник хоче побачити повний кошторис.",
+          "",
+          "/ˈantes ðe ke ˈβeŋɡa el elektɾiˈθista el pɾopjeˈtaɾjo ˈkjeɾe ˈβeɾ el pɾesuˈpwesto komˈpleto/"
+        ],
+        [
+          "Para mantener una buena convivencia en el edificio, evitamos hacer ruido después de las diez.",
+          "Щоб підтримувати добросусідство в будинку, ми уникаємо шуму після десятої вечора.",
+          "",
+          "/ˈpaɾa manteˈneɾ ˈuna ˈβwena kombiˈβenθja en el eðiˈfiθjo eβiˈtamos aˈθeɾ ˈrwiðo ðesˈpwes ðe las ˈdjeθ/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Порада для орендарів у Більбао: «seguro del hogar» часто має майстрів!",
+        "body": "Чимало іспанських страхових полісів (<code>seguro del hogar</code>) включають безкоштовний виклик <code>fontanero</code>, <code>electricista</code> чи послугу <code>manitas</code> (майстер на годину) раз-двічі на рік — перевірте поліс перед тим, як платити за ремонт із власної кишені!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для сусідів, comunidad de vecinos і ремонту",
+      "notes": [
+        "Вивчіть 15 практичних слів, які знадобляться в чаті будинку, на зборах мешканців і під час виклику майстра.",
+        "Звертайте увагу на <code>/θ/</code> у <code>vecinos, ascensor, electricista, convivencia</code> та наголос у <code>avería</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la junta de vecinos",
+              "збори мешканців будинку",
+              "ім. ж. р.",
+              "/la ˈxunta ðe βeˈθinos/",
+              "En la junta de vecinos votaron arreglar el ascensor."
+            ],
+            [
+              "el ascensor",
+              "ліфт",
+              "ім. ч. р.",
+              "/el asθenˈsoɾ/",
+              "Hoy se nos ha estropeado el ascensor otra vez."
+            ],
+            [
+              "la avería",
+              "поломка, несправність, аварія",
+              "ім. ж. р.",
+              "/la aβeˈɾia/",
+              "He avisado al casero por una avería en la caldera."
+            ],
+            [
+              "el fontanero / la fontanera",
+              "сантехнік",
+              "ім. ч./ж. р.",
+              "/el fontaˈneɾo/",
+              "El fontanero vendrá mañana para revisar la fuga."
+            ],
+            [
+              "el / la electricista",
+              "електрик",
+              "ім. ч./ж. р.",
+              "/el elektɾiˈθista/",
+              "Tuvimos que llamar a un electricista por un cortocircuito."
+            ],
+            [
+              "el presupuesto",
+              "кошторис, попередня оцінка вартості",
+              "ім. ч. р.",
+              "/el pɾesuˈpwesto/",
+              "Pide siempre un presupuesto antes de aceptar el arreglo."
+            ],
+            [
+              "el ruido",
+              "шум, галас",
+              "ім. ч. р.",
+              "/el ˈrwiðo/",
+              "Disculpe, se oye mucho ruido por la noche."
+            ],
+            [
+              "la convivencia",
+              "співжиття, добросусідство",
+              "ім. ж. р.",
+              "/la kombiˈβenθja/",
+              "El respeto mutuo es clave para una buena convivencia."
+            ],
+            [
+              "la caldera",
+              "котел (опалення та гаряча вода)",
+              "ім. ж. р.",
+              "/la kalˈdeɾa/",
+              "Se me ha averiado la caldera en pleno invierno."
+            ],
+            [
+              "la fuga de agua",
+              "протікання води",
+              "ім. ж. р.",
+              "/la ˈfuɣa ðe ˈaɣwa/",
+              "Hay una fuga de agua debajo del fregadero."
+            ],
+            [
+              "el administrador de fincas",
+              "управитель будинку (ОСББ)",
+              "ім. ч. р.",
+              "/el administɾaˈðoɾ ðe ˈfiŋkas/",
+              "Escribimos al administrador de fincas por el ascensor."
+            ],
+            [
+              "el portal",
+              "під’їзд, вхідний хол будинку",
+              "ім. ч. р.",
+              "/el poɾˈtal/",
+              "Han puesto las normas de convivencia en el portal."
+            ],
+            [
+              "averiarse / estropearse",
+              "ламатися, виходити з ладу",
+              "дієсл. звор.",
+              "/aβeˈɾjaɾse/ · /estɾopeˈaɾse/",
+              "Se nos ha estropeado la lavadora esta mañana."
+            ],
+            [
+              "arreglar",
+              "лагодити, ремонтувати",
+              "дієсл. (-ar)",
+              "/areˈɣlaɾ/",
+              "¿Cuándo podrá venir a arreglar la avería?"
+            ],
+            [
+              "la comunidad de vecinos",
+              "об’єднання мешканців будинку",
+              "ім. ж. р.",
+              "/la komuniˈðað ðe βeˈθinos/",
+              "La comunidad de vecinos se encarga del mantenimiento."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Не плутайте: «el presupuesto» ≠ «пропозиція»!",
+        "body": "В іспанській слово <code>el presupuesto</code> має два ключові значення: 1) бюджет (<code>presupuesto mensual</code>); 2) кошторис / розцінка робіт майстра (<code>pedir un presupuesto sin compromiso</code> — «попросити безкоштовний кошторис без зобов’язань»)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: У під’їзді будинку в районі Abando у Більбао",
+      "notes": [
+        "Софія мешкає у Більбао й зустрічає в під’їзді (<code>portal</code>) сусіда Іньїго — президента <code>comunidad de vecinos</code>. У квартирі Софії сталася <code>avería</code>, а в будинку не працює <code>ascensor</code>. Зверніть увагу на <code>se accidental</code> та ввічливі прохання."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sofía",
+          "target": "¡Kaixo, Iñigo! Buenos días. ¿Sabes qué ha pasado con el ascensor? Lleva parado desde ayer por la tarde.",
+          "translation": "Привіт, Іньїго! Доброго ранку. Знаєш, що сталося з ліфтом? Він стоїть ще відучора після обіду.",
+          "note": "У Більбао (Країна Басків) друзі часто вітаються баскським <code>Kaixo!</code> + іспанським <code>Buenos días</code>."
+        },
+        {
+          "speaker": "Iñigo",
+          "target": "Hola, Sofía. Sí, ayer por la noche se nos averió el motor del ascensor. Ya avisé al administrador de fincas y el técnico viene hoy a arreglar la avería.",
+          "translation": "Привіт, Софіє. Так, учора ввечері в нас зламався двигун ліфта. Я вже повідомив управителя будинку, і майстер прийде сьогодні полагодити поломку.",
+          "note": "<code>se nos averió</code> (випадкове <code>se</code>) + <code>ascensor, administrador de fincas, arreglar, avería</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Qué mala suerte! A mí también se me ha averiado la caldera esta mañana y, encima, tengo una pequeña fuga de agua en la cocina.",
+          "translation": "Оце не пощастило! У мене також сьогодні вранці зламався котел, та ще й невелике протікання води на кухні.",
+          "note": "<code>Se me ha averiado la caldera</code> + <code>fuga de agua</code>."
+        },
+        {
+          "speaker": "Iñigo",
+          "target": "Vaya día… ¿Has hablado ya con tu propietario? Para eso hace falta un buen fontanero, y normalmente lo cubre el seguro o el dueño.",
+          "translation": "Оце так день… Ти вже говорила зі своїм власником? Для цього потрібен хороший сантехнік, і зазвичай це покриває страховка або власник.",
+          "note": "<code>fontanero</code> + життєва порада про відповідальність власника."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Sí, le he enviado un vídeo y me ha pedido que solicite primero un presupuesto al fontanero antes de empezar. ¿Conoces a alguno de confianza en el barrio?",
+          "translation": "Так, я надіслала йому відео, і він попросив мене спершу запросити кошторис у сантехніка перед початком робіт. Ти знаєш когось надійного в районі?",
+          "note": "<code>presupuesto, fontanero</code> + <code>me ha pedido que solicite</code> (Subjuntivo!)."
+        },
+        {
+          "speaker": "Iñigo",
+          "target": "Claro, ahora te paso el contacto de uno buenísimo y también el de un electricista, por si alguna vez se te va la luz.",
+          "translation": "Звісно, зараз скину тобі контакт одного чудового майстра, а також електрика — раптом колись виб’є світло.",
+          "note": "<code>electricista</code> + <code>se te va la luz</code> (випадкове <code>se</code>)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Mil gracias, Iñigo. Por cierto, aprovechando que eres presidente de la comunidad de vecinos: ¿te importaría recordar en la próxima junta de vecinos el horario de ruido?",
+          "translation": "Тисяча подяк, Іньїго. До речі, користуючись тим, що ти президент об’єднання мешканців: чи не міг би ти нагадати на наступних зборах мешканців про години тиші?",
+          "note": "Ввічливе <code>¿te importaría recordar…?</code> + <code>comunidad de vecinos, junta de vecinos, ruido</code>."
+        },
+        {
+          "speaker": "Iñigo",
+          "target": "Sin problema, lo apunto en el orden del día. La convivencia es cosa de todos y pondremos también un recordatorio amable en el portal.",
+          "translation": "Без проблем, запишу це до порядку денного. Добросусідство — спільна справа, і ми також повісимо ввічливе нагадування в під’їзді.",
+          "note": "<code>orden del día, convivencia, portal</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Більбао: «Kaixo», «Eskerrik asko» і культура поваги в під’їздах",
+        "body": "У Більбао та всій Країні Басків (<code>País Vasco / Euskadi</code>) дві офіційні мови — іспанська та баскська (<code>euskera</code>). Хоча всі побутові та юридичні питання в місті вільно вирішуються іспанською, привітне <code>Kaixo!</code> («Привіт!») або <code>Eskerrik asko!</code> («Дякую!») сусідам у <code>portal</code> миттєво створює теплу атмосферу добросусідства."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la junta de vecinos",
+      "el ascensor",
+      "la avería",
+      "el fontanero",
+      "el electricista",
+      "el presupuesto",
+      "el ruido",
+      "la convivencia",
+      "la caldera",
+      "la fuga de agua",
+      "el administrador de fincas",
+      "arreglar"
+    ],
+    "gaps": [
+      {
+        "prompt": "Esta mañana se me ___ averiado la caldera y no sale agua caliente. (haber)",
+        "solution": "ha",
+        "accepted": [
+          "ha"
+        ],
+        "hint": "У <code>se accidental</code> дієслово узгоджується з предметом <code>la caldera</code> (однина!).",
+        "explanation": "Підмет <code>la caldera</code> в однині → <code>se me ha averiado</code>."
+      },
+      {
+        "prompt": "Ayer por la noche se nos ___ fundido todas las bombillas del pasillo y llamamos al electricista. (haber)",
+        "solution": "han",
+        "accepted": [
+          "han"
+        ],
+        "hint": "Увага на число предмета: <code>todas las bombillas</code> — множина!",
+        "explanation": "Оскільки <code>las bombillas</code> у множині, вживаємо <code>se nos han fundido</code>."
+      },
+      {
+        "prompt": "Disculpad, vecinos, ¿os ___ bajar un poco el ruido después de las once? (importar, Condicional)",
+        "solution": "importaría",
+        "accepted": [
+          "importaría"
+        ],
+        "hint": "Ввічливе прохання до сусідів на <code>vosotros</code>: <code>¿os ___ + infinitivo?</code>",
+        "explanation": "<code>¿Os importaría bajar…?</code> — м’яка та дипломатична формула рівня B1 (дієслово завжди в однині перед інфінітивом)."
+      },
+      {
+        "prompt": "Antes de arreglar la fuga de agua, el propietario quiere revisar el ___ del fontanero. (кошторис)",
+        "solution": "presupuesto",
+        "accepted": [
+          "presupuesto"
+        ],
+        "hint": "Попередня оцінка вартості ремонтних робіт.",
+        "explanation": "<code>El presupuesto</code> — письмовий кошторис від майстра до початку ремонту."
+      },
+      {
+        "prompt": "El administrador de fincas convocó una ___ de vecinos para aprobar el arreglo del ascensor. (збори)",
+        "solution": "junta",
+        "accepted": [
+          "junta"
+        ],
+        "hint": "Стійкий вираз для загальних зборів будинку: <code>la ___ de vecinos</code>.",
+        "explanation": "<code>La junta de vecinos</code> — збори мешканців іспанського багатоквартирного будинку."
+      },
+      {
+        "prompt": "Si hay una fuga debajo del fregadero, tenemos que llamar urgentemente a un ___. (сантехнік)",
+        "solution": "fontanero",
+        "accepted": [
+          "fontanero",
+          "fontanera"
+        ],
+        "hint": "Майстер, який ремонтує труби, крани та протікання води.",
+        "explanation": "<code>El fontanero</code> — сантехнік (для електрики викликаємо <code>el electricista</code>)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "У мене зламався котел, і я викликав(ла) сантехніка.",
+        "solution": "Se me ha averiado la caldera y he llamado al fontanero.",
+        "accepted": [
+          "Se me ha averiado la caldera y he llamado al fontanero.",
+          "Se me ha estropeado la caldera y he llamado al fontanero.",
+          "Se me averió la caldera y llamé al fontanero."
+        ],
+        "hint": "<code>Se me ha averiado la caldera</code> + <code>y he llamado al fontanero</code>.",
+        "explanation": "<code>Se me ha averiado</code> підкреслює випадковий характер поломки."
+      },
+      {
+        "prompt": "Чи не могли б ви (сусіди) робити менше шуму вночі заради добросусідства?",
+        "solution": "¿Os importaría hacer menos ruido por la noche por la buena convivencia?",
+        "accepted": [
+          "¿Os importaría hacer menos ruido por la noche por la buena convivencia?",
+          "¿Os importaría hacer menos ruido por la noche para mejorar la convivencia?",
+          "¿Les importaría hacer menos ruido por la noche por la buena convivencia?"
+        ],
+        "hint": "<code>¿Os importaría hacer menos ruido…?</code> + <code>convivencia</code>.",
+        "explanation": "Формула <code>¿Os importaría + infinitivo?</code> дозволяє обговорити шум без конфлікту."
+      },
+      {
+        "prompt": "У нас зламався ліфт, і управитель будинку повідомив про поломку.",
+        "solution": "Se nos ha estropeado el ascensor y el administrador de fincas ha avisado de la avería.",
+        "accepted": [
+          "Se nos ha estropeado el ascensor y el administrador de fincas ha avisado de la avería.",
+          "Se nos ha averiado el ascensor y el administrador de fincas ha avisado de la avería.",
+          "Se nos averió el ascensor y el administrador de fincas avisó de la avería."
+        ],
+        "hint": "<code>Se nos ha estropeado / averiado el ascensor</code> + <code>el administrador de fincas</code>.",
+        "explanation": "Випадкове <code>se nos ha…</code> із підметом <code>el ascensor</code> в однині."
+      },
+      {
+        "prompt": "Чи не могли б Ви надіслати мені кошторис перед ремонтом протікання води?",
+        "solution": "¿Podría enviarme un presupuesto antes de arreglar la fuga de agua?",
+        "accepted": [
+          "¿Podría enviarme un presupuesto antes de arreglar la fuga de agua?",
+          "¿Podría mandarme un presupuesto antes de arreglar la fuga de agua?"
+        ],
+        "hint": "<code>¿Podría enviarme un presupuesto</code> + <code>antes de arreglar la fuga de agua?</code>",
+        "explanation": "Поєднання <code>Condicional</code> (<code>¿Podría…?</code>) і <code>antes de + infinitivo</code>."
+      },
+      {
+        "prompt": "У них вимкнулося світло на кухні, тому прийшов електрик.",
+        "solution": "Se les fue la luz en la cocina, así que vino el electricista.",
+        "accepted": [
+          "Se les fue la luz en la cocina, así que vino el electricista.",
+          "Se les ha ido la luz en la cocina, así que ha venido el electricista."
+        ],
+        "hint": "<code>Se les fue la luz</code> («у них пропало світло») + <code>el electricista</code>.",
+        "explanation": "Ідіоматичний вираз <code>irse la luz</code> часто поєднується з випадковим <code>se</code>: <code>se nos fue la luz</code>."
+      },
+      {
+        "prompt": "На зборах мешканців вирішили полагодити вхідний під’їзд (portal).",
+        "solution": "En la junta de vecinos decidieron arreglar el portal.",
+        "accepted": [
+          "En la junta de vecinos decidieron arreglar el portal.",
+          "En la junta de vecinos han decidido arreglar el portal."
+        ],
+        "hint": "<code>En la junta de vecinos</code> + <code>decidieron arreglar el portal</code>.",
+        "explanation": "<code>La junta de vecinos</code> і <code>el portal</code> — базова лексика будинку в Іспанії."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Випадкове «se» та ввічливі прохання",
+      "items": [
+        {
+          "term": "se + me/te/le/nos/os/les + 3-тя ос. одн.",
+          "meaning": "випадкова подія з 1 предметом: Se me ha averiado la caldera"
+        },
+        {
+          "term": "se + me/te/le/nos/os/les + 3-тя ос. мн.",
+          "meaning": "випадкова подія з кількома предметами: Se nos han roto las llaves"
+        },
+        {
+          "term": "se + займенник (НІКОЛИ «me se»!)",
+          "meaning": "se завжди на першому місці перед me/te/le/nos/os/les"
+        },
+        {
+          "term": "irse la luz (Se nos ha ido la luz)",
+          "meaning": "зникло / вимкнулося світло"
+        },
+        {
+          "term": "¿Te / Le / Os importaría + infinitivo?",
+          "meaning": "дипломатичне прохання до сусідів без конфлікту"
+        },
+        {
+          "term": "¿Podría enviarme un presupuesto?",
+          "meaning": "ввічливий запит кошторису в майстра"
+        }
+      ]
+    },
+    {
+      "title": "Сусіди, будинок і домашній ремонт",
+      "items": [
+        {
+          "term": "la comunidad de vecinos · la junta de vecinos",
+          "meaning": "об’єднання мешканців · збори мешканців"
+        },
+        {
+          "term": "el administrador de fincas · el portal · el ascensor",
+          "meaning": "управитель будинку · під’їзд · ліфт"
+        },
+        {
+          "term": "la avería · averiarse / estropearse · arreglar",
+          "meaning": "поломка · ламатися · лагодити"
+        },
+        {
+          "term": "la caldera · la fuga de agua",
+          "meaning": "котел · протікання води"
+        },
+        {
+          "term": "el fontanero · el electricista · el presupuesto",
+          "meaning": "сантехнік · електрик · кошторис"
+        },
+        {
+          "term": "el ruido · la convivencia",
+          "meaning": "шум · добросусідство"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть єдине граматично правильне речення з випадковим «se»:",
+      "options": [
+        "Me se ha roto el ascensor hoy.",
+        "Se me han averiado la caldera hoy.",
+        "Se me ha averiado la caldera hoy.",
+        "Se me he averiado la caldera hoy."
+      ],
+      "answer": 2,
+      "why": "Порядок завжди <code>se + me</code>, а дієслово узгоджується з предметом <code>la caldera</code> у 3-й особі однини: <code>Se me ha averiado la caldera</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «A mis vecinos del quinto se les ___ estropeado las persianas con el viento.»",
+      "options": [
+        "ha",
+        "han",
+        "he",
+        "hemos"
+      ],
+      "answer": 1,
+      "why": "Підмет <code>las persianas</code> у множині, тому допоміжне дієслово стоїть у 3-й особі множини: <code>se les han estropeado</code>."
+    },
+    {
+      "prompt": "Як найбільш дипломатично попросити сусідів (vosotros) притишити музику пізно ввечері?",
+      "options": [
+        "Apagad la música ahora mismo.",
+        "¿Os importaría bajar un poco la música, por favor?",
+        "Tenéis que dejar el ruido hoy.",
+        "No me gusta vuestra música nada."
+      ],
+      "answer": 1,
+      "why": "<code>¿Os importaría + infinitivo?</code> — золотий стандарт дипломатичного спілкування між сусідами в Іспанії."
+    },
+    {
+      "prompt": "Хто за іспанським законом зазвичай оплачує серйозну поломку котла (caldera) в орендованій квартирі?",
+      "options": [
+        "Завжди орендар зі своєї застави.",
+        "Власник житла (propietario), оскільки це необхідний ремонт для придатності житла.",
+        "Усі сусіди по під’їзду порівну.",
+        "Міська рада (ayuntamiento)."
+      ],
+      "answer": 1,
+      "why": "За законом <code>LAU</code> великий ремонт, необхідний для проживання (котел, труби, проводка), оплачує власник (якщо поломка не спричинена недбалістю орендаря)."
+    },
+    {
+      "prompt": "До кого ви звернетеся в Іспанії, якщо у вас вибиває світло та іскрить розетка?",
+      "options": [
+        "al fontanero",
+        "al electricista",
+        "al traductor jurado",
+        "al notario"
+      ],
+      "answer": 1,
+      "why": "Електропроводкою й розетками займається <code>el electricista</code> (а водою і трубами — <code>el fontanero</code>)."
+    },
+    {
+      "prompt": "Що означає слово «el presupuesto» у розмові з сантехніком або електриком?",
+      "options": [
+        "Гарантійний талон після ремонту.",
+        "Попередній кошторис із ціною майбутніх робіт.",
+        "Ключ від під’їзду.",
+        "Запрошення на збори сусідів."
+      ],
+      "answer": 1,
+      "why": "<code>Pedir un presupuesto</code> означає запросити попередню вартість (кошторис) ремонту до початку робіт."
+    }
+  ],
+  "mission": {
+    "title": "Побутова пригода в Більбао: повідомлення власнику та сусідам",
+    "prompt": "<p>Складіть два короткі повідомлення (загалом 8–10 речень) для вашої життєвої ситуації у Більбао:</p><ol><li><strong>Повідомлення власнику або майстру (5–6 речень):</strong> опишіть дві поломки через <code>se accidental</code> — одну в однині (наприклад, <code>Se me ha averiado la caldera</code>) і одну в множині (наприклад, <code>Se me han estropeado los enchufes</code>), згадайте <code>fontanero</code> або <code>electricista</code> і ввічливо попросіть <code>presupuesto</code>.</li><li><strong>Повідомлення в чат сусідів (3–4 речення):</strong> згадайте про <code>ascensor</code> або <code>junta de vecinos</code> і сформулюйте одне ввічливе прохання про <code>ruido</code> і <code>convivencia</code> через <code>¿Os importaría…?</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито «se accidental» в однині та у множині з коректним порядком займенників (se + me/nos/les).",
+      "Використано щонайменше два ввічливі прохання («¿Os/Le importaría…?», «¿Podría…?»).",
+      "Активно вжито щонайменше сім слів зі словника уроку (junta de vecinos, ascensor, avería, fontanero, electricista, presupuesto, ruido, convivencia, caldera, fuga de agua).",
+      "Тон повідомлень доброзичливий, чіткий і природний для рівня B1."
+    ]
+  }
+}

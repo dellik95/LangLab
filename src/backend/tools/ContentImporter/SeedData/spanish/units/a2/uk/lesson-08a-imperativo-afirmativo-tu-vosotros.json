@@ -1,0 +1,767 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 60,
+  "objectives": [
+    "Утворювати стверджувальний імператив (наказовий спосіб) для <code>tú</code> за простим правилом «= 3-тя особа однини Presente» для всіх правильних і дієслів із чергуванням кореня (<code>habla, come, escribe, cierra, vuelve, pide</code>).",
+    "Миттєво відтворювати 8 коротких неправильних форм <code>tú</code> (<code>ven, di, sal, haz, ten, ve, pon, sé</code>) за допомогою яскравої мнемоніки й відрізняти <code>sé</code> (будь / ser) від <code>se</code>.",
+    "Утворювати стверджувальний імператив для <code>vosotros / vosotras</code> з <mark>НУЛЕМ</mark> винятків у всій мові: просто замінювати кінцеву <code>-r</code> інфінітива на <code>-d</code> (<code>hablad, comed, escribid, venid, haced, id</code>).",
+    "Давати дружні інструкції, запрошення та кулінарні підказки на кухні під час приготування справжньої валенсійської паельї."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Стверджувальний імператив «tú» (8 винятків) та «vosotros» (0 винятків!)",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-paella-kitchen.webp",
+        "caption": "На кухні у Валенсії: готуємо паелью та тренуємо наказовий спосіб для tú і vosotros.",
+        "altText": "Іспанська кухня та сковорода для паельї у Валенсії"
+      },
+      "notes": [
+        "В Іспанії стверджувальний імператив (<strong>Imperativo Afirmativo</strong>) звучить на кожному кроці — не лише для наказів, а й для дружніх порад, запрошень (<code>¡Pasa, pasa!</code> — «Заходь!»), інструкцій та рецептів (<code>Corta el tomate, añade el arroz</code>). І його правила для <code>tú</code> та <code>vosotros</code> — справжнє задоволення!",
+        "<strong>Правило для <code>tú</code>:</strong> для 99% іспанських дієслів стверджувальний імператив <code>tú</code> <strong>ІДЕНТИЧНИЙ формі 3-ї особи однини (<code>él / ella</code>) Presente</strong>! Порівняйте: <code>él habla → ¡Habla!</code>, <code>él come → ¡Come!</code>, <code>él escribe → ¡Escribe!</code>. Усі чергування в корені Presente автоматично зберігаються: <code>cerrar → ¡Cierra!</code>, <code>volver → ¡Vuelve!</code>, <code>pedir → ¡Pide!</code>, <code>seguir → ¡Sigue!</code>.",
+        "<strong>Лише 8 коротких неправильних форм для <code>tú</code>:</strong> <code>venir → ven</code>, <code>decir → di</code>, <code>salir → sal</code>, <code>hacer → haz</code>, <code>tener → ten</code>, <code>ir → ve</code>, <code>poner → pon</code>, <code>ser → sé</code> (обов’язково з тильдою!). Щоб запам’ятати їх назавжди за 5 секунд, прочитайте їх поспіль як фразу-жарт: <strong>«Ven Di Sal Haz Ten Ve Pon Sé!»</strong> — звучить майже як <em>«Він Дізель має десять видів зброї, еге ж?» (Vin Diesel has ten weapons, eh!)</em>.",
+        "<strong>Правило для <code>vosotros / vosotras</code> (АБСОЛЮТНО БЕЗ ВИНЯТКІВ!):</strong> візьміть інфінітив будь-якого дієслова — навіть найбільш неправильного! — і замініть останню літеру <code>-r</code> на <code>-d</code>: <code>hablar → hablad</code>, <code>comer → comed</code>, <code>escribir → escribid</code>, <code>venir → venid</code>, <code>hacer → haced</code>, <code>tener → tened</code>, <code>ser → sed</code>, <code>ir → id</code>. Ніяких чергувань у корені: <code>cerrar → cerrad</code>, <code>volver → volved</code>, <code>pedir → pedid</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Інфінітив",
+            "Тип",
+            "tú (= él Presente)",
+            "vosotros (-r → -d)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "hablar",
+              "правильне -ar",
+              "habla",
+              "hablad",
+              "говори / говоріть"
+            ],
+            [
+              "comer",
+              "правильне -er",
+              "come",
+              "comed",
+              "їж / їжте"
+            ],
+            [
+              "escribir",
+              "правильне -ir",
+              "escribe",
+              "escribid",
+              "пиши / пишіть"
+            ],
+            [
+              "cerrar (e → ie)",
+              "чергування в tú",
+              "cierra",
+              "cerrad",
+              "зачини / зачиніть"
+            ],
+            [
+              "volver (o → ue)",
+              "чергування в tú",
+              "vuelve",
+              "volved",
+              "повернися / поверніться"
+            ],
+            [
+              "pedir (e → i)",
+              "чергування в tú",
+              "pide",
+              "pedid",
+              "замов / замовте"
+            ]
+          ],
+          "readingColumns": [
+            2,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Інфінітив",
+            "tú (8 неправильних!)",
+            "vosotros (0 винятків!)",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "venir",
+              "ven",
+              "venid",
+              "¡Ven aquí un momento!",
+              "Іди сюди на хвилинку!"
+            ],
+            [
+              "decir",
+              "di",
+              "decid",
+              "Di la verdad, por favor.",
+              "Скажи правду, будь ласка."
+            ],
+            [
+              "salir",
+              "sal",
+              "salid",
+              "Sal temprano para evitar el tráfico.",
+              "Вийди рано, щоб уникнути заторів."
+            ],
+            [
+              "hacer",
+              "haz",
+              "haced",
+              "Haz el favor de probar el arroz.",
+              "Будь ласка, скуштуй рис."
+            ],
+            [
+              "tener",
+              "ten",
+              "tened",
+              "¡Ten cuidado, la paellera quema!",
+              "Обережно, сковорода для паельї гаряча!"
+            ],
+            [
+              "ir",
+              "ve",
+              "id",
+              "Ve al Mercado Central y compra azafrán.",
+              "Піди на Центральний ринок і купи шафран."
+            ],
+            [
+              "poner",
+              "pon",
+              "poned",
+              "Pon la mesa mientras termino.",
+              "Накрий на стіл, поки я закінчую."
+            ],
+            [
+              "ser",
+              "sé (тильда!)",
+              "sed",
+              "Sé paciente: el arroz tarda veinte minutos.",
+              "Будь терплячим: рис готується двадцять хвилин."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡Ven a la cocina, pon un poco de aceite de oliva y corta las judías verdes!",
+          "Іди на кухню, налий трохи оливкової олії й наріж стручкову квасолю!",
+          "",
+          "/ˈben a la koˈθina ˈpon um ˈpoko ðe aˈθejte ðe oˈliβa i ˈkoɾta laz xuˈðiaz ˈβeɾðes/"
+        ],
+        [
+          "¡Chicos, venid a la mesa y probad esta paella valenciana antes de que se enfríe!",
+          "Друзі, ідіть до столу і скуштуйте цю валенсійську паелью, поки не охолола!",
+          "",
+          "/ˈtʃikos βeˈnið a la ˈmesa i pɾoˈβað ˈesta paˈeʎa βalenˈθjana ˈantes de ke se emˈfɾie/"
+        ],
+        [
+          "Ten paciencia y sé amable con todo el mundo; ya verás qué bien sale.",
+          "Май терпіння й будь доброзичливим до всіх; ось побачиш, як усе гарно вийде.",
+          "",
+          "/ˈtem paˈθjenθja i ˈse aˈmaβle kon ˈtoðo el ˈmundo ˈʝa βeˈɾas ke ˈβjen ˈsale/"
+        ],
+        [
+          "Id primero a la Ciudad de las Artes y las Ciencias y luego volved al centro en autobús.",
+          "Сходіть спершу до Міста мистецтв і наук, а потім поверніться до центру автобусом.",
+          "",
+          "/ˈið pɾiˈmeɾo a la θjuˈðað ðe las ˈaɾtes i las ˈθjenθjas i ˈlweɣo βolˈβeð al ˈθentɾo en awtoˈβus/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанська вимова «-d» у «vosotros»",
+        "body": "Наголос у формах <code>vosotros</code> завжди падає на останній склад: <code>hablAD, comED, venID, hacED</code>. У швидкій розмовній мові Іспанії носії іноді вимовляють кінцеве <code>-d</code> дуже м’яко (<code>/ð/</code>) або навіть замінюють його в усному мовленні на <code>-r</code>, але в грамотному письмі та на іспитах DELE ЗАВЖДИ пишіть <code>-d</code>!"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Тонкощі імператива в Іспанії: «¡Oye!», «¡Mira!», «¡Toma!» та м’яка інтонація",
+      "notes": [
+        "У багатьох інших мовах імператив може звучати різко чи грубо, але в Іспанії стверджувальний імператив на <code>tú</code> і <code>vosotros</code> — це тепло, дружньо й абсолютно нормально! Коли господар каже <code>¡Pasa, pasa! ¡Siéntate y toma algo!</code> («Заходь, заходь! Сідай і випий чогось!»), це прояв максимальної гостинності, а не наказ.",
+        "Зверніть увагу на 5 суперчастотних іспанських слів-вигуків, які насправді є формами імператива <code>tú</code>: <code>¡Oye!</code> (від <code>oír</code> — «Слухай! / Гей!»), <code>¡Mira!</code> («Дивись! / Послухай!»), <code>¡Toma!</code> («Тримай! / На!»), <code>¡Espera!</code> («Зачекай!») і <code>¡Venga!</code> («Давай! / Нумо!»).",
+        "Подвійна пастка: <code>ve</code> — це імператив <code>tú</code> ОДРАЗУ від двох дієслів! Від <code>ir</code> («іди»: <code>Ve al mercado</code>) і від <code>ver</code> («подивися»: <code>Ve esa película</code>). У <code>vosotros</code> вони чітко розрізняються: <code>ir → id</code> («ідіть»), <code>ver → ved</code> («дивіться»).",
+        "Якщо до 8 коротких неправильних форм додати префікс, більшість похідних зберігають коротку форму (з тильдою, бо слово стає багатоскладовим і закінчується на <code>-n</code>): <code>mantener → mantén</code>, <code>proponer → propón</code>, <code>detener → detén</code>, <code>deshacer → deshaz</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Розмовний імператив",
+            "Звідки походить",
+            "Живий приклад в Іспанії",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "¡Oye! / ¡Oíd!",
+              "oír (чути)",
+              "¡Oye, pásame la sal, por favor!",
+              "Слухай, передай мені сіль, будь ласка!"
+            ],
+            [
+              "¡Mira! / ¡Mirad!",
+              "mirar (дивитися)",
+              "¡Mirad qué color tiene el arroz!",
+              "Подивіться, який колір має рис!"
+            ],
+            [
+              "¡Toma! / ¡Tomad!",
+              "tomar (брати)",
+              "¡Toma las llaves del apartamento!",
+              "Тримай ключі від квартири!"
+            ],
+            [
+              "¡Pasa! / ¡Pasad!",
+              "pasar (проходити)",
+              "¡Pasad, pasad, estáis en vuestra casa!",
+              "Проходьте, проходьте, почувайтеся як удома!"
+            ],
+            [
+              "¡Ten cuidado! / ¡Tened cuidado!",
+              "tener cuidado",
+              "¡Ten cuidado al cruzar la calle!",
+              "Будь обережним, коли переходиш вулицю!"
+            ],
+            [
+              "¡Haz el favor de…!",
+              "hacer el favor",
+              "Haz el favor de cerrar la ventana.",
+              "Будь ласка, зачини вікно."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡Oye, ten cuidado con el fuego y baja un poco la llama!",
+          "Слухай, обережно з вогнем і зроби полум’я трохи меншим!",
+          "",
+          "/ˈoʝe ˈteŋ kwiˈðaðo kon el ˈfweɣo i ˈβaxa um ˈpoko la ˈʎama/"
+        ],
+        [
+          "¡Chicos, pasad al patio, poned las bebidas en la mesa y comed algo mientras sale la paella!",
+          "Хлопці й дівчата, проходьте у дворик, поставте напої на стіл і перекусіть, поки готується паелья!",
+          "",
+          "/ˈtʃikos paˈsað al ˈpatjo poˈneð laz βeˈβiðas en la ˈmesa i koˈmeð ˈalɣo ˈmjentɾas ˈsale la paˈeʎa/"
+        ],
+        [
+          "Mantén la calma y sigue recto dos calles hasta la Plaza del Ayuntamiento.",
+          "Зберігай спокій і йди прямо дві вулиці до Ратушної площі.",
+          "",
+          "/manˈten la ˈkalma i ˈsiɣe ˈrekto ˈðos ˈkaʎes ˈasta la ˈplaθa ðel aʝuntaˈmjento/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Тильда вирішує все: «sé» vs «se»",
+        "body": "Імператив від <code>ser</code> («будь!») завжди пишеться з тильдою <code>sé</code> (<code>¡Sé feliz!</code>, <code>¡Sé puntual!</code>) — точнісінько як <code>yo sé</code> («я знаю» від <code>saber</code>), щоб відрізнити його від займенника <code>se</code> без тильди."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для кухні, інструкцій та валенсійської паельї",
+      "notes": [
+        "Вивчіть 15 практичних кулінарних і побутових слів, які ідеально поєднуються зі стверджувальним імперативом для <code>tú</code> і <code>vosotros</code>.",
+        "Пам’ятайте: у Валенсії традиційна <code>paella valenciana</code> готується з куркою, кроликом, стручковою квасолею та шафраном — а морепродукти кладуть в інший вид (<code>paella de marisco</code>)!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "cortar",
+              "різати, нарізати",
+              "дієсл. (-ar)",
+              "/koɾˈtaɾ/",
+              "Corta el pimiento en trozos pequeños."
+            ],
+            [
+              "añadir",
+              "додавати",
+              "дієсл. (-ir)",
+              "/aɲaˈðiɾ/",
+              "Añade el arroz y remueve un poco."
+            ],
+            [
+              "mezclar",
+              "змішувати",
+              "дієсл. (-ar)",
+              "/meθˈklaɾ/",
+              "Mezcla bien el aceite con el tomate."
+            ],
+            [
+              "probar (o → ue)",
+              "куштувати, пробувати",
+              "дієсл. (-ar)",
+              "/pɾoˈβaɾ/",
+              "¡Prueba el caldo y dime si falta sal!"
+            ],
+            [
+              "calentar (e → ie)",
+              "розігрівати",
+              "дієсл. (-ar)",
+              "/kalenˈtaɾ/",
+              "Calienta el aceite en la paellera."
+            ],
+            [
+              "hervir (e → ie)",
+              "кип’ятити, варити",
+              "дієсл. (-ir)",
+              "/eɾˈβiɾ/",
+              "Hierve el agua durante diez minutos."
+            ],
+            [
+              "bajar el fuego",
+              "зменшити вогонь",
+              "вираз",
+              "/baˈxaɾ el ˈfweɣo/",
+              "Ahora baja el fuego y espera."
+            ],
+            [
+              "el arroz",
+              "рис",
+              "ім. ч. р.",
+              "/aˈroθ/",
+              "El arroz bomba absorbe mucho sabor."
+            ],
+            [
+              "el azafrán",
+              "шафран",
+              "ім. ч. р.",
+              "/aθaˈfɾan/",
+              "Pon unas hebras de azafrán al caldo."
+            ],
+            [
+              "el caldo",
+              "бульйон",
+              "ім. ч. р.",
+              "/ˈkaldo/",
+              "Añade el caldo caliente poco a poco."
+            ],
+            [
+              "el aceite de oliva",
+              "оливкова олія",
+              "вираз ч. р.",
+              "/aˈθejte ðe oˈliβa/",
+              "Usa siempre buen aceite de oliva virgen."
+            ],
+            [
+              "la paellera / la paella",
+              "сковорода для паельї / страва паелья",
+              "ім. ж. р.",
+              "/paeˈʎeɾa/",
+              "Ten cuidado: la paellera está muy caliente."
+            ],
+            [
+              "el ingrediente",
+              "інгредієнт",
+              "ім. ч. р.",
+              "/iŋɡɾeˈðjente/",
+              "Compra todos los ingredientes en el mercado."
+            ],
+            [
+              "poner la mesa",
+              "накривати на стіл",
+              "вираз",
+              "/poˈneɾ la ˈmesa/",
+              "Chicos, poned la mesa en la terraza."
+            ],
+            [
+              "tener cuidado",
+              "бути обережним",
+              "вираз",
+              "/teˈneɾ kwiˈðaðo/",
+              "¡Tened cuidado con los platos calientes!"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Валенсійський секрет: «el socarrat»",
+        "body": "Найбільший комплімент для кухаря у Валенсії — це <code>socarrat</code>: хрустка, злегка підрум’янена скоринка рису на дні сковороди. Щоб вона вийшла, у фіналі вогонь не перемішують, а слухають легке потріскування!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Недільна паелья на терасі у Валенсії",
+      "notes": [
+        "Валенсієць Хорді вчить свою українську подругу Софію та її друзів готувати справжню недільну паелью на терасі в районі Русафа у Валенсії. Подивіться, як жваво працюють імператив <code>tú</code> (включно з короткими неправильними <code>ven, pon, haz, ten, ve, di, sé</code>) і <code>vosotros</code> (<code>pasad, comed, poned, traed, tened, venid</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Jordi",
+          "target": "¡Hola, chicos! ¡Pasad, pasad! Sofía, ven conmigo a la cocina; vosotros, id a la terraza y poned la mesa, por favor.",
+          "translation": "Привіт, друзі! Проходьте, проходьте! Софіє, іди зі мною на кухню; а ви йдіть на терасу й накрийте на стіл, будь ласка.",
+          "note": "<code>Pasad</code>, <code>ven</code> (tú), <code>id</code> і <code>poned</code> (vosotros: <code>-r → -d</code>!)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Qué olor tan rico! Dime qué hago primero, maestro.",
+          "translation": "Який смачний запах! Скажи мені, що робити спершу, майстре.",
+          "note": "Короткий імператив <code>decir → di</code> (+ займенник <code>me</code>, що вивчимо далі в 08b)."
+        },
+        {
+          "speaker": "Jordi",
+          "target": "Primero calienta el aceite de oliva en la paellera y corta el tomate y las judías verdes.",
+          "translation": "Спершу розігрій оливкову олію у сковороді й наріж помідор і стручкову квасолю.",
+          "note": "Чергування в <code>tú</code>: <code>calentar → calienta</code> + правильне <code>corta</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Hecho. ¿Y ahora echo el arroz?",
+          "translation": "Готово. А тепер всипати рис?",
+          "note": "Кулінарне <code>echar</code> («всипати / влити»)."
+        },
+        {
+          "speaker": "Jordi",
+          "target": "Sí, añade el arroz, pon un poco de azafrán y vierte el caldo caliente. ¡Ten cuidado, que salpica!",
+          "translation": "Так, додай рис, поклади трохи шафрану і влий гарячий бульйон. Обережно, бризкає!",
+          "note": "Неправильні <code>pon</code> і <code>ten</code> + правильне <code>añade</code> + чергування <code>vierte</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Huele increíble! ¿Remuevo ahora el arroz con la cuchara?",
+          "translation": "Пахне неймовірно! Мені зараз помішати рис ложкою?",
+          "note": "Уточнення наступного кроку."
+        },
+        {
+          "speaker": "Jordi",
+          "target": "¡Jamás! Sé paciente, baja el fuego a medio y deja cocer el arroz dieciocho minutos sin tocarlo.",
+          "translation": "У жодному разі! Будь терплячою, зменш вогонь до середнього й дай рису поваритися вісімнадцять хвилин, не чіпаючи його.",
+          "note": "Неправильне <code>ser → sé</code> (з тильдою!) + <code>baja</code> + <code>deja</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Vale, entendido. ¡Oye, mientras tanto ve a la nevera y saca la horchata!",
+          "translation": "Гаразд, зрозуміла. Слухай, а тим часом сходи до холодильника й дістань орчату!",
+          "note": "<code>Oye</code> (<code>oír</code>) + <code>ve</code> (<code>ir</code>) + <code>saca</code>."
+        },
+        {
+          "speaker": "Jordi",
+          "target": "¡Listo! ¡Chicos, venid ya, traed las copas y probad esta maravilla! ¡Tened cuidado con la paellera, que quema!",
+          "translation": "Готово! Друзі, ідіть уже, принесіть келихи й скуштуйте це диво! Будьте обережні зі сковородою, вона гаряча!",
+          "note": "Серія безвиняткових форм <code>vosotros</code>: <code>venid, traed, probad, tened</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Salid a hacer una foto primero, que está espectacular!",
+          "translation": "Вийдіть спершу зробити фото, бо вона виглядає неймовірно!",
+          "note": "<code>salir → salid</code> (у <code>tú</code> було б <code>sal</code>)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Валенсія: недільна паелья та орчата",
+        "body": "У Валенсії <code>paella</code> традиційно їдять на обід (не на вечерю!), часто просто дерев’яними ложками прямо з великої сковороди. А після обіду місцеві обожнюють холодну солодку <code>horchata de chufa</code> (напій із земляного мигдалю чуфа) з булочками <code>fartons</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "habla / hablad",
+      "come / comed",
+      "escribe / escribid",
+      "ven / venid",
+      "di / decid",
+      "sal / salid",
+      "haz / haced",
+      "ten / tened",
+      "ve / id",
+      "pon / poned",
+      "sé / sed",
+      "¡Oye! / ¡Mira!"
+    ],
+    "gaps": [
+      {
+        "prompt": "¡___ aquí un momento y mira las fotos de Valencia! (venir, tú)",
+        "solution": "Ven",
+        "accepted": [
+          "Ven",
+          "ven"
+        ],
+        "hint": "Перше слово з нашої вісімки неправильних форм <code>tú</code> (<em>Ven Di Sal Haz…</em>).",
+        "explanation": "Стверджувальний імператив <code>tú</code> від <code>venir</code> — коротка форма <code>ven</code>."
+      },
+      {
+        "prompt": "___ el favor de bajar un poco el fuego, por favor. (hacer, tú)",
+        "solution": "Haz",
+        "accepted": [
+          "Haz",
+          "haz"
+        ],
+        "hint": "Коротка неправильна форма <code>tú</code> від <code>hacer</code>.",
+        "explanation": "<code>hacer</code> у стверджувальному імперативі <code>tú</code> дає <code>haz</code> (<code>Haz el favor…</code>)."
+      },
+      {
+        "prompt": "¡Chicos, ___ la mesa en la terraza mientras termina el arroz! (poner, vosotros)",
+        "solution": "poned",
+        "accepted": [
+          "poned"
+        ],
+        "hint": "У <code>vosotros</code> НУЛЬ винятків: замініть <code>-r</code> в інфінітиві <code>poner</code> на <code>-d</code>!",
+        "explanation": "<code>poner → poned</code> (неправильна форма <code>pon</code> буває лише в <code>tú</code>!)."
+      },
+      {
+        "prompt": "¡___ paciente, el autobús llegará dentro de cinco minutos! (ser, tú)",
+        "solution": "Sé",
+        "accepted": [
+          "Sé",
+          "sé"
+        ],
+        "hint": "Неправильний імператив <code>tú</code> від <code>ser</code> — не забудьте тильду!",
+        "explanation": "Імператив <code>tú</code> від <code>ser</code> пишеться з тильдою: <code>Sé paciente</code>."
+      },
+      {
+        "prompt": "Amigos, ___ primero al Mercado Central y comprad naranjas frescas. (ir, vosotros)",
+        "solution": "id",
+        "accepted": [
+          "id"
+        ],
+        "hint": "Найкоротший імператив у мові: інфінітив <code>ir</code> із заміною <code>-r → -d</code>!",
+        "explanation": "Навіть <code>ir</code> підкоряється правилу <code>vosotros</code> без винятків: <code>ir → id</code>."
+      },
+      {
+        "prompt": "___ la ventana, por favor, que hace mucho viento hoy. (cerrar, tú)",
+        "solution": "Cierra",
+        "accepted": [
+          "Cierra",
+          "cierra"
+        ],
+        "hint": "Для <code>tú</code> беремо 3-тю особу Presente — не забудьте чергування <code>e → ie</code>!",
+        "explanation": "<code>cerrar</code> має чергування <code>e → ie</code> у Presente (<code>él cierra</code>), тому <code>tú</code> імператив — <code>Cierra</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Іди сюди й скуштуй цю паелью! (tú)",
+        "solution": "¡Ven aquí y prueba esta paella!",
+        "accepted": [
+          "¡Ven aquí y prueba esta paella!",
+          "Ven aquí y prueba esta paella."
+        ],
+        "hint": "<code>venir → ven</code> (неправильне); <code>probar (o → ue) → prueba</code>.",
+        "explanation": "Поєднуємо коротку форму <code>ven</code> і 3-тю особу Presente <code>prueba</code>."
+      },
+      {
+        "prompt": "Будь обережним, сковорода дуже гаряча! (tú)",
+        "solution": "¡Ten cuidado, la paellera está muy caliente!",
+        "accepted": [
+          "¡Ten cuidado, la paellera está muy caliente!",
+          "Ten cuidado, la paellera está muy caliente.",
+          "¡Ten cuidado, la sartén está muy caliente!"
+        ],
+        "hint": "<code>tener cuidado → ten cuidado</code>.",
+        "explanation": "Неправильна форма <code>tener → ten</code> у сталому виразі <code>ten cuidado</code>."
+      },
+      {
+        "prompt": "Накрий на стіл і принеси воду, будь ласка. (tú)",
+        "solution": "Pon la mesa y trae el agua, por favor.",
+        "accepted": [
+          "Pon la mesa y trae el agua, por favor.",
+          "Pon la mesa y trae agua, por favor."
+        ],
+        "hint": "<code>poner → pon</code> (неправильне); <code>traer → trae</code> (3-тя особа Presente).",
+        "explanation": "Неправильне <code>pon</code> + регулярна для <code>tú</code> форма <code>trae</code>."
+      },
+      {
+        "prompt": "Друзі, заходьте, їжте й почувайтеся як удома! (vosotros: pasar, comer)",
+        "solution": "¡Chicos, pasad, comed y sentíos como en casa!",
+        "accepted": [
+          "¡Chicos, pasad, comed y sentíos como en casa!",
+          "¡Amigos, pasad y comed!",
+          "¡Chicos, pasad y comed, estáis en vuestra casa!",
+          "¡Amigos, pasad, comed y estáis en vuestra casa!"
+        ],
+        "hint": "Використайте <code>pasad</code> і <code>comed</code> (заміна <code>-r → -d</code>).",
+        "explanation": "У <code>vosotros</code> кожне дієслово замінює <code>-r</code> на <code>-d</code>: <code>pasad, comed</code>."
+      },
+      {
+        "prompt": "Скажи правду й будь терплячим! (tú)",
+        "solution": "¡Di la verdad y sé paciente!",
+        "accepted": [
+          "¡Di la verdad y sé paciente!",
+          "Di la verdad y sé paciente."
+        ],
+        "hint": "Дві короткі неправильні форми: <code>decir → di</code> і <code>ser → sé</code> (з тильдою!).",
+        "explanation": "Обидва дієслова з вісімки винятків: <code>di</code> та <code>sé</code>."
+      },
+      {
+        "prompt": "Вийдіть рано й поверніться до восьмої! (vosotros)",
+        "solution": "¡Salid temprano y volved antes de las ocho!",
+        "accepted": [
+          "¡Salid temprano y volved antes de las ocho!",
+          "Salid temprano y volved antes de las ocho."
+        ],
+        "hint": "У <code>vosotros</code> немає ані неправильних форм, ані чергувань: <code>salir → salid</code>, <code>volver → volved</code>!",
+        "explanation": "Просто замінюємо <code>-r</code> на <code>-d</code>: <code>salid</code> і <code>volved</code> (без <code>ue</code>!)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Імператив «tú»: 3-тя особа Presente + 8 винятків",
+      "items": [
+        {
+          "term": "habla · come · escribe",
+          "meaning": "правильні tú (= él / ella Presente)"
+        },
+        {
+          "term": "cierra · vuelve · pide · prueba",
+          "meaning": "чергування Presente зберігаються в tú"
+        },
+        {
+          "term": "ven · di · sal · haz",
+          "meaning": "venir · decir · salir · hacer (перша четвірка)"
+        },
+        {
+          "term": "ten · ve · pon · sé",
+          "meaning": "tener · ir · poner · ser (друга четвірка; sé з тильдою!)"
+        },
+        {
+          "term": "mantén · propón · deshaz",
+          "meaning": "похідні дієслова успадковують коротку форму"
+        },
+        {
+          "term": "¡Oye! · ¡Mira! · ¡Toma! · ¡Pasa!",
+          "meaning": "Слухай! · Дивись! · Тримай! · Заходь!"
+        }
+      ]
+    },
+    {
+      "title": "Імператив «vosotros»: правило -r → -d (0 винятків!)",
+      "items": [
+        {
+          "term": "hablad · comed · escribid",
+          "meaning": "говоріть · їжте · пишіть"
+        },
+        {
+          "term": "venid · decid · salid · haced",
+          "meaning": "ідіть сюди · скажіть · вийдіть · зробіть"
+        },
+        {
+          "term": "tened · id · poned · sed",
+          "meaning": "майте · ідіть · покладіть · будьте"
+        },
+        {
+          "term": "cerrad · volved · pedid · probad",
+          "meaning": "жодних чергувань у корені в vosotros!"
+        },
+        {
+          "term": "calentar · cortar · añadir · mezclar",
+          "meaning": "розігрівати · нарізати · додавати · змішувати"
+        },
+        {
+          "term": "el arroz · el azafrán · el caldo · la paellera",
+          "meaning": "рис · шафран · бульйон · сковорода для паельї"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Який рядок містить ЛИШЕ правильні форми стверджувального імператива <code>tú</code>?",
+      "options": [
+        "vene / dice / sale / hace",
+        "ven / di / sal / haz",
+        "ven / di / sale / hac",
+        "venido / di / sal / haz"
+      ],
+      "answer": 1,
+      "why": "Усі чотири дієслова входять до 8 коротких винятків <code>tú</code>: <code>ven, di, sal, haz</code>."
+    },
+    {
+      "prompt": "Як утворюється стверджувальний імператив <code>vosotros</code> від дієслова <code>ir</code>?",
+      "options": [
+        "ved",
+        "vais",
+        "id",
+        "irid"
+      ],
+      "answer": 2,
+      "why": "У <code>vosotros</code> правило не має жодного винятку: замінюємо <code>-r</code> на <code>-d</code> → <code>ir → id</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск (<code>vosotros</code>): «¡Chicos, ___ a casa antes de las diez!» (volver)",
+      "options": [
+        "vuelved",
+        "volved",
+        "vuelve",
+        "volvéis"
+      ],
+      "answer": 1,
+      "why": "У <code>vosotros</code> беремо чистий інфінітив без чергувань і змінюємо <code>-r</code> на <code>-d</code>: <code>volver → volved</code>."
+    },
+    {
+      "prompt": "Оберіть правильне написання речення «Будь пунктуальним і поклади ключі на стіл» (<code>tú</code>):",
+      "options": [
+        "Se puntual y pone las llaves en la mesa.",
+        "Sé puntual y pon las llaves en la mesa.",
+        "Eres puntual y pon las llaves en la mesa.",
+        "Sé puntual y poned las llaves en la mesa."
+      ],
+      "answer": 1,
+      "why": "Імператив <code>tú</code> від <code>ser</code> пишеться з тильдою (<code>Sé</code>), а від <code>poner</code> — <code>pon</code>."
+    },
+    {
+      "prompt": "Що означає іспанська фраза-запрошення «¡Pasad, pasad, tened cuidado con el escalón!»?",
+      "options": [
+        "Проходь (ти) і будь обережним зі сходинкою!",
+        "Проходьте (ви, друзі) і будьте обережні зі сходинкою!",
+        "Вони пройшли й були обережні зі сходинкою.",
+        "Не проходьте через сходинку!"
+      ],
+      "answer": 1,
+      "why": "Закінчення <code>-d</code> у <code>pasad</code> і <code>tened</code> однозначно вказує на стверджувальний імператив <code>vosotros</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск (<code>tú</code>): «___ un poco el caldo y dime si necesita más sal.» (probar)",
+      "options": [
+        "Proba",
+        "Pruebas",
+        "Prueba",
+        "Probad"
+      ],
+      "answer": 2,
+      "why": "Імператив <code>tú</code> = 3-тя особа однини Presente: <code>probar (o → ue) → él prueba → ¡Prueba!</code>"
+    }
+  ],
+  "mission": {
+    "title": "Мій рецепт і гід Валенсією для друзів (tú та vosotros)",
+    "prompt": "<p>Складіть два короткі блоки інструкцій у стверджувальному імперативі (разом 8–10 речень):</p><ol><li><strong>На кухні з другом (<code>tú</code>, 4–5 речень):</strong> поясніть другу, як приготувати вашу улюблену страву або валенсійську паелью. Використайте мінімум 3 правильні/черговані дієслова (<code>calienta, corta, añade, prueba, mezcla</code>) та щонайменше 3 форми з вісімки винятків (<code>ven, pon, haz, ten, ve, di, sal, sé</code>).</li><li><strong>Запрошення компанії друзів (<code>vosotros</code>, 4–5 речень):</strong> запросіть друзів додому на обід і дайте їм план прогулянки Валенсією, використавши мінімум 5 форм на <code>-d</code> (наприклад, <code>pasad, venid, id, poned, probad, volved, tened</code>).</li></ol>",
+    "criteria": [
+      "Правильно вжито щонайменше 3 форми з вісімки неправильних tú (ven, di, sal, haz, ten, ve, pon, sé з тильдою).",
+      "Ужито правильні й черговані форми tú (= 3-тя ос. Presente, наприклад, calienta, prueba, cierra, vuelve).",
+      "Безпомилково використано щонайменше 5 форм vosotros із заміною -r → -d (включно з id / venid / poned / volved без чергувань).",
+      "Інструкції природні, дружні та містять кулінарну або міську лексику уроку."
+    ]
+  }
+}

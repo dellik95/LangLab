@@ -1261,6 +1261,784 @@
           ]
         }
       ]
+    },
+    {
+      "sourceKey": "spanish-lessons:course:spanish-everyday-a2",
+      "slug": "spanish-everyday-a2",
+      "levelCode": "A2",
+      "program": "Повна програма CEFR A2",
+      "levelScale": "CEFR",
+      "instructionLocale": "uk",
+      "title": "Іспанська для життя та подорожей (A2 · Іспанія)",
+      "summary": "Повний структурований курс сучасної іспанської мови Іспанії (Castellano) рівня CEFR A2 (12 модулів · 34 сфокусовані уроки): три минулі часи (Pretérito Perfecto, Indefinido, Imperfecto) і мистецтво розповіді, прямі/непрямі/подвійні займенники (se lo), порівняння й найвищий ступінь, Futuro Simple з імовірністю, Condicional Simple, стверджувальний і заперечний Imperativo, por vs para, живі перифрази (acabar de, volver a, llevar + gerundio), безособове se, реальні ситуації в Іспанії (оренда, ринок, лікар, робота, листування), розмовні ідіоми та підготовка до DELE A2.",
+      "coverUrl": "/images/onboarding-arch.jpg",
+      "localizations": {
+        "en": {
+          "title": "Spanish for Everyday Life & Travel (A2 · Spain)",
+          "summary": "A complete, structured European Spanish (Castellano) course aligned with CEFR A2 & PCIC A2 (12 modules · 34 focused lessons): all three past tenses (Pretérito Perfecto, Indefinido, Imperfecto) and storytelling, direct/indirect/double object pronouns (se lo), comparisons & superlatives, Futuro Simple & probability, Condicional Simple, affirmative & negative Imperativo, por vs para, natural verbal periphrases, impersonal se, real-life Spain scenarios (renting, market, doctor, work, emails), conversational idioms & DELE A2 exam prep.",
+          "program": "Complete CEFR A2 Program"
+        }
+      },
+      "modules": [
+        {
+          "key": "a2-mod-1",
+          "sourceKey": "spanish-lessons:module:a2-mod-1",
+          "position": 1,
+          "title": "Місток A1→A2 та нещодавнє минуле (Pretérito Perfecto)",
+          "summary": "Утворення Pretérito Perfecto (haber + -ado/-ido), неправильні дієприкметники (hecho, dicho, visto, vuelto), розмова про життєвий досвід, зворотні дієслова й норма вживання Perfecto сьогодні в Іспанії.",
+          "localizations": {
+            "en": {
+              "title": "A1→A2 Bridge & Recent Past (Pretérito Perfecto)",
+              "summary": "Forming Pretérito Perfecto (haber + -ado/-ido), irregular past participles (hecho, dicho, visto, vuelto), life experiences, reflexive verbs, and Spain's usage of Perfecto for today."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-01a-preterito-perfecto-regular",
+              "slug": "a2-01a-preterito-perfecto-regular",
+              "title": "Pretérito Perfecto: haber + правильні дієприкметники (-ado/-ido)",
+              "summary": "Допоміжне дієслово haber в усіх 6 особах, правильні дієприкметники та маркери незавершеного часу (hoy, esta semana, ya, todavía no).",
+              "file": "a2/uk/lesson-01a-preterito-perfecto-regular.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-01a-preterito-perfecto-regular.json"
+              },
+              "place": "Alcalá de Henares, España",
+              "localizations": {
+                "en": {
+                  "title": "Pretérito Perfecto: haber + Regular Participles (-ado/-ido)",
+                  "summary": "Auxiliary haber in all 6 persons, regular participles, and unfinished time markers (hoy, esta semana, ya, todavía no)."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-01b-preterito-perfecto-irregular",
+              "slug": "a2-01b-preterito-perfecto-irregular",
+              "title": "Неправильні дієприкметники та життєвий досвід (¿Alguna vez…?)",
+              "summary": "Головні неправильні дієприкметники (hecho, dicho, visto, vuelto, escrito, abierto, roto, puesto) і розповідь про досвід із nunca та varias veces.",
+              "file": "a2/uk/lesson-01b-preterito-perfecto-irregular.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-01b-preterito-perfecto-irregular.json"
+              },
+              "place": "Cáceres, España",
+              "localizations": {
+                "en": {
+                  "title": "Irregular Participles & Life Experiences (¿Alguna vez…?)",
+                  "summary": "Core irregular participles (hecho, dicho, visto, vuelto, escrito, abierto, roto, puesto) and talking about experiences with nunca and varias veces."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-01c-recent-news-perfecto-in-spain",
+              "slug": "a2-01c-recent-news-perfecto-in-spain",
+              "title": "Останні новини, зворотні дієслова й норма Іспанії сьогодні",
+              "summary": "Зворотні дієслова в Perfecto (me he levantado), реакції на новини та чому в Іспанії про сьогоднішній день говорять у Perfecto.",
+              "file": "a2/uk/lesson-01c-recent-news-perfecto-in-spain.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-01c-recent-news-perfecto-in-spain.json"
+              },
+              "place": "Ávila, España",
+              "localizations": {
+                "en": {
+                  "title": "Recent News, Reflexive Verbs & Spain's Today Rule",
+                  "summary": "Reflexive verbs in Perfecto (me he levantado), reacting to news, and why Spain uses Pretérito Perfecto for today."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "a2-mod-2",
+          "sourceKey": "spanish-lessons:module:a2-mod-2",
+          "position": 2,
+          "title": "Завершені історії в минулому (Pretérito Indefinido)",
+          "summary": "Правильні форми Indefinido, ядрові неправильні дієслова без тильди (fui, tuve, hice, dije), орфографія -car/-gar/-zar, «дієслова-сандалії» та розповідь біографій і подорожей.",
+          "localizations": {
+            "en": {
+              "title": "Completed Past Stories (Pretérito Indefinido)",
+              "summary": "Regular Indefinido forms, core unaccented irregulars (fui, tuve, hice, dije), -car/-gar/-zar spelling, sandal stem-changers, and biographies."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-02a-indefinido-regular",
+              "slug": "a2-02a-indefinido-regular",
+              "title": "Pretérito Indefinido: правильні дієслова та маркери завершеного часу",
+              "summary": "Закінчення -ar і -er/-ir в Indefinido, роль наголосу (hablo vs habló) та маркери ayer, anoche, la semana pasada, hace tres días.",
+              "file": "a2/uk/lesson-02a-indefinido-regular.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-02a-indefinido-regular.json"
+              },
+              "place": "León, España",
+              "localizations": {
+                "en": {
+                  "title": "Pretérito Indefinido: Regular Verbs & Completed-Time Markers",
+                  "summary": "Regular -ar and -er/-ir endings, why tildes matter (hablo vs habló), and markers ayer, anoche, la semana pasada, hace tres días."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-02b-indefinido-core-irregulars",
+              "slug": "a2-02b-indefinido-core-irregulars",
+              "title": "Головні неправильні дієслова Indefinido (fui, tuve, hice, dije)",
+              "summary": "Спільна парадигма ser/ir (fui/fue) та групи UV/U/I/J без тильди: estuve, tuve, pude, puse, supe, hice, vine, quise, dije, traje, di, vi.",
+              "file": "a2/uk/lesson-02b-indefinido-core-irregulars.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-02b-indefinido-core-irregulars.json"
+              },
+              "place": "Mérida, España",
+              "localizations": {
+                "en": {
+                  "title": "Core Irregular Verbs in Indefinido (fui, tuve, hice, dije)",
+                  "summary": "Shared ser/ir forms (fui/fue) and unaccented UV/U/I/J stem groups: estuve, tuve, pude, puse, supe, hice, vine, quise, dije, traje, di, vi."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-02c-indefinido-spelling-stem-biographies",
+              "slug": "a2-02c-indefinido-spelling-stem-biographies",
+              "title": "Орфографія (-car/-gar/-zar), дієслова-сандалії та біографії",
+              "summary": "Зміни в yo (busqué, llegué, empecé), 3-тя особа e→i / o→u / i→y (pidió, durmió, leyó) і розповідь життєвих етапів та біографій.",
+              "file": "a2/uk/lesson-02c-indefinido-spelling-stem-biographies.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-02c-indefinido-spelling-stem-biographies.json"
+              },
+              "place": "Valladolid, España",
+              "localizations": {
+                "en": {
+                  "title": "Spelling Changes (-car/-gar/-zar), Sandal Verbs & Biographies",
+                  "summary": "Yo spelling shifts (busqué, llegué, empecé), 3rd-person sandal shifts (pidió, durmió, leyó), and narrating life milestones."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "a2-mod-3",
+          "sourceKey": "spanish-lessons:module:a2-mod-3",
+          "position": 3,
+          "title": "Спогади, дитинство та описи в минулому (Pretérito Imperfecto)",
+          "summary": "Найлегший час іспанської (-aba/-ía і лише 3 винятки: ser, ir, ver), спогади дитинства, опис людей, місць і погоди в минулому та фонові дії з estaba + gerundio.",
+          "localizations": {
+            "en": {
+              "title": "Memories, Childhood & Past Descriptions (Pretérito Imperfecto)",
+              "summary": "Spanish's easiest tense (-aba/-ía and only 3 irregulars: ser, ir, ver), childhood habits, past descriptions of people/places/weather, and estaba + gerundio."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-03a-imperfecto-forms-childhood",
+              "slug": "a2-03a-imperfecto-forms-childhood",
+              "title": "Pretérito Imperfecto: форми (-aba/-ía + ser, ir, ver) і дитинство",
+              "summary": "Закінчення Imperfecto, лише 3 неправильні дієслова (era, iba, veía), маркери звичок (antes, de niño, todos los veranos) і solía + infinitivo.",
+              "file": "a2/uk/lesson-03a-imperfecto-forms-childhood.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-03a-imperfecto-forms-childhood.json"
+              },
+              "place": "Ronda, España",
+              "localizations": {
+                "en": {
+                  "title": "Pretérito Imperfecto: Forms (-aba/-ía + ser, ir, ver) & Childhood",
+                  "summary": "Imperfecto endings, the only 3 irregulars (era, iba, veía), childhood habit markers (antes, de niño, todos los veranos), and solía + infinitive."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-03b-imperfecto-descriptions-scenes",
+              "slug": "a2-03b-imperfecto-descriptions-scenes",
+              "title": "Опис людей, міст, погоди та фонових дій (estaba + gerundio)",
+              "summary": "Як змалювати атмосферу в минулому (hacía sol, había gente, llevaba abrigo, eran las ocho) і фонові процеси через estaba + gerundio.",
+              "file": "a2/uk/lesson-03b-imperfecto-descriptions-scenes.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-03b-imperfecto-descriptions-scenes.json"
+              },
+              "place": "Girona, España",
+              "localizations": {
+                "en": {
+                  "title": "Describing People, Places, Weather & Ongoing Scenes (estaba + gerundio)",
+                  "summary": "Setting vivid past scenes (hacía sol, había gente, llevaba abrigo, eran las ocho) and ongoing background actions with estaba + gerundio."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "a2-mod-4",
+          "sourceKey": "spanish-lessons:module:a2-mod-4",
+          "position": 4,
+          "title": "Мистецтво розповіді: три минулі часи разом",
+          "summary": "Упевнений вибір між Imperfecto, Indefinido та Perfecto в одній історії, перервана дія з mientras/cuando, зміна значення дієслів і конектори живої розповіді.",
+          "localizations": {
+            "en": {
+              "title": "The Art of Storytelling: All Three Past Tenses Together",
+              "summary": "Combining Imperfecto, Indefinido, and Perfecto naturally: interrupted actions (mientras/cuando), verb meaning shifts, and narrative connectors."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-04a-indefinido-vs-imperfecto",
+              "slug": "a2-04a-indefinido-vs-imperfecto",
+              "title": "Сцена (Imperfecto) проти події (Indefinido): mientras і cuando",
+              "summary": "Контраст фону й головної події, перервані дії та зміна значення sabía/supe, conocía/conocí, quería/quise, podía/pude.",
+              "file": "a2/uk/lesson-04a-indefinido-vs-imperfecto.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-04a-indefinido-vs-imperfecto.json"
+              },
+              "place": "Tarragona, España",
+              "localizations": {
+                "en": {
+                  "title": "Background (Imperfecto) vs. Action (Indefinido): mientras & cuando",
+                  "summary": "Contrasting scene and main events, interrupted actions, and meaning shifts in sabía/supe, conocía/conocí, quería/quise, podía/pude."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-04b-perfecto-vs-indefinido-connectors",
+              "slug": "a2-04b-perfecto-vs-indefinido-connectors",
+              "title": "Perfecto чи Indefinido в Іспанії та конектори розповіді",
+              "summary": "Точний вибір між Perfecto й Indefinido за шкалою часу в Іспанії та живі зв’язки: primero, luego, entonces, de repente, por suerte, al final.",
+              "file": "a2/uk/lesson-04b-perfecto-vs-indefinido-connectors.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-04b-perfecto-vs-indefinido-connectors.json"
+              },
+              "place": "Cádiz, España",
+              "localizations": {
+                "en": {
+                  "title": "Perfecto vs. Indefinido in Spain & Storytelling Connectors",
+                  "summary": "Choosing Perfecto vs. Indefinido by Spain's time frame plus storytelling connectors: primero, luego, entonces, de repente, por suerte, al final."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "a2-mod-5",
+          "sourceKey": "spanish-lessons:module:a2-mod-5",
+          "position": 5,
+          "title": "Займенники без плутанини (прямий, непрямий та подвійні)",
+          "summary": "Системне опанування прямого додатка (lo/la/los/las), непрямого додатка (me/te/le/nos/os/les) з родиною дієслів типу gustar і подвійних займенників за правилом le → se.",
+          "localizations": {
+            "en": {
+              "title": "Pronouns Without Confusion (Direct, Indirect & Double)",
+              "summary": "Step-by-step mastery of direct object pronouns (lo/la/los/las), indirect pronouns with gustar-type verbs, and double pronouns with the le → se rule."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-05a-direct-object-pronouns",
+              "slug": "a2-05a-direct-object-pronouns",
+              "title": "Прямий додаток (lo, la, los, las) і позиція з інфінітивом/герундієм",
+              "summary": "Заміна прямого додатка без повторів, дві позиції з інфінітивом і герундієм (Lo voy a comprar / Voy a comprarlo) та примітка про leísmo.",
+              "file": "a2/uk/lesson-05a-direct-object-pronouns.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-05a-direct-object-pronouns.json"
+              },
+              "place": "Murcia, España",
+              "localizations": {
+                "en": {
+                  "title": "Direct Object Pronouns (lo, la, los, las) & Placement Rules",
+                  "summary": "Replacing direct objects naturally, dual placement with infinitives and gerunds (Lo voy a comprar / Voy a comprarlo), and Spain's leísmo note."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-05b-indirect-object-pronouns-gustar-family",
+              "slug": "a2-05b-indirect-object-pronouns-gustar-family",
+              "title": "Непрямий додаток (me, te, le, nos, os, les) і дієслова типу gustar",
+              "summary": "Непрямі займенники з dar/decir/regalar, обов’язкове дублювання le + a María та розширена родина gustar (parecer, interesar, importar, molestar, caer bien).",
+              "file": "a2/uk/lesson-05b-indirect-object-pronouns-gustar-family.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-05b-indirect-object-pronouns-gustar-family.json"
+              },
+              "place": "Oviedo, España",
+              "localizations": {
+                "en": {
+                  "title": "Indirect Object Pronouns & Gustar-Type Verbs (parecer, interesar, quedar)",
+                  "summary": "Indirect pronouns with dar/decir/regalar, redundant le + a María, and the A2 gustar family (parecer, interesar, importar, molestar, caer bien)."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-05c-double-object-pronouns",
+              "slug": "a2-05c-double-object-pronouns",
+              "title": "Подвійні займенники (me lo, te la, se lo): правило «le → se»",
+              "summary": "Порядок IO + DO, чому le/les стає se перед lo/la/los/las, уточнення адресата та позиція з інфінітивом (Te lo voy a decir / Voy a decírtelo).",
+              "file": "a2/uk/lesson-05c-double-object-pronouns.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-05c-double-object-pronouns.json"
+              },
+              "place": "Jerez de la Frontera, España",
+              "localizations": {
+                "en": {
+                  "title": "Double Object Pronouns (me lo, te la, se lo): The 'le → se' Rule",
+                  "summary": "IO + DO word order, why le/les becomes se before lo/la/los/las, disambiguation, and placement with infinitives (Te lo voy a decir / Voy a decírtelo)."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "a2-mod-6",
+          "sourceKey": "spanish-lessons:module:a2-mod-6",
+          "position": 6,
+          "title": "Порівняння, найвищий ступінь та висловлення думки",
+          "summary": "Ступені порівняння (más/menos… que, tan/tanto… como, mejor/peor/mayor/menor), найвищий ступінь (el más…, -ísimo) та впевнена участь в обговоренні й оцінці.",
+          "localizations": {
+            "en": {
+              "title": "Comparisons, Superlatives & Expressing Opinions",
+              "summary": "Comparative structures (más/menos… que, tan/tanto… como, mejor/peor/mayor/menor), superlatives (el más…, -ísimo), and voicing opinions or agreement."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-06a-comparisons-regular-irregular",
+              "slug": "a2-06a-comparisons-regular-irregular",
+              "title": "Порівняння (más/menos… que, tan/tanto… como) і mejor/peor/mayor/menor",
+              "summary": "Порівняння якостей, кількості й дій, неправильні форми без «más» та жива дискусія про життя в місті проти села в Іспанії.",
+              "file": "a2/uk/lesson-06a-comparisons-regular-irregular.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-06a-comparisons-regular-irregular.json"
+              },
+              "place": "Palma de Mallorca, España",
+              "localizations": {
+                "en": {
+                  "title": "Comparisons (más/menos… que, tan/tanto… como) & Irregulars",
+                  "summary": "Comparing qualities, quantities, and actions, irregular forms mejor/peor/mayor/menor, and comparing city vs. village life in Spain."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-06b-superlatives-opinions-agreement",
+              "slug": "a2-06b-superlatives-opinions-agreement",
+              "title": "Найвищий ступінь (el más…, -ísimo) та висловлення думки й згоди",
+              "summary": "Відносний (el más… de) та абсолютний (-ísimo/riquísimo) найвищий ступінь, формули думки (creo que, me parece que) й реакції згоди/незгоди.",
+              "file": "a2/uk/lesson-06b-superlatives-opinions-agreement.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-06b-superlatives-opinions-agreement.json"
+              },
+              "place": "Huesca, España",
+              "localizations": {
+                "en": {
+                  "title": "Superlatives (el más…, -ísimo) & Expressing Opinions and Agreement",
+                  "summary": "Relative (el más… de) and absolute (-ísimo/riquísimo) superlatives, opinion openers (creo que, me parece que), and agreeing/disagreeing naturally."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "a2-mod-7",
+          "sourceKey": "spanish-lessons:module:a2-mod-7",
+          "position": 7,
+          "title": "Майбутнє, припущення та ввічливі прохання (Futuro & Condicional)",
+          "summary": "Простий майбутній час Futuro Simple (єдині закінчення + 12 основ), реальна умова si + Presente, Futuro de probabilidad і Condicional Simple для ввічливості та порад.",
+          "localizations": {
+            "en": {
+              "title": "Future Plans, Probability & Polite Requests (Futuro & Condicional)",
+              "summary": "Futuro Simple (one set of endings + 12 irregular stems), real conditionals (si + Presente), Futuro de probabilidad, and Condicional Simple for politeness and advice."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-07a-futuro-simple-forms",
+              "slug": "a2-07a-futuro-simple-forms",
+              "title": "Futuro Simple: правильні закінчення та 12 неправильних основ",
+              "summary": "Єдина таблиця закінчень (-é, -ás, -á, -emos, -éis, -án), 12 ключових основ (tendré, podré, haré, diré, habrá) і контраст із ir a + infinitivo.",
+              "file": "a2/uk/lesson-07a-futuro-simple-forms.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-07a-futuro-simple-forms.json"
+              },
+              "place": "Bilbao, España",
+              "localizations": {
+                "en": {
+                  "title": "Futuro Simple: Regular Endings & 12 Irregular Stems",
+                  "summary": "One ending set for all verbs (-é, -ás, -á, -emos, -éis, -án), the 12 irregular stems (tendré, podré, haré, diré, habrá), and ir a vs. Futuro."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-07b-futuro-predictions-probability",
+              "slug": "a2-07b-futuro-predictions-probability",
+              "title": "Прогнози, умова «si + Presente» та Futuro de probabilidad",
+              "summary": "Обіцянки й прогнози, правило «si + Presente» (ніколи si + futuro!) та унікальне іспанське припущення про теперішнє (¿Dónde estará Juan?).",
+              "file": "a2/uk/lesson-07b-futuro-predictions-probability.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-07b-futuro-predictions-probability.json"
+              },
+              "place": "Santander, España",
+              "localizations": {
+                "en": {
+                  "title": "Predictions, Real Conditionals (si + Presente) & Future of Probability",
+                  "summary": "Promises and forecasts, the si + Presente rule (never si + futuro!), and Spain's Future of Probability for guessing about right now (¿Dónde estará Juan?)."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-07c-condicional-polite-advice",
+              "slug": "a2-07c-condicional-polite-advice",
+              "title": "Condicional Simple: мрії, ввічливі прохання та поради",
+              "summary": "Закінчення -ía на тих самих 12 основах, формули ввічливості (me gustaría, ¿podrías…?, ¿te importaría…?) та дружні поради (deberías, yo en tu lugar).",
+              "file": "a2/uk/lesson-07c-condicional-polite-advice.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-07c-condicional-polite-advice.json"
+              },
+              "place": "San Sebastián, España",
+              "localizations": {
+                "en": {
+                  "title": "Condicional Simple: Wishes, Polite Requests & Friendly Advice",
+                  "summary": "The -ía endings on the same 12 stems, polite formulas (me gustaría, ¿podrías…?, ¿te importaría…?), and giving advice (deberías, yo en tu lugar)."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "a2-mod-8",
+          "sourceKey": "spanish-lessons:module:a2-mod-8",
+          "position": 8,
+          "title": "Наказовий спосіб: поради, рецепти й правила (Imperativo)",
+          "summary": "Повна система Imperativo без перевантаження: стверджувальний tú/vosotros + 8 коротких винятків, приєднання займенників у рецептах, формальний usted і заперечний імператив.",
+          "localizations": {
+            "en": {
+              "title": "Imperative Mood: Advice, Recipes & Rules (Imperativo)",
+              "summary": "The complete Imperativo system in 3 clear steps: affirmative tú/vosotros + 8 short irregulars, attached pronouns in recipes, and formal/negative imperatives."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-08a-imperativo-afirmativo-tu-vosotros",
+              "slug": "a2-08a-imperativo-afirmativo-tu-vosotros",
+              "title": "Стверджувальний імператив (tú / vosotros) та 8 коротких винятків",
+              "summary": "Утворення tú (= 3-тя ос. Presente), 8 коротких винятків (ven, di, sal, haz, ten, ve, pon, sé) та універсальне правило vosotros (-r → -d).",
+              "file": "a2/uk/lesson-08a-imperativo-afirmativo-tu-vosotros.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-08a-imperativo-afirmativo-tu-vosotros.json"
+              },
+              "place": "Valencia, España",
+              "localizations": {
+                "en": {
+                  "title": "Affirmative Imperative (tú / vosotros) & 8 Irregular Forms",
+                  "summary": "Forming tú (= 3rd-person Presente), the 8 short irregulars (ven, di, sal, haz, ten, ve, pon, sé), and the zero-exception vosotros rule (-r → -d)."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-08b-imperativo-pronouns-recipes",
+              "slug": "a2-08b-imperativo-pronouns-recipes",
+              "title": "Імператив із займенниками (dime, hazlo, sentaos) у рецептах і порадах",
+              "summary": "Злиття займенників у кінці стверджувального імператива, правила тильди (cómpralo, dámelo) та зникнення -d перед os (sentaos, виняток idos).",
+              "file": "a2/uk/lesson-08b-imperativo-pronouns-recipes.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-08b-imperativo-pronouns-recipes.json"
+              },
+              "place": "Logroño, España",
+              "localizations": {
+                "en": {
+                  "title": "Imperatives with Pronouns (dime, hazlo, sentaos) in Recipes & Advice",
+                  "summary": "Attaching pronouns to affirmative imperatives, tilde rules (cómpralo, dámelo), and dropping -d before os (sentaos, sole exception idos)."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-08c-imperativo-formal-and-negative",
+              "slug": "a2-08c-imperativo-formal-and-negative",
+              "title": "Формальний (usted/ustedes) та заперечний імператив (¡No hables!)",
+              "summary": "Правило обміну голосними для usted/ustedes і всіх заперечних команд (¡No hables!, ¡No comas!, ¡No salgáis!) та займенники ПЕРЕД дієсловом.",
+              "file": "a2/uk/lesson-08c-imperativo-formal-and-negative.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-08c-imperativo-formal-and-negative.json"
+              },
+              "place": "Burgos, España",
+              "localizations": {
+                "en": {
+                  "title": "Formal (usted/ustedes) & Negative Imperatives (¡No hables!)",
+                  "summary": "The vowel-swap rule for usted/ustedes and all negative commands (¡No hables!, ¡No comas!, ¡No salgáis!) with pronouns placed BEFORE the verb."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "a2-mod-9",
+          "sourceKey": "spanish-lessons:module:a2-mod-9",
+          "position": 9,
+          "title": "Тонкощі іспанської: POR vs PARA, перифрази та безособове SE",
+          "summary": "10 практичних правил por vs para, 6 високочастотних дієслівних перифраз (acabar de, volver a, dejar de, seguir, llevar) та безособове й пасивне se на вивісках Іспанії.",
+          "localizations": {
+            "en": {
+              "title": "Spanish Precision: POR vs. PARA, Periphrases & Impersonal SE",
+              "summary": "10 practical por vs. para rules, 6 natural verbal periphrases (acabar de, volver a, dejar de, seguir, llevar), and impersonal/passive se on Spanish signs."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-09a-por-vs-para-mastery",
+              "slug": "a2-09a-por-vs-para-mastery",
+              "title": "POR проти PARA на рівні A2: 10 ключових ситуацій без вгадування",
+              "summary": "Причина, тривалість, обмін, рух крізь і канал (por) проти мети, отримувача, дедлайну, напрямку й думки (para) з мінімальними парами.",
+              "file": "a2/uk/lesson-09a-por-vs-para-mastery.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-09a-por-vs-para-mastery.json"
+              },
+              "place": "Segovia, España",
+              "localizations": {
+                "en": {
+                  "title": "POR vs. PARA at A2: 10 Practical Contexts Without Guessing",
+                  "summary": "Cause, duration, exchange, movement through, and channel (por) vs. purpose, recipient, deadline, destination, and opinion (para) with minimal pairs."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-09b-verbal-periphrases",
+              "slug": "a2-09b-verbal-periphrases",
+              "title": "Дієслівні перифрази: acabar de, volver a, dejar de, seguir, llevar",
+              "summary": "Шість живих конструкцій для опису початку, повторення, завершення й тривалості дій (Llevo dos años estudiando español).",
+              "file": "a2/uk/lesson-09b-verbal-periphrases.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-09b-verbal-periphrases.json"
+              },
+              "place": "Cuenca, España",
+              "localizations": {
+                "en": {
+                  "title": "Verbal Periphrases: acabar de, volver a, dejar de, seguir & llevar",
+                  "summary": "Six high-frequency structures for expressing recent completion, repetition, quitting, continuation, and duration (Llevo dos años estudiando español)."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-09c-impersonal-passive-se-signs",
+              "slug": "a2-09c-impersonal-passive-se-signs",
+              "title": "Безособове й пасивне SE: вивіски, правила та традиції Іспанії",
+              "summary": "Узгодження se + однина/множина (Se alquila piso vs Se venden entradas), питання ¿Cómo se dice…? та читання реальних вивісок в Іспанії.",
+              "file": "a2/uk/lesson-09c-impersonal-passive-se-signs.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-09c-impersonal-passive-se-signs.json"
+              },
+              "place": "Zaragoza, España",
+              "localizations": {
+                "en": {
+                  "title": "Impersonal & Passive SE: Signs, Rules & Spanish Customs",
+                  "summary": "Singular vs. plural agreement (Se alquila piso vs Se venden entradas), asking ¿Cómo se dice…?, and reading everyday notices across Spain."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "a2-mod-10",
+          "sourceKey": "spanish-lessons:module:a2-mod-10",
+          "position": 10,
+          "title": "Життя в Іспанії на рівні A2: житло, ринок, лікар і робота",
+          "summary": "Чотири практичні сфери щоденного життя в Іспанії: оренда квартири й поломки, ринок і кухня, прийом у лікаря в centro de salud, співбесіда та вирішення проблем у дорозі.",
+          "localizations": {
+            "en": {
+              "title": "Real-Life Spain at A2: Housing, Market, Doctor & Work",
+              "summary": "Four essential everyday spheres in Spain: flat rentals & repairs, traditional markets & cooking, visiting a Spanish doctor, and job interviews & travel mishaps."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-10a-renting-flat-repairs",
+              "slug": "a2-10a-renting-flat-repairs",
+              "title": "Оренда квартири в Іспанії: оголошення, умови та поломки вдома",
+              "summary": "Словник оренди (fianza, gastos incluidos, casero, amueblado) та повідомлення про несправності через випадкове se (Se ha roto la lavadora).",
+              "file": "a2/uk/lesson-10a-renting-flat-repairs.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-10a-renting-flat-repairs.json"
+              },
+              "place": "Madrid, España",
+              "localizations": {
+                "en": {
+                  "title": "Renting a Flat in Spain: Listings, Leases & Household Repairs",
+                  "summary": "Rental terms (fianza, gastos incluidos, casero, amueblado) and reporting breakdowns with accidental se (Se ha roto la lavadora)."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-10b-spanish-market-cooking",
+              "slug": "a2-10b-spanish-market-cooking",
+              "title": "На іспанському ринку та на кухні: свіжі продукти, міри й рецепти",
+              "summary": "Традиційний mercado municipal (un cuarto de kilo, ¿quién da la vez?, ¿qué le pongo?) та дієслова приготування страв (tortilla, gazpacho).",
+              "file": "a2/uk/lesson-10b-spanish-market-cooking.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-10b-spanish-market-cooking.json"
+              },
+              "place": "Córdoba, España",
+              "localizations": {
+                "en": {
+                  "title": "At the Spanish Market & Kitchen: Fresh Produce, Weights & Recipes",
+                  "summary": "Traditional mercado municipal shopping (un cuarto de kilo, ¿quién da la vez?, ¿qué le pongo?) and Spanish cooking verbs (tortilla, gazpacho)."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-10c-doctor-health-advice",
+              "slug": "a2-10c-doctor-health-advice",
+              "title": "У лікаря в Іспанії: симптоми, тривалість та медичні поради",
+              "summary": "Візит до centro de salud: опис симптомів і тривалості (Llevo tres días con fiebre), розуміння рецепта, дозування та порад лікаря.",
+              "file": "a2/uk/lesson-10c-doctor-health-advice.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-10c-doctor-health-advice.json"
+              },
+              "place": "Alicante, España",
+              "localizations": {
+                "en": {
+                  "title": "At the Doctor in Spain: Symptoms, Duration & Medical Advice",
+                  "summary": "Visiting a centro de salud: explaining symptoms and duration (Llevo tres días con fiebre), understanding prescriptions, dosages, and doctor's advice."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-10d-work-interviews-travel-problems",
+              "slug": "a2-10d-work-interviews-travel-problems",
+              "title": "Робота, співбесіда та вирішення непередбачених проблем у дорозі",
+              "summary": "Розмова про досвід роботи й умови праці (currículum, jornada, teletrabajo) та впевнене оформлення скарг і повернень у подорожі.",
+              "file": "a2/uk/lesson-10d-work-interviews-travel-problems.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-10d-work-interviews-travel-problems.json"
+              },
+              "place": "Barcelona, España",
+              "localizations": {
+                "en": {
+                  "title": "Work, Job Interviews & Solving Unexpected Travel Problems",
+                  "summary": "Talking about work experience and conditions (currículum, jornada, teletrabajo) plus handling flight delays, lost luggage, and refunds."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "a2-mod-11",
+          "sourceKey": "spanish-lessons:module:a2-mod-11",
+          "position": 11,
+          "title": "Культура, цифрова комунікація та жива розмовна Іспанія",
+          "summary": "Листування в чатах і формальних e-mail, свята, регіони та кіно Іспанії, а також сучасні розмовні зв’язки й ідіоми, які щодня звучать на вулицях Іспанії.",
+          "localizations": {
+            "en": {
+              "title": "Culture, Digital Communication & Living Spanish",
+              "summary": "Informal chats vs. formal emails, Spanish festivals, regions, and cinema, plus everyday conversational fillers and idioms heard across Spain."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-11a-emails-messages-register",
+              "slug": "a2-11a-emails-messages-register",
+              "title": "Листування іспанською: дружні чати проти офіційного e-mail",
+              "summary": "Регістр tú vs usted на письмі: звертання (Estimado/a…), формули запиту (Le escribo para…), прощання (Un cordial saludo / Un abrazo).",
+              "file": "a2/uk/lesson-11a-emails-messages-register.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-11a-emails-messages-register.json"
+              },
+              "place": "Salamanca, España",
+              "localizations": {
+                "en": {
+                  "title": "Writing in Spanish: Friendly Chats vs. Formal Emails",
+                  "summary": "Written tú vs. usted register: greetings (Estimado/a…), purpose formulas (Le escribo para…), and sign-offs (Un cordial saludo / Un abrazo)."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-11b-spain-festivals-regions-media",
+              "slug": "a2-11b-spain-festivals-regions-media",
+              "title": "Свята, кіно, гастрономія та культурне розмаїття регіонів Іспанії",
+              "summary": "Las Fallas, Feria de Abril, Camino de Santiago, співіснування мов Іспанії (castellano, catalán, gallego, euskera) та іспанське кіно.",
+              "file": "a2/uk/lesson-11b-spain-festivals-regions-media.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-11b-spain-festivals-regions-media.json"
+              },
+              "place": "Santiago de Compostela, España",
+              "localizations": {
+                "en": {
+                  "title": "Festivals, Cinema, Gastronomy & Regional Diversity in Spain",
+                  "summary": "Las Fallas, Feria de Abril, Camino de Santiago, Spain's co-official languages (castellano, catalán, gallego, euskera), and Spanish cinema."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-11c-conversational-fillers-idioms",
+              "slug": "a2-11c-conversational-fillers-idioms",
+              "title": "Живі розмовні зв’язки та ідіоми Іспанії (o sea, pues, ¡qué guay!)",
+              "summary": "Природні вставки розмовної мови (pues, o sea, a ver, es que) та улюблені іспанські ідіоми (ni idea, me da igual, pasarlo bomba, estar hecho polvo).",
+              "file": "a2/uk/lesson-11c-conversational-fillers-idioms.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-11c-conversational-fillers-idioms.json"
+              },
+              "place": "Granada, España",
+              "localizations": {
+                "en": {
+                  "title": "Conversational Fillers & Authentic Spain Idioms (o sea, pues, ¡qué guay!)",
+                  "summary": "Natural spoken fillers (pues, o sea, a ver, es que) and everyday Spain idioms (ni idea, me da igual, pasarlo bomba, estar hecho polvo)."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "a2-mod-12",
+          "sourceKey": "spanish-lessons:module:a2-mod-12",
+          "position": 12,
+          "title": "Систематизація A2 та підготовка до іспиту DELE A2",
+          "summary": "Зведена карта всіх 7 дієслівних форм A2, розбір ТОП-15 пасток і «хибних друзів» та фінальний тренажер форматів іспиту DELE A2 (читання, лист, розповідь, опис фото).",
+          "localizations": {
+            "en": {
+              "title": "A2 Consolidation & DELE A2 Exam Readiness",
+              "summary": "Unified map of all 7 A2 verb forms, Top 15 traps and false friends, and a hands-on DELE A2 exam lab (reading, email, storytelling, photo description)."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-12a-tense-map-review",
+              "slug": "a2-12a-tense-map-review",
+              "title": "Велика карта часів A2: коли обрати який час у живій розмові",
+              "summary": "Зведення Presente, Perfecto, Indefinido, Imperfecto, Futuro, Condicional та Imperativo в одній системі маркерів і прикладів.",
+              "file": "a2/uk/lesson-12a-tense-map-review.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-12a-tense-map-review.json"
+              },
+              "place": "Toledo, España",
+              "localizations": {
+                "en": {
+                  "title": "The Complete A2 Tense Map: Choosing the Right Tense Naturally",
+                  "summary": "Synthesizing Presente, Perfecto, Indefinido, Imperfecto, Futuro, Condicional, and Imperativo in one clear decision map."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-12b-top-a2-traps-ukrainian-speakers",
+              "slug": "a2-12b-top-a2-traps-ukrainian-speakers",
+              "title": "ТОП-15 пасток A2: ser/estar зі зміною значення та «хибні друзі»",
+              "summary": "Контрасти ser/estar listo, aburrido, rico, malo, verde та підступні false friends (embarazada, constipado, carpeta, librería, éxito, recordar vs acordarse).",
+              "file": "a2/uk/lesson-12b-top-a2-traps-ukrainian-speakers.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-12b-top-a2-traps-ukrainian-speakers.json"
+              },
+              "place": "Pamplona, España",
+              "localizations": {
+                "en": {
+                  "title": "Top 15 A2 Traps: ser/estar Meaning Shifts & False Friends",
+                  "summary": "Adjective shifts with ser vs. estar (listo, aburrido, rico, malo, verde) plus notorious false friends (embarazada, constipado, carpeta, librería, éxito)."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-12c-dele-a2-exam-missions",
+              "slug": "a2-12c-dele-a2-exam-missions",
+              "title": "Практикум DELE A2: читання, лист, історія та опис фотографії",
+              "summary": "Огляд 4 частин офіційного іспиту DELE A2, готові фрази опису фото (En primer plano / Al fondo) та 3 комплексні фінальні місії.",
+              "file": "a2/uk/lesson-12c-dele-a2-exam-missions.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-12c-dele-a2-exam-missions.json"
+              },
+              "place": "Sevilla, España",
+              "localizations": {
+                "en": {
+                  "title": "DELE A2 Practice Lab: Reading, Email, Storytelling & Photo Description",
+                  "summary": "Overview of all 4 official DELE A2 exam sections, photo-description phrases (En primer plano / Al fondo), and 3 integrated capstone missions."
+                }
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

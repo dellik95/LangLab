@@ -1,4 +1,4 @@
-using LangLab.Content.Application.Import;
+using LangLab.Content.Application.Features.Curriculum.Import;
 using LangLab.Content.Infrastructure.Import;
 using System.Text.Json;
 using LangLab.BuildingBlocks.Domain.Constants;
@@ -67,7 +67,7 @@ if (!string.IsNullOrWhiteSpace(sqlAccessToken))
     });
 }
 
-services.AddScoped<IContentImportRepository, EfContentImportRepository>();
+services.AddScoped<IContentImportRepository, ContentImportRepository>();
 services.AddScoped<ContentImportEngine>();
 services.AddSingleton<IContentPackageReader, SpanishLessonsReader>();
 

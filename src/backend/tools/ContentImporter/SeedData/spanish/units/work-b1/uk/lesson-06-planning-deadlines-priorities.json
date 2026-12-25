@@ -1,0 +1,671 @@
+{
+  "place": "Sevilla, España",
+  "heroImage": "/images/cities/sevilla.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 65,
+  "objectives": [
+    "Упевнено вживати <code>Presente de Subjuntivo</code> після часових сполучників для майбутніх планів і дедлайнів: <code>cuando, en cuanto, hasta que, antes de que</code> (<code>Cuando terminemos esta fase…, Antes de que acabe la semana…</code>).",
+    "Опанувати 15 ключових слів проєктного планування й спринтів: <code>plazo de entrega, prioridad, retrasarse, adelantar, asignar una tarea, dar seguimiento, cumplir los objetivos</code>.",
+    "Розрізняти <code>cuando + Indicativo</code> (звична або минула дія) та <code>cuando + Subjuntivo</code> (майбутній етап проєкту).",
+    "Чітко формулювати статуси завдань, ризики (<code>cuello de botella</code>) і проміжні віхи (<code>hitos</code>) на робочих нарадах."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Вступ до Presente de Subjuntivo у плануванні: cuando, en cuanto, antes de que",
+      "notes": [
+        "Щоб планувати спринти, фази проєктів і дедлайни на рівні B1, вам знадобиться одна з найпрактичніших тем іспанської граматики — <mark><code>Presente de Subjuntivo</code> у часових реченнях майбутнього плану</mark>!",
+        "Як утворюється <code>Presente de Subjuntivo</code>? Дуже просто — правило «обміну голосних»: беремо 1-шу особу однини теперішнього часу (<code>yo</code>), відкидаємо <code>-o</code> і для дієслів на <code>-ar</code> додаємо закінчення з <code>-e-</code> (<code>-e, -es, -e, -emos, -éis, -en</code>), а для <code>-er / -ir</code> — закінчення з <code>-a-</code> (<code>-a, -as, -a, -amos, -áis, -an</code>): <code>terminar → terminemos</code>, <code>recibir → recibamos</code>, <code>cumplir → cumplamos</code>, <code>tener (tengo) → tengamos</code>.",
+        "Золоте правило для <code>cuando</code> (коли), <code>en cuanto</code> (щойно) і <code>hasta que</code> (поки не): якщо йдеться про <mark>майбутній етап, який ще не настав</mark>, вживаємо <code>Subjuntivo</code> (<code>Cuando terminemos esta fase, pasaremos a pruebas</code>). Якщо йдеться про регулярну звичку або факт — залишається <code>Indicativo</code> (<code>Cuando terminamos una fase, hacemos retrospectiva</code>).",
+        "А сполучник <mark><code>antes de que</code></mark> («перш ніж» із різними підметами) вимагає <code>Subjuntivo</code> <mark>ЗАВЖДИ</mark>: <code>Debemos cerrar el diseño antes de que empiece el sprint</code>. Якщо підмет один і той самий, використовуємо <code>antes de + інфінітив</code>: <code>Revisemos la tarea antes de enviarla</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово",
+            "yo (Subj.)",
+            "él / ella (Subj.)",
+            "nosotros (Subj.)",
+            "vosotros (Subj.)",
+            "Приклад у плані (ES)"
+          ],
+          "rows": [
+            [
+              "terminar (-ar → -e-)",
+              "termine",
+              "termine",
+              "terminemos",
+              "terminéis",
+              "Cuando terminemos esta fase, avisaremos al cliente."
+            ],
+            [
+              "adelantar (-ar → -e-)",
+              "adelante",
+              "adelante",
+              "adelantemos",
+              "adelantéis",
+              "En cuanto adelantemos la entrega, ganaremos margen."
+            ],
+            [
+              "empezar (e→ie, z→c)",
+              "empiece",
+              "empiece",
+              "empecemos",
+              "empecéis",
+              "Antes de que empiece el lunes, asigna las tareas."
+            ],
+            [
+              "recibir (-ir → -a-)",
+              "reciba",
+              "reciba",
+              "recibamos",
+              "recibáis",
+              "En cuanto recibamos el visto bueno, publicamos."
+            ],
+            [
+              "cumplir (-ir → -a-)",
+              "cumpla",
+              "cumpla",
+              "cumplamos",
+              "cumpláis",
+              "No pararemos hasta que cumplamos los objetivos."
+            ],
+            [
+              "tener (teng- → -a-)",
+              "tenga",
+              "tenga",
+              "tengamos",
+              "tengáis",
+              "Cuando tengáis el calendario listo, compartidlo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            3,
+            5
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Cuando terminemos esta fase del proyecto, daremos seguimiento al nuevo hito.",
+          "Коли ми завершимо цю фазу проєкту, ми відстежимо наступну віху.",
+          "",
+          "/ˈkwando teɾmiˈnemos ˈesta ˈfase ðel pɾoˈʝekto | daˈɾemos seɣiˈmjento al ˈnweβo ˈito/"
+        ],
+        [
+          "Necesitamos resolver este cuello de botella antes de que venza el plazo de entrega.",
+          "Нам потрібно усунути це вузьке місце, перш ніж сплине дедлайн здачі.",
+          "",
+          "/neθesiˈtamos resolˈβeɾ ˈeste ˈkweʎo ðe βoˈteʎa ˈantes ðe ke ˈβenθa el ˈplaθo ðe enˈtɾeɣa/"
+        ],
+        [
+          "En cuanto recibamos el visto bueno de Sevilla, adelantaremos el lanzamiento.",
+          "Щойно ми отримаємо погодження із Севільї, ми перенесемо запуск на раніше.",
+          "",
+          "/en ˈkwanto reθiˈβamos el ˈβisto ˈβweno ðe seˈβiʎa | aðelantaˈɾemos el lanθaˈmjento/"
+        ],
+        [
+          "Seguiremos revisando las prioridades hasta que cumplamos todos los objetivos del trimestre.",
+          "Ми продовжимо переглядати пріоритети, доки не виконаємо всі цілі кварталу.",
+          "",
+          "/seɣiˈɾemos reβiˈsando las pɾjoɾiˈðaðes ˈasta ke kumˈplamos ˈtoðos los oβxeˈtiβos ðel tɾiˈmestɾe/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Головна пастка: «cuando + Futuro» НЕ існує в іспанській!",
+        "body": "В українській ми кажемо «Коли ми <em>завершимо</em>…», тому часто хочеться поставити <code>Futuro</code>. В іспанській <mark>НІКОЛИ не кажіть <code>Cuando terminaremos…</code></mark>! Після <code>cuando / en cuanto / hasta que</code> про майбутнє завжди йде <code>Presente de Subjuntivo</code>: <code>Cuando terminemos…</code>"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-weekend-plans.webp",
+        "caption": "Планування спринтів, дедлайнів і пріоритетів у проєктному офісі Севільї.",
+        "altText": "Ілюстрація до уроку про планування завдань і дедлайнів у Севільї"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Управління пріоритетами, ризиками та статусом проєкту",
+      "notes": [
+        "У проєктному менеджменті іспанською важливо точно формулювати часовий статус: <code>ir al día</code> (йти за графіком), <code>ir adelantado/a</code> (випереджати графік), <code>ir con retraso</code> / <code>retrasarse</code> (відставати від графіка / затримуватися) та <code>adelantar una entrega</code> (перенести здачу на раніше).",
+        "Для розподілу відповідальності й контролю ходу справ використовуйте чіткі дієслівні колокації: <code>asignar una tarea a alguien</code> (призначити завдання комусь), <code>dar seguimiento a un tema</code> (відстежувати виконання / робити фоллоу-ап), <code>marcar prioridades</code> (визначати пріоритети) та <code>cumplir los objetivos</code> / <code>cumplir el plazo de entrega</code> (досягти цілей / вкластися в дедлайн).",
+        "Коли щось гальмує роботу, іспанські команди говорять про <code>un cuello de botella</code> (вузьке місце, блокер) або чекають на <code>el visto bueno</code> (схвалення / апрув від керівника чи клієнта).",
+        "Порівнюйте два варіанти з <code>cuando</code>: звичка → <code>Cuando surge una tarea urgente, ajustamos el calendario</code> (Indicativo); конкретний майбутній крок → <code>Cuando surja un retraso, avísame enseguida</code> (Subjuntivo)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція часу",
+            "Indicativo (факт / звичка)",
+            "Subjuntivo (майбутній план)"
+          ],
+          "rows": [
+            [
+              "cuando",
+              "Cuando vamos con retraso, reasignamos tareas.",
+              "Cuando terminemos el informe, te lo paso."
+            ],
+            [
+              "en cuanto",
+              "En cuanto llega un correo urgente, respondo.",
+              "En cuanto recibamos el visto bueno, empezamos."
+            ],
+            [
+              "hasta que",
+              "Trabajamos hasta que acaba la jornada.",
+              "No cerraremos la fase hasta que esté validada."
+            ],
+            [
+              "antes de que",
+              "(завжди Subjuntivo!)",
+              "Planifiquemos el calendario antes de que empiece mayo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Esta tarea es urgente; por lo tanto, tiene prioridad absoluta en el calendario de esta semana.",
+          "Це завдання термінове; отже, воно має абсолютний пріоритет у календарі цього тижня.",
+          "",
+          "/ˈesta taˈɾea ˈes uɾˈxente | poɾ lo ˈtanto ˈtjene pɾjoɾiˈðað aβsoˈluta en el kalenˈdaɾjo ðe ˈesta seˈmana/"
+        ],
+        [
+          "Aunque vamos un poco con retraso en diseño, todavía podemos cumplir el plazo de entrega.",
+          "Хоча ми трохи відстаємо по дизайну, ми все ще можемо вкластися в термін здачі.",
+          "",
+          "/ˈawnke ˈβamos um ˈpoko kon reˈtɾaso en diˈseɲo | toðaˈβia poˈðemos kumˈpliɾ el ˈplaθo ðe enˈtɾeɣa/"
+        ],
+        [
+          "Voy a asignar una tarea de seguimiento para eliminar ese cuello de botella cuanto antes.",
+          "Я призначу завдання для контролю, щоб якнайшвидше усунути це вузьке місце.",
+          "",
+          "/ˈboj a asiɣˈnaɾ ˈuna taˈɾea ðe seɣiˈmjento ˈpaɾa elimiˈnaɾ ˈese ˈkweʎo ðe βoˈteʎa ˈkwanto ˈantes/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанський хіт-вираз: «dar el visto bueno»",
+        "body": "Отримати «зелене світло» або апрув іспанською — це <code>dar / recibir el visto bueno</code> (скорочено в документах <code>V.º B.º</code>): <code>En cuanto el cliente nos dé el visto bueno, lanzamos la campaña</code> («Щойно клієнт дасть нам погодження, запускаємо кампанію»)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для планування, спринтів і дедлайнів",
+      "notes": [
+        "Запам’ятайте 15 високочастотних проєктних термінів і дієслів, що звучать на кожній нараді з планування.",
+        "Звертайте увагу на вимову <code>/θ/</code> у <code>plazo, retrasarse</code> і німу літеру <code>h</code> у <code>el hito</code> (/el ˈito/ — «віха, ключовий етап»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el plazo de entrega",
+              "термін здачі, дедлайн",
+              "ім. фр. чол.",
+              "/el ˈplaθo ðe enˈtɾeɣa/",
+              "El plazo de entrega termina el viernes a las cinco."
+            ],
+            [
+              "la prioridad",
+              "пріоритет",
+              "ім. жін.",
+              "/la pɾjoɾiˈðað/",
+              "¿Cuál es la prioridad número uno de este sprint?"
+            ],
+            [
+              "retrasarse",
+              "затримуватися, відставати від графіка",
+              "дієсл. звор.",
+              "/retɾaˈsaɾse/",
+              "Si se retrasa el proveedor, ajustaremos el plan."
+            ],
+            [
+              "adelantar",
+              "перенести на раніше, просунути вперед",
+              "дієсл. (-ar)",
+              "/aðelanˈtaɾ/",
+              "Podemos adelantar la revisión al miércoles."
+            ],
+            [
+              "asignar una tarea",
+              "призначити завдання",
+              "дієсл. фр.",
+              "/asiɣˈnaɾ ˈuna taˈɾea/",
+              "Ya he asignado esa tarea al equipo técnico."
+            ],
+            [
+              "dar seguimiento",
+              "відстежувати, контролювати перебіг",
+              "дієсл. фр.",
+              "/ˈdaɾ seɣiˈmjento/",
+              "Cada martes damos seguimiento a los indicadores."
+            ],
+            [
+              "cumplir los objetivos",
+              "виконати цілі / досягти цілей",
+              "дієсл. фр.",
+              "/kumˈpliɾ los oβxeˈtiβos/",
+              "Hemos trabajado muy bien para cumplir los objetivos."
+            ],
+            [
+              "el calendario",
+              "календар, графік робіт",
+              "ім. чол.",
+              "/el kalenˈdaɾjo/",
+              "Hemos actualizado el calendario en la intranet."
+            ],
+            [
+              "la fase del proyecto",
+              "фаза / етап проєкту",
+              "ім. фр. жін.",
+              "/la ˈfase ðel pɾoˈʝekto/",
+              "Cuando terminemos esta fase del proyecto, haremos pruebas."
+            ],
+            [
+              "el visto bueno",
+              "погодження, схвалення (апрув)",
+              "ім. фр. чол.",
+              "/el ˈβisto ˈβweno/",
+              "Esperamos el visto bueno de dirección."
+            ],
+            [
+              "urgente",
+              "терміновий",
+              "прикм.",
+              "/uɾˈxente/",
+              "Hay un ajuste urgente antes del lanzamiento."
+            ],
+            [
+              "el cuello de botella",
+              "вузьке місце, блокер",
+              "ім. фр. чол.",
+              "/el ˈkweʎo ðe βoˈteʎa/",
+              "Hemos detectado un cuello de botella en validación."
+            ],
+            [
+              "planificar",
+              "планувати",
+              "дієсл. (-ar)",
+              "/planifiˈkaɾ/",
+              "Conviene planificar el trimestre con margen."
+            ],
+            [
+              "el hito",
+              "віха, ключовий рубіж (milestone)",
+              "ім. чол.",
+              "/el ˈito/",
+              "Superamos el primer hito dos días antes."
+            ],
+            [
+              "ir con retraso / ir al día",
+              "відставати / йти за графіком",
+              "дієсл. фр.",
+              "/ˈiɾ kon reˈtɾaso/ · /ˈiɾ al ˈdia/",
+              "En desarrollo vamos al día, pero en pruebas vamos con retraso."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Орфографія «planificar» у Subjuntivo: c → qu!",
+        "body": "У дієслів на <code>-car</code> у <code>Presente de Subjuntivo</code> літера <code>c</code> змінюється на <code>qu</code> перед <code>e</code>, щоб зберегти звук /k/: <code>planificar → planifique, planifiquemos</code> (так само <code>empezar → empiece, empecemos</code>: <code>z → c</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Планування спринту в аерокосмічному кластері Cartuja (Севілья)",
+      "notes": [
+        "Андрій керує проєктом у технологічному парку Isla de la Cartuja в Севільї. Разом із колегою Беатріс він узгоджує дедлайни й пріоритети на наступну фазу."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Andrii",
+          "target": "Buenos días, Beatriz. Vamos a planificar el calendario de esta semana para cumplir los objetivos antes de que acabe el mes.",
+          "translation": "Доброго ранку, Беатріс. Сплануймо календар цього тижня, щоб виконати цілі, перш ніж скінчиться місяць.",
+          "note": "<code>planificar, calendario, cumplir los objetivos</code> + <code>antes de que acabe</code> (Subjuntivo)."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Perfecto. En la primera fase del proyecto vamos al día; sin embargo, la parte de documentación va con retraso porque hubo una incidencia urgente.",
+          "translation": "Чудово. На першій фазі проєкту ми йдемо за графіком; проте частина документації відстає, бо виник інцидент термінового характеру.",
+          "note": "<code>fase del proyecto, ir al día, ir con retraso, urgente</code>."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Entiendo. ¿Cuál es ahora el principal cuello de botella para llegar al plazo de entrega del viernes?",
+          "translation": "Розумію. Що зараз є головним вузьким місцем, щоб встигнути до дедлайну в п’ятницю?",
+          "note": "<code>cuello de botella</code> + <code>plazo de entrega</code>."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Todavía dependemos del visto bueno de calidad. En cuanto recibamos su confirmación, podremos cerrar el primer hito.",
+          "translation": "Ми досі залежимо від погодження відділу якості. Щойно отримаємо їхнє підтвердження, зможемо закрити першу віху.",
+          "note": "<code>En cuanto recibamos</code> (Subjuntivo!) + <code>visto bueno, hito</code>."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Vale. Entonces voy a asignar una tarea específica a Marcos para que dé seguimiento a calidad hoy mismo. Esa es nuestra prioridad absoluta.",
+          "translation": "Добре. Тоді я призначу Маркосу окреме завдання, щоб він проконтролював відділ якості сьогодні ж. Це наш абсолютний пріоритет.",
+          "note": "<code>asignar una tarea, dar seguimiento, prioridad</code>."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "Estupendo. Y si esa parte no se retrasa, ¿podemos adelantar las pruebas internas al jueves por la mañana?",
+          "translation": "Прекрасно. І якщо ця частина не затримається, чи можемо ми перенести внутрішні тести на ранок четверга?",
+          "note": "<code>retrasarse</code> + <code>adelantar</code>."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Sí, me parece ideal. Cuando terminemos esta fase, enviaremos el informe a los socios y celebraremos el hito en Triana.",
+          "translation": "Так, мені здається, це ідеально. Коли завершимо цю фазу, надішлемо звіт партнерам і відсвяткуємо віху в Тріані.",
+          "note": "<code>Cuando terminemos</code> (Subjuntivo про майбутній план!)."
+        },
+        {
+          "speaker": "Beatriz",
+          "target": "¡Trato hecho! No descansaremos hasta que cumplamos todos los plazos del sprint.",
+          "translation": "Домовилися! Ми не зупинимося, доки не виконаємо всі терміни спринту.",
+          "note": "<code>hasta que cumplamos</code> (Subjuntivo!)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Севілья: PCT Cartuja та інженерний пульс Андалусії",
+        "body": "На острові Ла-Картуха в Севільї (місце проведення Експо-92) розташований один із найбільших науково-технологічних парків Іспанії — <code>PCT Cartuja</code>, де працюють сотні ІТ-, авіакосмічних і відновлюваних енергокомпаній. А після напруженого дедлайну команди часто переходять міст до історичного району <code>Triana</code>, щоб відзначити завершений <code>hito</code>!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el plazo de entrega",
+      "la prioridad",
+      "retrasarse",
+      "adelantar",
+      "asignar una tarea",
+      "dar seguimiento",
+      "cumplir los objetivos",
+      "el visto bueno",
+      "el cuello de botella",
+      "el hito",
+      "cuando + Subjuntivo",
+      "antes de que / en cuanto + Subjuntivo"
+    ],
+    "gaps": [
+      {
+        "prompt": "Cuando ___ esta fase del proyecto, pasaremos a las pruebas finales. (nosotros, terminar — Subjuntivo)",
+        "solution": "terminemos",
+        "accepted": [
+          "terminemos"
+        ],
+        "hint": "<code>cuando</code> про майбутній план вимагає <code>Subjuntivo</code>: <code>-ar → -emos</code>.",
+        "explanation": "Для майбутнього етапу: <code>Cuando terminemos…</code> (ніколи <code>terminaremos</code>!)."
+      },
+      {
+        "prompt": "Debemos eliminar este cuello de botella antes de que ___ el viernes. (llegar — Subjuntivo)",
+        "solution": "llegue",
+        "accepted": [
+          "llegue"
+        ],
+        "hint": "<code>antes de que</code> завжди бере <code>Subjuntivo</code>; дієслово на <code>-gar → -gue</code>!",
+        "explanation": "<code>llegar</code> у 3-й особі однини Subjuntivo: <code>llegue</code>."
+      },
+      {
+        "prompt": "En cuanto ___ el visto bueno del cliente, publicaremos la versión nueva. (nosotros, recibir — Subjuntivo)",
+        "solution": "recibamos",
+        "accepted": [
+          "recibamos"
+        ],
+        "hint": "<code>en cuanto</code> (щойно) про майбутнє + <code>Subjuntivo</code> від <code>-ir → -amos</code>.",
+        "explanation": "<code>En cuanto recibamos el visto bueno…</code> — щойно отримаємо погодження."
+      },
+      {
+        "prompt": "Seguiremos dando seguimiento hasta que ___ todos los objetivos del trimestre. (nosotros, cumplir — Subjuntivo)",
+        "solution": "cumplamos",
+        "accepted": [
+          "cumplamos"
+        ],
+        "hint": "<code>hasta que</code> про майбутню мету + <code>Subjuntivo</code> від <code>cumplir</code>.",
+        "explanation": "<code>Hasta que cumplamos los objetivos</code> = «доки не виконаємо цілі»."
+      },
+      {
+        "prompt": "Necesitamos asignar las tareas urgentes antes de que ___ el nuevo sprint. (empezar — Subjuntivo)",
+        "solution": "empiece",
+        "accepted": [
+          "empiece"
+        ],
+        "hint": "Чергування <code>e → ie</code> + заміна <code>z → c</code> перед <code>e</code>.",
+        "explanation": "<code>empezar → empiece</code> у <code>Presente de Subjuntivo</code>."
+      },
+      {
+        "prompt": "Cuando ___ el calendario listo, por favor compártelo con el equipo. (tú, tener — Subjuntivo)",
+        "solution": "tengas",
+        "accepted": [
+          "tengas"
+        ],
+        "hint": "Основа <code>yo</code> (<code>tengo</code> → <code>teng-</code>) + закінчення <code>-as</code>.",
+        "explanation": "<code>Cuando tengas el calendario listo…</code> — ввічливий план на майбутнє."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Коли ми завершимо цю фазу, ми відзначимо перший рубіж (віху).",
+        "solution": "Cuando terminemos esta fase, celebraremos el primer hito.",
+        "accepted": [
+          "Cuando terminemos esta fase, celebraremos el primer hito.",
+          "Cuando terminemos esta fase vamos a celebrar el primer hito."
+        ],
+        "hint": "<code>Cuando terminemos</code> (Subjuntivo!) + <code>el primer hito</code>.",
+        "explanation": "Майбутній етап після <code>cuando</code> завжди вимагає <code>Presente de Subjuntivo</code>."
+      },
+      {
+        "prompt": "Нам потрібно призначити завдання, перш ніж сплине дедлайн здачі.",
+        "solution": "Necesitamos asignar la tarea antes de que termine el plazo de entrega.",
+        "accepted": [
+          "Necesitamos asignar la tarea antes de que termine el plazo de entrega.",
+          "Necesitamos asignar una tarea antes de que termine el plazo de entrega.",
+          "Necesitamos asignar la tarea antes de que venza el plazo de entrega."
+        ],
+        "hint": "<code>asignar la tarea</code> + <code>antes de que termine / venza</code> + <code>plazo de entrega</code>.",
+        "explanation": "<code>Antes de que</code> із новим підметом завжди керує <code>Subjuntivo</code>."
+      },
+      {
+        "prompt": "Щойно ми отримаємо погодження, ми перенесемо запуск на раніше.",
+        "solution": "En cuanto recibamos el visto bueno, adelantaremos el lanzamiento.",
+        "accepted": [
+          "En cuanto recibamos el visto bueno, adelantaremos el lanzamiento.",
+          "En cuanto recibamos el visto bueno, vamos a adelantar el lanzamiento."
+        ],
+        "hint": "<code>En cuanto recibamos</code> + <code>visto bueno</code> + <code>adelantar</code>.",
+        "explanation": "<code>En cuanto + Subjuntivo</code> точно передає «щойно (у майбутньому)»."
+      },
+      {
+        "prompt": "Ми йдемо з відставанням через термінове вузьке місце.",
+        "solution": "Vamos con retraso por un cuello de botella urgente.",
+        "accepted": [
+          "Vamos con retraso por un cuello de botella urgente.",
+          "Vamos con retraso debido a un cuello de botella urgente.",
+          "Vamos con retraso a causa de un cuello de botella urgente."
+        ],
+        "hint": "<code>ir con retraso</code> + <code>cuello de botella urgente</code>.",
+        "explanation": "Живі проєктні вирази для звіту про статус спринту."
+      },
+      {
+        "prompt": "Я відстежуватиму пріоритети в календарі, доки ми не виконаємо цілі.",
+        "solution": "Daré seguimiento a las prioridades en el calendario hasta que cumplamos los objetivos.",
+        "accepted": [
+          "Daré seguimiento a las prioridades en el calendario hasta que cumplamos los objetivos.",
+          "Voy a dar seguimiento a las prioridades en el calendario hasta que cumplamos los objetivos."
+        ],
+        "hint": "<code>dar seguimiento a</code> + <code>prioridades</code> + <code>hasta que cumplamos los objetivos</code>.",
+        "explanation": "Поєднання <code>dar seguimiento</code> та <code>hasta que + Subjuntivo</code>."
+      },
+      {
+        "prompt": "Коли ми плануємо заздалегідь, проєкт не затримується.",
+        "solution": "Cuando planificamos con antelación, el proyecto no se retrasa.",
+        "accepted": [
+          "Cuando planificamos con antelación, el proyecto no se retrasa.",
+          "Cuando planificamos antes, el proyecto no se retrasa."
+        ],
+        "hint": "Регулярний факт / звичка після <code>cuando</code> вимагає <code>Indicativo</code> (<code>planificamos</code>)!",
+        "explanation": "Тут описується загальне правило, тому <code>cuando</code> вживається з <code>Indicativo</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Subjuntivo в плануванні майбутніх етапів",
+      "items": [
+        {
+          "term": "cuando + Subjuntivo (майбутнє)",
+          "meaning": "коли… (Cuando terminemos esta fase…)"
+        },
+        {
+          "term": "en cuanto + Subjuntivo (майбутнє)",
+          "meaning": "щойно… (En cuanto recibamos el visto bueno…)"
+        },
+        {
+          "term": "hasta que + Subjuntivo (майбутнє)",
+          "meaning": "доки не… (Hasta que cumplamos los objetivos)"
+        },
+        {
+          "term": "antes de que + Subjuntivo (ЗАВЖДИ)",
+          "meaning": "перш ніж… (Antes de que empiece el lunes)"
+        },
+        {
+          "term": "cuando + Indicativo (звичка / факт)",
+          "meaning": "щоразу коли… (Cuando vamos con retraso, avisamos)"
+        },
+        {
+          "term": "Орфографічні зміни: -car → qu, -gar → gu, -zar → c",
+          "meaning": "planifique, llegue, empiece"
+        }
+      ]
+    },
+    {
+      "title": "Ключові терміни проєктів і дедлайнів",
+      "items": [
+        {
+          "term": "el plazo de entrega · la prioridad",
+          "meaning": "термін здачі (дедлайн) · пріоритет"
+        },
+        {
+          "term": "retrasarse · adelantar",
+          "meaning": "затримуватися · переносити на раніше"
+        },
+        {
+          "term": "asignar una tarea · dar seguimiento",
+          "meaning": "призначити завдання · відстежувати виконання"
+        },
+        {
+          "term": "cumplir los objetivos · el hito",
+          "meaning": "виконати цілі · віха (milestone)"
+        },
+        {
+          "term": "el visto bueno · el cuello de botella",
+          "meaning": "погодження (апрув) · вузьке місце (блокер)"
+        },
+        {
+          "term": "ir al día / ir con retraso",
+          "meaning": "йти за графіком / відставати від графіка"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть єдине ГРАМАТИЧНО ПРАВИЛЬНЕ речення про майбутній етап проєкту:",
+      "options": [
+        "Cuando terminaremos esta fase, enviaremos el informe.",
+        "Cuando terminamos esta fase, enviaremos el informe.",
+        "Cuando terminemos esta fase, enviaremos el informe.",
+        "Cuando terminar esta fase, enviaremos el informe."
+      ],
+      "answer": 2,
+      "why": "Після <code>cuando</code> про майбутню подію в іспанській <mark>завжди</mark> вживається <code>Presente de Subjuntivo</code>: <code>Cuando terminemos…</code>"
+    },
+    {
+      "prompt": "Яка форма дієслова «llegar» правильна після «antes de que»?",
+      "options": [
+        "antes de que llega el plazo",
+        "antes de que llegara el plazo",
+        "antes de que llegue el plazo",
+        "antes de que llegaremos el plazo"
+      ],
+      "answer": 2,
+      "why": "<code>Antes de que</code> вимагає <code>Subjuntivo</code>, а дієслова на <code>-gar</code> змінюють <code>g → gu</code> перед <code>e</code>: <code>llegue</code>."
+    },
+    {
+      "prompt": "У якому реченні «cuando» ПРАВИЛЬНО вжито з Indicativo (оскільки це регулярна звичка)?",
+      "options": [
+        "Cuando recibamos el correo mañana, responderemos.",
+        "Cuando llega una tarea urgente, siempre ajustamos las prioridades.",
+        "Cuando acabe la semana que viene, haremos una reunión.",
+        "Cuando tengas tiempo esta tarde, llámame."
+      ],
+      "answer": 1,
+      "why": "Слово <code>siempre</code> вказує на регулярну звичку, для якої після <code>cuando</code> вживаємо <code>Indicativo</code> (<code>llega</code>)."
+    },
+    {
+      "prompt": "Що означає іспанський проєктний термін «el cuello de botella»?",
+      "options": [
+        "Святкування завершення проєкту.",
+        "Вузьке місце / етап, що гальмує весь процес.",
+        "Додатковий бюджет на проєкт.",
+        "Офіційне схвалення клієнта."
+      ],
+      "answer": 1,
+      "why": "<code>Cuello de botella</code> (буквально «горлечко пляшки») — міжнародний бізнес-термін на позначення блокера або вузького місця."
+    },
+    {
+      "prompt": "Як іспанською сказати «Щойно ми отримаємо погодження…»?",
+      "options": [
+        "En cuanto recibiremos el visto bueno…",
+        "En cuanto recibimos el visto bueno…",
+        "En cuanto recibamos el visto bueno…",
+        "En cuanto recibir el visto bueno…"
+      ],
+      "answer": 2,
+      "why": "<code>En cuanto</code> про майбутню умову вимагає <code>Presente de Subjuntivo</code>: <code>recibamos</code>."
+    },
+    {
+      "prompt": "Як перекладається «adelantar una reunión»?",
+      "options": [
+        "Скасувати зустріч.",
+        "Перенести зустріч на більш ранній час.",
+        "Запізнитися на зустріч.",
+        "Продовжити зустріч на годину."
+      ],
+      "answer": 1,
+      "why": "<code>Adelantar</code> означає «пересунути на раніше / випередити», антонім до <code>retrasar / posponer</code>."
+    }
+  ],
+  "mission": {
+    "title": "План спринту: оновлення статусу проєкту для команди в Севільї",
+    "prompt": "<p>Напишіть структуроване оновлення плану тижня (8–10 речень) для вашої проєктної команди в Севільї:</p><ol><li><strong>Поточний статус (2 речення):</strong> повідомте, у якій <code>fase del proyecto</code> ви <code>vais al día</code>, а де <code>vais con retraso</code> через <code>cuello de botella</code>.</li><li><strong>Пріоритети та розподіл (2–3 речення):</strong> використайте <code>prioridad</code>, <code>asignar una tarea</code>, <code>dar seguimiento</code> та <code>urgente</code>.</li><li><strong>Майбутні етапи в Subjuntivo (3 речення):</strong> напишіть по одному реченню з <code>cuando + Subjuntivo</code>, <code>en cuanto + Subjuntivo</code> та <code>antes de que + Subjuntivo</code> (наприклад, <code>Cuando terminemos…</code>, <code>En cuanto recibamos el visto bueno…</code>, <code>Antes de que acabe el viernes…</code>).</li><li><strong>Ціль тижня (1 речення):</strong> завершіть фразою про <code>cumplir los objetivos</code> та <code>plazo de entrega</code> / <code>hito</code>.</li></ol>",
+    "criteria": [
+      "Правильно утворено Presente de Subjuntivo після cuando, en cuanto, antes de que (і/або hasta que) без помилкового Futuro.",
+      "Витримано орфографічні особливості Subjuntivo (empiece, llegue, planifiquemos тощо) за потреби.",
+      "Залучено щонайменше 7 проєктних термінів уроку (plazo de entrega, prioridad, retrasarse, adelantar, asignar una tarea, visto bueno, hito тощо).",
+      "Чітка логіка планування з конекторами B1 (sin embargo, por lo tanto, aunque)."
+    ]
+  }
+}

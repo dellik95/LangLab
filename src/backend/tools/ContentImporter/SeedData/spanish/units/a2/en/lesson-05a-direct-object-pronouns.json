@@ -1,0 +1,681 @@
+{
+  "place": "Murcia, España",
+  "heroImage": "/images/cities/murcia.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 60,
+  "objectives": [
+    "Replace direct objects (whom? what?) with the right Direct Object Pronoun (<code>me, te, lo, la, nos, os, los, las</code>) to avoid awkward repetition.",
+    "Match <code>lo, la, los, las</code> accurately to the gender and number of the Spanish noun (<code>el pan → lo</code>, <code>la receta → la</code>, <code>los limones → los</code>, <code>las tapas → las</code>).",
+    "Place pronouns accurately before conjugated verbs (<code>Lo tengo</code>, <code>No la he visto</code>) and use both legal positions with infinitives and gerunds (<code>Voy a comprarlo / Lo voy a comprar</code>; <code>Estoy leyéndolo / Lo estoy leyendo</code>).",
+    "Recognize Spain's everyday <code>leísmo</code> (<code>Le veo</code> for a masculine person) and shop smoothly at Murcia's famous produce market."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Direct Object Pronouns (Pronombres de Objeto Directo)",
+      "notes": [
+        "A <mark>Direct Object (Objeto Directo)</mark> is the thing or person that directly receives the action of the verb (answering 'what?' or 'whom?' with no preposition, or with personal <code>a</code> before people): <code>Compro el pan</code>, <code>Veo a Marta</code>.",
+        "To avoid repeating the same noun twice in a row ('Are you buying the bread? — Yes, I'm buying the bread'), Spanish swaps in a short pronoun: <code>¿Compras el pan? — Sí, lo compro</code>. It <mark>always</mark> agrees in gender and number with the Spanish noun it replaces!",
+        "Here is an effortless memory shortcut: three of the 3rd-person forms match the definite articles identically (<code>la casa → la</code>, <code>los libros → los</code>, <code>las llaves → las</code>), and only masculine singular shifts <code>el</code> to <code>lo</code> (<code>el pan → lo</code>)!",
+        "1st- and 2nd-person forms never change for gender: <code>me</code> (me), <code>te</code> (you), <code>nos</code> (us), and Spain's <code>os</code> (you all, for <code>vosotros</code>): <code>Chicos, os espero en la plaza</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Replaces",
+            "Pronoun (OD)",
+            "Example (ES)",
+            "English (EN)"
+          ],
+          "rows": [
+            [
+              "a mí (me)",
+              "me",
+              "¿Me escuchas bien?",
+              "Can you hear me clearly?"
+            ],
+            [
+              "a ti (you, sg.)",
+              "te",
+              "Te llamo esta tarde.",
+              "I'll call you this afternoon."
+            ],
+            [
+              "m. sg. (el pan / a Juan / a usted)",
+              "lo",
+              "¿El pan? Sí, lo compro ahora.",
+              "The bread? Yes, I'm buying it now."
+            ],
+            [
+              "f. sg. (la receta / a Ana / a usted)",
+              "la",
+              "¿La receta? La tengo en el móvil.",
+              "The recipe? I have it on my phone."
+            ],
+            [
+              "a nosotros/as (us)",
+              "nos",
+              "Nos invitaron a cenar en Murcia.",
+              "They invited us to dinner in Murcia."
+            ],
+            [
+              "a vosotros/as (you all, Spain)",
+              "os",
+              "¿Os llevo al aeropuerto en coche?",
+              "Shall I drive you all to the airport?"
+            ],
+            [
+              "m. pl. / mixed group (los limones)",
+              "los",
+              "Estos limones los compramos ayer.",
+              "We bought these lemons yesterday."
+            ],
+            [
+              "f. pl. (las entradas / a ellas)",
+              "las",
+              "¿Las entradas? Ya las imprimí.",
+              "The tickets? I already printed them."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Tienes mi número de teléfono? — Sí, lo tengo guardado.",
+          "Do you have my phone number? — Yes, I have it saved.",
+          "",
+          "/ˈtjenes mi ˈnumeɾo ðe teˈlefono ˈsi lo ˈteŋɡo ɣwaɾˈðaðo/"
+        ],
+        [
+          "¿Has probado la paella de verduras? — Sí, la probé el domingo.",
+          "Have you tried vegetable paella? — Yes, I tried it on Sunday.",
+          "",
+          "/ˈas pɾoˈβaðo la paˈeʎa ðe βeɾˈðuɾas ˈsi la pɾoˈβe el doˈmiŋɡo/"
+        ],
+        [
+          "Chicos, os veo mañana a las diez en la catedral.",
+          "Guys, I'll see you tomorrow at ten by the cathedral.",
+          "",
+          "/ˈtʃikos os ˈβeo maˈɲana a las ˈdjeθ en la kateˈðɾal/"
+        ],
+        [
+          "Compré unas fresas de la huerta y las lavé enseguida.",
+          "I bought some strawberries from the huerta and washed them right away.",
+          "",
+          "/komˈpɾe ˈunas ˈfɾesas ðe la ˈweɾta i las laˈβe enseˈɣiða/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Spanish 'it' Has Gender: 'lo' vs. 'la'!",
+        "body": "English uses one neutral word 'it', but Spanish ALWAYS checks the noun's gender: <code>el libro → lo leo</code>, while <code>la receta → la tengo</code>. And 'them' splits by gender too: <code>los limones → los</code> vs. <code>las llaves → las</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-market-spain.webp",
+        "caption": "Shopping in Murcia: avoiding repetition with direct object pronouns lo, la, los, las.",
+        "altText": "Spanish market scene practicing direct object pronouns"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Where Pronouns Go + Spain's 'leísmo'",
+      "notes": [
+        "<strong>Rule 1 (Single conjugated verb):</strong> the Direct Object Pronoun <mark>ALWAYS</mark> goes <strong>before</strong> the conjugated verb as a separate word, with <code>no</code> in front of the pronoun: <code>Lo conozco</code>, <code>No la entiendo</code>. In <code>Pretérito Perfecto</code>, place it before <code>haber</code> — <mark>NEVER</mark> between <code>haber</code> and the participle: <code>Lo he comprado</code> (never <code>*He lo comprado</code>!).",
+        "<strong>Rule 2 (Verb + Infinitive):</strong> with two-verb combos like <code>ir a + inf.</code>, <code>querer + inf.</code>, <code>poder + inf.</code>, and <code>tener que + inf.</code>, you have <mark>TWO</mark> equally correct positions: <strong>before</strong> the conjugated verb (<code>Lo voy a comprar</code>) OR <strong>attached to the end of the infinitive</strong> (<code>Voy a comprarlo</code>).",
+        "<strong>Rule 3 (<code>estar</code> + Gerund):</strong> both positions work here too — <code>Lo estoy leyendo</code> OR <code>Estoy leyéndolo</code>. Watch the written accent! When you attach a pronoun to the end of a gerund, you almost always add a <mark>tilde</mark> to keep the original stress: <code>comiendo → comiéndolo</code>, <code>preparando → preparándola</code>, <code>leyendo → leyéndolo</code>!",
+        "<strong>Spain Culture Note — <code>leísmo</code>:</strong> in central and northern Spain, you will often hear <code>le</code> instead of <code>lo</code> for a <strong>singular masculine person</strong> (<code>¿Has visto a Carlos? — Sí, le vi ayer</code>). The Royal Spanish Academy (RAE) accepts this strictly for singular male people, while <code>lo</code> (<code>Sí, lo vi ayer</code>) is 100% standard everywhere—and for things you <mark>always</mark> use <code>lo</code> (<code>El pan lo compro</code>, never <code>*le compro</code>!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Verb Structure",
+            "Before the Verb",
+            "Attached to the End",
+            "Notes"
+          ],
+          "rows": [
+            [
+              "Single conjugated verb",
+              "Lo compro ahora.",
+              "— (not allowed!)",
+              "Always before the conjugated verb."
+            ],
+            [
+              "Negative sentence",
+              "No la conozco.",
+              "— (not allowed!)",
+              "<code>no</code> always precedes the pronoun."
+            ],
+            [
+              "Pretérito Perfecto",
+              "Los hemos visto hoy.",
+              "— (not allowed!)",
+              "Before <code>he/has/hemos</code>, never in the middle!"
+            ],
+            [
+              "Verb + Infinitive",
+              "Lo voy a comprar.",
+              "Voy a comprarlo.",
+              "Both positions are 100% standard."
+            ],
+            [
+              "Estar + Gerund",
+              "Lo estoy leyendo.",
+              "Estoy leyéndolo.",
+              "Add a written tilde when attaching to a gerund!"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Dónde está tu maleta? — La voy a subir ahora / Voy a subirla ahora.",
+          "Where is your suitcase? — I'm going to bring it upstairs now.",
+          "",
+          "/ˈdonde esˈta tu maˈleta la ˈβoj a suˈβiɾ aˈoɾa ˈβoj a suˈβiɾla aˈoɾa/"
+        ],
+        [
+          "No me molestes ahora, por favor: estoy preparándolo todo para la cena.",
+          "Don't bother me right now, please: I'm getting everything ready for dinner.",
+          "",
+          "/no me moˈlestes aˈoɾa poɾ faˈβoɾ esˈtoj pɾepaˈɾandolo ˈtoðo ˈpaɾa la ˈθena/"
+        ],
+        [
+          "¿Has visto a Mateo hoy? — Sí, lo vi esta mañana (in Madrid also: le vi).",
+          "Have you seen Mateo today? — Yes, I saw him this morning.",
+          "",
+          "/ˈas ˈβisto a maˈteo ˈoj ˈsi lo ˈβi ˈesta maˈɲana/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Spain's 'leísmo' in a Nutshell",
+        "body": "If a friend from Madrid or Valladolid says <code>A Pedro le llamo luego</code>, don't be thrown off—that's classic Peninsular <code>leísmo</code>. Recognize it when you hear it, and feel free to stick with rock-solid <code>lo / la / los / las</code> yourself!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Transitive Verbs & Murcia Market Words",
+      "notes": [
+        "Every verb in the table below is transitive, pairing directly with a Direct Object Pronoun (<code>lo / la / los / las</code>).",
+        "Murcia is famed as <code>la huerta de Europa</code> ('Europe's market garden') thanks to its fragrant lemons, orchard produce, and hearty local pies."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA",
+            "Example"
+          ],
+          "rows": [
+            [
+              "probar (o → ue)",
+              "to taste, try (food / clothes)",
+              "verb",
+              "/pɾoˈβaɾ/",
+              "¿Ese plato? Todavía no lo he probado."
+            ],
+            [
+              "preparar",
+              "to prepare, get ready",
+              "verb",
+              "/pɾepaˈɾaɾ/",
+              "Estoy preparándola con aceite de oliva."
+            ],
+            [
+              "buscar",
+              "to look for (NO preposition!)",
+              "verb",
+              "/busˈkaɾ/",
+              "¿Las llaves? Las busco desde ayer."
+            ],
+            [
+              "encontrar (o → ue)",
+              "to find",
+              "verb",
+              "/eŋkonˈtɾaɾ/",
+              "Por suerte lo encontré en el bolso."
+            ],
+            [
+              "guardar",
+              "to store, put away, save",
+              "verb",
+              "/ɡwaɾˈðaɾ/",
+              "Guarda la leche en la nevera."
+            ],
+            [
+              "devolver (o → ue)",
+              "to return, give back (an item)",
+              "verb",
+              "/deβolˈβeɾ/",
+              "Mañana te devuelvo el libro."
+            ],
+            [
+              "entender (e → ie)",
+              "to understand",
+              "verb",
+              "/entenˈdeɾ/",
+              "¿Entiendes la regla? — Sí, la entiendo."
+            ],
+            [
+              "escuchar",
+              "to listen to (NO preposition!)",
+              "verb",
+              "/eskuˈtʃaɾ/",
+              "Esa canción la escucho todos los días."
+            ],
+            [
+              "invitar (a)",
+              "to invite; to treat someone to",
+              "verb",
+              "/imbiˈtaɾ/",
+              "Os invito a comer en mi casa."
+            ],
+            [
+              "llevar",
+              "to carry, take; to wear",
+              "verb",
+              "/ʎeˈβaɾ/",
+              "¿Esta bolsa? Yo la llevo, no pesa."
+            ],
+            [
+              "la receta",
+              "recipe (or prescription)",
+              "f. noun",
+              "/reˈθeta/",
+              "La receta la aprendí de mi abuela."
+            ],
+            [
+              "la huerta",
+              "fertile orchard / market garden",
+              "f. noun",
+              "/ˈweɾta/",
+              "Las verduras de la huerta murciana son famosas."
+            ],
+            [
+              "el limón (los limones)",
+              "lemon (lemons)",
+              "m. noun",
+              "/liˈmon/ · /liˈmones/",
+              "Estos limones los compramos en el mercado."
+            ],
+            [
+              "el pastel de carne",
+              "Murcian flaky meat pie",
+              "m. noun",
+              "/pasˈtel de ˈkaɾne/",
+              "Tienes que probarlo en Murcia."
+            ],
+            [
+              "la lista de la compra",
+              "shopping list",
+              "f. noun",
+              "/ˈlista ðe la ˈkompɾa/",
+              "¿Traes la lista de la compra? — Sí, la traigo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "No 'por' After 'buscar', 'esperar', or 'escuchar'!",
+        "body": "Unlike English 'look for', 'wait for', and 'listen to', Spanish <code>buscar</code>, <code>esperar</code>, and <code>escuchar</code> include the preposition inside the verb! Say <code>Lo busco</code> ('I'm looking for it'), <code>La espero</code> ('I'm waiting for her'), and <code>La escucho</code> ('I listen to it')—never add <code>por</code> or <code>a</code> for things!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Shopping at Mercado de Verónicas in Murcia",
+      "notes": [
+        "Elena and Carlos pick up fresh ingredients at Murcia's bustling Verónicas Market before hosting friends for dinner. Notice every Direct Object Pronoun in action (<code>la</code>, <code>los</code>, <code>lo</code>, <code>os</code>), including attachment to an infinitive (<code>comprarlos</code>) and a gerund (<code>preparándolo</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Elena",
+          "target": "Carlos, ¿tienes la lista de la compra? La he buscado por toda la cocina y no la encuentro.",
+          "translation": "Carlos, do you have the shopping list? I've looked for it all over the kitchen and can't find it.",
+          "note": "<code>la lista</code> (f. sg.) → <code>la he buscado</code> (no <code>por</code>!) and <code>no la encuentro</code>."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "Tranquila, la guardé aquí en el bolsillo. A ver… primero necesitamos tomates y limones de la huerta.",
+          "translation": "Don't worry, I put it away right here in my pocket. Let's see… first we need tomatoes and lemons from the huerta.",
+          "note": "Clean reply without repetition: <code>la guardé</code> (to keep/put away)."
+        },
+        {
+          "speaker": "Elena",
+          "target": "Mira aquel puesto: ¡qué buena pinta tienen los limones! Vamos a comprarlos allí; dame la bolsa, que yo la llevo.",
+          "translation": "Look at that stall: those lemons look amazing! Let's buy them there; hand me the bag, I'll carry it.",
+          "note": "Infinitive + attached pronoun: <code>Vamos a comprarlos</code> + <code>la llevo</code> (<code>la bolsa</code>)."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "Perfecto. ¿Y el pan? ¿Lo compramos aquí o en la panadería del barrio?",
+          "translation": "Perfect. And the bread? Shall we buy it here or at the neighborhood bakery?",
+          "note": "<code>el pan</code> (m. sg.) → <code>Lo compramos</code>."
+        },
+        {
+          "speaker": "Elena",
+          "target": "Mejor en la panadería, que a esta hora lo sacan recién hecho. Oye, ¿has escuchado ya el audio de Laura? Yo lo escuché rápido y no lo entendí bien.",
+          "translation": "Better at the bakery—at this hour they bring it out fresh from the oven. Hey, have you listened to Laura's voice note yet? I listened to it quickly and didn't understand it well.",
+          "note": "<code>escuchar</code> and <code>entender</code> directly with <code>lo</code>: <code>lo escuché</code>, <code>no lo entendí</code>."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "Sí, lo escuché y luego llamé a Laura y a Pablo; los llamé hace diez minutos. Vienen a las ocho y media y devuelven tu paraguas.",
+          "translation": "Yes, I listened to it and then called Laura and Pablo; I called them ten minutes ago. They're coming at 8:30 and returning your umbrella.",
+          "note": "Mixed group → masculine plural <code>los llamé</code> + <code>devolver → devuelven</code>."
+        },
+        {
+          "speaker": "Elena",
+          "target": "¡Genial! Mira, me acaba de escribir Laura: pregunta si queremos probar los pasteles de carne de su barrio.",
+          "translation": "Awesome! Look, Laura just texted me: she's asking whether we want to try the meat pies from her neighborhood.",
+          "note": "Pronoun <code>me</code> placed before the verb phrase + <code>probar</code>."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "¡Claro! Dile que nos encantan y que yo ya estoy preparándolo todo con la receta de tu abuela.",
+          "translation": "Of course! Tell her we love them and that I'm already getting everything ready with your grandmother's recipe.",
+          "note": "Gerund + <code>lo</code> with mandatory accent mark: <code>estoy preparándolo</code> + <code>la receta</code>."
+        },
+        {
+          "speaker": "Elena",
+          "target": "Ya le he contestado: «Chicos, os invitamos a cenar y os esperamos con mucha hambre».",
+          "translation": "I already replied to her: 'Guys, we're inviting you to dinner and waiting for you very hungry.'",
+          "note": "Spain's <code>os</code> (you all, for <code>vosotros</code>) with <code>invitar</code> and <code>esperar</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Verónicas Market & Murcian Food",
+        "body": "The modernist <code>Mercado de Verónicas</code> in central Murcia showcases the bounty of the <code>Huerta de Murcia</code>. If you visit, don't miss <code>el pastel de carne</code> (a spiral-crusted flaky veal pie) and refreshing <code>ensalada murciana</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "me / te",
+      "lo / la",
+      "nos / os",
+      "los / las",
+      "lo busco / lo encuentro",
+      "la guardo / la llevo",
+      "no la entiendo",
+      "lo he escuchado",
+      "voy a devolverlo",
+      "estoy preparándolo",
+      "la receta",
+      "la lista de la compra"
+    ],
+    "gaps": [
+      {
+        "prompt": "¿Dónde está el pan? — Ya ___ guardé en la cocina. (el pan)",
+        "solution": "lo",
+        "accepted": [
+          "lo"
+        ],
+        "hint": "<code>el pan</code> is a masculine singular noun.",
+        "explanation": "Masculine singular direct object (<code>el pan</code>) is replaced by <code>lo</code>: <code>lo guardé</code>."
+      },
+      {
+        "prompt": "¿Encontraste las llaves del coche? — Sí, ___ encontré encima de la mesa.",
+        "solution": "las",
+        "accepted": [
+          "las"
+        ],
+        "hint": "<code>las llaves</code> is feminine plural.",
+        "explanation": "Feminine plural (<code>las llaves</code>) requires <code>las</code>: <code>las encontré</code>."
+      },
+      {
+        "prompt": "¿Entiendes bien esta receta? — No, todavía no ___ entiendo del todo.",
+        "solution": "la",
+        "accepted": [
+          "la"
+        ],
+        "hint": "<code>la receta</code> is feminine singular.",
+        "explanation": "A feminine singular direct object (<code>la receta</code>) always takes <code>la</code>."
+      },
+      {
+        "prompt": "Esos limones de la huerta están buenísimos; voy a llevar___ a casa.",
+        "solution": "los",
+        "accepted": [
+          "los"
+        ],
+        "hint": "<code>esos limones</code> is masculine plural, attached directly to the infinitive <code>llevar</code>.",
+        "explanation": "Masculine plural (<code>los limones</code>) attaches to the infinitive: <code>llevarlos</code>."
+      },
+      {
+        "prompt": "¿Ya has escuchado mi mensaje de voz? — No, ___ estoy escuchando justo ahora.",
+        "solution": "lo",
+        "accepted": [
+          "lo"
+        ],
+        "hint": "<code>el mensaje</code> is masculine singular, placed before <code>estoy escuchando</code>.",
+        "explanation": "<code>el mensaje</code> (m. sg.) becomes <code>lo</code>: <code>lo estoy escuchando</code>."
+      },
+      {
+        "prompt": "Chicos, si tenéis tiempo esta tarde, ___ invito a probar pasteles de carne.",
+        "solution": "os",
+        "accepted": [
+          "os"
+        ],
+        "hint": "Direct object pronoun for 'you all' (<code>vosotros</code> in Spain).",
+        "explanation": "When addressing friends as <code>vosotros</code> in Spain, the direct object pronoun is <code>os</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Are you looking for the book? — Yes, I've been looking for it since yesterday.",
+        "solution": "¿Buscas el libro? — Sí, lo busco desde ayer.",
+        "accepted": [
+          "¿Buscas el libro? — Sí, lo busco desde ayer.",
+          "¿Buscas el libro? Sí, lo busco desde ayer."
+        ],
+        "hint": "<code>el libro</code> (m. sg.) → <code>lo busco</code> (NO preposition <code>por</code>!).",
+        "explanation": "<code>buscar</code> takes its direct object directly: <code>Sí, lo busco desde ayer.</code>"
+      },
+      {
+        "prompt": "Do you have the recipe? — Yes, I saved it on my phone.",
+        "solution": "¿Tienes la receta? — Sí, la guardé en el móvil.",
+        "accepted": [
+          "¿Tienes la receta? — Sí, la guardé en el móvil.",
+          "¿Tienes la receta? Sí, la guardé en el móvil."
+        ],
+        "hint": "<code>la receta</code> is feminine singular → <code>la guardé</code>!",
+        "explanation": "<code>la receta</code> (f. sg.) takes <code>la</code>: <code>Sí, la guardé en el móvil.</code>"
+      },
+      {
+        "prompt": "I'm going to return it (the book) tomorrow morning.",
+        "solution": "Voy a devolverlo mañana por la mañana.",
+        "accepted": [
+          "Voy a devolverlo mañana por la mañana.",
+          "Lo voy a devolver mañana por la mañana."
+        ],
+        "hint": "With infinitive <code>devolver</code>, both positions work: <code>Voy a devolverlo</code> or <code>Lo voy a devolver</code>.",
+        "explanation": "In <code>ir a + infinitive</code>, <code>lo</code> goes either before <code>voy</code> or attached to the infinitive."
+      },
+      {
+        "prompt": "We haven't tried them (the pies) yet.",
+        "solution": "Todavía no los hemos probado.",
+        "accepted": [
+          "Todavía no los hemos probado.",
+          "Aún no los hemos probado."
+        ],
+        "hint": "In <code>Pretérito Perfecto</code>, <code>los</code> must go before <code>hemos probado</code>!",
+        "explanation": "In compound tenses, the pronoun always goes before <code>haber</code>: <code>no los hemos probado</code>."
+      },
+      {
+        "prompt": "I am preparing it (the pie) right now.",
+        "solution": "Estoy preparándolo ahora mismo.",
+        "accepted": [
+          "Estoy preparándolo ahora mismo.",
+          "Lo estoy preparando ahora mismo."
+        ],
+        "hint": "<code>Estoy preparándolo</code> (don't forget the accent on <code>á</code>!) or <code>Lo estoy preparando</code>.",
+        "explanation": "Both gerund positions are valid; attaching <code>lo</code> requires the tilde in <code>preparándolo</code>."
+      },
+      {
+        "prompt": "Can you (all, Spain) hear us from over there?",
+        "solution": "¿Vosotros nos escucháis desde allí?",
+        "accepted": [
+          "¿Vosotros nos escucháis desde allí?",
+          "¿Nos escucháis desde allí?"
+        ],
+        "hint": "'Us' = <code>nos</code>; <code>vosotros</code> of <code>escuchar</code> = <code>escucháis</code> (with tilde!).",
+        "explanation": "<code>nos</code> sits directly before the conjugated verb <code>escucháis</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "The 8 Direct Object Pronouns",
+      "items": [
+        {
+          "term": "me · te",
+          "meaning": "me · you (informal singular)"
+        },
+        {
+          "term": "lo · la",
+          "meaning": "him / it (m. sg.) · her / it (f. sg.)"
+        },
+        {
+          "term": "nos · os",
+          "meaning": "us · you all (vosotros, Spain)"
+        },
+        {
+          "term": "los · las",
+          "meaning": "them (m. or mixed pl.) · them (f. pl. only)"
+        },
+        {
+          "term": "el libro → lo · la receta → la",
+          "meaning": "gender always follows the Spanish noun"
+        },
+        {
+          "term": "leísmo (Spain)",
+          "meaning": "colloquial 'le' instead of 'lo' for a singular male person only (le vi)"
+        }
+      ]
+    },
+    {
+      "title": "Pronoun Placement Rules",
+      "items": [
+        {
+          "term": "Before a conjugated verb",
+          "meaning": "Lo tengo · No la conozco (the only valid position!)"
+        },
+        {
+          "term": "In Pretérito Perfecto",
+          "meaning": "Los hemos comprado (before haber, never split in the middle!)"
+        },
+        {
+          "term": "With Verb + Infinitive",
+          "meaning": "Lo voy a comprar = Voy a comprarlo (both equally right)"
+        },
+        {
+          "term": "With estar + Gerund",
+          "meaning": "Lo estoy leyendo = Estoy leyéndolo (add tilde when attached!)"
+        },
+        {
+          "term": "buscar / esperar / escuchar + OD",
+          "meaning": "no extra preposition: Lo busco, La espero, La escucho"
+        },
+        {
+          "term": "la huerta · el pastel de carne",
+          "meaning": "Murcia's market gardens · Murcian flaky meat pie"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Replace the underlined noun with a pronoun: '¿Has encontrado ya las entradas? — Sí, ___ encontré ayer.'",
+      "options": [
+        "los",
+        "la",
+        "las",
+        "lo"
+      ],
+      "answer": 2,
+      "why": "<code>las entradas</code> is a feminine plural noun, so the direct object pronoun is <code>las</code>."
+    },
+    {
+      "prompt": "Choose the grammatically CORRECT sentence in Pretérito Perfecto:",
+      "options": [
+        "No he lo guardado todavía.",
+        "No lo he guardado todavía.",
+        "He no lo guardado todavía.",
+        "No he guardádolo todavía."
+      ],
+      "answer": 1,
+      "why": "In <code>Pretérito Perfecto</code>, the direct object pronoun always sits between <code>no</code> and <code>haber</code>: <code>No lo he guardado</code>."
+    },
+    {
+      "prompt": "Which sentence has the exact same meaning as 'La voy a llevar esta tarde'?",
+      "options": [
+        "Voy a llevarla esta tarde.",
+        "Voy la a llevar esta tarde.",
+        "Voy a la llevar esta tarde.",
+        "Llevarla voy a esta tarde."
+      ],
+      "answer": 0,
+      "why": "With an infinitive, the pronoun goes either before <code>voy</code> (<code>La voy a llevar</code>) or attached to the infinitive (<code>Voy a llevarla</code>)."
+    },
+    {
+      "prompt": "Choose the correctly spelled attached-gerund form for 'Estoy preparando el pastel':",
+      "options": [
+        "Estoy preparandolo.",
+        "Estoy lo preparando.",
+        "Estoy preparando lo.",
+        "Estoy preparándolo."
+      ],
+      "answer": 3,
+      "why": "Attaching <code>lo</code> to <code>preparando</code> creates antepenultimate stress, so a written tilde is mandatory: <code>preparándolo</code>."
+    },
+    {
+      "prompt": "Which direct object pronoun fits: 'Chicos, ¿a qué hora ___ recojo en la estación?' (you all, Spain)",
+      "options": [
+        "nos",
+        "os",
+        "los",
+        "les"
+      ],
+      "answer": 1,
+      "why": "For a group of friends addressed as <code>vosotros</code> in Spain, the direct object pronoun is <code>os</code>."
+    },
+    {
+      "prompt": "What is Peninsular Spanish 'leísmo' as accepted by the Royal Spanish Academy (RAE)?",
+      "options": [
+        "Using 'le' instead of 'la' for women and feminine objects.",
+        "Omitting all direct object pronouns in speech.",
+        "Using 'le' instead of 'lo' specifically for a singular masculine person.",
+        "Placing object pronouns after every conjugated verb."
+      ],
+      "answer": 2,
+      "why": "The RAE accepts <code>leísmo</code> only for a singular male person (<code>A Juan le vi ayer</code>), never for things or women."
+    }
+  ],
+  "mission": {
+    "title": "A Murcia Shopping Note with Zero Awkward Repetition",
+    "prompt": "<p>Write a short dialogue or WhatsApp note to a flatmate in Murcia (6–8 sentences) putting Direct Object Pronouns <code>lo, la, los, las, os</code> to work:</p><ol><li><strong>No-repeat Q&amp;A (4 sentences):</strong> mention 4 items covering all four gender/number combos (e.g., <code>el pan</code>, <code>la leche</code>, <code>los limones</code>, <code>las verduras</code>) and replace each with <code>lo / la / los / las</code> in the follow-up.</li><li><strong>Infinitive, Gerund &amp; Perfecto (2–4 sentences):</strong> include at least one infinitive combo (<code>voy a comprarlo / lo voy a comprar</code>), one gerund combo (<code>estoy preparándolo / lo estoy preparando</code>), and one <code>Pretérito Perfecto</code> sentence (<code>ya los hemos comprado</code>).</li></ol>",
+    "criteria": [
+      "Matched all four 3rd-person forms (lo, la, los, las) accurately to the Spanish noun's gender and number.",
+      "Never split Pretérito Perfecto with a pronoun (correctly wrote 'lo he comprado', not '*he lo comprado').",
+      "Used infinitive and gerund pronoun placement accurately (including the written accent if attached to a gerund).",
+      "Used verbs like buscar or esperar without adding an unnecessary 'por'."
+    ]
+  }
+}

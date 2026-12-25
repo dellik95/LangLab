@@ -1,0 +1,680 @@
+{
+  "place": "Ávila, España",
+  "heroImage": "/images/cities/avila.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Безпомилково відмінювати зворотні дієслова у <code>Pretérito Perfecto</code> (<code>me he levantado, te has duchado, se ha puesto, nos hemos visto, os habéis despertado, se han quedado</code>), ставлячи займенник завжди ПЕРЕД <code>haber</code>.",
+    "Розуміти живу норму сучасної Іспанії для подій сьогоднішнього дня й щойно отриманих новин (<code>hace cinco minutos</code>, <code>esta mañana</code>) та її відмінність від Латинської Америки.",
+    "Природно й емоційно реагувати іспанською на хороші, погані й несподівані новини (<code>¡Enhorabuena!</code>, <code>¡Qué bien!</code>, <code>¡Cuánto me alegro!</code>, <code>¡Qué mala suerte!</code>, <code>¡No me digas!</code>).",
+    "Правильно будувати заперечення зі зворотними дієсловами (<code>No me he duchado todavía</code>) та описувати свій ранок у розмовній іспанській."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Зворотні дієслова у Pretérito Perfecto: займенник ЗАВЖДИ перед HABER!",
+      "notes": [
+        "Як сказати «Я прокинувся(лася) о сьомій» або «Ми зустрілися сьогодні вранці»? У <code>Pretérito Perfecto</code> діє єдине залізне правило порядку слів: зворотний займенник (<code>me, te, se, nos, os, se</code>) <mark>ЗАВЖДИ</mark> стоїть безпосередньо ПЕРЕД допоміжним дієсловом <code>haber</code>! Наприклад: <code>me he levantado</code>, <code>te has duchado</code>, <code>nos hemos visto</code>.",
+        "Запам’ятайте дві категоричні заборони: 1) <mark>НІКОЛИ</mark> не ставте займенник між <code>haber</code> і дієприкметником (неправильно: <code>he me levantado</code>!); 2) <mark>НІКОЛИ</mark> не приєднуйте займенник до кінця дієприкметника (неправильно: <code>he levantádome</code>!). Зв’язка <code>haber + participio</code> лишається неподільною.",
+        "Де стоїть заперечення <code>no</code> або <code>todavía no</code>? Воно завжди йде НАЙПЕРШИМ — перед зворотним займенником! Схема: <code>[No / Todavía no] + [me/te/se/nos/os/se] + [haber] + [participio]</code>. Наприклад: <code>No me he despertado tarde</code>, <code>Todavía no nos hemos vestido</code>.",
+        "Те саме правило діє й для зворотних дієслів із неправильним дієприкметником: <code>ponerse → me he puesto</code> (одягти на себе / стати якимось), <code>verse → nos hemos visto</code> (побачитися), <code>romperse → se ha roto</code> (зламатися), <code>volverse → se ha vuelto</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "Займенник + HABER",
+            "LEVANTARSE (Perfecto)",
+            "Вимова (IPA es-ES)",
+            "Інший корисний приклад (ES)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "me he",
+              "me he levantado",
+              "/me ˈe leβanˈtaðo/",
+              "No me he duchado todavía."
+            ],
+            [
+              "tú",
+              "te has",
+              "te has levantado",
+              "/te ˈas leβanˈtaðo/",
+              "¿A qué hora te has despertado hoy?"
+            ],
+            [
+              "él / ella / usted",
+              "se ha",
+              "se ha levantado",
+              "/se ˈa leβanˈtaðo/",
+              "Laura se ha puesto un abrigo grueso."
+            ],
+            [
+              "nosotros / nosotras",
+              "nos hemos",
+              "nos hemos levantado",
+              "/nos ˈemos leβanˈtaðo/",
+              "Esta semana nos hemos visto dos veces."
+            ],
+            [
+              "vosotros / vosotras",
+              "os habéis",
+              "os habéis levantado",
+              "/os aˈβejs leβanˈtaðo/",
+              "¿Dónde os habéis quedado a dormir?"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "se han",
+              "se han levantado",
+              "/se ˈan leβanˈtaðo/",
+              "Mis padres se han acostado temprano."
+            ]
+          ],
+          "readingColumns": [
+            2,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hoy me he despertado a las seis y media, me he duchado rápido y he salido de casa.",
+          "Сьогодні я прокинувся(лася) о пів на сьому, швидко прийняв(ла) душ і вийшов(ла) з дому.",
+          "",
+          "/ˈoj me ˈe ðespeɾˈtaðo a las ˈsejs i ˈmeðja me ˈe ðuˈtʃaðo ˈrapiðo i ˈe saˈliðo ðe ˈkasa/"
+        ],
+        [
+          "¿Todavía no os habéis visto esta semana? ¡Pero si vivís en el mismo barrio!",
+          "Ви (друзі) ще не бачилися цього тижня? Та ви ж живете в одному районі!",
+          "",
+          "/toðaˈβia ˈno os aˈβejs ˈβisto ˈesta seˈmana | ˈpeɾo si βiˈβis en el ˈmismo ˈβarjo/"
+        ],
+        [
+          "Como hace mucho frío en Ávila, nos hemos puesto bufanda y guantes.",
+          "Оскільки в Авілі дуже холодно, ми одягли шарф і рукавички.",
+          "",
+          "/ˈkomo ˈaθe ˈmutʃo ˈfɾio en ˈaβila nos ˈemos ˈpwesto βuˈfanda i ˈɣwantes/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Увага на форму «os habéis»!",
+        "body": "Для <code>vosotros</code> зворотний займенник — це <code>os</code> (ніколи <code>vos</code>!), а допоміжне дієслово — <code>habéis</code> із тильдою: <code>¿Os habéis divertido en Ávila?</code>, <code>¿A qué hora os habéis levantado?</code>"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-cafe-greetings.webp",
+        "caption": "Ранкова кава в Авілі: обговорюємо свіжі новини та зворотні дієслова в Perfecto.",
+        "altText": "Розмова за кавою про свіжі новини в Іспанії"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Іспанська норма для сьогоднішніх новин і живі реакції на події",
+      "notes": [
+        "У континентальній Іспанії (особливо в Мадриді, Кастилії, Андалусії, Каталонії та Валенсії) <code>Pretérito Perfecto</code> — це <mark>основний час для новин і будь-яких подій сьогоднішнього дня</mark>, навіть якщо йдеться про 5 хвилин тому: <code>Ha llamado tu madre hace cinco minutos</code>, <code>Hoy me he levantado sin alarma</code>, <code>¡Me han dado el trabajo!</code>",
+        "Цікавий регіональний контраст: у більшості країн Латинської Америки (а також на північному заході Іспанії — у Галісії й Астурії — та на Канарських островах) для подій сьогоднішнього дня часто кажуть <code>Indefinido</code> (<code>Hoy me levanté temprano</code>). Обидва варіанти правильні у своїх регіонах, але в центральній і східній Іспанії <code>Hoy me he levantado temprano</code> — абсолютний золотий стандарт.",
+        "Спілкування в Іспанії надзвичайно емоційне: почувши новину, іспанець ніколи не обмежується сухим «ОК». Для радісних новин є яскрава палітра: <code>¡Enhorabuena!</code> (Вітаю! — головне іспанське вітання з успіхом), <code>¡Qué bien!</code> (Як чудово!), <code>¡Cuánto me alegro!</code> (Як же я радий(а)!), <code>¡Qué suerte!</code> (Яке везіння!).",
+        "Для сумних або неприємних новин вживайте <code>¡Qué mala suerte!</code> (От не пощастило!), <code>¡Qué pena! / ¡Qué lástima!</code> (Як шкода!), <code>¡Lo siento mucho!</code> (Мені дуже шкода!), а для подиву — <code>¡No me digas!</code> (Та ти що! / Не може бути!) і <code>¡Qué sorpresa!</code> (Який сюрприз!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Реакція на новину (ES)",
+            "Коли вживати",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "¡Enhorabuena!",
+              "Успіх: робота, іспит, весілля, переїзд",
+              "Вітаю! (у значенні «молодець / з успіхом!»)"
+            ],
+            [
+              "¡Qué bien! / ¡Genial!",
+              "Будь-яка приємна новина",
+              "Як добре! / Чудово!"
+            ],
+            [
+              "¡Cuánto me alegro (por ti)!",
+              "Щира радість за друга",
+              "Як же я за тебе радий(а)!"
+            ],
+            [
+              "¡Qué suerte (tienes)!",
+              "Комусь дуже пощастило",
+              "Яке везіння (як тобі пощастило)!"
+            ],
+            [
+              "¡No me digas! / ¿En serio?",
+              "Здивування, несподівана новина",
+              "Та ти що! / Серйозно?"
+            ],
+            [
+              "¡Qué mala suerte!",
+              "Невдача, халепа",
+              "Яке невезіння! / От не пощастило!"
+            ],
+            [
+              "¡Qué pena! / ¡Qué lástima!",
+              "Жаль, розчарування",
+              "Як шкода! / Яка прикрість!"
+            ],
+            [
+              "¡Lo siento mucho!",
+              "Співчуття у прикрій ситуації",
+              "Мені дуже шкода!"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "—¡Me han ofrecido el puesto en Madrid! —¡No me digas! ¡Enhorabuena, cuánto me alegro!",
+          "—Мені запропонували посаду в Мадриді! —Та ти що! Вітаю, як же я радий(а)!",
+          "",
+          "/me ˈan ofɾeˈθiðo el ˈpwesto em maˈðɾið | ˈno me ˈðiɣas | enoɾaˈβwena ˈkwanto me aˈleɣɾo/"
+        ],
+        [
+          "—He perdido el autobús hace dos minutos. —¡Qué mala suerte! ¿Cuándo pasa el siguiente?",
+          "—Я пропустив(ла) автобус дві хвилини тому. —От не пощастило! Коли йде наступний?",
+          "",
+          "/ˈe peɾˈðiðo el awtoˈβus ˈaθe ˈðos miˈnutos | ˈke ˈmala ˈsweɾte | ˈkwando ˈpasa el siˈɣjente/"
+        ],
+        [
+          "—Esta mañana se ha estropeado la calefacción del piso. —¡Qué faena! ¡Qué pena con este frío!",
+          "—Сьогодні вранці у квартирі зламалося опалення. —Оце халепа! Як прикро в такий холод!",
+          "",
+          "/ˈesta maˈɲana se ˈa estɾopeˈaðo la kalefakˈθjon del ˈpiso | ˈke faˈena | ˈke ˈpena kon ˈeste ˈfɾio/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "«¡Enhorabuena!» проти «¡Felicidades!» в Іспанії",
+        "body": "В Іспанії <code>¡Enhorabuena!</code> — найкращий вибір для досягнень і гарних життєвих новин (нова робота, складений іспит, народження дитини, переїзд), тоді як <code>¡Felicidades!</code> найчастіше кажуть на день народження, іменини чи свята (хоча воно теж можливе й для успіхів)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 зворотних дієслів і реакцій на новини",
+      "notes": [
+        "Вивчіть 8 ключових зворотних дієслів у формі <code>Pretérito Perfecto</code> та 7 найживіших реакцій, які ви чутимете щодня на вулицях і в барах Іспанії.",
+        "Зверніть увагу на корисний іспанський вираз <code>hace un momento / hace cinco minutos</code> (хвилину / п’ять хвилин тому), який у сучасній Іспанії постійно поєднується з <code>Pretérito Perfecto</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "levantarse (me he levantado)",
+              "вставати (з ліжка)",
+              "зворот. дієсл.",
+              "/leβanˈtaɾse/",
+              "Hoy me he levantado a las siete."
+            ],
+            [
+              "despertarse (me he despertado)",
+              "прокидатися",
+              "зворот. дієсл.",
+              "/despeɾˈtaɾse/",
+              "¿Te has despertado sin despertador?"
+            ],
+            [
+              "ducharse (me he duchado)",
+              "приймати душ",
+              "зворот. дієсл.",
+              "/duˈtʃaɾse/",
+              "Se ha duchado con agua caliente."
+            ],
+            [
+              "vestirse (me he vestido)",
+              "одягатися",
+              "зворот. дієсл.",
+              "/besˈtiɾse/",
+              "Los niños ya se han vestido solos."
+            ],
+            [
+              "acostarse (me he acostado)",
+              "лягати спати",
+              "зворот. дієсл.",
+              "/akosˈtaɾse/",
+              "Esta semana nos hemos acostado muy tarde."
+            ],
+            [
+              "ponerse (me he puesto)",
+              "надягати (одяг); ставати",
+              "зворот. дієсл. (неправ.)",
+              "/poˈneɾse/",
+              "Me he puesto el abrigo porque hace frío."
+            ],
+            [
+              "quedarse (me he quedado)",
+              "залишатися",
+              "зворот. дієсл.",
+              "/keˈðaɾse/",
+              "Se han quedado dos noches en Ávila."
+            ],
+            [
+              "verse (nos hemos visto)",
+              "бачитися, зустрічатися",
+              "зворот. дієсл. (неправ.)",
+              "/ˈbeɾse/",
+              "Todavía no nos hemos visto este mes."
+            ],
+            [
+              "hace un momento / hace cinco minutos",
+              "щойно / п’ять хвилин тому",
+              "присл. вираз",
+              "/ˈaθe um moˈmento/",
+              "El tren ha llegado hace cinco minutos."
+            ],
+            [
+              "¡Enhorabuena!",
+              "Вітаю! (з успіхом)",
+              "вигук",
+              "/enoɾaˈβwena/",
+              "¿Has aprobado? ¡Enhorabuena!"
+            ],
+            [
+              "¡Cuánto me alegro!",
+              "Як же я радий(а)!",
+              "вираз",
+              "/ˈkwanto me aˈleɣɾo/",
+              "¡Cuánto me alegro por vosotros!"
+            ],
+            [
+              "¡Qué bien!",
+              "Як добре! / Чудово!",
+              "вигук",
+              "/ˈke ˈβjen/",
+              "¡Qué bien! Por fin habéis venido juntos."
+            ],
+            [
+              "¡Qué mala suerte!",
+              "От не пощастило! / Яке невезіння!",
+              "вигук",
+              "/ˈke ˈmala ˈsweɾte/",
+              "¿Has perdido el bus? ¡Qué mala suerte!"
+            ],
+            [
+              "¡Qué pena! / ¡Qué lástima!",
+              "Як шкода! / Яка прикрість!",
+              "вигук",
+              "/ˈke ˈpena/ · /ˈke ˈlastima/",
+              "¡Qué pena que hoy esté cerrado el museo!"
+            ],
+            [
+              "¡No me digas!",
+              "Та ти що! / Не може бути!",
+              "вираз",
+              "/ˈno me ˈðiɣas/",
+              "¿Te mudas a España? ¡No me digas!"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Маленький лайфхак із «ponerse»",
+        "body": "<code>ponerse + одяг</code> означає дію надягання («я надягнув(ла) куртку» — <code>Me he puesto la chaqueta</code>), тоді як <code>llevar</code> описує стан («на мені зараз куртка» — <code>Llevo una chaqueta azul</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Ранкова кава та свіжі новини біля стін Авіли",
+      "notes": [
+        "Тарас і Нурія зустрілися вранці в кав’ярні біля знаменитого середньовічного муру Авіли (<code>la muralla de Ávila</code>). Подивіться, як органічно в одному діалозі працюють зворотні дієслова в <code>Pretérito Perfecto</code>, іспанська норма для подій сьогоднішнього ранку та емоційні реакції на новини."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Nuria",
+          "target": "¡Taras, por fin! ¡Hace casi dos semanas que no nos hemos visto!",
+          "translation": "Тарасе, нарешті! Ми не бачилися майже два тижні!",
+          "note": "Зворотне дієслово з неправильним дієприкметником: <code>no nos hemos visto</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡Hola, Nuria! Perdona por llegar cinco minutos tarde: hoy me he despertado un poco tarde, me he duchado volando y he perdido el autobús hace diez minutos.",
+          "translation": "Привіт, Нуріє! Вибач, що запізнився на п’ять хвилин: сьогодні я прокинувся трохи пізно, миттєво прийняв душ і десять хвилин тому пропустив автобус.",
+          "note": "Займенник <code>me</code> перед <code>he</code> + <code>hace diez minutos</code> у Perfecto."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "¡Qué mala suerte! Pero no pasa nada, yo también me he levantado con sueño y me he puesto el abrigo más grueso que tengo. ¡Qué frío hace hoy en Ávila!",
+          "translation": "От не пощастило! Але нічого страшного, я теж встала сонною й одягла найтепліше пальто, яке в мене є. Який сьогодні холод в Авілі!",
+          "note": "Реакція <code>¡Qué mala suerte!</code> + <code>me he levantado</code> і <code>me he puesto</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Totalmente, estamos a más de mil metros de altura. Oye, cuéntame: ¿qué tal la entrevista de trabajo de esta semana? ¿Te han llamado ya?",
+          "translation": "Абсолютно, ми ж на висоті понад тисячу метрів. Слухай, розкажи: як пройшла співбесіда цього тижня? Тобі вже подзвонили?",
+          "note": "Непрямий займенник <code>te</code> теж стоїть ПЕРЕД <code>han llamado</code>!"
+        },
+        {
+          "speaker": "Nuria",
+          "target": "¡Sí! Me han enviado el correo hace una hora: ¡me han dado el puesto en el estudio de arquitectura!",
+          "translation": "Так! Мені надіслали листа годину тому: мені дали посаду в архітектурній студії!",
+          "note": "Свіжа новина (<code>hace una hora</code>) в Іспанії — завжди <code>Pretérito Perfecto</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡No me digas! ¡Enhorabuena, Nuria! ¡Cuánto me alegro por ti! Te lo mereces muchísimo.",
+          "translation": "Та ти що! Вітаю, Нуріє! Як же я за тебе радий! Ти на це дуже заслуговуєш.",
+          "note": "Тріо емоційних реакцій: <code>¡No me digas!</code>, <code>¡Enhorabuena!</code>, <code>¡Cuánto me alegro!</code>"
+        },
+        {
+          "speaker": "Nuria",
+          "target": "¡Gracias! Mis padres se han puesto contentísimos cuando se lo he dicho. ¿Y tú y Sofía? ¿Os habéis mudado ya al piso nuevo?",
+          "translation": "Дякую! Мої батьки неймовірно зраділи, коли я їм це сказала. А ти і Софія? Ви вже переїхали в нову квартиру?",
+          "note": "<code>se han puesto contentísimos</code> (стали дуже раді) + <code>¿Os habéis mudado ya?</code>"
+        },
+        {
+          "speaker": "Taras",
+          "target": "Todavía no nos hemos mudado porque el casero ha tenido un retraso con las llaves. Al final nos hemos quedado una semana más en el piso antiguo.",
+          "translation": "Ми ще не переїхали, бо в орендодавця виникла затримка з ключами. Зрештою ми залишилися ще на тиждень у старій квартирі.",
+          "note": "Порядок слів у запереченні: <code>Todavía no nos hemos mudado</code> + <code>nos hemos quedado</code>."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "¡Qué pena! Bueno, paciencia: pronto lo celebramos todo con unas yemas de Santa Teresa y un buen chocolate caliente.",
+          "translation": "Як шкода! Ну що ж, терпіння: скоро відсвяткуємо все з тістечками ємас де Санта-Тереса і добрим гарячим шоколадом.",
+          "note": "Співчутлива реакція <code>¡Qué pena!</code> + фірмові солодощі Авіли."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Авіла: найвища столиця провінції Іспанії",
+        "body": "Авіла розташована на висоті 1131 метр над рівнем моря — це найвища провінційна столиця Іспанії, тому там навіть навесні буває прохолодно. Її символ — повністю збережений романський мур XI століття завдовжки 2,5 км із 87 вежами (<code>la muralla de Ávila</code>), а головний десерт — ніжні жовткові тістечка <code>yemas de Santa Teresa</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "me he levantado",
+      "te has despertado",
+      "se ha duchado",
+      "se ha puesto",
+      "nos hemos visto",
+      "os habéis quedado",
+      "se han acostado",
+      "hace cinco minutos",
+      "¡Enhorabuena!",
+      "¡Cuánto me alegro!",
+      "¡Qué mala suerte!",
+      "¡No me digas!"
+    ],
+    "gaps": [
+      {
+        "prompt": "Hoy ___ a las siete de la mañana para coger el tren. (yo, levantarse)",
+        "solution": "me he levantado",
+        "accepted": [
+          "me he levantado"
+        ],
+        "hint": "Займенник <code>me</code> ставимо ПЕРЕД <code>he</code>, а дієприкметник <code>levantado</code> — у кінці.",
+        "explanation": "Порядок слів для зворотного дієслова: <code>me + he + levantado</code>."
+      },
+      {
+        "prompt": "¿Ya ___ o necesitas el baño cinco minutos más? (tú, ducharse)",
+        "solution": "te has duchado",
+        "accepted": [
+          "te has duchado"
+        ],
+        "hint": "<code>tú → te + has + duchado</code>.",
+        "explanation": "Зворотний займенник <code>te</code> завжди стоїть безпосередньо перед <code>has</code>: <code>te has duchado</code>."
+      },
+      {
+        "prompt": "Hace mucho frío en Ávila, así que Laura ___ su abrigo azul. (ella, ponerse)",
+        "solution": "se ha puesto",
+        "accepted": [
+          "se ha puesto"
+        ],
+        "hint": "<code>ponerse</code> має неправильний дієприкметник <code>puesto</code>!",
+        "explanation": "<code>ella → se ha</code> + неправильний дієприкметник <code>puesto</code>: <code>se ha puesto</code>."
+      },
+      {
+        "prompt": "Todavía no ___ esta semana porque hemos tenido mucho trabajo. (nosotros, verse)",
+        "solution": "nos hemos visto",
+        "accepted": [
+          "nos hemos visto"
+        ],
+        "hint": "<code>nosotros → nos hemos</code> + неправильний дієприкметник від <code>ver</code> (<code>visto</code>).",
+        "explanation": "<code>Todavía no</code> уже є в реченні, далі йде <code>nos hemos visto</code>."
+      },
+      {
+        "prompt": "¿A qué hora ___ vosotros hoy? (vosotros, despertarse)",
+        "solution": "os habéis despertado",
+        "accepted": [
+          "os habéis despertado"
+        ],
+        "hint": "Для <code>vosotros</code>: займенник <code>os</code> + <code>habéis</code> (з тильдою!) + <code>despertado</code>.",
+        "explanation": "<code>os habéis despertado</code> — правильна форма для <code>vosotros</code> в Іспанії."
+      },
+      {
+        "prompt": "Mis amigos ___ dos noches más en un hotel cerca de la muralla. (ellos, quedarse)",
+        "solution": "se han quedado",
+        "accepted": [
+          "se han quedado"
+        ],
+        "hint": "<code>ellos → se + han + quedado</code>.",
+        "explanation": "У 3-й особі множини зворотний займенник <code>se</code> стоїть перед <code>han</code>: <code>se han quedado</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Сьогодні я встав(ла) о сьомій ранку.",
+        "solution": "Hoy me he levantado a las siete de la mañana.",
+        "accepted": [
+          "Hoy me he levantado a las siete de la mañana.",
+          "Hoy yo me he levantado a las siete de la mañana."
+        ],
+        "hint": "<code>Hoy</code> + <code>me he levantado</code> + <code>a las siete de la mañana</code>.",
+        "explanation": "В Іспанії для подій сьогоднішнього ранку вживається <code>Pretérito Perfecto</code> із займенником перед <code>haber</code>: <code>me he levantado</code>."
+      },
+      {
+        "prompt": "Ми ще не бачилися цього тижня.",
+        "solution": "Todavía no nos hemos visto esta semana.",
+        "accepted": [
+          "Todavía no nos hemos visto esta semana.",
+          "Aún no nos hemos visto esta semana.",
+          "Esta semana todavía no nos hemos visto."
+        ],
+        "hint": "<code>Todavía no</code> + <code>nos hemos visto</code> (від <code>verse</code>) + <code>esta semana</code>.",
+        "explanation": "Заперечення <code>todavía no</code> іде першим, потім <code>nos</code>, далі <code>hemos visto</code>."
+      },
+      {
+        "prompt": "Ви (друзі) прокинулися сьогодні рано?",
+        "solution": "¿Os habéis despertado temprano hoy?",
+        "accepted": [
+          "¿Os habéis despertado temprano hoy?",
+          "¿Hoy os habéis despertado temprano?",
+          "¿Os habéis despertado pronto hoy?"
+        ],
+        "hint": "<code>vosotros</code> у <code>despertarse</code> = <code>os habéis despertado</code>.",
+        "explanation": "Займенник <code>os</code> стоїть перед <code>habéis</code>, а «рано» — <code>temprano</code> або <code>pronto</code>."
+      },
+      {
+        "prompt": "Лаура надягла пальто, бо в Авілі холодно.",
+        "solution": "Laura se ha puesto un abrigo porque hace frío en Ávila.",
+        "accepted": [
+          "Laura se ha puesto un abrigo porque hace frío en Ávila.",
+          "Laura se ha puesto el abrigo porque hace frío en Ávila."
+        ],
+        "hint": "<code>ponerse → se ha puesto</code> + <code>porque hace frío en Ávila</code>.",
+        "explanation": "Неправильний дієприкметник <code>puesto</code> + зворотний займенник <code>se</code> перед <code>ha</code>."
+      },
+      {
+        "prompt": "Вітаю! Як же я за тебе радий(а)!",
+        "solution": "¡Enhorabuena! ¡Cuánto me alegro por ti!",
+        "accepted": [
+          "¡Enhorabuena! ¡Cuánto me alegro por ti!",
+          "¡Enhorabuena! ¡Cuánto me alegro!"
+        ],
+        "hint": "Головне іспанське вітання з успіхом = <code>¡Enhorabuena!</code> + <code>¡Cuánto me alegro por ti!</code>",
+        "explanation": "Природна іспанська реакція на чудову новину: <code>¡Enhorabuena! ¡Cuánto me alegro por ti!</code>"
+      },
+      {
+        "prompt": "От не пощастило! Я пропустив(ла) автобус п’ять хвилин тому.",
+        "solution": "¡Qué mala suerte! He perdido el autobús hace cinco minutos.",
+        "accepted": [
+          "¡Qué mala suerte! He perdido el autobús hace cinco minutos.",
+          "¡Qué mala suerte! Hace cinco minutos he perdido el autobús."
+        ],
+        "hint": "<code>¡Qué mala suerte!</code> + <code>He perdido el autobús hace cinco minutos.</code>",
+        "explanation": "У центральній Іспанії навіть подія 5 хвилин тому передається через <code>Pretérito Perfecto</code>: <code>He perdido… hace cinco minutos</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Зворотні дієслова у Pretérito Perfecto",
+      "items": [
+        {
+          "term": "me he / te has / se ha + participio",
+          "meaning": "однина: займенник ЗАВЖДИ перед haber!"
+        },
+        {
+          "term": "nos hemos / os habéis / se han + participio",
+          "meaning": "множина (для vosotros завжди os habéis!)"
+        },
+        {
+          "term": "No me he levantado / Todavía no nos hemos visto",
+          "meaning": "заперечення no / todavía no іде ПЕРШИМ перед займенником"
+        },
+        {
+          "term": "ponerse → se ha puesto",
+          "meaning": "надягти одяг або стати в певному настрої"
+        },
+        {
+          "term": "verse → nos hemos visto",
+          "meaning": "побачитися, зустрітися"
+        },
+        {
+          "term": "Іспанія vs Латинська Америка (сьогодні)",
+          "meaning": "Іспанія: Hoy me he levantado · Лат. Ам.: Hoy me levanté"
+        }
+      ]
+    },
+    {
+      "title": "Емоційні реакції на новини в Іспанії",
+      "items": [
+        {
+          "term": "¡Enhorabuena!",
+          "meaning": "Вітаю! (з роботою, іспитом, успіхом)"
+        },
+        {
+          "term": "¡Qué bien! · ¡Cuánto me alegro!",
+          "meaning": "Як добре! · Як же я радий(а)!"
+        },
+        {
+          "term": "¡Qué suerte!",
+          "meaning": "Яке везіння!"
+        },
+        {
+          "term": "¡No me digas! · ¡Qué sorpresa!",
+          "meaning": "Та ти що! · Який сюрприз!"
+        },
+        {
+          "term": "¡Qué mala suerte!",
+          "meaning": "От не пощастило! / Яке невезіння!"
+        },
+        {
+          "term": "¡Qué pena! · ¡Qué lástima! · ¡Lo siento mucho!",
+          "meaning": "Як шкода! · Яка прикрість! · Мені дуже шкода!"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть єдиний ПРАВИЛЬНИЙ варіант речення «Я сьогодні прокинувся(лася) о шостій»:",
+      "options": [
+        "Hoy he me despertado a las seis.",
+        "Hoy he despertádome a las seis.",
+        "Hoy me he despertado a las seis.",
+        "Hoy me despertado he a las seis."
+      ],
+      "answer": 2,
+      "why": "Зворотний займенник <code>me</code> завжди ставиться безпосередньо ПЕРЕД <code>haber</code>: <code>me he despertado</code>."
+    },
+    {
+      "prompt": "Де правильно стоїть заперечення в реченні «Ми ще не одяглися»?",
+      "options": [
+        "Nos todavía no hemos vestido.",
+        "Todavía no nos hemos vestido.",
+        "Todavía nos no hemos vestido.",
+        "No hemos nos vestido todavía."
+      ],
+      "answer": 1,
+      "why": "Заперечення <code>todavía no</code> завжди стоїть найпершим, ПЕРЕД зворотним займенником <code>nos</code>: <code>Todavía no nos hemos vestido.</code>"
+    },
+    {
+      "prompt": "Заповніть пропуск: «¿A qué hora ___ vosotros hoy?» (levantarse)",
+      "options": [
+        "os habéis levantado",
+        "vos habéis levantado",
+        "se habéis levantado",
+        "habéis os levantado"
+      ],
+      "answer": 0,
+      "why": "Для <code>vosotros</code> зворотний займенник — <code>os</code>, і він іде перед <code>habéis</code>: <code>os habéis levantado</code>."
+    },
+    {
+      "prompt": "Ваш іспанський друг щойно повідомив: «¡Me han dado el trabajo en Madrid!» Яка реакція найприродніша в Іспанії?",
+      "options": [
+        "¡Qué mala suerte!",
+        "¡Qué pena!",
+        "¡Lo siento mucho!",
+        "¡Enhorabuena! ¡Cuánto me alegro!"
+      ],
+      "answer": 3,
+      "why": "Для привітання з новою роботою чи іншим успіхом іспанці завжди кажуть <code>¡Enhorabuena!</code> і <code>¡Cuánto me alegro!</code>"
+    },
+    {
+      "prompt": "Заповніть пропуск: «Como hace viento, Elena ___ una bufanda.» (ponerse)",
+      "options": [
+        "se ha ponido",
+        "ha se puesto",
+        "se ha puesto",
+        "se ha puesta"
+      ],
+      "answer": 2,
+      "why": "Займенник <code>se</code> стоїть перед <code>ha</code>, а дієприкметник від <code>poner</code> неправильний і незмінний — <code>puesto</code>."
+    },
+    {
+      "prompt": "Як у центральній Іспанії найприродніше повідомити про подію, яка сталася 5 хвилин тому?",
+      "options": [
+        "He recibido tu mensaje hace cinco minutos.",
+        "Me he recibido tu mensaje hace cinco minutos.",
+        "Recibo tu mensaje hace cinco minutos.",
+        "Tengo recibido tu mensaje hace cinco minutos."
+      ],
+      "answer": 0,
+      "why": "У центральній і східній Іспанії щойно минулі події сьогоднішнього дня (<code>hace cinco minutos</code>) природно передаються через <code>Pretérito Perfecto</code>: <code>He recibido…</code>"
+    }
+  ],
+  "mission": {
+    "title": "Мій ранок і обмін свіжими новинами з другом в Іспанії",
+    "prompt": "<p>Складіть короткий голосовий або текстовий обмін новинами з другом (7–8 речень) у стилі сучасної Іспанії:</p><ol><li><strong>Ваш сьогоднішній ранок (3–4 речення):</strong> опишіть, о котрій годині ви прокинулися, встали, прийняли душ і що одягли (<code>me he despertado, me he levantado, me he duchado, me he puesto</code>), додавши щонайменше одне заперечення (<code>Todavía no me he…</code>).</li><li><strong>Дві свіжі новини — одна хороша, одна прикра (2 речення):</strong> використайте <code>esta semana</code>, <code>hoy</code> або <code>hace un momento</code>.</li><li><strong>Реакції друга (2 речення):</strong> напишіть природні іспанські реакції на обидві новини (наприклад, <code>¡Enhorabuena! ¡Cuánto me alegro!</code> та <code>¡Qué mala suerte! / ¡Qué pena!</code>).</li></ol>",
+    "criteria": [
+      "Усі зворотні займенники (me, te, se, nos, os) стоять безпосередньо ПЕРЕД «haber», а «no / todavía no» — перед займенником.",
+      "Використано щонайменше три різні зворотні дієслова, включно з неправильним дієприкметником (ponerse → puesto або verse → visto).",
+      "Дотримано іспанської норми Pretérito Perfecto для подій сьогоднішнього дня та щойно отриманих новин.",
+      "Включено доречні емоційні реакції на хорошу й погану новину."
+    ]
+  }
+}

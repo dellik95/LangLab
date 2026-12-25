@@ -59,8 +59,8 @@
           <ll-stat-card [value]="progressStore.formattedXp() + ' XP'" [label]="'dashboard.xpLabel' | t" tone="sky">
             <ll-icon statIcon name="bolt" [size]="20" />
           </ll-stat-card>
-          <ll-stat-card [value]="progressStore.totalStudyMinutes() + ' ' + ('progress.minShort' | t)" [label]="'progress.studyTimeLabel' | t" tone="rose">
-            <ll-icon statIcon name="clock" [size]="20" />
+          <ll-stat-card [value]="progressStore.todayPoints() + ' / ' + progressStore.dailyGoalPoints() + ' XP'" [label]="'progress.dailyGoalLabel' | t" tone="rose">
+            <ll-icon statIcon name="target" [size]="20" />
           </ll-stat-card>
         </div>
       </div>

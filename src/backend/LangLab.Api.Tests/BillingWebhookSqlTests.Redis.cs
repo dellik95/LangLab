@@ -17,10 +17,7 @@ public sealed partial class BillingWebhookSqlTests
     [Fact]
     public async Task RedisGenerations_InvalidateAcrossHosts_AndPaidChecksSurviveMissedSignals()
     {
-        await using var redis = new ContainerBuilder("redis:7-alpine")
-            .WithPortBinding(6379, true)
-            .WithWaitStrategy(Wait.ForUnixContainer().UntilInternalTcpPortIsAvailable(6379))
-            .Build();
+        await using var redis = TestContainers.CreateRedis();
         await redis.StartAsync();
         var address = $"{redis.Hostname}:{redis.GetMappedPublicPort(6379)}";
         var config = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>

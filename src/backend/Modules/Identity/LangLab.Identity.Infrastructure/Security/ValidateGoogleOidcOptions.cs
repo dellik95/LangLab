@@ -1,4 +1,4 @@
-using LangLab.Identity.Application.Security;
+using LangLab.Identity.Application.Features.Security;
 using Microsoft.Extensions.Options;
 
 namespace LangLab.Identity.Infrastructure.Security;

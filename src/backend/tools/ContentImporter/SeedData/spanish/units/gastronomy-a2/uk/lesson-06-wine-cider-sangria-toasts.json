@@ -1,0 +1,670 @@
+{
+  "place": "Logroño, España",
+  "heroImage": "/images/cities/logrono.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Замовляти традиційні напої в Іспанії як місцевий: <code>caña, clara, tinto de verano, vino tinto / blanco / rosado, copa, botella, sidra, cerveza sin alcohol</code>.",
+    "Вільно висловлювати уподобання й бажання на рівні A2 за допомогою <code>me apetece / nos apetece</code>, <code>prefiero</code> (e→ie) та порівнянь (<code>más suave que…, menos dulce que…</code>).",
+    "Орієнтуватися у винній культурі Ла-Ріохи (Логроньйо, вулиця <code>Calle Laurel</code>: <code>crianza, reserva, joven</code>) та астурійському сидрі (<code>sidra</code>).",
+    "Знати живі іспанські тости (<code>¡Salud!</code>, <code>¡Chin-chin!</code>, <code>¡Por nosotros!</code>) та етикет спільного замовлення напоїв (<code>otra ronda</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Висловлюємо уподобання в барі: «me apetece» · «prefiero (e→ie)» · порівняння напоїв",
+      "notes": [
+        "Щоб природно обирати напої в компанії друзів у Логроньйо, поєднуйте дві ключові конструкції A2: <code>apetecer</code> («мати охоту саме зараз», відмінюється як <code>gustar</code>) і <code>preferir</code> («віддавати перевагу», чергування <code>e → ie</code> у корені: <code>prefiero, prefieres, prefiere, preferimos, preferís, prefieren</code>).",
+        "Зверніть увагу на різницю в конструкції: із <code>preferir</code> підметом є сама людина (<code>Yo prefiero un vino tinto crianza</code>, <code>¿Vosotros preferís cerveza o vino?</code>), а з <code>apetecer</code> підметом виступає сам напій (<code>Me apetece una caña bien fría</code> — одн.; <code>Nos apetecen dos copas de Rioja</code> — мн.!).",
+        "Для порівняння напоїв використовуйте структури <code>más + прикметник + que</code>, <code>menos + прикметник + que</code> і <code>tan + прикметник + como</code>: <code>El tinto de verano es más refrescante que la sangría</code> («Тінто де верано освіжає краще, ніж сангрія»), <code>El vino rosado es más suave que el tinto</code> («Рожеве вино м’якше за червоне»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція (ES)",
+            "Граматична модель",
+            "Приклад у винному барі (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "me / te / nos apetece + одн.",
+              "Напій в однині або інфінітив",
+              "Hoy me apetece una copa de vino tinto.",
+              "Сьогодні мені хочеться келих червоного вина."
+            ],
+            [
+              "me / te / nos apetecen + мн.",
+              "Напої у множині",
+              "¿Os apetecen unas cañas en la terraza?",
+              "Вам хочеться по келиху пива на терасі?"
+            ],
+            [
+              "prefiero / prefieres / prefiere",
+              "preferir (e→ie) + іменник / inf.",
+              "Prefiero un tinto de verano con limón.",
+              "Я віддаю перевагу тінто де верано з лимоном."
+            ],
+            [
+              "preferimos / preferís / prefieren",
+              "без чергування в nosotros/vosotros",
+              "¿Preferís una botella de Rioja o copas?",
+              "Ви волієте пляшку Ріохи чи по келиху?"
+            ],
+            [
+              "más / menos … que",
+              "Порівняння смаку й міцності",
+              "La clara es más suave que la caña.",
+              "Клара м’якша за звичайне пиво."
+            ],
+            [
+              "¡Salud! / ¡Chin-chin! / ¡Por…!",
+              "Іспанські тости",
+              "¡Salud! ¡Por este viaje a La Rioja!",
+              "Будьмо! За цю подорож до Ла-Ріохи!"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me apetece una caña bien fresquita, pero mi amiga prefiere una clara con limón.",
+          "Мені хочеться добре охолодженого розливного пива, але моя подруга воліє клару з лимоном.",
+          "",
+          "/me apeˈteθe ˈuna ˈkaɲa βjem fɾesˈkita ˈpeɾo mi aˈmiɣa pɾeˈfjeɾe ˈuna ˈklaɾa kon liˈmon/"
+        ],
+        [
+          "¿Pedimos una botella de vino tinto de Rioja para compartir o preferís copas sueltas?",
+          "Замовимо пляшку червоного вина Ріоха на всіх чи волієте окремі келихи?",
+          "",
+          "/peˈðimos ˈuna βoˈteʎa ðe ˈβino ˈtinto ðe ˈrjoxa ˈpaɾa kompaɾˈtiɾ o pɾefeˈɾis ˈkopas ˈsweltas/"
+        ],
+        [
+          "En verano el tinto de verano es más popular entre los locales que la sangría.",
+          "Улітку тінто де верано популярніше серед місцевих, ніж сангрія.",
+          "",
+          "/em beˈɾano el ˈtinto ðe βeˈɾano es mas popuˈlaɾ ˈentɾe los loˈkales ke la saŋˈɡɾia/"
+        ],
+        [
+          "¡Chin-chin, chicos! ¡Salud y por nuestras vacaciones en Logroño!",
+          "Дзінь-дзінь, друзі! Будьмо і за нашу відпустку в Логроньйо!",
+          "",
+          "/ˈtʃin ˈtʃin ˈtʃikos | saˈluð i poɾ ˈnwestɾas bakaˈθjones en loˈɣɾoɲo/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Місцевий секрет: «tinto de verano» замість сангрії!",
+        "body": "Хоча туристи часто замовляють <code>sangría</code>, самі іспанці в спеку майже завжди п’ють <code>tinto de verano</code> — червоне вино з лимонною газованою водою (<code>con limón</code>) або легкою газованою водою (<code>con gaseosa</code>) і льодом. Воно легше, менш солодке й освіжає значно краще!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-fiesta-plaza.webp",
+        "caption": "Вечірня атмосфера на Calle Laurel у Логроньйо: келих Rioja crianza, cañas і дружні тости.",
+        "altText": "Ілюстрація святкової іспанської площі з друзями та напоями"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Гід по напоях Іспанії: пиво, вина Ла-Ріохи, сидр і культура тостів",
+      "notes": [
+        "Пиво в іспанському барі ніколи не замовляють словом «пинта». Стандартна невелика склянка розливного пива (200 мл, щоб не встигло нагрітися!) — <code>una caña</code>. Більший келих — <code>un doble</code> або <code>un tubo</code>. Якщо хочете легший літній напій — замовте <code>una clara</code> (пиво, змішане з лимонадом <code>con limón</code> або <code>con gaseosa</code>). В Іспанії також надзвичайно популярне якісне безалкогольне пиво — <code>una cerveza sin alcohol</code> (або <code>una 0,0</code>).",
+        "У столиці Ла-Ріохи — Логроньйо — головна героїня вечора — <code>una copa de vino</code>. Запам’ятайте три кольори: <code>vino tinto</code> (червоне — ніколи <code>vino rojo</code>!), <code>vino blanco</code> (біле) та <code>vino rosado</code> (рожеве). За витримкою в дубовій бочці іспанські вина поділяють на <code>joven</code> (молоде), <code>crianza</code> (найпопулярніший баланс ціни й смаку в барах — <code>un crianza</code>) і <code>reserva</code> (витримане).",
+        "На півночі Іспанії (Астурія та Країна Басків) королевою столів є <code>la sidra</code> — сухий натуральний яблучний сидр. В Астурії офіціанти видовищно наливають його високо над головою (<code>escanciar la sidra</code>), щоб напій наситився повітрям, і п’ють кожен ковток (<code>un culín</code>) одразу!",
+        "Коли піднімаєте келихи в Іспанії, виголошуйте <code>¡Salud!</code> або <code>¡Chin-chin!</code> (і обов’язково дивіться співрозмовникам у вічі!). Коли компанія готова замовити ще по одному напою, просіть: <code>¿Nos pones otra ronda, por favor?</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Напій (ES)",
+            "Опис",
+            "Як замовити в барі"
+          ],
+          "rows": [
+            [
+              "una caña",
+              "Невеликий келих свіжого розливного пива (~200 мл)",
+              "¿Me pones una caña bien fría?"
+            ],
+            [
+              "una clara",
+              "Пиво з лимонадом або газованою водою",
+              "Quería una clara con limón, por favor."
+            ],
+            [
+              "un tinto de verano",
+              "Червоне вино з лимонадом і льодом",
+              "Un tinto de verano con limón y mucho hielo."
+            ],
+            [
+              "una copa de vino tinto (crianza)",
+              "Келих червоного витриманого вина",
+              "Una copa de Rioja crianza, por favor."
+            ],
+            [
+              "vino blanco / rosado",
+              "Біле (напр. Verdejo, Albariño) / рожеве вино",
+              "Prefiero una copa de vino blanco muy frío."
+            ],
+            [
+              "una botella de sidra",
+              "Пляшка натурального яблучного сидру",
+              "¿Tenéis sidra natural para compartir?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Nunca se dice «vino rojo» en español: siempre es «vino tinto».",
+          "Іспанською ніколи не кажуть «vino rojo»: завжди «vino tinto».",
+          "",
+          "/ˈnuŋka se ˈðiθe ˈβino ˈroxo en espaˈɲol | ˈsjempɾe es ˈβino ˈtinto/"
+        ],
+        [
+          "¿Nos pones otra ronda? Dos crianzas, una caña y una cerveza sin alcohol.",
+          "Наллєш нам ще один раунд? Два кріанса, одне розливне пиво й одне безалкогольне.",
+          "",
+          "/nos ˈpones ˈotɾa ˈronda | dos kɾiˈanθas ˈuna ˈkaɲa i ˈuna θeɾˈβeθa sin alkoˈol/"
+        ],
+        [
+          "Esta botella de Rioja crianza es menos fuerte que el reserva y marida genial con queso.",
+          "Ця пляшка Ріоха кріанса менш міцна, ніж резерва, і чудово поєднується із сиром.",
+          "",
+          "/ˈesta βoˈteʎa ðe ˈrjoxa kɾiˈanθa es ˈmenos ˈfweɾte ke el reˈseɾβa i maˈɾiða xeˈnjal koŋ ˈkeso/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Магія «Calle Laurel» у Логроньйо",
+        "body": "Вулиця <code>Calle Laurel</code> у Логроньйо налічує понад 60 барів, де кожен спеціалізується на одному фірмовому пінчо (наприклад, <code>champiñones a la plancha</code> — печериці з креветкою), а до нього за 2–3 € наливають келих чудового місцевого <code>Rioja crianza</code>!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для замовлення напоїв, вин і тостів в Іспанії",
+      "notes": [
+        "Ці 15 слів перетворять вас на впевненого знавця іспанської барної карти — від <code>caña</code> до вин Ла-Ріохи й тостів.",
+        "Звертайте увагу на вимову <code>/θ/</code> у <code>cerveza, crianza</code>, наголос у <code>caña</code> та правильний вираз <code>vino tinto</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la caña",
+              "невеликий келих розливного пива",
+              "ім. ж.р.",
+              "/la ˈkaɲa/",
+              "¿Me pones una caña bien fría, por favor?"
+            ],
+            [
+              "la clara",
+              "пиво з лимонадом або газованою водою",
+              "ім. ж.р.",
+              "/la ˈklaɾa/",
+              "En verano prefiero una clara con limón."
+            ],
+            [
+              "el tinto de verano",
+              "червоне вино з лимонадом і льодом",
+              "ім. ч.р.",
+              "/el ˈtinto ðe βeˈɾano/",
+              "Un tinto de verano es más refrescante que la sangría."
+            ],
+            [
+              "el vino tinto",
+              "червоне вино",
+              "ім. ч.р.",
+              "/el ˈβino ˈtinto/",
+              "Me apetece una copa de vino tinto de Rioja."
+            ],
+            [
+              "el vino blanco",
+              "біле вино",
+              "ім. ч.р.",
+              "/el ˈβino ˈβlaŋko/",
+              "Con el pescado prefiero un vino blanco seco."
+            ],
+            [
+              "el vino rosado",
+              "рожеве вино",
+              "ім. ч.р.",
+              "/el ˈβino roˈsaðo/",
+              "El vino rosado está muy fresquito hoy."
+            ],
+            [
+              "la copa",
+              "келих (для вина)",
+              "ім. ж.р.",
+              "/la ˈkopa/",
+              "¿Nos traes dos copas de crianza?"
+            ],
+            [
+              "la botella",
+              "пляшка",
+              "ім. ж.р.",
+              "/la βoˈteʎa/",
+              "Vamos a pedir una botella para la cena."
+            ],
+            [
+              "la sidra",
+              "яблучний сидр",
+              "ім. ж.р.",
+              "/la ˈsiðɾa/",
+              "Nunca he probado la sidra natural de Asturias."
+            ],
+            [
+              "la cerveza sin alcohol",
+              "безалкогольне пиво",
+              "ім. ж.р.",
+              "/la θeɾˈβeθa sin alkoˈol/",
+              "Hoy conduzco, así que pido una cerveza sin alcohol."
+            ],
+            [
+              "el crianza",
+              "витримане вино категорії Crianza",
+              "ім. ч.р.",
+              "/el kɾiˈanθa/",
+              "En Logroño casi todo el mundo pide un crianza."
+            ],
+            [
+              "¡Salud!",
+              "Будьмо! (тост)",
+              "вигук",
+              "/saˈluð/",
+              "¡Salud, amigos! ¡Por este buen momento!"
+            ],
+            [
+              "¡Chin-chin!",
+              "Дзінь-дзінь! (дружній тост)",
+              "вигук",
+              "/ˈtʃin ˈtʃin/",
+              "¡Chin-chin! Qué rico está este vino."
+            ],
+            [
+              "la ronda (otra ronda)",
+              "раунд напоїв (ще по одному)",
+              "ім. ж.р.",
+              "/la ˈronda/",
+              "¿Nos pones otra ronda, por favor?"
+            ],
+            [
+              "preferir (e→ie)",
+              "віддавати перевагу, воліти",
+              "дієсл. (-ir)",
+              "/pɾefeˈɾiɾ/",
+              "¿Prefieres vino blanco o rosado?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Офіціант запитав «¿Con limón o con gaseosa?»",
+        "body": "Коли ви замовляєте <code>una clara</code> або <code>un tinto de verano</code>, майже завжди почуєте уточнення: <code>¿Con limón o con gaseosa?</code> — <code>con limón</code> дає яскравий цитрусовий смак (як Fanta Limón), а <code>con gaseosa</code> — легкий, менш солодкий смак (як газована вода Casera)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Винний вечір на Calle Laurel у Логроньйо",
+      "notes": [
+        "Олег, його подруга Марія та їхній іспанський друг Серхіо святкують вихідні на легендарній <code>Calle Laurel</code> у Логроньйо. Простежте за <code>me apetece</code>, <code>prefiero</code>, назвами напоїв, порівняннями та тостами."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Camarero",
+          "target": "¡Buenas noches! Bienvenidos a la Calle Laurel. ¿Qué os apetece beber?",
+          "translation": "Доброго вечора! Ласкаво просимо на Calle Laurel. Що вам хочеться випити?",
+          "note": "Природне запрошення через <code>¿Qué os apetece…?</code>"
+        },
+        {
+          "speaker": "Sergio",
+          "target": "Hola, pues estamos en Logroño, así que a mí me apetece una copa de vino tinto, un Rioja crianza.",
+          "translation": "Привіт, ну ми ж у Логроньйо, тож мені хочеться келих червоного вина, Ріоха кріанса.",
+          "note": "<code>me apetece una copa de vino tinto</code> + <code>crianza</code>."
+        },
+        {
+          "speaker": "Mariia",
+          "target": "Yo hoy prefiero algo más suave que el vino tinto. ¿Tenéis vino blanco o vino rosado bien frío?",
+          "translation": "Я сьогодні волію щось м’якше за червоне вино. У вас є дуже холодне біле чи рожеве вино?",
+          "note": "<code>prefiero</code> (e→ie) + порівняння <code>más suave que</code>."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Sí, claro, tenemos un vino blanco de Rioja estupendo y un rosado de Navarra fresquísimo. También tenemos sidra y tinto de verano.",
+          "translation": "Так, звісно, у нас є чудове біле вино з Ріохи й свіжесеньке рожеве з Наварри. Також є сидр і тінто де верано.",
+          "note": "Повний огляд винної та барної карти півночі Іспанії."
+        },
+        {
+          "speaker": "Mariia",
+          "target": "El vino blanco suena genial, pónmelo muy frío. Y quizás luego pruebo un poco de sidra.",
+          "translation": "Біле вино звучить чудово, налий мені його дуже холодним. А можливо, потім скуштую трохи сидру.",
+          "note": "<code>pónmelo</code> (імператив + <code>me</code> + <code>lo</code>)."
+        },
+        {
+          "speaker": "Oleh",
+          "target": "Yo hoy conduzco después de cenar, así que ¿me pones una cerveza sin alcohol? Si no, normalmente pido una caña o una clara con limón.",
+          "translation": "Я сьогодні за кермом після вечері, тож наллєш мені безалкогольне пиво? А інакше я зазвичай замовляю розливне пиво або клару з лимоном.",
+          "note": "<code>cerveza sin alcohol</code>, <code>caña</code>, <code>clara con limón</code>."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Perfecto: una copa de crianza, una copa de vino blanco y una cerveza sin alcohol. Si queréis una botella para la cena, avisadme.",
+          "translation": "Чудово: келих кріанса, келих білого вина й безалкогольне пиво. Якщо захочете пляшку до вечері — скажіть мені.",
+          "note": "Контраст <code>copa</code> (келих) vs <code>botella</code> (пляшка) + імператив <code>vosotros</code> (<code>avisadme</code>)."
+        },
+        {
+          "speaker": "Sergio",
+          "target": "¡Muchas gracias! Venga, chicos, arriba las copas: ¡salud y chin-chin por nuestra noche en Logroño!",
+          "translation": "Щиро дякую! Нумо, друзі, піднімаємо келихи: будьмо і дзінь-дзінь за наш вечір у Логроньйо!",
+          "note": "Іспанські тости <code>¡Salud!</code> і <code>¡Chin-chin!</code> + <code>por…</code> («за…»)."
+        },
+        {
+          "speaker": "Mariia",
+          "target": "¡Salud! Mmm, este vino blanco está buenísimo. Cuando terminemos los pintxos, pedimos otra ronda o un tinto de verano.",
+          "translation": "Будьмо! Ммм, це біле вино неймовірне. Коли закінчимо пінчос, замовимо ще один раунд або тінто де верано.",
+          "note": "<code>otra ronda</code> — ще по одному напою для компанії."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Ла-Ріоха та етикет «ir de vinos»",
+        "body": "У Логроньйо не кажуть просто «піти в бар» — тут кажуть <code>ir de vinos por la Laurel</code>! У цьому регіоні з тисячолітньою історією виноробства (<code>DOCa Rioja</code>) келих витриманого <code>crianza</code> коштує стільки ж, скільки кава, а компанії зазвичай платять по черзі за кожну <code>ronda</code> (<code>esta ronda la pago yo</code>)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la caña",
+      "la clara",
+      "el tinto de verano",
+      "el vino tinto",
+      "el vino blanco / rosado",
+      "la copa",
+      "la botella",
+      "la sidra",
+      "la cerveza sin alcohol",
+      "el crianza",
+      "¡Salud! / ¡Chin-chin!",
+      "otra ronda"
+    ],
+    "gaps": [
+      {
+        "prompt": "Yo hoy ___ una copa de vino blanco muy frío. (yo, preferir — e→ie)",
+        "solution": "prefiero",
+        "accepted": [
+          "prefiero"
+        ],
+        "hint": "Чергування <code>e → ie</code> у 1-й особі однини дієслова <code>preferir</code>.",
+        "explanation": "У формі <code>yo</code> дієслово <code>preferir</code> дає <code>prefiero</code>."
+      },
+      {
+        "prompt": "¿A vosotros ___ pedir una botella de Rioja crianza para compartir? (apetecer)",
+        "solution": "os apetece",
+        "accepted": [
+          "os apetece"
+        ],
+        "hint": "Займенник для <code>vosotros</code> (<code>os</code>) + 3-тя особа однини перед інфінітивом <code>pedir</code>.",
+        "explanation": "Із <code>vosotros</code> та інфінітивом вживаємо <code>¿os apetece pedir…?</code>"
+      },
+      {
+        "prompt": "En verano una ___ con limón es más suave que una caña normal.",
+        "solution": "clara",
+        "accepted": [
+          "clara"
+        ],
+        "hint": "Пиво, змішане з лимонадом (<code>una ___ con limón</code>).",
+        "explanation": "<code>La clara</code> — освіжаючий мікс пива з лимонадом (<code>con limón</code>) або <code>gaseosa</code>."
+      },
+      {
+        "prompt": "En español nunca decimos «vino rojo»: siempre pedimos una copa de vino ___.",
+        "solution": "tinto",
+        "accepted": [
+          "tinto"
+        ],
+        "hint": "Точне іспанське слово для червоного вина.",
+        "explanation": "Червоне вино іспанською завжди називається <code>vino tinto</code>."
+      },
+      {
+        "prompt": "El tinto de verano es ___ refrescante que la sangría cuando hace calor.",
+        "solution": "más",
+        "accepted": [
+          "más"
+        ],
+        "hint": "Порівняння вищого ступеня: <code>___ + прикметник + que</code> (із тильдою!).",
+        "explanation": "Для порівняння «більш… ніж» вживаємо <code>más … que</code> (обов’язково з тильдою на <code>á</code>)."
+      },
+      {
+        "prompt": "¡Arriba las copas! ¡___ por nuestro viaje a La Rioja!",
+        "solution": "Salud",
+        "accepted": [
+          "Salud",
+          "Chin-chin"
+        ],
+        "hint": "Головний іспанський тост («Будьмо!»).",
+        "explanation": "<code>¡Salud!</code> (або <code>¡Chin-chin!</code>) — класичний іспанський тост."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Мені хочеться добре охолодженого розливного пива, а мій друг воліє клару з лимоном.",
+        "solution": "Me apetece una caña bien fría, y mi amigo prefiere una clara con limón.",
+        "accepted": [
+          "Me apetece una caña bien fría, y mi amigo prefiere una clara con limón.",
+          "Me apetece una caña muy fría y mi amigo prefiere una clara con limón.",
+          "Me apetece una caña bien fría, pero mi amigo prefiere una clara con limón."
+        ],
+        "hint": "<code>Me apetece una caña bien fría</code> + <code>y mi amigo prefiere una clara con limón</code>.",
+        "explanation": "Поєднання <code>me apetece</code>, <code>prefiere</code> (e→ie) та автентичних слів <code>caña</code> і <code>clara</code>."
+      },
+      {
+        "prompt": "Наллєш нам келих червоного вина Ріоха кріанса і келих рожевого вина?",
+        "solution": "¿Nos pones una copa de vino tinto Rioja crianza y una copa de vino rosado?",
+        "accepted": [
+          "¿Nos pones una copa de vino tinto Rioja crianza y una copa de vino rosado?",
+          "¿Nos pones una copa de vino tinto de Rioja crianza y una copa de vino rosado?",
+          "¿Nos pones una copa de crianza y una copa de vino rosado?"
+        ],
+        "hint": "<code>¿Nos pones una copa de vino tinto…</code> + <code>y una copa de vino rosado?</code>",
+        "explanation": "Келих вина = <code>una copa de vino</code> + точні назви <code>tinto, rosado, crianza</code>."
+      },
+      {
+        "prompt": "Тінто де верано легше й освіжає краще, ніж сангрія.",
+        "solution": "El tinto de verano es más ligero y más refrescante que la sangría.",
+        "accepted": [
+          "El tinto de verano es más ligero y más refrescante que la sangría.",
+          "El tinto de verano es más suave y más refrescante que la sangría."
+        ],
+        "hint": "<code>El tinto de verano es más ligero y más refrescante que la sangría.</code>",
+        "explanation": "Використовуємо <code>ser</code> для постійної характеристики напою і порівняння <code>más … que</code>."
+      },
+      {
+        "prompt": "Сьогодні я за кермом, тому я віддаю перевагу безалкогольному пиву.",
+        "solution": "Hoy conduzco, así que prefiero una cerveza sin alcohol.",
+        "accepted": [
+          "Hoy conduzco, así que prefiero una cerveza sin alcohol.",
+          "Hoy conduzco, por eso prefiero una cerveza sin alcohol."
+        ],
+        "hint": "<code>Hoy conduzco, así que prefiero</code> + <code>una cerveza sin alcohol</code>.",
+        "explanation": "<code>Cerveza sin alcohol</code> — стандартне й дуже популярне замовлення в Іспанії."
+      },
+      {
+        "prompt": "Ви (друзі) волієте замовити пляшку білого вина чи сидру?",
+        "solution": "¿Preferís pedir una botella de vino blanco o de sidra?",
+        "accepted": [
+          "¿Preferís pedir una botella de vino blanco o de sidra?",
+          "¿Vosotros preferís pedir una botella de vino blanco o de sidra?"
+        ],
+        "hint": "<code>vosotros</code> від <code>preferir</code> без чергування: <code>¿Preferís pedir una botella…?</code>",
+        "explanation": "У формі <code>vosotros</code> дієслово <code>preferir</code> не змінює корінь: <code>preferís</code>."
+      },
+      {
+        "prompt": "Будьмо, дзінь-дзінь! Наллєш нам ще один раунд, будь ласка?",
+        "solution": "¡Salud, chin-chin! ¿Nos pones otra ronda, por favor?",
+        "accepted": [
+          "¡Salud, chin-chin! ¿Nos pones otra ronda, por favor?",
+          "¡Salud! ¡Chin-chin! ¿Nos pones otra ronda, por favor?"
+        ],
+        "hint": "<code>¡Salud, chin-chin!</code> + <code>¿Nos pones otra ronda, por favor?</code>",
+        "explanation": "Жива барна фраза для наступного кола напоїв — <code>otra ronda</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Іспанські напої в барі",
+      "items": [
+        {
+          "term": "una caña · una clara",
+          "meaning": "розливне пиво (~200 мл) · пиво з лимонадом"
+        },
+        {
+          "term": "un tinto de verano",
+          "meaning": "червоне вино з лимонадом / газованою водою й льодом"
+        },
+        {
+          "term": "vino tinto · blanco · rosado",
+          "meaning": "червоне (не rojo!) · біле · рожеве вино"
+        },
+        {
+          "term": "una copa · una botella · un crianza",
+          "meaning": "келих · пляшка · витримане вино Crianza"
+        },
+        {
+          "term": "la sidra · la cerveza sin alcohol",
+          "meaning": "яблучний сидр · безалкогольне пиво"
+        },
+        {
+          "term": "¡Salud! · ¡Chin-chin! · otra ronda",
+          "meaning": "Будьмо! · Дзінь-дзінь! · ще один раунд"
+        }
+      ]
+    },
+    {
+      "title": "Граматика A2: уподобання і порівняння",
+      "items": [
+        {
+          "term": "me / te / nos / os apetece (+ одн. / inf.)",
+          "meaning": "хочеться саме зараз"
+        },
+        {
+          "term": "me / nos apetecen (+ мн.)",
+          "meaning": "хочеться (кілька предметів)"
+        },
+        {
+          "term": "preferir (prefiero, prefieres, prefiere, preferimos, preferís, prefieren)",
+          "meaning": "віддавати перевагу (чергування e→ie)"
+        },
+        {
+          "term": "más + прикм. + que",
+          "meaning": "більш … ніж (más suave que)"
+        },
+        {
+          "term": "menos + прикм. + que",
+          "meaning": "менш … ніж (menos dulce que)"
+        },
+        {
+          "term": "¡Por + іменник! (¡Por nuestro viaje!)",
+          "meaning": "За…! (у тостах)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як ПРАВИЛЬНО сказати «келих червоного вина» іспанською?",
+      "options": [
+        "una copa de vino rojo",
+        "una copa de vino tinto",
+        "una taza de vino rojo",
+        "una botella de vino negro"
+      ],
+      "answer": 1,
+      "why": "Червоне вино іспанською завжди <code>vino tinto</code>, а келих — <code>una copa</code>."
+    },
+    {
+      "prompt": "Що таке «una clara» в іспанському барі?",
+      "options": [
+        "Чиста мінеральна вода без газу",
+        "Біле сухе вино з Ріохи",
+        "Пиво, змішане з лимонадом або газованою водою",
+        "Солодка сангрія зі шматочками фруктів"
+      ],
+      "answer": 2,
+      "why": "<code>Una clara</code> — популярний легкий мікс розливного пива з лимонадом (<code>con limón</code>) або газованою водою (<code>con gaseosa</code>)."
+    },
+    {
+      "prompt": "Оберіть правильну форму дієслова «preferir» для «vosotros»: «¿Vosotros ___ vino blanco o rosado?»",
+      "options": [
+        "prefierís",
+        "preferís",
+        "prefieres",
+        "preferéis"
+      ],
+      "answer": 1,
+      "why": "У формах <code>nosotros</code> і <code>vosotros</code> дієслово <code>preferir</code> (на <code>-ir</code>) НЕ має чергування в корені: <code>vosotros preferís</code>."
+    },
+    {
+      "prompt": "Який літній винний напій самі іспанці зазвичай обирають замість сангрії?",
+      "options": [
+        "tinto de verano",
+        "cortado con hielo",
+        "horchata con vino",
+        "café americano"
+      ],
+      "answer": 0,
+      "why": "<code>El tinto de verano</code> (червоне вино з лимонадом або <code>gaseosa</code> і льодом) — найпопулярніший літній напій місцевих по всій Іспанії."
+    },
+    {
+      "prompt": "Яке речення з «apetecer» граматично ПРАВИЛЬНЕ?",
+      "options": [
+        "Me apetece dos copas de vino.",
+        "Me apetecen dos copas de vino.",
+        "Yo apetezco dos copas de vino.",
+        "Nos apetecemos una caña."
+      ],
+      "answer": 1,
+      "why": "Із підметом у множині (<code>dos copas de vino</code>) дієслово <code>apetecer</code> стоїть у 3-й особі множини: <code>Me apetecen dos copas</code>."
+    },
+    {
+      "prompt": "Як попросити бармена принести компанії ще по одному напою?",
+      "options": [
+        "¿Nos pones otra ronda, por favor?",
+        "¿Nos pones otra silla, por favor?",
+        "¿Nos traes otro tenedor, por favor?",
+        "¿Nos das otra calle, por favor?"
+      ],
+      "answer": 0,
+      "why": "<code>Otra ronda</code> означає «ще один раунд / ще по одному напою для всієї компанії»."
+    }
+  ],
+  "mission": {
+    "title": "Вечір напоїв і тостів на Calle Laurel (Логроньйо)",
+    "prompt": "<p>Напишіть сценарій замовлення напоїв для компанії з 3 друзів у барі на <code>Calle Laurel</code> у Логроньйо (6–8 реплік):</p><ol><li><strong>Різні смаки:</strong> кожен друг має висловити своє бажання через <code>me apetece</code> або <code>prefiero</code> (включіть щонайменше 4 різні напої: <code>vino tinto crianza, vino blanco/rosado, caña, clara, tinto de verano, sidra</code> або <code>cerveza sin alcohol</code>).</li><li><strong>Порівняння напоїв:</strong> додайте щонайменше два порівняння через <code>más… que</code> або <code>menos… que</code> (наприклад, про <code>tinto de verano</code>, <code>clara</code> або вина).</li><li><strong>Тост і другий раунд:</strong> виголосіть дружній тост (<code>¡Salud! / ¡Chin-chin! ¡Por…!</code>) і замовте <code>otra ronda</code> або <code>una botella</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито «me/nos apetece(n)» та дієслово «preferir» (prefiero, prefiere, preferís).",
+      "Точно використано іспанські назви напоїв (caña, clara, tinto de verano, vino tinto/blanco/rosado, crianza, copa, botella, sidra, cerveza sin alcohol).",
+      "Включено щонайменше два коректні порівняння («más… que / menos… que»).",
+      "Додано автентичний іспанський тост («¡Salud!», «¡Chin-chin!») та замовлення «otra ronda»."
+    ]
+  }
+}

@@ -1,0 +1,667 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 55,
+  "objectives": [
+    "Confidently order coffee in Spain like a local (<code>café solo, cortado, con leche, americano, descafeinado, con hielo, leche de avena</code>).",
+    "Use natural Spanish counter expressions: <code>¿Me pones…?</code>, <code>Para tomar aquí</code>, <code>Para llevar</code>, and the polite <code>Imperfecto</code> (<code>Quería un cortado</code>).",
+    "Combine indirect object pronouns (<code>me / nos</code>) with <code>poner</code> and use the <code>Pretérito Perfecto</code> to talk about what you have already had this morning.",
+    "Navigate Madrid's coffee culture: choosing milk temperature (<code>leche templada / caliente / fría</code>) and vessel (<code>en taza / en vaso</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Ordering Coffee Like a Local in Spain: '¿Me pones…?' + Polite 'Quería…'",
+      "notes": [
+        "In Spanish cafés and bars, saying <code>Quiero un café</code> directly sounds rather abrupt. Instead, Spaniards rely on the verb <code>poner</code> ('to put / to pour / to serve') paired with an indirect object pronoun (<code>me</code> or <code>nos</code>): <code>¿Me pones un café con leche?</code> ('Could you pour me a coffee with milk?' — informal <code>tú</code>, standard in most cafés) or <code>¿Me pone un cortado, por favor?</code> (formal <code>usted</code>).",
+        "A second hallmark of polite A2 Spanish is the <code>Pretérito Imperfecto de cortesía</code>: <code>Quería un café solo</code> ('I would like an espresso'). Even though <code>quería</code> is a past tense, at the counter it softens your request immediately.",
+        "Pay close attention to <code>para</code> phrases when the barista asks where you are drinking: answer <code>Para tomar aquí</code> ('for here') or <code>Para llevar</code> ('to go / takeaway'). And if you mention coffee you already drank today, peninsular Spain uses the <code>Pretérito Perfecto</code>: <code>Hoy ya he tomado dos cafés</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ordering Formula (ES)",
+            "Register / Context",
+            "Meaning (EN)",
+            "Café Example (ES)"
+          ],
+          "rows": [
+            [
+              "¿Me pones + drink?",
+              "Natural, informal 'tú' (standard)",
+              "Can you get me…?",
+              "¿Me pones un cortado con leche templada?"
+            ],
+            [
+              "¿Me pone + drink, por favor?",
+              "Polite, formal 'usted'",
+              "Could you get me…, please?",
+              "¿Me pone un descafeinado de máquina, por favor?"
+            ],
+            [
+              "¿Nos pones + drinks?",
+              "Ordering for a group ('us')",
+              "Can you get us…?",
+              "¿Nos pones dos cafés con leche y un americano?"
+            ],
+            [
+              "Quería + drink (Imperfecto)",
+              "Polite request (A2)",
+              "I would like…",
+              "Hola, quería un café con hielo para llevar."
+            ],
+            [
+              "Para tomar aquí / para llevar",
+              "Stay vs. takeaway",
+              "For here / to go",
+              "Un café con leche de avena para llevar, por favor."
+            ],
+            [
+              "¿De máquina o de sobre?",
+              "Barista follow-up for decaf",
+              "From the espresso machine or instant packet?",
+              "Un descafeinado de máquina con leche fría, gracias."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, ¿me pones un café con leche de avena para tomar aquí?",
+          "Good morning, could you get me a coffee with oat milk for here?",
+          "",
+          "/ˈbwenos ˈðias | me ˈpones uŋ kaˈfe kon ˈletʃe ðe aˈβena ˈpaɾa toˈmaɾ aˈki/"
+        ],
+        [
+          "Quería un cortado con leche templada y un vaso de agua, por favor.",
+          "I would like a cortado with warm milk and a glass of water, please.",
+          "",
+          "/keˈɾia uŋ koɾˈtaðo kon ˈletʃe temˈplaða i um ˈbaso ðe ˈaɣwa poɾ faˈβoɾ/"
+        ],
+        [
+          "Esta mañana ya he tomado un café solo, así que ahora prefiero un descafeinado.",
+          "This morning I have already had an espresso, so now I prefer a decaf.",
+          "",
+          "/ˈesta maˈɲana ˈʝa ˈe toˈmaðo uŋ kaˈfe ˈsolo aˈsi ke aˈoɾa pɾeˈfjeɾo un deskafejˈnaðo/"
+        ],
+        [
+          "¿Vosotros queréis el café con hielo o caliente?",
+          "Do you all want your coffee with ice or hot?",
+          "",
+          "/boˈsotɾos keˈɾejs el kaˈfe kon ˈʝelo o kaˈljente/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Watch Out: 'espresso' vs. 'café solo'",
+        "body": "Everyone in Spain understands <code>espresso</code>, but locals almost always say <code>un café solo</code>. And whenever you order <code>un descafeinado</code>, expect the instant follow-up question: <code>¿De máquina o de sobre?</code> — freshly brewed espresso-machine decaf vs. an instant packet!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-cafe-greetings.webp",
+        "caption": "Morning coffee in Malasaña, Madrid: ordering at the counter like a local.",
+        "altText": "Illustration of a Spanish café counter with coffee and pastries"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "The Spanish Coffee Map: Milk Ratios, Ice & Temperature",
+      "notes": [
+        "In Spain, every coffee-to-milk ratio has its own exact name. <code>Café solo</code> is a pure espresso shot. <code>Cortado</code> is an espresso 'cut' with a splash of warm milk (roughly 80% coffee, 20% milk). <code>Café con leche</code> is the iconic breakfast classic (50/50). <code>Café americano</code> is an espresso diluted with hot water for a milder cup.",
+        "In warm weather, Spain's undisputed favourite is <code>café con hielo</code>. Don't be surprised by how it arrives: you get a hot <code>café solo</code> (or <code>con leche</code>) in a small cup alongside a separate glass holding a big ice cube. Stir in your <code>azúcar</code> (sugar) while the coffee is still hot, then pour it briskly over the ice!",
+        "Spaniards routinely specify milk temperature because traditional café steamers heat milk scorching hot (<code>muy caliente</code>). Ask for <code>con leche templada</code> (warm, drinkable immediately) or <code>con leche fría</code> (cold milk). Among plant-based options, <code>leche de avena</code> (oat milk) and <code>sin lactosa</code> (lactose-free) are widely available.",
+        "To react to how your coffee tastes at A2 level, pair <code>estar</code> with an adjective: <code>Este café está riquísimo</code> ('This coffee is delicious') or <code>Está un poco frío</code> ('It's a bit cold')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish Name (ES)",
+            "Composition & Serving",
+            "Typical Occasion"
+          ],
+          "rows": [
+            [
+              "café solo",
+              "100% espresso in a small cup",
+              "After lunch or a quick morning boost"
+            ],
+            [
+              "cortado",
+              "Espresso + a splash of milk (small cup or glass)",
+              "Any time of day, especially after a meal"
+            ],
+            [
+              "café con leche",
+              "50% coffee + 50% milk",
+              "Classic Spanish breakfast (before noon)"
+            ],
+            [
+              "café americano",
+              "Espresso + hot water (larger cup)",
+              "When you want a milder, longer coffee"
+            ],
+            [
+              "café con hielo",
+              "Hot coffee + separate glass with ice",
+              "Warm spring and summer afternoons on a terrace"
+            ],
+            [
+              "descafeinado (de máquina / de sobre)",
+              "Decaf coffee (espresso machine or instant packet)",
+              "Late afternoon or evening"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me encanta el café con hielo cuando hace calor en Madrid.",
+          "I love iced coffee when it's hot in Madrid.",
+          "",
+          "/me eŋˈkanta el kaˈfe kon ˈʝelo ˈkwando ˈaθe kaˈloɾ em maˈðɾið/"
+        ],
+        [
+          "¿Tenéis leche de avena o leche sin lactosa?",
+          "Do you have oat milk or lactose-free milk?",
+          "",
+          "/teˈnejs ˈletʃe ðe aˈβena o ˈletʃe sin lakˈtosa/"
+        ],
+        [
+          "El café con leche está muy bueno, pero la taza quema un poco.",
+          "The coffee with milk is very good, but the cup is a bit burning hot.",
+          "",
+          "/el kaˈfe kon ˈletʃe esˈta muj ˈbweno ˈpeɾo la ˈtaθa ˈkema um ˈpoko/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Local Tip: Ordering Coffee 'en vaso'",
+        "body": "Many Spaniards specifically ask for <code>un café con leche en vaso</code> (in a glass instead of a ceramic cup, <code>en taza</code>). Locals swear it cools down faster and somehow tastes better!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Essential Words & Phrases for Spanish Cafés",
+      "notes": [
+        "These 15 items cover 95% of coffee counter orders in Madrid, Barcelona, Seville, and beyond.",
+        "Notice the peninsular Spanish interdental <code>/θ/</code> in <code>taza</code> and <code>azúcar</code>, and stress placement in <code>café</code> and <code>descafeinado</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el café solo",
+              "espresso (black coffee)",
+              "noun (m.)",
+              "/el kaˈfe ˈsolo/",
+              "¿Me pones un café solo, por favor?"
+            ],
+            [
+              "el cortado",
+              "cortado (espresso with a splash of milk)",
+              "noun (m.)",
+              "/el koɾˈtaðo/",
+              "Después de comer siempre pido un cortado."
+            ],
+            [
+              "el café con leche",
+              "coffee with milk (50/50)",
+              "noun (m.)",
+              "/el kaˈfe kon ˈletʃe/",
+              "Hoy he tomado un café con leche en la barra."
+            ],
+            [
+              "el café americano",
+              "Americano",
+              "noun (m.)",
+              "/el kaˈfe ameɾiˈkano/",
+              "Mi amigo prefiere un café americano largo."
+            ],
+            [
+              "el descafeinado",
+              "decaf coffee",
+              "noun (m.)",
+              "/el deskafejˈnaðo/",
+              "Quería un descafeinado de máquina."
+            ],
+            [
+              "el café con hielo",
+              "iced coffee (hot coffee + glass of ice)",
+              "noun (m.)",
+              "/el kaˈfe kon ˈʝelo/",
+              "En verano pido el café con hielo."
+            ],
+            [
+              "la leche de avena",
+              "oat milk",
+              "noun (f.)",
+              "/la ˈletʃe ðe aˈβena/",
+              "¿Tenéis leche de avena para el café?"
+            ],
+            [
+              "la leche templada",
+              "warm milk (not scalding)",
+              "noun (f.)",
+              "/la ˈletʃe temˈplaða/",
+              "Lo quiero con leche templada, por favor."
+            ],
+            [
+              "la taza",
+              "cup, mug",
+              "noun (f.)",
+              "/la ˈtaθa/",
+              "Prefiero el cortado en taza pequeña."
+            ],
+            [
+              "el vaso",
+              "glass",
+              "noun (m.)",
+              "/el ˈbaso/",
+              "¿Me pones un vaso de agua también?"
+            ],
+            [
+              "el azúcar",
+              "sugar",
+              "noun (m.)",
+              "/el aˈθukaɾ/",
+              "Yo tomo el café solo sin azúcar."
+            ],
+            [
+              "para tomar aquí",
+              "for here (to drink in)",
+              "phrase",
+              "/ˈpaɾa toˈmaɾ aˈki/",
+              "Es para tomar aquí, en la terraza."
+            ],
+            [
+              "para llevar",
+              "to go, takeaway",
+              "phrase",
+              "/ˈpaɾa ʎeˈβaɾ/",
+              "Quería un café americano para llevar."
+            ],
+            [
+              "de máquina",
+              "from the espresso machine (freshly ground)",
+              "phrase",
+              "/de ˈmakina/",
+              "El descafeinado lo prefiero de máquina."
+            ],
+            [
+              "poner (¿me pones…?)",
+              "to pour / to serve (at a bar/café)",
+              "verb (-er)",
+              "/poˈneɾ/",
+              "¿Nos pones dos cafés con leche?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Quick Note on 'el azúcar'",
+        "body": "<code>Azúcar</code> normally takes the masculine article <code>el azúcar</code>, along with <code>azúcar blanco</code> (white sugar) or <code>azúcar moreno</code> (brown sugar). If you take your coffee unsweetened, simply say <code>Sin azúcar, gracias</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Morning Coffee at a Café in Malasaña, Madrid",
+      "notes": [
+        "Olena and her friend David stop by a cosy café near Plaza del Dos de Mayo in Madrid. Notice how naturally counter phrases (<code>¿Me pones…?</code>, <code>Quería…</code>, <code>de máquina</code>, <code>para tomar aquí / para llevar</code>) blend with the <code>Pretérito Perfecto</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Camarero",
+          "target": "¡Buenos días, chicos! ¿Qué os pongo hoy?",
+          "translation": "Good morning, folks! What can I get you today?",
+          "note": "<code>os</code> (<code>vosotros</code> indirect pronoun) + <code>poner</code> is the classic Spanish barista greeting."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Hola, buenos días. Yo quería un café con leche de avena, por favor. ¿Tenéis?",
+          "translation": "Hi, good morning. I would like a coffee with oat milk, please. Do you have it?",
+          "note": "Polite <code>Imperfecto</code> (<code>quería</code>) + <code>¿Tenéis?</code> (<code>vosotros</code> addressing the café)."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Sí, claro, tenemos leche de avena y sin lactosa. ¿Cómo quieres la leche: muy caliente, templada o fría?",
+          "translation": "Yes, of course, we have oat milk and lactose-free. How would you like the milk: very hot, warm, or cold?",
+          "note": "Checking milk temperature is standard in Madrid cafés."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Con leche templada y en taza, por favor. Y sin azúcar.",
+          "translation": "With warm milk and in a cup, please. And no sugar.",
+          "note": "<code>en taza</code> (in a cup) and <code>sin azúcar</code> (without sugar)."
+        },
+        {
+          "speaker": "David",
+          "target": "Esta mañana ya he tomado un café solo en casa, así que ahora ¿me pones un descafeinado con hielo?",
+          "translation": "This morning I already had an espresso at home, so right now could you get me an iced decaf?",
+          "note": "<code>Esta mañana ya he tomado</code> (<code>Pretérito Perfecto</code>) + <code>¿me pones…?</code>"
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Perfecto. El descafeinado, ¿lo prefieres de máquina o de sobre?",
+          "translation": "Perfect. For the decaf, do you prefer it from the espresso machine or instant packet?",
+          "note": "Direct object pronoun <code>lo</code> refers back to <code>el descafeinado</code>."
+        },
+        {
+          "speaker": "David",
+          "target": "De máquina, por favor. Y también quería un cortado y un café americano para llevar, para unos compañeros de la oficina.",
+          "translation": "From the machine, please. And I would also like a cortado and an Americano to go, for some office colleagues.",
+          "note": "Contrast between <code>para llevar</code> (to go) and <code>para tomar aquí</code>."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Oído cocina: el café con leche de avena y el descafeinado con hielo son para tomar aquí, y el cortado y el americano para llevar.",
+          "translation": "Got it: the oat-milk coffee and iced decaf are for here, and the cortado and Americano are to go.",
+          "note": "<code>¡Oído cocina!</code> is an authentic Spanish hospitality expression meaning 'Heard / Coming right up!'."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Exacto. ¿Y nos pones un vaso de agua fría también, por favor?",
+          "translation": "Exactly. And could you also get us a glass of cold water, please?",
+          "note": "<code>¿Nos pones…?</code> asks for something for both speakers."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Madrid Coffee Culture: Classic Bars Meet Specialty Roasters",
+        "body": "Two coffee worlds thrive side by side in Madrid: neighbourhood <code>cafeterías de toda la vida</code>, where a 1.80 € <code>cortado</code> lands on a stainless-steel bar in seconds, and modern specialty roasters in <code>Malasaña</code>, <code>Chueca</code>, and <code>Lavapiés</code> serving single-origin espresso with <code>leche de avena</code>. In both, friendly <code>tú</code> and <code>¿Me pones…?</code> fit right in."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el café solo",
+      "el cortado",
+      "el café con leche",
+      "el café americano",
+      "el descafeinado",
+      "el café con hielo",
+      "la leche de avena",
+      "la leche templada",
+      "la taza / el vaso",
+      "el azúcar",
+      "para tomar aquí / para llevar",
+      "¿Me pones…?"
+    ],
+    "gaps": [
+      {
+        "prompt": "Buenos días, ¿___ un café con leche de avena, por favor? (tú, poner + me)",
+        "solution": "me pones",
+        "accepted": [
+          "me pones"
+        ],
+        "hint": "Indirect pronoun <code>me</code> + <code>tú</code> form of <code>poner</code>.",
+        "explanation": "The most natural Spanish counter formula is <code>¿me pones…?</code> ('can you get me…?')."
+      },
+      {
+        "prompt": "Hola, ___ un cortado con leche templada en taza. (yo, querer — polite Imperfecto)",
+        "solution": "quería",
+        "accepted": [
+          "quería"
+        ],
+        "hint": "<code>yo</code> form of <code>querer</code> in the Imperfecto (with accent on <code>í</code>).",
+        "explanation": "<code>Quería</code> (Imperfecto of politeness) sounds much softer and more polite than <code>quiero</code>."
+      },
+      {
+        "prompt": "Hace mucho calor hoy, así que prefiero un café ___.",
+        "solution": "con hielo",
+        "accepted": [
+          "con hielo",
+          "solo con hielo"
+        ],
+        "hint": "Iced coffee in Spain = <code>café con ___</code> (remember the silent <code>h</code>!).",
+        "explanation": "On hot days in Spain, order <code>café con hielo</code> — hot coffee plus a separate glass of ice."
+      },
+      {
+        "prompt": "El descafeinado, ¿lo prefieres ___ o de sobre?",
+        "solution": "de máquina",
+        "accepted": [
+          "de máquina"
+        ],
+        "hint": "From the espresso machine = <code>de ___</code> (don't forget the accent on <code>á</code>).",
+        "explanation": "The classic decaf choice in Spain is <code>de máquina</code> (espresso machine) vs. <code>de sobre</code> (instant packet)."
+      },
+      {
+        "prompt": "No tengo tiempo para sentarme: el café americano es ___, por favor.",
+        "solution": "para llevar",
+        "accepted": [
+          "para llevar"
+        ],
+        "hint": "To go / takeaway = <code>para ___</code> (verb <code>llevar</code>).",
+        "explanation": "<code>Para llevar</code> means 'to go', contrasting with <code>para tomar aquí</code> ('for here')."
+      },
+      {
+        "prompt": "Esta mañana ya ___ un café solo sin azúcar en casa. (yo, tomar — Pretérito Perfecto)",
+        "solution": "he tomado",
+        "accepted": [
+          "he tomado"
+        ],
+        "hint": "<code>esta mañana</code> → <code>Pretérito Perfecto</code>: <code>he</code> + past participle of <code>tomar</code>.",
+        "explanation": "Since 'this morning' is part of an unfinished day, peninsular Spanish uses <code>he tomado</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Can you get me a coffee with oat milk for here, please?",
+        "solution": "¿Me pones un café con leche de avena para tomar aquí, por favor?",
+        "accepted": [
+          "¿Me pones un café con leche de avena para tomar aquí, por favor?",
+          "¿Me pones un café con leche de avena para tomar aquí?"
+        ],
+        "hint": "<code>¿Me pones…</code> + <code>un café con leche de avena</code> + <code>para tomar aquí, por favor?</code>",
+        "explanation": "Classic counter order: <code>¿Me pones…?</code> + drink + <code>para tomar aquí</code>."
+      },
+      {
+        "prompt": "I would like a cortado with warm milk in a cup.",
+        "solution": "Quería un cortado con leche templada en taza.",
+        "accepted": [
+          "Quería un cortado con leche templada en taza.",
+          "Quería un cortado con leche templada en taza, por favor."
+        ],
+        "hint": "Polite <code>Quería</code> + <code>un cortado</code> + <code>con leche templada</code> + <code>en taza</code>.",
+        "explanation": "Using the polite Imperfecto <code>quería</code> is ideal for ordering at a café."
+      },
+      {
+        "prompt": "This morning I have already had an espresso without sugar.",
+        "solution": "Esta mañana ya he tomado un café solo sin azúcar.",
+        "accepted": [
+          "Esta mañana ya he tomado un café solo sin azúcar.",
+          "Hoy por la mañana ya he tomado un café solo sin azúcar."
+        ],
+        "hint": "<code>Esta mañana</code> + <code>ya he tomado</code> + <code>un café solo sin azúcar</code>.",
+        "explanation": "Use <code>Pretérito Perfecto</code> (<code>he tomado</code>) with <code>esta mañana</code>, and <code>café solo</code> for espresso."
+      },
+      {
+        "prompt": "I prefer a machine-brewed decaf with ice.",
+        "solution": "Prefiero un descafeinado de máquina con hielo.",
+        "accepted": [
+          "Prefiero un descafeinado de máquina con hielo.",
+          "Yo prefiero un descafeinado de máquina con hielo."
+        ],
+        "hint": "<code>Prefiero</code> + <code>un descafeinado de máquina</code> + <code>con hielo</code>.",
+        "explanation": "<code>Prefiero</code> (stem-changing <code>preferir</code>, e→ie) + the exact Spanish phrasing <code>descafeinado de máquina con hielo</code>."
+      },
+      {
+        "prompt": "Can you get us an Americano to go and a glass of water?",
+        "solution": "¿Nos pones un café americano para llevar y un vaso de agua?",
+        "accepted": [
+          "¿Nos pones un café americano para llevar y un vaso de agua?",
+          "¿Nos pones un americano para llevar y un vaso de agua?"
+        ],
+        "hint": "<code>¿Nos pones…</code> + <code>un café americano para llevar</code> + <code>y un vaso de agua?</code>",
+        "explanation": "Use <code>¿Nos pones…?</code> when ordering for more than one person, and <code>un vaso de agua</code> for a glass of water."
+      },
+      {
+        "prompt": "Do you have oat milk? —Yes, we have oat milk.",
+        "solution": "¿Tenéis leche de avena? —Sí, tenemos leche de avena.",
+        "accepted": [
+          "¿Tenéis leche de avena? —Sí, tenemos leche de avena.",
+          "¿Tenéis leche de avena? Sí, tenemos leche de avena."
+        ],
+        "hint": "In Spain, address a café's staff/establishment with <code>vosotros</code>: <code>¿Tenéis…?</code>",
+        "explanation": "Asking what a shop or café carries uses <code>vosotros</code> (<code>¿Tenéis…?</code>), and staff answer with <code>tenemos</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Core Spanish Coffee Types",
+      "items": [
+        {
+          "term": "el café solo",
+          "meaning": "pure espresso without milk"
+        },
+        {
+          "term": "el cortado",
+          "meaning": "espresso with a splash of milk"
+        },
+        {
+          "term": "el café con leche",
+          "meaning": "classic 50/50 coffee with milk"
+        },
+        {
+          "term": "el café americano",
+          "meaning": "espresso diluted with hot water"
+        },
+        {
+          "term": "el descafeinado (de máquina / de sobre)",
+          "meaning": "decaf coffee (espresso machine / instant packet)"
+        },
+        {
+          "term": "el café con hielo",
+          "meaning": "hot coffee served with a separate glass of ice"
+        }
+      ]
+    },
+    {
+      "title": "Counter Phrases & Customizations",
+      "items": [
+        {
+          "term": "¿Me pones…? / ¿Nos pones…?",
+          "meaning": "Can you get me…? / Can you get us…?"
+        },
+        {
+          "term": "Quería + drink",
+          "meaning": "I would like… (polite Imperfecto)"
+        },
+        {
+          "term": "para tomar aquí / para llevar",
+          "meaning": "for here / to go"
+        },
+        {
+          "term": "leche de avena / leche templada",
+          "meaning": "oat milk / warm milk"
+        },
+        {
+          "term": "en taza / en vaso",
+          "meaning": "in a cup / in a glass"
+        },
+        {
+          "term": "sin azúcar / con un poco de azúcar",
+          "meaning": "without sugar / with a little sugar"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which phrase sounds MOST NATURAL when ordering at a coffee counter in Spain?",
+      "options": [
+        "Dame un café con leche ahora.",
+        "¿Me pones un café con leche, por favor?",
+        "Yo bebo un café con leche ahora.",
+        "¿Haces tú un café con leche?"
+      ],
+      "answer": 1,
+      "why": "In Spanish bars and cafés, the natural polite standard is <code>¿Me pones…, por favor?</code> (or <code>Quería…</code>). <code>Dame</code> sounds overly blunt."
+    },
+    {
+      "prompt": "What is 'un cortado' in Spanish coffee culture?",
+      "options": [
+        "A large mug of black coffee with hot water",
+        "An espresso with lots of cold milk and ice",
+        "An espresso with a small splash of milk",
+        "An instant decaf coffee from a packet"
+      ],
+      "answer": 2,
+      "why": "<code>Cortado</code> literally means 'cut' — a <code>café solo</code> softened with just a small splash of milk."
+    },
+    {
+      "prompt": "After you order a 'descafeinado', the barista asks: '¿De máquina o de sobre?'. What should you say for freshly ground espresso-machine decaf?",
+      "options": [
+        "De máquina, por favor.",
+        "De sobre, por favor.",
+        "Para llevar, gracias.",
+        "En vaso de agua, por favor."
+      ],
+      "answer": 0,
+      "why": "<code>De máquina</code> means brewed in the espresso machine, whereas <code>de sobre</code> is an instant coffee sachet."
+    },
+    {
+      "prompt": "How do you politely ask for warm (not scalding hot) milk in your coffee?",
+      "options": [
+        "Con leche muy fría",
+        "Con leche templada",
+        "Con leche de sobre",
+        "Con hielo caliente"
+      ],
+      "answer": 1,
+      "why": "<code>Templado/a</code> means 'warm / lukewarm', perfect when you don't want scalding steamed milk."
+    },
+    {
+      "prompt": "Choose the right answer to '¿Para tomar aquí o para llevar?' when you are rushing to the office:",
+      "options": [
+        "Para tomar aquí, en taza.",
+        "Para poner aquí, gracias.",
+        "Para llevar, por favor.",
+        "Para beber en la barra."
+      ],
+      "answer": 2,
+      "why": "When taking your coffee with you, always answer <code>Para llevar, por favor</code>."
+    },
+    {
+      "prompt": "Which sentence is grammatically CORRECT for talking about a coffee you drank this morning in Madrid?",
+      "options": [
+        "Esta mañana he tomado un café solo sin azúcar.",
+        "Esta mañana tomo ayer un café solo.",
+        "Esta mañana he tomada un café solo.",
+        "Esta mañana pongo un café solo."
+      ],
+      "answer": 0,
+      "why": "With the open time marker <code>esta mañana</code>, Spain uses the <code>Pretérito Perfecto</code> with an invariable participle: <code>he tomado</code>."
+    }
+  ],
+  "mission": {
+    "title": "Ordering Coffee in Malasaña (Madrid)",
+    "prompt": "<p>Imagine walking into a Madrid café with a friend. Write a realistic 6–8 line dialogue with the barista:</p><ol><li><strong>Greeting & your order:</strong> use <code>¿Me pones…?</code> or polite <code>Quería…</code>, specifying the coffee style (<code>café con leche</code>, <code>cortado</code>, or <code>americano</code>), milk type/temperature (<code>leche de avena</code> / <code>leche templada</code>), and vessel (<code>en taza / en vaso</code>).</li><li><strong>Your friend's order:</strong> include a <code>descafeinado de máquina</code> or <code>café con hielo</code> and explain why using the <code>Pretérito Perfecto</code> (e.g., <code>Hoy ya he tomado…</code>).</li><li><strong>Serving details:</strong> specify which drinks are <code>para tomar aquí</code> and which are <code>para llevar</code>, and ask for <code>un vaso de agua</code>.</li></ol>",
+    "criteria": [
+      "Used natural Spanish counter formulas ('¿Me pones…?', '¿Nos pones…?', 'Quería…').",
+      "Named at least three Spanish coffee types plus customization details (milk temperature, sugar, cup/glass).",
+      "Correctly used 'para tomar aquí', 'para llevar', and the 'vosotros' form ('¿Tenéis…?').",
+      "Included at least one grammatically accurate 'Pretérito Perfecto' sentence about this morning."
+    ]
+  }
+}

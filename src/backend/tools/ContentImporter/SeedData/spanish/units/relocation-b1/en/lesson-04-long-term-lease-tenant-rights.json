@@ -1,0 +1,672 @@
+{
+  "place": "Sevilla, España",
+  "heroImage": "/images/cities/sevilla.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 65,
+  "objectives": [
+    "Understand long-term residential rental leases in Spain (<code>LAU</code>): <code>contrato de arrendamiento, fianza, aval, prórroga, preaviso, cláusula, agencia inmobiliaria</code>.",
+    "Negotiate and review lease terms politely using the <code>Condicional Simple</code> (<code>Me gustaría revisar esta cláusula</code>, <code>¿Podríamos añadir…?</code>, <code>Preferiría pagar…</code>).",
+    "Form regular and key irregular <code>Condicional Simple</code> verbs (<code>podría, tendría, haría, pondría, saldría, querría</code>) across all persons, including <code>vosotros</code> (<code>podríais</code>).",
+    "Use <code>antes de + infinitivo</code> (<code>antes de firmar</code>) vs <code>antes de que + Subjuntivo</code> to protect tenant rights and secure the return of your deposit (<code>devolver la fianza</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Condicional Simple for Lease Negotiations + 'antes de firmar' vs 'antes de que + Subjuntivo'",
+      "notes": [
+        "When reviewing a lease with a landlord (<code>propietario / casero</code>) or an <code>agencia inmobiliaria</code>, blunt demands sound abrasive. At CEFR B1, the <code>Condicional Simple</code> is your diplomatic superpower: it softens requests and proposals (<code>Querría aclarar esta cláusula</code>, <code>¿Aceptaría usted un mes de fianza?</code>).",
+        "Forming the <code>Condicional Simple</code> is wonderfully uniform: attach the exact same endings—<code>-ía, -ías, -ía, -íamos, -íais, -ían</code>—directly to the <mark>full infinitive</mark> of any <code>-ar, -er, -ir</code> verb (<code>firmar → firmaría</code>, <code>devolver → devolvería</code>, <code>pedir → pediría</code>).",
+        "The irregular stems are identical to the <code>Futuro Simple</code>: <code>poder → podría</code>, <code>querer → querría</code>, <code>tener → tendría</code>, <code>poner → pondría</code>, <code>hacer → haría</code>, <code>salir → saldría</code>, <code>venir → vendría</code>, <code>haber → habría</code>.",
+        "Equally critical for contracts: when both clauses share the same subject, use <code>antes de + infinitivo</code> (<code>Antes de firmar el contrato, leería todas las cláusulas</code>). When the subject changes, you MUST use <code>antes de que + Subjuntivo</code> (<code>Hay que dar el preaviso antes de que termine el contrato</code>)!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Infinitive / Stem",
+            "yo / él / usted",
+            "nosotros",
+            "vosotros",
+            "Lease Negotiation Example (ES)"
+          ],
+          "rows": [
+            [
+              "firmar (reg.)",
+              "firmaría",
+              "firmaríamos",
+              "firmaríais",
+              "Yo no firmaría sin leer cada cláusula."
+            ],
+            [
+              "devolver (reg.)",
+              "devolvería",
+              "devolveríamos",
+              "devolveríais",
+              "¿En qué plazo nos devolvería la fianza?"
+            ],
+            [
+              "poder → podr-",
+              "podría",
+              "podríamos",
+              "podríais",
+              "¿Podríamos incluir el inventario en el anexo?"
+            ],
+            [
+              "tener → tendr-",
+              "tendría",
+              "tendríamos",
+              "tendríais",
+              "¿Tendría que presentar un aval bancario?"
+            ],
+            [
+              "querer → querr-",
+              "querría",
+              "querríamos",
+              "querríais",
+              "Querría confirmar cómo funciona la prórroga."
+            ],
+            [
+              "antes de + inf. / antes de que + Subj.",
+              "1 subject / 2 subjects",
+              "—",
+              "—",
+              "Antes de firmar, revisa todo · Antes de que venza el plazo…"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Antes de firmar el contrato de arrendamiento, me gustaría revisar todas las cláusulas con calma.",
+          "Before signing the lease agreement, I would like to review all the clauses carefully.",
+          "",
+          "/ˈantes ðe fiɾˈmaɾ el konˈtɾato ðe arendaˈmjento me ɣustaˈɾia reβiˈsaɾ ˈtoðas las ˈklawsulas koŋ ˈkalma/"
+        ],
+        [
+          "¿Podría explicarme cuándo se devolvería la fianza al finalizar la estancia?",
+          "Could you explain to me when the deposit would be returned at the end of the tenancy?",
+          "",
+          "/poˈðɾia ekspliˈkaɾme ˈkwando se ðeβolβeˈɾia la ˈfjanθa al finaliˈθaɾ la esˈtanθja/"
+        ],
+        [
+          "Si no tuviera nómina española, ¿aceptaría el propietario un aval o un depósito adicional?",
+          "If I didn't have a Spanish payslip, would the landlord accept a guarantee or an extra deposit?",
+          "",
+          "/si ˈno tuˈβjeɾa ˈnomina espaˈɲola aθeptaˈɾia el pɾopjeˈtaɾjo un aˈβal o un deˈposito aðiθjoˈnal/"
+        ],
+        [
+          "Debes avisar por escrito con treinta días de preaviso antes de que cumpla el año.",
+          "You must give written notice thirty days in advance before the year is up.",
+          "",
+          "/ˈdeβes aβiˈsaɾ poɾ esˈkɾito kon ˈtɾejnta ˈðias ðe pɾeaˈβiso ˈantes ðe ke ˈkumpla el ˈaɲo/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Rule #1 Check: 'antes de que' ALWAYS Triggers the Subjunctive!",
+        "body": "Never say <code>antes de que termina el contrato</code>! The conjunction <code>antes de que</code> <strong>always</strong> triggers the <code>Subjuntivo</code>: <code>antes de que termine el contrato</code>. When the subject stays the same, drop <code>que</code> and use <code>antes de + infinitivo</code>: <code>antes de firmar</code>, <code>antes de entregar las llaves</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-spanish-apartment.webp",
+        "caption": "Seville: signing a long-term rental contract and protecting your tenant rights in Spain.",
+        "altText": "Illustration for Spanish rental contracts in Seville"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Tenant Rights in Spain (LAU): fianza, prórroga, preaviso & Agency Fees",
+      "notes": [
+        "Long-term primary-residence leases in Spain (<code>vivienda habitual</code>) are governed by the Urban Leases Act—<code>LAU (Ley de Arrendamientos Urbanos)</code>. Unlike short-term seasonal contracts (<code>alquiler de temporada</code>), a standard <code>contrato de arrendamiento</code> guarantees the tenant automatic annual renewal (<code>prórroga obligatoria</code>) for up to 5 years (individual landlord) or 7 years (corporate landlord).",
+        "By law, the statutory security deposit—<code>fianza legal</code>—is strictly <mark>one month's rent</mark>, and the landlord must lodge it with the regional housing authority (<code>AVRA</code> in Andalusia). A landlord may also request a <code>garantía adicional</code> (capped at up to 2 extra months for primary residences, or a bank guarantee—<code>aval bancario</code>).",
+        "Once you move out and hand back the keys, the landlord has <mark>30 days</mark> to <code>devolver la fianza</code> (return the deposit), provided the apartment is in good order and utility bills are settled. Always sign an <code>inventario</code> with timestamped move-in photos!",
+        "To terminate a lease after the first 6 months, tenants must give written <code>preaviso</code> at least 30 days ahead. Under Spain's updated Housing Law (<code>Ley de Vivienda</code>), <code>agencia inmobiliaria</code> brokerage fees on long-term primary-residence leases must be paid by the landlord, not the tenant!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Legal Term (ES)",
+            "Rule under Spain's LAU",
+            "What to Check Before Signing"
+          ],
+          "rows": [
+            [
+              "fianza legal",
+              "1 month of rent (legally mandated)",
+              "Must be deposited with the regional agency; returned within 30 days."
+            ],
+            [
+              "garantía adicional / aval",
+              "Up to +2 extra months for residential leases or bank guarantee",
+              "Verify return conditions in a dedicated cláusula."
+            ],
+            [
+              "prórroga obligatoria",
+              "Tenant right to renew annually up to 5 (or 7) years",
+              "Beware disguised 11-month 'de temporada' leases."
+            ],
+            [
+              "preaviso",
+              "30-day written notice (after the first 6 months)",
+              "Send it in writing (email or burofax) for proof."
+            ],
+            [
+              "honorarios de agencia inmobiliaria",
+              "Paid by the landlord on long-term primary leases",
+              "Confirm upfront to avoid unlawful tenant brokerage fees."
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Según la ley, el propietario dispone de un mes para devolver la fianza tras la entrega de llaves.",
+          "By law, the landlord has one month to return the deposit after the keys are handed over.",
+          "",
+          "/seˈɣun la ˈlej el pɾopjeˈtaɾjo ðisˈpone ðe um ˈmes ˈpaɾa ðeβolˈβeɾ la ˈfjanθa tɾas la enˈtɾeɣa ðe ˈʎaβes/"
+        ],
+        [
+          "Antes de firmar, conviene comprobar si la agencia inmobiliaria cobra algún gasto indebido.",
+          "Before signing, it's wise to check whether the real estate agency is charging any improper fee.",
+          "",
+          "/ˈantes ðe fiɾˈmaɾ komˈbjene kompɾoˈβaɾ si la aˈxenθja inmoβiˈljaɾja ˈkoβɾa alˈɣuŋ ˈɡasto indeˈβiðo/"
+        ],
+        [
+          "El contrato de arrendamiento incluye una cláusula sobre la prórroga automática cada año.",
+          "The lease agreement includes a clause covering automatic annual renewal.",
+          "",
+          "/el konˈtɾato ðe arendaˈmjento iŋˈkluʝe ˈuna ˈklawsula ˈsoβɾe la ˈpɾoroɣa awtoˈmatika ˈkaða ˈaɲo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Golden Tenant Habit in Spain: 'el inventario con fotos'",
+        "body": "Before signing—or on move-in day—photograph every existing scratch, stain, or appliance condition and email the photos to your landlord (e.g., <code>test@example.com</code>) with a brief note. It is your best safeguard for getting your full <code>fianza</code> back smoothly!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Terms for Rental Contracts & Tenant Rights",
+      "notes": [
+        "Learn the precise legal vocabulary of Spain's rental market so you can read contracts and negotiate with confidence.",
+        "Focus on Peninsular <code>/θ/</code> in <code>fianza, agencia, plazo</code> and the rolled <code>r</code> in <code>arrendamiento, prórroga</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el contrato de arrendamiento",
+              "lease / rental contract (formal)",
+              "noun (m.)",
+              "/el konˈtɾato ðe arendaˈmjento/",
+              "Hemos revisado el contrato de arrendamiento punto por punto."
+            ],
+            [
+              "la fianza",
+              "security deposit",
+              "noun (f.)",
+              "/la ˈfjanθa/",
+              "La fianza legal equivale a un mes de alquiler."
+            ],
+            [
+              "el aval",
+              "guarantee, bank guarantee / guarantor",
+              "noun (m.)",
+              "/el aˈβal/",
+              "Algunos caseros piden un aval bancario adicional."
+            ],
+            [
+              "la prórroga",
+              "lease extension / renewal",
+              "noun (f.)",
+              "/la ˈpɾoroɣa/",
+              "El inquilino tiene derecho a la prórroga anual."
+            ],
+            [
+              "el preaviso",
+              "advance notice (to vacate)",
+              "noun (m.)",
+              "/el pɾeaˈβiso/",
+              "El preaviso obligatorio es de treinta días."
+            ],
+            [
+              "la cláusula",
+              "contract clause",
+              "noun (f.)",
+              "/la ˈklawsula/",
+              "Me gustaría modificar la cláusula sobre las mascotas."
+            ],
+            [
+              "devolver la fianza",
+              "to return the security deposit",
+              "verb phrase",
+              "/deβolˈβeɾ la ˈfjanθa/",
+              "El propietario debe devolver la fianza en treinta días."
+            ],
+            [
+              "la agencia inmobiliaria",
+              "real estate agency",
+              "noun (f.)",
+              "/la aˈxenθja inmoβiˈljaɾja/",
+              "Visitamos el piso con una agencia inmobiliaria de Sevilla."
+            ],
+            [
+              "el inquilino / la inquilina",
+              "tenant",
+              "noun (m./f.)",
+              "/el iŋkiˈlino/",
+              "La ley protege al inquilino en contratos de vivienda habitual."
+            ],
+            [
+              "el propietario / el casero",
+              "landlord, property owner",
+              "noun (m.)",
+              "/el pɾopjeˈtaɾjo/",
+              "Hablaría directamente con el propietario antes de firmar."
+            ],
+            [
+              "la mensualidad",
+              "monthly rent payment",
+              "noun (f.)",
+              "/la menswaliˈðað/",
+              "La mensualidad se abona del uno al cinco de cada mes."
+            ],
+            [
+              "el inventario",
+              "apartment inventory list",
+              "noun (m.)",
+              "/el imbenˈtaɾjo/",
+              "Antes de firmar, comprueba el inventario del piso."
+            ],
+            [
+              "la vivienda habitual",
+              "primary long-term residence",
+              "noun (f.)",
+              "/la βiˈβjenda aβiˈtwal/",
+              "Este contrato es de vivienda habitual, no de temporada."
+            ],
+            [
+              "rescindir el contrato",
+              "to terminate the contract",
+              "verb phrase",
+              "/resθinˈdiɾ el konˈtɾato/",
+              "Puedes rescindir el contrato tras seis meses con preaviso."
+            ],
+            [
+              "firmar",
+              "to sign",
+              "verb (-ar)",
+              "/fiɾˈmaɾ/",
+              "¿Cuándo podríamos quedar para firmar el contrato?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Watch Out for the 'contrato de temporada' Trap!",
+        "body": "Some landlords offer an 11-month <code>contrato de temporada</code> instead of a <code>vivienda habitual</code> contract to dodge mandatory <code>prórroga</code> rules and shift agency fees onto the tenant. If you live in Spain year-round, always insist on a <code>vivienda habitual</code> lease!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Reviewing a Lease in Seville's Triana District",
+      "notes": [
+        "Andriy just viewed a bright apartment in Seville's Triana neighborhood and is now reviewing the draft <code>contrato de arrendamiento</code> with an <code>agencia inmobiliaria</code> agent. Notice his polite <code>Condicional Simple</code> questions and <code>antes de firmar</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Agente inmobiliaria",
+          "target": "Hola, Andriy. Aquí tienes el borrador del contrato de arrendamiento para el piso de la calle Betis. Si todo te parece bien, podríamos firmarlo mañana.",
+          "translation": "Hi, Andriy. Here's the draft lease agreement for the apartment on Calle Betis. If everything looks good to you, we could sign it tomorrow.",
+          "note": "Conditional <code>podríamos firmarlo</code> keeps the proposal friendly and low-pressure."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Muchas gracias, Carmen. Antes de firmar, me gustaría revisar con detalle varias cláusulas para asegurarme de que es un contrato de vivienda habitual.",
+          "translation": "Thank you very much, Carmen. Before signing, I'd like to review several clauses in detail to make sure it's a primary-residence lease.",
+          "note": "<code>Antes de firmar</code> + <code>me gustaría revisar</code> + <code>cláusulas, vivienda habitual</code>."
+        },
+        {
+          "speaker": "Agente inmobiliaria",
+          "target": "Por supuesto, es un contrato de vivienda habitual de un año con prórroga automática hasta cinco años, tal como marca la ley.",
+          "translation": "Of course, it's a one-year primary-residence lease with automatic renewal up to five years, just as the law stipulates.",
+          "note": "<code>prórroga automática</code> — the tenant's core legal protection."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Perfecto. Respecto a las garantías: aquí pone un mes de fianza legal y otro de depósito adicional. ¿El propietario aceptaría mi nómina española en lugar de un aval bancario?",
+          "translation": "Great. Regarding guarantees: this states one month of statutory deposit and one month of extra security deposit. Would the landlord accept my Spanish payslip instead of a bank guarantee?",
+          "note": "<code>fianza, propietario, aval</code> + diplomatic <code>¿aceptaría…?</code>"
+        },
+        {
+          "speaker": "Agente inmobiliaria",
+          "target": "Sí, con tu contrato indefinido y las últimas tres nóminas no haría falta ningún aval. Además, los gastos de la agencia inmobiliaria los paga el propietario.",
+          "translation": "Yes, with your permanent work contract and last three payslips, no bank guarantee would be needed. Also, the real estate agency fees are paid by the landlord.",
+          "note": "<code>no haría falta</code> (Conditional of <code>hacer</code>) + <code>agencia inmobiliaria</code>."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Genial. También querría confirmar el tema del preaviso: si tuviera que rescindir el contrato después de seis meses, ¿bastaría con avisar con treinta días?",
+          "translation": "Awesome. I'd also like to confirm the notice period: if I had to terminate the lease after six months, would thirty days' notice be enough?",
+          "note": "B1 conditional clause: <code>si tuviera que rescindir… ¿bastaría…?</code> + <code>preaviso</code>."
+        },
+        {
+          "speaker": "Agente inmobiliaria",
+          "target": "Exacto, mandas un correo o un burofax con treinta días de preaviso antes de que acabe el mes correspondiente y no hay penalización.",
+          "translation": "Exactly—you send an email or burofax with thirty days' notice before the relevant month ends, and there's no penalty.",
+          "note": "<code>antes de que acabe</code> — <code>Subjuntivo</code> after <code>antes de que</code>!"
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Una última cosa: ¿podríamos adjuntar el inventario con fotos para que luego no haya dudas al devolver la fianza?",
+          "translation": "One last thing: could we attach an inventory with photos so there are no doubts later when returning the deposit?",
+          "note": "<code>inventario</code> + <code>devolver la fianza</code> + <code>para que no haya</code> (Subjuntivo)."
+        },
+        {
+          "speaker": "Agente inmobiliaria",
+          "target": "¡Claro que sí! Mañana hacemos las fotos juntos antes de entregar las llaves y lo firmamos todo como anexo.",
+          "translation": "Of course! Tomorrow we'll take the photos together before handing over the keys and sign it all as an addendum.",
+          "note": "<code>antes de entregar</code> (infinitive when the subject stays the same)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Seville's Triana & Seasonal Rental Competition",
+        "body": "In popular university and festival cities like Seville, rental competition spikes in September and spring (around <code>Semana Santa</code> and <code>Feria de Abril</code>). Having your document folder ready (<code>NIE/pasaporte, contrato de trabajo, tres últimas nóminas</code>) gives you real leverage to negotiate a transparent lease."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el contrato de arrendamiento",
+      "la fianza",
+      "el aval",
+      "la prórroga",
+      "el preaviso",
+      "la cláusula",
+      "devolver la fianza",
+      "la agencia inmobiliaria",
+      "el inquilino",
+      "el propietario",
+      "el inventario",
+      "rescindir el contrato"
+    ],
+    "gaps": [
+      {
+        "prompt": "Antes de firmar el contrato de arrendamiento, yo ___ todas las cláusulas con mucho cuidado. (revisar, Condicional)",
+        "solution": "revisaría",
+        "accepted": [
+          "revisaría"
+        ],
+        "hint": "Regular <code>Condicional Simple</code>: infinitive <code>revisar</code> + <code>-ía</code>.",
+        "explanation": "<code>revisar + -ía → revisaría</code> expresses polite advice or a hypothetical action."
+      },
+      {
+        "prompt": "¿___ usted incluir el inventario del piso como anexo del contrato? (poder, Condicional)",
+        "solution": "Podría",
+        "accepted": [
+          "Podría"
+        ],
+        "hint": "Irregular <code>Condicional</code> stem of <code>poder</code> = <code>podr-</code> + <code>-ía</code>.",
+        "explanation": "<code>¿Podría usted incluir…?</code> is a diplomatic negotiation request."
+      },
+      {
+        "prompt": "El inquilino debe enviar el preaviso por escrito antes de que ___ el plazo legal. (terminar)",
+        "solution": "termine",
+        "accepted": [
+          "termine"
+        ],
+        "hint": "After <code>antes de que</code>, ALWAYS use the <code>Subjuntivo</code>!",
+        "explanation": "<code>antes de que termine</code> — mandatory <code>Presente de Subjuntivo</code> after <code>antes de que</code>."
+      },
+      {
+        "prompt": "Al entregar las llaves, el propietario tiene treinta días para devolver la ___. (security deposit)",
+        "solution": "fianza",
+        "accepted": [
+          "fianza"
+        ],
+        "hint": "Mandatory residential security deposit.",
+        "explanation": "<code>Devolver la fianza</code> means to return the security deposit at the end of a lease."
+      },
+      {
+        "prompt": "Con tres nóminas españolas no ___ falta presentar ningún aval bancario. (hacer, Condicional)",
+        "solution": "haría",
+        "accepted": [
+          "haría"
+        ],
+        "hint": "Irregular <code>Condicional</code> stem of <code>hacer</code> = <code>har-</code> + <code>-ía</code>.",
+        "explanation": "<code>hacer → haría</code>: <code>no haría falta</code> ('it wouldn't be necessary')."
+      },
+      {
+        "prompt": "Según la ley de vivienda habitual, el contrato incluye una ___ anual hasta cinco años. (extension / renewal)",
+        "solution": "prórroga",
+        "accepted": [
+          "prórroga"
+        ],
+        "hint": "Right to automatic annual lease renewal (don't forget the accent on the first <code>ó</code>!).",
+        "explanation": "<code>La prórroga</code> is the statutory annual renewal guaranteed under Spain's LAU."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Before signing the lease agreement, I would like to review this clause.",
+        "solution": "Antes de firmar el contrato de arrendamiento, me gustaría revisar esta cláusula.",
+        "accepted": [
+          "Antes de firmar el contrato de arrendamiento, me gustaría revisar esta cláusula.",
+          "Antes de firmar el contrato de arrendamiento, querría revisar esta cláusula."
+        ],
+        "hint": "<code>Antes de firmar el contrato de arrendamiento</code> + <code>me gustaría / querría revisar esta cláusula</code>.",
+        "explanation": "Same subject → <code>antes de firmar</code> + polite <code>Condicional</code>."
+      },
+      {
+        "prompt": "Could you explain to me when they would return the security deposit?",
+        "solution": "¿Podría explicarme cuándo devolverían la fianza?",
+        "accepted": [
+          "¿Podría explicarme cuándo devolverían la fianza?",
+          "¿Podría explicarme cuándo devolverán la fianza?",
+          "¿Podría explicarme cuándo me devolverían la fianza?",
+          "¿Podría explicarme cuándo se devuelve la fianza?"
+        ],
+        "hint": "<code>¿Podría explicarme cuándo…</code> + <code>devolverían la fianza</code>.",
+        "explanation": "Conditional <code>¿Podría…?</code> and <code>devolverían</code> keep delicate financial questions polite."
+      },
+      {
+        "prompt": "Would I have to present a bank guarantee if I have a Spanish payslip?",
+        "solution": "¿Tendría que presentar un aval bancario si tengo nómina española?",
+        "accepted": [
+          "¿Tendría que presentar un aval bancario si tengo nómina española?",
+          "¿Necesitaría un aval bancario si tengo nómina española?",
+          "¿Haría falta un aval bancario si tengo nómina española?"
+        ],
+        "hint": "<code>tener → tendría</code> + <code>un aval bancario</code> + <code>si tengo nómina española</code>.",
+        "explanation": "<code>Tendría que presentar</code> uses the irregular <code>tendr-</code> stem in the conditional."
+      },
+      {
+        "prompt": "You must send thirty days' notice before terminating the contract.",
+        "solution": "Debes enviar un preaviso de treinta días antes de rescindir el contrato.",
+        "accepted": [
+          "Debes enviar un preaviso de treinta días antes de rescindir el contrato.",
+          "Tienes que enviar un preaviso de treinta días antes de rescindir el contrato."
+        ],
+        "hint": "<code>un preaviso de treinta días</code> + <code>antes de rescindir el contrato</code>.",
+        "explanation": "Same subject calls for clean <code>antes de rescindir</code>."
+      },
+      {
+        "prompt": "The real estate agency confirmed that the contract includes an annual renewal.",
+        "solution": "La agencia inmobiliaria confirmó que el contrato incluye una prórroga anual.",
+        "accepted": [
+          "La agencia inmobiliaria confirmó que el contrato incluye una prórroga anual.",
+          "La agencia inmobiliaria ha confirmado que el contrato incluye una prórroga anual."
+        ],
+        "hint": "<code>La agencia inmobiliaria confirmó que</code> + <code>el contrato incluye una prórroga anual</code>.",
+        "explanation": "<code>Prórroga anual</code> is the standard renewal wording in a <code>vivienda habitual</code> lease."
+      },
+      {
+        "prompt": "We would like to attach the inventory with photos before the landlord hands over the keys.",
+        "solution": "Querríamos añadir el inventario con fotos antes de que el propietario entregue las llaves.",
+        "accepted": [
+          "Querríamos añadir el inventario con fotos antes de que el propietario entregue las llaves.",
+          "Nos gustaría añadir el inventario con fotos antes de que el propietario entregue las llaves."
+        ],
+        "hint": "Different subjects → <code>antes de que el propietario entregue</code> (<code>Subjuntivo</code>!).",
+        "explanation": "Subject change requires <code>antes de que + Subjuntivo</code> (<code>entregar → entregue</code>)."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Condicional Simple & 'antes de (que)'",
+      "items": [
+        {
+          "term": "infinitive + -ía, -ías, -ía, -íamos, -íais, -ían",
+          "meaning": "single set of Condicional Simple endings for -ar/-er/-ir"
+        },
+        {
+          "term": "podría · querría · tendría · haría",
+          "meaning": "top 4 irregular stems in the conditional"
+        },
+        {
+          "term": "pondría · saldría · vendría · habría",
+          "meaning": "other essential irregular conditional forms"
+        },
+        {
+          "term": "antes de + infinitivo",
+          "meaning": "same subject: Antes de firmar, lee el inventario"
+        },
+        {
+          "term": "antes de que + Subjuntivo",
+          "meaning": "different subjects: antes de que termine el contrato"
+        },
+        {
+          "term": "¿Podríamos añadir…? / Me gustaría revisar…",
+          "meaning": "diplomatic B1 negotiation formulas"
+        }
+      ]
+    },
+    {
+      "title": "Long-Term Rentals in Spain",
+      "items": [
+        {
+          "term": "el contrato de arrendamiento · la vivienda habitual",
+          "meaning": "lease agreement · primary residence (LAU-protected)"
+        },
+        {
+          "term": "la fianza · devolver la fianza",
+          "meaning": "statutory security deposit (1 mo.) · return the deposit"
+        },
+        {
+          "term": "el aval · la cláusula",
+          "meaning": "guarantee / guarantor · contract clause"
+        },
+        {
+          "term": "la prórroga · el preaviso",
+          "meaning": "annual renewal · 30-day advance notice"
+        },
+        {
+          "term": "la agencia inmobiliaria · el propietario · el inquilino",
+          "meaning": "real estate agency · landlord · tenant"
+        },
+        {
+          "term": "el inventario · rescindir el contrato",
+          "meaning": "inventory list · terminate the lease"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the correct Condicional Simple form: «¿___ usted aceptar una transferencia en lugar de un aval?» (poder)",
+      "options": [
+        "Podería",
+        "Podría",
+        "Podrá",
+        "Pudiera"
+      ],
+      "answer": 1,
+      "why": "<code>Poder</code> has the irregular conditional stem <code>podr-</code>: <code>podría</code>."
+    },
+    {
+      "prompt": "Fill in the blank: «Debemos revisar el inventario antes de que el propietario ___ las llaves.» (entregar)",
+      "options": [
+        "entrega",
+        "entregará",
+        "entregue",
+        "entregar"
+      ],
+      "answer": 2,
+      "why": "<code>Antes de que</code> with a subject change always triggers the <code>Subjuntivo</code>: <code>entregar → entregue</code>."
+    },
+    {
+      "prompt": "What is the statutory security deposit («fianza legal») for a long-term residential lease in Spain?",
+      "options": [
+        "One month's rent.",
+        "Four months' rent.",
+        "Half a month's rent.",
+        "Security deposits are banned by law."
+      ],
+      "answer": 0,
+      "why": "Under Spain's <code>LAU</code>, the mandatory <code>fianza legal</code> for a <code>vivienda habitual</code> is exactly one month's rent (with optional additional guarantee capped at 2 extra months)."
+    },
+    {
+      "prompt": "Choose the sentence that correctly uses «antes de + infinitivo»:",
+      "options": [
+        "Antes de que firmar el contrato, pregunta por la prórroga.",
+        "Antes de firmar el contrato, conviene leer cada cláusula.",
+        "Antes firmar el contrato, habla con la agencia.",
+        "Antes de firmes el contrato, haz fotos del piso."
+      ],
+      "answer": 1,
+      "why": "With no change of subject, always use <code>antes de + infinitivo</code> (with <code>de</code> and without <code>que</code>)."
+    },
+    {
+      "prompt": "What does «la prórroga obligatoria» guarantee tenants in a primary-residence lease?",
+      "options": [
+        "Free furniture replacement every month.",
+        "The right to renew the lease annually for up to 5 years (or 7 if the landlord is a company).",
+        "A 50% discount on utility bills.",
+        "Exemption from paying a security deposit."
+      ],
+      "answer": 1,
+      "why": "<code>Prórroga obligatoria</code> protects tenants against early termination, granting annual renewal up to 5 (or 7) years."
+    },
+    {
+      "prompt": "What is the irregular Condicional Simple form of «querer» for «nosotros»?",
+      "options": [
+        "quereríamos",
+        "queríamos",
+        "querríamos",
+        "quisiríamos"
+      ],
+      "answer": 2,
+      "why": "In the conditional, <code>querer</code> takes the stem <code>querr-</code> (double <code>rr</code>): <code>querríamos</code>."
+    }
+  ],
+  "mission": {
+    "title": "Negotiating a Lease in Seville",
+    "prompt": "<p>You just received a draft <code>contrato de arrendamiento</code> for an apartment in Seville and are writing a polite email to the real estate agent or landlord (8–10 sentences) to clarify key terms before signing:</p><ol><li><strong>Diplomatic tone (Condicional):</strong> use at least three <code>Condicional Simple</code> forms (<code>me gustaría, querría, podríamos, aceptaría, haría falta</code>) to ask about the <code>fianza</code>, <code>aval</code>, and <code>prórroga</code>.</li><li><strong>Pre-signing conditions:</strong> include one sentence with <code>antes de + infinitivo</code> (<code>antes de firmar</code>) and one with <code>antes de que + Subjuntivo</code>.</li><li><strong>Protecting your tenant rights:</strong> request attaching an <code>inventario</code> with photos, confirm the <code>preaviso</code> period, and clarify how they will <code>devolver la fianza</code>.</li></ol>",
+    "criteria": [
+      "Accurately forms and diplomatically uses at least three Condicional Simple verbs (including irregular stems).",
+      "Correctly contrasts «antes de + infinitivo» and «antes de que + Subjuntivo».",
+      "Actively uses at least seven rental-law terms from the lesson (contrato de arrendamiento, fianza, aval, prórroga, preaviso, cláusula, agencia inmobiliaria, inventario).",
+      "Matches authentic Spanish business-email etiquette."
+    ]
+  }
+}

@@ -1,10 +1,10 @@
-using LangLab.Content.Application.Speech;
+using LangLab.Content.Contracts;
 using LangLab.Content.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
 namespace LangLab.Content.Infrastructure.Speech;
 
-public sealed class SpeechCatalogReader(ContentDbContext dbContext) : ISpeechCatalogReader
+public sealed class SpeechCatalogReader(ContentDbContext dbContext) : ISpeechSourceCatalogReader
 {
     private async Task<IReadOnlyList<string>> GetCourseListenableTextsAsync(
         Guid courseId,

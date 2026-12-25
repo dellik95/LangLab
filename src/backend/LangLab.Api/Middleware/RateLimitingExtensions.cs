@@ -1,22 +1,10 @@
 using System.Threading.RateLimiting;
-using LangLab.Api.Constants;
-using LangLab.Api.Http;
 using LangLab.BuildingBlocks.Domain.Constants;
+using LangLab.BuildingBlocks.Presentation.Constants;
+using LangLab.BuildingBlocks.Presentation.Http;
 using Microsoft.Extensions.Options;
 
 namespace LangLab.Api.Middleware;
-
-public static class RateLimitPolicies
-{
-    public const string PublicAuth = "public-auth";
-    public const string PublicDemo = "public-demo";
-    public const string SectionName = "RateLimiting";
-    public const int DefaultAuthPermitLimit = 20;
-    public const int DefaultAuthWindowSeconds = 60;
-    public const int DefaultDemoPermitLimit = 10;
-    public const int DefaultDemoWindowSeconds = 600;
-    public const int DefaultSegmentsPerWindow = 4;
-}
 
 public sealed class RateLimitingOptions
 {

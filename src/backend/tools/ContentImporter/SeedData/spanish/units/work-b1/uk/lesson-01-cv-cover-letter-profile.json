@@ -1,0 +1,676 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 65,
+  "objectives": [
+    "Описувати досягнення в резюме (<code>currículum</code>) та супровідному листі (<code>carta de presentación</code>), точно розрізняючи <code>Pretérito Indefinido</code> (завершені проєкти: <code>lideré, desarrollé, gestioné</code>) і <code>Pretérito Perfecto</code> (актуальний досвід: <code>he coordinado, he adquirido</code>).",
+    "Упевнено вживати 15 ключових іспанських кар’єрних термінів: <code>experiencia previa, formación académica, competencias, idiomas, disponibilidad, perfil profesional, logro</code>.",
+    "Структурувати професійний профіль і мотиваційний абзац за допомогою сполучників рівня B1 (<code>además, sin embargo, no obstante, por lo tanto</code>).",
+    "Орієнтуватися в стандартах іспанського ринку праці (зокрема ділового району Мадрида AZCA / Paseo de la Castellana) під час подання кандидатури."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Минулі часи досягнень у CV: Pretérito Indefinido vs Pretérito Perfecto",
+      "notes": [
+        "У резюме та <code>carta de presentación</code> рівня B1 найважливіше — показати конкретний результат, а не просто перерахувати обов’язки. Для завершених посад і проєктів у конкретному минулому періоді (<code>en 2022, entre 2021 y 2024, durante mi etapa anterior</code>) іспанці вживають активні дієслова в <code>Pretérito Indefinido</code>: <code>lideré</code> (очолив/ла), <code>desarrollé</code> (розробив/ла), <code>gestioné</code> (керував/ла), <code>coordiné</code> (координував/ла).",
+        "Натомість коли ви говорите про досвід, який триває до сьогодні, або про навички й досягнення без прив’язки до закритої дати (<code>últimamente, en los últimos años, hasta la fecha</code>), в Іспанії (<code>Castellano</code>) обирають <code>Pretérito Perfecto</code>: <code>He gestionado cuentas clave</code>, <code>He desarrollado competencias analíticas</code>.",
+        "Звертайте особливу увагу на орфографію в 1-й особі однини <code>Indefinido</code>: правильні дієслова на <code>-ar</code> завжди мають наголос і тильду на кінцевій <code>-é</code> (<code>lideré, desarrollé, gestioné, coordiné</code>). Без тильди <code>gestione</code> перетворюється на <code>Subjuntivo</code>!",
+        "В іспанських резюме часто використовують і номінальний стиль (дієслова в інфінітиві або віддієслівні іменники: <code>Gestión de equipos</code>, <code>Desarrollo de campañas</code>), але в супровідному листі та резюме-профілі (<code>perfil profesional</code>) живі особові дієслова 1-ї особи звучать значно переконливіше."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово досягнення",
+            "Indefinido (yo — завершений етап)",
+            "Perfecto (yo — актуальний досвід)",
+            "Вимова (IPA es-ES)",
+            "Приклад для CV / листа"
+          ],
+          "rows": [
+            [
+              "liderar",
+              "lideré",
+              "he liderado",
+              "/liðeˈɾe/ · /ˈe liðeˈɾaðo/",
+              "En 2023 lideré un equipo de seis analistas."
+            ],
+            [
+              "desarrollar",
+              "desarrollé",
+              "he desarrollado",
+              "/desaroˈʎe/ · /ˈe ðesaroˈʎaðo/",
+              "Desarrollé una estrategia digital para pymes."
+            ],
+            [
+              "gestionar",
+              "gestioné",
+              "he gestionado",
+              "/xestjoˈne/ · /ˈe xestjoˈnaðo/",
+              "He gestionado un presupuesto anual de 200.000 €."
+            ],
+            [
+              "coordinar",
+              "coordiné",
+              "he coordinado",
+              "/kooɾðiˈne/ · /ˈe kooɾðiˈnaðo/",
+              "Coordiné la formación interna en Madrid."
+            ],
+            [
+              "implantar",
+              "implanté",
+              "he implantado",
+              "/implanˈte/ · /ˈe implanˈtaðo/",
+              "Implanté un sistema de control de calidad."
+            ],
+            [
+              "conseguir",
+              "conseguí",
+              "he conseguido",
+              "/konseˈɣi/ · /ˈe konseˈɣiðo/",
+              "He conseguido reducir los costes en un 15 %."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Entre 2021 y 2024 lideré el departamento de atención al cliente en una empresa tecnológica.",
+          "У 2021–2024 роках я очолював(ла) відділ підтримки клієнтів у технологічній компанії.",
+          "",
+          "/ˈentɾe ˈðos ˈmil βejnˈtjuno i ˈðos ˈmil βejntiˈkwatɾo liðeˈɾe el depaɾtaˈmento ðe atenˈθjon al kliˈente en ˈuna emˈpɾesa teknoˈloxika/"
+        ],
+        [
+          "En mi experiencia previa desarrollé varias herramientas de análisis de datos.",
+          "У своєму попередньому досвіді я розробив(ла) кілька інструментів аналізу даних.",
+          "",
+          "/en mi ekspeˈɾjenθja ˈpɾeβja ðesaroˈʎe ˈβaɾjas eraˈmjentas ðe aˈnalisis ðe ˈðatos/"
+        ],
+        [
+          "Hasta la fecha he gestionado proyectos internacionales en tres idiomas.",
+          "Дотепер я керував(ла) міжнародними проєктами трьома мовами.",
+          "",
+          "/ˈasta la ˈfetʃa ˈe xestjoˈnaðo pɾoˈʝektos inteɾnaθjoˈnales en ˈtɾes iˈðjomas/"
+        ],
+        [
+          "Además, coordiné la integración de nuevos proveedores y logré mejorar los plazos.",
+          "Крім того, я координував(ла) інтеграцію нових постачальників і зміг(змогла) покращити терміни.",
+          "",
+          "/aðeˈmas kooɾðiˈne la inteɣɾaˈθjon de ˈnweβos pɾoβeeˈðoɾes i loˈɣɾe mexoˈɾaɾ los ˈplaθos/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Увага на тильду в 1-й особі Indefinido!",
+        "body": "В іспанській мові пропущений знак наголосу змінює граматичний час і особу: <code>lideré</code> = «я очолив(ла)» (Indefinido), а <code>lidere</code> = «щоб я/він/вона очолив(ла)» (Subjuntivo). Так само <code>desarrollé ≠ desarrolle</code> і <code>gestioné ≠ gestione</code>. У резюме й супровідному листі завжди перевіряйте тильди!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Сучасний підхід до складання іспанського CV та carta de presentación для ринку праці Мадрида.",
+        "altText": "Ілюстрація до уроку про резюме та супровідний лист іспанською мовою"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Структура іспанського CV, супровідного листа та сполучники B1",
+      "notes": [
+        "Типове іспанське резюме (<code>currículum</code>) займає 1–2 сторінки й містить чіткі розділи: <code>Datos personales</code> (контакти, місто, посилання на LinkedIn), <code>Perfil profesional</code> (3–4 рядки про вашу цінність), <code>Experiencia previa / laboral</code> (у зворотному хронологічному порядку), <code>Formación académica</code> (дипломи й курси), <code>Competencias</code> (тверді й гнучкі навички), <code>Idiomas</code> (із рівнем CEFR: <code>español B1, inglés C1</code>) та <code>Disponibilidad</code> (готовність до виходу на роботу або переїзду).",
+        "Супровідний лист (<code>carta de presentación</code>) не повинен дублювати резюме. Його завдання — за 3–4 стислі абзаци пояснити: 1) на яку посаду (<code>puesto de trabajo</code>) ви подаєтеся; 2) які ваші конкретні досягнення (<code>logros</code>) відповідають вимогам компанії; 3) чому саме ця компанія вас цікавить; 4) яка у вас <code>disponibilidad</code> для співбесіди.",
+        "Щоб ваш текст звучав на рівні B1, поєднуйте аргументи логічними сполучниками: <code>además</code> (крім того) додає перевагу, <code>sin embargo / no obstante</code> (проте / однак) вводить контраст, а <code>por lo tanto / por consiguiente</code> (отже / тому) підбиває висновок.",
+        "Для формального звернення до рекрутера в Іспанії використовуйте <code>Estimado/a [Ім’я]:</code> або <code>Estimado equipo de selección:</code> (в іспанській після привітання в листах ставлять двокрапку, а не кому!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Сполучник / формула B1",
+            "Функція (UK)",
+            "Приклад у carta de presentación (ES)"
+          ],
+          "rows": [
+            [
+              "Me dirijo a ustedes para…",
+              "вступне звернення",
+              "Me dirijo a ustedes para presentar mi candidatura al puesto de analista."
+            ],
+            [
+              "Además / Asimismo",
+              "додавання аргументу",
+              "Además, cuento con una sólida formación académica en economía."
+            ],
+            [
+              "Sin embargo / No obstante",
+              "делікатний контраст",
+              "No tengo experiencia en banca; sin embargo, he gestionado proyectos financieros."
+            ],
+            [
+              "Por lo tanto",
+              "логічний висновок",
+              "Domino tres idiomas; por lo tanto, puedo atender a clientes internacionales."
+            ],
+            [
+              "Quedo a su disposición para…",
+              "ввічливе завершення",
+              "Quedo a su disposición para ampliar información en una entrevista."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Mi formación académica es en ingeniería; sin embargo, en los últimos años he desarrollado mi carrera en gestión de productos.",
+          "Моя академічна освіта — інженерна; однак останніми роками я розвивав(ла) кар’єру в управлінні продуктами.",
+          "",
+          "/mi foɾmaˈθjon akaˈðemika ˈes en inxeneˈɾia | sin emˈbaɾɣo en los ˈultimos ˈaɲos ˈe ðesaroˈʎaðo mi kaˈreɾa en xesˈtjon de pɾoˈðuktos/"
+        ],
+        [
+          "Hablo inglés y español con fluidez; por lo tanto, puedo coordinar equipos en toda Europa.",
+          "Я вільно розмовляю англійською та іспанською; отже, можу координувати команди по всій Європі.",
+          "",
+          "/ˈaβlo inˈɡles i espaˈɲol kon flwiˈðeθ | poɾ lo ˈtanto ˈpweðo kooɾðiˈnaɾ eˈkipos en ˈtoða ewˈɾopa/"
+        ],
+        [
+          "Tengo disponibilidad inmediata y flexibilidad para incorporarme a la oficina de Madrid.",
+          "Я маю негайну доступність і гнучкість, щоб приєднатися до офісу в Мадриді.",
+          "",
+          "/ˈtenɡo ðisponiβiliˈðað immeˈðjata i fleksiβiliˈðað ˈpaɾa inkoɾpoˈɾaɾme a la ofiˈθina ðe maˈðɾið/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Двокрапка після привітання в іспанських листах!",
+        "body": "В українській ми ставимо знак оклику або кому, в англійській — кому, а в іспанському діловому листуванні після привітання <mark>ЗАВЖДИ ставиться двокрапка</mark>, а перший рядок тексту починається з великої літери: <code>Estimada Laura:</code> → <code>Me pongo en contacto con usted para…</code>"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 ключових слів для CV та супровідного листа",
+      "notes": [
+        "Запам’ятайте 15 високочастотних слів і дієслів, які зустрічаються в кожній вакансії на іспанських порталах (InfoJobs, LinkedIn España) та в супровідних листах.",
+        "Звертайте увагу на кастильську вимову <code>/θ/</code> у словах <code>presentación, experiencia, formación, competencias</code> і на правильне керування <code>postularse a un puesto</code> / <code>presentar la candidatura a un puesto</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el currículum (CV)",
+              "резюме",
+              "ім. чол.",
+              "/el kuˈrikulum/",
+              "He actualizado mi currículum antes de enviarlo."
+            ],
+            [
+              "la carta de presentación",
+              "супровідний лист",
+              "ім. фр. жін.",
+              "/la ˈkaɾta ðe pɾesentaˈθjon/",
+              "En la carta de presentación destaco mi motivación."
+            ],
+            [
+              "la experiencia previa",
+              "попередній досвід",
+              "ім. фр. жін.",
+              "/la ekspeˈɾjenθja ˈpɾeβja/",
+              "Se valora la experiencia previa en proyectos digitales."
+            ],
+            [
+              "la formación académica",
+              "академічна освіта",
+              "ім. фр. жін.",
+              "/la foɾmaˈθjon akaˈðemika/",
+              "Mi formación académica incluye un máster en finanzas."
+            ],
+            [
+              "las competencias",
+              "компетенції, навички",
+              "ім. жін. мн.",
+              "/las kompeˈtenθjas/",
+              "Tus competencias técnicas encajan con el puesto."
+            ],
+            [
+              "los idiomas",
+              "іноземні мови",
+              "ім. чол. мн.",
+              "/los iˈðjomas/",
+              "El dominio de idiomas es clave en esta empresa."
+            ],
+            [
+              "la disponibilidad",
+              "доступність, готовність до виходу",
+              "ім. жін.",
+              "/la ðisponiβiliˈðað/",
+              "¿Cuál es tu disponibilidad para empezar?"
+            ],
+            [
+              "el puesto de trabajo",
+              "посада, робоче місце",
+              "ім. фр. чол.",
+              "/el ˈpwesto ðe tɾaˈβaxo/",
+              "Me interesa mucho este puesto de trabajo en Madrid."
+            ],
+            [
+              "el perfil profesional",
+              "професійний профіль",
+              "ім. фр. чол.",
+              "/el peɾˈfil pɾofesjoˈnal/",
+              "Hemos revisado tu perfil profesional en LinkedIn."
+            ],
+            [
+              "liderar",
+              "очолювати, вести за собою",
+              "дієсл. (-ar)",
+              "/liðeˈɾaɾ/",
+              "El año pasado lideré la expansión en España."
+            ],
+            [
+              "desarrollar",
+              "розробляти, розвивати",
+              "дієсл. (-ar)",
+              "/desaroˈʎaɾ/",
+              "Desarrollé una nueva metodología de ventas."
+            ],
+            [
+              "gestionar",
+              "керувати, адмініструвати",
+              "дієсл. (-ar)",
+              "/xestjoˈnaɾ/",
+              "He gestionado cuentas corporativas durante cuatro años."
+            ],
+            [
+              "coordinar",
+              "координувати",
+              "дієсл. (-ar)",
+              "/kooɾðiˈnaɾ/",
+              "Coordiné un equipo multidisciplinar de diez personas."
+            ],
+            [
+              "el logro",
+              "досягнення, результат",
+              "ім. чол.",
+              "/el ˈloɣɾo/",
+              "Conviene incluir al menos un logro medible por puesto."
+            ],
+            [
+              "presentar la candidatura",
+              "подавати кандидатуру",
+              "дієсл. фр.",
+              "/pɾesenˈtaɾ la kandiðaˈtuɾa/",
+              "Voy a presentar la candidatura esta misma tarde."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Пам’ятайте рід слова «el idioma»!",
+        "body": "Хоча слово <code>idioma</code> закінчується на <code>-a</code>, воно <mark>чоловічого роду</mark> (як слова грецького походження <code>el tema, el problema, el sistema</code>): <code>un idioma nuevo</code>, <code>los idiomas que hablo</code> (ніколи <code>la idioma</code>!)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Консультація щодо резюме в коворкінгу біля Paseo de la Castellana (Мадрид)",
+      "notes": [
+        "Олена готується податися на позицію менеджерки проєктів у Мадриді й переглядає своє резюме та супровідний лист разом із кар’єрним консультантом Серхіо. Зверніть увагу на дієслова досягнень і сполучники B1."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sergio",
+          "target": "Hola, Olena. Ya he revisado tu currículum y tu carta de presentación. Tienes un perfil profesional muy sólido.",
+          "translation": "Привіт, Олено. Я вже переглянув твоє резюме та супровідний лист. У тебе дуже сильний професійний профіль.",
+          "note": "<code>he revisado</code> (актуальна дія) + <code>currículum, carta de presentación, perfil profesional</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "¡Gracias, Sergio! Quiero presentar la candidatura a un puesto de trabajo en el sector tecnológico aquí en Madrid, pero dudo sobre cómo redactar mi experiencia previa.",
+          "translation": "Дякую, Серхіо! Я хочу подати кандидатуру на посаду в технологічному секторі тут, у Мадриді, але сумніваюся, як сформулювати мій попередній досвід.",
+          "note": "<code>presentar la candidatura a un puesto de trabajo</code> + <code>experiencia previa</code>."
+        },
+        {
+          "speaker": "Sergio",
+          "target": "Tu formación académica está clarísima; sin embargo, en la experiencia conviene sustituir las listas de tareas por verbos de acción y logros concretos.",
+          "translation": "Твоя академічна освіта викладена дуже чітко; однак у досвіді варто замінити списки обов’язків на дієслова дії та конкретні досягнення.",
+          "note": "Сполучник контрасту <code>sin embargo</code> + <code>formación académica</code> і <code>logros</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Entiendo. Por ejemplo, entre 2022 y 2024 lideré un equipo de cinco personas y desarrollé el nuevo portal de clientes.",
+          "translation": "Розумію. Наприклад, у 2022–2024 роках я очолювала команду з п’яти осіб і розробила новий клієнтський портал.",
+          "note": "<code>Pretérito Indefinido</code> для завершеного періоду: <code>lideré</code> і <code>desarrollé</code>."
+        },
+        {
+          "speaker": "Sergio",
+          "target": "¡Exacto! Eso suena muchísimo más profesional. Además, mencionas que en tu empresa anterior gestionaste presupuestos internacionales, ¿verdad?",
+          "translation": "Точно! Це звучить значно професійніше. Крім того, ти згадуєш, що в попередній компанії керувала міжнародними бюджетами, правда?",
+          "note": "<code>Además</code> + <code>gestionaste</code> (2-га особа Indefinido)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Sí, gestioné proyectos con socios de Alemania y Francia, y también coordiné las entregas trimestrales.",
+          "translation": "Так, я керувала проєктами з партнерами з Німеччини та Франції, а також координувала квартальні здачі.",
+          "note": "Активні дієслова досягнень: <code>gestioné</code> і <code>coordiné</code>."
+        },
+        {
+          "speaker": "Sergio",
+          "target": "Fenomenal. Pon ese logro arriba en el resumen y destaca tus competencias digitales y tus idiomas, porque hablar español, inglés y ucraniano es una gran ventaja.",
+          "translation": "Чудово. Постав це досягнення нагору в резюме-профілі й підкресли свої цифрові компетенції та іноземні мови, бо володіння іспанською, англійською й українською — велика перевага.",
+          "note": "<code>competencias</code> + <code>idiomas</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Perfecto. Por último, ¿debo indicar mi disponibilidad en la carta de presentación?",
+          "translation": "Ідеально. І наостанок: чи маю я вказати свою доступність у супровідному листі?",
+          "note": "<code>disponibilidad</code> у <code>carta de presentación</code>."
+        },
+        {
+          "speaker": "Sergio",
+          "target": "Sí, sin duda. Añade al final que tienes disponibilidad para incorporarte en dos semanas; por lo tanto, el equipo de selección podrá planificar la entrevista enseguida.",
+          "translation": "Так, без сумніву. Додай наприкінці, що маєш можливість вийти на роботу за два тижні; отже, команда рекрутингу зможе одразу спланувати співбесіду.",
+          "note": "Сполучник висновку <code>por lo tanto</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Ринок праці Мадрида й формат резюме в Іспанії",
+        "body": "Мадрид — головний корпоративний хаб Іспанії з діловими кварталами <code>AZCA</code>, <code>Cuatro Torres</code> та стартап-зонами в районі <code>Méndez Álvaro</code>. В Іспанії резюме часто подають на 1–2 сторінки, вказуючи рівень мов за шкалою CEFR (<code>Inglés C1, Español B1</code>) і посилання на LinkedIn. Фото досі зустрічається в традиційних секторах, однак у міжнародних і технологічних компаніях Мадрида дедалі частіше приймають резюме без фото."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el currículum",
+      "la carta de presentación",
+      "la experiencia previa",
+      "la formación académica",
+      "las competencias",
+      "los idiomas",
+      "la disponibilidad",
+      "el puesto de trabajo",
+      "lideré / he liderado",
+      "desarrollé / he desarrollado",
+      "gestioné / he gestionado",
+      "el logro"
+    ],
+    "gaps": [
+      {
+        "prompt": "Entre 2022 y 2024 ___ un equipo internacional de ocho personas. (yo, liderar)",
+        "solution": "lideré",
+        "accepted": [
+          "lideré"
+        ],
+        "hint": "Завершений період (<code>entre 2022 y 2024</code>) вимагає <code>Pretérito Indefinido</code> + тильда на <code>-é</code>.",
+        "explanation": "Для закритого періоду в минулому використовуємо <code>Indefinido</code>: <code>lideré</code>."
+      },
+      {
+        "prompt": "En mi experiencia previa ___ una aplicación móvil para el departamento comercial. (yo, desarrollar)",
+        "solution": "desarrollé",
+        "accepted": [
+          "desarrollé"
+        ],
+        "hint": "<code>yo</code> в <code>Pretérito Indefinido</code> від <code>desarrollar</code>.",
+        "explanation": "Конкретне завершене досягнення з попереднього досвіду передаємо формою <code>desarrollé</code>."
+      },
+      {
+        "prompt": "Durante tres años ___ el presupuesto de marketing y ___ las campañas en España. (yo, gestionar / coordinar — впишіть лише перше дієслово)",
+        "solution": "gestioné",
+        "accepted": [
+          "gestioné"
+        ],
+        "hint": "Завершений відрізок <code>durante tres años</code> → <code>Indefinido</code> від <code>gestionar</code>.",
+        "explanation": "<code>gestioné</code> (з тильдою на <code>é</code>) виражає завершену професійну відповідальність."
+      },
+      {
+        "prompt": "Hasta la fecha ___ más de veinte proyectos digitales con clientes europeos. (yo, coordinar)",
+        "solution": "he coordinado",
+        "accepted": [
+          "he coordinado"
+        ],
+        "hint": "Маркер відкритого часу <code>hasta la fecha</code> (дотепер) вимагає <code>Pretérito Perfecto</code>.",
+        "explanation": "Для актуального досвіду до сьогоднішнього моменту в Іспанії вживаємо <code>Pretérito Perfecto</code>: <code>he coordinado</code>."
+      },
+      {
+        "prompt": "Mi formación académica es excelente; ___, quiero destacar sobre todo mis logros prácticos. (сполучник контрасту: «однак»)",
+        "solution": "sin embargo",
+        "accepted": [
+          "sin embargo",
+          "no obstante"
+        ],
+        "hint": "Формальний сполучник контрасту рівня B1 (2 слова).",
+        "explanation": "<code>Sin embargo</code> (або <code>no obstante</code>) природно поєднує дві частини речення з контрастом."
+      },
+      {
+        "prompt": "Tengo ___ inmediata para incorporarme al puesto de trabajo en Madrid. (іменник: «доступність»)",
+        "solution": "disponibilidad",
+        "accepted": [
+          "disponibilidad"
+        ],
+        "hint": "Ключовий термін резюме на позначення готовності вийти на роботу.",
+        "explanation": "<code>Disponibilidad inmediata</code> — стандартна формула в іспанських резюме та супровідних листах."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я хочу подати кандидатуру на цю посаду в Мадриді.",
+        "solution": "Quiero presentar la candidatura a este puesto de trabajo en Madrid.",
+        "accepted": [
+          "Quiero presentar la candidatura a este puesto de trabajo en Madrid.",
+          "Quiero presentar mi candidatura a este puesto de trabajo en Madrid.",
+          "Quiero presentar la candidatura para este puesto de trabajo en Madrid."
+        ],
+        "hint": "<code>presentar la candidatura a</code> + <code>este puesto de trabajo</code>.",
+        "explanation": "Стійкий діловий вираз: <code>presentar la candidatura a un puesto de trabajo</code>."
+      },
+      {
+        "prompt": "У своєму резюме я підкреслюю свою академічну освіту та іноземні мови.",
+        "solution": "En mi currículum destaco mi formación académica y mis idiomas.",
+        "accepted": [
+          "En mi currículum destaco mi formación académica y mis idiomas.",
+          "En mi currículum destaco la formación académica y los idiomas."
+        ],
+        "hint": "<code>currículum</code> + <code>destaco</code> + <code>formación académica</code> + <code>idiomas</code>.",
+        "explanation": "Зверніть увагу на наголос у <code>currículum</code> і чоловічий рід слова <code>los idiomas</code>."
+      },
+      {
+        "prompt": "Минулого року я очолив(ла) команду та розробив(ла) нову стратегію.",
+        "solution": "El año pasado lideré un equipo y desarrollé una nueva estrategia.",
+        "accepted": [
+          "El año pasado lideré un equipo y desarrollé una nueva estrategia.",
+          "El año pasado lideré un equipo y desarrollé una estrategia nueva."
+        ],
+        "hint": "<code>El año pasado</code> → <code>Indefinido</code>: <code>lideré</code> і <code>desarrollé</code>.",
+        "explanation": "Закритий часовий маркер <code>el año pasado</code> вимагає <code>Pretérito Indefinido</code>."
+      },
+      {
+        "prompt": "У супровідному листі я пояснюю свій попередній досвід і досягнення.",
+        "solution": "En la carta de presentación explico mi experiencia previa y mis logros.",
+        "accepted": [
+          "En la carta de presentación explico mi experiencia previa y mis logros.",
+          "En mi carta de presentación explico mi experiencia previa y mis logros."
+        ],
+        "hint": "<code>carta de presentación</code> + <code>experiencia previa</code> + <code>logros</code>.",
+        "explanation": "Точна ділова лексика для опису змісту супровідного листа."
+      },
+      {
+        "prompt": "Я керував(ла) міжнародними проєктами; отже, маю високі компетенції.",
+        "solution": "He gestionado proyectos internacionales; por lo tanto, tengo altas competencias.",
+        "accepted": [
+          "He gestionado proyectos internacionales; por lo tanto, tengo altas competencias.",
+          "Gestioné proyectos internacionales; por lo tanto, tengo altas competencias.",
+          "He gestionado proyectos internacionales; por lo tanto, tengo grandes competencias."
+        ],
+        "hint": "Використайте сполучник висновку <code>por lo tanto</code> і слово <code>competencias</code>.",
+        "explanation": "<code>Por lo tanto</code> логічно з’єднує досвід (<code>he gestionado</code>) із результатом (<code>competencias</code>)."
+      },
+      {
+        "prompt": "У мене немає досвіду в банках; однак я маю сильний професійний профіль.",
+        "solution": "No tengo experiencia en bancos; sin embargo, tengo un perfil profesional sólido.",
+        "accepted": [
+          "No tengo experiencia en bancos; sin embargo, tengo un perfil profesional sólido.",
+          "No tengo experiencia en bancos; sin embargo, tengo un perfil profesional fuerte.",
+          "No tengo experiencia en banca; sin embargo, tengo un perfil profesional sólido."
+        ],
+        "hint": "Контраст <code>sin embargo</code> + <code>perfil profesional sólido</code>.",
+        "explanation": "Типова стратегія рівня B1 у супровідному листі — перетворити прогалину на перевагу через <code>sin embargo</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Ключові розділи іспанського CV та листа",
+      "items": [
+        {
+          "term": "el currículum / la carta de presentación",
+          "meaning": "резюме / супровідний лист"
+        },
+        {
+          "term": "el perfil profesional",
+          "meaning": "професійний профіль (коротке резюме нагорі CV)"
+        },
+        {
+          "term": "la experiencia previa / la formación académica",
+          "meaning": "попередній досвід / академічна освіта"
+        },
+        {
+          "term": "las competencias / los idiomas",
+          "meaning": "компетенції / іноземні мови (el idioma — чол. рід!)"
+        },
+        {
+          "term": "la disponibilidad inmediata",
+          "meaning": "негайна готовність до виходу на роботу"
+        },
+        {
+          "term": "presentar la candidatura a un puesto de trabajo",
+          "meaning": "подати кандидатуру на посаду"
+        }
+      ]
+    },
+    {
+      "title": "Дієслова досягнень і сполучники B1",
+      "items": [
+        {
+          "term": "lideré / he liderado",
+          "meaning": "очолив(ла) у минулому / очолював(ла) дотепер"
+        },
+        {
+          "term": "desarrollé / he desarrollado",
+          "meaning": "розробив(ла) / розробляв(ла)"
+        },
+        {
+          "term": "gestioné / he gestionado",
+          "meaning": "керував(ла) бюджетом, проєктами"
+        },
+        {
+          "term": "coordiné / he coordinado",
+          "meaning": "координував(ла) команду, процеси"
+        },
+        {
+          "term": "sin embargo / no obstante",
+          "meaning": "однак, проте (контраст)"
+        },
+        {
+          "term": "además / por lo tanto",
+          "meaning": "крім того / отже, тому"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Який варіант ПРАВИЛЬНО передає завершене досягнення 2023 року в резюме?",
+      "options": [
+        "En 2023 he liderado un equipo de ventas.",
+        "En 2023 lideré un equipo de ventas.",
+        "En 2023 lidere un equipo de ventas.",
+        "En 2023 lidero un equipo de ventas."
+      ],
+      "answer": 1,
+      "why": "Закритий рік (<code>en 2023</code>) вимагає <code>Pretérito Indefinido</code>, а 1-ша особа однини дієслів на <code>-ar</code> обов’язково має тильду: <code>lideré</code>."
+    },
+    {
+      "prompt": "Оберіть правильний граматичний варіант для фрази «іноземні мови» в CV:",
+      "options": [
+        "las idiomas modernas",
+        "la idioma española",
+        "los idiomas modernos",
+        "unas idiomas útiles"
+      ],
+      "answer": 2,
+      "why": "Іменник <code>idioma</code> має грецьке походження і завжди належить до чоловічого роду: <code>el idioma / los idiomas modernos</code>."
+    },
+    {
+      "prompt": "Який розділовий знак ставиться після привітання в офіційній «carta de presentación» іспанською?",
+      "options": [
+        "Кома (Estimada Ana,)",
+        "Знак оклику (Estimada Ana!)",
+        "Двокрапка (Estimada Ana:)",
+        "Крапка з комою (Estimada Ana;)"
+      ],
+      "answer": 2,
+      "why": "За нормами іспанської орфографії (RAE) після звертання в листах завжди ставиться двокрапка: <code>Estimada Ana:</code>."
+    },
+    {
+      "prompt": "Який сполучник найкраще заповнює пропуск: «Domino el análisis financiero; ___, puedo aportar resultados desde el primer mes»?",
+      "options": [
+        "sin embargo",
+        "por lo tanto",
+        "aunque",
+        "en cambio"
+      ],
+      "answer": 1,
+      "why": "Друга частина є логічним наслідком першої, тому потрібен сполучник висновку <code>por lo tanto</code> («отже / тому»)."
+    },
+    {
+      "prompt": "Як іспанською природно сказати «подати кандидатуру на посаду»?",
+      "options": [
+        "presentar la candidatura a un puesto de trabajo",
+        "hacer un puesto de trabajo",
+        "enviar una disponibilidad al puesto",
+        "poner la formación académica"
+      ],
+      "answer": 0,
+      "why": "Стійка ділова колокація в Іспанії — <code>presentar la candidatura a un puesto de trabajo</code> (або <code>postularse a un puesto</code>)."
+    },
+    {
+      "prompt": "Яке речення доречно використати для опису актуального досвіду до сьогоднішнього дня («hasta la fecha»)?",
+      "options": [
+        "Hasta la fecha gestioné diez proyectos.",
+        "Hasta la fecha gestionaba diez proyectos.",
+        "Hasta la fecha he gestionado diez proyectos.",
+        "Hasta la fecha gestione diez proyectos."
+      ],
+      "answer": 2,
+      "why": "Маркер <code>hasta la fecha</code> позначає відкритий період, що триває дотепер, тому в Іспанії обираємо <code>Pretérito Perfecto</code>: <code>he gestionado</code>."
+    }
+  ],
+  "mission": {
+    "title": "Міні-лист: моя carta de presentación для компанії в Мадриді",
+    "prompt": "<p>Напишіть короткий супровідний лист (8–10 речень) для подання на омріяну посаду в компанії в Мадриді:</p><ol><li><strong>Звернення і мета (2 речення):</strong> почніть із правильного іспанського звернення з двокрапкою (<code>Estimado equipo de selección:</code>) і вкажіть, на який <code>puesto de trabajo</code> ви подаєте кандидатуру.</li><li><strong>Досвід і досягнення (3–4 речення):</strong> опишіть принаймні 2 завершені досягнення в <code>Indefinido</code> (<code>lideré, desarrollé, gestioné, coordiné</code>) і 1 актуальне досягнення в <code>Perfecto</code> (<code>he gestionado / he desarrollado</code>).</li><li><strong>Освіта, компетенції та мови (2 речення):</strong> згадайте вашу <code>formación académica</code>, <code>competencias</code> та <code>idiomas</code>, поєднавши думки сполучниками <code>además</code>, <code>sin embargo</code> або <code>por lo tanto</code>.</li><li><strong>Доступність і прощання (1–2 речення):</strong> зазначте вашу <code>disponibilidad</code> і ввічливо завершіть лист (<code>Quedo a su disposición…</code>).</li></ol>",
+    "criteria": [
+      "Дотримано іспанського формату листа (двокрапка після привітання, ділове завершення).",
+      "Коректно розрізнено Pretérito Indefinido (із тильдами в 1-й особі: lideré, desarrollé, gestioné) і Pretérito Perfecto.",
+      "Використано щонайменше 6 термінів уроку (currículum, experiencia previa, formación académica, competencias, idiomas, disponibilidad, logro тощо).",
+      "Додано принаймні два сполучники рівня B1 (además, sin embargo, no obstante, por lo tanto)."
+    ]
+  }
+}

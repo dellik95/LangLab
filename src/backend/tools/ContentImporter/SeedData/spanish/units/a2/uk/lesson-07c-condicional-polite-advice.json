@@ -1,0 +1,758 @@
+{
+  "place": "San Sebastián, España",
+  "heroImage": "/images/cities/san-sebastian.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 60,
+  "objectives": [
+    "Утворювати <strong>Condicional Simple</strong> за допомогою єдиного набору закінчень <code>-ía, -ías, -ía, -íamos, -íais, -ían</code> (із тильдою на <code>í</code> в усіх 6 особах!) прямо на цілий інфінітив.",
+    "Миттєво переносити вже відомі 12 неправильних основ із Futuro Simple в Condicional (<code>tendría, pondría, saldría, vendría, valdría, podría, sabría, cabría, querría, habría, haría, diría</code>).",
+    "Висловлювати мрії й бажання (<code>me gustaría, me encantaría, preferiría</code>) та робити делікатні ввічливі прохання в Іспанії (<code>¿Podrías ayudarme?</code>, <code>¿Te importaría…?</code>, <code>¿Le importaría…?</code>).",
+    "Давати дружні й тактовні поради за допомогою <code>deberías + infinitivo</code>, <code>tendrías que + infinitivo</code>, <code>yo en tu lugar + condicional</code> і <code>yo que tú + condicional</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Condicional Simple: одне правило закінчень і ті самі 12 основ",
+      "notes": [
+        "Якщо ви вивчили Futuro Simple в Уроці 07a, то <strong>Condicional Simple</strong> (умовний спосіб, українське «би / б»: «я б поїхав, ти б зміг») уже наполовину у вас у кишені! Принцип ідентичний: беремо <strong>цілий інфінітив</strong> (<code>hablar, comer, vivir</code>) і додаємо ОДИН набір закінчень: <code>-ía, -ías, -ía, -íamos, -íais, -ían</code>.",
+        "Зверніть увагу на приємні деталі: по-перше, закінчення <code>-ía, -ías, -ía, -íamos, -íais, -ían</code> точнісінько збігаються із закінченнями Imperfecto для дієслів на <code>-er / -ir</code> — тільки тепер ми додаємо їх до цілого інфінітива! По-друге, <mark>УСІ 6 ФОРМ</mark> (включно з <code>nosotros</code>: <code>hablaríamos</code>!) мають тильду над <code>í</code>.",
+        "І найкращий подарунок іспанської граматики: у Condicional Simple працюють <strong>ТОЧНО ТІ САМІ 12 неправильних основ</strong>, що й у Futuro Simple! Ніяких нових винятків: <code>tendr- → tendría</code>, <code>podr- → podría</code>, <code>har- → haría</code>, <code>dir- → diría</code>, <code>saldr- → saldría</code>, <code>querr- → querría</code>, <code>pondr- → pondría</code>, <code>vendr- → vendría</code>, <code>valdr- → valdría</code>, <code>sabr- → sabría</code>, <code>cabr- → cabría</code>, <code>habr- → habría</code>.",
+        "Зверніть увагу, що форми <code>yo</code> і <code>él / ella / usted</code> збігаються (<code>yo hablaría = ella hablaría</code>), тому за потреби уточнюйте підмет займенником (<code>Yo en tu lugar iría</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Особа",
+            "Закінчення",
+            "HABLAR (-ar)",
+            "COMER (-er)",
+            "VIVIR (-ir)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "-ía",
+              "hablaría",
+              "comería",
+              "viviría"
+            ],
+            [
+              "tú",
+              "-ías",
+              "hablarías",
+              "comerías",
+              "vivirías"
+            ],
+            [
+              "él / ella / usted",
+              "-ía",
+              "hablaría",
+              "comería",
+              "viviría"
+            ],
+            [
+              "nosotros / nosotras",
+              "-íamos (тильда!)",
+              "hablaríamos",
+              "comeríamos",
+              "viviríamos"
+            ],
+            [
+              "vosotros / vosotras",
+              "-íais (тильда!)",
+              "hablaríais",
+              "comeríais",
+              "viviríais"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "-ían",
+              "hablarían",
+              "comerían",
+              "vivirían"
+            ]
+          ],
+          "readingColumns": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "headers": [
+            "Дієслово",
+            "Основа (як у Futuro)",
+            "yo / él (Condicional)",
+            "tú / nosotros",
+            "Значення (UK)"
+          ],
+          "rows": [
+            [
+              "poder",
+              "podr-",
+              "podría",
+              "podrías / podríamos",
+              "міг би / чи міг би ти"
+            ],
+            [
+              "tener",
+              "tendr-",
+              "tendría",
+              "tendrías / tendríamos",
+              "мав би / варто було б"
+            ],
+            [
+              "hacer",
+              "har-",
+              "haría",
+              "harías / haríamos",
+              "зробив би"
+            ],
+            [
+              "decir",
+              "dir-",
+              "diría",
+              "dirías / diríamos",
+              "сказав би"
+            ],
+            [
+              "querer",
+              "querr-",
+              "querría",
+              "querrías / querríamos",
+              "хотів би (ввічливо)"
+            ],
+            [
+              "salir / venir",
+              "saldr- / vendr-",
+              "saldría / vendría",
+              "saldrías / vendríamos",
+              "вийшов би / прийшов би"
+            ],
+            [
+              "poner / saber",
+              "pondr- / sabr-",
+              "pondría / sabría",
+              "pondrías / sabríamos",
+              "поклав би / знав би"
+            ],
+            [
+              "haber (hay)",
+              "habr-",
+              "habría (безособ.)",
+              "—",
+              "було б (наявність)"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me encantaría pasar una semana en San Sebastián y pasear por la playa de La Concha.",
+          "Я б із задоволенням провів тиждень у Сан-Себастьяні й погуляв уздовж пляжу Ла-Конча.",
+          "",
+          "/me eŋkantaˈɾia paˈsaɾ ˈuna seˈmana en san seβasˈtjan i paseˈaɾ poɾ la ˈplaʎa ðe la ˈkontʃa/"
+        ],
+        [
+          "Perdone, ¿podría decirme dónde está la parada del funicular del Monte Igueldo?",
+          "Вибачте, чи не могли б ви підказати мені, де зупинка фунікулера на гору Ігельдо?",
+          "",
+          "/peɾˈðone poˈðɾia ðeˈθiɾme ˈdonde esˈta la paˈɾaða ðel funikuˈlaɾ del ˈmonte iˈɣeldo/"
+        ],
+        [
+          "Yo que tú reservaría mesa hoy mismo; en agosto casi nunca hay sitio libre.",
+          "На твоєму місці я б забронював столик уже сьогодні; у серпні майже ніколи немає вільних місць.",
+          "",
+          "/ˈʝo ke ˈtu reseɾβaˈɾia ˈmesa ˈoj ˈmizmo en aˈɣosto ˈkasi ˈnuŋka ˈaj ˈsitjo ˈliβɾe/"
+        ],
+        [
+          "¿Vosotros saldríais a cenar por la Parte Vieja o preferiríais algo tranquilo?",
+          "Ви б (друзі) пішли вечеряти до Старого міста чи віддали б перевагу чомусь спокійному?",
+          "",
+          "/boˈsotɾos salˈdɾiajs a θeˈnaɾ poɾ la ˈpaɾte ˈβjexa o pɾefeɾiˈɾiajs ˈalɣo tɾaŋˈkilo/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Тильда в «nosotros»: Futuro vs Condicional",
+        "body": "Порівняйте й не плутайте: у Futuro <code>nosotros</code> пишеться БЕЗ тильди (<code>hablaremos, tendremos</code>), а в Condicional <code>nosotros</code> ЗАВЖДИ має тильду на <code>í</code> (<code>hablaríamos, tendríamos</code>) — так само, як у решті п’яти осіб!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-weekend-plans.webp",
+        "caption": "Сан-Себастьян: мрії, ввічливі прохання й дружні поради через Condicional Simple.",
+        "altText": "Друзі на терасі обговорюють мрії й поради"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Три головні суперсили Condicional: бажання, ввічливі прохання й поради",
+      "notes": [
+        "<strong>1. Бажання і мрії:</strong> найчастотніші формули — <code>me gustaría + infinitivo</code> («я б хотів / мені б хотілося»), <code>me encantaría + infinitivo</code> («я б із величезним задоволенням…») і <code>preferiría + infinitivo</code> («я б волів / воліла»). У кафе чи магазині делікатний аналог <code>quiero</code> — це <code>querría</code> («я б хотів»): <code>Querría una habitación con vistas al mar</code>.",
+        "<strong>2. Суперввічливі прохання:</strong> в Іспанії <code>¿Puedes abrir la ventana?</code> цілком нормальне серед друзів, але <code>¿Podrías abrir la ventana?</code> (<code>tú</code>) або <code>¿Podría traerme la cuenta, por favor?</code> (<code>usted</code>) звучать ще м’якше й елегантніше. Золотий стандарт ввічливості — конструкція <code>¿Te importaría + infinitivo?</code> (<code>tú</code>) / <code>¿Le importaría + infinitivo?</code> (<code>usted</code>) / <code>¿Os importaría + infinitivo?</code> (<code>vosotros</code>) — «Чи не був би ти проти…? / Чи не заперечували б ви…?».",
+        "<strong>3. М’які й переконливі поради:</strong> щоб порадити другу щось без командного тону, використовуйте <code>deberías + infinitivo</code> («тобі варто було б / ти мав би»), <code>tendrías que + infinitivo</code> («тобі слід було б») або <code>podrías + infinitivo</code> («ти міг би»).",
+        "І два найулюбленіші розмовні зачини іспанців для поради: <code>Yo en tu lugar + condicional</code> («Я б на твоєму місці…») і ще живіше <code>Yo que tú + condicional</code> («Був би я тобою / На твоєму місці я б…»): <code>Yo que tú hablaría con tu jefa mañana mismo</code>. Увага: після <code>Yo que tú</code> дієслово стоїть у 1-й особі <code>yo</code> (<code>yo iría, yo compraría</code>)!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Комунікативна мета",
+            "Іспанська формула (ES)",
+            "Приклад у реченні",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Мрія / бажання",
+              "me gustaría / me encantaría + inf.",
+              "Me gustaría aprender a hacer surf.",
+              "Я б хотів навчитися серфінгу."
+            ],
+            [
+              "Делікатне замовлення",
+              "querría + ім. / inf.",
+              "Querría reservar una mesa para dos.",
+              "Я б хотів забронювати столик на двох."
+            ],
+            [
+              "Ввічливе прохання (tú/usted)",
+              "¿Podrías / Podría + inf.?",
+              "¿Podrías ayudarme con la maleta?",
+              "Чи міг би ти допомогти мені з валізою?"
+            ],
+            [
+              "Ультраввічливе прохання",
+              "¿Te / Le / Os importaría + inf.?",
+              "¿Te importaría bajar un poco la música?",
+              "Ти не проти зробити музику трохи тихішою?"
+            ],
+            [
+              "М’яка порада",
+              "deberías / tendrías que + inf.",
+              "Deberías descansar un poco hoy.",
+              "Тобі варто було б трохи відпочити сьогодні."
+            ],
+            [
+              "Порада від себе",
+              "Yo en tu lugar / Yo que tú + Cond. (yo)",
+              "Yo que tú probaría la tarta de queso.",
+              "На твоєму місці я б скуштував чизкейк."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Te importaría hacerme una foto con la bahía de La Concha detrás? — ¡No, claro que no, faltaría más!",
+          "Ти не проти сфотографувати мене на фоні затоки Ла-Конча? — Ні, звісно ні, про що мова!",
+          "",
+          "/te impoɾtaˈɾia aˈθeɾme ˈuna ˈfoto kon la βaˈia ðe la ˈkontʃa ðeˈtɾas no ˈklaɾo ke ˈno faltaˈɾia ˈmas/"
+        ],
+        [
+          "Deberías subir al Monte Igueldo al atardecer; desde arriba las vistas son espectaculares.",
+          "Тобі варто піднятися на гору Ігельдо на заході сонця; згори краєвиди неймовірні.",
+          "",
+          "/deβeˈɾias suˈβiɾ al ˈmonte iˈɣeldo al ataɾðeˈθeɾ ˈdezðe aˈriβa las ˈβistas son espektakuˈlaɾes/"
+        ],
+        [
+          "Yo en tu lugar no llevaría zapatos nuevos para caminar tanto por San Sebastián.",
+          "На твоєму місці я б не взував нове взуття, щоб так багато ходити по Сан-Себастьяну.",
+          "",
+          "/ˈʝo en tu luˈɣaɾ no ʎeβaˈɾia θaˈpatos ˈnweβos ˈpaɾa kamiˈnaɾ ˈtanto poɾ san seβasˈtjan/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Як відповідати на «¿Te importaría…?»",
+        "body": "Пам’ятайте логіку запитання <code>¿Te importaría…?</code> («Чи заважало б це тобі?»): якщо ви <strong>згодні допомогти</strong>, відповідайте «НІ»! Типові відповіді в Іспанії: <code>¡No, nada!</code> («Ні, зовсім ні!»), <code>¡Claro que no!</code> («Звісно ні!») або шикарна ідіома <code>¡Faltaría más!</code> («Та про що мова, звісно!»)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для порад, прохань і гастрономії Сан-Себастьяна",
+      "notes": [
+        "Запам’ятайте 15 корисних слів для ввічливого спілкування, надання порад і прогулянок у Сан-Себастьяні (Доностії) — гастрономічній столиці Іспанії.",
+        "Зверніть увагу на дієслово <code>importar</code> (працює як <code>gustar</code>: <code>me / te / le / nos / os / les importaría</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "deber (deberías)",
+              "бути повинним / варто було б",
+              "дієсл. (-er)",
+              "/deˈβeɾ/",
+              "Deberías dormir al menos ocho horas."
+            ],
+            [
+              "importar (¿te importaría…?)",
+              "мати значення / заперечувати",
+              "дієсл. (-ar)",
+              "/impoɾˈtaɾ/",
+              "¿Te importaría cerrar la puerta?"
+            ],
+            [
+              "aconsejar",
+              "радити",
+              "дієсл. (-ar)",
+              "/akonseˈxaɾ/",
+              "¿Qué restaurante me aconsejarías?"
+            ],
+            [
+              "el consejo",
+              "порада",
+              "ім. ч. р.",
+              "/konˈsexo/",
+              "Te daría un consejo muy práctico."
+            ],
+            [
+              "en tu lugar",
+              "на твоєму місці",
+              "вираз",
+              "/en tu luˈɣaɾ/",
+              "Yo en tu lugar aceptaría la oferta."
+            ],
+            [
+              "yo que tú",
+              "на твоєму місці (розмовне)",
+              "вираз",
+              "/ˈʝo ke ˈtu/",
+              "Yo que tú compraría el billete hoy."
+            ],
+            [
+              "preferir (preferiría)",
+              "віддавати перевагу",
+              "дієсл. (-ir)",
+              "/pɾefeˈɾiɾ/",
+              "Preferiría una mesa en la terraza."
+            ],
+            [
+              "aprovechar",
+              "скористатися нагодою / часом",
+              "дієсл. (-ar)",
+              "/apɾoβeˈtʃaɾ/",
+              "Deberíais aprovechar el buen tiempo."
+            ],
+            [
+              "el favor",
+              "послуга",
+              "ім. ч. р.",
+              "/faˈβoɾ/",
+              "¿Podrías hacerme un favor?"
+            ],
+            [
+              "¡Faltaría más!",
+              "Та про що мова! / Звісно!",
+              "вигук",
+              "/faltaˈɾia ˈmas/",
+              "¿Me pasas la sal? — ¡Faltaría más!"
+            ],
+            [
+              "las vistas",
+              "краєвид (завжди множина!)",
+              "ім. ж. р. мн.",
+              "/las ˈβistas/",
+              "El hotel tendría vistas al mar."
+            ],
+            [
+              "el atardecer",
+              "захід сонця",
+              "ім. ч. р.",
+              "/ataɾðeˈθeɾ/",
+              "Me encantaría ver el atardecer desde el monte."
+            ],
+            [
+              "la tarta de queso",
+              "баскський чизкейк",
+              "вираз ж. р.",
+              "/ˈtaɾta ðe ˈkeso/",
+              "Deberías probar la tarta de queso de Donostia."
+            ],
+            [
+              "cambiar de opinión",
+              "передумати, змінити думку",
+              "вираз",
+              "/kamˈbjaɾ ðe opiˈnjon/",
+              "Yo en tu lugar no cambiaría de opinión."
+            ],
+            [
+              "ahorrar",
+              "заощаджувати (гроші / час)",
+              "дієсл. (-ar)",
+              "/aoˈraɾ/",
+              "En autobús ahorrarías bastante dinero."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«Las vistas» — завжди в множині!",
+        "body": "Коли йдеться про панораму чи краєвид із вікна, готелю або гори, іспанська вживає множину <code>las vistas</code>: <code>una habitación con vistas al mar</code>, <code>unas vistas increíbles</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Поради й прохання в Сан-Себастьяні (Доностії)",
+      "notes": [
+        "Максим приїхав до Сан-Себастьяна на два дні й радиться зі своєю баскською колегою Амайєю, як ідеально провести час і що робити з пропозицією про нову роботу. Зверніть увагу на живу роботу Condicional Simple у проханнях (<code>¿Podrías…?</code>, <code>¿Te importaría…?</code>), бажаннях (<code>me encantaría</code>, <code>preferiría</code>) та порадах (<code>deberías</code>, <code>yo que tú</code>, <code>yo en tu lugar</code>)."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Maksym",
+          "target": "Oye, Amaia, ¿podrías hacerme un favor? Solo tengo dos días en San Sebastián y me gustaría aprovecharlos al máximo.",
+          "translation": "Слухай, Амайє, чи не могла б ти зробити мені послугу? У мене лише два дні в Сан-Себастьяні, і я б хотів використати їх на максимум.",
+          "note": "Ввічливе прохання <code>¿podrías…?</code> + бажання <code>me gustaría</code>."
+        },
+        {
+          "speaker": "Amaia",
+          "target": "¡Claro, faltaría más! A ver, yo en tu lugar empezaría la mañana paseando por la playa de La Concha hasta el Peine del Viento.",
+          "translation": "Звісно, про що мова! Тож, на твоєму місці я б почала ранок із прогулянки пляжем Ла-Конча до скульптури «Гребінь вітру».",
+          "note": "Ідіома <code>¡faltaría más!</code> + порада <code>yo en tu lugar empezaría</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡Qué planazo! ¿Y dónde me aconsejarías comer al mediodía?",
+          "translation": "Який крутий план! А де б ти порадила мені пообідати опівдні?",
+          "note": "Запитання про пораду в Condicional: <code>¿dónde me aconsejarías…?</code>"
+        },
+        {
+          "speaker": "Amaia",
+          "target": "Deberías ir a la Parte Vieja de pintxos. Y yo que tú probaría sin falta la famosa tarta de queso vasca.",
+          "translation": "Тобі варто піти до Старого міста на пінчос. І на твоєму місці я б неодмінно скуштувала знаменитий баскський чизкейк.",
+          "note": "<code>Deberías ir</code> + <code>yo que tú probaría</code> (1-ша особа!)."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Me encantaría probarla. ¿Te importaría apuntarme el nombre del bar en un mensaje?",
+          "translation": "Я б із задоволенням його скуштував. Ти не проти записати мені назву бару в повідомленні?",
+          "note": "Ультраввічливе прохання <code>¿Te importaría + inf.?</code>"
+        },
+        {
+          "speaker": "Amaia",
+          "target": "No, nada, ahora mismo te lo mando. Y por la tarde podrías subir en funicular al Monte Igueldo para ver el atardecer: las vistas son únicas.",
+          "translation": "Ні, зовсім ні, зараз же тобі надішлю. А по обіді ти міг би піднятися фунікулером на гору Ігельдо подивитися захід сонця: краєвиди унікальні.",
+          "note": "Згода на <code>¿Te importaría?</code> через <code>No, nada</code> + м’яка порада <code>podrías subir</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Genial. Por cierto, quería pedirte otro consejo: me han ofrecido un puesto en remoto aquí en el norte, pero tendría que mudarme en otoño. ¿Tú qué harías?",
+          "translation": "Чудово. До речі, хотів попросити ще одну пораду: мені запропонували віддалену посаду тут на півночі, але мені довелося б переїхати восени. А що б зробила ти?",
+          "note": "Неправильні основи: <code>tendría que</code> (<code>tener</code>) і <code>¿qué harías?</code> (<code>hacer</code>)."
+        },
+        {
+          "speaker": "Amaia",
+          "target": "Mmm, yo no lo dudaría ni un segundo. Aquí tendrías mar, montaña y una calidad de vida fantástica.",
+          "translation": "Хм, я б не вагалася ні секунди. Тут у тебе були б море, гори і фантастична якість життя.",
+          "note": "<code>no lo dudaría</code> + <code>tendrías</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "La verdad es que preferiría vivir cerca del mar que en una ciudad enorme. ¡Gracias por todos tus consejos!",
+          "translation": "По правді кажучи, я б волів жити біля моря, ніж у величезному місті. Дякую за всі твої поради!",
+          "note": "Вираження переваги: <code>preferiría vivir…</code>"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Сан-Себастьян (Donostia) — столиця чизкейку й мішленівських зірок",
+        "body": "Сан-Себастьян (баск. <em>Donostia</em>) відомий дугоподібною бухтою <code>La Concha</code>, рекордною кількістю зірок Michelin на душу населення та знаменитим запеченим баскським чизкейком (<code>tarta de queso</code>), який народився саме в барі Старого міста <code>Parte Vieja</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "me gustaría",
+      "me encantaría",
+      "¿Podrías…?",
+      "¿Te importaría…?",
+      "querría",
+      "deberías",
+      "tendrías que",
+      "yo en tu lugar",
+      "yo que tú",
+      "¿qué harías?",
+      "preferiría",
+      "¡Faltaría más!"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdona, ¿___ ayudarme a subir esta maleta al tren? (poder, tú)",
+        "solution": "podrías",
+        "accepted": [
+          "podrías"
+        ],
+        "hint": "Ввічливе прохання до друга (<code>tú</code>) з неправильною основою <code>poder → podr-</code>.",
+        "explanation": "Основа <code>podr-</code> + закінчення Condicional для <code>tú</code> (<code>-ías</code>) = <code>podrías</code>."
+      },
+      {
+        "prompt": "Yo que tú ___ una mesa en la Parte Vieja antes del viernes. (reservar)",
+        "solution": "reservaría",
+        "accepted": [
+          "reservaría"
+        ],
+        "hint": "Після <code>Yo que tú</code> дієслово стоїть у 1-й особі однини (<code>yo</code>) в Condicional!",
+        "explanation": "<code>Yo que tú</code> означає «Я б на твоєму місці», тому вживаємо форму <code>yo</code>: <code>reservaría</code>."
+      },
+      {
+        "prompt": "¿Te ___ cerrar un poco la ventana? Hace bastante viento. (importar)",
+        "solution": "importaría",
+        "accepted": [
+          "importaría"
+        ],
+        "hint": "Ультраввічлива формула прохання з дієсловом <code>importar</code> у 3-й особі однини.",
+        "explanation": "Формула <code>¿Te importaría + infinitivo?</code> («Чи не заперечував би ти…?»)."
+      },
+      {
+        "prompt": "Nosotros ___ viajar a San Sebastián en septiembre, cuando hace menos calor. (preferir)",
+        "solution": "preferiríamos",
+        "accepted": [
+          "preferiríamos"
+        ],
+        "hint": "Condicional для <code>nosotros</code>: інфінітив + <code>-íamos</code> (обов’язково з тильдою на <code>í</code>!).",
+        "explanation": "На відміну від Futuro, у Condicional форма <code>nosotros</code> завжди має тильду: <code>preferiríamos</code>."
+      },
+      {
+        "prompt": "Si estás tan cansado, ___ dormir más y descansar este fin de semana. (deber, tú)",
+        "solution": "deberías",
+        "accepted": [
+          "deberías"
+        ],
+        "hint": "М’яка порада другу (<code>tú</code>): <code>deber</code> + <code>-ías</code>.",
+        "explanation": "Для дружньої поради іспанська використовує <code>deberías + infinitivo</code>."
+      },
+      {
+        "prompt": "¿Tú qué ___ en mi situación? No sé si aceptar el trabajo. (hacer)",
+        "solution": "harías",
+        "accepted": [
+          "harías"
+        ],
+        "hint": "Коротка неправильна основа <code>hacer → har-</code> + закінчення для <code>tú</code> (<code>-ías</code>).",
+        "explanation": "Condicional використовує ту саму основу <code>har-</code>, що й Futuro: <code>¿qué harías?</code>"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Чи міг би ти допомогти мені з цим текстом?",
+        "solution": "¿Podrías ayudarme con este texto?",
+        "accepted": [
+          "¿Podrías ayudarme con este texto?",
+          "¿Me podrías ayudar con este texto?"
+        ],
+        "hint": "Ввічливе прохання на <code>tú</code>: <code>¿Podrías ayudarme…?</code>",
+        "explanation": "Неправильна основа <code>podr-</code> + <code>-ías</code>: <code>¿Podrías ayudarme con este texto?</code>"
+      },
+      {
+        "prompt": "Я б із задоволенням поїхав до Сан-Себастьяна влітку.",
+        "solution": "Me encantaría ir a San Sebastián en verano.",
+        "accepted": [
+          "Me encantaría ir a San Sebastián en verano.",
+          "Me encantaría viajar a San Sebastián en verano."
+        ],
+        "hint": "Використайте формулу сильного бажання <code>me encantaría + infinitivo</code>.",
+        "explanation": "<code>Me encantaría</code> — «мені б страшенно сподобалося / я б із задоволенням»."
+      },
+      {
+        "prompt": "Ти не проти зробити музику трохи тихішою?",
+        "solution": "¿Te importaría bajar un poco la música?",
+        "accepted": [
+          "¿Te importaría bajar un poco la música?",
+          "¿Te importaría bajar la música un poco?"
+        ],
+        "hint": "Формула <code>¿Te importaría + infinitivo?</code>; «зробити тихіше» = <code>bajar la música</code>.",
+        "explanation": "Делікатне прохання: <code>¿Te importaría bajar un poco la música?</code>"
+      },
+      {
+        "prompt": "На твоєму місці я б поговорив із ним сьогодні.",
+        "solution": "Yo en tu lugar hablaría con él hoy.",
+        "accepted": [
+          "Yo en tu lugar hablaría con él hoy.",
+          "En tu lugar hablaría con él hoy.",
+          "Yo que tú hablaría con él hoy."
+        ],
+        "hint": "<code>Yo en tu lugar</code> або <code>Yo que tú</code> + Condicional у формі <code>yo</code>.",
+        "explanation": "Класична формула поради: <code>Yo en tu lugar hablaría con él hoy.</code>"
+      },
+      {
+        "prompt": "Тобі варто було б скуштувати баскський чизкейк.",
+        "solution": "Deberías probar la tarta de queso vasca.",
+        "accepted": [
+          "Deberías probar la tarta de queso vasca.",
+          "Tendrías que probar la tarta de queso vasca.",
+          "Deberías probar la tarta de queso."
+        ],
+        "hint": "М’яка порада = <code>deberías probar</code>; чизкейк = <code>la tarta de queso</code>.",
+        "explanation": "<code>Deberías + infinitivo</code> передає доброзичливу пораду без тиску."
+      },
+      {
+        "prompt": "Вибачте, чи не могли б ви (usted) принести нам рахунок, будь ласка?",
+        "solution": "Perdone, ¿podría traernos la cuenta, por favor?",
+        "accepted": [
+          "Perdone, ¿podría traernos la cuenta, por favor?",
+          "Perdone, ¿nos podría traer la cuenta, por favor?",
+          "Disculpe, ¿podría traernos la cuenta, por favor?"
+        ],
+        "hint": "Ввічливе <code>usted</code>: <code>Perdone, ¿podría traernos…?</code>",
+        "explanation": "У ресторані <code>¿podría traernos la cuenta, por favor?</code> звучить бездоганно ввічливо."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Форми Condicional Simple (правильні та 12 основ)",
+      "items": [
+        {
+          "term": "-ía, -ías, -ía, -íamos, -íais, -ían",
+          "meaning": "єдині закінчення на цілий інфінітив (тильда на í в усіх 6 особах!)"
+        },
+        {
+          "term": "podría · tendría · querría · habría",
+          "meaning": "міг би · мав би · хотів би · було б"
+        },
+        {
+          "term": "haría · diría · sabría · cabría",
+          "meaning": "зробив би · сказав би · знав би · умістився б"
+        },
+        {
+          "term": "pondría · saldría · vendría · valdría",
+          "meaning": "поклав би · вийшов би · прийшов би · коштував би"
+        },
+        {
+          "term": "hablaremos (Futuro) vs hablaríamos (Cond.)",
+          "meaning": "у nosotros Futuro БЕЗ тильди, Condicional ІЗ тильдою!"
+        },
+        {
+          "term": "yo = él / ella / usted (-ía)",
+          "meaning": "1-ша і 3-тя особи однини збігаються"
+        }
+      ]
+    },
+    {
+      "title": "Бажання, прохання та дружні поради",
+      "items": [
+        {
+          "term": "me gustaría / me encantaría / preferiría + inf.",
+          "meaning": "я б хотів / із задоволенням би / я б волів"
+        },
+        {
+          "term": "¿Podrías / Podría + inf.?",
+          "meaning": "Чи міг би ти / Чи не могли б ви…?"
+        },
+        {
+          "term": "¿Te / Le / Os importaría + inf.?",
+          "meaning": "Ти / Ви не проти…? (згода = «No, nada / Claro que no!»)"
+        },
+        {
+          "term": "deberías / tendrías que + inf.",
+          "meaning": "тобі варто було б / слід було б"
+        },
+        {
+          "term": "Yo en tu lugar / Yo que tú + Cond. (yo)",
+          "meaning": "На твоєму місці я б… (дієслово у формі yo!)"
+        },
+        {
+          "term": "¡Faltaría más!",
+          "meaning": "Та про що мова! / Звісно, залюбки!"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яка форма <code>nosotros</code> у Condicional Simple написана ПРАВИЛЬНО?",
+      "options": [
+        "viajariamos",
+        "viajaríamos",
+        "viajarémos",
+        "viajaremos"
+      ],
+      "answer": 1,
+      "why": "У Condicional Simple ВСІ шість закінчень мають тильду на <code>í</code>, включно з <code>nosotros</code>: <code>viajaríamos</code>."
+    },
+    {
+      "prompt": "Оберіть рядок, де ВСІ три форми Condicional Simple утворені правильно:",
+      "options": [
+        "podería / hacería / deciría",
+        "podría / haría / diría",
+        "podría / hacría / diría",
+        "puedría / haría / deciría"
+      ],
+      "answer": 1,
+      "why": "Condicional Simple використовує точно ті самі 12 неправильних основ, що й Futuro: <code>podr- → podría</code>, <code>har- → haría</code>, <code>dir- → diría</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Yo que tú ___ el tren de las ocho para llegar antes.» (coger)",
+      "options": [
+        "cogerías",
+        "cogería",
+        "cogerás",
+        "coges"
+      ],
+      "answer": 1,
+      "why": "Після <code>Yo que tú</code> підметом є <code>yo</code> («я б на твоєму місці»), тому ставимо 1-шу особу однини: <code>cogería</code>."
+    },
+    {
+      "prompt": "Друг питає вас: «¿Te importaría prestarme tu cargador?» Ви раді допомогти. Яка відповідь ПРАВИЛЬНА?",
+      "options": [
+        "¡Sí, mucho!",
+        "¡No, nada, toma!",
+        "¡Sí, me importaría mucho!",
+        "¡No, no quiero ayudarte!"
+      ],
+      "answer": 1,
+      "why": "Запитання означає «Чи заважало б це тобі?», тому згода завжди починається з <code>No</code>: <code>¡No, nada, toma!</code> («Ні, зовсім ні, тримай!»)."
+    },
+    {
+      "prompt": "Як максимально ввічливо звернутися до офіціанта в Іспанії з проханням принести води?",
+      "options": [
+        "Quiero agua ahora.",
+        "¿Podría traerme una botella de agua, por favor?",
+        "Deberías traer agua.",
+        "Yo que tú traería agua."
+      ],
+      "answer": 1,
+      "why": "<code>¿Podría + infinitivo, por favor?</code> (у формі <code>usted</code>) — золотий стандарт іспанської ввічливості в сервісі."
+    },
+    {
+      "prompt": "Оберіть речення, яке природно дає дружню пораду щодо подорожі:",
+      "options": [
+        "Deberías subir al Monte Igueldo al atardecer.",
+        "Habrá subir al Monte Igueldo al atardecer.",
+        "¿Te importaría subir al Monte Igueldo?",
+        "Querría que subas ahora."
+      ],
+      "answer": 0,
+      "why": "<code>Deberías + infinitivo</code> («Тобі варто було б…») — ідеальна конструкція для доброзичливої поради."
+    }
+  ],
+  "mission": {
+    "title": "Друг просить поради: лист про поїздку до Сан-Себастьяна",
+    "prompt": "<p>Уявіть, що ваш друг написав вам: <em>«Я вперше їду до Сан-Себастьяна на вихідні й не знаю, що обрати. А ще мені запропонували нову роботу в іншому місті — що порадаєш?»</em> Напишіть відповідь (7–9 речень) із Condicional Simple:</p><ol><li><strong>Поради про місто (3 речення):</strong> використайте <code>deberías + inf</code>, <code>podrías + inf</code> і <code>yo en tu lugar + condicional</code>.</li><li><strong>Порада щодо роботи (2 речення):</strong> дайте думку через <code>yo que tú + condicional</code> і використайте щонайменше 2 неправильні основи (наприклад, <code>haría, diría, tendría, saldría</code>).</li><li><strong>Ваші власні бажання й ввічливе прохання (2–3 речення):</strong> напишіть, що ви самі хотіли б зробити (<code>me encantaría / preferiría</code>), і попросіть друга про маленьку послугу через <code>¿Podrías…?</code> або <code>¿Te importaría…?</code>.</li></ol>",
+    "criteria": [
+      "Ужито щонайменше 3 різні формули поради (deberías, tendrías que, podrías, yo en tu lugar, yo que tú + 1-ша ос. одн.).",
+      "Правильно провідміняно щонайменше 2 неправильні основи Condicional Simple (podr-, tendr-, har-, dir-, querr-, saldr- тощо).",
+      "Включено бажання (me gustaría / me encantaría / preferiría) і ввічливе прохання (¿Podrías…? або ¿Te importaría…?).",
+      "Усі закінчення Condicional мають правильну тильду на í (включно з nosotros, якщо вжито)."
+    ]
+  }
+}

@@ -1,0 +1,655 @@
+{
+  "place": "Granada, España",
+  "heroImage": "/images/cities/granada.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Орієнтуватися в етикеті іспанського тапас-бару: вибір місця (<code>en la barra / en la mesa / en la terraza</code>) і точних розмірів порцій (<code>tapa, media ración, ración, para compartir</code>).",
+    "Упевнено замінювати назви страв прямими займенниками <code>lo / la / los / las</code> та поєднувати їх із непрямими займенниками <code>me / nos</code> (<code>¿Me lo pones para compartir?</code>, <code>¿Nos las traes al centro?</code>).",
+    "Розуміти унікальну культуру безкоштовних тапас у Гранаді (<code>ir de tapas / tapear</code>) та популярні класичні тапас (<code>patatas bravas, croquetas, ensaladilla rusa, aceitunas</code>).",
+    "Правильно вживати <code>Pretérito Perfecto</code> і <code>Pretérito Indefinido</code>, обговорюючи вже скуштовані страви та минулі вечори в барах."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Прямі займенники (lo / la / los / las) зі стравами + комбінація «me/nos + lo/la/los/las»",
+      "notes": [
+        "У живому тапас-барі ніхто не повторює довгу назву страви тричі підряд. На рівні A2 ми замінюємо вже згадану страву прямим займенником (<code>Complemento Directo</code>): <code>lo</code> (чол. одн.: <code>el queso → lo</code>), <code>la</code> (жін. одн.: <code>la tortilla → la</code>), <code>los</code> (чол. мн.: <code>los pimientos → los</code>), <code>las</code> (жін. мн.: <code>las croquetas → las</code>).",
+        "Головне правило порядку слів: коли поруч стоять непрямий займенник (кому: <code>me, te, nos, os</code>) і прямий займенник (що: <code>lo, la, los, las</code>), <mark>НЕПРЯМИЙ завжди йде ПЕРШИМ</mark>! Наприклад: <code>¿Las patatas bravas? ¿Nos las pones para compartir?</code> («Наллєш/принесеш їх нам на всіх?»), <code>¿El jamón? ¿Me lo traes ahora?</code>",
+        "Обидва займенники ставляться ПЕРЕД відмінюваним дієсловом (<code>Nos lo trae enseguida</code>) або приєднуються разом у кінці інфінітива (<code>¿Puedes traérnoslo al centro?</code> — зверніть увагу на тильду!). У барі найлегше й найприродніше ставити їх перед дієсловом: <code>¿Nos las pones con dos tenedores?</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Рід і число страви",
+            "Прямий займенник",
+            "Із непрямим (me / nos)",
+            "Приклад у тапас-барі (ES)"
+          ],
+          "rows": [
+            [
+              "el queso / el pulpo (ч.р. одн.)",
+              "lo",
+              "me lo / nos lo",
+              "¿El plato de jamón? ¿Nos lo pones para compartir?"
+            ],
+            [
+              "la ración / la ensaladilla (ж.р. одн.)",
+              "la",
+              "me la / nos la",
+              "La media ración de ensaladilla, ¿me la traes luego?"
+            ],
+            [
+              "los calamares / los pimientos (ч.р. мн.)",
+              "los",
+              "me los / nos los",
+              "Los pimientos de Padrón están ricos, ¿nos los pones al centro?"
+            ],
+            [
+              "las croquetas / las bravas (ж.р. мн.)",
+              "las",
+              "me las / nos las",
+              "Las croquetas de jamón, ¿nos las traes bien calientes?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Las patatas bravas las queréis para compartir al centro? —Sí, pónnoslas al centro, por favor.",
+          "Картоплю бравас ви хочете поділити в центрі столу? —Так, постав нам її в центр, будь ласка.",
+          "",
+          "/las paˈtatas ˈβɾaβas las keˈɾejs ˈpaɾa kompaɾˈtiɾ al ˈθentɾo | ˈsi ˈponoslas al ˈθentɾo poɾ faˈβoɾ/"
+        ],
+        [
+          "He pedido una ración de croquetas de jamón; el camarero nos la trae enseguida.",
+          "Я замовив(ла) порцію крокетів із хамоном; офіціант зараз нам її принесе.",
+          "",
+          "/ˈe peˈðiðo ˈuna raˈθjon de kɾoˈketas de xaˈmon | el kamaˈɾeɾo nos la ˈtɾae enseˈɣiða/"
+        ],
+        [
+          "El queso curado está buenísimo, ¿me lo pones con un poco de pan?",
+          "Витриманий сир неймовірний, подаси мені його з хлібом?",
+          "",
+          "/el ˈkeso kuˈɾaðo esˈta βweˈnisimo me lo ˈpones kon um ˈpoko ðe ˈpan/"
+        ],
+        [
+          "Anoche fuimos de tapas por el Albaicín y probamos cuatro bares distintos.",
+          "Учора ввечері ми ходили по тапас в Альбайсіні й спробували чотири різні бари.",
+          "",
+          "/aˈnotʃe ˈfwimos de ˈtapas poɾ el alβajˈθin i pɾoˈβamos ˈkwatɾo ˈβaɾes disˈtintos/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Увага на узгодження з «media ración» і «ración»!",
+        "body": "Якщо ви маєте на увазі саму страву у множині (<code>las croquetas</code>), уживайте <code>las</code> (<code>¿Nos las traes?</code>). Але якщо опорне слово — <code>una ración</code> або <code>una media ración</code> (жіночий рід, однина!), займенник буде <code>la</code>: <code>¿La media ración de bravas? Nos la pones al centro</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-tapas-bar.webp",
+        "caption": "Тапас-бар у Гранаді: жвава барна стійка, безкоштовні тапас до напою та страви para compartir.",
+        "altText": "Ілюстрація іспанського тапас-бару з закусками та напоями"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Етикет тапас-бару: barra vs mesa/terraza, розміри порцій і секрет Гранади",
+      "notes": [
+        "Перше рішення на вході в іспанський бар — де сісти. <code>En la barra</code> (біля барної стійки) — найшвидше, найжвавіше і часто найдешевше. <code>En una mesa</code> (за столиком у залі) або <code>en la terraza</code> (на вуличній терасі) зручніше для довгої компанії, але в багатьох барах за обслуговування на терасі додають невелику доплату (<code>suplemento de terraza</code>, 10–15%).",
+        "Запам’ятайте ієрархію розмірів порцій в Іспанії: <code>una tapa</code> — маленька індивідуальна порція (на 2–3 укуси); <code>una media ración</code> — пів порції (ідеально для 2 осіб); <code>una ración</code> — повна велика тарілка <code>para compartir</code> («на всіх», ставиться <code>al centro</code> — у центр столу, і кожен бере потроху!).",
+        "У Гранаді (а також у Леоні, Альмерії та Алькалі) діє легендарне правило: замовляєте будь-який напій — і отримуєте <mark>безкоштовну <code>tapa</code></mark>! У деяких барах Гранади тапа обирає кухня (і з кожним наступним напоєм вона стає ще більшою!), а в інших можна вибрати самому зі списку (<code>tapa a elegir</code>).",
+        "Дієслово <code>tapear</code> або вираз <code>ir de tapas</code> означає «ходити по тапас-барах» — зазвичай компанії не сидять цілий вечір в одному барі, а роблять маршрут із 2–3 барів, замовляючи по одному напою й по 1–2 тапас у кожному."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Розмір / місце (ES)",
+            "Для скількох осіб",
+            "Як звучить у барі"
+          ],
+          "rows": [
+            [
+              "en la barra",
+              "1–2 особи, швидко й без доплати",
+              "¿Podemos tomar algo en la barra?"
+            ],
+            [
+              "en la mesa / en la terraza",
+              "Компанія, спокійна вечеря",
+              "¿Tenéis una mesa libre en la terraza?"
+            ],
+            [
+              "una tapa",
+              "1 особа (маленька порція)",
+              "Con la caña entra una tapa gratis."
+            ],
+            [
+              "una media ración",
+              "2 особи (половина тарілки)",
+              "¿Nos pones media ración de patatas bravas?"
+            ],
+            [
+              "una ración (para compartir)",
+              "3–4 особи (велика тарілка в центр)",
+              "Una ración de croquetas de jamón para compartir."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En Granada, con cada bebida te ponen una tapa gratis.",
+          "У Гранаді до кожного напою тобі подають безкоштовну тапа.",
+          "",
+          "/eŋ ɡɾaˈnaða koŋ ˈkaða βeˈβiða te ˈponen ˈuna ˈtapa ˈɣɾatis/"
+        ],
+        [
+          "¿Tenéis sitio en la terraza o mejor nos quedamos en la barra?",
+          "У вас є місце на терасі чи нам краще залишитися біля стійки?",
+          "",
+          "/teˈnejs ˈsitjo en la teˈraθa o meˈxoɾ nos keˈðamos en la ˈβara/"
+        ],
+        [
+          "Para empezar, pedimos una media ración de ensaladilla rusa y unas croquetas al centro.",
+          "Для початку замовимо пів порції салату енсаладілья і крокети в центр столу.",
+          "",
+          "/ˈpaɾa empeˈθaɾ peˈðimos ˈuna ˈmeðja raˈθjon de ensalaˈðiʎa ˈrusa i ˈunas kɾoˈketas al ˈθentɾo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Золоте правило компанії: «Todo al centro, para compartir»",
+        "body": "В Іспанії тапас майже ніколи не їдять «кожен зі своєї тарілки». Коли офіціант питає <code>¿Es para compartir?</code>, сміливо відповідайте <code>Sí, todo al centro, por favor</code> — тоді страви приноситимуть поступово в центр столу разом із чистими приборами!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 ключових слів для тапас-бару в Іспанії",
+      "notes": [
+        "Запам’ятайте 15 слів, які допоможуть вільно почуватися в будь-якому тапас-барі від Гранади до Мадрида.",
+        "Зверніть увагу на <code>/θ/</code> у <code>ración, terraza, aceitunas, centro</code> та на вираз <code>ir de tapas / tapear</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la barra",
+              "барна стійка",
+              "ім. ж.р.",
+              "/la ˈβara/",
+              "Prefiero tomar una caña en la barra."
+            ],
+            [
+              "la mesa",
+              "столик (у залі)",
+              "ім. ж.р.",
+              "/la ˈmesa/",
+              "¿Tenéis una mesa libre para tres?"
+            ],
+            [
+              "la terraza",
+              "вулична тераса",
+              "ім. ж.р.",
+              "/la teˈraθa/",
+              "Hoy hace buen tiempo para sentarnos en la terraza."
+            ],
+            [
+              "la tapa",
+              "тапа (маленька закуска)",
+              "ім. ж.р.",
+              "/la ˈtapa/",
+              "En este bar de Granada la tapa es gratis."
+            ],
+            [
+              "la media ración",
+              "пів порції (на 2 особи)",
+              "ім. ж.р.",
+              "/la ˈmeðja raˈθjon/",
+              "¿Nos pones una media ración de queso?"
+            ],
+            [
+              "la ración",
+              "повна порція (на компанію)",
+              "ім. ж.р.",
+              "/la raˈθjon/",
+              "Hemos pedido una ración de croquetas."
+            ],
+            [
+              "para compartir",
+              "на всіх, щоб поділити",
+              "вираз",
+              "/ˈpaɾa kompaɾˈtiɾ/",
+              "¿Me lo pones para compartir, por favor?"
+            ],
+            [
+              "al centro",
+              "у центр столу (для всіх)",
+              "вираз",
+              "/al ˈθentɾo/",
+              "Tráenos las patatas bravas al centro."
+            ],
+            [
+              "ir de tapas / tapear",
+              "ходити по тапас-барах",
+              "дієсл. вираз",
+              "/ˈiɾ ðe ˈtapas/ · /tapeˈaɾ/",
+              "Los viernes salimos a tapear por el centro."
+            ],
+            [
+              "las patatas bravas",
+              "картопля бравас із пікантним соусом",
+              "ім. ж.р. мн.",
+              "/las paˈtatas ˈβɾaβas/",
+              "Las patatas bravas de aquí pican un poco."
+            ],
+            [
+              "las croquetas",
+              "крокети (з хамоном, куркою, грибами)",
+              "ім. ж.р. мн.",
+              "/las kɾoˈketas/",
+              "Las croquetas caseras están riquísimas."
+            ],
+            [
+              "la ensaladilla rusa",
+              "салат енсаладілья (картопля, тунець, майонез)",
+              "ім. ж.р.",
+              "/la ensalaˈðiʎa ˈrusa/",
+              "¿Nos pones una tapa de ensaladilla rusa?"
+            ],
+            [
+              "las aceitunas",
+              "оливки",
+              "ім. ж.р. мн.",
+              "/las aθejˈtunas/",
+              "Con la bebida siempre traen aceitunas."
+            ],
+            [
+              "el camarero / la camarera",
+              "офіціант / офіціантка",
+              "ім. ч./ж.р.",
+              "/el kamaˈɾeɾo/",
+              "El camarero ya nos las ha traído."
+            ],
+            [
+              "la bebida",
+              "напій",
+              "ім. ж.р.",
+              "/la βeˈβiða/",
+              "En Granada cada bebida incluye una tapa."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанія: «las patatas», не «las papas»!",
+        "body": "У більшості регіонів континентальної Іспанії (окрім Канарських островів та частини західної Андалусії) стандартне слово — <code>las patatas</code> (<code>patatas bravas, patatas fritas, tortilla de patatas</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Вечір тапас на Calle Navas у Гранаді",
+      "notes": [
+        "Тарас і його друзі Софія та Хаві зайшли до жвавого тапас-бару на знаменитій <code>Calle Navas</code> у Гранаді. Простежте за використанням <code>barra / mesa / terraza</code>, розмірів порцій і прямих займенників <code>lo / la / los / las</code>!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Camarero",
+          "target": "¡Buenas noches, chicos! Bienvenidos. ¿Queréis quedaros en la barra o buscáis una mesa en la terraza?",
+          "translation": "Доброго вечора, друзі! Ласкаво просимо. Хочете залишитися біля стійки чи шукаєте столик на терасі?",
+          "note": "Типове питання на вході в бар: <code>barra</code> vs <code>mesa en la terraza</code>."
+        },
+        {
+          "speaker": "Javi",
+          "target": "Si tenéis una mesa libre en la terraza, genial. Ayer fuimos de tapas por el Albaicín y estuvimos todo el rato de pie.",
+          "translation": "Якщо у вас є вільний столик на терасі — чудово. Учора ми ходили по тапас в Альбайсіні й увесь час стояли.",
+          "note": "<code>Ayer fuimos</code> (<code>Pretérito Indefinido</code> для закритого минулого «вчора»)."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "¡Sí, tenéis suerte! Hay una mesa libre allí al fondo. ¿Qué vais a tomar de bebida? Recordad que aquí en Granada cada bebida viene con su tapa gratis.",
+          "translation": "Так, вам пощастило! Там у глибині є вільний столик. Що будете пити? Пам’ятайте, що тут у Гранаді кожен напій подається з безкоштовною тапа.",
+          "note": "Імператив <code>vosotros</code> (<code>Recordad</code>) + традиція Гранади."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Qué maravilla. Para beber, tres refrescos por ahora, con aceitunas si puede ser. Y las tapas gratis, ¿se pueden elegir?",
+          "translation": "Яка краса. З напоїв — три прохолодні напої наразі, з оливками, якщо можна. А безкоштовні тапас можна обирати?",
+          "note": "Безособове <code>¿se pueden elegir?</code> («чи можна обирати?»)."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Sí, claro. Hoy tenemos ensaladilla rusa, carne en salsa y tortilla. Además, podéis pedir medias raciones o raciones completas de la carta.",
+          "translation": "Так, звісно. Сьогодні маємо салат енсаладілья, м’ясо в соусі й тортилью. Крім того, можете замовити пів порції або повні порції з меню.",
+          "note": "Ієрархія: <code>tapa</code> → <code>media ración</code> → <code>ración completa</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Perfecto: de tapa queremos probar la ensaladilla rusa. Y de la carta, ¿nos pones una media ración de patatas bravas y una ración de croquetas de jamón?",
+          "translation": "Чудово: як тапа хочемо спробувати салат енсаладілья. А з меню подаси нам пів порції картоплі бравас і повну порцію крокетів із хамоном?",
+          "note": "<code>media ración de patatas bravas</code> + <code>una ración de croquetas</code>."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "Muy bien. Las croquetas y las patatas bravas, ¿os las pongo para compartir al centro?",
+          "translation": "Дуже добре. Крокети і картоплю бравас поставити вам на всіх у центр столу?",
+          "note": "Комбінація займенників: <code>os las pongo</code> (<code>os</code> = вам, <code>las</code> = las croquetas y las patatas bravas)."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Sí, pónnoslas al centro, por favor. Y el pan con tomate, ¿me lo traes también cuando puedas?",
+          "translation": "Так, постав нам їх у центр, будь ласка. А хліб із помідором принесеш мені теж, коли зможеш?",
+          "note": "<code>¿me lo traes?</code> (<code>me</code> = мені, <code>lo</code> = el pan con tomate)."
+        },
+        {
+          "speaker": "Camarero",
+          "target": "¡Marchando! En cinco minutos os lo traigo todo a la mesa. ¡A disfrutar del tapeo!",
+          "translation": "Вже готується! За п’ять хвилин усе вам принесу до столика. Смачного тапео!",
+          "note": "<code>¡Marchando!</code> — класична репліка офіціантів в Іспанії («Вже несу / у роботі!»)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Чому Гранада — світова столиця тапас",
+        "body": "У Гранаді традиція <code>ir de tapas</code> (<code>el tapeo</code>) перетворилася на справжнє мистецтво: за ціну одного напою (2,50–3,50 €) у барах на <code>Calle Navas</code>, <code>Calle Elvira</code> чи в районі <code>Realejo</code> вам приносять повноцінну гарячу чи холодну закуску. Зробити три зупинки — і повноцінна вечеря готова!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la barra",
+      "la mesa / la terraza",
+      "la tapa",
+      "la media ración",
+      "la ración",
+      "para compartir",
+      "al centro",
+      "ir de tapas / tapear",
+      "las patatas bravas",
+      "las croquetas",
+      "la ensaladilla rusa",
+      "las aceitunas"
+    ],
+    "gaps": [
+      {
+        "prompt": "¿El plato de jamón? ¿___ pones para compartir al centro, por favor? (me + lo)",
+        "solution": "Me lo",
+        "accepted": [
+          "Me lo",
+          "me lo"
+        ],
+        "hint": "Непрямий займенник (<code>me</code>) завжди йде ПЕРЕД прямим (<code>lo</code> = <code>el plato</code>).",
+        "explanation": "Правильний порядок: спочатку кому (<code>me</code>), потім що (<code>lo</code>): <code>¿Me lo pones para compartir?</code>"
+      },
+      {
+        "prompt": "Las croquetas de jamón están riquísimas. ¿___ traes bien calientes? (nos + las)",
+        "solution": "Nos las",
+        "accepted": [
+          "Nos las",
+          "nos las"
+        ],
+        "hint": "«Нам» (<code>nos</code>) + «їх» для <code>las croquetas</code> (ж.р. мн. = <code>las</code>).",
+        "explanation": "<code>Las croquetas</code> замінюються на <code>las</code>, а <code>nos</code> стоїть першим: <code>¿Nos las traes…?</code>"
+      },
+      {
+        "prompt": "Somos solo dos personas, así que pedimos una ___ de patatas bravas.",
+        "solution": "media ración",
+        "accepted": [
+          "media ración"
+        ],
+        "hint": "Пів порції (ідеально для двох осіб).",
+        "explanation": "<code>Una media ración</code> — половина повної тарілки, золота середина для двох."
+      },
+      {
+        "prompt": "Hace mucho sol y buen tiempo: ¿nos sentamos en la ___ o dentro en la barra?",
+        "solution": "terraza",
+        "accepted": [
+          "terraza"
+        ],
+        "hint": "Вуличний майданчик кафе/бару (<code>la ___</code>).",
+        "explanation": "<code>La terraza</code> — вулична тераса бару, на противагу <code>la barra</code> (стійці всередині)."
+      },
+      {
+        "prompt": "Queremos todo ___ para que todos podamos probar un poco.",
+        "solution": "para compartir",
+        "accepted": [
+          "para compartir",
+          "al centro"
+        ],
+        "hint": "Вираз «на всіх / щоб поділити» = <code>para ___</code>.",
+        "explanation": "<code>Para compartir</code> (і <code>al centro</code>) сигналізує офіціанту, що страви призначені для всієї компанії."
+      },
+      {
+        "prompt": "Ayer por la noche ___ de tapas por el centro de Granada. (nosotros, ir — Indefinido)",
+        "solution": "fuimos",
+        "accepted": [
+          "fuimos"
+        ],
+        "hint": "Закритий час <code>ayer</code> вимагає <code>Pretérito Indefinido</code> від <code>ir</code> (<code>nosotros</code>).",
+        "explanation": "У <code>Pretérito Indefinido</code> дієслово <code>ir</code> для <code>nosotros</code> має форму <code>fuimos</code>: <code>Ayer fuimos de tapas</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Подаси мені це (страву ч.р.) на всіх у центр столу?",
+        "solution": "¿Me lo pones para compartir al centro?",
+        "accepted": [
+          "¿Me lo pones para compartir al centro?",
+          "¿Me lo pones al centro para compartir?"
+        ],
+        "hint": "<code>¿Me lo pones</code> + <code>para compartir al centro?</code>",
+        "explanation": "Непрямий займенник <code>me</code> стоїть перед прямим <code>lo</code>, далі йде дієслово <code>pones</code>."
+      },
+      {
+        "prompt": "У вас є вільний столик на терасі чи ми залишимося біля стійки?",
+        "solution": "¿Tenéis una mesa libre en la terraza o nos quedamos en la barra?",
+        "accepted": [
+          "¿Tenéis una mesa libre en la terraza o nos quedamos en la barra?",
+          "¿Tenéis mesa libre en la terraza o nos quedamos en la barra?"
+        ],
+        "hint": "<code>¿Tenéis una mesa libre en la terraza</code> + <code>o nos quedamos en la barra?</code>",
+        "explanation": "Протиставлення <code>en la mesa / en la terraza</code> і <code>en la barra</code> — основа етикету іспанських барів."
+      },
+      {
+        "prompt": "У Гранаді до кожного напою подають безкоштовну тапа та оливки.",
+        "solution": "En Granada con cada bebida ponen una tapa gratis y aceitunas.",
+        "accepted": [
+          "En Granada con cada bebida ponen una tapa gratis y aceitunas.",
+          "En Granada, con cada bebida te ponen una tapa gratis y aceitunas."
+        ],
+        "hint": "<code>En Granada con cada bebida</code> + <code>ponen una tapa gratis y aceitunas</code>.",
+        "explanation": "3-тя особа множини <code>ponen</code> без підмета передає безособове «подають»."
+      },
+      {
+        "prompt": "Крокети і картопля бравас — принесеш нам їх у центр, будь ласка?",
+        "solution": "Las croquetas y las patatas bravas, ¿nos las traes al centro, por favor?",
+        "accepted": [
+          "Las croquetas y las patatas bravas, ¿nos las traes al centro, por favor?",
+          "Las croquetas y las patatas bravas, ¿nos las pones al centro, por favor?"
+        ],
+        "hint": "Обидві страви в ж.р. мн. → займенник <code>las</code>: <code>¿nos las traes al centro, por favor?</code>",
+        "explanation": "<code>Nos</code> (нам) + <code>las</code> (їх, ж.р. мн.) перед дієсловом <code>traes</code>."
+      },
+      {
+        "prompt": "Ми замовили пів порції салату енсаладілья і повну порцію крокетів.",
+        "solution": "Hemos pedido una media ración de ensaladilla rusa y una ración de croquetas.",
+        "accepted": [
+          "Hemos pedido una media ración de ensaladilla rusa y una ración de croquetas.",
+          "Hemos pedido media ración de ensaladilla rusa y una ración de croquetas."
+        ],
+        "hint": "<code>Hemos pedido</code> + <code>una media ración de ensaladilla rusa</code> + <code>y una ración de croquetas</code>.",
+        "explanation": "<code>Pretérito Perfecto</code> (<code>hemos pedido</code>) + точні розміри порцій."
+      },
+      {
+        "prompt": "Учора ми ходили по тапас із друзями, а офіціант був дуже привітний.",
+        "solution": "Ayer fuimos de tapas con amigos y el camarero fue muy amable.",
+        "accepted": [
+          "Ayer fuimos de tapas con amigos y el camarero fue muy amable.",
+          "Ayer fuimos de tapas con unos amigos y el camarero era muy amable."
+        ],
+        "hint": "<code>Ayer fuimos de tapas con amigos</code> + <code>y el camarero fue muy amable</code>.",
+        "explanation": "Із маркером <code>ayer</code> вживаємо <code>Pretérito Indefinido</code>: <code>fuimos de tapas</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Етикет тапас-бару і порції",
+      "items": [
+        {
+          "term": "en la barra / en la mesa / en la terraza",
+          "meaning": "біля стійки / за столиком / на терасі"
+        },
+        {
+          "term": "tapa → media ración → ración",
+          "meaning": "мала закуска → пів порції → повна порція"
+        },
+        {
+          "term": "para compartir / al centro",
+          "meaning": "на всіх / у центр столу"
+        },
+        {
+          "term": "ir de tapas / tapear",
+          "meaning": "ходити по тапас-барах"
+        },
+        {
+          "term": "patatas bravas · croquetas · ensaladilla rusa",
+          "meaning": "три класичні тапас Іспанії"
+        },
+        {
+          "term": "con cada bebida entra una tapa gratis",
+          "meaning": "традиція безкоштовної тапа в Гранаді"
+        }
+      ]
+    },
+    {
+      "title": "Прямі й непрямі займенники зі стравами",
+      "items": [
+        {
+          "term": "lo (el plato, el queso)",
+          "meaning": "його (ч.р. одн.)"
+        },
+        {
+          "term": "la (la ración, la ensaladilla)",
+          "meaning": "її (ж.р. одн.)"
+        },
+        {
+          "term": "los (los pimientos, los calamares)",
+          "meaning": "їх (ч.р. мн.)"
+        },
+        {
+          "term": "las (las croquetas, las patatas bravas)",
+          "meaning": "їх (ж.р. мн.)"
+        },
+        {
+          "term": "¿Me lo pones…? / ¿Nos las traes…?",
+          "meaning": "непрямий (me/nos) завжди ПЕРЕД прямим (lo/la/los/las)!"
+        },
+        {
+          "term": "ayer fuimos de tapas (Indefinido)",
+          "meaning": "учора ми ходили по тапас"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Який варіант ПРАВИЛЬНО замінює «las patatas bravas» у питанні «Принесеш нам їх у центр столу?»?",
+      "options": [
+        "¿Las nos traes al centro?",
+        "¿Nos las traes al centro?",
+        "¿Nos los traes al centro?",
+        "¿Me la traes al centro?"
+      ],
+      "answer": 1,
+      "why": "Непрямий займенник (<code>nos</code>) завжди стоїть ПЕРЕД прямим (<code>las</code> — жіночий рід, множина для <code>las patatas bravas</code>): <code>¿Nos las traes al centro?</code>"
+    },
+    {
+      "prompt": "Вас двоє в тапас-барі, і ви хочете скуштувати кілька різних страв, не переїдаючи. Який розмір порції найзручніший?",
+      "options": [
+        "una botella",
+        "una media ración",
+        "una barra",
+        "una bebida"
+      ],
+      "answer": 1,
+      "why": "<code>Una media ración</code> (пів порції) ідеально розрахована на двох, щоб замовити кілька позицій <code>para compartir</code>."
+    },
+    {
+      "prompt": "Що означає фраза «Todo al centro, para compartir»?",
+      "options": [
+        "Кожному принести окрему страву в центр зали",
+        "Усі страви поставити в центр столу, щоб компанія ділила їх між собою",
+        "Забрати всі тапас із собою",
+        "Попросити рахунок відразу після першої страви"
+      ],
+      "answer": 1,
+      "why": "<code>Al centro, para compartir</code> — стандартна іспанська фраза, яка означає, що вся компанія їстиме зі спільних тарілок."
+    },
+    {
+      "prompt": "Чим особлива культура тапас у Гранаді?",
+      "options": [
+        "Тапас продають лише вранці на сніданок",
+        "Замовляти можна тільки на терасі",
+        "До кожного напою традиційно подають безкоштовну тапа",
+        "У Гранаді не існує порцій «media ración»"
+      ],
+      "answer": 2,
+      "why": "Гранада славиться на всю Іспанію тим, що до кожного замовленого напою (<code>cada bebida</code>) бар подає безкоштовну <code>tapa</code>."
+    },
+    {
+      "prompt": "Замініть «el queso manchego» займенником у реченні: «¿Me ___ pones con un poco de pan?»",
+      "options": [
+        "la",
+        "los",
+        "las",
+        "lo"
+      ],
+      "answer": 3,
+      "why": "<code>El queso manchego</code> — чоловічий рід, однина → прямий займенник <code>lo</code>: <code>¿Me lo pones…?</code>"
+    },
+    {
+      "prompt": "Чому іспанці часто обирають їсти «en la barra», а не «en la terraza»?",
+      "options": [
+        "На терасі не подають напоїв",
+        "Біля стійки швидше, атмосферніше і немає доплати за терасу",
+        "У залі заборонено замовляти крокети",
+        "Біля стійки можна сидіти лише великим компаніям"
+      ],
+      "answer": 1,
+      "why": "<code>En la barra</code> — серце іспанського бару: швидке обслуговування, живий контакт із барменом і відсутність <code>suplemento de terraza</code>."
+    }
+  ],
+  "mission": {
+    "title": "Вечір «tapeo» у Гранаді на Calle Navas",
+    "prompt": "<p>Складіть діалог у тапас-барі Гранади (6–8 реплік) між вами, вашим другом та офіціантом:</p><ol><li><strong>Вибір місця:</strong> запитайте, чи є столик <code>en la terraza</code> або чи краще залишитися <code>en la barra</code>.</li><li><strong>Замовлення напоїв і страв:</strong> замовте напої (<code>bebida</code>), дізнайтеся про безкоштовну <code>tapa</code> і додайте <code>media ración</code> та <code>ración</code> (наприклад, <code>patatas bravas, croquetas, ensaladilla rusa</code>) <code>para compartir al centro</code>.</li><li><strong>Займенники A2:</strong> обов’язково вжийте щонайменше дві комбінації <code>me/nos + lo/la/los/las</code> (наприклад, <code>¿Me lo pones para compartir?</code>, <code>¿Nos las traes al centro?</code>) і згадайте вчорашній вечір у <code>Pretérito Indefinido</code>.</li></ol>",
+    "criteria": [
+      "Природно використано етикет бару («en la barra / mesa / terraza», «tapa / media ración / ración», «para compartir / al centro»).",
+      "Правильно застосовано щонайменше дві комбінації займенників «me/nos + lo/la/los/las» із точним узгодженням роду й числа.",
+      "Органічно включено традицію безкоштовної тапа в Гранаді та типові страви (patatas bravas, croquetas, ensaladilla rusa, aceitunas).",
+      "Коректно вжито «Pretérito Indefinido» для згадки про минулий вечір («Ayer fuimos de tapas…»)."
+    ]
+  }
+}

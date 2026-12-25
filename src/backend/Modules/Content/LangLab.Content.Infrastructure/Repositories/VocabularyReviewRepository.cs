@@ -1,6 +1,6 @@
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
-using LangLab.Content.Application.Vocabulary.Reviews;
+using LangLab.Content.Application.Features.Learning.Vocabulary.Reviews;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Infrastructure.Persistence;
 using Microsoft.Data.SqlClient;

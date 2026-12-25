@@ -1,0 +1,671 @@
+{
+  "place": "Pamplona, España",
+  "heroImage": "/images/cities/pamplona.webp",
+  "estimatedMinutes": 24,
+  "xpReward": 65,
+  "objectives": [
+    "Безпомилково розрізняти 5 головних прикметників, які змінюють значення залежно від <code>ser</code> чи <code>estar</code> (<code>listo</code>, <code>aburrido</code>, <code>rico</code>, <code>malo</code>, <code>verde</code>).",
+    "Уникати найпідступніших «фальшивих друзів перекладача» рівня A2 (<code>embarazada</code>, <code>constipado</code>, <code>carpeta</code>, <code>librería</code>, <code>éxito</code>, <code>realizar</code>, <code>sensible</code>, <code>soportar</code>).",
+    "Точно вживати дві пари-пастки дієслів: <code>recordar</code> (без <code>de</code>!) проти <code>acordarse de</code> та <code>preguntar</code> (запитувати) проти <code>pedir</code> (просити / замовляти).",
+    "Швидко виявляти й виправляти типові «кальки» з української та англійської в живому мовленні й на іспиті DELE A2."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Пастка №1: 5 прикметників, що повністю змінюють значення з SER та ESTAR",
+      "notes": [
+        "Ви вже знаєте базове правило <code>ser</code> (характеристика) проти <code>estar</code> (стан/локація). Але на рівні A2 є <strong>5 «хамелеонів»</strong>, де зміна дієслова повністю міняє сенс фрази — і може створити дуже кумедний конфуз!",
+        "Порівняйте: <code>Mi amiga es lista</code> («Моя подруга розумна / кмітлива») проти <code>Mi amiga está lista</code> («Моя подруга готова виходити»). Так само <code>Este libro es aburrido</code> («Ця книжка нудна») проти <code>Estoy aburrido</code> («Мені нудно»). Якщо ви скажете про себе <code>Soy aburrido</code>, ви щойно назвали себе нудною людиною!",
+        "На кухні та за столом запам’ятайте пару <code>rico</code>: <code>ser rico</code> = бути багатим (про гроші), а <code>estar rico</code> = бути смачним (<code>¡Esta paella está riquísima!</code>). Не кажіть шеф-кухарю <code>La comida es rica</code>!",
+        "Аналогічно працюють <code>malo</code> (<code>ser malo</code> = бути злим / поганої якості vs <code>estar malo</code> = хворіти або зіпсуватися про їжу) та <code>verde</code> (<code>ser verde</code> = бути зеленого кольору vs <code>estar verde</code> = бути недостиглим про фрукт або «зеленим» недосвідченим у справі)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Прикметник",
+            "З дієсловом SER (сутність)",
+            "З дієсловом ESTAR (стан / нове значення)",
+            "Контрастний приклад (ES)"
+          ],
+          "rows": [
+            [
+              "listo / -a",
+              "розумний, кмітливий",
+              "готовий (до чогось)",
+              "Ana es muy lista y ya está lista para salir."
+            ],
+            [
+              "aburrido / -a",
+              "нудний (наводить нудьгу)",
+              "занудьгований (йому нудно)",
+              "La clase es aburrida y estoy aburrido."
+            ],
+            [
+              "rico / -a",
+              "багатий, заможний",
+              "смачний (про їжу/напої)",
+              "No soy rico, pero estos pintxos están ricos."
+            ],
+            [
+              "malo / -a",
+              "поганий, злий",
+              "хворий; зіпсований (про їжу)",
+              "No es un niño malo; hoy solo está malo con fiebre."
+            ],
+            [
+              "verde",
+              "зеленого кольору",
+              "недостиглий; недосвідчений",
+              "La manzana es verde, pero todavía está verde."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Estás listo para ir al restaurante? Me han dicho que la comida allí está riquísima.",
+          "Ти готовий іти в ресторан? Мені сказали, що їжа там надзвичайно смачна.",
+          "",
+          "/esˈtas ˈlisto ˈpaɾa ˈiɾ al restawˈɾante me ˈan ˈditʃo ke la koˈmiða aˈʎi esˈta riˈkisima/"
+        ],
+        [
+          "Hoy Marcos no viene a trabajar porque está malo; tiene gripe y fiebre.",
+          "Сьогодні Маркос не прийде на роботу, бо він хворий; у нього грип і температура.",
+          "",
+          "/ˈoj ˈmaɾkos no ˈβjene a tɾaβaˈxaɾ ˈpoɾke esˈta ˈmalo ˈtjene ˈɣɾipe i ˈfjeβɾe/"
+        ],
+        [
+          "Estos plátanos todavía están un poco verdes; espérate dos días para comerlos.",
+          "Ці банани ще трохи недостиглі; зачекай два дні, щоб їх з’їсти.",
+          "",
+          "/ˈestos ˈplatanos toðaˈβia esˈtan um ˈpoko ˈβeɾðes esˈpeɾate ˈdos ˈðias ˈpaɾa koˈmeɾlos/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Найвідоміший конфуз новачка: «Soy aburrido» vs «Estoy aburrido»",
+        "body": "Якщо вам нудно — ЗАВЖДИ кажіть <code>Estoy aburrido / aburrida</code>! Фраза <code>Soy aburrido</code> означає «Я нудна, нецікава людина»."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Памплона: розбір ТОП-15 граматичних пасток і хибних друзів перекладача A2.",
+        "altText": "Ілюстрація до розбору типових помилок рівня A2"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Топ-10 фальшивих друзів і дві підступні пари дієслів (recordar/acordarse, preguntar/pedir)",
+      "notes": [
+        "Через схожість латинських коренів з англійською й українською іншомовною лексикою на рівні A2 регулярно трапляються <strong>8 класичних «фальшивих друзів»</strong>: <code>embarazada</code> = <strong>вагітна</strong> (а «збентежений» — <code>avergonzado</code>!), <code>constipado</code> = <strong>застуджений</strong> (а не «з закрепом»), <code>carpeta</code> = <strong>тека / папка</strong> (килим — <code>alfombra</code>), <code>librería</code> = <strong>книгарня</strong> (бібліотека — <code>biblioteca</code>).",
+        "Друга четвірка не менш підступна: <code>éxito</code> = <strong>успіх</strong> (вихід — <code>salida</code>!), <code>realizar</code> = <strong>здійснювати, виконувати</strong> («усвідомити» — <code>darse cuenta de</code>!), <code>sensible</code> = <strong>чутливий</strong> («розсудливий» — <code>sensato</code>), <code>soportar</code> = <strong>терпіти, витримувати</strong> («підтримувати» — <code>apoyar</code>!).",
+        "<strong>Дієслівна пастка №1 — «пам’ятати»:</strong> в іспанській є два синоніми з різним керуванням! <code>recordar</code> — <strong>БЕЗ</strong> прийменника <code>de</code> (<code>Recuerdo tu número</code>, ніколи <code>recuerdo de</code>!), а зворотне <code>acordarse</code> — <strong>ЗАВЖДИ з <code>de</code></strong> (<code>Me acuerdo de tu número</code>).",
+        "<strong>Дієслівна пастка №2 — «запитувати» проти «просити»:</strong> <code>preguntar</code> — поставити запитання, щоб отримати інформацію (<code>Pregunto la hora</code>, <code>Le pregunto dónde está el metro</code>), а <code>pedir</code> — попросити предмет, послугу чи замовити в ресторані (<code>Pido un café</code>, <code>Te pido un favor</code>, <code>Pedir ayuda</code> — ніколи <code>preguntar un café</code>!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Слово-пастка (ES)",
+            "НЕ означає (помилка!)",
+            "Справжнє значення (UK)",
+            "Правильний відповідник (ES)"
+          ],
+          "rows": [
+            [
+              "embarazada",
+              "збентежена",
+              "вагітна",
+              "збентежений = avergonzado/a"
+            ],
+            [
+              "constipado / -a",
+              "із закрепом",
+              "застуджений, із нежитем",
+              "із закрепом = estreñido/a"
+            ],
+            [
+              "la carpeta",
+              "килим",
+              "папка / тека (паперова й комп’ютерна)",
+              "килим = la alfombra"
+            ],
+            [
+              "la librería",
+              "бібліотека",
+              "книжковий магазин (книгарня)",
+              "бібліотека = la biblioteca"
+            ],
+            [
+              "el éxito",
+              "вихід",
+              "успіх",
+              "вихід = la salida"
+            ],
+            [
+              "realizar",
+              "усвідомити",
+              "виконати, здійснити (проєкт/мрію)",
+              "усвідомити = darse cuenta de"
+            ],
+            [
+              "sensible",
+              "розсудливий",
+              "чутливий, вразливий",
+              "розсудливий = sensato/a"
+            ],
+            [
+              "soportar",
+              "підтримувати",
+              "терпіти, зносити (<code>No soporto el ruido</code>)",
+              "підтримувати = apoyar"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me di cuenta de que dejé la carpeta en la librería, no en la biblioteca.",
+          "Я усвідомив(-ла), що залишив(-ла) папку у книгарні, а не в бібліотеці.",
+          "",
+          "/me ˈði ˈkwenta ðe ke ðeˈxe la kaɾˈpeta en la liβɾeˈɾia ˈno en la βiβljoˈteka/"
+        ],
+        [
+          "¿Recuerdas el nombre del bar? — Qué va, no me acuerdo de cómo se llama.",
+          "Ти пам’ятаєш назву бару? — Та ні, я не пам’ятаю, як він називається.",
+          "",
+          "/reˈkweɾðas el ˈnombɾe ðel ˈbaɾ ˈke ˈβa no me aˈkweɾðo ðe ˈkomo se ˈʎama/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Мнемоніка для «recordar» vs «acordarse de»",
+        "body": "Просто запам’ятайте ритм: коротше слово без <code>se</code> → без <code>de</code> (<code>Recuerdo eso</code>); довше зворотне слово з <code>se</code> → обов’язково бере <code>de</code> (<code>Me acuerdo de eso</code>)!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 антипасток A2 із точним перекладом",
+      "notes": [
+        "Перевірте себе за цим списком із 15 найчастіших слів-пасток: якщо ви володієте ними без вагань, ви уникаєте 80% типових помилок студентів A2!",
+        "Звертайте увагу на точний прийменник у <code>acordarse de</code> і <code>darse cuenta de</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "ser / estar listo",
+              "бути розумним / бути готовим",
+              "вираз",
+              "/ˈseɾ ˈlisto/ · /esˈtaɾ ˈlisto/",
+              "¿Ya estás listo para salir?"
+            ],
+            [
+              "ser / estar aburrido",
+              "бути нудним / нудьгувати",
+              "вираз",
+              "/aβuˈriðo/",
+              "La película es aburrida; estoy aburrido."
+            ],
+            [
+              "ser / estar rico",
+              "бути багатим / бути смачним",
+              "вираз",
+              "/ˈriko/",
+              "¡Qué rico está este pintxo!"
+            ],
+            [
+              "ser / estar malo",
+              "бути поганим / хворіти",
+              "вираз",
+              "/ˈmalo/",
+              "No vino ayer porque estaba malo."
+            ],
+            [
+              "ser / estar verde",
+              "бути зеленим / недостиглим",
+              "вираз",
+              "/ˈbeɾðe/",
+              "Esta fruta aún está muy verde."
+            ],
+            [
+              "embarazada",
+              "вагітна (НЕ збентежена!)",
+              "прикм. ж. р.",
+              "/embaɾaˈθaða/",
+              "Mi prima está embarazada de cinco meses."
+            ],
+            [
+              "la carpeta",
+              "папка, тека",
+              "ім. ж. р.",
+              "/kaɾˈpeta/",
+              "Guarda el contrato en la carpeta azul."
+            ],
+            [
+              "la librería",
+              "книгарня (книжковий магазин)",
+              "ім. ж. р.",
+              "/liβɾeˈɾia/",
+              "Compré una guía en la librería del centro."
+            ],
+            [
+              "el éxito",
+              "успіх",
+              "ім. ч. р.",
+              "/ˈeksito/",
+              "El festival tuvo un gran éxito."
+            ],
+            [
+              "darse cuenta de",
+              "усвідомити, помітити",
+              "дієсл.",
+              "/ˈdaɾse ˈkwenta ðe/",
+              "Me di cuenta de mi error enseguida."
+            ],
+            [
+              "sensible",
+              "чутливий, вразливий",
+              "прикм.",
+              "/senˈsiβle/",
+              "Tiene la piel muy sensible al sol."
+            ],
+            [
+              "soportar",
+              "терпіти, витримувати",
+              "дієсл.",
+              "/sopoɾˈtaɾ/",
+              "No soporto el calor extremo en agosto."
+            ],
+            [
+              "apoyar",
+              "підтримувати",
+              "дієсл.",
+              "/apoˈʝaɾ/",
+              "Mi familia siempre me apoya en todo."
+            ],
+            [
+              "recordar / acordarse de",
+              "пам’ятати (без de / із de)",
+              "дієсл.",
+              "/rekoɾˈðaɾ/ · /akoɾˈðaɾse ðe/",
+              "Recuerdo el bar, pero no me acuerdo de la calle."
+            ],
+            [
+              "preguntar / pedir",
+              "запитувати / просити, замовляти",
+              "дієсл.",
+              "/pɾeɣunˈtaɾ/ · /peˈðiɾ/",
+              "Pregúntale la hora y pide la cuenta."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Перевірка «pedir» проти «preguntar»",
+        "body": "Запитайте себе: я хочу отримати <strong>відповідь-інформацію</strong> (→ <code>preguntar</code>) чи <strong>річ / послугу / дію</strong> (→ <code>pedir</code>)? Тому: <code>preguntar la dirección</code>, але <code>pedir un café</code>, <code>pedir perdón</code>, <code>pedir ayuda</code>, <code>pedir cita previa</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Вечір пінчос у Памплоні — як уникнути смішних мовних пасток",
+      "notes": [
+        "Богдан і його наваррська подруга Майдер гуляють історичним центром Памплони (<code>Calle Estafeta</code>) і сміються з кумедних помилок, які роблять іноземці в іспанській."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Maider",
+          "target": "Oye, Bohdan, ¿estás listo para ir de pintxos por el casco viejo de Pamplona?",
+          "translation": "Слухай, Богдане, ти готовий піти на пінчос старим містом Памплони?",
+          "note": "<code>estar listo</code> = бути готовим (у Наваррі й Країні Басків тапас називають <code>pintxos</code>!)."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "¡Listísimo! Antes me reí mucho: en la librería del centro pedí una carpeta y me di cuenta de que antes confundía «librería» con «biblioteca».",
+          "translation": "Готовісінький! Щойно я так сміявся: у книгарні в центрі я попросив папку й усвідомив, що раніше плутав «librería» з «biblioteca».",
+          "note": "Одразу 4 антипастки в одному реченні: <code>librería</code>, <code>pedir</code>, <code>carpeta</code>, <code>darse cuenta de</code>!"
+        },
+        {
+          "speaker": "Maider",
+          "target": "Jaja, ¡a todo el mundo le pasa! Un amigo mío dijo un día «estoy embarazado» cuando quería decir «estoy avergonzado».",
+          "translation": "Ха-ха, це з усіма буває! Один мій друг якось сказав «estoy embarazado» («я вагітний»), коли хотів сказати «мені ніяково».",
+          "note": "Класична помилка: <code>embarazada</code> = вагітна, <code>avergonzado</code> = збентежений."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "¡Madre mía! Y yo la semana pasada dije que estaba constipado y mi amigo británico pensó otra cosa completamente distinta.",
+          "translation": "Ой лишенько! А я минулого тижня сказав, що в мене застуда (<code>constipado</code>), і мій британський друг подумав геть інше.",
+          "note": "В Іспанії <code>constipado</code> = застуджений."
+        },
+        {
+          "speaker": "Maider",
+          "target": "Mira, entremos aquí: en este bar los pintxos están riquísimos. ¿Qué vas a pedir?",
+          "translation": "Дивись, зайдімо сюди: у цьому барі пінчос шалено смачні. Що ти замовиш?",
+          "note": "<code>están riquísimos</code> (смачні) + <code>pedir</code> (замовляти)."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Voy a preguntar al camarero qué lleva ese pintxo de pimiento y luego pido dos. Oye, ¿te acuerdas del nombre del restaurante de ayer?",
+          "translation": "Запитаю офіціанта, що всередині того пінчо з перцем, і потім замовлю два. Слухай, ти пам’ятаєш назву вчорашнього ресторану?",
+          "note": "Точний контраст: <code>preguntar</code> (інформація) vs <code>pedir</code> (їжа) + <code>acordarse de</code>."
+        },
+        {
+          "speaker": "Maider",
+          "target": "Sí, recuerdo el nombre perfectamente, estaba junto a la Plaza del Castillo. Tu español ya tiene un éxito enorme, ¡enhorabuena!",
+          "translation": "Так, я чудово пам’ятаю назву, він був біля Пласа-дель-Кастільйо. Твоя іспанська вже має величезний успіх, вітаю!",
+          "note": "<code>recordar</code> без <code>de</code> + <code>éxito</code> («успіх»)."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "¡Gracias por apoyarme siempre! Sin tus correcciones todavía estaría muy verde con estas trampas.",
+          "translation": "Дякую, що завжди мене підтримуєш! Без твоїх виправлень я б досі був «зеленим» у цих пастках.",
+          "note": "<code>apoyar</code> (підтримувати, не <code>soportar</code>!) + <code>estar verde</code> (недосвідчений)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Памплона: від пінчос на Plaza del Castillo до Сан-Ферміна",
+        "body": "Столиця Наварри славиться не лише липневим фестивалем <code>San Fermín</code>, а й вишуканою гастрономією <code>pintxos</code> — мініатюрних кулінарних шедеврів, які подають у барах навколо <code>Plaza del Castillo</code> та на вулиці <code>Calle San Nicolás</code>."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "ser / estar listo",
+      "ser / estar aburrido",
+      "ser / estar rico",
+      "ser / estar malo",
+      "ser / estar verde",
+      "embarazada",
+      "constipado",
+      "la carpeta",
+      "la librería",
+      "el éxito",
+      "darse cuenta de",
+      "recordar / acordarse de"
+    ],
+    "gaps": [
+      {
+        "prompt": "El taxi ya ha llegado, pero Raúl todavía no ___ para bajar. (estar + listo)",
+        "solution": "está listo",
+        "accepted": [
+          "está listo"
+        ],
+        "hint": "«Готовий» = <code>estar listo</code> (3-тя ос. одн., ч. р.).",
+        "explanation": "<code>ser listo</code> = розумний; <code>estar listo</code> = готовий."
+      },
+      {
+        "prompt": "¡Mmm, esta paella ___! ¿Me pasas la receta? (estar + riquísima)",
+        "solution": "está riquísima",
+        "accepted": [
+          "está riquísima"
+        ],
+        "hint": "«Надзвичайно смачна» про їжу = <code>estar</code> + <code>riquísima</code>.",
+        "explanation": "Смак їжі завжди передається через <code>estar rico/a</code> (<code>está riquísima</code>)."
+      },
+      {
+        "prompt": "No hay nada interesante en la tele y ___ muchísimo. (estar + aburrido, yo, ч. р.)",
+        "solution": "estoy aburrido",
+        "accepted": [
+          "estoy aburrido"
+        ],
+        "hint": "«Мені нудно» = <code>estar aburrido</code> (ніколи <code>ser</code>!).",
+        "explanation": "Стан нудьги — <code>estoy aburrido</code> (<code>soy aburrido</code> = я нудна людина)."
+      },
+      {
+        "prompt": "Compré un diccionario de español en la ___ de la esquina. (книгарня)",
+        "solution": "librería",
+        "accepted": [
+          "librería"
+        ],
+        "hint": "Місце, де купують книжки (не <code>biblioteca</code>!).",
+        "explanation": "Книжковий магазин іспанською — <code>la librería</code>."
+      },
+      {
+        "prompt": "Lo siento, pero no ___ tu dirección exacta. (acordarse de, yo)",
+        "solution": "me acuerdo de",
+        "accepted": [
+          "me acuerdo de"
+        ],
+        "hint": "Зворотне дієслово <code>acordarse</code> (<code>o → ue</code>) + обов’язковий прийменник <code>de</code>!",
+        "explanation": "<code>acordarse</code> завжди вимагає <code>de</code>: <code>no me acuerdo de tu dirección</code>."
+      },
+      {
+        "prompt": "Voy a ___ un café con leche y un bocadillo en la barra. (просити / замовляти)",
+        "solution": "pedir",
+        "accepted": [
+          "pedir"
+        ],
+        "hint": "Яке дієслово означає «замовляти / просити» (не <code>preguntar</code>!)?",
+        "explanation": "Замовляти їжу чи просити річ/послугу — завжди <code>pedir</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Моя сестра дуже розумна, але вона ще не готова виходити.",
+        "solution": "Mi hermana es muy lista, pero todavía no está lista para salir.",
+        "accepted": [
+          "Mi hermana es muy lista, pero todavía no está lista para salir."
+        ],
+        "hint": "Контраст <code>es muy lista</code> (розумна) проти <code>está lista</code> (готова).",
+        "explanation": "<code>Mi hermana es muy lista, pero todavía no está lista para salir.</code>"
+      },
+      {
+        "prompt": "Ця тортилья дуже смачна, де ти купив картоплю?",
+        "solution": "Esta tortilla está muy rica, ¿dónde compraste las patatas?",
+        "accepted": [
+          "Esta tortilla está muy rica, ¿dónde compraste las patatas?"
+        ],
+        "hint": "<code>está muy rica</code> (смачна!) + <code>¿dónde compraste las patatas?</code>",
+        "explanation": "<code>Esta tortilla está muy rica, ¿dónde compraste las patatas?</code>"
+      },
+      {
+        "prompt": "Фільм нудний, і тому мені нудно.",
+        "solution": "La película es aburrida y por eso estoy aburrido.",
+        "accepted": [
+          "La película es aburrida y por eso estoy aburrido.",
+          "La película es aburrida y por eso estoy aburrida."
+        ],
+        "hint": "<code>es aburrida</code> (нудний фільм) + <code>estoy aburrido</code> (мені нудно).",
+        "explanation": "<code>La película es aburrida y por eso estoy aburrido.</code>"
+      },
+      {
+        "prompt": "Я купив(-ла) цей роман у книгарні в центрі Памплони.",
+        "solution": "Compré esta novela en una librería del centro de Pamplona.",
+        "accepted": [
+          "Compré esta novela en una librería del centro de Pamplona."
+        ],
+        "hint": "Книгарня = <code>una librería</code> (не <code>biblioteca</code>!).",
+        "explanation": "<code>Compré esta novela en una librería del centro de Pamplona.</code>"
+      },
+      {
+        "prompt": "Я не пам’ятаю його імені, але пам’ятаю його обличчя.",
+        "solution": "No me acuerdo de su nombre, pero recuerdo su cara.",
+        "accepted": [
+          "No me acuerdo de su nombre, pero recuerdo su cara."
+        ],
+        "hint": "<code>acordarse de</code> (з <code>de</code>!) + <code>recordar</code> (без <code>de</code>!).",
+        "explanation": "<code>No me acuerdo de su nombre, pero recuerdo su cara.</code>"
+      },
+      {
+        "prompt": "Я збираюся запитати котра година і замовити каву з молоком.",
+        "solution": "Voy a preguntar la hora y a pedir un café con leche.",
+        "accepted": [
+          "Voy a preguntar la hora y a pedir un café con leche.",
+          "Voy a preguntar la hora y pedir un café con leche."
+        ],
+        "hint": "Контраст <code>preguntar la hora</code> проти <code>pedir un café con leche</code>.",
+        "explanation": "<code>Voy a preguntar la hora y a pedir un café con leche.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "5 пар SER vs ESTAR зі зміною значення",
+      "items": [
+        {
+          "term": "ser listo vs estar listo",
+          "meaning": "бути розумним / кмітливим vs бути готовим"
+        },
+        {
+          "term": "ser aburrido vs estar aburrido",
+          "meaning": "бути нудним vs нудьгувати (йому нудно)"
+        },
+        {
+          "term": "ser rico vs estar rico",
+          "meaning": "бути багатим vs бути смачним"
+        },
+        {
+          "term": "ser malo vs estar malo",
+          "meaning": "бути поганим/злим vs хворіти / зіпсуватися"
+        },
+        {
+          "term": "ser verde vs estar verde",
+          "meaning": "бути зеленого кольору vs бути недостиглим / недосвідченим"
+        },
+        {
+          "term": "recordar (Ø) vs acordarse DE",
+          "meaning": "пам’ятати (без de vs обов’язково з de)"
+        },
+        {
+          "term": "preguntar vs pedir",
+          "meaning": "запитувати інформацію vs просити річ/послугу/замовляти"
+        }
+      ]
+    },
+    {
+      "title": "Топ-8 фальшивих друзів A2",
+      "items": [
+        {
+          "term": "embarazada ≠ збентежена",
+          "meaning": "вагітна (збентежений = avergonzado/a)"
+        },
+        {
+          "term": "constipado ≠ із закрепом",
+          "meaning": "застуджений (із закрепом = estreñido/a)"
+        },
+        {
+          "term": "la carpeta ≠ килим",
+          "meaning": "папка, тека (килим = la alfombra)"
+        },
+        {
+          "term": "la librería ≠ бібліотека",
+          "meaning": "книгарня (бібліотека = la biblioteca)"
+        },
+        {
+          "term": "el éxito ≠ вихід",
+          "meaning": "успіх (вихід = la salida)"
+        },
+        {
+          "term": "realizar ≠ усвідомити",
+          "meaning": "здійснювати (усвідомити = darse cuenta de)"
+        },
+        {
+          "term": "sensible ≠ розсудливий",
+          "meaning": "чутливий (розсудливий = sensato/a)"
+        },
+        {
+          "term": "soportar ≠ підтримувати",
+          "meaning": "терпіти (підтримувати = apoyar)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Ви скуштували смачнющий десерт у Памплоні. Як правильно похвалити його іспанською?",
+      "options": [
+        "¡Este postre es muy rico!",
+        "¡Este postre tiene mucho éxito!",
+        "¡Este postre está muy rico!",
+        "¡Este postre está muy listo!"
+      ],
+      "answer": 2,
+      "why": "Смачна їжа завжди описується через <code>estar rico</code> (<code>¡Está muy rico!</code>); <code>ser rico</code> означає «бути багатим»."
+    },
+    {
+      "prompt": "Що означає речення «No soporto el ruido, pero apoyo tu proyecto»?",
+      "options": [
+        "Я не терплю шуму, але підтримую твій проєкт.",
+        "Я не підтримую шум, але терплю твій проєкт.",
+        "Я не пам’ятаю шум, але здійснюю твій проєкт.",
+        "Я не боюся шуму, але критикую твій проєкт."
+      ],
+      "answer": 0,
+      "why": "<code>soportar</code> = терпіти/витримувати; <code>apoyar</code> = підтримувати."
+    },
+    {
+      "prompt": "Оберіть речення, де ПРАВИЛЬНО вжито дієслова «recordar / acordarse» та «preguntar / pedir»:",
+      "options": [
+        "No recuerdo de tu calle y voy a preguntar un café.",
+        "No me acuerdo tu calle y voy a pedir la hora.",
+        "No me acuerdo de tu calle y voy a preguntar un café.",
+        "No me acuerdo de tu calle y voy a pedir un café."
+      ],
+      "answer": 3,
+      "why": "<code>acordarse</code> вимагає <code>de</code> (<code>me acuerdo de tu calle</code>), а замовляти каву — це <code>pedir un café</code>."
+    },
+    {
+      "prompt": "Ви хочете сказати «Я щойно усвідомив, що забув папку у книгарні». Оберіть БЕЗПОМИЛКОВИЙ варіант:",
+      "options": [
+        "Acabo de realizar que olvidé la alfombra en la biblioteca.",
+        "Acabo de darme cuenta de que olvidé la carpeta en la librería.",
+        "Acabo de realizar que olvidé la carpeta en la biblioteca.",
+        "Acabo de soportar que olvidé la carpeta en la librería."
+      ],
+      "answer": 1,
+      "why": "Усвідомити = <code>darse cuenta de</code>, папка = <code>carpeta</code>, книгарня = <code>librería</code>."
+    },
+    {
+      "prompt": "Який сенс має речення «Mi hermano hoy está malo y no puede venir»?",
+      "options": [
+        "Мій брат сьогодні злий і не хоче приходити.",
+        "Мій брат сьогодні багатий і не може прийти.",
+        "Мій брат сьогодні хворий (погано почувається) і не може прийти.",
+        "Мій брат сьогодні готовий і вже виходить."
+      ],
+      "answer": 2,
+      "why": "<code>estar malo</code> про людину означає «хворіти, погано почуватися»."
+    },
+    {
+      "prompt": "Оберіть правильну пару значень для слів «el éxito» та «sensible»:",
+      "options": [
+        "успіх / чутливий",
+        "вихід / розсудливий",
+        "успіх / розсудливий",
+        "вихід / чутливий"
+      ],
+      "answer": 0,
+      "why": "<code>el éxito</code> = успіх (а вихід = <code>la salida</code>); <code>sensible</code> = чутливий (а розсудливий = <code>sensato</code>)."
+    }
+  ],
+  "mission": {
+    "title": "Детектор пасток A2: коротка історія без жодної кальки",
+    "prompt": "<p>Складіть дотепну коротку розповідь із <strong>8–10 речень</strong> про один насичений день у Памплоні, свідомо вживши й перемігши головні пастки A2, і прочитайте її вголос:</p><ol><li><strong>Мінімум 3 пари <code>ser</code> vs <code>estar</code> (3–4 речення):</strong> використайте правильно <code>estar listo</code>, <code>estar rico</code>, <code>estar aburrido</code>, <code>estar malo</code> або <code>estar verde</code> (можна в контрасті з <code>ser</code>!).</li><li><strong>Мінімум 4 «фальшиві друзі» (3 речення):</strong> вживіть у правильному іспанському значенні <code>librería</code>, <code>carpeta</code>, <code>éxito</code>, <code>darse cuenta de</code>, <code>soportar</code> або <code>apoyar</code>.</li><li><strong>Точні дієслова (2–3 речення):</strong> покажіть різницю між <code>recordar</code> (без <code>de</code>) / <code>acordarse de</code> та між <code>preguntar</code> і <code>pedir</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито щонайменше 3 прикметники зі зміною значення (ser/estar + listo, rico, aburrido, malo, verde).",
+      "У правильному значенні використано щонайменше 4 слова зі списку фальшивих друзів (librería, carpeta, éxito, darse cuenta de, soportar, apoyar тощо).",
+      "Бездоганно розрізнено «recordar» vs «acordarse de» та «preguntar» vs «pedir».",
+      "Текст не містить жодної «кальки» (типу «soy aburrido» замість «estoy aburrido» чи «preguntar un café»)."
+    ]
+  }
+}

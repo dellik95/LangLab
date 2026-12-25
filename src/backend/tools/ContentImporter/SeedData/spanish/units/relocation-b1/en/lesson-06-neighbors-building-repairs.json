@@ -1,0 +1,660 @@
+{
+  "place": "Bilbao, España",
+  "heroImage": "/images/cities/bilbao.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Navigate life in a Spanish apartment building (<code>comunidad de vecinos</code>): <code>junta de vecinos, presidente, administrador de fincas, ascensor, ruido, convivencia</code>.",
+    "Report household breakdowns and hire repair technicians (<code>avería, fontanero, electricista, presupuesto, caldera, fuga de agua, persiana</code>).",
+    "Master the accidental <code>se</code> construction (<code>se accidental</code>): <code>Se me ha averiado la caldera</code>, <code>Se nos han roto las llaves</code>, <code>Se les fue la luz</code>.",
+    "Frame diplomatic requests to neighbors and repair workers without friction (<code>¿Os importaría…?</code>, <code>¿Le importaría bajar un poco…?</code>, <code>¿Podría mandarme un presupuesto?</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Accidental 'se' (Se me ha averiado…) + Polite Requests to Neighbors & Technicians",
+      "notes": [
+        "One of the signature structures of CEFR B1 Spanish is the <code>se accidental</code> (no-fault <code>se</code>). It frames a breakdown or mishap as <mark>unintentional and outside your control</mark>! Formula: <code>se + indirect object pronoun (me, te, le, nos, os, les) + 3rd-person singular or plural verb + item subject</code>.",
+        "Golden agreement rule: the verb agrees NOT with the person, but with the <mark>thing that broke or failed</mark>! Compare: <code>Se me ha averiado la caldera</code> (singular: boiler) vs <code>Se me han estropeado los radiadores</code> (plural: radiators); <code>Se nos ha roto el ascensor</code> vs <code>Se nos han atascado las tuberías</code>.",
+        "Watch pronoun order: <code>se</code> ALWAYS comes first, immediately followed by <code>me / te / le / nos / os / les</code>! Never say <code>Me se ha roto</code>—always <code>Se me ha roto</code>.",
+        "When addressing neighbors about <code>ruido</code> or <code>convivencia</code>, soften your request with <code>¿Te / Le / Os importaría + infinitivo?</code> ('Would you mind…?')—in Spain, this gets far warmer cooperation than blunt commands."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person Affected",
+            "Singular Thing",
+            "Plural Things",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "a mí (yo)",
+              "Se me ha averiado la caldera.",
+              "Se me han fundido las bombillas.",
+              "My boiler broke down. / My light bulbs blew out."
+            ],
+            [
+              "a ti (tú)",
+              "¿Se te ha atascado el fregadero?",
+              "¿Se te han caído las llaves?",
+              "Did your kitchen sink clog? / Did you drop your keys?"
+            ],
+            [
+              "a él / ella / usted",
+              "Se le ha roto la persiana.",
+              "Se le han mojado las paredes.",
+              "Their/Your blind broke. / Their/Your walls got wet."
+            ],
+            [
+              "a nosotros",
+              "Se nos ha ido la luz en el piso.",
+              "Se nos han estropeado los enchufes.",
+              "The power went out on us. / Our outlets broke."
+            ],
+            [
+              "a vosotros",
+              "¿Se os ha parado el ascensor?",
+              "¿Se os han roto los fusibles?",
+              "Did the elevator stop on you? / Did your fuses blow?"
+            ],
+            [
+              "a ellos / ustedes",
+              "Se les ha inundado el baño.",
+              "Se les han quemado los cables.",
+              "Their bathroom flooded. / Their wires burned out."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hola, llamo porque se me ha averiado la caldera y no tengo agua caliente en casa.",
+          "Hi, I'm calling because my boiler broke down and I have no hot water at home.",
+          "",
+          "/ˈola ˈʎamo ˈpoɾke se me ˈa aβeˈɾjaðo la kalˈdeɾa i ˈno ˈteŋɡo ˈaɣwa kaˈljente en ˈkasa/"
+        ],
+        [
+          "A los vecinos del cuarto se les ha producido una fuga de agua y han llamado al fontanero.",
+          "The fourth-floor neighbors had a water leak and called the plumber.",
+          "",
+          "/a los βeˈθinos ðel ˈkwaɾto se les ˈa pɾoðuˈθiðo ˈuna ˈfuɣa ðe ˈaɣwa i ˈan ʎaˈmaðo al fontaˈneɾo/"
+        ],
+        [
+          "Disculpad, vecinos, ¿os importaría bajar un poco la música a partir de las once?",
+          "Excuse me, neighbors, would you mind turning the music down a bit after eleven?",
+          "",
+          "/diskulˈpað βeˈθinos os impoɾtaˈɾia βaˈxaɾ um ˈpoko la ˈmusika a paɾˈtiɾ ðe las ˈonθe/"
+        ],
+        [
+          "¿Podría enviarme un presupuesto detallado por escrito antes de empezar la reparación?",
+          "Could you send me a detailed written estimate before starting the repair?",
+          "",
+          "/poˈðɾia emˈbjaɾme um pɾesuˈpwesto ðetaˈʎaðo poɾ esˈkɾito ˈantes ðe empeˈθaɾ la repaɾaˈθjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Forbidden Mistake: 'Me se ha roto'!",
+        "body": "In standard Spanish, <code>se</code> <mark>ALWAYS</mark> comes first: <code>Se me ha roto el grifo</code>, <code>Se nos han estropeado las luces</code>. And always check plural agreement: when two or more items break, use <code>han</code> (<code>se me han roto</code>), never <code>ha</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-spanish-apartment.webp",
+        "caption": "Bilbao: neighbors, building meetings, and calling plumbers or electricians.",
+        "altText": "Illustration for neighbors, comunidad de vecinos, and home repairs in Bilbao"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Comunidad de Vecinos & Home Repairs in Spain: Who Pays for What?",
+      "notes": [
+        "Every Spanish apartment block has a <code>comunidad de vecinos</code> (homeowners' association) led by a rotating resident <code>presidente</code> and a licensed property manager—<code>administrador de fincas</code>. Major decisions about the elevator (<code>ascensor</code>), facade, stairwell (<code>portal / escalera</code>), and quiet hours are voted on at the annual <code>junta de vecinos</code>.",
+        "Tenants should know how repair costs (<code>reparaciones</code>) are divided under Spain's <code>LAU</code>: essential habitability repairs (<code>caldera</code>, plumbing pipes, electrical wiring, an aging fridge or washer) are paid by the <mark>landlord (propietario)</mark>. Minor day-to-day wear (a burnt-out bulb, a tiny washer in a tap) typically falls on the tenant.",
+        "Before approving any technician—<code>fontanero</code> (plumber), <code>electricista</code> (electrician), or <code>cerrajero</code> (locksmith)—always request a <code>presupuesto previo</code> (upfront quote) and notify your landlord or insurer first!",
+        "Regarding noise (<code>ruido</code>) and peaceful coexistence (<code>convivencia</code>): most Spanish municipalities (including Bilbao) enforce strict quiet hours roughly from <code>22:00 / 23:00 to 08:00</code> (and longer on Sundays). A friendly word in the hallway or building group chat resolves 90% of issues smoothly."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Household Issue",
+            "Who to Contact",
+            "Key Phrase (ES)"
+          ],
+          "rows": [
+            [
+              "Boiler failure or leaking pipe",
+              "propietario + fontanero / técnico de calderas",
+              "Se me ha averiado la caldera / Hay una fuga de agua."
+            ],
+            [
+              "Power trips or sparking outlet",
+              "electricista (+ check insurance policy)",
+              "Se nos ha ido la luz y necesitamos un electricista."
+            ],
+            [
+              "Broken elevator or hallway light",
+              "administrador de fincas / presidente de la comunidad",
+              "El ascensor está averiado desde ayer por la tarde."
+            ],
+            [
+              "Loud music or late-night noise",
+              "polite request to neighbors",
+              "¿Os importaría bajar el volumen para respetar la convivencia?"
+            ],
+            [
+              "Scheduled building maintenance",
+              "junta de vecinos · tablón de anuncios",
+              "Mañana hay junta de vecinos en el portal a las siete."
+            ]
+          ],
+          "readingColumns": [
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El administrador de fincas ha colgado un aviso en el portal sobre la próxima junta de vecinos.",
+          "The building manager posted a notice in the lobby about the next residents' meeting.",
+          "",
+          "/el administɾaˈðoɾ ðe ˈfiŋkas ˈa kolˈɣaðo un aˈβiso en el poɾˈtal ˈsoβɾe la ˈpɾoksima ˈxunta ðe βeˈθinos/"
+        ],
+        [
+          "Antes de que venga el electricista, el propietario quiere ver el presupuesto completo.",
+          "Before the electrician comes, the landlord wants to see the full estimate.",
+          "",
+          "/ˈantes ðe ke ˈβeŋɡa el elektɾiˈθista el pɾopjeˈtaɾjo ˈkjeɾe ˈβeɾ el pɾesuˈpwesto komˈpleto/"
+        ],
+        [
+          "Para mantener una buena convivencia en el edificio, evitamos hacer ruido después de las diez.",
+          "To keep good neighborly relations in the building, we avoid making noise after ten p.m.",
+          "",
+          "/ˈpaɾa manteˈneɾ ˈuna ˈβwena kombiˈβenθja en el eðiˈfiθjo eβiˈtamos aˈθeɾ ˈrwiðo ðesˈpwes ðe las ˈdjeθ/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Bilbao Tenant Tip: Your 'seguro del hogar' Often Includes Technicians!",
+        "body": "Many Spanish home-insurance policies (<code>seguro del hogar</code>) include free emergency visits from a <code>fontanero</code>, <code>electricista</code>, or a handyman (<code>servicio manitas</code>) once or twice a year—check your policy before paying out of pocket!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Terms for Neighbors, Building Life & Repairs",
+      "notes": [
+        "Learn these 15 essential terms for apartment-building life, residents' meetings, and calling home-repair professionals.",
+        "Pay attention to Peninsular <code>/θ/</code> in <code>vecinos, ascensor, electricista, convivencia</code> and stress on <code>avería</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la junta de vecinos",
+              "residents' / HOA meeting",
+              "noun (f.)",
+              "/la ˈxunta ðe βeˈθinos/",
+              "En la junta de vecinos votaron arreglar el ascensor."
+            ],
+            [
+              "el ascensor",
+              "elevator / lift",
+              "noun (m.)",
+              "/el asθenˈsoɾ/",
+              "Hoy se nos ha estropeado el ascensor otra vez."
+            ],
+            [
+              "la avería",
+              "breakdown, malfunction, fault",
+              "noun (f.)",
+              "/la aβeˈɾia/",
+              "He avisado al casero por una avería en la caldera."
+            ],
+            [
+              "el fontanero / la fontanera",
+              "plumber",
+              "noun (m./f.)",
+              "/el fontaˈneɾo/",
+              "El fontanero vendrá mañana para revisar la fuga."
+            ],
+            [
+              "el / la electricista",
+              "electrician",
+              "noun (m./f.)",
+              "/el elektɾiˈθista/",
+              "Tuvimos que llamar a un electricista por un cortocircuito."
+            ],
+            [
+              "el presupuesto",
+              "quote, repair estimate, budget",
+              "noun (m.)",
+              "/el pɾesuˈpwesto/",
+              "Pide siempre un presupuesto antes de aceptar el arreglo."
+            ],
+            [
+              "el ruido",
+              "noise",
+              "noun (m.)",
+              "/el ˈrwiðo/",
+              "Disculpe, se oye mucho ruido por la noche."
+            ],
+            [
+              "la convivencia",
+              "coexistence, neighborly harmony",
+              "noun (f.)",
+              "/la kombiˈβenθja/",
+              "El respeto mutuo es clave para una buena convivencia."
+            ],
+            [
+              "la caldera",
+              "boiler / water heater",
+              "noun (f.)",
+              "/la kalˈdeɾa/",
+              "Se me ha averiado la caldera en pleno invierno."
+            ],
+            [
+              "la fuga de agua",
+              "water leak",
+              "noun (f.)",
+              "/la ˈfuɣa ðe ˈaɣwa/",
+              "Hay una fuga de agua debajo del fregadero."
+            ],
+            [
+              "el administrador de fincas",
+              "building / property manager",
+              "noun (m.)",
+              "/el administɾaˈðoɾ ðe ˈfiŋkas/",
+              "Escribimos al administrador de fincas por el ascensor."
+            ],
+            [
+              "el portal",
+              "building entrance lobby",
+              "noun (m.)",
+              "/el poɾˈtal/",
+              "Han puesto las normas de convivencia en el portal."
+            ],
+            [
+              "averiarse / estropearse",
+              "to break down, malfunction",
+              "verb (refl.)",
+              "/aβeˈɾjaɾse/ · /estɾopeˈaɾse/",
+              "Se nos ha estropeado la lavadora esta mañana."
+            ],
+            [
+              "arreglar",
+              "to fix, repair",
+              "verb (-ar)",
+              "/areˈɣlaɾ/",
+              "¿Cuándo podrá venir a arreglar la avería?"
+            ],
+            [
+              "la comunidad de vecinos",
+              "residents' association / building community",
+              "noun (f.)",
+              "/la komuniˈðað ðe βeˈθinos/",
+              "La comunidad de vecinos se encarga del mantenimiento."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Key Dual Meaning: 'el presupuesto'",
+        "body": "In Spanish, <code>el presupuesto</code> means both 1) a budget (<code>presupuesto mensual</code>) and 2) a contractor's price quote (<code>pedir un presupuesto sin compromiso</code> — 'ask for a free no-obligation quote')."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: In the Building Lobby in Bilbao's Abando District",
+      "notes": [
+        "Sofía lives in Bilbao and runs into her neighbor Iñigo—the building's <code>presidente</code>—in the <code>portal</code>. Sofía's apartment has an <code>avería</code> and the building's <code>ascensor</code> is out. Watch the accidental <code>se</code> and polite requests in action."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sofía",
+          "target": "¡Kaixo, Iñigo! Buenos días. ¿Sabes qué ha pasado con el ascensor? Lleva parado desde ayer por la tarde.",
+          "translation": "Hi, Iñigo! Good morning. Do you know what happened with the elevator? It's been stopped since yesterday afternoon.",
+          "note": "In Bilbao (Basque Country), neighbors warmly mix Basque <code>Kaixo!</code> with Spanish <code>Buenos días</code>."
+        },
+        {
+          "speaker": "Iñigo",
+          "target": "Hola, Sofía. Sí, ayer por la noche se nos averió el motor del ascensor. Ya avisé al administrador de fincas y el técnico viene hoy a arreglar la avería.",
+          "translation": "Hi, Sofía. Yes, last night the elevator motor broke down on us. I already notified the building manager, and the technician is coming today to fix the breakdown.",
+          "note": "<code>se nos averió</code> (accidental <code>se</code>) + <code>ascensor, administrador de fincas, arreglar, avería</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Qué mala suerte! A mí también se me ha averiado la caldera esta mañana y, encima, tengo una pequeña fuga de agua en la cocina.",
+          "translation": "What bad luck! My boiler also broke down this morning, and on top of that I have a small water leak in the kitchen.",
+          "note": "<code>Se me ha averiado la caldera</code> + <code>fuga de agua</code>."
+        },
+        {
+          "speaker": "Iñigo",
+          "target": "Vaya día… ¿Has hablado ya con tu propietario? Para eso hace falta un buen fontanero, y normalmente lo cubre el seguro o el dueño.",
+          "translation": "What a day… Have you spoken with your landlord yet? You'll need a good plumber for that, and it's normally covered by insurance or the owner.",
+          "note": "<code>fontanero</code> + real-world advice on landlord responsibility."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Sí, le he enviado un vídeo y me ha pedido que solicite primero un presupuesto al fontanero antes de empezar. ¿Conoces a alguno de confianza en el barrio?",
+          "translation": "Yes, I sent him a video and he asked me to get an estimate from the plumber first before starting. Do you know a reliable one in the neighborhood?",
+          "note": "<code>presupuesto, fontanero</code> + <code>me ha pedido que solicite</code> (Subjuntivo!)."
+        },
+        {
+          "speaker": "Iñigo",
+          "target": "Claro, ahora te paso el contacto de uno buenísimo y también el de un electricista, por si alguna vez se te va la luz.",
+          "translation": "Sure, I'll send you the contact of a great one right now, plus an electrician, in case the power ever goes out on you.",
+          "note": "<code>electricista</code> + <code>se te va la luz</code> (accidental <code>se</code>)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Mil gracias, Iñigo. Por cierto, aprovechando que eres presidente de la comunidad de vecinos: ¿te importaría recordar en la próxima junta de vecinos el horario de ruido?",
+          "translation": "Thanks a million, Iñigo. By the way, since you're president of the residents' association, would you mind reminding everyone about quiet hours at the next building meeting?",
+          "note": "Polite <code>¿te importaría recordar…?</code> + <code>comunidad de vecinos, junta de vecinos, ruido</code>."
+        },
+        {
+          "speaker": "Iñigo",
+          "target": "Sin problema, lo apunto en el orden del día. La convivencia es cosa de todos y pondremos también un recordatorio amable en el portal.",
+          "translation": "No problem, I'll add it to the agenda. Good neighborly living is everyone's responsibility, and we'll also put up a friendly reminder in the lobby.",
+          "note": "<code>orden del día, convivencia, portal</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Bilbao: 'Kaixo', 'Eskerrik asko' & Warm Building Etiquette",
+        "body": "Bilbao and the Basque Country (<code>País Vasco / Euskadi</code>) have two official languages—Spanish and Basque (<code>euskera</code>). While every everyday and legal matter works smoothly in Spanish, tossing in a friendly <code>Kaixo!</code> ('Hello!') or <code>Eskerrik asko!</code> ('Thank you!') in the <code>portal</code> builds instant neighborly rapport."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la junta de vecinos",
+      "el ascensor",
+      "la avería",
+      "el fontanero",
+      "el electricista",
+      "el presupuesto",
+      "el ruido",
+      "la convivencia",
+      "la caldera",
+      "la fuga de agua",
+      "el administrador de fincas",
+      "arreglar"
+    ],
+    "gaps": [
+      {
+        "prompt": "Esta mañana se me ___ averiado la caldera y no sale agua caliente. (haber)",
+        "solution": "ha",
+        "accepted": [
+          "ha"
+        ],
+        "hint": "In <code>se accidental</code>, the verb agrees with the thing that broke—<code>la caldera</code> (singular!).",
+        "explanation": "The subject <code>la caldera</code> is singular → <code>se me ha averiado</code>."
+      },
+      {
+        "prompt": "Ayer por la noche se nos ___ fundido todas las bombillas del pasillo y llamamos al electricista. (haber)",
+        "solution": "han",
+        "accepted": [
+          "han"
+        ],
+        "hint": "Watch the number of the subject: <code>todas las bombillas</code> is plural!",
+        "explanation": "Because <code>las bombillas</code> is plural, use <code>se nos han fundido</code>."
+      },
+      {
+        "prompt": "Disculpad, vecinos, ¿os ___ bajar un poco el ruido después de las once? (importar, Condicional)",
+        "solution": "importaría",
+        "accepted": [
+          "importaría"
+        ],
+        "hint": "Polite request to neighbors (<code>vosotros</code>): <code>¿os ___ + infinitivo?</code>",
+        "explanation": "<code>¿Os importaría bajar…?</code> is a soft, diplomatic B1 request (always 3rd-person singular before an infinitive)."
+      },
+      {
+        "prompt": "Antes de arreglar la fuga de agua, el propietario quiere revisar el ___ del fontanero. (estimate / quote)",
+        "solution": "presupuesto",
+        "accepted": [
+          "presupuesto"
+        ],
+        "hint": "Upfront price estimate for repair work.",
+        "explanation": "<code>El presupuesto</code> is a technician's written quote before starting a repair."
+      },
+      {
+        "prompt": "El administrador de fincas convocó una ___ de vecinos para aprobar el arreglo del ascensor. (meeting)",
+        "solution": "junta",
+        "accepted": [
+          "junta"
+        ],
+        "hint": "Fixed phrase for a building residents' meeting: <code>la ___ de vecinos</code>.",
+        "explanation": "<code>La junta de vecinos</code> is the residents' meeting of a Spanish apartment block."
+      },
+      {
+        "prompt": "Si hay una fuga debajo del fregadero, tenemos que llamar urgentemente a un ___. (plumber)",
+        "solution": "fontanero",
+        "accepted": [
+          "fontanero",
+          "fontanera"
+        ],
+        "hint": "Technician who fixes pipes, taps, and water leaks.",
+        "explanation": "<code>El fontanero</code> is a plumber (whereas electrical faults need <code>el electricista</code>)."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "My boiler broke down and I called the plumber.",
+        "solution": "Se me ha averiado la caldera y he llamado al fontanero.",
+        "accepted": [
+          "Se me ha averiado la caldera y he llamado al fontanero.",
+          "Se me ha estropeado la caldera y he llamado al fontanero.",
+          "Se me averió la caldera y llamé al fontanero."
+        ],
+        "hint": "<code>Se me ha averiado la caldera</code> + <code>y he llamado al fontanero</code>.",
+        "explanation": "<code>Se me ha averiado</code> frames the breakdown as accidental and no-fault."
+      },
+      {
+        "prompt": "Would you (neighbors) mind making less noise at night for good neighborly coexistence?",
+        "solution": "¿Os importaría hacer menos ruido por la noche por la buena convivencia?",
+        "accepted": [
+          "¿Os importaría hacer menos ruido por la noche por la buena convivencia?",
+          "¿Os importaría hacer menos ruido por la noche para mejorar la convivencia?",
+          "¿Les importaría hacer menos ruido por la noche por la buena convivencia?"
+        ],
+        "hint": "<code>¿Os importaría hacer menos ruido…?</code> + <code>convivencia</code>.",
+        "explanation": "<code>¿Os importaría + infinitivo?</code> raises noise issues politely and effectively."
+      },
+      {
+        "prompt": "Our elevator broke down and the building manager reported the fault.",
+        "solution": "Se nos ha estropeado el ascensor y el administrador de fincas ha avisado de la avería.",
+        "accepted": [
+          "Se nos ha estropeado el ascensor y el administrador de fincas ha avisado de la avería.",
+          "Se nos ha averiado el ascensor y el administrador de fincas ha avisado de la avería.",
+          "Se nos averió el ascensor y el administrador de fincas avisó de la avería."
+        ],
+        "hint": "<code>Se nos ha estropeado / averiado el ascensor</code> + <code>el administrador de fincas</code>.",
+        "explanation": "Accidental <code>se nos ha…</code> with singular subject <code>el ascensor</code>."
+      },
+      {
+        "prompt": "Could you send me an estimate before fixing the water leak?",
+        "solution": "¿Podría enviarme un presupuesto antes de arreglar la fuga de agua?",
+        "accepted": [
+          "¿Podría enviarme un presupuesto antes de arreglar la fuga de agua?",
+          "¿Podría mandarme un presupuesto antes de arreglar la fuga de agua?"
+        ],
+        "hint": "<code>¿Podría enviarme un presupuesto</code> + <code>antes de arreglar la fuga de agua?</code>",
+        "explanation": "Combines conditional <code>¿Podría…?</code> with <code>antes de + infinitivo</code>."
+      },
+      {
+        "prompt": "The power went out on them in the kitchen, so the electrician came.",
+        "solution": "Se les fue la luz en la cocina, así que vino el electricista.",
+        "accepted": [
+          "Se les fue la luz en la cocina, así que vino el electricista.",
+          "Se les ha ido la luz en la cocina, así que ha venido el electricista."
+        ],
+        "hint": "<code>Se les fue la luz</code> ('their power went out') + <code>el electricista</code>.",
+        "explanation": "The idiomatic phrase <code>irse la luz</code> pairs naturally with accidental <code>se</code>: <code>se nos fue la luz</code>."
+      },
+      {
+        "prompt": "At the residents' meeting they decided to repair the entrance lobby (portal).",
+        "solution": "En la junta de vecinos decidieron arreglar el portal.",
+        "accepted": [
+          "En la junta de vecinos decidieron arreglar el portal.",
+          "En la junta de vecinos han decidido arreglar el portal."
+        ],
+        "hint": "<code>En la junta de vecinos</code> + <code>decidieron arreglar el portal</code>.",
+        "explanation": "<code>La junta de vecinos</code> and <code>el portal</code> are everyday building terms across Spain."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Accidental 'se' & Diplomatic Requests",
+      "items": [
+        {
+          "term": "se + me/te/le/nos/os/les + 3rd sg.",
+          "meaning": "unintentional event (1 item): Se me ha averiado la caldera"
+        },
+        {
+          "term": "se + me/te/le/nos/os/les + 3rd pl.",
+          "meaning": "unintentional event (2+ items): Se nos han roto las llaves"
+        },
+        {
+          "term": "se + pronoun (NEVER 'me se'!)",
+          "meaning": "se always comes first before me/te/le/nos/os/les"
+        },
+        {
+          "term": "irse la luz (Se nos ha ido la luz)",
+          "meaning": "the power went out"
+        },
+        {
+          "term": "¿Te / Le / Os importaría + infinitivo?",
+          "meaning": "conflict-free diplomatic request to neighbors"
+        },
+        {
+          "term": "¿Podría enviarme un presupuesto?",
+          "meaning": "polite request for a repair quote"
+        }
+      ]
+    },
+    {
+      "title": "Neighbors, Building Life & Repairs",
+      "items": [
+        {
+          "term": "la comunidad de vecinos · la junta de vecinos",
+          "meaning": "residents' association · residents' meeting"
+        },
+        {
+          "term": "el administrador de fincas · el portal · el ascensor",
+          "meaning": "building manager · entrance lobby · elevator"
+        },
+        {
+          "term": "la avería · averiarse / estropearse · arreglar",
+          "meaning": "breakdown · to break down · to repair"
+        },
+        {
+          "term": "la caldera · la fuga de agua",
+          "meaning": "boiler · water leak"
+        },
+        {
+          "term": "el fontanero · el electricista · el presupuesto",
+          "meaning": "plumber · electrician · estimate / quote"
+        },
+        {
+          "term": "el ruido · la convivencia",
+          "meaning": "noise · neighborly coexistence"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the only grammatically correct accidental «se» sentence:",
+      "options": [
+        "Me se ha roto el ascensor hoy.",
+        "Se me han averiado la caldera hoy.",
+        "Se me ha averiado la caldera hoy.",
+        "Se me he averiado la caldera hoy."
+      ],
+      "answer": 2,
+      "why": "Order is always <code>se + me</code>, and the verb agrees with singular <code>la caldera</code> in the 3rd-person singular: <code>Se me ha averiado la caldera</code>."
+    },
+    {
+      "prompt": "Fill in the blank: «A mis vecinos del quinto se les ___ estropeado las persianas con el viento.»",
+      "options": [
+        "ha",
+        "han",
+        "he",
+        "hemos"
+      ],
+      "answer": 1,
+      "why": "The subject <code>las persianas</code> is plural, so the auxiliary verb must be 3rd-person plural: <code>se les han estropeado</code>."
+    },
+    {
+      "prompt": "What is the most diplomatic way to ask neighbors (vosotros) to lower their music late at night?",
+      "options": [
+        "Apagad la música ahora mismo.",
+        "¿Os importaría bajar un poco la música, por favor?",
+        "Tenéis que dejar el ruido hoy.",
+        "No me gusta vuestra música nada."
+      ],
+      "answer": 1,
+      "why": "<code>¿Os importaría + infinitivo?</code> is the gold standard for polite neighborly requests in Spain."
+    },
+    {
+      "prompt": "Under Spanish rental law, who normally pays for a major boiler (caldera) breakdown in a rented apartment?",
+      "options": [
+        "Always the tenant out of their security deposit.",
+        "The landlord (propietario), as it is an essential habitability repair.",
+        "All neighbors in the lobby split equally.",
+        "The city council (ayuntamiento)."
+      ],
+      "answer": 1,
+      "why": "Under Spain's <code>LAU</code>, major habitability repairs (boiler, pipes, wiring) are covered by the landlord unless caused by tenant misuse."
+    },
+    {
+      "prompt": "Whom do you call in Spain if your breaker keeps tripping and an outlet sparks?",
+      "options": [
+        "al fontanero",
+        "al electricista",
+        "al traductor jurado",
+        "al notario"
+      ],
+      "answer": 1,
+      "why": "Electrical issues require <code>el electricista</code> (whereas pipes and leaks require <code>el fontanero</code>)."
+    },
+    {
+      "prompt": "What does «el presupuesto» mean when speaking to a plumber or electrician?",
+      "options": [
+        "A post-repair warranty certificate.",
+        "An upfront price quote / estimate for the repair.",
+        "A building entrance key.",
+        "An invitation to the residents' meeting."
+      ],
+      "answer": 1,
+      "why": "<code>Pedir un presupuesto</code> means asking for a price estimate before approving the repair."
+    }
+  ],
+  "mission": {
+    "title": "Home Repair Day in Bilbao: Messages to Your Landlord & Neighbors",
+    "prompt": "<p>Write two short messages (8–10 sentences total) for a realistic building situation in Bilbao:</p><ol><li><strong>Message to your landlord or technician (5–6 sentences):</strong> report two breakdowns using <code>se accidental</code>—one singular (e.g., <code>Se me ha averiado la caldera</code>) and one plural (e.g., <code>Se me han estropeado los enchufes</code>), mention a <code>fontanero</code> or <code>electricista</code>, and politely request a <code>presupuesto</code>.</li><li><strong>Message to your building chat (3–4 sentences):</strong> mention the <code>ascensor</code> or <code>junta de vecinos</code> and make one diplomatic request about <code>ruido</code> and <code>convivencia</code> using <code>¿Os importaría…?</code>.</li></ol>",
+    "criteria": [
+      "Accurately uses «se accidental» in both singular and plural with proper pronoun order (se + me/nos/les).",
+      "Includes at least two polite requests («¿Os/Le importaría…?», «¿Podría…?»).",
+      "Actively uses at least seven lesson terms (junta de vecinos, ascensor, avería, fontanero, electricista, presupuesto, ruido, convivencia, caldera, fuga de agua).",
+      "Maintains a warm, clear, B1-appropriate Spanish tone."
+    ]
+  }
+}

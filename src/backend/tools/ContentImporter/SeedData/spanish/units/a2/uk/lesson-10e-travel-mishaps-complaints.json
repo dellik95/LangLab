@@ -1,0 +1,644 @@
+{
+  "place": "Málaga, España",
+  "heroImage": "/images/cities/malaga.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Спокійно й чітко повідомляти про форс-мажори в дорозі — скасовані чи затримані рейси, поломки поїздів і втрачений багаж (<code>vuelo cancelado</code>, <code>retraso</code>, <code>equipaje perdido</code>, <code>avería</code>, <code>mostrador</code>).",
+    "Природно вживати ввічливі, але тверді формули скарг і вимог в Іспанії (<code>Quisiera poner una reclamación</code>, <code>Se ha perdido mi maleta</code>, <code>¿Sería posible cambiar la reserva?</code>).",
+    "Захищати свої права пасажира й споживача в Іспанії: просити <code>reembolso</code>, <code>indemnización</code>, <code>justificante</code>, звертатися до <code>seguro de viaje</code> і вимагати офіційну <code>hoja de reclamaciones</code>.",
+    "Орієнтуватися в аеропорту Малаги та готелі на узбережжі Коста-дель-Соль, зберігаючи ввічливий регістр на <code>usted</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Формули дорожніх скарг в Іспанії: випадкове «se», Pretérito Perfecto та «Quisiera…»",
+      "notes": [
+        "Коли в аеропорту чи на вокзалі в Іспанії трапляється неприємність (рейс скасували, поїзд AVE затримався, валіза не виїхала на стрічку), описуйте щойно виниклу проблему через <strong>Pretérito Perfecto</strong> або <strong>випадкове <code>se</code></strong>: <code>Mi vuelo ha sido cancelado</code> («Мій рейс скасовано»), <code>Se ha perdido mi maleta</code> («Моя валіза загубилася»), <code>El tren ha sufrido una avería y lleva dos horas de retraso</code> («Поїзд зламався і запізнюється на дві години»).",
+        "Щоб звучати водночас максимально ввічливо і непохитно на стійці (<code>mostrador</code>), відкривайте прохання формулами <strong><code>Quisiera…</code></strong> («Я хотів/-ла би…»), <strong><code>¿Podría…?</code></strong> («Чи могли б ви…?») та <strong><code>¿Sería posible…?</code></strong> («Чи було б можливо…?»): <code>Quisiera poner una reclamación</code>, <code>¿Sería posible cambiar la reserva para el próximo vuelo?</code>.",
+        "Чітко розрізняйте три фінансові поняття у подорожах: <strong><code>reembolso</code></strong> — повернення сплачених вами коштів за квиток чи готель; <strong><code>indemnización</code></strong> — додаткова грошова компенсація за тривалий <code>retraso</code> чи скасування рейсу (у ЄС до 250–600 €!); <strong><code>seguro de viaje</code></strong> — туристична страховка, для якої завжди беріть письмове підтвердження (<code>justificante</code> / <code>comprobante</code>).",
+        "Завжди зберігайте <code>tarjeta de embarque</code> (посадковий талон) та <code>comprobante</code> (багажну бирку / квитанцію) — без них неможливо відкрити акт про втрачений багаж (<code>parte de equipaje perdido</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація в дорозі",
+            "Ввічлива, але тверда формула (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Скасований рейс",
+              "Mi vuelo ha sido cancelado; quisiera cambiar la reserva.",
+              "Мій рейс скасовано; я хотів(-ла) би змінити бронювання."
+            ],
+            [
+              "Затримка / поломка поїзда",
+              "El tren tiene un retraso de tres horas por una avería.",
+              "Поїзд має тригодинну затримку через поломку."
+            ],
+            [
+              "Загублений багаж",
+              "Se ha perdido mi maleta; aquí tiene el comprobante.",
+              "Моя валіза загубилася; ось багажна бирка."
+            ],
+            [
+              "Повернення / компенсація",
+              "Quisiera solicitar el reembolso y la indemnización.",
+              "Я хотів(-ла) би запросити повернення коштів і компенсацію."
+            ],
+            [
+              "Документ для страховки",
+              "¿Podría darme un justificante para mi seguro de viaje?",
+              "Чи могли б ви дати довідку для моєї туристичної страховки?"
+            ],
+            [
+              "Офіційна скарга",
+              "Quisiera poner una reclamación. Déme la hoja de reclamaciones.",
+              "Я хотів(-ла) би подати скаргу. Дайте мені бланк скарги."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdone, se ha perdido mi maleta facturada en el vuelo a Málaga; aquí tiene mi tarjeta de embarque y el comprobante.",
+          "Вибачте, моя здана валіза загубилася на рейсі до Малаги; ось мій посадковий талон і багажна бирка.",
+          "",
+          "/peɾˈðone se ˈa peɾˈðiðo mi maˈleta faktuˈɾaða en el ˈβwelo a ˈmalaɣa aˈki ˈtjene mi taɾˈxeta ðe emˈbaɾke i el kompɾoˈβante/"
+        ],
+        [
+          "Por este vuelo cancelado, necesito cambiar la reserva o solicitar el reembolso completo.",
+          "Через цей скасований рейс мені потрібно змінити бронювання або запросити повне повернення коштів.",
+          "",
+          "/poɾ ˈeste ˈβwelo kanθeˈlaðo neθeˈsito kamˈbjaɾ la reˈseɾβa o soliθiˈtaɾ el reemˈbolso komˈpleto/"
+        ],
+        [
+          "¿Sería posible conseguir un justificante del retraso para enviarlo a mi seguro de viaje?",
+          "Чи було б можливо отримати письмове підтвердження затримки, щоб надіслати його моїй туристичній страховці?",
+          "",
+          "/seˈɾia poˈsiβle konseˈɣiɾ uŋ xustifiˈkante ðel reˈtɾaso ˈpaɾa emˈbjaɾlo a mi seˈɣuɾo ðe ˈβjaxe/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Чому «Quisiera…» працює краще за «Quiero…»?",
+        "body": "Хоча <code>Quiero poner una reclamación</code> граматично правильне, форма <code>Quisiera…</code> («Я хотів/-ла би…») або <code>Me gustaría…</code> звучить набагато інтелігентніше й ефективніше знімає напругу на стійці аеропорту чи рецепції готелю."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-hotel-reception.webp",
+        "caption": "Малага: стійка рецепції та аеропорту — ввічливе й результативне вирішення дорожніх проблем.",
+        "altText": "Спілкування на рецепції готелю чи стійці інформації в Іспанії"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Права споживача в Іспанії: «la hoja de reclamaciones» та європейська компенсація",
+      "notes": [
+        "В Іспанії існує потужний законний інструмент захисту клієнтів — <strong><code>la hoja de reclamaciones</code></strong> (офіційна книга/бланк скарг). Кожен готель, ресторан, магазин, авіакомпанія чи автопрокат в Іспанії за законом <strong>зобов’язані</strong> видати її на першу вимогу клієнта — відмова є серйозним адміністративним порушенням!",
+        "Бланк складається з трьох самокопіювальних аркушів: один залишається в закладі, другий — у вас на руках, а третій подається до державної служби захисту прав споживачів (<code>Oficina de Consumo</code>). Досить часто сама спокійна фраза <code>Quisiera la hoja de reclamaciones, por favor</code> миттєво мотивує менеджера запропонувати справедливе рішення!",
+        "При перельотах в Іспанії та ЄС пасажирів захищає регламент <strong>EU261</strong>: якщо стався <code>vuelo cancelado</code> або <code>retraso</code> понад 3 години з вини авіакомпанії, ви маєте право не лише на <code>reembolso</code> чи безкоштовну зміну рейсу (<code>cambiar la reserva</code>), а й на харчування, готель та грошову компенсацію (<code>indemnización</code>).",
+        "На іспанських швидкісних поїздах <strong>Renfe AVE</strong> теж діє сувора гарантія пунктуальності: при затримці через поломку (<code>avería</code>) понад 60–90 хвилин компанія повертає 50–100% вартості квитка."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Інструмент захисту (ES)",
+            "Коли використовувати",
+            "Ключове речення"
+          ],
+          "rows": [
+            [
+              "la hoja de reclamaciones",
+              "Готель/сервіс відмовляється вирішити проблему",
+              "Si no hay solución, quisiera la hoja de reclamaciones."
+            ],
+            [
+              "el parte de equipaje perdido",
+              "Валіза не прибула на багажну стрічку",
+              "Necesito abrir un parte de equipaje perdido en el mostrador."
+            ],
+            [
+              "el justificante de retraso",
+              "Потрібен доказ запізнення для страховки/роботи",
+              "¿Me puede sellar un justificante del retraso?"
+            ],
+            [
+              "la indemnización (UE)",
+              "Рейс скасовано або затримано на 3+ години",
+              "Tengo derecho a una indemnización y a un hotel esta noche."
+            ],
+            [
+              "el seguro de viaje",
+              "Додаткові витрати на речі першої необхідності",
+              "Guardo los recibos para mi seguro de viaje."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Si no nos cambian la habitación esta noche, voy a poner una reclamación oficial.",
+          "Якщо нам сьогодні ввечері не замінять номер, я подам офіційну скаргу.",
+          "",
+          "/si no nos ˈkambjan la aβitaˈθjon ˈesta ˈnotʃe ˈβoj a poˈneɾ ˈuna reklaˈmaθjon ofiˈθjal/"
+        ],
+        [
+          "La aerolínea nos pagó el hotel y tramitamos la indemnización por el retraso de cuatro horas.",
+          "Авіакомпанія оплатила нам готель, і ми оформили компенсацію за чотиригодинну затримку.",
+          "",
+          "/la aeɾoˈlinea nos paˈɣo el oˈtel i tɾamiˈtamos la indemniθaˈθjon poɾ el reˈtɾaso ðe ˈkwatɾo ˈoɾas/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Аеропорт Малага–Коста-дель-Соль і вокзал María Zambrano",
+        "body": "Малага — головні ворота Андалусії з величезним аеропортом (<code>AGP</code>) та швидкісними поїздами AVE (вокзал <code>María Zambrano</code>, до Мадрида всього 2,5 год). У високий літній сезон знання фраз про <code>mostrador</code>, <code>equipaje perdido</code> і <code>retraso</code> рятує нерви та час!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для форс-мажорів у подорожі та скарг в Іспанії",
+      "notes": [
+        "Вивчіть 15 незамінних слів для аеропорту, вокзалу, готелю й захисту своїх прав споживача в Іспанії.",
+        "Зверніть увагу на дієслово <code>facturar</code> (здавати багаж / реєструватися) та іменник <code>la indemnización</code> (компенсація)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el vuelo cancelado",
+              "скасований рейс",
+              "ім. ч. р.",
+              "/ˈβwelo kanθeˈlaðo/",
+              "Por el vuelo cancelado perdimos la conexión."
+            ],
+            [
+              "el retraso",
+              "затримка, запізнення",
+              "ім. ч. р.",
+              "/reˈtɾaso/",
+              "El tren AVE llega con una hora de retraso."
+            ],
+            [
+              "el equipaje perdido",
+              "загублений багаж",
+              "ім. ч. р.",
+              "/ekiˈpaxe peɾˈðiðo/",
+              "Fui al mostrador de equipaje perdido."
+            ],
+            [
+              "el mostrador",
+              "стійка (реєстрації / інформації)",
+              "ім. ч. р.",
+              "/mostɾaˈðoɾ/",
+              "Pregunte en el mostrador de la aerolínea."
+            ],
+            [
+              "la hoja de reclamaciones",
+              "офіційний бланк скарги",
+              "ім. ж. р.",
+              "/ˈoxa ðe reklaˈmaθjones/",
+              "Por favor, déme la hoja de reclamaciones."
+            ],
+            [
+              "el reembolso",
+              "повернення коштів",
+              "ім. ч. р.",
+              "/reemˈbolso/",
+              "Quisiera solicitar el reembolso del billete."
+            ],
+            [
+              "cambiar la reserva",
+              "змінити бронювання",
+              "вираз",
+              "/kamˈbjaɾ la reˈseɾβa/",
+              "¿Podemos cambiar la reserva sin coste adicional?"
+            ],
+            [
+              "el seguro de viaje",
+              "туристична страховка",
+              "ім. ч. р.",
+              "/seˈɣuɾo ðe ˈβjaxe/",
+              "Mi seguro de viaje cubre el equipaje perdido."
+            ],
+            [
+              "la indemnización",
+              "компенсація (грошова)",
+              "ім. ж. р.",
+              "/indemniθaˈθjon/",
+              "Tenemos derecho a una indemnización por el retraso."
+            ],
+            [
+              "el comprobante",
+              "квитанція, багажна бирка, доказ",
+              "ім. ч. р.",
+              "/kompɾoˈβante/",
+              "Guarde el comprobante del equipaje facturado."
+            ],
+            [
+              "la tarjeta de embarque",
+              "посадковий талон",
+              "ім. ж. р.",
+              "/taɾˈxeta ðe emˈbaɾke/",
+              "Aquí tiene mi tarjeta de embarque y mi pasaporte."
+            ],
+            [
+              "poner una reclamación",
+              "подати офіційну скаргу",
+              "вираз",
+              "/poˈneɾ ˈuna reklaˈmaθjon/",
+              "Quisiera poner una reclamación por escrito."
+            ],
+            [
+              "facturar (el equipaje)",
+              "здавати багаж (у багажне відділення)",
+              "дієсл. (-ar)",
+              "/faktuˈɾaɾ/",
+              "Facturé una maleta grande esta mañana."
+            ],
+            [
+              "la avería",
+              "поломка, несправність",
+              "ім. ж. р.",
+              "/aβeˈɾia/",
+              "Hubo una avería técnica en el tren a Málaga."
+            ],
+            [
+              "el justificante",
+              "письмове підтвердження, довідка",
+              "ім. ч. р.",
+              "/xustifiˈkante/",
+              "Necesito un justificante oficial del retraso."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Не плутайте «reembolso» та «indemnización»!",
+        "body": "<code>El reembolso</code> — це повернення грошей, які ви вже заплатили за невикористану послугу (квиток, готель). <code>La indemnización</code> — це компенсація за моральну чи матеріальну шкоду (наприклад, 250 € за багатогодинну затримку рейсу)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: В аеропорту Малаги — затримка рейсу, загублена валіза й права пасажира",
+      "notes": [
+        "Олена прилетіла на конференцію до Малаги, але через поломку літака її попередній рейс скасували, виникла тригодинна затримка, а здана валіза не прилетіла. Подивіться, як вона впевнено й ввічливо вирішує всі питання на стійці авіакомпанії."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Olena",
+          "target": "Buenas tardes. Perdone, vengo del mostrador de información: mi primer vuelo fue cancelado por una avería y he llegado a Málaga con cuatro horas de retraso.",
+          "translation": "Добрий день. Вибачте, я йду від інформаційної стійки: мій перший рейс скасували через поломку, і я прилетіла до Малаги із чотиригодинною затримкою.",
+          "note": "<code>mostrador</code> + <code>vuelo cancelado</code> + <code>avería</code> + <code>retraso</code>."
+        },
+        {
+          "speaker": "Agente",
+          "target": "Lo siento muchísimo, señora. ¿En qué puedo ayudarla ahora?",
+          "translation": "Мені дуже шкода, сеньйоро. Чим я можу вам допомогти зараз?",
+          "note": "Ввічливий регістр <code>usted</code> (<code>ayudarla</code>)."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Además, se ha perdido mi maleta. Facturé una maleta azul esta mañana y no ha salido en la cinta.",
+          "translation": "До того ж загубилася моя валіза. Сьогодні вранці я здала синю валізу, і вона не виїхала на стрічці.",
+          "note": "Випадкове <code>se</code> у Perfecto: <code>se ha perdido mi maleta</code> + <code>facturé</code>."
+        },
+        {
+          "speaker": "Agente",
+          "target": "Entiendo perfectamente. ¿Podría enseñarme su tarjeta de embarque y el comprobante del equipaje facturado?",
+          "translation": "Цілком розумію. Чи могли б ви показати мені ваш посадковий талон і бирку зареєстрованого багажу?",
+          "note": "<code>tarjeta de embarque</code> + <code>comprobante</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Sí, aquí los tiene. También perdí mi tren a Marbella, así que necesito cambiar la reserva o solicitar un reembolso.",
+          "translation": "Так, ось вони. Я також запізнилася на свій поїзд до Марбельї, тому мені потрібно змінити бронювання або запросити повернення коштів.",
+          "note": "<code>cambiar la reserva</code> + <code>solicitar un reembolso</code>."
+        },
+        {
+          "speaker": "Agente",
+          "target": "Ahora mismo abrimos el parte de equipaje perdido. Su maleta llega esta noche en el último vuelo y la enviamos directamente a su hotel.",
+          "translation": "Прямо зараз відкриваємо акт про загублений багаж. Ваша валіза прибуває сьогодні ввечері останнім рейсом, і ми доставимо її просто у ваш готель.",
+          "note": "<code>parte de equipaje perdido</code> — офіційний акт розшуку багажу."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Muchas gracias. ¿Sería posible que me diera un justificante por escrito del vuelo cancelado y del retraso? Lo necesito para mi seguro de viaje y para pedir la indemnización.",
+          "translation": "Дуже дякую. Чи було б можливо видати мені письмове підтвердження скасованого рейсу та затримки? Воно потрібне мені для туристичної страховки та для оформлення компенсації.",
+          "note": "<code>justificante</code> + <code>seguro de viaje</code> + <code>indemnización</code>."
+        },
+        {
+          "speaker": "Agente",
+          "target": "Por supuesto, aquí tiene el justificante sellado y la web para tramitar su indemnización europea.",
+          "translation": "Звісно, ось довідка з печаткою та сайт для оформлення вашої європейської компенсації.",
+          "note": "<code>sellado</code> = із печаткою."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Perfecto. Y si la maleta no llega esta noche, quisiera poner una reclamación mañana con la hoja de reclamaciones.",
+          "translation": "Чудово. А якщо валіза не прибуде сьогодні ввечері, я хотіла б завтра подати скаргу на офіційному бланку скарг.",
+          "note": "Спокійна, але тверда формула: <code>quisiera poner una reclamación</code> + <code>hoja de reclamaciones</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Малага та Коста-дель-Соль",
+        "body": "Малага — сонячна перлина Андалусії, батьківщина Пабло Пікассо та один із найпопулярніших транспортних вузлів Іспанії. З аеропорту до центру міста можна дістатися електричкою <code>Cercanías C1</code> лише за 12 хвилин."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el vuelo cancelado",
+      "el retraso",
+      "el equipaje perdido",
+      "el mostrador",
+      "la hoja de reclamaciones",
+      "el reembolso",
+      "cambiar la reserva",
+      "el seguro de viaje",
+      "la indemnización",
+      "el comprobante",
+      "la tarjeta de embarque",
+      "poner una reclamación"
+    ],
+    "gaps": [
+      {
+        "prompt": "Por culpa de una avería técnica tenemos un ___ y debemos esperar hasta mañana. (скасований рейс)",
+        "solution": "vuelo cancelado",
+        "accepted": [
+          "vuelo cancelado"
+        ],
+        "hint": "Два слова: «скасований рейс».",
+        "explanation": "<code>un vuelo cancelado</code> — скасований авіарейс."
+      },
+      {
+        "prompt": "El tren AVE a Málaga llega hoy con dos horas de ___. (затримка)",
+        "solution": "retraso",
+        "accepted": [
+          "retraso"
+        ],
+        "hint": "Іменник ч. р. зі значенням «запізнення / затримка».",
+        "explanation": "Затримка транспорту іспанською — <code>el retraso</code>."
+      },
+      {
+        "prompt": "Si el hotel no resuelve el error del precio, voy a pedir la ___. (офіційний бланк скарги)",
+        "solution": "hoja de reclamaciones",
+        "accepted": [
+          "hoja de reclamaciones"
+        ],
+        "hint": "Офіційний документ захисту споживачів в Іспанії (три слова).",
+        "explanation": "<code>la hoja de reclamaciones</code> — обов’язковий офіційний бланк скарг в Іспанії."
+      },
+      {
+        "prompt": "Como cancelaron el tren, he pedido el ___ completo del billete. (повернення коштів)",
+        "solution": "reembolso",
+        "accepted": [
+          "reembolso"
+        ],
+        "hint": "Іменник ч. р. зі значенням «повернення грошей».",
+        "explanation": "Повернення коштів — <code>el reembolso</code>."
+      },
+      {
+        "prompt": "Necesito un justificante oficial del retraso para enviarlo a mi ___. (туристична страховка)",
+        "solution": "seguro de viaje",
+        "accepted": [
+          "seguro de viaje"
+        ],
+        "hint": "Три слова: «туристичне страхування».",
+        "explanation": "Туристична страховка іспанською — <code>el seguro de viaje</code>."
+      },
+      {
+        "prompt": "Por una cancelación de última hora en Europa, tengo derecho a una ___. (грошова компенсація)",
+        "solution": "indemnización",
+        "accepted": [
+          "indemnización"
+        ],
+        "hint": "Іменник ж. р. для фінансової компенсації (не забудьте тильду на <code>ó</code>!).",
+        "explanation": "Грошова компенсація — <code>la indemnización</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я хотів би подати офіційну скаргу.",
+        "solution": "Quisiera poner una reclamación oficial.",
+        "accepted": [
+          "Quisiera poner una reclamación oficial.",
+          "Quisiera poner una reclamación.",
+          "Me gustaría poner una reclamación oficial."
+        ],
+        "hint": "Ввічливе <code>Quisiera</code> + <code>poner una reclamación</code>.",
+        "explanation": "<code>Quisiera poner una reclamación oficial.</code>"
+      },
+      {
+        "prompt": "Моя валіза загубилася на рейсі до Малаги.",
+        "solution": "Se ha perdido mi maleta en el vuelo a Málaga.",
+        "accepted": [
+          "Se ha perdido mi maleta en el vuelo a Málaga.",
+          "Mi maleta se ha perdido en el vuelo a Málaga."
+        ],
+        "hint": "Випадкове <code>se</code> у Pretérito Perfecto: <code>Se ha perdido mi maleta</code>.",
+        "explanation": "<code>Se ha perdido mi maleta en el vuelo a Málaga.</code>"
+      },
+      {
+        "prompt": "Мій рейс скасовано, і мені потрібно змінити бронювання.",
+        "solution": "Mi vuelo ha sido cancelado y necesito cambiar la reserva.",
+        "accepted": [
+          "Mi vuelo ha sido cancelado y necesito cambiar la reserva.",
+          "Han cancelado mi vuelo y necesito cambiar la reserva."
+        ],
+        "hint": "<code>ha sido cancelado</code> + <code>cambiar la reserva</code>.",
+        "explanation": "<code>Mi vuelo ha sido cancelado y necesito cambiar la reserva.</code>"
+      },
+      {
+        "prompt": "Ось мій посадковий талон і багажна бирка на стійці.",
+        "solution": "Aquí tiene mi tarjeta de embarque y el comprobante en el mostrador.",
+        "accepted": [
+          "Aquí tiene mi tarjeta de embarque y el comprobante en el mostrador.",
+          "Aquí tiene mi tarjeta de embarque y mi comprobante en el mostrador."
+        ],
+        "hint": "<code>tarjeta de embarque</code> + <code>comprobante</code> + <code>mostrador</code>.",
+        "explanation": "<code>Aquí tiene mi tarjeta de embarque y el comprobante en el mostrador.</code>"
+      },
+      {
+        "prompt": "Чи могли б ви дати мені підтвердження затримки для моєї туристичної страховки?",
+        "solution": "¿Podría darme un justificante del retraso para mi seguro de viaje?",
+        "accepted": [
+          "¿Podría darme un justificante del retraso para mi seguro de viaje?",
+          "¿Me podría dar un justificante del retraso para mi seguro de viaje?"
+        ],
+        "hint": "<code>¿Podría darme…?</code> + <code>justificante del retraso</code> + <code>seguro de viaje</code>.",
+        "explanation": "<code>¿Podría darme un justificante del retraso para mi seguro de viaje?</code>"
+      },
+      {
+        "prompt": "Я хочу попросити бланк скарги та запросити повернення коштів.",
+        "solution": "Quiero pedir la hoja de reclamaciones y solicitar un reembolso.",
+        "accepted": [
+          "Quiero pedir la hoja de reclamaciones y solicitar un reembolso.",
+          "Quisiera pedir la hoja de reclamaciones y solicitar un reembolso."
+        ],
+        "hint": "<code>pedir la hoja de reclamaciones</code> + <code>solicitar un reembolso</code>.",
+        "explanation": "<code>Quiero pedir la hoja de reclamaciones y solicitar un reembolso.</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Форс-мажори в аеропорту та на вокзалі",
+      "items": [
+        {
+          "term": "el vuelo cancelado · el retraso · la avería",
+          "meaning": "скасований рейс · затримка · поломка"
+        },
+        {
+          "term": "el equipaje perdido · facturar",
+          "meaning": "загублений багаж · здавати багаж"
+        },
+        {
+          "term": "el mostrador · la tarjeta de embarque",
+          "meaning": "стійка · посадковий талон"
+        },
+        {
+          "term": "el comprobante · el justificante",
+          "meaning": "квитанція/бирка · письмове підтвердження"
+        },
+        {
+          "term": "Se ha perdido mi maleta.",
+          "meaning": "Моя валіза загубилася (випадкове se)."
+        },
+        {
+          "term": "cambiar la reserva",
+          "meaning": "змінити бронювання"
+        }
+      ]
+    },
+    {
+      "title": "Скарги, повернення й права споживача",
+      "items": [
+        {
+          "term": "la hoja de reclamaciones",
+          "meaning": "офіційний бланк скарги (обов’язковий в Іспанії)"
+        },
+        {
+          "term": "Quisiera poner una reclamación.",
+          "meaning": "Я хотів(-ла) би подати скаргу (ввічливо й твердо)."
+        },
+        {
+          "term": "el reembolso",
+          "meaning": "повернення сплачених коштів"
+        },
+        {
+          "term": "la indemnización",
+          "meaning": "додаткова грошова компенсація (напр. EU261)"
+        },
+        {
+          "term": "el seguro de viaje",
+          "meaning": "туристична страховка"
+        },
+        {
+          "term": "¿Sería posible…? / ¿Podría…?",
+          "meaning": "Чи було б можливо…? / Чи могли б ви…?"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "У готелі в Малазі вам відмовляють у вирішенні серйозної проблеми з бронюванням. Що ви маєте законне право попросити?",
+      "options": [
+        "la tarjeta sanitaria",
+        "un cuarto de kilo",
+        "la cita previa",
+        "la hoja de reclamaciones"
+      ],
+      "answer": 3,
+      "why": "За іспанським законом кожен заклад зобов’язаний видати офіційну <code>hoja de reclamaciones</code> на вимогу клієнта."
+    },
+    {
+      "prompt": "Що означає фраза «Quisiera cambiar la reserva o solicitar un reembolso»?",
+      "options": [
+        "Я хочу здати багаж і пройти контроль.",
+        "Я хотів(-ла) би змінити бронювання або запросити повернення коштів.",
+        "Я хочу купити туристичну страховку.",
+        "Я хочу замовити сніданок у номер."
+      ],
+      "answer": 1,
+      "why": "<code>cambiar la reserva</code> = змінити бронювання; <code>solicitar un reembolso</code> = запросити повернення коштів."
+    },
+    {
+      "prompt": "Як природно й граматично правильно сказати на стійці в аеропорту «Моя валіза загубилася»?",
+      "options": [
+        "Perdí mi maleta a propósito.",
+        "Se ha perdido mi maleta.",
+        "Mi maleta es perdida mañana.",
+        "Se perdió mi maleta ahora mismo mañana."
+      ],
+      "answer": 1,
+      "why": "Для щойно виниклої випадкової події вживаємо випадкове <code>se</code> + Pretérito Perfecto: <code>Se ha perdido mi maleta.</code>"
+    },
+    {
+      "prompt": "У чому різниця між <code>el reembolso</code> та <code>la indemnización</code>?",
+      "options": [
+        "Це повні синоніми для багажної бирки.",
+        "Reembolso — повернення вартості квитка; indemnización — додаткова грошова компенсація за затримку/скасування.",
+        "Reembolso — це поломка поїзда; indemnización — посадковий талон.",
+        "Reembolso видає лише поліція, а indemnización — готель."
+      ],
+      "answer": 1,
+      "why": "<code>reembolso</code> повертає сплачену суму, а <code>indemnización</code> компенсує завдану шкоду чи багатогодинне очікування."
+    },
+    {
+      "prompt": "Які два документи працівник аеропорту на стійці (<code>mostrador</code>) попросить для розшуку зданого багажу?",
+      "options": [
+        "la tarjeta de embarque y el comprobante del equipaje",
+        "el currículum y el sueldo",
+        "la receta médica y el delantal",
+        "la audioguía y el mapa"
+      ],
+      "answer": 0,
+      "why": "Для оформлення <code>parte de equipaje perdido</code> потрібні посадковий талон (<code>tarjeta de embarque</code>) та багажна бирка (<code>comprobante</code>)."
+    },
+    {
+      "prompt": "Для чого пасажир просить на стійці <code>un justificante del retraso</code>?",
+      "options": [
+        "Щоб пройти в бізнес-зал безкоштовно.",
+        "Щоб мати офіційне письмове підтвердження затримки для туристичної страховки (seguro de viaje) чи роботи.",
+        "Щоб здати додаткову валізу.",
+        "Щоб змінити місце біля вікна."
+      ],
+      "answer": 1,
+      "why": "<code>El justificante</code> — письмове підтвердження факту затримки чи скасування, необхідне для <code>seguro de viaje</code> або роботодавця."
+    }
+  ],
+  "mission": {
+    "title": "Офіційне звернення в авіакомпанію / готель у Малазі",
+    "prompt": "<p>Уявіть, що ви прибули до Малаги з неприємним дорожнім форс-мажором. Напишіть короткий монолог біля стійки або письмову скаргу (7–9 речень) у ввічливому, але твердому тоні (<code>usted</code>):</p><ol><li><strong>Опис проблеми (3–4 речення):</strong> повідомте, що трапилося, використавши <code>Pretérito Perfecto / Indefinido</code> та щонайменше 3 слова з теми (<code>vuelo cancelado</code>, <code>retraso</code>, <code>avería</code>, <code>Se ha perdido mi maleta</code>, <code>facturar</code>, <code>comprobante</code>, <code>tarjeta de embarque</code>).</li><li><strong>Конкретні вимоги й права (4–5 речення):</strong> сформулюйте свої вимоги через <code>Quisiera…</code> / <code>¿Sería posible…?</code> / <code>¿Podría…?</code>, використавши <code>cambiar la reserva</code>, <code>reembolso</code> або <code>indemnización</code>, попросіть <code>justificante</code> для <code>seguro de viaje</code> і попередьте про готовність заповнити <code>hoja de reclamaciones</code>.</li></ol>",
+    "criteria": [
+      "Чітко описано дорожню проблему (vuelo cancelado / retraso / avería / Se ha perdido mi maleta) з правильними минулими часами.",
+      "Вжито щонайменше 6 ключових слів уроку (mostrador, equipaje perdido, comprobante, tarjeta de embarque, cambiar la reserva, reembolso, indemnización, seguro de viaje, justificante, hoja de reclamaciones).",
+      "Використано ввічливі, але тверді формули (Quisiera poner una reclamación, ¿Podría…?, ¿Sería posible…?, звертання на usted).",
+      "Логічно розмежовано повернення коштів (reembolso) та/або компенсацію (indemnización) і вказано документ-підтвердження."
+    ]
+  }
+}

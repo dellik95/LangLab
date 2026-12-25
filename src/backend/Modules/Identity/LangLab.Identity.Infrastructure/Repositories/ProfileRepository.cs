@@ -1,6 +1,6 @@
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
 using Microsoft.Data.SqlClient;
-using LangLab.Identity.Application.Profile;
+using LangLab.Identity.Application.Features.Profile;
 using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;

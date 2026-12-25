@@ -1,0 +1,722 @@
+{
+  "place": "Ronda, España",
+  "heroImage": "/images/cities/ronda.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Accurately conjugate all regular <code>-ar</code> verbs (<code>-aba, -abas, -aba, -ábamos, -abais, -aban</code>) and <code>-er / -ir</code> verbs (<code>-ía, -ías, -ía, -íamos, -íais, -ían</code>) in the <code>Pretérito Imperfecto</code>.",
+    "Master the ONLY THREE irregular verbs in the entire language for this tense: <code>ser</code> (<code>era</code>), <code>ir</code> (<code>iba</code>), and <code>ver</code> (<code>veía</code>).",
+    "Talk about childhood habits, recurring past routines, and nostalgia with markers like <code>antes, de niño/a, todos los veranos, siempre, a menudo, en aquella época</code> and the contrast <code>antes … / ahora ya no …</code>.",
+    "Use <code>solía + infinitivo</code> ('used to') naturally to express past habits."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Pretérito Imperfecto: Clean Endings & the ONLY 3 Irregulars (SER, IR, VER)",
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-vintage-memories.webp",
+        "caption": "Vintage childhood photographs and summer memories: past habits in the Pretérito Imperfecto.",
+        "altText": "Vintage childhood memories in Spain"
+      },
+      "notes": [
+        "After the irregular stems of the <code>Indefinido</code>, here is welcome news: the <code>Pretérito Imperfecto</code> is the <mark>most regular tense in the entire Spanish language</mark>! There are ZERO stem changes, ZERO spelling quirks, and <mark>ONLY THREE irregular verbs</mark> in the whole language: <code>ser</code>, <code>ir</code>, and <code>ver</code>!",
+        "Every <code>-ar</code> verb takes the melodic endings <code>-aba, -abas, -aba, -ábamos, -abais, -aban</code> (notice: ONLY <code>nosotros</code> carries a tilde—<code>hablábamos, jugábamos</code>!). Every <code>-er</code> and <code>-ir</code> verb shares <code>-ía, -ías, -ía, -íamos, -íais, -ían</code>—with an accent on <code>í</code> in <mark>ALL 6 persons</mark>!",
+        "Important detail: in the <code>Pretérito Imperfecto</code>, <code>yo</code> and <code>él / ella / usted</code> are 100% identical (<code>yo hablaba = ella hablaba</code>; <code>yo era = él era</code>; <code>yo iba = usted iba</code>). Whenever context might be ambiguous, simply add the subject pronoun: <code>Cuando yo era niño, mi padre trabajaba en Ronda.</code>",
+        "You can memorize all three irregulars in 30 seconds: <code>ser → era, eras, era, éramos, erais, eran</code>; <code>ir → iba, ibas, iba, íbamos, ibais, iban</code> (tildes ONLY on <code>éramos</code> and <code>íbamos</code>!); and <code>ver → veía, veías, veía, veíamos, veíais, veían</code> (it simply keeps the <code>e</code> from <code>ver</code>!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "-AR: HABLAR",
+            "-ER: COMER",
+            "-IR: VIVIR",
+            "Stress & Tilde Note"
+          ],
+          "rows": [
+            [
+              "yo",
+              "hablaba",
+              "comía",
+              "vivía",
+              "Identical to él/ella/usted!"
+            ],
+            [
+              "tú",
+              "hablabas",
+              "comías",
+              "vivías",
+              "/aˈβlaβas/ · /koˈmias/"
+            ],
+            [
+              "él / ella / usted",
+              "hablaba",
+              "comía",
+              "vivía",
+              "Identical to yo!"
+            ],
+            [
+              "nosotros / nosotras",
+              "hablábamos",
+              "comíamos",
+              "vivíamos",
+              "Tilde in -ábamos AND -íamos!"
+            ],
+            [
+              "vosotros / vosotras",
+              "hablabais",
+              "comíais",
+              "vivíais",
+              "-abais NO tilde, -íais WITH tilde!"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "hablaban",
+              "comían",
+              "vivían",
+              "/aˈβlaβan/ · /biˈβian/"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "headers": [
+            "Person",
+            "SER (to be)",
+            "IR (to go)",
+            "VER (to see / watch)",
+            "IPA (es-ES)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "era",
+              "iba",
+              "veía",
+              "/ˈeɾa/ · /ˈiβa/ · /beˈia/"
+            ],
+            [
+              "tú",
+              "eras",
+              "ibas",
+              "veías",
+              "/ˈeɾas/ · /ˈiβas/ · /beˈias/"
+            ],
+            [
+              "él / ella / usted",
+              "era",
+              "iba",
+              "veía",
+              "/ˈeɾa/ · /ˈiβa/ · /beˈia/"
+            ],
+            [
+              "nosotros / nosotras",
+              "éramos",
+              "íbamos",
+              "veíamos",
+              "/ˈeɾamos/ · /ˈiβamos/ · /beˈiamos/"
+            ],
+            [
+              "vosotros / vosotras",
+              "erais",
+              "ibais",
+              "veíais",
+              "/ˈeɾajs/ · /ˈiβajs/ · /beˈiajs/"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "eran",
+              "iban",
+              "veían",
+              "/ˈeɾan/ · /ˈiβan/ · /beˈian/"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "De niño vivía en un pueblo blanco de Andalucía y jugaba en la plaza hasta la noche.",
+          "As a kid I lived in a whitewashed Andalusian village and played in the square until nightfall.",
+          "",
+          "/de ˈniɲo βiˈβia en um ˈpweβlo ˈβlaŋko ðe andaluˈθia i xuˈɣaβa en la ˈplaθa ˈasta la ˈnotʃe/"
+        ],
+        [
+          "Todos los veranos íbamos a Ronda y pasábamos el mes de agosto con nuestros abuelos.",
+          "Every summer we used to go to Ronda and spend August with our grandparents.",
+          "",
+          "/ˈtoðos los βeˈɾanos ˈiβamos a ˈronda i paˈsaβamos el ˈmes ðe aˈɣosto kon ˈnwestɾos aˈβwelos/"
+        ],
+        [
+          "Cuando era pequeña, mi hermana veía dibujos animados todos los días después del colegio.",
+          "When she was little, my sister watched cartoons every day after school.",
+          "",
+          "/ˈkwando ˈeɾa peˈkeɲa mi eɾˈmana βeˈia ðiˈβuxos aniˈmaðos ˈtoðos los ˈðias desˈpwes del koˈlexjo/"
+        ]
+      ],
+      "callout": {
+        "tone": "grammar",
+        "title": "Literally Zero Other Irregulars!",
+        "body": "Even the toughest Indefinido irregulars become 100% tame and regular in the <code>Pretérito Imperfecto</code>: <code>tener → tenía</code>, <code>hacer → hacía</code>, <code>poder → podía</code>, <code>poner → ponía</code>, <code>decir → decía</code>, <code>estar → estaba</code>, <code>dar → daba</code>, <code>dormir → dormía</code>!"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Past Habits, Childhood Nostalgia & 'solía + infinitivo'",
+      "notes": [
+        "If the <code>Indefinido</code> is a snapshot of a finished event ('Yesterday I went to Ronda'), the <code>Pretérito Imperfecto</code> is a <mark>home movie of recurring routines and how life used to be</mark> ('Every summer we used to go to Ronda', 'I used to walk to school every day'). That makes it the ultimate tense for childhood memories!",
+        "Classic habit and repetition markers that naturally trigger the <code>Imperfecto</code> include: <code>antes</code> (before / in the past), <code>de niño / de niña</code> (as a child), <code>cuando era pequeño/a</code> (when I was little), <code>todos los días / todos los veranos / todos los domingos</code> (every day / summer / Sunday), <code>siempre</code> (always), <code>a menudo</code> (often), <code>normalmente</code> (normally), <code>a veces</code> (sometimes), and <code>en aquella época</code> (back in those days).",
+        "Contrast past vs. present effortlessly with <code>antes … / ahora ya no …</code> ('used to …, no longer …'): <code>Antes vivíamos sin internet, ahora todo el mundo lleva móvil.</code> / <code>Antes tocaba el piano, pero ya no toco.</code>",
+        "To express English 'used to' with extra precision, Spaniards love the verb <code>soler</code> in the Imperfecto + infinitive: <code>solía, solías, solía, solíamos, solíais, solían + inf.</code> Example: <code>En verano solíamos cenar en el patio de los abuelos.</code> (Tip: don't pair <code>solía</code> with <code>siempre</code>—<code>soler</code> already means 'usually / tended to'!)"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Marker / Pattern",
+            "English Meaning (EN)",
+            "Example in Pretérito Imperfecto (ES)"
+          ],
+          "rows": [
+            [
+              "antes",
+              "before, in the past, used to",
+              "Antes las calles del centro eran mucho más tranquilas."
+            ],
+            [
+              "de niño / de niña",
+              "as a boy / as a girl (as a child)",
+              "De niña leía cuentos de aventuras todas las noches."
+            ],
+            [
+              "todos los veranos / todos los días",
+              "every summer / every day",
+              "Todos los veranos veraneábamos cerca del mar."
+            ],
+            [
+              "siempre / a menudo",
+              "always / often",
+              "Siempre comíamos gazpacho y a menudo íbamos al río."
+            ],
+            [
+              "en aquella época",
+              "back then, in those days",
+              "En aquella época nadie tenía teléfono móvil."
+            ],
+            [
+              "solía + infinitivo",
+              "used to (do something)",
+              "Los sábados por la mañana solía montar en bici."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Antes no teníamos ordenador en casa y escribíamos las cartas a mano.",
+          "In the past we didn't have a computer at home and we used to write letters by hand.",
+          "",
+          "/ˈantes ˈno teˈniamos oɾðenaˈðoɾ eŋ ˈkasa i eskɾiˈβiamos las ˈkaɾtas a ˈmano/"
+        ],
+        [
+          "De niño solía ir al parque con mi perro todos los domingos por la mañana.",
+          "As a kid I used to go to the park with my dog every Sunday morning.",
+          "",
+          "/de ˈniɲo soˈlia ˈiɾ al ˈpaɾke kom mi ˈpero ˈtoðos los doˈmiŋɡos poɾ la maˈɲana/"
+        ],
+        [
+          "Antes bebía mucho café por la tarde, pero ahora ya no tomo cafeína después de comer.",
+          "I used to drink a lot of coffee in the afternoon, but now I no longer have caffeine after lunch.",
+          "",
+          "/ˈantes βeˈβia ˈmutʃo kaˈfe poɾ la ˈtaɾðe ˈpeɾo aˈoɾa ˈʝa ˈno ˈtomo kafeˈina desˈpwes ðe koˈmeɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Quick Rule for 'solía'",
+        "body": "<code>soler</code> is never used in the <code>Indefinido</code>—only in <code>Presente</code> (<code>suelo</code> = I usually do now) and <code>Imperfecto</code> (<code>solía</code> = I used to do). It's the cleanest one-word mirror for nostalgic English 'used to'!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Childhood, Habit & Nostalgia Words",
+      "notes": [
+        "Master 15 expressive words that instantly bring childhood stories, summers at your grandparents' house, and 'before smartphones' memories to life.",
+        "Spot the delightfully Spanish verb <code>veranear</code> ('to spend the summer / summer somewhere')—built right from <code>verano</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "antes",
+              "before, in the past",
+              "adverb",
+              "/ˈantes/",
+              "Antes vivía en un piso muy pequeño."
+            ],
+            [
+              "de niño / de niña",
+              "as a child (boy / girl)",
+              "adv. phrase",
+              "/de ˈniɲo/ · /de ˈniɲa/",
+              "De niño me encantaba montar en bicicleta."
+            ],
+            [
+              "todos los veranos",
+              "every summer",
+              "adv. phrase",
+              "/ˈtoðos los βeˈɾanos/",
+              "Todos los veranos íbamos a Andalucía."
+            ],
+            [
+              "siempre",
+              "always",
+              "adverb",
+              "/ˈsjempɾe/",
+              "Mi abuela siempre hacía bizcocho casero."
+            ],
+            [
+              "a menudo",
+              "often",
+              "adv. phrase",
+              "/a meˈnuðo/",
+              "A menudo cenábamos en la terraza."
+            ],
+            [
+              "en aquella época",
+              "back then, in those days",
+              "adv. phrase",
+              "/en aˈkeʎa ˈepoka/",
+              "En aquella época todo era más lento."
+            ],
+            [
+              "ya no",
+              "no longer, not anymore",
+              "adv. phrase",
+              "/ˈʝa ˈno/",
+              "Antes fumaba, pero ya no fuma."
+            ],
+            [
+              "soler (solía + inf.)",
+              "to usually do / used to",
+              "verb (-er)",
+              "/soˈleɾ/ · /soˈlia/",
+              "Solíamos jugar al escondite en la plaza."
+            ],
+            [
+              "jugar (jugaba)",
+              "to play",
+              "verb (-ar)",
+              "/xuˈɣaɾ/ · /xuˈɣaβa/",
+              "Jugábamos al fútbol con los vecinos."
+            ],
+            [
+              "veranear (veraneaba)",
+              "to spend the summer / summer at",
+              "verb (-ar)",
+              "/beɾaneˈaɾ/",
+              "Mi familia veraneaba en un pueblo de Málaga."
+            ],
+            [
+              "recordar (recordaba)",
+              "to remember, recall",
+              "verb (-ar)",
+              "/rekoɾˈðaɾ/",
+              "Siempre recuerdo aquellos veranos con cariño."
+            ],
+            [
+              "la infancia",
+              "childhood",
+              "f. noun",
+              "/imˈfanθja/",
+              "Tuve una infancia muy feliz en el pueblo."
+            ],
+            [
+              "el pueblo",
+              "village, hometown (family village)",
+              "m. noun",
+              "/ˈpweβlo/",
+              "En agosto todo el mundo iba al pueblo."
+            ],
+            [
+              "los abuelos",
+              "grandparents",
+              "m. pl. noun",
+              "/aˈβwelos/",
+              "Mis abuelos tenían una huerta con naranjos."
+            ],
+            [
+              "los dibujos animados",
+              "cartoons",
+              "m. pl. noun",
+              "/diˈβuxos aniˈmaðos/",
+              "De pequeña veía dibujos animados cada tarde."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Spain's Beloved Tradition: 'ir al pueblo'",
+        "body": "In Spain, <code>el pueblo</code> means much more than 'a village'—it's your family's ancestral town! Even third-generation city dwellers proudly say <code>En verano íbamos al pueblo</code>, where kids rode bikes all day, swam at the local pool, and fell asleep to cicadas."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Childhood Memories at Ronda's Puente Nuevo Viewpoint",
+      "notes": [
+        "Kateryna and Antonio are standing at the viewpoint overlooking Ronda's dramatic Puente Nuevo bridge. Antonio points to a whitewashed house below and shares warm childhood memories in the <code>Pretérito Imperfecto</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Kateryna",
+          "target": "¡Qué vistas tan impresionantes tiene Ronda, Antonio! ¿Es verdad que venías aquí de niño?",
+          "translation": "Ronda has such breathtaking views, Antonio! Is it true you used to come here as a kid?",
+          "note": "Regular <code>-ir</code> Imperfecto: <code>venías</code> + <code>de niño</code>."
+        },
+        {
+          "speaker": "Antonio",
+          "target": "¡Sí! Todos los veranos mis padres, mi hermana y yo íbamos a casa de mis abuelos, justo detrás de aquella iglesia.",
+          "translation": "Yes! Every summer my parents, my sister, and I used to go to my grandparents' house, right behind that church.",
+          "note": "Irregular <code>ir → íbamos</code> (with tilde on <code>í</code>!) + <code>todos los veranos</code>."
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "¡Qué suerte! ¿Y qué hacíais normalmente durante el verano? ¿No os aburríais sin internet?",
+          "translation": "How lucky! And what did you all usually do during the summer? Didn't you get bored without the internet?",
+          "note": "<code>vosotros</code> for <code>-er/-ir</code>: <code>hacíais</code> and <code>os aburríais</code> (with tilde!)."
+        },
+        {
+          "speaker": "Antonio",
+          "target": "¡Para nada! En aquella época nadie tenía móvil y siempre estábamos en la calle. Por la mañana solíamos montar en bicicleta y por la tarde jugábamos al escondite con todos los primos.",
+          "translation": "Not at all! Back then nobody had a mobile phone and we were always outside. In the morning we used to ride bikes and in the evening we played hide-and-seek with all our cousins.",
+          "note": "<code>en aquella época</code>, <code>estábamos</code>, <code>solíamos + inf.</code>, <code>jugábamos</code>."
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "¿Y cómo eran tus abuelos?",
+          "translation": "And what were your grandparents like?",
+          "note": "Irregular <code>ser → eran</code>."
+        },
+        {
+          "speaker": "Antonio",
+          "target": "Eran maravillosos. Mi abuela cocinaba un gazpacho increíble todos los días y mi abuelo tenía una pequeña huerta con tomates y limones. A menudo cenábamos en el patio bajo las estrellas.",
+          "translation": "They were wonderful. My grandmother made incredible gazpacho every day and my grandfather had a small vegetable garden with tomatoes and lemons. We often had dinner on the patio under the stars.",
+          "note": "<code>cocinaba</code>, <code>tenía</code> (regular in Imperfecto!), <code>a menudo cenábamos</code>."
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "Suena como una película. Yo también recuerdo mucho mi infancia: de niña veía dibujos animados con mi hermano y leía tebeos antes de dormir.",
+          "translation": "It sounds like a movie. I remember my childhood vividly too: as a girl I used to watch cartoons with my brother and read comics before bed.",
+          "note": "Irregular <code>ver → veía</code> + regular <code>leer → leía</code>."
+        },
+        {
+          "speaker": "Antonio",
+          "target": "Antes todo era más sencillo, ¿verdad? Ahora ya no paso dos meses enteros aquí, pero siempre que vuelvo a Ronda siento la misma magia.",
+          "translation": "Everything used to be simpler back then, didn't it? Now I no longer spend two whole months here, but whenever I return to Ronda I feel the exact same magic.",
+          "note": "Classic contrast <code>Antes todo era… / Ahora ya no…</code>"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Ronda: The Cliffside Jewel of Andalusia",
+        "body": "Ronda (Málaga province) is the crown jewel of Andalusia's <code>Pueblos Blancos</code> ('White Villages'). Its iconic 18th-century <code>Puente Nuevo</code> bridge towers nearly 100 meters over the dramatic <code>El Tajo</code> gorge, captivating writers and filmmakers from Ernest Hemingway and Rainer Maria Rilke to Orson Welles."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "hablaba / hablábamos",
+      "comía / comíamos",
+      "vivía / vivíais",
+      "ser: era / éramos",
+      "ir: iba / íbamos",
+      "ver: veía / veíamos",
+      "solía + infinitivo",
+      "antes / ya no",
+      "de niño / de niña",
+      "todos los veranos",
+      "en aquella época",
+      "a menudo / siempre"
+    ],
+    "gaps": [
+      {
+        "prompt": "De niño yo siempre ___ al fútbol en la plaza con mis vecinos. (yo, jugar)",
+        "solution": "jugaba",
+        "accepted": [
+          "jugaba"
+        ],
+        "hint": "In the <code>Pretérito Imperfecto</code>, <code>-ar</code> verbs never stem-change and take <code>-aba</code>!",
+        "explanation": "<code>jugar</code> is 100% regular in the Imperfecto: <code>yo → jugaba</code>."
+      },
+      {
+        "prompt": "¿Qué ___ tú normalmente para merendar cuando eras pequeño? (tú, comer)",
+        "solution": "comías",
+        "accepted": [
+          "comías"
+        ],
+        "hint": "<code>-er</code> verbs in <code>tú</code> take <code>-ías</code> (with mandatory tilde!).",
+        "explanation": "All 6 forms of <code>-er/-ir</code> verbs carry an accent on <code>í</code>: <code>tú → comías</code>."
+      },
+      {
+        "prompt": "Antes el pueblo ___ mucho más pequeño y tranquilo. (él, ser)",
+        "solution": "era",
+        "accepted": [
+          "era"
+        ],
+        "hint": "One of the ONLY three irregular verbs in the Imperfecto: <code>ser</code>!",
+        "explanation": "3rd-person singular of <code>ser</code> in the Imperfecto is <code>era</code> (no tilde)."
+      },
+      {
+        "prompt": "Todos los veranos nosotros ___ a Ronda a ver a nuestros abuelos. (nosotros, ir)",
+        "solution": "íbamos",
+        "accepted": [
+          "íbamos"
+        ],
+        "hint": "Irregular <code>ir</code> in <code>nosotros</code> requires a tilde on the first syllable!",
+        "explanation": "<code>ir</code> for <code>nosotros</code> in the Imperfecto is <code>íbamos</code> (with tilde on <code>í</code>!)."
+      },
+      {
+        "prompt": "¿Qué series ___ vosotros cuando erais adolescentes? (vosotros, ver)",
+        "solution": "veíais",
+        "accepted": [
+          "veíais"
+        ],
+        "hint": "Irregular <code>ver</code> keeps the <code>e</code> in its stem + <code>-íais</code>!",
+        "explanation": "<code>ver</code> for <code>vosotros</code> is <code>veíais</code> (with tilde on <code>í</code>)."
+      },
+      {
+        "prompt": "En aquella época mis abuelos ___ cenar en el patio todas las noches. (ellos, soler)",
+        "solution": "solían",
+        "accepted": [
+          "solían"
+        ],
+        "hint": "The habit verb <code>soler</code> is regular in the Imperfecto (<code>-ían</code> with tilde!).",
+        "explanation": "<code>soler</code> in 3rd-person plural is <code>solían</code> + infinitive <code>cenar</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "As a child I lived in a small village and played in the street.",
+        "solution": "De niño vivía en un pueblo pequeño y jugaba en la calle.",
+        "accepted": [
+          "De niño vivía en un pueblo pequeño y jugaba en la calle.",
+          "De niña vivía en un pueblo pequeño y jugaba en la calle."
+        ],
+        "hint": "<code>De niño/a</code> + <code>vivía</code> (with tilde!) + <code>jugaba en la calle</code>.",
+        "explanation": "Both express ongoing childhood state and routine: <code>vivía</code> and <code>jugaba</code>."
+      },
+      {
+        "prompt": "Every summer we used to go to our grandparents' house in Ronda.",
+        "solution": "Todos los veranos íbamos a casa de nuestros abuelos en Ronda.",
+        "accepted": [
+          "Todos los veranos íbamos a casa de nuestros abuelos en Ronda.",
+          "Todos los veranos nosotros íbamos a casa de nuestros abuelos en Ronda."
+        ],
+        "hint": "<code>Todos los veranos</code> + irregular <code>íbamos</code> (with tilde!).",
+        "explanation": "<code>ir</code> for <code>nosotros</code> in the Imperfecto is <code>íbamos</code>."
+      },
+      {
+        "prompt": "Before we didn't have a mobile phone and we talked more with the neighbors.",
+        "solution": "Antes no teníamos móvil y hablábamos más con los vecinos.",
+        "accepted": [
+          "Antes no teníamos móvil y hablábamos más con los vecinos.",
+          "Antes no teníamos teléfono móvil y hablábamos más con los vecinos."
+        ],
+        "hint": "<code>teníamos</code> and <code>hablábamos</code>—both <code>nosotros</code> forms carry a tilde!",
+        "explanation": "<code>Antes</code> + <code>teníamos</code> + <code>hablábamos</code> (tilde on <code>á</code> in <code>-ábamos</code>!)."
+      },
+      {
+        "prompt": "When she was little, my sister watched cartoons every afternoon.",
+        "solution": "Cuando era pequeña, mi hermana veía dibujos animados todas las tardes.",
+        "accepted": [
+          "Cuando era pequeña, mi hermana veía dibujos animados todas las tardes.",
+          "Mi hermana veía dibujos animados todas las tardes cuando era pequeña."
+        ],
+        "hint": "Two irregulars in one sentence: <code>ser → era</code> and <code>ver → veía</code>!",
+        "explanation": "<code>Cuando era pequeña, mi hermana veía dibujos animados todas las tardes.</code>"
+      },
+      {
+        "prompt": "Back in those days I used to read lots of comics before sleeping.",
+        "solution": "En aquella época solía leer muchos cómics antes de dormir.",
+        "accepted": [
+          "En aquella época solía leer muchos cómics antes de dormir.",
+          "En aquella época solía leer muchos tebeos antes de dormir."
+        ],
+        "hint": "<code>En aquella época</code> + <code>solía leer</code> + <code>muchos cómics antes de dormir</code>.",
+        "explanation": "<code>solía + infinitivo</code> cleanly expresses past 'used to'."
+      },
+      {
+        "prompt": "What did you all (Spain, vosotros) use to do on Sunday mornings?",
+        "solution": "¿Qué hacíais vosotros los domingos por la mañana?",
+        "accepted": [
+          "¿Qué hacíais vosotros los domingos por la mañana?",
+          "¿Qué hacíais los domingos por la mañana?"
+        ],
+        "hint": "<code>hacer</code> is regular in the Imperfecto: <code>vosotros → hacíais</code> (with tilde!).",
+        "explanation": "<code>¿Qué hacíais vosotros los domingos por la mañana?</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Pretérito Imperfecto Forms & the 3 Irregulars",
+      "items": [
+        {
+          "term": "-ar: -aba, -abas, -aba, -ábamos, -abais, -aban",
+          "meaning": "tilde ONLY on nosotros (-ábamos); zero stem changes!"
+        },
+        {
+          "term": "-er / -ir: -ía, -ías, -ía, -íamos, -íais, -ían",
+          "meaning": "tilde on í in ALL 6 forms; zero stem changes!"
+        },
+        {
+          "term": "ser: era, eras, era, éramos, erais, eran",
+          "meaning": "irregular #1 (tilde only on éramos)"
+        },
+        {
+          "term": "ir: iba, ibas, iba, íbamos, ibais, iban",
+          "meaning": "irregular #2 (tilde only on íbamos)"
+        },
+        {
+          "term": "ver: veía, veías, veía, veíamos, veíais, veían",
+          "meaning": "irregular #3 (keeps 'e' and takes tilde in all 6 forms)"
+        },
+        {
+          "term": "yo = él / ella / usted",
+          "meaning": "1st & 3rd singular look identical—add the subject pronoun when needed!"
+        }
+      ]
+    },
+    {
+      "title": "Childhood Habits & Nostalgia Markers",
+      "items": [
+        {
+          "term": "antes … / ahora ya no …",
+          "meaning": "in the past … / now no longer …"
+        },
+        {
+          "term": "de niño / de niña · cuando era pequeño/a",
+          "meaning": "as a child · when I was little"
+        },
+        {
+          "term": "todos los veranos · todos los días · los domingos",
+          "meaning": "every summer · every day · on Sundays"
+        },
+        {
+          "term": "siempre · a menudo · normalmente · en aquella época",
+          "meaning": "always · often · normally · back in those days"
+        },
+        {
+          "term": "solía + infinitivo",
+          "meaning": "used to (past habit)"
+        },
+        {
+          "term": "veranear · el pueblo · los dibujos animados",
+          "meaning": "to spend the summer · family village · cartoons"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "How many irregular verbs exist in the Pretérito Imperfecto in the entire Spanish language?",
+      "options": [
+        "None — every verb is regular",
+        "Only three: ser, ir, ver",
+        "Ten, just like the Pretérito Indefinido",
+        "Every -ir verb is irregular"
+      ],
+      "answer": 1,
+      "why": "Across the entire Spanish language, the Pretérito Imperfecto has ONLY 3 irregular verbs: <code>ser (era)</code>, <code>ir (iba)</code>, and <code>ver (veía)</code>."
+    },
+    {
+      "prompt": "In which line are ALL accent marks placed CORRECTLY?",
+      "options": [
+        "hablábamos, íbamos, éramos, veíamos",
+        "hablabámos, ibámos, erámos, veiamos",
+        "hablábais, íbais, érais, veíais",
+        "hablába, íba, éra, veía"
+      ],
+      "answer": 0,
+      "why": "In <code>-aba</code>, <code>ser</code>, and <code>ir</code>, ONLY <code>nosotros</code> carries a tilde (<code>hablábamos, íbamos, éramos</code>), whereas <code>ver</code> takes a tilde in all 6 forms (<code>veíamos</code>)."
+    },
+    {
+      "prompt": "Fill in the blanks: «Cuando ___ pequeña, mi hermana ___ dibujos animados y ___ al parque cada tarde.» (ser / ver / ir)",
+      "options": [
+        "fue / vio / fue",
+        "era / vía / iba",
+        "era / veía / iba",
+        "eraba / veía / iría"
+      ],
+      "answer": 2,
+      "why": "All three irregulars in the Imperfecto for <code>ella</code>: <code>era</code>, <code>veía</code> (keeping <code>e</code>!), and <code>iba</code>."
+    },
+    {
+      "prompt": "What is the correct «nosotros» Imperfecto form of «tener»?",
+      "options": [
+        "tuvíamos",
+        "teníamos",
+        "teniamos",
+        "tenábamos"
+      ],
+      "answer": 1,
+      "why": "<code>tener</code> is completely regular in the Imperfecto: stem <code>ten-</code> + <code>-íamos</code> = <code>teníamos</code> (with tilde!)."
+    },
+    {
+      "prompt": "How do you naturally say 'As a kid I used to play in the courtyard'?",
+      "options": [
+        "De niño solí jugar en el patio.",
+        "De niño suelo jugar en el patio.",
+        "De niño he solido jugar en el patio.",
+        "De niño solía jugar en el patio."
+      ],
+      "answer": 3,
+      "why": "For past habits, <code>soler</code> uses the Imperfecto + infinitive: <code>De niño solía jugar en el patio.</code>"
+    },
+    {
+      "prompt": "Fill in the blank: «¿Dónde ___ vosotros de vacaciones cuando erais niños?» (ir)",
+      "options": [
+        "ibais",
+        "íbais",
+        "íais",
+        "fuisteis"
+      ],
+      "answer": 0,
+      "why": "The <code>vosotros</code> Imperfecto form of <code>ir</code> is <code>ibais</code> (NO tilde!)."
+    }
+  ],
+  "mission": {
+    "title": "A Nostalgic Postcard from My Childhood",
+    "prompt": "<p>Write a warm reflection on your childhood and favorite past habits (7–8 sentences) in the <code>Pretérito Imperfecto</code>:</p><ol><li><strong>Where you lived & what you were like (2–3 sentences):</strong> start with <code>De niño/a</code> or <code>Cuando era pequeño/a</code>, using <code>ser (era)</code> alongside regular <code>-ar</code> and <code>-er/-ir</code> verbs.</li><li><strong>Favorite habits & vacations (3 sentences):</strong> include <code>ir (iba / íbamos)</code>, <code>ver (veía / veíamos)</code>, and at least one sentence with <code>solía + infinitivo</code>.</li><li><strong>Then vs. now contrast (2 sentences):</strong> close with a contrast using <code>Antes …, pero ahora ya no …</code></li></ol>",
+    "criteria": [
+      "Correctly applies -aba/-ábamos (tilde only in nosotros) and -ía/-íamos (tilde in all 6 forms).",
+      "Uses all three Pretérito Imperfecto irregulars accurately: ser (era), ir (iba/íbamos), and ver (veía).",
+      "Includes 'solía + infinitivo' and at least three habit markers (antes, de niño/a, todos los veranos, siempre, a menudo, en aquella época).",
+      "Closes with a clear past-vs-present contrast ('antes …, ahora ya no …')."
+    ]
+  }
+}

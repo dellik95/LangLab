@@ -1,7 +1,7 @@
 using LangLab.Content.Domain.Enums;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
-using LangLab.Content.Application.Progress;
+using LangLab.Content.Application.Features.Learning.Progress;
 using LangLab.Content.Domain.Constants;
 using LangLab.Content.Domain.Entities;
 using LangLab.Identity.Contracts;
@@ -436,6 +436,73 @@ public sealed class StudentProgressHandlerTests
         Assert.Equal(2, dashboard.ContinueLearning.CourseTotalLessons);
         Assert.Equal(XpRulesV1.LessonCompletedXp, dashboard.Rewards.TotalXp);
         Assert.Equal(1, dashboard.Rewards.CurrentStreak);
+    }
+
+    [Fact]
+    public async Task PageBuilderV2_InteractiveBlocks_AwardIdempotentXp_And_PassiveTimeDoesNotAdvanceStreak()
+    {
+        var lessonId = Guid.CreateVersion7();
+        var userId = Guid.CreateVersion7();
+        var v2Meta = BuildLessonMeta(lessonId, "Page Builder V2", 1, 1) with
+        {
+            ContentJson = """
+            {
+              "schema": "langlab.lesson.v2",
+              "sections": [
+                {
+                  "id": "sec-1",
+                  "blocks": [
+                    { "kind": "practice", "practice": { "gaps": [{}], "translations": [{}] } },
+                    { "kind": "quiz", "quiz": [{ "options": ["a", "b"] }] },
+                    { "kind": "true-false", "trueFalse": [{ "statement": "Hola", "isTrue": true }] },
+                    { "kind": "categorize", "categorize": { "categories": ["A"], "items": [{ "text": "x", "categoryIndex": 0 }] } },
+                    { "kind": "listening", "listening": { "transcript": "Hola", "questions": [{ "options": ["x", "y"] }] } },
+                    { "kind": "mission", "mission": { "criteria": ["c1"] } }
+                  ]
+                }
+              ]
+            }
+            """
+        };
+
+        var repo = new InMemoryStudentProgressRepository([v2Meta]);
+        var clock = new FixedTimeProvider(new DateTimeOffset(2026, 5, 11, 12, 0, 0, TimeSpan.Zero));
+        var writer = new LessonProgressWriter(repo, new StudentRewards(repo, clock), new LessonTestContext(dailyGoalPoints: 40));
+
+        // 1. Passive time-only heartbeat (0 tasks completed) must NOT advance streak or award XP
+        var passive = Assert.IsType<LessonWriteResult>((await writer.SaveAsync(
+            userId, new LessonChange(lessonId, 0, false, 90, null, "{}", "passive-1"), default)).Value);
+        Assert.Equal(0, passive.Completion.XpAwarded);
+        Assert.Equal(0, passive.Completion.CurrentStreak);
+        Assert.Equal(0, passive.Position.TodayPoints);
+        Assert.Equal(LearningActivityKind.ProgressSaved, Assert.Single(repo.Activities).Kind);
+
+        // 2. Completing v2 interactive blocks awards exact idempotent XP, advances streak, and triggers daily point goal bonus
+        const string solvedState = """
+        {
+          "gapSolved": [0],
+          "translationSolved": [0],
+          "quizAnswers": { "0": 1 },
+          "trueFalseAnswers": { "0": true },
+          "categorizeSolved": [0],
+          "listeningAnswers": { "0": 0 },
+          "missionCriteria": [0]
+        }
+        """;
+        var solved = Assert.IsType<LessonWriteResult>((await writer.SaveAsync(
+            userId, new LessonChange(lessonId, 80, false, 30, "handbook-mission", solvedState, "solve-1"), default)).Value);
+        var expectedXp = XpRulesV1.LessonExerciseXp * 3 + XpRulesV1.LessonQuizQuestionXp * 2 + XpRulesV1.LessonGameXp + XpRulesV1.LessonMissionXp;
+        Assert.Equal(expectedXp, solved.Completion.XpAwarded);
+        Assert.Equal(XpRulesV1.DailyGoalMetXp, solved.Completion.DailyGoalBonusXp);
+        Assert.Equal(1, solved.Completion.CurrentStreak);
+        Assert.True(solved.Position.DailyGoalMetToday);
+        Assert.Equal(expectedXp + XpRulesV1.DailyGoalMetXp, solved.Position.TodayPoints);
+
+        // 3. Re-saving the same state never double-awards XP
+        var replay = Assert.IsType<LessonWriteResult>((await writer.SaveAsync(
+            userId, new LessonChange(lessonId, 80, false, 15, "handbook-mission", solvedState, "solve-2"), default)).Value);
+        Assert.Equal(0, replay.Completion.XpAwarded);
+        Assert.Equal(0, replay.Completion.DailyGoalBonusXp);
     }
 
     internal static PublishedLessonMeta BuildLessonMeta(

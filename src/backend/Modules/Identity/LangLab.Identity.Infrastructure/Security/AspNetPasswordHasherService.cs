@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
-using LangLab.Identity.Application.Abstractions;
+using LangLab.Identity.Application.Common.Abstractions;
 using Microsoft.AspNetCore.Identity;
 
 namespace LangLab.Identity.Infrastructure.Security;

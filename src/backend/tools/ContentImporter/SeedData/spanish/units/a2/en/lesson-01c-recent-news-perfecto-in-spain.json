@@ -1,0 +1,680 @@
+{
+  "place": "Ávila, España",
+  "heroImage": "/images/cities/avila.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 55,
+  "objectives": [
+    "Accurately conjugate reflexive verbs in the <code>Pretérito Perfecto</code> (<code>me he levantado, te has duchado, se ha puesto, nos hemos visto, os habéis despertado, se han quedado</code>), always placing the pronoun BEFORE <code>haber</code>.",
+    "Understand Spain's everyday Pretérito Perfecto norm for today's events and fresh news (<code>hace cinco minutos</code>, <code>esta mañana</code>) and how it contrasts with Latin American usage.",
+    "React naturally and expressively to good, bad, and surprising news in Spanish (<code>¡Enhorabuena!</code>, <code>¡Qué bien!</code>, <code>¡Cuánto me alegro!</code>, <code>¡Qué mala suerte!</code>, <code>¡No me digas!</code>).",
+    "Form clean negative sentences with reflexive verbs (<code>No me he duchado todavía</code>) and narrate your morning routine in colloquial Spanish."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Reflexive Verbs in Pretérito Perfecto: Pronoun ALWAYS Before HABER!",
+      "notes": [
+        "How do you say 'I woke up at seven' or 'We saw each other this morning'? In the <code>Pretérito Perfecto</code>, one ironclad word-order rule governs every reflexive (and object) pronoun: <code>me, te, se, nos, os, se</code> <mark>ALWAYS</mark> go directly BEFORE the auxiliary <code>haber</code>! For example: <code>me he levantado</code>, <code>te has duchado</code>, <code>nos hemos visto</code>.",
+        "Remember two absolute 'never' rules: 1) <mark>NEVER</mark> wedge a pronoun between <code>haber</code> and the participle (wrong: <code>he me levantado</code>!); 2) <mark>NEVER</mark> attach a pronoun to the end of the past participle (wrong: <code>he levantádome</code>!). <code>haber + participio</code> stays locked together.",
+        "Where do <code>no</code> and <code>todavía no</code> go? Right at the VERY FRONT—before the reflexive pronoun! Pattern: <code>[No / Todavía no] + [me/te/se/nos/os/se] + [haber] + [participio]</code>. Example: <code>No me he despertado tarde</code>, <code>Todavía no nos hemos vestido</code>.",
+        "The exact same word order applies to reflexive verbs with irregular participles: <code>ponerse → me he puesto</code> (to put on clothing / to become), <code>verse → nos hemos visto</code> (to see each other), <code>romperse → se ha roto</code> (to break), <code>volverse → se ha vuelto</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Person",
+            "Pronoun + HABER",
+            "LEVANTARSE (Perfecto)",
+            "IPA (es-ES)",
+            "Another Useful Example (ES)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "me he",
+              "me he levantado",
+              "/me ˈe leβanˈtaðo/",
+              "No me he duchado todavía."
+            ],
+            [
+              "tú",
+              "te has",
+              "te has levantado",
+              "/te ˈas leβanˈtaðo/",
+              "¿A qué hora te has despertado hoy?"
+            ],
+            [
+              "él / ella / usted",
+              "se ha",
+              "se ha levantado",
+              "/se ˈa leβanˈtaðo/",
+              "Laura se ha puesto un abrigo grueso."
+            ],
+            [
+              "nosotros / nosotras",
+              "nos hemos",
+              "nos hemos levantado",
+              "/nos ˈemos leβanˈtaðo/",
+              "Esta semana nos hemos visto dos veces."
+            ],
+            [
+              "vosotros / vosotras",
+              "os habéis",
+              "os habéis levantado",
+              "/os aˈβejs leβanˈtaðo/",
+              "¿Dónde os habéis quedado a dormir?"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "se han",
+              "se han levantado",
+              "/se ˈan leβanˈtaðo/",
+              "Mis padres se han acostado temprano."
+            ]
+          ],
+          "readingColumns": [
+            2,
+            4
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hoy me he despertado a las seis y media, me he duchado rápido y he salido de casa.",
+          "Today I woke up at 6:30, took a quick shower, and left the house.",
+          "",
+          "/ˈoj me ˈe ðespeɾˈtaðo a las ˈsejs i ˈmeðja me ˈe ðuˈtʃaðo ˈrapiðo i ˈe saˈliðo ðe ˈkasa/"
+        ],
+        [
+          "¿Todavía no os habéis visto esta semana? ¡Pero si vivís en el mismo barrio!",
+          "Haven't you all seen each other this week yet? You live in the same neighborhood!",
+          "",
+          "/toðaˈβia ˈno os aˈβejs ˈβisto ˈesta seˈmana | ˈpeɾo si βiˈβis en el ˈmismo ˈβarjo/"
+        ],
+        [
+          "Como hace mucho frío en Ávila, nos hemos puesto bufanda y guantes.",
+          "Since it's really cold in Ávila, we put on scarves and gloves.",
+          "",
+          "/ˈkomo ˈaθe ˈmutʃo ˈfɾio en ˈaβila nos ˈemos ˈpwesto βuˈfanda i ˈɣwantes/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Watch Out for 'os habéis'!",
+        "body": "For <code>vosotros</code>, the reflexive pronoun is <code>os</code> (never <code>vos</code>!), paired with accented <code>habéis</code>: <code>¿Os habéis divertido en Ávila?</code>, <code>¿A qué hora os habéis levantado?</code>"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-cafe-greetings.webp",
+        "caption": "Morning coffee in Ávila: sharing recent news and reflexive verbs in Pretérito Perfecto.",
+        "altText": "Coffee chat sharing recent news in Spain"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Spain's Norm for Today's News & Lively Reactions",
+      "notes": [
+        "Across most of mainland Spain (especially Madrid, Castile, Andalusia, Catalonia, and Valencia), the <code>Pretérito Perfecto</code> is the <mark>default tense for breaking news and anything that happened today</mark>—even just five minutes ago: <code>Ha llamado tu madre hace cinco minutos</code>, <code>Hoy me he levantado sin alarma</code>, <code>¡Me han dado el trabajo!</code>",
+        "A key regional contrast: in most of Latin America—as well as northwestern Spain (Galicia and Asturias) and the Canary Islands—speakers typically use the simple past <code>Indefinido</code> for today's events (<code>Hoy me levanté temprano</code>). Both norms are 100% correct in their regions, and in central/eastern Spain <code>Hoy me he levantado temprano</code> is the unmistakable everyday standard.",
+        "Spanish conversation is warm and expressive: when someone shares news, Spaniards never reply with a flat 'OK'. For good news, use vibrant reactions like <code>¡Enhorabuena!</code> (Congratulations!—Spain's top phrase for achievements), <code>¡Qué bien!</code> (How great!), <code>¡Cuánto me alegro!</code> (I'm so happy for you!), and <code>¡Qué suerte!</code> (How lucky!).",
+        "For bad news, turn to <code>¡Qué mala suerte!</code> (What bad luck!), <code>¡Qué pena! / ¡Qué lástima!</code> (What a shame!), and <code>¡Lo siento mucho!</code> (I'm so sorry!); and for surprise, reach for <code>¡No me digas!</code> (No way! / You're kidding!) and <code>¡Qué sorpresa!</code> (What a surprise!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "News Reaction (ES)",
+            "When to Use It",
+            "English Equivalent (EN)"
+          ],
+          "rows": [
+            [
+              "¡Enhorabuena!",
+              "Achievements: job offer, exam, wedding, move",
+              "Congratulations! (well done!)"
+            ],
+            [
+              "¡Qué bien! / ¡Genial!",
+              "Any pleasant or welcome news",
+              "How great! / Awesome!"
+            ],
+            [
+              "¡Cuánto me alegro (por ti)!",
+              "Genuine joy for a friend's news",
+              "I'm so happy (for you)!"
+            ],
+            [
+              "¡Qué suerte (tienes)!",
+              "Someone got really lucky",
+              "How lucky (you are)!"
+            ],
+            [
+              "¡No me digas! / ¿En serio?",
+              "Surprise or unexpected news",
+              "No way! / Really?"
+            ],
+            [
+              "¡Qué mala suerte!",
+              "Mishaps, missed buses, bad breaks",
+              "What bad luck!"
+            ],
+            [
+              "¡Qué pena! / ¡Qué lástima!",
+              "Disappointment or regret",
+              "What a shame! / What a pity!"
+            ],
+            [
+              "¡Lo siento mucho!",
+              "Empathy for sad or tough news",
+              "I'm really sorry!"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "—¡Me han ofrecido el puesto en Madrid! —¡No me digas! ¡Enhorabuena, cuánto me alegro!",
+          "—They offered me the job in Madrid! —No way! Congratulations, I'm so happy for you!",
+          "",
+          "/me ˈan ofɾeˈθiðo el ˈpwesto em maˈðɾið | ˈno me ˈðiɣas | enoɾaˈβwena ˈkwanto me aˈleɣɾo/"
+        ],
+        [
+          "—He perdido el autobús hace dos minutos. —¡Qué mala suerte! ¿Cuándo pasa el siguiente?",
+          "—I missed the bus two minutes ago. —What bad luck! When does the next one come?",
+          "",
+          "/ˈe peɾˈðiðo el awtoˈβus ˈaθe ˈðos miˈnutos | ˈke ˈmala ˈsweɾte | ˈkwando ˈpasa el siˈɣjente/"
+        ],
+        [
+          "—Esta mañana se ha estropeado la calefacción del piso. —¡Qué faena! ¡Qué pena con este frío!",
+          "—This morning the heating in the flat broke down. —What a hassle! What a shame in this cold!",
+          "",
+          "/ˈesta maˈɲana se ˈa estɾopeˈaðo la kalefakˈθjon del ˈpiso | ˈke faˈena | ˈke ˈpena kon ˈeste ˈfɾio/"
+        ]
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "'¡Enhorabuena!' vs. '¡Felicidades!' in Spain",
+        "body": "In Spain, <code>¡Enhorabuena!</code> is the go-to expression for achievements and life milestones (a new job, passing an exam, a new baby, moving house), while <code>¡Felicidades!</code> is most closely tied to birthdays, name days, and holidays (though it also works for milestones)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Reflexive Verbs & News Reactions",
+      "notes": [
+        "Master 8 high-frequency reflexive verbs in the <code>Pretérito Perfecto</code> plus 7 authentic Spanish reactions you'll hear every single day across Spain.",
+        "Notice the useful time expression <code>hace un momento / hace cinco minutos</code> (a moment / five minutes ago), which pairs naturally with the <code>Pretérito Perfecto</code> in Spain!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "levantarse (me he levantado)",
+              "to get up",
+              "reflex. verb",
+              "/leβanˈtaɾse/",
+              "Hoy me he levantado a las siete."
+            ],
+            [
+              "despertarse (me he despertado)",
+              "to wake up",
+              "reflex. verb",
+              "/despeɾˈtaɾse/",
+              "¿Te has despertado sin despertador?"
+            ],
+            [
+              "ducharse (me he duchado)",
+              "to take a shower",
+              "reflex. verb",
+              "/duˈtʃaɾse/",
+              "Se ha duchado con agua caliente."
+            ],
+            [
+              "vestirse (me he vestido)",
+              "to get dressed",
+              "reflex. verb",
+              "/besˈtiɾse/",
+              "Los niños ya se han vestido solos."
+            ],
+            [
+              "acostarse (me he acostado)",
+              "to go to bed",
+              "reflex. verb",
+              "/akosˈtaɾse/",
+              "Esta semana nos hemos acostado muy tarde."
+            ],
+            [
+              "ponerse (me he puesto)",
+              "to put on (clothes); to become",
+              "reflex. verb (irreg.)",
+              "/poˈneɾse/",
+              "Me he puesto el abrigo porque hace frío."
+            ],
+            [
+              "quedarse (me he quedado)",
+              "to stay",
+              "reflex. verb",
+              "/keˈðaɾse/",
+              "Se han quedado dos noches en Ávila."
+            ],
+            [
+              "verse (nos hemos visto)",
+              "to see each other, meet up",
+              "reflex. verb (irreg.)",
+              "/ˈbeɾse/",
+              "Todavía no nos hemos visto este mes."
+            ],
+            [
+              "hace un momento / hace cinco minutos",
+              "a moment ago / five minutes ago",
+              "adv. phrase",
+              "/ˈaθe um moˈmento/",
+              "El tren ha llegado hace cinco minutos."
+            ],
+            [
+              "¡Enhorabuena!",
+              "Congratulations!",
+              "exclamation",
+              "/enoɾaˈβwena/",
+              "¿Has aprobado? ¡Enhorabuena!"
+            ],
+            [
+              "¡Cuánto me alegro!",
+              "I'm so happy (for you)!",
+              "expression",
+              "/ˈkwanto me aˈleɣɾo/",
+              "¡Cuánto me alegro por vosotros!"
+            ],
+            [
+              "¡Qué bien!",
+              "How great! / Awesome!",
+              "exclamation",
+              "/ˈke ˈβjen/",
+              "¡Qué bien! Por fin habéis venido juntos."
+            ],
+            [
+              "¡Qué mala suerte!",
+              "What bad luck!",
+              "exclamation",
+              "/ˈke ˈmala ˈsweɾte/",
+              "¿Has perdido el bus? ¡Qué mala suerte!"
+            ],
+            [
+              "¡Qué pena! / ¡Qué lástima!",
+              "What a shame! / What a pity!",
+              "exclamation",
+              "/ˈke ˈpena/ · /ˈke ˈlastima/",
+              "¡Qué pena que hoy esté cerrado el museo!"
+            ],
+            [
+              "¡No me digas!",
+              "No way! / You don't say!",
+              "expression",
+              "/ˈno me ˈðiɣas/",
+              "¿Te mudas a España? ¡No me digas!"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Quick Tip on 'ponerse' vs. 'llevar'",
+        "body": "<code>ponerse + clothing</code> describes the action of putting something on (<code>Me he puesto la chaqueta</code> — 'I put on my jacket'), whereas <code>llevar</code> describes what you are wearing right now (<code>Llevo una chaqueta azul</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Morning Coffee & Fresh News by the Walls of Ávila",
+      "notes": [
+        "Taras and Nuria meet in the morning at a café near Ávila's iconic medieval walls (<code>la muralla de Ávila</code>). Notice how smoothly reflexive verbs in the <code>Pretérito Perfecto</code>, Spain's norm for today's news, and lively reactions blend together."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Nuria",
+          "target": "¡Taras, por fin! ¡Hace casi dos semanas que no nos hemos visto!",
+          "translation": "Taras, at last! It's been almost two weeks since we last saw each other!",
+          "note": "Reflexive verb with an irregular participle: <code>no nos hemos visto</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡Hola, Nuria! Perdona por llegar cinco minutos tarde: hoy me he despertado un poco tarde, me he duchado volando y he perdido el autobús hace diez minutos.",
+          "translation": "Hi, Nuria! Sorry I'm five minutes late: today I woke up a bit late, took a lightning-fast shower, and missed the bus ten minutes ago.",
+          "note": "Pronoun <code>me</code> before <code>he</code> + <code>hace diez minutos</code> in the Perfecto."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "¡Qué mala suerte! Pero no pasa nada, yo también me he levantado con sueño y me he puesto el abrigo más grueso que tengo. ¡Qué frío hace hoy en Ávila!",
+          "translation": "What bad luck! No worries though, I got up sleepy too and put on the thickest coat I own. It's freezing in Ávila today!",
+          "note": "Reaction <code>¡Qué mala suerte!</code> + <code>me he levantado</code> and <code>me he puesto</code>."
+        },
+        {
+          "speaker": "Taras",
+          "target": "Totalmente, estamos a más de mil metros de altura. Oye, cuéntame: ¿qué tal la entrevista de trabajo de esta semana? ¿Te han llamado ya?",
+          "translation": "Totally, we're over a thousand meters up. Hey, tell me: how did this week's job interview go? Have they called you yet?",
+          "note": "Indirect object pronoun <code>te</code> also goes BEFORE <code>han llamado</code>!"
+        },
+        {
+          "speaker": "Nuria",
+          "target": "¡Sí! Me han enviado el correo hace una hora: ¡me han dado el puesto en el estudio de arquitectura!",
+          "translation": "Yes! They emailed me an hour ago: they gave me the position at the architecture studio!",
+          "note": "Breaking news from today (<code>hace una hora</code>) takes the <code>Pretérito Perfecto</code> in Spain."
+        },
+        {
+          "speaker": "Taras",
+          "target": "¡No me digas! ¡Enhorabuena, Nuria! ¡Cuánto me alegro por ti! Te lo mereces muchísimo.",
+          "translation": "No way! Congratulations, Nuria! I'm so happy for you! You totally deserve it.",
+          "note": "Triple enthusiastic reaction: <code>¡No me digas!</code>, <code>¡Enhorabuena!</code>, <code>¡Cuánto me alegro!</code>"
+        },
+        {
+          "speaker": "Nuria",
+          "target": "¡Gracias! Mis padres se han puesto contentísimos cuando se lo he dicho. ¿Y tú y Sofía? ¿Os habéis mudado ya al piso nuevo?",
+          "translation": "Thanks! My parents were thrilled when I told them. What about you and Sofía? Have you all moved into the new flat yet?",
+          "note": "<code>se han puesto contentísimos</code> (became thrilled) + <code>¿Os habéis mudado ya?</code>"
+        },
+        {
+          "speaker": "Taras",
+          "target": "Todavía no nos hemos mudado porque el casero ha tenido un retraso con las llaves. Al final nos hemos quedado una semana más en el piso antiguo.",
+          "translation": "We haven't moved yet because the landlord had a delay with the keys. In the end we stayed one more week in the old apartment.",
+          "note": "Negative word order: <code>Todavía no nos hemos mudado</code> + <code>nos hemos quedado</code>."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "¡Qué pena! Bueno, paciencia: pronto lo celebramos todo con unas yemas de Santa Teresa y un buen chocolate caliente.",
+          "translation": "What a shame! Hang in there: soon we'll celebrate everything with some yemas de Santa Teresa and a good hot chocolate.",
+          "note": "Empathetic reaction <code>¡Qué pena!</code> + Ávila's signature pastry."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Ávila: Spain's Highest Provincial Capital",
+        "body": "Perched at 1,131 meters above sea level, Ávila is Spain's highest provincial capital—so crisp, chilly mornings are part of its charm even in spring. Its landmark is its intact 11th-century Romanesque city wall (<code>la muralla de Ávila</code>), stretching 2.5 km with 87 towers, and its signature sweet is <code>yemas de Santa Teresa</code>, delicate candied egg-yolk treats."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "me he levantado",
+      "te has despertado",
+      "se ha duchado",
+      "se ha puesto",
+      "nos hemos visto",
+      "os habéis quedado",
+      "se han acostado",
+      "hace cinco minutos",
+      "¡Enhorabuena!",
+      "¡Cuánto me alegro!",
+      "¡Qué mala suerte!",
+      "¡No me digas!"
+    ],
+    "gaps": [
+      {
+        "prompt": "Hoy ___ a las siete de la mañana para coger el tren. (yo, levantarse)",
+        "solution": "me he levantado",
+        "accepted": [
+          "me he levantado"
+        ],
+        "hint": "Place the pronoun <code>me</code> BEFORE <code>he</code>, followed by <code>levantado</code>.",
+        "explanation": "Reflexive word order in Pretérito Perfecto: <code>me + he + levantado</code>."
+      },
+      {
+        "prompt": "¿Ya ___ o necesitas el baño cinco minutos más? (tú, ducharse)",
+        "solution": "te has duchado",
+        "accepted": [
+          "te has duchado"
+        ],
+        "hint": "<code>tú → te + has + duchado</code>.",
+        "explanation": "The reflexive pronoun <code>te</code> always goes directly before <code>has</code>: <code>te has duchado</code>."
+      },
+      {
+        "prompt": "Hace mucho frío en Ávila, así que Laura ___ su abrigo azul. (ella, ponerse)",
+        "solution": "se ha puesto",
+        "accepted": [
+          "se ha puesto"
+        ],
+        "hint": "<code>ponerse</code> takes the irregular participle <code>puesto</code>!",
+        "explanation": "<code>ella → se ha</code> + irregular participle <code>puesto</code>: <code>se ha puesto</code>."
+      },
+      {
+        "prompt": "Todavía no ___ esta semana porque hemos tenido mucho trabajo. (nosotros, verse)",
+        "solution": "nos hemos visto",
+        "accepted": [
+          "nos hemos visto"
+        ],
+        "hint": "<code>nosotros → nos hemos</code> + irregular participle of <code>ver</code> (<code>visto</code>).",
+        "explanation": "<code>Todavía no</code> is already in place, followed directly by <code>nos hemos visto</code>."
+      },
+      {
+        "prompt": "¿A qué hora ___ vosotros hoy? (vosotros, despertarse)",
+        "solution": "os habéis despertado",
+        "accepted": [
+          "os habéis despertado"
+        ],
+        "hint": "For <code>vosotros</code>: pronoun <code>os</code> + <code>habéis</code> (with tilde!) + <code>despertado</code>.",
+        "explanation": "<code>os habéis despertado</code> is the exact Spain <code>vosotros</code> form."
+      },
+      {
+        "prompt": "Mis amigos ___ dos noches más en un hotel cerca de la muralla. (ellos, quedarse)",
+        "solution": "se han quedado",
+        "accepted": [
+          "se han quedado"
+        ],
+        "hint": "<code>ellos → se + han + quedado</code>.",
+        "explanation": "In 3rd-person plural, reflexive <code>se</code> stands before <code>han</code>: <code>se han quedado</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Today I got up at seven in the morning.",
+        "solution": "Hoy me he levantado a las siete de la mañana.",
+        "accepted": [
+          "Hoy me he levantado a las siete de la mañana.",
+          "Hoy yo me he levantado a las siete de la mañana."
+        ],
+        "hint": "<code>Hoy</code> + <code>me he levantado</code> + <code>a las siete de la mañana</code>.",
+        "explanation": "In Spain, today's morning events use the <code>Pretérito Perfecto</code> with the pronoun before <code>haber</code>: <code>me he levantado</code>."
+      },
+      {
+        "prompt": "We haven't seen each other yet this week.",
+        "solution": "Todavía no nos hemos visto esta semana.",
+        "accepted": [
+          "Todavía no nos hemos visto esta semana.",
+          "Aún no nos hemos visto esta semana.",
+          "Esta semana todavía no nos hemos visto."
+        ],
+        "hint": "<code>Todavía no</code> + <code>nos hemos visto</code> (from <code>verse</code>) + <code>esta semana</code>.",
+        "explanation": "Negation <code>todavía no</code> goes first, then <code>nos</code>, then <code>hemos visto</code>."
+      },
+      {
+        "prompt": "Did you all (Spain, vosotros) wake up early today?",
+        "solution": "¿Os habéis despertado temprano hoy?",
+        "accepted": [
+          "¿Os habéis despertado temprano hoy?",
+          "¿Hoy os habéis despertado temprano?",
+          "¿Os habéis despertado pronto hoy?"
+        ],
+        "hint": "<code>vosotros</code> of <code>despertarse</code> = <code>os habéis despertado</code>.",
+        "explanation": "The pronoun <code>os</code> precedes <code>habéis</code>, and 'early' is <code>temprano</code> or <code>pronto</code>."
+      },
+      {
+        "prompt": "Laura put on a coat because it is cold in Ávila.",
+        "solution": "Laura se ha puesto un abrigo porque hace frío en Ávila.",
+        "accepted": [
+          "Laura se ha puesto un abrigo porque hace frío en Ávila.",
+          "Laura se ha puesto el abrigo porque hace frío en Ávila."
+        ],
+        "hint": "<code>ponerse → se ha puesto</code> + <code>porque hace frío en Ávila</code>.",
+        "explanation": "Irregular participle <code>puesto</code> with reflexive <code>se</code> before <code>ha</code>."
+      },
+      {
+        "prompt": "Congratulations! I'm so happy for you!",
+        "solution": "¡Enhorabuena! ¡Cuánto me alegro por ti!",
+        "accepted": [
+          "¡Enhorabuena! ¡Cuánto me alegro por ti!",
+          "¡Enhorabuena! ¡Cuánto me alegro!"
+        ],
+        "hint": "Spain's signature congratulation for achievements = <code>¡Enhorabuena!</code> + <code>¡Cuánto me alegro por ti!</code>",
+        "explanation": "Natural Spanish reaction to great news: <code>¡Enhorabuena! ¡Cuánto me alegro por ti!</code>"
+      },
+      {
+        "prompt": "What bad luck! I missed the bus five minutes ago.",
+        "solution": "¡Qué mala suerte! He perdido el autobús hace cinco minutos.",
+        "accepted": [
+          "¡Qué mala suerte! He perdido el autobús hace cinco minutos.",
+          "¡Qué mala suerte! Hace cinco minutos he perdido el autobús."
+        ],
+        "hint": "<code>¡Qué mala suerte!</code> + <code>He perdido el autobús hace cinco minutos.</code>",
+        "explanation": "In central Spain, even an event five minutes ago naturally takes the <code>Pretérito Perfecto</code>: <code>He perdido… hace cinco minutos</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Reflexive Verbs in Pretérito Perfecto",
+      "items": [
+        {
+          "term": "me he / te has / se ha + participio",
+          "meaning": "singular: pronoun ALWAYS goes before haber!"
+        },
+        {
+          "term": "nos hemos / os habéis / se han + participio",
+          "meaning": "plural (for vosotros, always os habéis!)"
+        },
+        {
+          "term": "No me he levantado / Todavía no nos hemos visto",
+          "meaning": "negation (no / todavía no) goes FIRST before the pronoun"
+        },
+        {
+          "term": "ponerse → se ha puesto",
+          "meaning": "to put on clothing or become (a mood/state)"
+        },
+        {
+          "term": "verse → nos hemos visto",
+          "meaning": "to see each other, meet up"
+        },
+        {
+          "term": "Spain vs. Latin America (today)",
+          "meaning": "Spain: Hoy me he levantado · Latin America: Hoy me levanté"
+        }
+      ]
+    },
+    {
+      "title": "Expressive News Reactions in Spain",
+      "items": [
+        {
+          "term": "¡Enhorabuena!",
+          "meaning": "Congratulations! (job, exam, milestone)"
+        },
+        {
+          "term": "¡Qué bien! · ¡Cuánto me alegro!",
+          "meaning": "How great! · I'm so happy (for you)!"
+        },
+        {
+          "term": "¡Qué suerte!",
+          "meaning": "How lucky!"
+        },
+        {
+          "term": "¡No me digas! · ¡Qué sorpresa!",
+          "meaning": "No way! · What a surprise!"
+        },
+        {
+          "term": "¡Qué mala suerte!",
+          "meaning": "What bad luck!"
+        },
+        {
+          "term": "¡Qué pena! · ¡Qué lástima! · ¡Lo siento mucho!",
+          "meaning": "What a shame! · What a pity! · I'm really sorry!"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the ONLY grammatically correct sentence for 'Today I woke up at six':",
+      "options": [
+        "Hoy he me despertado a las seis.",
+        "Hoy he despertádome a las seis.",
+        "Hoy me he despertado a las seis.",
+        "Hoy me despertado he a las seis."
+      ],
+      "answer": 2,
+      "why": "The reflexive pronoun <code>me</code> must stand directly BEFORE <code>haber</code>: <code>me he despertado</code>."
+    },
+    {
+      "prompt": "Which sentence puts negation in the CORRECT order for 'We haven't got dressed yet'?",
+      "options": [
+        "Nos todavía no hemos vestido.",
+        "Todavía no nos hemos vestido.",
+        "Todavía nos no hemos vestido.",
+        "No hemos nos vestido todavía."
+      ],
+      "answer": 1,
+      "why": "Negation (<code>todavía no</code>) always comes FIRST, before the reflexive pronoun <code>nos</code>: <code>Todavía no nos hemos vestido.</code>"
+    },
+    {
+      "prompt": "Fill in the blank: «¿A qué hora ___ vosotros hoy?» (levantarse)",
+      "options": [
+        "os habéis levantado",
+        "vos habéis levantado",
+        "se habéis levantado",
+        "habéis os levantado"
+      ],
+      "answer": 0,
+      "why": "For <code>vosotros</code>, the reflexive pronoun is <code>os</code> and stands directly before <code>habéis</code>: <code>os habéis levantado</code>."
+    },
+    {
+      "prompt": "Your Spanish friend just says: «¡Me han dado el trabajo en Madrid!» Which reaction fits best in Spain?",
+      "options": [
+        "¡Qué mala suerte!",
+        "¡Qué pena!",
+        "¡Lo siento mucho!",
+        "¡Enhorabuena! ¡Cuánto me alegro!"
+      ],
+      "answer": 3,
+      "why": "For a new job or achievement, Spaniards naturally respond with <code>¡Enhorabuena!</code> and <code>¡Cuánto me alegro!</code>"
+    },
+    {
+      "prompt": "Fill in the blank: «Como hace viento, Elena ___ una bufanda.» (ponerse)",
+      "options": [
+        "se ha ponido",
+        "ha se puesto",
+        "se ha puesto",
+        "se ha puesta"
+      ],
+      "answer": 2,
+      "why": "Reflexive <code>se</code> precedes <code>ha</code>, and the past participle of <code>poner</code> is invariable irregular <code>puesto</code>."
+    },
+    {
+      "prompt": "How do speakers in central Spain most naturally report something that happened 5 minutes ago?",
+      "options": [
+        "He recibido tu mensaje hace cinco minutos.",
+        "Me he recibido tu mensaje hace cinco minutos.",
+        "Recibo tu mensaje hace cinco minutos.",
+        "Tengo recibido tu mensaje hace cinco minutos."
+      ],
+      "answer": 0,
+      "why": "In central and eastern Spain, recent events from today (<code>hace cinco minutos</code>) take the <code>Pretérito Perfecto</code>: <code>He recibido…</code>"
+    }
+  ],
+  "mission": {
+    "title": "My Morning Routine & Exchanging Fresh News in Spain",
+    "prompt": "<p>Write a lively text or voice-note exchange with a friend in Spain (7–8 sentences) about your morning and recent news:</p><ol><li><strong>Your morning today (3–4 sentences):</strong> describe what time you woke up, got up, showered, and what you put on (<code>me he despertado, me he levantado, me he duchado, me he puesto</code>), including at least one negative sentence (<code>Todavía no me he…</code>).</li><li><strong>Two fresh updates—one good, one unlucky (2 sentences):</strong> use <code>hoy</code>, <code>esta semana</code>, or <code>hace un momento</code>.</li><li><strong>Friend's reactions (2 sentences):</strong> add natural Spain-Spanish responses to both updates (e.g., <code>¡Enhorabuena! ¡Cuánto me alegro!</code> and <code>¡Qué mala suerte! / ¡Qué pena!</code>).</li></ol>",
+    "criteria": [
+      "Places every reflexive pronoun (me, te, se, nos, os) directly BEFORE 'haber', and puts 'no / todavía no' before the pronoun.",
+      "Uses at least three different reflexive verbs, including an irregular participle (ponerse → puesto or verse → visto).",
+      "Applies Spain's Pretérito Perfecto norm for today's actions and recent news.",
+      "Includes natural emotional reactions for both good and bad news."
+    ]
+  }
+}

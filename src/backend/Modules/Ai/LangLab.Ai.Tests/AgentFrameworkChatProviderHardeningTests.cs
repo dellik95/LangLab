@@ -1,3 +1,5 @@
+using LangLab.Ai.Contracts;
+using LangLab.BuildingBlocks.Application.Abstractions;
 using System.ClientModel;
 using System.ClientModel.Primitives;
 using System.Diagnostics.Metrics;
@@ -5,11 +7,10 @@ using System.Net;
 using System.Text.Json;
 using Azure;
 using Azure.Core;
-using LangLab.Ai.Application.Abstractions;
-using LangLab.Ai.Application.ExerciseGenerator;
-using LangLab.Ai.Application.Safety;
-using LangLab.Ai.Application.Translation;
-using LangLab.Ai.Application.Tutor;
+using LangLab.Ai.Application.Common.Abstractions;
+using LangLab.Ai.Application.Features.ExerciseGenerator;
+using LangLab.Ai.Application.Features.Safety;
+using LangLab.Ai.Application.Features.Tutor;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Infrastructure.AgentFramework;
 using LangLab.Ai.Infrastructure.Options;
@@ -142,7 +143,7 @@ public sealed class AgentFrameworkChatProviderHardeningTests
 
         // Mode 1: Native JSON Schema works even when Provider == Ollama (via M.E.AI ChatResponseFormat.ForJsonSchema)
         var nativeReq = BuildRequest(requireJsonObject: false, requireNativeSchema: true);
-        var nativeRes = await provider.CompleteStructuredAsync<TranslationAgentOutput>(nativeReq);
+        var nativeRes = await provider.CompleteStructuredAsync<AiTranslationAgentOutput>(nativeReq);
         Assert.Equal("Hola", nativeRes.TypedOutput!.Translation);
         var nativeFormat = Assert.IsType<ChatResponseFormatJson>(capturingClient.LastOptions?.ResponseFormat);
         Assert.NotNull(nativeFormat.Schema);
@@ -154,13 +155,13 @@ public sealed class AgentFrameworkChatProviderHardeningTests
 
         // Mode 2: JSON Object works via M.E.AI ChatResponseFormat.Json (no Schema)
         var jsonObjReq = BuildRequest(requireJsonObject: true, requireNativeSchema: false);
-        await provider.CompleteStructuredAsync<TranslationAgentOutput>(jsonObjReq);
+        await provider.CompleteStructuredAsync<AiTranslationAgentOutput>(jsonObjReq);
         var jsonObjFormat = Assert.IsType<ChatResponseFormatJson>(capturingClient.LastOptions?.ResponseFormat);
         Assert.Null(jsonObjFormat.Schema);
 
         // Mode 3: Typed response (RunAsync<TOutput>)
         var typedReq = BuildRequest(requireJsonObject: false, requireNativeSchema: false);
-        var typedRes = await provider.CompleteStructuredAsync<TranslationAgentOutput>(typedReq);
+        var typedRes = await provider.CompleteStructuredAsync<AiTranslationAgentOutput>(typedReq);
         Assert.Equal("Hola", typedRes.TypedOutput!.Translation);
     }
 
@@ -168,31 +169,31 @@ public sealed class AgentFrameworkChatProviderHardeningTests
     public void StructuredOutputParser_SeparatesEmpty_MalformedJson_AndSchemaMismatch()
     {
         var emptyEx = Assert.Throws<AiProviderException>(() =>
-            StructuredOutputParser.ParseAndValidate<TranslationAgentOutput>("   ", validateStrictSchema: false));
+            StructuredOutputParser.ParseAndValidate<AiTranslationAgentOutput>("   ", validateStrictSchema: false));
         Assert.Equal("empty_response", emptyEx.DetailCategory);
 
         var syntaxEx = Assert.Throws<AiProviderException>(() =>
-            StructuredOutputParser.ParseAndValidate<TranslationAgentOutput>("{broken json", validateStrictSchema: false));
+            StructuredOutputParser.ParseAndValidate<AiTranslationAgentOutput>("{broken json", validateStrictSchema: false));
         Assert.Equal("json_deserialization_failed", syntaxEx.DetailCategory);
 
         // Valid JSON, but root is array instead of object
         var arrayEx = Assert.Throws<AiProviderException>(() =>
-            StructuredOutputParser.ParseAndValidate<TranslationAgentOutput>("[1, 2, 3]", validateStrictSchema: false));
+            StructuredOutputParser.ParseAndValidate<AiTranslationAgentOutput>("[1, 2, 3]", validateStrictSchema: false));
         Assert.Equal("schema_mismatch", arrayEx.DetailCategory);
 
         // Valid JSON object, but unrelated keys (schema mismatch)
         var unrelatedEx = Assert.Throws<AiProviderException>(() =>
-            StructuredOutputParser.ParseAndValidate<TranslationAgentOutput>("""{"foo":"bar"}""", validateStrictSchema: false));
+            StructuredOutputParser.ParseAndValidate<AiTranslationAgentOutput>("""{"foo":"bar"}""", validateStrictSchema: false));
         Assert.Equal("schema_mismatch", unrelatedEx.DetailCategory);
 
         // Valid JSON object, wrong property type ("translation": 123 instead of string)
         var wrongTypeEx = Assert.Throws<AiProviderException>(() =>
-            StructuredOutputParser.ParseAndValidate<TranslationAgentOutput>("""{"translation": 123, "explanation": "ok"}""", validateStrictSchema: false));
+            StructuredOutputParser.ParseAndValidate<AiTranslationAgentOutput>("""{"translation": 123, "explanation": "ok"}""", validateStrictSchema: false));
         Assert.Equal("schema_mismatch", wrongTypeEx.DetailCategory);
 
         // Strict schema rejects unexpected extra property
         var extraPropEx = Assert.Throws<AiProviderException>(() =>
-            StructuredOutputParser.ParseAndValidate<TranslationAgentOutput>(
+            StructuredOutputParser.ParseAndValidate<AiTranslationAgentOutput>(
                 """{"translation":"Hola","explanation":"ok","grammarBreakdown":[],"relatedExpressions":[],"usageNote":null,"examples":[],"rogueField":1}""",
                 validateStrictSchema: true));
         Assert.Equal("schema_mismatch", extraPropEx.DetailCategory);
@@ -217,13 +218,13 @@ public sealed class AgentFrameworkChatProviderHardeningTests
     {
         var toolCallsClient = new CapturingChatClient(ValidTranslationJson, ChatFinishReason.ToolCalls, null);
         var toolCallsEx = await Assert.ThrowsAsync<AiProviderException>(() =>
-            BuildProvider(toolCallsClient).CompleteStructuredAsync<TranslationAgentOutput>(BuildRequest()));
+            BuildProvider(toolCallsClient).CompleteStructuredAsync<AiTranslationAgentOutput>(BuildRequest()));
         Assert.Equal(AiProviderErrorKind.InvalidOutput, toolCallsEx.Kind);
         Assert.Equal("finish_reason_tool_calls", toolCallsEx.DetailCategory);
 
         var unknownClient = new CapturingChatClient(ValidTranslationJson, new ChatFinishReason("recitation"), null);
         var unknownEx = await Assert.ThrowsAsync<AiProviderException>(() =>
-            BuildProvider(unknownClient).CompleteStructuredAsync<TranslationAgentOutput>(BuildRequest()));
+            BuildProvider(unknownClient).CompleteStructuredAsync<AiTranslationAgentOutput>(BuildRequest()));
         Assert.Equal(AiProviderErrorKind.InvalidOutput, unknownEx.Kind);
         Assert.Equal("finish_reason_unexpected", unknownEx.DetailCategory);
     }
@@ -237,7 +238,7 @@ public sealed class AgentFrameworkChatProviderHardeningTests
             new UsageDetails { InputTokenCount = 111, OutputTokenCount = 44 });
 
         var provider = BuildProvider(clientWithUsage, tokenCounter: countingTokenCounter);
-        var res = await provider.CompleteStructuredAsync<TranslationAgentOutput>(BuildRequest());
+        var res = await provider.CompleteStructuredAsync<AiTranslationAgentOutput>(BuildRequest());
 
         Assert.Equal(111, res.InputTokens);
         Assert.Equal(44, res.OutputTokens);
@@ -246,7 +247,7 @@ public sealed class AgentFrameworkChatProviderHardeningTests
         // When provider omits usage, CountTokensForModel is invoked with effective model
         var clientWithoutUsage = new CapturingChatClient(ValidTranslationJson, ChatFinishReason.Stop, usage: null);
         var providerNoUsage = BuildProvider(clientWithoutUsage, tokenCounter: countingTokenCounter);
-        await providerNoUsage.CompleteStructuredAsync<TranslationAgentOutput>(BuildRequest());
+        await providerNoUsage.CompleteStructuredAsync<AiTranslationAgentOutput>(BuildRequest());
         Assert.Equal(2, countingTokenCounter.CallCount);
         Assert.Equal("langlab-chat", countingTokenCounter.LastModelName);
 
@@ -271,7 +272,7 @@ public sealed class AgentFrameworkChatProviderHardeningTests
     [Fact]
     public void SourceGeneratedJsonContext_ProvidesMetadataForFrequentDtos()
     {
-        Assert.NotNull(AiStructuredOutputJsonContext.Default.GetTypeInfo(typeof(TranslationAgentOutput)));
+        Assert.NotNull(AiStructuredOutputJsonContext.Default.GetTypeInfo(typeof(AiTranslationAgentOutput)));
         Assert.NotNull(AiStructuredOutputJsonContext.Default.GetTypeInfo(typeof(TutorAgentOutput)));
         Assert.NotNull(AiStructuredOutputJsonContext.Default.GetTypeInfo(typeof(ExerciseGeneratorAgentOutput)));
     }
@@ -347,7 +348,7 @@ public sealed class AgentFrameworkChatProviderHardeningTests
 
         var client = new CapturingChatClient(ValidTranslationJson, ChatFinishReason.Stop, new UsageDetails { InputTokenCount = 50, OutputTokenCount = 25 });
         var provider = BuildProvider(client);
-        await provider.CompleteStructuredAsync<TranslationAgentOutput>(BuildRequest(userPrompt: "SECRET_PROMPT_MARKER"));
+        await provider.CompleteStructuredAsync<AiTranslationAgentOutput>(BuildRequest(userPrompt: "SECRET_PROMPT_MARKER"));
 
         Assert.Contains("langlab.ai.agent.requests", recordedMetrics);
         Assert.Contains("langlab.ai.agent.duration_ms", recordedMetrics);

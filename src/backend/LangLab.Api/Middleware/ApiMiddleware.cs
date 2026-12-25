@@ -1,9 +1,9 @@
 using System.Diagnostics;
 using System.Diagnostics.Metrics;
 using FluentValidation;
-using LangLab.Api.Constants;
-using LangLab.Api.Http;
-using LangLab.Api.Telemetry;
+using LangLab.BuildingBlocks.Presentation.Constants;
+using LangLab.BuildingBlocks.Presentation.Http;
+using LangLab.BuildingBlocks.Observability;
 using LangLab.BuildingBlocks.Domain.Constants;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.EntityFrameworkCore;

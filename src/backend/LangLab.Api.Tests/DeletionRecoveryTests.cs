@@ -1,16 +1,23 @@
-using LangLab.Ai.Domain.Entities;
 using LangLab.Ai.Infrastructure.Persistence;
 using LangLab.Billing.Infrastructure.Persistence;
 using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.BuildingBlocks.Infrastructure.Persistence;
+using LangLab.Community.Infrastructure.Persistence;
 using LangLab.Content.Infrastructure.Persistence;
-using LangLab.Identity.Application.Abstractions;
-using LangLab.Identity.Application.Privacy;
+using LangLab.Identity.Application.Common.Abstractions;
+using LangLab.Identity.Application.Features.Privacy;
 using LangLab.Identity.Contracts.Privacy;
 using LangLab.Identity.Domain.Entities;
 using LangLab.Identity.Domain.Enums;
 using LangLab.Identity.Infrastructure.Persistence;
+using LangLab.Knowledge.Infrastructure.Persistence;
+using LangLab.Notifications.Infrastructure.Persistence;
+using LangLab.Placement.Infrastructure.Persistence;
+using LangLab.Speech.Infrastructure.Persistence;
+using LangLab.Translation.Domain.Entities;
+using LangLab.Translation.Infrastructure.Persistence;
+using LangLab.Translation.Infrastructure.Retention;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
@@ -41,7 +48,7 @@ public sealed class DeletionRecoveryTests
     [Fact]
     public async Task ConcurrentRecoveryResumesConfirmedRequestAndKeepsOriginalModuleCounts()
     {
-        await using var sql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
+        await using var sql = TestContainers.CreateSqlServer();
         await sql.StartAsync();
         await using var app = new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
             b.UseSetting("ConnectionStrings:DefaultConnection", sql.GetConnectionString()));
@@ -52,9 +59,16 @@ public sealed class DeletionRecoveryTests
             var sp = scope.ServiceProvider;
             var identity = sp.GetRequiredService<IdentityDbContext>();
             var ai = sp.GetRequiredService<AiDbContext>();
+            var translation = sp.GetRequiredService<TranslationDbContext>();
             await identity.Database.MigrateAsync();
+            await sp.GetRequiredService<NotificationsDbContext>().Database.MigrateAsync();
             await ai.Database.MigrateAsync();
+            await sp.GetRequiredService<KnowledgeDbContext>().Database.MigrateAsync();
+            await translation.Database.MigrateAsync();
             await sp.GetRequiredService<ContentDbContext>().Database.MigrateAsync();
+            await sp.GetRequiredService<PlacementDbContext>().Database.MigrateAsync();
+            await sp.GetRequiredService<SpeechDbContext>().Database.MigrateAsync();
+            await sp.GetRequiredService<CommunityDbContext>().Database.MigrateAsync();
             await sp.GetRequiredService<BillingDbContext>().Database.MigrateAsync();
             var hasher = sp.GetRequiredService<IPasswordHasherService>();
             const string password = "Local-test-secret1!";
@@ -63,11 +77,11 @@ public sealed class DeletionRecoveryTests
             owner = user.Id;
             identity.Users.Add(user);
             await identity.SaveChangesAsync();
-            ai.TranslationEntries.Add(TranslationEntry.Create(owner, "first", "uk", "es", "uk", "A1", "Так", "Sí", "{}", "trace", DateTimeOffset.UtcNow));
-            await ai.SaveChangesAsync();
+            translation.TranslationEntries.Add(TranslationEntry.Create(owner, "first", "uk", "es", "uk", "A1", "Так", "Sí", "{}", "trace", DateTimeOffset.UtcNow));
+            await translation.SaveChangesAsync();
 
             var modules = sp.GetServices<IDataRetentionHandler>().Select(h =>
-                h is LangLab.Ai.Infrastructure.Retention.AiDataRetentionHandler ? new InterruptAfterCommit(h) : h);
+                h is TranslationDataRetentionHandler ? new InterruptAfterCommit(h) : h);
             var service = new PrivacyDataRequestService(sp.GetRequiredService<IPrivacyRequestRepository>(), modules,
                 hasher, sp.GetRequiredService<IOptions<DataRetentionPolicyOptions>>(), sp.GetRequiredService<IClock>(), Microsoft.Extensions.Logging.Abstractions.NullLogger<PrivacyDataRequestService>.Instance);
             var response = await service.CreateAsync(owner, new(DataRequestType.Delete, password), "test");
@@ -76,7 +90,7 @@ public sealed class DeletionRecoveryTests
             request = pending.Id;
             Assert.Equal(DataRequestStatus.Pending, pending.Status);
             Assert.Equal(UserStatus.Blocked, user.Status);
-            Assert.Equal(1, (await ai.Set<DeletionReceipt>().SingleAsync()).RecordsDeleted);
+            Assert.Equal(1, (await translation.Set<DeletionReceipt>().SingleAsync()).RecordsDeleted);
         }
 
         async Task Resume()
@@ -92,8 +106,8 @@ public sealed class DeletionRecoveryTests
         var audit = await db.AuditEntries.SingleAsync(x => x.Action == AuditAction.AccountDeleted);
         using var detail = System.Text.Json.JsonDocument.Parse(audit.NewValueJson!);
         var results = detail.RootElement.GetProperty("modules").EnumerateArray().ToArray();
-        Assert.Equal(4, results.Length);
-        Assert.Equal(1, results.Single(x => x.GetProperty("ModuleName").GetString() == "Ai").GetProperty("RecordsDeleted").GetInt32());
+        Assert.Equal(10, results.Length);
+        Assert.Equal(1, results.Single(x => x.GetProperty("ModuleName").GetString() == "Translation").GetProperty("RecordsDeleted").GetInt32());
         Assert.Equal(request, (await db.Set<DeletionReceipt>().SingleAsync()).Id);
 
         // A stale worker finishing after the original commit must return the original counts.
