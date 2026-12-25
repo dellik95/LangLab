@@ -1270,15 +1270,21 @@
       "levelScale": "CEFR",
       "instructionLocale": "uk",
       "title": "Іспанська для життя та подорожей (A2 · Іспанія)",
-      "summary": "Повний структурований курс сучасної іспанської мови Іспанії (Castellano) рівня CEFR A2 (12 модулів · 34 сфокусовані уроки): три минулі часи (Pretérito Perfecto, Indefinido, Imperfecto) і мистецтво розповіді, прямі/непрямі/подвійні займенники (se lo), порівняння й найвищий ступінь, Futuro Simple з імовірністю, Condicional Simple, стверджувальний і заперечний Imperativo, por vs para, живі перифрази (acabar de, volver a, llevar + gerundio), безособове se, реальні ситуації в Іспанії (оренда, ринок, лікар, робота, листування), розмовні ідіоми та підготовка до DELE A2.",
+      "summary": "Повний структурований курс сучасної іспанської мови Іспанії (Castellano) рівня CEFR A2 (12 модулів · 37 сфокусованих уроків): три минулі часи (Pretérito Perfecto, Indefinido, Imperfecto) і мистецтво розповіді, прямі/непрямі/подвійні займенники (se lo), порівняння й найвищий ступінь, Futuro Simple з імовірністю, Condicional Simple, стверджувальний, ввічливий і заперечний Imperativo, por vs para, живі перифрази (acabar de, volver a, llevar + gerundio), безособове se, реальні ситуації в Іспанії (оренда, ринок, лікар, робота, подорожі, листування), розмовні ідіоми та підготовка до DELE A2.",
       "coverUrl": "/images/onboarding-arch.jpg",
       "localizations": {
         "en": {
           "title": "Spanish for Everyday Life & Travel (A2 · Spain)",
-          "summary": "A complete, structured European Spanish (Castellano) course aligned with CEFR A2 & PCIC A2 (12 modules · 34 focused lessons): all three past tenses (Pretérito Perfecto, Indefinido, Imperfecto) and storytelling, direct/indirect/double object pronouns (se lo), comparisons & superlatives, Futuro Simple & probability, Condicional Simple, affirmative & negative Imperativo, por vs para, natural verbal periphrases, impersonal se, real-life Spain scenarios (renting, market, doctor, work, emails), conversational idioms & DELE A2 exam prep.",
+          "summary": "A complete, structured European Spanish (Castellano) course aligned with CEFR A2 & PCIC A2 (12 modules · 37 focused lessons): all three past tenses (Pretérito Perfecto, Indefinido, Imperfecto) and storytelling, direct/indirect/double object pronouns (se lo), comparisons & superlatives, Futuro Simple & probability, Condicional Simple, affirmative, formal & negative Imperativo, por vs para, natural verbal periphrases, impersonal se, real-life Spain scenarios (renting, market, doctor, work, travel, emails), conversational idioms & DELE A2 exam prep.",
           "program": "Complete CEFR A2 Program"
         }
       },
+      "archiveSourceKeys": [
+        "spanish-lessons:handbook:a2-02b-indefinido-core-irregulars",
+        "spanish-lessons:handbook:a2-02c-indefinido-spelling-stem-biographies",
+        "spanish-lessons:handbook:a2-08c-imperativo-formal-and-negative",
+        "spanish-lessons:handbook:a2-10d-work-interviews-travel-problems"
+      ],
       "modules": [
         {
           "key": "a2-mod-1",
@@ -1351,11 +1357,11 @@
           "sourceKey": "spanish-lessons:module:a2-mod-2",
           "position": 2,
           "title": "Завершені історії в минулому (Pretérito Indefinido)",
-          "summary": "Правильні форми Indefinido, ядрові неправильні дієслова без тильди (fui, tuve, hice, dije), орфографія -car/-gar/-zar, «дієслова-сандалії» та розповідь біографій і подорожей.",
+          "summary": "Правильні форми Indefinido, неправильні дієслова без тильди за групами (ser/ir, dar/ver, UV, U, I, J), орфографія -car/-gar/-zar, «дієслова-сандалії» та розповідь біографій і подорожей.",
           "localizations": {
             "en": {
               "title": "Completed Past Stories (Pretérito Indefinido)",
-              "summary": "Regular Indefinido forms, core unaccented irregulars (fui, tuve, hice, dije), -car/-gar/-zar spelling, sandal stem-changers, and biographies."
+              "summary": "Regular Indefinido forms, unaccented irregulars by family (ser/ir, dar/ver, UV, U, I, J), -car/-gar/-zar spelling, sandal stem-changers, and biographies."
             }
           },
           "lessons": [
@@ -1377,30 +1383,47 @@
               }
             },
             {
-              "sourceKey": "spanish-lessons:handbook:a2-02b-indefinido-core-irregulars",
-              "slug": "a2-02b-indefinido-core-irregulars",
-              "title": "Головні неправильні дієслова Indefinido (fui, tuve, hice, dije)",
-              "summary": "Спільна парадигма ser/ir (fui/fue) та групи UV/U/I/J без тильди: estuve, tuve, pude, puse, supe, hice, vine, quise, dije, traje, di, vi.",
-              "file": "a2/uk/lesson-02b-indefinido-core-irregulars.json",
+              "sourceKey": "spanish-lessons:handbook:a2-02b-indefinido-ser-ir-uv-u",
+              "slug": "a2-02b-indefinido-ser-ir-uv-u",
+              "title": "Неправильні дієслова Indefinido I: ser/ir, dar/ver і групи UV/U",
+              "summary": "Спільна парадигма ser/ir (fui/fue), короткі dar/ver (di/vi) та основи UV і U без тильди: estuve, tuve, anduve, pude, puse, supe.",
+              "file": "a2/uk/lesson-02b-indefinido-ser-ir-uv-u.json",
               "localizedFiles": {
-                "en": "a2/en/lesson-02b-indefinido-core-irregulars.json"
+                "en": "a2/en/lesson-02b-indefinido-ser-ir-uv-u.json"
               },
               "place": "Mérida, España",
               "localizations": {
                 "en": {
-                  "title": "Core Irregular Verbs in Indefinido (fui, tuve, hice, dije)",
-                  "summary": "Shared ser/ir forms (fui/fue) and unaccented UV/U/I/J stem groups: estuve, tuve, pude, puse, supe, hice, vine, quise, dije, traje, di, vi."
+                  "title": "Irregular Indefinido I: ser/ir, dar/ver & UV/U Stem Groups",
+                  "summary": "Shared ser/ir forms (fui/fue), short dar/ver (di/vi), and unaccented UV/U stems: estuve, tuve, anduve, pude, puse, supe."
                 }
               }
             },
             {
-              "sourceKey": "spanish-lessons:handbook:a2-02c-indefinido-spelling-stem-biographies",
-              "slug": "a2-02c-indefinido-spelling-stem-biographies",
+              "sourceKey": "spanish-lessons:handbook:a2-02c-indefinido-i-j-groups",
+              "slug": "a2-02c-indefinido-i-j-groups",
+              "title": "Неправильні дієслова Indefinido II: групи I та J (hice, vine, dije)",
+              "summary": "Групи I (hice/hizo, vine, quise) і J із закінченням -eron (dije, traje, conduje, traduje) та відтінки значення в Indefinido.",
+              "file": "a2/uk/lesson-02c-indefinido-i-j-groups.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-02c-indefinido-i-j-groups.json"
+              },
+              "place": "Segovia, España",
+              "localizations": {
+                "en": {
+                  "title": "Irregular Indefinido II: I & J Stem Groups (hice, vine, dije)",
+                  "summary": "I-group (hice/hizo, vine, quise), J-group with -eron (dije, traje, conduje, traduje), and Indefinido meaning shifts."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-02d-indefinido-spelling-stem-biographies",
+              "slug": "a2-02d-indefinido-spelling-stem-biographies",
               "title": "Орфографія (-car/-gar/-zar), дієслова-сандалії та біографії",
               "summary": "Зміни в yo (busqué, llegué, empecé), 3-тя особа e→i / o→u / i→y (pidió, durmió, leyó) і розповідь життєвих етапів та біографій.",
-              "file": "a2/uk/lesson-02c-indefinido-spelling-stem-biographies.json",
+              "file": "a2/uk/lesson-02d-indefinido-spelling-stem-biographies.json",
               "localizedFiles": {
-                "en": "a2/en/lesson-02c-indefinido-spelling-stem-biographies.json"
+                "en": "a2/en/lesson-02d-indefinido-spelling-stem-biographies.json"
               },
               "place": "Valladolid, España",
               "localizations": {
@@ -1739,19 +1762,36 @@
               }
             },
             {
-              "sourceKey": "spanish-lessons:handbook:a2-08c-imperativo-formal-and-negative",
-              "slug": "a2-08c-imperativo-formal-and-negative",
-              "title": "Формальний (usted/ustedes) та заперечний імператив (¡No hables!)",
-              "summary": "Правило обміну голосними для usted/ustedes і всіх заперечних команд (¡No hables!, ¡No comas!, ¡No salgáis!) та займенники ПЕРЕД дієсловом.",
-              "file": "a2/uk/lesson-08c-imperativo-formal-and-negative.json",
+              "sourceKey": "spanish-lessons:handbook:a2-08c-imperativo-formal-usted",
+              "slug": "a2-08c-imperativo-formal-usted",
+              "title": "Ввічливий імператив (usted / ustedes) і займенники в кінці",
+              "summary": "Правило обміну голосними від основи yo, 5 неправильних дієслів (vaya, sea, sepa, dé, esté) та ввічливі формули з займенниками (dígame, siéntese, páselo).",
+              "file": "a2/uk/lesson-08c-imperativo-formal-usted.json",
               "localizedFiles": {
-                "en": "a2/en/lesson-08c-imperativo-formal-and-negative.json"
+                "en": "a2/en/lesson-08c-imperativo-formal-usted.json"
               },
               "place": "Burgos, España",
               "localizations": {
                 "en": {
-                  "title": "Formal (usted/ustedes) & Negative Imperatives (¡No hables!)",
-                  "summary": "The vowel-swap rule for usted/ustedes and all negative commands (¡No hables!, ¡No comas!, ¡No salgáis!) with pronouns placed BEFORE the verb."
+                  "title": "Formal Imperative (usted / ustedes) & Attached Pronouns",
+                  "summary": "Vowel-swap rule from the yo stem, 5 irregulars (vaya, sea, sepa, dé, esté), and polite service commands with attached pronouns (dígame, siéntese, páselo)."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-08d-imperativo-negativo-rules",
+              "slug": "a2-08d-imperativo-negativo-rules",
+              "title": "Заперечний імператив (¡No hables! / ¡No comas!) та правила",
+              "summary": "Заперечні команди в усіх особах (tú, vosotros, usted, ustedes), орфографія -car/-gar/-zar і займенники ПЕРЕД дієсловом (No me lo digas, No te preocupes).",
+              "file": "a2/uk/lesson-08d-imperativo-negativo-rules.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-08d-imperativo-negativo-rules.json"
+              },
+              "place": "Zaragoza, España",
+              "localizations": {
+                "en": {
+                  "title": "Negative Imperative (¡No hables! / ¡No comas!) & Rules",
+                  "summary": "Negative commands across all persons (tú, vosotros, usted, ustedes), -car/-gar/-zar spelling, and pronouns placed BEFORE the verb (No me lo digas, No te preocupes)."
                 }
               }
             }
@@ -1828,11 +1868,11 @@
           "sourceKey": "spanish-lessons:module:a2-mod-10",
           "position": 10,
           "title": "Життя в Іспанії на рівні A2: житло, ринок, лікар і робота",
-          "summary": "Чотири практичні сфери щоденного життя в Іспанії: оренда квартири й поломки, ринок і кухня, прийом у лікаря в centro de salud, співбесіда та вирішення проблем у дорозі.",
+          "summary": "П’ять практичних сфер щоденного життя в Іспанії: оренда квартири й поломки, ринок і кухня, прийом у лікаря в centro de salud, співбесіда й кар’єра та форс-мажори в дорозі.",
           "localizations": {
             "en": {
               "title": "Real-Life Spain at A2: Housing, Market, Doctor & Work",
-              "summary": "Four essential everyday spheres in Spain: flat rentals & repairs, traditional markets & cooking, visiting a Spanish doctor, and job interviews & travel mishaps."
+              "summary": "Five essential everyday spheres in Spain: flat rentals & repairs, traditional markets & cooking, visiting a Spanish doctor, job interviews & careers, and travel mishaps."
             }
           },
           "lessons": [
@@ -1888,19 +1928,36 @@
               }
             },
             {
-              "sourceKey": "spanish-lessons:handbook:a2-10d-work-interviews-travel-problems",
-              "slug": "a2-10d-work-interviews-travel-problems",
-              "title": "Робота, співбесіда та вирішення непередбачених проблем у дорозі",
-              "summary": "Розмова про досвід роботи й умови праці (currículum, jornada, teletrabajo) та впевнене оформлення скарг і повернень у подорожі.",
-              "file": "a2/uk/lesson-10d-work-interviews-travel-problems.json",
+              "sourceKey": "spanish-lessons:handbook:a2-10d-work-interviews-career",
+              "slug": "a2-10d-work-interviews-career",
+              "title": "Робота, резюме та співбесіда в Іспанії",
+              "summary": "Словник кар’єри (currículum, entrevista, experiencia laboral, jornada, teletrabajo, sueldo) та розмова про професійний досвід.",
+              "file": "a2/uk/lesson-10d-work-interviews-career.json",
               "localizedFiles": {
-                "en": "a2/en/lesson-10d-work-interviews-travel-problems.json"
+                "en": "a2/en/lesson-10d-work-interviews-career.json"
               },
               "place": "Barcelona, España",
               "localizations": {
                 "en": {
-                  "title": "Work, Job Interviews & Solving Unexpected Travel Problems",
-                  "summary": "Talking about work experience and conditions (currículum, jornada, teletrabajo) plus handling flight delays, lost luggage, and refunds."
+                  "title": "Work, CV & Job Interviews in Spain",
+                  "summary": "Career vocabulary (currículum, entrevista, experiencia laboral, jornada, teletrabajo, sueldo) and discussing work experience."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:a2-10e-travel-mishaps-complaints",
+              "slug": "a2-10e-travel-mishaps-complaints",
+              "title": "Проблеми в подорожі: затримки, багаж і скарги",
+              "summary": "Як вирішити форс-мажор у дорозі: vuelo cancelado, equipaje perdido, hoja de reclamaciones, reembolso та cambiar la reserva.",
+              "file": "a2/uk/lesson-10e-travel-mishaps-complaints.json",
+              "localizedFiles": {
+                "en": "a2/en/lesson-10e-travel-mishaps-complaints.json"
+              },
+              "place": "Málaga, España",
+              "localizations": {
+                "en": {
+                  "title": "Travel Mishaps: Delays, Lost Luggage & Complaints",
+                  "summary": "Handling travel emergencies calmly: vuelo cancelado, equipaje perdido, hoja de reclamaciones, reembolso, and cambiar la reserva."
                 }
               }
             }
@@ -2033,6 +2090,1426 @@
                 "en": {
                   "title": "DELE A2 Practice Lab: Reading, Email, Storytelling & Photo Description",
                   "summary": "Overview of all 4 official DELE A2 exam sections, photo-description phrases (En primer plano / Al fondo), and 3 integrated capstone missions."
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourceKey": "spanish-lessons:course:spanish-travel-a1",
+      "slug": "spanish-travel-a1",
+      "levelCode": "A1",
+      "program": "Тематичний курс: Подорожі",
+      "levelScale": "CEFR",
+      "instructionLocale": "uk",
+      "title": "Іспанська для подорожей (A1 · Іспанія)",
+      "summary": "Практичний тематичний курс іспанської рівня A1 для впевнених поїздок Іспанією (4 модулі · 12 сфокусованих уроків): аеропорт і багаж, оренда авто, готель та Airbnb, потяги AVE й маршрути старим містом, музеї та пляж, сувеніри, SIM-картка, аптека й номер 112.",
+      "coverUrl": "/images/hero-spain.jpg",
+      "localizations": {
+        "en": {
+          "title": "Spanish for Travel & Survival (A1 · Spain)",
+          "summary": "A practical thematic CEFR A1 course for confident travel across Spain (4 modules · 12 focused lessons): airport & luggage, car rental, hotel & Airbnb stays, AVE trains & old-town directions, museums & beaches, souvenirs, SIM/Wi-Fi, pharmacy & emergency 112.",
+          "program": "Thematic Course: Travel"
+        }
+      },
+      "modules": [
+        {
+          "key": "travel-a1-mod-1",
+          "sourceKey": "spanish-lessons:module:travel-a1-mod-1",
+          "position": 1,
+          "title": "Аеропорт, переліт і трансфер",
+          "summary": "Реєстрація, посадковий талон, паспортний контроль, багаж, таксі й оренда авто в Іспанії.",
+          "localizations": {
+            "en": {
+              "title": "Airport, Flights & Transfers",
+              "summary": "Check-in, boarding passes, passport control, baggage claim, taxis, and car rentals in Spain."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:travel-a1-01-airport-checkin-boarding",
+              "slug": "travel-a1-01-airport-checkin-boarding",
+              "title": "Аеропорт, реєстрація та паспортний контроль",
+              "summary": "Посадковий талон (tarjeta de embarque), вихід на посадку, ручна поклажа й базові фрази в аеропорту.",
+              "file": "travel-a1/uk/lesson-01-airport-checkin-boarding.json",
+              "localizedFiles": {
+                "en": "travel-a1/en/lesson-01-airport-checkin-boarding.json"
+              },
+              "place": "Madrid, España",
+              "localizations": {
+                "en": {
+                  "title": "Airport Check-In, Boarding & Passport Control",
+                  "summary": "Boarding passes (tarjeta de embarque), boarding gates, carry-on luggage, and essential airport Spanish."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:travel-a1-02-baggage-customs-taxi",
+              "slug": "travel-a1-02-baggage-customs-taxi",
+              "title": "Отримання багажу, митниця й таксі в місто",
+              "summary": "Пошук стрічки багажу (recogida de equipajes), митниця, трансфер та поїздка на таксі до центру.",
+              "file": "travel-a1/uk/lesson-02-baggage-customs-taxi.json",
+              "localizedFiles": {
+                "en": "travel-a1/en/lesson-02-baggage-customs-taxi.json"
+              },
+              "place": "Barcelona, España",
+              "localizations": {
+                "en": {
+                  "title": "Baggage Claim, Customs & Taxi to the City",
+                  "summary": "Finding baggage claim (recogida de equipajes), customs, airport transfers, and taking a taxi downtown."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:travel-a1-03-car-rental-roads",
+              "slug": "travel-a1-03-car-rental-roads",
+              "title": "Оренда авто та навігація на дорогах Іспанії",
+              "summary": "Оренда машини, страховка, заправка (gasolinera), платні дороги (peaje) і паркування.",
+              "file": "travel-a1/uk/lesson-03-car-rental-roads.json",
+              "localizedFiles": {
+                "en": "travel-a1/en/lesson-03-car-rental-roads.json"
+              },
+              "place": "Málaga, España",
+              "localizations": {
+                "en": {
+                  "title": "Car Rental & Driving on Spanish Roads",
+                  "summary": "Renting a car, insurance, petrol stations (gasolinera), toll highways (peaje), and parking."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "travel-a1-mod-2",
+          "sourceKey": "spanish-lessons:module:travel-a1-mod-2",
+          "position": 2,
+          "title": "Житло, готель та апартаменти",
+          "summary": "Бронювання й заселення в готель, апартаменти Airbnb, вирішення побутових питань і виїзд.",
+          "localizations": {
+            "en": {
+              "title": "Hotels & Holiday Apartments",
+              "summary": "Hotel reservations and check-in, Airbnb stays, handling room issues, and smooth check-out."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:travel-a1-04-hotel-booking-checkin",
+              "slug": "travel-a1-04-hotel-booking-checkin",
+              "title": "Бронювання й заселення в готель",
+              "summary": "Формула tengo una reserva, типи номерів, сніданок, ключ-картка й уточнення на рецепції.",
+              "file": "travel-a1/uk/lesson-04-hotel-booking-checkin.json",
+              "localizedFiles": {
+                "en": "travel-a1/en/lesson-04-hotel-booking-checkin.json"
+              },
+              "place": "Sevilla, España",
+              "localizations": {
+                "en": {
+                  "title": "Hotel Reservations & Check-In",
+                  "summary": "Using tengo una reserva, room types, breakfast hours, keycards, and reception questions."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:travel-a1-05-airbnb-apartment-stay",
+              "slug": "travel-a1-05-airbnb-apartment-stay",
+              "title": "В апартаментах Airbnb: ключі, Wi-Fi та прохання",
+              "summary": "Отримання ключів, пароль від Wi-Fi, правила дому та ввічливі запитання господареві.",
+              "file": "travel-a1/uk/lesson-05-airbnb-apartment-stay.json",
+              "localizedFiles": {
+                "en": "travel-a1/en/lesson-05-airbnb-apartment-stay.json"
+              },
+              "place": "Valencia, España",
+              "localizations": {
+                "en": {
+                  "title": "Airbnb & Holiday Apartments: Keys, Wi-Fi & Requests",
+                  "summary": "Collecting keys, Wi-Fi passwords, house rules, and polite questions for your host."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:travel-a1-06-room-problems-checkout",
+              "slug": "travel-a1-06-room-problems-checkout",
+              "title": "Побутові проблеми в номері та виїзд",
+              "summary": "Повідомлення про несправності (No funciona…, Falta…), пізній виїзд і оплата рахунку.",
+              "file": "travel-a1/uk/lesson-06-room-problems-checkout.json",
+              "localizedFiles": {
+                "en": "travel-a1/en/lesson-06-room-problems-checkout.json"
+              },
+              "place": "Alicante, España",
+              "localizations": {
+                "en": {
+                  "title": "Room Issues & Hotel Check-Out",
+                  "summary": "Reporting room issues politely (No funciona…, Falta…), late check-out, and settling the bill."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "travel-a1-mod-3",
+          "sourceKey": "spanish-lessons:module:travel-a1-mod-3",
+          "position": 3,
+          "title": "Місто, потяги й екскурсії",
+          "summary": "Швидкісні потяги AVE, орієнтування в історичних центрах, музеї, пляж і купівля квитків.",
+          "localizations": {
+            "en": {
+              "title": "Trains, City Navigation & Sightseeing",
+              "summary": "AVE high-speed trains, navigating historic centers, museums, beaches, and buying tickets."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:travel-a1-07-ave-trains-transfers",
+              "slug": "travel-a1-07-ave-trains-transfers",
+              "title": "Потяги AVE, вокзал і пересадки",
+              "summary": "Квитки (billete de ida y vuelta), платформа (andén), відправлення/прибуття та пересадки в метро.",
+              "file": "travel-a1/uk/lesson-07-ave-trains-transfers.json",
+              "localizedFiles": {
+                "en": "travel-a1/en/lesson-07-ave-trains-transfers.json"
+              },
+              "place": "Toledo, España",
+              "localizations": {
+                "en": {
+                  "title": "AVE Trains, Stations & Transfers",
+                  "summary": "Buying train tickets (billete de ida y vuelta), platforms (andén), schedules, and metro transfers."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:travel-a1-08-old-town-directions",
+              "slug": "travel-a1-08-old-town-directions",
+              "title": "Як запитати дорогу й орієнтуватися в старому місті",
+              "summary": "Напрямки (todo recto, a la derecha/izquierda), базовий імператив (sigue/siga) і міські орієнтири.",
+              "file": "travel-a1/uk/lesson-08-old-town-directions.json",
+              "localizedFiles": {
+                "en": "travel-a1/en/lesson-08-old-town-directions.json"
+              },
+              "place": "Granada, España",
+              "localizations": {
+                "en": {
+                  "title": "Asking Directions & Navigating the Old Town",
+                  "summary": "Directions (todo recto, a la derecha/izquierda), basic route imperatives (sigue/siga), and landmarks."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:travel-a1-09-museums-beaches-tickets",
+              "slug": "travel-a1-09-museums-beaches-tickets",
+              "title": "Музеї, екскурсії, пляж і квитки",
+              "summary": "Купівля вхідних квитків (entrada, audioguía), графік роботи, знижки та відпочинок на пляжі.",
+              "file": "travel-a1/uk/lesson-09-museums-beaches-tickets.json",
+              "localizedFiles": {
+                "en": "travel-a1/en/lesson-09-museums-beaches-tickets.json"
+              },
+              "place": "Palma de Mallorca, España",
+              "localizations": {
+                "en": {
+                  "title": "Museums, Tours, Beaches & Tickets",
+                  "summary": "Buying attraction tickets (entrada, audioguía), opening hours, discounts, and beach essentials."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "travel-a1-mod-4",
+          "sourceKey": "spanish-lessons:module:travel-a1-mod-4",
+          "position": 4,
+          "title": "Покупки, зв’язок і безпека мандрівника",
+          "summary": "Сувеніри й Tax Free, фото й SIM-картка, аптека, загублені речі та екстрений номер 112.",
+          "localizations": {
+            "en": {
+              "title": "Shopping, Connectivity & Travel Safety",
+              "summary": "Souvenirs & Tax Free, photos & prepaid SIMs, pharmacies, lost items, and emergency 112."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:travel-a1-10-souvenirs-shops-taxfree",
+              "slug": "travel-a1-10-souvenirs-shops-taxfree",
+              "title": "Сувеніри, місцеві крамниці й повернення Tax Free",
+              "summary": "Іспанські подарунки й кераміка, ціни (¿Cuánto cuesta/cuestan?), оплата й оформлення чека Tax Free.",
+              "file": "travel-a1/uk/lesson-10-souvenirs-shops-taxfree.json",
+              "localizedFiles": {
+                "en": "travel-a1/en/lesson-10-souvenirs-shops-taxfree.json"
+              },
+              "place": "Córdoba, España",
+              "localizations": {
+                "en": {
+                  "title": "Souvenirs, Local Shops & Tax Free",
+                  "summary": "Spanish gifts and crafts, asking prices (¿Cuánto cuesta/cuestan?), payment, and Tax Free receipts."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:travel-a1-11-photos-sim-wifi-chat",
+              "slug": "travel-a1-11-photos-sim-wifi-chat",
+              "title": "Прохання сфотографувати, SIM-картка й Wi-Fi",
+              "summary": "Ввічливі прохання (¿Nos puede hacer una foto?), купівля передоплаченої SIM-картки й поради місцевих.",
+              "file": "travel-a1/uk/lesson-11-photos-sim-wifi-chat.json",
+              "localizedFiles": {
+                "en": "travel-a1/en/lesson-11-photos-sim-wifi-chat.json"
+              },
+              "place": "San Sebastián, España",
+              "localizations": {
+                "en": {
+                  "title": "Asking for Photos, Prepaid SIM & Local Tips",
+                  "summary": "Polite photo requests (¿Nos puede hacer una foto?), buying a Spanish SIM card, and local recommendations."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:travel-a1-12-pharmacy-lost-items-112",
+              "slug": "travel-a1-12-pharmacy-lost-items-112",
+              "title": "Аптека, загублені речі та екстрені ситуації (112)",
+              "summary": "Дорожня аптечка, звернення до аптеки, загублений паспорт у поліції (comisaría) і виклик 112.",
+              "file": "travel-a1/uk/lesson-12-pharmacy-lost-items-112.json",
+              "localizedFiles": {
+                "en": "travel-a1/en/lesson-12-pharmacy-lost-items-112.json"
+              },
+              "place": "Cádiz, España",
+              "localizations": {
+                "en": {
+                  "title": "Pharmacy, Lost Items & Emergencies (112)",
+                  "summary": "Travel pharmacy essentials, reporting lost items at the police station (comisaría), and calling 112."
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourceKey": "spanish-lessons:course:spanish-gastronomy-a2",
+      "slug": "spanish-gastronomy-a2",
+      "levelCode": "A2",
+      "program": "Тематичний курс: Гастрономія",
+      "levelScale": "CEFR",
+      "instructionLocale": "uk",
+      "title": "У ресторані, тапас-барі та на кухні (A2 · Іспанія)",
+      "summary": "Смачний тематичний курс іспанської рівня A2 про гастрономію Іспанії (4 модулі · 12 уроків): іспанська кавова культура й сніданки, тапас-бари та пінчос, вино й тости, бронювання столика, алергії та дієти, ринок, рецепти tortilla/gazpacho й регіональні страви.",
+      "coverUrl": "/images/lessons/a1-tapas-bar.webp",
+      "localizations": {
+        "en": {
+          "title": "Spanish for Restaurants, Tapas & Gastronomy (A2 · Spain)",
+          "summary": "A flavorful thematic CEFR A2 course dedicated to Spanish food culture (4 modules · 12 lessons): coffee rituals & breakfasts, tapas bars & Basque pintxos, wine & toasts, table bookings, allergies & diets, local markets, cooking tortilla/gazpacho & regional specialties.",
+          "program": "Thematic Course: Gastronomy"
+        }
+      },
+      "modules": [
+        {
+          "key": "gastro-a2-mod-1",
+          "sourceKey": "spanish-lessons:module:gastro-a2-mod-1",
+          "position": 1,
+          "title": "Кав’ярні, сніданки та десерти Іспанії",
+          "summary": "Усі види іспанської кави, традиційні сніданки в барі й післяобідня merienda з десертами.",
+          "localizations": {
+            "en": {
+              "title": "Cafés, Spanish Breakfasts & Desserts",
+              "summary": "Ordering Spanish coffee like a local, traditional breakfasts, and afternoon merienda treats."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:gastro-a2-01-spanish-coffee-culture",
+              "slug": "gastro-a2-01-spanish-coffee-culture",
+              "title": "Кава по-іспанськи: solo, cortado, con leche",
+              "summary": "Словник іспанської кав’ярні, замовлення біля стійки (¿Me pones…?) та кава із собою або на місці.",
+              "file": "gastronomy-a2/uk/lesson-01-spanish-coffee-culture.json",
+              "localizedFiles": {
+                "en": "gastronomy-a2/en/lesson-01-spanish-coffee-culture.json"
+              },
+              "place": "Madrid, España",
+              "localizations": {
+                "en": {
+                  "title": "Spanish Coffee Culture: solo, cortado & con leche",
+                  "summary": "Spanish café vocabulary, counter ordering (¿Me pones…?), and dine-in vs. takeaway coffee."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:gastro-a2-02-breakfast-bakery-churros",
+              "slug": "gastro-a2-02-breakfast-bakery-churros",
+              "title": "Сніданки й пекарня: tostadas, churros, bocadillos",
+              "summary": "Класичний сніданок в Іспанії, дієслова pedir/poner/traer і ввічливе замовлення через quería.",
+              "file": "gastronomy-a2/uk/lesson-02-breakfast-bakery-churros.json",
+              "localizedFiles": {
+                "en": "gastronomy-a2/en/lesson-02-breakfast-bakery-churros.json"
+              },
+              "place": "Sevilla, España",
+              "localizations": {
+                "en": {
+                  "title": "Breakfast & Bakery: tostadas, churros & bocadillos",
+                  "summary": "Classic Spanish breakfasts, verbs pedir/poner/traer, and polite ordering with quería."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:gastro-a2-03-merienda-desserts-icecream",
+              "slug": "gastro-a2-03-merienda-desserts-icecream",
+              "title": "Вечірня merienda, морозиво та іспанські десерти",
+              "summary": "Орчата, морозиво (tarrina/cucurucho), flan, tarta de queso та абсолютний найвищий ступінь (-ísimo).",
+              "file": "gastronomy-a2/uk/lesson-03-merienda-desserts-icecream.json",
+              "localizedFiles": {
+                "en": "gastronomy-a2/en/lesson-03-merienda-desserts-icecream.json"
+              },
+              "place": "Valencia, España",
+              "localizations": {
+                "en": {
+                  "title": "Afternoon Merienda, Ice Cream & Spanish Desserts",
+                  "summary": "Horchata, ice cream parlors (tarrina/cucurucho), flan, tarta de queso, and -ísimo superlatives."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "gastro-a2-mod-2",
+          "sourceKey": "spanish-lessons:module:gastro-a2-mod-2",
+          "position": 2,
+          "title": "Тапас-бар, пінчос і напої Іспанії",
+          "summary": "Етикет тапас-бару, баскські пінчос і морепродукти, вино, сидр, сангрія та іспанські тости.",
+          "localizations": {
+            "en": {
+              "title": "Tapas Bars, Pintxos & Spanish Drinks",
+              "summary": "Tapas bar etiquette, Basque pintxos and seafood, wine, cider, sangría, and Spanish toasts."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:gastro-a2-04-tapas-bar-etiquette",
+              "slug": "gastro-a2-04-tapas-bar-etiquette",
+              "title": "Етикет тапас-бару: tapas, medias і raciones",
+              "summary": "Як замовляти біля стійки чи на терасі, страви para compartir і займенники lo/la/los/las.",
+              "file": "gastronomy-a2/uk/lesson-04-tapas-bar-etiquette.json",
+              "localizedFiles": {
+                "en": "gastronomy-a2/en/lesson-04-tapas-bar-etiquette.json"
+              },
+              "place": "Granada, España",
+              "localizations": {
+                "en": {
+                  "title": "Tapas Bar Etiquette: tapas, medias & raciones",
+                  "summary": "Ordering at the bar vs. terrace, sharing plates (para compartir), and direct object pronouns."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:gastro-a2-05-basque-pintxos-seafood",
+              "slug": "gastro-a2-05-basque-pintxos-seafood",
+              "title": "Пінчос Країни Басків і морепродукти",
+              "summary": "Культура пінчос, морепродукти (calamares, pulpo, gambas) і запитання про спосіб приготування.",
+              "file": "gastronomy-a2/uk/lesson-05-basque-pintxos-seafood.json",
+              "localizedFiles": {
+                "en": "gastronomy-a2/en/lesson-05-basque-pintxos-seafood.json"
+              },
+              "place": "San Sebastián, España",
+              "localizations": {
+                "en": {
+                  "title": "Basque Pintxos & Spanish Seafood",
+                  "summary": "Pintxos bar culture, seafood favorites (calamares, pulpo, gambas), and asking how dishes are cooked."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:gastro-a2-06-wine-cider-sangria-toasts",
+              "slug": "gastro-a2-06-wine-cider-sangria-toasts",
+              "title": "Вино, сидр, сангрія і тости по-іспанськи",
+              "summary": "Замовлення caña, tinto de verano, вина Ла-Ріохи, сидру й висловлення вподобань через apetecer.",
+              "file": "gastronomy-a2/uk/lesson-06-wine-cider-sangria-toasts.json",
+              "localizedFiles": {
+                "en": "gastronomy-a2/en/lesson-06-wine-cider-sangria-toasts.json"
+              },
+              "place": "Logroño, España",
+              "localizations": {
+                "en": {
+                  "title": "Wine, Cider, Sangría & Spanish Toasts",
+                  "summary": "Ordering caña, tinto de verano, Rioja wine, cider, toasts (¡Salud!), and preferences with apetecer."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "gastro-a2-mod-3",
+          "sourceKey": "spanish-lessons:module:gastro-a2-mod-3",
+          "position": 3,
+          "title": "Ресторан, бронювання та дієтичні потреби",
+          "summary": "Бронювання столика й Menú del día, алергії й вегетаріанство, зауваження щодо страви й рахунок.",
+          "localizations": {
+            "en": {
+              "title": "Restaurants, Bookings & Dietary Needs",
+              "summary": "Table reservations & Menú del día, allergies and vegetarian diets, dish issues, and paying the bill."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:gastro-a2-07-booking-table-menu-del-dia",
+              "slug": "gastro-a2-07-booking-table-menu-del-dia",
+              "title": "Бронювання столика й обід Menú del día",
+              "summary": "Телефонне бронювання, структура іспанського обіду з двох страв і десерту та поради офіціанта.",
+              "file": "gastronomy-a2/uk/lesson-07-booking-table-menu-del-dia.json",
+              "localizedFiles": {
+                "en": "gastronomy-a2/en/lesson-07-booking-table-menu-del-dia.json"
+              },
+              "place": "Barcelona, España",
+              "localizations": {
+                "en": {
+                  "title": "Booking a Table & Ordering Menú del Día",
+                  "summary": "Phone reservations, the two-course + dessert Menú del día structure, and waiter recommendations."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:gastro-a2-08-allergies-vegetarian-diets",
+              "slug": "gastro-a2-08-allergies-vegetarian-diets",
+              "title": "Алергії, вегетаріанство та уточнення інгредієнтів",
+              "summary": "Як повідомити про алергії й непереносимість (sin gluten, lactosa), запитати склад і попросити заміну.",
+              "file": "gastronomy-a2/uk/lesson-08-allergies-vegetarian-diets.json",
+              "localizedFiles": {
+                "en": "gastronomy-a2/en/lesson-08-allergies-vegetarian-diets.json"
+              },
+              "place": "Bilbao, España",
+              "localizations": {
+                "en": {
+                  "title": "Allergies, Vegetarian Diets & Ingredients",
+                  "summary": "Stating allergies and intolerances (sin gluten, lactosa), checking ingredients, and requesting swaps."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:gastro-a2-09-dish-problems-paying-bill",
+              "slug": "gastro-a2-09-dish-problems-paying-bill",
+              "title": "Ввічливі зауваження щодо страви й оплата рахунку",
+              "summary": "Контраст ser/estar із їжею (está frío/salado), розділення рахунку (por separado) і чайові в Іспанії.",
+              "file": "gastronomy-a2/uk/lesson-09-dish-problems-paying-bill.json",
+              "localizedFiles": {
+                "en": "gastronomy-a2/en/lesson-09-dish-problems-paying-bill.json"
+              },
+              "place": "Málaga, España",
+              "localizations": {
+                "en": {
+                  "title": "Handling Dish Issues & Paying the Bill",
+                  "summary": "Food states with estar (frío/salado), splitting the bill (por separado), and Spanish tipping etiquette."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "gastro-a2-mod-4",
+          "sourceKey": "spanish-lessons:module:gastro-a2-mod-4",
+          "position": 4,
+          "title": "Ринок і легендарні рецепти Іспанії",
+          "summary": "Делікатеси на місцевому ринку, приготування tortilla й gazpacho з Imperativo та регіональна кухня.",
+          "localizations": {
+            "en": {
+              "title": "Markets & Iconic Spanish Recipes",
+              "summary": "Gourmet market shopping, cooking tortilla and gazpacho with Imperativo, and regional cuisine."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:gastro-a2-10-local-market-cheese-jamon",
+              "slug": "gastro-a2-10-local-market-cheese-jamon",
+              "title": "На ринку: сири, хамон, оливки й сезонні продукти",
+              "summary": "Покупки на mercado municipal (queso manchego, jamón ibérico), вага й черга (¿Quién da la vez?).",
+              "file": "gastronomy-a2/uk/lesson-10-local-market-cheese-jamon.json",
+              "localizedFiles": {
+                "en": "gastronomy-a2/en/lesson-10-local-market-cheese-jamon.json"
+              },
+              "place": "Córdoba, España",
+              "localizations": {
+                "en": {
+                  "title": "At the Market: Cheese, Jamón, Olives & Produce",
+                  "summary": "Shopping at a mercado municipal (queso manchego, jamón ibérico), weights, and queue etiquette."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:gastro-a2-11-cooking-tortilla-gazpacho",
+              "slug": "gastro-a2-11-cooking-tortilla-gazpacho",
+              "title": "Готуємо tortilla de patatas і gazpacho (Imperativo)",
+              "summary": "Кулінарні дієслова й стверджувальний імператив із займенниками (pela, córtalas, fríelas, añádele).",
+              "file": "gastronomy-a2/uk/lesson-11-cooking-tortilla-gazpacho.json",
+              "localizedFiles": {
+                "en": "gastronomy-a2/en/lesson-11-cooking-tortilla-gazpacho.json"
+              },
+              "place": "Cádiz, España",
+              "localizations": {
+                "en": {
+                  "title": "Cooking Tortilla de Patatas & Gazpacho (Imperativo)",
+                  "summary": "Cooking verbs and affirmative imperatives with attached pronouns (pela, córtalas, fríelas, añádele)."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:gastro-a2-12-regional-dishes-reviews",
+              "slug": "gastro-a2-12-regional-dishes-reviews",
+              "title": "Гастрономічна карта Іспанії та відгук про ресторан",
+              "summary": "Паелья, фабада, пульпо, косідо й розповідь про враження від вечері в Indefinido та Imperfecto.",
+              "file": "gastronomy-a2/uk/lesson-12-regional-dishes-reviews.json",
+              "localizedFiles": {
+                "en": "gastronomy-a2/en/lesson-12-regional-dishes-reviews.json"
+              },
+              "place": "Oviedo, España",
+              "localizations": {
+                "en": {
+                  "title": "Regional Dishes of Spain & Restaurant Reviews",
+                  "summary": "Paella, fabada, pulpo, cocido, and narrating a dining experience in Indefinido and Imperfecto."
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourceKey": "spanish-lessons:course:spanish-study-a2",
+      "slug": "spanish-study-a2",
+      "levelCode": "A2",
+      "program": "Тематичний курс: Навчання",
+      "levelScale": "CEFR",
+      "instructionLocale": "uk",
+      "title": "Навчання, університет та студентське життя (A2 · Іспанія)",
+      "summary": "Тематичний курс іспанської рівня A2 для студентів, програм Erasmus і мовних шкіл (4 модулі · 12 уроків): вступ і секретаріат, бібліотека, запитання на лекціях, конспекти й tutoría, командні проєкти, презентації, іспити, спільне житло й листи викладачам.",
+      "coverUrl": "/images/lessons/a1-classroom-world.webp",
+      "localizations": {
+        "en": {
+          "title": "Spanish for Study, University & Student Life (A2 · Spain)",
+          "summary": "A thematic CEFR A2 course for university students, Erasmus participants, and language learners in Spain (4 modules · 12 lessons): enrollment & admin, campus library, classroom clarifying, notes & tutoría, group projects, presentations, exams, shared flats & formal academic emails.",
+          "program": "Thematic Course: Study"
+        }
+      },
+      "modules": [
+        {
+          "key": "study-a2-mod-1",
+          "sourceKey": "spanish-lessons:module:study-a2-mod-1",
+          "position": 1,
+          "title": "Вступ, документи та кампус",
+          "summary": "Запис на курс, факультет і розклад, стипендії Erasmus, секретаріат та університетська бібліотека.",
+          "localizations": {
+            "en": {
+              "title": "Enrollment, Scholarships & Campus",
+              "summary": "Course registration, faculties and schedules, Erasmus scholarships, admin offices, and the campus library."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:study-a2-01-enrollment-faculty-schedule",
+              "slug": "study-a2-01-enrollment-faculty-schedule",
+              "title": "Запис на курс, факультет і розклад",
+              "summary": "Університетський словник (matrícula, grado, asignatura, créditos, optativas) і вибір предметів.",
+              "file": "study-a2/uk/lesson-01-enrollment-faculty-schedule.json",
+              "localizedFiles": {
+                "en": "study-a2/en/lesson-01-enrollment-faculty-schedule.json"
+              },
+              "place": "Salamanca, España",
+              "localizations": {
+                "en": {
+                  "title": "Enrollment, Faculty & Class Schedule",
+                  "summary": "University vocabulary (matrícula, grado, asignatura, créditos, optativas) and planning your schedule."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:study-a2-02-scholarships-erasmus-admin",
+              "slug": "study-a2-02-scholarships-erasmus-admin",
+              "title": "Стипендії, Erasmus і спілкування із секретаріатом",
+              "summary": "Подача документів (beca, certificado, plazo, solicitud) і ввічливі звернення на usted.",
+              "file": "study-a2/uk/lesson-02-scholarships-erasmus-admin.json",
+              "localizedFiles": {
+                "en": "study-a2/en/lesson-02-scholarships-erasmus-admin.json"
+              },
+              "place": "Alcalá de Henares, España",
+              "localizations": {
+                "en": {
+                  "title": "Scholarships, Erasmus & Admin Office",
+                  "summary": "Submitting paperwork (beca, certificado, plazo, solicitud) and polite usted requests."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:study-a2-03-campus-library-student-card",
+              "slug": "study-a2-03-campus-library-student-card",
+              "title": "Кампус, бібліотека та студентський квиток",
+              "summary": "Оформлення carné universitario, абонемент у бібліотеці (tomar prestado, devolver) і por vs para.",
+              "file": "study-a2/uk/lesson-03-campus-library-student-card.json",
+              "localizedFiles": {
+                "en": "study-a2/en/lesson-03-campus-library-student-card.json"
+              },
+              "place": "Valladolid, España",
+              "localizations": {
+                "en": {
+                  "title": "Campus, Library & Student Card",
+                  "summary": "Getting a carné universitario, borrowing/returning library books, and por vs. para in study routines."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "study-a2-mod-2",
+          "sourceKey": "spanish-lessons:module:study-a2-mod-2",
+          "position": 2,
+          "title": "На заняттях і лекціях",
+          "summary": "Запитання й уточнення в аудиторії, конспектування та онлайн-навчання, консультація в tutoría.",
+          "localizations": {
+            "en": {
+              "title": "In Class, Lectures & Office Hours",
+              "summary": "Asking for clarification in lectures, taking notes & online portals, and visiting professors in tutoría."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:study-a2-04-classroom-questions-clarifying",
+              "slug": "study-a2-04-classroom-questions-clarifying",
+              "title": "Комунікація в аудиторії: запитання й уточнення",
+              "summary": "Як попросити повторити або пояснити приклад (¿Podría repetir…?, No me queda claro) через Condicional.",
+              "file": "study-a2/uk/lesson-04-classroom-questions-clarifying.json",
+              "localizedFiles": {
+                "en": "study-a2/en/lesson-04-classroom-questions-clarifying.json"
+              },
+              "place": "Granada, España",
+              "localizations": {
+                "en": {
+                  "title": "Classroom Questions & Asking for Clarification",
+                  "summary": "Asking to repeat or clarify with examples (¿Podría repetir…?, No me queda claro) using Condicional."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:study-a2-05-notes-textbooks-online-learning",
+              "slug": "study-a2-05-notes-textbooks-online-learning",
+              "title": "Конспектування, підручники та онлайн-платформи",
+              "summary": "Словник навчання (tomar apuntes, subrayar, campus virtual, subir/descargar) і прямий додаток.",
+              "file": "study-a2/uk/lesson-05-notes-textbooks-online-learning.json",
+              "localizedFiles": {
+                "en": "study-a2/en/lesson-05-notes-textbooks-online-learning.json"
+              },
+              "place": "Madrid, España",
+              "localizations": {
+                "en": {
+                  "title": "Taking Notes, Textbooks & Online Portals",
+                  "summary": "Study workflow (tomar apuntes, subrayar, campus virtual, upload/download) and direct object pronouns."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:study-a2-06-professor-office-hours",
+              "slug": "study-a2-06-professor-office-hours",
+              "title": "Консультація з викладачем у прийомні години (tutoría)",
+              "summary": "Запис на tutoría, конструкція me cuesta entender і обговорення курсової роботи.",
+              "file": "study-a2/uk/lesson-06-professor-office-hours.json",
+              "localizedFiles": {
+                "en": "study-a2/en/lesson-06-professor-office-hours.json"
+              },
+              "place": "Barcelona, España",
+              "localizations": {
+                "en": {
+                  "title": "Visiting a Professor During Office Hours (tutoría)",
+                  "summary": "Booking tutoría, expressing difficulties with me cuesta, and discussing coursework feedback."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "study-a2-mod-3",
+          "sourceKey": "spanish-lessons:module:study-a2-mod-3",
+          "position": 3,
+          "title": "Проєкти, презентації та іспити",
+          "summary": "Командна робота, виступ із презентацією, іспанська 10-бальна шкала оцінок і підготовка до сесії.",
+          "localizations": {
+            "en": {
+              "title": "Projects, Presentations & Exams",
+              "summary": "Group project teamwork, delivering presentations, Spain's 0–10 grading scale, and exam prep."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:study-a2-07-group-project-teamwork",
+              "slug": "study-a2-07-group-project-teamwork",
+              "title": "Робота в команді й розподіл ролей у проєкті",
+              "summary": "Розподіл завдань (repartir tareas, encargarse de) та поєднання ir a і Futuro Simple для домовленостей.",
+              "file": "study-a2/uk/lesson-07-group-project-teamwork.json",
+              "localizedFiles": {
+                "en": "study-a2/en/lesson-07-group-project-teamwork.json"
+              },
+              "place": "Valencia, España",
+              "localizations": {
+                "en": {
+                  "title": "Group Projects & Team Coordination",
+                  "summary": "Dividing tasks (repartir tareas, encargarse de) and combining ir a + Futuro Simple for commitments."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:study-a2-08-giving-presentations-arguments",
+              "slug": "study-a2-08-giving-presentations-arguments",
+              "title": "Виступ із презентацією: структура й аргументи",
+              "summary": "Конектори презентації (en primer lugar, por un lado / por otro lado, para concluir) і відповіді аудиторії.",
+              "file": "study-a2/uk/lesson-08-giving-presentations-arguments.json",
+              "localizedFiles": {
+                "en": "study-a2/en/lesson-08-giving-presentations-arguments.json"
+              },
+              "place": "Sevilla, España",
+              "localizations": {
+                "en": {
+                  "title": "Giving Presentations & Structuring Arguments",
+                  "summary": "Presentation signposts (en primer lugar, por un lado / por otro lado, para concluir) and Q&A."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:study-a2-09-exams-grades-deadlines",
+              "slug": "study-a2-09-exams-grades-deadlines",
+              "title": "Підготовка до іспитів, оцінки та дедлайни",
+              "summary": "Іспанська шкала 0–10 (suspenso, aprobado, notable, sobresaliente, matrícula de honor) і Perfecto/Indefinido.",
+              "file": "study-a2/uk/lesson-09-exams-grades-deadlines.json",
+              "localizedFiles": {
+                "en": "study-a2/en/lesson-09-exams-grades-deadlines.json"
+              },
+              "place": "Santiago de Compostela, España",
+              "localizations": {
+                "en": {
+                  "title": "Exams, Spanish Grading Scale & Deadlines",
+                  "summary": "Spain's 0–10 grades (suspenso, aprobado, notable, sobresaliente, matrícula de honor) and past tenses."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "study-a2-mod-4",
+          "sourceKey": "spanish-lessons:module:study-a2-mod-4",
+          "position": 4,
+          "title": "Студентський побут і соціалізація",
+          "summary": "Спільна квартира (piso compartido), клуби й мовний обмін (intercambio), офіційні листи викладачам.",
+          "localizations": {
+            "en": {
+              "title": "Student Housing & Campus Life",
+              "summary": "Shared flats (piso compartido), clubs and language exchanges (intercambio), and academic emails."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:study-a2-10-shared-student-flat",
+              "slug": "study-a2-10-shared-student-flat",
+              "title": "Спільна оренда квартири (piso compartido) і правила",
+              "summary": "Графік прибирання, витрати й правила співжиття через hay que, no se puede та Imperativo.",
+              "file": "study-a2/uk/lesson-10-shared-student-flat.json",
+              "localizedFiles": {
+                "en": "study-a2/en/lesson-10-shared-student-flat.json"
+              },
+              "place": "Murcia, España",
+              "localizations": {
+                "en": {
+                  "title": "Shared Student Flat (piso compartido) & House Rules",
+                  "summary": "Chores, shared bills, and roommate agreements using hay que, no se puede, and Imperativo."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:study-a2-11-student-clubs-intercambio",
+              "slug": "study-a2-11-student-clubs-intercambio",
+              "title": "Студентські клуби, мовний обмін (intercambio) і спорт",
+              "summary": "Знайомства в кампусі (apuntarse a, intercambio de idiomas) та дієслова типу gustar/interesar.",
+              "file": "study-a2/uk/lesson-11-student-clubs-intercambio.json",
+              "localizedFiles": {
+                "en": "study-a2/en/lesson-11-student-clubs-intercambio.json"
+              },
+              "place": "Zaragoza, España",
+              "localizations": {
+                "en": {
+                  "title": "Student Clubs, Language Exchange & Sports",
+                  "summary": "Joining campus life (apuntarse a, intercambio de idiomas) with gustar/interesar/apetecer."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:study-a2-12-academic-emails-semester-plan",
+              "slug": "study-a2-12-academic-emails-semester-plan",
+              "title": "Листи викладачам і планування академічного семестру",
+              "summary": "Офіційне академічне листування (Estimado/a…:, Adjunto…, Atentamente) і підсумок семестру.",
+              "file": "study-a2/uk/lesson-12-academic-emails-semester-plan.json",
+              "localizedFiles": {
+                "en": "study-a2/en/lesson-12-academic-emails-semester-plan.json"
+              },
+              "place": "Oviedo, España",
+              "localizations": {
+                "en": {
+                  "title": "Formal Emails to Professors & Semester Planning",
+                  "summary": "Academic email etiquette (Estimado/a…:, Adjunto…, Atentamente) and reflecting on the semester."
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourceKey": "spanish-lessons:course:spanish-work-b1",
+      "slug": "spanish-work-b1",
+      "levelCode": "B1",
+      "program": "Тематичний курс: Кар’єра й бізнес",
+      "levelScale": "CEFR",
+      "instructionLocale": "uk",
+      "title": "Іспанська для роботи, бізнесу та кар’єри (B1 · Іспанія)",
+      "summary": "Професійний тематичний курс рівня CEFR B1 для кар’єри в іспаномовному середовищі (4 модулі · 12 уроків): CV і співбесіда, умови контракту й зарплати, онбординг і teletrabajo, ділові e-mail, наради з Presente de Subjuntivo, презентації даних, переговори й робочі конфлікти.",
+      "coverUrl": "/images/auth-tower.jpg",
+      "localizations": {
+        "en": {
+          "title": "Spanish for Work, Business & Career (B1 · Spain)",
+          "summary": "A professional thematic CEFR B1 course for working in Spain or with Spanish-speaking teams (4 modules · 12 lessons): CVs & interviews, contracts & salary, onboarding & remote work, business emails, meetings with Presente de Subjuntivo, data presentations, negotiations & workplace conflicts.",
+          "program": "Thematic Course: Work & Business"
+        }
+      },
+      "modules": [
+        {
+          "key": "work-b1-mod-1",
+          "sourceKey": "spanish-lessons:module:work-b1-mod-1",
+          "position": 1,
+          "title": "Пошук роботи та співбесіда",
+          "summary": "Резюме й супровідний лист, сильні сторони на співбесіді, обговорення контракту та зарплати.",
+          "localizations": {
+            "en": {
+              "title": "Job Search, Interviews & Offers",
+              "summary": "CVs and cover letters, interview achievements, and discussing contracts, benefits, and salary."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:work-b1-01-cv-cover-letter-profile",
+              "slug": "work-b1-01-cv-cover-letter-profile",
+              "title": "Резюме (CV), супровідний лист і профіль",
+              "summary": "Професійна лексика (carta de presentación, competencias, formación) і дієслова досягнень у Indefinido.",
+              "file": "work-b1/uk/lesson-01-cv-cover-letter-profile.json",
+              "localizedFiles": {
+                "en": "work-b1/en/lesson-01-cv-cover-letter-profile.json"
+              },
+              "place": "Madrid, España",
+              "localizations": {
+                "en": {
+                  "title": "CV, Cover Letter & Professional Profile",
+                  "summary": "Career terms (carta de presentación, competencias, formación) and action verbs in Indefinido."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:work-b1-02-job-interview-strengths",
+              "slug": "work-b1-02-job-interview-strengths",
+              "title": "Співбесіда: досвід, досягнення та сильні сторони",
+              "summary": "Презентація досвіду через llevar + gerundio і desde hace, puntos fuertes та кар’єрні цілі.",
+              "file": "work-b1/uk/lesson-02-job-interview-strengths.json",
+              "localizedFiles": {
+                "en": "work-b1/en/lesson-02-job-interview-strengths.json"
+              },
+              "place": "Barcelona, España",
+              "localizations": {
+                "en": {
+                  "title": "Job Interviews: Strengths, Experience & Goals",
+                  "summary": "Presenting experience with llevar + gerundio and desde hace, strengths, and career goals."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:work-b1-03-contract-salary-offer",
+              "slug": "work-b1-03-contract-salary-offer",
+              "title": "Умови контракту, зарплата й обговорення офера",
+              "summary": "Contrato indefinido, salario bruto/neto, pagas extras і ввічливі переговори в Condicional.",
+              "file": "work-b1/uk/lesson-03-contract-salary-offer.json",
+              "localizedFiles": {
+                "en": "work-b1/en/lesson-03-contract-salary-offer.json"
+              },
+              "place": "Bilbao, España",
+              "localizations": {
+                "en": {
+                  "title": "Contracts, Salary & Negotiating an Offer",
+                  "summary": "Contrato indefinido, gross/net salary, pagas extras, and polite negotiation with Condicional."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "work-b1-mod-2",
+          "sourceKey": "spanish-lessons:module:work-b1-mod-2",
+          "position": 2,
+          "title": "Офіс і віддалена робота",
+          "summary": "Онбординг у команді, відеодзвінки й teletrabajo, планування спринтів, дедлайни й пріоритети.",
+          "localizations": {
+            "en": {
+              "title": "Office & Remote Teamwork",
+              "summary": "Team onboarding, video calls and remote work (teletrabajo), sprint planning, and deadlines."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:work-b1-04-onboarding-team-roles",
+              "slug": "work-b1-04-onboarding-team-roles",
+              "title": "Перший тиждень у команді та онбординг",
+              "summary": "Ролі й відділи (incorporarse, responsable de, ponerse al día) та дієслівні перифрази B1.",
+              "file": "work-b1/uk/lesson-04-onboarding-team-roles.json",
+              "localizedFiles": {
+                "en": "work-b1/en/lesson-04-onboarding-team-roles.json"
+              },
+              "place": "Valencia, España",
+              "localizations": {
+                "en": {
+                  "title": "First Week on the Team & Onboarding",
+                  "summary": "Team roles and processes (incorporarse, responsable de, ponerse al día) with B1 periphrases."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:work-b1-05-remote-work-video-calls",
+              "slug": "work-b1-05-remote-work-video-calls",
+              "title": "Віддалена робота (teletrabajo), відеодзвінки й чати",
+              "summary": "Фрази онлайн-зустрічей (compartir pantalla, silenciar, se corta) і непряма мова (Me ha dicho que…).",
+              "file": "work-b1/uk/lesson-05-remote-work-video-calls.json",
+              "localizedFiles": {
+                "en": "work-b1/en/lesson-05-remote-work-video-calls.json"
+              },
+              "place": "Málaga, España",
+              "localizations": {
+                "en": {
+                  "title": "Remote Work (teletrabajo), Video Calls & Chats",
+                  "summary": "Online meeting phrases (compartir pantalla, mute, connection drops) and reported speech."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:work-b1-06-planning-deadlines-priorities",
+              "slug": "work-b1-06-planning-deadlines-priorities",
+              "title": "Планування завдань, дедлайни й пріоритети",
+              "summary": "Керування строками (plazo de entrega, prioridad, dar seguimiento) і cuando + Subjuntivo для майбутнього.",
+              "file": "work-b1/uk/lesson-06-planning-deadlines-priorities.json",
+              "localizedFiles": {
+                "en": "work-b1/en/lesson-06-planning-deadlines-priorities.json"
+              },
+              "place": "Sevilla, España",
+              "localizations": {
+                "en": {
+                  "title": "Planning Tasks, Deadlines & Priorities",
+                  "summary": "Managing deliverables (plazo de entrega, prioridad, follow-up) and cuando + Subjuntivo for future time."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "work-b1-mod-3",
+          "sourceKey": "spanish-lessons:module:work-b1-mod-3",
+          "position": 3,
+          "title": "Ділова комунікація, наради й презентації",
+          "summary": "Офіційні e-mail і нагадування, робочі наради з Subjuntivo, презентація графіків і метрик.",
+          "localizations": {
+            "en": {
+              "title": "Business Emails, Meetings & Presentations",
+              "summary": "Formal emails and follow-ups, meetings with Subjuntivo proposals, and presenting data trends."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:work-b1-07-business-emails-followups",
+              "slug": "work-b1-07-business-emails-followups",
+              "title": "Професійні e-mail: запити, погодження й нагадування",
+              "summary": "Ділові формули (Con respecto a…, Adjunto encontrará…, Le agradecería que…, Quedo a su disposición).",
+              "file": "work-b1/uk/lesson-07-business-emails-followups.json",
+              "localizedFiles": {
+                "en": "work-b1/en/lesson-07-business-emails-followups.json"
+              },
+              "place": "Zaragoza, España",
+              "localizations": {
+                "en": {
+                  "title": "Professional Emails: Requests, Approvals & Follow-Ups",
+                  "summary": "Business email formulas (Con respecto a…, Adjunto encontrará…, Le agradecería que…, Quedo a su disposición)."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:work-b1-08-meetings-subjunctive-proposals",
+              "slug": "work-b1-08-meetings-subjunctive-proposals",
+              "title": "Робочі наради та пропозиції з Subjuntivo",
+              "summary": "Presente de Subjuntivo для рекомендацій і рішень (Sugiero que revisemos…, Es imprescindible que…).",
+              "file": "work-b1/uk/lesson-08-meetings-subjunctive-proposals.json",
+              "localizedFiles": {
+                "en": "work-b1/en/lesson-08-meetings-subjunctive-proposals.json"
+              },
+              "place": "San Sebastián, España",
+              "localizations": {
+                "en": {
+                  "title": "Work Meetings & Subjunctive Proposals",
+                  "summary": "Presente de Subjuntivo for recommendations and decisions (Sugiero que revisemos…, Es imprescindible que…)."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:work-b1-09-presentations-data-trends",
+              "slug": "work-b1-09-presentations-data-trends",
+              "title": "Бізнес-презентації, графіки та аргументація даних",
+              "summary": "Опис трендів (facturación, crecimiento, aumentar, disminuir, mantenerse estable) і порівняння показників.",
+              "file": "work-b1/uk/lesson-09-presentations-data-trends.json",
+              "localizedFiles": {
+                "en": "work-b1/en/lesson-09-presentations-data-trends.json"
+              },
+              "place": "Alicante, España",
+              "localizations": {
+                "en": {
+                  "title": "Business Presentations, Charts & Data Trends",
+                  "summary": "Describing metrics (facturación, crecimiento, aumentar, disminuir, mantenerse estable) and data contrasts."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "work-b1-mod-4",
+          "sourceKey": "spanish-lessons:module:work-b1-mod-4",
+          "position": 4,
+          "title": "Клієнти, переговори й робочі ситуації",
+          "summary": "Комерційні пропозиції й зворотний зв’язок, дипломатичні переговори, конфлікти, відпустка й HR.",
+          "localizations": {
+            "en": {
+              "title": "Clients, Negotiations & Workplace Solutions",
+              "summary": "Client pitches and feedback, diplomatic negotiations, resolving conflicts, leave, and HR formalities."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:work-b1-10-client-communication-feedback",
+              "slug": "work-b1-10-client-communication-feedback",
+              "title": "Робота з клієнтами, пропозиції й зворотний зв’язок",
+              "summary": "Propuesta comercial, presupuesto, valor añadido та конструкція para que + Subjuntivo.",
+              "file": "work-b1/uk/lesson-10-client-communication-feedback.json",
+              "localizedFiles": {
+                "en": "work-b1/en/lesson-10-client-communication-feedback.json"
+              },
+              "place": "Palma de Mallorca, España",
+              "localizations": {
+                "en": {
+                  "title": "Client Communication, Proposals & Feedback",
+                  "summary": "Propuesta comercial, presupuesto, valor añadido, and purpose clauses with para que + Subjuntivo."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:work-b1-11-negotiation-diplomatic-disagreement",
+              "slug": "work-b1-11-negotiation-diplomatic-disagreement",
+              "title": "Переговори, компроміси й дипломатична незгода",
+              "summary": "Як шукати компроміс (llegar a un acuerdo, ceder, no creo que sea viable, a condición de que).",
+              "file": "work-b1/uk/lesson-11-negotiation-diplomatic-disagreement.json",
+              "localizedFiles": {
+                "en": "work-b1/en/lesson-11-negotiation-diplomatic-disagreement.json"
+              },
+              "place": "Santander, España",
+              "localizations": {
+                "en": {
+                  "title": "Negotiations, Compromises & Diplomatic Disagreement",
+                  "summary": "Reaching agreements (llegar a un acuerdo, ceder, no creo que sea viable, a condición de que)."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:work-b1-12-workplace-conflicts-leave",
+              "slug": "work-b1-12-workplace-conflicts-leave",
+              "title": "Вирішення робочих конфліктів, відпустка й лікарняний",
+              "summary": "Залагодження непорозумінь, HR-формальності (vacaciones, baja laboral, convenio) та aunque + Ind./Subj.",
+              "file": "work-b1/uk/lesson-12-workplace-conflicts-leave.json",
+              "localizedFiles": {
+                "en": "work-b1/en/lesson-12-workplace-conflicts-leave.json"
+              },
+              "place": "Pamplona, España",
+              "localizations": {
+                "en": {
+                  "title": "Workplace Conflicts, Vacation & Sick Leave",
+                  "summary": "Resolving misunderstandings, HR formalities (vacaciones, baja laboral, convenio), and aunque + Ind./Subj."
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourceKey": "spanish-lessons:course:spanish-relocation-b1",
+      "slug": "spanish-relocation-b1",
+      "levelCode": "B1",
+      "program": "Тематичний курс: Життя в Іспанії",
+      "levelScale": "CEFR",
+      "instructionLocale": "uk",
+      "title": "Життя в Іспанії: документи, побут і живе спілкування (B1 · Іспанія)",
+      "summary": "Практичний курс рівня CEFR B1 для тих, хто переїжджає або живе в Іспанії (4 модулі · 12 уроків): cita previa, empadronamiento, NIE/TIE і банк, довгострокова оренда й комунальні послуги, сусіди, Seguridad Social, права споживача, autónomo, гумор, дебати та емоції з Subjuntivo.",
+      "coverUrl": "/images/course-cover-spain-night.jpg",
+      "localizations": {
+        "en": {
+          "title": "Living in Spain: Relocation, Bureaucracy & Social Fluency (B1 · Spain)",
+          "summary": "A practical CEFR B1 course for expats and long-term residents in Spain (4 modules · 12 lessons): cita previa, empadronamiento, NIE/TIE & banking, long-term leases & utilities, neighbors, Seguridad Social, consumer rights, autónomo finances, humor, debates & Subjunctive emotions.",
+          "program": "Thematic Course: Living in Spain"
+        }
+      },
+      "modules": [
+        {
+          "key": "reloc-b1-mod-1",
+          "sourceKey": "spanish-lessons:module:reloc-b1-mod-1",
+          "position": 1,
+          "title": "Бюрократія та офіційні установи (Trámites)",
+          "summary": "Cita previa й empadronamiento, NIE/TIE та банківський рахунок, пошта Correos, нотаріус і довідки.",
+          "localizations": {
+            "en": {
+              "title": "Bureaucracy & Official Paperwork (Trámites)",
+              "summary": "Cita previa & empadronamiento, NIE/TIE & banking, Correos post office, notaries, and official certificates."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:reloc-b1-01-cita-previa-empadronamiento",
+              "slug": "reloc-b1-01-cita-previa-empadronamiento",
+              "title": "Cita previa, empadronamiento та мерія (ayuntamiento)",
+              "summary": "Офіційна лексика реєстрації (padrón, volante, formulario) і запити через necesito que + Subjuntivo.",
+              "file": "relocation-b1/uk/lesson-01-cita-previa-empadronamiento.json",
+              "localizedFiles": {
+                "en": "relocation-b1/en/lesson-01-cita-previa-empadronamiento.json"
+              },
+              "place": "Madrid, España",
+              "localizations": {
+                "en": {
+                  "title": "Cita Previa, Empadronamiento & Town Hall",
+                  "summary": "Registration paperwork (padrón, volante, formulario) and polite requests with necesito que + Subjuntivo."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:reloc-b1-02-nie-tie-bank-account",
+              "slug": "reloc-b1-02-nie-tie-bank-account",
+              "title": "NIE, TIE, банківський рахунок і податковий номер",
+              "summary": "Extranjería, tarjeta de residencia, IBAN, domiciliación і вимоги через hace falta que + Subjuntivo.",
+              "file": "relocation-b1/uk/lesson-02-nie-tie-bank-account.json",
+              "localizedFiles": {
+                "en": "relocation-b1/en/lesson-02-nie-tie-bank-account.json"
+              },
+              "place": "Barcelona, España",
+              "localizations": {
+                "en": {
+                  "title": "NIE, TIE & Opening a Spanish Bank Account",
+                  "summary": "Extranjería, residence cards, IBAN, direct debits, and requirements with hace falta que + Subjuntivo."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:reloc-b1-03-correos-notary-certificates",
+              "slug": "reloc-b1-03-correos-notary-certificates",
+              "title": "Пошта (Correos), нотаріус, переклади й довідки",
+              "summary": "Рекомендовані листи (correo certificado), присяжний переклад (traducción jurada), апостиль і пасивне se.",
+              "file": "relocation-b1/uk/lesson-03-correos-notary-certificates.json",
+              "localizedFiles": {
+                "en": "relocation-b1/en/lesson-03-correos-notary-certificates.json"
+              },
+              "place": "Valencia, España",
+              "localizations": {
+                "en": {
+                  "title": "Correos Post Office, Notary & Official Certificates",
+                  "summary": "Registered mail (correo certificado), sworn translations (traducción jurada), apostilles, and passive se."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "reloc-b1-mod-2",
+          "sourceKey": "spanish-lessons:module:reloc-b1-mod-2",
+          "position": 2,
+          "title": "Довгострокове житло, комуналка й сусіди",
+          "summary": "Договір оренди й права орендаря, підключення світла/інтернету й страховки, сусіди та ремонт.",
+          "localizations": {
+            "en": {
+              "title": "Long-Term Housing, Utilities & Neighbors",
+              "summary": "Rental contracts and tenant rights, setting up utilities and insurance, neighbors, and repairs."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:reloc-b1-04-long-term-lease-tenant-rights",
+              "slug": "reloc-b1-04-long-term-lease-tenant-rights",
+              "title": "Договір оренди, права орендаря та умови",
+              "summary": "Contrato de arrendamiento, fianza, aval, prórroga, preaviso та обговорення пунктів у Condicional.",
+              "file": "relocation-b1/uk/lesson-04-long-term-lease-tenant-rights.json",
+              "localizedFiles": {
+                "en": "relocation-b1/en/lesson-04-long-term-lease-tenant-rights.json"
+              },
+              "place": "Sevilla, España",
+              "localizations": {
+                "en": {
+                  "title": "Long-Term Lease Contracts & Tenant Rights",
+                  "summary": "Lease clauses (arrendamiento, fianza, aval, prórroga, preaviso) and negotiating terms with Condicional."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:reloc-b1-05-utilities-internet-insurance",
+              "slug": "reloc-b1-05-utilities-internet-insurance",
+              "title": "Комунальні послуги, інтернет і страхування житла",
+              "summary": "Оформлення й відключення послуг (dar de alta / dar de baja, fibra óptica, seguro del hogar, permanencia).",
+              "file": "relocation-b1/uk/lesson-05-utilities-internet-insurance.json",
+              "localizedFiles": {
+                "en": "relocation-b1/en/lesson-05-utilities-internet-insurance.json"
+              },
+              "place": "Málaga, España",
+              "localizations": {
+                "en": {
+                  "title": "Utilities, Fiber Internet & Home Insurance",
+                  "summary": "Signing up and canceling services (dar de alta / dar de baja, fibra óptica, home insurance, permanencia)."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:reloc-b1-06-neighbors-building-repairs",
+              "slug": "reloc-b1-06-neighbors-building-repairs",
+              "title": "Сусіди, збори будинку (comunidad) і ремонт",
+              "summary": "Junta de vecinos, avería, fontanero, presupuesto та конструкція випадкового se (Se me ha averiado…).",
+              "file": "relocation-b1/uk/lesson-06-neighbors-building-repairs.json",
+              "localizedFiles": {
+                "en": "relocation-b1/en/lesson-06-neighbors-building-repairs.json"
+              },
+              "place": "Bilbao, España",
+              "localizations": {
+                "en": {
+                  "title": "Neighbors, Building Meetings & Home Repairs",
+                  "summary": "Junta de vecinos, breakdowns, plumbers, quotes, and accidental se (Se me ha averiado la caldera)."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "reloc-b1-mod-3",
+          "sourceKey": "spanish-lessons:module:reloc-b1-mod-3",
+          "position": 3,
+          "title": "Медицина, права споживача й фінанси",
+          "summary": "Seguridad Social і приватна страховка, книга скарг і гарантії, особисті фінанси та autónomo.",
+          "localizations": {
+            "en": {
+              "title": "Healthcare, Consumer Rights & Personal Finance",
+              "summary": "Seguridad Social & private insurance, consumer complaints & warranties, and autónomo finances."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:reloc-b1-07-seguridad-social-healthcare",
+              "slug": "reloc-b1-07-seguridad-social-healthcare",
+              "title": "Seguridad Social, сімейний лікар і страховка",
+              "summary": "Tarjeta sanitaria, médico de cabecera, especialista, urgencias і непряма мова для порад лікаря.",
+              "file": "relocation-b1/uk/lesson-07-seguridad-social-healthcare.json",
+              "localizedFiles": {
+                "en": "relocation-b1/en/lesson-07-seguridad-social-healthcare.json"
+              },
+              "place": "Alicante, España",
+              "localizations": {
+                "en": {
+                  "title": "Seguridad Social, Family Doctor & Healthcare",
+                  "summary": "Tarjeta sanitaria, family doctors, specialists, ER, and reporting doctor's diagnosis vs. advice."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:reloc-b1-08-consumer-rights-complaints",
+              "slug": "reloc-b1-08-consumer-rights-complaints",
+              "title": "Права споживача, гарантія й книга скарг",
+              "summary": "Hoja de reclamaciones, garantía, devolución, servicio técnico та формальні зв’язки (dado que, a pesar de que).",
+              "file": "relocation-b1/uk/lesson-08-consumer-rights-complaints.json",
+              "localizedFiles": {
+                "en": "relocation-b1/en/lesson-08-consumer-rights-complaints.json"
+              },
+              "place": "Zaragoza, España",
+              "localizations": {
+                "en": {
+                  "title": "Consumer Rights, Warranties & Formal Complaints",
+                  "summary": "Hoja de reclamaciones, warranties, refunds, and formal connectors (dado que, por consiguiente, a pesar de que)."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:reloc-b1-09-personal-finance-autonomo",
+              "slug": "reloc-b1-09-personal-finance-autonomo",
+              "title": "Особисті фінанси, фриланс (autónomo) і податки",
+              "summary": "Hacienda, IVA, factura, gestoría, cuota de autónomos та контраст para + inf. проти para que + Subjuntivo.",
+              "file": "relocation-b1/uk/lesson-09-personal-finance-autonomo.json",
+              "localizedFiles": {
+                "en": "relocation-b1/en/lesson-09-personal-finance-autonomo.json"
+              },
+              "place": "Santander, España",
+              "localizations": {
+                "en": {
+                  "title": "Personal Finance, Freelancing (autónomo) & Taxes",
+                  "summary": "Hacienda, VAT, invoices, gestoría, autónomo fees, and para + inf. vs. para que + Subjuntivo."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "reloc-b1-mod-4",
+          "sourceKey": "spanish-lessons:module:reloc-b1-mod-4",
+          "position": 4,
+          "title": "Соціальна інтеграція та вільне спілкування B1",
+          "summary": "Sobremesa й іспанський гумор, новини й дебати (creo que vs no creo que), емоції та побажання з Subjuntivo.",
+          "localizations": {
+            "en": {
+              "title": "Social Integration & B1 Fluency",
+              "summary": "Sobremesa and Spanish humor, news and debates (creo que vs. no creo que), and Subjunctive emotions."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:reloc-b1-10-traditions-humor-social-life",
+              "slug": "reloc-b1-10-traditions-humor-social-life",
+              "title": "Іспанські традиції, гумор, іронія й sobremesa",
+              "summary": "Жива соціальна культура (sobremesa, broma, tomar el pelo, quedar bien, romper el hielo, pandilla).",
+              "file": "relocation-b1/uk/lesson-10-traditions-humor-social-life.json",
+              "localizedFiles": {
+                "en": "relocation-b1/en/lesson-10-traditions-humor-social-life.json"
+              },
+              "place": "Granada, España",
+              "localizations": {
+                "en": {
+                  "title": "Spanish Traditions, Humor, Irony & Sobremesa",
+                  "summary": "Authentic social culture (sobremesa, broma, tomar el pelo, quedar bien, romper el hielo, pandilla)."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:reloc-b1-11-news-society-debates",
+              "slug": "reloc-b1-11-news-society-debates",
+              "title": "Новини, екологія, суспільство й участь у дебатах",
+              "summary": "Суспільна лексика (medio ambiente, vivienda, actualidad) і контраст creo que + Ind. vs no creo que + Subj.",
+              "file": "relocation-b1/uk/lesson-11-news-society-debates.json",
+              "localizedFiles": {
+                "en": "relocation-b1/en/lesson-11-news-society-debates.json"
+              },
+              "place": "Salamanca, España",
+              "localizations": {
+                "en": {
+                  "title": "News, Sustainability, Society & Debates",
+                  "summary": "Current affairs terms (medio ambiente, vivienda, actualidad) and creo que + Ind. vs. no creo que + Subj."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:reloc-b1-12-emotions-wishes-subjunctive",
+              "slug": "reloc-b1-12-emotions-wishes-subjunctive",
+              "title": "Емоції, побажання та реакції з Subjuntivo",
+              "summary": "Природне висловлення почуттів і надій (Me alegra que…, Qué pena que…, Espero que…, Ojalá salga bien).",
+              "file": "relocation-b1/uk/lesson-12-emotions-wishes-subjunctive.json",
+              "localizedFiles": {
+                "en": "relocation-b1/en/lesson-12-emotions-wishes-subjunctive.json"
+              },
+              "place": "Toledo, España",
+              "localizations": {
+                "en": {
+                  "title": "Emotions, Wishes & Reactions with Subjunctive",
+                  "summary": "Expressing feelings and hopes naturally (Me alegra que…, Qué pena que…, Espero que…, Ojalá salga bien)."
                 }
               }
             }

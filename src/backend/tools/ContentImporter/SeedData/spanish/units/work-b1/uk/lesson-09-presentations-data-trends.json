@@ -1,0 +1,655 @@
+{
+  "place": "Alicante, España",
+  "heroImage": "/images/cities/alicante.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 65,
+  "objectives": [
+    "Структурувати ділову презентацію іспанською за допомогою конекторів B1: <code>en primer lugar, a continuación, tal como muestra la tabla, en comparación con, mientras que, en resumen</code>.",
+    "Точно описувати динаміку показників і графіків із правильними прийменниками: <code>aumentar un 15 %</code>, <code>disminuir en un 8 %</code>, <code>pasar de… a…</code>, <code>mantenerse estable</code>, <code>alcanzar un máximo</code>.",
+    "Опанувати 15 ключових слів бізнес-аналітики й презентацій (<code>el gráfico, la facturación, el crecimiento, la diapositiva, el porcentaje, el trimestre, la tendencia, los ingresos</code>).",
+    "Упевнено порівнювати квартальні результати й відповідати на запитання аудиторії після виступу."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Опис даних, трендів і графіків: дієслова змін та порівняльні конектори",
+      "notes": [
+        "Щоб презентувати звіти й KPI на рівні B1, недостатньо просто читати цифри — потрібно чітко описувати <mark>динаміку, порівняння та причинно-наслідкові зв’язки</mark>.",
+        "Запам’ятайте правильні прийменники з дієсловами змін: <code>aumentar / subir / crecer (en) un 12 %</code> (зрости на 12 %), <code>disminuir / bajar / reducirse (en) un 5 %</code> (зменшитися на 5 %), <code>pasar de 2 millones a 2,5 millones</code> (піднятися/змінитися з 2 до 2,5 млн), <code>mantenerse estable</code> (залишатися стабільним) та <code>alcanzar un máximo / un mínimo</code> (досягти максимуму/мінімуму).",
+        "Для посилання на візуальні матеріали використовуйте сталі звороти: <mark><code>Tal como muestra la tabla…</code></mark> («Як показує таблиця…»), <mark><code>Como podemos ver en el gráfico…</code></mark> («Як ми бачимо на графіку…»), <code>En esta diapositiva observamos…</code> («На цьому слайді ми спостерігаємо…»).",
+        "Для контрасту й порівняння періодів ідеально працюють: <code>en comparación con el trimestre anterior</code> (у порівнянні з попереднім кварталом), <code>mientras que</code> (тоді як), <code>en cambio</code> (натомість) та <code>respecto al año pasado</code> (щодо минулого року)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Функція в презентації",
+            "Конструкція (ES)",
+            "Прийменник / модель",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "Посилання на візуал",
+              "Tal como muestra la tabla / el gráfico",
+              "+ Indicativo",
+              "Tal como muestra la tabla, la facturación creció un 14 %."
+            ],
+            [
+              "Зростання",
+              "aumentar / crecer",
+              "+ (en) un X % / de A a B",
+              "Los ingresos aumentaron un 18 % en el tercer trimestre."
+            ],
+            [
+              "Спад",
+              "disminuir / reducirse",
+              "+ (en) un X % / respecto a",
+              "Los costes disminuyeron un 7 % respecto al año anterior."
+            ],
+            [
+              "Стабільність",
+              "mantenerse estable",
+              "дієслово + прикметник",
+              "El margen comercial se mantuvo estable durante todo el año."
+            ],
+            [
+              "Порівняння",
+              "en comparación con",
+              "+ період / показник",
+              "En comparación con 2025, la tendencia es muy positiva."
+            ],
+            [
+              "Контраст",
+              "mientras que / en cambio",
+              "протиставлення фактів",
+              "Las ventas online subieron, mientras que las físicas bajaron."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Tal como muestra la tabla, la facturación anual aumentó un 16 % en comparación con el ejercicio anterior.",
+          "Як показує таблиця, річний оборот зріс на 16 % у порівнянні з попереднім фінансовим роком.",
+          "",
+          "/ˈtal ˈkomo ˈmwestɾa la ˈtaβla | la faktuɾaˈθjon aˈnwal awmenˈto un djeθiˈsejs poɾ ˈθjento en kompaɾaˈθjon kon el exeɾˈθiθjo anteˈɾjoɾ/"
+        ],
+        [
+          "En este gráfico vemos que los gastos disminuyeron en el segundo trimestre, mientras que los ingresos alcanzaron un máximo.",
+          "На цьому графіку ми бачимо, що витрати зменшилися в другому кварталі, тоді як доходи досягли максимуму.",
+          "",
+          "/en ˈeste ˈɡɾafiko ˈβemos ke los ˈɡastos disminuˈʝeɾon en el seˈɣundo tɾiˈmestɾe | ˈmjentɾas ke los iŋˈɡɾesos alkanˈθaɾon um ˈmaksimo/"
+        ],
+        [
+          "La tasa de retención se mantuvo estable en torno al 92 % gracias a las mejoras técnicas.",
+          "Рівень утримання клієнтів залишався стабільним близько 92 % завдяки технічним покращенням.",
+          "",
+          "/la ˈtasa ðe retenˈθjon se manˈtuβo esˈtaβle en ˈtoɾno al noβentajˈðos poɾ ˈθjento ˈɡɾaθjas a las meˈxoɾas ˈteknikas/"
+        ],
+        [
+          "En la siguiente diapositiva analizaremos el porcentaje de crecimiento por mercado europeo.",
+          "На наступному слайді ми проаналізуємо відсоток зростання по європейських ринках.",
+          "",
+          "/en la siˈɣjente djaposiˈtiβa analiθaˈɾemos el poɾθenˈtaxe ðe kɾeθiˈmjento poɾ meɾˈkaðo ewɾoˈpeo/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Як читати відсотки іспанською: «un 15 %» та «por ciento»",
+        "body": "В іспанській перед відсотками зазвичай ставиться неозначений артикль <code>un</code> або означений <code>el</code>: <code>aumentó un 15 %</code> (читається: <code>un quince por ciento</code>). Пробіл перед знаком <code>%</code> — обов’язкова норма орфографії RAE!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-future-train-city.webp",
+        "caption": "Бізнес-презентація квартальної динаміки, графіків і зростання компанії в Аліканте.",
+        "altText": "Ілюстрація до уроку про бізнес-презентації й аналіз даних в Аліканте"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Структура переконливої презентації: від вступу до запитань (Q&A)",
+      "notes": [
+        "Сильна презентація іспанською веде слухача за допомогою маркерів порядку: <code>En primer lugar, vamos a revisar…</code> (по-перше…), <code>A continuación, pasaremos a…</code> (далі перейдемо до…), <code>Por último / Para concluir…</code> (насамкінець / підсумовуючи…).",
+        "Важливо розрізняти фінансові терміни: <code>la facturación</code> (загальний оборот / виторг компанії за рахунками), <code>los ingresos</code> (доходи / надходження), <code>el crecimiento</code> (зростання) і <code>la tendencia</code> (тенденція, тренд).",
+        "Звертайте увагу на <code>Pretérito Indefinido</code> дієслів <code>mantenerse</code> та <code>disminuir</code>, адже квартальні підсумки найчастіше описують у минулому завершеному часі: <code>se mantuvo estable</code> (залишався стабільним — неправильна основа <code>tuv-</code>), <code>disminuyó / disminuyeron</code> (зменшився / зменшилися — заміна <code>i → y</code>).",
+        "Наприкінці презентації в Іспанії традиційно відкривають блок запитань ввічливою формулою: <code>Muchas gracias por vuestra atención. Si tenéis alguna pregunta sobre los datos, estaré encantado/a de responderla</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Частина виступу",
+            "Ключова фраза (ES)",
+            "Українською (UK)"
+          ],
+          "rows": [
+            [
+              "Вступ",
+              "En primer lugar, presentaré la evolución de la facturación.",
+              "По-перше, я представлю динаміку обороту."
+            ],
+            [
+              "Перехід до слайда",
+              "A continuación, tal como muestra la tabla de esta diapositiva…",
+              "Далі, як показує таблиця на цьому слайді…"
+            ],
+            [
+              "Акцент на тренді",
+              "Cabe destacar que el crecimiento alcanzó un máximo en julio.",
+              "Варто відзначити, що зростання досягло максимуму в липні."
+            ],
+            [
+              "Підсумок і Q&A",
+              "En resumen, la tendencia es sólida. ¿Alguna pregunta?",
+              "Підсумовуючи, тренд стійкий. Чи є запитання?"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En primer lugar, analizaremos los resultados del primer trimestre; a continuación, compararemos los ingresos por región.",
+          "По-перше, ми проаналізуємо результати першого кварталу; далі порівняємо доходи за регіонами.",
+          "",
+          "/em pɾiˈmeɾ luˈɣaɾ | analiθaˈɾemos los resulˈtaðos ðel pɾiˈmeɾ tɾiˈmestɾe | a kontiˈnwaθjon kompaɾaˈɾemos los iŋˈɡɾesos poɾ reˈxjon/"
+        ],
+        [
+          "Cabe destacar que los costes operativos disminuyeron un 9 %, en cambio la productividad subió notablemente.",
+          "Варто відзначити, що операційні витрати зменшилися на 9 %, натомість продуктивність помітно зросла.",
+          "",
+          "/ˈkaβe ðestaˈkaɾ ke los ˈkostes opeɾaˈtiβos disminuˈʝeɾon un ˈnweβe poɾ ˈθjento | eŋ ˈkambjo la pɾoðuktiβiˈðað suˈβjo notaβleˈmente/"
+        ],
+        [
+          "En resumen, el crecimiento interanual confirma que nuestra estrategia digital funciona.",
+          "Підсумовуючи, річне зростання підтверджує, що наша цифрова стратегія працює.",
+          "",
+          "/en reˈsumen | el kɾeθiˈmjento inteɾaˈnwal komˈfiɾma ke ˈnwestɾa estɾaˈtexja ðixiˈtal funˈθjona/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Професійний маркер уваги: «Cabe destacar que…»",
+        "body": "Фраза <code>Cabe destacar que…</code> («Варто підкреслити / відзначити, що…») — улюблений зворот іспанських аналітиків і спікерів, щоб привернути увагу залу до головної цифри на слайді."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 ключових слів для презентацій, графіків і метрик",
+      "notes": [
+        "Вивчіть 15 високочастотних термінів бізнес-презентацій і фінансових звітів.",
+        "Звертайте увагу на вимову <code>/θ/</code> у <code>facturación, crecimiento, porcentaje, alcanzar</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el gráfico",
+              "графік, діаграма",
+              "ім. чол.",
+              "/el ˈɡɾafiko/",
+              "El gráfico de barras muestra las ventas mensuales."
+            ],
+            [
+              "la facturación",
+              "оборот, виторг",
+              "ім. жін.",
+              "/la faktuɾaˈθjon/",
+              "La facturación de la empresa superó los tres millones."
+            ],
+            [
+              "el crecimiento",
+              "зростання, приріст",
+              "ім. чол.",
+              "/el kɾeθiˈmjento/",
+              "Registramos un crecimiento constante desde enero."
+            ],
+            [
+              "aumentar",
+              "зростати, збільшувати(ся)",
+              "дієсл. (-ar)",
+              "/awmenˈtaɾ/",
+              "La demanda ha aumentado un 20 % este verano."
+            ],
+            [
+              "disminuir",
+              "зменшуватися, знижуватися",
+              "дієсл. (-ir)",
+              "/disminuˈiɾ/",
+              "Las devoluciones disminuyeron gracias al control de calidad."
+            ],
+            [
+              "mantenerse estable",
+              "залишатися стабільним",
+              "дієсл. фр.",
+              "/manteˈneɾse esˈtaβle/",
+              "El precio medio se mantuvo estable todo el trimestre."
+            ],
+            [
+              "en comparación con",
+              "у порівнянні з",
+              "прийм. фр.",
+              "/eŋ kompaɾaˈθjon kon/",
+              "En comparación con marzo, abril fue mucho más fuerte."
+            ],
+            [
+              "tal como muestra la tabla",
+              "як показує таблиця",
+              "стала фр.",
+              "/ˈtal ˈkomo ˈmwestɾa la ˈtaβla/",
+              "Tal como muestra la tabla, el segmento B2B lidera."
+            ],
+            [
+              "la diapositiva",
+              "слайд презентації",
+              "ім. жін.",
+              "/la ðjaposiˈtiβa/",
+              "Pasemos a la siguiente diapositiva para ver los detalles."
+            ],
+            [
+              "el porcentaje",
+              "відсоток, частка",
+              "ім. чол.",
+              "/el poɾθenˈtaxe/",
+              "¿Qué porcentaje del presupuesto dedicamos a marketing?"
+            ],
+            [
+              "alcanzar un máximo",
+              "досягти максимуму",
+              "дієсл. фр.",
+              "/alkanˈθaɾ um ˈmaksimo/",
+              "El tráfico web alcanzó un máximo histórico en mayo."
+            ],
+            [
+              "el trimestre",
+              "квартал (3 місяці)",
+              "ім. чол.",
+              "/el tɾiˈmestɾe/",
+              "Cerramos el segundo trimestre por encima del objetivo."
+            ],
+            [
+              "la tendencia",
+              "тенденція, тренд",
+              "ім. жін.",
+              "/la tenˈdenθja/",
+              "La tendencia al alza se mantiene en toda España."
+            ],
+            [
+              "los ingresos",
+              "доходи, надходження",
+              "ім. чол. мн.",
+              "/los iŋˈɡɾesos/",
+              "Los ingresos internacionales ya representan el 40 %."
+            ],
+            [
+              "en cambio / mientras que",
+              "натомість / тоді як",
+              "конект.",
+              "/eŋ ˈkambjo/ · /ˈmjentɾas ke/",
+              "El canal móvil creció rápido, mientras que el correo bajó."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Типи графіків іспанською",
+        "body": "На презентаціях корисно знати назви графіків: <code>gráfico de barras</code> (стовпчикова діаграма), <code>gráfico de líneas</code> (лінійний графік) та <code>gráfico circular / de sectores</code> (кругова діаграма)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Презентація квартальних результатів у Distrito Digital (Аліканте)",
+      "notes": [
+        "У цифровому хабі Distrito Digital в Аліканте Максим презентує фінансові й продуктові показники кварталу керівниці Нурії та команді."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Maksym",
+          "target": "Buenos días a todos. En primer lugar, quiero presentaros los resultados del segundo trimestre en esta primera diapositiva.",
+          "translation": "Доброго ранку всім. По-перше, хочу представити вам результати другого кварталу на цьому першому слайді.",
+          "note": "<code>En primer lugar</code> + <code>trimestre</code> + <code>diapositiva</code>."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "Genial, Maksym. ¿Cómo ha evolucionado la facturación en comparación con el primer trimestre?",
+          "translation": "Чудово, Максиме. Як змінився оборот у порівнянні з першим кварталом?",
+          "note": "<code>la facturación</code> + <code>en comparación con</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Tal como muestra la tabla, la facturación aumentó un 18 % y los ingresos por suscripción alcanzaron un máximo histórico en junio.",
+          "translation": "Як показує таблиця, оборот зріс на 18 %, а доходи від підписок досягли історичного максимуму в червні.",
+          "note": "<code>Tal como muestra la tabla</code> + <code>aumentar</code> + <code>ingresos</code> + <code>alcanzar un máximo</code>."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "¡Qué buen crecimiento! Y en el gráfico de costes, ¿qué tendencia observamos?",
+          "translation": "Яке чудове зростання! А на графіку витрат яку тенденцію ми спостерігаємо?",
+          "note": "<code>crecimiento, gráfico, tendencia</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "A continuación lo vemos: los gastos de adquisición disminuyeron un 10 %, mientras que el coste de soporte se mantuvo estable.",
+          "translation": "Далі ми це бачимо: витрати на залучення зменшилися на 10 %, тоді як вартість підтримки залишилася стабільною.",
+          "note": "<code>disminuir</code> + <code>mientras que</code> + <code>mantenerse estable</code>."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "Excelente. ¿Qué porcentaje de nuestros nuevos clientes procede del mercado exterior?",
+          "translation": "Прекрасно. Який відсоток наших нових клієнтів походить із зовнішнього ринку?",
+          "note": "<code>el porcentaje</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Actualmente el 35 % viene de clientes europeos; en cambio, el año pasado ese porcentaje era solo del 22 %.",
+          "translation": "Нині 35 % припадає на європейських клієнтів; натомість торік цей відсоток становив лише 22 %.",
+          "note": "<code>en cambio</code> + <code>porcentaje</code>."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "En resumen, la tendencia es muy prometedora. Gracias por una presentación tan clara, Maksym.",
+          "translation": "Підсумовуючи, тенденція дуже багатообіцяюча. Дякую за таку чітку презентацію, Максиме.",
+          "note": "<code>En resumen</code> + <code>tendencia</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Аліканте: Distrito Digital та середземноморська технологічна екосистема",
+        "body": "В Аліканте діє інноваційний кластер <code>Distrito Digital Comunitat Valenciana</code>, а також штаб-квартира відомства інтелектуальної власності ЄС (<code>EUIPO</code>). Тому бізнес-презентації англійською та іспанською тут — щоденна реальність міжнародних команд."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el gráfico",
+      "la facturación",
+      "el crecimiento",
+      "aumentar",
+      "disminuir",
+      "mantenerse estable",
+      "en comparación con",
+      "tal como muestra la tabla",
+      "la diapositiva",
+      "el porcentaje",
+      "alcanzar un máximo",
+      "la tendencia"
+    ],
+    "gaps": [
+      {
+        "prompt": "Tal como ___ la tabla, los ingresos crecieron un 15 % este trimestre. (показує — mostrar)",
+        "solution": "muestra",
+        "accepted": [
+          "muestra"
+        ],
+        "hint": "<code>mostrar</code> у 3-й особі однини (<code>o → ue</code>).",
+        "explanation": "<code>Tal como muestra la tabla</code> — «Як показує таблиця»."
+      },
+      {
+        "prompt": "La facturación ___ un 20 % en comparación con el año pasado. (зросла — aumentar, Indefinido)",
+        "solution": "aumentó",
+        "accepted": [
+          "aumentó"
+        ],
+        "hint": "<code>Pretérito Indefinido</code> 3-ї особи однини від <code>aumentar</code>.",
+        "explanation": "<code>La facturación aumentó un 20 %</code> — завершений результат минулого року."
+      },
+      {
+        "prompt": "En el tercer trimestre, los gastos ___ un 8 % gracias a la automatización. (зменшилися — disminuir, Indefinido)",
+        "solution": "disminuyeron",
+        "accepted": [
+          "disminuyeron"
+        ],
+        "hint": "У дієслів на <code>-uir</code> в Indefinido 3-ї особи: <code>i → y</code> (<code>disminuyó / ___</code>).",
+        "explanation": "<code>disminuir → disminuyeron</code> у 3-й особі множини Indefinido."
+      },
+      {
+        "prompt": "El margen comercial se ___ estable durante todo el primer semestre. (залишався — mantenerse, Indefinido)",
+        "solution": "mantuvo",
+        "accepted": [
+          "mantuvo"
+        ],
+        "hint": "<code>mantener</code> відмінюється як <code>tener</code> в Indefinido (<code>tuvo → ___</code>).",
+        "explanation": "<code>Se mantuvo estable</code> = «залишався стабільним»."
+      },
+      {
+        "prompt": "En ___ con el trimestre anterior, la tendencia del gráfico es mucho mejor. (порівнянні)",
+        "solution": "comparación",
+        "accepted": [
+          "comparación"
+        ],
+        "hint": "Порівняльна фраза <code>en ___ con</code>.",
+        "explanation": "<code>En comparación con</code> — ключовий конектор для порівняння періодів."
+      },
+      {
+        "prompt": "En esta diapositiva vemos que el crecimiento ___ un máximo histórico en mayo. (досяг — alcanzar, Indefinido)",
+        "solution": "alcanzó",
+        "accepted": [
+          "alcanzó"
+        ],
+        "hint": "<code>Pretérito Indefinido</code> 3-ї особи однини від <code>alcanzar</code>.",
+        "explanation": "<code>Alcanzó un máximo</code> = «досяг максимуму»."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Як показує таблиця, оборот зріс на 12 % у другому кварталі.",
+        "solution": "Tal como muestra la tabla, la facturación aumentó un 12 % en el segundo trimestre.",
+        "accepted": [
+          "Tal como muestra la tabla, la facturación aumentó un 12 % en el segundo trimestre.",
+          "Tal como muestra la tabla, la facturación aumentó en un 12 % en el segundo trimestre.",
+          "Tal como muestra la tabla, la facturación creció un 12 % en el segundo trimestre."
+        ],
+        "hint": "<code>Tal como muestra la tabla</code> + <code>facturación</code> + <code>aumentó un 12 %</code> + <code>trimestre</code>.",
+        "explanation": "Зразкова фраза для презентації фінансового звіту."
+      },
+      {
+        "prompt": "У порівнянні з минулим роком витрати зменшилися на 6 %.",
+        "solution": "En comparación con el año pasado, los gastos disminuyeron un 6 %.",
+        "accepted": [
+          "En comparación con el año pasado, los gastos disminuyeron un 6 %.",
+          "En comparación con el año pasado, los gastos disminuyeron en un 6 %.",
+          "En comparación con el año anterior, los gastos disminuyeron un 6 %."
+        ],
+        "hint": "<code>En comparación con</code> + <code>disminuyeron un 6 %</code>.",
+        "explanation": "Не забудьте <code>y</code> у формі <code>disminuyeron</code>."
+      },
+      {
+        "prompt": "На цьому графіку доходи залишалися стабільними, тоді як зростання досягло максимуму.",
+        "solution": "En este gráfico los ingresos se mantuvieron estables, mientras que el crecimiento alcanzó un máximo.",
+        "accepted": [
+          "En este gráfico los ingresos se mantuvieron estables, mientras que el crecimiento alcanzó un máximo.",
+          "En este gráfico, los ingresos se mantuvieron estables, mientras que el crecimiento alcanzó un máximo."
+        ],
+        "hint": "<code>gráfico</code> + <code>ingresos se mantuvieron estables</code> + <code>mientras que</code> + <code>alcanzó un máximo</code>.",
+        "explanation": "Поєднання контрасту <code>mientras que</code> і дієслів динаміки."
+      },
+      {
+        "prompt": "На наступному слайді ми проаналізуємо відсоток нових клієнтів.",
+        "solution": "En la siguiente diapositiva analizaremos el porcentaje de nuevos clientes.",
+        "accepted": [
+          "En la siguiente diapositiva analizaremos el porcentaje de nuevos clientes.",
+          "En la próxima diapositiva analizaremos el porcentaje de nuevos clientes.",
+          "En la siguiente diapositiva vamos a analizar el porcentaje de nuevos clientes."
+        ],
+        "hint": "<code>diapositiva</code> + <code>el porcentaje</code>.",
+        "explanation": "Природний перехід між слайдами презентації."
+      },
+      {
+        "prompt": "Онлайн-продажі зросли; натомість продажі в магазині знизилися.",
+        "solution": "Las ventas online aumentaron; en cambio, las ventas en tienda disminuyeron.",
+        "accepted": [
+          "Las ventas online aumentaron; en cambio, las ventas en tienda disminuyeron.",
+          "Las ventas online subieron; en cambio, las ventas en tienda bajaron.",
+          "Las ventas en línea aumentaron; en cambio, las ventas en tienda disminuyeron."
+        ],
+        "hint": "<code>aumentaron</code> + <code>en cambio</code> + <code>disminuyeron</code>.",
+        "explanation": "<code>En cambio</code> чітко протиставляє два показники."
+      },
+      {
+        "prompt": "Підсумовуючи, тенденція нашого зростання дуже позитивна.",
+        "solution": "En resumen, la tendencia de nuestro crecimiento es muy positiva.",
+        "accepted": [
+          "En resumen, la tendencia de nuestro crecimiento es muy positiva.",
+          "Para concluir, la tendencia de nuestro crecimiento es muy positiva."
+        ],
+        "hint": "<code>En resumen</code> + <code>la tendencia</code> + <code>crecimiento</code>.",
+        "explanation": "Впевнене завершення ділової презентації."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Конектори й структура презентації",
+      "items": [
+        {
+          "term": "En primer lugar… / A continuación…",
+          "meaning": "По-перше… / Далі…"
+        },
+        {
+          "term": "Tal como muestra la tabla / el gráfico",
+          "meaning": "Як показує таблиця / графік"
+        },
+        {
+          "term": "En comparación con…",
+          "meaning": "У порівнянні з…"
+        },
+        {
+          "term": "mientras que / en cambio",
+          "meaning": "тоді як / натомість"
+        },
+        {
+          "term": "Cabe destacar que…",
+          "meaning": "Варто відзначити, що…"
+        },
+        {
+          "term": "En resumen / Para concluir",
+          "meaning": "Підсумовуючи / На завершення"
+        }
+      ]
+    },
+    {
+      "title": "Словник даних і трендів",
+      "items": [
+        {
+          "term": "el gráfico · la diapositiva",
+          "meaning": "графік · слайд презентації"
+        },
+        {
+          "term": "la facturación · los ingresos",
+          "meaning": "оборот (виторг) · доходи"
+        },
+        {
+          "term": "el crecimiento · la tendencia",
+          "meaning": "зростання · тенденція (тренд)"
+        },
+        {
+          "term": "aumentar · disminuir",
+          "meaning": "зростати · зменшуватися"
+        },
+        {
+          "term": "mantenerse estable · alcanzar un máximo",
+          "meaning": "залишатися стабільним · досягти максимуму"
+        },
+        {
+          "term": "el porcentaje · el trimestre",
+          "meaning": "відсоток · квартал"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як граматично ПРАВИЛЬНО сказати «Доходи зросли на 15 %»?",
+      "options": [
+        "Los ingresos aumentaron de 15 %.",
+        "Los ingresos aumentaron un 15 %.",
+        "Los ingresos aumentaron por 15 %.",
+        "Los ingresos aumentaron con 15 %."
+      ],
+      "answer": 1,
+      "why": "Із дієсловами зміни величини вживається <code>un X %</code> або <code>en un X %</code>: <code>aumentaron (en) un 15 %</code>."
+    },
+    {
+      "prompt": "Яка форма дієслова «mantenerse» правильна в Indefinido: «El precio se ___ estable»?",
+      "options": [
+        "mantenió",
+        "mantenía",
+        "mantuvo",
+        "mantengió"
+      ],
+      "answer": 2,
+      "why": "<code>Mantener</code> відмінюється як <code>tener</code> в Indefinido: <code>tener → tuvo</code>, отже <code>mantenerse → se mantuvo</code>."
+    },
+    {
+      "prompt": "Яка форма дієслова «disminuir» правильна в 3-й особі множини Indefinido?",
+      "options": [
+        "disminuieron",
+        "disminuyeron",
+        "disminuaron",
+        "disminuían"
+      ],
+      "answer": 1,
+      "why": "У дієслів на <code>-uir</code> у 3-й особі Indefinido голосна <code>i</code> переходить у <code>y</code>: <code>disminuyó, disminuyeron</code>."
+    },
+    {
+      "prompt": "Що означає фінансовий термін «la facturación»?",
+      "options": [
+        "Кількість слайдів у презентації.",
+        "Загальний оборот / виторг компанії за рахунками.",
+        "Рівень задоволеності співробітників.",
+        "Витрати на відрядження."
+      ],
+      "answer": 1,
+      "why": "<code>La facturación</code> — сумарний обсяг виставлених рахунків (оборот/виторг компанії)."
+    },
+    {
+      "prompt": "Яка фраза найкраще вводить дані з таблиці на слайді?",
+      "options": [
+        "Tal como muestra la tabla…",
+        "Sin embargo la tabla…",
+        "Antes de que la tabla…",
+        "A condición de que la tabla…"
+      ],
+      "answer": 0,
+      "why": "<code>Tal como muestra la tabla…</code> («Як показує таблиця…») — еталонна фраза для посилання на дані."
+    },
+    {
+      "prompt": "Який конектор найкраще підходить для протиставлення двох трендів: «Las ventas online subieron, ___ las físicas bajaron»?",
+      "options": [
+        "por lo tanto",
+        "mientras que",
+        "en primer lugar",
+        "tal como"
+      ],
+      "answer": 1,
+      "why": "<code>Mientras que</code> («тоді як») ідеально протиставляє два паралельні показники."
+    }
+  ],
+  "mission": {
+    "title": "Скрипт презентації квартальних даних для команди в Аліканте",
+    "prompt": "<p>Підготуйте короткий сценарій презентації (8–10 речень) результатів вашого відділу за останній <code>trimestre</code>:</p><ol><li><strong>Відкриття (2 речення):</strong> привітайте колег і використайте <code>En primer lugar</code> та <code>diapositiva</code>.</li><li><strong>Позитивна динаміка (2–3 речення):</strong> пошліться на візуал (<code>Tal como muestra la tabla</code> або <code>En este gráfico</code>), опишіть <code>la facturación</code>, <code>los ingresos</code> і <code>el crecimiento</code> за допомогою <code>aumentar un… %</code> та <code>alcanzar un máximo</code>.</li><li><strong>Порівняння та контраст (2–3 речення):</strong> порівняйте показники <code>en comparación con</code> попереднім періодом, використайте <code>disminuir</code>, <code>mantenerse estable</code> та <code>mientras que</code> або <code>en cambio</code>.</li><li><strong>Підсумок і Q&A (1–2 речення):</strong> завершіть фразою <code>En resumen</code>, оцініть <code>la tendencia</code> і запросіть до запитань.</li></ol>",
+    "criteria": [
+      "Логічна структура виступу з конекторами презентації (en primer lugar, a continuación, en comparación con, mientras que / en cambio, en resumen).",
+      "Правильне вживання прийменників і відсотків (aumentó un X %, disminuyó un Y %) та форм Indefinido (mantuvo, disminuyeron, alcanzó).",
+      "Використано щонайменше 8 термінів уроку (gráfico, facturación, crecimiento, diapositiva, porcentaje, trimestre, tendencia, ingresos тощо).",
+      "Природний професійний стиль усного виступу на рівні CEFR B1."
+    ]
+  }
+}

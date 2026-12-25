@@ -1,0 +1,651 @@
+{
+  "place": "Oviedo, España",
+  "heroImage": "/images/cities/oviedo.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 65,
+  "objectives": [
+    "Орієнтуватися на кулінарній карті Іспанії й упевнено розпізнавати легендарні регіональні страви: <code>paella valenciana, fabada asturiana, pulpo a la gallega, cocido madrileño</code>.",
+    "Розповідати про візит до ресторану, поєднуючи два минулі часи A2 — <strong>Pretérito Indefinido</strong> (завершені дії: <code>fuimos, pedimos, comimos, probé, pagamos</code>) та <strong>Pretérito Imperfecto</strong> (опис і атмосфера: <code>el local era acogedor, el servicio era muy amable, la comida estaba espectacular, había buen ambiente</code>).",
+    "Писати переконливий і живий відгук про ресторан іспанською (<code>una reseña</code>) з оцінкою атмосфери, сервісу та <code>relación calidad-precio</code>.",
+    "Рекомендувати улюблені заклади друзям і мандрівникам: <code>Lo recomiendo al cien por cien</code>, <code>Volvería sin duda</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Розповідь про візит у ресторан: «Indefinido» (дії) vs «Imperfecto» (опис атмосфери й сервісу)",
+      "notes": [
+        "Щоб яскраво розповісти про обід чи вечерю в Іспанії на рівні A2, потрібно поєднувати два минулі часи, які працюють у парі як кінокамера: <strong>Pretérito Indefinido</strong> фіксує конкретні завершені події (що сталося по черзі), а <strong>Pretérito Imperfecto</strong> малює фон, атмосферу, інтер’єр і враження від сервісу.",
+        "<strong>Pretérito Indefinido (події):</strong> <code>El sábado fuimos a una sidrería en Oviedo</code> («У суботу ми пішли до сидрерії в Ов’єдо»), <code>Pedimos fabada asturiana y pulpo a la gallega</code> («Ми замовили астурійську фабаду й восьминога по-галісійськи»), <code>Comimos genial y pagamos veinte euros por persona</code> («Ми поїли чудово й заплатили 20 євро з особи»), <code>Nos encantó el postre</code> («Нам дуже сподобався десерт»).",
+        "<strong>Pretérito Imperfecto (опис і фон):</strong> <code>El local era muy acogedor</code> («Заклад був дуже затишним»), <code>El servicio era muy amable y rápido</code> («Обслуговування було дуже привітним і швидким»), <code>La comida estaba espectacular</code> («Їжа була неймовірною»), <code>Había muy buen ambiente</code> («Була дуже гарна атмосфера»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Минулий час (A2)",
+            "Коли вживати у відгуку",
+            "Типові дієслова (ES)",
+            "Приклад у відгуку (ES)"
+          ],
+          "rows": [
+            [
+              "Pretérito Indefinido",
+              "Конкретний візит і замовлення",
+              "fuimos, reservamos, pedimos",
+              "Ayer fuimos a Oviedo y pedimos fabada asturiana."
+            ],
+            [
+              "Pretérito Indefinido",
+              "Результат трапези й оплата",
+              "probé, comimos, pagamos, nos encantó",
+              "Comimos genial, probé la sidra y nos encantó."
+            ],
+            [
+              "Pretérito Imperfecto (ser)",
+              "Опис закладу, сервісу, цін",
+              "era acogedor, era amable, eran justos",
+              "El restaurante era acogedor y el servicio era muy amable."
+            ],
+            [
+              "Pretérito Imperfecto (estar)",
+              "Смак страв під час візиту",
+              "estaba buenísimo, estaba en su punto",
+              "El pulpo a la gallega estaba tiernísimo y en su punto."
+            ],
+            [
+              "Pretérito Imperfecto (haber / tener)",
+              "Атмосфера, натовп, меню",
+              "había buen ambiente, tenía mucha variedad",
+              "Había muy buen ambiente y la carta tenía buena relación calidad-precio."
+            ],
+            [
+              "Рекомендація (Presente / Condicional)",
+              "Фінал відгуку (reseña)",
+              "lo recomiendo, volvería sin duda",
+              "¡Lo recomiendo al cien por cien y volvería sin duda!"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El domingo comimos genial en una sidrería de Oviedo: el servicio era muy amable y había un ambiente increíble.",
+          "У неділю ми чудово поїли в сидрерії в Ов’єдо: обслуговування було дуже привітним і панувала неймовірна атмосфера.",
+          "",
+          "/el ðoˈmiŋɡo koˈmimos xeˈnjal en ˈuna siðɾeˈɾia ðe oˈβjeðo | el seɾˈβiθjo ˈeɾa ˈmuj aˈmaβle i aˈβia un amˈbjente iŋkɾeˈiβle/"
+        ],
+        [
+          "Pedimos fabada asturiana y arroz con leche; las raciones eran enormes y todo estaba casero.",
+          "Ми замовили астурійську фабаду й рисовий пудинг; порції були величезними, і все було домашнім.",
+          "",
+          "/peˈðimos faˈβaða astuˈɾjana i aˈroθ kon ˈletʃe | las raˈθjones ˈeɾan eˈnoɾmes i ˈtoðo esˈtaβa kaˈseɾo/"
+        ],
+        [
+          "El año pasado probé la paella valenciana auténtica en Valencia y me encantó el socarrat.",
+          "Минулого року я скуштував(ла) справжню валенсійську паелью у Валенсії, і мені шалено сподобалася хрустка скоринка сокаррат.",
+          "",
+          "/el ˈaɲo paˈsaðo pɾoˈβe la paˈeʎa βalenˈθjana awˈtentika em baˈlenθja i me eŋkanˈto el sokaˈrat/"
+        ],
+        [
+          "Excelente relación calidad-precio: lo recomiendo al cien por cien y volvería sin duda.",
+          "Чудове співвідношення ціни та якості: рекомендую на сто відсотків і повернувся(лася) б без сумніву.",
+          "",
+          "/eksθeˈlente relaˈθjoŋ kaliˈðað ˈpɾeθjo | lo rekoˈmjendo al ˈθjem poɾ ˈθjen i βolβeˈɾia sin ˈduða/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Золоте правило пари часів: «fuimos / comimos» vs «era / estaba / había»",
+        "body": "Запам’ятайте просту підказку для відгуку: коли називаєте <strong>подію</strong> («пішли, замовили, поїли, заплатили»), беріть <strong>Indefinido</strong> (<code>fuimos, pedimos, comimos, pagamos</code>); коли описуєте <strong>яким усе було</strong> («був затишним, був привітним, було смачно, була атмосфера»), беріть <strong>Imperfecto</strong> (<code>era, estaba, había</code>)!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-paella-kitchen.webp",
+        "caption": "Гастрономічна карта Іспанії: від астурійської фабади в Ов’єдо до валенсійської паельї та галісійського восьминога.",
+        "altText": "Ілюстрація іспанської кухні з регіональними стравами"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Кулінарна карта Іспанії: 4 легендарні регіональні страви та мистецтво писати «una reseña»",
+      "notes": [
+        "Завершуючи нашу гастрономічну подорож Іспанією в Ов’єдо (Астурія), зберемо головну <strong>кулінарну карту регіонів</strong> — чотири страви, які визначають іспанську ідентичність:",
+        "<strong>1. La paella valenciana (Валенсія):</strong> традиційно готується на дровах із куркою (<code>pollo</code>), кроликом (<code>conejo</code>), зеленою квасолею (<code>judías verdes</code>), великими бобами <code>garrofó</code>, шафраном і золотистою хрусткою скоринкою рису на дні — <code>el socarrat</code>. Іспанці їдять її в обід, а не пізно ввечері!",
+        "<strong>2. La fabada asturiana (Астурія, Ов’єдо):</strong> королева зимової кухні півночі! Густе ароматне рагу з великої ніжної білої квасолі (<code>fabes</code>) та м’ясного набору <code>compango</code> (астурійський <code>chorizo</code>, <code>morcilla</code>, <code>lacón</code>), яке подають із келишком натурального сидру (<code>sidra natural</code>) на вулиці <code>Calle Gascona</code> в Ов’єдо.",
+        "<strong>3. El pulpo a la gallega / pulpo á feira (Галісія):</strong> відварений ніжний восьминіг, нарізаний ножицями на дерев’яній тарілці, щедро политий оливковою олією, посипаний крупною сіллю й паприкою (<code>pimentón dulce o picante</code>).<br><strong>4. El cocido madrileño (Мадрид):</strong> недільне свято з нутом (<code>garbanzos</code>), овочами та м’ясом, яке подають у два або три заходи (<code>vuelcos</code>): спочатку наваристий бульйон із вермішеллю, а потім нут, капусту й м’ясо!",
+        "<strong>Як написати чудову <code>reseña</code> (відгук про ресторан):</strong> 1) коли й із ким ходили (Indefinido), 2) що замовили (Indefinido), 3) якими були їжа, атмосфера й сервіс (Imperfecto), 4) <code>relación calidad-precio</code> і фінальна рекомендація (<code>Lo recomiendo… / Volvería sin duda</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Регіон Іспанії",
+            "Культова страва (ES)",
+            "Ключові інгредієнти й особливість"
+          ],
+          "rows": [
+            [
+              "Валенсія",
+              "la paella valenciana",
+              "Рис, шафран, курка, кролик, овочі, socarrat (обідня страва)"
+            ],
+            [
+              "Астурія (Ов’єдо)",
+              "la fabada asturiana",
+              "Велика біла квасоля fabes, chorizo, morcilla — до сидру!"
+            ],
+            [
+              "Галісія",
+              "el pulpo a la gallega",
+              "Восьминіг на дерев’яній тарілці з олією, сіллю та pimentón"
+            ],
+            [
+              "Мадрид",
+              "el cocido madrileño",
+              "Наваристий суп + нут (garbanzos), овочі й м’ясо в кілька подач"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En Oviedo cenamos en la Calle Gascona: el servicio era rapidísimo y la fabada asturiana estaba deliciosa.",
+          "В Ов’єдо ми вечеряли на вулиці Calle Gascona: сервіс був блискавичним, а астурійська фабада була смачнющою.",
+          "",
+          "/en oˈβjeðo θeˈnamos en la ˈkaʎe ɣasˈkona | el seɾˈβiθjo ˈeɾa rapiˈðisimo i la faˈβaða astuˈɾjana esˈtaβa ðeliˈθjosa/"
+        ],
+        [
+          "En Galicia probamos el pulpo a la gallega con pimentón picante y nos encantó.",
+          "У Галісії ми скуштували восьминога по-галісійськи з гострою паприкою, і він нас підкорив.",
+          "",
+          "/en ɡaˈliθja pɾoˈβamos el ˈpulpo a la ɣaˈʎeɣa kom pimenˈtom piˈkante i nos eŋkanˈto/"
+        ],
+        [
+          "El cocido madrileño es el plato tradicional de invierno en Madrid y las raciones siempre son generosas.",
+          "Мадридське косідо — традиційна зимова страва в Мадриді, і порції завжди щедрі.",
+          "",
+          "/el koˈθiðo maðɾiˈleɲo es el ˈplato tɾaðiθjoˈnal ðe imˈbjeɾno em maˈðɾið i las raˈθjones ˈsjempɾe soŋ xeneˈɾosas/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Бульвар сидру в Ов’єдо: «Calle Gascona»",
+        "body": "В Ов’єдо є ціла вулиця, присвячена астурійській гастрономії, — <code>Calle Gascona</code> («Бульвар сидру»). Тут сидрерії стоять пліч-о-пліч, офіціанти майстерно наливають <code>sidra</code> з висоти, а щедрі порції <code>fabada asturiana</code> та <code>cachopo</code> легко нагодують двох!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для кулінарної карти Іспанії та відгуків про ресторани",
+      "notes": [
+        "Ці 15 виразів підсумовують курс A2 і дають вам усе необхідне для яскравих розповідей і відгуків про іспанську кухню.",
+        "Звертайте увагу на вимову <code>/θ/</code> у <code>valenciana, cocido, servicio, relación, cien</code> і <code>/ʎ/</code> у <code>paella, gallega</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la paella valenciana",
+              "валенсійська паелья",
+              "ім. ж.р.",
+              "/la paˈeʎa βalenˈθjana/",
+              "Comimos una paella valenciana espectacular al mediodía."
+            ],
+            [
+              "la fabada asturiana",
+              "астурійська фабада (рагу з білої квасолі)",
+              "ім. ж.р.",
+              "/la faˈβaða astuˈɾjana/",
+              "En Oviedo probé la auténtica fabada asturiana."
+            ],
+            [
+              "el pulpo a la gallega",
+              "восьминіг по-галісійськи",
+              "ім. ч.р.",
+              "/el ˈpulpo a la ɣaˈʎeɣa/",
+              "El pulpo a la gallega estaba tiernísimo."
+            ],
+            [
+              "el cocido madrileño",
+              "мадридське косідо (суп і нут із м’ясом)",
+              "ім. ч.р.",
+              "/el koˈθiðo maðɾiˈleɲo/",
+              "En invierno en Madrid nos encantó el cocido madrileño."
+            ],
+            [
+              "la reseña",
+              "відгук (онлайн-рецензія)",
+              "ім. ж.р.",
+              "/la reˈseɲa/",
+              "Voy a escribir una reseña de cinco estrellas."
+            ],
+            [
+              "el servicio",
+              "обслуговування, сервіс",
+              "ім. ч.р.",
+              "/el seɾˈβiθjo/",
+              "El servicio era muy amable y atento."
+            ],
+            [
+              "el ambiente",
+              "атмосфера",
+              "ім. ч.р.",
+              "/el amˈbjente/",
+              "Había muy buen ambiente en la sidrería."
+            ],
+            [
+              "acogedor / acogedora",
+              "затишний / затишна",
+              "прикм.",
+              "/akoxeˈðoɾ/",
+              "El restaurante era pequeño pero muy acogedor."
+            ],
+            [
+              "amable",
+              "привітний, люб’язний",
+              "прикм.",
+              "/aˈmaβle/",
+              "Los camareros eran súper amables con nosotros."
+            ],
+            [
+              "casero / casera",
+              "домашній / домашня (про їжу)",
+              "прикм.",
+              "/kaˈseɾo/",
+              "Todos los postres eran caseros y buenísimos."
+            ],
+            [
+              "espectacular",
+              "неймовірний, вражаючий",
+              "прикм.",
+              "/espektakuˈlaɾ/",
+              "La comida estaba espectacular de principio a fin."
+            ],
+            [
+              "la relación calidad-precio",
+              "співвідношення ціни та якості",
+              "ім. ж.р.",
+              "/la relaˈθjoŋ kaliˈðað ˈpɾeθjo/",
+              "Tiene una relación calidad-precio inmejorable."
+            ],
+            [
+              "encantar (me/nos encantó)",
+              "шалено сподобатися",
+              "дієсл. (-ar)",
+              "/eŋkanˈtaɾ/",
+              "Nos encantó tanto la comida como el trato."
+            ],
+            [
+              "recomendar al cien por cien",
+              "рекомендувати на 100%",
+              "дієсл. фр.",
+              "/rekomenˈdaɾ al ˈθjem poɾ ˈθjen/",
+              "Lo recomiendo al cien por cien si visitáis Oviedo."
+            ],
+            [
+              "volvería sin duda",
+              "я повернувся(лася) б без сумніву",
+              "фраза",
+              "/bolβeˈɾia sin ˈduða/",
+              "Comimos genial y volvería sin duda."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Слова-підсилювачі для живого відгуку!",
+        "body": "В іспанських відгуках дуже природно звучать суфікси <code>-ísimo/a</code> та вирази захвату: <code>buenísimo</code> (неймовірно смачно), <code>tiernísimo</code> (надзвичайно ніжний), <code>de diez</code> («на 10 із 10»), <code>inmejorable</code> (неперевершений)!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Обговорення гастро-подорожі й написання відгуку в Ов’єдо",
+      "notes": [
+        "Андрій і Дарина завершують гастрономічну подорож Іспанією в Ов’єдо: вони обговорюють свій обід у сидрерії на <code>Calle Gascona</code>, згадують інші регіональні страви та разом пишуть <code>reseña</code>. Зверніть увагу на чергування Indefinido та Imperfecto!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Daryna",
+          "target": "¡Madre mía, qué bien comimos hoy en la sidrería de la Calle Gascona! Voy a escribir una reseña ahora mismo.",
+          "translation": "Ой лишенько, як чудово ми сьогодні поїли в сидрерії на Calle Gascona! Я зараз же напишу відгук.",
+          "note": "<code>comimos</code> (Indefinido — завершена подія) + <code>una reseña</code>."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "¡Sí, se merecen cinco estrellas! El local era muy acogedor, había muy buen ambiente y el servicio era súper amable.",
+          "translation": "Так, вони заслуговують на п’ять зірок! Заклад був дуже затишним, була чудова атмосфера, а сервіс був суперпривітним.",
+          "note": "Три Imperfecto для опису фону: <code>era acogedor</code>, <code>había buen ambiente</code>, <code>era amable</code>."
+        },
+        {
+          "speaker": "Daryna",
+          "target": "Totalmente. ¿Te acuerdas de cuando probamos la fabada asturiana? ¡Estaba espectacular y todo era cien por cien casero!",
+          "translation": "Абсолютно. Пам’ятаєш, як ми скуштували астурійську фабаду? Вона була неймовірною, і все було на сто відсотків домашнім!",
+          "note": "Контраст у межах однієї думки: <code>probamos</code> (Indefinido) vs <code>estaba / era</code> (Imperfecto)."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Y de entrante pedimos pulpo a la gallega: estaba tiernísimo y en su punto. Además, el camarero nos escanció la sidra con una sonrisa.",
+          "translation": "А на закуску ми замовили восьминога по-галісійськи: він був надзвичайно ніжним і ідеально приготованим. Крім того, офіціант наливав нам сидр із усмішкою.",
+          "note": "<code>pedimos</code>, <code>escanció</code> (Indefinido) + <code>estaba</code> (Imperfecto)."
+        },
+        {
+          "speaker": "Daryna",
+          "target": "De todo nuestro viaje por España, ¿qué plato regional te gustó más? En Valencia comimos una paella valenciana increíble.",
+          "translation": "За всю нашу подорож Іспанією яка регіональна страва тобі сподобалася найбільше? У Валенсії ми їли неймовірну валенсійську паелью.",
+          "note": "<code>paella valenciana</code> + Indefinido (<code>gustó, comimos</code>)."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Es difícil elegir… La paella valenciana me encantó, y el cocido madrileño que probamos en Madrid también estaba buenísimo, pero la fabada asturiana de hoy ha ganado.",
+          "translation": "Важко обрати… Валенсійська паелья мені шалено сподобалася, і мадридське косідо, яке ми куштували в Мадриді, також було неймовірним, але сьогоднішня астурійська фабада перемогла.",
+          "note": "Усі 4 культові страви Іспанії в живій розмові!"
+        },
+        {
+          "speaker": "Daryna",
+          "target": "Mira qué tal queda la reseña: «Fuimos a comer en Oviedo y comimos genial. El servicio era muy amable, la comida estaba espectacular y la relación calidad-precio era excelente».",
+          "translation": "Поглянь, як виходить відгук: «Ми пішли пообідати в Ов’єдо і поїли чудово. Сервіс був дуже привітним, їжа була неймовірною, а співвідношення ціни та якості — відмінним».",
+          "note": "Ідеальний шаблон відгуку A2 (<code>relación calidad-precio</code>)."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "¡Perfecta! Añade al final: «Lo recomiendo al cien por cien y volvería sin duda». ¡Por un viaje gastronómico inolvidable!",
+          "translation": "Ідеально! Додай у кінці: «Рекомендую на сто відсотків і повернувся б без сумніву». За незабутню гастрономічну подорож!",
+          "note": "<code>Lo recomiendo al cien por cien</code> + <code>volvería sin duda</code> — золотий фінал відгуку й усього курсу!"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Вітаємо! Ви підкорили гастрономічну Іспанію на рівні A2!",
+        "body": "Від ранкової кави й <code>tostada</code> до тапас, вин Ла-Ріохи, ринків Кордови, кухні Кадіса та сидрерій Ов’єдо — тепер ви не просто замовляєте страви іспанською, а вільно живете в культурі <code>sobremesa</code>, регіональних рецептів і теплих бесід за столом. <code>¡Buen provecho y hasta la próxima mesa!</code>"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la paella valenciana",
+      "la fabada asturiana",
+      "el pulpo a la gallega",
+      "el cocido madrileño",
+      "la reseña",
+      "el servicio",
+      "el ambiente",
+      "acogedor",
+      "amable",
+      "casero",
+      "la relación calidad-precio",
+      "volvería sin duda"
+    ],
+    "gaps": [
+      {
+        "prompt": "Ayer ___ genial en una sidrería tradicional de Oviedo. (nosotros, comer — Indefinido)",
+        "solution": "comimos",
+        "accepted": [
+          "comimos"
+        ],
+        "hint": "Завершена дія вчора (Indefinido, <code>nosotros</code> від <code>comer</code>).",
+        "explanation": "Для конкретної завершеної події в минулому вживаємо Pretérito Indefinido: <code>comimos</code>."
+      },
+      {
+        "prompt": "El restaurante ___ muy acogedor y el servicio era muy amable. (ser — Imperfecto)",
+        "solution": "era",
+        "accepted": [
+          "era"
+        ],
+        "hint": "Опис інтер’єру й атмосфери в минулому (Imperfecto від <code>ser</code>).",
+        "explanation": "Опис фону та якостей закладу завжди стоїть в Imperfecto: <code>era</code>."
+      },
+      {
+        "prompt": "La fabada asturiana y el pulpo a la gallega ___ espectaculares. (estar — Imperfecto, 3-тя ос. мн.)",
+        "solution": "estaban",
+        "accepted": [
+          "estaban"
+        ],
+        "hint": "Опис смаку страв у множині в Imperfecto (<code>estar</code>).",
+        "explanation": "Дві страви — множина в Imperfecto: <code>estaban espectaculares</code>."
+      },
+      {
+        "prompt": "El verano pasado ___ la paella valenciana auténtica en Valencia. (yo, probar — Indefinido)",
+        "solution": "probé",
+        "accepted": [
+          "probé"
+        ],
+        "hint": "Конкретний разовий досвід у минулому (Indefinido, <code>yo</code> від <code>probar</code> із тильдою!).",
+        "explanation": "Разова завершена подія минулого літа — Indefinido: <code>probé</code>."
+      },
+      {
+        "prompt": "En el local ___ muy buen ambiente y todos los postres eran caseros. (haber — Imperfecto)",
+        "solution": "había",
+        "accepted": [
+          "había"
+        ],
+        "hint": "Безособовий опис фону в минулому («була атмосфера» — Imperfecto від <code>haber</code>).",
+        "explanation": "Для опису атмосфери в минулому використовуємо <code>había</code>: <code>Había muy buen ambiente</code>."
+      },
+      {
+        "prompt": "Comimos de maravilla: lo recomiendo al cien por cien y ___ sin duda. (yo, volver — Condicional)",
+        "solution": "volvería",
+        "accepted": [
+          "volvería"
+        ],
+        "hint": "Умовний спосіб для фіналу відгуку («я б повернувся/повернулася»).",
+        "explanation": "<code>Volvería sin duda</code> — найпопулярніша фінальна фраза позитивних іспанських відгуків."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Ми чудово поїли в Ов’єдо: сервіс був дуже привітним, а заклад був затишним.",
+        "solution": "Comimos genial en Oviedo: el servicio era muy amable y el local era acogedor.",
+        "accepted": [
+          "Comimos genial en Oviedo: el servicio era muy amable y el local era acogedor.",
+          "Comimos genial en Oviedo; el servicio era muy amable y el restaurante era acogedor."
+        ],
+        "hint": "<code>Comimos genial en Oviedo: el servicio era muy amable y el local era acogedor.</code>",
+        "explanation": "Ідеальний контраст: <code>comimos</code> (Indefinido) + <code>era amable / era acogedor</code> (Imperfecto)."
+      },
+      {
+        "prompt": "Ми замовили астурійську фабаду й восьминога по-галісійськи, і вони нам шалено сподобалися.",
+        "solution": "Pedimos fabada asturiana y pulpo a la gallega, y nos encantaron.",
+        "accepted": [
+          "Pedimos fabada asturiana y pulpo a la gallega, y nos encantaron.",
+          "Pedimos fabada asturiana y pulpo a la gallega y nos encantaron."
+        ],
+        "hint": "<code>Pedimos fabada asturiana y pulpo a la gallega, y nos encantaron.</code>",
+        "explanation": "Обидві події завершені — Indefinido: <code>pedimos</code> і <code>nos encantaron</code> (мн.)."
+      },
+      {
+        "prompt": "У Валенсії ми скуштували валенсійську паелью, а в Мадриді — мадридське косідо.",
+        "solution": "En Valencia probamos la paella valenciana y en Madrid, el cocido madrileño.",
+        "accepted": [
+          "En Valencia probamos la paella valenciana y en Madrid, el cocido madrileño.",
+          "En Valencia probamos la paella valenciana y en Madrid probamos el cocido madrileño."
+        ],
+        "hint": "<code>En Valencia probamos la paella valenciana y en Madrid, el cocido madrileño.</code>",
+        "explanation": "<code>Probamos</code> у Indefinido для конкретних епізодів подорожі."
+      },
+      {
+        "prompt": "Їжа була неймовірною, усе було домашнім і панувала дуже гарна атмосфера.",
+        "solution": "La comida estaba espectacular, todo era casero y había muy buen ambiente.",
+        "accepted": [
+          "La comida estaba espectacular, todo era casero y había muy buen ambiente."
+        ],
+        "hint": "<code>La comida estaba espectacular, todo era casero y había muy buen ambiente.</code>",
+        "explanation": "Опис фону й якості у відгуку — три форми Imperfecto: <code>estaba, era, había</code>."
+      },
+      {
+        "prompt": "Я напишу дуже позитивний відгук, тому що співвідношення ціни та якості було чудовим.",
+        "solution": "Voy a escribir una reseña muy positiva porque la relación calidad-precio era excelente.",
+        "accepted": [
+          "Voy a escribir una reseña muy positiva porque la relación calidad-precio era excelente.",
+          "Escribiré una reseña muy positiva porque la relación calidad-precio era excelente."
+        ],
+        "hint": "<code>Voy a escribir una reseña muy positiva porque la relación calidad-precio era excelente.</code>",
+        "explanation": "<code>Una reseña</code> + ключовий термін відгуків <code>la relación calidad-precio</code>."
+      },
+      {
+        "prompt": "Я рекомендую цей ресторан на сто відсотків і повернувся(лася) б без сумніву!",
+        "solution": "Recomiendo este restaurante al cien por cien y volvería sin duda.",
+        "accepted": [
+          "Recomiendo este restaurante al cien por cien y volvería sin duda.",
+          "Lo recomiendo al cien por cien y volvería sin duda."
+        ],
+        "hint": "<code>Recomiendo este restaurante al cien por cien y volvería sin duda.</code>",
+        "explanation": "Найприродніший завершальний акорд для іспанської <code>reseña</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Кулінарна карта Іспанії",
+      "items": [
+        {
+          "term": "la paella valenciana",
+          "meaning": "валенсійська паелья (Валенсія)"
+        },
+        {
+          "term": "la fabada asturiana",
+          "meaning": "астурійська фабада (Астурія / Ов’єдо)"
+        },
+        {
+          "term": "el pulpo a la gallega",
+          "meaning": "восьминіг по-галісійськи (Галісія)"
+        },
+        {
+          "term": "el cocido madrileño",
+          "meaning": "мадридське косідо (Мадрид)"
+        },
+        {
+          "term": "casero · espectacular · en su punto",
+          "meaning": "домашній · неймовірний · ідеально приготований"
+        },
+        {
+          "term": "la relación calidad-precio",
+          "meaning": "співвідношення ціни та якості"
+        }
+      ]
+    },
+    {
+      "title": "Indefinido vs Imperfecto у відгуку",
+      "items": [
+        {
+          "term": "fuimos · pedimos · probé · comimos",
+          "meaning": "Indefinido: завершені дії під час візиту"
+        },
+        {
+          "term": "me / nos encantó (encantaron)",
+          "meaning": "Indefinido: шалено сподобалося"
+        },
+        {
+          "term": "el local era acogedor · el servicio era amable",
+          "meaning": "Imperfecto: опис закладу й сервісу"
+        },
+        {
+          "term": "la comida estaba espectacular · había buen ambiente",
+          "meaning": "Imperfecto: опис їжі та атмосфери"
+        },
+        {
+          "term": "una reseña · lo recomiendo al cien por cien",
+          "meaning": "відгук · рекомендую на 100%"
+        },
+        {
+          "term": "volvería sin duda",
+          "meaning": "повернувся(лася) б без сумніву"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Який минулий час слід обрати для опису інтер’єру, атмосфери та ввічливості сервісу у відгуку про ресторан?",
+      "options": [
+        "Pretérito Indefinido (fue acogedor, hubo ambiente)",
+        "Pretérito Imperfecto (el local era acogedor, el servicio era muy amable, había buen ambiente)",
+        "Imperativo afirmativo (sé acogedor)",
+        "Лише Presente simple"
+      ],
+      "answer": 1,
+      "why": "Для опису фону, атмосфери й характеристик закладу в минулому використовується <strong>Pretérito Imperfecto</strong> (<code>era, estaba, había</code>)."
+    },
+    {
+      "prompt": "З якого регіону Іспанії походить «la fabada asturiana» — густе рагу з білої квасолі та м’ясного compango?",
+      "options": [
+        "Валенсія",
+        "Андалусія",
+        "Астурія (Ов’єдо)",
+        "Каталонія"
+      ],
+      "answer": 2,
+      "why": "<code>La fabada asturiana</code> — кулінарний символ Астурії, який традиційно подають із натуральним сидром в Ов’єдо."
+    },
+    {
+      "prompt": "Яка традиційна галісійська страва подається на дерев’яній тарілці з оливковою олією, сіллю та паприкою (pimentón)?",
+      "options": [
+        "el cocido madrileño",
+        "el pulpo a la gallega",
+        "la crema catalana",
+        "el gazpacho andaluz"
+      ],
+      "answer": 1,
+      "why": "<code>El pulpo a la gallega</code> (восьминіг по-галісійськи) — культова страва Галісії з олією, крупною сіллю та <code>pimentón</code>."
+    },
+    {
+      "prompt": "Оберіть речення, де ПРАВИЛЬНО поєднано Indefinido (подія) та Imperfecto (опис):",
+      "options": [
+        "Ayer comíamos genial y el servicio fue muy amable.",
+        "Ayer comimos genial y el servicio era muy amable.",
+        "Ayer comemos genial y el servicio será amable.",
+        "Ayer comimos genial y el servicio hubo amable."
+      ],
+      "answer": 1,
+      "why": "Завершена подія «поїли» стоїть у Indefinido (<code>comimos</code>), а опис сервісу — в Imperfecto (<code>era muy amable</code>)."
+    },
+    {
+      "prompt": "Що означає вираз «buena relación calidad-precio» в іспанському відгуку про ресторан?",
+      "options": [
+        "Гарне співвідношення ціни та якості",
+        "Дуже дорогий ресторан високої кухні",
+        "Оплата лише готівкою",
+        "Меню без десертів"
+      ],
+      "answer": 0,
+      "why": "<code>La relación calidad-precio</code> («співвідношення ціни та якості») — один із найпопулярніших критеріїв в іспанських відгуках."
+    },
+    {
+      "prompt": "Яка з цих фраз є НАЙПРИРОДНІШИМ завершенням захопленої «reseña» іспанською?",
+      "options": [
+        "Quería reservar una mesa para cuatro.",
+        "¿Quién da la vez en este puesto?",
+        "Lo recomiendo al cien por cien y volvería sin duda.",
+        "Fríelas a fuego lento en la sartén."
+      ],
+      "answer": 2,
+      "why": "<code>Lo recomiendo al cien por cien y volvería sin duda</code> — жива й переконлива формула фінальної рекомендації."
+    }
+  ],
+  "mission": {
+    "title": "Фінальна місія курсу: відгук (reseña) про улюблений іспанський ресторан",
+    "prompt": "<p>Напишіть повноцінний онлайн-відгук (<code>una reseña</code>, 80–110 слів) про вигаданий або реальний візит до ресторану в Іспанії (наприклад, в Ов’єдо, Валенсії, Мадриді або Галісії):</p><ol><li><strong>Події візиту (Pretérito Indefinido):</strong> розкажіть, коли й куди ви пішли, які регіональні страви замовили й скуштували (включіть 1–2 страви: <code>paella valenciana, fabada asturiana, pulpo a la gallega, cocido madrileño</code>) за допомогою <code>fuimos, pedimos, probé, comimos, nos encantó</code>.</li><li><strong>Атмосфера та сервіс (Pretérito Imperfecto):</strong> опишіть інтер’єр, обслуговування, смак страв і ціни через <code>era acogedor, el servicio era muy amable, la comida estaba espectacular, todo era casero, había buen ambiente</code>.</li><li><strong>Висновок і рекомендація:</strong> оцініть <code>la relación calidad-precio</code> і завершіть відгук фразами <code>Lo recomiendo al cien por cien</code> та <code>Volvería sin duda</code>.</li></ol>",
+    "criteria": [
+      "Правильно поєднано Pretérito Indefinido (завершені дії: fuimos, pedimos, probé, comimos) та Pretérito Imperfecto (опис: era, estaba, había).",
+      "Згадано автентичні регіональні страви Іспанії (paella valenciana, fabada asturiana, pulpo a la gallega або cocido madrileño).",
+      "Включено лексику відгуку (el servicio, el ambiente, acogedor, amable, casero, espectacular, la relación calidad-precio).",
+      "Додано переконливу фінальну рекомендацію («Lo recomiendo al cien por cien» і «Volvería sin duda»)."
+    ]
+  }
+}

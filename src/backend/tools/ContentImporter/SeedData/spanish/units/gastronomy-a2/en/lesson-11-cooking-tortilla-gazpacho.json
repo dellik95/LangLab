@@ -1,0 +1,670 @@
+{
+  "place": "Cádiz, España",
+  "heroImage": "/images/cities/cadiz.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Give step-by-step recipe instructions using affirmative imperatives for <code>tú</code> and <code>vosotros</code>: <code>pela, corta, fríe, bate, mezcla, añade, sirve / pelad, batid</code>.",
+    "Attach object pronouns to affirmative imperatives with accurate written accents: <code>córtalas, fríelas, bátelos, añádele, mézclalo, sírvelo</code>.",
+    "Cook two iconic Spanish dishes — <code>tortilla de patatas</code> and <code>gazpacho andaluz</code> — using authentic Spain kitchen vocabulary (<code>patatas, sartén, batidora, fuego lento</code>).",
+    "Sequence recipe steps cleanly with discourse connectors: <code>primero, luego, después, a continuación, por último</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Kitchen Imperatives ('tú / vosotros') · Attached Pronouns ('córtalas, fríelas, añádele') · Accent Marks",
+      "notes": [
+        "Spanish recipes and cooking classes rely on the <strong>affirmative imperative</strong> (<code>tú</code> matches the 3rd-person singular present tense!): <code>pelar → pela</code>, <code>cortar → corta</code>, <code>freír (e→i) → fríe</code>, <code>batir → bate</code>, <code>mezclar → mezcla</code>, <code>añadir → añade</code>, <code>servir (e→i) → sirve</code>. When addressing a group in Spain, use <code>vosotros</code> (simply swap final <code>-r</code> for <code>-d</code>): <code>pelad, cortad, batid, añadid</code>!",
+        "In <strong>affirmative imperatives</strong>, direct and indirect object pronouns (<code>lo, la, los, las, le</code>) are <strong>always attached directly to the end of the verb</strong>: <code>Corta las patatas → Córtalas</code> ('Slice them'), <code>Fríe las patatas → Fríelas</code> ('Fry them'), <code>Bate los huevos → Bátelos</code> ('Beat them'), <code>Añade sal al gazpacho → Añádele sal</code> ('Add salt to it').",
+        "<strong>Golden accent rule:</strong> attaching a pronoun keeps the spoken stress on the verb's original stressed syllable — turning the word into an <em>esdrújula</em> (stressed third-to-last syllable), which <strong>requires a written accent mark</strong>: <code>corta → córtalas</code>, <code>bate → bátelos</code>, <code>mezcla → mézclalo</code>, <code>añade → añádele</code>, <code>sirve → sírvelo</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Infinitive (ES)",
+            "Imperative (tú / vosotros)",
+            "With Attached Pronoun",
+            "Recipe Example (ES)"
+          ],
+          "rows": [
+            [
+              "pelar (to peel)",
+              "pela / pelad",
+              "pélalas (las patatas)",
+              "Primero pela las patatas y lávalas bien."
+            ],
+            [
+              "cortar (to cut/slice)",
+              "corta / cortad",
+              "córtalas (en rodajas)",
+              "Córtalas en láminas finas con cuidado."
+            ],
+            [
+              "freír (e→i, to fry)",
+              "fríe / freíd",
+              "fríelas (a fuego lento)",
+              "Fríelas en aceite de oliva a fuego lento."
+            ],
+            [
+              "batir (to beat/whisk)",
+              "bate / batid",
+              "bátelos (los huevos)",
+              "Bate los huevos en un bol y bátelos bien."
+            ],
+            [
+              "mezclar (to mix)",
+              "mezcla / mezclad",
+              "mézclalo (todo)",
+              "Mézclalo todo suavemente en el bol."
+            ],
+            [
+              "añadir (to add)",
+              "añade / añadid",
+              "añádele (sal / aceite)",
+              "Añádele una pizca de sal y un chorrito de aceite."
+            ],
+            [
+              "servir (e→i, to serve)",
+              "sirve / servid",
+              "sírvelo (muy frío)",
+              "Por último, sirve el gazpacho y sírvelo bien frío."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Primero pela cuatro patatas grandes, córtalas en rodajas finas y fríelas a fuego lento.",
+          "First peel four large potatoes, slice them thinly, and fry them gently over low heat.",
+          "",
+          "/pɾiˈmeɾo ˈpela ˈkwatɾo paˈtatas ˈɣɾandes | ˈkoɾtalas en roˈðaxas ˈfinas i ˈfɾielas a ˈfweɣo ˈlento/"
+        ],
+        [
+          "Luego bate cinco huevos en un bol grande, añádele sal y mézclalo con las patatas.",
+          "Next beat five eggs in a large bowl, add salt to it, and mix it with the potatoes.",
+          "",
+          "/ˈlweɣo ˈβate ˈθiŋko ˈweβos en um ˈbol ˈɣɾande | aˈɲaðele ˈsal i ˈmeθklalo kon las paˈtatas/"
+        ],
+        [
+          "Para el gazpacho andaluz, tritura los tomates con pepino, pimiento y ajo en la batidora.",
+          "For Andalusian gazpacho, blend the tomatoes with cucumber, green pepper, and garlic in the blender.",
+          "",
+          "/ˈpaɾa el ɡaθˈpatʃo andaˈluθ | tɾiˈtuɾa los toˈmates kom peˈpino piˈmjento i ˈaxo en la βatiˈðoɾa/"
+        ],
+        [
+          "Chicos, pelad los tomates, añadid aceite de oliva y servid el gazpacho bien frío.",
+          "Everyone, peel the tomatoes, add olive oil, and serve the gazpacho ice-cold.",
+          "",
+          "/ˈtʃikos | peˈlað los toˈmates aɲaˈðið aˈθejte ðe oˈliβa i seɾˈβið el ɡaθˈpatʃo βjeɱ ˈfɾio/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Spain's 'patatas' & the Great National Debate: '¿Con cebolla o sin cebolla?'",
+        "body": "In Spain, potatoes are standardly <code>las patatas</code> (never just Latin American 'papas', though 'papas' is heard in the Canaries and parts of Andalusia). And Spain's liveliest culinary debate is whether <code>tortilla de patatas</code> belongs with onion or without (<code>¿con cebolla o sin cebolla?</code>) — both sides defend their camp passionately!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-paella-kitchen.webp",
+        "caption": "Cooking workshop in Andalusia: preparing homemade tortilla de patatas and chilled gazpacho andaluz.",
+        "altText": "Illustration of a bright Spanish kitchen with fresh vegetables and cookware"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Two Queens of the Spanish Kitchen: 'tortilla de patatas' & 'gazpacho andaluz' from Cádiz",
+      "notes": [
+        "<strong>1. Tortilla de patatas (Spanish potato omelette):</strong> a classic recipe for four needs just <code>patatas</code>, <code>huevos</code>, generous <code>aceite de oliva</code>, <code>sal</code>, and (optionally!) <code>cebolla</code>. The secret to a velvety texture is cooking the sliced potatoes gently (<code>pochar / freír a fuego lento</code>) in a frying pan (<code>la sartén</code>) until tender rather than crisp, folding them into beaten eggs, and flipping the omelette (<code>dar la vuelta</code>) using a flat plate!",
+        "<strong>2. Gazpacho andaluz (Andalusian gazpacho):</strong> in sun-drenched Cádiz, <code>el gazpacho</code> is a chilled raw-vegetable soup often drunk straight from a glass! Combine ripe <code>tomates maduros</code>, <code>pepino</code> (cucumber), <code>pimiento verde</code> (green pepper), a clove of <code>ajo</code> (garlic), <code>aceite de oliva virgen extra</code>, <code>vinagre de Jerez</code> (aged sherry vinegar from Cádiz province!), a pinch of <code>sal</code>, and cold water. Blend until silky (<code>triturar en la batidora</code>) and chill thoroughly.",
+        "<strong>Sequence connectors (A2):</strong> structure any recipe like a pro using <code>Primero…</code> (First…), <code>Luego / Después…</code> (Then / Afterwards…), <code>A continuación…</code> (Next…), and <code>Por último / Finalmente…</code> (Finally / Lastly…)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Recipe Stage",
+            "Tortilla de patatas",
+            "Gazpacho andaluz"
+          ],
+          "rows": [
+            [
+              "Primero (first)",
+              "Pela las patatas y la cebolla, y córtalas finas.",
+              "Lava los tomates, el pepino y el pimiento."
+            ],
+            [
+              "Luego (then)",
+              "Fríelas en la sartén a fuego lento en aceite de oliva.",
+              "Córtalos en trozos y ponlos en la batidora con ajo."
+            ],
+            [
+              "Después (next)",
+              "Bate los huevos en un bol y añádele sal.",
+              "Tritúralo todo y añádele aceite, vinagre de Jerez y sal."
+            ],
+            [
+              "Por último (finally)",
+              "Mézclalo todo, cuaja la tortilla y dale la vuelta.",
+              "Enfríalo en la nevera y sírvelo muy frío."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Primero pela las patatas, córtalas en láminas y fríelas despacio en la sartén.",
+          "First peel the potatoes, slice them thinly, and fry them slowly in the pan.",
+          "",
+          "/pɾiˈmeɾo ˈpela las paˈtatas | ˈkoɾtalas en ˈlaminas i ˈfɾielas ðesˈpaθjo en la saɾˈten/"
+        ],
+        [
+          "Después tritura todos los ingredientes del gazpacho en la batidora hasta obtener una crema suave.",
+          "Afterwards blend all the gazpacho ingredients in the blender until you get a smooth cream.",
+          "",
+          "/desˈpwes tɾiˈtuɾa ˈtoðos los iŋɡɾeˈðjentes del ɡaθˈpatʃo en la βatiˈðoɾa ˈasta oβteˈneɾ ˈuna ˈkɾema ˈswaβe/"
+        ],
+        [
+          "Por último, añádele un chorrito de vinagre de Jerez y sírvelo recién sacado de la nevera.",
+          "Finally, add a splash of sherry vinegar to it and serve it straight from the fridge.",
+          "",
+          "/poɾ ˈultimo | aˈɲaðele un tʃoˈrito ðe βiˈnaɣɾe ðe xeˈɾeθ i ˈsiɾβelo reˈθjen saˈkaðo ðe la neˈβeɾa/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Cádiz's Secret to Great Gazpacho: 'vinagre de Jerez'",
+        "body": "Jerez de la Frontera sits right inside Cádiz province! A splash of oak-aged <code>vinagre de Jerez</code> (sherry vinegar) plus golden Andalusian olive oil is the unmistakable signature of authentic <code>gazpacho andaluz</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Culinary Verbs & Nouns for Spanish Recipes",
+      "notes": [
+        "These 15 kitchen essentials let you follow and explain classic Spanish recipes from <code>tortilla</code> to <code>gazpacho</code>.",
+        "Note the Castilian <code>/θ/</code> in <code>cebolla, mezclar, gazpacho</code> and the final stress in <code>sartén, freír</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "Pronunciation (IPA es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "pelar",
+              "to peel",
+              "verb (-ar)",
+              "/peˈlaɾ/",
+              "Pela las patatas y la cebolla antes de cortarlas."
+            ],
+            [
+              "cortar",
+              "to cut, slice, chop",
+              "verb (-ar)",
+              "/koɾˈtaɾ/",
+              "Córtalas en rodajas finas."
+            ],
+            [
+              "freír (e→i)",
+              "to fry",
+              "verb (-ir)",
+              "/fɾeˈiɾ/",
+              "Fríelas despacio en abundante aceite de oliva."
+            ],
+            [
+              "batir",
+              "to beat, whisk",
+              "verb (-ir)",
+              "/baˈtiɾ/",
+              "Bate los huevos en un bol con un tenedor."
+            ],
+            [
+              "mezclar",
+              "to mix",
+              "verb (-ar)",
+              "/meθˈklaɾ/",
+              "Mézclalo todo con cuidado."
+            ],
+            [
+              "añadir",
+              "to add",
+              "verb (-ir)",
+              "/aɲaˈðiɾ/",
+              "Añádele una pizca de sal y pimienta."
+            ],
+            [
+              "triturar",
+              "to blend, purée",
+              "verb (-ar)",
+              "/tɾituˈɾaɾ/",
+              "Tritura los tomates con el pepino y el ajo."
+            ],
+            [
+              "servir (e→i)",
+              "to serve",
+              "verb (-ir)",
+              "/seɾˈβiɾ/",
+              "Sírvelo muy frío en vasos o cuencos."
+            ],
+            [
+              "la sartén",
+              "frying pan",
+              "noun (f.)",
+              "/la saɾˈten/",
+              "Calienta el aceite en una sartén antiadherente."
+            ],
+            [
+              "la batidora",
+              "blender / hand mixer",
+              "noun (f.)",
+              "/la βatiˈðoɾa/",
+              "Pon todos los ingredientes en la batidora."
+            ],
+            [
+              "a fuego lento",
+              "over low heat",
+              "adv. phrase",
+              "/a ˈfweɣo ˈlento/",
+              "Fríe las patatas y la cebolla a fuego lento."
+            ],
+            [
+              "la tortilla de patatas",
+              "Spanish potato omelette",
+              "noun (f.)",
+              "/la toɾˈtiʎa ðe paˈtatas/",
+              "Hoy preparamos una tortilla de patatas jugosa."
+            ],
+            [
+              "el gazpacho andaluz",
+              "Andalusian cold tomato soup",
+              "noun (m.)",
+              "/el ɡaθˈpatʃo andaˈluθ/",
+              "En verano el gazpacho andaluz refresca muchísimo."
+            ],
+            [
+              "la cebolla",
+              "onion",
+              "noun (f.)",
+              "/la θeˈβoʎa/",
+              "¿Te gusta la tortilla con cebolla o sin cebolla?"
+            ],
+            [
+              "el ajo",
+              "garlic",
+              "noun (m.)",
+              "/el ˈaxo/",
+              "Añade solo medio diente de ajo al gazpacho."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Watch the Gender of 'la sartén'!",
+        "body": "In Spain, <code>la sartén</code> ('frying pan') is <strong>feminine</strong> (<code>una sartén grande</code>)! Also remember <code>probar</code> ('to taste for seasoning'): at the end of any recipe, a Spanish chef will say <code>Pruébalo de sal</code> ('Check it for salt')."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Cooking Class in Cádiz — Making Tortilla & Gazpacho",
+      "notes": [
+        "Chef Carmen leads a hands-on cooking class for Maksym and Sofiia in Cádiz. Watch the affirmative imperatives (<code>tú</code> and <code>vosotros</code>), attached pronouns (<code>córtalas, fríelas, bátelos, añádele, sírvelo</code>), and sequence connectors."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Chef Carmen",
+          "target": "¡Bienvenidos a mi cocina en Cádiz! Hoy vais a cocinar dos clásicos: tortilla de patatas y gazpacho andaluz.",
+          "translation": "Welcome to my kitchen in Cádiz! Today you're going to cook two classics: potato omelette and Andalusian gazpacho.",
+          "note": "<code>tortilla de patatas</code> and <code>gazpacho andaluz</code> — the two star dishes."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡Qué emoción! Una pregunta importante antes de empezar: ¿hacemos la tortilla con cebolla o sin cebolla?",
+          "translation": "How exciting! One crucial question before we start: are we making the tortilla with onion or without onion?",
+          "note": "Spain's favourite playful kitchen debate over <code>la cebolla</code>."
+        },
+        {
+          "speaker": "Chef Carmen",
+          "target": "¡Con cebolla, claro, así queda más jugosa! Maksym, primero pela las patatas y la cebolla, y córtalas en láminas finas.",
+          "translation": "With onion, of course — that makes it juicier! Maksym, first peel the potatoes and onion, and slice them thinly.",
+          "note": "<code>pela</code> + <code>córtalas</code> (attached pronoun + accent mark!)."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Hecho, ya están cortadas. ¿Ahora las pongo en la sartén con el aceite muy caliente?",
+          "translation": "Done, they're sliced. Should I put them in the frying pan with very hot oil now?",
+          "note": "<code>la sartén</code> (feminine in Spain!)."
+        },
+        {
+          "speaker": "Chef Carmen",
+          "target": "No muy fuerte: fríelas a fuego lento unos quince minutos. Mientras tanto, bate cinco huevos en este bol y bátelos bien.",
+          "translation": "Not too high: fry them over low heat for about fifteen minutes. Meanwhile, beat five eggs in this bowl — beat them well.",
+          "note": "<code>fríelas a fuego lento</code>, <code>bate</code>, <code>bátelos</code>."
+        },
+        {
+          "speaker": "Sofiia",
+          "target": "¿Y qué hago yo para el gazpacho andaluz? Aquí tengo los tomates maduros, el pepino, el pimiento y el ajo.",
+          "translation": "And what should I do for the Andalusian gazpacho? Here I have the ripe tomatoes, cucumber, pepper, and garlic.",
+          "note": "Core ingredients of classic gazpacho (<code>el ajo</code>)."
+        },
+        {
+          "speaker": "Chef Carmen",
+          "target": "Sofiia, corta las verduras en trozos, ponlas en la batidora y tritúralo todo bien. Luego añádele sal, aceite de oliva virgen extra y un chorrito de vinagre de Jerez.",
+          "translation": "Sofiia, chop the vegetables into pieces, put them in the blender, and blend it all smoothly. Then add salt, extra-virgin olive oil, and a splash of sherry vinegar.",
+          "note": "<code>batidora</code>, <code>tritúralo</code>, <code>añádele</code>."
+        },
+        {
+          "speaker": "Sofiia",
+          "target": "¡Huele increíble! Ya lo he triturado. ¿Lo meto ahora en la nevera?",
+          "translation": "It smells incredible! I've blended it all. Shall I put it in the fridge now?",
+          "note": "Gazpacho is always chilled well before serving."
+        },
+        {
+          "speaker": "Chef Carmen",
+          "target": "Sí, enfríalo y por último sírvelo bien frío. Maksym, ahora escurre las patatas, mézclalo todo con los huevos en el bol y vamos a darle la vuelta en la sartén.",
+          "translation": "Yes, chill it and finally serve it ice-cold. Maksym, now drain the potatoes, mix everything with the eggs in the bowl, and let's flip it in the pan.",
+          "note": "<code>sírvelo</code> + <code>mézclalo</code> + <code>por último</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡Qué pintaza tienen la tortilla y el gazpacho! Gracias, Carmen, ¡qué clase tan divertida!",
+          "translation": "The tortilla and gazpacho look amazing! Thank you, Carmen — what a fun class!",
+          "note": "<code>¡Qué pintaza!</code> — lively Spanish exclamation meaning 'It looks so delicious!'."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Cádiz: Sunlit Atlantic Cooking & Spain's Timeless 'tortilla'",
+        "body": "In Cádiz — Western Europe's oldest city — home cooking celebrates pure, sun-ripened ingredients: every summer table has a pitcher of chilled <code>gazpacho andaluz</code> (or thicker <code>salmorejo</code>), and from morning coffee to evening <code>cañas</code>, bars slice generous wedges of juicy <code>tortilla de patatas</code>!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "pelar",
+      "cortar",
+      "freír",
+      "batir",
+      "mezclar",
+      "añadir",
+      "triturar",
+      "servir",
+      "la sartén",
+      "la batidora",
+      "a fuego lento",
+      "la cebolla / el ajo"
+    ],
+    "gaps": [
+      {
+        "prompt": "Primero pela las patatas y ___ en láminas finas. (tú, cortar + las)",
+        "solution": "córtalas",
+        "accepted": [
+          "córtalas"
+        ],
+        "hint": "Affirmative imperative <code>corta</code> + pronoun <code>las</code> with a written accent on <code>ó</code>.",
+        "explanation": "Attaching the pronoun makes the word <em>esdrújula</em>, requiring a written accent: <code>córtalas</code>."
+      },
+      {
+        "prompt": "Pon aceite de oliva en la sartén y ___ a fuego lento. (tú, freír + las)",
+        "solution": "fríelas",
+        "accepted": [
+          "fríelas"
+        ],
+        "hint": "Imperative of <code>freír</code> (e→i: <code>fríe</code>) + pronoun <code>las</code>.",
+        "explanation": "<code>Freír</code> in the <code>tú</code> imperative is <code>fríe</code>; with <code>las</code> attached, <code>fríelas</code>."
+      },
+      {
+        "prompt": "Coge cinco huevos grandes y ___ bien en un bol. (tú, batir + los)",
+        "solution": "bátelos",
+        "accepted": [
+          "bátelos"
+        ],
+        "hint": "Imperative <code>bate</code> + pronoun <code>los</code> (with accent on <code>á</code>!).",
+        "explanation": "<code>Bate + los → bátelos</code>: stress stays on <code>á</code>."
+      },
+      {
+        "prompt": "El gazpacho está un poco soso: ___ una pizca de sal y aceite. (tú, añadir + le)",
+        "solution": "añádele",
+        "accepted": [
+          "añádele"
+        ],
+        "hint": "Imperative <code>añade</code> + indirect pronoun <code>le</code> (with accent on <code>á</code>!).",
+        "explanation": "<code>Añade + le → añádele</code> ('add to it')."
+      },
+      {
+        "prompt": "Pon los tomates, el pepino y el ajo en la ___ para triturarlos.",
+        "solution": "batidora",
+        "accepted": [
+          "batidora"
+        ],
+        "hint": "Kitchen appliance used to purée gazpacho ('blender').",
+        "explanation": "<code>La batidora</code> (blender/hand mixer) is essential for silky <code>gazpacho</code>."
+      },
+      {
+        "prompt": "Por último, enfría bien el gazpacho andaluz y ___ muy frío. (tú, servir + lo)",
+        "solution": "sírvelo",
+        "accepted": [
+          "sírvelo"
+        ],
+        "hint": "Imperative of <code>servir</code> (e→i: <code>sirve</code>) + pronoun <code>lo</code> (with accent on <code>í</code>!).",
+        "explanation": "<code>Sirve + lo → sírvelo</code> ('serve it')."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "First peel the potatoes and onion, and slice them into thin slices.",
+        "solution": "Primero pela las patatas y la cebolla, y córtalas en láminas finas.",
+        "accepted": [
+          "Primero pela las patatas y la cebolla, y córtalas en láminas finas.",
+          "Primero pela las patatas y la cebolla y córtalas finas.",
+          "Primero pela las patatas y la cebolla, y córtalas en rodajas finas."
+        ],
+        "hint": "<code>Primero pela las patatas y la cebolla, y córtalas en láminas finas.</code>",
+        "explanation": "Combines connector <code>primero</code>, imperative <code>pela</code>, and <code>córtalas</code> with an attached pronoun."
+      },
+      {
+        "prompt": "Fry them in the frying pan over low heat in olive oil.",
+        "solution": "Fríelas en la sartén a fuego lento en aceite de oliva.",
+        "accepted": [
+          "Fríelas en la sartén a fuego lento en aceite de oliva.",
+          "Fríelas en la sartén a fuego lento con aceite de oliva."
+        ],
+        "hint": "<code>Fríelas en la sartén a fuego lento en aceite de oliva.</code>",
+        "explanation": "Uses <code>fríelas</code>, feminine <code>la sartén</code>, and <code>a fuego lento</code>."
+      },
+      {
+        "prompt": "Then beat the eggs, add salt to it, and mix everything.",
+        "solution": "Luego bate los huevos, añádele sal y mézclalo todo.",
+        "accepted": [
+          "Luego bate los huevos, añádele sal y mézclalo todo.",
+          "Luego bate los huevos, añádeles sal y mézclalo todo."
+        ],
+        "hint": "<code>Luego bate los huevos, añádele sal y mézclalo todo.</code>",
+        "explanation": "Classic chain of kitchen imperatives with attached pronouns: <code>añádele, mézclalo</code>."
+      },
+      {
+        "prompt": "Blend the tomatoes and garlic in the blender for the Andalusian gazpacho.",
+        "solution": "Tritura los tomates y el ajo en la batidora para el gazpacho andaluz.",
+        "accepted": [
+          "Tritura los tomates y el ajo en la batidora para el gazpacho andaluz."
+        ],
+        "hint": "<code>Tritura los tomates y el ajo en la batidora para el gazpacho andaluz.</code>",
+        "explanation": "<code>Triturar en la batidora</code> is the signature step for smooth gazpacho."
+      },
+      {
+        "prompt": "Finally, serve the gazpacho very cold!",
+        "solution": "Por último, sirve el gazpacho muy frío.",
+        "accepted": [
+          "Por último, sirve el gazpacho muy frío.",
+          "Por último, sirve el gazpacho bien frío.",
+          "Por último, sírvelo muy frío."
+        ],
+        "hint": "<code>Por último, sirve el gazpacho muy frío.</code>",
+        "explanation": "<code>Por último</code> closes the recipe, and <code>servir</code> changes <code>e → i</code>: <code>sirve</code>."
+      },
+      {
+        "prompt": "Guys, peel the potatoes and beat the eggs for the potato omelette! (vosotros)",
+        "solution": "Chicos, pelad las patatas y batid los huevos para la tortilla de patatas.",
+        "accepted": [
+          "Chicos, pelad las patatas y batid los huevos para la tortilla de patatas.",
+          "Amigos, pelad las patatas y batid los huevos para la tortilla de patatas."
+        ],
+        "hint": "<code>Vosotros</code> imperative (replace <code>-r → -d</code>): <code>pelad</code> and <code>batid</code>.",
+        "explanation": "In Spain, plural informal commands take <code>vosotros</code>: <code>pelad, batid</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Kitchen Imperatives & Pronouns",
+      "items": [
+        {
+          "term": "pela · pélalas (pelad)",
+          "meaning": "peel · peel them (pl. peel)"
+        },
+        {
+          "term": "corta · córtalas (cortad)",
+          "meaning": "slice · slice them (pl. slice)"
+        },
+        {
+          "term": "fríe · fríelas (freíd)",
+          "meaning": "fry · fry them (pl. fry)"
+        },
+        {
+          "term": "bate · bátelos (batid)",
+          "meaning": "beat · beat them (pl. beat)"
+        },
+        {
+          "term": "mezcla · mézclalo · añádele",
+          "meaning": "mix · mix it · add to it"
+        },
+        {
+          "term": "tritura · sirve · sírvelo",
+          "meaning": "blend · serve · serve it"
+        }
+      ]
+    },
+    {
+      "title": "Kitchen Gear, Dishes & Connectors",
+      "items": [
+        {
+          "term": "la tortilla de patatas",
+          "meaning": "Spanish potato omelette"
+        },
+        {
+          "term": "el gazpacho andaluz",
+          "meaning": "Andalusian chilled vegetable soup"
+        },
+        {
+          "term": "la sartén · la batidora",
+          "meaning": "frying pan · blender"
+        },
+        {
+          "term": "a fuego lento",
+          "meaning": "over low heat"
+        },
+        {
+          "term": "la cebolla · el ajo",
+          "meaning": "onion · garlic"
+        },
+        {
+          "term": "primero · luego · después · por último",
+          "meaning": "first · then · next · finally"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "How do you correctly spell the 'tú' imperative of 'cortar' with the pronoun 'las' ('las patatas')?",
+      "options": [
+        "las corta",
+        "cortálas",
+        "córtalas",
+        "cortalas"
+      ],
+      "answer": 2,
+      "why": "In affirmative imperatives, pronouns attach to the end of the verb, and third-from-last syllable stress takes an accent mark: <code>córtalas</code>."
+    },
+    {
+      "prompt": "Which is the correct 'tú' affirmative imperative of 'freír' (e→i) with 'las' attached?",
+      "options": [
+        "freelas",
+        "fríelas",
+        "fríaslas",
+        "freílas"
+      ],
+      "answer": 1,
+      "why": "<code>Freír</code> changes <code>e → i</code> in the <code>tú</code> imperative (<code>fríe</code>); attaching <code>las</code> yields <code>fríelas</code>."
+    },
+    {
+      "prompt": "What is the grammatical gender of 'sartén' ('frying pan') in standard Spanish of Spain?",
+      "options": [
+        "Feminine: la sartén",
+        "Masculine: el sartén",
+        "Plural only: los sartenes",
+        "Neuter: lo sartén"
+      ],
+      "answer": 0,
+      "why": "In Spain, 'frying pan' is always feminine: <code>la sartén</code> (<code>una sartén grande</code>)."
+    },
+    {
+      "prompt": "How do you instruct a group of friends ('vosotros') in Spain: 'Peel the potatoes!'?",
+      "options": [
+        "¡Pela las patatas!",
+        "¡Pelad las patatas!",
+        "¡Peláis las patatas!",
+        "¡Pelen las patatas!"
+      ],
+      "answer": 1,
+      "why": "Affirmative <code>vosotros</code> imperatives replace the infinitive's final <code>-r</code> with <code>-d</code>: <code>pelar → pelad</code>."
+    },
+    {
+      "prompt": "Which kitchen appliance do you need to purée ('triturar') the ingredients for 'gazpacho andaluz'?",
+      "options": [
+        "la sartén",
+        "la batidora",
+        "la propina",
+        "la terraza"
+      ],
+      "answer": 1,
+      "why": "<code>La batidora</code> (blender) purées (<code>triturar</code>) tomatoes, cucumber, pepper, and garlic into smooth gazpacho."
+    },
+    {
+      "prompt": "Choose the CORRECT way to say 'Add salt to it' (referring to gazpacho):",
+      "options": [
+        "Le añade sal.",
+        "Añadele sal.",
+        "Añádele sal.",
+        "Añadéle sal."
+      ],
+      "answer": 2,
+      "why": "<code>Añade + le → añádele</code>: because stress falls three syllables from the end, an accent mark on <code>á</code> is mandatory."
+    }
+  ],
+  "mission": {
+    "title": "My Step-by-Step 'tortilla de patatas' or 'gazpacho andaluz' Recipe",
+    "prompt": "<p>Write your own recipe for one of Spain's iconic dishes (<code>tortilla de patatas</code> or <code>gazpacho andaluz</code>) in 5–6 clear steps addressed to a friend (<code>tú</code>):</p><ol><li><strong>Ingredients & cookware:</strong> briefly list the main ingredients (<code>patatas, cebolla, huevos, ajo, tomates, aceite de oliva</code>) and tools (<code>la sartén / la batidora</code>).</li><li><strong>Imperatives + attached pronouns:</strong> use at least 6 culinary verbs in the affirmative imperative, including at least 4 with attached pronouns and accurate written accents (<code>córtalas, fríelas, bátelos, añádele, mézclalo, tritúralo, sírvelo</code>).</li><li><strong>Sequencing & chef's tip:</strong> connect steps with <code>primero, luego, después, por último</code> and include one practical tip (e.g., <code>a fuego lento</code> or <code>con/sin cebolla</code>).</li></ol>",
+    "criteria": [
+      "Forms affirmative 'tú' imperatives accurately (pela, corta, fríe, bate, mezcla, añade, tritura, sirve).",
+      "Attaches object pronouns with mandatory written accents (córtalas, fríelas, bátelos, añádele, mézclalo, sírvelo).",
+      "Uses clear sequence connectors (primero, luego, después, por último).",
+      "Includes authentic Spain kitchen vocabulary (patatas, la sartén, la batidora, a fuego lento, cebolla, ajo)."
+    ]
+  }
+}

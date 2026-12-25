@@ -1,0 +1,654 @@
+{
+  "place": "Santander, España",
+  "heroImage": "/images/cities/santander.webp",
+  "estimatedMinutes": 24,
+  "xpReward": 70,
+  "objectives": [
+    "Дипломатично висловлювати незгоду в переговорах за допомогою <mark><code>No creo que / No pienso que + Presente de Subjuntivo</code></mark> (<code>No creo que sea viable</code>, <code>No considero que podamos asumir ese coste</code>).",
+    "Формулювати чіткі умови угоди через <mark><code>a condición de que / siempre y cuando + Presente de Subjuntivo</code></mark> (<code>Aceptamos el descuento a condición de que firmemos por dos años</code>).",
+    "Опанувати 15 ключових слів і формул ділових переговорів (<code>llegar a un acuerdo, ceder, el punto medio, la contraoferta, el margen de maniobra, entiendo su postura pero…, ¿qué le parece si…?</code>).",
+    "Шукати взаємовигідний компроміс (<code>punto medio</code>), зберігаючи повагу й конструктивний тон."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Граматика переговорів: No creo que + Subjuntivo та a condición de que + Subjuntivo",
+      "notes": [
+        "У переговорах рівня B1 пряме «Eso es imposible» чи «No tiene razón» руйнує довіру. Іспанська мова дає елегантні дипломатичні інструменти, де головну роль знову відіграє <mark><code>Presente de Subjuntivo</code></mark>!",
+        "Правило думки (<code>creer, pensar, considerar, parecer</code>): у ствердженні вживаємо <mark><code>Indicativo</code></mark> (<code>Creo que el precio <strong>es</strong> justo</code>), але в <mark>запереченні</mark> переходимо на <mark><code>Subjuntivo</code></mark> (<code>No creo que esa tarifa <strong>sea</strong> viable</code>, <code>No pienso que <strong>podamos</strong> ceder más</code>) — це пом’якшує відмову й звучить професійно!",
+        "Коли ви ставите умову, за якої готові <code>ceder</code> (піти на поступку) і <code>cerrar el trato</code> (укласти угоду), вживайте сполучники умови <mark><code>a condición de que</code></mark> («за умови, що») та <mark><code>siempre y cuando</code></mark> («лише за умови, що / якщо тільки») — обидва <mark>ЗАВЖДИ</mark> вимагають <code>Subjuntivo</code>!",
+        "Щоб зняти напругу перед запереченням, використовуйте «місток емпатії» <code>Entiendo su postura, pero…</code> («Я розумію Вашу позицію, але…») та запрошення до компромісу <code>¿Qué le parece si…?</code> («Як Вам ідея, якщо…?» + <code>Indicativo</code>!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Функція в переговорах",
+            "Модель (ES)",
+            "Спосіб дієслова",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "Ствердна думка",
+              "Creo / Pienso que…",
+              "Indicativo",
+              "Creo que esta contraoferta es muy ventajosa."
+            ],
+            [
+              "Дипломатична незгода",
+              "No creo / No pienso que…",
+              "Presente de Subjuntivo",
+              "No creo que sea viable reducir el plazo a una semana."
+            ],
+            [
+              "Умова поступки",
+              "a condición de que…",
+              "Presente de Subjuntivo",
+              "Aceptamos la tarifa a condición de que incluyan soporte."
+            ],
+            [
+              "Сувора умова",
+              "siempre y cuando…",
+              "Presente de Subjuntivo",
+              "Podemos ceder en el precio siempre y cuando firmemos hoy."
+            ],
+            [
+              "Місток емпатії",
+              "Entiendo su postura, pero…",
+              "Indicativo / Subjuntivo",
+              "Entiendo su postura, pero tenemos poco margen de maniobra."
+            ],
+            [
+              "Пропозиція компромісу",
+              "¿Qué le parece si…?",
+              "Presente de Indicativo",
+              "¿Qué le parece si buscamos un punto medio entre ambas cifras?"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Entiendo su postura, pero no creo que sea viable aplicar un descuento del 30 % en este contrato.",
+          "Я розумію Вашу позицію, але не думаю, що реально застосувати знижку 30 % у цьому контракті.",
+          "",
+          "/enˈtjendo su posˈtuɾa | ˈpeɾo ˈno ˈkɾeo ke ˈsea ˈbjaβle apliˈkaɾ un desˈkwento ðel ˈtɾejnta poɾ ˈθjento en ˈeste konˈtɾato/"
+        ],
+        [
+          "Estamos dispuestos a ceder en el plazo de pago a condición de que mantengamos el volumen anual.",
+          "Ми готові піти на поступку щодо терміну оплати за умови, що збережемо річний обсяг.",
+          "",
+          "/esˈtamos disˈpwestos a θeˈðeɾ en el ˈplaθo ðe ˈpaɣo a kondiˈθjon de ke manteŋˈɡamos el boˈlumen aˈnwal/"
+        ],
+        [
+          "Podemos cerrar el trato esta semana siempre y cuando ambas partes respeten el compromiso.",
+          "Ми можемо укласти угоду цього тижня за умови, що обидві сторони дотримаються зобов’язання.",
+          "",
+          "/poˈðemos θeˈraɾ el ˈtɾato ˈesta seˈmana ˈsjempɾe i ˈkwando ˈambas ˈpaɾtes resˈpeten el kompɾoˈmiso/"
+        ],
+        [
+          "¿Qué le parece si revisamos la contraoferta juntos para encontrar un punto medio ventajoso?",
+          "Як Вам ідея переглянути контрпропозицію разом, щоб знайти взаємовигідну золоту середину?",
+          "",
+          "/ˈke le paˈɾeθe si reβiˈsamos la kontɾaoˈfeɾta ˈxuntos ˈpaɾa eŋkonˈtɾaɾ um ˈpunto ˈmeðjo βentaˈxoso/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Пам’ятайте контраст: «¿Qué le parece si + Indicativo?»",
+        "body": "На відміну від <code>a condición de que + Subjuntivo</code>, після умовного <code>si</code> у реальній пропозиції <mark>НІКОЛИ не ставимо <code>Presente de Subjuntivo</code></mark>! Правильно: <code>¿Qué le parece si dividimos el pago?</code> (Indicativo), а НЕ <code>si dividamos</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-grammar-plaza.webp",
+        "caption": "Ділові переговори, контрпропозиції та пошук компромісу в портово-фінансовому центрі Сантандера.",
+        "altText": "Ілюстрація до уроку про переговори й дипломатичну незгоду в Сантандері"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Тактика дипломатичних переговорів і пошук «punto medio»",
+      "notes": [
+        "Успішні переговори в Іспанії будуються на балансі твердості й поваги (<code>negociar las condiciones</code>). Замість ультиматумів показуйте свій <code>margen de maniobra</code> (простір для маневру): <code>Nuestro margen de maniobra es limitado, pero podemos buscar un punto medio</code>.",
+        "Запам’ятайте ключову пару дієслів компромісу: <code>ceder (en algo)</code> — «поступитися (в чомусь)» і <code>renunciar (a algo)</code> — «відмовитися (від чогось)»: <code>Podemos ceder en el calendario, pero no podemos renunciar a la calidad</code>.",
+        "Коли отримуєте <code>una contraoferta</code> (контрпропозицію), спершу відзначте спільні інтереси, а потім обережно не погоджуйтеся: <code>Valoramos su contraoferta y entiendo su postura; sin embargo, no creo que ese precio cubra los costes</code>.",
+        "Коли рішення знайдено, закріпіть домовленість фразами <code>llegar a un acuerdo</code> (дійти згоди), <code>asumir un compromiso</code> (взяти зобов’язання) та <code>cerrar el trato</code> (укласти угоду / вдарити по руках)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Прямолінійно (уникайте)",
+            "Дипломатично (рівень B1)",
+            "Коментар (UK)"
+          ],
+          "rows": [
+            [
+              "Eso es imposible.",
+              "No creo que sea viable con el presupuesto actual.",
+              "Заперечення + Subjuntivo пом’якшує відмову."
+            ],
+            [
+              "No estoy de acuerdo con usted.",
+              "Entiendo su postura, pero veo el riesgo de otra manera.",
+              "Визнання позиції партнера перед аргументом."
+            ],
+            [
+              "Baje el precio o no firmamos.",
+              "¿Qué le parece si ajustamos el precio a condición de que ampliemos el plazo?",
+              "Конструктивний обмін поступками."
+            ],
+            [
+              "No voy a cambiar nada.",
+              "Nuestro margen de maniobra aquí es muy reducido.",
+              "Посилання на об’єктивні межі замість впертості."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "No pienso que debamos renunciar a esta cláusula, pero sí podemos ceder en la fecha de entrega.",
+          "Я не вважаю, що ми маємо відмовлятися від цього пункту, але ми можемо поступитися щодо дати доставки.",
+          "",
+          "/ˈno ˈpjenso ke ðeˈβamos renunˈθjaɾ a ˈesta ˈklawsula | ˈpeɾo ˈsi poˈðemos θeˈðeɾ en la ˈfetʃa ðe enˈtɾeɣa/"
+        ],
+        [
+          "Si ambas empresas ceden un poco, lograremos llegar a un acuerdo ventajoso para todos.",
+          "Якщо обидві компанії трохи поступляться, ми зможемо дійти взаємовигідної згоди для всіх.",
+          "",
+          "/si ˈambas emˈpɾesas ˈθeðen um ˈpoko | loɣɾaˈɾemos ʎeˈɣaɾ a un aˈkweɾðo βentaˈxoso ˈpaɾa ˈtoðos/"
+        ],
+        [
+          "Presentaremos una contraoferta clara siempre y cuando dirección nos dé más margen de maniobra.",
+          "Ми подамо чітку контрпропозицію за умови, що керівництво дасть нам більше простору для маневру.",
+          "",
+          "/pɾesentaˈɾemos ˈuna kontɾaoˈfeɾta ˈklaɾa ˈsjempɾe i ˈkwando diɾekˈθjon nos ˈde ˈmas ˈmaɾxen de maˈnjoβɾa/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Оманливий друг перекладача: «el compromiso»!",
+        "body": "В іспанській <code>el compromiso</code> означає передусім <mark>«зобов’язання, відданість слову»</mark> (<code>asumir un compromiso</code>), а НЕ завжди компроміс! А «компроміс / золота середина» в переговорах найкраще передавати як <code>el punto medio</code> або <code>una solución intermedia</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 ключових слів і формул для ділових переговорів",
+      "notes": [
+        "Запам’ятайте 15 високочастотних термінів і фраз, щоб упевнено вести переговори й висловлювати незгоду без конфліктів.",
+        "Звертайте увагу на вимову <code>/θ/</code> у <code>ceder, condiciones, renunciar, cerrar</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "llegar a un acuerdo",
+              "дійти згоди / угоди",
+              "дієсл. фр.",
+              "/ʎeˈɣaɾ a un aˈkweɾðo/",
+              "Tras dos horas de diálogo, logramos llegar a un acuerdo."
+            ],
+            [
+              "ceder",
+              "поступатися, йти на поступку",
+              "дієсл. (-er)",
+              "/θeˈðeɾ/",
+              "En toda negociación ambas partes deben ceder en algo."
+            ],
+            [
+              "el punto medio",
+              "золота середина, компроміс",
+              "ім. фр. чол.",
+              "/el ˈpunto ˈmeðjo/",
+              "Busquemos un punto medio que funcione para los dos."
+            ],
+            [
+              "entiendo su postura, pero…",
+              "я розумію Вашу позицію, але…",
+              "стала фр.",
+              "/enˈtjendo su posˈtuɾa ˈpeɾo/",
+              "Entiendo su postura, pero necesitamos proteger el margen."
+            ],
+            [
+              "no creo que sea viable",
+              "я не думаю, що це реально / життєздатно",
+              "стала фр.",
+              "/ˈno ˈkɾeo ke ˈsea ˈbjaβle/",
+              "Con este calendario, no creo que sea viable entregarlo mañana."
+            ],
+            [
+              "¿qué le parece si…?",
+              "як Вам ідея, якщо…?",
+              "стала фр.",
+              "/ˈke le paˈɾeθe si/",
+              "¿Qué le parece si fraccionamos el pago en tres plazos?"
+            ],
+            [
+              "a condición de que",
+              "за умови, що (+ Subj.)",
+              "спол. фр.",
+              "/a kondiˈθjon de ke/",
+              "Firmamos hoy a condición de que incluyan la garantía."
+            ],
+            [
+              "siempre y cuando",
+              "лише за умови, що (+ Subj.)",
+              "спол. фр.",
+              "/ˈsjempɾe i ˈkwando/",
+              "Aceptaremos el cambio siempre y cuando no aumente el coste."
+            ],
+            [
+              "negociar las condiciones",
+              "обговорювати / узгоджувати умови",
+              "дієсл. фр.",
+              "/neɣoˈθjaɾ las kondiˈθjones/",
+              "Mañana nos reunimos para negociar las condiciones del contrato."
+            ],
+            [
+              "el margen de maniobra",
+              "простір для маневру",
+              "ім. фр. чол.",
+              "/el ˈmaɾxen de maˈnjoβɾa/",
+              "En precios tenemos poco margen de maniobra este trimestre."
+            ],
+            [
+              "la contraoferta",
+              "контрпропозиція",
+              "ім. жін.",
+              "/la kontɾaoˈfeɾta/",
+              "El proveedor presentó una contraoferta más equilibrada."
+            ],
+            [
+              "el compromiso",
+              "зобов’язання, прихильність",
+              "ім. чол.",
+              "/el kompɾoˈmiso/",
+              "Valoramos mucho su compromiso con la puntualidad."
+            ],
+            [
+              "renunciar a",
+              "відмовитися від",
+              "дієсл. фр.",
+              "/renunˈθjaɾ a/",
+              "No queremos renunciar a la calidad del servicio técnico."
+            ],
+            [
+              "ventajoso/a",
+              "вигідний/-а",
+              "прикм.",
+              "/bentaˈxoso/",
+              "Hemos diseñado una fórmula ventajosa para ambas empresas."
+            ],
+            [
+              "cerrar el trato",
+              "укласти угоду",
+              "дієсл. фр.",
+              "/θeˈraɾ el ˈtɾato/",
+              "Si aceptáis esta cláusula, podemos cerrar el trato hoy."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Граматична перевірка: «creer» у запитанні та запереченні",
+        "body": "У ствердженні: <code>Creo que es ventajoso</code> (Indicativo). У запереченні: <code>No creo que sea ventajoso</code> (Subjuntivo). А у ввічливих заперечних конструкціях із <code>dudar</code> (сумніватися): <code>Dudo que podamos bajar más el precio</code> — теж <code>Subjuntivo</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Переговори щодо контракту з морським постачальником у Сантандері",
+      "notes": [
+        "У фінансово-портовому центрі Сантандера Дмитро веде переговори з пані Солер щодо умов річного контракту на постачання обладнання."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sra. Soler",
+          "target": "Gracias por recibirnos en Santander, Dmytro. Hemos estudiado su propuesta y queremos negociar las condiciones del precio y del plazo de entrega.",
+          "translation": "Дякуємо, що прийняли нас у Сантандері, Дмитре. Ми вивчили вашу пропозицію і хочемо узгодити умови ціни й терміну доставки.",
+          "note": "<code>negociar las condiciones</code>."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Encantado, Sra. Soler. Nuestro objetivo es llegar a un acuerdo ventajoso para ambas empresas. Escucho su contraoferta.",
+          "translation": "Радий Вас бачити, пані Солер. Наша мета — дійти вигідної згоди для обох компаній. Слухаю Вашу контрпропозицію.",
+          "note": "<code>llegar a un acuerdo, ventajoso, contraoferta</code>."
+        },
+        {
+          "speaker": "Sra. Soler",
+          "target": "Proponemos una rebaja del 15 % sobre la tarifa base y entregas en cinco días laborables.",
+          "translation": "Ми пропонуємо знижку 15 % від базового тарифу та доставки за п’ять робочих днів.",
+          "note": "Початкова позиція на переговорах."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Entiendo su postura, pero no creo que sea viable aplicar un 15 % de descuento sin renunciar a la cobertura de mantenimiento.",
+          "translation": "Я розумію Вашу позицію, але не думаю, що реально застосувати знижку 15 %, не відмовляючись від сервісного обслуговування.",
+          "note": "<code>Entiendo su postura, pero</code> + <code>no creo que sea viable</code> (Subjuntivo!) + <code>renunciar a</code>."
+        },
+        {
+          "speaker": "Sra. Soler",
+          "target": "Comprendo que tengan poco margen de maniobra. Entonces, ¿en qué aspectos podrían ceder?",
+          "translation": "Розумію, що у вас обмежений простір для маневру. Тоді в яких аспектах ви могли б піти на поступки?",
+          "note": "<code>margen de maniobra</code> + <code>ceder</code>."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "¿Qué le parece si buscamos un punto medio? Podemos ofrecer un 8 % de descuento a condición de que firmemos un compromiso por veinticuatro meses.",
+          "translation": "Як Вам ідея знайти золоту середину? Ми можемо запропонувати знижку 8 % за умови, що підпишемо зобов’язання на двадцять чотири місяці.",
+          "note": "<code>¿Qué le parece si…?</code> + <code>punto medio</code> + <code>a condición de que firmemos</code> + <code>compromiso</code>."
+        },
+        {
+          "speaker": "Sra. Soler",
+          "target": "Aceptamos ese punto medio siempre y cuando nos garanticen la entrega urgente en caso de avería.",
+          "translation": "Ми приймаємо цю золоту середину за умови, що ви гарантуєте нам термінову доставку в разі поломки.",
+          "note": "<code>siempre y cuando garanticen</code> (Subjuntivo!)."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Por supuesto, eso entra en nuestra garantía estándar. Si le parece bien, hoy mismo redactamos el contrato para cerrar el trato.",
+          "translation": "Звісно, це входить у нашу стандартну гарантію. Якщо Ви не проти, уже сьогодні підготуємо договір, щоб укласти угоду.",
+          "note": "<code>cerrar el trato</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Сантандер: банківська спадщина, порт і ділова культура Кантабрії",
+        "body": "Елегантний <code>Santander</code> — історична батьківщина фінансової групи <code>Banco Santander</code> і важливий атлантичний порт північної Іспанії. Місцевий стиль ділових переговорів поєднує стриману серйозність із відкритістю до довгострокових партнерств."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "llegar a un acuerdo",
+      "ceder",
+      "el punto medio",
+      "entiendo su postura, pero",
+      "no creo que sea viable",
+      "¿qué le parece si…?",
+      "a condición de que",
+      "siempre y cuando",
+      "el margen de maniobra",
+      "la contraoferta",
+      "el compromiso",
+      "cerrar el trato"
+    ],
+    "gaps": [
+      {
+        "prompt": "Entiendo su postura, pero no creo que ___ viable reducir el precio un 25 %. (було — ser, Subjuntivo)",
+        "solution": "sea",
+        "accepted": [
+          "sea"
+        ],
+        "hint": "<code>No creo que</code> вимагає <code>Presente de Subjuntivo</code> від <code>ser</code>.",
+        "explanation": "Заперечена думка керує <code>Subjuntivo</code>: <code>No creo que sea viable</code>."
+      },
+      {
+        "prompt": "Aceptamos su contraoferta a condición de que ___ el soporte técnico. (включите — ustedes, incluir, Subjuntivo)",
+        "solution": "incluyan",
+        "accepted": [
+          "incluyan"
+        ],
+        "hint": "<code>a condición de que</code> + <code>Subjuntivo</code> від <code>incluir</code> (основа <code>incluy-</code>).",
+        "explanation": "<code>incluir → incluyan</code> після умовного сполучника <code>a condición de que</code>."
+      },
+      {
+        "prompt": "Podemos ceder en el plazo siempre y cuando ___ el contrato esta semana. (ми підпишемо — firmar, Subjuntivo)",
+        "solution": "firmemos",
+        "accepted": [
+          "firmemos"
+        ],
+        "hint": "<code>siempre y cuando</code> завжди вимагає <code>Presente de Subjuntivo</code>.",
+        "explanation": "<code>Siempre y cuando firmemos…</code> = «за умови, що ми підпишемо…»."
+      },
+      {
+        "prompt": "¿Qué le parece si ___ un punto medio entre las dos tarifas? (ми шукаємо — buscar, Indicativo)",
+        "solution": "buscamos",
+        "accepted": [
+          "buscamos"
+        ],
+        "hint": "Увага! Після <code>¿Qué le parece si…?</code> вживаємо <code>Presente de Indicativo</code>!",
+        "explanation": "Після <code>si</code> в реальних пропозиціях стоїть <code>Indicativo</code>: <code>¿Qué le parece si buscamos…?</code>."
+      },
+      {
+        "prompt": "No pienso que ___ renunciar a la calidad para cerrar el trato. (ми повинні — deber, Subjuntivo)",
+        "solution": "debamos",
+        "accepted": [
+          "debamos"
+        ],
+        "hint": "Заперечення <code>No pienso que</code> + <code>Subjuntivo</code> від <code>deber</code> (<code>-er → -amos</code>).",
+        "explanation": "<code>No pienso que debamos…</code> — дипломатичний спосіб відхилити ризиковану вимогу."
+      },
+      {
+        "prompt": "Si ambas partes muestran compromiso, pronto podremos ___ a un acuerdo ventajoso. (дійти — інфінітив)",
+        "solution": "llegar",
+        "accepted": [
+          "llegar"
+        ],
+        "hint": "Стала фраза «дійти згоди»: <code>___ a un acuerdo</code>.",
+        "explanation": "<code>Llegar a un acuerdo</code> — ключовий вираз завершення переговорів."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Я розумію Вашу позицію, але не думаю, що ця умова є реальною (життєздатною).",
+        "solution": "Entiendo su postura, pero no creo que esta condición sea viable.",
+        "accepted": [
+          "Entiendo su postura, pero no creo que esta condición sea viable.",
+          "Entiendo su postura, pero no creo que esa condición sea viable.",
+          "Entiendo su postura, pero no creo que sea viable esta condición."
+        ],
+        "hint": "<code>Entiendo su postura, pero</code> + <code>no creo que… sea viable</code>.",
+        "explanation": "Зразкова формула дипломатичної незгоди на рівні B1."
+      },
+      {
+        "prompt": "Ми можемо піти на поступку щодо ціни за умови, що ви підпишете договір на два роки.",
+        "solution": "Podemos ceder en el precio a condición de que firmen el contrato por dos años.",
+        "accepted": [
+          "Podemos ceder en el precio a condición de que firmen el contrato por dos años.",
+          "Podemos ceder en el precio a condición de que firméis el contrato por dos años.",
+          "Podemos ceder en el precio siempre y cuando firmen el contrato por dos años."
+        ],
+        "hint": "<code>ceder en el precio</code> + <code>a condición de que firmen / firméis</code>.",
+        "explanation": "<code>A condición de que</code> завжди керує <code>Subjuntivo</code>."
+      },
+      {
+        "prompt": "Як Вам ідея знайти золоту середину, щоб укласти угоду сьогодні?",
+        "solution": "¿Qué le parece si buscamos un punto medio para cerrar el trato hoy?",
+        "accepted": [
+          "¿Qué le parece si buscamos un punto medio para cerrar el trato hoy?",
+          "¿Qué le parece si encontramos un punto medio para cerrar el trato hoy?"
+        ],
+        "hint": "<code>¿Qué le parece si buscamos</code> (Indicativo!) + <code>punto medio</code> + <code>cerrar el trato</code>.",
+        "explanation": "Конструктивне запрошення до компромісу."
+      },
+      {
+        "prompt": "Ми приймаємо контрпропозицію лише за умови, що умови будуть вигідними для всіх.",
+        "solution": "Aceptamos la contraoferta siempre y cuando las condiciones sean ventajosas para todos.",
+        "accepted": [
+          "Aceptamos la contraoferta siempre y cuando las condiciones sean ventajosas para todos.",
+          "Aceptamos la contraoferta a condición de que las condiciones sean ventajosas para todos."
+        ],
+        "hint": "<code>contraoferta</code> + <code>siempre y cuando… sean ventajosas</code>.",
+        "explanation": "<code>Siempre y cuando</code> обов’язково вимагає <code>Subjuntivo</code> (<code>sean</code>)."
+      },
+      {
+        "prompt": "У нас невеликий простір для маневру, тому ми не можемо відмовитися від цієї гарантії.",
+        "solution": "Tenemos poco margen de maniobra, por lo tanto no podemos renunciar a esta garantía.",
+        "accepted": [
+          "Tenemos poco margen de maniobra, por lo tanto no podemos renunciar a esta garantía.",
+          "Tenemos poco margen de maniobra; por lo tanto, no podemos renunciar a esta garantía.",
+          "Tenemos poco margen de maniobra, así que no podemos renunciar a esta garantía."
+        ],
+        "hint": "<code>margen de maniobra</code> + <code>por lo tanto</code> + <code>renunciar a</code>.",
+        "explanation": "Пояснення об’єктивних рамок без агресивної відмови."
+      },
+      {
+        "prompt": "Сподіваюся, що ми зможемо обговорити умови й дійти згоди з міцним зобов’язанням.",
+        "solution": "Espero que podamos negociar las condiciones y llegar a un acuerdo con un compromiso firme.",
+        "accepted": [
+          "Espero que podamos negociar las condiciones y llegar a un acuerdo con un compromiso firme.",
+          "Espero que podamos negociar las condiciones y llegar a un acuerdo con un compromiso sólido."
+        ],
+        "hint": "<code>Espero que podamos</code> + <code>negociar las condiciones</code> + <code>llegar a un acuerdo</code> + <code>compromiso</code>.",
+        "explanation": "Поєднує <code>Subjuntivo</code> очікування з ключовою лексикою переговорів."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Граматика дипломатичної незгоди й умов",
+      "items": [
+        {
+          "term": "Creo que + Indicativo",
+          "meaning": "Ствердна думка (Creo que es viable)"
+        },
+        {
+          "term": "No creo / No pienso que + Subjuntivo",
+          "meaning": "Дипломатична незгода (No creo que sea viable)"
+        },
+        {
+          "term": "a condición de que + Subjuntivo",
+          "meaning": "За умови, що… (a condición de que firmemos…)"
+        },
+        {
+          "term": "siempre y cuando + Subjuntivo",
+          "meaning": "Лише за умови, що… (siempre y cuando incluyan…)"
+        },
+        {
+          "term": "Entiendo su postura, pero…",
+          "meaning": "Я розумію Вашу позицію, але…"
+        },
+        {
+          "term": "¿Qué le parece si + Indicativo?",
+          "meaning": "Як Вам ідея, якщо…? (¿Qué le parece si buscamos…?)"
+        }
+      ]
+    },
+    {
+      "title": "Ключові терміни ділових переговорів",
+      "items": [
+        {
+          "term": "llegar a un acuerdo · cerrar el trato",
+          "meaning": "дійти згоди · укласти угоду"
+        },
+        {
+          "term": "ceder (en) · renunciar (a)",
+          "meaning": "поступатися (в) · відмовлятися (від)"
+        },
+        {
+          "term": "el punto medio · la contraoferta",
+          "meaning": "золота середина (компроміс) · контрпропозиція"
+        },
+        {
+          "term": "negociar las condiciones",
+          "meaning": "обговорювати / узгоджувати умови"
+        },
+        {
+          "term": "el margen de maniobra · ventajoso/a",
+          "meaning": "простір для маневру · вигідний/-а"
+        },
+        {
+          "term": "el compromiso",
+          "meaning": "зобов’язання (НЕ плутати з компромісом!)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть граматично ПРАВИЛЬНУ дипломатичну відмову:",
+      "options": [
+        "No creo que esa propuesta es viable.",
+        "No creo que esa propuesta sea viable.",
+        "No creo que esa propuesta será viable.",
+        "No creo que esa propuesta ser viable."
+      ],
+      "answer": 1,
+      "why": "Заперечення думки (<code>No creo que</code>) завжди запускає <code>Subjuntivo</code>: <code>sea</code>."
+    },
+    {
+      "prompt": "Яка форма дієслова правильна після «a condición de que»: «Aceptamos el precio a condición de que ___ el envío gratuito»?",
+      "options": [
+        "incluyen",
+        "incluir",
+        "incluyan",
+        "incluirán"
+      ],
+      "answer": 2,
+      "why": "Умовні сполучники <code>a condición de que</code> і <code>siempre y cuando</code> завжди керують <code>Subjuntivo</code>: <code>incluyan</code>."
+    },
+    {
+      "prompt": "Який спосіб дієслова вживається після «¿Qué le parece si…?»?",
+      "options": [
+        "Presente de Subjuntivo (¿Qué le parece si dividamos…?)",
+        "Presente de Indicativo (¿Qué le parece si dividimos…?)",
+        "Інфінітив (¿Qué le parece si dividir…?)",
+        "Futuro Simple (¿Qué le parece si dividiremos…?)"
+      ],
+      "answer": 1,
+      "why": "Після умовного <code>si</code> у відкритій пропозиції ніколи не ставлять <code>Presente de Subjuntivo</code> — тільки <code>Indicativo</code>!"
+    },
+    {
+      "prompt": "Що в іспанських переговорах означає вираз «buscar un punto medio»?",
+      "options": [
+        "Розірвати переговори й вийти із зали.",
+        "Знайти компроміс / золоту середину між позиціями сторін.",
+        "Погодитися на всі вимоги опонента без обговорення.",
+        "Перенести зустріч на середину тижня."
+      ],
+      "answer": 1,
+      "why": "<code>Un punto medio</code> — точний іспанський відповідник поняття «компроміс / золота середина»."
+    },
+    {
+      "prompt": "Яке справжнє значення іспанського «оманливого друга» «el compromiso»?",
+      "options": [
+        "Знижка на товар.",
+        "Зобов’язання, прихильність слову.",
+        "Помилка в контракті.",
+        "Судовий позов."
+      ],
+      "answer": 1,
+      "why": "<code>El compromiso</code> означає «зобов’язання / відданість» (<code>firmar un compromiso</code>)."
+    },
+    {
+      "prompt": "Оберіть речення, де «creer que» ПРАВИЛЬНО вжито з Indicativo:",
+      "options": [
+        "No creo que podemos cerrar el trato hoy.",
+        "Creo que podemos llegar a un acuerdo ventajoso.",
+        "No creo que tenemos margen de maniobra.",
+        "Dudo que es posible ceder más."
+      ],
+      "answer": 1,
+      "why": "У ствердному реченні <code>Creo que</code> бере <code>Indicativo</code> (<code>podemos</code>), тоді як у запереченні (<code>No creo que</code>) та сумніві (<code>Dudo que</code>) потрібен <code>Subjuntivo</code>."
+    }
+  ],
+  "mission": {
+    "title": "Переговорна контрпропозиція для партнера в Сантандері",
+    "prompt": "<p>Партнер просить знижку 20 % і доставку за 3 дні, що виходить за межі вашого бюджету. Напишіть дипломатичну відповідь (8–10 речень, регістр <code>usted</code>), щоб дійти компромісу:</p><ol><li><strong>Емпатія й дипломатична відмова (2–3 речення):</strong> використайте <code>Entiendo su postura, pero…</code>, <code>no creo que sea viable</code> (та ще одну заперечену думку з <code>Subjuntivo</code>), поясніть ваш <code>margen de maniobra</code> та чому не можете <code>renunciar a</code> якості.</li><li><strong>Контрпропозиція й компроміс (2–3 речення):</strong> запропонуйте <code>un punto medio</code> за допомогою <code>¿Qué le parece si…?</code> (+ Indicativo) та вкажіть, де ви готові <code>ceder</code>.</li><li><strong>Умови угоди (2 речення):</strong> додайте по одному реченню з <code>a condición de que + Subjuntivo</code> та <code>siempre y cuando + Subjuntivo</code>.</li><li><strong>Закриття (1–2 речення):</strong> висловіть готовність <code>llegar a un acuerdo</code> <code>ventajoso</code>, зафіксувати <code>el compromiso</code> і <code>cerrar el trato</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито Subjuntivo після запереченої думки (no creo que sea…, no pienso que podamos…) та після a condición de que / siempre y cuando.",
+      "Коректно вжито Indicativo після ¿Qué le parece si…? (без помилкового Presente de Subjuntivo після si).",
+      "Використано щонайменше 8 термінів уроку (llegar a un acuerdo, ceder, punto medio, contraoferta, margen de maniobra, compromiso, renunciar a, cerrar el trato тощо).",
+      "Дипломатичний, впевнений і конструктивний переговорний стиль CEFR B1."
+    ]
+  }
+}

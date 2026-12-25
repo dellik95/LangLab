@@ -1,0 +1,663 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Організовувати командний проєкт в іспанському університеті: <code>trabajo en grupo, repartir las tareas, encargarse de, quedar en la biblioteca, compartir el documento</code>.",
+    "Впевнено розрізняти й комбінувати <code>ir a + інфінітив</code> (найближчі плани) та <code>Futuro Simple</code> (зобов’язання й обіцянки в команді: <code>haré, redactaré, revisaremos</code>).",
+    "Утворювати регулярні та базові неправильні форми <code>Futuro Simple</code> (<code>hacer → haré</code>, <code>tener → tendré</code>, <code>poder → podré</code>, <code>poner → pondré</code>).",
+    "Вільно домовлятися про зустрічі й дедлайни: <code>ponerse de acuerdo, cumplir el plazo, coordinar, investigar, redactar, revisar</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Плани та обіцянки в команді: «ir a + інфінітив» проти Futuro Simple",
+      "notes": [
+        "У груповому проєкті (<code>trabajo en grupo</code>) ви постійно плануєте найближчі кроки й берете на себе зобов’язання. Для цього іспанська мова має два головні інструменти майбутнього часу:",
+        "<strong>1. <code>ir a + інфінітив</code></strong> — найближчі, уже вирішені плани (<code>Voy a compartir el documento ahora</code>, <code>Vamos a quedar en la biblioteca a las cinco</code>).",
+        "<strong>2. <code>Futuro Simple</code></strong> — конкретні обіцянки, розподіл відповідальності й прогнози (<code>Yo me encargaré de investigar los datos</code>, <code>Tendremos todo listo el jueves</code>). Закінчення однакові для всіх дієвідмін (<code>-ar, -er, -ir</code>) і додаються просто до повного інфінітива: <code>-é, -ás, -á, -emos, -éis, -án</code> (тильда скрізь, крім <code>nosotros</code>!).",
+        "Для командної роботи обов’язково вивчіть 4 неправильні основи <code>Futuro Simple</code>: <code>hacer → har-</code> (<code>haré</code>), <code>tener → tendr-</code> (<code>tendremos</code>), <code>poder → podr-</code> (<code>podréis</code>), <code>poner → pondr-</code> (<code>pondré</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Дієслово",
+            "Основа Futuro",
+            "yo / tú / nosotros / vosotros",
+            "Командна обіцянка (ES)"
+          ],
+          "rows": [
+            [
+              "redactar (рег.)",
+              "redactar-",
+              "redactaré / redactarás / redactaremos / redactaréis",
+              "Yo redactaré la introducción mañana."
+            ],
+            [
+              "revisar (рег.)",
+              "revisar-",
+              "revisaré / revisarás / revisaremos / revisaréis",
+              "Revisaremos todo el texto juntos."
+            ],
+            [
+              "hacer (неправ.)",
+              "har-",
+              "haré / harás / haremos / haréis",
+              "Haremos la presentación el miércoles."
+            ],
+            [
+              "tener (неправ.)",
+              "tendr-",
+              "tendré / tendrás / tendremos / tendréis",
+              "Tendremos el documento listo a tiempo."
+            ],
+            [
+              "poder (неправ.)",
+              "podr-",
+              "podré / podrás / podremos / podréis",
+              "¿Podréis quedar en la biblioteca mañana?"
+            ],
+            [
+              "poner (неправ.)",
+              "pondr-",
+              "pondré / pondrás / pondremos / pondréis",
+              "Pondré los gráficos en nuestra carpeta."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Primero vamos a repartir las tareas y luego cada uno hará su parte.",
+          "Спочатку ми розподілимо завдання, а потім кожен зробить свою частину.",
+          "",
+          "/pɾiˈmeɾo ˈβamos a repaɾˈtiɾ las taˈɾeas i ˈlweɣo ˈkaða ˈuno aˈɾa su ˈpaɾte/"
+        ],
+        [
+          "Yo me encargaré de investigar las fuentes y redactar el primer apartado.",
+          "Я візьму на себе дослідження джерел і написання першого розділу.",
+          "",
+          "/ˈʝo me enkaɾɣaˈɾe ðe imbestiˈɣaɾ las ˈfwentes i reðakˈtaɾ el pɾiˈmeɾ apaɾˈtaðo/"
+        ],
+        [
+          "¿Vamos a quedar en la biblioteca o preferís hacer una reunión online?",
+          "Зустрінемося в бібліотеці чи ви волієте провести онлайн-зустріч?",
+          "",
+          "/ˈβamos a keˈðaɾ en la βiβljoˈteka o pɾefeˈɾis aˈθeɾ ˈuna rewˈnjon onˈlajn/"
+        ],
+        [
+          "No os preocupéis: revisaremos el documento y cumpliremos el plazo sin falta.",
+          "Не хвилюйтеся: ми перевіримо документ і обов’язково вкладемося в дедлайн.",
+          "",
+          "/ˈno os pɾeokuˈpejs reβisaˈɾemos el dokuˈmento i kumpliˈɾemos el ˈplaθo sin ˈfalta/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Зворотне дієслово «encargarse de» — не забувайте займенник і прийменник!",
+        "body": "«Брати на себе відповідальність за щось» — це завжди <code>encargarse de</code>: <code>Yo <strong>me</strong> encargo <strong>de</strong> la parte práctica</code> або в майбутньому: <code>Yo <strong>me</strong> encargaré <strong>de</strong> coordinar la reunión</code>. Без <code>me/te/se/nos/os</code> і без <code>de</code> фраза буде неповною!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-latin-plaza-chat.webp",
+        "caption": "Студентська команда у Валенсії розподіляє ролі для групового проєкту та планує зустріч у бібліотеці.",
+        "altText": "Ілюстрація до уроку про груповий проєкт і командну роботу у Валенсії"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Командна робота в іспанських вишах: як домовлятися без конфліктів",
+      "notes": [
+        "В іспанських університетах (як-от <code>Universitat de València</code> — UV та <code>Universitat Politècnica de València</code> — UPV) <code>el trabajo en grupo</code> часто становить 30–40% фінальної оцінки. Успіх залежить від швидкого й чіткого розподілу ролей на першій зустрічі (<code>la reunión</code>).",
+        "Найважливіше дієслово для студентських зустрічей в Іспанії — <code>quedar</code> («домовлятися про зустріч»): <code>¿Cuándo quedamos?</code> («Коли зустрінемося?»), <code>Quedamos en la biblioteca a las cuatro</code>. А дійти спільної згоди — <code>ponerse de acuerdo</code> (<code>Nos ponemos de acuerdo en el horario</code>).",
+        "Зазвичай роботу ділять на чотири чіткі етапи: 1) <code>investigar</code> (зібрати інформацію); 2) <code>redactar</code> (написати текст у спільному файлі — <code>compartir el documento</code>); 3) <code>revisar</code> (вичитати й виправити стиль); 4) <code>cumplir el plazo</code> (вчасно здати роботу).",
+        "Звертайтеся до колег у команді на <code>tú</code> (один одногрупник) або <code>vosotros</code> (уся команда в Іспанії): <code>¿Qué parte preferís hacer vosotros?</code>, <code>¿Os viene bien quedar el martes?</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Комунікативна задача",
+            "Природна фраза в команді (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Домовитися про зустріч",
+              "¿Os viene bien quedar en la biblioteca mañana?",
+              "Вам підходить зустрітися в бібліотеці завтра?"
+            ],
+            [
+              "Розподілити ролі",
+              "Vamos a repartir las tareas de forma justa.",
+              "Давайте справедливо розподілимо завдання."
+            ],
+            [
+              "Взяти частину на себе",
+              "Yo me encargo de redactar las conclusiones.",
+              "Я беру на себе написання висновків."
+            ],
+            [
+              "Спільний файл",
+              "Voy a compartir el documento para editarlo juntos.",
+              "Я поділюся документом, щоб редагувати його разом."
+            ],
+            [
+              "Контроль дедлайну",
+              "Tenemos que cumplir el plazo del viernes.",
+              "Ми маємо вкластися в п’ятничний дедлайн."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Al final nos pusimos de acuerdo para repartir el trabajo en tres partes.",
+          "Зрештою ми домовилися поділити роботу на три частини.",
+          "",
+          "/al fiˈnal nos puˈsimos de aˈkweɾðo ˈpaɾa repaɾˈtiɾ el tɾaˈβaxo en ˈtɾes ˈpaɾtes/"
+        ],
+        [
+          "¿Quién va a coordinar la reunión y compartir el documento con el equipo?",
+          "Хто буде координувати зустріч і відкриє доступ до документа для команди?",
+          "",
+          "/ˈkjen ˈba a kooɾðiˈnaɾ la rewˈnjon i kompaɾˈtiɾ el dokuˈmento kon el eˈkipo/"
+        ],
+        [
+          "Si cada compañero de equipo cumple el plazo, terminaremos el jueves.",
+          "Якщо кожен учасник команди дотримається дедлайну, ми закінчимо в четвер.",
+          "",
+          "/si ˈkaða kompaˈɲeɾo ðe eˈkipo ˈkumple el ˈplaθo teɾminaˈɾemos el ˈxweβes/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«¿Os viene bien…?» — золоте питання для планування зустрічі",
+        "body": "Замість важкого «¿Es conveniente para vosotros…?» іспанські студенти завжди питають <code>¿Os viene bien el martes a las cinco?</code> («Вам підходить вівторок о п’ятій?»). Відповідь: <code>¡Sí, me viene genial!</code> або <code>A mí me viene mejor el miércoles</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для групових проєктів і командної роботи",
+      "notes": [
+        "Засвойте 15 ключових слів і виразів, щоб легко координувати навчальні проєкти з іспанськими студентами.",
+        "Зверніть увагу на звук <code>/θ/</code> у <code>el plazo</code> та наголос у <code>la reunión</code> і <code>la biblioteca</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el trabajo en grupo",
+              "груповий проєкт, командна робота",
+              "ім. (ч.)",
+              "/el tɾaˈβaxo en ˈɡɾupo/",
+              "Tenemos un trabajo en grupo sobre energía verde."
+            ],
+            [
+              "repartir las tareas",
+              "розподілити завдання",
+              "дієсл. вираз",
+              "/repaɾˈtiɾ las taˈɾeas/",
+              "Primero vamos a repartir las tareas entre todos."
+            ],
+            [
+              "encargarse de",
+              "брати на себе відповідальність за",
+              "дієсл. (звор.)",
+              "/enkaɾˈɣaɾse ðe/",
+              "Marta se encargará de revisar el texto."
+            ],
+            [
+              "quedar",
+              "домовлятися про зустріч, зустрічатися",
+              "дієсл. (-ar)",
+              "/keˈðaɾ/",
+              "¿Quedamos el lunes en la biblioteca?"
+            ],
+            [
+              "la biblioteca",
+              "бібліотека",
+              "ім. (ж.)",
+              "/la βiβljoˈteka/",
+              "Reservamos una sala de grupo en la biblioteca."
+            ],
+            [
+              "compartir el documento",
+              "відкрити доступ до спільного документа",
+              "дієсл. вираз",
+              "/kompaɾˈtiɾ el dokuˈmento/",
+              "Voy a compartir el documento ahora mismo."
+            ],
+            [
+              "la parte",
+              "частина (проєкту/роботи)",
+              "ім. (ж.)",
+              "/la ˈpaɾte/",
+              "Cada persona escribirá su parte antes del jueves."
+            ],
+            [
+              "investigar",
+              "досліджувати, шукати дані",
+              "дієсл. (-ar)",
+              "/imbestiˈɣaɾ/",
+              "Yo investigaré los datos más recientes."
+            ],
+            [
+              "redactar",
+              "писати, складати (текст)",
+              "дієсл. (-ar)",
+              "/reðakˈtaɾ/",
+              "Tenemos que redactar una introducción clara."
+            ],
+            [
+              "revisar",
+              "перевіряти, вичитувати",
+              "дієсл. (-ar)",
+              "/reβiˈsaɾ/",
+              "Al final revisaremos la ortografía juntos."
+            ],
+            [
+              "cumplir el plazo",
+              "дотриматися дедлайну / строку",
+              "дієсл. вираз",
+              "/kumˈpliɾ el ˈplaθo/",
+              "Es fundamental cumplir el plazo de entrega."
+            ],
+            [
+              "coordinar",
+              "координувати",
+              "дієсл. (-ar)",
+              "/kooɾðiˈnaɾ/",
+              "Laura va a coordinar el calendario del grupo."
+            ],
+            [
+              "la reunión",
+              "зустріч, нарада команди",
+              "ім. (ж.)",
+              "/la rewˈnjon/",
+              "La reunión de equipo dura treinta minutos."
+            ],
+            [
+              "el compañero de equipo",
+              "учасник команди, партнер по проєкту",
+              "ім. (ч.)",
+              "/el kompaˈɲeɾo ðe eˈkipo/",
+              "Mis compañeros de equipo son muy responsables."
+            ],
+            [
+              "ponerse de acuerdo",
+              "домовитися, дійти згоди",
+              "дієсл. вираз",
+              "/poˈneɾse ðe aˈkweɾðo/",
+              "Necesitamos ponernos de acuerdo hoy mismo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Не плутайте «quedar» і «quedarse»!",
+        "body": "<code>Quedar (con alguien / en un lugar)</code> означає «домовитися про зустріч» (<code>Quedamos en la biblioteca</code>). А зворотне <code>quedarse</code> — «залишатися» (<code>Me quedo en casa estudiando</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Плануємо груповий проєкт в Університеті Валенсії",
+      "notes": [
+        "Софія, Пабло та Нурія готують <code>trabajo en grupo</code> у кампусі <code>Universitat de València</code>. Вони домовляються про зустріч у бібліотеці, розподіляють завдання та беруть на себе зобов’язання у <code>Futuro Simple</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sofía",
+          "target": "Chicos, tenemos que ponernos de acuerdo hoy sobre el trabajo en grupo de economía. ¿Cómo vamos a repartir las tareas?",
+          "translation": "Друзі, ми маємо сьогодні домовитися щодо групового проєкту з економіки. Як будемо розподіляти завдання?",
+          "note": "<code>ponerse de acuerdo</code> + <code>trabajo en grupo</code> + <code>repartir las tareas</code>."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Yo puedo coordinar la carpeta y voy a compartir el documento ahora mismo para trabajar todos juntos.",
+          "translation": "Я можу координувати папку і зараз же відкрию доступ до документа, щоб ми працювали всі разом.",
+          "note": "<code>coordinar</code> + <code>voy a compartir el documento</code> (найближчий план)."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "¡Genial, Pablo! Eres un gran compañero de equipo. Yo me encargaré de investigar los datos y hacer los gráficos.",
+          "translation": "Чудово, Пабло! Ти класний учасник команди. Я візьму на себе дослідження даних і зроблю графіки.",
+          "note": "<code>compañero de equipo</code> + <code>me encargaré de investigar</code> (<code>Futuro Simple</code>)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Perfecto. Entonces yo redactaré la introducción y mi parte teórica mañana por la tarde.",
+          "translation": "Чудово. Тоді я напишу вступ і свою теоретичну частину завтра після обіду.",
+          "note": "<code>redactaré</code> + <code>mi parte</code> (зобов’язання в майбутньому)."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Y yo haré el análisis de casos prácticos. Así tendremos el borrador completo el miércoles por la noche.",
+          "translation": "А я зроблю аналіз практичних кейсів. Так у нас буде повна чернетка в середу ввечері.",
+          "note": "Неправильні форми <code>Futuro Simple</code>: <code>haré</code> (<code>hacer</code>) і <code>tendremos</code> (<code>tener</code>)."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "¿Os viene bien quedar en la biblioteca el jueves a las cuatro para una reunión rápida?",
+          "translation": "Вам підходить зустрітися в бібліотеці в четвер о четвертій на коротку зустріч?",
+          "note": "<code>¿Os viene bien…?</code> + <code>quedar en la biblioteca</code> + <code>la reunión</code>."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "A mí sí. En la reunión revisaremos todas las partes juntas para ver si el estilo es uniforme.",
+          "translation": "Мені підходить. На зустрічі ми перевіримо всі частини разом, щоб побачити, чи єдиний стиль.",
+          "note": "<code>revisaremos</code> (<code>Futuro Simple</code> від <code>revisar</code>)."
+        },
+        {
+          "speaker": "Pablo",
+          "target": "Si trabajamos así de organizados, podremos cumplir el plazo del viernes sin estrés.",
+          "translation": "Якщо ми працюватимемо так організовано, ми зможемо дотриматися п’ятничного дедлайну без стресу.",
+          "note": "<code>podremos</code> (<code>poder</code>) + <code>cumplir el plazo</code>."
+        },
+        {
+          "speaker": "Nuria",
+          "target": "¡Trato hecho! Os escribo por el grupo cuando suba los datos. ¡Hasta el jueves!",
+          "translation": "Домовилися! Напишу вам у чат, коли завантажу дані. До четверга!",
+          "note": "<code>¡Trato hecho!</code> — природне «Домовилися!»."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Кампус Валенсії та бронювання «salas de trabajo en grupo»",
+        "body": "У сучасних бібліотеках <code>Universitat de València</code> та <code>UPV</code> (де сонячно майже цілий рік!) студенти заздалегідь бронюють через застосунок окремі скляні кімнати — <code>salas de trabajo en grupo</code> — із дошками й екранами, щоб обговорювати командні проєкти й не заважати в тихій залі."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el trabajo en grupo",
+      "repartir las tareas",
+      "encargarse de",
+      "quedar en la biblioteca",
+      "compartir el documento",
+      "investigar",
+      "redactar",
+      "revisar",
+      "cumplir el plazo",
+      "coordinar",
+      "la reunión",
+      "ponerse de acuerdo"
+    ],
+    "gaps": [
+      {
+        "prompt": "No te preocupes: yo ___ la introducción mañana por la mañana. (redactar — Futuro Simple)",
+        "solution": "redactaré",
+        "accepted": [
+          "redactaré"
+        ],
+        "hint": "Регулярний <code>Futuro Simple</code> (<code>yo</code>): повний інфінітив + <code>-é</code>.",
+        "explanation": "<code>redactar + -é = redactaré</code> (не забудьте тильду на <code>é</code>!)."
+      },
+      {
+        "prompt": "Nosotros ___ todo el trabajo juntos antes de enviarlo. (revisar — Futuro Simple)",
+        "solution": "revisaremos",
+        "accepted": [
+          "revisaremos"
+        ],
+        "hint": "<code>Futuro Simple</code> для <code>nosotros</code>: інфінітив + <code>-emos</code> (без тильди!).",
+        "explanation": "<code>revisaremos</code> — форма <code>nosotros</code> не має тильди у <code>Futuro Simple</code>."
+      },
+      {
+        "prompt": "Si nos organizamos bien, ___ el borrador listo el miércoles. (tener — Futuro Simple, nosotros)",
+        "solution": "tendremos",
+        "accepted": [
+          "tendremos"
+        ],
+        "hint": "Неправильна основа <code>tener</code> у майбутньому: <code>tendr-</code> + <code>-emos</code>.",
+        "explanation": "<code>tener → tendré, tendrás, tendrá, tendremos…</code>"
+      },
+      {
+        "prompt": "Yo me encargo ___ investigar las fuentes y buscar ejemplos actuales. (прийменник)",
+        "solution": "de",
+        "accepted": [
+          "de"
+        ],
+        "hint": "Який прийменник завжди стоїть після <code>encargarse</code>?",
+        "explanation": "Стале керування: <code>encargarse de + іменник / інфінітив</code>."
+      },
+      {
+        "prompt": "¿Os viene bien ___ en la biblioteca el jueves para nuestra reunión? (зустрітися)",
+        "solution": "quedar",
+        "accepted": [
+          "quedar"
+        ],
+        "hint": "Іспанське дієслово «домовитися про зустріч / зустрітися».",
+        "explanation": "<code>quedar en la biblioteca</code> — зустрітися в бібліотеці."
+      },
+      {
+        "prompt": "Yo ___ los gráficos esta tarde y luego voy a compartir el documento. (hacer — Futuro Simple)",
+        "solution": "haré",
+        "accepted": [
+          "haré"
+        ],
+        "hint": "Неправильна основа <code>hacer</code> у майбутньому: <code>har-</code> + <code>-é</code>.",
+        "explanation": "<code>hacer → haré</code> — «я зроблю»."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Спочатку ми розподілимо завдання групового проєкту.",
+        "solution": "Primero vamos a repartir las tareas del trabajo en grupo.",
+        "accepted": [
+          "Primero vamos a repartir las tareas del trabajo en grupo.",
+          "Primero repartiremos las tareas del trabajo en grupo."
+        ],
+        "hint": "<code>Primero vamos a repartir las tareas</code> (або <code>repartiremos</code>) + <code>del trabajo en grupo</code>.",
+        "explanation": "І <code>ir a + inf.</code>, і <code>Futuro Simple</code> природно працюють для командного плану."
+      },
+      {
+        "prompt": "Я візьму на себе перевірку документа завтра.",
+        "solution": "Yo me encargaré de revisar el documento mañana.",
+        "accepted": [
+          "Yo me encargaré de revisar el documento mañana.",
+          "Me encargaré de revisar el documento mañana.",
+          "Me encargo de revisar el documento mañana."
+        ],
+        "hint": "<code>(Yo) me encargaré de revisar el documento mañana</code>.",
+        "explanation": "<code>encargarse de + inf.</code> у <code>Futuro Simple</code> звучить як чітке зобов’язання."
+      },
+      {
+        "prompt": "Ми збираємося зустрітися в бібліотеці на коротку зустріч.",
+        "solution": "Vamos a quedar en la biblioteca para una reunión rápida.",
+        "accepted": [
+          "Vamos a quedar en la biblioteca para una reunión rápida.",
+          "Vamos a quedar en la biblioteca para una reunión corta."
+        ],
+        "hint": "<code>Vamos a quedar en la biblioteca</code> + <code>para una reunión rápida</code>.",
+        "explanation": "<code>quedar en la biblioteca</code> + <code>la reunión</code>."
+      },
+      {
+        "prompt": "Зараз я поділюся спільним документом з учасниками команди.",
+        "solution": "Ahora voy a compartir el documento con los compañeros de equipo.",
+        "accepted": [
+          "Ahora voy a compartir el documento con los compañeros de equipo.",
+          "Voy a compartir el documento ahora con los compañeros de equipo.",
+          "Ahora comparto el documento con los compañeros de equipo."
+        ],
+        "hint": "<code>Ahora voy a compartir el documento</code> + <code>con los compañeros de equipo</code>.",
+        "explanation": "<code>compartir el documento</code> + <code>compañeros de equipo</code>."
+      },
+      {
+        "prompt": "Ми мусимо дійти згоди й дотриматися п’ятничного дедлайну.",
+        "solution": "Tenemos que ponernos de acuerdo y cumplir el plazo del viernes.",
+        "accepted": [
+          "Tenemos que ponernos de acuerdo y cumplir el plazo del viernes."
+        ],
+        "hint": "<code>Tenemos que ponernos de acuerdo</code> + <code>y cumplir el plazo del viernes</code>.",
+        "explanation": "Зверніть увагу на <code>nos</code> у <code>ponernos de acuerdo</code> (ми)."
+      },
+      {
+        "prompt": "Я координуватиму календар і зроблю свою частину до середи.",
+        "solution": "Coordinaré el calendario y haré mi parte antes del miércoles.",
+        "accepted": [
+          "Coordinaré el calendario y haré mi parte antes del miércoles.",
+          "Yo coordinaré el calendario y haré mi parte antes del miércoles."
+        ],
+        "hint": "<code>Coordinaré el calendario</code> + <code>y haré mi parte antes del miércoles</code>.",
+        "explanation": "Регулярне <code>coordinaré</code> і неправильне <code>haré</code> в одному реченні."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Futuro Simple та ir a для командних планів",
+      "items": [
+        {
+          "term": "voy a + інфінітив",
+          "meaning": "найближчий план (я збираюся…)"
+        },
+        {
+          "term": "redactaré · investigaré · revisaremos",
+          "meaning": "регулярний Futuro Simple (-é, -ás, -á, -emos, -éis, -án)"
+        },
+        {
+          "term": "hacer → haré · haremos",
+          "meaning": "зроблю · зробимо (неправильна основа)"
+        },
+        {
+          "term": "tener → tendré · tendremos",
+          "meaning": "матиму · матимемо (неправильна основа)"
+        },
+        {
+          "term": "poder → podré · podremos",
+          "meaning": "зможу · зможемо (неправильна основа)"
+        },
+        {
+          "term": "poner → pondré · pondremos",
+          "meaning": "покладу/додам · додамо (неправильна основа)"
+        }
+      ]
+    },
+    {
+      "title": "Співпраця в груповому проєкті",
+      "items": [
+        {
+          "term": "el trabajo en grupo · el compañero de equipo",
+          "meaning": "груповий проєкт · учасник команди"
+        },
+        {
+          "term": "repartir las tareas · encargarse de",
+          "meaning": "розподілити завдання · взяти на себе"
+        },
+        {
+          "term": "quedar en la biblioteca · la reunión",
+          "meaning": "зустрітися в бібліотеці · зустріч"
+        },
+        {
+          "term": "compartir el documento · coordinar",
+          "meaning": "поділитися документом · координувати"
+        },
+        {
+          "term": "investigar · redactar · revisar",
+          "meaning": "досліджувати · писати · перевіряти"
+        },
+        {
+          "term": "ponerse de acuerdo · cumplir el plazo",
+          "meaning": "домовитися · дотриматися дедлайну"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яка форма Futuro Simple дієслова «hacer» правильна для «yo»?",
+      "options": [
+        "haceré",
+        "hago",
+        "haré",
+        "hazré"
+      ],
+      "answer": 2,
+      "why": "Дієслово <code>hacer</code> має неправильну основу <code>har-</code> у майбутньому часі: <code>yo haré</code>."
+    },
+    {
+      "prompt": "Яка форма Futuro Simple пишеться БЕЗ тильди?",
+      "options": [
+        "redactaré",
+        "revisaremos",
+        "coordinaréis",
+        "cumplirán"
+      ],
+      "answer": 1,
+      "why": "У <code>Futuro Simple</code> єдина особа без письмового наголосу (тильди) — <code>nosotros/as</code> (<code>-emos</code>): <code>revisaremos</code>."
+    },
+    {
+      "prompt": "Оберіть граматично правильне речення з «encargarse»:",
+      "options": [
+        "Yo encargo de redactar las conclusiones.",
+        "Yo me encargo a redactar las conclusiones.",
+        "Yo me encargo de redactar las conclusiones.",
+        "Yo me encargo redactar las conclusiones."
+      ],
+      "answer": 2,
+      "why": "Потрібен і зворотний займенник <code>me</code>, і прийменник <code>de</code>: <code>me encargo de + інфінітив</code>."
+    },
+    {
+      "prompt": "Що означає запитання «¿Os viene bien quedar en la biblioteca el jueves?»?",
+      "options": [
+        "Чи знаєте ви дорогу до бібліотеки в четвер?",
+        "Чи підходить вам зустрітися в бібліотеці в четвер?",
+        "Чи залишитеся ви жити в бібліотеці в четвер?",
+        "Чи закрита бібліотека в четвер?"
+      ],
+      "answer": 1,
+      "why": "<code>¿Os viene bien…?</code> = «Вам підходить…?», а <code>quedar</code> = «зустрітися»."
+    },
+    {
+      "prompt": "Яка форма «poder» у Futuro Simple підходить для «vosotros»?",
+      "options": [
+        "poderéis",
+        "podréis",
+        "podríais",
+        "puedéis"
+      ],
+      "answer": 1,
+      "why": "Основа майбутнього часу від <code>poder</code> — <code>podr-</code> + закінчення <code>-éis</code> для <code>vosotros</code>: <code>podréis</code>."
+    },
+    {
+      "prompt": "Що означає вираз «cumplir el plazo» у командному проєкті?",
+      "options": [
+        "Перенести зустріч на інший день",
+        "Встигнути здати роботу до дедлайну",
+        "Створити нову спільну папку",
+        "Змінити тему проєкту"
+      ],
+      "answer": 1,
+      "why": "<code>cumplir el plazo</code> означає «дотриматися встановленого строку / вкластися в дедлайн»."
+    }
+  ],
+  "mission": {
+    "title": "План нашого групового проєкту у Валенсії",
+    "prompt": "<p>Напишіть повідомлення у спільний чат вашої команди (6–7 речень) після першої зустрічі щодо <code>trabajo en grupo</code> у Валенсії:</p><ol><li><strong>Найближчі кроки (2 речення):</strong> через <code>ir a + інфінітив</code> повідомте, коли ви відкриєте доступ (<code>compartir el documento</code>) і запропонуйте <code>quedar en la biblioteca</code>.</li><li><strong>Розподіл ролей (2–3 речення):</strong> використайте <code>Futuro Simple</code> (включно з <code>haré / tendremos / podremos</code>) та <code>encargarse de</code>, щоб чітко зафіксувати, хто буде <code>investigar</code>, хто — <code>redactar</code>, а хто — <code>coordinar</code>.</li><li><strong>Фінальна перевірка і дедлайн (2 речення):</strong> напишіть, коли команда разом перевірить роботу (<code>revisaremos</code>) і підтвердіть, що ви вкладетеся в строк (<code>cumplir el plazo</code>).</li></ol>",
+    "criteria": [
+      "Поєднано щонайменше дві форми «ir a + інфінітив» та три форми «Futuro Simple» (з них хоча б одна неправильна: haré / tendremos / podremos / pondré).",
+      "Правильно вжито «encargarse de» та «quedar» / «ponerse de acuerdo».",
+      "Використано щонайменше 6 слів уроку (trabajo en grupo, repartir las tareas, compartir el documento, biblioteca, investigar, redactar, revisar, cumplir el plazo, reunión).",
+      "Звертання до команди оформлено природно для Іспанії (vosotros)."
+    ]
+  }
+}

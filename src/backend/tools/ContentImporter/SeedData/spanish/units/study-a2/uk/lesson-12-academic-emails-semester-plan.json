@@ -1,0 +1,661 @@
+{
+  "place": "Oviedo, España",
+  "heroImage": "/images/cities/oviedo.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Писати бездоганні офіційні листи викладачам в іспанському університеті: <code>Estimado profesor…</code>, <code>Le escribo en relación con la asignatura…</code>, <code>Adjunto mi trabajo</code>, <code>Quedo a la espera de su respuesta</code>, <code>Atentamente / Un cordial saludo</code>.",
+    "Впевнено дотримуватися формального регістру <code>usted</code> (<code>le, su, sus, podría</code>) та чіткої структури академічного <code>correo electrónico</code> (<code>asunto</code>, вітання, мета, вкладення, прощання).",
+    "Підбивати підсумки семестру (<code>hacer balance del cuatrimestre</code>) й формулювати навчальний план, поєднуючи всі ключові часи A2 (<code>Pretérito Perfecto, Indefinido, Presente, ir a / Futuro Simple</code>).",
+    "Оперувати лексикою офіційної переписки й академічного планування: <code>asunto, adjuntar, archivo adjunto, solicitud, justificante, matrícula, asignatura, cuatrimestre, balance</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Офіційний академічний лист (usted) і поєднання часів A2 для підсумків семестру",
+      "notes": [
+        "В іспанському університеті навіть якщо викладач у класі говорить із вами на <code>tú</code>, перший електронний лист (<code>correo electrónico</code>) завжди краще писати у ввічливому регістрі <code>usted</code>! Обов’язково вказуйте чітку тему листа (<code>el asunto</code>) з назвою предмета (<code>la asignatura</code>) та своїм прізвищем.",
+        "<strong>Золоті формули формального листа:</strong> звертання <code>Estimado profesor [Прізвище]:</code> / <code>Estimada profesora [Прізвище]:</code> (в Іспанії після звертання ставлять <strong>двокрапку <code>:</code></strong>, а НЕ кому!); початок <code>Le escribo en relación con la asignatura…</code>; вкладення <code>Adjunto mi trabajo / el justificante</code>; завершення <code>Quedo a la espera de su respuesta</code> + <code>Atentamente,</code> або <code>Un cordial saludo,</code>.",
+        "<strong>Підбиваємо підсумки семестру (<code>balance del cuatrimestre</code>) — мозаїка часів A2:</strong> у фінальному уроці курсу поєднайте все вивчене: <code>Pretérito Indefinido</code> (конкретні події семестру: <code>En octubre presenté…</code>), <code>Pretérito Perfecto</code> (досвід цього семестру: <code>Este cuatrimestre he aprendido mucho</code>) і <code>Futuro Simple / ir a</code> (плани на наступну <code>matrícula</code>: <code>El próximo curso seguiré estudiando…</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Елемент листа / часу",
+            "Іспанська формула (ES)",
+            "Коли вживати",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "Звертання (+ :)",
+              "Estimado/a profesor/a + Прізвище:",
+              "Офіційний початок (завжди з «:»)",
+              "Estimada profesora Álvarez:"
+            ],
+            [
+              "Мета листа",
+              "Le escribo en relación con…",
+              "Чітко назвати предмет чи запит",
+              "Le escribo en relación con la asignatura de Historia."
+            ],
+            [
+              "Вкладення",
+              "Adjunto + іменник / En el archivo adjunto…",
+              "Коли додаєте файл чи довідку",
+              "Adjunto mi trabajo final y el justificante médico."
+            ],
+            [
+              "Закінчення",
+              "Quedo a la espera de su respuesta.",
+              "Ввічливе очікування відповіді",
+              "Muchas gracias. Quedo a la espera de su respuesta."
+            ],
+            [
+              "Підпис",
+              "Atentamente, / Un cordial saludo,",
+              "Офіційне / напівофіційне прощання",
+              "Atentamente, Oksana Koval (test@example.com)"
+            ],
+            [
+              "Підсумок (A2 часи)",
+              "he aprendido · mejoré · continuaré",
+              "Огляд семестру й план на майбутнє",
+              "Este cuatrimestre he mejorado mucho y seguiré practicando."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Estimado profesor García: Le escribo en relación con la asignatura de Economía Europea.",
+          "Шановний професоре Гарсія: пишу Вам щодо предмета «Європейська економіка».",
+          "",
+          "/estiˈmaðo pɾofeˈsoɾ ɣaɾˈθia le esˈkɾiβo en relaˈθjon kon la asiɣnaˈtuɾa ðe ekonoˈmia ewɾoˈpea/"
+        ],
+        [
+          "Adjunto mi trabajo en formato PDF y también el justificante de mi ausencia de ayer.",
+          "Додаю свою роботу у форматі PDF, а також довідку про мою вчорашню відсутність.",
+          "",
+          "/aðˈxunto mi tɾaˈβaxo en foɾˈmato pe ðe ˈefe i tamˈbjen el xustifiˈkante ðe mi awˈsenθja ðe aˈʝeɾ/"
+        ],
+        [
+          "Quedo a la espera de su respuesta para confirmar la solicitud de tutoría. Un cordial saludo,",
+          "Чекаю на Вашу відповідь для підтвердження запиту на консультацію. З повагою / Сердечні вітання,",
+          "",
+          "/ˈkeðo a la esˈpeɾa ðe su resˈpwesta ˈpaɾa komfiɾˈmaɾ la soliθiˈtuð ðe tutoˈɾia un koɾˈðjal saˈluðo/"
+        ],
+        [
+          "Haciendo balance del cuatrimestre, he aprendido muchísimo y el próximo año haré la matrícula en el nivel B1.",
+          "Підбиваючи підсумки семестру, я навчився(лася) надзвичайно багато, і наступного року запишуся на рівень B1.",
+          "",
+          "/aˈθjendo βaˈlanθe ðel kwatɾiˈmestɾe ˈe apɾenˈdiðo muˈtʃisimo j el ˈpɾoksimo ˈaɲo aˈɾe la maˈtɾikula en el niˈβel ˈbe ˈuno/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Іспанська пунктуація в листах: двокрапка (:), а НЕ кома!",
+        "body": "В українській та англійській після звертання пишуть кому чи знак оклику, але в іспанському <code>correo electrónico</code> після звертання ЗАВЖДИ ставлять <strong>двокрапку</strong>, а наступний абзац починають з великої літери: <code>Estimado profesor:<br/>Le escribo para…</code>"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Університет Ов’єдо: написання офіційного листа викладачу та планування наступного семестру.",
+        "altText": "Ілюстрація до уроку про академічні електронні листи та план семестру в Ов’єдо"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Чек-лист ідеального листа професору + баланс семестру в Іспанії",
+      "notes": [
+        "Щоб ваш <code>correo electrónico</code> у <code>Universidad de Oviedo</code> (UNIOVI) чи будь-якому іншому іспанському виші виглядав бездоганно, перевірте 5 кроків перед натисканням <em>Enviar</em>:",
+        "<strong>1. Тема (<code>el asunto</code>):</strong> коротка й інформативна, наприклад: <code>Asunto: Entrega del trabajo final – Literatura Española (Oksana Koval)</code> або <code>Asunto: Solicitud de tutoría – Grupo 2</code>.",
+        "<strong>2. Правильний адресат і вкладення:</strong> перевірте, що <code>el archivo adjunto</code> справді прикріплений (якщо пропустили пару через хворобу, прикріплюють медичну довідку — <code>el justificante</code>), і підпишіться повним ім’ям та групою (за потреби контакт: <code>test@example.com</code>).",
+        "<strong>3. Фінальний <code>balance del cuatrimestre</code>:</strong> наприкінці семестру корисно підсумувати свій шлях — що вдалося (<code>he aprobado, he participado en clase, he hecho amigos</code>), що було викликом (<code>al principio me costaba…</code>) і які цілі ви ставите на наступну <code>matrícula</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Частина листа",
+            "Зразок (ES)",
+            "Пояснення (UK)"
+          ],
+          "rows": [
+            [
+              "Asunto (Тема)",
+              "Solicitud de revisión – Asignatura de Derecho (Grupo A)",
+              "Чітка тема + назва предмета й групи"
+            ],
+            [
+              "Saludo (Вітання)",
+              "Estimado profesor López:",
+              "Офіційне звертання з двокрапкою"
+            ],
+            [
+              "Cuerpo (Суть)",
+              "Le escribo en relación con la asignatura de Derecho. Adjunto mi trabajo y el justificante.",
+              "Коротка причина листа + вкладення"
+            ],
+            [
+              "Cierre (Завершення)",
+              "Muchas gracias por su atención. Quedo a la espera de su respuesta.",
+              "Подяка + формула очікування відповіді"
+            ],
+            [
+              "Despedida (Підпис)",
+              "Atentamente, / Un cordial saludo, [Ім’я та Прізвище]",
+              "Офіційний підпис студента"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Asunto: Entrega de la solicitud de cambio de grupo – Asignatura de Historia.",
+          "Тема: Подання заяви на зміну групи — предмет «Історія».",
+          "",
+          "/aˈsunto enˈtɾeɣa ðe la soliθiˈtuð de ˈkambjo ðe ˈɡɾupo asiɣnaˈtuɾa ðe isˈtoɾja/"
+        ],
+        [
+          "En el archivo adjunto puede consultar el justificante y mi nuevo horario de matrícula.",
+          "У прикріпленому файлі Ви можете переглянути довідку та мій новий розклад зарахування.",
+          "",
+          "/en el aɾˈtʃiβo aðˈxunto ˈpweðe konsulˈtaɾ el xustifiˈkante i mi ˈnweβo oˈɾaɾjo ðe maˈtɾikula/"
+        ],
+        [
+          "Hago un balance muy positivo de este cuatrimestre en Oviedo y voy a seguir mejorando mi español.",
+          "Я підбиваю дуже позитивний підсумок цього семестру в Ов’єдо й надалі покращуватиму свою іспанську.",
+          "",
+          "/ˈaɣo un βaˈlanθe ˈmuj posiˈtiβo ðe ˈeste kwatɾiˈmestɾe en oˈβjeðo i ˈβoj a seˈɣiɾ mexoˈɾando mi espaˈɲol/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«Atentamente» проти «Un cordial saludo»",
+        "body": "<code>Atentamente,</code> — максимально офіційний підпис (для деканату, секретаріату або першого листа невідомому професору). <code>Un cordial saludo,</code> — елегантний і теплий академічний стандарт для викладачів, із якими ви вже працюєте протягом семестру."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для офіційних листів і плану семестру",
+      "notes": [
+        "Вивчіть 15 фінальних академічних слів і формул, що закривають усі потреби офіційної переписки в іспанському університеті.",
+        "Зверніть увагу на звук <code>/θ/</code> у <code>relación</code>, <code>solicitud</code>, <code>balance</code> та на <code>/x/</code> у <code>adjuntar</code> і <code>justificante</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el correo electrónico",
+              "електронний лист / пошта",
+              "ім. (ч.)",
+              "/el koˈreo elekˈtɾoniko/",
+              "Le envío un correo electrónico con mi consulta."
+            ],
+            [
+              "el asunto",
+              "тема (електронного листа)",
+              "ім. (ч.)",
+              "/el aˈsunto/",
+              "Escribe siempre un asunto claro en tu correo."
+            ],
+            [
+              "estimado",
+              "шановний (ж. estimada)",
+              "прикм.",
+              "/estiˈmaðo/",
+              "Estimada profesora Méndez: le escribo hoy…"
+            ],
+            [
+              "en relación con",
+              "щодо, у зв’язку з",
+              "прийм. вираз",
+              "/en relaˈθjon kon/",
+              "Le escribo en relación con la asignatura."
+            ],
+            [
+              "adjuntar",
+              "прикріплювати / додавати (файл)",
+              "дієсл. (-ar)",
+              "/aðxunˈtaɾ/",
+              "Adjunto mi trabajo de fin de curso en PDF."
+            ],
+            [
+              "el archivo adjunto",
+              "прикріплений файл, вкладення",
+              "ім. (ч.)",
+              "/el aɾˈtʃiβo aðˈxunto/",
+              "En el archivo adjunto encontrará los datos."
+            ],
+            [
+              "la solicitud",
+              "заява, запит (офіційний)",
+              "ім. (ж.)",
+              "/la soliθiˈtuð/",
+              "He enviado la solicitud a la secretaría."
+            ],
+            [
+              "el justificante",
+              "довідка, підтвердження (про відсутність)",
+              "ім. (ч.)",
+              "/el xustifiˈkante/",
+              "Presento el justificante médico de ayer."
+            ],
+            [
+              "atentamente",
+              "з повагою (офіційний підпис)",
+              "присл.",
+              "/atentaˈmente/",
+              "Atentamente, Marta Ruiz."
+            ],
+            [
+              "un cordial saludo",
+              "сердечні вітання / з повагою",
+              "вираз",
+              "/un koɾˈðjal saˈluðo/",
+              "Muchas gracias de antemano. Un cordial saludo,"
+            ],
+            [
+              "quedar a la espera",
+              "чекати на (відповідь)",
+              "дієсл. вираз",
+              "/keˈðaɾ a la esˈpeɾa/",
+              "Quedo a la espera de su respuesta."
+            ],
+            [
+              "el cuatrimestre",
+              "семестр (в Іспанії — 4-місячний період)",
+              "ім. (ч.)",
+              "/el kwatɾiˈmestɾe/",
+              "Este cuatrimestre hemos aprendido muchísimo."
+            ],
+            [
+              "la asignatura",
+              "навчальний предмет, дисципліна",
+              "ім. (ж.)",
+              "/la asiɣnaˈtuɾa/",
+              "Ya he aprobado todas las asignaturas del curso."
+            ],
+            [
+              "la matrícula",
+              "запис / зарахування на курси",
+              "ім. (ж.)",
+              "/la maˈtɾikula/",
+              "La matrícula del segundo cuatrimestre abre pronto."
+            ],
+            [
+              "el balance",
+              "підсумок, баланс (досягнень)",
+              "ім. (ч.)",
+              "/el βaˈlanθe/",
+              "Hago un balance muy positivo de mi estancia."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«El cuatrimestre» в іспанських вишах!",
+        "body": "В Іспанії навчальний рік ділиться на два періоди занять по ~4 місяці + місяць сесії, тому в документах і розкладах замість «semestre» дуже часто пишуть <code>primer cuatrimestre</code> (вересень–січень) і <code>segundo cuatrimestre</code> (лютий–червень)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Пишемо офіційний лист професору й підсумовуємо семестр в Ов’єдо",
+      "notes": [
+        "В останні дні семестру в <code>Universidad de Oviedo</code> (UNIOVI) Богдан показує своїй іспанській подрузі Елені чернетку офіційного листа викладачу й обговорює з нею підсумки навчання та плани на наступний <code>cuatrimestre</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Bohdan",
+          "target": "Elena, ¿puedes revisar este correo electrónico antes de enviarlo al profesor Fernández? No quiero cometer errores de registro.",
+          "translation": "Елено, можеш перевірити цей електронний лист перед тим, як я надішлю його професору Фернандесу? Не хочу зробити помилок у стилі.",
+          "note": "<code>el correo electrónico</code> — прохання перевірити офіційний регістр."
+        },
+        {
+          "speaker": "Elena",
+          "target": "¡Claro! A ver el asunto: «Entrega de trabajo final y solicitud de tutoría – Asignatura de Historia». ¡Perfecto y muy claro!",
+          "translation": "Звісно! Гляньмо на тему: «Здача фінальної роботи й запит на консультацію — предмет Історія». Ідеально й дуже чітко!",
+          "note": "<code>el asunto</code> + <code>la solicitud</code> + <code>la asignatura</code>."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Leo el cuerpo: «Estimado profesor Fernández: Le escribo en relación con la asignatura de Historia Contemporánea».",
+          "translation": "Читаю текст: «Шановний професоре Фернандесе: пишу Вам щодо предмета Сучасна історія».",
+          "note": "<code>Estimado profesor…:</code> + <code>Le escribo en relación con…</code>"
+        },
+        {
+          "speaker": "Elena",
+          "target": "Genial que hayas puesto dos puntos después del saludo. ¿Y qué pones sobre los documentos?",
+          "translation": "Чудово, що ти поставив двокрапку після звертання. А що ти пишеш про документи?",
+          "note": "Нагадування про іспанську двокрапку після звертання."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "«Adjunto mi trabajo en el archivo adjunto y también el justificante médico del lunes. Quedo a la espera de su respuesta. Atentamente, Bohdan (test@example.com)».",
+          "translation": "«Додаю свою роботу у прикріпленому файлі, а також медичну довідку за понеділок. Чекаю на Вашу відповідь. З повагою, Богдан (test@example.com)».",
+          "note": "<code>Adjunto</code> + <code>archivo adjunto</code> + <code>justificante</code> + <code>Quedo a la espera</code> + <code>Atentamente</code>."
+        },
+        {
+          "speaker": "Elena",
+          "target": "¡De matrícula de honor! También puedes terminar con «Un cordial saludo», ya que lo conoces bien este cuatrimestre.",
+          "translation": "На найвищий бал! Можеш також завершити фразою «Un cordial saludo», адже ви вже добре знайомі цього семестру.",
+          "note": "<code>Un cordial saludo</code> + <code>el cuatrimestre</code>."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Qué rápido ha pasado todo… Haciendo balance del cuatrimestre, al principio me costaba hablar en clase, pero mejoré muchísimo.",
+          "translation": "Як швидко все промайнуло… Підбиваючи підсумок семестру, спочатку мені було важко говорити на парах, але я дуже підтягнувся.",
+          "note": "<code>el balance</code> + поєднання часів (<code>ha pasado</code>, <code>costaba</code>, <code>mejoré</code>)."
+        },
+        {
+          "speaker": "Elena",
+          "target": "¡Has avanzado una barbaridad! ¿Ya sabes qué asignaturas vas a elegir en la próxima matrícula?",
+          "translation": "Ти зробив неймовірний прогрес! Уже знаєш, які предмети обереш під час наступного запису?",
+          "note": "<code>la matrícula</code> — планування наступного семестру."
+        },
+        {
+          "speaker": "Bohdan",
+          "target": "Sí, seguiré estudiando español aquí en Oviedo y me apuntaré a dos seminarios nuevos. ¡Gracias por toda tu ayuda!",
+          "translation": "Так, я продовжу вивчати іспанську тут, в Ов’єдо, і запишуся на два нові семінари. Дякую за всю твою допомогу!",
+          "note": "<code>Futuro Simple</code> (<code>seguiré</code>, <code>me apuntaré</code>) для планування майбутнього!"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Ов’єдо й Астурія: затишна столиця зеленої півночі Іспанії",
+        "body": "<code>Universidad de Oviedo</code> (заснований у 1608 році) славиться своїм історичним двориком у центрі Ов’єдо та спокійною, дружньою атмосферою зеленої Астурії. Тут студенти завершують семестр прогулянкою старовинними площами та традиційною астурійською вечерею із сидром!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el correo electrónico",
+      "el asunto",
+      "Estimado profesor:",
+      "Le escribo en relación con",
+      "adjuntar",
+      "el archivo adjunto",
+      "la solicitud",
+      "el justificante",
+      "Quedo a la espera",
+      "Atentamente,",
+      "Un cordial saludo,",
+      "el balance del cuatrimestre"
+    ],
+    "gaps": [
+      {
+        "prompt": "___ profesora Martínez: le escribo para consultar una duda sobre la asignatura. (Шановна)",
+        "solution": "Estimada",
+        "accepted": [
+          "Estimada"
+        ],
+        "hint": "Прикметник <code>estimado</code> узгоджується в жіночому роді з <code>profesora</code>.",
+        "explanation": "<code>Estimado profesor:</code> (ч. р.) / <code>Estimada profesora:</code> (ж. р.)."
+      },
+      {
+        "prompt": "Le escribo en ___ con la matrícula del segundo cuatrimestre. (щодо / у зв’язку з)",
+        "solution": "relación",
+        "accepted": [
+          "relación"
+        ],
+        "hint": "Стала формальна фраза: <code>en ___ con</code> (не забудьте тильду на <code>ó</code>!).",
+        "explanation": "<code>Le escribo en relación con…</code> — класичний початок академічного листа."
+      },
+      {
+        "prompt": "___ mi trabajo de fin de curso y el justificante médico en formato PDF. (Додаю / прикріплюю, yo)",
+        "solution": "Adjunto",
+        "accepted": [
+          "Adjunto"
+        ],
+        "hint": "1-ша особа однини <code>Presente</code> від дієслова <code>adjuntar</code>.",
+        "explanation": "<code>Adjunto + іменник</code> — «Додаю (у вкладенні)…»."
+      },
+      {
+        "prompt": "Muchas gracias por su ayuda. ___ a la espera de su respuesta. (Залишаюся / чекаю, yo)",
+        "solution": "Quedo",
+        "accepted": [
+          "Quedo"
+        ],
+        "hint": "1-ша особа однини від <code>quedar</code> у сталій формулі завершення листа.",
+        "explanation": "<code>Quedo a la espera de su respuesta</code> — ввічливий фінал офіційного листа."
+      },
+      {
+        "prompt": "En el archivo ___ encontrará mi solicitud firmada. (прикріпленому)",
+        "solution": "adjunto",
+        "accepted": [
+          "adjunto"
+        ],
+        "hint": "Стале словосполучення: «прикріплений файл» = <code>el archivo ___</code>.",
+        "explanation": "<code>el archivo adjunto</code> — вкладення електронного листа."
+      },
+      {
+        "prompt": "Este cuatrimestre ___ aprendido muchísimo y el próximo año haré un curso B1. (haber — Pretérito Perfecto, yo)",
+        "solution": "he",
+        "accepted": [
+          "he"
+        ],
+        "hint": "Допоміжне дієслово <code>haber</code> (<code>yo</code>) для <code>Pretérito Perfecto</code>.",
+        "explanation": "<code>Este cuatrimestre he aprendido muchísimo</code> — підсумок незавершеного семестру."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Шановний професоре: пишу Вам щодо предмета «Історія».",
+        "solution": "Estimado profesor: Le escribo en relación con la asignatura de Historia.",
+        "accepted": [
+          "Estimado profesor: Le escribo en relación con la asignatura de Historia.",
+          "Estimado profesor: le escribo en relación con la asignatura de Historia."
+        ],
+        "hint": "<code>Estimado profesor:</code> (двокрапка!) + <code>Le escribo en relación con la asignatura de Historia</code>.",
+        "explanation": "Класичне офіційне відкриття листа в іспанському університеті."
+      },
+      {
+        "prompt": "Додаю свою роботу у прикріпленому файлі.",
+        "solution": "Adjunto mi trabajo en el archivo adjunto.",
+        "accepted": [
+          "Adjunto mi trabajo en el archivo adjunto.",
+          "Envío mi trabajo en el archivo adjunto."
+        ],
+        "hint": "<code>Adjunto mi trabajo</code> + <code>en el archivo adjunto</code>.",
+        "explanation": "<code>adjuntar</code> (дієслово) та <code>el archivo adjunto</code> (іменник)."
+      },
+      {
+        "prompt": "У темі листа напишіть свою заяву та назву предмета.",
+        "solution": "En el asunto del correo electrónico escribe tu solicitud y el nombre de la asignatura.",
+        "accepted": [
+          "En el asunto del correo electrónico escribe tu solicitud y el nombre de la asignatura.",
+          "En el asunto del correo escribe tu solicitud y el nombre de la asignatura."
+        ],
+        "hint": "<code>En el asunto del correo electrónico</code> + <code>escribe tu solicitud y el nombre de la asignatura</code>.",
+        "explanation": "<code>el asunto</code>, <code>el correo electrónico</code>, <code>la solicitud</code>, <code>la asignatura</code>."
+      },
+      {
+        "prompt": "Чекаю на Вашу відповідь. З повагою,",
+        "solution": "Quedo a la espera de su respuesta. Atentamente,",
+        "accepted": [
+          "Quedo a la espera de su respuesta. Atentamente,",
+          "Quedo a la espera de su respuesta. Un cordial saludo,"
+        ],
+        "hint": "<code>Quedo a la espera de su respuesta.</code> + <code>Atentamente, / Un cordial saludo,</code>",
+        "explanation": "Офіційне завершення й підпис іспанського академічного листа."
+      },
+      {
+        "prompt": "Надсилаю довідку про свою вчорашню відсутність.",
+        "solution": "Le envío el justificante de mi ausencia de ayer.",
+        "accepted": [
+          "Le envío el justificante de mi ausencia de ayer.",
+          "Envío el justificante de mi ausencia de ayer."
+        ],
+        "hint": "<code>(Le) envío el justificante</code> + <code>de mi ausencia de ayer</code>.",
+        "explanation": "<code>el justificante</code> — офіційна довідка (наприклад, від лікаря)."
+      },
+      {
+        "prompt": "Підбиваю позитивний підсумок цього семестру й планую наступний запис на курси.",
+        "solution": "Hago un balance positivo de este cuatrimestre y planeo la próxima matrícula.",
+        "accepted": [
+          "Hago un balance positivo de este cuatrimestre y planeo la próxima matrícula.",
+          "Hago un balance positivo de este cuatrimestre y planifico la próxima matrícula."
+        ],
+        "hint": "<code>Hago un balance positivo de este cuatrimestre</code> + <code>y planeo la próxima matrícula</code>.",
+        "explanation": "<code>hacer un balance</code> + <code>el cuatrimestre</code> + <code>la matrícula</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Шаблон офіційного листа професору",
+      "items": [
+        {
+          "term": "Asunto: [Тема] – [Предмет]",
+          "meaning": "Тема електронного листа"
+        },
+        {
+          "term": "Estimado profesor / Estimada profesora [Прізвище]:",
+          "meaning": "Шановний професоре / Шановна пані професорко: (двокрапка!)"
+        },
+        {
+          "term": "Le escribo en relación con la asignatura…",
+          "meaning": "Пишу Вам щодо предмета…"
+        },
+        {
+          "term": "Adjunto mi trabajo / el archivo adjunto / el justificante",
+          "meaning": "Додаю свою роботу / прикріплений файл / довідку"
+        },
+        {
+          "term": "Quedo a la espera de su respuesta.",
+          "meaning": "Чекаю на Вашу відповідь."
+        },
+        {
+          "term": "Atentamente, / Un cordial saludo,",
+          "meaning": "З повагою, / Сердечні вітання,"
+        }
+      ]
+    },
+    {
+      "title": "Підсумки семестру й академічні плани",
+      "items": [
+        {
+          "term": "el correo electrónico · la solicitud",
+          "meaning": "електронний лист · офіційна заява/запит"
+        },
+        {
+          "term": "el cuatrimestre · la asignatura",
+          "meaning": "семестр · навчальний предмет"
+        },
+        {
+          "term": "la matrícula · hacer balance",
+          "meaning": "зарахування/запис на курси · підбивати підсумок"
+        },
+        {
+          "term": "Este cuatrimestre he aprendido…",
+          "meaning": "Цього семестру я навчився(лася)… (Perfecto)"
+        },
+        {
+          "term": "En octubre presenté / mejoré…",
+          "meaning": "У жовтні я представив(ла) / покращив(ла)… (Indefinido)"
+        },
+        {
+          "term": "El próximo curso continuaré / seguiré…",
+          "meaning": "Наступного року я продовжу… (Futuro Simple)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Який розділовий знак ставиться в іспанському офіційному листі після звертання «Estimado profesor García»?",
+      "options": [
+        "Кома (,)",
+        "Двокрапка (:)",
+        "Знак оклику (!)",
+        "Крапка з комою (;)"
+      ],
+      "answer": 1,
+      "why": "За правилами іспанської орфографії (RAE) після звертання в листі завжди ставлять двокрапку: <code>Estimado profesor García:</code>."
+    },
+    {
+      "prompt": "Оберіть граматично правильне речення в регістрі «usted» для листа викладачці:",
+      "options": [
+        "Estimado profesora: te escribo en relación con la asignatura.",
+        "Estimada profesora: le escribo en relación con la asignatura.",
+        "Estimada profesora: os escribo en relación con la asignatura.",
+        "Estimadas profesora: les escribo en relación con la asignatura."
+      ],
+      "answer": 1,
+      "why": "Жіночий рід <code>Estimada profesora</code> + формальний займенник <code>le</code> (<code>usted</code>)."
+    },
+    {
+      "prompt": "Що означає фраза «Adjunto el justificante médico»?",
+      "options": [
+        "Я видаляю медичну довідку.",
+        "Я додаю (прикріплюю) медичну довідку.",
+        "Я шукаю нового лікаря.",
+        "Я скасовую свою реєстрацію."
+      ],
+      "answer": 1,
+      "why": "<code>adjuntar</code> — прикріплювати файл до листа; <code>el justificante</code> — офіційна довідка."
+    },
+    {
+      "prompt": "Яка формула найкраще завершує офіційний лист перед підписом?",
+      "options": [
+        "¡Hasta luego, profe!",
+        "Quedo a la espera de su respuesta. Atentamente,",
+        "Nos vemos en el bar. Besos,",
+        "No me queda claro. Adiós,"
+      ],
+      "answer": 1,
+      "why": "<code>Quedo a la espera de su respuesta. Atentamente,</code> — зразковий академічний фінал листа."
+    },
+    {
+      "prompt": "Що означає слово «el asunto» в інтерфейсі електронної пошти?",
+      "options": [
+        "Прикріплений файл",
+        "Пароль від пошти",
+        "Тема електронного листа",
+        "Адреса відправника"
+      ],
+      "answer": 2,
+      "why": "<code>el asunto</code> — рядок теми листа (Subject)."
+    },
+    {
+      "prompt": "Яке речення найграмотніше поєднує підсумок цього семестру та план на наступний рік?",
+      "options": [
+        "Este cuatrimestre he aprendido mucho y el próximo curso continuaré en B1.",
+        "Este cuatrimestre aprendí ayer y el próximo curso he continuado en B1.",
+        "El próximo curso he aprendido mucho y ayer continuaré en B1.",
+        "Este cuatrimestre continuaré ayer en la matrícula."
+      ],
+      "answer": 0,
+      "why": "<code>Este cuatrimestre he aprendido</code> (<code>Perfecto</code> для поточного семестру) + <code>el próximo curso continuaré</code> (<code>Futuro Simple</code> для плану)."
+    }
+  ],
+  "mission": {
+    "title": "Офіційний лист викладачу та мій баланс семестру в Ов’єдо",
+    "prompt": "<p>Завершіть курс фінальною двочастинною письмовою місією (8–9 речень загалом):</p><ol><li><strong>Офіційний лист професору (4–5 речень):</strong> напишіть повний <code>correo electrónico</code> із рядком <code>Asunto:</code>, звертанням <code>Estimado/a profesor/a…:</code> (з двокрапкою!), початком <code>Le escribo en relación con la asignatura…</code>, фразою <code>Adjunto mi trabajo / el justificante</code>, завершенням <code>Quedo a la espera de su respuesta</code> і підписом <code>Atentamente / Un cordial saludo</code> (за потреби вкажіть контакт <code>test@example.com</code>).</li><li><strong>Підсумок семестру й план (4 речення):</strong> зробіть <code>balance del cuatrimestre</code>, поєднавши <code>Pretérito Perfecto</code> (<code>este cuatrimestre he…</code>), <code>Pretérito Indefinido</code> (<code>al principio / el mes pasado…</code>) і <code>Futuro Simple</code> або <code>ir a</code> для вашої наступної <code>matrícula</code>!</li></ol>",
+    "criteria": [
+      "Офіційний лист містить Asunto, звертання з двокрапкою, формулу «Le escribo en relación con…», вкладення («Adjunto…») та формальний підпис (Atentamente / Un cordial saludo).",
+      "Увесь лист витримано послідовно в регістрі «usted» (le, su, sus).",
+      "У підсумку семестру грамотно поєднано Pretérito Perfecto, Indefinido та майбутній час (Futuro Simple / ir a).",
+      "Використано щонайменше 7 слів уроку (correo electrónico, asunto, estimado, en relación con, adjuntar, solicitud, justificante, cuatrimestre, asignatura, matrícula, balance)."
+    ]
+  }
+}

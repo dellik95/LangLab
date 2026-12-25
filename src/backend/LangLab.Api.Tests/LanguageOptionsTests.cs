@@ -47,7 +47,7 @@ public sealed class LanguageOptionsTests
 
     private sealed class Registry : ILanguageRegistryReader, IPublishedProgramReader
     {
-        public Task<string[]> GetPublishedProgramsAsync(CancellationToken cancellationToken)
+        public Task<string[]> GetPublishedProgramsAsync(CancellationToken cancellationToken, string? locale = null)
             => Task.FromResult<string[]>(["Travel"]);
 
         public Task<IReadOnlyList<LanguageProfileDto>> GetActiveLanguagesAsync(CancellationToken cancellationToken = default)

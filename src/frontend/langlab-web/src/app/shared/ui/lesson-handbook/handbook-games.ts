@@ -1,19 +1,27 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, signal } from '@angular/core';
 import { HandbookPart } from './handbook-part';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { UiBadge } from '../badge/ui-badge';
+import { UiCardSpeedBlitz } from '../card-speed-blitz/ui-card-speed-blitz';
 import { UiFlashcardDeck } from '../flashcard-deck/ui-flashcard-deck';
 import { UiListeningQuiz } from '../listening-quiz/ui-listening-quiz';
+import { UiMemoryMatchGrid } from '../memory-match-grid/ui-memory-match-grid';
+import { UiQuizletLearn } from '../quizlet-learn/ui-quizlet-learn';
 import { UiSentenceBuilder } from '../sentence-builder/ui-sentence-builder';
 import { UiWordMatchGame } from '../word-match-game/ui-word-match-game';
 import { UiWordScramble } from '../word-scramble/ui-word-scramble';
 import type { HandbookGamesConfig, MatchAttempt, SentenceAttempt, TrainerChange } from './handbook.models';
+
+export type CardStudyMode = 'flashcards' | 'learn' | 'match-grid' | 'blitz';
 
 @Component({
   selector: 'll-handbook-games',
   imports: [
     TranslatePipe,
     UiFlashcardDeck,
+    UiQuizletLearn,
+    UiMemoryMatchGrid,
+    UiCardSpeedBlitz,
     UiBadge,
     UiWordMatchGame,
     UiSentenceBuilder,
@@ -28,6 +36,12 @@ export class HandbookGames extends HandbookPart {
   readonly variant = input<'tabs' | 'cards'>('cards');
   readonly heading = input<string>('');
   readonly builderMode = input(false);
+
+  protected readonly cardMode = signal<CardStudyMode>('flashcards');
+  protected readonly hasQuizletModes = computed(() => this.flashcards().length >= 3);
+  protected readonly deckStorageKey = computed(
+    () => `${this.context().lessonId || 'lesson'}-${this.targetLanguage()}`,
+  );
 
   protected readonly showFlashcards = computed(() => this.gamesConfig()?.showFlashcards !== false);
   protected readonly showWordMatch = computed(() => this.gamesConfig()?.showWordMatch !== false);

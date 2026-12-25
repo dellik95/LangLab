@@ -1,0 +1,655 @@
+{
+  "place": "Palma de Mallorca, España",
+  "heroImage": "/images/cities/palma.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 55,
+  "objectives": [
+    "Купувати квитки до музеїв і пам’яток в Іспанії: <code>la entrada</code>, <code>la audioguía</code>, <code>el descuento</code> та <code>gratis</code>.",
+    "Запитувати графік роботи через <code>abrir</code> і <code>cerrar</code> (зі зміною кореня <code>e → ie</code>: <code>cierra / cierran</code>) та стан <code>está abierto / está cerrado</code>.",
+    "Чітко розрізняти <code>el billete</code> (транспорт) і <code>la entrada</code> (музей, собор, концерт).",
+    "Орендувати пляжні речі на Майорці (<code>alquilar una sombrilla y dos tumbonas</code>) та називати головні дрібниці для пляжу (<code>la crema solar</code>, <code>el bañador</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Графік роботи (ABRIR / CERRAR), квитки LA ENTRADA та оренда на пляжі",
+      "notes": [
+        "Щоб дізнатися графік музею чи палацу, потрібні два дієслова: правильне <code>abrir</code> (відчинятися: <code>abre / abren</code>) та дієслово зі зміною кореня <code>e → ie</code> — <code>cerrar</code> (зачинятися: <code>cierra / cierran</code>).",
+        "Для проміжку часу в Іспанії вживають просту зв’язку <code>de + година + a + година</code>: <code>El museo abre de diez a ocho</code> («Музей відчинений з десятої до восьмої»).",
+        "Стан об’єкта передаємо через <code>ESTAR + abierto / cerrado</code> (узгоджується в роді й числі!): <code>El museo está abierto</code>, <code>La playa está llena</code>, <code>Los lunes está cerrado</code>.",
+        "У касі музею просимо <code>la entrada</code> (ніколи <code>el billete</code>!), уточнюємо наявність знижки (<code>¿Hay descuento para estudiantes?</code>) або аудіогіда (<code>¿Tienen audioguía en inglés?</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція A1",
+            "Форма / Особливість",
+            "Приклад на Майорці (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "abrir (відчинятися)",
+              "abre (одн.) / abren (мн.)",
+              "El museo abre a las diez.",
+              "Музей відчиняється о десятій."
+            ],
+            [
+              "cerrar (зачинятися, e→ie)",
+              "cierra (одн.) / cierran (мн.)",
+              "La catedral cierra a las siete.",
+              "Собор зачиняється о сьомій."
+            ],
+            [
+              "de… a…",
+              "графік роботи",
+              "El horario es de nueve a seis.",
+              "Графік роботи — з дев’ятої до шостої."
+            ],
+            [
+              "estar abierto / cerrado",
+              "стан зараз",
+              "Hoy el museo está abierto.",
+              "Сьогодні музей відчинений."
+            ],
+            [
+              "¿Hay descuento / audioguía?",
+              "каса музею",
+              "¿Hay descuento para estudiantes?",
+              "Чи є знижка для студентів?"
+            ],
+            [
+              "alquilar + предмет",
+              "орендувати",
+              "Queremos alquilar una sombrilla y dos tumbonas.",
+              "Ми хочемо орендувати парасольку та два шезлонги."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, ¿a qué hora abre y a qué hora cierra el museo?",
+          "Доброго ранку, о котрій відчиняється й о котрій зачиняється музей?",
+          "",
+          "/ˈbwenos ˈðias | a ˈke ˈoɾa ˈaβɾe i a ˈke ˈoɾa ˈθjera el muˈseo/"
+        ],
+        [
+          "Quiero dos entradas con audioguía, por favor. ¿Hay descuento?",
+          "Я хочу два квитки з аудіогідом, будь ласка. Чи є знижка?",
+          "",
+          "/ˈkjeɾo ˈðos enˈtɾaðas kon awðjoˈɣia poɾ faˈβoɾ | ˈaj ðesˈkwento/"
+        ],
+        [
+          "Los domingos la entrada es gratis, pero hay mucha cola.",
+          "У неділю вхід безкоштовний, але велика черга.",
+          "",
+          "/los doˈmiŋɡos la enˈtɾaða ˈes ˈɣɾatis | ˈpeɾo ˈaj ˈmutʃa ˈkola/"
+        ],
+        [
+          "En la playa necesitamos crema solar, el bañador y una sombrilla.",
+          "На пляжі нам потрібні сонцезахисний крем, купальник і парасолька.",
+          "",
+          "/en la ˈplaʝa neθesiˈtamos ˈkɾema soˈlaɾ | el βaɲaˈðoɾ i ˈuna somˈbɾiʎa/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "«El billete» vs «La entrada»!",
+        "body": "В Іспанії це два різні слова: <code>el billete</code> — квиток на транспорт (поїзд, метро, літак), а <code>la entrada</code> — вхідний квиток у музей, собор, замок, театр чи на концерт!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-weekend-plans.webp",
+        "caption": "Пальма-де-Майорка: вранці — собор і музей із аудіогідом, після обіду — пляж і парасолька.",
+        "altText": "Ілюстрація до уроку про квитки до музеїв, графік роботи та пляж у Пальмі-де-Майорці"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Ідеальний день у Пальмі-де-Майорці: музеї, знижки та пляжний етикет",
+      "notes": [
+        "У багатьох музеях Іспанії понеділок (<code>el lunes</code>) — вихідний (<code>está cerrado</code>), зате у визначені години чи в неділю вхід буває безкоштовним (<code>la entrada es gratis</code>). Перед візитом завжди перевіряйте <code>el horario</code>.",
+        "На популярні пам’ятки в Іспанії часто утворюється черга (<code>la cola</code>). Корисна фраза біля входу: <code>Perdone, ¿esta es la cola para comprar entradas?</code> («Перепрошую, це черга за квитками?»).",
+        "Оренда пляжного обладнання на Майорці надзвичайно проста: підходите до пляжного працівника або кіоску й кажете: <code>Hola, queremos alquilar una sombrilla y dos tumbonas para hoy</code> («Привіт, хочемо орендувати парасольку й два шезлонги на сьогодні»).",
+        "На сонці Середземномор’я без захисту не обійтися: сонцезахисний крем — <code>la crema solar</code> (або <code>protector solar</code>), купальник / плавки — <code>el bañador</code> (універсальне слово в Іспанії і для чоловіків, і для жінок!)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація",
+            "Фраза A1 (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Уточнити графік",
+              "¿Cuál es el horario del museo hoy?",
+              "Який графік роботи музею сьогодні?"
+            ],
+            [
+              "Купити квитки",
+              "Dos entradas y una audioguía, por favor.",
+              "Два квитки й один аудіогід, будь ласка."
+            ],
+            [
+              "Запитати про знижку",
+              "¿Hay descuento para estudiantes o niños?",
+              "Чи є знижка для студентів або дітей?"
+            ],
+            [
+              "Орендувати шезлонг",
+              "¿Cuánto cuesta alquilar dos tumbonas y una sombrilla?",
+              "Скільки коштує орендувати два шезлонги й парасольку?"
+            ],
+            [
+              "Перевірити пляжні речі",
+              "¿Tienes crema solar y tu bañador en la mochila?",
+              "У тебе є сонцезахисний крем і купальник у рюкзаку?"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El museo abre de diez a ocho, pero cierra los lunes.",
+          "Музей відчинений з десятої до восьмої, але зачинений по понеділках.",
+          "",
+          "/el muˈseo ˈaβɾe ðe ˈðjeθ a ˈotʃo | ˈpeɾo ˈθjera los ˈlunes/"
+        ],
+        [
+          "¿Tienen audioguía en español fácil o en inglés?",
+          "У вас є аудіогід простою іспанською чи англійською?",
+          "",
+          "/ˈtjenen awðjoˈɣia en espaˈɲol ˈfaθil o en iŋˈɡles/"
+        ],
+        [
+          "Vamos a la playa después del museo para alquilar una sombrilla.",
+          "Підемо на пляж після музею, щоб орендувати парасольку.",
+          "",
+          "/ˈbamos a la ˈplaʝa ðesˈpwes ðel muˈseo ˈpaɾa alkiˈlaɾ ˈuna somˈbɾiʎa/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«Gratis» не змінюється!",
+        "body": "Слово <code>gratis</code> (безкоштовний / безкоштовно) ніколи не змінює закінчення ні в жіночому роді, ні в множині: <code>la entrada es gratis</code>, <code>las audioguías son gratis</code>!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для музеїв, квитків і пляжу",
+      "notes": [
+        "Перша половина словника — для музеїв і екскурсій, друга — для комфортного відпочинку на пляжі.",
+        "Зверніть увагу на <code>la audioguía</code> (наголос на <code>í</code>) і на незмінне слово <code>gratis</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанська (ES)",
+            "Українська (UK)",
+            "Частина мови",
+            "IPA (es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la entrada",
+              "вхідний квиток",
+              "ім. (ж. р.)",
+              "/la enˈtɾaða/",
+              "Quiero dos entradas para el museo."
+            ],
+            [
+              "el museo",
+              "музей",
+              "ім. (ч. р.)",
+              "/el muˈseo/",
+              "El museo está cerca del mar."
+            ],
+            [
+              "el horario",
+              "графік роботи, розклад",
+              "ім. (ч. р.)",
+              "/el oˈɾaɾjo/",
+              "¿Cuál es el horario de verano?"
+            ],
+            [
+              "abrir",
+              "відчиняти(ся)",
+              "дієсл. (-ir)",
+              "/aˈβɾiɾ/",
+              "El museo abre a las diez."
+            ],
+            [
+              "cerrar",
+              "зачиняти(ся) (e→ie)",
+              "дієсл. (-ar)",
+              "/θeˈraɾ/",
+              "La catedral cierra a las siete."
+            ],
+            [
+              "la audioguía",
+              "аудіогід",
+              "ім. (ж. р.)",
+              "/la awðjoˈɣia/",
+              "¿Tienen audioguía en inglés?"
+            ],
+            [
+              "el descuento",
+              "знижка",
+              "ім. (ч. р.)",
+              "/el desˈkwento/",
+              "Hay descuento para estudiantes."
+            ],
+            [
+              "gratis",
+              "безкоштовно / безкоштовний",
+              "прикм./присл.",
+              "/ˈɡɾatis/",
+              "Los domingos la entrada es gratis."
+            ],
+            [
+              "la cola",
+              "черга",
+              "ім. (ж. р.)",
+              "/la ˈkola/",
+              "Hoy hay mucha cola en la entrada."
+            ],
+            [
+              "la playa",
+              "пляж",
+              "ім. (ж. р.)",
+              "/la ˈplaʝa/",
+              "La playa de Palma es preciosa."
+            ],
+            [
+              "la sombrilla",
+              "пляжна парасолька",
+              "ім. (ж. р.)",
+              "/la somˈbɾiʎa/",
+              "Queremos alquilar una sombrilla."
+            ],
+            [
+              "la crema solar",
+              "сонцезахисний крем",
+              "ім. (ж. р.)",
+              "/la ˈkɾema soˈlaɾ/",
+              "Necesito crema solar factor 50."
+            ],
+            [
+              "la tumbona",
+              "шезлонг",
+              "ім. (ж. р.)",
+              "/la tumˈbona/",
+              "Alquilamos dos tumbonas en la playa."
+            ],
+            [
+              "alquilar",
+              "орендувати",
+              "дієсл. (-ar)",
+              "/alkiˈlaɾ/",
+              "¿Dónde podemos alquilar sombrillas?"
+            ],
+            [
+              "el bañador",
+              "купальник / плавки",
+              "ім. (ч. р.)",
+              "/el βaɲaˈðoɾ/",
+              "Llevo el bañador en la mochila."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«La cola» (черга) в Іспанії",
+        "body": "Фраза <code>hacer cola</code> означає «стояти в черзі»: <code>No queremos hacer mucha cola</code> («Ми не хочемо довго стояти в черзі»)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Пальма-де-Майорка — у касі музею та на пляжі",
+      "notes": [
+        "Андрій приїхав до Пальми-де-Майорки. Вранці він купує квиток до музею сучасного мистецтва, а потім іде відпочивати на пляж."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Andrii",
+          "target": "Buenos días. Por suerte hoy no hay mucha cola. Quiero una entrada para el museo, por favor.",
+          "translation": "Доброго ранку. На щастя, сьогодні невелика черга. Я хочу один квиток до музею, будь ласка.",
+          "note": "<code>no hay mucha cola</code> + <code>una entrada</code>."
+        },
+        {
+          "speaker": "Taquillera",
+          "target": "Buenos días. La entrada normal cuesta ocho euros. ¿Tiene carné de estudiante para el descuento?",
+          "translation": "Доброго ранку. Звичайний квиток коштує вісім євро. У вас є студентський квиток для знижки?",
+          "note": "<code>el descuento</code> — знижка."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Sí, aquí tiene mi carné. ¿Y tienen audioguía? ¿Es gratis o cuesta aparte?",
+          "translation": "Так, ось мій квиток. А у вас є аудіогід? Він безкоштовний чи коштує окремо?",
+          "note": "<code>audioguía</code> + <code>gratis</code>."
+        },
+        {
+          "speaker": "Taquillera",
+          "target": "Con descuento la entrada cuesta cinco euros y la audioguía es gratis hoy.",
+          "translation": "Зі знижкою квиток коштує п’ять євро, а аудіогід сьогодні безкоштовний.",
+          "note": "<code>la audioguía es gratis</code>."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "¡Genial! ¿Cuál es el horario del museo? ¿A qué hora cierra?",
+          "translation": "Чудово! Який графік роботи музею? О котрій він зачиняється?",
+          "note": "<code>el horario</code> + <code>cierra</code> (від <code>cerrar</code>)."
+        },
+        {
+          "speaker": "Taquillera",
+          "target": "El museo abre de diez a ocho, y los lunes está cerrado.",
+          "translation": "Музей відчинений з десятої до восьмої, а по понеділках зачинений.",
+          "note": "<code>abre de diez a ocho</code> + <code>está cerrado</code>."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Perfecto. Después quiero ir a la playa. ¿Puedo alquilar una sombrilla y una tumbona allí?",
+          "translation": "Чудово. Потім я хочу піти на пляж. Чи можу я орендувати там парасольку й шезлонг?",
+          "note": "<code>alquilar una sombrilla y una tumbona</code>."
+        },
+        {
+          "speaker": "Taquillera",
+          "target": "Sí, claro, en la playa de Palma hay muchas. ¡No olvide el bañador y la crema solar, hoy hace mucho sol!",
+          "translation": "Так, звісно, на пляжі Пальми їх багато. Не забудьте плавки та сонцезахисний крем, сьогодні дуже сонячно!",
+          "note": "<code>el bañador</code> + <code>la crema solar</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Пальма-де-Майорка: культура й море за 10 хвилин пішки",
+        "body": "У столиці Балеарських островів готичний собор <code>La Seu</code> і музей сучасного мистецтва <code>Es Baluard</code> стоять просто над бухтою! Ви можете оглянути музей уранці, а вже за десять хвилин лежати під <code>sombrilla</code> на міському пляжі біля бірюзового Середземного моря."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la entrada",
+      "el museo",
+      "el horario",
+      "abrir",
+      "cerrar",
+      "la audioguía",
+      "el descuento",
+      "gratis",
+      "la cola",
+      "la playa",
+      "la sombrilla",
+      "la crema solar"
+    ],
+    "gaps": [
+      {
+        "prompt": "Quiero dos ___ para el museo, por favor. (вхідних квитки)",
+        "solution": "entradas",
+        "accepted": [
+          "entradas"
+        ],
+        "hint": "Квиток у музей — <code>la entrada</code>; після <code>dos</code> ставимо множину.",
+        "explanation": "Для музеїв, замків і виставок завжди вживаємо <code>la entrada / las entradas</code>."
+      },
+      {
+        "prompt": "¿A qué hora ___ el museo hoy? (cerrar, 3-тя ос. одн., e→ie)",
+        "solution": "cierra",
+        "accepted": [
+          "cierra"
+        ],
+        "hint": "У <code>cerrar</code> корінь змінюється <code>e → ie</code>: <code>cierra</code>.",
+        "explanation": "<code>¿A qué hora cierra el museo?</code> — «О котрій зачиняється музей?»"
+      },
+      {
+        "prompt": "El museo ___ a las diez de la mañana. (abrir, 3-тя ос. одн.)",
+        "solution": "abre",
+        "accepted": [
+          "abre"
+        ],
+        "hint": "<code>abrir</code> — правильне дієслово: 3-тя особа однини <code>abre</code>.",
+        "explanation": "<code>El museo abre a las diez</code> — правильна форма Presente."
+      },
+      {
+        "prompt": "¿Hay ___ para estudiantes con carné? (знижка)",
+        "solution": "descuento",
+        "accepted": [
+          "descuento"
+        ],
+        "hint": "«Знижка» іспанською — <code>el descuento</code>.",
+        "explanation": "<code>¿Hay descuento para estudiantes?</code> — корисна фраза в кожній касі Іспанії."
+      },
+      {
+        "prompt": "En la playa queremos ___ una sombrilla y dos tumbonas. (орендувати)",
+        "solution": "alquilar",
+        "accepted": [
+          "alquilar"
+        ],
+        "hint": "Дієслово «орендувати» — <code>alquilar</code>.",
+        "explanation": "Після <code>queremos</code> ставимо інфінітив: <code>queremos alquilar</code>."
+      },
+      {
+        "prompt": "Necesito ___ solar porque hace mucho sol en la playa. (крем)",
+        "solution": "crema",
+        "accepted": [
+          "crema"
+        ],
+        "hint": "Сонцезахисний крем — <code>la crema solar</code>.",
+        "explanation": "<code>crema solar</code> — найуживаніша назва сонцезахисного крему в Іспанії."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "О котрій годині відчиняється музей?",
+        "solution": "¿A qué hora abre el museo?",
+        "accepted": [
+          "¿A qué hora abre el museo?"
+        ],
+        "hint": "<code>¿A qué hora abre</code> + <code>el museo?</code>",
+        "explanation": "Базове запитання про час відкриття."
+      },
+      {
+        "prompt": "Я хочу два квитки з аудіогідом.",
+        "solution": "Quiero dos entradas con audioguía.",
+        "accepted": [
+          "Quiero dos entradas con audioguía.",
+          "Yo quiero dos entradas con audioguía."
+        ],
+        "hint": "<code>Quiero dos entradas</code> + <code>con audioguía</code>.",
+        "explanation": "У музеї завжди кажемо <code>entradas</code>, не <code>billetes</code>."
+      },
+      {
+        "prompt": "У неділю вхід безкоштовний.",
+        "solution": "Los domingos la entrada es gratis.",
+        "accepted": [
+          "Los domingos la entrada es gratis.",
+          "La entrada es gratis los domingos."
+        ],
+        "hint": "<code>Los domingos</code> + <code>la entrada es gratis</code>.",
+        "explanation": "<code>gratis</code> не змінюється за родом і числом."
+      },
+      {
+        "prompt": "Чи є знижка для студентів?",
+        "solution": "¿Hay descuento para estudiantes?",
+        "accepted": [
+          "¿Hay descuento para estudiantes?"
+        ],
+        "hint": "<code>¿Hay descuento</code> + <code>para estudiantes?</code>",
+        "explanation": "<code>hay</code> + іменник без артикля для запитання про наявність знижки."
+      },
+      {
+        "prompt": "Ми хочемо орендувати парасольку на пляжі.",
+        "solution": "Queremos alquilar una sombrilla en la playa.",
+        "accepted": [
+          "Queremos alquilar una sombrilla en la playa.",
+          "Nosotros queremos alquilar una sombrilla en la playa."
+        ],
+        "hint": "<code>Queremos alquilar</code> + <code>una sombrilla</code> + <code>en la playa</code>.",
+        "explanation": "<code>alquilar una sombrilla</code> — стандартна пляжна фраза."
+      },
+      {
+        "prompt": "У мене є купальник і сонцезахисний крем.",
+        "solution": "Tengo el bañador y la crema solar.",
+        "accepted": [
+          "Tengo el bañador y la crema solar.",
+          "Tengo un bañador y crema solar.",
+          "Tengo bañador y crema solar."
+        ],
+        "hint": "<code>Tengo</code> + <code>el bañador</code> + <code>y la crema solar</code>.",
+        "explanation": "<code>el bañador</code> і <code>la crema solar</code> — два головні предмети для пляжу."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Музеї, квитки та графік роботи",
+      "items": [
+        {
+          "term": "la entrada · la audioguía",
+          "meaning": "вхідний квиток · аудіогід"
+        },
+        {
+          "term": "el horario · la cola",
+          "meaning": "графік роботи · черга"
+        },
+        {
+          "term": "abre / cierra (e→ie)",
+          "meaning": "відчиняється / зачиняється"
+        },
+        {
+          "term": "de diez a ocho",
+          "meaning": "з десятої до восьмої"
+        },
+        {
+          "term": "el descuento · gratis",
+          "meaning": "знижка · безкоштовно"
+        },
+        {
+          "term": "está abierto / está cerrado",
+          "meaning": "відчинено / зачинено"
+        }
+      ]
+    },
+    {
+      "title": "Пляжні слова для Майорки",
+      "items": [
+        {
+          "term": "la playa",
+          "meaning": "пляж"
+        },
+        {
+          "term": "la sombrilla",
+          "meaning": "пляжна парасолька"
+        },
+        {
+          "term": "la tumbona",
+          "meaning": "шезлонг"
+        },
+        {
+          "term": "alquilar",
+          "meaning": "орендувати"
+        },
+        {
+          "term": "la crema solar",
+          "meaning": "сонцезахисний крем"
+        },
+        {
+          "term": "el bañador",
+          "meaning": "купальник / плавки"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яке слово правильно вжити для вхідного квитка в музей в Іспанії?",
+      "options": [
+        "la entrada",
+        "el billete",
+        "el andén",
+        "el transbordo"
+      ],
+      "answer": 0,
+      "why": "<code>la entrada</code> — квиток у музей, театр чи на пам’ятку; <code>el billete</code> — квиток на транспорт."
+    },
+    {
+      "prompt": "Оберіть правильну форму дієслова «cerrar» (e→ie): «La catedral ___ a las siete.»",
+      "options": [
+        "cerra",
+        "cierran",
+        "cierra",
+        "abren"
+      ],
+      "answer": 2,
+      "why": "<code>cerrar</code> має зміну кореня <code>e → ie</code>, а <code>la catedral</code> стоїть в однині: <code>cierra</code>."
+    },
+    {
+      "prompt": "Оберіть граматично правильне речення зі словом «gratis»:",
+      "options": [
+        "Las entradas son gratises hoy.",
+        "La entrada es grata hoy.",
+        "Los entradas es gratis hoy.",
+        "Las entradas son gratis hoy."
+      ],
+      "answer": 3,
+      "why": "<code>gratis</code> — незмінне слово в іспанській, тому <code>Las entradas son gratis hoy</code>."
+    },
+    {
+      "prompt": "Що означає вивіска «Horario: de 10:00 a 19:00. Lunes cerrado»?",
+      "options": [
+        "Працює лише в понеділок з 10 до 19",
+        "Працює з 10:00 до 19:00, у понеділок зачинено",
+        "Вхід безкоштовний з 10:00 до 19:00",
+        "Оренда шезлонгів до 19:00"
+      ],
+      "answer": 1,
+      "why": "<code>de… a…</code> позначає години роботи, а <code>Lunes cerrado</code> означає вихідний у понеділок."
+    },
+    {
+      "prompt": "Що саме хоче орендувати турист фразою «Queremos alquilar una sombrilla y dos tumbonas»?",
+      "options": [
+        "Автомобіль і два велосипеди",
+        "Пляжну парасольку та два шезлонги",
+        "Два квитки й аудіогід",
+        "Два купальники й крем"
+      ],
+      "answer": 1,
+      "why": "<code>la sombrilla</code> — пляжна парасолька, <code>la tumbona</code> — шезлонг."
+    },
+    {
+      "prompt": "Як сказати «Сьогодні біля музею велика черга»?",
+      "options": [
+        "Hoy hay mucha cola en el museo.",
+        "Hoy hay mucho horario en el museo.",
+        "Hoy está mucho bañador en el museo.",
+        "Hoy tiene mucha crema en el museo."
+      ],
+      "answer": 0,
+      "why": "<code>la cola</code> — черга; <code>Hay mucha cola</code> = «Велика черга»."
+    }
+  ],
+  "mission": {
+    "title": "Культура та пляж у Пальмі-де-Майорці",
+    "prompt": "<p>Складіть два короткі мінідіалоги (разом 6–8 реплік) для вашого дня на Майорці:</p><ol><li><strong>У касі музею:</strong> запитайте графік роботи (<code>el horario</code>, <code>abrir</code>, <code>cerrar</code>), купіть <code>entradas</code>, уточніть про <code>audioguía</code>, <code>descuento</code> або чи є день <code>gratis</code>.</li><li><strong>На пляжі:</strong> попросіть орендувати (<code>alquilar</code>) <code>una sombrilla</code> і <code>tumbonas</code> та згадайте <code>crema solar</code> і <code>el bañador</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито «la entrada» (не «el billete») для музею.",
+      "Коректно відміняно «abrir» і «cerrar» (e→ie: «cierra») та конструкцію «de… a…».",
+      "Вжито незмінне слово «gratis» і запитання про «descuento» або «audioguía».",
+      "Використано пляжний словник уроку (playa, alquilar, sombrilla, tumbona, crema solar, bañador)."
+    ]
+  }
+}

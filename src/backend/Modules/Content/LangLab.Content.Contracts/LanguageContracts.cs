@@ -22,5 +22,5 @@ public interface ILanguageRegistryReader
 
 public interface IPublishedProgramReader
 {
-    Task<string[]> GetPublishedProgramsAsync(CancellationToken cancellationToken);
+    Task<string[]> GetPublishedProgramsAsync(CancellationToken cancellationToken, string? locale = null);
 }

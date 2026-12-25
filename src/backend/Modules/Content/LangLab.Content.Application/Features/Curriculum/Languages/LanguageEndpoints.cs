@@ -1,4 +1,5 @@
 using LangLab.Ai.Contracts;
+using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Presentation.Constants;
 using LangLab.BuildingBlocks.Presentation.Endpoints;
@@ -7,6 +8,7 @@ using LangLab.Identity.Contracts;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace LangLab.Content.Application.Features.Curriculum.Languages;
 
@@ -47,10 +49,16 @@ public sealed class LanguageEndpoints : IEndpoint
         .WithTags(ApiTags.Languages)
         .Produces<IReadOnlyList<LanguageProfileDto>>(StatusCodes.Status200OK);
 
-        app.MapGet(OptionsRoute, async (ILanguageRegistryReader reader, IPublishedProgramReader programs, CancellationToken ct) =>
+        app.MapGet(OptionsRoute, async (
+            ILanguageRegistryReader reader,
+            IPublishedProgramReader programs,
+            HttpContext httpContext,
+            CancellationToken ct) =>
             TypedResults.Ok(new LearningOptionsDto(
                 await reader.GetActiveLanguagesAsync(ct),
-                await programs.GetPublishedProgramsAsync(ct),
+                await programs.GetPublishedProgramsAsync(
+                    ct,
+                    httpContext.RequestServices.GetService<IUserSessionAccessor>()?.Current.UiLocale),
                 ProficiencyLevels.Cefr,
                 DefaultLocales.CefrScale,
                 AiLearningOptionsContract.DefaultLevel,

@@ -1,0 +1,667 @@
+{
+  "place": "Córdoba, España",
+  "heroImage": "/images/cities/cordoba.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Купувати іспанські делікатеси на місцевому ринку <code>mercado municipal</code>: <code>queso manchego, jamón ibérico, aceitunas, aceite de oliva virgen extra</code>.",
+    "Впевнено називати вагу й порції на прилавку: <code>cien gramos, un cuarto (de kilo), medio kilo, una cuña, una botella</code>.",
+    "Знати унікальний етикет іспанської ринкової черги (<code>¿Quién da la vez?</code> / <code>¿Quién es el último?</code>) і просити на дегустацію (<code>¿Lo puedo probar?</code>).",
+    "Користуватися прямими займенниками з проханнями нарізати чи запакувати: <code>¿Me lo corta fino?</code>, <code>¿Me lo envasa al vacío?</code>"
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Покупки на ринку: вага («cien gramos / un cuarto / medio kilo») · «poner» · займенники «lo / la / los / las»",
+      "notes": [
+        "На іспанському ринку (<code>mercado municipal</code>) або в гастрономічній крамниці (<code>charcutería / quesería</code>) для замовлення на прилавку найчастіше використовують дієслово <code>poner</code>: <code>¿Me pone cien gramos de jamón ibérico?</code> або ввічливий імператив <code>usted</code>: <code>Póngame un cuarto de aceitunas</code> («Зважте / покладіть мені чверть кілограма оливок»).",
+        "Іспанські міри ваги в побуті звучать дуже лаконічно: <code>cien gramos</code> (100 г), <code>ciento cincuenta gramos</code> (150 г), <code>un cuarto</code> (= <code>un cuarto de kilo</code>, 250 г), <code>medio kilo</code> (500 г), <code>un kilo</code> (1 кг). Для сиру також кажуть <code>una cuña de queso</code> («трикутний шматок сиру»).",
+        "Щоб не повторювати назву продукту, коли просите скуштувати, тонко нарізати чи запакувати у вакуум, вживайте прямі займенники <code>lo / la / los / las</code> перед дієсловом (із непрямим <code>me</code>): <code>¿Lo puedo probar?</code> («Чи можна його скуштувати?» — про <code>el queso</code>), <code>¿Me lo corta muy fino, por favor?</code> («Наріжете мені його дуже тонко?» — про <code>el jamón</code>), <code>¿Me la envasa al vacío?</code> («Запакуєте її у вакуум?» — про <code>una cuña</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція (ES)",
+            "Функція на ринку (A2)",
+            "Приклад біля прилавка (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "¿Quién da la vez?",
+              "«Хто крайній у черзі?»",
+              "Buenos días, ¿quién da la vez aquí?",
+              "Доброго дня, хто крайній у цій черзі?"
+            ],
+            [
+              "¿Me pone… / Póngame…",
+              "Замовлення товару на прилавку",
+              "Póngame cien gramos de jamón ibérico.",
+              "Зважте мені сто грамів іберійського хамону."
+            ],
+            [
+              "un cuarto / medio kilo de…",
+              "Вага: 250 г / 500 г",
+              "Quiero un cuarto de aceitunas y medio kilo de tomates.",
+              "Я хочу чверть кілограма оливок і пів кіло помідорів."
+            ],
+            [
+              "¿Lo / La puedo probar?",
+              "Прохання скуштувати (дегустація)",
+              "Este queso manchego tiene buena pinta: ¿lo puedo probar?",
+              "Цей сир манчего має гарний вигляд: можна скуштувати?"
+            ],
+            [
+              "¿Me lo corta fino / a cuchillo?",
+              "Прохання про нарізку",
+              "¿Me lo corta bien fino a cuchillo, por favor?",
+              "Наріжете мені його дуже тонко ножем, будь ласка?"
+            ],
+            [
+              "¿Me lo envasa al vacío?",
+              "Вакуумне пакування в дорогу",
+              "Es para viajar: ¿me lo envasa al vacío?",
+              "Це в дорогу: запакуєте мені його у вакуум?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Hola, buenos días, ¿quién da la vez? — La doy yo, voy detrás de este señor.",
+          "Привіт, доброго дня, хто крайній? — Я крайній(ня), я за цим паном.",
+          "",
+          "/ˈola ˈbwenos ˈðias | kjem ˈda la ˈβeθ | la ˈðoj ˈʝo ˈβoj ðeˈtɾas ðe ˈeste seˈɲoɾ/"
+        ],
+        [
+          "¿Me pone ciento cincuenta gramos de jamón ibérico cortado a cuchillo, por favor?",
+          "Зважите мені сто п’ятдесят грамів іберійського хамону, нарізаного ножем, будь ласка?",
+          "",
+          "/me ˈpone ˈθjento θiŋˈkwenta ˈɣɾamos ðe xaˈmon iˈβeɾiko koɾˈtaðo a kuˈtʃiʎo poɾ faˈβoɾ/"
+        ],
+        [
+          "Quería probar el queso manchego curado antes de llevarme una cuña de medio kilo.",
+          "Я хотів(ла) б скуштувати витриманий сир манчего, перш ніж узяти шматок на пів кіло.",
+          "",
+          "/keˈɾia pɾoˈβaɾ el ˈkeso manˈtʃeɣo kuˈɾaðo ˈantes ðe ʎeˈβaɾme ˈuna ˈkuɲa ðe ˈmeðjo ˈkilo/"
+        ],
+        [
+          "Me llevo también un cuarto de aceitunas aliñadas y una botella de aceite de oliva virgen extra.",
+          "Я візьму ще чверть кілограма маринованих оливок і пляшку оливкової олії першого віджиму.",
+          "",
+          "/me ˈʎeβo tamˈbjen uŋ ˈkwaɾto ðe aθejˈtunas aliˈɲaðas i ˈuna βoˈteʎa ðe aˈθejte ðe oˈliβa ˈβiɾxen ˈekstɾa/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Невидима черга на іспанському ринку: «¿Quién da la vez?»",
+        "body": "На ринку в Кордові люди рідко стоять рівною шеренгою! Щойно підходите до прилавка (<code>el puesto</code>), голосно запитайте: <code>¿Quién da la vez?</code> («Хто крайній?») або <code>¿Quién es el último?</code>. Хтось відгукнеться: <code>Yo</code> («Я»). Запам’ятайте цю людину — ви йдете після неї, а коли підійде наступний покупець, уже ви скажете: <code>¡Yo!</code>"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-market-spain.webp",
+        "caption": "Прилавки іспанського mercado municipal: витриманий queso manchego, jamón ibérico, оливки й андалузька оливкова олія.",
+        "altText": "Ілюстрація традиційного іспанського продовольчого ринку з делікатесами"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Гурманський гід по ринку Кордови: хамон, манчего, оливки та «рідке золото» Андалусії",
+      "notes": [
+        "У Кордові (Андалусія) серцем гастрономічного життя є муніципальні ринки — як традиційні <code>mercados municipales</code>, так і знаменитий <code>Mercado Victoria</code>. На кожному <code>puesto</code> (прилавку) продавець — справжній експерт, який охоче дасть вам <code>probar</code> (скуштувати) продукт перед покупкою!",
+        "<strong>Хамон (<code>jamón</code>):</strong> найвищий гатунок — <code>jamón ibérico de bellota</code> (із чорних іберійських свиней на жолудевому випасі, зокрема з сусіднього кордовського регіону <code>Los Pedroches</code>!). Просіть нарізати його тонко ножем: <code>cortado a cuchillo, bien fino</code>. Для перевезення додому ідеальна послуга — <code>envasado al vacío</code> (вакуумне пакування, яке безкоштовно роблять майже в кожній <code>charcutería</code>).",
+        "<strong>Сир манчего (<code>queso manchego</code>):</strong> знаменитий іспанський овечий сир із Кастилії-Ла-Манчі, який буває трьох ступенів витримки: <code>semicurado</code> (напіввитриманий, ніжніший), <code>curado</code> (витриманий, насичений) і <code>añejo / viejo</code> (дуже витриманий, пікантний). Купують на вагу або трикутником — <code>una cuña</code>.",
+        "<strong>Оливкова олія й оливки:</strong> Андалусія — світова столиця оливкової олії! Шукайте на етикетці чотири золоті слова: <code>aceite de oliva virgen extra</code> (скорочено <code>AOVE</code>) — оливкова олія першого холодного віджиму з яскравим фруктовим ароматом, а до аперитиву візьміть <code>aceitunas aliñadas</code> (оливки, замариновані з часником, фенхелем і чебрецем)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Продукт (ES)",
+            "Ключові різновиди",
+            "Як замовити на прилавку"
+          ],
+          "rows": [
+            [
+              "el jamón ibérico",
+              "de cebo · de bellota · cortado a cuchillo",
+              "Póngame cien gramos de jamón ibérico bien fino."
+            ],
+            [
+              "el queso manchego",
+              "semicurado · curado · viejo",
+              "¿Puedo probar el curado? Quiero una cuña."
+            ],
+            [
+              "las aceitunas",
+              "verdes · negras · aliñadas · sin hueso",
+              "Un cuarto de aceitunas aliñadas, por favor."
+            ],
+            [
+              "el aceite de oliva virgen extra",
+              "AOVE · cosecha temprana (ранній урожай)",
+              "Me llevo una botella de aceite de oliva virgen extra."
+            ],
+            [
+              "міри ваги",
+              "cien gramos · un cuarto · medio kilo",
+              "¿Cuánto cuesta el kilo? Póngame medio kilo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Cuál es la diferencia entre el queso manchego semicurado y el curado?",
+          "Яка різниця між напіввитриманим і витриманим сиром манчего?",
+          "",
+          "/kwal es la ðifeˈɾenθja ˈentɾe el ˈkeso manˈtʃeɣo semikuˈɾaðo i el kuˈɾaðo/"
+        ],
+        [
+          "Póngame dos sobres de cien gramos de jamón ibérico envasado al vacío para llevar de viaje.",
+          "Зробіть мені два пакетики по сто грамів іберійського хамону у вакуумі, щоб узяти в подорож.",
+          "",
+          "/ˈpoŋɡame ðos ˈsoβɾes ðe ˈθjeŋ ˈɡɾamos ðe xaˈmon iˈβeɾiko embaˈsaðo al βaˈθio ˈpaɾa ʎeˈβaɾ ðe ˈβjaxe/"
+        ],
+        [
+          "Estas aceitunas aliñadas de Córdoba están espectaculares, ¡póngame un cuarto más!",
+          "Ці кордовські мариновані оливки просто неперевершені, зважте мені ще чверть кілограма!",
+          "",
+          "/ˈestas aθejˈtunas aliˈɲaðas ðe ˈkoɾðoβa esˈtan espektakuˈlaɾes | ˈpoŋɡame uŋ ˈkwaɾto mas/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Перевіряйте ціну: «¿A cuánto está el kilo?»",
+        "body": "На іспанських ринках цінники майже завжди вказано за кілограм (<code>el kilo</code>), навіть на дорогий <code>jamón ibérico</code>! Якщо ви бачите 80 €/kg, не лякайтеся: <code>cien gramos</code> (достатня порція на двох!) коштуватимуть лише 8 €. Щоб уточнити ціну, запитайте: <code>¿A cuánto está el kilo?</code>"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 слів для покупок на іспанському ринку делікатесів",
+      "notes": [
+        "Ці 15 виразів зроблять похід на будь-який <code>mercado municipal</code> в Іспанії справжнім задоволенням.",
+        "Звертайте увагу на вимову <code>/θ/</code> у <code>vez, aceitunas, aceite, vacío, cien</code> та <code>/x/</code> у <code>jamón, virgen</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el mercado municipal",
+              "муніципальний продовольчий ринок",
+              "ім. ч.р.",
+              "/el meɾˈkaðo muniθiˈpal/",
+              "Cada sábado compro fruta y queso en el mercado municipal."
+            ],
+            [
+              "el puesto",
+              "прилавок, ятка на ринку",
+              "ім. ч.р.",
+              "/el ˈpwesto/",
+              "En este puesto venden el mejor jamón de Córdoba."
+            ],
+            [
+              "¿Quién da la vez?",
+              "Хто крайній у черзі?",
+              "фраза",
+              "/kjem ˈda la ˈβeθ/",
+              "Buenos días, ¿quién da la vez en la quesería?"
+            ],
+            [
+              "el queso manchego",
+              "сир манчего (овечий сир)",
+              "ім. ч.р.",
+              "/el ˈkeso manˈtʃeɣo/",
+              "Me encanta el queso manchego curado."
+            ],
+            [
+              "el jamón ibérico",
+              "іберійський хамон",
+              "ім. ч.р.",
+              "/el xaˈmon iˈβeɾiko/",
+              "Póngame cien gramos de jamón ibérico bien fino."
+            ],
+            [
+              "las aceitunas",
+              "оливки",
+              "ім. ж.р. мн.",
+              "/las aθejˈtunas/",
+              "Quería un cuarto de aceitunas aliñadas."
+            ],
+            [
+              "el aceite de oliva virgen extra",
+              "оливкова олія першого віджиму (EVOO)",
+              "ім. ч.р.",
+              "/el aˈθejte ðe oˈliβa ˈβiɾxen ˈekstɾa/",
+              "Córdoba produce un aceite de oliva virgen extra excelente."
+            ],
+            [
+              "cien gramos",
+              "сто грамів (100 г)",
+              "кільк. фр.",
+              "/ˈθjeŋ ˈɡɾamos/",
+              "¿Me pone cien gramos de lomo ibérico?"
+            ],
+            [
+              "un cuarto (de kilo)",
+              "чверть кілограма (250 г)",
+              "кільк. фр.",
+              "/uŋ ˈkwaɾto/",
+              "Un cuarto de queso semicurado, por favor."
+            ],
+            [
+              "medio kilo",
+              "пів кілограма (500 г)",
+              "кільк. фр.",
+              "/ˈmeðjo ˈkilo/",
+              "Quiero medio kilo de tomates maduros."
+            ],
+            [
+              "una cuña (de queso)",
+              "трикутний шматок сиру",
+              "ім. ж.р.",
+              "/ˈuna ˈkuɲa/",
+              "Me llevo una cuña de queso manchego viejo."
+            ],
+            [
+              "probar (o→ue)",
+              "куштувати, пробувати",
+              "дієсл. (-ar)",
+              "/pɾoˈβaɾ/",
+              "¿Lo puedo probar antes de comprarlo?"
+            ],
+            [
+              "cortar fino",
+              "нарізати тонко",
+              "дієсл. фр.",
+              "/koɾˈtaɾ ˈfino/",
+              "¿Me lo corta bien fino, por favor?"
+            ],
+            [
+              "curado / semicurado",
+              "витриманий / напіввитриманий",
+              "прикм.",
+              "/kuˈɾaðo/",
+              "Prefiero el queso curado porque tiene más sabor."
+            ],
+            [
+              "envasar al vacío",
+              "запакувати у вакуум",
+              "дієсл. фр.",
+              "/embaˈsaɾ al βaˈθio/",
+              "Es para un regalo: ¿me lo envasa al vacío?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«¿Algo más?» — класичне запитання іспанського продавця",
+        "body": "Після кожного зваженого товару продавець запитає: <code>¿Algo más?</code> («Ще щось?») або <code>¿Qué más te pongo?</code>. Якщо ви вже все купили, усміхніться й скажіть: <code>Nada más, gracias. ¿Cuánto es?</code> («Більше нічого, дякую. Скільки з мене?»)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: У пошуках манчего, хамону й оливкової олії на ринку в Кордові",
+      "notes": [
+        "Катерина приходить до <code>mercado municipal</code> у Кордові, щоб купити делікатеси для вечері та в подарунок додому. Простежте за ринковою чергою (<code>¿Quién da la vez?</code>), мірами ваги, дегустацією та прямими займенниками."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Kateryna",
+          "target": "Buenos días. Perdón, ¿quién da la vez en este puesto?",
+          "translation": "Доброго дня. Перепрошую, хто крайній біля цього прилавка?",
+          "note": "Автентичний вхід у чергу на ринку: <code>¿quién da la vez?</code>"
+        },
+        {
+          "speaker": "Señora en la cola",
+          "target": "La doy yo, guapa. Después de mí vas tú.",
+          "translation": "Я крайня, люба. Після мене йдеш ти.",
+          "note": "У Кордові дуже тепле й приязне звертання (<code>guapa / cariño</code>)."
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "¡A ver, a quién le toca! Hola, buenos días, ¿qué te pongo hoy?",
+          "translation": "Ану, чия черга! Привіт, доброго дня, що тобі сьогодні зважити?",
+          "note": "<code>¿qué te pongo?</code> — стандартне привітання продавця на ринку."
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "Buenos días. Quería queso manchego, pero dudo entre el semicurado y el curado. ¿Lo puedo probar?",
+          "translation": "Доброго дня. Я хотіла б сиру манчего, але вагаюся між напіввитриманим і витриманим. Чи можна його скуштувати?",
+          "note": "<code>queso manchego</code>, <code>semicurado / curado</code>, <code>¿Lo puedo probar?</code>"
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "¡Claro que sí, toma un trocito de cada uno! El curado tiene un sabor más intenso.",
+          "translation": "Звісно, тримай по шматочку кожного! У витриманого більш насичений смак.",
+          "note": "Безкоштовна дегустація — звична практика на іспанських ринках."
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "¡Mmm, qué rico está el curado! Póngame una cuña de un cuarto de kilo, por favor. ¿Me la envasa al vacío? Es para viajar.",
+          "translation": "Ммм, який смачний витриманий! Дайте мені трикутний шматок на чверть кілограма, будь ласка. Запакуєте її у вакуум? Це в дорогу.",
+          "note": "<code>una cuña</code>, <code>un cuarto de kilo</code>, <code>¿Me la envasa al vacío?</code>"
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "Sin problema, ahora mismo te la envaso al vacío. ¿Algo más?",
+          "translation": "Без проблем, зараз же запакую її у вакуум. Ще щось?",
+          "note": "Узгодження займенника <code>la</code> з <code>una cuña</code>."
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "Sí, quería cien gramos de jamón ibérico de Los Pedroches. ¿Me lo corta bien fino, por favor?",
+          "translation": "Так, я хотіла б сто грамів іберійського хамону з Лос-Педрочес. Наріжете мені його дуже тонко, будь ласка?",
+          "note": "<code>cien gramos de jamón ibérico</code> + <code>¿Me lo corta bien fino?</code>"
+        },
+        {
+          "speaker": "Dependiente",
+          "target": "Hecho, cortado a cuchillo bien fino. También tengo hoy aceitunas aliñadas y aceite de oliva virgen extra de Córdoba recién prensado.",
+          "translation": "Готово, нарізано ножем дуже тонко. Сьогодні також маю мариновані оливки та свіжовіджату кордовську оливкову олію першого віджиму.",
+          "note": "<code>aceitunas aliñadas</code> + <code>aceite de oliva virgen extra</code>."
+        },
+        {
+          "speaker": "Kateryna",
+          "target": "¡No me puedo resistir! Póngame medio kilo de aceitunas y una botella de aceite de oliva virgen extra. Nada más, gracias, ¿cuánto es?",
+          "translation": "Я не можу встояти! Зважте мені пів кіло оливок і пляшку оливкової олії першого віджиму. Більше нічого, дякую, скільки з мене?",
+          "note": "<code>medio kilo</code> + <code>Nada más, gracias, ¿cuánto es?</code>"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Скарби Кордови: хамон із Los Pedroches і олія з Priego de Córdoba",
+        "body": "Провінція Кордова входить до світової еліти гастрономії: на півночі виробляють легендарний <code>jamón ibérico de bellota</code> із найменуванням походження <code>DOP Los Pedroches</code>, а на півдні — одну з найкращих у світі оливкових олій <code>aceite de oliva virgen extra</code> з <code>Priego de Córdoba</code> та <code>Baena</code>!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el mercado municipal",
+      "el puesto",
+      "¿Quién da la vez?",
+      "el queso manchego",
+      "el jamón ibérico",
+      "las aceitunas",
+      "el aceite de oliva virgen extra",
+      "cien gramos",
+      "un cuarto de kilo",
+      "medio kilo",
+      "cortar fino",
+      "envasar al vacío"
+    ],
+    "gaps": [
+      {
+        "prompt": "Buenos días, ¿quién ___ la vez en este puesto de queso? (dar, 3-тя ос. одн.)",
+        "solution": "da",
+        "accepted": [
+          "da"
+        ],
+        "hint": "Ідіома для черги на іспанському ринку: <code>¿Quién ___ la vez?</code>",
+        "explanation": "<code>¿Quién da la vez?</code> — традиційне запитання «Хто крайній?» на ринках Іспанії."
+      },
+      {
+        "prompt": "___ cien gramos de jamón ibérico bien fino, por favor. (usted, poner + me)",
+        "solution": "Póngame",
+        "accepted": [
+          "Póngame"
+        ],
+        "hint": "Ввічливий імператив <code>usted</code> від <code>poner</code> + займенник <code>me</code> (із тильдою на <code>ó</code>!).",
+        "explanation": "<code>Póngame…</code> — класичне й дуже природне замовлення біля ринкового прилавка."
+      },
+      {
+        "prompt": "Este queso manchego curado tiene muy buena pinta: ¿___ puedo probar? (прямий займ., ч.р. одн.)",
+        "solution": "lo",
+        "accepted": [
+          "lo"
+        ],
+        "hint": "Прямий займенник чоловічого роду однини замість <code>el queso</code>.",
+        "explanation": "Замінюємо <code>el queso</code> займенником <code>lo</code>: <code>¿Lo puedo probar?</code>"
+      },
+      {
+        "prompt": "Doscientos cincuenta gramos de aceitunas es un ___ de kilo.",
+        "solution": "cuarto",
+        "accepted": [
+          "cuarto"
+        ],
+        "hint": "«Чверть» кілограма (250 г).",
+        "explanation": "На іспанських ринках замість «250 грамів» майже завжди кажуть <code>un cuarto (de kilo)</code>."
+      },
+      {
+        "prompt": "Quinientos gramos de tomates maduros es ___ kilo.",
+        "solution": "medio",
+        "accepted": [
+          "medio"
+        ],
+        "hint": "«Пів» кілограма (500 г).",
+        "explanation": "500 грамів іспанською — <code>medio kilo</code>."
+      },
+      {
+        "prompt": "El jamón es para viajar en avión: ¿me lo envasa al ___, por favor?",
+        "solution": "vacío",
+        "accepted": [
+          "vacío"
+        ],
+        "hint": "Вакуумне пакування: <code>envasar al ___</code> (із тильдою на <code>í</code>!).",
+        "explanation": "<code>Envasar al vacío</code> — вакуумне пакування, дуже популярне для хамону та сиру."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Доброго дня, хто крайній біля цього прилавка на муніципальному ринку?",
+        "solution": "Buenos días, ¿quién da la vez en este puesto del mercado municipal?",
+        "accepted": [
+          "Buenos días, ¿quién da la vez en este puesto del mercado municipal?",
+          "Buenos días, ¿quién es el último en este puesto del mercado municipal?"
+        ],
+        "hint": "<code>Buenos días, ¿quién da la vez en este puesto del mercado municipal?</code>",
+        "explanation": "<code>¿Quién da la vez?</code> — жива іспанська фраза, яка миттєво видає знавця місцевої культури."
+      },
+      {
+        "prompt": "Зважте мені сто грамів іберійського хамону. Наріжете мені його тонко?",
+        "solution": "Póngame cien gramos de jamón ibérico. ¿Me lo corta fino?",
+        "accepted": [
+          "Póngame cien gramos de jamón ibérico. ¿Me lo corta fino?",
+          "¿Me pone cien gramos de jamón ibérico? ¿Me lo corta fino?"
+        ],
+        "hint": "<code>Póngame cien gramos de jamón ibérico. ¿Me lo corta fino?</code>",
+        "explanation": "Поєднання <code>Póngame cien gramos de…</code> та <code>¿Me lo corta fino?</code> із займенником <code>lo</code>."
+      },
+      {
+        "prompt": "Чи можу я скуштувати витриманий сир манчего?",
+        "solution": "¿Puedo probar el queso manchego curado?",
+        "accepted": [
+          "¿Puedo probar el queso manchego curado?"
+        ],
+        "hint": "<code>¿Puedo probar el queso manchego curado?</code>",
+        "explanation": "<code>Probar</code> — «куштувати»; <code>curado</code> — «витриманий»."
+      },
+      {
+        "prompt": "Я хочу трикутний шматок сиру на чверть кілограма у вакуумній упаковці.",
+        "solution": "Quiero una cuña de queso de un cuarto de kilo envasada al vacío.",
+        "accepted": [
+          "Quiero una cuña de queso de un cuarto de kilo envasada al vacío.",
+          "Quería una cuña de queso de un cuarto de kilo envasada al vacío."
+        ],
+        "hint": "<code>Quiero una cuña de queso de un cuarto de kilo envasada al vacío.</code>",
+        "explanation": "<code>Una cuña</code> (жіночий рід) узгоджується з <code>envasada al vacío</code>."
+      },
+      {
+        "prompt": "Зважите мені пів кіло маринованих оливок, будь ласка?",
+        "solution": "¿Me pone medio kilo de aceitunas aliñadas, por favor?",
+        "accepted": [
+          "¿Me pone medio kilo de aceitunas aliñadas, por favor?",
+          "Póngame medio kilo de aceitunas aliñadas, por favor."
+        ],
+        "hint": "<code>¿Me pone medio kilo de aceitunas aliñadas, por favor?</code>",
+        "explanation": "<code>Medio kilo</code> (500 г) + <code>aceitunas aliñadas</code> (андалузькі мариновані оливки)."
+      },
+      {
+        "prompt": "Я візьму пляшку оливкової олії першого віджиму. Більше нічого, дякую.",
+        "solution": "Me llevo una botella de aceite de oliva virgen extra. Nada más, gracias.",
+        "accepted": [
+          "Me llevo una botella de aceite de oliva virgen extra. Nada más, gracias.",
+          "Quiero una botella de aceite de oliva virgen extra. Nada más, gracias."
+        ],
+        "hint": "<code>Me llevo una botella de aceite de oliva virgen extra. Nada más, gracias.</code>",
+        "explanation": "<code>Me llevo…</code> — «я беру / купую…»; <code>Nada más, gracias</code> завершує покупку."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Делікатеси іспанського ринку",
+      "items": [
+        {
+          "term": "el mercado municipal · el puesto",
+          "meaning": "муніципальний ринок · прилавок"
+        },
+        {
+          "term": "el queso manchego (semicurado / curado)",
+          "meaning": "сир манчего (напіввитриманий / витриманий)"
+        },
+        {
+          "term": "el jamón ibérico",
+          "meaning": "іберійський хамон"
+        },
+        {
+          "term": "las aceitunas (aliñadas)",
+          "meaning": "оливки (мариновані)"
+        },
+        {
+          "term": "el aceite de oliva virgen extra",
+          "meaning": "оливкова олія першого віджиму (AOVE)"
+        },
+        {
+          "term": "una cuña de queso",
+          "meaning": "трикутний шматок сиру"
+        }
+      ]
+    },
+    {
+      "title": "Вага, черга та прохання на прилавку",
+      "items": [
+        {
+          "term": "¿Quién da la vez?",
+          "meaning": "Хто крайній у черзі?"
+        },
+        {
+          "term": "¿Me pone…? · Póngame…",
+          "meaning": "Зважте / покладіть мені…"
+        },
+        {
+          "term": "cien gramos · un cuarto · medio kilo",
+          "meaning": "100 г · 250 г · 500 г"
+        },
+        {
+          "term": "¿Lo / La puedo probar?",
+          "meaning": "Чи можна його / її скуштувати?"
+        },
+        {
+          "term": "¿Me lo corta bien fino?",
+          "meaning": "Наріжете мені його дуже тонко?"
+        },
+        {
+          "term": "¿Me lo envasa al vacío?",
+          "meaning": "Запакуєте мені його у вакуум?"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Що означає запитання «¿Quién da la vez?» на іспанському ринку?",
+      "options": [
+        "Скільки коштує кілограм сиру?",
+        "Хто крайній у черзі?",
+        "Чи можна оплатити карткою?",
+        "О котрій годині зачиняється ринок?"
+      ],
+      "answer": 1,
+      "why": "<code>¿Quién da la vez?</code> (буквально «Хто дає чергу?») — класичне іспанське запитання «Хто крайній?» біля ринкового прилавка."
+    },
+    {
+      "prompt": "Скільки грамів Ви отримаєте, якщо попросите «un cuarto de aceitunas»?",
+      "options": [
+        "100 грамів",
+        "250 грамів",
+        "500 грамів",
+        "1000 грамів"
+      ],
+      "answer": 1,
+      "why": "<code>Un cuarto (de kilo)</code> — чверть кілограма, тобто 250 грамів."
+    },
+    {
+      "prompt": "Який варіант ПРАВИЛЬНО використовує займенник, щоб попросити тонко нарізати «el jamón ibérico»?",
+      "options": [
+        "¿Me la corta fino, por favor?",
+        "¿Me los corta fino, por favor?",
+        "¿Me lo corta fino, por favor?",
+        "¿Me las corta fino, por favor?"
+      ],
+      "answer": 2,
+      "why": "<code>El jamón</code> — чоловічого роду однини, тому прямий займенник — <code>lo</code>: <code>¿Me lo corta fino?</code>"
+    },
+    {
+      "prompt": "Яка послуга на ринку ідеально підходить, якщо Ви везете хамон або сир додому в валізі?",
+      "options": [
+        "calentar en el horno",
+        "envasar al vacío",
+        "pagar a medias",
+        "reservar una terraza"
+      ],
+      "answer": 1,
+      "why": "<code>Envasar al vacío</code> — вакуумне пакування, яке зберігає свіжість і аромат хамону та сиру під час подорожі."
+    },
+    {
+      "prompt": "Який сир манчего має більш насичений і витриманий смак?",
+      "options": [
+        "el queso fresco",
+        "el queso semicurado",
+        "el queso curado",
+        "el queso sin sal"
+      ],
+      "answer": 2,
+      "why": "<code>Curado</code> означає «витриманий» (довша витримка й глибший смак, ніж у <code>semicurado</code> чи <code>fresco</code>)."
+    },
+    {
+      "prompt": "Як іспанською називається оливкова олія найвищої категорії (першого холодного віджиму)?",
+      "options": [
+        "aceite de oliva virgen extra",
+        "agua de oliva dulce",
+        "vino de oliva curado",
+        "aceituna en su punto"
+      ],
+      "answer": 0,
+      "why": "<code>Aceite de oliva virgen extra</code> (AOVE) — найвища категорія іспанської оливкової олії."
+    }
+  ],
+  "mission": {
+    "title": "Гурманські покупки на ринку Кордови",
+    "prompt": "<p>Складіть діалог біля прилавка <code>mercado municipal</code> у Кордові (7–9 реплік):</p><ol><li><strong>Черга і дегустація:</strong> займіть чергу фразою <code>¿Quién da la vez?</code>, запитайте про <code>queso manchego</code> (<code>semicurado / curado</code>) і попросіть скуштувати через <code>¿Lo puedo probar?</code></li><li><strong>Вага й делікатеси:</strong> купіть щонайменше 3 продукти (<code>jamón ibérico, queso manchego, aceitunas, aceite de oliva virgen extra</code>), назвавши точні міри ваги (<code>cien gramos, un cuarto, medio kilo</code> або <code>una cuña</code>) через <code>Póngame / ¿Me pone…?</code></li><li><strong>Нарізка й пакування:</strong> попросіть тонко нарізати (<code>¿Me lo corta fino?</code>) та запакувати у вакуум (<code>¿Me lo envasa al vacío?</code>), і завершіть покупку (<code>Nada más, gracias, ¿cuánto es?</code>).</li></ol>",
+    "criteria": [
+      "Використано ринкову формулу черги «¿Quién da la vez?» та прохання «¿Lo puedo probar?».",
+      "Правильно вжито міри ваги («cien gramos, un cuarto, medio kilo, una cuña») з «Póngame / ¿Me pone…?».",
+      "Коректно узгоджено прямі займенники («¿Me lo corta fino?», «¿Me lo/la envasa al vacío?»).",
+      "Включено ключові делікатеси («queso manchego curado/semicurado, jamón ibérico, aceitunas, aceite de oliva virgen extra»)."
+    ]
+  }
+}

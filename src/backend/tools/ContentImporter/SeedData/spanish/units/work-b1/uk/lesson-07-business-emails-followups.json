@@ -1,0 +1,660 @@
+{
+  "place": "Zaragoza, España",
+  "heroImage": "/images/cities/zaragoza.webp",
+  "estimatedMinutes": 22,
+  "xpReward": 65,
+  "objectives": [
+    "Писати професійні ділові листи іспанською (запити, погодження та ввічливі нагадування): <code>Con respecto a…, Adjunto encontrará…, Le agradecería que…, Quedo a su disposición</code>.",
+    "Впевнено поєднувати <code>Condicional de cortesía</code> (<code>¿Podría confirmarme…?</code>, <code>Le agradecería…</code>) та <code>Presente de Subjuntivo</code> у формальних проханнях (<code>Espero que puedan revisar…</code>, <code>Le ruego que me indique…</code>).",
+    "Опанувати 15 ключових слів і сталих зворотів ділового листування в Іспанії (<code>el asunto, el archivo adjunto, en copia, la aprobación, el recordatorio, quedar a su disposición</code>).",
+    "Коректно обирати регістр (<code>usted / ustedes</code> для клієнтів та зовнішніх партнерів і <code>tú / vosotros</code> для колег)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Формули ввічливості в ділових листах: Condicional + Subjuntivo",
+      "notes": [
+        "В іспанському діловому листуванні прямий наказ або сухе прохання звучать надто різко. Для дипломатичних запитів, погоджень і фоллоу-апів рівень B1 спирається на два стовпи: <mark><code>Condicional de cortesía</code></mark> (<code>¿Podría…?</code>, <code>Me gustaría…</code>, <code>Le agradecería…</code>) і <mark><code>Subjuntivo</code> після дієслів прохання й очікування</mark>.",
+        "Після <code>espero que</code> (сподіваюся, що), <code>le ruego que</code> (уклінно прошу, щоб), <code>le pido que</code> (прошу, щоб) і <code>necesito que</code> (мені потрібно, щоб) у листах вживаємо <mark><code>Presente de Subjuntivo</code></mark>: <code>Espero que se encuentre bien</code> («Сподіваюся, у Вас усе гаразд»), <code>Le ruego que revise el borrador</code> («Прошу Вас переглянути чернетку»).",
+        "Особливий діловий хіт — формула <code>Le agradecería que + Imperfecto de Subjuntivo (-ra)</code> або простіший варіант <code>Le agradecería + іменник / інфінітив</code>: <code>Le agradecería su pronta respuesta</code> («Був би вдячний за швидку відповідь») та <code>Le agradecería que me confirmara la fecha</code> («Був би вдячний, якби Ви підтвердили мені дату»).",
+        "Для коректної структури листа використовуйте стандартні зв’язки: <code>Con respecto a…</code> / <code>En relación con…</code> (щодо…), <code>Adjunto encontrará…</code> (у вкладенні Ви знайдете…), <code>Le recuerdo amablemente que…</code> (люб’язно нагадую Вам, що…), <code>Quedo a su disposición</code> (залишаюся у Вашому розпорядженні)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Мета у листі",
+            "Офіційна формула (usted / ustedes)",
+            "Конструкція",
+            "Приклад (ES)"
+          ],
+          "rows": [
+            [
+              "Привітання й вступ",
+              "Estimado/a Sr./Sra. + прізвище:",
+              "Espero que + Pres. Subj.",
+              "Estimada Sra. Navarro: Espero que se encuentre muy bien."
+            ],
+            [
+              "Посилання на тему",
+              "Con respecto a / En relación con",
+              "+ іменник",
+              "Con respecto a su solicitud, adjunto encontrará el informe."
+            ],
+            [
+              "Ввічливий запит",
+              "¿Podría…? / Le ruego que…",
+              "Cond. + Inf. / Pres. Subj.",
+              "¿Podría revisar el presupuesto y dar su aprobación?"
+            ],
+            [
+              "Прохання про дію",
+              "Le agradecería (mucho) que…",
+              "Cond. + Imp. Subj. (-ra)",
+              "Le agradecería que me confirmara la recepción hoy."
+            ],
+            [
+              "Делікатний фоллоу-ап",
+              "Le recuerdo amablemente que…",
+              "+ Indicativo (факт)",
+              "Le recuerdo amablemente que el plazo vence mañana."
+            ],
+            [
+              "Прощання",
+              "Quedo a su disposición. / Un cordial saludo,",
+              "Сталі фінальні формули",
+              "Quedo a su disposición para cualquier consulta. Un cordial saludo,"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Con respecto al contrato de logística, adjunto encontrará la versión actualizada para su aprobación.",
+          "Щодо логістичного контракту, у вкладенні Ви знайдете оновлену версію на погодження.",
+          "",
+          "/kon resˈpekto al konˈtɾato ðe loˈxistika | aðˈxunto enkontɾaˈɾa la βeɾˈsjon aktwaliˈθaða ˈpaɾa sw apɾoβaˈθjon/"
+        ],
+        [
+          "Le agradecería que me confirmara si podemos reenviar el archivo adjunto a test@example.com.",
+          "Був би вдячний, якби Ви підтвердили мені, чи можемо ми переслати вкладений файл на test@example.com.",
+          "",
+          "/le aɣɾaðeθeˈɾia ke me konfiɾˈmaɾa si poˈðemos reenˈbjaɾ el aɾˈtʃiβo aðˈxunto/"
+        ],
+        [
+          "Le recuerdo amablemente que necesitamos su visto bueno antes del jueves por la tarde.",
+          "Люб’язно нагадую Вам, що нам потрібне Ваше погодження до вечора четверга.",
+          "",
+          "/le reˈkweɾðo amaβleˈmente ke neθesiˈtamos su ˈβisto ˈβweno ˈantes ðel ˈxweβes poɾ la ˈtaɾðe/"
+        ],
+        [
+          "Pongo en copia a dirección y quedo a su disposición para cualquier aclaración.",
+          "Додаю в копію керівництво і залишаюся у Вашому розпорядженні для будь-яких уточнень.",
+          "",
+          "/ˈpoŋɡo en ˈkopja a diɾekˈθjon i ˈkeðo a su ðisposiˈθjon ˈpaɾa kwalˈkjeɾ aklaɾaˈθjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Обережно з двокрапкою та великою літерою після привітання!",
+        "body": "В іспанських ділових листах після привітання завжди ставиться <mark>двокрапка (<code>:</code>)</mark>, а не кома, як в англійській: <code>Estimado Sr. Molina:</code> (НЕ <code>Estimado Sr. Molina,</code>). Наступний рядок завжди починається з великої літери."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-classroom-world.webp",
+        "caption": "Написання структурованих ділових листів, запитів на схвалення та фоллоу-апів у Сарагосі.",
+        "altText": "Ілюстрація до уроку з ділового листування іспанською в Сарагосі"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Архітектура ефективного ділового листа в Іспанії",
+      "notes": [
+        "Діловий лист в Іспанії має чітку чотиричастинну структуру: 1) <code>El asunto</code> (лаконічна тема, напр. <code>Solicitud de aprobación — Proyecto Ebro</code>), 2) вітання (<code>Estimado/a…:</code> або <code>Buenos días, Laura:</code> у внутрішньому листуванні), 3) основна частина з конекторами <code>Con respecto a…</code>, <code>Asimismo</code> (крім того / також), <code>Por lo tanto</code> (отже), 4) фінал із чітким закликом до дії та формулою <code>Quedo a su disposición</code> / <code>Un cordial saludo</code>.",
+        "У командному листуванні всередині іспанських компаній переважає <code>tú / vosotros</code>: <code>Hola a todos: Os reenvío el borrador y os pongo en copia para que podáis revisarlo en vuestro ordenador</code>. Із зовнішніми клієнтами, банками чи керівництвом партнерів краще починати з <code>usted / ustedes</code>, доки співрозмовник не запропонує перейти на «ти» (<code>tutearse</code>).",
+        "Як зробити делікатний <code>recordatorio</code> (фоллоу-ап), якщо вам не відповіли? Уникайте різкого «¿Por qué no ha respondido?». Натомість напишіть: <code>Retomo este correo para darle seguimiento</code> («Повертаюся до цього листа для уточнення статусу») або <code>Le recuerdo amablemente que seguimos pendientes de su aprobación</code>.",
+        "Коли прикріплюєте документи, обов’язково вкажіть це в тексті: <code>Adjunto encontrará el presupuesto en PDF</code> або <code>Le adjunto el documento solicitado</code>, щоб отримувач не пропустив <code>archivo adjunto</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Елемент листа",
+            "Зовнішній (формальний — usted)",
+            "Внутрішній (колеги — tú / vosotros)"
+          ],
+          "rows": [
+            [
+              "Привітання",
+              "Estimado Sr. Pérez: / Estimada Sra. Gil:",
+              "Buenos días, Javier: / Hola a todos:"
+            ],
+            [
+              "Вкладення",
+              "Adjunto encontrará la factura revisada.",
+              "Os adjunto el borrador para revisión."
+            ],
+            [
+              "Прохання",
+              "Le agradecería que me confirmara su aprobación.",
+              "¿Podríais darme vuestro visto bueno hoy?"
+            ],
+            [
+              "Фоллоу-ап",
+              "Le recuerdo amablemente nuestra solicitud pendiente.",
+              "Os escribo un breve recordatorio sobre el envío."
+            ],
+            [
+              "Прощання",
+              "Quedo a su disposición. Un cordial saludo,",
+              "¡Gracias de antemano! Un saludo,"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, equipo: Os reenvío la respuesta del cliente y pongo en copia a Susana para su seguimiento.",
+          "Доброго ранку, командо: пересилаю вам відповідь клієнта і додаю в копію Сусану для відстеження.",
+          "",
+          "/ˈbwenos ˈdias eˈkipo | os reenˈbio la resˈpwesta ðel ˈkljente i ˈpoŋɡo en ˈkopja a suˈsana ˈpaɾa su seɣiˈmjento/"
+        ],
+        [
+          "Asimismo, le rogamos que nos indique el destinatario correcto antes de emitir la factura definitiva.",
+          "Крім того, просимо Вас вказати правильного отримувача перед виставленням остаточного рахунку.",
+          "",
+          "/asiˈmismo | le roˈɣamos ke nos inˈdike el destinaˈtaɾjo koˈrekto ˈantes ðe emiˈtiɾ la fakˈtuɾa ðefiniˈtiβa/"
+        ],
+        [
+          "Quedo pendiente de su pronta respuesta y le agradezco de antemano su colaboración.",
+          "Залишаюся в очікуванні Вашої швидкої відповіді та заздалегідь дякую за співпрацю.",
+          "",
+          "/ˈkeðo penˈdjente ðe su ˈpɾonta resˈpwesta i le aɣɾaˈðeθko ðe anteˈmano su kolaβoɾaˈθjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Корисна пара: «adjunto» як прикметник і «adjuntar» як дієслово",
+        "body": "В іспанській часто пишуть <code>Adjunto encontrará…</code> (незмінне прислівникове вживання: «У вкладенні Ви знайдете…») або <code>Le adjunto el archivo…</code> (дієслово <code>adjuntar</code> — «прикріплювати»). Обидва варіанти — золотий стандарт бізнес-листування!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 15 виразів і термінів для ділового листування",
+      "notes": [
+        "Вивчіть 15 обов’язкових слів і формул, що роблять ваші іспанські листи природними, ввічливими й структурованими.",
+        "Звертайте увагу на вимову <code>/θ/</code> в <code>aprobación, disposición, solicitud</code> та м’який перехід <code>adjunto</code> (/aðˈxunto/)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el asunto",
+              "тема листа (Subject)",
+              "ім. чол.",
+              "/el aˈsunto/",
+              "Pon un asunto claro para que el cliente abra el correo rápido."
+            ],
+            [
+              "el archivo adjunto",
+              "вкладений файл",
+              "ім. фр. чол.",
+              "/el aɾˈtʃiβo aðˈxunto/",
+              "No olvides revisar el archivo adjunto antes de enviarlo."
+            ],
+            [
+              "adjunto encontrará",
+              "у вкладенні Ви знайдете",
+              "стала фр.",
+              "/aðˈxunto enkontɾaˈɾa/",
+              "Adjunto encontrará la propuesta firmada en formato PDF."
+            ],
+            [
+              "poner en copia",
+              "додати в копію (CC)",
+              "дієсл. фр.",
+              "/poˈneɾ en ˈkopja/",
+              "Voy a poner en copia a la directora financiera."
+            ],
+            [
+              "reenviar",
+              "переслати (Forward)",
+              "дієсл. (-ar)",
+              "/reenˈbjaɾ/",
+              "¿Me puedes reenviar el correo del proveedor de Zaragoza?"
+            ],
+            [
+              "la solicitud",
+              "запит, звернення, заявка",
+              "ім. жін.",
+              "/la soliθiˈtuð/",
+              "Hemos recibido su solicitud de cambio de horario."
+            ],
+            [
+              "la aprobación",
+              "схвалення, затвердження",
+              "ім. жін.",
+              "/la apɾoβaˈθjon/",
+              "Necesitamos la aprobación de dirección para lanzar la campaña."
+            ],
+            [
+              "el recordatorio",
+              "нагадування (фоллоу-ап)",
+              "ім. чол.",
+              "/el rekoɾðaˈtoɾjo/",
+              "Le envío un breve recordatorio sobre la reunión del viernes."
+            ],
+            [
+              "con respecto a",
+              "щодо, стосовно",
+              "прийм. фр.",
+              "/kon resˈpekto a/",
+              "Con respecto a su consulta, ya tenemos una solución."
+            ],
+            [
+              "quedar a su disposición",
+              "залишатися у Вашому розпорядженні",
+              "стала фр.",
+              "/keˈðaɾ a su ðisposiˈθjon/",
+              "Quedo a su disposición para cualquier duda adicional."
+            ],
+            [
+              "el borrador",
+              "чернетка",
+              "ім. чол.",
+              "/el boraˈðoɾ/",
+              "Te paso el borrador del contrato para que lo revises."
+            ],
+            [
+              "la confirmación",
+              "підтвердження",
+              "ім. жін.",
+              "/la konfiɾmaˈθjon/",
+              "Esperamos su confirmación por correo antes de las cinco."
+            ],
+            [
+              "le agradecería que",
+              "я був би Вам вдячний, якби",
+              "стала фр.",
+              "/le aɣɾaðeθeˈɾia ke/",
+              "Le agradecería que me enviara los datos actualizados."
+            ],
+            [
+              "le recuerdo amablemente",
+              "люб’язно нагадую Вам",
+              "стала фр.",
+              "/le reˈkweɾðo amaβleˈmente/",
+              "Le recuerdo amablemente que la factura vence el lunes."
+            ],
+            [
+              "el destinatario",
+              "отримувач, адресат",
+              "ім. чол.",
+              "/el destinaˈtaɾjo/",
+              "Comprueba siempre el destinatario antes de pulsar enviar."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанські скорочення в поштових клієнтах: CC, CCO, Re:, RV:",
+        "body": "В іспанському інтерфейсі пошти ви побачите: <code>CC</code> (<code>con copia</code> — копія), <code>CCO</code> (<code>con copia oculta</code> — прихована копія) та <code>RV:</code> (<code>reenviado</code> — переслано, аналог англійського <code>Fwd:</code>)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Погодження листа-нагадування в логістичному центрі PLAZA (Сарагоса)",
+      "notes": [
+        "Олена координує міжнародні поставки в логістичній платформі PLAZA у Сарагосі. Перед відправкою важливого фоллоу-апу партнеру вона радиться зі своїм керівником Хав’єром."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Olena",
+          "target": "Javier, ¿tienes un minuto para revisar el borrador de este correo antes de que se lo envíe al cliente?",
+          "translation": "Хав’єре, маєш хвилинку переглянути чернетку цього листа, перш ніж я надішлю його клієнту?",
+          "note": "<code>el borrador</code> + <code>antes de que envíe</code> (Subjuntivo)."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Claro, enséñamelo en tu ordenador. ¿Cuál es el asunto que has puesto?",
+          "translation": "Звісно, покажи мені на твоєму комп’ютері. Яку тему ти вказала?",
+          "note": "Іспанське <code>ordenador</code> + <code>el asunto</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "He puesto «Recordatorio: solicitud de aprobación de tarifas 2026». ¿Te parece demasiado directo?",
+          "translation": "Я написала «Нагадування: запит на затвердження тарифів 2026». Тобі це не здається надто прямолінійним?",
+          "note": "<code>recordatorio, solicitud, aprobación</code>."
+        },
+        {
+          "speaker": "Javier",
+          "target": "El asunto está muy claro. En el texto, empieza con «Con respecto a nuestra propuesta del martes, adjunto encontrará el archivo adjunto actualizado».",
+          "translation": "Тема дуже чітка. У тексті почни з «Щодо нашої пропозиції від вівторка, у вкладенні Ви знайдете оновлений вкладений файл».",
+          "note": "<code>Con respecto a</code> + <code>adjunto encontrará</code> + <code>archivo adjunto</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Perfecto. Después he escrito: «Le recuerdo amablemente que necesitamos su confirmación antes del jueves y le agradecería que nos indicara cualquier cambio».",
+          "translation": "Чудово. Далі я написала: «Люб’язно нагадую Вам, що нам потрібне Ваше підтвердження до четверга, і я була б Вам вдячна, якби Ви вказали будь-які зміни».",
+          "note": "<code>Le recuerdo amablemente</code> + <code>confirmación</code> + <code>le agradecería que indicara</code>."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Suena impecable y muy diplomático. Comprueba bien el destinatario: debe ir a test@example.com, y recuerda poner en copia a logística.",
+          "translation": "Звучить бездоганно й дуже дипломатично. Добре перевір отримувача: має піти на test@example.com, і не забудь додати в копію логістику.",
+          "note": "<code>destinatario</code> + <code>poner en copia</code>."
+        },
+        {
+          "speaker": "Olena",
+          "target": "Sí, ya lo he verificado. Cierro con «Quedo a su disposición para cualquier consulta. Un cordial saludo». Cuando respondan, te reenviaré el hilo entero.",
+          "translation": "Так, я вже перевірила. Завершую фразою «Залишаюся у Вашому розпорядженні для будь-яких питань. Із повагою». Коли дадуть відповідь, перешлю тобі весь ланцюжок.",
+          "note": "<code>Quedo a su disposición</code> + <code>reenviar</code>."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Genial, Olena. Así conseguiremos la aprobación hoy mismo sin presionar de más.",
+          "translation": "Чудово, Олено. Так ми отримаємо схвалення вже сьогодні без зайвого тиску.",
+          "note": "<code>aprobación</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Сарагоса: головний логістичний перехресток Іспанії",
+        "body": "Розташована рівно між Мадридом, Барселоною, Більбао та Валенсією, <code>Zaragoza</code> приймає найбільшу логістичну платформу континентальної Європи — <code>PLAZA (Plataforma Logística de Zaragoza)</code>. Щодня тут обробляють тисячі міжнародних поставок і ділових листів!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el asunto",
+      "el archivo adjunto",
+      "adjunto encontrará",
+      "poner en copia",
+      "reenviar",
+      "la solicitud",
+      "la aprobación",
+      "el recordatorio",
+      "con respecto a",
+      "quedar a su disposición",
+      "el borrador",
+      "le agradecería que"
+    ],
+    "gaps": [
+      {
+        "prompt": "Con ___ a su solicitud de ayer, ya hemos preparado la nueva oferta. (щодо)",
+        "solution": "respecto",
+        "accepted": [
+          "respecto"
+        ],
+        "hint": "Стала формальна зв’язка <code>con ___ a</code> («щодо»).",
+        "explanation": "<code>Con respecto a</code> — класичний вступ у діловому листуванні."
+      },
+      {
+        "prompt": "___ encontrará el archivo adjunto con el presupuesto firmado. (у вкладенні)",
+        "solution": "Adjunto",
+        "accepted": [
+          "Adjunto",
+          "adjunto"
+        ],
+        "hint": "Формула «У вкладенні Ви знайдете…».",
+        "explanation": "<code>Adjunto encontrará…</code> — стандартна фраза для прикріпленого документа."
+      },
+      {
+        "prompt": "Le ___ que me confirmara la recepción del documento antes de las seis. (був би вдячний — Condicional)",
+        "solution": "agradecería",
+        "accepted": [
+          "agradecería"
+        ],
+        "hint": "<code>Condicional Simple</code> від <code>agradecer</code> (1-ша особа однини).",
+        "explanation": "<code>Le agradecería que…</code> — найувічливіший спосіб сформулювати прохання в листі."
+      },
+      {
+        "prompt": "Le ___ amablemente que seguimos pendientes de su aprobación. (нагадую — Presente)",
+        "solution": "recuerdo",
+        "accepted": [
+          "recuerdo"
+        ],
+        "hint": "<code>recordar</code> у 1-й особі однини теперішнього часу (<code>o → ue</code>).",
+        "explanation": "<code>Le recuerdo amablemente que…</code> — дипломатичний фоллоу-ап без тиску."
+      },
+      {
+        "prompt": "Quedo a su ___ para cualquier aclaración adicional. Un cordial saludo. (розпорядження)",
+        "solution": "disposición",
+        "accepted": [
+          "disposición"
+        ],
+        "hint": "Стала фінальна формула ввічливості в іспанських листах.",
+        "explanation": "<code>Quedo a su disposición</code> — «Залишаюся у Вашому розпорядженні»."
+      },
+      {
+        "prompt": "Por favor, ¿podrías ___ en copia al destinatario principal antes de reenviar el borrador? (додати — інфінітив)",
+        "solution": "poner",
+        "accepted": [
+          "poner"
+        ],
+        "hint": "Дієслівна фраза «додати в копію (CC)»: <code>___ en copia</code>.",
+        "explanation": "<code>Poner en copia (a alguien)</code> означає «додати (когось) у поле CC»."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Щодо Вашого запиту, у вкладенні Ви знайдете оновлену чернетку.",
+        "solution": "Con respecto a su solicitud, adjunto encontrará el borrador actualizado.",
+        "accepted": [
+          "Con respecto a su solicitud, adjunto encontrará el borrador actualizado.",
+          "En relación con su solicitud, adjunto encontrará el borrador actualizado."
+        ],
+        "hint": "<code>Con respecto a</code> + <code>solicitud</code> + <code>adjunto encontrará</code> + <code>borrador</code>.",
+        "explanation": "Зразковий діловий початок листа у формальному регістрі (<code>usted</code>)."
+      },
+      {
+        "prompt": "Я був би Вам вдячний, якби Ви підтвердили отримання вкладеного файлу.",
+        "solution": "Le agradecería que me confirmara la recepción del archivo adjunto.",
+        "accepted": [
+          "Le agradecería que me confirmara la recepción del archivo adjunto.",
+          "Le agradecería que confirmara la recepción del archivo adjunto."
+        ],
+        "hint": "<code>Le agradecería que confirmara</code> + <code>archivo adjunto</code>.",
+        "explanation": "Високопрофесійна формула прохання з умовним способом."
+      },
+      {
+        "prompt": "Люб’язно нагадую Вам, що нам потрібне Ваше схвалення до п’ятниці.",
+        "solution": "Le recuerdo amablemente que necesitamos su aprobación antes del viernes.",
+        "accepted": [
+          "Le recuerdo amablemente que necesitamos su aprobación antes del viernes.",
+          "Le recuerdo amablemente que necesitamos su aprobación hasta el viernes."
+        ],
+        "hint": "<code>Le recuerdo amablemente que</code> + <code>aprobación</code>.",
+        "explanation": "Ввічливий фоллоу-ап (<code>recordatorio</code>), що зберігає діловий тон."
+      },
+      {
+        "prompt": "Я додам керівника в копію і перешлю лист правильному отримувачу.",
+        "solution": "Pondré en copia al director y reenviaré el correo al destinatario correcto.",
+        "accepted": [
+          "Pondré en copia al director y reenviaré el correo al destinatario correcto.",
+          "Voy a poner en copia al director y reenviar el correo al destinatario correcto.",
+          "Pondré en copia al responsable y reenviaré el correo al destinatario correcto."
+        ],
+        "hint": "<code>poner en copia</code> + <code>reenviar</code> + <code>el destinatario correcto</code>.",
+        "explanation": "Базова лексика щоденної поштової комунікації."
+      },
+      {
+        "prompt": "Будь ласка, перевірте тему листа перед тим, як надіслати підтвердження.",
+        "solution": "Por favor, revise el asunto del correo antes de enviar la confirmación.",
+        "accepted": [
+          "Por favor, revise el asunto del correo antes de enviar la confirmación.",
+          "Por favor, revisa el asunto del correo antes de enviar la confirmación."
+        ],
+        "hint": "<code>el asunto</code> + <code>antes de enviar</code> + <code>la confirmación</code>.",
+        "explanation": "За одного підмета після <code>antes de</code> стоїть інфінітив."
+      },
+      {
+        "prompt": "Залишаюся у Вашому розпорядженні для будь-яких запитань.",
+        "solution": "Quedo a su disposición para cualquier consulta.",
+        "accepted": [
+          "Quedo a su disposición para cualquier consulta.",
+          "Quedo a su disposición para cualquier duda.",
+          "Quedo a su disposición para cualquier pregunta."
+        ],
+        "hint": "<code>Quedo a su disposición</code> + <code>para cualquier consulta</code>.",
+        "explanation": "Найпоширеніша фінальна фраза в офіційних іспанських листах."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Формули ділового листа (usted)",
+      "items": [
+        {
+          "term": "Estimado/a Sr./Sra. …:",
+          "meaning": "Шановний/-а пане/пані… (після вітання — двокрапка!)"
+        },
+        {
+          "term": "Con respecto a… / En relación con…",
+          "meaning": "Щодо… / У зв’язку з…"
+        },
+        {
+          "term": "Adjunto encontrará…",
+          "meaning": "У вкладенні Ви знайдете…"
+        },
+        {
+          "term": "Le agradecería que + -ra…",
+          "meaning": "Я був би Вам вдячний, якби…"
+        },
+        {
+          "term": "Le recuerdo amablemente que…",
+          "meaning": "Люб’язно нагадую Вам, що…"
+        },
+        {
+          "term": "Quedo a su disposición. Un cordial saludo,",
+          "meaning": "Залишаюся у Вашому розпорядженні. Із повагою,"
+        }
+      ]
+    },
+    {
+      "title": "Поштова лексика та погодження",
+      "items": [
+        {
+          "term": "el asunto · el destinatario",
+          "meaning": "тема листа · отримувач"
+        },
+        {
+          "term": "el archivo adjunto · el borrador",
+          "meaning": "вкладений файл · чернетка"
+        },
+        {
+          "term": "poner en copia · reenviar",
+          "meaning": "додати в копію (CC) · переслати"
+        },
+        {
+          "term": "la solicitud · la aprobación",
+          "meaning": "запит / заявка · схвалення"
+        },
+        {
+          "term": "el recordatorio · la confirmación",
+          "meaning": "нагадування (фоллоу-ап) · підтвердження"
+        },
+        {
+          "term": "CC / CCO / RV:",
+          "meaning": "копія / прихована копія / переслано (Fwd:)"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Який розділовий знак ПРАВИЛЬНО ставити після привітання в іспанському діловому листі?",
+      "options": [
+        "Кому: Estimada Sra. Ruiz,",
+        "Двокрапку: Estimada Sra. Ruiz:",
+        "Крапку з комою: Estimada Sra. Ruiz;",
+        "Знак оклику: Estimada Sra. Ruiz!"
+      ],
+      "answer": 1,
+      "why": "За нормами орфографії RAE в іспанській мові після звертання в листі завжди ставиться <mark>двокрапка (<code>:</code>)</mark>."
+    },
+    {
+      "prompt": "Яка фраза найкраще підходить для ввічливого фоллоу-апу клієнту, що ще не надіслав схвалення?",
+      "options": [
+        "¿Por qué no ha contestado todavía?",
+        "Tiene que enviar la aprobación ahora mismo.",
+        "Le recuerdo amablemente que seguimos pendientes de su aprobación.",
+        "Mándame el papel ya."
+      ],
+      "answer": 2,
+      "why": "<code>Le recuerdo amablemente que…</code> зберігає дипломатичний тон і чітко нагадує про <code>aprobación</code>."
+    },
+    {
+      "prompt": "Що означає дієслівний вираз «poner en copia a alguien»?",
+      "options": [
+        "Видалити адресата з ланцюжка листів.",
+        "Додати людину в поле CC (копія листа).",
+        "Роздрукувати копію контракту.",
+        "Заархівувати вкладений файл."
+      ],
+      "answer": 1,
+      "why": "<code>Poner en copia</code> — стандартний іспанський відповідник англійського <em>to CC someone</em>."
+    },
+    {
+      "prompt": "Оберіть граматично правильну формулу ввічливого запиту у формальному листі:",
+      "options": [
+        "Le agradecería que me confirmara su asistencia.",
+        "Le agradecería que me confirmar su asistencia.",
+        "Le agradezco que me confirmaría su asistencia.",
+        "Le agradeceré que me confirmarías su asistencia."
+      ],
+      "answer": 0,
+      "why": "Після <code>Le agradecería que</code> (Condicional) вживається <code>Imperfecto de Subjuntivo</code> (<code>confirmara</code>)."
+    },
+    {
+      "prompt": "Як іспанською природно сказати «У вкладенні Ви знайдете оновлену пропозицію»?",
+      "options": [
+        "Dentro del correo mira la oferta nueva.",
+        "Adjunto encontrará la propuesta actualizada.",
+        "Puesto aquí está la propuesta.",
+        "En copia está el archivo."
+      ],
+      "answer": 1,
+      "why": "<code>Adjunto encontrará…</code> — еталонна формула ділового листування для прикріпленого файлу (<code>archivo adjunto</code>)."
+    },
+    {
+      "prompt": "Що означає «el borrador» у контексті листування та документів?",
+      "options": [
+        "Фінальний підписаний контракт.",
+        "Помилковий отримувач листа.",
+        "Чернетка листа або документа.",
+        "Автоматична відповідь про відпустку."
+      ],
+      "answer": 2,
+      "why": "<code>El borrador</code> — чернетка (так само називається папка <em>Drafts / Borradores</em> у пошті)."
+    }
+  ],
+  "mission": {
+    "title": "Діловий лист-запит і фоллоу-ап партнеру в Сарагосі",
+    "prompt": "<p>Напишіть повний офіційний діловий лист (формальний регістр <code>usted</code>, 90–120 слів) партнеру в Сарагосі на адресу <code>test@example.com</code>:</p><ol><li><strong>Тема та вітання:</strong> вкажіть чіткий <code>Asunto</code> (напр. <code>Solicitud de aprobación — Envío Q3</code>) і вітання з двокрапкою (<code>Estimado/a…:</code>).</li><li><strong>Контекст і вкладення (2 речення):</strong> використайте <code>Con respecto a…</code>, <code>adjunto encontrará</code> та <code>el archivo adjunto</code> / <code>el borrador</code>.</li><li><strong>Ввічливий запит і фоллоу-ап (2–3 речення):</strong> додайте <code>Le recuerdo amablemente que…</code>, <code>Le agradecería que…</code> та <code>confirmación</code> / <code>aprobación</code>; згадайте, кого ви додали <code>en copia</code>.</li><li><strong>Прощання:</strong> завершіть формулою <code>Quedo a su disposición</code> і <code>Un cordial saludo,</code>.</li></ol>",
+    "criteria": [
+      "Дотримано формату іспанського ділового листа (чіткий Asunto, двокрапка після звертання, формальне прощання).",
+      "Коректно вжито Condicional de cortesía (Le agradecería que… / ¿Podría…?) без порушень регістру usted.",
+      "Використано щонайменше 7 слів і формул уроку (con respecto a, adjunto encontrará, archivo adjunto, aprobación, recordatorio, poner en copia, quedar a su disposición тощо).",
+      "Текст звучить дипломатично, стисло й логічно структуровано з конекторами B1."
+    ]
+  }
+}

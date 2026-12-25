@@ -1,0 +1,660 @@
+{
+  "place": "Cádiz, España",
+  "heroImage": "/images/cities/cadiz.webp",
+  "estimatedMinutes": 20,
+  "xpReward": 60,
+  "objectives": [
+    "Explain common travel aches at a Spanish pharmacy (<code>la farmacia</code>) using <code>me duele + singular</code> and <code>me duelen + plural</code>.",
+    "Ask for travel pharmacy essentials: <code>pastillas</code>, <code>crema</code>, <code>tiritas</code>, and mention allergies (<code>tengo alergia a…</code>).",
+    "Report a missing passport or wallet with survival chunks <code>No encuentro mi cartera</code> and <code>He perdido mi pasaporte</code>.",
+    "Know how to reach the police (<code>la policía / la comisaría</code>) and call Spain's free emergency number <code>112</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Travel Pharmacy (ME DUELE / DUELEN), Lost Items (NO ENCUENTRO / HE PERDIDO) & 112",
+      "notes": [
+        "To describe an ache at A1, the stem-changing verb <code>doler</code> (<code>o → ue</code>, 'to hurt') works just like <code>gustar</code>: <code>Me duele + SINGULAR</code> (<code>Me duele la cabeza</code>, <code>Me duele la garganta</code>) and <code>Me duelen + PLURAL</code> (<code>Me duelen los pies</code>). Always use the definite article <code>el/la</code> with body parts—never <code>mi</code>!",
+        "Practical pharmacy requests: <code>Necesito algo para el dolor de cabeza</code> ('I need something for a headache'), <code>Quiero tiritas y una crema para el sol</code>, and <code>Tengo alergia a…</code> ('I'm allergic to…').",
+        "If documents or your wallet go missing, two survival chunks do the job: present-tense <code>No encuentro mi pasaporte / mi cartera</code> ('I can't find my passport / wallet', <code>encontrar</code> <code>o → ue</code>) and the fixed phrase <code>He perdido mi pasaporte</code> ('I've lost my passport').",
+        "In any emergency in Spain, dial the free pan-European number <code>112</code> (ambulance, police, fire—operators speak Spanish and English) and say clearly: <code>¡Ayuda, por favor! Es una emergencia</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Survival Formula",
+            "A1 Rule",
+            "Cádiz Example (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Me duele + singular",
+              "doler (o→ue) + el/la",
+              "Me duele la cabeza y la garganta.",
+              "My head and throat hurt."
+            ],
+            [
+              "Me duelen + plural",
+              "doler (o→ue) + los/las",
+              "Me duelen mucho los pies.",
+              "My feet really hurt."
+            ],
+            [
+              "Necesito… / ¿Tiene algo para…?",
+              "at the pharmacy",
+              "Necesito pastillas, crema y tiritas.",
+              "I need pills, cream, and band-aids."
+            ],
+            [
+              "Tengo alergia a…",
+              "allergies",
+              "No tengo alergia a ningún medicamento.",
+              "I'm not allergic to any medicine."
+            ],
+            [
+              "No encuentro… / He perdido…",
+              "lost belongings",
+              "No encuentro mi cartera. He perdido mi pasaporte.",
+              "I can't find my wallet. I've lost my passport."
+            ],
+            [
+              "¡Ayuda! / Es una emergencia (112)",
+              "police / 112",
+              "Necesito ayuda: ¿dónde está la comisaría?",
+              "I need help: where is the police station?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, me duele mucho la cabeza. ¿Tiene pastillas para el dolor?",
+          "Good morning, my head really hurts. Do you have painkillers?",
+          "",
+          "/ˈbwenos ˈðias | me ˈðwele ˈmutʃo la kaˈβeθa | ˈtjene pasˈtiʎas ˈpaɾa el doˈloɾ/"
+        ],
+        [
+          "También me duele la garganta y necesito tiritas y una crema.",
+          "My throat hurts too, and I need band-aids and a cream.",
+          "",
+          "/tamˈbjen me ˈðwele la ɣaɾˈɣanta i neθeˈsito tiˈɾitas i ˈuna ˈkɾema/"
+        ],
+        [
+          "Perdone, he perdido mi pasaporte y no encuentro mi cartera en el hotel.",
+          "Excuse me, I've lost my passport and I can't find my wallet at the hotel.",
+          "",
+          "/peɾˈðone | ˈe peɾˈðiðo mi pasaˈpoɾte i ˈno eŋˈkwentɾo mi kaɾˈteɾa en el oˈtel/"
+        ],
+        [
+          "¡Ayuda, por favor! Es una emergencia, necesito llamar a la policía o al 112.",
+          "Help, please! It's an emergency, I need to call the police or 112.",
+          "",
+          "/aˈʝuða poɾ faˈβoɾ | ˈes ˈuna emeɾˈxenθja | neθeˈsito ʎaˈmaɾ a la poliˈθia o al ˈθjento ˈðoθe/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Remember: «Me duele LA cabeza» (Article, Never «mi»!)",
+        "body": "With body parts after <code>me duele / me duelen</code>, Spanish ALWAYS uses the definite article <code>el / la / los / las</code> because <code>me</code> already shows it's your body: <code>Me duele LA cabeza</code> (never <code>me duele mi cabeza</code>!)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-doctor-pharmacy.webp",
+        "caption": "At a Cádiz pharmacy: calmly describing symptoms, asking for remedies, and knowing emergency basics.",
+        "altText": "Illustration for travel pharmacy, lost items, and emergency 112 in Cádiz"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Spanish Pharmacies (Farmacia de guardia), Police Stations & Emergency 112",
+      "notes": [
+        "Spanish pharmacies are easy to spot from a block away thanks to their bright green neon cross (<code>Farmacia</code>). Every pharmacy door posts the address of the nearest 24-hour duty pharmacy—<code>Farmacia de guardia</code>.",
+        "Pharmacists in Spain are highly trained and gladly help with everyday travel issues: headaches (<code>dolor de cabeza</code>), sore throats (<code>dolor de garganta</code>), blisters (<code>tiritas</code>—Spain's word for band-aids/plasters!), sunburn (<code>crema</code>), or allergies (<code>alergia</code>).",
+        "If you lose your passport (<code>el pasaporte</code>) or wallet (<code>la cartera</code>), visit the nearest police station—<code>la comisaría de policía</code>—to file a report (<code>la denuncia</code>) for your embassy and travel insurance.",
+        "Spain's <code>112</code> emergency line works 24/7 from any mobile phone (even without credit or a SIM card!), is free, and connects you to ambulance, police, and fire services."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Urgent Situation",
+            "A1 Survival Phrase (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Ache at the pharmacy",
+              "Me duele la cabeza. ¿Tiene pastillas?",
+              "I have a headache. Do you have tablets?"
+            ],
+            [
+              "Minor scrape / sunburn",
+              "Necesito tiritas y una crema, por favor.",
+              "I need band-aids and a cream, please."
+            ],
+            [
+              "Mentioning an allergy",
+              "Tengo alergia a la aspirina.",
+              "I'm allergic to aspirin."
+            ],
+            [
+              "Lost passport",
+              "He perdido mi pasaporte. ¿Dónde está la comisaría?",
+              "I've lost my passport. Where is the police station?"
+            ],
+            [
+              "Calling 112",
+              "¡Ayuda, por favor! Es una emergencia.",
+              "Help, please! It's an emergency."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Dónde está la farmacia más cercana? Me duele la garganta.",
+          "Where is the nearest pharmacy? My throat hurts.",
+          "",
+          "/ˈdonde esˈta la faɾˈmaθja ˈmas θeɾˈkana | me ˈðwele la ɣaɾˈɣanta/"
+        ],
+        [
+          "No encuentro mi cartera, pero tengo una foto de mi pasaporte en el móvil.",
+          "I can't find my wallet, but I have a photo of my passport on my phone.",
+          "",
+          "/ˈno eŋˈkwentɾo mi kaɾˈteɾa | ˈpeɾo ˈteŋɡo ˈuna ˈfoto ðe mi pasaˈpoɾte en el ˈmoβil/"
+        ],
+        [
+          "En España, el número de emergencia para la policía y la ambulancia es el 112.",
+          "In Spain, the emergency number for police and ambulance is 112.",
+          "",
+          "/en esˈpaɲa el ˈnumeɾo ðe emeɾˈxenθja ˈpaɾa la poliˈθia i la ambuˈlanθja ˈes el ˈθjento ˈðoθe/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Smart Traveler Habit",
+        "body": "Keep a photo of your <code>pasaporte</code> ID page and your travel insurance number saved on your phone—at a <code>comisaría</code> or <code>farmacia</code> it saves precious time!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 15 Lifesaver Words for Pharmacies, Lost Items & 112",
+      "notes": [
+        "Your final travel safety toolkit: hopefully you'll never need it, yet knowing these 15 words gives you total peace of mind anywhere in Spain.",
+        "Notice the Spain <code>/θ/</code> sound in <code>farmacia</code>, <code>cabeza</code>, <code>policía</code>, and <code>emergencia</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la farmacia",
+              "pharmacy",
+              "noun (f.)",
+              "/la faɾˈmaθja/",
+              "Hay una farmacia en esta plaza."
+            ],
+            [
+              "doler",
+              "to hurt (o→ue: duele/n)",
+              "verb (-er)",
+              "/doˈleɾ/",
+              "Me duele la cabeza hoy."
+            ],
+            [
+              "la cabeza",
+              "head",
+              "noun (f.)",
+              "/la kaˈβeθa/",
+              "Tengo dolor de cabeza."
+            ],
+            [
+              "la garganta",
+              "throat",
+              "noun (f.)",
+              "/la ɣaɾˈɣanta/",
+              "Me duele un poco la garganta."
+            ],
+            [
+              "las pastillas",
+              "pills / tablets",
+              "noun (f. pl.)",
+              "/las pasˈtiʎas/",
+              "Necesito pastillas para el dolor."
+            ],
+            [
+              "la crema",
+              "cream / ointment",
+              "noun (f.)",
+              "/la ˈkɾema/",
+              "¿Tiene una crema para el sol?"
+            ],
+            [
+              "las tiritas",
+              "band-aids / plasters (Spain)",
+              "noun (f. pl.)",
+              "/las tiˈɾitas/",
+              "Quiero una caja de tiritas."
+            ],
+            [
+              "la alergia",
+              "allergy",
+              "noun (f.)",
+              "/la aˈleɾxja/",
+              "No tengo alergia a nada."
+            ],
+            [
+              "el pasaporte",
+              "passport",
+              "noun (m.)",
+              "/el pasaˈpoɾte/",
+              "He perdido mi pasaporte."
+            ],
+            [
+              "la cartera",
+              "wallet",
+              "noun (f.)",
+              "/la kaɾˈteɾa/",
+              "No encuentro mi cartera."
+            ],
+            [
+              "encontrar",
+              "to find (o→ue)",
+              "verb (-ar)",
+              "/eŋkonˈtɾaɾ/",
+              "No encuentro mis llaves."
+            ],
+            [
+              "la comisaría",
+              "police station",
+              "noun (f.)",
+              "/la komisaˈɾia/",
+              "¿Dónde está la comisaría?"
+            ],
+            [
+              "la policía",
+              "police",
+              "noun (f.)",
+              "/la poliˈθia/",
+              "Necesito hablar con la policía."
+            ],
+            [
+              "ayuda",
+              "help",
+              "noun (f.)",
+              "/aˈʝuða/",
+              "¡Ayuda, por favor!"
+            ],
+            [
+              "la emergencia",
+              "emergency",
+              "noun (f.)",
+              "/la emeɾˈxenθja/",
+              "El 112 es el número de emergencia."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«Las tiritas» — Pure Spain Spanish!",
+        "body": "In Spain, adhesive bandages/band-aids are called <code>las tiritas</code> (singular: <code>una tirita</code>). After long days walking on historic cobblestones in Cádiz or Granada, this word is a true lifesaver!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: At a Cádiz Pharmacy — Headache Relief, Missing Wallet & Finding the Police Station",
+      "notes": [
+        "After a sunny afternoon walk in Cádiz, Dmytro develops a headache and sore throat—and suddenly notices his wallet is missing. A kind pharmacist helps with both."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Dmytro",
+          "target": "Buenas tardes. Perdone, necesito ayuda. Me duele mucho la cabeza y también me duele la garganta.",
+          "translation": "Good afternoon. Excuse me, I need help. My head hurts a lot and my throat hurts too.",
+          "note": "<code>necesito ayuda</code> + <code>me duele la cabeza / la garganta</code>."
+        },
+        {
+          "speaker": "Farmacéutica",
+          "target": "Buenas tardes, tranquilo. ¿Tiene fiebre o alguna alergia a medicamentos?",
+          "translation": "Good afternoon, don't worry. Do you have a fever or any allergy to medications?",
+          "note": "<code>alergia</code> — standard pharmacist check."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "No tengo fiebre ni alergia. ¿Tiene unas pastillas para el dolor de cabeza?",
+          "translation": "I don't have a fever or any allergies. Do you have some tablets for a headache?",
+          "note": "<code>pastillas</code> = pills/tablets."
+        },
+        {
+          "speaker": "Farmacéutica",
+          "target": "Sí, aquí tiene estas pastillas muy suaves. Tome una cada ocho horas con agua.",
+          "translation": "Yes, here are these gentle tablets. Take one every eight hours with water.",
+          "note": "Clear dosage guidance."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Gracias. También necesito tiritas para los pies y una crema para el sol, por favor.",
+          "translation": "Thank you. I also need band-aids for my feet and an after-sun cream, please.",
+          "note": "<code>tiritas</code> + <code>crema</code>."
+        },
+        {
+          "speaker": "Farmacéutica",
+          "target": "Claro, aquí tiene la crema y las tiritas. ¿Todo bien?",
+          "translation": "Of course, here are the cream and the band-aids. Everything okay?",
+          "note": "Caring service at a Spanish <code>farmacia</code>."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Ay, un momento… ¡No encuentro mi cartera! Creo que he perdido mi cartera en la playa, pero por suerte tengo mi pasaporte en el hotel.",
+          "translation": "Oh, wait a second… I can't find my wallet! I think I lost my wallet at the beach, though luckily my passport is at the hotel.",
+          "note": "<code>No encuentro mi cartera</code> + <code>he perdido</code> + <code>pasaporte</code>."
+        },
+        {
+          "speaker": "Farmacéutica",
+          "target": "No se preocupe, puede pagar después con el móvil. La comisaría de policía está muy cerca, en la plaza de al lado. Y recuerde: si hay una emergencia, siempre puede llamar al 112.",
+          "translation": "Don't worry, you can pay later with your phone. The police station is very close, on the square next door. And remember: if there is an emergency, you can always call 112.",
+          "note": "<code>comisaría de policía</code> + <code>emergencia</code> + <code>112</code>."
+        },
+        {
+          "speaker": "Dmytro",
+          "target": "Muchísimas gracias por su ayuda, de verdad.",
+          "translation": "Thank you so very much for your help, truly.",
+          "note": "Heartfelt thank-you to wrap up the journey."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Cádiz: 3,000 Years of History, Atlantic Breeze & Andalusian Warmth",
+        "body": "Congratulations on completing <code>Spanish for Travel & Survival A1</code> in sunny Cádiz—one of Western Europe's oldest cities on the Atlantic coast! Locals (<code>gaditanos</code>) are famous for their warmth and humor: even in a travel hiccup at a <code>farmacia</code> or <code>comisaría</code>, people will gladly help you with a smile. ¡Buen viaje por España!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la farmacia",
+      "doler",
+      "la cabeza",
+      "la garganta",
+      "las pastillas",
+      "la crema",
+      "las tiritas",
+      "la alergia",
+      "el pasaporte",
+      "la cartera",
+      "encontrar",
+      "la comisaría"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdone, me ___ mucho la cabeza. (doler, singular, o→ue)",
+        "solution": "duele",
+        "accepted": [
+          "duele"
+        ],
+        "hint": "<code>la cabeza</code> is singular, so use <code>duele</code>.",
+        "explanation": "Use <code>me duele</code> with a singular body part."
+      },
+      {
+        "prompt": "Después de caminar mucho, me ___ los pies. (doler, plural, o→ue)",
+        "solution": "duelen",
+        "accepted": [
+          "duelen"
+        ],
+        "hint": "<code>los pies</code> is plural, so use <code>duelen</code>.",
+        "explanation": "With plural body parts, <code>doler</code> takes <code>duelen</code>."
+      },
+      {
+        "prompt": "En la farmacia necesito ___ para el dolor de garganta. (pills/tablets)",
+        "solution": "pastillas",
+        "accepted": [
+          "pastillas"
+        ],
+        "hint": "'Pills / tablets' in Spanish is <code>las pastillas</code>.",
+        "explanation": "<code>pastillas para el dolor</code> = tablets for pain."
+      },
+      {
+        "prompt": "No ___ mi cartera en la mochila. (encontrar, yo form, o→ue)",
+        "solution": "encuentro",
+        "accepted": [
+          "encuentro"
+        ],
+        "hint": "<code>encontrar</code> changes <code>o → ue</code>: <code>yo encuentro</code>.",
+        "explanation": "<code>No encuentro mi cartera</code> means 'I can't find my wallet'."
+      },
+      {
+        "prompt": "He perdido mi ___. ¿Dónde está la comisaría de policía? (passport)",
+        "solution": "pasaporte",
+        "accepted": [
+          "pasaporte"
+        ],
+        "hint": "'Passport' = <code>el pasaporte</code>.",
+        "explanation": "Key survival sentence for a lost document: <code>He perdido mi pasaporte</code>."
+      },
+      {
+        "prompt": "¡___, por favor! Es una emergencia, llame al 112. (Help)",
+        "solution": "Ayuda",
+        "accepted": [
+          "Ayuda"
+        ],
+        "hint": "'Help!' = <code>¡Ayuda!</code>",
+        "explanation": "<code>¡Ayuda, por favor!</code> + <code>Es una emergencia</code> are the core phrases for 112."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "My head hurts.",
+        "solution": "Me duele la cabeza.",
+        "accepted": [
+          "Me duele la cabeza."
+        ],
+        "hint": "<code>Me duele</code> + <code>la cabeza</code> (use <code>la</code>, not <code>mi</code>!).",
+        "explanation": "Body parts after <code>me duele</code> always take the definite article."
+      },
+      {
+        "prompt": "My throat hurts.",
+        "solution": "Me duele la garganta.",
+        "accepted": [
+          "Me duele la garganta."
+        ],
+        "hint": "<code>Me duele</code> + <code>la garganta</code>.",
+        "explanation": "<code>la garganta</code> means 'throat'."
+      },
+      {
+        "prompt": "I need band-aids and a cream.",
+        "solution": "Necesito tiritas y una crema.",
+        "accepted": [
+          "Necesito tiritas y una crema.",
+          "Necesito tiritas y crema.",
+          "Necesito unas tiritas y una crema."
+        ],
+        "hint": "<code>Necesito tiritas</code> + <code>y una crema</code>.",
+        "explanation": "<code>las tiritas</code> is Spain's word for band-aids/plasters."
+      },
+      {
+        "prompt": "I can't find my wallet.",
+        "solution": "No encuentro mi cartera.",
+        "accepted": [
+          "No encuentro mi cartera."
+        ],
+        "hint": "<code>No encuentro</code> (o→ue) + <code>mi cartera</code>.",
+        "explanation": "Clear present-tense A1 survival phrase."
+      },
+      {
+        "prompt": "I have lost my passport.",
+        "solution": "He perdido mi pasaporte.",
+        "accepted": [
+          "He perdido mi pasaporte.",
+          "He perdido el pasaporte."
+        ],
+        "hint": "Fixed survival chunk: <code>He perdido</code> + <code>mi pasaporte</code>.",
+        "explanation": "The clearest way to report a lost passport at a Spanish police station."
+      },
+      {
+        "prompt": "Where is the police station?",
+        "solution": "¿Dónde está la comisaría de policía?",
+        "accepted": [
+          "¿Dónde está la comisaría de policía?",
+          "¿Dónde está la comisaría?"
+        ],
+        "hint": "<code>¿Dónde está</code> + <code>la comisaría de policía?</code>",
+        "explanation": "<code>la comisaría</code> = police station."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Pharmacy & Symptoms (A1)",
+      "items": [
+        {
+          "term": "Me duele la cabeza / la garganta",
+          "meaning": "My head / throat hurts"
+        },
+        {
+          "term": "Me duelen los pies",
+          "meaning": "My feet hurt"
+        },
+        {
+          "term": "la farmacia (de guardia)",
+          "meaning": "pharmacy (24-hour duty)"
+        },
+        {
+          "term": "las pastillas · la crema · las tiritas",
+          "meaning": "pills · cream · band-aids"
+        },
+        {
+          "term": "Tengo alergia a…",
+          "meaning": "I am allergic to…"
+        },
+        {
+          "term": "¿Tiene algo para el dolor?",
+          "meaning": "Do you have something for pain?"
+        }
+      ]
+    },
+    {
+      "title": "Lost Items, Police & 112",
+      "items": [
+        {
+          "term": "No encuentro mi cartera",
+          "meaning": "I can't find my wallet"
+        },
+        {
+          "term": "He perdido mi pasaporte",
+          "meaning": "I've lost my passport"
+        },
+        {
+          "term": "la comisaría de policía",
+          "meaning": "police station"
+        },
+        {
+          "term": "¡Ayuda, por favor!",
+          "meaning": "Help, please!"
+        },
+        {
+          "term": "Es una emergencia",
+          "meaning": "It's an emergency"
+        },
+        {
+          "term": "el 112",
+          "meaning": "Spain's unified emergency number"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the grammatically correct sentence for 'My head hurts':",
+      "options": [
+        "Me duele mi cabeza.",
+        "Me duelen la cabeza.",
+        "Me duele la cabeza.",
+        "Yo duele la cabeza."
+      ],
+      "answer": 2,
+      "why": "Body parts after <code>me duele</code> always take the definite article (<code>la cabeza</code>, singular)."
+    },
+    {
+      "prompt": "Fill in the blank: «Después de caminar todo el día, me ___ los pies.»",
+      "options": [
+        "duele",
+        "duelen",
+        "dole",
+        "dolor"
+      ],
+      "answer": 1,
+      "why": "Plural <code>los pies</code> requires the plural verb form <code>duelen</code>."
+    },
+    {
+      "prompt": "What does «las tiritas» mean at a Spanish pharmacy?",
+      "options": [
+        "Band-aids / plasters",
+        "Allergy tablets",
+        "Sunscreen",
+        "Throat drops"
+      ],
+      "answer": 0,
+      "why": "<code>las tiritas</code> is the standard Spain word for adhesive bandages/band-aids."
+    },
+    {
+      "prompt": "How do you say 'I can't find my wallet' in the present tense (encontrar, o→ue)?",
+      "options": [
+        "No encontro mi cartera.",
+        "No encuentras mi cartera.",
+        "No encuentro mi cartera.",
+        "No encontra mi cartera."
+      ],
+      "answer": 2,
+      "why": "<code>encontrar</code> changes <code>o → ue</code> in first-person singular: <code>No encuentro</code>."
+    },
+    {
+      "prompt": "Where should you go in Spain if you lose your passport (He perdido mi pasaporte)?",
+      "options": [
+        "a la taquilla",
+        "al mirador",
+        "a la playa",
+        "a la comisaría de policía"
+      ],
+      "answer": 3,
+      "why": "Report a lost passport or wallet at the police station—<code>la comisaría de policía</code>."
+    },
+    {
+      "prompt": "What is the unified free emergency phone number across Spain?",
+      "options": [
+        "112",
+        "999",
+        "101",
+        "800"
+      ],
+      "answer": 0,
+      "why": "<code>112</code> is the free 24/7 emergency number (ambulance, police, fire) across Spain and the EU."
+    }
+  ],
+  "mission": {
+    "title": "Final Mission in Cádiz: Pharmacy & Emergency Readiness",
+    "prompt": "<p>Write two short survival dialogues in Cádiz (6–8 lines total):</p><ol><li><strong>At the pharmacy (<code>la farmacia</code>):</strong> describe an ache with <code>Me duele… / Me duelen…</code> (using <code>el/la/los</code>!), mention <code>alergia</code>, and ask for <code>pastillas</code>, <code>crema</code>, or <code>tiritas</code>.</li><li><strong>Lost item / urgent help:</strong> explain that you can't find your wallet or lost your passport (<code>No encuentro mi cartera / He perdido mi pasaporte</code>), ask for <code>la comisaría de policía</code>, and mention <code>112</code> (<code>¡Ayuda! Es una emergencia</code>).</li></ol>",
+    "criteria": [
+      "Uses 'me duele' (singular) and/or 'me duelen' (plural) with the definite article before body parts.",
+      "Includes travel pharmacy vocabulary (farmacia, cabeza, garganta, pastillas, crema, tiritas, alergia).",
+      "Applies 'No encuentro…' (o→ue) and/or 'He perdido…' with 'pasaporte / cartera'.",
+      "Includes 'la comisaría / la policía', 'ayuda', and Spain's emergency number 112."
+    ]
+  }
+}
