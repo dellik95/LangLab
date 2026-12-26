@@ -1,11 +1,8 @@
 import { Component, computed, DestroyRef, effect, inject, signal, untracked } from '@angular/core';
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
-import { map } from 'rxjs';
-import { applyResult, submission } from './practice-attempt';
-import { practiceShortcut } from './practice-shortcut';
-import { normalizeHttpError } from '../../core/api/api-error.model';
 import { ActivatedRoute, Router } from '@angular/router';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, map } from 'rxjs';
+import { normalizeHttpError } from '../../core/api/api-error.model';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { PracticeApiService } from '../../core/practice/practice-api.service';
 import {
@@ -15,16 +12,21 @@ import {
 } from '../../core/practice/practice.models';
 import { StudentProgressStore } from '../../core/progress/student-progress.store';
 import { SessionStore } from '../../core/session/session.store';
-import { CharPaletteInput } from '../../shared/ui/char-palette-input/char-palette-input';
 import { UiAlert, UiBadge, UiButton, UiCard, UiHint, UiLink, UiStateBox } from '../../shared/ui';
+import { CharPaletteInput } from '../../shared/ui/char-palette-input/char-palette-input';
 import { UiSpeakButton } from '../../shared/ui/speak-button/ui-speak-button';
 import { PracticeExerciseSetSidebar } from './components/practice-exercise-set-sidebar';
 import { PracticeFeedbackBanner } from './components/practice-feedback-banner';
-import { PracticeDictationRenderer } from './renderers/practice-dictation-renderer';
+import { applyResult, submission } from './practice-attempt';
 import {
-  OpenAiAnswerDraft,
-  PracticeOpenAiRenderer,
-} from './renderers/practice-open-ai-renderer';
+  hasSubmittableAnswer,
+  parseSavedOpenAiDraft,
+  readPracticePayload,
+  resolveSpeakablePromptText,
+} from './practice-payload';
+import { practiceShortcut } from './practice-shortcut';
+import { PracticeDictationRenderer } from './renderers/practice-dictation-renderer';
+import { OpenAiAnswerDraft, PracticeOpenAiRenderer } from './renderers/practice-open-ai-renderer';
 
 @Component({
   selector: 'll-practice-session-page',
@@ -55,11 +57,12 @@ export class PracticeSessionPage {
   private readonly practiceApi = inject(PracticeApiService);
   private readonly progressStore = inject(StudentProgressStore);
   private readonly sessionStore = inject(SessionStore);
-
   private readonly destroy = inject(DestroyRef);
-  private readonly sessionId = toSignal(this.route.paramMap.pipe(map(params => params.get('id'))), {
-    initialValue: this.route.snapshot.paramMap.get('id'),
-  });
+
+  private readonly sessionId = toSignal(
+    this.route.paramMap.pipe(map((params) => params.get('id'))),
+    { initialValue: this.route.snapshot.paramMap.get('id') },
+  );
   private readonly source = rxResource({
     params: () => {
       const id = this.sessionId();
@@ -67,13 +70,13 @@ export class PracticeSessionPage {
     },
     stream: ({ params }) => this.practiceApi.getSession(params.id),
   });
+
   protected readonly loading = this.source.isLoading;
   protected readonly uncertain = signal<ReturnType<typeof submission> | null>(null);
   protected readonly submitting = signal(false);
   protected readonly completing = signal(false);
   protected readonly errorMessage = signal<string | null>(null);
   protected readonly focusMode = signal(false);
-
   protected readonly session = signal<ExerciseSessionDto | null>(null);
   protected readonly currentIndex = signal(0);
 
@@ -99,15 +102,6 @@ export class PracticeSessionPage {
 
   protected readonly hintRevealed = signal(false);
   protected readonly currentFeedback = signal<GradeResultDto | null>(null);
-  protected readonly phase = computed(() => {
-    if (this.loading()) return 'loading';
-    if (this.completing() || this.session()?.status === 'Completed') return 'finishing';
-    if (this.submitting()) return 'waiting';
-    if (this.uncertain()) return 'unconfirmed';
-    if (this.currentFeedback()?.gradeStatus === 'ProviderUnavailable') return 'unavailable';
-    if (this.currentItem()?.isAnswered) return 'feedback';
-    return this.canSubmit() ? 'answer' : 'ready';
-  });
 
   protected readonly currentItem = computed<ExerciseSessionItemDto | null>(() => {
     const s = this.session();
@@ -115,6 +109,21 @@ export class PracticeSessionPage {
     const idx = Math.max(0, Math.min(this.currentIndex(), s.items.length - 1));
     return s.items[idx];
   });
+
+  private readonly payload = computed(() => readPracticePayload(this.currentItem()));
+
+  protected readonly promptOptions = computed(() => this.payload().options);
+  protected readonly fillSentence = computed(() => this.payload().fillSentence);
+  protected readonly trueFalseStatement = computed(() => this.payload().trueFalseStatement);
+  protected readonly translationSource = computed(() => this.payload().translationSource);
+  protected readonly matchingLeftItems = computed(() => this.payload().matchingLeftItems);
+  protected readonly matchingRightItems = computed(() => this.payload().matchingRightItems);
+  protected readonly conjugationVerb = computed(() => this.payload().conjugationVerb);
+  protected readonly conjugationTense = computed(() => this.payload().conjugationTense);
+  protected readonly conjugationPronouns = computed(() => this.payload().conjugationPronouns);
+  protected readonly readingPassage = computed(() => this.payload().readingPassage);
+  protected readonly readingQuestions = computed(() => this.payload().readingQuestions);
+  protected readonly incorrectSentence = computed(() => this.payload().incorrectSentence);
 
   protected readonly progressPercent = computed(() => {
     const s = this.session();
@@ -127,82 +136,6 @@ export class PracticeSessionPage {
     return Boolean(s && s.answeredItems >= s.totalItems);
   });
 
-  protected readonly promptOptions = computed<readonly string[]>(() => {
-    const payload = this.currentItem()?.prompt.payload;
-    const opts = payload?.['options'];
-    return Array.isArray(opts) ? opts.map(String) : [];
-  });
-
-  protected readonly fillSentence = computed<string>(() => {
-    const payload = this.currentItem()?.prompt.payload;
-    return typeof payload?.['sentence'] === 'string' ? payload['sentence'] : '';
-  });
-
-  protected readonly trueFalseStatement = computed<string>(() => {
-    const payload = this.currentItem()?.prompt.payload;
-    return typeof payload?.['statement'] === 'string' ? payload['statement'] : '';
-  });
-
-  protected readonly translationSource = computed<string>(() => {
-    const payload = this.currentItem()?.prompt.payload;
-    return typeof payload?.['sourceText'] === 'string' ? payload['sourceText'] : '';
-  });
-
-  protected readonly matchingLeftItems = computed<readonly string[]>(() => {
-    const payload = this.currentItem()?.prompt.payload;
-    const items = payload?.['leftItems'];
-    return Array.isArray(items) ? items.map(String) : [];
-  });
-
-  protected readonly matchingRightItems = computed<readonly string[]>(() => {
-    const payload = this.currentItem()?.prompt.payload;
-    const items = payload?.['rightItems'];
-    return Array.isArray(items) ? items.map(String) : [];
-  });
-
-  protected readonly conjugationVerb = computed<string>(() => {
-    const payload = this.currentItem()?.prompt.payload;
-    return typeof payload?.['verb'] === 'string' ? payload['verb'] : '';
-  });
-
-  protected readonly conjugationTense = computed<string>(() => {
-    const payload = this.currentItem()?.prompt.payload;
-    return typeof payload?.['tense'] === 'string' ? payload['tense'] : '';
-  });
-
-  protected readonly conjugationPronouns = computed<readonly string[]>(() => {
-    const payload = this.currentItem()?.prompt.payload;
-    const items = payload?.['pronouns'];
-    return Array.isArray(items) ? items.map(String) : [];
-  });
-
-  protected readonly readingPassage = computed<string>(() => {
-    const payload = this.currentItem()?.prompt.payload;
-    return typeof payload?.['passage'] === 'string' ? payload['passage'] : '';
-  });
-
-  protected readonly readingQuestions = computed<
-    readonly { readonly question: string; readonly options: readonly string[] }[]
-  >(() => {
-    const payload = this.currentItem()?.prompt.payload;
-    const qs = payload?.['questions'];
-    if (!Array.isArray(qs)) return [];
-    return qs.map((q) => {
-      const obj = q as Record<string, unknown>;
-      return {
-        question: String(obj['question'] ?? ''),
-        options: Array.isArray(obj['options']) ? obj['options'].map(String) : [],
-      };
-    });
-  });
-
-  protected readonly incorrectSentence = computed<string>(() => {
-    const payload = this.currentItem()?.prompt.payload;
-    return typeof payload?.['incorrectSentence'] === 'string'
-      ? payload['incorrectSentence']
-      : '';
-  });
-
   protected readonly canSubmit = computed(() => {
     const item = this.currentItem();
     const fb = this.currentFeedback();
@@ -210,56 +143,36 @@ export class PracticeSessionPage {
     if (!item || item.isAnswered || blockedByFeedback || this.submitting() || this.completing()) {
       return false;
     }
-
-    switch (item.prompt.type) {
-      case 'MultipleChoice':
-        return this.selectedChoiceIndex() !== null;
-      case 'TrueFalse':
-        return this.selectedBool() !== null;
-      case 'FillInBlank':
-        return this.fillAnswers().some((a) => a.trim().length > 0);
-      case 'Translation':
-        return this.translationText().trim().length > 0;
-      case 'WordOrder':
-        return this.orderedTokens().length > 0;
-      case 'Matching':
-        return Object.keys(this.matchedPairs()).length === this.matchingLeftItems().length;
-      case 'Conjugation':
-        return this.conjugationAnswers().some((a) => a.trim().length > 0);
-      case 'Dictation':
-        return this.dictationText().trim().length > 0;
-      case 'ReadingComprehension':
-        return (
-          this.readingQuestions().length > 0 &&
-          this.readingAnswers().every((idx) => idx >= 0)
-        );
-      case 'ErrorCorrection':
-        return this.errorCorrectionText().trim().length > 0;
-      case 'FreeWriting':
-      case 'RoleplayPrompt':
-        return this.openAiDraft().text.trim().length >= 3;
-      case 'SpokenResponse':
-        return (
-          Boolean(this.openAiDraft().audioBase64) ||
-          this.openAiDraft().text.trim().length > 0
-        );
-      default:
-        return false;
-    }
+    return hasSubmittableAnswer(item.prompt.type, {
+      selectedChoiceIndex: this.selectedChoiceIndex(),
+      selectedBool: this.selectedBool(),
+      fillAnswers: this.fillAnswers(),
+      translationText: this.translationText(),
+      orderedTokens: this.orderedTokens(),
+      matchedPairs: this.matchedPairs(),
+      matchingLeftCount: this.matchingLeftItems().length,
+      conjugationAnswers: this.conjugationAnswers(),
+      dictationText: this.dictationText(),
+      readingQuestionsCount: this.readingQuestions().length,
+      readingAnswers: this.readingAnswers(),
+      errorCorrectionText: this.errorCorrectionText(),
+      openAiDraft: this.openAiDraft(),
+    });
   });
 
-  protected readonly speakableSpanishText = computed<string | null>(() => {
-    const item = this.currentItem();
-    if (!item) return null;
-    switch (item.prompt.type) {
-      case 'FillInBlank':
-        return this.fillSentence().replace(/___/g, '...');
-      case 'Translation':
-        return item.prompt.direction === 'TargetToInstruction' ? this.translationSource() : null;
-      default:
-        return null;
-    }
+  protected readonly phase = computed(() => {
+    if (this.loading()) return 'loading';
+    if (this.completing() || this.session()?.status === 'Completed') return 'finishing';
+    if (this.submitting()) return 'waiting';
+    if (this.uncertain()) return 'unconfirmed';
+    if (this.currentFeedback()?.gradeStatus === 'ProviderUnavailable') return 'unavailable';
+    if (this.currentItem()?.isAnswered) return 'feedback';
+    return this.canSubmit() ? 'answer' : 'ready';
   });
+
+  protected readonly speakableSpanishText = computed(() =>
+    resolveSpeakablePromptText(this.currentItem(), this.payload()),
+  );
 
   constructor() {
     effect(() => {
@@ -274,75 +187,58 @@ export class PracticeSessionPage {
         this.errorMessage.set(failed ? 'common.errorGeneric' : null);
         if (!this.sessionId()) void this.router.navigate(['/app/practice']);
         else if (session?.status === 'Completed') {
-          void this.router.navigate(['/app/practice/results', session.sessionId], { replaceUrl: true });
+          void this.router.navigate(['/app/practice/results', session.sessionId], {
+            replaceUrl: true,
+          });
         } else if (session) this.selectItemIndex(session.currentItemIndex);
       });
     });
   }
 
   private current(session: ExerciseSessionDto, item?: ExerciseSessionItemDto) {
-    return !this.destroy.destroyed && this.session() === session && this.sessionId() === session.sessionId &&
-      this.source.hasValue() && (!item || this.currentItem() === item);
+    return (
+      !this.destroy.destroyed &&
+      this.session() === session &&
+      this.sessionId() === session.sessionId &&
+      this.source.hasValue() &&
+      (!item || this.currentItem() === item)
+    );
   }
 
   protected selectItemIndex(index: number): void {
     const s = this.session();
-    if (!s || this.submitting() || this.completing() || this.uncertain() || index < 0 || index >= s.items.length) {
+    if (
+      !s ||
+      this.submitting() ||
+      this.completing() ||
+      this.uncertain() ||
+      index < 0 ||
+      index >= s.items.length
+    ) {
       return;
     }
 
     this.currentIndex.set(index);
     const item = s.items[index];
+    const parsed = readPracticePayload(item);
+
     this.hintRevealed.set(item.usedHint);
     this.currentFeedback.set(item.lastFeedback);
     this.errorMessage.set(null);
 
-    // Reset interactive inputs for this exercise type
     this.selectedChoiceIndex.set(null);
     this.selectedBool.set(null);
     this.translationText.set('');
     this.selectedLeftItem.set(null);
     this.matchedPairs.set({});
-
-    const blankCount = Number(item.prompt.payload['blankCount'] ?? 1);
-    this.fillAnswers.set(Array.from({ length: Math.max(1, blankCount) }, () => ''));
-
-    const tokens = Array.isArray(item.prompt.payload['tokens'])
-      ? (item.prompt.payload['tokens'] as unknown[]).map(String)
-      : [];
+    this.fillAnswers.set(Array.from({ length: parsed.blankCount }, () => ''));
     this.orderedTokens.set([]);
-    this.remainingTokens.set([...tokens]);
-
-    const pronouns = Array.isArray(item.prompt.payload['pronouns'])
-      ? (item.prompt.payload['pronouns'] as unknown[]).map(String)
-      : [];
-    this.conjugationAnswers.set(Array.from({ length: pronouns.length }, () => ''));
+    this.remainingTokens.set([...parsed.tokens]);
+    this.conjugationAnswers.set(Array.from({ length: parsed.conjugationPronouns.length }, () => ''));
     this.dictationText.set('');
-    const readQs = Array.isArray(item.prompt.payload['questions'])
-      ? item.prompt.payload['questions'].length
-      : 0;
-    this.readingAnswers.set(Array.from({ length: readQs }, () => -1));
+    this.readingAnswers.set(Array.from({ length: parsed.readingQuestions.length }, () => -1));
     this.errorCorrectionText.set('');
-
-    // Restore saved draft if previous AI grading attempt failed (#121)
-    let restoredText = '';
-    let restoredConsent = false;
-    if (item.draftAnswerJson) {
-      try {
-        const parsed = JSON.parse(item.draftAnswerJson) as Record<string, unknown>;
-        if (typeof parsed['text'] === 'string') restoredText = parsed['text'];
-        if (typeof parsed['transcript'] === 'string' && !restoredText) restoredText = parsed['transcript'];
-        if (typeof parsed['consentGranted'] === 'boolean') restoredConsent = parsed['consentGranted'];
-      } catch {
-        // Ignore malformed draft
-      }
-    }
-    this.openAiDraft.set({
-      text: restoredText,
-      audioBase64: null,
-      audioContentType: null,
-      consentGranted: restoredConsent,
-    });
+    this.openAiDraft.set(parseSavedOpenAiDraft(item.draftAnswerJson));
   }
 
   protected onConjugationChange(index: number, value: string): void {
@@ -363,10 +259,16 @@ export class PracticeSessionPage {
     this.errorMessage.set(null);
     try {
       const result = await firstValueFrom(
-        this.practiceApi.skipItem(session.sessionId, item.sessionItemId, 'provider_unavailable_or_skipped'),
+        this.practiceApi.skipItem(
+          session.sessionId,
+          item.sessionItemId,
+          'provider_unavailable_or_skipped',
+        ),
       );
       if (!this.current(session, item)) return;
-      if (result.sessionItemId !== item.sessionItemId || result.sessionId !== session.sessionId) throw new Error('Unexpected skip');
+      if (result.sessionItemId !== item.sessionItemId || result.sessionId !== session.sessionId) {
+        throw new Error('Unexpected skip');
+      }
       this.submitting.set(false);
       this.session.set(applyResult(session, result));
       this.currentFeedback.set(null);
@@ -417,12 +319,8 @@ export class PracticeSessionPage {
 
   protected clearWordOrder(): void {
     if (this.currentFeedback()) return;
-    const item = this.currentItem();
-    const tokens = Array.isArray(item?.prompt.payload['tokens'])
-      ? (item!.prompt.payload['tokens'] as unknown[]).map(String)
-      : [];
     this.orderedTokens.set([]);
-    this.remainingTokens.set([...tokens]);
+    this.remainingTokens.set([...this.payload().tokens]);
   }
 
   protected selectLeft(left: string): void {
@@ -437,11 +335,8 @@ export class PracticeSessionPage {
 
     this.matchedPairs.update((pairs) => {
       const next = { ...pairs };
-      // Ensure 1-to-1 pairing by removing any previous owner of `right`
       for (const [k, v] of Object.entries(next)) {
-        if (v === right) {
-          delete next[k];
-        }
+        if (v === right) delete next[k];
       }
       next[left] = right;
       return next;
@@ -469,19 +364,42 @@ export class PracticeSessionPage {
   protected async onSubmit(): Promise<void> {
     const session = this.session();
     const item = this.currentItem();
-    if (!session || !item || this.submitting() || this.completing() || (!this.canSubmit() && !this.uncertain())) return;
-    const request = this.uncertain() ?? submission(item, {
-      selectedChoiceIndex: this.selectedChoiceIndex(), selectedBool: this.selectedBool(),
-      fillAnswers: this.fillAnswers(), translationText: this.translationText(), orderedTokens: this.orderedTokens(),
-      matchedPairs: this.matchedPairs(), conjugationAnswers: this.conjugationAnswers(), dictationText: this.dictationText(),
-      readingAnswers: this.readingAnswers(), errorCorrectionText: this.errorCorrectionText(), openAiDraft: this.openAiDraft(),
-    }, this.hintRevealed());
+    if (
+      !session ||
+      !item ||
+      this.submitting() ||
+      this.completing() ||
+      (!this.canSubmit() && !this.uncertain())
+    ) {
+      return;
+    }
+    const request =
+      this.uncertain() ??
+      submission(
+        item,
+        {
+          selectedChoiceIndex: this.selectedChoiceIndex(),
+          selectedBool: this.selectedBool(),
+          fillAnswers: this.fillAnswers(),
+          translationText: this.translationText(),
+          orderedTokens: this.orderedTokens(),
+          matchedPairs: this.matchedPairs(),
+          conjugationAnswers: this.conjugationAnswers(),
+          dictationText: this.dictationText(),
+          readingAnswers: this.readingAnswers(),
+          errorCorrectionText: this.errorCorrectionText(),
+          openAiDraft: this.openAiDraft(),
+        },
+        this.hintRevealed(),
+      );
     this.submitting.set(true);
     this.errorMessage.set(null);
     try {
       const result = await firstValueFrom(this.practiceApi.submitAnswer(session.sessionId, request));
       if (!this.current(session, item)) return;
-      if (result.sessionItemId !== item.sessionItemId || result.sessionId !== session.sessionId) throw new Error('Unexpected result');
+      if (result.sessionItemId !== item.sessionItemId || result.sessionId !== session.sessionId) {
+        throw new Error('Unexpected result');
+      }
       this.currentFeedback.set(result.grade);
       this.uncertain.set(null);
       this.submitting.set(false);
@@ -489,7 +407,9 @@ export class PracticeSessionPage {
     } catch (error) {
       if (!this.current(session, item)) return;
       const { status } = normalizeHttpError(error);
-      this.uncertain.set(!status || status === 408 || status === 429 || status >= 500 ? request : null);
+      this.uncertain.set(
+        !status || status === 408 || status === 429 || status >= 500 ? request : null,
+      );
       this.errorMessage.set('common.errorGeneric');
       this.submitting.set(false);
     }
@@ -526,7 +446,8 @@ export class PracticeSessionPage {
     const item = this.currentItem();
     if (!item || this.submitting() || this.completing()) return;
     const type = item.prompt.type;
-    const count = type === 'MultipleChoice' ? this.promptOptions().length : type === 'TrueFalse' ? 2 : 0;
+    const count =
+      type === 'MultipleChoice' ? this.promptOptions().length : type === 'TrueFalse' ? 2 : 0;
     const command = practiceShortcut(event, count);
     if (command === null) return;
     event.preventDefault();
