@@ -72,7 +72,7 @@ import { DEPENDENCY_HEALTH_TONES } from '../health-tones';
                 {{ 'nav.adminSettings' | t }}
               </a>
               <a
-                routerLink="/admin/system-ops"
+                routerLink="/admin/system"
                 class="font-semibold text-[var(--color-primary)] hover:underline"
               >
                 {{ 'nav.adminSystemOps' | t }}
@@ -273,7 +273,7 @@ import { DEPENDENCY_HEALTH_TONES } from '../health-tones';
               {{ 'nav.adminSystemOps' | t }}
             </h2>
             <p class="text-xs text-[var(--color-text-secondary)]">{{ 'm4.systemOpsSubtitle' | t }}</p>
-            <a routerLink="/admin/system-ops" class="inline-flex text-xs font-semibold text-[var(--color-primary)] hover:underline">
+            <a routerLink="/admin/system" class="inline-flex text-xs font-semibold text-[var(--color-primary)] hover:underline">
               {{ 'admin.settingsOpenSystemOps' | t }} →
             </a>
           </div>

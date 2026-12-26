@@ -62,7 +62,7 @@ export interface SettingsFeedbackEvent {
               }
             </div>
             <a
-              routerLink="/admin/system-ops"
+              routerLink="/admin/system"
               class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-primary)] hover:underline"
             >
               {{ 'admin.settingsOpenSystemOps' | t }}
