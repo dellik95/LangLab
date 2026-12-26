@@ -1,0 +1,603 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/lessons/a2-doctor-pharmacy.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 60,
+  "objectives": [
+    "Точно називати основні частини тіла та описувати локалізацію болю іспанською за допомогою дієслова <strong>doler</strong> (<code>me duele la cabeza, me duelen los oídos, ¿qué te duele?</code>).",
+    "Розрізняти структури <strong>tener + іменник</strong> (<code>tengo fiebre, tos, resfriado, mareo, dolor de garganta</code>) та <strong>estar + прикметник</strong> (<code>estoy resfriado/a, mareado/a, cansado/a</code>).",
+    "Природно запитувати про самопочуття і співчутливо реагувати в Іспанії (<code>¿Qué te pasa?, ¿Cómo os encontráis?, ¡Que te mejores!</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Дієслово doler (боліти) та конструкція me duele / me duelen",
+      "notes": [
+        "Щоб сказати, що у вас щось болить, іспанська використовує дієслово <strong>doler</strong> (зміна кореня <code>o → ue</code>), яке працює <mark>точно так само, як <code>gustar</code></mark>: підметом виступає частина тіла, а людина позначається займенником <code>me, te, le, nos, os, les</code>!",
+        "<strong>Золоте правило числа:</strong> якщо болить <em>одна</em> частина тіла (однина), вживаємо <code><strong>duele</strong></code> + означений артикль (<code>el / la</code>): <code>Me duele <strong>la</strong> cabeza</code> («У мене болить голова»). Якщо болять <em>дві або більше</em> (множина), ставимо <code><strong>duelen</strong></code> + <code>los / las</code>: <code>Me duelen <strong>los</strong> oídos</code> («У мене болять вуха»).",
+        "<strong>Увага на артикль!</strong> В іспанській перед частинами тіла з <code>doler</code> ставиться означений артикль <code>el / la / los / las</code>, а НЕ присвійний <code>mi / tu</code>: кажемо <code>Me duele <strong>la</strong> espalda</code> (а НЕ <em>mi espalda</em>).",
+        "Для загальних симптомів без точного місця болю використовуйте <code><strong>tener</strong> + симптом</code> (<code>tengo fiebre, tengo tos, tengo escalofríos</code>) або <code><strong>estar</strong> + стан</code> (<code>estoy resfriado/a, estoy mareado/a</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Займенник",
+            "Однина (duele + el/la)",
+            "Множина (duelen + los/las)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "(A mí) me",
+              "Me duele la garganta.",
+              "Me duelen los oídos.",
+              "У мене болить горло / болять вуха."
+            ],
+            [
+              "(A ti) te",
+              "¿Te duele la cabeza?",
+              "¿Te duelen los pies?",
+              "У тебе болить голова / болять ноги?"
+            ],
+            [
+              "(A él/ella/Vd.) le",
+              "Le duele el estómago.",
+              "Le duelen las piernas.",
+              "У нього/неї/Вас болить шлунок / болять ноги."
+            ],
+            [
+              "(A nosotros/as) nos",
+              "Nos duele la espalda.",
+              "Nos duelen los hombros.",
+              "У нас болить спина / болять плечі."
+            ],
+            [
+              "(A vosotros/as) os",
+              "¿Os duele el cuello?",
+              "¿Os duelen los ojos?",
+              "У вас болить шия / болять очі?"
+            ],
+            [
+              "(A ellos/ellas/Vds.) les",
+              "Les duele la muela.",
+              "Les duelen las rodillas.",
+              "У них болить зуб / болять коліна."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me duele muchísimo la garganta y además tengo un poco de fiebre.",
+          "У мене страшенно болить горло, а ще є невелика температура.",
+          "",
+          "/me ˈðwele muˈtʃisimo la ɣaɾˈɣanta i aðeˈmas ˈteŋɡo um ˈpoko ðe ˈfjeβɾe/"
+        ],
+        [
+          "¿Os duelen los ojos después de tantas horas delante del ordenador?",
+          "У вас болять очі після стількох годин перед комп’ютером?",
+          "",
+          "/os ˈðwelen los ˈoxos desˈpwes ðe ˈtantas ˈoɾas ðeˈlante ðel oɾðenaˈðoɾ/"
+        ],
+        [
+          "A Marta le duelen las piernas y está muy cansada hoy.",
+          "У Марти болять ноги, і вона сьогодні дуже втомлена.",
+          "",
+          "/a ˈmaɾta le ˈðwelen las ˈpjeɾnas i esˈta muj kanˈsaða ˈoj/"
+        ],
+        [
+          "No me duele el estómago, pero tengo mareo y náuseas desde esta mañana.",
+          "У мене не болить шлунок, але з самого ранку паморочиться в голові й нудить.",
+          "",
+          "/ˈno me ˈðwele el esˈtomaɣo ˈpeɾo ˈteŋɡo maˈɾeo i ˈnawseas ˈdezðe ˈesta maˈɲana/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Типова помилка: «mi cabeza» замість «la cabeza»",
+        "body": "В українській ми кажемо «болить моя спина», а в іспанській займенник <code>me</code> вже показує, чия це спина! Тому правильно <code>Me duele <strong>la</strong> espalda</code> і <code>Me duelen <strong>los</strong> oídos</code> — без <code>mi / mis</code>. Також розрізняйте <code>la oreja</code> (зовнішня вушна раковина) та <code>el oído</code> (внутрішнє вухо, слух — саме воно «болить» при отиті!)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-doctor-pharmacy.webp",
+        "caption": "Мадрид: вчимося чітко пояснювати симптоми та біль іспанською.",
+        "altText": "Ілюстрація до уроку про симптоми, частини тіла та дієслово doler"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Симптоми та самопочуття: tener vs estar vs sentirse",
+      "notes": [
+        "Щоб описати хворобу природно, в Іспанії комбінують три моделі: <code><strong>tener</strong> + іменник</code> (без артикля для загальних симптомів), <code><strong>estar</strong> + прикметник / дієприкметник</code> та <code><strong>sentirse / encontrarse</strong> + прислівник або прикметник</code>.",
+        "Зверніть увагу на дієслово <code><strong>encontrarse</strong></code>! У медичному контексті <code>¿Cómo te encuentras?</code> («Як ти себе почуваєш?») та <code>No me encuentro bien</code> («Я погано почуваюся») звучать в Іспанії навіть частіше, ніж <code>sentirse</code>.",
+        "Також запам’ятайте корисну конструкцію <code><strong>tener dolor de</strong> + частина тіла</code> (без артикля): <code>tengo dolor de cabeza / de garganta / de espalda</code>. Вона повністю рівнозначна <code>me duele la cabeza / la garganta / la espalda</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Модель",
+            "Приклади (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "tener + симптом",
+              "tengo fiebre / tos / resfriado / mareo / congestión nasal",
+              "у мене температура / кашель / застуда / запаморочення / нежить"
+            ],
+            [
+              "tener dolor de + орган",
+              "tengo dolor de garganta / de cabeza / de tripa",
+              "у мене біль у горлі / головний біль / біль у животі"
+            ],
+            [
+              "estar + стан",
+              "estoy resfriado/a, mareado/a, agotado/a, afónico/a",
+              "я застуджений(а), у мене паморочиться голова, я виснажений(а), охрип(ла)"
+            ],
+            [
+              "encontrarse / sentirse",
+              "No me encuentro bien. / Me siento muy débil.",
+              "Я погано почуваюся. / Я відчуваю сильну слабкість."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Creo que estoy resfriado: tengo tos seca, congestión nasal y dolor de garganta.",
+          "Здається, я застудився: у мене сухий кашель, закладений ніс і болить горло.",
+          "",
+          "/ˈkɾeo ke esˈtoj resfɾiˈaðo ˈteŋɡo ˈtos ˈseka koŋxesˈtjon naˈsal i ðoˈloɾ ðe ɣaɾˈɣanta/"
+        ],
+        [
+          "Hoy no me encuentro nada bien, estoy un poco mareada y tengo treinta y ocho de fiebre.",
+          "Сьогодні я зовсім погано почуваюся, у мене трохи паморочиться в голові й температура 38.",
+          "",
+          "/ˈoj ˈno me eŋˈkwentɾo ˈnaða ˈβjen esˈtoj um ˈpoko maɾeˈaða i ˈteŋɡo ˈtɾejnta i ˈotʃo ðe ˈfjeβɾe/"
+        ],
+        [
+          "¿Cómo os encontráis hoy? Si tenéis fiebre alta, quedaos en casa.",
+          "Як ви сьогодні почуваєтеся? Якщо у вас висока температура, залишайтеся вдома.",
+          "",
+          "/ˈkomo os eŋkonˈtɾajs ˈoj si teˈnejs ˈfjeβɾe ˈalta keˈðaos eŋ ˈkasa/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанські тонкощі: «tener 38 de fiebre» та «constipado»",
+        "body": "В Іспанії температуру називають просто <code>Tengo treinta y ocho de fiebre</code> (у градусах Цельсія). А ще остерігайтеся хибного друга для англомовних: <code>estar constipado/a</code> в Іспанії означає <strong>«бути застудженим»</strong> (синонім <code>resfriado/a</code>), а не закреп!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 14 базових слів для опису тіла та симптомів",
+      "notes": [
+        "14 найнеобхідніших слів, щоб впевнено описати своє самопочуття лікарю, фармацевту чи колегам в Іспанії.",
+        "Звертайте увагу на звук <code>/θ/</code> у <code>la cabeza</code> та <code>/x/</code> у <code>el ojo</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "doler (o→ue)",
+              "боліти",
+              "дієсл. (-er)",
+              "/doˈleɾ/",
+              "Me duele la espalda desde ayer."
+            ],
+            [
+              "la cabeza",
+              "голова",
+              "ім. ж. р.",
+              "/la kaˈβeθa/",
+              "Tengo un dolor de cabeza muy fuerte."
+            ],
+            [
+              "la garganta",
+              "горло",
+              "ім. ж. р.",
+              "/la ɣaɾˈɣanta/",
+              "Me duele la garganta al tragar."
+            ],
+            [
+              "el oído",
+              "вухо (внутрішнє, орган слуху)",
+              "ім. ч. р.",
+              "/el oˈiðo/",
+              "Al niño le duelen los oídos."
+            ],
+            [
+              "el estómago",
+              "шлунок",
+              "ім. ч. р.",
+              "/el esˈtomaɣo/",
+              "Me duele el estómago después de comer."
+            ],
+            [
+              "la espalda",
+              "спина",
+              "ім. ж. р.",
+              "/la esˈpalda/",
+              "Me duele la espalda por estar sentado."
+            ],
+            [
+              "el pecho",
+              "груди, грудна клітка",
+              "ім. ч. р.",
+              "/el ˈpetʃo/",
+              "No tengo dolor en el pecho, solo tos."
+            ],
+            [
+              "la fiebre",
+              "температура, жар",
+              "ім. ж. р.",
+              "/la ˈfjeβɾe/",
+              "Tengo treinta y ocho con cinco de fiebre."
+            ],
+            [
+              "la tos",
+              "кашель",
+              "ім. ж. р.",
+              "/la ˈtos/",
+              "Tengo tos seca toda la noche."
+            ],
+            [
+              "el resfriado",
+              "застуда",
+              "ім. ч. р.",
+              "/el resfɾiˈaðo/",
+              "Es solo un resfriado de invierno."
+            ],
+            [
+              "el mareo",
+              "запаморочення",
+              "ім. ч. р.",
+              "/el maˈɾeo/",
+              "Cuando me levanto rápido, tengo mareo."
+            ],
+            [
+              "los escalofríos",
+              "озноб, дрож",
+              "ім. ч. р. мн.",
+              "/los eskaloˈfɾios/",
+              "Tengo escalofríos y mucho frío."
+            ],
+            [
+              "la congestión nasal",
+              "закладеність носа, нежить",
+              "ім. ж. р.",
+              "/la koŋxesˈtjon naˈsal/",
+              "Con esta congestión nasal no respiro bien."
+            ],
+            [
+              "encontrarse mal / bien",
+              "погано / добре почуватися",
+              "дієсл. звор.",
+              "/eŋkonˈtɾaɾse ˈmal/",
+              "Hoy me encuentro mal y me quedo en casa."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«La tripa» vs «el estómago» у розмовній іспанській",
+        "body": "На прийомі в лікаря вживайте <code>el estómago</code> (шлунок) або <code>el abdomen</code> (живіт). У повсякденній розмові з друзями чи дітьми іспанці дуже часто кажуть <code>Me duele la tripa</code> («У мене болить животик / живіт»)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Вранці в Мадриді — «Сьогодні я погано почуваюся»",
+      "notes": [
+        "Олег живе в Мадриді та вранці розмовляє зі своєю сусідкою по квартирі Кларою перед роботою. Зверніть увагу на природне поєднання <code>me duele / me duelen</code>, <code>tener</code> та <code>encontrarse</code>."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Clara",
+          "target": "Buenos días, Oleg. ¿Qué te pasa? Tienes mala cara hoy.",
+          "translation": "Доброго ранку, Олеже. Що з тобою? Ти сьогодні недобре виглядаєш.",
+          "note": "<code>Tener mala cara</code> — природний іспанський вираз «виглядати хворим / виснаженим»."
+        },
+        {
+          "speaker": "Oleg",
+          "target": "Uf, Clara, no me encuentro nada bien. Me duele muchísimo la cabeza y también me duele la garganta.",
+          "translation": "Ох, Кларо, я зовсім погано почуваюся. У мене страшенно болить голова й також болить горло.",
+          "note": "<code>No me encuentro nada bien</code> + <code>me duele la cabeza / la garganta</code> (однина)."
+        },
+        {
+          "speaker": "Clara",
+          "target": "Vaya, qué faena. ¿Has dormido mal o tienes fiebre?",
+          "translation": "Оце так, яка прикрість. Ти погано спав чи в тебе температура?",
+          "note": "<code>¡Qué faena!</code> — типовий іспанський вираз співчуття («яка прикрість!»)."
+        },
+        {
+          "speaker": "Oleg",
+          "target": "Creo que tengo un poco de fiebre y escalofríos. Además, me duelen los oídos y tengo tos desde anoche.",
+          "translation": "Здається, у мене невелика температура й озноб. Крім того, болять вуха і є кашель ще з минулого вечора.",
+          "note": "<code>Me duelen los oídos</code> (множина → <code>duelen</code>) + <code>tengo tos</code>."
+        },
+        {
+          "speaker": "Clara",
+          "target": "¿Y te duele el estómago o tienes mareo?",
+          "translation": "А шлунок не болить, голова не паморочиться?",
+          "note": "Уточнення симптомів через <code>te duele</code> + <code>tienes mareo</code>."
+        },
+        {
+          "speaker": "Oleg",
+          "target": "No, el estómago no me duele, pero estoy muy cansado y tengo congestión nasal. Seguro que es un resfriado fuerte.",
+          "translation": "Ні, шлунок не болить, але я дуже втомлений і ніс закладений. Напевно, це сильна застуда.",
+          "note": "<code>Estar cansado</code> + <code>tener congestión nasal</code> + <code>resfriado</code>."
+        },
+        {
+          "speaker": "Clara",
+          "target": "Pues tómate la temperatura con mi termómetro y quédate en la cama. Si quieres, bajo luego a la farmacia del barrio. ¡Que te mejores pronto!",
+          "translation": "Тоді поміряй температуру моїм термометром і залишайся в ліжку. Якщо хочеш, я потім спущуся в аптеку нашого району. Швидшого одужання!",
+          "note": "<code>Tomarse la temperatura</code> («поміряти температуру») + <code>¡Que te mejores pronto!</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Мадрид і сезонні зміни: «el cambio de tiempo»",
+        "body": "У Мадриді континентальний клімат із різкими перепадами температур між холодним ранком і сонячним днем. Іспанці часто пояснюють застуди фразою <code>Es el cambio de tiempo</code> («Це зміна погоди») і завжди бажають хворому <code>¡Que te mejores!</code> або <code>¡Cuídate mucho!</code> («Бережи себе!»)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "doler",
+      "la cabeza",
+      "la garganta",
+      "el oído",
+      "el estómago",
+      "la espalda",
+      "la fiebre",
+      "la tos",
+      "el resfriado",
+      "el mareo",
+      "los escalofríos",
+      "encontrarse mal"
+    ],
+    "gaps": [
+      {
+        "prompt": "Hoy no puedo ir al gimnasio porque me ___ mucho la espalda. (doler)",
+        "solution": "duele",
+        "accepted": [
+          "duele"
+        ],
+        "hint": "<code>La espalda</code> стоїть в однині, тому потрібна форма 3-ї особи однини від <code>doler</code> (o→ue).",
+        "explanation": "Однина (<code>la espalda</code>) → <code>me duele la espalda</code>."
+      },
+      {
+        "prompt": "A mis hijos les ___ los oídos después de nadar en la piscina fría. (doler)",
+        "solution": "duelen",
+        "accepted": [
+          "duelen"
+        ],
+        "hint": "<code>Los oídos</code> — множина! Оберіть форму множини дієслова <code>doler</code>.",
+        "explanation": "Множина (<code>los oídos</code>) → <code>les duelen los oídos</code>."
+      },
+      {
+        "prompt": "Creo que estoy enfermo: ___ treinta y ocho de fiebre y tos seca. (tener, yo)",
+        "solution": "tengo",
+        "accepted": [
+          "tengo"
+        ],
+        "hint": "Із симптомами-іменниками (<code>fiebre, tos</code>) використовуємо <code>tener</code> у формі <code>yo</code>.",
+        "explanation": "<code>Tener fiebre y tos</code> → <code>tengo</code>."
+      },
+      {
+        "prompt": "¿Cómo os ___ vosotros hoy? ¿Ya estáis mejor del resfriado? (encontrar, vosotros)",
+        "solution": "encontráis",
+        "accepted": [
+          "encontráis"
+        ],
+        "hint": "Зворотне дієслово <code>encontrarse</code> у формі <code>vosotros</code> (без зміни кореня, із наголосом <code>-áis</code>!).",
+        "explanation": "<code>Vosotros os encontráis</code> — природна іспанська форма для питання про самопочуття."
+      },
+      {
+        "prompt": "No me duele la cabeza, pero ___ un poco mareada desde el desayuno. (estar, yo)",
+        "solution": "estoy",
+        "accepted": [
+          "estoy"
+        ],
+        "hint": "Із прикметником/дієприкметником стану (<code>mareada</code>) вживаємо <code>estar</code>.",
+        "explanation": "<code>Estar mareado/a</code> → <code>estoy mareada</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "У мене болить горло і є кашель.",
+        "solution": "Me duele la garganta y tengo tos.",
+        "accepted": [
+          "Me duele la garganta y tengo tos.",
+          "Tengo dolor de garganta y tengo tos.",
+          "Me duele la garganta y tengo tos"
+        ],
+        "hint": "<code>Me duele la garganta</code> (з артиклем <code>la</code>) + <code>y tengo tos</code>.",
+        "explanation": "Поєднуємо <code>doler</code> (однина) та <code>tener + симптом</code>."
+      },
+      {
+        "prompt": "У тебе болять вуха чи голова?",
+        "solution": "¿Te duelen los oídos o te duele la cabeza?",
+        "accepted": [
+          "¿Te duelen los oídos o te duele la cabeza?",
+          "¿Te duelen los oídos o la cabeza?",
+          "Te duelen los oídos o te duele la cabeza?"
+        ],
+        "hint": "<code>Los oídos</code> (множина → <code>duelen</code>), <code>la cabeza</code> (однина → <code>duele</code>).",
+        "explanation": "Зверніть увагу на зміну числа: <code>duelen los oídos</code> vs <code>duele la cabeza</code>."
+      },
+      {
+        "prompt": "Сьогодні я погано почуваюся і в мене температура.",
+        "solution": "Hoy me encuentro mal y tengo fiebre.",
+        "accepted": [
+          "Hoy me encuentro mal y tengo fiebre.",
+          "Hoy no me encuentro bien y tengo fiebre.",
+          "Me encuentro mal hoy y tengo fiebre."
+        ],
+        "hint": "<code>Encontrarse mal</code> + <code>tener fiebre</code>.",
+        "explanation": "<code>Me encuentro mal</code> — найбільш природний іспанський варіант для «я погано почуваюся»."
+      },
+      {
+        "prompt": "У мене не болить шлунок, але паморочиться в голові.",
+        "solution": "No me duele el estómago, pero tengo mareo.",
+        "accepted": [
+          "No me duele el estómago, pero tengo mareo.",
+          "No me duele el estómago, pero estoy mareado.",
+          "No me duele el estómago, pero estoy mareada."
+        ],
+        "hint": "<code>No me duele el estómago</code> + <code>tengo mareo</code> або <code>estoy mareado/a</code>.",
+        "explanation": "Обидві моделі (<code>tengo mareo</code> і <code>estoy mareado/a</code>) вживаються постійно."
+      },
+      {
+        "prompt": "У нас сильна застуда і закладений ніс.",
+        "solution": "Tenemos un resfriado fuerte y congestión nasal.",
+        "accepted": [
+          "Tenemos un resfriado fuerte y congestión nasal.",
+          "Tenemos un fuerte resfriado y congestión nasal.",
+          "Estamos muy resfriados y tenemos congestión nasal."
+        ],
+        "hint": "<code>Tener un resfriado fuerte</code> + <code>congestión nasal</code>.",
+        "explanation": "Прикметник <code>fuerte</code> зазвичай ставиться після іменника <code>resfriado</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Граматика болю та симптомів",
+      "items": [
+        {
+          "term": "me / te / le / nos / os / les + duele + el/la…",
+          "meaning": "болить одна частина тіла (Me duele la cabeza)"
+        },
+        {
+          "term": "me / te / le / nos / os / les + duelen + los/las…",
+          "meaning": "болять кілька частин тіла (Me duelen los oídos)"
+        },
+        {
+          "term": "tener + fiebre / tos / resfriado / mareo / escalofríos",
+          "meaning": "мати конкретний симптом (іменник)"
+        },
+        {
+          "term": "tener dolor de + cabeza / garganta / espalda",
+          "meaning": "синонім doler (без артикля після de)"
+        },
+        {
+          "term": "estar + resfriado/a · mareado/a · cansado/a",
+          "meaning": "перебувати у фізичному стані (прикметник)"
+        },
+        {
+          "term": "encontrarse bien / mal · ¡Que te mejores!",
+          "meaning": "почуватися добре / погано · Одужуй!"
+        }
+      ]
+    },
+    {
+      "title": "Частини тіла (з артиклями)",
+      "items": [
+        {
+          "term": "la cabeza · la garganta · el oído",
+          "meaning": "голова · горло · вухо (внутрішнє)"
+        },
+        {
+          "term": "el pecho · la espalda · el estómago",
+          "meaning": "груди · спина · шлунок"
+        },
+        {
+          "term": "el cuello · los ojos · las piernas",
+          "meaning": "шия · очі · ноги"
+        },
+        {
+          "term": "la congestión nasal · tener mala cara",
+          "meaning": "закладений ніс · погано виглядати"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть граматично правильний варіант речення «У мене болять ноги після прогулянки»:",
+      "options": [
+        "Me duele las piernas después del paseo.",
+        "Me duelen mis piernas después del paseo.",
+        "Me duelen las piernas después del paseo.",
+        "Yo duelo las piernas después del paseo."
+      ],
+      "answer": 2,
+      "why": "Із множиною <code>las piernas</code> потрібна форма <code>duelen</code> та означений артикль <code>las</code> (без <code>mis</code>)."
+    },
+    {
+      "prompt": "Яке дієслово потрібно вставити: «Hoy ___ treinta y ocho de fiebre y mucha tos.»?",
+      "options": [
+        "estoy",
+        "soy",
+        "tengo",
+        "duelo"
+      ],
+      "answer": 2,
+      "why": "Із симптомами-іменниками (<code>fiebre, tos, escalofríos</code>) вживаємо <code>tener</code>: <code>tengo fiebre</code>."
+    },
+    {
+      "prompt": "Що означає іспанська фраза «Estoy muy constipado hoy» в Іспанії?",
+      "options": [
+        "У мене проблеми зі шлунком.",
+        "Я сьогодні сильно застуджений.",
+        "У мене зламаний палець.",
+        "Я повністю одужав."
+      ],
+      "answer": 1,
+      "why": "В Іспанії <code>estar constipado/a</code> — розмовний синонім <code>estar resfriado/a</code> («бути застудженим»)."
+    },
+    {
+      "prompt": "Заповніть пропуск: «¿Qué os pasa? ¿Os ___ la garganta también?»",
+      "options": [
+        "duelen",
+        "duele",
+        "doléis",
+        "doler"
+      ],
+      "answer": 1,
+      "why": "Дієслово <code>doler</code> узгоджується з частиною тіла (<code>la garganta</code> — однина), а не з <code>vosotros</code>: <code>¿Os duele la garganta?</code>."
+    },
+    {
+      "prompt": "Яку фразу природно сказати іспанському другу, який повідомив, що застудився?",
+      "options": [
+        "¡Que aproveche!",
+        "¡Que te mejores pronto!",
+        "¡Buen viaje!",
+        "¡Enhorabuena!"
+      ],
+      "answer": 1,
+      "why": "<code>¡Que te mejores pronto!</code> — стандартне тепле побажання швидкого одужання в Іспанії."
+    }
+  ],
+  "mission": {
+    "title": "Місія в Мадриді: Повідомлення колезі про погане самопочуття",
+    "prompt": "<p>Ви прокинулися в Мадриді із симптомами застуди й не можете вийти сьогодні в офіс. Напишіть коротке повідомлення своєму колезі (6–8 речень) іспанською:</p><ol><li>Почніть із <code>Hola…, hoy no me encuentro bien</code>.</li><li>Опишіть щонайменше <strong>один біль в однині</strong> (<code>me duele…</code>) та <strong>один біль у множині</strong> (<code>me duelen…</code>).</li><li>Додайте 2–3 симптоми через <code>tener</code> і <code>estar</code> (<code>fiebre, tos, resfriado, mareo, congestión nasal</code>).</li><li>Поясніть, що залишаєтеся вдома й вийдете на зв’язок, щойно почуватиметеся краще.</li></ol>",
+    "criteria": [
+      "Правильно вжито обидві форми дієслова doler (duele для однини, duelen для множини) з означеними артиклями.",
+      "Коректно використано конструкції tener + іменник та estar + прикметник.",
+      "Ужито щонайменше п’ять слів зі словника уроку (garganta, cabeza, fiebre, tos, resfriado, mareo, encontrarse mal).",
+      "Повідомлення звучить природно, ввічливо та відповідає рівню A2."
+    ]
+  }
+}

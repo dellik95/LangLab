@@ -1,0 +1,594 @@
+{
+  "place": "Alicante, España",
+  "heroImage": "/images/cities/alicante.webp",
+  "estimatedMinutes": 15,
+  "xpReward": 50,
+  "objectives": [
+    "Писати й розуміти щоденні короткі повідомлення та голосові у WhatsApp: <code>¿Dónde estás?, Ya estoy aquí, Llego en 5 minutos, Te aviso</code>.",
+    "Повідомляти про запізнення або дорогу (<code>Voy de camino, Hay tráfico, Perdona por el retraso</code>) та заспокоювати співрозмовника (<code>Tranquilo/a, no pasa nada</code>).",
+    "Швидко орієнтуватися під час зустрічі в місті за допомогою <code>estar + місце</code> (<code>Estoy en la puerta, Estoy dentro, Te espero fuera</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Повідомлення у WhatsApp і зустріч у місті: estar · llegar · ir de camino · avisar",
+      "notes": [
+        "В Іспанії майже все соціальне життя координується в <strong>WhatsApp</strong> — короткими текстами або швидкими голосовими (<code>audios</code>). Ось фрази, які ви будете надсилати щодня в Аліканте!",
+        "<strong>1. Де ти? — завжди <code>estar</code> + місце:</strong> <code>¿Dónde estás?</code> («Де ти?»), <code>¿Dónde estáis?</code> («Де ви?»), <code>Ya estoy aquí</code> («Я вже тут»), <code>Estoy en la puerta</code> («Я біля входу»), <code>Estoy dentro / fuera</code> («Я всередині / надворі»).",
+        "<strong>2. Коли будеш? — теперішній час <code>llegar</code> («прибувати») для найближчого майбутнього!</strong> Іспанці кажуть <code>Llego en 5 minutos</code> («Буду через 5 хвилин»), <code>Salgo ahora mismo</code> («Виходжу прямо зараз»), <code>Voy de camino</code> («Я вже в дорозі»). Зверніть увагу на прийменник <strong><code>en</code></strong> для «через (скільки хвилин)»!",
+        "<strong>3. Корисні дієслова зв’язку:</strong> <code>Te aviso</code> («Я тобі дам знати / маякну»), <code>Te espero aquí</code> («Чекаю на тебе тут»), <code>Te mando la ubicación</code> («Надсилаю тобі геолокацію»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація в чаті",
+            "Фраза (ES)",
+            "Приклад повідомлення (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Виходити з дому / бути в дорозі",
+              "Salgo ahora · Voy de camino",
+              "¡Hola! Salgo ahora de casa, voy de camino.",
+              "Привіт! Виходжу зараз із дому, я в дорозі."
+            ],
+            [
+              "Трохи запізнюватися",
+              "Llego en X minutos · Perdona",
+              "Perdona, hay tráfico. Llego en 5 minutos.",
+              "Вибач, затори. Буду через 5 хвилин."
+            ],
+            [
+              "Запитати, де друг",
+              "¿Dónde estás? / ¿Dónde estáis?",
+              "Ya estoy en la plaza, ¿dónde estás tú?",
+              "Я вже на площі, а де ти?"
+            ],
+            [
+              "Повідомити, що ви на місці",
+              "Ya estoy aquí · Estoy en la puerta",
+              "¡Ya estoy aquí! Estoy dentro, al fondo.",
+              "Я вже тут! Я всередині, у глибині залу."
+            ],
+            [
+              "Обіцяти написати пізніше",
+              "Te aviso · Te escribo luego",
+              "Cuando salga del trabajo, te aviso.",
+              "Коли вийду з роботи, я тобі напишу / дам знати."
+            ],
+            [
+              "Заспокоїти того, хто запізнюється",
+              "Tranquilo/a · No pasa nada",
+              "¡Tranquila, no pasa nada! Te espero en la terraza.",
+              "Не хвилюйся, нічого страшного! Чекаю на тебе на терасі."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡Hola! Voy de camino, llego en cinco minutos.",
+          "Привіт! Я вже в дорозі, буду через п’ять хвилин.",
+          "",
+          "/ˈola ˈβoj ðe kaˈmino ˈʎeɣo en ˈθiŋko miˈnutos/"
+        ],
+        [
+          "Ya estoy aquí en la puerta, ¿dónde estáis vosotros?",
+          "Я вже тут біля входу, де ви?",
+          "",
+          "/ˈʝa esˈtoj aˈki en la ˈpweɾta ˈdonde esˈtajs boˈsotɾos/"
+        ],
+        [
+          "Perdona por el retraso, el autobús va lento. ¡Te aviso al llegar!",
+          "Вибач за запізнення, автобус їде повільно. Я тобі дам знати, коли приїду!",
+          "",
+          "/peɾˈðona poɾ el reˈtɾaso el awtoˈβus ˈβa ˈlento te aˈβiso al ʎeˈɣaɾ/"
+        ],
+        [
+          "¡Tranquilo, no pasa nada! Te espero dentro con un café.",
+          "Не хвилюйся, нічого страшного! Чекаю тебе всередині з кавою.",
+          "",
+          "/tɾaŋˈkilo ˈno ˈpasa ˈnaða te esˈpeɾo ˈðentɾo kon uŋ kaˈfe/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Слово «ya» = «вже» і «Tranquilo / Tranquila»",
+        "body": "1) <code>Ya estoy aquí</code> («Я вже тут») і <code>Ya voy</code> («Вже йду!») — суперкороткі фрази-рятівники.<br>2) <code>Tranquilo</code> (до чоловіка) / <code>Tranquila</code> (до жінки) / <code>Tranquilos</code> (до групи) в Іспанії означає тепле «Не переживай / Не поспішай!» — не сприймайте це як команду «заспокойся»!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-city-directions.webp",
+        "caption": "Зустріч у центрі Аліканте: три короткі повідомлення у WhatsApp вирішують усе.",
+        "altText": "Ілюстрація до уроку про повідомлення у WhatsApp і зустрічі в місті"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Етикет WhatsApp та голосових повідомлень в Іспанії",
+      "notes": [
+        "Іспанці обожнюють <strong>голосові повідомлення (<code>audios / notas de voz</code>)</strong> у WhatsApp — часто замість довгого тексту друг запише 20-секундне голосове, починаючи з <code>¡Hola! Oye…</code>.",
+        "У чатах дуже часто трапляються <strong>скорочення</strong>: <code>q</code> або <code>k</code> (= <code>que</code>), <code>tb</code> (= <code>también</code>), <code>xq</code> (= <code>porque</code>), <code>xfa</code> (= <code>por favor</code>), а сміх завжди пишуть через <strong><code>jaja</code></strong> (ніколи <s>haha</s>, бо в іспанській <code>h</code> німа!).",
+        "Коли хтось запізнюється на 5–10 хвилин, в Іспанії це сприймають спокійно, головне — попередити коротким <code>Perdona, llego 5 minutos tarde</code> («Вибач, запізнююся на 5 хвилин»). А якщо хочете допомогти другу швидко вас знайти, скажіть: <code>Te mando la ubicación</code> («Скидаю геолокацію»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "У чаті / голосовому (ES)",
+            "Повна форма / значення",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "¡Ya voy! / Voy saliendo",
+              "Уже йду / саме виходжу",
+              "Уже біжу / саме виходжу!"
+            ],
+            [
+              "Te mando un audio",
+              "Надсилаю тобі голосове",
+              "Зараз запишу тобі голосове"
+            ],
+            [
+              "Te paso la ubicación",
+              "Надсилаю точку на карті",
+              "Скидаю тобі локацію"
+            ],
+            [
+              "¡jaja! / ¡jajaja!",
+              "Іспанський сміх у чаті",
+              "ха-ха! / ха-ха-ха!"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Perdona, no puedo escribir ahora, te mando un audio rápido.",
+          "Вибач, зараз не можу писати, надішлю швидке голосове.",
+          "",
+          "/peɾˈðona ˈno ˈpweðo eskɾiˈβiɾ aˈoɾa te ˈmando un ˈawðjo ˈrapiðo/"
+        ],
+        [
+          "¿Estás ya en la cafetería? Si quieres, te paso la ubicación.",
+          "Ти вже в кав’ярні? Якщо хочеш, я скину тобі локацію.",
+          "",
+          "/esˈtas ˈʝa en la kafeteˈɾia si ˈkjeɾes te ˈpaso la uβikaˈθjon/"
+        ],
+        [
+          "¡Genial! Nos vemos en diez minutos fuera, junto a la esquina.",
+          "Супер! Побачимося через десять хвилин надворі, біля рогу.",
+          "",
+          "/xeˈnjal nos ˈβemos en ˈdjeθ miˈnutos ˈfweɾa ˈxunto a la esˈkina/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "«¡Jajaja!» замість «Hahaha!»",
+        "body": "В іспанській літера <code>h</code> не читається, а звук <code>/x/</code> («х») передається літерою <code>j</code>. Тому сміх у повідомленнях завжди пишуть <code>jaja / jajaja</code>!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 14 фраз для WhatsApp і зустрічей у місті",
+      "notes": [
+        "14 життєво необхідних виразів для листування, запізнень і пошуку одне одного в місті.",
+        "Звертайте увагу на <code>/ʎ/</code> у <code>llegar</code>, <code>/θ/</code> у <code>ubicación</code> та <code>/r/</code> у <code>retraso</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "llegar (llego en…)",
+              "прибувати, приходити (буду через…)",
+              "дієсл. (-ar)",
+              "/ʎeˈɣaɾ/",
+              "Llego en diez minutos a la estación."
+            ],
+            [
+              "salir (salgo ahora)",
+              "виходити (виходжу зараз)",
+              "дієсл. (-ir)",
+              "/saˈliɾ/",
+              "Salgo ahora mismo de casa."
+            ],
+            [
+              "ir de camino (voy de camino)",
+              "бути в дорозі",
+              "дієсл. вираз",
+              "/ˈiɾ ðe kaˈmino/",
+              "Ya voy de camino al centro."
+            ],
+            [
+              "avisar (te aviso)",
+              "попередити, дати знати",
+              "дієсл. (-ar)",
+              "/aβiˈsaɾ/",
+              "Cuando llegue, te aviso por WhatsApp."
+            ],
+            [
+              "esperar (te espero)",
+              "чекати",
+              "дієсл. (-ar)",
+              "/espeˈɾaɾ/",
+              "Te espero en la puerta del cine."
+            ],
+            [
+              "ya",
+              "вже",
+              "присл.",
+              "/ˈʝa/",
+              "¡Ya estoy aquí! ¿Dónde estás?"
+            ],
+            [
+              "el retraso",
+              "запізнення",
+              "ім. ч. р.",
+              "/el reˈtɾaso/",
+              "Perdona por el retraso, había tráfico."
+            ],
+            [
+              "el tráfico",
+              "дорожній рух, затори",
+              "ім. ч. р.",
+              "/el ˈtɾafiko/",
+              "Hoy hay mucho tráfico en el centro."
+            ],
+            [
+              "tranquilo / tranquila",
+              "не хвилюйся! спокійно!",
+              "прикм. / вигук",
+              "/tɾaŋˈkilo/",
+              "¡Tranquilo, no hay prisa!"
+            ],
+            [
+              "dentro / fuera",
+              "всередині / надворі",
+              "присл.",
+              "/ˈdentɾo ˈfweɾa/",
+              "Hace sol, mejor te espero fuera."
+            ],
+            [
+              "la puerta",
+              "двері, вхід",
+              "ім. ж. р.",
+              "/la ˈpweɾta/",
+              "Estoy en la puerta de la cafetería."
+            ],
+            [
+              "el mensaje",
+              "повідомлення",
+              "ім. ч. р.",
+              "/el menˈsaxe/",
+              "Te escribo un mensaje luego."
+            ],
+            [
+              "el audio / la nota de voz",
+              "голосове повідомлення",
+              "ім. ч. / ж. р.",
+              "/el ˈawðjo/",
+              "Escucho tu audio en un minuto."
+            ],
+            [
+              "la ubicación",
+              "геолокація, місцезнаходження",
+              "ім. ж. р.",
+              "/la uβikaˈθjon/",
+              "¿Me mandas tu ubicación, por favor?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Бонус-фраза: «No hay prisa» («Не поспішай / Немає поспіху»)",
+        "body": "Поєднайте <code>¡Tranquila, no pasa nada, no hay prisa!</code> — і будь-який друг, який застряг у заторі чи в автобусі, одразу зітхне з полегшенням!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог у WhatsApp: Зустріч біля набережної в Аліканте",
+      "notes": [
+        "Максим і Дієго домовилися зустрітися біля набережної <code>Explanada de España</code> в Аліканте, але трамвай Максима трохи затримується. Почитаймо їхнє живе листування!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Diego",
+          "target": "¡Hola, Maksym! Ya estoy aquí en la Explanada. ¿Dónde estás tú?",
+          "translation": "Привіт, Максиме! Я вже тут, на Експланаді. Де ти?",
+          "note": "Класичне <code>Ya estoy aquí. ¿Dónde estás?</code>"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡Hola! Perdona por el retraso, voy de camino en el tram. Llego en 5 minutos.",
+          "translation": "Привіт! Вибач за запізнення, я вже в дорозі трамваєм. Буду через 5 хвилин.",
+          "note": "<code>Perdona por el retraso</code> + <code>voy de camino</code> + <code>llego en 5 minutos</code>."
+        },
+        {
+          "speaker": "Diego",
+          "target": "¡Tranquilo, no pasa nada! No hay prisa. Hoy hace muy buen tiempo.",
+          "translation": "Не хвилюйся, нічого страшного! Поспішати нікуди. Сьогодні чудова погода.",
+          "note": "Тепла підтримка: <code>¡Tranquilo, no pasa nada!</code>"
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¿Estás dentro de la cafetería o fuera en la terraza?",
+          "translation": "Ти всередині кав’ярні чи надворі на терасі?",
+          "note": "Контраст <code>dentro</code> vs <code>fuera</code>."
+        },
+        {
+          "speaker": "Diego",
+          "target": "Estoy fuera, cerca de la puerta. Te mando la ubicación por si acaso.",
+          "translation": "Я надворі, біля входу. Надсилаю тобі геолокацію про всяк випадок.",
+          "note": "<code>por si acaso</code> («про всяк випадок») + <code>la ubicación</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡Genial, gracias! Acabo de bajar del tram, ya te veo. ¡Jaja, hasta ahora!",
+          "translation": "Супер, дякую! Щойно вийшов із трамвая, уже бачу тебе. Ха-ха, до зустрічі за секунду!",
+          "note": "<code>¡Hasta ahora!</code> — іспанське «Побачимося ось-ось!»."
+        },
+        {
+          "speaker": "Diego",
+          "target": "¡Perfecto! Aquí te espero.",
+          "translation": "Чудово! Чекаю на тебе тут.",
+          "note": "Коротка дружня відповідь <code>Aquí te espero</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "«¡Hasta ahora!» та ритм зустрічей в Аліканте",
+        "body": "В Іспанії, коли ви зустрінетеся з людиною вже за кілька хвилин (або трохи пізніше того ж дня), прощаються в чаті не <code>Adiós</code>, а <code>¡Hasta ahora!</code> («Побачимося ось-ось!»). А на сонячній пальмовій набережній <code>Explanada</code> в Аліканте зачекати друга зайві п’ять хвилин — саме задоволення."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "llegar",
+      "salgo ahora",
+      "voy de camino",
+      "te aviso",
+      "te espero",
+      "ya estoy aquí",
+      "el retraso",
+      "el tráfico",
+      "tranquilo / tranquila",
+      "dentro / fuera",
+      "la puerta",
+      "la ubicación"
+    ],
+    "gaps": [
+      {
+        "prompt": "¡Hola! Ya estoy en la plaza, ¿dónde ___ tú? (estar, tú)",
+        "solution": "estás",
+        "accepted": [
+          "estás"
+        ],
+        "hint": "Місцезнаходження людини — завжди дієслово <code>estar</code> (2-га ос. одн., із тильдою!).",
+        "explanation": "<code>¿Dónde estás?</code> — найчастіше запитання перед зустріччю."
+      },
+      {
+        "prompt": "Perdona, hay mucho tráfico. ___ en diez minutos. (llegar, yo)",
+        "solution": "Llego",
+        "accepted": [
+          "Llego",
+          "llego"
+        ],
+        "hint": "1-ша особа однини теперішнього часу від <code>llegar</code>.",
+        "explanation": "<code>Llego en diez minutos</code> («Буду через десять хвилин»)."
+      },
+      {
+        "prompt": "No puedo hablar ahora, cuando salga del trabajo te ___. (avisar, yo)",
+        "solution": "aviso",
+        "accepted": [
+          "aviso"
+        ],
+        "hint": "1-ша особа однини від <code>avisar</code> («дам знати»).",
+        "explanation": "<code>Te aviso</code> («Я тобі дам знати / напишу»)."
+      },
+      {
+        "prompt": "¡___, no pasa nada! Te espero en la terraza. (до подруги)",
+        "solution": "Tranquila",
+        "accepted": [
+          "Tranquila",
+          "tranquila"
+        ],
+        "hint": "Форма жіночого роду слова <code>tranquilo</code> («не хвилюйся!»).",
+        "explanation": "До жінки кажемо <code>¡Tranquila!</code>, до чоловіка — <code>¡Tranquilo!</code>."
+      },
+      {
+        "prompt": "___ estoy aquí en la puerta de la cafetería. (вже)",
+        "solution": "Ya",
+        "accepted": [
+          "Ya",
+          "ya"
+        ],
+        "hint": "Коротке іспанське слово зі значенням «вже».",
+        "explanation": "<code>Ya estoy aquí</code> — головне повідомлення, коли ви вже на місці."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Привіт! Я вже тут. Де ти?",
+        "solution": "¡Hola! Ya estoy aquí. ¿Dónde estás?",
+        "accepted": [
+          "¡Hola! Ya estoy aquí. ¿Dónde estás?",
+          "Hola, ya estoy aquí. ¿Dónde estás?"
+        ],
+        "hint": "<code>Ya estoy aquí</code> + <code>¿Dónde estás?</code>",
+        "explanation": "Дві найпопулярніші фрази для зустрічі у WhatsApp."
+      },
+      {
+        "prompt": "Вибач за запізнення, я в дорозі. Буду через 5 хвилин.",
+        "solution": "Perdona por el retraso, voy de camino. Llego en 5 minutos.",
+        "accepted": [
+          "Perdona por el retraso, voy de camino. Llego en 5 minutos.",
+          "Perdona por el retraso, voy de camino. Llego en cinco minutos."
+        ],
+        "hint": "<code>Perdona por el retraso</code> + <code>voy de camino</code> + <code>Llego en 5 minutos</code>.",
+        "explanation": "Природне попередження про невелике запізнення."
+      },
+      {
+        "prompt": "Не хвилюйся, нічого страшного! Чекаю тебе надворі біля входу.",
+        "solution": "¡Tranquilo, no pasa nada! Te espero fuera, en la puerta.",
+        "accepted": [
+          "¡Tranquilo, no pasa nada! Te espero fuera, en la puerta.",
+          "¡Tranquila, no pasa nada! Te espero fuera, en la puerta.",
+          "¡Tranquilo, no pasa nada! Te espero fuera en la puerta."
+        ],
+        "hint": "<code>¡Tranquilo/a, no pasa nada!</code> + <code>Te espero fuera</code> + <code>en la puerta</code>.",
+        "explanation": "Тепла й чітка відповідь, щоб друг одразу вас знайшов."
+      },
+      {
+        "prompt": "Я виходжу прямо зараз. Надішлю тобі геолокацію.",
+        "solution": "Salgo ahora mismo. Te mando la ubicación.",
+        "accepted": [
+          "Salgo ahora mismo. Te mando la ubicación.",
+          "Salgo ahora mismo. Te paso la ubicación."
+        ],
+        "hint": "<code>Salgo ahora mismo</code> + <code>Te mando la ubicación</code>.",
+        "explanation": "Неправильна 1-ша особа <code>salir → salgo</code> + корисне слово <code>la ubicación</code>."
+      },
+      {
+        "prompt": "Я тобі дам знати, коли прийду. Побачимося ось-ось!",
+        "solution": "Te aviso cuando llegue. ¡Hasta ahora!",
+        "accepted": [
+          "Te aviso cuando llegue. ¡Hasta ahora!",
+          "Te aviso al llegar. ¡Hasta ahora!",
+          "Te aviso cuando llego. ¡Hasta ahora!"
+        ],
+        "hint": "<code>Te aviso…</code> + <code>¡Hasta ahora!</code>",
+        "explanation": "<code>Te aviso</code> і <code>¡Hasta ahora!</code> звучать абсолютно як у живого носія."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Дорога й запізнення в чаті",
+      "items": [
+        {
+          "term": "Salgo ahora mismo · Voy de camino",
+          "meaning": "Виходжу прямо зараз · Я вже в дорозі"
+        },
+        {
+          "term": "Llego en 5 minutos",
+          "meaning": "Буду через 5 хвилин"
+        },
+        {
+          "term": "Perdona por el retraso · Hay tráfico",
+          "meaning": "Вибач за запізнення · Затори"
+        },
+        {
+          "term": "¡Tranquilo/a, no pasa nada! · No hay prisa",
+          "meaning": "Не хвилюйся, нічого страшного! · Немає поспіху"
+        }
+      ]
+    },
+    {
+      "title": "На місці зустрічі та WhatsApp",
+      "items": [
+        {
+          "term": "¿Dónde estás? / ¿Dónde estáis?",
+          "meaning": "Де ти? / Де ви?"
+        },
+        {
+          "term": "Ya estoy aquí · Estoy dentro / fuera",
+          "meaning": "Я вже тут · Я всередині / надворі"
+        },
+        {
+          "term": "Te espero en la puerta · Te aviso",
+          "meaning": "Чекаю біля входу · Дам тобі знати"
+        },
+        {
+          "term": "el audio · la ubicación · ¡Hasta ahora!",
+          "meaning": "голосове · геолокація · Побачимося ось-ось!"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як сказати в повідомленні «Я буду через 5 хвилин»?",
+      "options": [
+        "Llego a 5 minutos.",
+        "Llego en 5 minutos.",
+        "Llego por 5 minutos.",
+        "Estoy 5 minutos."
+      ],
+      "answer": 1,
+      "why": "Значення «через (певний час)» передається прийменником <code>en</code>: <code>Llego en 5 minutos</code>."
+    },
+    {
+      "prompt": "Що означає повідомлення друга «¡Tranquila, no pasa nada!»?",
+      "options": [
+        "Поспішай, я вже довго чекаю!",
+        "Не хвилюйся, нічого страшного!",
+        "Я скасовую зустріч.",
+        "Де ти зараз?"
+      ],
+      "answer": 1,
+      "why": "<code>¡Tranquilo/a, no pasa nada!</code> — тепла іспанська фраза, щоб заспокоїти друга, який трохи запізнюється."
+    },
+    {
+      "prompt": "Оберіть правильне речення зі значенням «Я виходжу з дому прямо зараз»:",
+      "options": [
+        "Salo de casa ahora mismo.",
+        "Salgo de casa ahora mismo.",
+        "Estoy salir ahora mismo.",
+        "Sale de casa ahora mismo."
+      ],
+      "answer": 1,
+      "why": "Дієслово <code>salir</code> має неправильну форму 1-ї особи однини: <code>yo salgo</code>."
+    },
+    {
+      "prompt": "Як іспанці зазвичай пишуть сміх у WhatsApp?",
+      "options": [
+        "hahaha",
+        "xaxaxa",
+        "jajaja",
+        "gagaga"
+      ],
+      "answer": 2,
+      "why": "В іспанській літера <code>h</code> німа, а звук <code>/x/</code> передає <code>j</code>, тому пишуть <code>jaja / jajaja</code>."
+    },
+    {
+      "prompt": "Коли доречно написати в чаті «¡Hasta ahora!»?",
+      "options": [
+        "Коли прощаєтеся до наступного року.",
+        "Коли побачитеся з людиною вже за кілька хвилин або трохи пізніше сьогодні.",
+        "Коли хочете вибачитися за запізнення.",
+        "Коли просите надіслати геолокацію."
+      ],
+      "answer": 1,
+      "why": "<code>¡Hasta ahora!</code> буквально означає «до ось-ось / побачимося за хвилинку»."
+    }
+  ],
+  "mission": {
+    "title": "Місія в Аліканте: швидка переписка перед зустріччю",
+    "prompt": "<p>Ви домовилися зустрітися з другом біля набережної в Аліканте, але трохи затримуєтеся. Напишіть 6 коротких повідомлень у WhatsApp (по 3 від кожного):</p><ol><li>Друг пише, що вже на місці (<code>Ya estoy aquí</code>), і питає, де ви (<code>¿Dónde estás?</code>).</li><li>Ви вибачаєтеся (<code>Perdona por el retraso</code>), кажете, що в дорозі (<code>Voy de camino</code>), і називаєте час прибуття (<code>Llego en…</code>).</li><li>Друг заспокоює (<code>¡Tranquilo/a, no pasa nada!</code>) і уточнює, чи він <code>dentro</code> або <code>fuera</code>; ви завершуєте переписку з <code>Te aviso</code> або <code>¡Hasta ahora!</code>.</li></ol>",
+    "criteria": [
+      "Правильно використано estar для місцезнаходження (Ya estoy aquí, ¿Dónde estás?, Estoy fuera/dentro).",
+      "Правильно вжито Llego en + хвилини, Voy de camino та Perdona por el retraso.",
+      "Повідомлення короткі, живі й природні для щоденного WhatsApp в Іспанії."
+    ]
+  }
+}

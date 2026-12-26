@@ -1,0 +1,601 @@
+{
+  "place": "Málaga, España",
+  "heroImage": "/images/cities/malaga.webp",
+  "estimatedMinutes": 15,
+  "xpReward": 50,
+  "objectives": [
+    "Легко починати невимушену розмову (<em>small talk</em>) в Іспанії з природних привітань, компліментів і запитань (<code>¿Qué tal todo?, ¡Qué bonita chaqueta!, ¿Eres de aquí?</code>).",
+    "Описувати погоду конструкціями з <code>hacer</code> (<code>hace sol, hace calor, hace frío, hace viento</code>), <code>estar</code> (<code>está nublado</code>) і дієсловом <code>llover</code> (<code>llueve</code>).",
+    "Реагувати на погоду живими вигуками <code>¡Qué buen día!</code> та <code>¡Qué calor hace hoy!</code> і підтримувати короткий діалог із сусідом, баристою чи новим знайомим."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Погода в іспанській: hacer · estar · llover та вигуки «¡Qué…!»",
+      "notes": [
+        "У сонячній Малазі та по всій Іспанії розмова про погоду — найшвидший спосіб зламати лід у ліфті, черзі в пекарні чи на терасі кафе.",
+        "<strong>1. Головне дієслово для погоди — <code>hacer</code> (у 3-й ос. одн. <code>hace</code>):</strong> <code>hace buen tiempo</code> (гарна погода), <code>hace mal tiempo</code> (погана погода), <code>hace sol</code> (сонячно), <code>hace calor</code> (спекотно), <code>hace frío</code> (холодно), <code>hace viento</code> (вітряно). Зверніть увагу: тут немає підмета, це безособова форма!",
+        "<strong>2. Стан неба — через <code>estar</code>:</strong> <code>está nublado</code> (хмарно), <code>está despejado</code> (ясно). А дощ має власне дієслово <code>llover</code> (<code>o → ue</code>): <code>llueve</code> («іде дощ»), <code>no llueve</code> («дощу немає»).",
+        "<strong>3. Емоційний вигук <code>¡Qué + прикметник / іменник!</code>:</strong> <code>¡Qué buen día hace hoy!</code> («Який гарний сьогодні день!»), <code>¡Qué calor!</code> («Яка спека!»), <code>¡Qué bonito!</code> («Як гарно!»). Ця ж формула працює для теплих компліментів: <code>¡Qué gafas tan chulas!</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція",
+            "Фраза (ES)",
+            "Приклад у розмові (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "hacer + іменник",
+              "hace sol / hace calor",
+              "Hoy hace mucho sol y hace calor en Málaga.",
+              "Сьогодні дуже сонячно й спекотно в Малазі."
+            ],
+            [
+              "hacer + іменник",
+              "hace frío / hace viento",
+              "Por la noche hace un poco de viento.",
+              "Увечері трохи вітряно."
+            ],
+            [
+              "hacer + buen/mal tiempo",
+              "hace buen tiempo",
+              "¡Qué suerte! Hoy hace muy buen tiempo.",
+              "Яке щастя! Сьогодні дуже гарна погода."
+            ],
+            [
+              "estar + дієприкметник",
+              "está nublado / despejado",
+              "Esta mañana está nublado, pero no hace frío.",
+              "Сьогодні вранці хмарно, але не холодно."
+            ],
+            [
+              "llover (o → ue)",
+              "llueve / llueve mucho",
+              "¿Llueve fuera? Sí, llueve un poco.",
+              "Надворі йде дощ? Так, трохи крапає."
+            ],
+            [
+              "¡Qué + …! (комплімент)",
+              "¡Qué buen día! / ¡Qué bonito!",
+              "¡Qué buen día hace! Y qué camisa tan bonita.",
+              "Який чудовий день! І яка гарна сорочка."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡Hola! ¡Qué buen día hace hoy en Málaga, verdad?",
+          "Привіт! Який сьогодні чудовий день у Малазі, правда?",
+          "",
+          "/ˈola ˈke ˈβwen ˈdia ˈaθe ˈoj em ˈmalaɣa βeɾˈðað/"
+        ],
+        [
+          "Hoy hace mucho calor, pero en la playa hace un poco de viento.",
+          "Сьогодні дуже спекотно, але на пляжі трохи дме вітер.",
+          "",
+          "/ˈoj ˈaθe ˈmutʃo kaˈloɾ ˈpeɾo en la ˈplaʝa ˈaθe um ˈpoko ðe ˈβjento/"
+        ],
+        [
+          "Ahora está nublado, pero creo que no llueve.",
+          "Зараз хмарно, але думаю, що дощу немає.",
+          "",
+          "/aˈoɾa esˈta nuˈβlaðo ˈpeɾo ˈkɾeo ke ˈno ˈʎweβe/"
+        ],
+        [
+          "¡Qué chaqueta tan bonita llevas! ¿Es nueva?",
+          "Яка на тобі гарна куртка! Вона нова?",
+          "",
+          "/ˈke tʃaˈketa tam boˈnita ˈʎeβas ˈes ˈnweβa/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Обережно: «hace calor» vs «tengo calor»!",
+        "body": "Про <strong>погоду</strong> завжди кажемо <code>hace calor / hace frío</code> («надворі спекотно / холодно»). А про <strong>власні відчуття</strong> — через <code>tener</code>: <code>Tengo calor</code> («Мені спекотно»), <code>¿Tenéis frío?</code> («Вам холодно?»). Не кажіть <s>Estoy calor</s>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-time-weather-spain.webp",
+        "caption": "Сонячна набережна в Малазі: погода й теплі компліменти — найкращий початок розмови.",
+        "altText": "Ілюстрація до уроку про погоду та легкі розмови в Іспанії"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Як природно почати small talk в Іспанії: три прості формули",
+      "notes": [
+        "В Іспанії коротка дружня розмова з незнайомцями в кафе, парку чи ліфті — це норма ввічливості. Не потрібно довгих вступів: достатньо усмішки й однієї легкої фрази.",
+        "<strong>1. Коментар + <code>¿verdad?</code> («правда ж?»):</strong> це чарівне слово запрошує співрозмовника до відповіді. Наприклад: <code>¡Qué buen día hace hoy, ¿verdad?</code> або <code>Hace bastante calor hoy, ¿no?</code>",
+        "<strong>2. Щирий комплімент через <code>¡Qué + іменник + tan + прикметник!</code>:</strong> <code>¡Qué perro tan simpático!</code> («Який милий песик!»), <code>¡Qué bolso tan bonito!</code> («Яка гарна сумка!»). В Іспанії люди часто й тепло приймають компліменти відповіддю <code>¡Gracias! Qué amable</code> («Дякую! Як люб’язно»).",
+        "<strong>3. Легке запитання про місце чи настрій:</strong> <code>¿Eres de aquí?</code> («Ти звідси?»), <code>¿Vivís por este barrio?</code> («Ви живете в цьому районі?»), <code>¿Qué tal el día?</code> («Як проходить день?»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація",
+            "Фраза-криголам (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "У ліфті чи на вулиці",
+              "¡Buenos días! Qué buen día hace hoy, ¿verdad?",
+              "Доброго ранку! Який сьогодні чудовий день, правда?"
+            ],
+            [
+              "Комплімент співрозмовнику",
+              "¡Qué camiseta tan chula! Me encanta el color.",
+              "Яка класна футболка! Мені дуже подобається колір."
+            ],
+            [
+              "У кафе чи на набережній",
+              "Perdona, ¿eres de aquí o estás de visita?",
+              "Вибач, ти звідси чи приїхав(ла) в гості?"
+            ],
+            [
+              "До групи друзів (vosotros)",
+              "¡Hola! ¿Qué tal? ¿Tenéis calor con este sol?",
+              "Привіт! Як справи? Вам спекотно на такому сонці?"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¡Qué perro tan simpático! ¿Cómo se llama?",
+          "Який милий песик! Як його звати?",
+          "",
+          "/ˈke ˈpero tan simˈpatiko ˈkomo se ˈʎama/"
+        ],
+        [
+          "Perdona, ¿eres de Málaga o vives aquí desde hace poco?",
+          "Вибач, ти з Малаги чи живеш тут нещодавно?",
+          "",
+          "/peɾˈðona ˈeɾes ðe ˈmalaɣa o ˈβiβes aˈki ˈðesðe ˈaθe ˈpoko/"
+        ],
+        [
+          "¡Muchas gracias, qué amable! Me gusta mucho este barrio.",
+          "Дуже дякую, як люб’язно! Мені дуже подобається цей район.",
+          "",
+          "/ˈmutʃas ˈɣɾaθjas ˈke aˈmaβle me ˈɣusta ˈmutʃo ˈeste ˈbarjo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Маленьке слово-магніт «¿verdad?» та «¿no?»",
+        "body": "Додайте <code>¿verdad?</code> або <code>¿no?</code> у кінець майже будь-якого речення про погоду чи місце — і монолог миттєво стане діалогом: <code>Este café está riquísimo, ¿verdad?</code> («Ця кава дуже смачна, правда?»)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 14 слів для погоди та легкого знайомства",
+      "notes": [
+        "14 найпотрібніших слів і виразів для невимушеної розмови про погоду та перших компліментів.",
+        "Зверніть увагу на міжзубний звук <code>/θ/</code> у <code>hace</code> та м’який <code>/ʎ/</code> у <code>llueve</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "hace sol",
+              "сонячно",
+              "вираз",
+              "/ˈaθe ˈsol/",
+              "En Málaga casi siempre hace sol."
+            ],
+            [
+              "hace calor",
+              "спекотно",
+              "вираз",
+              "/ˈaθe kaˈloɾ/",
+              "Hoy hace mucho calor en el centro."
+            ],
+            [
+              "hace frío",
+              "холодно",
+              "вираз",
+              "/ˈaθe ˈfɾio/",
+              "En enero hace un poco de frío por la mañana."
+            ],
+            [
+              "hace viento",
+              "вітряно",
+              "вираз",
+              "/ˈaθe ˈβjento/",
+              "Cerca del mar hace viento hoy."
+            ],
+            [
+              "hace buen tiempo",
+              "гарна погода",
+              "вираз",
+              "/ˈaθe ˈβwen ˈtjempo/",
+              "Qué bien, hoy hace muy buen tiempo."
+            ],
+            [
+              "está nublado",
+              "хмарно",
+              "вираз",
+              "/esˈta nuˈβlaðo/",
+              "El cielo está nublado esta tarde."
+            ],
+            [
+              "llueve (llover)",
+              "іде дощ (іти — про дощ)",
+              "дієсл.",
+              "/ˈʎweβe/",
+              "¡Mira, ya no llueve!"
+            ],
+            [
+              "¡qué buen día!",
+              "який чудовий день!",
+              "вигук",
+              "/ˈke ˈβwen ˈdia/",
+              "¡Buenos días! ¡Qué buen día hace hoy!"
+            ],
+            [
+              "¿verdad?",
+              "правда? чи не так?",
+              "питальне слово",
+              "/beɾˈðað/",
+              "Esta plaza es preciosa, ¿verdad?"
+            ],
+            [
+              "bonito / bonita",
+              "гарний / гарна",
+              "прикм.",
+              "/boˈnito/",
+              "¡Qué gafas tan bonitas!"
+            ],
+            [
+              "chulo / chula",
+              "класний / крутий (розм. Іспанія)",
+              "прикм.",
+              "/ˈtʃulo/",
+              "¡Qué mochila tan chula llevas!"
+            ],
+            [
+              "simpático / simpática",
+              "милий, приємний, доброзичливий",
+              "прикм.",
+              "/simˈpatiko/",
+              "Tus vecinos son muy simpáticos."
+            ],
+            [
+              "amable",
+              "люб’язний, ввічливий",
+              "прикм.",
+              "/aˈmaβle/",
+              "¡Muchas gracias, qué amable eres!"
+            ],
+            [
+              "el barrio",
+              "район (міста)",
+              "ім. ч. р.",
+              "/el ˈbarjo/",
+              "¿Vivís cerca de este barrio?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Словечко Іспанії: «chulo / chula»",
+        "body": "В Іспанії прикметник <code>chulo/a</code> дуже популярний для невимушених компліментів речам, одягу й місцям: <code>¡Qué sitio tan chulo!</code> («Яке класне місце!»), <code>¡Qué zapatillas tan chulas!</code> («Які класні кросівки!»)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Знайомство на сонячній терасі в Малазі",
+      "notes": [
+        "Ольга щойно переїхала до Малаги й п’є ранкову каву на терасі. За сусіднім столиком сидить Карлос із песиком — ідеальна нагода для легкого <em>small talk</em>!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Carlos",
+          "target": "¡Buenos días! Qué buen día hace hoy, ¿verdad?",
+          "translation": "Доброго ранку! Який сьогодні чудовий день, правда?",
+          "note": "Класичний іспанський початок розмови: <code>¡Qué buen día hace hoy, ¿verdad?</code>"
+        },
+        {
+          "speaker": "Olga",
+          "target": "¡Sí, buenísimo! Hace sol y no hace mucho calor todavía.",
+          "translation": "Так, чудовий! Сонячно, і ще не надто спекотно.",
+          "note": "Природна відповідь із <code>hace sol</code> і <code>no hace mucho calor</code>."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "Ayer por la tarde estaba nublado, pero hoy hace muy buen tiempo. Por cierto, ¡qué mochila tan chula llevas!",
+          "translation": "Учора ввечері було хмарно, але сьогодні дуже гарна погода. До речі, який класний у тебе рюкзак!",
+          "note": "<code>por cierto</code> («до речі») + комплімент <code>¡qué… tan chula!</code>."
+        },
+        {
+          "speaker": "Olga",
+          "target": "¡Oh, muchas gracias, qué amable! Y ¡qué perro tan simpático tienes! ¿Cómo se llama?",
+          "translation": "Ой, дуже дякую, як люб’язно! А який у тебе милий песик! Як його звати?",
+          "note": "Приймаємо комплімент і повертаємо його співрозмовнику."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "Se llama Toby. Es muy tranquilo. Perdona, ¿eres de aquí o estás de visita?",
+          "translation": "Його звати Тобі. Він дуже спокійний. Вибач, ти звідси чи приїхала в гості?",
+          "note": "Ввічливий перехід до знайомства через <code>Perdona, ¿eres de aquí…?</code>"
+        },
+        {
+          "speaker": "Olga",
+          "target": "Soy de Ucrania, pero vivo en este barrio desde hace un mes. Me encanta que aquí casi nunca llueve.",
+          "translation": "Я з України, але живу в цьому районі вже місяць. Мені дуже подобається, що тут майже ніколи не йде дощ.",
+          "note": "<code>el barrio</code> + <code>llueve</code> (від <code>llover</code>)."
+        },
+        {
+          "speaker": "Carlos",
+          "target": "¡Qué bien! Bienvenida a Málaga. Si algún día hace viento en la playa, este café siempre está genial.",
+          "translation": "Як чудово! Ласкаво просимо до Малаги. Якщо якось на пляжі буде вітряно, у цьому кафе завжди класно.",
+          "note": "Тепла гостинність + <code>hace viento</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Малага: 300 сонячних днів і культура терас",
+        "body": "У Малазі (<code>Costa del Sol</code>) понад 300 сонячних днів на рік, тому життя проходить на вулиці й на <code>terrazas</code>. Не бійтеся усміхнутися й сказати сусіду по столику <code>¡Qué buen día hace!</code> — в Андалусії відкритий і теплий <em>small talk</em> сприймають із великою радістю."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "hace sol",
+      "hace calor",
+      "hace frío",
+      "hace viento",
+      "hace buen tiempo",
+      "está nublado",
+      "llueve",
+      "¡qué buen día!",
+      "¿verdad?",
+      "chulo / chula",
+      "simpático / simpática",
+      "amable"
+    ],
+    "gaps": [
+      {
+        "prompt": "Hoy ___ mucho sol y hace calor en la playa de Málaga. (hacer)",
+        "solution": "hace",
+        "accepted": [
+          "hace"
+        ],
+        "hint": "Для погоди вживаємо безособову форму 3-ї ос. одн. від <code>hacer</code>.",
+        "explanation": "<code>Hace sol / hace calor</code> — основна конструкція для опису погоди."
+      },
+      {
+        "prompt": "Esta mañana el cielo ___ nublado, pero no hace frío. (estar)",
+        "solution": "está",
+        "accepted": [
+          "está"
+        ],
+        "hint": "Стан неба передаємо дієсловом <code>estar</code> (3-тя ос. одн.).",
+        "explanation": "<code>Está nublado</code> («хмарно») — завжди з <code>estar</code>."
+      },
+      {
+        "prompt": "En verano aquí casi nunca ___ , siempre hace buen tiempo. (llover)",
+        "solution": "llueve",
+        "accepted": [
+          "llueve"
+        ],
+        "hint": "Дієслово <code>llover</code> змінює корінь <code>o → ue</code> у 3-й ос. одн.",
+        "explanation": "<code>Llover → llueve</code> («іде дощ»)."
+      },
+      {
+        "prompt": "¡___ buen día hace hoy! Vamos a pasear por el barrio.",
+        "solution": "Qué",
+        "accepted": [
+          "Qué",
+          "Que"
+        ],
+        "hint": "Окличне слово зі знаком наголосу для емоційного вигуку.",
+        "explanation": "<code>¡Qué buen día!</code> — живий іспанський вигук із тильдою на <code>é</code>."
+      },
+      {
+        "prompt": "Este café es muy bonito y tranquilo, ¿___?",
+        "solution": "verdad",
+        "accepted": [
+          "verdad"
+        ],
+        "hint": "Коротке слово-питання в кінці речення («правда?»).",
+        "explanation": "<code>¿verdad?</code> природно запрошує співрозмовника підтримати розмову."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Який чудовий день сьогодні в Малазі, правда?",
+        "solution": "¡Qué buen día hace hoy en Málaga, verdad?",
+        "accepted": [
+          "¡Qué buen día hace hoy en Málaga, verdad?",
+          "Qué buen día hace hoy en Málaga, ¿verdad?",
+          "¡Qué buen día hace hoy en Málaga, ¿verdad?"
+        ],
+        "hint": "<code>¡Qué buen día hace hoy…</code> + <code>verdad</code>.",
+        "explanation": "Ідеальна фраза-криголам для знайомства чи розмови на вулиці."
+      },
+      {
+        "prompt": "Сьогодні сонячно, але трохи вітряно.",
+        "solution": "Hoy hace sol, pero hace un poco de viento.",
+        "accepted": [
+          "Hoy hace sol, pero hace un poco de viento.",
+          "Hoy hace sol pero hace un poco de viento."
+        ],
+        "hint": "<code>hace sol</code> + <code>pero</code> + <code>hace un poco de viento</code>.",
+        "explanation": "Обидва погодні явища вживаються з безособовим <code>hace</code>."
+      },
+      {
+        "prompt": "Зараз хмарно, але дощу немає.",
+        "solution": "Ahora está nublado, pero no llueve.",
+        "accepted": [
+          "Ahora está nublado, pero no llueve.",
+          "Ahora está nublado pero no llueve."
+        ],
+        "hint": "<code>está nublado</code> + <code>no llueve</code>.",
+        "explanation": "Поєднуємо <code>estar nublado</code> і дієслово <code>llover → llueve</code>."
+      },
+      {
+        "prompt": "Яка класна куртка! Дуже гарний колір.",
+        "solution": "¡Qué chaqueta tan chula! Es un color muy bonito.",
+        "accepted": [
+          "¡Qué chaqueta tan chula! Es un color muy bonito.",
+          "¡Qué chaqueta tan bonita! Es un color muy bonito.",
+          "¡Qué chaqueta tan chula! Qué color tan bonito."
+        ],
+        "hint": "<code>¡Qué chaqueta tan chula!</code> + <code>bonito</code>.",
+        "explanation": "Природний іспанський комплімент за формулою <code>¡Qué + іменник + tan + прикметник!</code>."
+      },
+      {
+        "prompt": "Вибач, ти звідси чи живеш у цьому районі?",
+        "solution": "Perdona, ¿eres de aquí o vives en este barrio?",
+        "accepted": [
+          "Perdona, ¿eres de aquí o vives en este barrio?",
+          "Perdona, ¿eres de aquí o vives por este barrio?"
+        ],
+        "hint": "<code>Perdona, ¿eres de aquí…?</code> + <code>el barrio</code>.",
+        "explanation": "Ввічливе й легке запитання для продовження <em>small talk</em>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Погода: hacer · estar · llover",
+      "items": [
+        {
+          "term": "hace sol / hace calor / hace frío / hace viento",
+          "meaning": "сонячно / спекотно / холодно / вітряно"
+        },
+        {
+          "term": "hace buen tiempo / hace mal tiempo",
+          "meaning": "гарна погода / погана погода"
+        },
+        {
+          "term": "está nublado / está despejado",
+          "meaning": "хмарно / ясно"
+        },
+        {
+          "term": "llueve (від llover)",
+          "meaning": "іде дощ"
+        },
+        {
+          "term": "Tengo calor / frío (≠ Hace calor / frío)",
+          "meaning": "Мені спекотно / холодно (про людину, не погоду)"
+        }
+      ]
+    },
+    {
+      "title": "Фрази-криголами та компліменти",
+      "items": [
+        {
+          "term": "¡Qué buen día hace hoy, ¿verdad?",
+          "meaning": "Який чудовий день сьогодні, правда?"
+        },
+        {
+          "term": "¡Qué + іменник + tan + прикметник!",
+          "meaning": "комплімент: ¡Qué mochila tan chula!"
+        },
+        {
+          "term": "¡Muchas gracias, qué amable!",
+          "meaning": "Дуже дякую, як люб’язно!"
+        },
+        {
+          "term": "Perdona, ¿eres de aquí?",
+          "meaning": "Вибач, ти звідси?"
+        },
+        {
+          "term": "chulo/a · simpático/a · el barrio",
+          "meaning": "класний · милий/приємний · район"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Як правильно сказати іспанською «Сьогодні дуже спекотно» (про погоду)?",
+      "options": [
+        "Hoy es mucho calor.",
+        "Hoy está mucho calor.",
+        "Hoy hace mucho calor.",
+        "Hoy tiene mucho calor."
+      ],
+      "answer": 2,
+      "why": "Для погоди в іспанській вживається безособова конструкція <code>hace + іменник</code>: <code>Hoy hace mucho calor</code>."
+    },
+    {
+      "prompt": "Оберіть правильне дієслово: «Esta tarde el cielo ___ nublado.»",
+      "options": [
+        "hace",
+        "está",
+        "es",
+        "llueve"
+      ],
+      "answer": 1,
+      "why": "Зі станом неба <code>nublado</code> завжди вживається <code>estar</code>: <code>está nublado</code>."
+    },
+    {
+      "prompt": "Як сказати «Мені холодно» (про власне відчуття, а не про погоду)?",
+      "options": [
+        "Hago frío.",
+        "Estoy frío.",
+        "Tengo frío.",
+        "Soy frío."
+      ],
+      "answer": 2,
+      "why": "Власне відчуття тепла чи холоду в іспанській передається через <code>tener</code>: <code>Tengo frío / Tengo calor</code>."
+    },
+    {
+      "prompt": "Оберіть природний іспанський комплімент рюкзаку співрозмовника:",
+      "options": [
+        "¡Qué mochila tan chula!",
+        "¡Qué chula hace mochila!",
+        "¡Cuánto mochila bonita!",
+        "¡Hace muy chula mochila!"
+      ],
+      "answer": 0,
+      "why": "Для теплих компліментів працює формула <code>¡Qué + іменник + tan + прикметник!</code>: <code>¡Qué mochila tan chula!</code>"
+    },
+    {
+      "prompt": "Що означає запитання «¿Llueve fuera?»?",
+      "options": [
+        "Надворі вітряно?",
+        "Надворі йде дощ?",
+        "Надворі сонячно?",
+        "Надворі холодно?"
+      ],
+      "answer": 1,
+      "why": "<code>Llueve</code> — це форма теперішнього часу від <code>llover</code> («іти — про дощ»)."
+    }
+  ],
+  "mission": {
+    "title": "Місія в Малазі: почніть легку розмову на терасі",
+    "prompt": "<p>Уявіть, що ви п’єте каву на сонячній терасі в Малазі й хочете перекинутися кількома словами з приємним сусідом за сусіднім столиком. Напишіть мінідіалог (5–6 реплік):</p><ol><li>Почніть із привітання та коментаря про погоду (<code>hace sol / calor / viento</code>, <code>está nublado</code> або <code>llueve</code>) із питанням <code>¿verdad?</code>.</li><li>Зробіть один щирий комплімент через <code>¡Qué + іменник + tan + прикметник!</code> (наприклад, з <code>bonito/a</code> або <code>chulo/a</code>).</li><li>Запитайте, чи людина звідси (<code>¿Eres de aquí?</code>), і додайте ввічливу реакцію (<code>¡Muchas gracias, qué amable!</code>).</li></ol>",
+    "criteria": [
+      "Правильно вжито щонайменше дві погодні конструкції (hace sol/calor/frío/viento, está nublado або llueve).",
+      "Використано фразу-криголам із ¿verdad? та комплімент за моделлю ¡Qué + іменник + tan + прикметник!.",
+      "Репліки звучать природно, ввічливо й відповідають рівню CEFR A1."
+    ]
+  }
+}

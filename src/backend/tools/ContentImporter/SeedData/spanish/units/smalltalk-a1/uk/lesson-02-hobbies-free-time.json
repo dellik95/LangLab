@@ -1,0 +1,621 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/cities/valencia.webp",
+  "estimatedMinutes": 16,
+  "xpReward": 50,
+  "objectives": [
+    "Розповідати про свої хобі й вільний час дієсловами <code>gustar</code>, <code>encantar</code> (<code>me gusta / me gustan, me encanta / me encantan</code>) і <code>preferir</code> (<code>prefiero, prefieres, preferís</code>).",
+    "Природно погоджуватися або висловлювати іншу думку в розмові: <code>a mí también</code>, <code>a mí tampoco</code>, <code>a mí sí</code>, <code>a mí no</code>.",
+    "Називати улюблені заняття у вільний час (<code>pasear en bici, escuchar música, cocinar, ver series, hacer deporte, leer</code>) і розпитувати нових знайомих про їхні інтереси."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Хобі та вподобання: gustar · encantar · preferir (і як погоджуватися)",
+      "notes": [
+        "Коли розмова у Валенсії переходить від погоди до знайомства, наступне запитання майже завжди звучить так: <code>¿Qué te gusta hacer en tu tiempo libre?</code> («Що ти любиш робити у вільний час?»).",
+        "<strong>1. Як працюють <code>gustar</code> («подобатися») та <code>encantar</code> («дуже подобатися / обожнювати»):</strong> вони узгоджуються з ТИМ, що подобається! <mark>Однина або дієслово (інфінітив) → <code>gusta / encanta</code></mark> (<code>Me gusta leer</code>, <code>Me encanta el cine</code>). <mark>Множина → <code>gustan / encantan</code></mark> (<code>Me gustan las series</code>, <code>Nos encantan los deportes</code>). Займенники: <code>me, te, le, nos, os, les</code>.",
+        "<strong>2. Дієслово <code>preferir</code> («надавати перевагу»)</strong> відмінюється як звичайне дієслово (<code>e → ie</code>, крім <code>nosotros/vosotros</code>): <code>prefiero, prefieres, prefiere, preferimos, preferís, prefieren</code>. Наприклад: <code>Prefiero pasear por el parque</code>.",
+        "<strong>3. Чотири короткі реакції на смаки співрозмовника:</strong> погоджуємося зі ствердженням — <code>¡A mí también!</code> («І мені теж!»); погоджуємося із запереченням — <code>A mí tampoco</code> («І мені теж ні»); заперечуємо ствердження — <code>Pues a mí no</code>; заперечуємо заперечення — <code>Pues a mí sí</code>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція",
+            "Форма (ES)",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "gustar + інфінітив / однина",
+              "me / te / os gusta",
+              "¿Qué os gusta hacer los fines de semana?",
+              "Що вам подобається робити на вихідних?"
+            ],
+            [
+              "gustar + множина",
+              "me / te / nos gustan",
+              "Me gustan mucho los parques de Valencia.",
+              "Мені дуже подобаються парки Валенсії."
+            ],
+            [
+              "encantar (сильна симпатія)",
+              "me encanta / me encantan",
+              "Me encanta cocinar y me encantan las tapas.",
+              "Я обожнюю готувати й обожнюю тапас."
+            ],
+            [
+              "preferir (e → ie)",
+              "prefiero / prefieres / preferís",
+              "Prefiero ir en bici por el Jardín del Turia.",
+              "Я волію кататися на велосипеді парком Турія."
+            ],
+            [
+              "Згода (+ / –)",
+              "A mí también / A mí tampoco",
+              "—Me gusta correr. —¡A mí también!",
+              "—Мені подобається бігати. —І мені теж!"
+            ],
+            [
+              "Інша думка",
+              "Pues a mí no / Pues a mí sí",
+              "—No me gusta madrugar. —Pues a mí sí.",
+              "—Я не люблю рано вставати. —А я навпаки, люблю."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En mi tiempo libre me encanta pasear en bici y escuchar música.",
+          "У вільний час я обожнюю кататися на велосипеді й слухати музику.",
+          "",
+          "/em mi ˈtjempo ˈliβɾe me eŋˈkanta paseˈaɾ em ˈbiθi i eskuˈtʃaɾ ˈmusika/"
+        ],
+        [
+          "Me gustan mucho las series españolas, pero prefiero leer antes de dormir.",
+          "Мені дуже подобаються іспанські серіали, але я волію читати перед сном.",
+          "",
+          "/me ˈɣustam ˈmutʃo las ˈseɾjes espaˈɲolas ˈpeɾo pɾeˈfjeɾo leˈeɾ ˈantes ðe ðoɾˈmiɾ/"
+        ],
+        [
+          "—¿Te gusta hacer deporte? —Sí, mucho. —¡A mí también!",
+          "—Тобі подобається займатися спортом? —Так, дуже. —І мені теж!",
+          "",
+          "/te ˈɣusta aˈθeɾ ðeˈpoɾte ˈsi ˈmutʃo a ˈmi tamˈbjen/"
+        ],
+        [
+          "—No me gusta nada el fútbol. —A mí tampoco, prefiero la playa.",
+          "—Мені зовсім не подобається футбол. —І мені теж, я волію пляж.",
+          "",
+          "/ˈno me ˈɣusta ˈnaða el ˈfutβol a ˈmi tamˈpoko pɾeˈfjeɾo la ˈplaʝa/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Типова пастка A1: НЕ кажіть «Me encanta mucho» і «Yo también» із gustar!",
+        "body": "1) <code>encantar</code> уже означає «дуже подобатися», тому слово <code>mucho</code> до нього не додаємо (просто <code>Me encanta</code> або <code>Me encanta muchísimo</code>).<br>2) На фразу з <code>gustar / encantar</code> відповідаємо <strong><code>A mí también / A mí tampoco</code></strong> (а НЕ <s>Yo también</s>!)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-weekend-plans.webp",
+        "caption": "Валенсія: обговорюємо хобі, велосипедні прогулянки та улюблені способи відпочинку.",
+        "altText": "Ілюстрація до уроку про хобі, вільний час та дієслова gustar і encantar"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Спільні інтереси зближують: «¿Y a ti?» та м’яка незгода «Pues a mí…»",
+      "notes": [
+        "Найкращий секрет легкого діалогу — не просто відповісти про себе, а одразу повернути м’яч співрозмовнику коротким <code>¿Y a ti?</code> («А тобі?») або <code>¿Y a vosotros?</code> («А вам?»).",
+        "Зверніть увагу на різницю в запитаннях: після <code>gustar / encantar</code> кажемо <mark><code>¿Y a ti?</code></mark> (<code>Me gusta cocinar, ¿y a ti?</code>), а після звичайних дієслів на кшталт <code>preferir</code> — <mark><code>¿Y tú?</code></mark> (<code>Prefiero la montaña, ¿y tú?</code>).",
+        "А якщо смаки не збігаються, в Іспанії це звучить м’яко й дружньо зі словом <code>pues</code> («ну, а от»): <code>—No me gusta correr. —Pues a mí sí, me relaja mucho</code> («—Я не люблю бігати. —А мені навпаки, це мене дуже розслабляє»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Репліка співрозмовника (ES)",
+            "Якщо у вас так само",
+            "Якщо у вас інакше"
+          ],
+          "rows": [
+            [
+              "Me gusta mucho viajar.",
+              "¡A mí también!",
+              "Pues a mí no mucho."
+            ],
+            [
+              "Me encantan los conciertos.",
+              "¡A mí también!",
+              "Pues a mí no, prefiero sitios tranquilos."
+            ],
+            [
+              "No me gusta ver la tele.",
+              "A mí tampoco.",
+              "Pues a mí sí, veo muchas series."
+            ],
+            [
+              "Prefiero el mar a la montaña.",
+              "Yo también.",
+              "Pues yo prefiero la montaña."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me encanta hacer fotos por la ciudad, ¿y a ti?",
+          "Я обожнюю фотографувати в місті, а ти?",
+          "",
+          "/me eŋˈkanta aˈθeɾ ˈfotos poɾ la θjuˈðað i a ˈti/"
+        ],
+        [
+          "¿Preferís salir a cenar o cocinar en casa?",
+          "Ви волієте піти повечеряти в ресторан чи приготувати вдома?",
+          "",
+          "/pɾefeˈɾis saˈliɾ a θeˈnaɾ o koθiˈnaɾ eŋ ˈkasa/"
+        ],
+        [
+          "No me gusta nada quedarme en casa todo el día. —A mí tampoco.",
+          "Я зовсім не люблю сидіти вдома цілий день. —І я теж.",
+          "",
+          "/ˈno me ˈɣusta ˈnaða keˈðaɾme eŋ ˈkasa ˈtoðo el ˈdia a ˈmi tamˈpoko/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Маленький підсилювач «nada» для заперечення",
+        "body": "Хочете сказати «зовсім не подобається»? Просто поставте <code>nada</code> після <code>gusta/gustan</code>: <code>No me gusta nada el calor extremo</code> («Мені зовсім не подобається сильна спека»)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 14 слів про хобі, смаки та вільний час",
+      "notes": [
+        "14 базових дієслів і фраз для розмов про інтереси та вільний час в Іспанії.",
+        "Звертайте увагу на <code>/θ/</code> у <code>cocinar, bici, hacer</code> та <code>/x/</code> у <code>viajar</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el tiempo libre",
+              "вільний час",
+              "ім. ч. р.",
+              "/el ˈtjempo ˈliβɾe/",
+              "¿Qué haces en tu tiempo libre?"
+            ],
+            [
+              "gustar (me gusta / gustan)",
+              "подобатися",
+              "дієсл.",
+              "/ɡusˈtaɾ/",
+              "Me gustan mucho las películas españolas."
+            ],
+            [
+              "encantar (me encanta / encantan)",
+              "дуже подобатися, обожнювати",
+              "дієсл.",
+              "/eŋkanˈtaɾ/",
+              "Me encanta pasear cerca del mar."
+            ],
+            [
+              "preferir (prefiero)",
+              "надавати перевагу, воліти",
+              "дієсл. (-ir)",
+              "/pɾefeˈɾiɾ/",
+              "Prefiero el café al té."
+            ],
+            [
+              "a mí también",
+              "і мені теж (згода з «+»)",
+              "вираз",
+              "/a ˈmi tamˈbjen/",
+              "—Me encanta Valencia. —¡A mí también!"
+            ],
+            [
+              "a mí tampoco",
+              "і мені теж ні (згода з «–»)",
+              "вираз",
+              "/a ˈmi tamˈpoko/",
+              "—No me gusta madrugar. —A mí tampoco."
+            ],
+            [
+              "pasear",
+              "гуляти (неспішно)",
+              "дієсл. (-ar)",
+              "/paseˈaɾ/",
+              "Nos gusta pasear por el parque."
+            ],
+            [
+              "ir en bici",
+              "кататися на велосипеді",
+              "дієсл. вираз",
+              "/ˈiɾ em ˈbiθi/",
+              "En Valencia es muy cómodo ir en bici."
+            ],
+            [
+              "hacer deporte",
+              "займатися спортом",
+              "дієсл. вираз",
+              "/aˈθeɾ ðeˈpoɾte/",
+              "¿Te gusta hacer deporte por la mañana?"
+            ],
+            [
+              "escuchar música",
+              "слухати музику",
+              "дієсл. вираз",
+              "/eskuˈtʃaɾ ˈmusika/",
+              "Siempre escucho música cuando camino."
+            ],
+            [
+              "ver series",
+              "дивитися серіали",
+              "дієсл. вираз",
+              "/ˈbeɾ ˈseɾjes/",
+              "Los domingos me gusta ver series en español."
+            ],
+            [
+              "cocinar",
+              "готувати (їжу)",
+              "дієсл. (-ar)",
+              "/koθiˈnaɾ/",
+              "Me encanta cocinar para mis amigos."
+            ],
+            [
+              "leer",
+              "читати",
+              "дієсл. (-er)",
+              "/leˈeɾ/",
+              "Prefiero leer en una terraza tranquila."
+            ],
+            [
+              "viajar",
+              "подорожувати",
+              "дієсл. (-ar)",
+              "/bjaˈxaɾ/",
+              "A todos nos encanta viajar por España."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "У Валенсії всі кажуть «la bici»!",
+        "body": "Повне слово <code>la bicicleta</code> в живій іспанській майже завжди скорочують до <code>la bici</code>: <code>Voy en bici al trabajo</code> («Я їжджу на роботу велосипедом»)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Розмова про хобі в парку Турія у Валенсії",
+      "notes": [
+        "Після мовного обміну у Валенсії Андрій і Марта йдуть разом парком <code>Jardín del Turia</code> і дізнаються, що мають багато спільних інтересів."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Marta",
+          "target": "Oye, Andrii, ¿qué te gusta hacer en tu tiempo libre aquí en Valencia?",
+          "translation": "Слухай, Андрію, що тобі подобається робити у вільний час тут, у Валенсії?",
+          "note": "Дружнє звертання <code>Oye</code> («слухай») + <code>¿qué te gusta hacer…?</code>"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Pues me encanta ir en bici por este parque y también me gusta mucho cocinar. ¿Y a ti?",
+          "translation": "Ну, я обожнюю кататися на велосипеді цим парком і ще мені дуже подобається готувати. А тобі?",
+          "note": "<code>me encanta</code> + інфінітив і повернення питання <code>¿Y a ti?</code>."
+        },
+        {
+          "speaker": "Marta",
+          "target": "¡A mí también me encanta ir en bici! Pero cocinar… la verdad es que no me gusta nada.",
+          "translation": "І я теж обожнюю кататися на велосипеді! А от готувати… чесно кажучи, я зовсім не люблю.",
+          "note": "Згода <code>¡A mí también!</code> + заперечення <code>no me gusta nada</code>."
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Jaja, ¡qué bien! Entonces yo cocino y tú eliges la música. ¿Te gustan los conciertos?",
+          "translation": "Ха-ха, як класно! Тоді я готую, а ти обираєш музику. Тобі подобаються концерти?",
+          "note": "Множина <code>los conciertos</code> → <code>¿Te gustan…?</code>"
+        },
+        {
+          "speaker": "Marta",
+          "target": "¡Sí, me encantan! Escuchar música en directo es genial. Por la noche, ¿prefieres salir o ver series en casa?",
+          "translation": "Так, я їх обожнюю! Слухати живу музику — це чудово. Увечері ти волієш виходити кудись чи дивитися серіали вдома?",
+          "note": "<code>me encantan</code> (множина) + <code>¿prefieres…?</code>"
+        },
+        {
+          "speaker": "Andrii",
+          "target": "Depende del día. Entre semana prefiero leer o ver series, porque no me gusta nada acostarme tarde.",
+          "translation": "Залежить від дня. У будні я волію читати або дивитися серіали, бо зовсім не люблю лягати пізно.",
+          "note": "<code>prefiero leer o ver series</code> + <code>no me gusta nada</code>."
+        },
+        {
+          "speaker": "Marta",
+          "target": "A mí tampoco, entre semana prefiero descansar. ¡Pero el fin de semana me encanta pasear y viajar cerca!",
+          "translation": "І я теж, у будні я волію відпочивати. Але на вихідних я обожнюю гуляти й подорожувати неподалік!",
+          "note": "Згода із запереченням <code>A mí tampoco</code> + <code>pasear y viajar</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Парк Турія у Валенсії — серце активного відпочинку",
+        "body": "<code>El Jardín del Turia</code> — величезний зелений парк завдовжки 9 км у старому руслі річки прямо в центрі Валенсії. Тут щодня зустрічаються бігуни, велосипедисти, компанії друзів на пікніках і учасники мовних зустрічей (<code>intercambios de idiomas</code>)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el tiempo libre",
+      "me gusta",
+      "me gustan",
+      "me encanta",
+      "preferir",
+      "a mí también",
+      "a mí tampoco",
+      "pasear",
+      "ir en bici",
+      "hacer deporte",
+      "ver series",
+      "cocinar"
+    ],
+    "gaps": [
+      {
+        "prompt": "En mi tiempo libre me ___ mucho los conciertos de música en directo. (gustar)",
+        "solution": "gustan",
+        "accepted": [
+          "gustan"
+        ],
+        "hint": "<code>Los conciertos</code> — множина, тому потрібна форма множини від <code>gustar</code>.",
+        "explanation": "Перед іменником у множині ставимо <code>gustan</code>: <code>Me gustan los conciertos</code>."
+      },
+      {
+        "prompt": "A mis amigos y a mí nos ___ pasear por el parque los domingos. (encantar)",
+        "solution": "encanta",
+        "accepted": [
+          "encanta"
+        ],
+        "hint": "Після дієслова вживається інфінітив (<code>pasear</code>) → форма однини!",
+        "explanation": "Перед інфінітивом завжди ставимо форму однини <code>encanta</code> (навіть якщо дієслів кілька)."
+      },
+      {
+        "prompt": "Por la mañana yo ___ hacer deporte y después leer un poco. (preferir, yo)",
+        "solution": "prefiero",
+        "accepted": [
+          "prefiero"
+        ],
+        "hint": "<code>Preferir</code> має зміну кореня <code>e → ie</code> у 1-й особі однини.",
+        "explanation": "<code>Preferir → yo prefiero</code>."
+      },
+      {
+        "prompt": "—Me encanta viajar por España. —¡A mí ___!",
+        "solution": "también",
+        "accepted": [
+          "también"
+        ],
+        "hint": "Погоджуємося зі стверджувальним реченням («і мені теж!»).",
+        "explanation": "Згода зі ствердженням після <code>gustar / encantar</code> — <code>¡A mí también!</code>."
+      },
+      {
+        "prompt": "—No me gusta nada ver la tele. —A mí ___ , prefiero ir en bici.",
+        "solution": "tampoco",
+        "accepted": [
+          "tampoco"
+        ],
+        "hint": "Погоджуємося із заперечним реченням («і мені теж ні»).",
+        "explanation": "Згода із запереченням — завжди <code>A mí tampoco</code>."
+      },
+      {
+        "prompt": "¿Vosotros ___ salir a cenar o cocinar en casa hoy? (preferir, vosotros)",
+        "solution": "preferís",
+        "accepted": [
+          "preferís"
+        ],
+        "hint": "Форма <code>vosotros</code> від <code>preferir</code> (без зміни кореня, із тильдою на <code>í</code>!).",
+        "explanation": "Для <code>nosotros / vosotros</code> корінь не змінюється: <code>preferimos, preferís</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "У вільний час я обожнюю кататися на велосипеді й слухати музику.",
+        "solution": "En mi tiempo libre me encanta ir en bici y escuchar música.",
+        "accepted": [
+          "En mi tiempo libre me encanta ir en bici y escuchar música.",
+          "En mi tiempo libre me encanta pasear en bici y escuchar música."
+        ],
+        "hint": "<code>En mi tiempo libre</code> + <code>me encanta</code> + <code>ir en bici y escuchar música</code>.",
+        "explanation": "Перед інфінітивами <code>encantar</code> завжди стоїть в однині: <code>me encanta</code>."
+      },
+      {
+        "prompt": "Мені дуже подобаються іспанські серіали, а тобі?",
+        "solution": "Me gustan mucho las series españolas, ¿y a ti?",
+        "accepted": [
+          "Me gustan mucho las series españolas, ¿y a ti?",
+          "Me gustan mucho las series en español, ¿y a ti?"
+        ],
+        "hint": "<code>Me gustan mucho las series…</code> + <code>¿y a ti?</code>",
+        "explanation": "<code>Las series</code> — множина, тому <code>gustan</code>; повертаємо питання через <code>¿y a ti?</code>."
+      },
+      {
+        "prompt": "Мені зовсім не подобається готувати. —І мені теж.",
+        "solution": "No me gusta nada cocinar. —A mí tampoco.",
+        "accepted": [
+          "No me gusta nada cocinar. —A mí tampoco.",
+          "No me gusta nada cocinar. A mí tampoco."
+        ],
+        "hint": "<code>No me gusta nada cocinar</code> + <code>A mí tampoco</code>.",
+        "explanation": "Згода із запереченням після <code>gustar</code> будується через <code>A mí tampoco</code>."
+      },
+      {
+        "prompt": "Я волію гуляти парком, ніж сидіти вдома.",
+        "solution": "Prefiero pasear por el parque a quedarme en casa.",
+        "accepted": [
+          "Prefiero pasear por el parque a quedarme en casa.",
+          "Prefiero pasear por el parque antes que quedarme en casa.",
+          "Prefiero pasear por el parque que quedarme en casa."
+        ],
+        "hint": "<code>Prefiero pasear por el parque…</code> + <code>quedarme en casa</code>.",
+        "explanation": "Після <code>preferir</code> в іспанській природно вживається <code>preferir A a B</code>."
+      },
+      {
+        "prompt": "Вам подобається займатися спортом на вихідних? (vosotros)",
+        "solution": "¿Os gusta hacer deporte los fines de semana?",
+        "accepted": [
+          "¿Os gusta hacer deporte los fines de semana?",
+          "¿A vosotros os gusta hacer deporte los fines de semana?"
+        ],
+        "hint": "Займенник для <code>vosotros</code> з <code>gustar</code> — <code>os</code>.",
+        "explanation": "<code>¿Os gusta hacer deporte…?</code> — природне звертання до групи друзів в Іспанії."
+      },
+      {
+        "prompt": "Я обожнюю подорожувати й читати. —І я теж!",
+        "solution": "Me encanta viajar y leer. —¡A mí también!",
+        "accepted": [
+          "Me encanta viajar y leer. —¡A mí también!",
+          "Me encanta viajar y leer. A mí también."
+        ],
+        "hint": "<code>Me encanta viajar y leer</code> + <code>¡A mí también!</code>",
+        "explanation": "Навіть перед двома інфінітивами вживаємо однину <code>me encanta</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "gustar · encantar · preferir",
+      "items": [
+        {
+          "term": "me / te / le / nos / os / les gusta + одн. / інф.",
+          "meaning": "подобається (Me gusta leer)"
+        },
+        {
+          "term": "me / te / os gustan + множина",
+          "meaning": "подобаються (Me gustan las series)"
+        },
+        {
+          "term": "me encanta / me encantan (без «mucho»!)",
+          "meaning": "обожнюю / дуже подобається"
+        },
+        {
+          "term": "prefiero, prefieres, prefiere, preferimos, preferís",
+          "meaning": "надавати перевагу (e → ie, крім nos./vos.)"
+        }
+      ]
+    },
+    {
+      "title": "Погодження та хобі",
+      "items": [
+        {
+          "term": "¡A mí también! / A mí tampoco",
+          "meaning": "І мені теж! / І мені теж ні"
+        },
+        {
+          "term": "Pues a mí sí / Pues a mí no",
+          "meaning": "А мені так / А мені ні (м’яка незгода)"
+        },
+        {
+          "term": "¿Y a ti? / ¿Y a vosotros?",
+          "meaning": "А тобі? / А вам? (із gustar/encantar)"
+        },
+        {
+          "term": "ir en bici · pasear · hacer deporte · ver series",
+          "meaning": "кататися на велосипеді · гуляти · займатися спортом · дивитися серіали"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть правильне речення з «gustar»:",
+      "options": [
+        "Me gusta mucho las series españolas.",
+        "Me gustan mucho las series españolas.",
+        "Yo gusto mucho las series españolas.",
+        "Me gustan mucho ver series españolas."
+      ],
+      "answer": 1,
+      "why": "<code>Las series españolas</code> — множина, тому потрібна форма <code>me gustan</code> (а перед інфінітивом <code>ver</code> було б <code>me gusta</code>)."
+    },
+    {
+      "prompt": "Співрозмовник каже: «No me gusta nada madrugar.» Як погодитися з ним («І мені теж ні»)?",
+      "options": [
+        "¡A mí también!",
+        "Yo también.",
+        "A mí tampoco.",
+        "A mí no también."
+      ],
+      "answer": 2,
+      "why": "Із заперечною фразою на <code>gustar</code> погоджуємося через <code>A mí tampoco</code>."
+    },
+    {
+      "prompt": "Співрозмовник каже: «Me encanta pasear por Valencia.» Як погодитися?",
+      "options": [
+        "¡A mí también!",
+        "¡A mí tampoco!",
+        "¡Yo sí también!",
+        "¡Me también!"
+      ],
+      "answer": 0,
+      "why": "Зі стверджувальним реченням на <code>gustar / encantar</code> погоджуємося через <code>¡A mí también!</code>"
+    },
+    {
+      "prompt": "Заповніть пропуск: «¿Qué ___ hacer en vuestro tiempo libre?» (gustar, vosotros)",
+      "options": [
+        "nos gusta",
+        "os gusta",
+        "os gustan",
+        "les gusta"
+      ],
+      "answer": 1,
+      "why": "Для <code>vosotros</code> займенник — <code>os</code>, а перед інфінітивом <code>hacer</code> ставиться однина <code>gusta</code>."
+    },
+    {
+      "prompt": "Яке речення з «encantar» звучить найбільш природно іспанською?",
+      "options": [
+        "Me encanta mucho cocinar.",
+        "Yo encanto cocinar.",
+        "Me encanta cocinar.",
+        "Me encantan cocinar."
+      ],
+      "answer": 2,
+      "why": "<code>Encantar</code> уже містить значення «дуже», тому <code>mucho</code> не додаємо, а перед інфінітивом вживаємо однину <code>me encanta</code>."
+    },
+    {
+      "prompt": "Оберіть правильну форму «preferir» для «yo»: «Entre semana ___ leer en casa.»",
+      "options": [
+        "prefero",
+        "prefiero",
+        "prefiere",
+        "preferimos"
+      ],
+      "answer": 1,
+      "why": "У <code>preferir</code> корінь змінюється <code>e → ie</code>: <code>yo prefiero</code>."
+    }
+  ],
+  "mission": {
+    "title": "Місія у Валенсії: знайдіть спільні хобі на мовному обміні",
+    "prompt": "<p>Ви прийшли на вечір мовного обміну (<code>intercambio</code>) у Валенсії. Напишіть короткий діалог або розповідь про свої смаки (6–7 речень):</p><ol><li>Назвіть 2 речі, які вам подобаються або які ви обожнюєте (<code>me gusta / me gustan</code> та <code>me encanta</code>).</li><li>Назвіть 1 заняття, яке вам не подобається (<code>no me gusta nada…</code>), і 1 альтернативу з <code>preferir</code> (<code>prefiero…</code>).</li><li>Додайте мініобмін реакціями з <code>¡A mí también!</code>, <code>A mí tampoco</code> та питанням <code>¿Y a ti?</code>.</li></ol>",
+    "criteria": [
+      "Правильно використано узгодження gusta/gustan та encanta без зайвого «mucho».",
+      "Вжито preferir у правильній формі та щонайменше три хобі зі словника уроку.",
+      "Природно використано a mí también або a mí tampoco для підтримки діалогу."
+    ]
+  }
+}

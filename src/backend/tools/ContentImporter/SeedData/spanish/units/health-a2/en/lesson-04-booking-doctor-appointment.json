@@ -1,0 +1,606 @@
+{
+  "place": "Bilbao, España",
+  "heroImage": "/images/cities/bilbao.webp",
+  "estimatedMinutes": 19,
+  "xpReward": 60,
+  "objectives": [
+    "Book a medical appointment at a Spanish health center (<code>centro de salud</code>) using polite formulas (<code>Quería pedir cita previa con mi médico de cabecera, ¿Tiene hueco para…?</code>).",
+    "Reschedule or cancel an appointment smoothly by phone or at reception (<code>cambiar la cita, anular la cita, ¿Me viene mejor por la tarde?</code>).",
+    "Understand the basics of Spain's primary healthcare system: <strong>tarjeta sanitaria</strong> (TSI), <code>médico de cabecera</code>, <code>especialista</code>, and <code>consulta</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Booking & Rescheduling an Appointment: Quería… · ¿Podría…? · ¿Le viene bien…?",
+      "notes": [
+        "To book a doctor's visit politely in Spain—by phone or at the front desk (<code>mostrador</code>) of your <code>centro de salud</code>—soften direct <em>Quiero</em> into <code><strong>Quería pedir cita previa…</strong></code> ('I'd like to book an appointment…') and <code><strong>¿Podría cambiar / anular mi cita?</strong></code> ('Could I reschedule / cancel my appointment?').",
+        "<strong>The golden scheduling verb is <code>venir bien / venir mal</code>!</strong> It works just like <code>gustar</code> and <code>doler</code>: <code>¿<strong>Le viene bien</strong> el jueves a las diez?</code> ('Does Thursday at ten work for you?'), <code>El martes <strong>me viene mal</strong>, <strong>me viene mejor</strong> por la tarde</code> ('Tuesday doesn't work for me; the afternoon suits me better').",
+        "To ask for an open slot in a doctor's calendar, Spaniards naturally say <code><strong>¿Tiene algún hueco…?</strong></code> ('Do you have any opening…?')."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Booking Step",
+            "Polite Formula (ES)",
+            "Example (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Book an appointment",
+              "Quería pedir cita previa con…",
+              "Quería pedir cita previa con el médico de cabecera.",
+              "I'd like to book an appointment with my family doctor."
+            ],
+            [
+              "Ask for an opening",
+              "¿Tiene algún hueco el / para…?",
+              "¿Tiene algún hueco para esta semana?",
+              "Do you have any opening this week?"
+            ],
+            [
+              "Agree on a time",
+              "¿Le viene bien…? / Me viene mejor…",
+              "El jueves por la mañana me viene perfecto.",
+              "Thursday morning works great for me."
+            ],
+            [
+              "Reschedule",
+              "¿Podría cambiar la cita para…?",
+              "¿Podría cambiar mi cita para el viernes?",
+              "Could I move my appointment to Friday?"
+            ],
+            [
+              "Cancel",
+              "Llamo para anular / cancelar mi cita.",
+              "Llamo para anular mi cita de mañana.",
+              "I'm calling to cancel my appointment for tomorrow."
+            ],
+            [
+              "Confirm documents",
+              "¿Necesito traer la tarjeta sanitaria?",
+              "Traiga su tarjeta sanitaria y el NIE.",
+              "Bring your health card and your NIE."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, quería pedir cita previa con mi médica de cabecera para esta semana.",
+          "Good morning, I'd like to book an appointment with my family doctor for this week.",
+          "",
+          "/ˈbwenos ˈðias keˈɾia peˈðiɾ ˈθita ˈpɾeβja kom mi ˈmeðika ðe kaβeˈθeɾa ˈpaɾa ˈesta seˈmana/"
+        ],
+        [
+          "Lo siento, el miércoles a las nueve me viene mal por el trabajo; ¿tiene hueco por la tarde?",
+          "Sorry, Wednesday at nine doesn't work for me because of work; do you have an afternoon slot?",
+          "",
+          "/lo ˈsjento el ˈmjeɾkoles a las ˈnweβe me ˈβjene ˈmal poɾ el tɾaˈβaxo ˈtjene ˈweko poɾ la ˈtaɾðe/"
+        ],
+        [
+          "¿Podría anular mi cita del martes y pedir otra para el lunes que viene?",
+          "Could I cancel my Tuesday appointment and book another one for next Monday?",
+          "",
+          "/poˈðɾia anuˈlaɾ mi ˈθita ðel ˈmaɾtes i peˈðiɾ ˈotɾa ˈpaɾa el ˈlunes ke ˈβjene/"
+        ],
+        [
+          "Si vosotros ya tenéis tarjeta sanitaria, podéis pedir cita directamente desde la aplicación.",
+          "If you all already have a health card, you can book an appointment straight through the app.",
+          "",
+          "/si βoˈsotɾos ˈʝa teˈnejs taɾˈxeta saniˈtaɾja poˈðejs peˈðiɾ ˈθita ðiɾektaˈmente ˈdezðe la aplikaˈθjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "'Quería' Is NOT Past Tense in Requests!",
+        "body": "Although <code>quería</code> is grammatically <em>Imperfecto</em>, in Spain it is the most common <strong>polite present-tense request</strong> ('I would like…'). At reception desks, pharmacies, and banks, <code>Quería pedir cita</code> sounds much warmer than blunt <code>Quiero pedir cita</code>."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-doctor-pharmacy.webp",
+        "caption": "Bilbao: booking a visit with your family doctor at a Spanish centro de salud.",
+        "altText": "Illustration for the lesson on booking an appointment at a Spanish health center"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "How Spain's 'centro de salud' Works: Primary Care & Appointments",
+      "notes": [
+        "Spain's public healthcare starts at your local neighborhood clinic—<code><strong>el centro de salud</strong></code> (in the Basque Country, such as Bilbao, this network is called <em>Osakidetza</em>). Every resident with a <code><strong>tarjeta sanitaria</strong></code> is assigned a regular primary-care doctor: <code><strong>el médico / la médica de cabecera</strong></code> (or <code>médico de familia</code>).",
+        "To see a public specialist (<code>el especialista</code>: dermatologist, cardiologist, orthopedist), your family doctor first issues a referral slip called <code><strong>el volante</strong></code>.",
+        "You can book (<code>pedir cita previa</code>) three ways: via your region's mobile app, by phone, or in person at reception (<code>el mostrador de admisión</code>). On the day of your visit, you wait in <code>la sala de espera</code> until your number or name is called into <code>la consulta</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish Healthcare Term",
+            "What It Means in Practice (EN)"
+          ],
+          "rows": [
+            [
+              "el centro de salud",
+              "neighborhood public health center (primary care clinic)"
+            ],
+            [
+              "el médico / la médica de cabecera",
+              "your assigned family doctor / GP, your first point of contact"
+            ],
+            [
+              "la tarjeta sanitaria (TSI)",
+              "individual public health card (used for visits and electronic prescriptions)"
+            ],
+            [
+              "la consulta · la sala de espera",
+              "doctor's exam room / appointment · waiting room"
+            ],
+            [
+              "el volante · el especialista",
+              "referral slip · specialist doctor"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Primero tengo que ir al médico de cabecera para que me dé un volante para el especialista.",
+          "First I have to go to my family doctor so they can give me a referral to the specialist.",
+          "",
+          "/pɾiˈmeɾo ˈteŋɡo ke ˈiɾ al ˈmeðiko ðe kaβeˈθeɾa ˈpaɾa ke me ˈðe um boˈlante ˈpaɾa el espeθjaˈlista/"
+        ],
+        [
+          "¿Me puede decir su número de tarjeta sanitaria o su fecha de nacimiento?",
+          "Could you tell me your health card number or your date of birth?",
+          "",
+          "/me ˈpweðe ðeˈθiɾ su ˈnumeɾo ðe taɾˈxeta saniˈtaɾja o su ˈfetʃa ðe naθiˈmjento/"
+        ],
+        [
+          "Espere un momento en la sala de espera, la consulta es la número cuatro.",
+          "Please wait a moment in the waiting room; exam room number four.",
+          "",
+          "/esˈpeɾe um moˈmento en la ˈsala ðe esˈpeɾa la konˈsulta ˈes la ˈnumeɾo ˈkwatɾo/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "In-Person vs. Phone Visits: 'presencial' vs. 'telefónica'",
+        "body": "At Spanish <code>centros de salud</code>, staff will often ask: <code>¿Quiere cita presencial o telefónica?</code> ('Do you want an in-person or phone appointment?'). For renewing a prescription (<code>renovar una receta</code>) or checking test results (<code>resultados de análisis</code>), a quick phone call is usually all you need!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 14 Essential Terms for Booking at a Spanish Clinic",
+      "notes": [
+        "14 practical words and phrases to book, reschedule, or cancel an appointment at a <code>centro de salud</code> with ease.",
+        "Mind Castilian <code>/θ/</code> in <code>cita, cabecera, centro</code> and strong <code>/x/</code> in <code>tarjeta</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el centro de salud",
+              "public health center / local clinic",
+              "noun (m.)",
+              "/el ˈθentɾo ðe saˈluð/",
+              "Mi centro de salud está a cinco minutos a pie."
+            ],
+            [
+              "pedir cita previa",
+              "to book an appointment in advance",
+              "verb phrase",
+              "/peˈðiɾ ˈθita ˈpɾeβja/",
+              "Quiero pedir cita previa para esta tarde."
+            ],
+            [
+              "el médico / la médica de cabecera",
+              "family doctor / GP",
+              "noun (m. / f.)",
+              "/el ˈmeðiko ðe kaβeˈθeɾa/",
+              "Mi médica de cabecera es muy amable."
+            ],
+            [
+              "la tarjeta sanitaria",
+              "public health card",
+              "noun (f.)",
+              "/la taɾˈxeta saniˈtaɾja/",
+              "Siempre llevo la tarjeta sanitaria en la cartera."
+            ],
+            [
+              "el hueco",
+              "open slot / gap in schedule",
+              "noun (m.)",
+              "/el ˈweko/",
+              "¿Tiene algún hueco mañana por la mañana?"
+            ],
+            [
+              "venir bien / mal",
+              "to suit / not suit (schedule)",
+              "verb phrase",
+              "/beˈniɾ ˈβjen/",
+              "El jueves a las once me viene genial."
+            ],
+            [
+              "cambiar la cita",
+              "to reschedule an appointment",
+              "verb phrase",
+              "/kamˈbjaɾ la ˈθita/",
+              "Llamo porque necesito cambiar la cita."
+            ],
+            [
+              "anular / cancelar la cita",
+              "to cancel an appointment",
+              "verb phrase",
+              "/anuˈlaɾ la ˈθita/",
+              "Si no puedes ir, anula la cita cuanto antes."
+            ],
+            [
+              "la consulta",
+              "exam room; medical appointment",
+              "noun (f.)",
+              "/la konˈsulta/",
+              "La consulta de enfermería está en la planta baja."
+            ],
+            [
+              "la sala de espera",
+              "waiting room",
+              "noun (f.)",
+              "/la ˈsala ðe esˈpeɾa/",
+              "Hay poca gente hoy en la sala de espera."
+            ],
+            [
+              "el especialista",
+              "specialist doctor",
+              "noun (m. / f.)",
+              "/el espeθjaˈlista/",
+              "Tengo cita con el especialista el mes que viene."
+            ],
+            [
+              "presencial / telefónica",
+              "in-person / by phone (appointment)",
+              "adjective",
+              "/pɾesenˈθjal/",
+              "Prefiero una consulta presencial, por favor."
+            ],
+            [
+              "los análisis de sangre",
+              "blood tests",
+              "noun (m. pl.)",
+              "/los aˈnalisis ðe ˈsaŋɡɾe/",
+              "Tengo que hacerme unos análisis de sangre en ayunas."
+            ],
+            [
+              "renovar la receta",
+              "to renew a prescription",
+              "verb phrase",
+              "/renoˈβaɾ la reˈθeta/",
+              "Solo necesito renovar la receta de la alergia."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "On the Phone in Spain: '¿Dígame?' & '¿Me lo repite?'",
+        "body": "In Spain, receptionists answer the phone with <code>¿Dígame?</code> ('Hello / How can I help?'). If someone speaks too fast, politely ask: <code>Perdone, ¿me puede repetir el día y la hora más despacio?</code> ('Excuse me, could you repeat the day and time more slowly?')."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Calling a Centro de Salud in Bilbao — Rescheduling a Visit",
+      "notes": [
+        "Andriy calls his local <code>centro de salud</code> in Bilbao to reschedule an appointment with his family doctor because of a work meeting."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Recepcionista",
+          "target": "Centro de salud de Indautxu, buenos días. ¿Dígame?",
+          "translation": "Indautxu Health Center, good morning. How can I help you?",
+          "note": "Standard professional phone greeting in Spain (<code>¿Dígame?</code>)."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Buenos días. Mire, tenía cita previa con la doctora Etxebarria mañana martes a las diez, pero quería cambiar la cita porque tengo una reunión.",
+          "translation": "Good morning. Look, I had an appointment with Dr. Etxebarria tomorrow, Tuesday at ten, but I'd like to reschedule because I have a meeting.",
+          "note": "<code>Tener cita previa</code> + polite <code>quería cambiar la cita</code>."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Sin problema. ¿Me da su nombre completo y su número de tarjeta sanitaria o fecha de nacimiento?",
+          "translation": "No problem. Could you give me your full name and your health card number or date of birth?",
+          "note": "Standard identity verification over the phone."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Sí, soy Andriy Kovalenko y nací el catorce de marzo de mil novecientos noventa y tres.",
+          "translation": "Yes, I'm Andriy Kovalenko and I was born on March 14, 1993.",
+          "note": "Date of birth is the quickest way for clinics to pull up your file."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "Vale, ya le veo aquí. Anulo la cita del martes. ¿La necesita presencial o telefónica?",
+          "translation": "Okay, I see you here. I'm canceling Tuesday's appointment. Do you need it in person or by phone?",
+          "note": "<code>Anulo la cita</code> + choice of <code>presencial o telefónica</code>."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "Presencial, por favor, porque me duele la espalda desde hace unos días. ¿Tiene algún hueco el jueves por la tarde?",
+          "translation": "In person, please, because my back has been hurting for a few days. Do you have any opening on Thursday afternoon?",
+          "note": "<code>¿Tiene algún hueco…?</code> — the ideal phrase to ask for an open slot."
+        },
+        {
+          "speaker": "Recepcionista",
+          "target": "A ver… el jueves por la tarde está completo, pero tengo un hueco el viernes a las cinco y media. ¿Le viene bien?",
+          "translation": "Let's see… Thursday afternoon is fully booked, but I have an opening on Friday at 5:30. Does that work for you?",
+          "note": "<code>Está completo</code> ('it's fully booked') + <code>¿Le viene bien?</code>."
+        },
+        {
+          "speaker": "Andriy",
+          "target": "El viernes a las cinco y media me viene perfecto. Muchísimas gracias por su ayuda, hasta el viernes.",
+          "translation": "Friday at 5:30 works great for me. Thank you so much for your help, see you Friday.",
+          "note": "<code>Me viene perfecto</code> — warm and idiomatic confirmation."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Bilbao & Bilingual Signs in Osakidetza",
+        "body": "In Bilbao and the Basque Country, signs inside your <code>centro de salud</code> appear in both Spanish and Basque (e.g., <code>Osasun Zentroa / Centro de Salud</code>). All healthcare services are fully available in Spanish, and electronic prescriptions are loaded straight onto your <code>tarjeta sanitaria</code>!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el centro de salud",
+      "pedir cita previa",
+      "el médico de cabecera",
+      "la tarjeta sanitaria",
+      "el hueco",
+      "venir bien",
+      "cambiar la cita",
+      "anular la cita",
+      "la consulta",
+      "la sala de espera",
+      "el especialista",
+      "presencial"
+    ],
+    "gaps": [
+      {
+        "prompt": "Buenos días, ___ pedir cita previa con mi médico de cabecera. (querer — polite form)",
+        "solution": "quería",
+        "accepted": [
+          "quería"
+        ],
+        "hint": "Use the polite <em>Imperfecto</em> form of <code>querer</code> for <code>yo</code> (with accent!).",
+        "explanation": "<code>Quería pedir cita previa</code> is the warmest, most natural opening."
+      },
+      {
+        "prompt": "El martes por la mañana me ___ mal, pero el miércoles me viene genial. (venir)",
+        "solution": "viene",
+        "accepted": [
+          "viene"
+        ],
+        "hint": "3rd-person singular of <code>venir</code> (agreeing with <code>el martes</code>).",
+        "explanation": "<code>Me viene mal / bien</code> ('it doesn't work / works for me')."
+      },
+      {
+        "prompt": "Perdone, ¿tiene algún ___ para esta semana por la tarde? (open slot)",
+        "solution": "hueco",
+        "accepted": [
+          "hueco"
+        ],
+        "hint": "Masculine noun meaning 'opening / free slot' in a schedule (starts with silent <code>h</code>).",
+        "explanation": "<code>¿Tiene algún hueco?</code> is an everyday Spain phrase."
+      },
+      {
+        "prompt": "No olvides llevar tu tarjeta ___ cuando vayas al centro de salud. (health)",
+        "solution": "sanitaria",
+        "accepted": [
+          "sanitaria"
+        ],
+        "hint": "Feminine adjective in the name of Spain's public health card.",
+        "explanation": "<code>La tarjeta sanitaria</code> is your public health card."
+      },
+      {
+        "prompt": "Si al final no puedes ir al médico, llama para ___ la cita cuanto antes. (cancel)",
+        "solution": "anular",
+        "accepted": [
+          "anular",
+          "cancelar"
+        ],
+        "hint": "An <code>-ar</code> verb meaning 'to cancel' (starts with <code>a</code>).",
+        "explanation": "<code>Anular la cita</code> (or <code>cancelar la cita</code>) means 'to cancel the appointment'."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I would like to book an appointment with the family doctor.",
+        "solution": "Quería pedir cita previa con el médico de cabecera.",
+        "accepted": [
+          "Quería pedir cita previa con el médico de cabecera.",
+          "Quería pedir cita con el médico de cabecera.",
+          "Quería pedir cita previa con mi médico de cabecera.",
+          "Quería pedir cita previa con la médica de cabecera."
+        ],
+        "hint": "<code>Quería pedir cita previa con</code> + <code>el médico de cabecera</code>.",
+        "explanation": "Polite <code>quería</code> + core vocabulary of Spain's <code>centro de salud</code>."
+      },
+      {
+        "prompt": "Do you have any opening on Thursday afternoon?",
+        "solution": "¿Tiene algún hueco el jueves por la tarde?",
+        "accepted": [
+          "¿Tiene algún hueco el jueves por la tarde?",
+          "¿Tiene hueco el jueves por la tarde?",
+          "¿Tienes algún hueco el jueves por la tarde?"
+        ],
+        "hint": "<code>¿Tiene algún hueco</code> + <code>el jueves por la tarde</code>?",
+        "explanation": "Days of the week in Spanish take <code>el</code> for 'on' (<code>el jueves</code>)."
+      },
+      {
+        "prompt": "Tuesday doesn't work for me; Friday morning suits me better.",
+        "solution": "El martes me viene mal, me viene mejor el viernes por la mañana.",
+        "accepted": [
+          "El martes me viene mal, me viene mejor el viernes por la mañana.",
+          "El martes me viene mal; el viernes por la mañana me viene mejor.",
+          "El martes me viene mal, prefiero el viernes por la mañana."
+        ],
+        "hint": "<code>Me viene mal</code> + <code>me viene mejor</code>.",
+        "explanation": "<code>Venir bien / mal / mejor</code> is the standard way to negotiate appointment times."
+      },
+      {
+        "prompt": "I'm calling to reschedule my appointment for next week.",
+        "solution": "Llamo para cambiar mi cita para la semana que viene.",
+        "accepted": [
+          "Llamo para cambiar mi cita para la semana que viene.",
+          "Llamo para cambiar la cita para la semana que viene.",
+          "Llamo para cambiar mi cita a la semana que viene.",
+          "Llamo para cambiar mi cita para la próxima semana."
+        ],
+        "hint": "<code>Llamo para cambiar mi cita</code> + <code>para la semana que viene</code>.",
+        "explanation": "<code>Llamo para + infinitivo</code> opens phone requests clearly and politely."
+      },
+      {
+        "prompt": "I prefer an in-person appointment, please.",
+        "solution": "Prefiero una cita presencial, por favor.",
+        "accepted": [
+          "Prefiero una cita presencial, por favor.",
+          "Prefiero una consulta presencial, por favor.",
+          "Prefiero cita presencial, por favor."
+        ],
+        "hint": "<code>Prefiero una cita / consulta presencial, por favor.</code>",
+        "explanation": "Handy answer to the standard clinic question <code>¿Presencial o telefónica?</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Booking & Rescheduling",
+      "items": [
+        {
+          "term": "Quería pedir cita previa con…",
+          "meaning": "I'd like to book an appointment with…"
+        },
+        {
+          "term": "¿Tiene algún hueco el… / para esta semana?",
+          "meaning": "Do you have an opening on… / this week?"
+        },
+        {
+          "term": "¿Le viene bien…? · Me viene mal / mejor / perfecto",
+          "meaning": "Does … work for you? · Doesn't work / Better / Great"
+        },
+        {
+          "term": "cambiar la cita · anular la cita",
+          "meaning": "to reschedule · to cancel an appointment"
+        },
+        {
+          "term": "cita presencial vs. cita telefónica",
+          "meaning": "in-person visit vs. phone consultation"
+        }
+      ]
+    },
+    {
+      "title": "At Spain's Centro de Salud",
+      "items": [
+        {
+          "term": "el centro de salud · la consulta · la sala de espera",
+          "meaning": "health center · exam room/visit · waiting room"
+        },
+        {
+          "term": "el médico / la médica de cabecera · el especialista",
+          "meaning": "family doctor (GP) · specialist"
+        },
+        {
+          "term": "la tarjeta sanitaria · el volante",
+          "meaning": "public health card · specialist referral"
+        },
+        {
+          "term": "renovar la receta · los análisis de sangre",
+          "meaning": "to renew a prescription · blood tests"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which phrase sounds most polite when calling a health center reception in Spain?",
+      "options": [
+        "Quiero una cita ahora.",
+        "Dame cita mañana.",
+        "Buenos días, quería pedir cita previa con mi médico de cabecera.",
+        "Necesito médico ya."
+      ],
+      "answer": 2,
+      "why": "Polite <code>Quería pedir cita previa…</code> is the gold standard in Spain."
+    },
+    {
+      "prompt": "What does the receptionist's question «¿Le viene bien el jueves a las diez?» mean?",
+      "options": [
+        "Do you feel well on Thursday?",
+        "Does Thursday at ten work for you?",
+        "Are you coming with someone on Thursday?",
+        "Is your doctor arriving on Thursday?"
+      ],
+      "answer": 1,
+      "why": "<code>Venir bien</code> in scheduling means 'to work / be convenient (for someone)'."
+    },
+    {
+      "prompt": "Who is «el médico de cabecera» in Spain's healthcare system?",
+      "options": [
+        "An emergency room surgeon.",
+        "The head pharmacist.",
+        "Your assigned family doctor / primary-care GP.",
+        "A dentist."
+      ],
+      "answer": 2,
+      "why": "<code>Médico de cabecera</code> (or <code>médico de familia</code>) is your regular GP at your <code>centro de salud</code>."
+    },
+    {
+      "prompt": "Fill in the blank: «Perdone, ¿tiene algún ___ para el viernes por la mañana?»",
+      "options": [
+        "jarabe",
+        "hueco",
+        "volante",
+        "prospecto"
+      ],
+      "answer": 1,
+      "why": "<code>Hueco</code> in scheduling means an open slot or free time."
+    },
+    {
+      "prompt": "Why does a patient in Spain need «un volante»?",
+      "options": [
+        "To buy over-the-counter paracetamol.",
+        "To get a referral from a family doctor to a specialist.",
+        "To cancel an appointment by phone.",
+        "To enter the waiting room."
+      ],
+      "answer": 1,
+      "why": "<code>El volante</code> is a referral slip to see a specialist or get diagnostic tests."
+    }
+  ],
+  "mission": {
+    "title": "Mission in Bilbao: Phone Call to Reschedule at a Centro de Salud",
+    "prompt": "<p>You have an appointment with your family doctor on Wednesday morning, but you can't make it. Write a short phone dialogue (6–8 lines) with the <code>centro de salud</code> reception:</p><ol><li>Politely explain that you want to <strong>reschedule</strong> (<code>quería cambiar mi cita</code>) and state why.</li><li>Request an <strong>in-person visit</strong> (<code>cita presencial</code>) and ask for an opening (<code>¿Tiene algún hueco…?</code>).</li><li>Decline the first time offered using <code>me viene mal</code> and agree on a better slot with <code>me viene bien / perfecto</code>.</li><li>Thank the receptionist and say goodbye.</li></ol>",
+    "criteria": [
+      "Correctly uses polite clinic formulas (Quería…, ¿Podría…, ¿Tiene algún hueco…?).",
+      "Accurately uses venir bien / mal / mejor to negotiate dates and times.",
+      "Naturally incorporates Spanish clinic vocabulary (centro de salud, médico de cabecera, tarjeta sanitaria, cita previa, presencial).",
+      "Clear, polite, and realistic at CEFR A2 level."
+    ]
+  }
+}

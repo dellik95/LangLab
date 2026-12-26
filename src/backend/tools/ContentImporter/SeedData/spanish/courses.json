@@ -3516,6 +3516,614 @@
           ]
         }
       ]
+    },
+    {
+      "sourceKey": "spanish-lessons:course:spanish-smalltalk-a1",
+      "slug": "spanish-smalltalk-a1",
+      "levelCode": "A1",
+      "program": "Мікрокурс: Щоденні розмови",
+      "levelScale": "CEFR",
+      "instructionLocale": "uk",
+      "title": "Щоденні розмови та знайомства (A1 · Мікрокурс)",
+      "summary": "Компактний практичний мікрокурс для легкого живого спілкування в Іспанії (2 модулі · 6 уроків): як почати розмову про погоду, говорити про хобі (gustar/encantar), запрошувати на каву, писати короткі повідомлення у месенджері, ділитися планами на вихідні (ir a + infinitivo) та природно реагувати у діалозі.",
+      "coverUrl": "/images/cities/sevilla.webp",
+      "localizations": {
+        "en": {
+          "title": "Everyday Small Talk & Socializing (A1 · Micro-Course)",
+          "summary": "A focused, high-impact micro-course for natural everyday Spanish in Spain (2 modules · 6 lessons): icebreakers and weather, hobbies with gustar/encantar, café invitations, quick messaging and voice notes, weekend plans (ir a + infinitivo), and lively conversational reactions.",
+          "program": "Micro-Course: Everyday Small Talk"
+        }
+      },
+      "modules": [
+        {
+          "key": "smalltalk-a1-mod-1",
+          "sourceKey": "spanish-lessons:module:smalltalk-a1-mod-1",
+          "position": 1,
+          "title": "Знайомство, погода, хобі та запрошення на каву",
+          "summary": "Як невимушено розпочати розмову, обговорити погоду й вільний час та домовитися про зустріч у кав’ярні.",
+          "localizations": {
+            "en": {
+              "title": "Icebreakers, Weather, Hobbies & Café Invitations",
+              "summary": "Start conversations naturally, talk about weather and hobbies, and arrange a coffee meetup."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:smalltalk-a1-01-icebreakers-weather",
+              "slug": "smalltalk-a1-01-icebreakers-weather",
+              "title": "Легкий старт розмови, компліменти та погода",
+              "summary": "Як заговорити першим в Іспанії та підтримати small talk про погоду (hace calor/frío/viento, ¡qué buen día!).",
+              "file": "smalltalk-a1/uk/lesson-01-icebreakers-weather.json",
+              "localizedFiles": {
+                "en": "smalltalk-a1/en/lesson-01-icebreakers-weather.json"
+              },
+              "place": "Málaga, España",
+              "localizations": {
+                "en": {
+                  "title": "Easy Icebreakers, Compliments & Weather Talk",
+                  "summary": "Break the ice naturally in Spain with friendly compliments and weather phrases (hace calor/frío/viento, ¡qué buen día!)."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:smalltalk-a1-02-hobbies-free-time",
+              "slug": "smalltalk-a1-02-hobbies-free-time",
+              "title": "Хобі, вільний час та спільні інтереси (gustar / encantar)",
+              "summary": "Обговорюємо улюблені заняття та погоджуємося зі співрозмовником (a mí también, a mí tampoco, a mí sí/no).",
+              "file": "smalltalk-a1/uk/lesson-02-hobbies-free-time.json",
+              "localizedFiles": {
+                "en": "smalltalk-a1/en/lesson-02-hobbies-free-time.json"
+              },
+              "place": "Valencia, España",
+              "localizations": {
+                "en": {
+                  "title": "Hobbies, Free Time & Shared Interests (gustar / encantar)",
+                  "summary": "Talk about what you love doing and agree or contrast smoothly (a mí también, a mí tampoco, a mí sí/no)."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:smalltalk-a1-03-invitations-cafe-plans",
+              "slug": "smalltalk-a1-03-invitations-cafe-plans",
+              "title": "Запрошення на каву та домовленість про зустріч",
+              "summary": "Природні формули запрошень (¿Quedamos el sábado?, ¿Te apetece tomar algo?), згоди та ввічливої відмови.",
+              "file": "smalltalk-a1/uk/lesson-03-invitations-cafe-plans.json",
+              "localizedFiles": {
+                "en": "smalltalk-a1/en/lesson-03-invitations-cafe-plans.json"
+              },
+              "place": "Sevilla, España",
+              "localizations": {
+                "en": {
+                  "title": "Coffee Invitations & Arranging a Meetup",
+                  "summary": "Natural invitations (¿Quedamos el sábado?, ¿Te apetece tomar algo?), enthusiastic acceptance, and polite declines."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "smalltalk-a1-mod-2",
+          "sourceKey": "spanish-lessons:module:smalltalk-a1-mod-2",
+          "position": 2,
+          "title": "Повідомлення у чаті, плани на вихідні та живі реакції",
+          "summary": "Швидке листування в месенджері, плани з ir a + infinitivo та емоційні іспанські репліки підтримки розмови.",
+          "localizations": {
+            "en": {
+              "title": "Chat Messages, Weekend Plans & Lively Reactions",
+              "summary": "Quick everyday messaging, weekend plans with ir a + infinitivo, and authentic Spanish listener reactions."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:smalltalk-a1-04-messages-voice-notes",
+              "slug": "smalltalk-a1-04-messages-voice-notes",
+              "title": "Короткі повідомлення в чаті, запізнення та зустріч",
+              "summary": "Повсякденні фрази для WhatsApp в Іспанії (Llego en 5 minutos, ¿Dónde estás?, Ya estoy aquí, Te aviso).",
+              "file": "smalltalk-a1/uk/lesson-04-messages-voice-notes.json",
+              "localizedFiles": {
+                "en": "smalltalk-a1/en/lesson-04-messages-voice-notes.json"
+              },
+              "place": "Alicante, España",
+              "localizations": {
+                "en": {
+                  "title": "Quick Chat Messages, Running Late & Meeting Up",
+                  "summary": "Everyday Spanish messaging phrases (Llego en 5 minutos, ¿Dónde estás?, Ya estoy aquí, Te aviso)."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:smalltalk-a1-05-weekend-plans-ir-a",
+              "slug": "smalltalk-a1-05-weekend-plans-ir-a",
+              "title": "Плани на вихідні з конструкцією ir a + infinitivo",
+              "summary": "Розповідаємо й розпитуємо про найближчі плани (Voy a descansar, Vamos a ir a la playa, ¿Qué vais a hacer?).",
+              "file": "smalltalk-a1/uk/lesson-05-weekend-plans-ir-a.json",
+              "localizedFiles": {
+                "en": "smalltalk-a1/en/lesson-05-weekend-plans-ir-a.json"
+              },
+              "place": "Cádiz, España",
+              "localizations": {
+                "en": {
+                  "title": "Weekend Plans with ir a + infinitivo",
+                  "summary": "Share and ask about upcoming plans naturally (Voy a descansar, Vamos a ir a la playa, ¿Qué vais a hacer?)."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:smalltalk-a1-06-polite-reactions-smalltalk",
+              "slug": "smalltalk-a1-06-polite-reactions-smalltalk",
+              "title": "Живі реакції співрозмовника та дружні вигуки",
+              "summary": "Звучимо природно в діалозі завдяки іспанським реакціям (¡Qué guay!, ¿En serio?, ¡Qué buena idea!, ¡Qué lástima!).",
+              "file": "smalltalk-a1/uk/lesson-06-polite-reactions-smalltalk.json",
+              "localizedFiles": {
+                "en": "smalltalk-a1/en/lesson-06-polite-reactions-smalltalk.json"
+              },
+              "place": "Granada, España",
+              "localizations": {
+                "en": {
+                  "title": "Natural Spanish Reactions & Conversational Exclamations",
+                  "summary": "Sound genuinely engaged in dialogue with everyday Spain reactions (¡Qué guay!, ¿En serio?, ¡Qué buena idea!, ¡Qué lástima!)."
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourceKey": "spanish-lessons:course:spanish-health-a2",
+      "slug": "spanish-health-a2",
+      "levelCode": "A2",
+      "program": "Мікрокурс: Здоров’я й аптека",
+      "levelScale": "CEFR",
+      "instructionLocale": "uk",
+      "title": "Здоров’я, аптека та лікар в Іспанії (A2 · Мікрокурс)",
+      "summary": "Практичний мікрокурс для впевненості у медичних ситуаціях в Іспанії (2 модулі · 6 уроків): опис симптомів (me duele/duelen), візит до farmacia de guardia, алергії та профілактика, запис у centro de salud, поради лікаря (наказовий спосіб і desde hace) та екстрена допомога 112 і страхування.",
+      "coverUrl": "/images/lessons/a2-doctor-pharmacy.webp",
+      "localizations": {
+        "en": {
+          "title": "Health, Pharmacy & Doctor Visits in Spain (A2 · Micro-Course)",
+          "summary": "A practical survival micro-course for healthcare situations in Spain (2 modules · 6 lessons): describing symptoms (me duele/duelen), visiting a farmacia de guardia, allergies and wellness, booking at a centro de salud, doctor consultations (desde hace & imperative advice), and 112 emergencies and insurance.",
+          "program": "Micro-Course: Health & Pharmacy"
+        }
+      },
+      "modules": [
+        {
+          "key": "health-a2-mod-1",
+          "sourceKey": "spanish-lessons:module:health-a2-mod-1",
+          "position": 1,
+          "title": "Симптоми, аптека та турбота про здоров’я",
+          "summary": "Як описати біль і самопочуття, купити ліки в іспанській аптеці та повідомити про алергії.",
+          "localizations": {
+            "en": {
+              "title": "Symptoms, Pharmacy & Wellness Habits",
+              "summary": "Describe pain and symptoms clearly, navigate a Spanish pharmacy, and communicate allergies."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:health-a2-01-symptoms-doler",
+              "slug": "health-a2-01-symptoms-doler",
+              "title": "Самопочуття, симптоми та конструкція me duele / me duelen",
+              "summary": "Частини тіла, типові симптоми застуди й контраст tener / estar / encontrarse для опису самопочуття.",
+              "file": "health-a2/uk/lesson-01-symptoms-doler.json",
+              "localizedFiles": {
+                "en": "health-a2/en/lesson-01-symptoms-doler.json"
+              },
+              "place": "Madrid, España",
+              "localizations": {
+                "en": {
+                  "title": "Symptoms, Body Parts & me duele / me duelen",
+                  "summary": "Describe pain and common symptoms accurately using doler plus tener, estar, and encontrarse."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:health-a2-02-at-the-pharmacy",
+              "slug": "health-a2-02-at-the-pharmacy",
+              "title": "В іспанській аптеці: ліки, дозування та farmacia de guardia",
+              "summary": "Запитуємо засіб від симптомів (¿Tiene algo para…?), розуміємо рецепт і частоту прийому (cada ocho horas).",
+              "file": "health-a2/uk/lesson-02-at-the-pharmacy.json",
+              "localizedFiles": {
+                "en": "health-a2/en/lesson-02-at-the-pharmacy.json"
+              },
+              "place": "Zaragoza, España",
+              "localizations": {
+                "en": {
+                  "title": "At the Spanish Pharmacy: Remedies, Dosage & farmacia de guardia",
+                  "summary": "Ask for relief (¿Tiene algo para…?), understand prescriptions, medication forms, and dosing schedules."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:health-a2-03-allergies-prevention",
+              "slug": "health-a2-03-allergies-prevention",
+              "title": "Алергії, непереносимість і здорові звички",
+              "summary": "Повідомляємо про алергії (soy alérgico/a a…), профілактика та рекомендації з deber / hay que / tener que.",
+              "file": "health-a2/uk/lesson-03-allergies-prevention.json",
+              "localizedFiles": {
+                "en": "health-a2/en/lesson-03-allergies-prevention.json"
+              },
+              "place": "Oviedo, España",
+              "localizations": {
+                "en": {
+                  "title": "Allergies, Intolerances & Preventive Habits",
+                  "summary": "State allergies safely (soy alérgico/a a…) and discuss healthy routines with deber, hay que, and tener que."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "health-a2-mod-2",
+          "sourceKey": "spanish-lessons:module:health-a2-mod-2",
+          "position": 2,
+          "title": "Запис до лікаря, консультація та невідкладна допомога",
+          "summary": "Як записатися в centro de salud, зрозуміти призначення лікаря та діяти в Urgencias і зі страховкою.",
+          "localizations": {
+            "en": {
+              "title": "Doctor Appointments, Consultations & Urgent Care",
+              "summary": "Book a visit at a centro de salud, follow medical advice, and handle Urgencias and health insurance."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:health-a2-04-booking-doctor-appointment",
+              "slug": "health-a2-04-booking-doctor-appointment",
+              "title": "Запис у centro de salud та перенесення візиту",
+              "summary": "Практичний діалог реєстратури: pedir cita previa, médico de cabecera, tarjeta sanitaria та зміна часу.",
+              "file": "health-a2/uk/lesson-04-booking-doctor-appointment.json",
+              "localizedFiles": {
+                "en": "health-a2/en/lesson-04-booking-doctor-appointment.json"
+              },
+              "place": "Bilbao, España",
+              "localizations": {
+                "en": {
+                  "title": "Booking & Rescheduling at a centro de salud",
+                  "summary": "Essential clinic reception Spanish: pedir cita previa, médico de cabecera, tarjeta sanitaria, and rescheduling."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:health-a2-05-doctor-consultation-advice",
+              "slug": "health-a2-05-doctor-consultation-advice",
+              "title": "На прийомі у лікаря: тривалість симптомів і призначення",
+              "summary": "Пояснюємо, як давно турбують симптоми (desde hace…, llevar + gerundio) і розуміємо поради в наказовому способі.",
+              "file": "health-a2/uk/lesson-05-doctor-consultation-advice.json",
+              "localizedFiles": {
+                "en": "health-a2/en/lesson-05-doctor-consultation-advice.json"
+              },
+              "place": "Santander, España",
+              "localizations": {
+                "en": {
+                  "title": "Doctor Consultation: Symptom Duration & Medical Advice",
+                  "summary": "Explain duration (desde hace…, llevar + gerundio) and understand affirmative and negative imperative advice."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:health-a2-06-emergencies-insurance",
+              "slug": "health-a2-06-emergencies-insurance",
+              "title": "Невідкладна допомога (Urgencias · 112) і медичне страхування",
+              "summary": "Швидкий опис травми чи інциденту (Imperfecto + Indefinido), страховий поліс та informe médico.",
+              "file": "health-a2/uk/lesson-06-emergencies-insurance.json",
+              "localizedFiles": {
+                "en": "health-a2/en/lesson-06-emergencies-insurance.json"
+              },
+              "place": "Palma de Mallorca, España",
+              "localizations": {
+                "en": {
+                  "title": "Urgent Care (Urgencias · 112) & Health Insurance",
+                  "summary": "Describe an accident clearly (Imperfecto + Indefinido) and navigate Urgencias, póliza, and informe médico."
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourceKey": "spanish-lessons:course:spanish-shopping-a2",
+      "slug": "spanish-shopping-a2",
+      "levelCode": "A2",
+      "program": "Мікрокурс: Шопінг і міські справи",
+      "levelScale": "CEFR",
+      "instructionLocale": "uk",
+      "title": "Шопінг, ринки та міські сервіси в Іспанії (A2 · Мікрокурс)",
+      "summary": "Живий мікрокурс для щоденних покупок і побутових справ в Іспанії (2 модулі · 6 уроків): примірювальна й розміри, обмін і повернення за чеком, традиційний іспанський ринок (¿Quién da la vez?), пошта Correos, перукарня й ремонт, а також розпродажі rebajas, Bizum та рахунки.",
+      "coverUrl": "/images/lessons/a1-clothes-shopping.webp",
+      "localizations": {
+        "en": {
+          "title": "Shopping, Markets & City Errands in Spain (A2 · Micro-Course)",
+          "summary": "A hands-on micro-course for daily shopping and errands across Spain (2 modules · 6 lessons): fitting rooms and sizes, returns and receipts, local markets (¿Quién da la vez?), Correos parcels, hairdressers and repairs, plus rebajas sales, Bizum, and invoices.",
+          "program": "Micro-Course: Shopping & City Errands"
+        }
+      },
+      "modules": [
+        {
+          "key": "shopping-a2-mod-1",
+          "sourceKey": "spanish-lessons:module:shopping-a2-mod-1",
+          "position": 1,
+          "title": "Одяг, обмін товару та традиційний іспанський ринок",
+          "summary": "Приміряємо одяг і порівнюємо варіанти, оформлюємо повернення та впевнено купуємо на місцевому ринку.",
+          "localizations": {
+            "en": {
+              "title": "Clothes, Returns & Traditional Spanish Markets",
+              "summary": "Try on clothes and compare options, handle exchanges or refunds, and shop like a local at the market."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:shopping-a2-01-clothes-sizes-fitting",
+              "slug": "shopping-a2-01-clothes-sizes-fitting",
+              "title": "Примірювальна, розміри, тканини та порівняння",
+              "summary": "Конструкція quedar (me queda grande/ajustado), la talla vs el número та ступені порівняння прикметників.",
+              "file": "shopping-a2/uk/lesson-01-clothes-sizes-fitting.json",
+              "localizedFiles": {
+                "en": "shopping-a2/en/lesson-01-clothes-sizes-fitting.json"
+              },
+              "place": "Barcelona, España",
+              "localizations": {
+                "en": {
+                  "title": "Fitting Rooms, Sizes, Fabrics & Comparisons",
+                  "summary": "Use quedar for fit, distinguish la talla vs. el número, and compare items naturally."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:shopping-a2-02-returns-exchanges-receipts",
+              "slug": "shopping-a2-02-returns-exchanges-receipts",
+              "title": "Повернення, обмін, чек (tique) і гарантія",
+              "summary": "Прямі додатки (lo/la/los/las), опис дефекту (estar + participio), tique regalo, vale de compra й гарантія.",
+              "file": "shopping-a2/uk/lesson-02-returns-exchanges-receipts.json",
+              "localizedFiles": {
+                "en": "shopping-a2/en/lesson-02-returns-exchanges-receipts.json"
+              },
+              "place": "Madrid, España",
+              "localizations": {
+                "en": {
+                  "title": "Returns, Exchanges, Receipts & Warranties",
+                  "summary": "Master direct object pronouns (lo/la/los/las), defect descriptions, tique de compra, and Spain's 3-year warranty."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:shopping-a2-03-local-markets-groceries",
+              "slug": "shopping-a2-03-local-markets-groceries",
+              "title": "Іспанський ринок: черга «la vez», вага й сезонні продукти",
+              "summary": "Етикет ринку (¿Quién da la vez?, Póngame un cuarto de kilo…), стиглість плодів (ser vs estar) та ¿Algo más?.",
+              "file": "shopping-a2/uk/lesson-03-local-markets-groceries.json",
+              "localizedFiles": {
+                "en": "shopping-a2/en/lesson-03-local-markets-groceries.json"
+              },
+              "place": "Valencia, España",
+              "localizations": {
+                "en": {
+                  "title": "Local Markets: Queue Etiquette ('la vez'), Weights & Seasonal Produce",
+                  "summary": "Navigate Spanish markets with ¿Quién da la vez?, Póngame…, weights, and ser vs. estar for freshness."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "shopping-a2-mod-2",
+          "sourceKey": "spanish-lessons:module:shopping-a2-mod-2",
+          "position": 2,
+          "title": "Пошта Correos, міські сервіси та сезон розпродажів",
+          "summary": "Відправляємо посилки, записуємося на послуги й ремонт, платимо через Bizum і вигідно купуємо на rebajas.",
+          "localizations": {
+            "en": {
+              "title": "Correos Post Office, City Services & Rebajas Sales",
+              "summary": "Send and pick up parcels, book local services and repairs, pay via Bizum, and shop smart during rebajas."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:shopping-a2-04-post-office-deliveries",
+              "slug": "shopping-a2-04-post-office-deliveries",
+              "title": "Пошта Correos, посилки та пункти видачі",
+              "summary": "Відправлення й трекінг (correo certificado, código postal, punto de recogida, tardar en llegar).",
+              "file": "shopping-a2/uk/lesson-04-post-office-deliveries.json",
+              "localizedFiles": {
+                "en": "shopping-a2/en/lesson-04-post-office-deliveries.json"
+              },
+              "place": "Córdoba, España",
+              "localizations": {
+                "en": {
+                  "title": "Correos Post Office, Parcels & Pickup Points",
+                  "summary": "Send parcels, track deliveries (correo certificado, código postal, punto de recogida), and use tardar en."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:shopping-a2-05-hairdresser-home-services",
+              "slug": "shopping-a2-05-hairdresser-home-services",
+              "title": "Перукарня, ремонт техніки та запит кошторису",
+              "summary": "Побутові сервіси в Іспанії: pedir hora, cortar las puntas, se ha estropeado, arreglar і pedir presupuesto.",
+              "file": "shopping-a2/uk/lesson-05-hairdresser-home-services.json",
+              "localizedFiles": {
+                "en": "shopping-a2/en/lesson-05-hairdresser-home-services.json"
+              },
+              "place": "San Sebastián, España",
+              "localizations": {
+                "en": {
+                  "title": "Hairdresser, Repairs & Requesting a Quote",
+                  "summary": "Book local services (pedir hora, cortar las puntas) and request repairs or quotes (se ha estropeado, presupuesto)."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:shopping-a2-06-sales-budgets-payments",
+              "slug": "shopping-a2-06-sales-budgets-payments",
+              "title": "Розпродажі (rebajas), оплата (Bizum / картка) та фактура",
+              "summary": "Знижки й бюджет, прийменники оплати (con tarjeta, en efectivo, por Bizum), tique vs factura та ввічливі переговори.",
+              "file": "shopping-a2/uk/lesson-06-sales-budgets-payments.json",
+              "localizedFiles": {
+                "en": "shopping-a2/en/lesson-06-sales-budgets-payments.json"
+              },
+              "place": "Málaga, España",
+              "localizations": {
+                "en": {
+                  "title": "Sales Season (rebajas), Payments (Bizum / Card) & Invoices",
+                  "summary": "Handle discounts, payment prepositions (con tarjeta, en efectivo, por Bizum), tique vs. factura, and polite deals."
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sourceKey": "spanish-lessons:course:spanish-media-debates-b2",
+      "slug": "spanish-media-debates-b2",
+      "levelCode": "B2",
+      "program": "Мікрокурс: Медіа, культура й дебати",
+      "levelScale": "CEFR",
+      "instructionLocale": "uk",
+      "title": "Новини, культура та аргументація (B2 · Мікрокурс)",
+      "summary": "Перший мікрокурс просунутого рівня CEFR B2 для виразної й переконливої іспанської (2 модулі · 6 уроків): медіаграмотність і aunque + Ind./Subj., кіно- та книжкові рецензії, технології й умовні речення 2-го типу, дипломатична незгода, іспанські ідіоми й структура дебатів.",
+      "coverUrl": "/images/cities/salamanca.webp",
+      "localizations": {
+        "en": {
+          "title": "Media, Culture & Persuasive Debates (B2 · Micro-Course)",
+          "summary": "Our first upper-intermediate CEFR B2 micro-course for articulate, persuasive Spanish (2 modules · 6 lessons): media literacy and aunque + Ind./Subj., film and book reviews, AI and 2nd conditionals, diplomatic disagreement, Peninsular idioms, and debate rhetoric.",
+          "program": "Micro-Course: Media, Culture & Debates"
+        }
+      },
+      "modules": [
+        {
+          "key": "media-b2-mod-1",
+          "sourceKey": "spanish-lessons:module:media-b2-mod-1",
+          "position": 1,
+          "title": "Медіа, культурна критика та технології майбутнього",
+          "summary": "Аналізуємо новини й джерела, ділимося критичними рецензіями та обговорюємо ШІ й майбутнє праці.",
+          "localizations": {
+            "en": {
+              "title": "Media Literacy, Cultural Reviews & Future Tech",
+              "summary": "Evaluate news sources, write nuanced reviews of films and books, and debate AI and the future of work."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:media-b2-01-news-podcasts-media-literacy",
+              "slug": "media-b2-01-news-podcasts-media-literacy",
+              "title": "Новини, подкасти та медіаграмотність (aunque + Ind./Subj.)",
+              "summary": "Фактчекінг і лексика медіа (titular, sesgo, fuente fiable, bulo) + контраст aunque з Indicativo та Subjuntivo.",
+              "file": "media-b2/uk/lesson-01-news-podcasts-media-literacy.json",
+              "localizedFiles": {
+                "en": "media-b2/en/lesson-01-news-podcasts-media-literacy.json"
+              },
+              "place": "Madrid, España",
+              "localizations": {
+                "en": {
+                  "title": "News, Podcasts & Media Literacy (aunque + Ind./Subj.)",
+                  "summary": "Fact-checking vocabulary (titular, sesgo, fuente fiable, bulo) paired with aunque + Indicative vs. Subjunctive."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:media-b2-02-cinema-books-critical-reviews",
+              "slug": "media-b2-02-cinema-books-critical-reviews",
+              "title": "Кіно, серіали й книги: оціночні рецензії B2",
+              "summary": "Лексика культури (trama, guion, reparto, conmovedor) та контраст оцінки з Subjuntivo vs факту з Indicativo.",
+              "file": "media-b2/uk/lesson-02-cinema-books-critical-reviews.json",
+              "localizedFiles": {
+                "en": "media-b2/en/lesson-02-cinema-books-critical-reviews.json"
+              },
+              "place": "San Sebastián, España",
+              "localizations": {
+                "en": {
+                  "title": "Cinema, Series & Books: B2 Critical Reviews",
+                  "summary": "Cultural critique vocabulary (trama, guion, reparto, conmovedor) and evaluative Subjunctive vs. certainty Indicative."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:media-b2-03-tech-ai-future-society",
+              "slug": "media-b2-03-tech-ai-future-society",
+              "title": "Штучний інтелект, етика й гіпотези (Si + Imperf. Subj.)",
+              "summary": "Цифрове суспільство (automatización, privacidad, brecha digital) та умовні речення 2-го типу для сценаріїв майбутнього.",
+              "file": "media-b2/uk/lesson-03-tech-ai-future-society.json",
+              "localizedFiles": {
+                "en": "media-b2/en/lesson-03-tech-ai-future-society.json"
+              },
+              "place": "Barcelona, España",
+              "localizations": {
+                "en": {
+                  "title": "AI, Digital Ethics & Hypotheticals (Si + Imperf. Subj.)",
+                  "summary": "Discuss automation, privacy, and the digital divide using 2nd conditional sentences (Si + Imperfecto de Subjuntivo)."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "key": "media-b2-mod-2",
+          "sourceKey": "spanish-lessons:module:media-b2-mod-2",
+          "position": 2,
+          "title": "Дипломатична незгода, ідіоми та структура дебатів B2",
+          "summary": "Як тонко не погоджуватися, перемикати регістри з іспанськими ідіомами та будувати переконливий виступ.",
+          "localizations": {
+            "en": {
+              "title": "Diplomatic Disagreement, Idioms & Debate Structure",
+              "summary": "Disagree tactfully, switch registers with authentic Peninsular idioms, and deliver structured B2 arguments."
+            }
+          },
+          "lessons": [
+            {
+              "sourceKey": "spanish-lessons:handbook:media-b2-04-polite-disagreement-nuance",
+              "slug": "media-b2-04-polite-disagreement-nuance",
+              "title": "Дипломатична незгода, нюанси й поступки",
+              "summary": "Стримані формули незгоди (Entiendo tu postura, sin embargo…, Hasta cierto punto, A pesar de que, matizar).",
+              "file": "media-b2/uk/lesson-04-polite-disagreement-nuance.json",
+              "localizedFiles": {
+                "en": "media-b2/en/lesson-04-polite-disagreement-nuance.json"
+              },
+              "place": "Salamanca, España",
+              "localizations": {
+                "en": {
+                  "title": "Diplomatic Disagreement, Nuance & Concessions",
+                  "summary": "Disagree tactfully and add nuance (Entiendo tu postura, sin embargo…, Hasta cierto punto, A pesar de que, matizar)."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:media-b2-05-idioms-register-spain",
+              "slug": "media-b2-05-idioms-register-spain",
+              "title": "Іспанські ідіоми та перемикання регістрів",
+              "summary": "Яскраві звороти Іспанії (dar en el clavo, no tener pelos en la lengua, estar al tanto, hacer hincapié en, a grandes rasgos).",
+              "file": "media-b2/uk/lesson-05-idioms-register-spain.json",
+              "localizedFiles": {
+                "en": "media-b2/en/lesson-05-idioms-register-spain.json"
+              },
+              "place": "Sevilla, España",
+              "localizations": {
+                "en": {
+                  "title": "Peninsular Idioms & Register Switching",
+                  "summary": "Master expressive Spanish idioms and formal equivalents (dar en el clavo, estar al tanto, hacer hincapié en, a grandes rasgos)."
+                }
+              }
+            },
+            {
+              "sourceKey": "spanish-lessons:handbook:media-b2-06-structuring-debate-conclusion",
+              "slug": "media-b2-06-structuring-debate-conclusion",
+              "title": "Побудова переконливого виступу й дебатів B2",
+              "summary": "Дискурсивні конектори високого рівня (En primer lugar, Por un lado… por otro, Cabe destacar que, En definitiva) і фінальна місія B2.",
+              "file": "media-b2/uk/lesson-06-structuring-debate-conclusion.json",
+              "localizedFiles": {
+                "en": "media-b2/en/lesson-06-structuring-debate-conclusion.json"
+              },
+              "place": "Toledo, España",
+              "localizations": {
+                "en": {
+                  "title": "Structuring Persuasive Arguments & B2 Debates",
+                  "summary": "Organize B2 discourse smoothly (En primer lugar, Por un lado… por otro, Cabe destacar que, En definitiva) plus capstone debate mission."
+                }
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

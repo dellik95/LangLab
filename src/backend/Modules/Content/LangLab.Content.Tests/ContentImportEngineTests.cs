@@ -123,9 +123,9 @@ public sealed class ContentImportEngineTests : IDisposable
         var report = await engine.RunAsync(adapter, seedPath, DefaultLocales.Spanish, dryRun: false, publishImported: true);
 
         Assert.Empty(report.Errors);
-        Assert.Equal(7, report.CreatedCourses);
-        Assert.Equal(45, report.CreatedModules);
-        Assert.Equal(154, report.CreatedLessons);
+        Assert.Equal(11, report.CreatedCourses);
+        Assert.Equal(53, report.CreatedModules);
+        Assert.Equal(178, report.CreatedLessons);
         Assert.True(report.CreatedImages >= 62, $"Expected at least 62 media library & course images, got {report.CreatedImages}.");
 
         var expectedCourses = new (string Slug, string Level, int Modules, int Lessons)[]
@@ -136,7 +136,11 @@ public sealed class ContentImportEngineTests : IDisposable
             ("spanish-gastronomy-a2", "A2", 4, 12),
             ("spanish-study-a2", "A2", 4, 12),
             ("spanish-work-b1", "B1", 4, 12),
-            ("spanish-relocation-b1", "B1", 4, 12)
+            ("spanish-relocation-b1", "B1", 4, 12),
+            ("spanish-smalltalk-a1", "A1", 2, 6),
+            ("spanish-health-a2", "A2", 2, 6),
+            ("spanish-shopping-a2", "A2", 2, 6),
+            ("spanish-media-debates-b2", "B2", 2, 6)
         };
 
         foreach (var expected in expectedCourses)
@@ -186,7 +190,7 @@ public sealed class ContentImportEngineTests : IDisposable
         Assert.Equal(0, rerun.CreatedModules);
         Assert.Equal(0, rerun.CreatedLessons);
         Assert.Equal(0, rerun.UpdatedLessons);
-        Assert.Equal(154, rerun.SkippedLessons);
+        Assert.Equal(178, rerun.SkippedLessons);
     }
 
     [Theory]

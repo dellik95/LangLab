@@ -1,0 +1,617 @@
+{
+  "place": "Barcelona, España",
+  "heroImage": "/images/cities/barcelona.webp",
+  "estimatedMinutes": 25,
+  "xpReward": 75,
+  "objectives": [
+    "Упевнено будувати умовні речення 2-го типу (<strong><code>Si + Imperfecto de Subjuntivo, Condicional Simple</code></strong>), щоб обговорювати гіпотетичні сценарії майбутнього та технологічні зміни.",
+    "Опанувати утворення <code>Imperfecto de Subjuntivo</code> (від 3-ї ос. мн. <code>Pretérito Indefinido</code>: <code>regularon → regulara</code>, <code>tuvieron → tuviera</code>, <code>fueron → fuera</code>, <code>hicieron → hiciera</code>).",
+    "Оперувати точною B2-лексикою про технології, ШІ та ринок праці (<code>automatización, privacidad, brecha digital, plantear desafíos, regular, algoritmo, sesgo algorítmico, reciclarse</code>).",
+    "Дискутувати про штучний інтелект, етику даних і майбутнє професій у технологічному середовищі Барселони, використовуючи природні форми <code>vosotros</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Умовні речення 2-го типу: Si + Imperfecto de Subjuntivo, Condicional Simple",
+      "notes": [
+        "Щоб обговорювати гіпотези про майбутнє праці, закони про ШІ або уявні сценарії («Якби уряди врегулювали алгоритми, ми б захистили приватність…»), іспанська використовує <strong>умовне речення 2-го типу</strong>: <code>Si + Imperfecto de Subjuntivo, Condicional Simple</code>.",
+        "<strong>1. Золоте правило утворення <code>Imperfecto de Subjuntivo</code>:</strong> беремо форму 3-ї особи множини <code>Pretérito Indefinido</code> (<code>ellos/ellas</code>), відкидаємо <code>-ron</code> і додаємо закінчення <strong><code>-ra, -ras, -ra, -ramos, -rais, -ran</code></strong> (у формі <code>nosotros</code> завжди ставиться тильда на голосну перед <code>-ramos</code>: <code>reguláramos, tuviéramos, fuéramos</code>!). Приклади: <code>regularon → regulara</code>, <code>tuvieron → tuviera</code>, <code>pudieron → pudiera</code>, <code>hicieron → hiciera</code>, <code>fueron → fuera</code>.",
+        "<strong>2. Головне правило для <code>Si</code>:</strong> <mark>НІКОЛИ</mark> не ставте <code>Condicional</code> (<code>-ría</code>) одразу після умовного <code>si</code>! Умовна частина бере <code>Imperfecto de Subjuntivo</code>, а наслідок — <code>Condicional Simple</code>: <code>Si la automatización <strong>sustituyera</strong> más tareas, <strong>tendríamos</strong> más tiempo para crear</code>.",
+        "<strong>3. Про варіант <code>-se</code>:</strong> в Іспанії також цілком природні форми на <code>-se</code> (<code>tuviese, fuese, regulase</code>) — вони абсолютно синонімічні формам на <code>-ra</code>. Активно достатньо вживати <code>-ra</code>, але варто легко впізнавати й <code>-se</code> на слух."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Інфінітив",
+            "3-я ос. мн. Indefinido",
+            "Imperfecto de Subjuntivo (-ra)",
+            "Приклад у 2-му умовному реченні"
+          ],
+          "rows": [
+            [
+              "regular",
+              "regularon",
+              "regulara, regularas, regulara, reguláramos, regularais, regularan",
+              "Si la UE regulara mejor estos modelos, crecería la confianza."
+            ],
+            [
+              "tener",
+              "tuvieron",
+              "tuviera, tuvieras, tuviera, tuviéramos, tuvierais, tuvieran",
+              "Si tuviéramos más transparencia, la privacidad no correría peligro."
+            ],
+            [
+              "poder",
+              "pudieron",
+              "pudiera, pudieras, pudiera, pudiéramos, pudierais, pudieran",
+              "Si las empresas pudieran automatizar todo, ¿qué empleos quedarían?"
+            ],
+            [
+              "hacer",
+              "hicieron",
+              "hiciera, hicieras, hiciera, hiciéramos, hicierais, hicieran",
+              "¿Qué haríais si una IA hiciera vuestro trabajo en dos minutos?"
+            ],
+            [
+              "ser / ir",
+              "fueron",
+              "fuera, fueras, fuera, fuéramos, fuerais, fueran",
+              "Si el acceso fuera gratuito, se reduciría la brecha digital."
+            ],
+            [
+              "haber",
+              "hubieron",
+              "hubiera (безособове: якби було…)",
+              "Si hubiera formación continua, menos personas se quedarían atrás."
+            ]
+          ],
+          "readingColumns": [
+            2,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Si las plataformas protegieran mejor nuestra privacidad, los ciudadanos confiarían más en la inteligencia artificial.",
+          "Якби платформи краще захищали нашу приватність, громадяни більше довіряли б штучному інтелекту.",
+          "",
+          "/si las plataˈfoɾmas pɾoteˈxjeɾam meˈxoɾ ˈnwestɾa pɾiβaθiˈðað los θjuðaˈðanos koɱfjaˈɾiam ˈmas en la inteliˈxenθja aɾtifiˈθjal/"
+        ],
+        [
+          "Si no redujéramos la brecha digital, la automatización aumentaría la desigualdad en el mercado laboral.",
+          "Якби ми не скорочували цифровий розрив, автоматизація посилила б нерівність на ринку праці.",
+          "",
+          "/si ˈno reðuˈxeɾamoz la ˈβɾetʃa ðixiˈtal la automatiθaˈθjon aumentaˈɾia la ðesiɣwalˈðað en el meɾˈkaðo laβoˈɾal/"
+        ],
+        [
+          "¿Qué profesión elegiríais vosotros si tuvierais que empezar la carrera hoy en plena era de la IA?",
+          "Яку професію ви б обрали, якби вам довелося починати кар’єру сьогодні в розпал епохи ШІ?",
+          "",
+          "/ˈke pɾofeˈsjon elexiˈɾiajz βoˈsotɾos si tuˈβjeɾajs ke empeˈθaɾ la kaˈreɾa ˈoj em ˈplena ˈeɾa ðe la ˈia/"
+        ],
+        [
+          "Si existiera un marco ético claro, la tecnología plantearía menos desafíos para los derechos laborales.",
+          "Якби існувала чітка етична рамка, технологія створювала б менше викликів для трудових прав.",
+          "",
+          "/si eksisˈtjeɾa um ˈmaɾko ˈetiko ˈklaɾo la teknoloˈxia planteˈaɾia ˈmenos ðesaˈfios paɾa loz ðeˈɾetʃoz laβoˈɾales/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Найчастіша помилка: ніякого «si + -ría»!",
+        "body": "В українській ми кажемо «якби я <em>мав би</em>», що провокує помилку <em>*Si tendría…</em>. Запам’ятайте назавжди: після умовного <code>si</code> — ТІЛЬКИ <code>Imperfecto de Subjuntivo</code>: <code>Si <strong>tuviera</strong> más datos, <strong>podría</strong> decidir</code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-future-train-city.webp",
+        "caption": "Барселона: місто інновацій, цифрової трансформації та дебатів про майбутнє праці.",
+        "altText": "Ілюстрація до уроку про технології, штучний інтелект, майбутнє суспільства та 2-й тип умовних речень"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Штучний інтелект і майбутнє праці: точні колокації рівня B2",
+      "notes": [
+        "Коли в іспаномовному світі обговорюють ШІ (<code>la inteligencia artificial</code>, скорочено <code>la IA</code>), важливо уникати кальок і користуватися природними дієслівними зв’язками: <mark><code>plantear desafíos / retos</code></mark> («ставити / створювати виклики»), <mark><code>regular el uso de…</code></mark> («регулювати використання…»), <mark><code>reducir la brecha digital</code></mark> («скорочувати цифровий розрив») і <mark><code>reciclarse profesionalmente</code></mark> («перекваліфіковуватися»).",
+        "Зверніть увагу на слово <code>reciclarse</code>! В Іспанії у контексті ринку праці <code>reciclarse</code> означає не «переробляти сміття», а <mark>«оновлювати професійні навички, проходити перепідготовку»</mark>: <code>Muchos perfiles técnicos tienen que reciclarse cada pocos años</code>.",
+        "А в самій Барселоні — столиці щорічного <em>Mobile World Congress</em> і технологічного кластера <code>22@</code> у районі Побленоу — дебати про баланс між інноваціями, приватністю даних (<code>protección de datos</code>) та захистом робочих місць ведуться і в стартапах, і на державних форумах ЄС."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Колокація про технології (ES)",
+            "Значення",
+            "Приклад у контексті"
+          ],
+          "rows": [
+            [
+              "plantear desafíos éticos",
+              "створювати етичні виклики",
+              "La IA generativa plantea desafíos éticos muy complejos."
+            ],
+            [
+              "reducir la brecha digital",
+              "скорочувати цифровий розрив",
+              "Las bibliotecas ayudan a reducir la brecha digital."
+            ],
+            [
+              "garantizar la privacidad",
+              "гарантувати приватність",
+              "Es imprescindible garantizar la privacidad de los usuarios."
+            ],
+            [
+              "reciclarse profesionalmente",
+              "проходити перекваліфікацію",
+              "Con la automatización, habrá que reciclarse constantemente."
+            ],
+            [
+              "regular los algoritmos",
+              "законодавчо регулювати алгоритми",
+              "Europa intenta regular los algoritmos de alto riesgo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "La automatización no tiene por qué destruir empleo si invertimos en que la gente pueda reciclarse.",
+          "Автоматизація не обов’язково має знищувати робочі місця, якщо ми інвестуватимемо в можливість перекваліфікації людей.",
+          "",
+          "/la automatiθaˈθjon ˈno ˈtjene poɾ ˈke ðestɾuˈiɾ emˈpleo si imbeɾˈtimos eŋ ke la ˈxente ˈpweða reθiˈklaɾse/"
+        ],
+        [
+          "Muchos expertos advierten de que el uso masivo de datos plantea desafíos urgentes para la privacidad.",
+          "Багато експертів попереджають, що масове використання даних створює нагальні виклики для приватності.",
+          "",
+          "/ˈmutʃos eksˈpeɾtos aðˈβjeɾten de ke el ˈuso maˈsiβo ðe ˈðatos planˈtea ðesaˈfios uɾˈxentes paɾa la pɾiβaθiˈðað/"
+        ],
+        [
+          "Si las escuelas públicas enseñaran pensamiento crítico frente a los algoritmos, la sociedad sería más libre.",
+          "Якби державні школи навчали критичного мислення щодо алгоритмів, суспільство було б вільнішим.",
+          "",
+          "/si las esˈkwelas ˈpuβlikas enseˈɲaɾam pensaˈmjento ˈkɾitiko ˈfɾente a los alɣoˈɾitmos la soθjeˈðað seˈɾia maz ˈliβɾe/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Жіночий рід абревіатури: «la IA»",
+        "body": "Оскільки головне слово — <code>la inteligencia</code> (жіночий рід), іспанською завжди кажемо <code>la IA</code> (вимовляється <em>/la ˈia/</em> або по літерах <em>/la ˈi ˈa/</em>): <code>La IA está transformando el diseño y la medicina</code>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 14 слів про ШІ, цифрову етику та майбутнє праці",
+      "notes": [
+        "14 ключових слів рівня B2 для обговорення технологій, автоматизації та цифрового суспільства.",
+        "Звертайте увагу на вимову <code>/θ/</code> у <code>automatización, privacidad, reciclarse</code> та <code>/tʃ/</code> у <code>brecha</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la automatización",
+              "автоматизація",
+              "ім. ж. р.",
+              "/la automatiθaˈθjon/",
+              "La automatización agiliza las tareas más repetitivas."
+            ],
+            [
+              "la privacidad",
+              "приватність, конфіденційність",
+              "ім. ж. р.",
+              "/la pɾiβaθiˈðað/",
+              "Debemos proteger nuestra privacidad en cada aplicación."
+            ],
+            [
+              "la brecha digital",
+              "цифровий розрив / нерівність доступу",
+              "ім. ж. р.",
+              "/la ˈβɾetʃa ðixiˈtal/",
+              "La brecha digital afecta sobre todo a las zonas rurales."
+            ],
+            [
+              "plantear desafíos",
+              "створювати / ставити виклики",
+              "дієсл. вираз",
+              "/planteˈaɾ ðesaˈfios/",
+              "Esta herramienta plantea desafíos legales inéditos."
+            ],
+            [
+              "regular",
+              "регулювати (законодавчо / нормативно)",
+              "дієсл. (-ar)",
+              "/reɣuˈlaɾ/",
+              "Es necesario regular el uso de datos biométricos."
+            ],
+            [
+              "la inteligencia artificial (IA)",
+              "штучний інтелект (ШІ)",
+              "ім. ж. р.",
+              "/la inteliˈxenθja aɾtifiˈθjal/",
+              "La IA ya ayuda a diagnosticar enfermedades con precisión."
+            ],
+            [
+              "el algoritmo",
+              "алгоритм",
+              "ім. ч. р.",
+              "/el alɣoˈɾitmo/",
+              "El algoritmo decide qué contenidos ves cada día."
+            ],
+            [
+              "el mercado laboral",
+              "ринок праці",
+              "ім. ч. р.",
+              "/el meɾˈkaðo laβoˈɾal/",
+              "El mercado laboral exige perfiles cada vez más flexibles."
+            ],
+            [
+              "reciclarse",
+              "перекваліфіковуватися, оновлювати навички",
+              "дієсл. звор.",
+              "/reθiˈklaɾse/",
+              "Si las empresas ayudaran a reciclarse, habría menos miedo."
+            ],
+            [
+              "la transparencia",
+              "прозорість",
+              "ім. ж. р.",
+              "/la tɾanspaˈɾenθja/",
+              "Exigimos más transparencia sobre cómo se entrenan los modelos."
+            ],
+            [
+              "sustituir",
+              "замінювати, витісняти",
+              "дієсл. (-uir)",
+              "/sustituˈiɾ/",
+              "La tecnología puede complementar, no solo sustituir, al equipo."
+            ],
+            [
+              "el teletrabajo",
+              "дистанційна робота",
+              "ім. ч. р.",
+              "/el teletɾaˈβaxo/",
+              "El teletrabajo cambió la dinámica de muchas oficinas."
+            ],
+            [
+              "la herramienta",
+              "інструмент (зокрема цифровий)",
+              "ім. ж. р.",
+              "/la eraˈmjenta/",
+              "Usada con criterio, es una herramienta extraordinaria."
+            ],
+            [
+              "la ética",
+              "етика",
+              "ім. ж. р.",
+              "/la ˈetika/",
+              "La innovación sin ética pierde la confianza social."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Обережно з «sustituir» в Indefinido та Subjuntivo!",
+        "body": "Дієслова на <code>-uir</code> вставляють <strong><code>y</code></strong>: <code>ellos sustituyeron → si sustituyera / sustituyeran</code>. Так само працюють <code>construir → construyera</code> та <code>destruir → destruyera</code>!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Кава в кварталі інновацій 22@ (Барселона) — чи замінить ШІ наші професії?",
+      "notes": [
+        "Марк (інженер даних), Дарина (продуктова дизайнерка) та Лаура (юристка з цифрового права) спілкуються після конференції в барселонському районі Побленоу. Звертайте увагу на плавні зв’язки <strong><code>Si + Imperfecto de Subjuntivo, Condicional Simple</code></strong>!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Daryna",
+          "target": "Qué buena mesa redonda, ¿no? Aunque salgo con una duda: si la automatización siguiera acelerándose a este ritmo, ¿cómo cambiaría nuestro día a día en cinco años?",
+          "translation": "Який чудовий круглий стіл, правда? Хоча я виходжу з одним сумнівом: якби автоматизація й далі прискорювалася такими темпами, як би змінилося наше повсякденне життя за п’ять років?",
+          "note": "<code>Si… siguiera…, ¿cómo cambiaría…?</code> (2-й тип умовного речення)."
+        },
+        {
+          "speaker": "Marc",
+          "target": "A ver, yo creo que la IA es ante todo una herramienta. Si las empresas la usaran solo para sustituir personal, cometerían un error enorme; lo inteligente sería liberar tiempo de tareas repetitivas.",
+          "translation": "Дивись, я вважаю, що ШІ — це насамперед інструмент. Якби компанії використовували його лише для заміни персоналу, вони б зробили величезну помилку; розумно було б вивільнити час від рутинних завдань.",
+          "note": "<code>Si… la usaran…, cometerían…</code> + <code>herramienta, sustituir</code>."
+        },
+        {
+          "speaker": "Laura",
+          "target": "Sí, pero eso plantea desafíos serios. Si no existiera una ley clara para regular los algoritmos, muchas decisiones sobre contratación o crédito quedarían sin transparencia.",
+          "translation": "Так, але це створює серйозні виклики. Якби не існувало чіткого закону для регулювання алгоритмів, багато рішень щодо найму чи кредитів залишилися б без прозорості.",
+          "note": "<code>Si no existiera…, quedarían…</code> + <code>plantear desafíos, regular, transparencia</code>."
+        },
+        {
+          "speaker": "Daryna",
+          "target": "Totalmente. Y luego está la privacidad: si los usuarios supieran realmente cuántos datos recogen ciertas aplicaciones gratuitas, más de uno las borraría hoy mismo.",
+          "translation": "Повністю згодна. І ще є питання приватності: якби користувачі справді знали, скільки даних збирають певні безкоштовні застосунки, не один би видалив їх уже сьогодні.",
+          "note": "<code>Si… supieran…, borraría…</code> (неправильне <code>saber → supieron → supieran</code>)."
+        },
+        {
+          "speaker": "Marc",
+          "target": "Tienes razón. Además, me preocupa la brecha digital: si no ofreciéramos formación pública accesible, solo una minoría aprovecharía estas herramientas en el mercado laboral.",
+          "translation": "Ти маєш рацію. Крім того, мене хвилює цифровий розрив: якби ми не пропонували доступне державне навчання, лише меншість скористалася б цими інструментами на ринку праці.",
+          "note": "<code>Si no ofreciéramos…, aprovecharía…</code> (тильда у формі <code>nosotros</code>!)."
+        },
+        {
+          "speaker": "Laura",
+          "target": "Exacto. ¿Vosotros qué haríais si mañana os propusieran dirigir un programa de formación para ayudar a otros profesionales a reciclarse?",
+          "translation": "Саме так. А що б ви зробили, якби завтра вам запропонували очолити програму навчання, щоб допомогти іншим фахівцям перекваліфікуватися?",
+          "note": "<code>¿Vosotros qué haríais si… os propusieran…?</code> (<code>proponer → propusieron → propusieran</code>)."
+        },
+        {
+          "speaker": "Daryna",
+          "target": "Yo aceptaría sin dudarlo, siempre que combináramos técnica con ética y pensamiento crítico.",
+          "translation": "Я б погодилася без вагань, за умови, що ми поєднували б техніку з етикою та критичним мисленням.",
+          "note": "<code>aceptaría</code> + <code>siempre que combináramos…</code>."
+        },
+        {
+          "speaker": "Marc",
+          "target": "¡Me apunto! Si combináramos regulación inteligente con formación continua, el futuro del trabajo daría mucha menos vértigo.",
+          "translation": "Я в ділі! Якби ми поєднали розумне регулювання з безперервним навчанням, майбутнє праці викликало б значно менше тривоги.",
+          "note": "<code>Si combináramos…, daría…</code> — впевнене завершення у 2-му умовному."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Барселона і район 22@: цифрова лабораторія Середземномор’я",
+        "body": "Колишня промислова зона Побленоу в Барселоні перетворилася на інноваційний кластер <strong>22@Barcelona</strong>, а щороку в лютому місто приймає <strong>Mobile World Congress (MWC)</strong>. Крім того, Іспанія стала першою країною ЄС, яка створила національне агентство з нагляду за ШІ (<em>AESIA</em>), тож тема етичного регулювання технологій тут максимально жива."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la automatización",
+      "la privacidad",
+      "la brecha digital",
+      "plantear desafíos",
+      "regular",
+      "la inteligencia artificial",
+      "el algoritmo",
+      "el mercado laboral",
+      "reciclarse",
+      "la transparencia",
+      "sustituir",
+      "la ética"
+    ],
+    "gaps": [
+      {
+        "prompt": "Si las empresas ___ mejor la privacidad de sus clientes, ganarían mucha confianza. (proteger)",
+        "solution": "protegieran",
+        "accepted": [
+          "protegieran",
+          "protegiesen"
+        ],
+        "hint": "Умовна частина після <code>Si</code> → <code>Imperfecto de Subjuntivo</code> від <code>proteger</code> (<code>protegieron → …</code>).",
+        "explanation": "<code>Proteger → protegieron → protegieran</code> (або <code>protegiesen</code>) у 2-му типі умовних речень."
+      },
+      {
+        "prompt": "Si la automatización sustituyera tantos empleos, nosotros ___ que reciclar nuestras habilidades. (tener)",
+        "solution": "tendríamos",
+        "accepted": [
+          "tendríamos"
+        ],
+        "hint": "Головна частина (наслідок) → <code>Condicional Simple</code> від неправильного дієслова <code>tener</code> (основа <code>tendr-</code>).",
+        "explanation": "У наслідку 2-го умовного речення ставимо <code>Condicional Simple</code>: <code>tendríamos</code>."
+      },
+      {
+        "prompt": "Si vosotros ___ diseñar una ley para regular la IA, ¿qué prioridad pondríais primero? (poder, vosotros)",
+        "solution": "pudierais",
+        "accepted": [
+          "pudierais",
+          "pudieseis"
+        ],
+        "hint": "Неправильна основа від <code>pudieron</code> + закінчення для <code>vosotros</code> (<code>-ais</code>).",
+        "explanation": "<code>Poder → pudieron → pudierais</code>."
+      },
+      {
+        "prompt": "Si ___ más inversión en zonas rurales, se reduciría la brecha digital. (haber — безособове)",
+        "solution": "hubiera",
+        "accepted": [
+          "hubiera",
+          "hubiese"
+        ],
+        "hint": "Безособове «якби було…» від <code>haber</code> в <code>Imperfecto de Subjuntivo</code>.",
+        "explanation": "Безособове <code>haber</code> в <code>Imperfecto de Subjuntivo</code> — завжди <code>hubiera</code> (або <code>hubiese</code>)."
+      },
+      {
+        "prompt": "Esta nueva tecnología ___ desafíos muy complejos para la ética y el mercado laboral. (дієслово: ставить/створює, тепер. час)",
+        "solution": "plantea",
+        "accepted": [
+          "plantea"
+        ],
+        "hint": "Стала B2-колокація: <code>___ desafíos</code> (3-тя ос. одн. від <code>plantear</code>).",
+        "explanation": "<code>Plantear desafíos</code> — природна іспанська колокація («створювати / ставити виклики»)."
+      },
+      {
+        "prompt": "Si los algoritmos ___ totalmente transparentes, los ciudadanos confiarían mucho más en ellos. (ser)",
+        "solution": "fueran",
+        "accepted": [
+          "fueran",
+          "fuesen"
+        ],
+        "hint": "<code>Ser → fueron → …</code> в <code>Imperfecto de Subjuntivo</code>.",
+        "explanation": "<code>Si los algoritmos fueran…</code> — класичне 2-е умовне речення."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Якби ми регулювали алгоритми з більшою прозорістю, приватність була б краще захищена.",
+        "solution": "Si reguláramos los algoritmos con más transparencia, la privacidad estaría mejor protegida.",
+        "accepted": [
+          "Si reguláramos los algoritmos con más transparencia, la privacidad estaría mejor protegida.",
+          "Si regulásemos los algoritmos con más transparencia, la privacidad estaría mejor protegida.",
+          "Si reguláramos los algoritmos con mayor transparencia, la privacidad estaría mejor protegida."
+        ],
+        "hint": "<code>Si reguláramos…</code> (тильда у nosotros!) + <code>estaría mejor protegida</code>.",
+        "explanation": "Поєднує <code>Imperfecto de Subjuntivo (reguláramos)</code> і <code>Condicional Simple (estaría)</code>."
+      },
+      {
+        "prompt": "Що б ви зробили, якби автоматизація змінила вашу професію?",
+        "solution": "¿Qué haríais si la automatización cambiara vuestra profesión?",
+        "accepted": [
+          "¿Qué haríais si la automatización cambiara vuestra profesión?",
+          "¿Qué haríais si la automatización cambiase vuestra profesión?",
+          "¿Qué haríais vosotros si la automatización cambiara vuestra profesión?"
+        ],
+        "hint": "<code>¿Qué haríais…?</code> (Condicional, vosotros) + <code>si… cambiara</code> (Imp. de Subj.).",
+        "explanation": "Порядок частин можна міняти, але після <code>si</code> завжди <code>Imperfecto de Subjuntivo</code>."
+      },
+      {
+        "prompt": "Якби було більше безкоштовного навчання, скоротився б цифровий розрив.",
+        "solution": "Si hubiera más formación gratuita, se reduciría la brecha digital.",
+        "accepted": [
+          "Si hubiera más formación gratuita, se reduciría la brecha digital.",
+          "Si hubiese más formación gratuita, se reduciría la brecha digital."
+        ],
+        "hint": "<code>Si hubiera…</code> + <code>se reduciría la brecha digital</code>.",
+        "explanation": "Безособове <code>hubiera</code> + <code>Condicional Simple (reduciría)</code>."
+      },
+      {
+        "prompt": "Штучний інтелект створює виклики, але він також є корисним інструментом.",
+        "solution": "La inteligencia artificial plantea desafíos, pero también es una herramienta útil.",
+        "accepted": [
+          "La inteligencia artificial plantea desafíos, pero también es una herramienta útil.",
+          "La IA plantea desafíos, pero también es una herramienta útil."
+        ],
+        "hint": "<code>plantear desafíos</code> + <code>herramienta útil</code>.",
+        "explanation": "Точна B2-колокація без кальок."
+      },
+      {
+        "prompt": "Якби компанії допомагали працівникам перекваліфіковуватися (reciclarse), ринок праці був би справедливішим.",
+        "solution": "Si las empresas ayudaran a los trabajadores a reciclarse, el mercado laboral sería más justo.",
+        "accepted": [
+          "Si las empresas ayudaran a los trabajadores a reciclarse, el mercado laboral sería más justo.",
+          "Si las empresas ayudasen a los trabajadores a reciclarse, el mercado laboral sería más justo."
+        ],
+        "hint": "<code>Si las empresas ayudaran… a reciclarse</code> + <code>sería más justo</code>.",
+        "explanation": "Закріплює 2-й тип умовного речення і дієслово <code>reciclarse</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "2-й тип умовних речень: Si + Imp. Subj., Condicional",
+      "items": [
+        {
+          "term": "regularon → regulara / reguláramos / regularan",
+          "meaning": "основа від 3-ї ос. мн. Indefinido (мінус -ron + -ra)"
+        },
+        {
+          "term": "tener → tuviera · poder → pudiera · hacer → hiciera",
+          "meaning": "ключові неправильні основи в Imperfecto de Subjuntivo"
+        },
+        {
+          "term": "ser/ir → fuera · saber → supiera · haber → hubiera",
+          "meaning": "високочастотні форми для гіпотез і дебатів"
+        },
+        {
+          "term": "НІКОЛИ: *Si + Condicional (-ría)",
+          "meaning": "Правильно: Si tuviéramos datos, decidiríamos mejor."
+        }
+      ]
+    },
+    {
+      "title": "Технології, ШІ та ринок праці (B2)",
+      "items": [
+        {
+          "term": "la automatización · la inteligencia artificial (la IA)",
+          "meaning": "автоматизація · штучний інтелект"
+        },
+        {
+          "term": "la privacidad · la transparencia · la ética",
+          "meaning": "приватність · прозорість · етика"
+        },
+        {
+          "term": "la brecha digital · el mercado laboral · reciclarse",
+          "meaning": "цифровий розрив · ринок праці · перекваліфіковуватися"
+        },
+        {
+          "term": "plantear desafíos · regular · sustituir",
+          "meaning": "створювати виклики · регулювати · замінювати"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть граматично правильне умовне речення 2-го типу:",
+      "options": [
+        "Si tendríamos una ley más clara, protegeríamos mejor la privacidad.",
+        "Si tuviéramos una ley más clara, protegeríamos mejor la privacidad.",
+        "Si tenemos una ley más clara, protegeríamos mejor la privacidad.",
+        "Si tendríamos una ley más clara, protegiéramos mejor la privacidad."
+      ],
+      "answer": 1,
+      "why": "Після <code>si</code> у 2-му умовному реченні ставиться <code>Imperfecto de Subjuntivo (tuviéramos)</code>, а в наслідку — <code>Condicional Simple (protegeríamos)</code>."
+    },
+    {
+      "prompt": "Яка правильна форма <code>Imperfecto de Subjuntivo</code> від дієслова <code>saber</code> для <code>ellos</code>?",
+      "options": [
+        "sabieran",
+        "sabrían",
+        "supieran",
+        "sepan"
+      ],
+      "answer": 2,
+      "why": "Утворюємо від 3-ї ос. мн. <code>Pretérito Indefinido</code>: <code>ellos supieron → supieran</code>."
+    },
+    {
+      "prompt": "Що означає дієслово «reciclarse» в іспанському контексті ринку праці?",
+      "options": [
+        "Сортувати офісне сміття.",
+        "Оновлювати професійні навички та проходити перекваліфікацію.",
+        "Виходити на дострокову пенсію.",
+        "Переходити на неповний робочий день."
+      ],
+      "answer": 1,
+      "why": "В Іспанії <code>reciclarse profesionalmente</code> означає оновлювати навички й адаптуватися до нових вимог професії."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Si la tecnología ___ tantas tareas administrativas, tendríamos más tiempo para la creatividad.» (sustituir)",
+      "options": [
+        "sustituiría",
+        "sustituyera",
+        "sustituya",
+        "sustituía"
+      ],
+      "answer": 1,
+      "why": "<code>Sustituir</code> має в Indefinido форму <code>sustituyeron</code>, тому в <code>Imperfecto de Subjuntivo</code> — <code>sustituyera</code>."
+    },
+    {
+      "prompt": "Який вираз найточніше перекладає «цифровий розрив» іспанською?",
+      "options": [
+        "la brecha digital",
+        "la herramienta digital",
+        "el sesgo digital",
+        "la trama digital"
+      ],
+      "answer": 0,
+      "why": "<code>La brecha digital</code> — усталений соціально-економічний термін для нерівного доступу до цифрових технологій."
+    }
+  ],
+  "mission": {
+    "title": "Місія в Барселоні: сценарій майбутнього праці й етики ШІ",
+    "prompt": "<p>Уявіть, що ви готуєте короткий виступ для технологічного форуму в районі <code>22@</code> у Барселоні (9–11 речень) на тему <strong>«Яким було б суспільство, якби ШІ регулювали етично й розумно?»</strong>:</p><ol><li>Сформулюйте щонайменше <strong>чотири умовні речення 2-го типу</strong> (<code>Si + Imperfecto de Subjuntivo, Condicional Simple</code>), включаючи принаймні два неправильні дієслова (<code>tuviera, fuera, pudiera, hubiera, hiciera, supiera</code>).</li><li>Органічно використайте щонайменше шість слів уроку: <code>automatización, privacidad, brecha digital, plantear desafíos, regular, algoritmo, reciclarse, transparencia</code>.</li><li>Завершіть виступ гіпотетичним запитанням до аудиторії у формі <code>vosotros</code> (наприклад: <code>¿Qué cambiaríais vosotros si…?</code>).</li></ol>",
+    "criteria": [
+      "Правильно побудовано щонайменше чотири речення 2-го умовного типу без помилки «*si + Condicional».",
+      "Коректно вжито неправильні форми Imperfecto de Subjuntivo та звертання vosotros.",
+      "Використано щонайменше шість точних B2-термінів про ШІ, приватність і ринок праці."
+    ]
+  }
+}

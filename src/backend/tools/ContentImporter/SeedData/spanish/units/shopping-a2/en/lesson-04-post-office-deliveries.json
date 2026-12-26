@@ -1,0 +1,621 @@
+{
+  "place": "Córdoba, España",
+  "heroImage": "/images/cities/cordoba.webp",
+  "estimatedMinutes": 19,
+  "xpReward": 60,
+  "objectives": [
+    "Handle errands smoothly at Spain's post office <strong>Correos</strong> and parcel pickup points: send parcels (<code>Quería enviar un paquete por correo certificado</code>) and collect deliveries (<code>Vengo a recoger un paquete</code>).",
+    "Ask about delivery times, shipping methods, and requirements using <code>¿Cuánto tarda en llegar…?</code>, <code>hay que + infinitive</code>, and <code>tener que + infinitive</code>.",
+    "Fill in Spanish addressing details accurately (<code>remitente, destinatario, código postal, dirección</code>) and track shipments (<code>número de seguimiento</code>).",
+    "Master 14 essential words for postal services, couriers, and online orders (<code>paquete, sobre, sello, correo certificado, punto de recogida, entrega a domicilio</code>)."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "At Correos: 'tardar en', Obligation ('tener que / hay que') & Shipping Method ('por')",
+      "notes": [
+        "At a <strong>Correos</strong> branch or neighborhood parcel point, three crisp A2 grammar patterns cover almost every conversation.",
+        "<strong>1. Delivery time — <code>tardar en + infinitive</code>:</strong> ask <code>¿Cuánto tarda en llegar a Alemania / a Madrid?</code> ('How long does it take to arrive in Germany / Madrid?'). Typical reply: <code>Tarda entre tres y cinco días laborables</code> ('It takes three to five business days').",
+        "<strong>2. Rules & instructions — <code>hay que</code> (general rule) vs. <code>tener que</code> (specific person):</strong> <code>Hay que escribir el código postal</code> ('You have to write the postcode'—in general), vs. <code>Tienes que enseñar tu NIE o pasaporte</code> ('You need to show your NIE or passport'—you specifically).",
+        "<strong>3. Shipping method with <code>por</code>:</strong> <code>por correo ordinario</code> (standard mail), <code>por correo certificado</code> (registered mail with tracking and signature), <code>por envío urgente</code> (express delivery)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Post Office Goal",
+            "Grammar Pattern",
+            "Example (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Send a parcel / letter",
+              "Quería enviar… por…",
+              "Quería enviar este paquete a Polonia por correo certificado.",
+              "I'd like to send this parcel to Poland by registered mail."
+            ],
+            [
+              "Pick up a parcel",
+              "Vengo a recoger…",
+              "Buenos días, vengo a recoger un paquete a mi nombre.",
+              "Good morning, I'm here to pick up a parcel under my name."
+            ],
+            [
+              "Check delivery time",
+              "¿Cuánto tarda en llegar…?",
+              "¿Cuánto tarda en llegar este envío urgente?",
+              "How long does this express shipment take to arrive?"
+            ],
+            [
+              "General requirement",
+              "Hay que + infinitive",
+              "Hay que poner el remitente y el código postal en la caja.",
+              "You have to write the sender and postcode on the box."
+            ],
+            [
+              "Personal requirement",
+              "Tener que + infinitive",
+              "Tiene que firmar aquí para confirmar la entrega.",
+              "You need to sign here to confirm delivery."
+            ],
+            [
+              "Tracking a shipment",
+              "tener número de seguimiento",
+              "¿Este envío incluye número de seguimiento?",
+              "Does this shipment include a tracking number?"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Quería enviar este paquete por correo certificado: ¿me lo puede pesar, por favor?",
+          "I'd like to send this parcel by registered mail: could you weigh it for me, please?",
+          "",
+          "/keˈɾia emˈbjaɾ ˈeste paˈkete poɾ koˈreo θeɾtifiˈkaðo me lo ˈpweðe peˈsaɾ poɾ faˈβoɾ/"
+        ],
+        [
+          "¿Cuánto tarda en llegar una carta certificada desde Córdoba hasta Valencia?",
+          "How long does a registered letter take to arrive from Córdoba to Valencia?",
+          "",
+          "/ˈkwanto ˈtaɾða en ʎeˈɣaɾ ˈuna ˈkaɾta θeɾtifiˈkaða ˈdezðe ˈkoɾðoβa ˈasta βaˈlenθja/"
+        ],
+        [
+          "Para recoger el pedido en el punto de recogida, tienes que enseñar tu documento de identidad.",
+          "To collect the order at the pickup point, you have to show your ID document.",
+          "",
+          "/ˈpaɾa rekoˈxeɾ el peˈðiðo en el ˈpunto ðe rekoˈxiða ˈtjenes ke enseˈɲaɾ tu ðokuˈmento ðe iðentiˈðað/"
+        ],
+        [
+          "Hay que comprobar bien el código postal antes de pegar la etiqueta de envío.",
+          "You have to double-check the postcode before sticking on the shipping label.",
+          "",
+          "/ˈaj ke kompɾoˈβaɾ ˈbjen el ˈkoðiɣo posˈtal ˈantes ðe peˈɣaɾ la etiˈketa ðe emˈbio/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Spanish Address Essential: 5-Digit 'código postal'!",
+        "body": "A Spanish postcode (<code>el código postal</code>) ALWAYS has <strong>5 digits</strong>, with the first two identifying the province (e.g., <code>14001</code> Córdoba, <code>28001</code> Madrid, <code>08001</code> Barcelona). Double-check it—without an accurate postcode, parcels can get delayed or rejected!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-future-train-city.webp",
+        "caption": "Correos and city errands in Córdoba: parcels, tracking numbers, and pickup points.",
+        "altText": "Illustration for the lesson on Spain's Correos post office and parcel deliveries"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "How Correos & Parcel Pickup Points Work in Spain",
+      "notes": [
+        "The bright yellow-and-blue <strong>Correos</strong> sign marks Spain's national postal service. When walking into a branch in Córdoba or any Spanish city, first grab a queue ticket at the entrance screen (<code>sacar turno</code>), tapping <code>Envíos</code> (sending) or <code>Recogida</code> (pickups).",
+        "When ordering online in Spain, you'll usually pick between <strong>entrega a domicilio</strong> (home delivery by a courier—<code>el repartidor</code>) and a <mark><strong>punto de recogida</strong></mark> (pickup point—often a neighborhood <code>papelería</code>, <code>estanco</code>, or automated <code>Citypaq</code> locker).",
+        "<code>El punto de recogida</code> is a lifesaver when you're out during the day: your parcel waits safely for several days, and you just pop in with your passport / NIE and QR code or <code>código de recogida</code>.",
+        "When labeling a box or envelope (<code>el sobre</code>), keep these two roles straight: <strong>el remitente</strong> (sender—you) and <strong>el destinatario</strong> (recipient—who receives it). Always hang onto your receipt with the <code>número de seguimiento</code> (tracking number)!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Postal Step",
+            "Useful Phrase (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "At the Correos counter",
+              "Quería enviar este sobre por correo certificado.",
+              "I'd like to send this envelope by registered mail."
+            ],
+            [
+              "Buying a box or stamps",
+              "¿Tenéis cajas medianas / sellos para Europa?",
+              "Do you have medium boxes / stamps for Europe?"
+            ],
+            [
+              "Collecting at a pickup point",
+              "Vengo a recoger un paquete; aquí tiene el código.",
+              "I'm here to pick up a parcel; here's the code."
+            ],
+            [
+              "Giving your delivery address",
+              "Mi dirección es calle Gondomar, 12, tercero B.",
+              "My address is 12 Calle Gondomar, 3rd floor, flat B."
+            ],
+            [
+              "Missed home delivery",
+              "Me dejaron un aviso en el buzón para recogerlo aquí.",
+              "They left a slip in my mailbox to pick it up here."
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "El repartidor pasó esta mañana, pero no estaba en casa y dejó el paquete en el punto de recogida.",
+          "The courier came by this morning, but I wasn't home and he left the parcel at the pickup point.",
+          "",
+          "/el repaɾtiˈðoɾ paˈso ˈesta maˈɲana ˈpeɾo ˈno esˈtaβa eŋ ˈkasa i ðeˈxo el paˈkete en el ˈpunto ðe rekoˈxiða/"
+        ],
+        [
+          "¿Tenéis sobres acolchados para enviar un libro frágil?",
+          "Do you have padded envelopes for mailing a fragile book?",
+          "",
+          "/teˈnejs ˈsoβɾes akolˈtʃaðos paɾa emˈbjaɾ un ˈliβɾo ˈfɾaxil/"
+        ],
+        [
+          "Con el número de seguimiento puedes ver en internet dónde está tu paquete en cada momento.",
+          "With the tracking number, you can check online where your parcel is at any time.",
+          "",
+          "/kon el ˈnumeɾo ðe seɣiˈmjento ˈpweðes ˈbeɾ en inteɾˈnet ˈdonde esˈta tu paˈkete eŋ ˈkaða moˈmento/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Local Spain Tip: 'Citypaq' Lockers & 'Estancos'",
+        "body": "Many shopping centers and neighborhoods feature bright yellow <code>Citypaq</code> parcel lockers from Correos, accessible 24/7. And if you need stamps (<code>los sellos</code>) quickly, any local <code>estanco</code> (tobacco & postal kiosk) sells them too!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 14 Essential Words for Correos, Parcels & Deliveries",
+      "notes": [
+        "14 practical terms to mail documents, ship gifts, and collect online deliveries stress-free across Spain.",
+        "Notice Castilian <code>/θ/</code> in <code>certificado, dirección</code> and <code>/x/</code> in <code>caja, recoger</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "el paquete",
+              "parcel / package",
+              "noun (m.)",
+              "/el paˈkete/",
+              "Quería enviar este paquete a Barcelona."
+            ],
+            [
+              "enviar",
+              "to send / ship",
+              "verb (-ar)",
+              "/emˈbjaɾ/",
+              "Tengo que enviar unos documentos hoy mismo."
+            ],
+            [
+              "recoger",
+              "to pick up / collect",
+              "verb (-er)",
+              "/rekoˈxeɾ/",
+              "Vengo a recoger un pedido de internet."
+            ],
+            [
+              "el correo certificado",
+              "registered mail (tracked & signed)",
+              "noun phrase",
+              "/el koˈreo θeɾtifiˈkaðo/",
+              "Mejor envía el contrato por correo certificado."
+            ],
+            [
+              "el código postal",
+              "postcode / ZIP code",
+              "noun (m.)",
+              "/el ˈkoðiɣo posˈtal/",
+              "El código postal del centro de Córdoba es 14001."
+            ],
+            [
+              "el punto de recogida",
+              "parcel pickup point",
+              "noun (m.)",
+              "/el ˈpunto ðe rekoˈxiða/",
+              "He elegido un punto de recogida al lado de casa."
+            ],
+            [
+              "el seguimiento",
+              "tracking",
+              "noun (m.)",
+              "/el seɣiˈmjento/",
+              "Aquí en el recibo tienes el número de seguimiento."
+            ],
+            [
+              "el sobre",
+              "envelope",
+              "noun (m.)",
+              "/el ˈsoβɾe/",
+              "Necesito un sobre grande para estos papeles."
+            ],
+            [
+              "el sello",
+              "postage stamp",
+              "noun (m.)",
+              "/el ˈseʎo/",
+              "¿Cuánto cuesta un sello para una postal a Europa?"
+            ],
+            [
+              "el remitente",
+              "sender",
+              "noun (m.)",
+              "/el remiˈtente/",
+              "Escribe los datos del remitente arriba a la izquierda."
+            ],
+            [
+              "el destinatario",
+              "recipient / addressee",
+              "noun (m.)",
+              "/el destinaˈtaɾjo/",
+              "¿Tienes el teléfono del destinatario?"
+            ],
+            [
+              "el repartidor / la repartidora",
+              "delivery driver / courier",
+              "noun (m./f.)",
+              "/el repaɾtiˈðoɾ/",
+              "El repartidor me ha llamado antes de llegar."
+            ],
+            [
+              "el buzón",
+              "mailbox / letterbox",
+              "noun (m.)",
+              "/el buˈθon/",
+              "Había un aviso de Correos en el buzón."
+            ],
+            [
+              "tardar (en llegar)",
+              "to take (time to arrive)",
+              "verb (-ar)",
+              "/taɾˈðaɾ/",
+              "El paquete tarda unos cuatro días en llegar."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spelling Watch: 'recoger → yo recojo'!",
+        "body": "In the 1st-person singular present tense, <code>recoger</code> swaps <code>g → j</code> to preserve the /x/ sound: <code>yo reco<strong>j</strong>o</code> ('I pick up'), while the other forms keep <code>g</code> (<code>tú recoges, vosotros recogéis</code>)!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: At a Correos Branch in Córdoba",
+      "notes": [
+        "Danylo stops by a Correos post office in Córdoba to ship a gift abroad and collect an online order. Listen for <code>tardar en</code>, <code>hay que</code>, and <code>tener que</code> in action!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Empleada",
+          "target": "¡Hola, buenos días! ¿Qué necesitas hoy?",
+          "translation": "Hi, good morning! What do you need today?",
+          "note": "At Correos branches, staff call your ticket number on the overhead screen."
+        },
+        {
+          "speaker": "Danylo",
+          "target": "Buenos días. Quería enviar este paquete a Alemania por correo certificado, por favor.",
+          "translation": "Good morning. I'd like to send this parcel to Germany by registered mail, please.",
+          "note": "<code>enviar … por correo certificado</code> gives you tracking and signature proof."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Muy bien, ponlo en la báscula… Pesa un kilo doscientos. A ver: falta el código postal del destinatario y tu dirección de remitente.",
+          "translation": "Great, pop it on the scale… It weighs 1.2 kilos. Let's see: it's missing the recipient's postcode and your return address.",
+          "note": "<code>código postal, destinatario, remitente</code>—the three essential fields."
+        },
+        {
+          "speaker": "Danylo",
+          "target": "¡Perdón! Lo apunto ahora mismo. ¿Cuánto tarda en llegar y cuánto cuesta?",
+          "translation": "Sorry! I'll write it down right now. How long does it take to arrive and how much is it?",
+          "note": "<code>¿Cuánto tarda en llegar…?</code>—the key delivery-time question."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Por correo certificado tarda unos cinco días laborables y son dieciocho euros con cincuenta. Incluye número de seguimiento.",
+          "translation": "By registered mail it takes about five business days and costs eighteen euros fifty. A tracking number is included.",
+          "note": "<code>días laborables</code> (business days) + <code>número de seguimiento</code>."
+        },
+        {
+          "speaker": "Danylo",
+          "target": "Perfecto, así está genial. Ah, y también vengo a recoger un paquete: me dejaron este aviso en el buzón ayer.",
+          "translation": "Perfect, that's great. Oh, and I'm also here to pick up a parcel: they left this slip in my mailbox yesterday.",
+          "note": "<code>vengo a recoger</code> + <code>aviso en el buzón</code>."
+        },
+        {
+          "speaker": "Empleada",
+          "target": "Estupendo. Para recogerlo tienes que enseñarme tu NIE o pasaporte y firmar aquí en la pantalla.",
+          "translation": "Wonderful. To collect it, you need to show me your NIE or passport and sign right here on the screen.",
+          "note": "<code>tienes que + infinitive</code> states a personal requirement."
+        },
+        {
+          "speaker": "Danylo",
+          "target": "Aquí tienes el pasaporte y ya he firmado. ¡Muchas gracias por todo!",
+          "translation": "Here's my passport and I've signed. Thanks so much for everything!",
+          "note": "<code>ya he firmado</code> (Pretérito Perfecto for a just-completed action)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Correos Opening Hours & Skipping the Queue",
+        "body": "Main city branches of <code>Correos</code> (like central Córdoba, Madrid, or Valencia) usually stay open continuously from 8:30 to 20:30, while smaller neighborhood offices often close at 14:30. Pro tip: on the <code>Correos</code> app or website, you can pre-fill shipping labels and even book a <code>cita previa</code> to skip the line!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el paquete",
+      "enviar",
+      "recoger",
+      "el correo certificado",
+      "el código postal",
+      "el punto de recogida",
+      "el seguimiento",
+      "el sobre",
+      "el sello",
+      "el remitente",
+      "el destinatario",
+      "tardar"
+    ],
+    "gaps": [
+      {
+        "prompt": "¿Cuánto ___ en llegar este paquete desde Córdoba hasta Madrid? (tardar)",
+        "solution": "tarda",
+        "accepted": [
+          "tarda"
+        ],
+        "hint": "3rd-person singular of <code>tardar</code> (subject: <code>este paquete</code>).",
+        "explanation": "Use <code>¿Cuánto tarda en llegar…?</code> to ask how long shipping takes."
+      },
+      {
+        "prompt": "Quería enviar estos documentos importantes ___ correo certificado.",
+        "solution": "por",
+        "accepted": [
+          "por"
+        ],
+        "hint": "Preposition for the shipping method or channel.",
+        "explanation": "Shipping channels always take <code>por</code>: <code>por correo certificado</code>."
+      },
+      {
+        "prompt": "Para enviar una carta a otro país, ___ que escribir bien el código postal. (general rule)",
+        "solution": "hay",
+        "accepted": [
+          "hay"
+        ],
+        "hint": "Impersonal obligation ('one must / you have to'): <code>… que + infinitive</code>.",
+        "explanation": "<code>Hay que + infinitive</code> expresses a general requirement for everyone."
+      },
+      {
+        "prompt": "Buenos días, vengo a ___ un paquete que llegó ayer al punto de recogida.",
+        "solution": "recoger",
+        "accepted": [
+          "recoger"
+        ],
+        "hint": "Verb meaning 'to pick up / collect' a parcel or order.",
+        "explanation": "<code>Vengo a recoger un paquete</code> is the standard phrase at a pickup point or post office."
+      },
+      {
+        "prompt": "Aquí tienes el número de ___ para ver en internet dónde está tu pedido.",
+        "solution": "seguimiento",
+        "accepted": [
+          "seguimiento"
+        ],
+        "hint": "Spanish word for 'tracking'.",
+        "explanation": "<code>El número de seguimiento</code> lets you track your shipment online."
+      },
+      {
+        "prompt": "Para que te entreguen el paquete, ___ que enseñar tu pasaporte o NIE. (tener, tú)",
+        "solution": "tienes",
+        "accepted": [
+          "tienes"
+        ],
+        "hint": "Personal obligation for <code>tú</code>: <code>… que + infinitive</code>.",
+        "explanation": "<code>Tienes que enseñar…</code> addresses a specific person directly."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "I'd like to send this parcel by registered mail.",
+        "solution": "Quería enviar este paquete por correo certificado.",
+        "accepted": [
+          "Quería enviar este paquete por correo certificado.",
+          "Quiero enviar este paquete por correo certificado."
+        ],
+        "hint": "<code>Quería enviar</code> + <code>por correo certificado</code>.",
+        "explanation": "The clearest, most polite phrasing at a <code>Correos</code> counter."
+      },
+      {
+        "prompt": "Good morning, I'm here to pick up a parcel at the pickup point.",
+        "solution": "Buenos días, vengo a recoger un paquete en el punto de recogida.",
+        "accepted": [
+          "Buenos días, vengo a recoger un paquete en el punto de recogida.",
+          "Buenos días, vengo a recoger un paquete."
+        ],
+        "hint": "<code>vengo a recoger un paquete</code> + <code>punto de recogida</code>.",
+        "explanation": "Natural opening line when collecting a delivery."
+      },
+      {
+        "prompt": "How long does this envelope take to arrive in Madrid?",
+        "solution": "¿Cuánto tarda en llegar este sobre a Madrid?",
+        "accepted": [
+          "¿Cuánto tarda en llegar este sobre a Madrid?",
+          "¿Cuánto tarda este sobre en llegar a Madrid?"
+        ],
+        "hint": "<code>¿Cuánto tarda en llegar…</code> + <code>este sobre</code>.",
+        "explanation": "<code>Tardar en + infinitive</code> is the go-to pattern for transit times."
+      },
+      {
+        "prompt": "You have to write the postcode and the recipient's address.",
+        "solution": "Hay que escribir el código postal y la dirección del destinatario.",
+        "accepted": [
+          "Hay que escribir el código postal y la dirección del destinatario.",
+          "Hay que poner el código postal y la dirección del destinatario."
+        ],
+        "hint": "<code>Hay que escribir</code> + <code>código postal</code> + <code>destinatario</code>.",
+        "explanation": "Combines general obligation (<code>hay que</code>) with core postal terms."
+      },
+      {
+        "prompt": "Does this shipment include a tracking number?",
+        "solution": "¿Este envío incluye número de seguimiento?",
+        "accepted": [
+          "¿Este envío incluye número de seguimiento?",
+          "¿Incluye número de seguimiento este envío?",
+          "¿Tiene número de seguimiento este envío?"
+        ],
+        "hint": "<code>¿Este envío incluye…</code> + <code>número de seguimiento</code>.",
+        "explanation": "Handy question before paying for postage."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Post Office Phrases & Grammar",
+      "items": [
+        {
+          "term": "Quería enviar un paquete / un sobre",
+          "meaning": "I'd like to send a parcel / an envelope"
+        },
+        {
+          "term": "Vengo a recoger un paquete",
+          "meaning": "I'm here to pick up a parcel"
+        },
+        {
+          "term": "¿Cuánto tarda en llegar…?",
+          "meaning": "How long does it take to arrive…?"
+        },
+        {
+          "term": "hay que + inf. vs. tener que + inf.",
+          "meaning": "one must (general) vs. you have to (personal)"
+        },
+        {
+          "term": "por correo ordinario / certificado",
+          "meaning": "by standard / registered mail"
+        }
+      ]
+    },
+    {
+      "title": "Parcels, Addresses & Pickup Points",
+      "items": [
+        {
+          "term": "el remitente · el destinatario",
+          "meaning": "sender · recipient"
+        },
+        {
+          "term": "el código postal · la dirección",
+          "meaning": "postcode (5 digits) · street address"
+        },
+        {
+          "term": "el punto de recogida · el buzón",
+          "meaning": "parcel pickup point · mailbox"
+        },
+        {
+          "term": "el número de seguimiento",
+          "meaning": "tracking number"
+        },
+        {
+          "term": "el sobre · el sello · el repartidor",
+          "meaning": "envelope · stamp · courier"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "How do you ask at a Spanish post office how long a parcel will take to arrive?",
+      "options": [
+        "¿Cuánto tarda en llegar este paquete?",
+        "¿Cuánto queda en llegar este paquete?",
+        "¿Cuánto pesa en llegar este paquete?",
+        "¿Cuánto vuelve en llegar este paquete?"
+      ],
+      "answer": 0,
+      "why": "Always use <code>tardar en llegar</code> for delivery time: <code>¿Cuánto tarda en llegar…?</code>"
+    },
+    {
+      "prompt": "Who is «el remitente» on a shipping box?",
+      "options": [
+        "The courier delivering the parcel",
+        "The person sending the parcel (sender)",
+        "The person receiving the parcel (recipient)",
+        "The clerk at the pickup point"
+      ],
+      "answer": 1,
+      "why": "<code>El remitente</code> is the sender, while <code>el destinatario</code> is the recipient."
+    },
+    {
+      "prompt": "Choose the correct preposition: «Quiero enviar esta carta ___ correo certificado.»",
+      "options": [
+        "en",
+        "a",
+        "por",
+        "de"
+      ],
+      "answer": 2,
+      "why": "Shipping methods take <code>por</code>: <code>por correo certificado</code>."
+    },
+    {
+      "prompt": "Where is it most convenient to collect an online order if you're not home during the day?",
+      "options": [
+        "en el probador",
+        "en el punto de recogida",
+        "en el tique regalo",
+        "en el vale de compra"
+      ],
+      "answer": 1,
+      "why": "<code>El punto de recogida</code> is a neighborhood parcel pickup shop or <code>Citypaq</code> locker."
+    },
+    {
+      "prompt": "Which 1st-person singular (yo) present form of «recoger» is spelled correctly?",
+      "options": [
+        "recogo",
+        "recojo",
+        "recogio",
+        "recoge"
+      ],
+      "answer": 1,
+      "why": "To preserve the /x/ sound before <code>o</code>, <code>g</code> changes to <code>j</code>: <code>yo recojo</code>."
+    }
+  ],
+  "mission": {
+    "title": "Córdoba Mission: Sending & Picking Up a Parcel at Correos",
+    "prompt": "<p>Imagine visiting a <strong>Correos</strong> branch in Córdoba to mail a gift box to a friend in another city or country and collect an online order at the same time. Write a dialogue with the postal clerk (7–9 lines):</p><ol><li>Explain that you want to mail a parcel (<code>Quería enviar un paquete por correo certificado</code>) and confirm <code>remitente, destinatario, código postal</code>.</li><li>Ask about delivery time (<code>¿Cuánto tarda en llegar…?</code>) and tracking (<code>número de seguimiento</code>).</li><li>Ask to collect your own parcel (<code>Vengo a recoger…</code>) and include <code>hay que</code> or <code>tener que</code> (e.g., showing your passport/NIE and signing).</li></ol>",
+    "criteria": [
+      "Accurately uses tardar en llegar and por correo certificado.",
+      "Includes hay que and/or tener que for postal rules and ID requirements.",
+      "Naturally weaves in at least six lesson terms (paquete, enviar, recoger, código postal, remitente, destinatario, punto de recogida, seguimiento, buzón).",
+      "Reads clearly, politely, and authentically at CEFR A2."
+    ]
+  }
+}

@@ -1,0 +1,610 @@
+{
+  "place": "Zaragoza, España",
+  "heroImage": "/images/cities/zaragoza.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 60,
+  "objectives": [
+    "Speak confidently with a pharmacist in Spain using polite requests (<code>¿Tiene algo para…?, ¿Necesito receta médica?, ¿Me puede dar…?</code>).",
+    "Understand medication forms and dosage instructions (<code>comprimidos, jarabe, pomada, sobres, cada ocho horas, después de las comidas</code>).",
+    "Navigate how Spanish pharmacies work, including the green cross sign and 24-hour <strong>farmacia de guardia</strong> rotation."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Polite Pharmacy Requests (usted) & Dosage Expressions",
+      "notes": [
+        "In Spain, pharmacists are licensed healthcare professionals, so it is most natural to address them politely (using <code>usted</code> or impersonal questions): <code><strong>¿Tiene algo para…?</strong></code> ('Do you have anything for…?'), <code><strong>¿Me puede dar…?</strong></code> ('Could you give me…?'), and <code><strong>Quería…</strong></code> ('I would like…').",
+        "<strong>Notice the preposition <code>para</code>!</strong> Just like English 'something <em>for</em> a cough', Spanish always uses <mark><code>algo <strong>para</strong> la tos / el dolor de cabeza / la fiebre</code></mark>—never <code>de</code> in this phrase.",
+        "<strong>Understanding dosages:</strong> frequency is expressed with <code><strong>cada</strong> + number + horas / días</code> (<code>cada ocho horas</code> — every 8 hours), and meal timing uses <code><strong>antes de</strong></code> (before) or <code><strong>después de</strong> las comidas</code> (after meals), plus <code>con el estómago lleno / en ayunas</code> (on a full / empty stomach)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Pharmacy Function",
+            "Ready Formula (ES)",
+            "Example (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "Ask for a recommendation",
+              "¿Tiene algo para + symptom?",
+              "¿Tiene algo para la tos seca?",
+              "Do you have anything for a dry cough?"
+            ],
+            [
+              "Request a specific item",
+              "Quería… / ¿Me puede dar…?",
+              "Quería una caja de paracetamol.",
+              "I'd like a box of paracetamol."
+            ],
+            [
+              "Ask about prescriptions",
+              "¿Hace falta / Necesito receta?",
+              "¿Necesito receta médica para esto?",
+              "Do I need a prescription for this?"
+            ],
+            [
+              "Ask how to use it",
+              "¿Cómo se toma / se aplica?",
+              "¿Cómo se toma este jarabe?",
+              "How do you take this syrup?"
+            ],
+            [
+              "Frequency",
+              "cada + number + horas",
+              "Un comprimido cada ocho horas.",
+              "One tablet every eight hours."
+            ],
+            [
+              "Timing with meals",
+              "antes / después de las comidas",
+              "Tómelo siempre después de las comidas.",
+              "Always take it after meals."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenas tardes, ¿tiene algo para el dolor de garganta y la congestión nasal?",
+          "Good afternoon, do you have anything for a sore throat and nasal congestion?",
+          "",
+          "/ˈbwenas ˈtaɾðes ˈtjene ˈalɣo ˈpaɾa el doˈloɾ ðe ɣaɾˈɣanta i la koŋxesˈtjon naˈsal/"
+        ],
+        [
+          "Tiene que tomar un comprimido cada ocho horas, siempre después de las comidas.",
+          "You need to take one tablet every eight hours, always after meals.",
+          "",
+          "/ˈtjene ke toˈmaɾ uŋ kompɾiˈmiðo ˈkaða ˈotʃo ˈoɾas ˈsjempɾe ðesˈpwes ðe las koˈmiðas/"
+        ],
+        [
+          "¿Necesito receta médica para este antibiótico o puedo comprarlo sin receta?",
+          "Do I need a medical prescription for this antibiotic, or can I buy it over the counter?",
+          "",
+          "/neθeˈsito reˈθeta ˈmeðika ˈpaɾa ˈeste antiˈβjotiko o ˈpweðo komˈpɾaɾlo sin reˈθeta/"
+        ],
+        [
+          "Si os duele la espalda, esta pomada se aplica dos veces al día con un masaje suave.",
+          "If your backs hurt, this ointment is applied twice a day with a gentle massage.",
+          "",
+          "/si os ˈðwele la esˈpalda ˈesta poˈmaða se aˈplika ˈdos ˈβeθes al ˈdia kon um maˈsaxe ˈswaβe/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Antibiotics in Spain Are Strictly Prescription-Only!",
+        "body": "In Spain, antibiotics (<code>antibióticos</code>) and strong medications require a doctor's prescription (<code>con receta médica</code>). Over the counter (<code>sin receta</code>), however, pharmacists can readily advise you on paracetamol, 400 mg ibuprofen, cough syrups, throat lozenges, or nasal sprays."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-doctor-pharmacy.webp",
+        "caption": "Zaragoza: navigating a Spanish pharmacy and dosage instructions.",
+        "altText": "Illustration for the lesson on visiting a Spanish pharmacy"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "How Spanish Pharmacies Work: Green Cross, Medication Forms & 'farmacia de guardia'",
+      "notes": [
+        "In any Spanish town or city, you can spot a pharmacy from blocks away by its glowing <mark>green LED cross</mark> (<code>la cruz verde</code>), which often displays the time and temperature too. Medicines in Spain are sold <strong>exclusively in pharmacies</strong>—you won't even find paracetamol in supermarkets.",
+        "If you need medication at night, on a Sunday, or on a public holiday, look for a <strong><code>farmacia de guardia</code></strong> (on-duty pharmacy). Every closed pharmacy posts a notice on its door listing the addresses of the nearest open on-duty pharmacies!",
+        "Be sure to distinguish <code><strong>tomar</strong></code> (taken orally: <code>comprimidos, pastillas, jarabe, sobres</code>) from <code><strong>aplicar / ponerse</strong></code> (applied externally: <code>pomada, crema, gotas</code>)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Medication Form (ES)",
+            "Verb",
+            "Meaning & Notes (EN)"
+          ],
+          "rows": [
+            [
+              "los comprimidos / las pastillas",
+              "tomar (con agua / chupar)",
+              "tablets / pills (<code>pastillas para chupar</code> — throat lozenges)"
+            ],
+            [
+              "el jarabe",
+              "tomar (una cucharada / ml)",
+              "syrup (most commonly cough syrup)"
+            ],
+            [
+              "los sobres",
+              "disolver en agua y tomar",
+              "sachets / powder packets (dissolved in water)"
+            ],
+            [
+              "la pomada / la crema",
+              "aplicar / ponerse",
+              "ointment / cream (for muscles, skin, or bruises)"
+            ],
+            [
+              "las gotas / el espray nasal",
+              "echarse / ponerse",
+              "drops (eye/ear drops) / nasal spray"
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Ayer por la noche fuimos a la farmacia de guardia del centro de Zaragoza.",
+          "Last night we went to the on-duty pharmacy in central Zaragoza.",
+          "",
+          "/aˈʝeɾ poɾ la ˈnotʃe ˈfwimos a la faɾˈmaθja ðe ˈɣwaɾðja ðel ˈθentɾo ðe θaɾaˈɣoθa/"
+        ],
+        [
+          "Disuelve un sobre en un vaso de agua y tómalo antes de dormir.",
+          "Dissolve one sachet in a glass of water and drink it before bed.",
+          "",
+          "/diˈswelβe un ˈsoβɾe en um ˈbaso ðe ˈaɣwa i ˈtomalo ˈantes ðe ðoɾˈmiɾ/"
+        ],
+        [
+          "Aquí tienes el prospecto: léelo bien para ver los efectos secundarios.",
+          "Here is the leaflet: read it carefully to check the side effects.",
+          "",
+          "/aˈki ˈtjenes el pɾosˈpekto ˈleelo ˈβjem ˈpaɾa ˈβeɾ los eˈfektos sekunˈdaɾjos/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "'El prospecto' & 'el medicamento genérico'",
+        "body": "The paper instruction sheet inside every box is called <code>el prospecto</code>. And to save money, you can simply ask the pharmacist: <code>¿Tiene el genérico?</code> ('Do you have the generic version?')—completely standard in Spain."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 14 Essential Spanish Pharmacy Terms",
+      "notes": [
+        "14 practical terms and phrases that make any visit to a Spanish pharmacy effortless.",
+        "Pay attention to Castilian <code>/θ/</code> in <code>farmacia, receta</code> and strong <code>/x/</code> in <code>jarabe</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "la farmacia de guardia",
+              "on-duty / 24-hour pharmacy",
+              "noun (f.)",
+              "/la faɾˈmaθja ðe ˈɣwaɾðja/",
+              "¿Cuál es la farmacia de guardia hoy?"
+            ],
+            [
+              "la receta médica",
+              "medical prescription",
+              "noun (f.)",
+              "/la reˈθeta ˈmeðika/",
+              "Este medicamento necesita receta médica."
+            ],
+            [
+              "el comprimido",
+              "tablet (medical term)",
+              "noun (m.)",
+              "/el kompɾiˈmiðo/",
+              "Tome un comprimido cada ocho horas."
+            ],
+            [
+              "la pastilla",
+              "pill / lozenge (everyday)",
+              "noun (f.)",
+              "/la pasˈtiʎa/",
+              "Quiero unas pastillas para la garganta."
+            ],
+            [
+              "el jarabe",
+              "syrup",
+              "noun (m.)",
+              "/el xaˈɾaβe/",
+              "Este jarabe calma muy bien la tos."
+            ],
+            [
+              "el sobre",
+              "sachet / powder packet",
+              "noun (m.)",
+              "/el ˈsoβɾe/",
+              "Un sobre disuelto en agua cada doce horas."
+            ],
+            [
+              "la pomada",
+              "ointment",
+              "noun (f.)",
+              "/la poˈmaða/",
+              "Aplíquese la pomada por la mañana y por la noche."
+            ],
+            [
+              "las gotas",
+              "drops",
+              "noun (f. pl.)",
+              "/las ˈɣotas/",
+              "Necesito unas gotas para los ojos secos."
+            ],
+            [
+              "el analgésico",
+              "painkiller",
+              "noun (m.)",
+              "/el analˈxesiko/",
+              "¿Tiene algún analgésico suave sin receta?"
+            ],
+            [
+              "la dosis",
+              "dose / dosage",
+              "noun (f.)",
+              "/la ˈdosis/",
+              "No supere la dosis diaria recomendada."
+            ],
+            [
+              "el prospecto",
+              "patient information leaflet",
+              "noun (m.)",
+              "/el pɾosˈpekto/",
+              "En el prospecto vienen las indicaciones."
+            ],
+            [
+              "los efectos secundarios",
+              "side effects",
+              "noun (m. pl.)",
+              "/los eˈfektos sekunˈdaɾjos/",
+              "¿Este jarabe produce sueño como efecto secundario?"
+            ],
+            [
+              "en ayunas",
+              "on an empty stomach",
+              "adverb phrase",
+              "/en aˈʝunas/",
+              "Estas pastillas se toman en ayunas."
+            ],
+            [
+              "cada ocho horas",
+              "every eight hours",
+              "adverb phrase",
+              "/ˈkaða ˈotʃo ˈoɾas/",
+              "Tome cinco mililitros cada ocho horas."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Handy Safety Question: '¿Da sueño?'",
+        "body": "If you need to drive or work, ask the pharmacist about a cough syrup or antihistamine cleanly and naturally: <code>¿Esto da sueño?</code> ('Does this cause drowsiness?')."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: At a Pharmacy in Central Zaragoza — Finding Cold Relief",
+      "notes": [
+        "Natalia stops by a pharmacy in Zaragoza after work to get relief for a cold and cough. Notice the polite <code>usted</code> register and clear dosage explanations."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Farmacéutico",
+          "target": "Buenas tardes. ¿En qué le puedo ayudar?",
+          "translation": "Good afternoon. How can I help you?",
+          "note": "Standard polite greeting from a pharmacist in Spain (using <code>usted</code>)."
+        },
+        {
+          "speaker": "Natalia",
+          "target": "Buenas tardes. Mire, estoy bastante resfriada y tengo tos seca. ¿Tiene algo para la tos y el dolor de garganta?",
+          "translation": "Good afternoon. Look, I have quite a bad cold and a dry cough. Do you have anything for a cough and a sore throat?",
+          "note": "<code>Mire…</code> (polite opener with <code>usted</code>) + <code>¿Tiene algo para…?</code>."
+        },
+        {
+          "speaker": "Farmacéutico",
+          "target": "¿Tiene fiebre o algún otro síntoma? ¿Es alérgica a algún medicamento?",
+          "translation": "Do you have a fever or any other symptoms? Are you allergic to any medication?",
+          "note": "Spanish pharmacists routinely check for allergies and other symptoms before advising."
+        },
+        {
+          "speaker": "Natalia",
+          "target": "No, alergias no tengo, y fiebre tampoco, solo un poco de congestión nasal.",
+          "translation": "No, I have no allergies, and no fever either, just a bit of nasal congestion.",
+          "note": "Natural negative agreement with <code>tampoco</code> ('neither / either')."
+        },
+        {
+          "speaker": "Farmacéutico",
+          "target": "Perfecto. Para la tos le recomiendo este jarabe, y para la garganta unas pastillas para chupar. Ninguno necesita receta médica.",
+          "translation": "Great. For the cough I recommend this syrup, and for your throat some lozenges. Neither needs a prescription.",
+          "note": "<code>Pastillas para chupar</code> + <code>necesitar receta médica</code>."
+        },
+        {
+          "speaker": "Natalia",
+          "target": "Genial. ¿Cómo se toma el jarabe? ¿Da sueño?",
+          "translation": "Awesome. How do you take the syrup? Does it make you drowsy?",
+          "note": "Two of the most practical pharmacy questions: <code>¿Cómo se toma?</code> and <code>¿Da sueño?</code>."
+        },
+        {
+          "speaker": "Farmacéutico",
+          "target": "No da sueño. Tome diez mililitros cada ocho horas, preferiblemente después de las comidas. Y si quiere, tengo también sobres para el resfriado.",
+          "translation": "It doesn't cause drowsiness. Take ten milliliters every eight hours, preferably after meals. And if you'd like, I also have cold sachets.",
+          "note": "<code>Cada ocho horas</code> + <code>después de las comidas</code> + <code>sobres</code>."
+        },
+        {
+          "speaker": "Natalia",
+          "target": "De momento llevo solo el jarabe y las pastillas, gracias. ¿Cuánto es todo?",
+          "translation": "For now I'll just take the syrup and the lozenges, thanks. How much is everything?",
+          "note": "<code>Llevo…</code> ('I'll take…') is very idiomatic in Spanish shops and pharmacies."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Zaragoza & Spain's Neighborhood Pharmacy Network",
+        "body": "Spain has over 22,000 evenly distributed pharmacies—from central Zaragoza near the <code>Basílica del Pilar</code> to tiny rural villages. Thanks to the <code>farmacias de guardia</code> rotation, there is always an open pharmacy nearby 24 hours a day, 365 days a year!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la farmacia de guardia",
+      "la receta médica",
+      "el comprimido",
+      "la pastilla",
+      "el jarabe",
+      "el sobre",
+      "la pomada",
+      "las gotas",
+      "el analgésico",
+      "la dosis",
+      "el prospecto",
+      "cada ocho horas"
+    ],
+    "gaps": [
+      {
+        "prompt": "Perdone, ¿tiene algo ___ el dolor de cabeza? (preposition)",
+        "solution": "para",
+        "accepted": [
+          "para"
+        ],
+        "hint": "In 'something for a headache / cough', Spanish always uses <code>para</code>!",
+        "explanation": "<code>¿Tiene algo para + symptom?</code> is the go-to pharmacy phrase."
+      },
+      {
+        "prompt": "Tiene que tomar un comprimido ___ ocho horas con un vaso de agua. (every)",
+        "solution": "cada",
+        "accepted": [
+          "cada"
+        ],
+        "hint": "Word used for regular time intervals ('every 8 hours').",
+        "explanation": "<code>Cada ocho horas</code> means 'every eight hours'."
+      },
+      {
+        "prompt": "No puedo comprar este antibiótico sin ___ médica. (prescription)",
+        "solution": "receta",
+        "accepted": [
+          "receta"
+        ],
+        "hint": "Feminine noun meaning 'prescription'.",
+        "explanation": "<code>Receta médica</code> is required for prescription-only medicines."
+      },
+      {
+        "prompt": "Para la tos seca, el farmacéutico me ha recomendado este ___. (syrup)",
+        "solution": "jarabe",
+        "accepted": [
+          "jarabe"
+        ],
+        "hint": "Liquid cough medicine (masculine noun starting with <code>j</code>).",
+        "explanation": "<code>El jarabe</code> means 'syrup'."
+      },
+      {
+        "prompt": "Anoche a las dos de la madrugada tuvimos que buscar una farmacia de ___. (on-duty)",
+        "solution": "guardia",
+        "accepted": [
+          "guardia"
+        ],
+        "hint": "Fixed expression for Spain's 24-hour / after-hours pharmacy.",
+        "explanation": "<code>La farmacia de guardia</code> is an on-duty pharmacy."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Do you have anything for a sore throat?",
+        "solution": "¿Tiene algo para el dolor de garganta?",
+        "accepted": [
+          "¿Tiene algo para el dolor de garganta?",
+          "¿Tienes algo para el dolor de garganta?",
+          "Tiene algo para el dolor de garganta?"
+        ],
+        "hint": "<code>¿Tiene algo para…</code> + <code>el dolor de garganta</code>.",
+        "explanation": "Polite <code>usted</code> question to a pharmacist with <code>para</code>."
+      },
+      {
+        "prompt": "Do I need a medical prescription for these tablets?",
+        "solution": "¿Necesito receta médica para estos comprimidos?",
+        "accepted": [
+          "¿Necesito receta médica para estos comprimidos?",
+          "¿Necesito receta médica para estas pastillas?",
+          "¿Hace falta receta médica para estos comprimidos?",
+          "¿Hace falta receta médica para estas pastillas?"
+        ],
+        "hint": "<code>¿Necesito receta médica para…</code> + <code>estos comprimidos / estas pastillas</code>.",
+        "explanation": "Natural way to check whether a medicine is over the counter."
+      },
+      {
+        "prompt": "Take one tablet every eight hours after meals.",
+        "solution": "Tome un comprimido cada ocho horas después de las comidas.",
+        "accepted": [
+          "Tome un comprimido cada ocho horas después de las comidas.",
+          "Toma un comprimido cada ocho horas después de las comidas.",
+          "Tome una pastilla cada ocho horas después de las comidas."
+        ],
+        "hint": "<code>Tome un comprimido</code> + <code>cada ocho horas</code> + <code>después de las comidas</code>.",
+        "explanation": "Typical dosage instruction from a pharmacist in the <code>usted</code> form."
+      },
+      {
+        "prompt": "Does this syrup cause drowsiness?",
+        "solution": "¿Este jarabe da sueño?",
+        "accepted": [
+          "¿Este jarabe da sueño?",
+          "¿Da sueño este jarabe?",
+          "Este jarabe da sueño?"
+        ],
+        "hint": "<code>El jarabe</code> + the expression <code>dar sueño</code>.",
+        "explanation": "<code>¿Da sueño?</code> is the most natural way to ask if a medicine makes you sleepy."
+      },
+      {
+        "prompt": "Where is the nearest on-duty pharmacy?",
+        "solution": "¿Dónde está la farmacia de guardia más cercana?",
+        "accepted": [
+          "¿Dónde está la farmacia de guardia más cercana?",
+          "¿Cuál es la farmacia de guardia más cercana?",
+          "¿Dónde hay una farmacia de guardia cerca?"
+        ],
+        "hint": "<code>¿Dónde está la farmacia de guardia más cercana?</code>",
+        "explanation": "An essential question at night or on public holidays in Spain."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Essential Pharmacy Phrases",
+      "items": [
+        {
+          "term": "¿Tiene algo para la tos / la fiebre / el dolor?",
+          "meaning": "Do you have anything for a cough / fever / pain?"
+        },
+        {
+          "term": "¿Necesito receta médica? / ¿Tiene el genérico?",
+          "meaning": "Do I need a prescription? / Do you have the generic?"
+        },
+        {
+          "term": "¿Cómo se toma? / ¿Da sueño?",
+          "meaning": "How do you take it? / Does it cause drowsiness?"
+        },
+        {
+          "term": "cada ocho horas · después de las comidas · en ayunas",
+          "meaning": "every 8 hours · after meals · on an empty stomach"
+        },
+        {
+          "term": "la farmacia de guardia",
+          "meaning": "on-duty pharmacy (open nights, Sundays, holidays)"
+        }
+      ]
+    },
+    {
+      "title": "Medication Forms & Leaflet Terms",
+      "items": [
+        {
+          "term": "los comprimidos · las pastillas para chupar",
+          "meaning": "tablets · throat lozenges"
+        },
+        {
+          "term": "el jarabe · los sobres · las gotas",
+          "meaning": "syrup · sachets (powder) · drops"
+        },
+        {
+          "term": "la pomada · el analgésico",
+          "meaning": "ointment · painkiller"
+        },
+        {
+          "term": "el prospecto · la dosis · los efectos secundarios",
+          "meaning": "leaflet · dosage · side effects"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Which preposition correctly completes the pharmacy question: «¿Tiene algo ___ la congestión nasal?»?",
+      "options": [
+        "de",
+        "por",
+        "para",
+        "desde"
+      ],
+      "answer": 2,
+      "why": "Spanish always uses <code>algo para + symptom</code> ('something for a symptom')."
+    },
+    {
+      "prompt": "What is «la farmacia de guardia» in Spain?",
+      "options": [
+        "A pharmacy inside a police station.",
+        "An on-duty pharmacy open at night, on weekends, and on public holidays.",
+        "A veterinary pharmacy.",
+        "An online vitamin shop."
+      ],
+      "answer": 1,
+      "why": "<code>Farmacia de guardia</code> is the on-duty pharmacy serving an area outside normal hours."
+    },
+    {
+      "prompt": "What does the leaflet instruction «Tomar un sobre en ayunas» mean?",
+      "options": [
+        "Drink a sachet before bedtime.",
+        "Take a sachet every eight hours.",
+        "Take a sachet on an empty stomach (before eating).",
+        "Apply the contents to the skin."
+      ],
+      "answer": 2,
+      "why": "<code>En ayunas</code> means 'on an empty stomach', before your first meal."
+    },
+    {
+      "prompt": "Which medication form do you dissolve in water (disolver en agua)?",
+      "options": [
+        "la pomada",
+        "el sobre",
+        "el prospecto",
+        "la receta"
+      ],
+      "answer": 1,
+      "why": "<code>El sobre</code> is a powder sachet meant to be dissolved in a glass of water."
+    },
+    {
+      "prompt": "What does the short pharmacy question «¿Esto da sueño?» ask?",
+      "options": [
+        "How much does this cost?",
+        "Can I buy this without a prescription?",
+        "Does this medication cause drowsiness?",
+        "Do you have a larger box?"
+      ],
+      "answer": 2,
+      "why": "<code>Dar sueño</code> is the idiomatic Spanish phrase for 'to cause drowsiness / make you sleepy'."
+    }
+  ],
+  "mission": {
+    "title": "Mission in Zaragoza: Short Dialogue at the Pharmacy Counter",
+    "prompt": "<p>Imagine you step into a pharmacy in Zaragoza with a sore throat and stuffy nose. Write a short dialogue between you (<code>Cliente</code>) and the pharmacist (<code>Farmacéutico</code>) of 6–8 lines:</p><ol><li>Greet politely and ask <code>¿Tiene algo para…?</code>.</li><li>Check whether a prescription is needed (<code>receta médica</code>) and whether it causes drowsiness (<code>¿Da sueño?</code>).</li><li>Have the pharmacist suggest two medication forms (e.g., <code>jarabe, pastillas, sobres</code>, or <code>pomada</code>) and explain the dosage clearly (<code>cada ocho horas</code>, <code>después de las comidas</code>).</li><li>Thank them and ask for the total price.</li></ol>",
+    "criteria": [
+      "Correctly uses polite pharmacy expressions (¿Tiene algo para…?, ¿Necesito receta médica?, ¿Cómo se toma?).",
+      "Accurately uses dosage phrases (cada + number + horas, antes/después de las comidas, or en ayunas).",
+      "Naturally incorporates at least five lesson vocabulary terms (comprimido, pastilla, jarabe, sobre, pomada, receta médica, prospecto).",
+      "Dialogue flows realistically and matches CEFR A2 Spanish."
+    ]
+  }
+}

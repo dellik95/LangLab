@@ -1,0 +1,620 @@
+{
+  "place": "Cádiz, España",
+  "heroImage": "/images/cities/cadiz.webp",
+  "estimatedMinutes": 17,
+  "xpReward": 50,
+  "objectives": [
+    "Talk confidently about weekend and near-future plans using <strong><code>ir a + infinitivo</code></strong> (<code>Voy a descansar, Vamos a ir a la playa, ¿Qué vais a hacer?</code>).",
+    "Conjugate <code>ir</code> accurately across all persons (<code>voy, vas, va, vamos, vais, van</code>) and pair it with future time markers (<code>este fin de semana, el sábado, mañana, la semana que viene</code>).",
+    "Ask friends and coworkers on Friday about their <em>finde</em> plans and keep weekend small talk warm and lively."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Talking About Future Plans: 'ir a + infinitivo'",
+      "notes": [
+        "Every Friday in Spain, the favorite question at the office, school, or café is <code>¿Qué vas a hacer este fin de semana?</code> ('What are you going to do this weekend?').",
+        "<strong>1. The formula <code>ir</code> (present tense) + <code>a</code> + <code>infinitivo</code>:</strong> this is the most natural, everyday way to talk about plans in Spanish (just like 'going to' in English). Never drop the little <strong><code>a</code></strong> between <code>ir</code> and the infinitive!",
+        "<strong>2. Full conjugation of <code>ir</code> ('to go'):</strong> <code>yo <strong>voy</strong></code>, <code>tú <strong>vas</strong></code>, <code>él / ella / usted <strong>va</strong></code>, <code>nosotros/as <strong>vamos</strong></code>, <code>vosotros/as <strong>vais</strong></code>, <code>ellos / ellas / ustedes <strong>van</strong></code>.",
+        "<strong>3. It even works with <code>ir</code> itself!</strong> <code>Vamos a ir a la playa de Cádiz</code> ('We're going to go to the beach in Cádiz') is completely natural and correct—or you can shorten it to <code>Vamos a la playa</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Subject",
+            "ir + a + infinitivo",
+            "Example Plan (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "yo",
+              "voy a + infinitive",
+              "El domingo voy a descansar mucho en casa.",
+              "On Sunday I'm going to rest a lot at home."
+            ],
+            [
+              "tú",
+              "vas a + infinitive",
+              "¿Qué vas a hacer este fin de semana?",
+              "What are you going to do this weekend?"
+            ],
+            [
+              "él / ella / usted",
+              "va a + infinitive",
+              "Ana va a visitar a su familia en Jerez.",
+              "Ana is going to visit her family in Jerez."
+            ],
+            [
+              "nosotros / nosotras",
+              "vamos a + infinitive",
+              "Vamos a ir a la playa y a comer pescado frito.",
+              "We're going to go to the beach and eat fried fish."
+            ],
+            [
+              "vosotros / vosotras",
+              "vais a + infinitive",
+              "¿A qué hora vais a salir el sábado?",
+              "What time are you all going to head out on Saturday?"
+            ],
+            [
+              "ellos / ellas / ustedes",
+              "van a + infinitive",
+              "Mis amigos van a organizar una cena en la terraza.",
+              "My friends are going to host a dinner on the terrace."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Este fin de semana voy a descansar y a leer un libro en la playa.",
+          "This weekend I'm going to rest and read a book at the beach.",
+          "",
+          "/ˈeste ˈfin de seˈmana ˈβoj a ðeskanˈsaɾ i a leˈeɾ un ˈliβɾo en la ˈplaʝa/"
+        ],
+        [
+          "¿Qué vais a hacer vosotros el sábado por la tarde?",
+          "What are you all going to do on Saturday afternoon?",
+          "",
+          "/ˈke ˈβajs a aˈθeɾ boˈsotɾos el ˈsaβaðo poɾ la ˈtaɾðe/"
+        ],
+        [
+          "Vamos a ir a Cádiz en tren para ver la puesta de sol.",
+          "We're going to take the train to Cádiz to watch the sunset.",
+          "",
+          "/ˈbamos a ˈiɾ a ˈkaðiθ en ˈtɾen ˈpaɾa ˈβeɾ la ˈpwesta ðe ˈsol/"
+        ],
+        [
+          "Mañana por la noche vamos a cenar tapas con unos amigos.",
+          "Tomorrow night we're going to have tapas for dinner with some friends.",
+          "",
+          "/maˈɲana poɾ la ˈnotʃe ˈbamos a θeˈnaɾ ˈtapas kon ˈunos aˈmiɣos/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Don't Forget the Preposition 'a'!",
+        "body": "Always keep the <code>a</code>: <code>Voy <strong>a</strong> descansar</code>, <code>¿Qué vas <strong>a</strong> hacer?</code>, <code>Vais <strong>a</strong> salir</code>. Dropping <code>a</code> (<s>Voy descansar</s>) is ungrammatical! Also note <code>vais</code> takes NO accent mark (it's one syllable)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-weekend-plans.webp",
+        "caption": "Sunny Cádiz: planning beach days, terrace dinners, and relaxed weekends.",
+        "altText": "Illustration for the A1 lesson on weekend plans with ir a + infinitivo"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Spain's Favorite Word 'el finde' & Near-Future Time Markers",
+      "notes": [
+        "In spoken Peninsular Spanish, <code>el fin de semana</code> ('the weekend') is almost always shortened to cozy, friendly <strong><code>el finde</code></strong>: <code>¿Tienes planes para el finde?</code> ('Got plans for the weekend?'), <code>¡Buen finde!</code> ('Have a great weekend!').",
+        "No concrete plans yet? No problem! In Spain it's super natural to say: <code>Todavía no tengo planes</code> ('I don't have plans yet'), <code>De momento nada especial</code> ('Nothing special so far'), or <code>A ver qué tiempo hace</code> ('Let's see what the weather's like').",
+        "Anchor your plans on the timeline with four handy markers: <code>esta noche</code> (tonight), <code>mañana</code> (tomorrow), <code>este fin de semana / este finde</code> (this weekend), and <code>la semana que viene</code> (next week)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Time Marker (ES)",
+            "Example with ir a + inf. (ES)",
+            "Translation (EN)"
+          ],
+          "rows": [
+            [
+              "esta tarde / esta noche",
+              "Esta noche voy a ver una película.",
+              "Tonight I'm going to watch a movie."
+            ],
+            [
+              "mañana por la mañana",
+              "Mañana por la mañana vamos a correr.",
+              "Tomorrow morning we're going for a run."
+            ],
+            [
+              "este fin de semana / este finde",
+              "Este finde vamos a hacer una excursión.",
+              "This weekend we're going on a day trip."
+            ],
+            [
+              "la semana que viene",
+              "La semana que viene voy a visitar Granada.",
+              "Next week I'm going to visit Granada."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Tenéis planes para el finde o vais a descansar en casa?",
+          "Do you all have plans for the weekend, or are you going to chill at home?",
+          "",
+          "/teˈnejs ˈplanes ˈpaɾa el ˈfinde o ˈβajs a ðeskanˈsaɾ eŋ ˈkasa/"
+        ],
+        [
+          "De momento no tengo planes, pero quizá voy a pasear por el centro.",
+          "I don't have plans so far, though maybe I'll stroll around the center.",
+          "",
+          "/de moˈmento ˈno ˈteŋɡo ˈplanes ˈpeɾo kiˈθa ˈβoj a paseˈaɾ poɾ el ˈθentɾo/"
+        ],
+        [
+          "¡Buen finde! El lunes me cuentas qué tal en la playa.",
+          "Have a great weekend! On Monday tell me how the beach was.",
+          "",
+          "/ˈbwen ˈfinde el ˈlunes me ˈkwentas ˈke ˈtal en la ˈplaʝa/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Spain's Friday Sign-Off: '¡Buen finde!'",
+        "body": "On Friday afternoon, coworkers, classmates, and neighbors across Spain wrap up with <code>¡Buen finde!</code> or <code>¡Que paséis un buen finde!</code> ('Have a great weekend!')."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Lesson Vocabulary: 14 Essential Words for Weekend Plans",
+      "notes": [
+        "14 high-frequency verbs and time expressions to talk smoothly about your weekend plans.",
+        "Pay attention to Castilian <code>/θ/</code> in <code>hacer, cenar, Cádiz</code> and <code>/ʝ/</code> in <code>playa</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Spanish (ES)",
+            "English (EN)",
+            "Part of Speech",
+            "IPA (es-ES)",
+            "Example"
+          ],
+          "rows": [
+            [
+              "ir a + infinitivo",
+              "to be going to (do something)",
+              "structure",
+              "/ˈiɾ a/",
+              "Voy a cocinar paella el domingo."
+            ],
+            [
+              "el fin de semana / el finde",
+              "weekend (colloq. finde)",
+              "noun (m.)",
+              "/el ˈfinde/",
+              "¿Qué vas a hacer este finde?"
+            ],
+            [
+              "el plan (tener planes)",
+              "plan (to have plans)",
+              "noun (m.)",
+              "/el ˈplan/",
+              "Tenemos un plan genial para el sábado."
+            ],
+            [
+              "descansar",
+              "to rest / relax",
+              "verb (-ar)",
+              "/deskanˈsaɾ/",
+              "El domingo solo quiero descansar."
+            ],
+            [
+              "la playa",
+              "beach",
+              "noun (f.)",
+              "/la ˈplaʝa/",
+              "Vamos a ir a la playa de La Caleta."
+            ],
+            [
+              "hacer una excursión",
+              "to go on a day trip / excursion",
+              "verb phrase",
+              "/aˈθeɾ ˈuna ekskuɾˈsjon/",
+              "El sábado vamos a hacer una excursión."
+            ],
+            [
+              "visitar",
+              "to visit",
+              "verb (-ar)",
+              "/bisiˈtaɾ/",
+              "Voy a visitar un museo nuevo."
+            ],
+            [
+              "salir (con amigos)",
+              "to go out (with friends)",
+              "verb (-ir)",
+              "/saˈliɾ/",
+              "Esta noche vamos a salir con amigos."
+            ],
+            [
+              "cenar",
+              "to have dinner",
+              "verb (-ar)",
+              "/θeˈnaɾ/",
+              "¿Dónde vais a cenar hoy?"
+            ],
+            [
+              "organizar",
+              "to organize / host",
+              "verb (-ar)",
+              "/oɾɣaniˈθaɾ/",
+              "Mis amigos van a organizar una barbacoa."
+            ],
+            [
+              "la puesta de sol",
+              "sunset",
+              "noun (f.)",
+              "/la ˈpwesta ðe ˈsol/",
+              "En Cádiz la puesta de sol es preciosa."
+            ],
+            [
+              "mañana",
+              "tomorrow",
+              "adverb",
+              "/maˈɲana/",
+              "Mañana voy a levantarme tarde."
+            ],
+            [
+              "la semana que viene",
+              "next week",
+              "time phrase",
+              "/la seˈmana ke ˈβjene/",
+              "La semana que viene voy a viajar a Madrid."
+            ],
+            [
+              "¡buen finde!",
+              "have a great weekend!",
+              "wish",
+              "/ˈbwen ˈfinde/",
+              "¡Hasta el lunes, buen finde!"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Instant Enthusiasm: '¡Planazo!'",
+        "body": "In Spain, adding the augmentative suffix <code>-azo</code> to <code>plan</code> creates <strong><code>¡Qué planazo!</code></strong> ('What an awesome plan!'). Try it next time a friend mentions a beach trip!"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Dialogue: Friday Afternoon Weekend Plans in Cádiz",
+      "notes": [
+        "It's Friday afternoon in Cádiz. Daryna runs into her coworkers Javi and Elena as they head out of the office—time to swap weekend plans!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Javi",
+          "target": "¡Por fin es viernes! Oye, Daryna, ¿qué vas a hacer este finde?",
+          "translation": "Finally Friday! Hey Daryna, what are you going to do this weekend?",
+          "note": "<code>¡Por fin es viernes!</code> ('Finally Friday!') + <code>¿qué vas a hacer…?</code>"
+        },
+        {
+          "speaker": "Daryna",
+          "target": "El sábado por la mañana voy a descansar un poco y por la tarde voy a ir a la playa de La Caleta.",
+          "translation": "On Saturday morning I'm going to rest a bit, and in the afternoon I'm going to go to La Caleta beach.",
+          "note": "Two plans: <code>voy a descansar</code> + <code>voy a ir a la playa</code>."
+        },
+        {
+          "speaker": "Elena",
+          "target": "¡Qué planazo! Seguro que va a hacer muy buen tiempo. ¿Vas a ver la puesta de sol allí?",
+          "translation": "What an awesome plan! I'm sure the weather is going to be gorgeous. Are you going to watch the sunset there?",
+          "note": "<code>va a hacer buen tiempo</code> (weather forecasts use <code>ir a</code> too!) + <code>la puesta de sol</code>."
+        },
+        {
+          "speaker": "Daryna",
+          "target": "¡Sí, claro! Y después voy a cenar con una amiga cerca del puerto. ¿Y vosotros qué vais a hacer?",
+          "translation": "Yes, of course! And afterwards I'm going to have dinner with a friend near the harbor. What about you two?",
+          "note": "Addressing two coworkers (<code>vosotros</code>): <code>¿qué vais a hacer?</code>"
+        },
+        {
+          "speaker": "Javi",
+          "target": "Nosotros vamos a hacer una excursión a un pueblo blanco el sábado, y el domingo vamos a visitar a mis padres.",
+          "translation": "We're going to take a day trip to a whitewashed village on Saturday, and on Sunday we're going to visit my parents.",
+          "note": "<code>vamos a hacer una excursión</code> + <code>vamos a visitar</code>."
+        },
+        {
+          "speaker": "Elena",
+          "target": "Y la semana que viene vamos a organizar una cena en nuestra terraza. ¡Te avisamos!",
+          "translation": "And next week we're going to host a dinner on our terrace. We'll let you know!",
+          "note": "<code>la semana que viene</code> + <code>vamos a organizar</code> + <code>¡Te avisamos!</code>"
+        },
+        {
+          "speaker": "Daryna",
+          "target": "¡Genial, me apetece muchísimo! ¡Pasadlo muy bien y buen finde!",
+          "translation": "Awesome, I'd love that! Have a great time and have a lovely weekend!",
+          "note": "Classic Spain Friday send-off: <code>¡Buen finde!</code>"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Cádiz: Golden Sunsets at La Caleta Beach",
+        "body": "Cádiz is one of Western Europe's oldest cities, framed by the Atlantic Ocean. A beloved local weekend ritual is gathering with friends at <code>La Caleta</code> beach to watch the golden sunset (<code>la puesta de sol</code>) before grabbing tapas in the old town."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "voy a",
+      "vas a",
+      "vamos a",
+      "vais a",
+      "el finde",
+      "descansar",
+      "la playa",
+      "hacer una excursión",
+      "visitar",
+      "cenar",
+      "organizar",
+      "¡buen finde!"
+    ],
+    "gaps": [
+      {
+        "prompt": "Este domingo yo ___ a descansar y a leer un poco en casa. (ir, yo)",
+        "solution": "voy",
+        "accepted": [
+          "voy"
+        ],
+        "hint": "1st-person singular of <code>ir</code> in <code>ir a + infinitivo</code>.",
+        "explanation": "<code>Yo voy a descansar</code> ('I'm going to rest')."
+      },
+      {
+        "prompt": "Oye, Sofía, ¿qué ___ a hacer este fin de semana? (ir, tú)",
+        "solution": "vas",
+        "accepted": [
+          "vas"
+        ],
+        "hint": "2nd-person singular (tú) of <code>ir</code>.",
+        "explanation": "<code>¿Qué vas a hacer…?</code> is the classic Friday question about weekend plans."
+      },
+      {
+        "prompt": "Nosotros ___ a ir a la playa de Cádiz para ver la puesta de sol. (ir, nosotros)",
+        "solution": "vamos",
+        "accepted": [
+          "vamos"
+        ],
+        "hint": "1st-person plural (nosotros) of <code>ir</code>.",
+        "explanation": "<code>Vamos a ir a la playa</code> ('We're going to go to the beach')."
+      },
+      {
+        "prompt": "¿A qué hora ___ a cenar vosotros esta noche? (ir, vosotros)",
+        "solution": "vais",
+        "accepted": [
+          "vais"
+        ],
+        "hint": "The <code>vosotros</code> form of <code>ir</code> (no accent mark!).",
+        "explanation": "<code>Vosotros vais a cenar</code> ('You all are going to have dinner')."
+      },
+      {
+        "prompt": "Mis amigos ___ a organizar una fiesta en la terraza el sábado. (ir, ellos)",
+        "solution": "van",
+        "accepted": [
+          "van"
+        ],
+        "hint": "3rd-person plural (ellos) of <code>ir</code>.",
+        "explanation": "<code>Mis amigos van a organizar…</code> ('My friends are going to organize…')."
+      },
+      {
+        "prompt": "La semana que viene Ana va ___ visitar a su familia en Sevilla. (preposition)",
+        "solution": "a",
+        "accepted": [
+          "a"
+        ],
+        "hint": "Required preposition in the formula <code>ir ___ + infinitivo</code>.",
+        "explanation": "Always place <code>a</code> between conjugated <code>ir</code> and the infinitive: <code>va a visitar</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "What are you going to do this weekend?",
+        "solution": "¿Qué vas a hacer este fin de semana?",
+        "accepted": [
+          "¿Qué vas a hacer este fin de semana?",
+          "¿Qué vas a hacer este finde?"
+        ],
+        "hint": "<code>¿Qué vas a hacer…</code> + <code>este fin de semana / este finde</code>.",
+        "explanation": "The quintessential weekend-plans question with <code>ir a + infinitivo</code>."
+      },
+      {
+        "prompt": "On Saturday I'm going to rest at home.",
+        "solution": "El sábado voy a descansar en casa.",
+        "accepted": [
+          "El sábado voy a descansar en casa.",
+          "Voy a descansar en casa el sábado."
+        ],
+        "hint": "<code>El sábado</code> + <code>voy a descansar en casa</code>.",
+        "explanation": "Clean formula: <code>voy + a + descansar</code>."
+      },
+      {
+        "prompt": "We're going to go to the beach and watch the sunset.",
+        "solution": "Vamos a ir a la playa y a ver la puesta de sol.",
+        "accepted": [
+          "Vamos a ir a la playa y a ver la puesta de sol.",
+          "Vamos a ir a la playa y ver la puesta de sol."
+        ],
+        "hint": "<code>Vamos a ir a la playa</code> + <code>la puesta de sol</code>.",
+        "explanation": "<code>Vamos a ir a la playa</code> is completely natural everyday Spanish."
+      },
+      {
+        "prompt": "What are you all going to do tomorrow night? (vosotros)",
+        "solution": "¿Qué vais a hacer mañana por la noche?",
+        "accepted": [
+          "¿Qué vais a hacer mañana por la noche?",
+          "¿Qué vais a hacer vosotros mañana por la noche?"
+        ],
+        "hint": "<code>¿Qué vais a hacer</code> + <code>mañana por la noche?</code>",
+        "explanation": "Reinforces Peninsular <code>vosotros</code> (<code>vais a</code>) in everyday conversation."
+      },
+      {
+        "prompt": "Next week my friends are going to organize a dinner.",
+        "solution": "La semana que viene mis amigos van a organizar una cena.",
+        "accepted": [
+          "La semana que viene mis amigos van a organizar una cena.",
+          "Mis amigos van a organizar una cena la semana que viene."
+        ],
+        "hint": "<code>La semana que viene</code> + <code>mis amigos van a organizar una cena</code>.",
+        "explanation": "Combines the future marker <code>la semana que viene</code> with <code>van a organizar</code>."
+      },
+      {
+        "prompt": "On Sunday we're going to go on a day trip. Have a great weekend!",
+        "solution": "El domingo vamos a hacer una excursión. ¡Buen finde!",
+        "accepted": [
+          "El domingo vamos a hacer una excursión. ¡Buen finde!",
+          "El domingo vamos a hacer una excursión. ¡Buen fin de semana!"
+        ],
+        "hint": "<code>El domingo vamos a hacer una excursión.</code> + <code>¡Buen finde!</code>",
+        "explanation": "Pairs <code>ir a + inf.</code> with Spain's warm Friday sign-off."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "The 'ir a + infinitivo' Formula",
+      "items": [
+        {
+          "term": "yo voy a · tú vas a · él/ella va a + infinitive",
+          "meaning": "I am / you are / he or she is going to…"
+        },
+        {
+          "term": "nosotros vamos a · vosotros vais a · ellos van a + inf.",
+          "meaning": "we / you all / they are going to…"
+        },
+        {
+          "term": "Vamos a ir a la playa",
+          "meaning": "We're going to go to the beach (ir a + ir is normal!)"
+        },
+        {
+          "term": "Va a hacer buen tiempo",
+          "meaning": "The weather is going to be nice"
+        }
+      ]
+    },
+    {
+      "title": "Weekend Plans & Time Markers",
+      "items": [
+        {
+          "term": "el fin de semana / el finde · ¡Buen finde!",
+          "meaning": "weekend · Have a great weekend!"
+        },
+        {
+          "term": "esta noche · mañana · la semana que viene",
+          "meaning": "tonight · tomorrow · next week"
+        },
+        {
+          "term": "descansar · hacer una excursión · visitar · organizar",
+          "meaning": "to rest · to take a day trip · to visit · to organize"
+        },
+        {
+          "term": "¡Qué planazo! · Todavía no tengo planes",
+          "meaning": "What an awesome plan! · I don't have plans yet"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Choose the grammatically correct sentence for 'On Sunday I'm going to rest':",
+      "options": [
+        "El domingo voy descansar.",
+        "El domingo voy a descansar.",
+        "El domingo voy a descanso.",
+        "El domingo va a descansar."
+      ],
+      "answer": 1,
+      "why": "Future plans always require <code>ir + a + infinitivo</code>: <code>voy a descansar</code>."
+    },
+    {
+      "prompt": "Fill in the blank (vosotros): «¿Qué ___ a hacer vosotros el sábado?»",
+      "options": [
+        "vamos",
+        "van",
+        "vais",
+        "vas"
+      ],
+      "answer": 2,
+      "why": "The <code>vosotros</code> form of <code>ir</code> is <code>vais</code> (with no accent mark)."
+    },
+    {
+      "prompt": "Is the sentence «Vamos a ir a la playa de Cádiz» correct in Spanish?",
+      "options": [
+        "No, you can never use 'ir' twice.",
+        "Yes, it is completely natural and very common in Spanish.",
+        "No, you must drop the 'a' after 'vamos'.",
+        "Only when talking about the past."
+      ],
+      "answer": 1,
+      "why": "<code>Ir a + ir</code> (<code>Voy a ir, Vamos a ir</code>) is completely normal everyday Spanish."
+    },
+    {
+      "prompt": "What does the Spain Friday farewell «¡Buen finde!» mean?",
+      "options": [
+        "Have a great Monday!",
+        "Have a nice trip!",
+        "Have a great weekend!",
+        "Enjoy your dinner!"
+      ],
+      "answer": 2,
+      "why": "<code>El finde</code> is Spain's beloved colloquial shortening of <code>el fin de semana</code> ('the weekend')."
+    },
+    {
+      "prompt": "How do you say 'Next week we're going to organize a dinner'?",
+      "options": [
+        "La semana que viene vamos a organizar una cena.",
+        "La semana pasada vamos a organizar una cena.",
+        "La semana que viene vamos organizar una cena.",
+        "La semana que viene vais a organizar una cena."
+      ],
+      "answer": 0,
+      "why": "'Next week' is <code>la semana que viene</code>, and 'we're going to organize' is <code>vamos a organizar</code>."
+    },
+    {
+      "prompt": "What does the enthusiastic reaction «¡Qué planazo!» mean?",
+      "options": [
+        "What a boring plan!",
+        "What an awesome / amazing plan!",
+        "I don't have any plans.",
+        "Let's change the plan!"
+      ],
+      "answer": 1,
+      "why": "The suffix <code>-azo</code> amplifies the enthusiasm: <code>¡Qué planazo!</code> = 'What an awesome plan!'."
+    }
+  ],
+  "mission": {
+    "title": "Cádiz Mission: Share Your Ideal Weekend Plans",
+    "prompt": "<p>It's Friday afternoon and your friend in Cádiz asks: <code>¿Qué vas a hacer este finde?</code> Write a 6–7 sentence reply using <strong><code>ir a + infinitivo</code></strong>:</p><ol><li>Share your plans for Saturday (<code>El sábado voy a…</code>) and Sunday (<code>El domingo…</code>) with at least 3 different activities (<code>descansar, ir a la playa, cenar, visitar, hacer una excursión</code>, etc.).</li><li>Include one shared plan with friends (<code>vamos a…</code>) and mention the weather (<code>va a hacer sol / buen tiempo</code>).</li><li>End by asking your friends using <code>vosotros</code> (<code>¿Y vosotros qué vais a hacer?</code>) and signing off with <code>¡Buen finde!</code>.</li></ol>",
+    "criteria": [
+      "Accurately uses ir a + infinitivo (keeping the preposition 'a') in at least three different persons (yo, nosotros, vosotros, or él/ella).",
+      "Includes future time markers (este finde, el sábado, el domingo, la semana que viene).",
+      "Reads warmly, clearly, and naturally at CEFR A1 level."
+    ]
+  }
+}

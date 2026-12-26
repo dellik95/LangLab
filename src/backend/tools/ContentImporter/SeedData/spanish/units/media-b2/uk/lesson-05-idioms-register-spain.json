@@ -1,0 +1,609 @@
+{
+  "place": "Sevilla, España",
+  "heroImage": "/images/cities/sevilla.webp",
+  "estimatedMinutes": 23,
+  "xpReward": 75,
+  "objectives": [
+    "Вільно розпізнавати й уживати високорівневі іспанські ідіоми (<code>dar en el clavo, no tener pelos en la lengua, estar al tanto, hacer hincapié en, a grandes rasgos, irse por las ramas, poner los puntos sobre las íes, dar la vuelta a la tortilla</code>).",
+    "Усвідомлено перемикати <strong>регістр мовлення</strong> (<code>registro coloquial vs. registro neutro / formal</code>) залежно від ситуації: кав’ярня із друзями в Севільї чи офіційна презентація.",
+    "Правильно підбирати прийменники та дієслівне керування всередині сталих виразів (<code>estar al tanto <strong>de</strong></code>, <code>hacer hincapié <strong>en</strong></code>, <code>irse <strong>por</strong> las ramas</code>, <code>dar <strong>en</strong> el clavo</code>).",
+    "Звучати по-справжньому жваво, виразно й доречно в іспанському середовищі, поєднуючи природні ідіоми та <code>vosotros</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Іспанські ідіоми рівня B2 та перемикання регістру (Coloquial ↔ Formal)",
+      "notes": [
+        "На рівні B2 недостатньо говорити граматично правильно — важливо відчувати <strong>регістр</strong> (<code>el registro</code>): коли доречна барвиста розмовна ідіома, а коли — чітка нейтрально-ділова формула.",
+        "<strong>1. Ідіоми для оцінки, точності й прямоти:</strong> <code>dar en el clavo</code> («влучити в десятку / в самісіньку точку»), <code>no tener pelos en la lengua</code> («не лізти за словом у кишеню, казати правду прямо в очі»), <code>irse por las ramas</code> («ходити навколо, відхилятися від суті»). Ці фрази миттєво роблять мовлення живим у подкастах, <em>tertulias</em> і неформальних дискусіях!",
+        "<strong>2. Ідіоми та сталі звороти, що працюють навіть у формальному й діловому регістрі:</strong> <mark><code>hacer hincapié en</code></mark> («робити особливий акцент на»), <mark><code>a grandes rasgos</code></mark> («у загальних рисах») та <mark><code>estar al tanto (de)</code></mark> («бути в курсі»). Вони доречні і в інтерв’ю, і в діловому листі, і в дебатах!",
+        "<strong>3. Залізне правило прийменників в ідіомах:</strong> ідіома не терпить випадкових замін! Запам’ятайте точні зв’язки: <code>dar <strong>en</strong> el clavo</code>, <code>hacer hincapié <strong>en</strong></code>, <code>estar al tanto <strong>de</strong></code>, <code>irse <strong>por</strong> las ramas</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ідіома (ES)",
+            "Регістр",
+            "Нейтральний / формальний аналог",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "dar en el clavo",
+              "розмовний / публіцистичний",
+              "acertar de lleno / identificar la clave",
+              "влучити в самісіньку точку"
+            ],
+            [
+              "no tener pelos en la lengua",
+              "розмовний / яскравий",
+              "hablar con total franqueza",
+              "говорити без прикрас, різати правду-матку"
+            ],
+            [
+              "irse por las ramas",
+              "розмовний / дискусійний",
+              "desviarse del tema principal",
+              "відхилятися від теми, «розтікатися думкою»"
+            ],
+            [
+              "estar al tanto (de)",
+              "нейтральний / діловий",
+              "mantenerse informado sobre",
+              "бути в курсі (чогось)"
+            ],
+            [
+              "hacer hincapié en",
+              "нейтральний / формальний",
+              "subrayar / insistir especialmente en",
+              "робити акцент / наголошувати на"
+            ],
+            [
+              "a grandes rasgos",
+              "нейтральний / формальний",
+              "en líneas generales / de forma resumida",
+              "у загальних рисах"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Con ese comentario has dado en el clavo: el problema no es el presupuesto, sino la falta de coordinación.",
+          "Цим коментарем ти влучив у самісіньку точку: проблема не в бюджеті, а у відсутності координації.",
+          "",
+          "/kon ˈese komenˈtaɾjo ˈaz ˈðaðo en el ˈklaβo el pɾoˈβlema ˈno ˈes el pɾesuˈpwesto ˈsino la ˈfalta ðe kooɾðinaˈθjon/"
+        ],
+        [
+          "A grandes rasgos, el informe coincide con lo que debatimos ayer, aunque hace hincapié en la educación.",
+          "У загальних рисах звіт збігається з тим, що ми обговорювали вчора, хоча робить особливий акцент на освіті.",
+          "",
+          "/a ˈɣɾandez ˈrazɣos el iɱˈfoɾme koinˈθiðe kon lo ke ðeβaˈtimos aˈʝeɾ ˈauŋke ˈaθe iŋkaˈpje en la eðukaˈθjon/"
+        ],
+        [
+          "A mí me gusta esa periodista porque no tiene pelos en la lengua y nunca se va por las ramas.",
+          "Мені подобається ця журналістка, бо вона говорить без прикрас і ніколи не відхиляється від суті.",
+          "",
+          "/a ˈmi me ˈɣusta ˈesa peɾjoˈðista ˈpoɾke ˈno ˈtjene ˈpelos en la ˈleŋɡwa i ˈnuŋka se ˈβa poɾ laz ˈramas/"
+        ],
+        [
+          "¿Estáis al tanto de los cambios que aprobaron anoche? Quiero ponerme al día antes de la reunión.",
+          "Ви в курсі змін, які затвердили вчора ввечері? Я хочу надолужити новини перед нарадою.",
+          "",
+          "/esˈtajs al ˈtanto ðe los ˈkambjos ke apɾoˈβaɾon aˈnotʃe ˈkjeɾo poˈneɾme al ˈdia ˈantes ðe la reuˈnjon/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Перемикайте регістр свідомо!",
+        "body": "В офіційному листі міністерству чи клієнту краще написати <code>desviarse del asunto</code> або <code>hablar con franqueza</code> замість <code>irse por las ramas</code> чи <code>no tener pelos en la lengua</code>. Натомість <code>hacer hincapié en</code>, <code>a grandes rasgos</code> і <code>estar al tanto de</code> доречні в <strong>будь-якому</strong> регістрі!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-fiesta-plaza.webp",
+        "caption": "Севілья: жива експресія, образні ідіоми та мистецтво відчувати регістр розмови.",
+        "altText": "Ілюстрація до уроку про іспанські ідіоми та перемикання регістру в Севільї"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Образність іспанської мови: ще 4 яскраві звороти та як не переборщити",
+      "notes": [
+        "Іспанська мова Іспанії обожнює соковиті метафори — особливо в Андалусії та Севільї, де дотепність і гра слів (<em>la gracia</em>) є частиною щоденної культури спілкування. Крім базової шістки, на рівні B2 варто знати ще кілька високорівневих зворотів, які постійно звучать у пресі й дебатах.",
+        "Запам’ятайте яскраві перлини: <mark><code>poner los puntos sobre las íes</code></mark> («розставити всі крапки над «і», навести повну ясність»), <mark><code>dar la vuelta a la tortilla</code></mark> («кардинально змінити ситуацію, перевернути гру»), <mark><code>ir al grano</code></mark> («переходити прямо до суті» — антонім до <code>irse por las ramas</code>!) та <mark><code>tomar el pelo</code></mark> («жартувати, розігрувати когось»).",
+        "Головний секрет природності — <strong>помірність</strong>: 1–2 влучні ідіоми в потрібний момент справляють враження рівня B2–C1, а перенасичення ними робить текст неприродним. Поєднуйте ідіому з чітким аргументом — і ваша мова звучатиме бездоганно."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Розмовний / образний зворот",
+            "Значення",
+            "Як перефразувати формально"
+          ],
+          "rows": [
+            [
+              "ir al grano",
+              "перейти прямо до суті",
+              "abordar directamente la cuestión"
+            ],
+            [
+              "poner los puntos sobre las íes",
+              "розставити крапки над «і», чітко пояснити правила",
+              "aclarar con firmeza las condiciones"
+            ],
+            [
+              "dar la vuelta a la tortilla",
+              "докорінно змінити хід подій",
+              "revertir completamente la situación"
+            ],
+            [
+              "pasar por alto",
+              "пропустити повз увагу, не врахувати",
+              "omitir / no tener en cuenta"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Vayamos al grano: no podemos pasar por alto el impacto que tendría esta decisión en los autónomos.",
+          "Перейдімо прямо до суті: ми не можемо залишити поза увагою вплив, який це рішення мало б на підприємців.",
+          "",
+          "/baˈʝamos al ˈɣɾano ˈno poˈðemos paˈsaɾ poɾ ˈalto el imˈpakto ke tenˈdɾia ˈesta ðeθiˈsjon en los auˈtonomos/"
+        ],
+        [
+          "Con una sola pregunta, la moderadora puso los puntos sobre las íes y recondujo el debate.",
+          "Лише одним запитанням модераторка розставила всі крапки над «і» та повернула дискусію в потрібне русло.",
+          "",
+          "/kon ˈuna ˈsola pɾeˈɣunta la moðeɾaˈðoɾa ˈpuso los ˈpuntos ˈsoβɾe las ˈies i rekonˈduxo el ðeˈβate/"
+        ],
+        [
+          "Al principio iban perdiendo apoyo, pero lograron dar la vuelta a la tortilla con una campaña muy honesta.",
+          "Спочатку вони втрачали підтримку, але зуміли кардинально переламати ситуацію завдяки дуже чесній кампанії.",
+          "",
+          "/al pɾinˈθipjo ˈiβam peɾˈðjendo aˈpoʝo ˈpeɾo loˈɣɾaɾon ˈdaɾ la ˈβwelta a la toɾˈtiʎa kon ˈuna kamˈpaɲa muj oˈnesta/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Проста пара антонімів для будь-якої розмови",
+        "body": "<code>Irse por las ramas</code> («ходити манівцями, відходити від теми») ↔ <code>Ir al grano</code> («переходити прямо до суті»). Якщо на нараді хтось заговорився, колега може з усмішкою сказати: <code>Perdona, me estoy yendo por las ramas; voy al grano.</code>"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 13 високорівневих ідіом та термінів регістру",
+      "notes": [
+        "13 яскравих іспанських ідіом і слів про регістр мовлення для живого B2-спілкування.",
+        "Звертайте увагу на глухе <code>h</code> у <code>hacer hincapié</code> (/ˈaθeɾ iŋkaˈpje/) та вимову <code>/ʎ/</code> у <code>tortilla</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "dar en el clavo",
+              "влучити в точку / в десятку",
+              "ідіома",
+              "/ˈdaɾ en el ˈklaβo/",
+              "Creo que diste en el clavo con tu diagnóstico."
+            ],
+            [
+              "no tener pelos en la lengua",
+              "говорити прямо, без прикрас",
+              "ідіома",
+              "/ˈno teˈneɾ ˈpelos en la ˈleŋɡwa/",
+              "Mi jefa no tiene pelos en la lengua, pero siempre es justa."
+            ],
+            [
+              "estar al tanto (de)",
+              "бути в курсі (чогось)",
+              "сталий вираз",
+              "/esˈtaɾ al ˈtanto ðe/",
+              "Mantenedme al tanto de cualquier novedad."
+            ],
+            [
+              "hacer hincapié en",
+              "наголошувати на, робити акцент на",
+              "сталий вираз",
+              "/aˈθeɾ iŋkaˈpje en/",
+              "El ponente hizo hincapié en la transparencia."
+            ],
+            [
+              "a grandes rasgos",
+              "у загальних рисах",
+              "присл. вираз",
+              "/a ˈɣɾandez ˈrazɣos/",
+              "Te resumo el proyecto a grandes rasgos."
+            ],
+            [
+              "irse por las ramas",
+              "відхилятися від теми, говорити не по суті",
+              "ідіома",
+              "/ˈiɾse poɾ laz ˈramas/",
+              "No te vayas por las ramas y responde a la pregunta."
+            ],
+            [
+              "ir al grano",
+              "переходити прямо до суті",
+              "ідіома",
+              "/ˈiɾ al ˈɣɾano/",
+              "Tenemos diez minutos, así que vamos al grano."
+            ],
+            [
+              "poner los puntos sobre las íes",
+              "розставити всі крапки над «і»",
+              "ідіома",
+              "/poˈneɾ los ˈpuntos ˈsoβɾe las ˈies/",
+              "Tuvo que poner los puntos sobre las íes en el contrato."
+            ],
+            [
+              "dar la vuelta a la tortilla",
+              "перевернути ситуацію на 180 градусів",
+              "ідіома",
+              "/ˈdaɾ la ˈβwelta a la toɾˈtiʎa/",
+              "Ese nuevo dato dio la vuelta a la tortilla del debate."
+            ],
+            [
+              "pasar por alto",
+              "пропустити, не взяти до уваги",
+              "дієсл. вираз",
+              "/paˈsaɾ poɾ ˈalto/",
+              "No podemos pasar por alto la opinión de los vecinos."
+            ],
+            [
+              "el registro",
+              "регістр мовлення (розмовний / формальний)",
+              "ім. ч. р.",
+              "/el reˈxistɾo/",
+              "En un correo oficial conviene cuidar el registro."
+            ],
+            [
+              "coloquial",
+              "розмовний, неформальний",
+              "прикм.",
+              "/koloˈkjal/",
+              "Esa expresión es muy coloquial para un informe."
+            ],
+            [
+              "la franqueza",
+              "щирість, відвертість, прямота",
+              "ім. ж. р.",
+              "/la fɾaŋˈkeθa/",
+              "Agradezco la franqueza con la que habéis hablado."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Близнюк-синонім до «estar al tanto»: «ponerse al día»",
+        "body": "<code>Estar al tanto de</code> означає «бути в курсі» (стан), а <code>ponerse al día</code> — «надолужити новини, увійти в курс справ» (дія): <code>Llevo una semana desconectado y necesito ponerme al día.</code>"
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Вечір у районі Тріана (Севілья) — підготовка до інтерв’ю на радіо",
+      "notes": [
+        "Росіо (радіоведуча з Севільї) та її колега Максим готують гостей до прямого ефіру про сталий туризм в Андалусії. Послухайте, як невимушено вони жонглюють ідіомами та обговорюють вибір регістру!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Rocío",
+          "target": "Oye, Maksym, ¿estás al tanto de la entrevista de mañana? Viene la portavoz de los vecinos de Triana y te aviso: no tiene pelos en la lengua.",
+          "translation": "Слухай, Максиме, ти в курсі завтрашнього інтерв’ю? Прийде речниця мешканців Тріани, і попереджаю: вона за словом у кишеню не лізе.",
+          "note": "<code>estar al tanto de</code> + <code>no tener pelos en la lengua</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡Mejor así! A mí me encanta la gente que habla con franqueza y va al grano. ¿Me resumes a grandes rasgos los temas clave?",
+          "translation": "Тим краще! Мені дуже подобаються люди, які говорять відверто й одразу переходять до суті. Перекажеш мені в загальних рисах ключові теми?",
+          "note": "<code>franqueza, ir al grano, a grandes rasgos</code>."
+        },
+        {
+          "speaker": "Rocío",
+          "target": "Claro: vamos a hacer hincapié en el equilibrio entre el turismo masivo y la vida de barrio. El año pasado un estudio municipal pasó por alto el ruido nocturno y los vecinos se enfadaron bastante.",
+          "translation": "Звісно: ми зробимо акцент на балансі між масовим туризмом і життям району. Торік міське дослідження проігнорувало нічний шум, і мешканці неабияк обурилися.",
+          "note": "<code>hacer hincapié en</code> + <code>pasar por alto</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Ya veo. Entonces seguro que mañana querrá poner los puntos sobre las íes desde el minuto uno.",
+          "translation": "Зрозумів. Тоді завтра вона точно захоче розставити всі крапки над «і» з першої ж хвилини.",
+          "note": "<code>poner los puntos sobre las íes</code>."
+        },
+        {
+          "speaker": "Rocío",
+          "target": "Has dado en el clavo. Y recuerda que también entra por teléfono el concejal de cultura, que a veces se va un poco por las ramas si no lo reconducimos con elegancia.",
+          "translation": "Ти влучив у самісіньку точку. І пам’ятай, що телефоном також підключиться радник із культури, який часом трохи відхиляється від теми, якщо його делікатно не спрямовувати.",
+          "note": "<code>dar en el clavo</code> + <code>irse por las ramas</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Perfecto, cuidaré mucho el registro con él: con un tono respetuoso pero firme evitaré que nos desviemos del tema.",
+          "translation": "Чудово, я ретельно стежитиму за регістром у розмові з ним: поважним, але твердим тоном не дам нам відхилитися від теми.",
+          "note": "<code>cuidar el registro</code> + формальний еквівалент <code>desviarse del tema</code>."
+        },
+        {
+          "speaker": "Rocío",
+          "target": "Si conseguís que ambos propongan medidas concretas en directo, le daréis la vuelta a la tortilla y será el mejor programa del mes.",
+          "translation": "Якщо вам вдасться зробити так, щоб обоє запропонували конкретні кроки в прямому ефірі, ви перевернете всю гру, і це буде найкращий випуск місяця.",
+          "note": "<code>dar la vuelta a la tortilla</code> + <code>vosotros (conseguís, daréis)</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "¡Trato hecho! Te mantendré al tanto del guion final esta noche para que le eches un vistazo.",
+          "translation": "Домовилися! Я триматиму тебе в курсі щодо фінального сценарію сьогодні ввечері, щоб ти глянула.",
+          "note": "<code>mantener al tanto de</code> + розмовне <code>echar un vistazo</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Севілья й андалузька виразність мови",
+        "body": "У Севільї — особливо на березі Гвадалквівіра в кварталі <strong>Тріана</strong> — жива іспанська сповнена яскравих ідіом, швидкої гри слів і теплої іронії. У місцевому мовленні ви часто почуєте м’яке <em>seseo</em> та ослаблене кінцеве <code>-s</code>, але сама образність (<code>dar en el clavo</code>, <code>dar la vuelta a la tortilla</code>) об’єднує всю Іспанію!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "dar en el clavo",
+      "no tener pelos en la lengua",
+      "estar al tanto",
+      "hacer hincapié en",
+      "a grandes rasgos",
+      "irse por las ramas",
+      "ir al grano",
+      "poner los puntos sobre las íes",
+      "dar la vuelta a la tortilla",
+      "pasar por alto",
+      "el registro",
+      "la franqueza"
+    ],
+    "gaps": [
+      {
+        "prompt": "Con tu análisis sobre los medios has ___ en el clavo. (дієприкметник від dar)",
+        "solution": "dado",
+        "accepted": [
+          "dado"
+        ],
+        "hint": "Ідіома <code>dar en el clavo</code> у <code>Pretérito Perfecto</code>: <code>has ___</code>.",
+        "explanation": "<code>Dar en el clavo</code> → <code>has dado en el clavo</code> («ти влучив у самісіньку точку»)."
+      },
+      {
+        "prompt": "La profesora hizo hincapié ___ la importancia de contrastar las fuentes. (прийменник)",
+        "solution": "en",
+        "accepted": [
+          "en"
+        ],
+        "hint": "Який прийменник завжди керує виразом <code>hacer hincapié ___</code>?",
+        "explanation": "Точне керування: <code>hacer hincapié en algo</code> («робити акцент на чомусь»)."
+      },
+      {
+        "prompt": "¿Estáis al tanto ___ las nuevas normas que entran en vigor este lunes? (прийменник)",
+        "solution": "de",
+        "accepted": [
+          "de"
+        ],
+        "hint": "Вираз «бути в курсі чогось»: <code>estar al tanto ___</code>.",
+        "explanation": "Завжди з прийменником <code>de</code>: <code>estar al tanto de algo</code>."
+      },
+      {
+        "prompt": "Por favor, no os vayáis ___ las ramas y responded directamente a la propuesta. (прийменник)",
+        "solution": "por",
+        "accepted": [
+          "por"
+        ],
+        "hint": "Ідіома «відхилятися від теми»: <code>irse ___ las ramas</code>.",
+        "explanation": "Фіксована ідіома: <code>irse por las ramas</code> (тут у формі <code>vosotros</code>)."
+      },
+      {
+        "prompt": "Te explico el plan a grandes ___ para que entiendas la idea principal. (іменник у множині)",
+        "solution": "rasgos",
+        "accepted": [
+          "rasgos"
+        ],
+        "hint": "Вираз «у загальних рисах»: <code>a grandes ___</code>.",
+        "explanation": "<code>A grandes rasgos</code> працює і в розмовному, і в діловому регістрі."
+      },
+      {
+        "prompt": "Ese crítico no tiene ___ en la lengua cuando una película le parece floja. (іменник у множині)",
+        "solution": "pelos",
+        "accepted": [
+          "pelos"
+        ],
+        "hint": "Ідіома «говорити прямо, без прикрас»: <code>no tener ___ en la lengua</code>.",
+        "explanation": "<code>No tener pelos en la lengua</code> — надзвичайно популярна іспанська ідіома."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Цим аргументом ти влучив у самісіньку точку.",
+        "solution": "Con ese argumento has dado en el clavo.",
+        "accepted": [
+          "Con ese argumento has dado en el clavo.",
+          "Con ese argumento diste en el clavo."
+        ],
+        "hint": "<code>Con ese argumento has dado en el clavo.</code>",
+        "explanation": "<code>Dar en el clavo</code> виражає влучне потрапляння в суть проблеми."
+      },
+      {
+        "prompt": "У звіті зробили особливий акцент на прозорості та етиці.",
+        "solution": "En el informe hicieron hincapié en la transparencia y la ética.",
+        "accepted": [
+          "En el informe hicieron hincapié en la transparencia y la ética.",
+          "En el informe se hizo hincapié en la transparencia y la ética.",
+          "El informe hizo hincapié en la transparencia y la ética."
+        ],
+        "hint": "<code>hacer hincapié en</code> + <code>la transparencia y la ética</code>.",
+        "explanation": "Ідеальний зворот для формального й публіцистичного регістру."
+      },
+      {
+        "prompt": "Не відхиляймося від теми й перейдімо прямо до суті.",
+        "solution": "No nos vayamos por las ramas y vayamos al grano.",
+        "accepted": [
+          "No nos vayamos por las ramas y vayamos al grano.",
+          "No nos vayamos por las ramas y vamos al grano."
+        ],
+        "hint": "<code>No nos vayamos por las ramas</code> + <code>vayamos al grano</code> (<code>nosotros</code>).",
+        "explanation": "Яскрава пара антонімів: <code>irse por las ramas</code> vs. <code>ir al grano</code>."
+      },
+      {
+        "prompt": "Чи ви в курсі змін? У загальних рисах ситуація покращилася.",
+        "solution": "¿Estáis al tanto de los cambios? A grandes rasgos, la situación ha mejorado.",
+        "accepted": [
+          "¿Estáis al tanto de los cambios? A grandes rasgos, la situación ha mejorado.",
+          "¿Estáis al tanto de los cambios? A grandes rasgos la situación ha mejorado."
+        ],
+        "hint": "<code>¿Estáis al tanto de…?</code> + <code>A grandes rasgos</code>.",
+        "explanation": "Поєднує <code>vosotros</code> і два нейтрально-ділових вирази."
+      },
+      {
+        "prompt": "Моя колега не лізе за словом у кишеню (говорить прямо), але завжди поважає регістр.",
+        "solution": "Mi compañera no tiene pelos en la lengua, pero siempre respeta el registro.",
+        "accepted": [
+          "Mi compañera no tiene pelos en la lengua, pero siempre respeta el registro.",
+          "Mi colega no tiene pelos en la lengua, pero siempre respeta el registro.",
+          "Mi compañera no tiene pelos en la lengua, pero siempre cuida el registro."
+        ],
+        "hint": "<code>no tiene pelos en la lengua</code> + <code>respeta el registro</code>.",
+        "explanation": "Закріплює ідіому й поняття мовного регістру."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "6 ключових ідіом уроку + точне керування",
+      "items": [
+        {
+          "term": "dar en el clavo",
+          "meaning": "влучити в точку / в десятку"
+        },
+        {
+          "term": "no tener pelos en la lengua",
+          "meaning": "говорити прямо, без прикрас"
+        },
+        {
+          "term": "estar al tanto de",
+          "meaning": "бути в курсі (чогось)"
+        },
+        {
+          "term": "hacer hincapié en",
+          "meaning": "наголошувати на, робити акцент на (формально й нейтрально)"
+        },
+        {
+          "term": "a grandes rasgos",
+          "meaning": "у загальних рисах"
+        },
+        {
+          "term": "irse por las ramas ↔ ir al grano",
+          "meaning": "відхилятися від теми ↔ переходити прямо до суті"
+        }
+      ]
+    },
+    {
+      "title": "Ще 3 образні звороти та перемикання регістру",
+      "items": [
+        {
+          "term": "poner los puntos sobre las íes",
+          "meaning": "розставити всі крапки над «і»"
+        },
+        {
+          "term": "dar la vuelta a la tortilla",
+          "meaning": "перевернути ситуацію на 180 градусів"
+        },
+        {
+          "term": "pasar por alto",
+          "meaning": "залишити поза увагою, пропустити"
+        },
+        {
+          "term": "cuidar el registro (coloquial vs. formal)",
+          "meaning": "стежити за доречністю стилю залежно від аудиторії"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Яка ідіома означає «відхилятися від головної теми, говорити не по суті»?",
+      "options": [
+        "dar en el clavo",
+        "ir al grano",
+        "irse por las ramas",
+        "estar al tanto"
+      ],
+      "answer": 2,
+      "why": "<code>Irse por las ramas</code> означає блукати «гілками» замість головного стовбура теми (антонім — <code>ir al grano</code>)."
+    },
+    {
+      "prompt": "Який вираз НАЙКРАЩЕ підійде для офіційного аналітичного звіту (формальний регістр)?",
+      "options": [
+        "El informe no tiene pelos en la lengua.",
+        "El informe hace hincapié en la necesidad de transparencia.",
+        "El informe se va por las ramas con los números.",
+        "El informe le dio la vuelta a la tortilla por completo."
+      ],
+      "answer": 1,
+      "why": "<code>Hacer hincapié en</code> («робити особливий акцент на») природно й авторитетно звучить в офіційних та академічних текстах."
+    },
+    {
+      "prompt": "Що означає речення «Con ese comentario diste en el clavo»?",
+      "options": [
+        "Ти зробив серйозну помилку.",
+        "Ти влучив у самісіньку точку, точно визначив суть.",
+        "Ти забув згадати важливу деталь.",
+        "Ти змінив тему розмови."
+      ],
+      "answer": 1,
+      "why": "<code>Dar en el clavo</code> — буквально «влучити по цвяху», тобто точно вгадати чи сформулювати головне."
+    },
+    {
+      "prompt": "Оберіть правильний прийменник: «Os escribiré esta tarde para manteneros al tanto ___ la decisión final.»",
+      "options": [
+        "en",
+        "por",
+        "de",
+        "con"
+      ],
+      "answer": 2,
+      "why": "Сталий вираз <code>estar / mantener al tanto</code> завжди керує прийменником <code>de</code>."
+    },
+    {
+      "prompt": "Який антонім до ідіоми «irse por las ramas»?",
+      "options": [
+        "pasar por alto",
+        "ir al grano",
+        "a grandes rasgos",
+        "no tener pelos en la lengua"
+      ],
+      "answer": 1,
+      "why": "<code>Ir al grano</code> («переходити прямо до суті») — прямий антонім до <code>irse por las ramas</code>."
+    }
+  ],
+  "mission": {
+    "title": "Місія в Севільї: два регістри однієї історії",
+    "prompt": "<p>Продемонструйте майстерність перемикання регістру на рівні B2! Напишіть <strong>два короткі тексти</strong> (по 4–5 речень кожен) на одну тему — <strong>«Підсумки напруженої дискусії про туризм чи міський транспорт»</strong>:</p><ol><li><strong>Версія 1 (голосове повідомлення другові в Севільї — розмовний регістр):</strong> використайте щонайменше три яскраві ідіоми (<code>dar en el clavo, no tener pelos en la lengua, irse por las ramas, dar la vuelta a la tortilla, poner los puntos sobre las íes</code>).</li><li><strong>Версія 2 (коротке резюме для офіційного блогу чи керівництва — нейтрально-формальний регістр):</strong> передайте ту саму суть без розмовних ідіом, використавши <code>a grandes rasgos, hacer hincapié en, estar al tanto de, pasar por alto</code> або <code>hablar con franqueza</code>.</li></ol>",
+    "criteria": [
+      "Обидві версії передають ту саму ситуацію, але чітко контрастують за мовним регістром (coloquial vs. formal).",
+      "Усі ідіоми вжито з правильними прийменниками (en, de, por) та доречним контекстом.",
+      "Текст звучить природно, образно й демонструє впевнене володіння B2."
+    ]
+  }
+}

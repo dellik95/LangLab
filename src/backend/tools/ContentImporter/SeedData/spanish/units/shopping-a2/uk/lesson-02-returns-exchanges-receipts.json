@@ -1,0 +1,623 @@
+{
+  "place": "Madrid, España",
+  "heroImage": "/images/cities/madrid.webp",
+  "estimatedMinutes": 19,
+  "xpReward": 60,
+  "objectives": [
+    "Спокійно й упевнено оформлювати повернення або обмін товару в магазинах Іспанії (<code>Quería devolver esta chaqueta, ¿Puedo cambiarlo por otra talla?, Aquí tiene el tique de compra</code>).",
+    "Використовувати <strong>займенники прямого додатка (lo / la / los / las)</strong> разом із дієсловами <code>devolver, cambiar, probar</code> (<code>Quiero devolverlo / Lo quiero cambiar por otro</code>).",
+    "Описувати дефект або причину повернення за допомогою <code>estar + дієприкметник</code> та <code>Pretérito Perfecto</code> (<code>está defectuoso, está roto, tiene una mancha, lo he comprado esta semana</code>).",
+    "Розуміти права покупця й умови в Іспанії: <code>tique de compra, tique regalo, vale de compra, reembolso, garantía, plazo de devolución</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Обмін і повернення: прямі займенники («lo / la / los / las») та стан товару («estar + participio»)",
+      "notes": [
+        "Щоб не повторювати назву товару в кожному реченні на касі, іспанці замінюють його прямими займенниками <strong>lo</strong> (ч. р. одн.), <strong>la</strong> (ж. р. одн.), <strong>los</strong> (ч. р. мн.) і <strong>las</strong> (ж. р. мн.): <code>el abrigo → lo</code>, <code>la camisa → la</code>, <code>los auriculares → los</code>, <code>las botas → las</code>.",
+        "<strong>1. Де ставити <code>lo / la / los / las</code>:</strong> перед відмінюваним дієсловом (<code><strong>Lo</strong> compré ayer</code>, <code><strong>La</strong> quiero devolver</code>) АБО приєднувати в кінець інфінітива (<code>Quiero devolver<strong>la</strong></code>, <code>¿Puedo cambiar<strong>los</strong> por otros?</code>). Обидва варіанти однаково правильні!",
+        "<strong>2. Опис дефекту через <code>estar + дієприкметник</code>:</strong> коли річ уже зіпсована або має брак, вживаємо <code>estar</code> і узгоджуємо форму за родом і числом: <code>la cremallera está <strong>rota</strong></code> (блискавка зламана), <code>el aparato está <strong>defectuoso</strong></code> (прилад бракований), <code>los botones están <strong>sueltos</strong></code>.",
+        "<strong>3. Ввічливе «Quería…»:</strong> на касі в Мадриді замість прямого «Quiero devolver esto» набагато м’якше й природніше звучить <code>Buenos días, quería devolver este jersey</code> («Добрий день, я хотів/хотіла б повернути цей светр»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Мета на касі",
+            "Граматична формула",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Повернути одну річ (ч. р.)",
+              "devolverlo / lo quiero devolver",
+              "Quería devolver este bolso. ¿Puedo devolverlo con el tique?",
+              "Я хотів(ла) б повернути цю сумку. Можна повернути її з чеком?"
+            ],
+            [
+              "Обміняти річ (ж. р.)",
+              "cambiarla por otra…",
+              "Esta camisa me queda pequeña, quería cambiarla por otra talla.",
+              "Ця сорочка мені замала, я хотів(ла) б обміняти її на інший розмір."
+            ],
+            [
+              "Обміняти пару речей (мн.)",
+              "cambiarlos / cambiarlas",
+              "Compré estos zapatos ayer, pero quiero cambiarlos por un 40.",
+              "Я купив(ла) ці туфлі вчора, але хочу обміняти їх на 40-й."
+            ],
+            [
+              "Повідомити про брак",
+              "estar + defectuoso / roto / manchado",
+              "El cargador está defectuoso y no funciona bien.",
+              "Зарядний пристрій бракований і не працює нормально."
+            ],
+            [
+              "Нещодавня покупка",
+              "Pretérito Perfecto (he comprado)",
+              "Lo he comprado esta mañana y todavía tiene la etiqueta.",
+              "Я купив(ла) це сьогодні зранку, і бірка ще на місці."
+            ],
+            [
+              "Запитати про повернення коштів",
+              "¿Devuelven el dinero o dan un vale?",
+              "¿Me hacen el reembolso a la tarjeta o es un vale de compra?",
+              "Ви повертаєте кошти на картку чи видаєте ваучер на покупку?"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, quería devolver esta chaqueta porque la cremallera está rota.",
+          "Добрий день, я хотів(ла) б повернути цю куртку, бо блискавка зламана.",
+          "",
+          "/ˈbwenos ˈðias keˈɾia ðeβolˈβeɾ ˈesta tʃaˈketa ˈpoɾke la kɾemaˈʎeɾa esˈta ˈrota/"
+        ],
+        [
+          "¿Puedo cambiar estos auriculares por otros? Están defectuosos y no se oye nada.",
+          "Чи можу я обміняти ці навушники на інші? Вони браковані, і нічого не чути.",
+          "",
+          "/ˈpweðo kamˈbjaɾ ˈestos awɾikuˈlaɾes poɾ ˈotɾos esˈtan defekˈtwosos i ˈno se ˈoʝe ˈnaða/"
+        ],
+        [
+          "Aquí tiene el tique de compra: lo compré la semana pasada y aún está dentro del plazo.",
+          "Ось чек про покупку: я купив(ла) це минулого тижня, і термін повернення ще діє.",
+          "",
+          "/aˈki ˈtjene el ˈtike ðe ˈkompɾa lo komˈpɾe la seˈmana paˈsaða i aˈun esˈta ˈðentɾo ðel ˈplaθo/"
+        ],
+        [
+          "Si no tienen el mismo modelo, prefiero el reembolso en la tarjeta y no un vale de compra.",
+          "Якщо у вас немає цієї самої моделі, я надаю перевагу поверненню коштів на картку, а не ваучеру.",
+          "",
+          "/si ˈno ˈtjenen el ˈmizmo moˈðelo pɾeˈfjeɾo el reemˈbolso en la taɾˈxeta i ˈno um ˈbale ðe ˈkompɾa/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Увага: «tique de compra» vs «tique regalo»!",
+        "body": "В Іспанії чек у магазині зазвичай називають <code>el tique</code> (також трапляється написання <code>ticket</code>). Коли купуєте подарунок, попросіть <code>¿Me puede dar un tique regalo, por favor?</code> — це чек без ціни, за яким отримувач зможе легко обміняти річ!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-clothes-shopping.webp",
+        "caption": "На касі в Мадриді: чек, обмін розміру, гарантія та повернення коштів.",
+        "altText": "Ілюстрація до уроку про повернення, обмін товарів і чеки в Іспанії"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Повернення й гарантія в Іспанії: що важливо знати покупцю",
+      "notes": [
+        "У великих торгових мережах на <code>Gran Vía</code> у Мадриді (одяг, техніка, спорттовари) повернути річ зазвичай дуже легко: стандартний строк (<code>el plazo de devolución</code>) — <strong>14 або 30 днів</strong> за наявності чека (<code>el tique de compra</code>) і збереженої бірки (<code>la etiqueta</code>).",
+        "Проте в маленьких приватних магазинах Іспанії правило може відрізнятися! Якщо товар якісний (без браку), магазин має право запропонувати замість грошей <mark><code>un vale de compra</code></mark> (купон/ваучер на наступну покупку в цьому магазині). Тому перед покупкою корисно спитати: <code>¿Admitís devoluciones en efectivo / tarjeta o solo vale?</code>",
+        "А от якщо товар <strong>бракований (<code>defectuoso</code>)</strong>, закон Іспанії на вашому боці: нові товари (електроніка, побутова техніка тощо) мають офіційну <strong>гарантію 3 роки (<code>tres años de garantía</code>)</strong>! Ви маєте право на безкоштовний ремонт, заміну або повернення грошей (<code>el reembolso</code>).",
+        "Звертайте увагу на відмінність дієслів: <code>devolver</code> = повернути товар назад у магазин, <code>cambiar por otro</code> = обміняти на інший розмір, колір чи модель."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Ситуація",
+            "Ключова фраза (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Перевірити умови до оплати",
+              "¿Cuántos días tengo para devolverlo?",
+              "Скільки днів я маю на повернення?"
+            ],
+            [
+              "Попросити подарунковий чек",
+              "Es para regalo, ¿me da un tique regalo?",
+              "Це на подарунок, дасте подарунковий чек?"
+            ],
+            [
+              "Обмін через розмір",
+              "Quería cambiarlo por una talla más grande.",
+              "Я хотів(ла) б обміняти це на більший розмір."
+            ],
+            [
+              "Проблема з товаром",
+              "Tiene una mancha / Está roto / No funciona.",
+              "Тут є пляма / Це зламано / Не працює."
+            ],
+            [
+              "Питання про гарантію",
+              "¿Este producto tiene garantía de tres años?",
+              "Цей товар має гарантію три роки?"
+            ]
+          ],
+          "readingColumns": [
+            1
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Me pueden hacer el reembolso en la misma tarjeta con la que pagué?",
+          "Чи можете ви повернути кошти на ту саму картку, якою я платив(ла)?",
+          "",
+          "/me ˈpweðen aˈθeɾ el reemˈbolso en la ˈmizma taɾˈxeta kon la ke paˈɣe/"
+        ],
+        [
+          "Lo siento, he perdido el tique de papel, pero tengo el recibo en la aplicación.",
+          "Вибачте, я загубив(ла) паперовий чек, але в мене є квитанція в застосунку.",
+          "",
+          "/lo ˈsjento ˈe peɾˈðiðo el ˈtike ðe paˈpel ˈpeɾo ˈteŋɡo el reˈθiβo en la aplikaˈθjon/"
+        ],
+        [
+          "Como el secador está en garantía, me lo cambian por uno nuevo sin coste.",
+          "Оскільки фен на гарантії, мені обміняють його на новий безкоштовно.",
+          "",
+          "/ˈkomo el sekaˈðoɾ esˈta eŋ ɡaɾanˈtia me lo ˈkambjam poɾ ˈuno ˈnweβo siŋ ˈkoste/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Корисна порада для Мадрида: електронний чек!",
+        "body": "Багато магазинів в Іспанії пропонують <code>¿Quieres el tique en papel o por correo electrónico?</code> («Вам чек на папері чи на електронну пошту?»). Цифровий чек не вицвітає й не губиться — ідеально для гарантії!"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 14 слів для повернень, обміну, чеків і гарантії",
+      "notes": [
+        "14 практичних слів, які виручать на касі та у відділі обслуговування клієнтів (<code>Atención al Cliente</code>).",
+        "Зверніть увагу на <code>/θ/</code> у <code>plazo, reembolso</code> (у <code>plazo</code> — міжзубний /θ/)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el tique (de compra)",
+              "касовий чек",
+              "ім. ч. р.",
+              "/el ˈtike/",
+              "Guarde el tique de compra para cualquier cambio."
+            ],
+            [
+              "el tique regalo",
+              "подарунковий чек (без ціни)",
+              "ім. ч. р.",
+              "/el ˈtike reˈɣalo/",
+              "¿Me puede imprimir un tique regalo, por favor?"
+            ],
+            [
+              "devolver",
+              "повертати (товар або гроші)",
+              "дієсл. (o→ue)",
+              "/deβolˈβeɾ/",
+              "Quería devolver estos pantalones, no me quedan bien."
+            ],
+            [
+              "cambiar (por otro)",
+              "обмінювати (на інший)",
+              "дієсл. (-ar)",
+              "/kamˈbjaɾ/",
+              "¿Puedo cambiarla por el mismo modelo en azul?"
+            ],
+            [
+              "el cambio",
+              "обмін (також: решта)",
+              "ім. ч. р.",
+              "/el ˈkambjo/",
+              "Tienes treinta días para hacer un cambio."
+            ],
+            [
+              "la devolución",
+              "повернення (товару / коштів)",
+              "ім. ж. р.",
+              "/la ðeβoluˈθjon/",
+              "Las devoluciones se hacen en la caja número dos."
+            ],
+            [
+              "defectuoso / defectuosa",
+              "бракований, із дефектом",
+              "прикм.",
+              "/defekˈtwoso/",
+              "Esta cafetera está defectuosa, pierde agua."
+            ],
+            [
+              "roto / rota",
+              "зламаний, порваний",
+              "дієприкм. / прикм.",
+              "/ˈroto/",
+              "La cremallera de la mochila está rota."
+            ],
+            [
+              "la mancha",
+              "пляма",
+              "ім. ж. р.",
+              "/la ˈmantʃa/",
+              "Al llegar a casa vi que la camisa tiene una mancha."
+            ],
+            [
+              "la etiqueta",
+              "бірка, етикетка",
+              "ім. ж. р.",
+              "/la etiˈketa/",
+              "El vestido es nuevo y todavía lleva la etiqueta."
+            ],
+            [
+              "el vale de compra",
+              "ваучер / купон на покупку",
+              "ім. ч. р.",
+              "/el ˈbale ðe ˈkompɾa/",
+              "En esta tienda no devuelven el dinero, dan un vale."
+            ],
+            [
+              "el reembolso",
+              "повернення коштів",
+              "ім. ч. р.",
+              "/el reemˈbolso/",
+              "El reembolso tarda dos o tres días laborables."
+            ],
+            [
+              "la garantía",
+              "гарантія",
+              "ім. ж. р.",
+              "/la ɣaɾanˈtia/",
+              "Los productos electrónicos tienen tres años de garantía."
+            ],
+            [
+              "el plazo",
+              "термін, строк",
+              "ім. ч. р.",
+              "/el ˈplaθo/",
+              "Todavía estás dentro del plazo de devolución."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Не плутайте «devolver» і «volver»!",
+        "body": "<code>Volver</code> означає «повертатися самому» (<code>Vuelvo a Madrid mañana</code>), а <code>devolver</code> — «повертати якусь річ або гроші» (<code>Quiero devolver esta camiseta</code>). Обидва мають зміну кореня <code>o → ue</code>: <code>devuelvo, devuelves</code>."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: У відділі обслуговування клієнтів на Gran Vía в Мадриді",
+      "notes": [
+        "Максим купив рюкзак і бездротові навушники в універмазі в центрі Мадрида, але вдома помітив дефект на блискавці рюкзака. Послухайте, як чітко й спокійно вирішити питання на касі!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Cajera",
+          "target": "¡Hola, buenos días! ¿En qué puedo ayudarte?",
+          "translation": "Привіт, добрий день! Чим я можу тобі допомогти?",
+          "note": "Стандартне привітне звертання на касі в Іспанії."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Buenos días. Compré esta mochila aquí el sábado pasado y quería cambiarla o devolverla.",
+          "translation": "Добрий день. Я купив цей рюкзак тут минулої суботи і хотів би обміняти або повернути його.",
+          "note": "<code>quería cambiarla o devolverla</code> — прямий займенник <code>la</code> для <code>la mochila</code>."
+        },
+        {
+          "speaker": "Cajera",
+          "target": "Claro, sin problema. ¿Me dejas el tique de compra, por favor? ¿Le pasa algo a la mochila?",
+          "translation": "Звісно, без проблем. Даси чек про покупку, будь ласка? Із рюкзаком щось не так?",
+          "note": "<code>¿Le pasa algo?</code> — природний спосіб запитати «Щось трапилося / є дефект?»."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Aquí tienes el tique y la etiqueta todavía está puesta. Mira, la cremallera del bolsillo delantero está rota y no cierra bien.",
+          "translation": "Ось чек, і бірка ще на місці. Дивись, блискавка передньої кишені зламана й погано застібається.",
+          "note": "<code>está rota</code> — опис дефекту через <code>estar + дієприкметник</code>."
+        },
+        {
+          "speaker": "Cajera",
+          "target": "Tienes razón, está defectuosa. Déjame mirar si nos queda otra igual en el almacén… Vaya, se nos ha agotado en negro.",
+          "translation": "Маєш рацію, вона бракована. Дай-но я перевірю, чи лишилася ще одна така ж на складі… Ой, чорні в нас закінчилися.",
+          "note": "<code>está defectuosa</code> + <code>se nos ha agotado</code> («у нас закінчилася»)."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Vaya, qué pena. Entonces prefiero el reembolso en la tarjeta, si puede ser. ¿O solo hacéis vale de compra?",
+          "translation": "Ой, шкода. Тоді я надаю перевагу поверненню коштів на картку, якщо можна. Чи ви робите лише ваучер на покупку?",
+          "note": "<code>hacéis</code> (<code>vosotros</code> до магазину) + <code>vale de compra</code>."
+        },
+        {
+          "speaker": "Cajera",
+          "target": "No te preocupes, como está defectuosa y estás dentro del plazo, te devolvemos el dinero a la misma tarjeta. ¿Me la pasas por aquí?",
+          "translation": "Не хвилюйся, оскільки товар бракований і строк ще діє, ми повертаємо гроші на ту саму картку. Прикладеш її ось сюди?",
+          "note": "<code>te devolvemos el dinero</code> + <code>dentro del plazo</code>."
+        },
+        {
+          "speaker": "Maksym",
+          "target": "Genial, muchas gracias por gestionarlo tan rápido. ¡Que tengas un buen día!",
+          "translation": "Чудово, дуже дякую, що так швидко все оформила. Гарного дня!",
+          "note": "Тепле іспанське прощання на касі."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Ваше право в Іспанії: «Hoja de Reclamaciones»",
+        "body": "У кожному магазині, ресторані й сервісному центрі Іспанії за законом має бути офіційна книга скарг — <code>las hojas de reclamaciones</code>. На щастя, у 99% випадків усе вирішується з усмішкою на касі <code>Atención al Cliente</code>, особливо якщо у вас збережено <code>el tique de compra</code>!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el tique",
+      "el tique regalo",
+      "devolver",
+      "cambiar",
+      "la devolución",
+      "defectuoso",
+      "roto",
+      "la mancha",
+      "la etiqueta",
+      "el vale de compra",
+      "el reembolso",
+      "la garantía"
+    ],
+    "gaps": [
+      {
+        "prompt": "Buenos días, ___ devolver este abrigo porque me queda demasiado ancho. (querer, ввічлива форма yo)",
+        "solution": "quería",
+        "accepted": [
+          "quería",
+          "quiero"
+        ],
+        "hint": "М’яка ввічлива форма на касі: Imperfecto від <code>querer</code> (<code>yo …</code>).",
+        "explanation": "<code>Quería devolver…</code> («Я хотів/хотіла б повернути…») — найввічливіший стандарт у магазинах Іспанії."
+      },
+      {
+        "prompt": "Esta camiseta tiene un agujero; quiero devolver___ hoy mismo. (прямий займенник: la camiseta)",
+        "solution": "la",
+        "accepted": [
+          "la"
+        ],
+        "hint": "<code>La camiseta</code> — жіночий рід, однина.",
+        "explanation": "Прямий займенник для жіночого роду однини — <code>la</code>: <code>devolverla</code>."
+      },
+      {
+        "prompt": "Compré estos zapatos ayer, pero quiero cambiar___ por un número más. (прямий займенник: estos zapatos)",
+        "solution": "los",
+        "accepted": [
+          "los"
+        ],
+        "hint": "<code>Estos zapatos</code> — чоловічий рід, множина.",
+        "explanation": "Прямий займенник для чоловічого роду множини — <code>los</code>: <code>cambiarlos</code>."
+      },
+      {
+        "prompt": "La cremallera de la chaqueta está ___ y no puedo cerrarla. (romper → дієприкметник ж. р.)",
+        "solution": "rota",
+        "accepted": [
+          "rota"
+        ],
+        "hint": "Неправильний дієприкметник від <code>romper</code> — <code>roto</code>; узгодьте з <code>la cremallera</code>!",
+        "explanation": "<code>La cremallera</code> (ж. р. одн.) → <code>está rota</code>."
+      },
+      {
+        "prompt": "En esta pequeña tienda no devuelven el dinero, solo dan un ___ de compra.",
+        "solution": "vale",
+        "accepted": [
+          "vale"
+        ],
+        "hint": "Купон/ваучер магазину на суму покупки.",
+        "explanation": "<code>Un vale de compra</code> — ваучер для майбутніх покупок у тій самій крамниці."
+      },
+      {
+        "prompt": "Los móviles nuevos en España tienen tres años de ___ oficial.",
+        "solution": "garantía",
+        "accepted": [
+          "garantía"
+        ],
+        "hint": "Офіційна гарантія на товар (із наголосом на <code>í</code>).",
+        "explanation": "В Іспанії діє законна трирічна <code>garantía</code> на нові товари."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Добрий день, я хотів(ла) б повернути цю сорочку, ось чек про покупку.",
+        "solution": "Buenos días, quería devolver esta camisa, aquí tiene el tique de compra.",
+        "accepted": [
+          "Buenos días, quería devolver esta camisa, aquí tiene el tique de compra.",
+          "Buenos días, quería devolver esta camisa, aquí tienes el tique de compra.",
+          "Buenos días, quiero devolver esta camisa, aquí tiene el tique de compra."
+        ],
+        "hint": "<code>quería devolver esta camisa</code> + <code>el tique de compra</code>.",
+        "explanation": "Спокійна, ввічлива формула для повернення товару на касі."
+      },
+      {
+        "prompt": "Чи можу я обміняти ці штани на інший розмір?",
+        "solution": "¿Puedo cambiar estos pantalones por otra talla?",
+        "accepted": [
+          "¿Puedo cambiar estos pantalones por otra talla?",
+          "¿Podría cambiar estos pantalones por otra talla?"
+        ],
+        "hint": "<code>cambiar … por otra talla</code>.",
+        "explanation": "Дієслово <code>cambiar</code> із прийменником <code>por</code> означає «обміняти на»."
+      },
+      {
+        "prompt": "Ці навушники браковані й не працюють.",
+        "solution": "Estos auriculares están defectuosos y no funcionan.",
+        "accepted": [
+          "Estos auriculares están defectuosos y no funcionan.",
+          "Estos cascos están defectuosos y no funcionan."
+        ],
+        "hint": "<code>están defectuosos</code> (множина!) + <code>no funcionan</code>.",
+        "explanation": "Опис технічного браку через <code>estar + defectuoso/s</code>."
+      },
+      {
+        "prompt": "Це на подарунок: чи можете ви дати мені подарунковий чек?",
+        "solution": "Es para regalo: ¿me puede dar un tique regalo?",
+        "accepted": [
+          "Es para regalo: ¿me puede dar un tique regalo?",
+          "Es para regalo, ¿me puede dar un tique regalo?",
+          "Es para regalo: ¿me puedes dar un tique regalo?"
+        ],
+        "hint": "<code>Es para regalo</code> + <code>un tique regalo</code>.",
+        "explanation": "<code>Un tique regalo</code> приховує ціну, але дозволяє обміняти подарунок."
+      },
+      {
+        "prompt": "Я надаю перевагу поверненню коштів на картку, а не ваучеру на покупку.",
+        "solution": "Prefiero el reembolso en la tarjeta y no un vale de compra.",
+        "accepted": [
+          "Prefiero el reembolso en la tarjeta y no un vale de compra.",
+          "Prefiero el reembolso a la tarjeta y no un vale de compra."
+        ],
+        "hint": "<code>el reembolso en la tarjeta</code> + <code>un vale de compra</code>.",
+        "explanation": "Корисна фраза, щоб уточнити форму повернення грошей."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Обмін, повернення та займенники",
+      "items": [
+        {
+          "term": "Quería devolverlo / devolverla",
+          "meaning": "Я хотів(ла) б повернути це (ч. р. / ж. р.)"
+        },
+        {
+          "term": "cambiarlo / cambiarlos por otro(s)",
+          "meaning": "обміняти його / їх на інший(і)"
+        },
+        {
+          "term": "estar defectuoso/a · estar roto/a",
+          "meaning": "бути бракованим · бути зламаним/порваним"
+        },
+        {
+          "term": "tener una mancha · llevar la etiqueta",
+          "meaning": "мати пляму · мати збережену бірку"
+        },
+        {
+          "term": "devolver (річ/гроші) vs volver (самому)",
+          "meaning": "повертати щось vs повертатися кудись"
+        }
+      ]
+    },
+    {
+      "title": "Чеки, ваучери та права покупця",
+      "items": [
+        {
+          "term": "el tique de compra · el tique regalo",
+          "meaning": "касовий чек · подарунковий чек без ціни"
+        },
+        {
+          "term": "el vale de compra",
+          "meaning": "ваучер магазину на наступну покупку"
+        },
+        {
+          "term": "el reembolso (en tarjeta / efectivo)",
+          "meaning": "повернення коштів (на картку / готівкою)"
+        },
+        {
+          "term": "el plazo de devolución",
+          "meaning": "строк повернення товару (зазвичай 14–30 днів)"
+        },
+        {
+          "term": "la garantía (tres años)",
+          "meaning": "офіційна гарантія в Іспанії"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Замініть «esta chaqueta» прямим займенником: «Quiero devolver ___ hoy.»",
+      "options": [
+        "lo",
+        "la",
+        "los",
+        "le"
+      ],
+      "answer": 1,
+      "why": "<code>Esta chaqueta</code> — жіночий рід, однина, тому прямий займенник — <code>la</code> (<code>Quiero devolverla hoy</code>)."
+    },
+    {
+      "prompt": "Що таке «un vale de compra» в іспанському магазині?",
+      "options": [
+        "Чек для подарунків без ціни",
+        "Ваучер/купон на суму поверненого товару для покупок у цьому магазині",
+        "Знижка під час сезону розпродажів",
+        "Офіційна гарантія на 3 роки"
+      ],
+      "answer": 1,
+      "why": "<code>Un vale de compra</code> — це купон (store credit), який деякі магазини видають замість повернення грошей."
+    },
+    {
+      "prompt": "Оберіть правильне речення для опису зламаної блискавки (la cremallera):",
+      "options": [
+        "La cremallera es roto.",
+        "La cremallera está roto.",
+        "La cremallera está rota.",
+        "La cremallera tiene rota."
+      ],
+      "answer": 2,
+      "why": "Стан речі після пошкодження передаємо через <code>estar</code> + узгоджений дієприкметник: <code>la cremallera está rota</code>."
+    },
+    {
+      "prompt": "Яке дієслово означає «повернути товар назад у магазин»?",
+      "options": [
+        "volver",
+        "devolver",
+        "llevarse",
+        "quedar"
+      ],
+      "answer": 1,
+      "why": "<code>Devolver</code> означає повертати річ або гроші, тоді як <code>volver</code> — повертатися самому."
+    },
+    {
+      "prompt": "Який прийменник вживається з дієсловом «cambiar» у значенні «обміняти на інший розмір»?",
+      "options": [
+        "cambiar a otra talla",
+        "cambiar de otra talla",
+        "cambiar por otra talla",
+        "cambiar con otra talla"
+      ],
+      "answer": 2,
+      "why": "Обмін однієї речі на іншу завжди вимагає прийменника <code>por</code>: <code>cambiarlo por otra talla</code>."
+    }
+  ],
+  "mission": {
+    "title": "Місія в Мадриді: обмін бракованої покупки на касі",
+    "prompt": "<p>Ви купили три дні тому в магазині в Мадриді річ (наприклад, куртку, взуття або дрібну електроніку), але вдома помітили дефект. Напишіть діалог із касиром (7–9 реплік):</p><ol><li>Ввічливо поясніть мету візиту (<code>Quería devolverlo / cambiarla…</code>) і покажіть чек (<code>tique de compra</code>) та бірку (<code>etiqueta</code>).</li><li>Опишіть дефект за допомогою <code>está defectuoso/a</code>, <code>está roto/a</code> або <code>tiene una mancha</code>.</li><li>Використайте щонайменше два прямих займенники (<code>lo / la / los / las</code>) і домовтеся про заміну або повернення коштів (<code>reembolso</code> vs <code>vale de compra</code>), згадавши <code>plazo</code> або <code>garantía</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито прямі займенники (lo/la/los/las) із дієсловами devolver або cambiar.",
+      "Чітко описано дефект через estar + дієприкметник (roto/a, defectuoso/a) або tener una mancha.",
+      "Природно використано щонайменше п’ять слів уроку (tique de compra, etiqueta, cambiar por otro, reembolso, vale de compra, garantía, plazo).",
+      "Стиль ввічливий, спокійний і природний для рівня A2."
+    ]
+  }
+}

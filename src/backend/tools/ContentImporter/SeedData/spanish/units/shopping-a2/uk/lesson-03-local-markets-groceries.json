@@ -1,0 +1,623 @@
+{
+  "place": "Valencia, España",
+  "heroImage": "/images/lessons/a2-market-spain.webp",
+  "estimatedMinutes": 18,
+  "xpReward": 60,
+  "objectives": [
+    "Вільно робити покупки на традиційному іспанському ринку (<code>Mercado Central</code> у Валенсії): правильно займати живу чергу (<code>¿Quién da la vez? ¿Quién es el último?</code>) і замовляти свіжі продукти.",
+    "Вживати типові ринкові формули замовлення <strong>Póngame… / Ponme… / ¿Me pones…?</strong> та точні міри ваги й кількості (<code>un kilo, medio kilo, un cuarto de kilo, doscientos gramos, una docena</code>).",
+    "Розрізняти <strong>ser</strong> і <strong>estar</strong> при виборі овочів і фруктів (<code>es de temporada, son dulces</code> vs <code>están maduros, están verdes</code>).",
+    "Опанувати лексику продуктового ринку (<code>el puesto, producto de temporada, maduro, verde, fresco, la bolsa, ¿algo más?</code>) на рівні A2."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Замовлення на ринку («Póngame / Ponme»), міри ваги та «ser» vs «estar» для продуктів",
+      "notes": [
+        "На традиційному ринку (<code>mercado municipal</code>) або в крамничці овочів (<code>frutería</code>) в Іспанії рідко кажуть «Quiero comprar tomates». Найприродніше звучить дієслово <strong>poner</strong> («покласти / зважити мені»): ввічливе <code>Póngame…</code> (usted), дружнє <code>Ponme…</code> (tú) або м’яке питання <code>¿Me pones…? / ¿Me pone…?</code>.",
+        "<strong>1. Міри ваги в Іспанії:</strong> <code>un kilo</code> (1 кг), <code>medio kilo</code> (500 г), <code>un cuarto de kilo</code> (250 г), <code>cien / doscientos gramos</code> (100 / 200 г), <code>una docena</code> (12 шт., наприклад яєць), <code>media docena</code> (6 шт.). Із усіма мірами ставимо <strong>de</strong>: <code>un cuarto de kilo <strong>de</strong> jamón</code>.",
+        "<strong>2. <code>Ser</code> vs <code>estar</code> для фруктів і овочів:</strong> <code>ser</code> описує природну властивість сорту або походження (<code>Estas naranjas <strong>son</strong> de Valencia y <strong>son</strong> muy dulces</code>), а <code>estar</code> — поточний стан стиглості чи свіжості сьогодні (<code>Los aguacates <strong>están</strong> maduros / verdes</code>).",
+        "<strong>3. Продовження й завершення замовлення:</strong> після кожного продукту продавець запитає <mark><code>¿Algo más?</code></mark> («Ще щось?»). Коли ви все обрали, відповідайте <code>Nada más, gracias. ¿Cuánto es?</code>"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Функція на ринку",
+            "Формула (ES)",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Ввічливе замовлення (usted)",
+              "Póngame + кількість + de…",
+              "Póngame medio kilo de tomates maduros, por favor.",
+              "Зважте мені пів кіло стиглих помідорів, будь ласка."
+            ],
+            [
+              "Дружнє замовлення (tú)",
+              "¿Me pones…? / Ponme…",
+              "¿Me pones un cuarto de kilo de aceitunas?",
+              "Покладеш мені чверть кіло оливок?"
+            ],
+            [
+              "Запитати про стиглість",
+              "estar maduro / verde",
+              "¿Estos melocotones están maduros o todavía están verdes?",
+              "Ці персики стиглі чи ще зелені?"
+            ],
+            [
+              "Уточнити сезонність / сорт",
+              "ser de temporada / ser dulce",
+              "¿Las naranjas son de Valencia? — Sí, son de temporada.",
+              "Апельсини з Валенсії? — Так, вони сезонні."
+            ],
+            [
+              "Запитати ціну за кіло",
+              "¿A cuánto está el kilo de…?",
+              "¿A cuánto está hoy el kilo de fresas?",
+              "По чому сьогодні кілограм полуниці?"
+            ],
+            [
+              "Завершити покупку",
+              "Nada más, gracias. ¿Cuánto es?",
+              "¿Algo más? — Nada más, gracias, llevo mi propia bolsa.",
+              "Ще щось? — Більше нічого, дякую, в мене свій пакет."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Buenos días, ¿quién da la vez? — Yo soy el último, pasa detrás de mí.",
+          "Добрий день, хто останній у черзі? — Я останній, ставай за мною.",
+          "",
+          "/ˈbwenos ˈðias ˈkjeŋ ˈda la ˈβeθ ˈʝo ˈsoj el ˈultimo ˈpasa ðeˈtɾas ðe ˈmi/"
+        ],
+        [
+          "Póngame un cuarto de kilo de queso manchego y doscientos gramos de jamón serrano.",
+          "Зважте мені чверть кіло сиру манчего й двісті грамів хамону серрано.",
+          "",
+          "/ˈpoŋɡame uŋ ˈkwaɾto ðe ˈkilo ðe ˈkeso manˈtʃeɣo i ðosˈθjentos ˈɣɾamos ðe xaˈmon seˈrano/"
+        ],
+        [
+          "Quiero dos aguacates: uno para hoy, que esté maduro, y otro más verde para el viernes.",
+          "Я хочу два авокадо: одне на сьогодні, стигле, і ще одне зеленіше на п’ятницю.",
+          "",
+          "/ˈkjeɾo ˈðos aɣwaˈkates ˈuno paɾa ˈoj ke esˈte maˈðuɾo i ˈotɾo ˈmas ˈbeɾðe paɾa el ˈbjeɾnes/"
+        ],
+        [
+          "En primavera las fresas son producto de temporada y están riquísimas.",
+          "Навесні полуниця — сезонний продукт, і вона надзвичайно смачна.",
+          "",
+          "/em pɾimaˈβeɾa las ˈfɾesas ˈsom pɾoˈðukto ðe tempoˈɾaða i esˈtan riˈkisimas/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Секрет іспанських черг: «¿Quién da la vez?»",
+        "body": "Біля прилавка на ринку часто немає рівної шеренги — люди просто стоять поруч і роздивляються товар. Підійшовши, сміливо питайте вголос: <strong><code>¿Quién da la vez?</code></strong> (буквально «Хто дає чергу?») або <code>¿Quién es el último?</code>. Людина відповість <code>Yo</code> — тепер ви йдете одразу після неї!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-market-spain.webp",
+        "caption": "Центральний ринок у Валенсії: свіжі сезонні фрукти, жива черга та місцеві делікатеси.",
+        "altText": "Ілюстрація до уроку про покупки на традиційному іспанському ринку"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Культура ринків Валенсії: «la vez», сезонні продукти й малі крамниці",
+      "notes": [
+        "<code>Mercado Central de Valencia</code> — один із найбільших і найкрасивіших продовольчих ринків Європи з понад 250 прилавками (<code>los puestos</code>). В Іспанії покупки щоденних продуктів часто роблять саме в спеціалізованих ятках, а не лише в супермаркеті.",
+        "Ось головні типи прилавків і крамничок біля дому: <code>la frutería</code> (овочі й фрукти), <code>la panadería</code> (хліб), <code>la carnicería</code> (м’ясо), <code>la charcutería</code> (хамон, сири, ковбаси) та <code>la pescadería</code> (риба й морепродукти).",
+        "Іспанці дуже цінують <mark><code>el producto de temporada</code></mark> (сезонний продукт) і <code>producto de cercanía</code> (місцевий продукт). Не соромтеся попросити поради в продавця: <code>¿Qué me recomienda hoy?</code> або <code>¿Vosotros tenéis naranjas de zumo?</code> (в Іспанії розрізняють <code>naranjas de mesa</code> — для їжі, та <code>naranjas de zumo</code> — для фрешу!).",
+        "Пам’ятайте про екологічну звичку: пакети (<code>las bolsas</code>) у магазинах і на ринках зазвичай платні (5–15 центів), тому багато хто носить із собою <code>la bolsa de tela</code> (тканинну торбинку) або класичний візок на колесах — <code>el carro de la compra</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Прилавок / крамниця",
+            "Що там купують",
+            "Приклад прохання (ES)"
+          ],
+          "rows": [
+            [
+              "la frutería",
+              "Фрукти, овочі, зелень",
+              "Ponme un kilo de naranjas de zumo, por favor."
+            ],
+            [
+              "la charcutería",
+              "Сир, хамон, оливки, ковбаси",
+              "¿Me pone cien gramos de jamón cortado fino?"
+            ],
+            [
+              "la panadería",
+              "Багет (barra), хліб, випічка",
+              "Dame una barra de pan bien crujiente."
+            ],
+            [
+              "la pescadería",
+              "Свіжа риба й морепродукти",
+              "¿Me limpia la dorada para hacerla al horno?"
+            ],
+            [
+              "la carnicería",
+              "Свіже м’ясо, птиця",
+              "Póngame medio kilo de pechuga de pollo."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿A cuánto está el kilo de mandarinas? — A dos euros con cuarenta, son de aquí de Valencia.",
+          "По чому кілограм мандаринів? — По два євро сорок, вони місцеві, з Валенсії.",
+          "",
+          "/a ˈkwanto esˈta el ˈkilo ðe mandaˈɾinas a ˈðos ˈewɾos koŋ kwaˈɾenta ˈson de aˈki ðe βaˈlenθja/"
+        ],
+        [
+          "¿Me puedes poner cien gramos de queso curado cortado en lonchas finas?",
+          "Можеш зважити мені сто грамів витриманого сиру, нарізаного тонкими скибками?",
+          "",
+          "/me ˈpweðes poˈneɾ ˈθjeŋ ˈɡɾamos ðe ˈkeso kuˈɾaðo koɾˈtaðo en ˈlontʃas ˈfinas/"
+        ],
+        [
+          "¿Necesitas bolsa? — No, gracias, traigo mi bolsa de tela.",
+          "Тобі потрібен пакет? — Ні, дякую, я взяв(ла) свою тканинну торбинку.",
+          "",
+          "/neθeˈsitas ˈbolsa ˈno ˈɣɾaθjas ˈtɾajɣo mi ˈβolsa ðe ˈtela/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Магічні слова в рибній і сирній ятці",
+        "body": "В іспанській <code>charcutería</code> продавець завжди наріже сир чи хамон так, як ви попросите: <code>en lonchas finas</code> (тонкими скибками) або <code>en un trozo</code> (одним шматком). А в <code>pescadería</code> рибу безкоштовно почистять, якщо сказати <code>¿Me lo limpia, por favor?</code>"
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 14 слів для іспанського ринку й покупок продуктів",
+      "notes": [
+        "14 ключових слів і фраз, із якими ви почуватиметеся своїм на будь-якому ринку Іспанії.",
+        "Звертайте увагу на <code>/θ/</code> у <code>vez, docena, zumo</code> та <code>/x/</code> у <code>naranja, jamón</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "el puesto",
+              "прилавок, ятка на ринку",
+              "ім. ч. р.",
+              "/el ˈpwesto/",
+              "Este puesto tiene la mejor fruta del mercado."
+            ],
+            [
+              "¿quién da la vez?",
+              "хто останній у черзі?",
+              "фраза",
+              "/ˈkjeŋ ˈda la ˈβeθ/",
+              "Hola, buenos días, ¿quién da la vez aquí?"
+            ],
+            [
+              "póngame / ponme",
+              "зважте / покладіть мені",
+              "наказ. спосіб",
+              "/ˈpoŋɡame/",
+              "Póngame un kilo de naranjas y medio de tomates."
+            ],
+            [
+              "un cuarto de kilo",
+              "чверть кілограма (250 г)",
+              "міра ваги",
+              "/uŋ ˈkwaɾto ðe ˈkilo/",
+              "Ponme un cuarto de kilo de fresas, por favor."
+            ],
+            [
+              "medio kilo",
+              "пів кілограма (500 г)",
+              "міра ваги",
+              "/ˈmeðjo ˈkilo/",
+              "Quiero medio kilo de patatas para freír."
+            ],
+            [
+              "una docena",
+              "дюжина (12 штук)",
+              "міра кількості",
+              "/ˈuna ðoˈθena/",
+              "¿Me das media docena de huevos camperos?"
+            ],
+            [
+              "maduro / madura",
+              "стиглий, спілий",
+              "прикм.",
+              "/maˈðuɾo/",
+              "Estos tomates están muy maduros, perfectos para gazpacho."
+            ],
+            [
+              "verde",
+              "недозрілий, зелений",
+              "прикм.",
+              "/ˈbeɾðe/",
+              "Los plátanos todavía están un poco verdes."
+            ],
+            [
+              "fresco / fresca",
+              "свіжий",
+              "прикм.",
+              "/ˈfɾesko/",
+              "El pescado de este puesto siempre está fresco."
+            ],
+            [
+              "producto de temporada",
+              "сезонний продукт",
+              "ім. вираз",
+              "/pɾoˈðukto ðe tempoˈɾaða/",
+              "Siempre intento comprar producto de temporada."
+            ],
+            [
+              "¿algo más?",
+              "ще щось? (питання продавця)",
+              "фраза",
+              "/ˈalɣo ˈmas/",
+              "¿Algo más? — Sí, una lechuga y un manojo de perejil."
+            ],
+            [
+              "la bolsa",
+              "пакет, торбинка",
+              "ім. ж. р.",
+              "/la ˈβolsa/",
+              "No necesito bolsa, gracias, tengo la mía."
+            ],
+            [
+              "la frutería",
+              "овочева / фруктова крамниця",
+              "ім. ж. р.",
+              "/la fɾuteˈɾia/",
+              "Voy a bajar a la frutería de la esquina."
+            ],
+            [
+              "¿a cuánto está…?",
+              "по чому коштує…?",
+              "фраза",
+              "/a ˈkwanto esˈta/",
+              "Perdone, ¿a cuánto está el kilo de cerezas?"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Маленька деталь: «¿Algo más?» → «Con eso vale»",
+        "body": "Коли продавець питає <code>¿Algo más?</code>, окрім <code>Nada más, gracias</code>, іспанці дуже часто відповідають <code>Con eso vale, gracias</code> або <code>Ya está, gracias</code> («Цього достатньо / Усе, дякую»)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Суботній ранок на Mercado Central у Валенсії",
+      "notes": [
+        "Софія прийшла на знаменитий Центральний ринок Валенсії за фруктами та сиром. Послухайте, як природно працює ринкова черга «la vez» і замовлення через <code>póngame / ponme</code>!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sofía",
+          "target": "¡Hola, buenos días! ¿Quién da la vez en este puesto?",
+          "translation": "Привіт, добрий ранок! Хто останній у черзі до цього прилавка?",
+          "note": "Золоте правило іспанського ринку: завжди починайте з <code>¿Quién da la vez?</code>"
+        },
+        {
+          "speaker": "Vecino",
+          "target": "Yo mismo, chica. Voy después de esta señora.",
+          "translation": "Я, дівчино. Я йду після ось цієї пані.",
+          "note": "У Валенсії та по всій Іспанії незнайомці спілкуються тепло й безпосередньо."
+        },
+        {
+          "speaker": "Frutera",
+          "target": "¡Siguiente! Hola, bonita, ¿qué te pongo hoy?",
+          "translation": "Наступний! Привіт, красуне, що тобі сьогодні зважити?",
+          "note": "На ринках часто звертаються ласкаво: <code>guapa / bonita / cariño</code> — це звичайна дружність."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Buenos días. ¿A cuánto están las naranjas de zumo? ¿Son de temporada?",
+          "translation": "Добрий ранок. По чому апельсини для фрешу? Вони сезонні?",
+          "note": "<code>¿A cuánto están…?</code> + <code>son de temporada</code> (<code>ser</code> для характеристики)."
+        },
+        {
+          "speaker": "Frutera",
+          "target": "A uno ochenta el kilo, recién traídas de la huerta de Valencia. Están súper dulces.",
+          "translation": "По євро вісімдесят за кіло, щойно привезені з валенсійських садів. Надзвичайно солодкі.",
+          "note": "<code>la huerta de Valencia</code> — знамениті родючі сади й городи навколо Валенсії."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¡Qué pinta tienen! Ponme dos kilos de naranjas y medio kilo de tomates, por favor. Que no estén demasiado maduros.",
+          "translation": "Який чудовий вигляд мають! Зваж мені два кіло апельсинів і пів кіло помідорів, будь ласка. Тільки щоб не надто стиглі.",
+          "note": "<code>¡Qué pinta tienen!</code> («Який апетитний вигляд!») + <code>ponme</code> + <code>maduros</code>."
+        },
+        {
+          "speaker": "Frutera",
+          "target": "Perfecto, te pongo unos más verdecitos para ensalada. ¿Algo más? ¿Os apetecen fresas?",
+          "translation": "Чудово, покладу тобі трохи зеленіших для салату. Ще щось? Хочете полуниці?",
+          "note": "Зменшувальне <code>verdecitos</code> + <code>¿Algo más?</code>"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Sí, ponme un cuarto de kilo de fresas. Y con eso ya está, gracias. Traigo mi propia bolsa, ¿cuánto es?",
+          "translation": "Так, зваж мені чверть кіло полуниці. І на цьому все, дякую. У мене свій пакет, скільки з мене?",
+          "note": "<code>un cuarto de kilo</code> + <code>con eso ya está</code> + <code>¿cuánto es?</code>"
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Mercado Central de Valencia: модерністський храм смаку",
+        "body": "Будівля Центрального ринку Валенсії 1928 року прикрашена вітражами, керамікою й куполом заввишки 30 метрів. Ринок працює з понеділка по суботу до 15:00 — приходьте вранці, коли <code>los puestos</code> повні свіжих апельсинів, артишоків і морепродуктів, а потім зазирніть випити кави чи <code>horchata</code> просто всередині!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "el puesto",
+      "¿quién da la vez?",
+      "póngame",
+      "un cuarto de kilo",
+      "medio kilo",
+      "una docena",
+      "maduro",
+      "verde",
+      "fresco",
+      "producto de temporada",
+      "¿algo más?",
+      "la bolsa"
+    ],
+    "gaps": [
+      {
+        "prompt": "Buenos días, ¿quién da la ___ en la frutería?",
+        "solution": "vez",
+        "accepted": [
+          "vez"
+        ],
+        "hint": "Традиційне іспанське питання, щоб зайняти чергу біля прилавка.",
+        "explanation": "<code>¿Quién da la vez?</code> — стандартне запитання «Хто останній у черзі?» в Іспанії."
+      },
+      {
+        "prompt": "___ medio kilo de fresas y dos kilos de naranjas, por favor. (poner, usted)",
+        "solution": "Póngame",
+        "accepted": [
+          "Póngame",
+          "póngame"
+        ],
+        "hint": "Ввічливий наказовий спосіб від <code>poner</code> + займенник <code>me</code> (із наголосом на <code>ó</code>).",
+        "explanation": "<code>Póngame…</code> — найприродніша ввічлива формула замовлення на ринку."
+      },
+      {
+        "prompt": "¿Me pones un ___ de kilo de queso manchego? (250 грамів)",
+        "solution": "cuarto",
+        "accepted": [
+          "cuarto"
+        ],
+        "hint": "Чверть кілограма іспанською: <code>un … de kilo</code>.",
+        "explanation": "<code>Un cuarto de kilo</code> = 250 г."
+      },
+      {
+        "prompt": "Estos plátanos todavía ___ un poco verdes, mejor los como el jueves. (ser / estar)",
+        "solution": "están",
+        "accepted": [
+          "están"
+        ],
+        "hint": "Ступінь стиглості — це тимчасовий стан, який змінюється щодня!",
+        "explanation": "Зі словами <code>maduro</code> і <code>verde</code> (стиглий/недозрілий) завжди вживаємо <code>estar</code>."
+      },
+      {
+        "prompt": "Perdone, ¿a ___ está hoy el kilo de cerezas?",
+        "solution": "cuánto",
+        "accepted": [
+          "cuánto"
+        ],
+        "hint": "Питальне слово у фразі «По чому коштує…?» (із наголосом на <code>á</code>).",
+        "explanation": "<code>¿A cuánto está el kilo de…?</code> — природний спосіб запитати ціну за вагу."
+      },
+      {
+        "prompt": "¿Necesitas ___? — No, gracias, traigo mi bolsa de tela.",
+        "solution": "bolsa",
+        "accepted": [
+          "bolsa"
+        ],
+        "hint": "Пакет або торбинка для покупок.",
+        "explanation": "<code>La bolsa</code> — пакет; на касах в Іспанії майже завжди питають <code>¿Quieres bolsa?</code>"
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Добрий ранок, хто останній у черзі біля цього прилавка?",
+        "solution": "Buenos días, ¿quién da la vez en este puesto?",
+        "accepted": [
+          "Buenos días, ¿quién da la vez en este puesto?",
+          "Buenos días, ¿quién es el último en este puesto?"
+        ],
+        "hint": "<code>¿quién da la vez</code> + <code>en este puesto?</code>",
+        "explanation": "Автентична іспанська фраза для живої черги на ринку."
+      },
+      {
+        "prompt": "Зважте мені пів кіло стиглих помідорів, будь ласка.",
+        "solution": "Póngame medio kilo de tomates maduros, por favor.",
+        "accepted": [
+          "Póngame medio kilo de tomates maduros, por favor.",
+          "Ponme medio kilo de tomates maduros, por favor."
+        ],
+        "hint": "<code>Póngame</code> + <code>medio kilo de tomates maduros</code>.",
+        "explanation": "Класичне замовлення в <code>frutería</code>: <code>póngame + кількість + de + продукт</code>."
+      },
+      {
+        "prompt": "Покладеш мені чверть кіло хамону й дюжину яєць?",
+        "solution": "¿Me pones un cuarto de kilo de jamón y una docena de huevos?",
+        "accepted": [
+          "¿Me pones un cuarto de kilo de jamón y una docena de huevos?",
+          "¿Me pone un cuarto de kilo de jamón y una docena de huevos?"
+        ],
+        "hint": "<code>un cuarto de kilo de jamón</code> + <code>una docena de huevos</code>.",
+        "explanation": "Закріплює дві найпоширеніші міри на іспанському ринку."
+      },
+      {
+        "prompt": "По чому сьогодні кілограм сезонної полуниці?",
+        "solution": "¿A cuánto está hoy el kilo de fresas de temporada?",
+        "accepted": [
+          "¿A cuánto está hoy el kilo de fresas de temporada?",
+          "¿A cuánto está el kilo de fresas de temporada hoy?"
+        ],
+        "hint": "<code>¿A cuánto está…</code> + <code>fresas de temporada</code>.",
+        "explanation": "<code>¿A cuánto está el kilo de…?</code> звучить набагато природніше на ринку, ніж «¿Cuánto cuesta…?»."
+      },
+      {
+        "prompt": "Більше нічого, дякую, у мене є свій пакет.",
+        "solution": "Nada más, gracias, tengo mi propia bolsa.",
+        "accepted": [
+          "Nada más, gracias, tengo mi propia bolsa.",
+          "Nada más, gracias, traigo mi propia bolsa.",
+          "Nada más, gracias, tengo bolsa."
+        ],
+        "hint": "<code>Nada más, gracias</code> + <code>bolsa</code>.",
+        "explanation": "Природна відповідь на запитання продавця <code>¿Algo más?</code>"
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Ринкові формули та черги",
+      "items": [
+        {
+          "term": "¿Quién da la vez? / ¿Quién es el último?",
+          "meaning": "Хто останній у черзі?"
+        },
+        {
+          "term": "Póngame… / Ponme… / ¿Me pones…?",
+          "meaning": "Зважте / покладіть мені…"
+        },
+        {
+          "term": "¿A cuánto está el kilo de…?",
+          "meaning": "По чому кілограм…?"
+        },
+        {
+          "term": "¿Algo más? — Nada más / Con eso vale.",
+          "meaning": "Ще щось? — Більше нічого / Цього достатньо."
+        },
+        {
+          "term": "estar maduro/a vs estar verde",
+          "meaning": "бути стиглим vs бути недозрілим (зеленим)"
+        }
+      ]
+    },
+    {
+      "title": "Міри ваги та прилавки",
+      "items": [
+        {
+          "term": "un kilo · medio kilo · un cuarto de kilo",
+          "meaning": "1 кг · 500 г · 250 г"
+        },
+        {
+          "term": "cien gramos · una docena · media docena",
+          "meaning": "100 г · 12 штук · 6 штук"
+        },
+        {
+          "term": "el puesto · la frutería · la charcutería",
+          "meaning": "прилавок · овочева крамниця · м’ясо-сирна крамниця"
+        },
+        {
+          "term": "producto de temporada · fresco/a",
+          "meaning": "сезонний продукт · свіжий"
+        },
+        {
+          "term": "la bolsa (de tela) · el carro de la compra",
+          "meaning": "пакет (тканинна торбинка) · візок для покупок"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Що потрібно запитати в Іспанії, коли ви підійшли до прилавка на ринку й хочете зайняти чергу?",
+      "options": [
+        "¿Quién da la vez?",
+        "¿Dónde está la talla?",
+        "¿Cuánto tarda la cola?",
+        "¿Puedo cambiar la fruta?"
+      ],
+      "answer": 0,
+      "why": "<code>¿Quién da la vez?</code> — традиційна іспанська фраза, щоб дізнатися, за ким ви стоїте в черзі."
+    },
+    {
+      "prompt": "Скільки грамів становить «un cuarto de kilo»?",
+      "options": [
+        "100 грамів",
+        "250 грамів",
+        "400 грамів",
+        "500 грамів"
+      ],
+      "answer": 1,
+      "why": "<code>Un cuarto de kilo</code> — це чверть кілограма, тобто 250 грамів."
+    },
+    {
+      "prompt": "Оберіть правильне речення, щоб сказати, що авокадо ще недозрілі:",
+      "options": [
+        "Los aguacates son verdes todavía.",
+        "Los aguacates están verdes todavía.",
+        "Los aguacates tienen verdes todavía.",
+        "Los aguacates quedan verdes todavía."
+      ],
+      "answer": 1,
+      "why": "Стиглість — це змінний стан, тому вживаємо <code>estar</code>: <code>están verdes / están maduros</code> (а <code>son verdes</code> означало б просто колір шкірки)."
+    },
+    {
+      "prompt": "Яке дієслово найприродніше вжити, просячи продавця зважити продукти на ринку?",
+      "options": [
+        "Póngame medio kilo de tomates, por favor.",
+        "Quédeme medio kilo de tomates, por favor.",
+        "Devuélvame medio kilo de tomates, por favor.",
+        "Pruebe medio kilo de tomates, por favor."
+      ],
+      "answer": 0,
+      "why": "<code>Póngame…</code> / <code>Ponme…</code> (від <code>poner</code>) — стандартний спосіб замовляти продукти на ринках Іспанії."
+    },
+    {
+      "prompt": "Продавець на ринку питає вас: «¿Algo más?». Яка відповідь означає, що ви вже все купили?",
+      "options": [
+        "Sí, un cuarto de kilo de uvas.",
+        "Nada más, gracias. ¿Cuánto es?",
+        "¿A cuánto está el kilo?",
+        "¿Quién da la vez?"
+      ],
+      "answer": 1,
+      "why": "<code>Nada más, gracias. ¿Cuánto es?</code> (або <code>Con eso vale, gracias</code>) ввічливо завершує замовлення."
+    }
+  ],
+  "mission": {
+    "title": "Місія у Валенсії: суботній список покупок на Mercado Central",
+    "prompt": "<p>Уявіть, що ви робите покупки на <strong>Mercado Central de Valencia</strong> до недільного обіду з друзями. Напишіть живий діалог біля прилавка (7–9 реплік):</p><ol><li>Займіть чергу за допомогою <code>¿Quién da la vez?</code> та привітайтеся з продавцем.</li><li>Запитайте ціну й сезонність одного продукту (<code>¿A cuánto está…?</code>, <code>producto de temporada</code>) і уточніть стиглість (<code>están maduros / verdes</code>).</li><li>Замовте щонайменше три продукти, використовуючи <code>Póngame / Ponme</code> і різні міри (<code>un kilo, medio kilo, un cuarto de kilo, una docena</code>), а наприкінці дайте відповідь на <code>¿Algo más?</code> і згадайте <code>la bolsa</code>.</li></ol>",
+    "criteria": [
+      "Вжито автентичні ринкові формули (¿Quién da la vez?, Póngame/Ponme, ¿A cuánto está…?, ¿Algo más?).",
+      "Правильно використано щонайменше дві міри ваги чи кількості з прийменником de.",
+      "Чітко розрізнено ser (походження/сезонність) та estar (стиглість: maduro/verde).",
+      "Діалог звучить живо, природно й відповідає рівню A2."
+    ]
+  }
+}

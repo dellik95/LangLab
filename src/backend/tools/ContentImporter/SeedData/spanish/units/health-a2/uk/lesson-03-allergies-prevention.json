@@ -1,0 +1,601 @@
+{
+  "place": "Oviedo, España",
+  "heroImage": "/images/cities/oviedo.webp",
+  "estimatedMinutes": 19,
+  "xpReward": 60,
+  "objectives": [
+    "Чітко повідомляти про алергії та харчові непереносимості в аптеці, лікарні й ресторані (<code>soy alérgico/a a…, tengo alergia al polen, soy intolerante a la lactosa</code>).",
+    "Давати поради й говорити про здорові звички за допомогою <strong>deber + infinitivo</strong> (особиста порада) та <strong>hay que + infinitivo</strong> (загальне правило).",
+    "Упевнено вживати зворотні дієслова турботи про себе (<code>cuidarse, hidratarse, relajarse, alimentarse bien</code>) та корисну лексику профілактики."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Здорові звички та обов’язок: deber + inf. · hay que + inf. · tener que + inf.",
+      "notes": [
+        "Щоб говорити про профілактику та здорові звички, в іспанській рівня A2 працюють три головні конструкції з інфінітивом — усі вони прості, але мають чіткий відтінок значення!",
+        "<strong>1. <code>Hay que + infinitivo</code></strong> — <em>безособова</em> загальна порада або універсальне правило («треба / слід» узагалі, без конкретного підмета): <code>Hay que hidratarse bien</code> («Потрібно добре зволожувати організм / пити достатньо води»). <code>Hay que</code> <strong>ніколи не змінюється</strong> за особами!",
+        "<strong>2. <code>Deber + infinitivo</code></strong> — <em>особиста</em> м’яка порада або моральний обов’язок («варто / повинен»): <code>Debes evitar el estrés</code> («Тобі варто уникати стресу»), <code>Debéis dormir ocho horas</code> («Вам варто спати вісім годин»).",
+        "<strong>3. <code>Tener que + infinitivo</code></strong> — <em>конкретна необхідність</em> для певної людини: <code>Tengo que leer las etiquetas porque soy alérgica a los frutos secos</code> («Я мушу читати етикетки, бо маю алергію на горіхи»)."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Конструкція",
+            "Відтінок значення",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Hay que + infinitivo",
+              "Загальне правило (для всіх)",
+              "Hay que beber mucha agua y descansar.",
+              "Потрібно пити багато води й відпочивати."
+            ],
+            [
+              "Deber + infinitivo",
+              "Особиста порада (yo, tú, vosotros…)",
+              "Debes cuidarte más y evitar el estrés.",
+              "Тобі варто більше дбати про себе й уникати стресу."
+            ],
+            [
+              "Tener que + infinitivo",
+              "Особиста необхідність / обов’язок",
+              "Tengo que llevar siempre mi inhalador.",
+              "Я мушу завжди носити із собою інгалятор."
+            ],
+            [
+              "No hay que / No debes + inf.",
+              "Чого краще уникати",
+              "No debéis saltaros el desayuno.",
+              "Вам не варто пропускати сніданок."
+            ],
+            [
+              "Ser alérgico/a a + el/la…",
+              "Алергія (узгодження за родом!)",
+              "Soy alérgica a la penicilina y al polen.",
+              "У мене алергія на пеніцилін і на пилок."
+            ],
+            [
+              "Ser intolerante a + el/la…",
+              "Харчова непереносимість",
+              "Mi hermano es intolerante al gluten.",
+              "У мого брата непереносимість глютену."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Para mantenerse sano, hay que hidratarse bien, caminar a diario y dormir lo suficiente.",
+          "Щоб залишатися здоровим, потрібно пити достатньо води, щодня гуляти й висипатися.",
+          "",
+          "/ˈpaɾa manteˈneɾse ˈsano ˈaj ke iðɾaˈtaɾse ˈβjeŋ kamiˈnaɾ a ˈðjaɾjo i ðoɾˈmiɾ lo sufiˈθjente/"
+        ],
+        [
+          "Soy alérgico a los frutos secos, así que siempre tengo que revisar los ingredientes.",
+          "У мене алергія на горіхи, тому я завжди мушу перевіряти склад.",
+          "",
+          "/ˈsoj aˈleɾxiko a los ˈfɾutos ˈsekos aˈsi ke ˈsjempɾe ˈteŋɡo ke reβiˈsaɾ los iŋɡɾeˈðjentes/"
+        ],
+        [
+          "Debéis evitar el estrés y cuidaros un poco más esta primavera.",
+          "Вам варто уникати стресу й трохи більше берегти себе цієї весни.",
+          "",
+          "/deˈβejs eβiˈtaɾ el esˈtɾes i kwiˈðaɾos um ˈpoko ˈmas ˈesta pɾimaˈβeɾa/"
+        ],
+        [
+          "Es intolerante a la lactosa, pero en España casi todos los cafés tienen leche sin lactosa.",
+          "У неї непереносимість лактози, але в Іспанії майже в кожній кав’ярні є безлактозне молоко.",
+          "",
+          "/ˈes intoleˈɾante a la lakˈtosa ˈpeɾo en esˈpaɲa ˈkasi ˈtoðos los kaˈfes ˈtjenen ˈletʃe sin lakˈtosa/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Обережно з артиклем після «alérgico/a a» та «intolerante a»!",
+        "body": "В іспанській після <code>alérgico/a a</code>, <code>tener alergia a</code> та <code>intolerante a</code> <mark>потрібен означений артикль</mark>: <code>a + el = <strong>al</strong></code> (<code>al polen, al gluten, al marisco</code>), <code>a la lactosa, a la penicilina, a los frutos secos</code>. І не забувайте про рід: чоловік каже <code>Soy alérgic<strong>o</strong></code>, жінка — <code>Soy alérgic<strong>a</strong></code>!"
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a1-daily-routine.webp",
+        "caption": "Ов’єдо: профілактика, уважність до алергій і щоденні здорові звички.",
+        "altText": "Ілюстрація до уроку про алергії, непереносимість і здоровий спосіб життя"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Алергії, профілактика та зворотні дієслова турботи про себе",
+      "notes": [
+        "Зверніть увагу на групу дієслів зі <code>-se</code>, які постійно звучать у розмовах про здоров’я: <code><strong>cuidarse</strong></code> (дбати про себе), <code><strong>hidratarse</strong></code> (пити воду, зволожувати організм), <code><strong>relajarse</strong></code> (розслаблятися), <code><strong>alimentarse bien</strong></code> (добре харчуватися). Коли вони стоять після <code>deber</code> чи <code>tener que</code>, займенник може ставитися <em>перед</em> першим дієсловом або <em>приклеюватися</em> до інфінітива: <code><strong>Te</strong> debes cuidar</code> = <code>Debes cuidar<strong>te</strong></code>.",
+        "Після безособового <code>hay que</code> займенник завжди має форму <code><strong>-se</strong></code>: <code>Hay que cuidar<strong>se</strong></code>, <code>Hay que hidratar<strong>se</strong></code>.",
+        "В Іспанії (і в усьому ЄС) на меню ресторанів та упаковках продуктів обов’язково вказують <strong>14 головних алергенів</strong> (<code>los alérgenos</code>): <code>gluten, lactosa, frutos secos, marisco, huevo, soja</code>. Тож запитати <code>¿Lleva gluten / frutos secos?</code> («Чи містить це глютен / горіхи?») — абсолютно нормально й звично!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Зворотне дієслово здоров’я",
+            "Із hay que (загалом)",
+            "Із deber (tú / vosotros)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "cuidarse",
+              "Hay que cuidarse.",
+              "Debes cuidarte / Debéis cuidaros.",
+              "дбати про себе, берегти здоров’я"
+            ],
+            [
+              "hidratarse",
+              "Hay que hidratarse bien.",
+              "Debes hidratarte mucho.",
+              "пити достатньо води"
+            ],
+            [
+              "relajarse",
+              "Hay que relajarse a veces.",
+              "Debéis relajaros el fin de semana.",
+              "розслаблятися, знімати напругу"
+            ],
+            [
+              "alimentarse bien",
+              "Hay que alimentarse bien.",
+              "Debes alimentarte de forma equilibrada.",
+              "правильно харчуватися"
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "En primavera hay que ventilar la casa temprano si tienes alergia al polen.",
+          "Навесні потрібно провітрювати дім рано-вранці, якщо у тебе алергія на пилок.",
+          "",
+          "/em pɾimaˈβeɾa ˈaj ke βentiˈlaɾ la ˈkasa temˈpɾano si ˈtjenes aˈleɾxja al ˈpolen/"
+        ],
+        [
+          "¿Este plato lleva marisco o frutos secos? Es que soy alérgica.",
+          "Чи містить ця страва морепродукти або горіхи? Річ у тім, що в мене алергія.",
+          "",
+          "/ˈeste ˈplato ˈʎeβa maˈɾisko o ˈfɾutos ˈsekos ˈes ke ˈsoj aˈleɾxika/"
+        ],
+        [
+          "Si te cuesta dormir, debes relajarte antes de acostarte y dejar el móvil.",
+          "Якщо тобі важко заснути, варто розслабитися перед сном і відкласти телефон.",
+          "",
+          "/si te ˈkwesta ðoɾˈmiɾ ˈdeβes relaˈxaɾte ˈantes ðe akosˈtaɾte i ðeˈxaɾ el ˈmoβil/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Реакція шкіри та сезонні симптоми: «me pican los ojos»",
+        "body": "Для алергії на пилок чи пил запам’ятайте надзвичайно корисне дієслово <code><strong>picar</strong></code> (свербіти / пекти), яке працює як <code>doler</code>: <code>Me pican los ojos</code> («У мене сверблять очі»), <code>Me pica la piel</code> («Свербить шкіра»), а також <code>estornudar</code> («чхати»)."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 14 слів про алергії, непереносимості та профілактику",
+      "notes": [
+        "14 ключових слів для безпечного харчування, розмови про алергії та здорових звичок в Іспанії.",
+        "Звертайте увагу на наголос у <code>alérgico</code> і <code>el estrés</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "alérgico / alérgica a",
+              "який(а) має алергію на",
+              "прикм.",
+              "/aˈleɾxiko/",
+              "Soy alérgica a la penicilina."
+            ],
+            [
+              "la intolerancia",
+              "непереносимість (харчова)",
+              "ім. ж. р.",
+              "/la intoleˈɾanθja/",
+              "Tengo intolerancia a la lactosa."
+            ],
+            [
+              "el polen",
+              "пилок (рослин)",
+              "ім. ч. р.",
+              "/el ˈpolen/",
+              "En mayo hay mucho polen en el aire."
+            ],
+            [
+              "los frutos secos",
+              "горіхи (та сухофрукти)",
+              "ім. ч. р. мн.",
+              "/los ˈfɾutos ˈsekos/",
+              "Este bizcocho no lleva frutos secos."
+            ],
+            [
+              "el marisco",
+              "морепродукти",
+              "ім. ч. р.",
+              "/el maˈɾisko/",
+              "No puede comer marisco por alergia."
+            ],
+            [
+              "el gluten / la lactosa",
+              "глютен / лактоза",
+              "ім. ч. / ж. р.",
+              "/el ˈɣluten/",
+              "¿Tenéis pan sin gluten y leche sin lactosa?"
+            ],
+            [
+              "estornudar",
+              "чхати",
+              "дієсл. (-ar)",
+              "/estoɾnuˈðaɾ/",
+              "No paro de estornudar hoy."
+            ],
+            [
+              "picar",
+              "свербіти (працює як doler)",
+              "дієсл. (-ar)",
+              "/piˈkaɾ/",
+              "Me pican mucho los ojos en primavera."
+            ],
+            [
+              "cuidarse",
+              "дбати про себе, берегти здоров’я",
+              "дієсл. звор.",
+              "/kwiˈðaɾse/",
+              "Hay que cuidarse durante todo el año."
+            ],
+            [
+              "hidratarse",
+              "пити достатньо води, зволожуватися",
+              "дієсл. звор.",
+              "/iðɾaˈtaɾse/",
+              "En verano debes hidratarte muy bien."
+            ],
+            [
+              "evitar el estrés",
+              "уникати стресу",
+              "дієсл. вираз",
+              "/eβiˈtaɾ el esˈtɾes/",
+              "Intento caminar cada tarde para evitar el estrés."
+            ],
+            [
+              "la dieta equilibrada",
+              "збалансоване харчування",
+              "ім. ж. р.",
+              "/la ˈðjeta ekiliˈβɾaða/",
+              "Una dieta equilibrada mejora las defensas."
+            ],
+            [
+              "el hábito saludable",
+              "корисна (здорова) звичка",
+              "ім. ч. р.",
+              "/el ˈaβito saluˈðaβle/",
+              "Dormir bien es un hábito saludable."
+            ],
+            [
+              "la vacuna",
+              "вакцина, щеплення",
+              "ім. ж. р.",
+              "/la βaˈkuna/",
+              "Cada otoño se pone la vacuna de la gripe."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Іспанська фраза «ponerse la vacuna»",
+        "body": "Про щеплення в Іспанії кажуть <code>ponerse la vacuna</code> (буквально «поставити собі вакцину»): <code>¿Te has puesto la vacuna de la gripe?</code> («Ти зробив/ла щеплення від грипу?»)."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: В Ов’єдо — весняна алергія та здорові звички",
+      "notes": [
+        "Катя прогулюється зеленим парком в Ов’єдо зі своїм другом Хав’єром. Вона чхає через весняний пилок, і друзі обговорюють алергії та як краще дбати про здоров’я."
+      ],
+      "dialogue": [
+        {
+          "speaker": "Javier",
+          "target": "¡Jesús, Katia! Es la cuarta vez que estornudas en diez minutos. ¿Estás resfriada?",
+          "translation": "Будь здорова, Катю! Ти вже вчетверте чхаєш за десять хвилин. Ти застудилася?",
+          "note": "<code>¡Jesús!</code> (або <code>¡Salud!</code>) — в Іспанії так традиційно кажуть «Будь здоровий(а)!», коли хтось чхає."
+        },
+        {
+          "speaker": "Katia",
+          "target": "Gracias, Javier. No, no es resfriado: soy alérgica al polen y además hoy me pican muchísimo los ojos.",
+          "translation": "Дякую, Хав’єре. Ні, це не застуда: у мене алергія на пилок, і до того ж сьогодні страшенно сверблять очі.",
+          "note": "<code>Soy alérgica al polen</code> + <code>me pican los ojos</code>."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Qué rollo la alergia de primavera. ¿Llevas antihistamínicos o tienes que pasar por la farmacia?",
+          "translation": "Яка морока ця весняна алергія. У тебе є антигістамінні із собою чи треба зайти в аптеку?",
+          "note": "<code>¡Qué rollo!</code> (розмовне в Іспанії «яка морока / нудота») + <code>tener que + inf.</code>."
+        },
+        {
+          "speaker": "Katia",
+          "target": "Tengo que comprar unas gotas para los ojos, sí. ¿Y tú tienes alguna alergia o intolerancia?",
+          "translation": "Так, мені треба купити краплі для очей. А в тебе є якась алергія чи непереносимість?",
+          "note": "<code>Alergia o intolerancia</code> — важливе розрізнення."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Alergia no, pero soy intolerante a la lactosa. Por suerte, aquí en Oviedo ya hay muchas opciones sin lactosa en todos los bares.",
+          "translation": "Алергії немає, але в мене непереносимість лактози. На щастя, тут в Ов’єдо вже в усіх барах є багато варіантів без лактози.",
+          "note": "<code>Soy intolerante a la lactosa</code> + <code>sin lactosa</code>."
+        },
+        {
+          "speaker": "Katia",
+          "target": "Es verdad, y ahora también intento cuidarme más: seguir una dieta equilibrada, hidratarme bien y evitar el estrés del trabajo.",
+          "translation": "Правда, і зараз я теж намагаюся більше дбати про себе: дотримуватися збалансованої дієти, пити достатньо води й уникати стресу на роботі.",
+          "note": "Ланцюжок здорових звичок: <code>cuidarme, dieta equilibrada, hidratarme, evitar el estrés</code>."
+        },
+        {
+          "speaker": "Javier",
+          "target": "Haces muy bien. Hay que cuidarse y descansar de verdad. Oye, vamos a tomar una infusión en esa terraza, así te relajas un poco.",
+          "translation": "Ти молодець. Потрібно дбати про себе й по-справжньому відпочивати. Слухай, ходімо вип’ємо трав’яного чаю на тій терасі, так ти трохи розслабишся.",
+          "note": "<code>Hay que cuidarse</code> (безособове правило) + <code>una infusión</code> (трав’яний чай — дуже популярний в Іспанії!)."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Ов’єдо, Астурія та культура «infusiones» в Іспанії",
+        "body": "Зелена північ Іспанії, як-от Ов’єдо в Астурії, славиться чистим повітрям і пішохідними маршрутами, але навесні рівень пилку там високий. У будь-якій іспанській кав’ярні ви завжди можете замовити <code>una manzanilla</code> (ромашковий чай — класика для шлунка!) або <code>una tila</code> (липовий чай для зняття стресу)."
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "alérgico / alérgica a",
+      "la intolerancia",
+      "el polen",
+      "los frutos secos",
+      "el marisco",
+      "estornudar",
+      "picar",
+      "cuidarse",
+      "hidratarse",
+      "evitar el estrés",
+      "la dieta equilibrada",
+      "la vacuna"
+    ],
+    "gaps": [
+      {
+        "prompt": "Para tener buena salud, ___ que dormir bien y hacer ejercicio moderado. (безособова форма)",
+        "solution": "hay",
+        "accepted": [
+          "hay"
+        ],
+        "hint": "Безособове правило для всіх будується за формулою <code>___ que + infinitivo</code>.",
+        "explanation": "<code>Hay que + infinitivo</code> виражає загальну пораду чи правило."
+      },
+      {
+        "prompt": "Si trabajas demasiadas horas, ___ evitar el estrés y descansar el domingo. (deber, tú)",
+        "solution": "debes",
+        "accepted": [
+          "debes"
+        ],
+        "hint": "Особиста порада для <code>tú</code> від дієслова <code>deber</code>.",
+        "explanation": "<code>Tú debes + infinitivo</code> — м’яка й природна порада."
+      },
+      {
+        "prompt": "Mi hermana es ___ a la penicilina y también a los frutos secos. (alérgico, ж. р.)",
+        "solution": "alérgica",
+        "accepted": [
+          "alérgica"
+        ],
+        "hint": "Узгодьте прикметник <code>alérgico</code> з іменником жіночого роду <code>mi hermana</code> (не забудьте тильду!).",
+        "explanation": "Жіночий рід однини: <code>es alérgica a</code>."
+      },
+      {
+        "prompt": "En mayo no paro de estornudar y me ___ mucho los ojos por el polen. (picar)",
+        "solution": "pican",
+        "accepted": [
+          "pican"
+        ],
+        "hint": "Дієслово <code>picar</code> працює як <code>doler</code>: <code>los ojos</code> стоять у множині!",
+        "explanation": "Множина (<code>los ojos</code>) → <code>me pican los ojos</code>."
+      },
+      {
+        "prompt": "Con este calor en España, vosotros ___ hidrataros mucho durante el día. (deber, vosotros)",
+        "solution": "debéis",
+        "accepted": [
+          "debéis"
+        ],
+        "hint": "Форма <code>vosotros</code> теперішнього часу від <code>deber</code> (із наголосом на <code>é</code>!).",
+        "explanation": "<code>Vosotros debéis hidrataros</code> — правильна іспанська форма для групи людей."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "У мене алергія на горіхи та морепродукти.",
+        "solution": "Soy alérgico a los frutos secos y al marisco.",
+        "accepted": [
+          "Soy alérgico a los frutos secos y al marisco.",
+          "Soy alérgica a los frutos secos y al marisco.",
+          "Tengo alergia a los frutos secos y al marisco."
+        ],
+        "hint": "<code>Soy alérgico/a a los frutos secos y al marisco</code> (<code>a + el = al</code>!).",
+        "explanation": "Не забувайте про означені артиклі <code>los</code> та злиття <code>al</code> після <code>alérgico/a a</code>."
+      },
+      {
+        "prompt": "Потрібно добре пити воду й дотримуватися збалансованого харчування.",
+        "solution": "Hay que hidratarse bien y seguir una dieta equilibrada.",
+        "accepted": [
+          "Hay que hidratarse bien y seguir una dieta equilibrada.",
+          "Hay que hidratarse bien y llevar una dieta equilibrada.",
+          "Hay que hidratarse bien y tener una dieta equilibrada."
+        ],
+        "hint": "<code>Hay que hidratarse bien</code> + <code>seguir / llevar una dieta equilibrada</code>.",
+        "explanation": "Безособова порада <code>hay que</code> завжди поєднується зі зворотним <code>-se</code>."
+      },
+      {
+        "prompt": "Тобі варто більше дбати про себе й уникати стресу.",
+        "solution": "Debes cuidarte más y evitar el estrés.",
+        "accepted": [
+          "Debes cuidarte más y evitar el estrés.",
+          "Te debes cuidar más y evitar el estrés.",
+          "Tienes que cuidarte más y evitar el estrés."
+        ],
+        "hint": "<code>Debes cuidarte más</code> + <code>evitar el estrés</code>.",
+        "explanation": "Особиста порада з <code>deber</code> і зворотним дієсловом <code>cuidarse</code>."
+      },
+      {
+        "prompt": "У мене непереносимість лактози. У вас є молоко без лактози?",
+        "solution": "Soy intolerante a la lactosa. ¿Tenéis leche sin lactosa?",
+        "accepted": [
+          "Soy intolerante a la lactosa. ¿Tenéis leche sin lactosa?",
+          "Tengo intolerancia a la lactosa. ¿Tenéis leche sin lactosa?",
+          "Soy intolerante a la lactosa. ¿Tienen leche sin lactosa?",
+          "Tengo intolerancia a la lactosa. ¿Tienen leche sin lactosa?"
+        ],
+        "hint": "<code>Soy intolerante a la lactosa</code> + <code>¿Tenéis / Tienen leche sin lactosa?</code>",
+        "explanation": "І <code>ser intolerante a</code>, і <code>tener intolerancia a</code> звучать абсолютно природно."
+      },
+      {
+        "prompt": "Навесні в мене сверблять очі, і я багато чхаю через пилок.",
+        "solution": "En primavera me pican los ojos y estornudo mucho por el polen.",
+        "accepted": [
+          "En primavera me pican los ojos y estornudo mucho por el polen.",
+          "En la primavera me pican los ojos y estornudo mucho por el polen."
+        ],
+        "hint": "<code>Me pican los ojos</code> (множина) + <code>estornudo mucho por el polen</code>.",
+        "explanation": "Закріплює <code>picar</code> у множині та <code>estornudar</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Поради й правила здоров’я",
+      "items": [
+        {
+          "term": "hay que + infinitivo",
+          "meaning": "загальне правило (Hay que hidratarse bien)"
+        },
+        {
+          "term": "deber + infinitivo (debo, debes, debéis…)",
+          "meaning": "особиста порада (Debes evitar el estrés)"
+        },
+        {
+          "term": "tener que + infinitivo",
+          "meaning": "конкретна необхідність (Tengo que revisar la etiqueta)"
+        },
+        {
+          "term": "cuidarse · hidratarse · relajarse · alimentarse bien",
+          "meaning": "дбати про себе · пити воду · розслаблятися · добре харчуватися"
+        }
+      ]
+    },
+    {
+      "title": "Алергії та харчова безпека",
+      "items": [
+        {
+          "term": "soy alérgico/a al polen / a los frutos secos / al marisco",
+          "meaning": "у мене алергія на пилок / горіхи / морепродукти"
+        },
+        {
+          "term": "soy intolerante a la lactosa / al gluten",
+          "meaning": "у мене непереносимість лактози / глютену"
+        },
+        {
+          "term": "¿Lleva gluten / frutos secos?",
+          "meaning": "Чи містить це глютен / горіхи?"
+        },
+        {
+          "term": "me pican los ojos · estornudar · ponerse la vacuna",
+          "meaning": "сверблять очі · чхати · зробити щеплення"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Оберіть граматично правильний варіант речення «У мене алергія на пилок»:",
+      "options": [
+        "Soy alérgico de polen.",
+        "Soy alérgico al polen.",
+        "Estoy alérgico en el polen.",
+        "Tengo alérgico al polen."
+      ],
+      "answer": 1,
+      "why": "Правильна модель — <code>ser alérgico/a a + означений артикль</code>: <code>a + el polen → al polen</code>."
+    },
+    {
+      "prompt": "Яке речення виражає БЕЗОСОБОВЕ загальне правило для всіх?",
+      "options": [
+        "Debes dormir ocho horas.",
+        "Tienes que hidratarte hoy.",
+        "Hay que seguir una dieta equilibrada.",
+        "Debéis evitar el estrés."
+      ],
+      "answer": 2,
+      "why": "<code>Hay que + infinitivo</code> не має конкретного підмета й передає універсальну пораду."
+    },
+    {
+      "prompt": "Заповніть пропуск: «En primavera me ___ mucho los ojos y no paro de estornudar.»",
+      "options": [
+        "pica",
+        "pican",
+        "pico",
+        "picar"
+      ],
+      "answer": 1,
+      "why": "<code>Picar</code> узгоджується з <code>los ojos</code> (множина): <code>me pican los ojos</code>."
+    },
+    {
+      "prompt": "Що зазвичай кажуть в Іспанії, коли людина поруч чхнула?",
+      "options": [
+        "¡Que aproveche!",
+        "¡Jesús! / ¡Salud!",
+        "¡Buen provecho!",
+        "¡Enhorabuena!"
+      ],
+      "answer": 1,
+      "why": "В Іспанії після чихання найчастіше кажуть <code>¡Jesús!</code> або <code>¡Salud!</code> («Будь здоровий(а)!»)."
+    },
+    {
+      "prompt": "Як в Іспанії найприродніше замовити ромашковий чай для заспокоєння шлунка?",
+      "options": [
+        "Un jarabe de manzanilla.",
+        "Una infusión de manzanilla / una manzanilla.",
+        "Una vacuna de manzanilla.",
+        "Un sobre de lactosa."
+      ],
+      "answer": 1,
+      "why": "<code>Una manzanilla</code> (ромашковий настій / <code>infusión</code>) — класичний напій в іспанських кафе."
+    }
+  ],
+  "mission": {
+    "title": "Місія в Ов’єдо: Пам’ятка здорових звичок та алергій",
+    "prompt": "<p>Складіть коротку пам’ятку про свої здорові звички та харчові особливості для життя в Іспанії (6–8 речень):</p><ol><li>Напишіть 1–2 речення про алергії чи непереносимості (реальні або вигадані), використовуючи <code>soy alérgico/a a…</code> або <code>no tengo alergias, pero…</code>.</li><li>Додайте щонайменше <strong>дві загальні поради</strong> з <code>hay que + infinitivo</code>.</li><li>Додайте щонайменше <strong>дві особисті поради</strong> з <code>deber + infinitivo</code> (для <code>yo</code>, <code>tú</code> або <code>vosotros</code>).</li><li>Використайте зворотні дієслова <code>cuidarse, hidratarse, relajarse</code> та вираз <code>evitar el estrés</code>.</li></ol>",
+    "criteria": [
+      "Правильно вжито конструкції ser alérgico/a a + артикль або ser intolerante a + артикль.",
+      "Чітко розрізнено безособове hay que + infinitivo та особисте deber + infinitivo.",
+      "Коректно використано зворотні дієслова турботи про себе (cuidarse, hidratarse, relajarse).",
+      "Текст змістовний, природний і відповідає рівню CEFR A2."
+    ]
+  }
+}

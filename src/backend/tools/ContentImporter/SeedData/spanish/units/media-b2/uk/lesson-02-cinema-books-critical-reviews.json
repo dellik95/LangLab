@@ -1,0 +1,606 @@
+{
+  "place": "San Sebastián, España",
+  "heroImage": "/images/cities/san-sebastian.webp",
+  "estimatedMinutes": 24,
+  "xpReward": 75,
+  "objectives": [
+    "Писати й озвучувати влучні рецензії на фільми, серіали й книжки рівня B2, користуючись точною культурною лексикою (<code>trama, guion, reparto, banda sonora, conmovedor, previsible, desenlace, puesta en escena</code>).",
+    "Упевнено розрізняти <strong>оцінний Subjuntivo</strong> (<code>Me parece brillante que…, Es una lástima que…, Es admirable que…</code>) та <strong>вирази очевидності й факту з Indicativo</strong> (<code>No cabe duda de que…, Es evidente que…, Está claro que…</code>).",
+    "Правильно перемикати спосіб дієслова при запереченні очевидності: <code>Es evidente que funciona</code> (Indicativo) vs. <code>No es evidente que funcione</code> (Subjuntivo).",
+    "Обговорювати іспанське кіно та фестиваль у Сан-Себастьяні (<em>Zinemaldia</em>) із живим критичним смаком і природним <code>vosotros</code>."
+  ],
+  "blocks": [
+    {
+      "kind": "grammar-table",
+      "title": "Оцінний Subjuntivo vs. констатація очевидності (Indicativo)",
+      "notes": [
+        "Щоб звучати як справжній критик іспанською, мало знати прикметники <code>bueno</code> чи <code>malo</code>. На рівні B2 ключову роль відіграє контраст між <strong>суб’єктивною оцінкою</strong> (яка запускає <code>Subjuntivo</code>) та <strong>констатацією очевидності / впевненості</strong> (яка зберігає <code>Indicativo</code>).",
+        "<strong>1. Суб’єктивна оцінка → <code>que + Subjuntivo</code>:</strong> коли ви оцінюєте явище як блискуче, абсурдне, зворушливе чи передбачуване (<code>Me parece brillante que…, Es increíble que…, Es una lástima que…, Resulta sorprendente que…</code>), дієслово в підрядному реченні <mark>завжди стоїть у Subjuntivo</mark>: <code>Me parece brillante que el guion <strong>evite</strong> los clichés</code>.",
+        "<strong>2. Очевидність і безсумнівний факт (ствердження) → <code>que + Indicativo</code>:</strong> вирази <code>No cabe duda de que…</code> («Немає сумніву, що…»), <code>Es evidente que…</code>, <code>Es indudable que…</code>, <code>Está claro que…</code> виражають об’єктивну впевненість, тому вимагають <mark>Indicativo</mark>: <code>No cabe duda de que la banda sonora <strong>eleva</strong> la película</code>.",
+        "<strong>3. Секрет заперечення:</strong> щойно ви заперечуєте очевидність (<code>No está claro que…</code>, <code>No es evidente que…</code>), впевненість зникає — і вмикається <strong><code>Subjuntivo</code></strong>! Проте <code>No cabe duda de que…</code> за змістом означає «100% правда» (подвійне заперечення = впевненість), тому після нього <mark>ЗАВЖДИ Indicativo</mark>!"
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Тип вислову",
+            "Конструкція + спосіб",
+            "Приклад (ES)",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "Захоплення / висока оцінка",
+              "Me parece brillante que + Subj.",
+              "Me parece brillante que el reparto transmita tanta verdad.",
+              "Мені здається блискучим, що акторський склад передає стільки правди."
+            ],
+            [
+              "Критика / розчарування",
+              "Es una lástima que + Subj.",
+              "Es una lástima que el desenlace sea tan previsible.",
+              "Шкода, що розв’язка така передбачувана."
+            ],
+            [
+              "Схвальна оцінка",
+              "Es admirable que + Subj.",
+              "Es admirable que la directora aborde un tema tan delicado.",
+              "Захоплює, що режисерка порушує таку делікатну тему."
+            ],
+            [
+              "Абсолютна впевненість",
+              "No cabe duda de que + Ind.",
+              "No cabe duda de que esta novela engancha desde el inicio.",
+              "Немає сумніву, що цей роман захоплює з самого початку."
+            ],
+            [
+              "Очевидний факт",
+              "Es evidente / Está claro que + Ind.",
+              "Es evidente que la banda sonora marca el ritmo de la trama.",
+              "Очевидно, що саундтрек задає ритм сюжету."
+            ],
+            [
+              "Заперечена очевидність",
+              "No está claro que + Subj.",
+              "No está claro que la segunda temporada mantenga el nivel.",
+              "Неочевидно, чи другий сезон утримає цей рівень."
+            ]
+          ],
+          "readingColumns": [
+            1,
+            2
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me parece brillante que el guion combine humor ácido con un retrato tan conmovedor de la familia.",
+          "Мені здається блискучим, що сценарій поєднує їдкий гумор із таким зворушливим портретом родини.",
+          "",
+          "/me paˈɾeθe βɾiˈʎante ke el ˈɡjoŋ komˈbine uˈmoɾ ˈaθiðo kon un reˈtɾato taŋ kommoβeˈðoɾ ðe la faˈmilja/"
+        ],
+        [
+          "No cabe duda de que el reparto hace un trabajo impecable, aunque la trama resulte algo lenta al principio.",
+          "Немає сумніву, що акторський склад виконує бездоганну роботу, навіть якщо сюжет здається дещо повільним на початку.",
+          "",
+          "/ˈno ˈkaβe ˈðuða ðe ke el reˈpaɾto ˈaθe un tɾaˈβaxo impeˈkaβle ˈauŋke la ˈtɾama reˈsulte ˈalɣo ˈlenta al pɾinˈθipjo/"
+        ],
+        [
+          "Es una pena que una puesta en escena tan cuidada termine con un final tan previsible.",
+          "Шкода, що настільки продумана постановка завершується таким передбачуваним фіналом.",
+          "",
+          "/ˈes ˈuna ˈpena ke ˈuna ˈpwesta en esˈθena taŋ kwiˈðaða teɾˈmine kon uɱ fiˈnal tam pɾeβiˈsiβle/"
+        ],
+        [
+          "Está claro que os gustará la película, pero no es evidente que conquiste al jurado del festival.",
+          "Зрозуміло, що вам сподобається фільм, але неочевидно, що він підкорить журі фестивалю.",
+          "",
+          "/esˈta ˈklaɾo ke oz ɣustaˈɾa la peˈlikula ˈpeɾo ˈno ˈes eβiˈðente ke koŋˈkiste al xuˈɾaðo ðel festiˈβal/"
+        ]
+      ],
+      "callout": {
+        "tone": "warning",
+        "title": "Пастка рівня B2: «No cabe duda de que» = Indicativo!",
+        "body": "Не дайте слову <code>no</code> ввести себе в оману! <code>No cabe duda de que…</code> буквально означає «не вміщується сумнів» = <strong>100% впевненість</strong>, тому після нього ЗАВЖДИ <code>Indicativo</code>: <code>No cabe duda de que <strong>es</strong> una obra maestra</code> (НІКОЛИ <code>sea</code>!)."
+      },
+      "media": {
+        "mediaKind": "image",
+        "url": "/images/lessons/a2-vintage-memories.webp",
+        "caption": "Сан-Себастьян: вечірня атмосфера кінофестивалю та жвавий обмін рецензіями.",
+        "altText": "Ілюстрація до уроку про кіно, книжки, критичні рецензії та оцінний Subjuntivo"
+      }
+    },
+    {
+      "kind": "theory",
+      "title": "Мова кіно й літератури в Іспанії: як уникати пласких оцінок",
+      "notes": [
+        "Замість одноманітних <em>me gustó mucho / fue aburrida</em> носії рівня B2 описують конкретні складові твору: <code>la trama</code> (сюжет), <code>el guion</code> (сценарій — за правилами RAE 2010 року пишеться <strong>без наголосу</strong>!), <code>el reparto</code> (акторський склад), <code>la banda sonora</code> (саундтрек) і <code>el desenlace</code> (розв’язка).",
+        "Особливу виразність дають живі прикметники та дієслова реакції: <mark><code>enganchar</code></mark> («затягувати, чіпляти з першої серії/сторінки»), <mark><code>conmovedor/a</code></mark> («зворушливий»), <mark><code>previsible</code></mark> («передбачуваний»), <mark><code>imprescindible</code></mark> («обов’язковий до перегляду/читання») і <mark><code>sobrevalorado/a</code></mark> («переоцінений»).",
+        "Також пам’ятайте про культурну особливість Іспанії: у кінотеатрах часто вказують абревіатуру <strong><code>VOSE</code></strong> (<em>Versión Original Subtitulada al Español</em>) — версія мовою оригіналу з іспанськими субтитрами, яку так цінують поціновувачі кіно в Сан-Себастьяні, Мадриді й Барселоні."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Фраза критика (ES)",
+            "Що саме вона підкреслює",
+            "Переклад (UK)"
+          ],
+          "rows": [
+            [
+              "La serie te engancha desde el primer capítulo.",
+              "Динамічний початок і напруга",
+              "Серіал захоплює з першої ж серії."
+            ],
+            [
+              "El guion flojea en el tercer acto.",
+              "Ввічлива критика слабшої частини",
+              "Сценарій просідає у третьому акті."
+            ],
+            [
+              "La interpretación del reparto es sobresaliente.",
+              "Висока оцінка акторської гри",
+              "Гра акторського складу — неперевершена."
+            ],
+            [
+              "Es una película en VOSE totalmente imprescindible.",
+              "Наполеглива рекомендація до перегляду",
+              "Це фільм в оригіналі з субтитрами, який обов’язково варто подивитися."
+            ]
+          ],
+          "readingColumns": [
+            0
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "Me sorprendió lo conmovedor que resulta el desenlace sin caer jamás en el melodrama fácil.",
+          "Мене здивувало, наскільки зворушливою вийшла розв’язка, жодного разу не скотившись у дешеву мелодраму.",
+          "",
+          "/me soɾpɾenˈdjo lo kommoβeˈðoɾ ke reˈsulta el ðesenˈlaθe siŋ kaˈeɾ xaˈmas en el meloˈðɾama ˈfaθil/"
+        ],
+        [
+          "Aunque la novela está un poco sobrevalorada en redes, su estilo narrativo me enganchó por completo.",
+          "Хоча роман трохи переоцінений у соцмережах, його оповідний стиль повністю мене захопив.",
+          "",
+          "/ˈauŋke la noˈβela esˈta um ˈpoko soβɾeβaloˈɾaða en ˈreðes su esˈtilo naraˈtiβo me eŋɡanˈtʃo poɾ komˈpleto/"
+        ],
+        [
+          "Os aconsejo verla en VOSE: la voz original de los protagonistas aporta muchísimos matices.",
+          "Раджу вам подивитися її в оригіналі з субтитрами: оригінальні голоси головних героїв додають безліч нюансів.",
+          "",
+          "/os akoŋˈsexo ˈβeɾla em ˈbose la ˈβoθ oɾixiˈnal ðe los pɾotaɣoˈnistas aˈpoɾta muˈtʃisimos maˈtiθes/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Правопис RAE: «guion» без тильди!",
+        "body": "Можливо, ви бачили старе написання <em>guión</em>, але за чинною орфографією RAE слово <code>guion</code> — односкладове, тому пишеться <strong>без графічного наголосу</strong>."
+      }
+    },
+    {
+      "kind": "vocabulary",
+      "title": "Словник уроку: 14 слів для кіно-, серіальної та літературної критики",
+      "notes": [
+        "14 влучних слів рівня B2 для обговорення кіно, книжок і серіалів без шаблонних фраз.",
+        "Звертайте увагу на вимову <code>/θ/</code> у <code>desenlace, puesta en escena</code> та <code>/x/</code> у <code>personaje, flojea</code>."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Частина мови",
+            "Вимова (IPA es-ES)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "la trama",
+              "сюжет, сюжетна лінія",
+              "ім. ж. р.",
+              "/la ˈtɾama/",
+              "La trama da un giro inesperado a mitad de la película."
+            ],
+            [
+              "el guion",
+              "сценарій",
+              "ім. ч. р.",
+              "/el ˈɡjon/",
+              "Ganó el premio al mejor guion original en San Sebastián."
+            ],
+            [
+              "el reparto",
+              "акторський склад",
+              "ім. ч. р.",
+              "/el reˈpaɾto/",
+              "El reparto mezcla actores consagrados con nuevos talentos."
+            ],
+            [
+              "la banda sonora",
+              "саундтрек, музичний супровід",
+              "ім. ж. р.",
+              "/la ˈbanda soˈnoɾa/",
+              "La banda sonora crea una tensión inolvidable."
+            ],
+            [
+              "conmovedor / conmovedora",
+              "зворушливий / зворушлива",
+              "прикм.",
+              "/kommoβeˈðoɾ/",
+              "Es un retrato conmovedor sobre la memoria y el perdón."
+            ],
+            [
+              "previsible",
+              "передбачуваний",
+              "прикм.",
+              "/pɾeβiˈsiβle/",
+              "Me dio rabia que el final resultara tan previsible."
+            ],
+            [
+              "el desenlace",
+              "розв’язка, фінал",
+              "ім. ч. р.",
+              "/el ðesenˈlaθe/",
+              "Prefiero no desvelar nada del desenlace."
+            ],
+            [
+              "la puesta en escena",
+              "постановка, сценічне/візуальне рішення",
+              "ім. ж. р.",
+              "/la ˈpwesta en esˈθena/",
+              "La puesta en escena destaca por su luz natural."
+            ],
+            [
+              "enganchar",
+              "захоплювати, затягувати (про фільм/книжку)",
+              "дієсл. (-ar)",
+              "/eŋɡanˈtʃaɾ/",
+              "Esta novela negra me enganchó en menos de veinte páginas."
+            ],
+            [
+              "imprescindible",
+              "обов’язковий до перегляду/прочитання, незамінний",
+              "прикм.",
+              "/impɾesθinˈdiβle/",
+              "Es una serie imprescindible para entender la época."
+            ],
+            [
+              "sobrevalorado / sobrevalorada",
+              "переоцінений / переоцінена",
+              "прикм.",
+              "/soβɾeβaloˈɾaðo/",
+              "Reconozco que ese éxito de taquilla me parece sobrevalorado."
+            ],
+            [
+              "la reseña",
+              "рецензія, відгук критика",
+              "ім. ж. р.",
+              "/la reˈseɲa/",
+              "Leí una reseña muy equilibrada antes de ir al cine."
+            ],
+            [
+              "el personaje",
+              "персонаж, герой твору",
+              "ім. ч. р.",
+              "/el peɾsoˈnaxe/",
+              "Cada personaje evoluciona de forma muy creíble."
+            ],
+            [
+              "la obra maestra",
+              "шедевр",
+              "ім. ж. р.",
+              "/la ˈoβɾa maˈestɾa/",
+              "No cabe duda de que es una auténtica obra maestra."
+            ]
+          ],
+          "readingColumns": [
+            0,
+            4
+          ]
+        }
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Корисна пара: «la reseña» vs. «la crítica»",
+        "body": "В іспанській <code>la reseña</code> — це оглядовий відгук (часто читацький або журнальний), тоді як <code>la crítica</code> вживається і для професійної рецензії (<code>una crítica de cine</code>), і для критичного зауваження."
+      }
+    },
+    {
+      "kind": "dialogue",
+      "title": "Діалог: Після показу на кінофестивалі в Сан-Себастьяні (Zinemaldia)",
+      "notes": [
+        "Андер, Софія та Хаві щойно вийшли з кінотеатру на набережній Ла-Конча в Сан-Себастьяні й діляться враженнями від конкурсного фільму. Стежте за чергуванням оцінного <strong>Subjuntivo</strong> та впевненого <strong>Indicativo</strong>!"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Sofía",
+          "target": "¿Qué os ha parecido? A mí me parece brillante que la directora arriesgue tanto con la puesta en escena y no nos dé todo masticado.",
+          "translation": "Ну як вам? Мені здається блискучим, що режисерка так ризикує з постановкою й не розжовує нам кожну деталь.",
+          "note": "<code>Me parece brillante que… arriesgue… y no nos dé</code> (оцінний Subjuntivo)."
+        },
+        {
+          "speaker": "Ander",
+          "target": "Coincido contigo en eso. No cabe duda de que el reparto hace una interpretación magistral y de que la banda sonora envuelve toda la sala.",
+          "translation": "Погоджуюся з тобою в цьому. Немає сумніву, що акторський склад грає майстерно, а саундтрек огортає всю залу.",
+          "note": "<code>No cabe duda de que… hace… envuelve</code> (100% впевненість → Indicativo!)."
+        },
+        {
+          "speaker": "Javi",
+          "target": "Pues voy a ser la nota discordante: es evidente que la fotografía es preciosa, pero es una lástima que la trama se vuelva un poco previsible hacia el final.",
+          "translation": "Ну тоді я буду голосом опозиції: очевидно, що операторська робота прекрасна, але шкода, що ближче до фіналу сюжет стає трохи передбачуваним.",
+          "note": "Контраст в одному реченні: <code>es evidente que es</code> (Ind.) vs. <code>es una lástima que se vuelva</code> (Subj.)!"
+        },
+        {
+          "speaker": "Sofía",
+          "target": "¿De verdad te pareció previsible el desenlace? ¡A mí me resultó profundamente conmovedor! Casi salgo llorando del cine.",
+          "translation": "Тобі справді розв’язка здалася передбачуваною? Як на мене, вона була неймовірно зворушливою! Я ледь не вийшла з кіно в сльозах.",
+          "note": "<code>desenlace, conmovedor</code>."
+        },
+        {
+          "speaker": "Javi",
+          "target": "Conmovedor sí, no te lo niego. Lo que pasa es que había leído antes la novela en la que se basa y el guion recorta dos personajes clave.",
+          "translation": "Зворушливою — так, не заперечую. Просто я раніше читав роман, на якому вона заснована, і сценарій вирізає двох ключових персонажів.",
+          "note": "<code>guion, personajes</code>."
+        },
+        {
+          "speaker": "Ander",
+          "target": "Claro, cuando conoces el libro siempre comparas. Aun así, no está claro que una adaptación deba copiar cada capítulo al pie de la letra.",
+          "translation": "Звісно, коли знаєш книжку, завжди порівнюєш. І все ж неочевидно, що екранізація має копіювати кожен розділ слово в слово.",
+          "note": "<code>No está claro que… deba</code> (заперечена очевидність → Subjuntivo!)."
+        },
+        {
+          "speaker": "Sofía",
+          "target": "Exacto. De hecho, me parece admirable que consiga enganchar en menos de dos horas a quienes nunca leímos el libro.",
+          "translation": "Саме так. Насправді мене захоплює, що фільму вдається за менш ніж дві години повністю втягнути тих, хто ніколи не читав книжку.",
+          "note": "<code>Me parece admirable que consiga enganchar…</code> (Subjuntivo)."
+        },
+        {
+          "speaker": "Javi",
+          "target": "Vale, reconozco que no es una película sobrevalorada. Vamos a tomar unos pintxos y escribimos nuestra reseña antes de que se nos olviden los detalles.",
+          "translation": "Добре, визнаю, що це не переоцінений фільм. Ходімо візьмемо пінчос і напишемо нашу рецензію, поки не забули деталі.",
+          "note": "<code>sobrevalorada, reseña</code> + баскський колорит <code>pintxos</code>."
+        }
+      ],
+      "callout": {
+        "tone": "culture",
+        "title": "Сан-Себастьян і «Zinemaldia»: кіносерце півночі Іспанії",
+        "body": "Щовересня <strong>Festival Internacional de Cine de San Sebastián</strong> (баскською — <em>Zinemaldia</em>) перетворює елегантну Доностію на столицю європейського та латиноамериканського кіно, де головна нагорода — «Золота мушля» (<code>la Concha de Oro</code>). Після вечірнього показу в <code>VOSE</code> найкраща традиція — обговорити фільм за <code>pintxos</code> у Старому місті (<em>Parte Vieja</em>)!"
+      }
+    }
+  ],
+  "practice": {
+    "words": [
+      "la trama",
+      "el guion",
+      "el reparto",
+      "la banda sonora",
+      "conmovedor",
+      "previsible",
+      "el desenlace",
+      "la puesta en escena",
+      "enganchar",
+      "imprescindible",
+      "sobrevalorado",
+      "la reseña"
+    ],
+    "gaps": [
+      {
+        "prompt": "Me parece brillante que el guion ___ el humor con la crítica social. (combinar)",
+        "solution": "combine",
+        "accepted": [
+          "combine"
+        ],
+        "hint": "Суб’єктивна оцінка <code>Me parece brillante que…</code> вимагає <code>Presente de Subjuntivo</code>.",
+        "explanation": "<code>Combinar (-ar) → combine</code> у <code>Presente de Subjuntivo</code> після оцінного виразу."
+      },
+      {
+        "prompt": "No cabe duda de que la banda sonora ___ un papel esencial en esta película. (tener)",
+        "solution": "tiene",
+        "accepted": [
+          "tiene"
+        ],
+        "hint": "Увага: <code>No cabe duda de que…</code> = 100% впевненість → <code>Indicativo</code>!",
+        "explanation": "Після <code>No cabe duda de que</code> завжди ставиться <code>Indicativo</code>: <code>tiene</code>."
+      },
+      {
+        "prompt": "Es una lástima que el desenlace ___ tan previsible después de una trama tan original. (resultar)",
+        "solution": "resulte",
+        "accepted": [
+          "resulte"
+        ],
+        "hint": "Оцінка жалю <code>Es una lástima que…</code> завжди запускає <code>Subjuntivo</code>.",
+        "explanation": "<code>Resultar → resulte</code> у <code>Presente de Subjuntivo</code>."
+      },
+      {
+        "prompt": "No está claro que la segunda temporada ___ el nivel de la primera. (mantener)",
+        "solution": "mantenga",
+        "accepted": [
+          "mantenga"
+        ],
+        "hint": "Заперечена очевидність (<code>No está claro que…</code>) перемикає дієслово в <code>Subjuntivo</code>! <code>Mantengo → …</code>",
+        "explanation": "Коли очевидність заперечується, вмикається <code>Subjuntivo</code>: <code>mantener → mantenga</code>."
+      },
+      {
+        "prompt": "Es evidente que vosotros ___ mucho del cine español contemporáneo. (saber, vosotros)",
+        "solution": "sabéis",
+        "accepted": [
+          "sabéis"
+        ],
+        "hint": "Стверджувальна очевидність (<code>Es evidente que…</code>) → <code>Indicativo</code> для <code>vosotros</code>.",
+        "explanation": "У ствердженні <code>Es evidente que</code> вимагає <code>Indicativo</code>: <code>sabéis</code>."
+      },
+      {
+        "prompt": "Es admirable que los actores jóvenes ___ tanta emoción en cada escena. (transmitir)",
+        "solution": "transmitan",
+        "accepted": [
+          "transmitan"
+        ],
+        "hint": "Оцінка захоплення (<code>Es admirable que…</code>) → <code>Subjuntivo</code> (-ir → -an).",
+        "explanation": "<code>Transmitir → transmitan</code> у <code>Presente de Subjuntivo</code>."
+      }
+    ],
+    "translations": [
+      {
+        "prompt": "Мені здається блискучим, що сценарій уникає передбачуваної розв’язки.",
+        "solution": "Me parece brillante que el guion evite un desenlace previsible.",
+        "accepted": [
+          "Me parece brillante que el guion evite un desenlace previsible.",
+          "Me parece brillante que el guion evite el desenlace previsible."
+        ],
+        "hint": "<code>Me parece brillante que…</code> + <code>Subjuntivo (evite)</code> + <code>desenlace previsible</code>.",
+        "explanation": "Оцінний тригер запускає <code>Subjuntivo</code>: <code>evitar → evite</code>."
+      },
+      {
+        "prompt": "Немає сумніву, що акторський склад і саундтрек — виняткові.",
+        "solution": "No cabe duda de que el reparto y la banda sonora son excepcionales.",
+        "accepted": [
+          "No cabe duda de que el reparto y la banda sonora son excepcionales.",
+          "No cabe duda de que el reparto y la banda sonora son sobresalientes."
+        ],
+        "hint": "<code>No cabe duda de que…</code> + <code>Indicativo (son)</code>!",
+        "explanation": "<code>No cabe duda de que</code> виражає абсолютну впевненість і вимагає <code>Indicativo</code>."
+      },
+      {
+        "prompt": "Шкода, що цей зворушливий фільм іде в кінотеатрах так мало тижнів.",
+        "solution": "Es una lástima que esta película conmovedora esté en los cines tan pocas semanas.",
+        "accepted": [
+          "Es una lástima que esta película conmovedora esté en los cines tan pocas semanas.",
+          "Es una pena que esta película conmovedora esté en cines tan pocas semanas."
+        ],
+        "hint": "<code>Es una lástima que…</code> + <code>esté</code> (Subjuntivo) + <code>conmovedora</code>.",
+        "explanation": "Емоційна оцінка вимагає <code>Subjuntivo</code> від <code>estar</code> → <code>esté</code>."
+      },
+      {
+        "prompt": "Неочевидно, що ця книга справді варта такого галасу; мені вона здається переоціненою.",
+        "solution": "No está claro que este libro merezca tanto ruido; me parece sobrevalorado.",
+        "accepted": [
+          "No está claro que este libro merezca tanto ruido; me parece sobrevalorado.",
+          "No es evidente que este libro merezca tanto ruido; me parece sobrevalorado.",
+          "No está claro que ese libro merezca tanto revuelo; me parece sobrevalorado."
+        ],
+        "hint": "<code>No está claro que… merezca</code> (Subjuntivo) + <code>sobrevalorado</code>.",
+        "explanation": "Заперечена очевидність активує <code>Subjuntivo</code>: <code>merecer → merezca</code>."
+      },
+      {
+        "prompt": "Очевидно, що сюжет захоплює (engancha) з першого розділу.",
+        "solution": "Es evidente que la trama engancha desde el primer capítulo.",
+        "accepted": [
+          "Es evidente que la trama engancha desde el primer capítulo.",
+          "Está claro que la trama engancha desde el primer capítulo."
+        ],
+        "hint": "<code>Es evidente que…</code> + <code>Indicativo (engancha)</code>.",
+        "explanation": "Ствердження очевидності зберігає <code>Indicativo</code>."
+      }
+    ]
+  },
+  "reviewLists": [
+    {
+      "title": "Оцінка (Subjuntivo) vs. Очевидність (Indicativo)",
+      "items": [
+        {
+          "term": "Me parece brillante / absurdo que + Subj.",
+          "meaning": "суб’єктивна оцінка: Me parece brillante que arriesgue."
+        },
+        {
+          "term": "Es una lástima / admirable que + Subj.",
+          "meaning": "жаль або захоплення: Es una lástima que sea previsible."
+        },
+        {
+          "term": "No cabe duda de que + Indicativo",
+          "meaning": "100% впевненість (ЗАВЖДИ Indicativo!): No cabe duda de que funciona."
+        },
+        {
+          "term": "Es evidente que + Ind. vs. No es evidente que + Subj.",
+          "meaning": "заперечення очевидності перемикає на Subjuntivo"
+        }
+      ]
+    },
+    {
+      "title": "Лексика рецензій на кіно й книжки",
+      "items": [
+        {
+          "term": "la trama · el guion · el desenlace",
+          "meaning": "сюжет · сценарій (без тильди!) · розв’язка"
+        },
+        {
+          "term": "el reparto · la banda sonora · la puesta en escena",
+          "meaning": "акторський склад · саундтрек · постановка"
+        },
+        {
+          "term": "conmovedor/a · previsible · imprescindible · sobrevalorado/a",
+          "meaning": "зворушливий · передбачуваний · обов’язковий · переоцінений"
+        },
+        {
+          "term": "enganchar · la reseña · VOSE",
+          "meaning": "захоплювати · рецензія · оригінал з іспанськими субтитрами"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "Заповніть пропуск: «No cabe duda de que esta película ___ una de las mejores del festival.» (ser)",
+      "options": [
+        "sea",
+        "es",
+        "fuera",
+        "ser"
+      ],
+      "answer": 1,
+      "why": "<code>No cabe duda de que…</code> означає абсолютну впевненість і ЗАВЖДИ вживається з <code>Indicativo</code>: <code>es</code>."
+    },
+    {
+      "prompt": "Заповніть пропуск: «Me parece brillante que el reparto ___ tanta naturalidad en los diálogos.» (lograr)",
+      "options": [
+        "logra",
+        "logre",
+        "logrará",
+        "logró"
+      ],
+      "answer": 1,
+      "why": "Суб’єктивна оцінка <code>Me parece brillante que…</code> запускає <code>Presente de Subjuntivo</code>: <code>lograr → logre</code>."
+    },
+    {
+      "prompt": "Оберіть граматично правильне речення із запереченням очевидності:",
+      "options": [
+        "No es evidente que el guion funciona en el tercer acto.",
+        "No es evidente que el guion funcione en el tercer acto.",
+        "No es evidente que el guion funcionará en el tercer acto.",
+        "No es evidente que el guion funcionar en el tercer acto."
+      ],
+      "answer": 1,
+      "why": "У заперечній формі вирази очевидності (<code>No es evidente que…</code>) вимагають <code>Subjuntivo</code>: <code>funcione</code>."
+    },
+    {
+      "prompt": "Що означає іспанська фраза «La serie me enganchó desde el primer episodio»?",
+      "options": [
+        "Серіал мені здався нудним із першої серії.",
+        "Серіал захопив мене з першої ж серії.",
+        "Я кинув(ла) дивитися серіал на першій серії.",
+        "У серіалу передбачувана розв’язка."
+      ],
+      "answer": 1,
+      "why": "<code>Enganchar</code> у культурному контексті означає «затягнути, не відпускати, захопити»."
+    },
+    {
+      "prompt": "Яке слово означає «акторський склад» фільму чи серіалу?",
+      "options": [
+        "el desenlace",
+        "el guion",
+        "el reparto",
+        "la reseña"
+      ],
+      "answer": 2,
+      "why": "<code>El reparto</code> — акторський склад (тоді як <code>el desenlace</code> — розв’язка, <code>el guion</code> — сценарій)."
+    }
+  ],
+  "mission": {
+    "title": "Місія в Сан-Себастьяні: критична рецензія на фільм, серіал або книгу",
+    "prompt": "<p>Напишіть виразну рецензію рівня B2 (9–11 речень) для кіноблогу про фільм, серіал або книгу, що нещодавно справили на вас сильне (або суперечливе) враження:</p><ol><li>Коротко опишіть сюжет (<code>trama</code>), не розкриваючи спойлерів про <code>desenlace</code>.</li><li>Використайте щонайменше <strong>три оцінні конструкції із Subjuntivo</strong> (<code>Me parece brillante que…</code>, <code>Es una lástima que…</code>, <code>No está claro que…</code>) та <strong>дві конструкції очевидності з Indicativo</strong> (<code>No cabe duda de que…</code>, <code>Es evidente que…</code>).</li><li>Органічно додайте щонайменше шість слів уроку: <code>guion, reparto, banda sonora, conmovedor, previsible, puesta en escena, enganchar, sobrevalorado, imprescindible</code>.</li></ol>",
+    "criteria": [
+      "Безпомилково розмежовано оцінний Subjuntivo та вирази впевненості з Indicativo (включно з No cabe duda de que + Ind.).",
+      "Використано щонайменше шість точних термінів кіно- чи літературної критики.",
+      "Рецензія звучить збалансовано, аргументовано й уникає банальних кліше."
+    ]
+  }
+}
