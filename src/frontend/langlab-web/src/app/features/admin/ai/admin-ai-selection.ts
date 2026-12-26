@@ -1,8 +1,9 @@
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { computed, inject, Injectable } from '@angular/core';
+import { of } from 'rxjs';
 import { UiSelectOption, UiTabItem } from '../../../shared/ui';
-import { AdminAiApiService } from './admin-ai-api.service';
+import { AdminAiApiService, type AdminAiRuntimeDto } from './admin-ai-api.service';
 import { ActivatedRoute, Router } from '@angular/router';
 
 @Injectable()
@@ -40,8 +41,16 @@ export class AdminAiSelection {
     params: () => (this.requiresAgents() ? true : undefined),
     stream: () => this.api.listAgents(),
   });
+  readonly runtimeResource = rxResource<AdminAiRuntimeDto | null, boolean | undefined>({
+    params: () => (this.agentTab() ? true : undefined),
+    stream: () =>
+      typeof this.api.getRuntimeConfig === 'function' ? this.api.getRuntimeConfig() : of(null),
+  });
   readonly agents = computed(() =>
     this.agentsResource.hasValue() ? this.agentsResource.value() : [],
+  );
+  readonly runtime = computed(() =>
+    this.runtimeResource.hasValue() ? this.runtimeResource.value() : null,
   );
   readonly selectedAgentKey = computed(
     () =>
@@ -58,16 +67,22 @@ export class AdminAiSelection {
     return row?.agentKey === this.selectedAgentKey() ? row : null;
   });
 
+  readonly selectedTraceId = computed(() => this.params().get('trace')?.trim() ?? '');
+
   selectAgent(agent: string) {
     if (agent !== this.selectedAgentKey()) this.open(this.activeTab(), agent);
   }
 
-  open(tab: string, agent = this.params().get('agent')) {
+  open(tab: string, agent = this.params().get('agent'), trace?: string | null) {
     if (this.tabs().some((item) => item.id === tab)) {
+      const queryParams: Record<string, string | null | undefined> = { tab, agent };
+      if (trace !== undefined) {
+        queryParams['trace'] = trace || null;
+      }
       void this.router.navigate([], {
         relativeTo: this.route,
         queryParamsHandling: 'merge',
-        queryParams: { tab, agent },
+        queryParams,
       });
     }
   }
@@ -75,6 +90,7 @@ export class AdminAiSelection {
   reload() {
     this.agentsResource.reload();
     this.agentDetailResource.reload();
+    this.runtimeResource.reload();
   }
 
   readonly agentSelectOptions = computed<readonly UiSelectOption[]>(() =>

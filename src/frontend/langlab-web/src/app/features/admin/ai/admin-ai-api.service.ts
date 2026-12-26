@@ -77,6 +77,43 @@ export interface AdminAgentEvalRunDto {
   readonly executedAtUtc: string;
 }
 
+export interface AdminAiProviderStatusDto {
+  readonly name: string;
+  readonly isActive: boolean;
+  readonly isConfigured: boolean;
+  readonly isLocal: boolean;
+  readonly defaultModel: string;
+  readonly region: string | null;
+  readonly endpointConfigured: boolean;
+  readonly reachable: boolean | null;
+}
+
+export interface AdminAiModelOptionDto {
+  readonly provider: string;
+  readonly model: string;
+  readonly label: string;
+  readonly inputPricePer1kTokensUsd: number;
+  readonly outputPricePer1kTokensUsd: number;
+  readonly isInstalledLocally: boolean;
+  readonly isConfiguredDefault: boolean;
+  readonly isRecommended: boolean;
+}
+
+export interface AdminAiRuntimeDto {
+  readonly activeProvider: string;
+  readonly defaultModel: string;
+  readonly region: string;
+  readonly enforceEuResidency: boolean;
+  readonly allowRequestModelOverride: boolean;
+  readonly isLocalInference: boolean;
+  readonly timeoutSeconds: number;
+  readonly defaultMonthlySpendCapUsd: number;
+  readonly embeddingProvider: string;
+  readonly embeddingModel: string;
+  readonly providers: readonly AdminAiProviderStatusDto[];
+  readonly models: readonly AdminAiModelOptionDto[];
+}
+
 export interface AdminAgentDetailDto {
   readonly effectiveProvider: string;
   readonly effectiveModel: string;
@@ -114,6 +151,7 @@ export interface PlaygroundRunRequest {
   readonly systemPromptTemplate: string | null;
   readonly languageOverridesJson: string | null;
   readonly model: string | null;
+  readonly provider?: string | null;
   readonly temperature: number | null;
   readonly maxOutputTokens: number | null;
   readonly targetLanguage: string;
@@ -366,6 +404,10 @@ export class AdminAiApiService {
 
   listAgents(): Observable<readonly AdminAiAgentSummaryDto[]> {
     return this.http.get<readonly AdminAiAgentSummaryDto[]>('/api/admin/ai/agents');
+  }
+
+  getRuntimeConfig(): Observable<AdminAiRuntimeDto> {
+    return this.http.get<AdminAiRuntimeDto>('/api/admin/ai/runtime');
   }
 
   getAgentDetail(agentKey: string): Observable<AdminAgentDetailDto> {

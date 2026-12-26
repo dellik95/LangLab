@@ -11,6 +11,7 @@ import {
   UiButton,
   UiCard,
   UiIcon,
+  UiInput,
   UiSelect,
   UiSelectOption,
 } from '../../../shared/ui';
@@ -23,6 +24,7 @@ import { adminList, AdminPager } from '../admin-list';
   imports: [
     UiAlert,
     UiSelect,
+    UiInput,
     UiCard,
     UiIcon,
     UiBadge,
@@ -36,12 +38,15 @@ import { adminList, AdminPager } from '../admin-list';
 export class AiReports {
   private readonly api = inject(AdminAiApiService);
   private readonly i18n = inject(I18nStore);
+  protected readonly selection = inject(AdminAiSelection);
   protected readonly formatLocale = this.i18n.intlLocale;
-  protected readonly agentFilterOptions = inject(AdminAiSelection).agentFilterOptions;
+  protected readonly agentFilterOptions = this.selection.agentFilterOptions;
   protected readonly reportsStatusFilter = signal<string>('all');
   protected readonly reportsAgentFilter = signal<string>('all');
   protected readonly feedbackMessage = signal<string | null>(null);
   protected readonly feedbackTone = signal<'success' | 'error' | 'info'>('info');
+  private readonly notes = signal(new Map<string, string>());
+
   protected readonly reportStatusFilterOptions = computed<readonly UiSelectOption[]>(() => [
     { value: 'all', label: this.i18n.translate('controls.allStatus') },
     { value: 'Open', label: 'Open' },
@@ -66,15 +71,35 @@ export class AiReports {
     (params) => this.api.querySafetyReports(params),
   );
 
+  protected noteValue(rep: AdminAiSafetyReportDto): string {
+    return this.notes().get(rep.id) ?? rep.resolutionNote ?? '';
+  }
+
+  protected setNoteValue(id: string, value: string): void {
+    this.notes.update((map) => new Map(map).set(id, value));
+  }
+
+  protected openTraceInLogs(rep: AdminAiSafetyReportDto): void {
+    this.selection.open('logs', rep.agentKey, rep.traceId);
+  }
+
   reload() {
     this.reports.reload();
   }
 
   protected async setReportStatus(rep: AdminAiSafetyReportDto, status: string) {
-    if (rep.status === status || !this.pending.start(rep.id)) return;
+    if (!this.pending.start(rep.id)) return;
     this.feedbackMessage.set(null);
+    const note = this.noteValue(rep).trim() || null;
     try {
-      await firstValueFrom(this.api.updateSafetyReportStatus(rep.id, status, null));
+      await firstValueFrom(this.api.updateSafetyReportStatus(rep.id, status, note));
+      this.notes.update((map) => {
+        const next = new Map(map);
+        next.delete(rep.id);
+        return next;
+      });
+      this.feedbackTone.set('success');
+      this.feedbackMessage.set(`${rep.traceId} · ${status}`);
       this.reload();
     } catch (error) {
       this.feedbackTone.set('error');

@@ -44,6 +44,12 @@ public static class DependencyInjection
         var ai = configuration.GetSection(AiGatewayOptions.SectionName);
         services.AddOptionsWithValidateOnStart<AiGatewayOptions, ValidateAiGatewayOptions>().Bind(ai);
         services.AddSingleton<IAiGatewayOptions>(sp => sp.GetRequiredService<IOptions<AiGatewayOptions>>().Value);
+        services.AddHttpClient<IAiRuntimeCatalog, AiRuntimeCatalog>(client => client.Timeout = TimeSpan.FromSeconds(2))
+            .RemoveAllLoggers().ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
+            {
+                AllowAutoRedirect = false,
+                UseProxy = false
+            });
 
         var connectionString = LangLabDbContextExtensions.ResolveConnectionString(configuration);
         services.AddDbContext<AiDbContext>((sp, options) =>
@@ -85,6 +91,7 @@ public static class DependencyInjection
 
         services.AddScoped<IDataRetentionHandler, AiDataRetentionHandler>();
         services.AddSingleton<ILangLabAiToolRegistry, LangLabAiToolRegistry>();
+        services.AddSingleton<IAiPlaygroundSimulator, MockPlaygroundSimulator>();
 
         var provider = ai[nameof(AiGatewayOptions.Provider)] ?? AiGatewayOptions.MockProvider;
         var mock = provider.Equals(AiGatewayOptions.MockProvider, StringComparison.OrdinalIgnoreCase);

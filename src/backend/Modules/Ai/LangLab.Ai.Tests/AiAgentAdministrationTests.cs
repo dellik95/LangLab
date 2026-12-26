@@ -234,4 +234,120 @@ public sealed class AiAgentAdministrationTests
         Assert.Equal("Resolved", updatedReport.Status);
         Assert.Equal("Adjusted Spanish ser/estar rule.", updatedReport.ResolutionNote);
     }
+
+    [Fact]
+    public async Task GetRuntimeConfig_CombinesCatalogDiscoveredOllamaAndPersistedAgentModels()
+    {
+        await using var db = CreateDb();
+        await AiAgentSeeder.SeedAsync(db);
+
+        var options = Microsoft.Extensions.Options.Options.Create(new AiGatewayOptions
+        {
+            Provider = "Ollama",
+            EmbeddingProvider = "None",
+            AllowRequestModelOverride = true,
+            Timeout = 180,
+            Ollama = new AiProviderOptions
+            {
+                Endpoint = "http://localhost:11434/v1",
+                Model = "langlab-chat"
+            },
+            OpenAI = new AiProviderOptions
+            {
+                Endpoint = "https://api.openai.com/v1",
+                Model = "gpt-4.1-mini",
+                ApiKey = "sk-test-never-exposed"
+            }
+        });
+
+        using var http = new HttpClient(new StubOllamaTagsHandler("""
+            {"models":[{"name":"langlab-chat"},{"name":"custom-finetune:latest"}]}
+            """));
+        var catalog = new AiRuntimeCatalog(options, http);
+        var handler = new GetRuntimeConfigQueryHandler(catalog, new AdminAiRepository(db));
+
+        var runtime = await handler.HandleAsync();
+
+        Assert.Equal("Ollama", runtime.ActiveProvider);
+        Assert.Equal("langlab-chat", runtime.DefaultModel);
+        Assert.True(runtime.AllowRequestModelOverride);
+        Assert.True(runtime.IsLocalInference);
+        Assert.Contains(runtime.Providers, p => p.Name == "Ollama" && p.IsActive && p.Reachable == true);
+        Assert.Contains(runtime.Providers, p => p.Name == "OpenAI" && p.IsConfigured);
+        Assert.Contains(runtime.Models, m => m.Provider == "Ollama" && m.Model == "langlab-chat" && m.IsConfiguredDefault && m.IsInstalledLocally);
+        Assert.Contains(runtime.Models, m => m.Provider == "Ollama" && m.Model == "custom-finetune:latest" && m.IsInstalledLocally);
+        Assert.Contains(runtime.Models, m => m.Provider == "OpenAI" && m.Model == "gpt-4.1-mini" && m.IsConfiguredDefault);
+        Assert.True(AiRuntimeCatalog.TryBuildOllamaTagsUri("http://localhost:11434/v1", out var tagsUri));
+        Assert.Equal("http://localhost:11434/api/tags", tagsUri.ToString());
+    }
+
+    [Fact]
+    public async Task Playground_ReturnsServiceUnavailableWhenProviderFails_AndAllowsMockSimulation()
+    {
+        await using var db = CreateDb();
+        await AiAgentSeeder.SeedAsync(db);
+
+        var repo = new AdminAiRepository(db);
+        var failingProvider = new MockLlmProvider { FaultMode = MockLlmFaultMode.Timeout };
+        var handler = new RunPlaygroundCommandHandler(
+            repo,
+            failingProvider,
+            new RuleBasedAiContentModerator(),
+            new PromptTemplateRenderer(),
+            new AiGatewayOptions { Provider = "Ollama", Ollama = new() { Model = "qwen2.5:3b" } },
+            new MockPlaygroundSimulator());
+
+        var failedOutcome = await handler.HandleAsync(
+            new PlaygroundRunRequest(
+                AgentKey: AiAgentKeys.Translator,
+                VersionId: null,
+                SystemPromptTemplate: null,
+                LanguageOverridesJson: null,
+                Model: "qwen2.5:3b",
+                Temperature: 0.2f,
+                MaxOutputTokens: 300,
+                TargetLanguage: "es",
+                TargetVariant: "es-ES",
+                InstructionLocale: "en",
+                LevelCode: "A1",
+                SampleInput: "Hello",
+                Provider: "Ollama"),
+            Guid.NewGuid());
+
+        var failure = Assert.IsType<DomainFailure>(failedOutcome.Value);
+        var unexpected = Assert.IsType<UnexpectedFailure>(failure.Value);
+        Assert.Equal(UpstreamErrorKind.GatewayTimeout, unexpected.Kind);
+
+        var mockOutcome = await handler.HandleAsync(
+            new PlaygroundRunRequest(
+                AgentKey: AiAgentKeys.Translator,
+                VersionId: null,
+                SystemPromptTemplate: null,
+                LanguageOverridesJson: null,
+                Model: "Mock",
+                Temperature: 0.2f,
+                MaxOutputTokens: 300,
+                TargetLanguage: "es",
+                TargetVariant: "es-ES",
+                InstructionLocale: "uk",
+                LevelCode: "A1",
+                SampleInput: "Привіт, як справи?",
+                Provider: "Mock"),
+            Guid.NewGuid());
+
+        var mockResult = Assert.IsType<PlaygroundRunResultDto>(mockOutcome.Value);
+        Assert.Equal("MockLlmProvider", mockResult.Provider);
+        Assert.Equal(0m, mockResult.CostUsd);
+        Assert.True(mockResult.InputTokens > 0);
+        Assert.Contains("Hola", mockResult.RawOutput);
+    }
+
+    private sealed class StubOllamaTagsHandler(string json) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
+            Task.FromResult(new HttpResponseMessage(System.Net.HttpStatusCode.OK)
+            {
+                Content = new StringContent(json, System.Text.Encoding.UTF8, "application/json")
+            });
+    }
 }

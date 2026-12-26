@@ -17,9 +17,11 @@ public sealed class RunPlaygroundCommandHandler(
     IAiChatProvider provider,
     IAiContentModerator moderator,
     PromptTemplateRenderer promptRenderer,
-    IAiGatewayOptions options)
+    IAiGatewayOptions options,
+    IAiPlaygroundSimulator? simulator = null)
 {
     private const decimal UsdToEurRate = 0.92m;
+    private const string MockProviderKey = "Mock";
 
     public async Task<Outcome<PlaygroundRunResultDto>> HandleAsync(
         PlaygroundRunRequest request,
@@ -52,8 +54,13 @@ public sealed class RunPlaygroundCommandHandler(
             ? request.SystemPromptTemplate
             : version?.SystemPromptTemplate ?? string.Empty;
         var overridesJson = request.LanguageOverridesJson ?? version?.LanguageOverridesJson ?? "{}";
+        var useMockSimulation = string.Equals(request.Provider?.Trim(), MockProviderKey, StringComparison.OrdinalIgnoreCase)
+            && simulator is not null;
+        var effectiveProvider = useMockSimulation ? simulator!.Provider : provider;
         var runtime = version is null ? null : options.Resolve(version);
-        var model = options.ResolveEffectiveModel(string.IsNullOrWhiteSpace(request.Model) ? runtime?.Model : request.Model);
+        var model = useMockSimulation
+            ? (string.IsNullOrWhiteSpace(request.Model) ? MockProviderKey : request.Model.Trim())
+            : options.ResolveEffectiveModel(string.IsNullOrWhiteSpace(request.Model) ? runtime?.Model : request.Model);
         var temperature = request.Temperature ?? version?.Temperature ?? AgentGenerationLimits.DefaultTemperature;
         var maxOutputTokens = request.MaxOutputTokens ?? version?.MaxOutputTokens ?? AgentGenerationLimits.DefaultOutputTokens;
 
@@ -85,7 +92,7 @@ public sealed class RunPlaygroundCommandHandler(
             return new PlaygroundRunResultDto(
                 AgentKey: agentKey,
                 Model: model,
-                Provider: provider.ProviderName,
+                Provider: effectiveProvider.ProviderName,
                 LanguageOverrideKey: rendered.LanguageOverrideKey,
                 RenderedSystemPrompt: rendered.SystemPrompt,
                 RawOutput: "{}",
@@ -104,24 +111,36 @@ public sealed class RunPlaygroundCommandHandler(
         var isolatedSystem = PromptInjectionGuard.BuildIsolatedSystemPrompt(rendered.SystemPrompt);
         var userPrompt = BuildPlaygroundUserPrompt(agentKey, request.SampleInput, targetLanguage, instructionLocale, levelCode, injectionDetected);
 
-        var response = await provider.CompleteStructuredAsync<JsonElement>(
-            new AiProviderRequest(
-                AgentKey: agentKey,
-                Model: model,
-                SystemPrompt: isolatedSystem,
-                UserPrompt: userPrompt,
-                CorrelationId: traceId,
-                InstructionLocale: instructionLocale,
-                EnabledTools: [],
-                Temperature: Math.Clamp(temperature, AgentGenerationLimits.MinTemperature, AgentGenerationLimits.MaxTemperature),
-                MaxOutputTokens: Math.Clamp(maxOutputTokens, AgentGenerationLimits.MinOutputTokens, AgentGenerationLimits.MaxOutputTokens),
-                RequireJsonObject: true),
-            cancellationToken);
+        var timeoutSeconds = Math.Clamp(version?.TimeoutSeconds ?? AiLimits.DefaultTimeoutSeconds, 5, 120);
+        using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        timeoutCts.CancelAfter(TimeSpan.FromSeconds(timeoutSeconds));
+
+        AiProviderResponse<JsonElement> response;
+        try
+        {
+            response = await effectiveProvider.CompleteStructuredAsync<JsonElement>(
+                new AiProviderRequest(
+                    AgentKey: agentKey,
+                    Model: model,
+                    SystemPrompt: isolatedSystem,
+                    UserPrompt: userPrompt,
+                    CorrelationId: traceId,
+                    InstructionLocale: instructionLocale,
+                    EnabledTools: [],
+                    Temperature: Math.Clamp(temperature, AgentGenerationLimits.MinTemperature, AgentGenerationLimits.MaxTemperature),
+                    MaxOutputTokens: Math.Clamp(maxOutputTokens, AgentGenerationLimits.MinOutputTokens, AgentGenerationLimits.MaxOutputTokens),
+                    RequireJsonObject: true),
+                timeoutCts.Token);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
+        {
+            return MapPlaygroundFailure(ex, effectiveProvider.ProviderName, instructionLocale, timeoutCts.IsCancellationRequested);
+        }
 
         var outputModeration = await moderator.ModerateOutputAsync(response.RawContent, instructionLocale, cancellationToken);
         var leakDetected = PromptInjectionGuard.ContainsSystemPromptLeak(response.RawContent);
 
-        var costUsd = runtime?.CalculateCostUsd(response.InputTokens, response.OutputTokens) ?? 0m;
+        var costUsd = useMockSimulation ? 0m : (runtime?.CalculateCostUsd(response.InputTokens, response.OutputTokens) ?? 0m);
         var costEur = Math.Round(costUsd * UsdToEurRate, 6, MidpointRounding.AwayFromZero);
 
         return new PlaygroundRunResultDto(
@@ -143,5 +162,49 @@ public sealed class RunPlaygroundCommandHandler(
                 ? "System prompt boundary leak detected in output."
                 : outputModeration.UserFriendlyMessage,
             TraceId: traceId);
+    }
+
+    private static DomainFailure MapPlaygroundFailure(
+        Exception ex,
+        string providerName,
+        string locale,
+        bool deadlineReached)
+    {
+        if (ex is AiProviderException { Kind: AiProviderErrorKind.TimedOut } || deadlineReached || ex is OperationCanceledException)
+        {
+            return new DomainFailure(new UnexpectedFailure(
+                AiErrorCodes.ProviderTimeout,
+                locale == "uk"
+                    ? $"Провайдер '{providerName}' не відповів вчасно. Перевірте доступність або виберіть провайдер Mock для тестування."
+                    : $"AI provider '{providerName}' timed out. Check provider availability or select Mock to test offline.",
+                UpstreamErrorKind.GatewayTimeout));
+        }
+
+        if (ex is AiProviderException { Kind: AiProviderErrorKind.RateLimited } rateLimit)
+        {
+            return new DomainFailure(new TooManyRequestsFailure(
+                AiErrorCodes.ProviderRateLimited,
+                locale == "uk"
+                    ? $"Провайдер '{providerName}' тимчасово обмежив кількість запитів. Повторіть спробу пізніше."
+                    : $"AI provider '{providerName}' is rate-limited. Please retry shortly.",
+                rateLimit.RetryAfterSeconds ?? AiLimits.ProviderRetrySeconds));
+        }
+
+        if (ex is AiProviderException { Kind: AiProviderErrorKind.Refused })
+        {
+            return new DomainFailure(ValidationFailure.ForField(
+                "sampleInput",
+                locale == "uk"
+                    ? "Модель відхилила тестовий запит через політику безпеки."
+                    : "The AI model refused this test prompt due to safety policies.",
+                AiErrorCodes.ContentModerated));
+        }
+
+        return new DomainFailure(new UnexpectedFailure(
+            AiErrorCodes.ProviderUnavailable,
+            locale == "uk"
+                ? $"AI-провайдер '{providerName}' недоступний. Запустіть сервіс або виберіть провайдер Mock для офлайн-перевірки промпту."
+                : $"AI provider '{providerName}' is unavailable. Start the provider or choose Mock to test prompts offline.",
+            UpstreamErrorKind.ServiceUnavailable));
     }
 }

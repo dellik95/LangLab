@@ -129,3 +129,89 @@ it('evaluates a specific version, keeps it after rejected publication and passes
   await editor.rollbackAgent('a', 'a-v1');
   expect(api.rollbackAgent).toHaveBeenCalledWith('a', 'a-v1');
 });
+
+it('allows selecting a catalog model or custom model ID and saving draft version', async () => {
+  const { editor, api, open } = setup();
+  const createVersion = vi.fn(() => of({ ...version('a'), id: 'a-v3', version: 3, model: 'qwen2.5:14b' }));
+  (api as Record<string, unknown>)['createVersion'] = createVersion;
+  (api as Record<string, unknown>)['getRuntimeConfig'] = vi.fn(() =>
+    of({
+      activeProvider: 'Ollama',
+      defaultModel: 'langlab-chat',
+      region: 'local',
+      enforceEuResidency: true,
+      allowRequestModelOverride: true,
+      isLocalInference: true,
+      timeoutSeconds: 180,
+      defaultMonthlySpendCapUsd: 25,
+      embeddingProvider: 'None',
+      embeddingModel: '',
+      providers: [
+        {
+          name: 'Ollama',
+          isActive: true,
+          isConfigured: true,
+          isLocal: true,
+          defaultModel: 'langlab-chat',
+          region: 'local',
+          endpointConfigured: true,
+          reachable: true,
+        },
+        {
+          name: 'OpenAI',
+          isActive: false,
+          isConfigured: true,
+          isLocal: false,
+          defaultModel: 'gpt-4.1-mini',
+          region: null,
+          endpointConfigured: true,
+          reachable: null,
+        },
+      ],
+      models: [
+        {
+          provider: 'Ollama',
+          model: 'langlab-chat',
+          label: 'LangLab Chat',
+          inputPricePer1kTokensUsd: 0,
+          outputPricePer1kTokensUsd: 0,
+          isInstalledLocally: true,
+          isConfiguredDefault: true,
+          isRecommended: true,
+        },
+        {
+          provider: 'OpenAI',
+          model: 'gpt-4.1-mini',
+          label: 'GPT-4.1 mini',
+          inputPricePer1kTokensUsd: 0.0004,
+          outputPricePer1kTokensUsd: 0.0016,
+          isInstalledLocally: false,
+          isConfiguredDefault: true,
+          isRecommended: true,
+        },
+      ],
+    }),
+  );
+
+  await open('playground');
+  editor.onProviderChange('OpenAI');
+  expect(editor.draft()!.draftProvider()).toBe('OpenAI');
+  expect(editor.draft()!.draftModel()).toBe('gpt-4.1-mini');
+  expect(editor.draft()!.draftInputPrice()).toBe('0.0004');
+
+  editor.onModelChange('__custom__');
+  editor.draft()!.customModel.set('qwen2.5:14b');
+  editor.draft()!.editingDraftId.set(null);
+  expect(editor.effectiveDraftModel()).toBe('qwen2.5:14b');
+
+  await editor.saveDraftVersion();
+  expect(createVersion).toHaveBeenCalledWith(
+    'a',
+    expect.objectContaining({
+      provider: 'OpenAI',
+      model: 'qwen2.5:14b',
+      inputPricePer1kTokensUsd: 0.0004,
+      outputPricePer1kTokensUsd: 0.0016,
+    }),
+  );
+});

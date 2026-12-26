@@ -59,6 +59,7 @@ export const API_ROUTES = {
   aiExplainAndPractice: '/api/ai/workflows/explain-and-practice',
   adminKnowledgeStats: '/api/admin/ai/knowledge/stats',
   adminKnowledgeReindex: '/api/admin/ai/knowledge/reindex',
+  adminAiRuntime: '/api/admin/ai/runtime',
   adminCategories: '/api/admin/content/categories',
   adminTags: '/api/admin/content/tags',
   adminTagAssignments: '/api/admin/content/tags/assign',

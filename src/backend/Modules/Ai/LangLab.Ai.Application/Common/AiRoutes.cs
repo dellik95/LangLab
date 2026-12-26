@@ -36,6 +36,7 @@ public static class AiRoutes
     public const string ExplainAndPracticeWorkflowRoute = "/api/ai/workflows/explain-and-practice";
 
     public const string AgentsRoute = "/api/admin/ai/agents";
+    public const string RuntimeRoute = "/api/admin/ai/runtime";
     public const string AgentDetailRoute = "/api/admin/ai/agents/{agentKey}";
     public const string AgentVersionsRoute = "/api/admin/ai/agents/{agentKey}/versions";
     public const string AgentVersionByIdRoute = "/api/admin/ai/agents/{agentKey}/versions/{versionId:guid}";

@@ -24,6 +24,16 @@ public sealed class AdminAiEndpoint : IEndpoint
         .WithTags(ApiTags.AdminAi)
         .Produces<IReadOnlyList<AdminAiAgentSummaryDto>>(StatusCodes.Status200OK);
 
+        app.MapGet(AiRoutes.RuntimeRoute, async (GetRuntimeConfigQueryHandler handler, CancellationToken ct) =>
+        {
+            var runtime = await handler.HandleAsync(ct);
+            return Results.Ok(runtime);
+        })
+        .RequireAuthorization(AuthorizationPolicies.AdminOnly)
+        .WithName("GetAdminAiRuntime")
+        .WithTags(ApiTags.AdminAi)
+        .Produces<AdminAiRuntimeDto>(StatusCodes.Status200OK);
+
         app.MapGet(AiRoutes.AgentDetailRoute, async (
             string agentKey,
             GetAgentDetailQueryHandler handler,

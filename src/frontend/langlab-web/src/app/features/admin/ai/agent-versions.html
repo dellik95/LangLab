@@ -2,10 +2,125 @@
   <ll-alert [tone]="editor.feedbackTone()" [message]="msg" />
 }
 
+<!-- Runtime Status Strip -->
+@if (selection.runtime(); as rt) {
+  <div
+    class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-4 py-2.5 text-xs"
+  >
+    <div class="flex flex-wrap items-center gap-2">
+      <ll-icon name="cloud-ai" [size]="15" class="text-[var(--color-primary)]" />
+      <span class="font-bold text-[var(--color-text-primary)]">{{
+        'admin.aiRuntimeBannerLabel' | t
+      }}</span>
+      <ll-badge tone="primary">{{ rt.activeProvider }}</ll-badge>
+      <ll-badge tone="neutral">{{ rt.defaultModel }}</ll-badge>
+      @if (rt.isLocalInference) {
+        <ll-badge tone="success">{{ 'admin.aiModelLocalBadge' | t }}</ll-badge>
+      }
+      <ll-badge [tone]="rt.allowRequestModelOverride ? 'success' : 'warning'">
+        {{
+          (rt.allowRequestModelOverride
+            ? 'admin.aiModelOverrideAllowed'
+            : 'admin.aiModelOverrideLocked') | t
+        }}
+      </ll-badge>
+    </div>
+    <a
+      routerLink="/admin/settings"
+      [queryParams]="{ tab: 'ai' }"
+      class="inline-flex items-center gap-1 font-semibold text-[var(--color-primary)] hover:underline"
+    >
+      {{ 'admin.aiProvidersTitle' | t }}
+      <ll-icon name="arrow-right" [size]="13" />
+    </a>
+  </div>
+}
+
+<!-- Agents Summary KPIs -->
+<div class="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+  <ll-stat-card
+    [value]="enabledCount() + ' / ' + selection.agents().length"
+    [label]="'admin.aiKpiActiveAgents' | t"
+    tone="success"
+  >
+    <ll-icon statIcon name="bot" [size]="18" />
+  </ll-stat-card>
+  <ll-stat-card
+    [value]="totalVersionsCount()"
+    [label]="'admin.aiKpiTotalVersions' | t"
+    tone="primary"
+  >
+    <ll-icon statIcon name="layers" [size]="18" />
+  </ll-stat-card>
+  <ll-stat-card
+    [value]="draftsPendingCount()"
+    [label]="'admin.aiKpiPendingDrafts' | t"
+    tone="warm"
+  >
+    <ll-icon statIcon name="edit" [size]="18" />
+  </ll-stat-card>
+  <ll-stat-card
+    [value]="selection.runtime()?.defaultModel ?? '—'"
+    [label]="'admin.aiDefaultModelKpi' | t"
+    tone="sky"
+  >
+    <ll-icon statIcon name="cpu" [size]="18" />
+  </ll-stat-card>
+</div>
+
 <div class="grid gap-5 lg:grid-cols-12">
   <!-- Agent List -->
   <div class="lg:col-span-5 space-y-3">
-    @for (agent of selection.agents(); track agent.agentKey) {
+    <div class="space-y-2">
+      <ll-input
+        size="sm"
+        type="search"
+        icon="search"
+        [clearable]="true"
+        [(value)]="agentSearch"
+        [placeholder]="'admin.aiSearchAgentsPlaceholder' | t"
+      />
+      <div class="flex flex-wrap gap-1.5">
+        <button
+          type="button"
+          class="rounded-full px-2.5 py-1 text-xs font-semibold border transition-colors cursor-pointer"
+          [class]="
+            statusFilter() === 'all'
+              ? 'border-[var(--color-primary)] bg-[var(--color-primary)] text-white'
+              : 'border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-primary)]'
+          "
+          (click)="statusFilter.set('all')"
+        >
+          {{ 'common.all' | t }} ({{ selection.agents().length }})
+        </button>
+        <button
+          type="button"
+          class="rounded-full px-2.5 py-1 text-xs font-semibold border transition-colors cursor-pointer"
+          [class]="
+            statusFilter() === 'enabled'
+              ? 'border-[var(--color-primary)] bg-[var(--color-primary)] text-white'
+              : 'border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-primary)]'
+          "
+          (click)="statusFilter.set('enabled')"
+        >
+          {{ 'admin.aiEnabled' | t }} ({{ enabledCount() }})
+        </button>
+        <button
+          type="button"
+          class="rounded-full px-2.5 py-1 text-xs font-semibold border transition-colors cursor-pointer"
+          [class]="
+            statusFilter() === 'disabled'
+              ? 'border-[var(--color-primary)] bg-[var(--color-primary)] text-white'
+              : 'border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-primary)]'
+          "
+          (click)="statusFilter.set('disabled')"
+        >
+          {{ 'admin.aiDisabled' | t }} ({{ selection.agents().length - enabledCount() }})
+        </button>
+      </div>
+    </div>
+
+    @for (agent of filteredAgents(); track agent.agentKey) {
       <ll-card>
         <div class="space-y-3">
           <button
@@ -58,6 +173,14 @@
             <div class="flex items-center gap-1.5">
               <ll-button
                 size="sm"
+                variant="ghost"
+                (clicked)="selection.open('playground', agent.agentKey)"
+              >
+                <ll-icon name="terminal" [size]="13" />
+                {{ 'admin.aiTestShort' | t }}
+              </ll-button>
+              <ll-button
+                size="sm"
                 [variant]="agent.isEnabled ? 'secondary' : 'primary'"
                 [disabled]="editor.busy()"
                 (clicked)="editor.toggleAgent(agent.agentKey, !agent.isEnabled)"
@@ -79,6 +202,12 @@
           </div>
         </div>
       </ll-card>
+    } @empty {
+      <ll-card>
+        <p class="py-6 text-center text-xs text-[var(--color-text-muted)]">
+          {{ 'common.noResults' | t }}
+        </p>
+      </ll-card>
     }
   </div>
 
@@ -95,16 +224,104 @@
                 <ll-icon name="layers" [size]="18" class="text-[var(--color-primary)]" />
                 {{ detail.agentKey }} — {{ 'admin.aiVersionHistory' | t }}
               </h2>
-              <p class="text-sm">{{ 'admin.aiEffectiveModel' | t }} · {{ detail.effectiveProvider }} / {{ detail.effectiveModel }}</p>
+              <p class="text-sm">
+                {{ 'admin.aiEffectiveModel' | t }} · {{ detail.effectiveProvider }} /
+                {{ detail.effectiveModel }}
+              </p>
               <p class="text-xs text-[var(--color-text-secondary)]">
                 {{ 'admin.aiEvalGateHint' | t }}
               </p>
             </div>
-            <ll-button variant="primary" size="sm" (clicked)="editor.openDraftEditorFromLatest()">
-              <ll-icon name="plus" [size]="15" />
-              {{ 'admin.aiNewDraftVersion' | t }}
-            </ll-button>
+            <div class="flex flex-wrap items-center gap-2">
+              @if (detail.versions.length >= 2) {
+                <ll-button
+                  variant="secondary"
+                  size="sm"
+                  (clicked)="showDiff.set(!showDiff())"
+                >
+                  <ll-icon name="swap" [size]="14" />
+                  {{
+                    (showDiff() ? 'admin.aiHideDiff' : 'admin.aiCompareVersions') | t
+                  }}
+                </ll-button>
+              }
+              <ll-button variant="primary" size="sm" (clicked)="editor.openDraftEditorFromLatest()">
+                <ll-icon name="plus" [size]="15" />
+                {{ 'admin.aiNewDraftVersion' | t }}
+              </ll-button>
+            </div>
           </div>
+
+          <!-- Side-by-Side / Unified Version Diff Comparator -->
+          @if (showDiff() && detail.versions.length >= 2) {
+            <div class="rounded-xl border border-[var(--color-primary)]/40 bg-[var(--color-surface-canvas)] p-3.5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-xs font-extrabold uppercase tracking-wide text-[var(--color-text-primary)] flex items-center gap-1.5">
+                  <ll-icon name="swap" [size]="14" class="text-[var(--color-primary)]" />
+                  {{ 'admin.aiCompareVersionsTitle' | t }}
+                </h3>
+                <div class="flex items-center gap-1.5 text-xs font-mono">
+                  <ll-badge tone="success">+{{ diffStats().added }}</ll-badge>
+                  <ll-badge tone="danger">-{{ diffStats().removed }}</ll-badge>
+                </div>
+              </div>
+
+              <div class="grid gap-3 sm:grid-cols-2">
+                <ll-select
+                  [options]="versionSelectOptions()"
+                  [(value)]="diffBaseId"
+                  [placeholder]="'admin.aiDiffBaseLabel' | t"
+                />
+                <ll-select
+                  [options]="versionSelectOptions()"
+                  [(value)]="diffTargetId"
+                  [placeholder]="'admin.aiDiffTargetLabel' | t"
+                />
+              </div>
+
+              @if (diffBaseVersion(); as baseV) {
+                @if (diffTargetVersion(); as targetV) {
+                  <div class="flex flex-wrap gap-2 text-[11px] font-mono">
+                    @if (baseV.provider !== targetV.provider || baseV.model !== targetV.model) {
+                      <ll-badge tone="warning">
+                        {{ baseV.provider }}/{{ baseV.model }} → {{ targetV.provider }}/{{ targetV.model }}
+                      </ll-badge>
+                    }
+                    @if (baseV.temperature !== targetV.temperature) {
+                      <ll-badge tone="sky">
+                        T: {{ baseV.temperature }} → {{ targetV.temperature }}
+                      </ll-badge>
+                    }
+                    @if (baseV.maxOutputTokens !== targetV.maxOutputTokens) {
+                      <ll-badge tone="sky">
+                        Tokens: {{ baseV.maxOutputTokens }} → {{ targetV.maxOutputTokens }}
+                      </ll-badge>
+                    }
+                    @if (baseV.timeoutSeconds !== targetV.timeoutSeconds) {
+                      <ll-badge tone="neutral">
+                        Timeout: {{ baseV.timeoutSeconds }}s → {{ targetV.timeoutSeconds }}s
+                      </ll-badge>
+                    }
+                  </div>
+                }
+              }
+
+              <div class="max-h-64 overflow-auto rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)] p-2 font-mono text-[11px] leading-relaxed">
+                @for (line of diffLines(); track $index) {
+                  <div
+                    class="px-2 whitespace-pre-wrap break-words"
+                    [class]="
+                      line.kind === 'added'
+                        ? 'bg-[var(--color-success)]/15 text-[var(--color-success)]'
+                        : line.kind === 'removed'
+                          ? 'bg-[var(--color-danger)]/15 text-[var(--color-danger)]'
+                          : 'text-[var(--color-text-secondary)]'
+                    "
+                  >{{ line.kind === 'added' ? '+ ' : line.kind === 'removed' ? '- ' : '  ' }}{{ line.text }}</div>
+                }
+              </div>
+            </div>
+          }
 
           <div class="space-y-3">
             @for (v of detail.versions; track v.id) {
@@ -144,12 +361,31 @@
                   >
                   <span>{{ 'admin.aiTemperature' | t }} · {{ v.temperature }}</span>
                   <span>{{ 'admin.aiMaxTokens' | t }} · {{ v.maxOutputTokens }}</span>
-                  <span>{{ 'editor.agentTimeout' | t }} · {{ v.timeoutSeconds }}</span>
+                  <span>{{ 'editor.agentTimeout' | t }} · {{ v.timeoutSeconds }}s</span>
                 </div>
 
                 @if (v.notes) {
                   <p class="text-xs text-[var(--color-text-secondary)] italic">{{ v.notes }}</p>
                 }
+
+                <details class="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-card)]/60 px-3 py-2 text-xs">
+                  <summary class="cursor-pointer font-semibold text-[var(--color-text-secondary)] select-none">
+                    {{ 'admin.aiInspectPromptConfig' | t }}
+                  </summary>
+                  <div class="mt-2 space-y-2">
+                    <pre class="max-h-40 overflow-auto rounded-lg bg-[var(--color-surface-canvas)] p-2.5 font-mono text-[11px] whitespace-pre-wrap text-[var(--color-text-primary)]">{{ v.systemPromptTemplate }}</pre>
+                    <div class="grid gap-2 sm:grid-cols-2 font-mono text-[11px] text-[var(--color-text-secondary)]">
+                      <div>
+                        <span class="font-bold">{{ 'admin.aiEnabledToolsJson' | t }}:</span>
+                        <span class="ml-1 break-all">{{ v.enabledToolsJson || '[]' }}</span>
+                      </div>
+                      <div>
+                        <span class="font-bold">{{ 'admin.aiPricingColumn' | t }}:</span>
+                        <span class="ml-1">${{ v.inputPricePer1kTokensUsd }} / ${{ v.outputPricePer1kTokensUsd }}</span>
+                      </div>
+                    </div>
+                  </div>
+                </details>
 
                 <div class="flex flex-wrap items-center gap-2 pt-1">
                   <ll-button
@@ -159,6 +395,14 @@
                   >
                     <ll-icon name="code" [size]="14" />
                     {{ 'admin.aiOpenInPlayground' | t }}
+                  </ll-button>
+                  <ll-button
+                    size="sm"
+                    variant="ghost"
+                    (clicked)="editor.loadVersionInPlayground(v, true)"
+                  >
+                    <ll-icon name="copy" [size]="13" />
+                    {{ 'admin.aiCloneToDraft' | t }}
                   </ll-button>
                   <ll-button
                     size="sm"

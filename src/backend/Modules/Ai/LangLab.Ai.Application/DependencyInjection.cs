@@ -66,6 +66,7 @@ public static class DependencyInjection
         services.AddScoped<IAiCourseArchitect, AiCourseArchitectService>();
         services.AddScoped<AgentWorkflowCoordinator>();
         services.AddScoped<ListAgentsQueryHandler>();
+        services.AddScoped<GetRuntimeConfigQueryHandler>();
         services.AddScoped<GetAgentDetailQueryHandler>();
         services.AddScoped<CreateVersionCommandHandler>();
         services.AddScoped<UpdateDraftVersionCommandHandler>();

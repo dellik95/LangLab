@@ -123,7 +123,8 @@ public sealed record PlaygroundRunRequest(
     string? TargetVariant,
     string InstructionLocale,
     string LevelCode,
-    string SampleInput);
+    string SampleInput,
+    string? Provider = null);
 
 public sealed record PlaygroundRunResultDto(
     string AgentKey,
@@ -228,3 +229,37 @@ public sealed record AdminAiSafetyReportsPageDto(
 public sealed record UpdateAiSafetyReportStatusRequest(
     string Status,
     string? ResolutionNote);
+
+public sealed record AdminAiProviderStatusDto(
+    string Name,
+    bool IsActive,
+    bool IsConfigured,
+    bool IsLocal,
+    string DefaultModel,
+    string? Region,
+    bool EndpointConfigured,
+    bool? Reachable);
+
+public sealed record AdminAiModelOptionDto(
+    string Provider,
+    string Model,
+    string Label,
+    decimal InputPricePer1kTokensUsd,
+    decimal OutputPricePer1kTokensUsd,
+    bool IsInstalledLocally,
+    bool IsConfiguredDefault,
+    bool IsRecommended);
+
+public sealed record AdminAiRuntimeDto(
+    string ActiveProvider,
+    string DefaultModel,
+    string Region,
+    bool EnforceEuResidency,
+    bool AllowRequestModelOverride,
+    bool IsLocalInference,
+    int TimeoutSeconds,
+    decimal DefaultMonthlySpendCapUsd,
+    string EmbeddingProvider,
+    string EmbeddingModel,
+    IReadOnlyList<AdminAiProviderStatusDto> Providers,
+    IReadOnlyList<AdminAiModelOptionDto> Models);
