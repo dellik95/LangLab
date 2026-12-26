@@ -1,5 +1,7 @@
+import { DEPENDENCY_HEALTH_TONES } from '../health-tones';
 import { PendingRows } from '../pending-rows';
 import { acceptsSetting, type SettingDraft } from './setting-draft';
+import { SettingEditModal } from './setting-edit-modal';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { I18nStore } from '../../../core/i18n/i18n.store';
 import { DatePipe } from '@angular/common';
@@ -7,19 +9,16 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { extractApiError, normalizeHttpError } from '../../../core/api/api-error.model';
 import { firstValueFrom } from 'rxjs';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { DependencyStatus, SystemOperationsApiService, FeatureFlagDto, SystemJobRunDto, SystemSettingDto } from '../../../core/admin/system-operations-api.service';
+import { SystemOperationsApiService, FeatureFlagDto, SystemJobRunDto, SystemSettingDto } from '../../../core/admin/system-operations-api.service';
 import {
-  type BadgeTone,
   UiAlert,
   UiBadge,
   UiButton,
   UiCard,
   UiCheckbox,
   UiConfirmDialog,
-  UiField,
   UiIcon,
   UiInput,
-  UiModal,
   UiPageHeader,
   UiStatCard,
   UiTabItem,
@@ -37,13 +36,12 @@ import {
     UiCard,
     UiCheckbox,
     UiConfirmDialog,
-    UiField,
     UiIcon,
     UiInput,
-    UiModal,
     UiPageHeader,
     UiStatCard,
     UiTabs,
+    SettingEditModal,
   ],
   template: `
     <section class="space-y-6">
@@ -272,38 +270,15 @@ import {
       </ll-tabs>
 
       <!-- Edit System Setting Modal -->
-      @if (editingSetting(); as setting) {
-        <ll-modal labelledBy="edit-setting-modal-title" [busy]="pending.has(setting.key)" (dismissed)="closeSettingModal()">
-          <form class="space-y-4" (submit)="saveSettingModal($event, setting)" novalidate>
-            <div class="flex items-center justify-between gap-2">
-              <h2 id="edit-setting-modal-title" class="text-base font-extrabold text-[var(--color-text-primary)] flex items-center gap-2 min-w-0">
-                <ll-icon name="settings" [size]="17" class="text-[var(--color-primary)] shrink-0" />
-                <span class="font-mono truncate">{{ setting.key }}</span>
-              </h2>
-              <ll-button variant="ghost" size="sm" [disabled]="pending.has(setting.key)" (clicked)="closeSettingModal()">
-                <ll-icon name="x" [size]="15" />
-              </ll-button>
-            </div>
-            <ll-field [label]="setting.key" fieldId="edit-sys-setting">
-              <ll-input
-                inputId="edit-sys-setting"
-                [type]="setting.isSecret ? 'password' : 'text'"
-                [value]="settingDraftValue(setting)"
-                [disabled]="pending.has(setting.key)"
-                (valueChange)="setDraftValue(setting, $event)"
-              />
-            </ll-field>
-            <div class="flex justify-end gap-2 pt-2 border-t border-[var(--color-border)]">
-              <ll-button variant="secondary" [disabled]="pending.has(setting.key)" (clicked)="closeSettingModal()">
-                {{ 'common.cancel' | t }}
-              </ll-button>
-              <ll-button type="submit" variant="primary" [loading]="pending.has(setting.key)" [disabled]="!hasDraft(setting.key)">
-                {{ 'common.save' | t }}
-              </ll-button>
-            </div>
-          </form>
-        </ll-modal>
-      }
+      <ll-setting-edit-modal
+        [setting]="editingSetting()"
+        [draftValue]="editingSetting() ? settingDraftValue(editingSetting()!) : ''"
+        [busy]="editingSetting() !== null && pending.has(editingSetting()!.key)"
+        [canSave]="editingSetting() !== null && hasDraft(editingSetting()!.key)"
+        (draftValueChange)="editingSetting() && setDraftValue(editingSetting()!, $event)"
+        (saved)="saveSettingAndClose($event)"
+        (dismissed)="closeSettingModal()"
+      />
 
       <ll-confirm-dialog
         [open]="jobToRetry() !== null"
@@ -323,14 +298,7 @@ export class AdminSystemOpsPage {
   protected readonly formatLocale = this.i18n.intlLocale;
   private readonly systemOperationsApi = inject(SystemOperationsApiService);
 
-  protected readonly healthTones: Readonly<Record<DependencyStatus, BadgeTone>> = {
-    Healthy: 'success',
-    Degraded: 'warning',
-    Unavailable: 'danger',
-    Disabled: 'neutral',
-    Unconfigured: 'warning',
-    Configured: 'sky',
-  };
+  protected readonly healthTones = DEPENDENCY_HEALTH_TONES;
   protected readonly activeTab = signal('health');
   protected readonly auditTraceFilter = signal('');
   protected readonly editingSetting = signal<SystemSettingDto | null>(null);
@@ -441,8 +409,7 @@ export class AdminSystemOpsPage {
     this.editingSetting.set(null);
   }
 
-  protected async saveSettingModal(event: Event, setting: SystemSettingDto): Promise<void> {
-    event.preventDefault();
+  protected async saveSettingAndClose(setting: SystemSettingDto): Promise<void> {
     await this.saveSetting(setting);
     if (!this.hasDraft(setting.key)) {
       this.editingSetting.set(null);

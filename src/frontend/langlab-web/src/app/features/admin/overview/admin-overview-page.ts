@@ -1,24 +1,14 @@
 import { Component, computed, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import {
-  type DependencyStatus,
-  SystemOperationsApiService,
-} from '../../../core/admin/system-operations-api.service';
+import { SystemOperationsApiService } from '../../../core/admin/system-operations-api.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
-import {
-  type BadgeTone,
-  UiBadge,
-  UiButton,
-  UiCard,
-  UiIcon,
-  UiPageHeader,
-  UiStatCard,
-} from '../../../shared/ui';
+import { UiBadge, UiButton, UiCard, UiIcon, UiPageHeader, UiStatCard } from '../../../shared/ui';
 import { AdminAiApiService } from '../ai/admin-ai-api.service';
 import { AdminAnalyticsApiService } from '../analytics/admin-analytics-api.service';
 import { AdminCoursesApiService } from '../courses/admin-courses-api.service';
+import { DEPENDENCY_HEALTH_TONES } from '../health-tones';
 
 @Component({
   selector: 'll-admin-overview-page',
@@ -299,14 +289,7 @@ export class AdminOverviewPage {
   private readonly aiApi = inject(AdminAiApiService);
   protected readonly languages = inject(LanguageRegistryStore);
 
-  protected readonly healthTones: Readonly<Record<DependencyStatus, BadgeTone>> = {
-    Healthy: 'success',
-    Degraded: 'warning',
-    Unavailable: 'danger',
-    Disabled: 'neutral',
-    Unconfigured: 'warning',
-    Configured: 'sky',
-  };
+  protected readonly healthTones = DEPENDENCY_HEALTH_TONES;
 
   private readonly analyticsResource = rxResource({
     stream: () => this.analyticsApi.getOverview('30d', 'all'),
