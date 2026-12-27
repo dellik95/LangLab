@@ -1,7 +1,8 @@
-using LangLab.BuildingBlocks.Application.Abstractions;
-using LangLab.Content.Contracts;
+using System.Net;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.Content.Contracts;
 using LangLab.Knowledge.Application.Features.Retrieval;
 using LangLab.Knowledge.Contracts;
 using LangLab.Knowledge.Domain.Entities;
@@ -9,12 +10,31 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LangLab.Knowledge.Infrastructure.Persistence;
 
-public sealed class KnowledgeSearchReader(KnowledgeDbContext db, ILessonIndexSource catalog, ITokenCounter? tokenCounter = null) : IKnowledgeSearchReader
+public sealed partial class KnowledgeSearchReader(KnowledgeDbContext db, ILessonIndexSource catalog, ITokenCounter? tokenCounter = null) : IKnowledgeSearchReader
 {
     private const int MaxQueryWords = 100;
     private const int PreviewLength = 260;
     private const string PublicVisibility = "Public";
     private readonly KnowledgeChunker chunker = new(tokenCounter);
+
+    [GeneratedRegex("<[^>]+>", RegexOptions.Compiled)]
+    private static partial Regex HtmlTagRegex();
+
+    [GeneratedRegex(@"\s+", RegexOptions.Compiled)]
+    private static partial Regex MultiWhitespaceRegex();
+
+    private static string BuildPlainTextPreview(string raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw))
+        {
+            return string.Empty;
+        }
+
+        var withoutTags = HtmlTagRegex().Replace(raw, " ");
+        var decoded = WebUtility.HtmlDecode(withoutTags);
+        var normalized = MultiWhitespaceRegex().Replace(decoded, " ").Trim();
+        return normalized.Length > PreviewLength ? normalized[..PreviewLength] + "..." : normalized;
+    }
 
     public async Task<IReadOnlyList<KnowledgeSearchHitDto>> FullTextAsync(string query, string language, bool premium, int limit, CancellationToken ct)
     {
@@ -93,7 +113,7 @@ public sealed class KnowledgeSearchReader(KnowledgeDbContext db, ILessonIndexSou
         {
             var c = chunks[id];
             return new KnowledgeSearchHitDto(c.Id, c.CourseId, c.LessonId, c.RevisionId, c.TargetLanguage,
-                c.LevelCode, c.Title, c.ContentText.Length > PreviewLength ? c.ContentText[..PreviewLength] + "..." : c.ContentText, 1d / (rank + 1));
+                c.LevelCode, c.Title, BuildPlainTextPreview(c.ContentText), 1d / (rank + 1));
         }).ToArray();
     }
 

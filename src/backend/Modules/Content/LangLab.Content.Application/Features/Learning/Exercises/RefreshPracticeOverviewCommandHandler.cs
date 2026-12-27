@@ -1,3 +1,4 @@
+using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Application.Features.Learning.Progress;
 using LangLab.Content.Domain.Constants;
@@ -8,7 +9,8 @@ namespace LangLab.Content.Application.Features.Learning.Exercises;
 
 public sealed class RefreshPracticeOverviewCommandHandler(
     IExerciseRepository repository,
-    TimeProvider? timeProvider = null)
+    TimeProvider? timeProvider = null,
+    IEntitlementChecker? entitlements = null)
 {
     private readonly TimeProvider _timeProvider = timeProvider ?? TimeProvider.System;
 
@@ -21,7 +23,12 @@ public sealed class RefreshPracticeOverviewCommandHandler(
         var langCode = NormalizeLanguage(preferences.ActiveTargetLanguage);
         var targetLanguage = LanguageCode.FromTrusted(langCode);
 
-        var published = await repository.GetPublishedExercisesAsync(targetLanguage, cancellationToken: cancellationToken);
+        var userEntitlements = entitlements is not null
+            ? await entitlements.GetUserEntitlementsAsync(userId, cancellationToken)
+            : null;
+        var published = (await repository.GetPublishedExercisesAsync(targetLanguage, cancellationToken: cancellationToken))
+            .Where(e => IsExerciseTypeAllowed(e.Type, userEntitlements))
+            .ToArray();
         var recentSessions = await repository.GetUserSessionsAsync(userId, targetLanguage, limit: 12, cancellationToken);
 
         var abandonedAny = false;
@@ -57,12 +64,17 @@ public sealed class RefreshPracticeOverviewCommandHandler(
             new(
                 "mixed",
                 null,
-                published.Count,
+                published.Length,
                 published.Select(e => e.LevelCode).Distinct().OrderBy(l => l).ToArray())
         };
 
         foreach (var type in Enum.GetValues<ExerciseType>())
         {
+            if (!IsExerciseTypeAllowed(type, userEntitlements))
+            {
+                continue;
+            }
+
             var matching = published.Where(e => e.Type == type).ToArray();
             modeList.Add(new PracticeModeSummaryDto(
                 type.ToString().ToLowerInvariant(),
@@ -88,7 +100,7 @@ public sealed class RefreshPracticeOverviewCommandHandler(
 
         return new PracticeOverviewDto(
             targetLanguage.Value,
-            published.Count,
+            published.Length,
             completedThisWeek,
             weeklyGoal,
             weeklyPercent,

@@ -1,4 +1,5 @@
 using System.Text.Json;
+using LangLab.BuildingBlocks.Application.Abstractions;
 using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.Content.Domain.Entities;
 using LangLab.Content.Domain.Enums;
@@ -8,6 +9,25 @@ namespace LangLab.Content.Application.Features.Learning.Exercises;
 internal static class PracticeSessionMapping
 {
     internal static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
+
+    internal static string? GetRequiredEntitlement(ExerciseType type) => type switch
+    {
+        ExerciseType.FreeWriting => EntitlementKeys.AiWritingReview,
+        ExerciseType.RoleplayPrompt => EntitlementKeys.AiRoleplay,
+        ExerciseType.SpokenResponse => EntitlementKeys.AiPronunciation,
+        _ => null,
+    };
+
+    internal static bool IsExerciseTypeAllowed(ExerciseType type, UserEntitlementSnapshot? entitlements)
+    {
+        var required = GetRequiredEntitlement(type);
+        if (required is null || entitlements is null)
+        {
+            return true;
+        }
+
+        return entitlements.HasEntitlement(required);
+    }
 
     internal static string BuildPromptSnapshotJson(Exercise ex)
     {

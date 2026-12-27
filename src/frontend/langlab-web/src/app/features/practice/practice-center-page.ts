@@ -8,7 +8,13 @@ import { DEFAULT_LOCALES } from '../../core/constants/app.constants';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { PracticeApiService } from '../../core/practice/practice-api.service';
 import { ExerciseTypeValue, PracticeModeSummaryDto } from '../../core/practice/practice.models';
-import { SessionStore } from '../../core/session/session.store';
+import { ENTITLEMENT_KEYS, type EntitlementKey, SessionStore } from '../../core/session/session.store';
+
+const AI_PRACTICE_MODE_ENTITLEMENTS: Readonly<Record<string, EntitlementKey>> = {
+  freewriting: ENTITLEMENT_KEYS.aiWritingReview,
+  roleplayprompt: ENTITLEMENT_KEYS.aiRoleplay,
+  spokenresponse: ENTITLEMENT_KEYS.aiPronunciation,
+};
 import {
   UiAlert,
   UiBadge,
@@ -65,7 +71,11 @@ export class PracticeCenterPage {
     null, ...new Set((this.overview()?.modes ?? []).flatMap(mode => mode.levels)),
   ]);
   protected readonly skillModes = computed<readonly PracticeModeSummaryDto[]>(() =>
-    (this.overview()?.modes ?? []).filter((m) => m.exerciseType !== null),
+    (this.overview()?.modes ?? []).filter((m) => {
+      if (m.exerciseType === null) return false;
+      const requiredEntitlement = AI_PRACTICE_MODE_ENTITLEMENTS[m.modeKey];
+      return !requiredEntitlement || this.sessionStore.hasEntitlement(requiredEntitlement);
+    }),
   );
 
   protected async startPractice(

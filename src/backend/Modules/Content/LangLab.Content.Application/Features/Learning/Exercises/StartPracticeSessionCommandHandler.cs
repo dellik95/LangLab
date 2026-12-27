@@ -1,3 +1,5 @@
+using LangLab.BuildingBlocks.Application.Abstractions;
+using LangLab.BuildingBlocks.Domain.Constants;
 using LangLab.BuildingBlocks.Domain.Outcomes;
 using LangLab.BuildingBlocks.Domain.ValueObjects;
 using LangLab.Content.Application.Features.Learning.Progress;
@@ -9,7 +11,8 @@ namespace LangLab.Content.Application.Features.Learning.Exercises;
 
 public sealed class StartPracticeSessionCommandHandler(
     IExerciseRepository repository,
-    TimeProvider? timeProvider = null)
+    TimeProvider? timeProvider = null,
+    IEntitlementChecker? entitlements = null)
 {
     private readonly TimeProvider _timeProvider = timeProvider ?? TimeProvider.System;
 
@@ -23,6 +26,18 @@ public sealed class StartPracticeSessionCommandHandler(
         var langCode = NormalizeLanguage(preferences.ActiveTargetLanguage);
         var targetLanguage = LanguageCode.FromTrusted(langCode);
         var desiredCount = Math.Clamp(request.Count ?? ExerciseLimits.DefaultSessionSize, 1, ExerciseLimits.MaxSessionSize);
+
+        UserEntitlementSnapshot? userEntitlements = null;
+        if (entitlements is not null)
+        {
+            userEntitlements = await entitlements.GetUserEntitlementsAsync(userId, cancellationToken);
+            if (request.ExerciseType is { } requestedType && !IsExerciseTypeAllowed(requestedType, userEntitlements))
+            {
+                return (DomainFailure)new ForbiddenFailure(
+                    EntitlementKeys.EntitlementRequiredErrorCode,
+                    "This AI-graded practice mode requires a Pro subscription.");
+            }
+        }
 
         var candidates = await repository.GetPublishedExercisesAsync(
             targetLanguage,
@@ -42,6 +57,13 @@ public sealed class StartPracticeSessionCommandHandler(
                 type: request.ExerciseType,
                 levelCode: request.LevelCode,
                 cancellationToken: cancellationToken);
+        }
+
+        if (userEntitlements is not null)
+        {
+            candidates = candidates
+                .Where(e => IsExerciseTypeAllowed(e.Type, userEntitlements))
+                .ToArray();
         }
 
         if (candidates.Count == 0)
