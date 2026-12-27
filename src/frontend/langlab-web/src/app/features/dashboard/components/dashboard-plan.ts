@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { StudyPlanApi } from '../../../core/ai/study-plan-api.service';
 import type { StudyPlanItemDto } from '../../../core/ai/ai.models';
-import { SessionStore } from '../../../core/session/session.store';
+import { ENTITLEMENT_KEYS, SessionStore } from '../../../core/session/session.store';
 import { learningDay } from '../../../core/learning/learning-day';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { UiStateBox, UiCard, UiLink, UiBadge, UiIcon, UiCheckbox, UiAlert } from '../../../shared/ui';
@@ -22,7 +22,9 @@ export class DashboardPlan {
   protected readonly plan = rxResource({
     params: () => {
       const owner = this.session.learningContext();
-      return owner && this.session.isAuthenticated() ? { owner, day: this.day() } : undefined;
+      return owner && this.session.isAuthenticated() && this.session.hasEntitlement(ENTITLEMENT_KEYS.aiTutor)
+        ? { owner, day: this.day() }
+        : undefined;
     },
     stream: ({ params }) => this.api.getCurrentStudyPlan(params.owner.language),
   });

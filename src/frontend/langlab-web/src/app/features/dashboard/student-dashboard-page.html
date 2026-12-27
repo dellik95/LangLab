@@ -49,10 +49,19 @@
             }
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            @for (rec of goalRecommendations().slice(0, 3); track rec.goalId) {
+            @for (rec of unlockedGoalRecommendations().slice(0, 3); track rec.goalId) {
               <ll-link [to]="rec.route" variant="soft" size="sm">
                 <ll-icon name="sparkles" [size]="13" />
                 <span>{{ rec.ctaKey | t }}</span>
+              </ll-link>
+            } @empty {
+              <ll-link to="/app/courses" variant="soft" size="sm">
+                <ll-icon name="book-open" [size]="13" />
+                <span>{{ 'nav.courses' | t }}</span>
+              </ll-link>
+              <ll-link to="/app/practice" variant="soft" size="sm">
+                <ll-icon name="target" [size]="13" />
+                <span>{{ 'nav.practice' | t }}</span>
               </ll-link>
             }
           </div>

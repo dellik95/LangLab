@@ -1,3 +1,5 @@
+import { ENTITLEMENT_KEYS, type EntitlementKey } from '../session/session.store';
+
 export type LearningGoalId = 'travel' | 'work' | 'study' | 'relocation' | 'culture';
 
 export interface GoalRecommendation {
@@ -7,6 +9,7 @@ export interface GoalRecommendation {
   readonly route: string;
   readonly ctaKey: string;
   readonly roleplayScenarioId: string;
+  readonly requiredEntitlement: EntitlementKey;
 }
 
 const GOAL_KEYWORDS: Readonly<Record<string, readonly string[]>> = {
@@ -40,6 +43,7 @@ export const GOAL_RECOMMENDATIONS: Readonly<Record<LearningGoalId, GoalRecommend
     route: '/app/ai/roleplay',
     ctaKey: 'goals.ctaTravel',
     roleplayScenarioId: 'hotel-checkin',
+    requiredEntitlement: ENTITLEMENT_KEYS.aiRoleplay,
   },
   work: {
     goalId: 'work',
@@ -48,6 +52,7 @@ export const GOAL_RECOMMENDATIONS: Readonly<Record<LearningGoalId, GoalRecommend
     route: '/app/ai/roleplay',
     ctaKey: 'goals.ctaWork',
     roleplayScenarioId: 'job-interview-madrid',
+    requiredEntitlement: ENTITLEMENT_KEYS.aiRoleplay,
   },
   study: {
     goalId: 'study',
@@ -56,6 +61,7 @@ export const GOAL_RECOMMENDATIONS: Readonly<Record<LearningGoalId, GoalRecommend
     route: '/app/ai/study-plan',
     ctaKey: 'goals.ctaStudy',
     roleplayScenarioId: 'cafe-smalltalk',
+    requiredEntitlement: ENTITLEMENT_KEYS.aiTutor,
   },
   relocation: {
     goalId: 'relocation',
@@ -64,6 +70,7 @@ export const GOAL_RECOMMENDATIONS: Readonly<Record<LearningGoalId, GoalRecommend
     route: '/app/ai/roleplay',
     ctaKey: 'goals.ctaRelocation',
     roleplayScenarioId: 'apartment-rental-valencia',
+    requiredEntitlement: ENTITLEMENT_KEYS.aiRoleplay,
   },
   culture: {
     goalId: 'culture',
@@ -72,6 +79,7 @@ export const GOAL_RECOMMENDATIONS: Readonly<Record<LearningGoalId, GoalRecommend
     route: '/app/ai/roleplay',
     ctaKey: 'goals.ctaCulture',
     roleplayScenarioId: 'cafe-smalltalk',
+    requiredEntitlement: ENTITLEMENT_KEYS.aiRoleplay,
   },
 };
 

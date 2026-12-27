@@ -71,13 +71,13 @@ import type { SettingsFeedbackEvent } from './settings-config-tab';
                     @if (plan.requiresQuote) {
                       {{ 'pricing.byAgreement' | t }}
                     } @else {
-                      {{ amount(plan.monthlyPriceCents, plan.currency)
-                      }}<span class="text-xs font-normal text-[var(--color-text-secondary)]">{{
+                      {{ amount(plan.monthlyPriceCents, plan.currency) }}
+                      <span class="text-xs font-normal text-[var(--color-text-secondary)]">{{
                         'pricing.monthly' | t
                       }}</span>
                       ·
-                      {{ amount(plan.annualPriceCents, plan.currency)
-                      }}<span class="text-xs font-normal text-[var(--color-text-secondary)]">{{
+                      {{ amount(plan.annualPriceCents, plan.currency) }}
+                      <span class="text-xs font-normal text-[var(--color-text-secondary)]">{{
                         'pricing.annual' | t
                       }}</span>
                     }
