@@ -14,7 +14,7 @@
       "kind": "grammar-table",
       "title": "Найвищий ступінь смаку (-ísimo) і контраст «ser vs estar» із десертами",
       "notes": [
-        "Щоб передати іспанське захоплення десертом на рівні A2, одного <code>muy bueno</code> замало! Іспанці обожнюють абсолютний суперлатив із суфіксом <code>-ísimo / -ísima / -ísimos / -ísimas</code> (завжди з тильдою на першому <code>í</code>!): відкиньте кінцеву голосну прикметника й додайте суфікс: <code>bueno → buenísimo</code>, <code>frío → friísimo</code>, <code>cremoso → cremosísimo</code>.",
+        "Щоб передати іспанське захоплення десертом на рівні A2, одного <code>muy bueno</code> замало! Іспанці обожнюють абсолютний найвищий ступінь із суфіксом <code>-ísimo / -ísima / -ísimos / -ísimas</code> (завжди з тильдою на першому <code>í</code>!): відкиньте кінцеву голосну прикметника й додайте суфікс: <code>bueno → buenísimo</code>, <code>frío → friísimo</code>, <code>cremoso → cremosísimo</code>.",
         "Запам’ятайте важливу орфографічну зміну, щоб зберегти звук <code>/k/</code> перед <code>í</code>: літера <code>c</code> переходить у <code>qu</code>! Тому <code>rico → riquísimo</code> («неймовірно смачний»), <code>fresco → fresquísimo</code> («свіжесенький / крижаний»). А прикметники на <code>-z</code> змінюють <code>z → c</code>: <code>dulce</code> вже закінчується на <code>-ce</code>, тому дає <code>dulcísimo</code>.",
         "Розрізняйте <code>ser</code> і <code>estar</code> зі смаком! Коли ви оцінюєте конкретний десерт, який щойно скуштували, вживайте <code>estar</code>: <code>Este flan está riquísimo</code>, <code>La horchata está fresquísima</code>. Коли говорите про загальну властивість продукту взагалі — <code>ser</code>: <code>La horchata es una bebida vegetal muy típica de Valencia</code>.",
         "Для полуденної перекуски (<code>merienda</code>) ідеально пасує дієслово <code>apetecer</code> («хотітися / мати охоту»), яке працює як <code>gustar</code>: <code>Me apetece una tarrina de dos bolas</code>, <code>¿Os apetecen unos fartons?</code>"
@@ -23,7 +23,7 @@
         {
           "headers": [
             "Базовий прикметник",
-            "Суперлатив (-ísimo/a)",
+            "Найвищий ступінь (-ísimo/a)",
             "Орфографічне правило",
             "Приклад у кафе / джелатерії (ES)"
           ],
@@ -324,7 +324,7 @@
       "kind": "dialogue",
       "title": "Діалог: Полуденок в історичній орчатерії в центрі Валенсії",
       "notes": [
-        "Ірина та її колега Пабло прогулюються біля Plaza de la Reina у Валенсії о шостій вечора й заходять на традиційну <code>merienda</code>. Зверніть увагу на <code>apetecer</code>, суперлативи на <code>-ísimo</code> і точну лексику десертів."
+        "Ірина та її колега Пабло прогулюються біля Plaza de la Reina у Валенсії о шостій вечора й заходять на традиційну <code>merienda</code>. Зверніть увагу на <code>apetecer</code>, форми найвищого ступеня на <code>-ísimo</code> і точну лексику десертів."
       ],
       "dialogue": [
         {
@@ -355,7 +355,7 @@
           "speaker": "Camarero",
           "target": "Sí, claro, los hacemos aquí cada mañana y están buenísimos. ¿Y para ti?",
           "translation": "Так, звісно, ми печемо їх тут щоранку, і вони неймовірно смачні. А для тебе?",
-          "note": "<code>los hacemos</code> (прямий займенник <code>los</code> = <code>los fartons</code>) + суперлатив <code>buenísimos</code>."
+          "note": "<code>los hacemos</code> (прямий займенник <code>los</code> = <code>los fartons</code>) + найвищий ступінь <code>buenísimos</code>."
         },
         {
           "speaker": "Pablo",
@@ -373,7 +373,7 @@
           "speaker": "Iryna",
           "target": "¡Mmm, acabo de probar la horchata! Está fresquísima y riquísima, mucho menos pesada que un batido.",
           "translation": "Ммм, я щойно скуштувала орчату! Вона свіжесенька й неймовірно смачна, значно легша за молочний коктейль.",
-          "note": "Суперлативи <code>fresquísima</code> і <code>riquísima</code> + порівняння <code>menos pesada que</code>."
+          "note": "Форми найвищого ступеня <code>fresquísima</code> і <code>riquísima</code> + порівняння <code>menos pesada que</code>."
         },
         {
           "speaker": "Pablo",
@@ -406,7 +406,7 @@
     ],
     "gaps": [
       {
-        "prompt": "¡Mmm! Esta tarta de queso casera está ___. (rico — суперлатив, ж.р.)",
+        "prompt": "¡Mmm! Esta tarta de queso casera está ___. (rico — найвищий ступінь, ж.р.)",
         "solution": "riquísima",
         "accepted": [
           "riquísima"
@@ -424,7 +424,7 @@
         "explanation": "З інфінітивом (<code>tomar</code>) вживаємо 3-тю особу однини: <code>¿te apetece tomar…?</code>"
       },
       {
-        "prompt": "Los fartons recién hechos de esta horchatería están ___. (bueno — суперлатив, мн. ч.р.)",
+        "prompt": "Los fartons recién hechos de esta horchatería están ___. (bueno — найвищий ступінь, мн. ч.р.)",
         "solution": "buenísimos",
         "accepted": [
           "buenísimos"
@@ -555,7 +555,7 @@
       ]
     },
     {
-      "title": "Граматика A2: суперлативи, apetecer і ser/estar",
+      "title": "Граматика A2: форми найвищого ступеня, apetecer і ser/estar",
       "items": [
         {
           "term": "rico → riquísimo / riquísima",
@@ -654,11 +654,11 @@
   ],
   "mission": {
     "title": "Солодка merienda у Валенсії",
-    "prompt": "<p>Напишіть короткий допис у тревел-блозі або діалог (6–8 речень) про вашу полуденну <code>merienda</code> у Валенсії:</p><ol><li><strong>Вибір закладу та бажання:</strong> використайте <code>me apetece / nos apetece</code> і назвіть час полуденку (<code>a las seis de la tarde</code>).</li><li><strong>Замовлення:</strong> замовте <code>horchata con fartons</code> і морозиво (<code>en tarrina</code> або <code>en cucurucho</code>, вкажіть кількість <code>bolas</code>) або один із класичних десертів (<code>flan, tarta de queso, arroz con leche</code>) та спитайте, чи він <code>casero/a</code>.</li><li><strong>Враження:</strong> вжийте щонайменше два суперлативи на <code>-ísimo/-ísima</code> (наприклад, <code>riquísima, fresquísima, buenísimo</code>) із дієсловом <code>estar</code> та одне порівняння (<code>más… que / menos… que</code>).</li></ol>",
+    "prompt": "<p>Напишіть короткий допис у тревел-блозі або діалог (6–8 речень) про вашу полуденну <code>merienda</code> у Валенсії:</p><ol><li><strong>Вибір закладу та бажання:</strong> використайте <code>me apetece / nos apetece</code> і назвіть час полуденку (<code>a las seis de la tarde</code>).</li><li><strong>Замовлення:</strong> замовте <code>horchata con fartons</code> і морозиво (<code>en tarrina</code> або <code>en cucurucho</code>, вкажіть кількість <code>bolas</code>) або один із класичних десертів (<code>flan, tarta de queso, arroz con leche</code>) та спитайте, чи він <code>casero/a</code>.</li><li><strong>Враження:</strong> вжийте щонайменше два форми найвищого ступеня на <code>-ísimo/-ísima</code> (наприклад, <code>riquísima, fresquísima, buenísimo</code>) із дієсловом <code>estar</code> та одне порівняння (<code>más… que / menos… que</code>).</li></ol>",
     "criteria": [
       "Правильно використано конструкцію «me/te/nos apetece» і лексику «merienda».",
       "Точно вжито слова уроку (horchata, fartons, tarrina/cucurucho, bola, flan / tarta de queso / arroz con leche, casero).",
-      "Коректно утворено щонайменше два суперлативи на «-ísimo» (з орфографією c → qu у riquísimo/fresquísimo та тильдою).",
+      "Коректно утворено щонайменше два форми найвищого ступеня на «-ísimo» (з орфографією c → qu у riquísimo/fresquísimo та тильдою).",
       "Правильно розрізнено «estar» (смак страви) та «ser» (домашній / властивість)."
     ]
   }

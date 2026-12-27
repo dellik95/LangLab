@@ -4,7 +4,7 @@
   "estimatedMinutes": 20,
   "xpReward": 60,
   "objectives": [
-    "Use high-frequency B1 verbal periphrases (<code>acabar de + inf., volver a + inf., seguir + gerundio, empezar a + inf., dejar de + inf.</code>) to narrate your first week in a new role.",
+    "Use high-frequency B1 two-verb patterns (<code>acabar de + inf., volver a + inf., seguir + gerundio, empezar a + inf., dejar de + inf.</code>) to narrate your first week in a new role.",
     "Master 15 onboarding and team-role expressions: <code>incorporarse al equipo, responsable de, departamento, compañero/a, procesos internos, ponerse al día, ordenador portátil</code>.",
     "Introduce yourself to colleagues, clarify reporting lines on the <code>organigrama</code>, and ask questions (<code>resolver dudas</code>) in a friendly Spanish office culture.",
     "Navigate everyday Spanish workplace habits—including Valencia's morning coffee/snack break."
@@ -12,9 +12,9 @@
   "blocks": [
     {
       "kind": "grammar-table",
-      "title": "Onboarding Verbal Periphrases: acabar de, volver a, seguir + gerundio",
+      "title": "Onboarding Two-Verb Patterns: acabar de, volver a, seguir + gerundio",
       "notes": [
-        "During your first week in a new job, you constantly describe transitions: you just joined, you're reviewing docs again, you're still learning internal workflows. Spanish expresses these exact nuances with <mark>verbal periphrases (<code>perífrasis verbales</code>)</mark>.",
+        "During your first week in a new job, you constantly describe transitions: you just joined, you're reviewing docs again, you're still learning internal workflows. Spanish expresses these exact nuances with <mark>two-verb patterns (<code>perífrasis verbales</code>)</mark>.",
         "<code>Acabar de + infinitive</code> in the present tense means 'to have just done something': <code>Acabo de incorporarme al equipo de producto</code> ('I've just joined the product team'). Crucial: use the present tense <code>acabo de</code>, NOT the preterite!",
         "<code>Volver a + infinitive</code> means 'to do something again' (much more idiomatic than tacking on <code>otra vez</code>): <code>Voy a volver a revisar los procesos internos</code> ('I'm going to review the internal processes again'). Meanwhile, <code>seguir / continuar + gerundio</code> expresses an ongoing process: <code>Sigo aprendiendo cómo funciona el sistema</code> ('I'm still learning how the system works').",
         "Two more workhorses round out your toolkit: <code>empezar a + infinitive</code> ('to start doing') and <code>dejar de + infinitive</code> ('to stop doing'): <code>Hoy empiezo a colaborar con el departamento de diseño</code>."
@@ -22,7 +22,7 @@
       "tables": [
         {
           "headers": [
-            "Periphrasis",
+            "Verb pattern",
             "Meaning (EN)",
             "Sample IPA (es-ES)",
             "First-Week Example (ES)"
@@ -330,7 +330,7 @@
           "speaker": "Taras",
           "target": "¡Muchas gracias por la acogida, Carmen! Ha sido genial. Acabo de recoger mi ordenador portátil y ya tengo las credenciales del correo.",
           "translation": "Thank you so much for the warm welcome, Carmen! It was great. I just picked up my laptop and already have my email credentials.",
-          "note": "Periphrasis <code>Acabo de recoger</code> + <code>acogida, ordenador portátil, credenciales</code>."
+          "note": "Verb pattern <code>Acabo de recoger</code> + <code>acogida, ordenador portátil, credenciales</code>."
         },
         {
           "speaker": "Carmen",
@@ -342,7 +342,7 @@
           "speaker": "Taras",
           "target": "Perfecto. Ya he leído el resumen de mis funciones; sin embargo, me gustaría volver a revisar los procesos internos de soporte técnico.",
           "translation": "Perfect. I've already read the summary of my duties; however, I'd like to review the internal tech-support processes again.",
-          "note": "Periphrasis <code>volver a revisar</code> + <code>funciones, procesos internos</code>."
+          "note": "Verb pattern <code>volver a revisar</code> + <code>funciones, procesos internos</code>."
         },
         {
           "speaker": "Carmen",
@@ -354,7 +354,7 @@
           "speaker": "Taras",
           "target": "Genial. Mientras tanto, sigo poniéndome al día con la guía interna y empiezo a familiarizarme con vuestra plataforma.",
           "translation": "Great. In the meantime, I'll keep getting up to speed with the internal guide and start familiarizing myself with your platform.",
-          "note": "Periphrases <code>sigo poniéndome al día</code> and <code>empiezo a familiarizarme</code> + Spain's <code>vuestra</code>."
+          "note": "Verb Patterns <code>sigo poniéndome al día</code> and <code>empiezo a familiarizarme</code> + Spain's <code>vuestra</code>."
         },
         {
           "speaker": "Carmen",
@@ -408,7 +408,7 @@
         "accepted": [
           "volver"
         ],
-        "hint": "Repetition periphrasis: <code>___ a + infinitive</code>.",
+        "hint": "Repetition verb pattern: <code>___ a + infinitive</code>.",
         "explanation": "<code>Volver a revisar</code> means 'to review again.'"
       },
       {
@@ -479,7 +479,7 @@
           "¿Me podrías volver a enseñar el organigrama del departamento?"
         ],
         "hint": "<code>¿Podrías volver a…?</code> + <code>el organigrama del departamento</code>.",
-        "explanation": "Pairs polite <code>Condicional</code> with the repetition periphrasis <code>volver a</code>."
+        "explanation": "Pairs polite <code>Condicional</code> with the repetition verb pattern <code>volver a</code>."
       },
       {
         "prompt": "My colleague is in charge of the welcome meeting and the credentials.",
@@ -499,7 +499,7 @@
           "Ya he recibido el ordenador portátil y estoy empezando a familiarizarme con mis funciones."
         ],
         "hint": "<code>ordenador portátil</code> (Spain!) + <code>empiezo a familiarizarme con</code> + <code>funciones</code>.",
-        "explanation": "Peninsular Spanish <code>ordenador portátil</code> + starting-action periphrasis."
+        "explanation": "Peninsular Spanish <code>ordenador portátil</code> + starting-action verb pattern."
       },
       {
         "prompt": "Thanks for the welcome; my mentor has helped me clear up all my questions.",
@@ -515,7 +515,7 @@
   },
   "reviewLists": [
     {
-      "title": "Onboarding Verbal Periphrases",
+      "title": "Onboarding Two-Verb Patterns",
       "items": [
         {
           "term": "acabar de + infinitivo",
@@ -645,7 +645,7 @@
     "title": "Team Intro Message: My First Week in Valencia",
     "prompt": "<p>Write a welcome message for your team chat (Slack / Teams) or an email to your mentor after your first three days in Valencia (7–9 sentences):</p><ol><li><strong>Introduction (2 sentences):</strong> use <code>acabar de + inf.</code> to share which <code>departamento</code> you joined and thank everyone for the <code>acogida</code>.</li><li><strong>Onboarding progress (3 sentences):</strong> use <code>seguir + gerundio</code> and <code>empezar a + inf.</code>, mentioning <code>ponerse al día</code>, <code>procesos internos</code>, <code>ordenador portátil</code>, or <code>credenciales</code>.</li><li><strong>Asking your mentor (2 sentences):</strong> use <code>volver a + inf.</code> and <code>¿Tienes un hueco?</code> to review the <code>organigrama</code> or <code>funciones</code> and <code>resolver dudas</code>.</li><li><strong>Team spirit (1 sentence):</strong> invite your new <code>compañeros</code> for a coffee break (<code>¿Os apetece tomar un café?</code>).</li></ol>",
     "criteria": [
-      "Accurately uses at least three verbal periphrases (acabar de + inf., seguir + gerundio, volver a + inf., empezar a + inf.).",
+      "Accurately uses at least three two-verb patterns (acabar de + inf., seguir + gerundio, volver a + inf., empezar a + inf.).",
       "Handles reflexive pronouns and gerund accents properly (incorporarme, poniéndome al día, familiarizarme).",
       "Incorporates at least 6 vocabulary items from the lesson (including Spain's 'ordenador portátil').",
       "Keeps a warm, professional Spanish team tone (including vosotros if addressing the whole team)."

@@ -6,15 +6,15 @@
   "objectives": [
     "Use Spain's postal service <code>Correos</code> with ease: send <code>correo certificado</code>, pick up a <code>paquete</code> with an <code>aviso de llegada</code>, and track shipments via a <code>código de seguimiento</code>.",
     "Request and discuss notarial and legalization services in Spain: <code>notaría, traducción jurada, apostilla de La Haya, compulsar una copia, poder notarial</code>.",
-    "Use the verbal periphrases <code>acabar de + infinitivo</code> (to have just done) and <code>volver a + infinitivo</code> (to do again) fluently when talking about paperwork and deliveries.",
-    "Combine periphrases with the reflexive passive (<code>Aquí se compulsan copias</code>, <code>La apostilla se tramita en el Ministerio</code>) to explain official procedures."
+    "Use the two-verb patterns <code>acabar de + infinitivo</code> (to have just done) and <code>volver a + infinitivo</code> (to do again) fluently when talking about paperwork and deliveries.",
+    "Combine verb patterns with the reflexive passive (<code>Aquí se compulsan copias</code>, <code>La apostilla se tramita en el Ministerio</code>) to explain official procedures."
   ],
   "blocks": [
     {
       "kind": "grammar-table",
-      "title": "Periphrases 'acabar de + inf.' & 'volver a + inf.' + Reflexive Passive ('se')",
+      "title": "Verb Patterns 'acabar de + inf.' & 'volver a + inf.' + Reflexive Passive ('se')",
       "notes": [
-        "At CEFR B1, two Spanish verbal periphrases immediately make your speech sound native: <code>acabar de + infinitivo</code> expresses an action that <mark>just happened</mark> (<code>Acabo de recoger el paquete en Correos</code> — 'I just picked up the parcel at the post office'). In the imperfect (<code>acababa de + inf.</code>), it means 'had just done (before another past event)'.",
+        "At CEFR B1, two Spanish two-verb patterns immediately make your speech sound native: <code>acabar de + infinitivo</code> expresses an action that <mark>just happened</mark> (<code>Acabo de recoger el paquete en Correos</code> — 'I just picked up the parcel at the post office'). In the imperfect (<code>acababa de + inf.</code>), it means 'had just done (before another past event)'.",
         "<code>volver a + infinitivo</code> expresses <mark>doing something again</mark> and replaces a clunky <code>otra vez</code>: instead of <code>Tengo que enviar el documento otra vez</code>, Spaniards naturally say <code>Tengo que volver a enviar el documento</code>.",
         "Watch the conjugations: <code>acabar</code> is completely regular (<code>acabo, acabas, acaba, acabamos, acabáis, acaban</code>), whereas <code>volver</code> undergoes an <code>o → ue</code> stem change when stressed (<code>vuelvo, vuelves, vuelve, volvemos, volvéis, vuelven</code>)!",
         "When explaining <em>how</em> and <em>where</em> postal or notarial tasks are handled in Spain, combine these with the <code>pasiva refleja</code> (<code>se + 3rd-person sg./pl.</code>): <code>Aquí se compulsa la copia</code>, <code>En Correos se envían cartas certificadas</code>."
@@ -347,7 +347,7 @@
           "speaker": "Iryna",
           "target": "Gracias. ¡Qué alivio! Es la traducción jurada de mi título con la apostilla. La semana pasada se perdió una carta y tuve que volver a pedirla.",
           "translation": "Thank you. What a relief! It's the sworn translation of my degree with the apostille. Last week a letter got lost and I had to request it again.",
-          "note": "<code>traducción jurada, apostilla</code> + periphrasis <code>volver a pedirla</code>."
+          "note": "<code>traducción jurada, apostilla</code> + verb pattern <code>volver a pedirla</code>."
         },
         {
           "speaker": "Empleado de Correos",
@@ -409,7 +409,7 @@
         "accepted": [
           "Acabo"
         ],
-        "hint": "The 'have just done' periphrasis uses the <code>Presente</code>: <code>acabar de + inf.</code>",
+        "hint": "The 'have just done' verb pattern uses the <code>Presente</code>: <code>acabar de + inf.</code>",
         "explanation": "For an action that just happened, use <code>Acabo de recoger</code> (never <code>Acabé de</code>!)."
       },
       {
@@ -418,7 +418,7 @@
         "accepted": [
           "volver"
         ],
-        "hint": "After <code>he tenido que</code>, use the infinitive of the 'do again' periphrasis (<code>___ a enviar</code>).",
+        "hint": "After <code>he tenido que</code>, use the infinitive of the 'do again' verb pattern (<code>___ a enviar</code>).",
         "explanation": "<code>Volver a + infinitivo</code> means 'to do an action again'."
       },
       {
@@ -477,7 +477,7 @@
           "He tenido que volver a enviar los documentos por correo certificado."
         ],
         "hint": "<code>Tuve que volver a enviar</code> (no redundant <code>otra vez</code>!) + <code>los documentos por correo certificado</code>.",
-        "explanation": "The periphrasis <code>volver a enviar</code> already carries the meaning 'again'."
+        "explanation": "The verb pattern <code>volver a enviar</code> already carries the meaning 'again'."
       },
       {
         "prompt": "Official copies are certified at this notary's office.",
@@ -523,7 +523,7 @@
   },
   "reviewLists": [
     {
-      "title": "Periphrases & Procedural Passive",
+      "title": "Verb Patterns & Procedural Passive",
       "items": [
         {
           "term": "acabar de + infinitivo (Presente)",

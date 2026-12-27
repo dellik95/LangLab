@@ -191,6 +191,108 @@
       }
     },
     {
+      "kind": "vocabulary",
+      "title": "Живий словник заперечень і природних реакцій у розмові",
+      "notes": [
+        "Ці короткі заперечні фрази потрібні буквально в кожній розмові: щоб ввічливо відмовитися, сказати «поняття не маю» чи «вже ні»."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Іспанською (ES)",
+            "Українською (UK)",
+            "Вимова (IPA)",
+            "Приклад"
+          ],
+          "rows": [
+            [
+              "nada",
+              "нічого",
+              "/ˈnaða/",
+              "No necesito nada más, gracias."
+            ],
+            [
+              "nadie",
+              "ніхто",
+              "/ˈnaðje/",
+              "No conozco a nadie aquí."
+            ],
+            [
+              "nunca / jamás",
+              "ніколи",
+              "/ˈnuŋka/",
+              "Nunca bebo café por la noche."
+            ],
+            [
+              "tampoco",
+              "також ні",
+              "/tamˈpoko/",
+              "Yo tampoco como carne."
+            ],
+            [
+              "ningún / ninguna",
+              "жоден / жодна",
+              "/niŋˈɡun/",
+              "No tengo ningún problema."
+            ],
+            [
+              "todavía no",
+              "ще ні",
+              "/toðaˈβia ˈno/",
+              "¿Ya comes? — Todavía no."
+            ],
+            [
+              "ya no",
+              "вже ні, більше ні",
+              "/ˈʝa ˈno/",
+              "Ya no vivo en Madrid."
+            ],
+            [
+              "¡Ni idea!",
+              "Поняття не маю!",
+              "/ni iˈðea/",
+              "¿Dónde está? — ¡Ni idea!"
+            ],
+            [
+              "para nada",
+              "зовсім ні, анітрохи",
+              "/ˈpaɾa ˈnaða/",
+              "¿Te molesta? — ¡Para nada!"
+            ],
+            [
+              "de nada",
+              "нема за що (у відповідь на дякую)",
+              "/de ˈnaða/",
+              "¡Muchas gracias! — ¡De nada!"
+            ]
+          ],
+          "readingColumns": [
+            0,
+            3
+          ]
+        }
+      ],
+      "examples": [
+        [
+          "¿Te molesta si abro la ventana? — ¡Para nada, ábrela!",
+          "Тобі не заважає, якщо я відчиню вікно? — Зовсім ні, відчиняй!",
+          "",
+          "/te moˈlesta si ˈaβɾo la βenˈtana ˈpaɾa ˈnaða ˈaβɾela/"
+        ],
+        [
+          "Todavía no hablo rápido, pero ya no tengo miedo de hablar.",
+          "Я ще не говорю швидко, але вже не боюся розмовляти.",
+          "",
+          "/toðaˈβia no ˈaβlo ˈrapiðo ˈpeɾo ˈʝa no ˈteŋɡo ˈmjeðo ðe aˈβlaɾ/"
+        ]
+      ],
+      "callout": {
+        "tone": "tip",
+        "title": "Магічна пара для розмови: «todavía no» vs «ya no»",
+        "body": "<code>Todavía no</code> = «ще ні» (дія ще попереду), а <code>ya no</code> = «вже ні» (дія була раніше, але закінчилася): <code>Todavía no ceno</code> vs <code>Ya no fumo</code>."
+      }
+    },
+    {
       "kind": "dialogue",
       "title": "Діалог: Правила та звички у спільній квартирі",
       "notes": [

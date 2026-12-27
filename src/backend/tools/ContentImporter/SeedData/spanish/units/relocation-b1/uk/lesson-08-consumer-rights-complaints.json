@@ -6,15 +6,15 @@
   "objectives": [
     "Захищати свої права споживача в Іспанії: <code>hoja de reclamaciones, garantía, devolución, servicio técnico, atención al cliente, reclamar, compensación</code>.",
     "Впевнено вести формальну переписку й розмову про брак товару чи неякісну послугу (<code>ticket de compra, defecto de fábrica, reembolso, plazo, Oficina de Consumo</code>).",
-    "Вибудовувати переконливу аргументацію рівня B1 за допомогою офіційних дискурсивних маркерів: <code>dado que</code> (причина), <code>por consiguiente</code> (наслідок) та <code>a pesar de que</code> (поступка).",
+    "Вибудовувати переконливу аргументацію рівня B1 за допомогою офіційних слів-зв’язок: <code>dado que</code> (причина), <code>por consiguiente</code> (наслідок) та <code>a pesar de que</code> (поступка).",
     "Грамотно складати письмову претензію або вимогу компенсації без емоцій, але з чіткими аргументами."
   ],
   "blocks": [
     {
       "kind": "grammar-table",
-      "title": "Офіційні дискурсивні маркери для скарг і аргументації: dado que, por consiguiente, a pesar de que",
+      "title": "Офіційні слова-зв’язки для скарг і аргументації: dado que, por consiguiente, a pesar de que",
       "notes": [
-        "Щоб ваша скарга в магазин, телеком-компанію чи авіалінію в Іспанії сприймалася серйозно, замініть побутові <code>porque, así que, pero</code> на елегантні дискурсивні маркери рівня B1: <mark><code>dado que</code></mark> (оскільки), <mark><code>por consiguiente</code></mark> (отже / унаслідок цього) та <mark><code>a pesar de que</code></mark> (незважаючи на те що).",
+        "Щоб ваша скарга в магазин, телеком-компанію чи авіалінію в Іспанії сприймалася серйозно, замініть побутові <code>porque, así que, pero</code> на елегантні слова-зв’язки рівня B1: <mark><code>dado que</code></mark> (оскільки), <mark><code>por consiguiente</code></mark> (отже / унаслідок цього) та <mark><code>a pesar de que</code></mark> (незважаючи на те що).",
         "<strong>1. Причина (<code>dado que / puesto que</code> + Indicativo):</strong> вводить відомий або документально підтверджений факт, зазвичай на початку речення: <code>Dado que el portátil sigue en garantía, solicito una reparación gratuita.</code>",
         "<strong>2. Наслідок (<code>por consiguiente / por lo tanto</code>):</strong> логічно виводить вашу вимогу з наведених фактів (виділяється комами!): <code>El servicio técnico no cumplió el plazo; por consiguiente, exijo el reembolso íntegro.</code>",
         "<strong>3. Поступка (<code>a pesar de que</code> + Indicativo / Subjuntivo):</strong> для реального факту, який уже стався, використовуйте <code>Indicativo</code>: <code>A pesar de que llamé tres veces a atención al cliente, nadie me dio una solución.</code> (А для гіпотези чи майбутньої перешкоди — <code>Subjuntivo</code>: <code>A pesar de que me ofrezcan un vale, prefiero la devolución del dinero.</code>)"
@@ -527,7 +527,7 @@
   },
   "reviewLists": [
     {
-      "title": "Офіційні дискурсивні маркери (B1)",
+      "title": "Офіційні слова-зв’язки (B1)",
       "items": [
         {
           "term": "dado que / puesto que + Indicativo",
@@ -587,7 +587,7 @@
   ],
   "questions": [
     {
-      "prompt": "Який дискурсивний маркер найкраще підходить для логічного НАСЛІДКУ в офіційній скарзі: «No cumplieron el plazo; ___, solicito el reembolso.»",
+      "prompt": "Який слово-зв’язка найкраще підходить для логічного НАСЛІДКУ в офіційній скарзі: «No cumplieron el plazo; ___, solicito el reembolso.»",
       "options": [
         "a pesar de que",
         "dado que",
@@ -657,7 +657,7 @@
     "title": "Офіційна претензія в Сарагосі: лист до atención al cliente",
     "prompt": "<p>Ви замовили кавоварку або побутову техніку в магазині Сарагоси, але вона приїхала з <code>defecto de fábrica</code>, а <code>servicio técnico</code> не вирішує проблему вже три тижні. Напишіть офіційну скаргу (8–10 речень) на адресу <code>atención al cliente</code>:</p><ol><li>Почніть із формального звертання (<code>Estimados señores:</code>) і коротко опишіть покупку (згадайте <code>ticket de compra</code> і <code>garantía</code>).</li><li>Обов’язково використайте всі три офіційні маркери B1: <strong><code>dado que</code></strong>, <strong><code>a pesar de que</code></strong> та <strong><code>por consiguiente</code></strong>.</li><li>Чітко сформулюйте вимогу (<code>devolución / reembolso / compensación</code>) і додайте, що за відсутності відповіді у розумний <code>plazo</code> ви звернетеся до <code>Oficina de Consumo</code> через <code>hoja de reclamaciones</code>.</li></ol>",
     "criteria": [
-      "Правильно й органічно використано всі три дискурсивні маркери: «dado que», «a pesar de que» і «por consiguiente».",
+      "Правильно й органічно використано всі три слова-зв’язки: «dado que», «a pesar de que» і «por consiguiente».",
       "Вжито щонайменше сім термінів уроку (hoja de reclamaciones, garantía, devolución, servicio técnico, atención al cliente, reclamar, compensación, ticket de compra, defecto de fábrica, reembolso, plazo).",
       "Витримано офіційно-діловий регістр (usted / ustedes, Estimados señores, Atentamente / Quedo a la espera de su respuesta).",
       "Аргументація послідовна, ввічлива та переконлива на рівні B1."

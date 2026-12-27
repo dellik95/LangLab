@@ -400,7 +400,7 @@
           "alberga"
         ],
         "hint": "Йдеться про конкретний, реально відомий музей → <code>Indicativo</code>.",
-        "explanation": "Конкретний, визначений антецедент вимагає <code>Indicativo</code>: <code>alberga</code>."
+        "explanation": "Конкретний, визначений іменник перед que вимагає <code>Indicativo</code>: <code>alberga</code>."
       },
       {
         "prompt": "No conozco ninguna fachada modernista que ___ tanta fantasía como la Casa Batlló. (evocar — заперечення)",
@@ -409,7 +409,7 @@
           "evoque"
         ],
         "hint": "Після заперечення існування (<code>no conozco ninguna…</code>) завжди <code>Subjuntivo</code>. Пам’ятайте <code>c → qu</code>!",
-        "explanation": "<code>Evocar → evoque</code> у <code>Presente de Subjuntivo</code> після запереченого антецедента."
+        "explanation": "<code>Evocar → evoque</code> у <code>Presente de Subjuntivo</code> після запереченого іменника перед que."
       },
       {
         "prompt": "Quien ___ disfrutar del flamenco auténtico debería visitar una peña tradicional en Cádiz o Sevilla. (querer — узагальнення)",
@@ -451,7 +451,7 @@
           "El museo que guarda esta escultura está situado en el centro de Bilbao."
         ],
         "hint": "Конкретний відомий музей → <code>El museo que alberga…</code> (Indicativo) + <code>escultura</code>.",
-        "explanation": "Відомий антецедент (<code>el museo</code>) вимагає <code>Indicativo (alberga)</code>."
+        "explanation": "Відомий іменник перед que (<code>el museo</code>) вимагає <code>Indicativo (alberga)</code>."
       },
       {
         "prompt": "Немає жодної будівлі в місті, яка б передавала стільки світла, як цей фасад.",
@@ -551,7 +551,7 @@
         "Тому що дієслово exponer не має Subjuntivo."
       ],
       "answer": 1,
-      "why": "Йдеться про реальну, конкретну галерею, яку відвідали, отже антецедент відомий → <code>Indicativo</code>."
+      "why": "Йдеться про реальну, конкретну галерею, яку відвідали, отже іменник перед que відомий → <code>Indicativo</code>."
     },
     {
       "prompt": "Заповніть пропуск: «No conozco ninguna obra de arte que ___ indiferente al espectador.»",
