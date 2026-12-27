@@ -68,7 +68,7 @@ import type { SettingsFeedbackEvent } from './settings-config-tab';
               </div>
             </div>
 
-            <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+            <div class="grid gap-3 md:grid-cols-3">
               @for (p of rt.providers; track p.name) {
                 <div
                   class="rounded-xl border p-3.5 space-y-2 text-xs"

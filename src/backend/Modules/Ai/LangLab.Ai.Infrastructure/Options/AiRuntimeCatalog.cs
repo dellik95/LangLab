@@ -30,8 +30,6 @@ public sealed class AiRuntimeCatalog(
         new("Ollama", "llama3.2:3b", "Llama 3.2 3B (Ollama)", 0m, 0m, false, false, false),
         new("Ollama", "gemma3:4b", "Gemma 3 4B (Ollama)", 0m, 0m, false, false, false),
         new("Ollama", "mistral:7b", "Mistral 7B (Ollama)", 0m, 0m, false, false, false),
-
-        new("Mock", "Mock", "Deterministic Mock LLM (Offline)", 0m, 0m, true, false, true),
     ];
 
     public async Task<AdminAiRuntimeDto> GetRuntimeAsync(CancellationToken cancellationToken = default)
@@ -84,16 +82,7 @@ public sealed class AiRuntimeCatalog(
                 DefaultModel: options.OpenAI.Model.Trim(),
                 Region: options.OpenAI.Region,
                 EndpointConfigured: !string.IsNullOrWhiteSpace(options.OpenAI.Endpoint),
-                Reachable: null),
-            new(
-                Name: AiGatewayOptions.MockProvider,
-                IsActive: string.Equals(activeProvider, AiGatewayOptions.MockProvider, StringComparison.OrdinalIgnoreCase),
-                IsConfigured: true,
-                IsLocal: true,
-                DefaultModel: AiGatewayOptions.MockProvider,
-                Region: "local",
-                EndpointConfigured: true,
-                Reachable: true)
+                Reachable: null)
         };
 
         var models = new Dictionary<string, AdminAiModelOptionDto>(StringComparer.OrdinalIgnoreCase);
@@ -128,10 +117,6 @@ public sealed class AiRuntimeCatalog(
         MarkConfiguredDefault(models, nameof(options.Ollama), options.Ollama.Model, isLocal: true);
         MarkConfiguredDefault(models, nameof(options.AzureAI), options.AzureAI.Model, isLocal: false);
         MarkConfiguredDefault(models, nameof(options.OpenAI), options.OpenAI.Model, isLocal: false);
-        if (string.Equals(activeProvider, AiGatewayOptions.MockProvider, StringComparison.OrdinalIgnoreCase))
-        {
-            MarkConfiguredDefault(models, AiGatewayOptions.MockProvider, AiGatewayOptions.MockProvider, isLocal: true);
-        }
 
         var gateway = (IAiGatewayOptions)options;
         var embeddingModel = options.Embeddings?.EmbeddingModel?.Trim() ?? string.Empty;

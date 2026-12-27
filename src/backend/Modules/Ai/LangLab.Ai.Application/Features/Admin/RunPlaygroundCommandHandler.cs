@@ -17,11 +17,9 @@ public sealed class RunPlaygroundCommandHandler(
     IAiChatProvider provider,
     IAiContentModerator moderator,
     PromptTemplateRenderer promptRenderer,
-    IAiGatewayOptions options,
-    IAiPlaygroundSimulator? simulator = null)
+    IAiGatewayOptions options)
 {
     private const decimal UsdToEurRate = 0.92m;
-    private const string MockProviderKey = "Mock";
 
     public async Task<Outcome<PlaygroundRunResultDto>> HandleAsync(
         PlaygroundRunRequest request,
@@ -54,13 +52,8 @@ public sealed class RunPlaygroundCommandHandler(
             ? request.SystemPromptTemplate
             : version?.SystemPromptTemplate ?? string.Empty;
         var overridesJson = request.LanguageOverridesJson ?? version?.LanguageOverridesJson ?? "{}";
-        var useMockSimulation = string.Equals(request.Provider?.Trim(), MockProviderKey, StringComparison.OrdinalIgnoreCase)
-            && simulator is not null;
-        var effectiveProvider = useMockSimulation ? simulator!.Provider : provider;
         var runtime = version is null ? null : options.Resolve(version);
-        var model = useMockSimulation
-            ? (string.IsNullOrWhiteSpace(request.Model) ? MockProviderKey : request.Model.Trim())
-            : options.ResolveEffectiveModel(string.IsNullOrWhiteSpace(request.Model) ? runtime?.Model : request.Model);
+        var model = options.ResolveEffectiveModel(string.IsNullOrWhiteSpace(request.Model) ? runtime?.Model : request.Model);
         var temperature = request.Temperature ?? version?.Temperature ?? AgentGenerationLimits.DefaultTemperature;
         var maxOutputTokens = request.MaxOutputTokens ?? version?.MaxOutputTokens ?? AgentGenerationLimits.DefaultOutputTokens;
 
@@ -92,7 +85,7 @@ public sealed class RunPlaygroundCommandHandler(
             return new PlaygroundRunResultDto(
                 AgentKey: agentKey,
                 Model: model,
-                Provider: effectiveProvider.ProviderName,
+                Provider: provider.ProviderName,
                 LanguageOverrideKey: rendered.LanguageOverrideKey,
                 RenderedSystemPrompt: rendered.SystemPrompt,
                 RawOutput: "{}",
@@ -118,7 +111,7 @@ public sealed class RunPlaygroundCommandHandler(
         AiProviderResponse<JsonElement> response;
         try
         {
-            response = await effectiveProvider.CompleteStructuredAsync<JsonElement>(
+            response = await provider.CompleteStructuredAsync<JsonElement>(
                 new AiProviderRequest(
                     AgentKey: agentKey,
                     Model: model,
@@ -134,13 +127,13 @@ public sealed class RunPlaygroundCommandHandler(
         }
         catch (Exception ex) when (ex is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
         {
-            return MapPlaygroundFailure(ex, effectiveProvider.ProviderName, instructionLocale, timeoutCts.IsCancellationRequested);
+            return MapPlaygroundFailure(ex, provider.ProviderName, instructionLocale, timeoutCts.IsCancellationRequested);
         }
 
         var outputModeration = await moderator.ModerateOutputAsync(response.RawContent, instructionLocale, cancellationToken);
         var leakDetected = PromptInjectionGuard.ContainsSystemPromptLeak(response.RawContent);
 
-        var costUsd = useMockSimulation ? 0m : (runtime?.CalculateCostUsd(response.InputTokens, response.OutputTokens) ?? 0m);
+        var costUsd = runtime?.CalculateCostUsd(response.InputTokens, response.OutputTokens) ?? 0m;
         var costEur = Math.Round(costUsd * UsdToEurRate, 6, MidpointRounding.AwayFromZero);
 
         return new PlaygroundRunResultDto(
@@ -175,8 +168,8 @@ public sealed class RunPlaygroundCommandHandler(
             return new DomainFailure(new UnexpectedFailure(
                 AiErrorCodes.ProviderTimeout,
                 locale == "uk"
-                    ? $"Провайдер '{providerName}' не відповів вчасно. Перевірте доступність або виберіть провайдер Mock для тестування."
-                    : $"AI provider '{providerName}' timed out. Check provider availability or select Mock to test offline.",
+                    ? $"Провайдер '{providerName}' не відповів вчасно. Перевірте доступність сервісу та повторіть спробу."
+                    : $"AI provider '{providerName}' timed out. Check provider availability and try again.",
                 UpstreamErrorKind.GatewayTimeout));
         }
 
@@ -203,8 +196,8 @@ public sealed class RunPlaygroundCommandHandler(
         return new DomainFailure(new UnexpectedFailure(
             AiErrorCodes.ProviderUnavailable,
             locale == "uk"
-                ? $"AI-провайдер '{providerName}' недоступний. Запустіть сервіс або виберіть провайдер Mock для офлайн-перевірки промпту."
-                : $"AI provider '{providerName}' is unavailable. Start the provider or choose Mock to test prompts offline.",
+                ? $"AI-провайдер '{providerName}' недоступний. Перевірте налаштування та запустіть сервіс."
+                : $"AI provider '{providerName}' is unavailable. Check configuration and ensure the service is running.",
             UpstreamErrorKind.ServiceUnavailable));
     }
 }

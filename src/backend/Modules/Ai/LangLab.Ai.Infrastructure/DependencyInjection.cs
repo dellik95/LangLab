@@ -95,7 +95,6 @@ public static class DependencyInjection
 
         services.AddScoped<IDataRetentionHandler, AiDataRetentionHandler>();
         services.AddSingleton<ILangLabAiToolRegistry, LangLabAiToolRegistry>();
-        services.AddSingleton<IAiPlaygroundSimulator, MockPlaygroundSimulator>();
 
         var provider = ai[nameof(AiGatewayOptions.Provider)] ?? AiGatewayOptions.MockProvider;
         var mock = provider.Equals(AiGatewayOptions.MockProvider, StringComparison.OrdinalIgnoreCase);
