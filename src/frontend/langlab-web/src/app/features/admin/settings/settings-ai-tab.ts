@@ -16,6 +16,7 @@ import {
   UiStatCard,
 } from '../../../shared/ui';
 import {
+  AI_MODEL_KINDS,
   AdminAiApiService,
   type AdminAiAgentSummaryDto,
   type AdminAiModelActionResultDto,
@@ -170,33 +171,73 @@ import type { SettingsFeedbackEvent } from './settings-config-tab';
               </div>
             </div>
 
-            <div class="flex flex-wrap gap-1.5">
-              <button
-                type="button"
-                class="rounded-full px-2.5 py-1 text-xs font-semibold border transition-colors cursor-pointer"
-                [class]="
-                  selectedModelProvider() === 'all'
-                    ? 'border-[var(--color-primary)] bg-[var(--color-primary)] text-white'
-                    : 'border-[var(--color-border)] text-[var(--color-text-secondary)]'
-                "
-                (click)="selectedModelProvider.set('all')"
-              >
-                {{ 'common.all' | t }} ({{ rt.models.length }})
-              </button>
-              @for (p of rt.providers; track p.name) {
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">
                 <button
                   type="button"
                   class="rounded-full px-2.5 py-1 text-xs font-semibold border transition-colors cursor-pointer"
                   [class]="
-                    selectedModelProvider() === p.name
+                    selectedModelProvider() === 'all'
                       ? 'border-[var(--color-primary)] bg-[var(--color-primary)] text-white'
                       : 'border-[var(--color-border)] text-[var(--color-text-secondary)]'
                   "
-                  (click)="selectedModelProvider.set(p.name)"
+                  (click)="selectedModelProvider.set('all')"
                 >
-                  {{ p.name }}
+                  {{ 'common.all' | t }} ({{ rt.models.length }})
                 </button>
-              }
+                @for (p of rt.providers; track p.name) {
+                  <button
+                    type="button"
+                    class="rounded-full px-2.5 py-1 text-xs font-semibold border transition-colors cursor-pointer"
+                    [class]="
+                      selectedModelProvider() === p.name
+                        ? 'border-[var(--color-primary)] bg-[var(--color-primary)] text-white'
+                        : 'border-[var(--color-border)] text-[var(--color-text-secondary)]'
+                    "
+                    (click)="selectedModelProvider.set(p.name)"
+                  >
+                    {{ p.name }}
+                  </button>
+                }
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  class="rounded-full px-2.5 py-1 text-xs font-semibold border transition-colors cursor-pointer"
+                  [class]="
+                    selectedModelKind() === 'all'
+                      ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)] text-[var(--color-primary)]'
+                      : 'border-[var(--color-border)] text-[var(--color-text-secondary)]'
+                  "
+                  (click)="selectedModelKind.set('all')"
+                >
+                  {{ 'common.all' | t }}
+                </button>
+                <button
+                  type="button"
+                  class="rounded-full px-2.5 py-1 text-xs font-semibold border transition-colors cursor-pointer"
+                  [class]="
+                    selectedModelKind() === modelKinds.chat
+                      ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)] text-[var(--color-primary)]'
+                      : 'border-[var(--color-border)] text-[var(--color-text-secondary)]'
+                  "
+                  (click)="selectedModelKind.set(modelKinds.chat)"
+                >
+                  {{ 'admin.aiFilterChatModels' | t }}
+                </button>
+                <button
+                  type="button"
+                  class="rounded-full px-2.5 py-1 text-xs font-semibold border transition-colors cursor-pointer"
+                  [class]="
+                    selectedModelKind() === modelKinds.embedding
+                      ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)] text-[var(--color-primary)]'
+                      : 'border-[var(--color-border)] text-[var(--color-text-secondary)]'
+                  "
+                  (click)="selectedModelKind.set(modelKinds.embedding)"
+                >
+                  {{ 'admin.aiFilterEmbeddingModels' | t }}
+                </button>
+              </div>
             </div>
 
             <div class="overflow-x-auto">
@@ -232,8 +273,14 @@ import type { SettingsFeedbackEvent } from './settings-config-tab';
                       </td>
                       <td class="py-2.5 pr-3">
                         <div class="flex flex-wrap gap-1">
+                          <ll-badge [tone]="m.modelKind === modelKinds.embedding ? 'sky' : 'neutral'">
+                            {{ (m.modelKind === modelKinds.embedding ? 'admin.aiModelKindEmbedding' : 'admin.aiModelKindChat') | t }}
+                          </ll-badge>
                           @if (m.isConfiguredDefault) {
                             <ll-badge tone="primary">{{ 'admin.aiModelDefaultBadge' | t }}</ll-badge>
+                          }
+                          @if (m.isConfiguredEmbedding) {
+                            <ll-badge tone="warm">{{ 'admin.aiModelActiveEmbeddingBadge' | t }}</ll-badge>
                           }
                           @if (m.isInstalledLocally) {
                             <ll-badge tone="success">{{ 'admin.aiModelLocalBadge' | t }}</ll-badge>
@@ -407,8 +454,10 @@ export class SettingsAiTab {
   readonly feedback = output<SettingsFeedbackEvent>();
 
   protected readonly formatLocale = this.i18n.intlLocale;
+  protected readonly modelKinds = AI_MODEL_KINDS;
   protected readonly pending = new PendingRows();
   protected readonly selectedModelProvider = signal('all');
+  protected readonly selectedModelKind = signal<'all' | 'chat' | 'embedding'>('all');
   protected readonly addModelOpen = signal(false);
   protected readonly confirmDeleteModel = signal<AdminAiModelOptionDto | null>(null);
   protected readonly deletingModel = signal(false);
@@ -429,7 +478,12 @@ export class SettingsAiTab {
   protected readonly filteredModels = computed(() => {
     const models = this.aiRuntime()?.models ?? [];
     const provider = this.selectedModelProvider();
-    return provider === 'all' ? models : models.filter((m) => m.provider === provider);
+    const kind = this.selectedModelKind();
+    return models.filter(
+      (m) =>
+        (provider === 'all' || m.provider === provider) &&
+        (kind === 'all' || m.modelKind === kind),
+    );
   });
   protected readonly deleteConfirmMessage = computed(() => {
     const target = this.confirmDeleteModel();

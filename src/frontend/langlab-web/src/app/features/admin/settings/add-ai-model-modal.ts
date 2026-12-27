@@ -120,13 +120,9 @@ type AddModelProviderTab = typeof AI_PROVIDER_NAMES.ollama | typeof AI_PROVIDER_
 
           <ll-checkbox
             [(checked)]="ollamaSetAsDefault"
-            [disabled]="submitting() || !isOllamaActive()"
+            [disabled]="submitting() || !ollamaStatus()?.endpointConfigured"
             [label]="'admin.aiSetModelAsDefaultLabel' | t"
-            [description]="
-              (isOllamaActive()
-                ? 'admin.aiSetModelAsDefaultHint'
-                : 'admin.aiSetModelAsDefaultInactiveHint') | t
-            "
+            [description]="'admin.aiSetModelAsDefaultHint' | t"
           />
 
           <div class="flex items-center justify-end gap-2 pt-2">
@@ -212,13 +208,9 @@ type AddModelProviderTab = typeof AI_PROVIDER_NAMES.ollama | typeof AI_PROVIDER_
 
           <ll-checkbox
             [(checked)]="azureSetAsDefault"
-            [disabled]="submitting() || !isAzureActive()"
+            [disabled]="submitting() || !azureStatus()?.endpointConfigured"
             [label]="'admin.aiSetModelAsDefaultLabel' | t"
-            [description]="
-              (isAzureActive()
-                ? 'admin.aiSetModelAsDefaultHint'
-                : 'admin.aiSetModelAsDefaultInactiveHint') | t
-            "
+            [description]="'admin.aiSetModelAsDefaultHint' | t"
           />
 
           <div class="flex items-center justify-end gap-2 pt-2">
@@ -314,7 +306,7 @@ export class AddAiModelModal {
       const result = await firstValueFrom(
         this.aiApi.pullOllamaModel({
           model: this.ollamaModel().trim(),
-          setAsDefault: this.isOllamaActive() && this.ollamaSetAsDefault(),
+          setAsDefault: Boolean(this.ollamaStatus()?.endpointConfigured) && this.ollamaSetAsDefault(),
         }),
       );
       this.completed.emit(result);
@@ -338,7 +330,7 @@ export class AddAiModelModal {
           modelVersion: version.length > 0 ? version : null,
           skuName: this.azureSkuName(),
           skuCapacity: Number(this.azureSkuCapacity()),
-          setAsDefault: this.isAzureActive() && this.azureSetAsDefault(),
+          setAsDefault: Boolean(this.azureStatus()?.endpointConfigured) && this.azureSetAsDefault(),
         }),
       );
       this.completed.emit(result);

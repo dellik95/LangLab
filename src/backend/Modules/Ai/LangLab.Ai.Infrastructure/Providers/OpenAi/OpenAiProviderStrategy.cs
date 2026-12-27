@@ -12,8 +12,13 @@ namespace LangLab.Ai.Infrastructure.Providers.OpenAi;
 
 public sealed class OpenAiProviderStrategy(HttpClient httpClient) : IAiProviderStrategy
 {
-    private const int MaxListedModels = 40;
-    private static readonly string[] ChatModelPrefixes = ["gpt-", "o1", "o3", "o4", "chatgpt-"];
+    private const int MaxListedModels = 60;
+
+    private static readonly string[] ExcludedNonTextTokens =
+    [
+        "whisper", "tts", "dall-e", "moderation", "babbage", "davinci",
+        "audio", "realtime", "transcribe", "sora", "gpt-image", "computer-use"
+    ];
 
     public string ProviderName => AiProviderNames.OpenAI;
     public int DisplayOrder => 3;
@@ -57,6 +62,10 @@ public sealed class OpenAiProviderStrategy(HttpClient httpClient) : IAiProviderS
         var defaultModel = gatewayOptions.GetEffectiveProviderModel(ProviderName);
         var endpointConfigured = !string.IsNullOrWhiteSpace(provider.Endpoint);
         var configured = endpointConfigured && !string.IsNullOrWhiteSpace(provider.ApiKey);
+        var isEmbeddingProvider = string.Equals(
+            gatewayOptions.EmbeddingProvider,
+            ProviderName,
+            StringComparison.OrdinalIgnoreCase);
 
         bool? reachable = null;
         IReadOnlyList<string> discovered = [];
@@ -81,6 +90,12 @@ public sealed class OpenAiProviderStrategy(HttpClient httpClient) : IAiProviderS
         foreach (var modelName in discovered)
         {
             var isDefault = isActive && string.Equals(modelName, defaultModel, StringComparison.OrdinalIgnoreCase);
+            var isConfiguredEmbedding = isEmbeddingProvider
+                && string.Equals(modelName, provider.EmbeddingModel?.Trim(), StringComparison.OrdinalIgnoreCase);
+            var modelKind = isConfiguredEmbedding
+                ? AiModelKinds.Embedding
+                : AiProviderTransport.ClassifyModelKind(modelName);
+
             models.Add(new AdminAiModelOptionDto(
                 Provider: ProviderName,
                 Model: modelName,
@@ -90,12 +105,15 @@ public sealed class OpenAiProviderStrategy(HttpClient httpClient) : IAiProviderS
                 IsInstalledLocally: false,
                 IsConfiguredDefault: isDefault,
                 IsRecommended: false,
-                CanActivate: isActive && !isDefault,
-                CanDelete: false));
+                CanActivate: configured && modelKind == AiModelKinds.Chat && !isDefault,
+                CanDelete: false,
+                ModelKind: modelKind,
+                IsConfiguredEmbedding: isConfiguredEmbedding));
         }
 
         if (discovered.Count == 0 && configured && !string.IsNullOrWhiteSpace(defaultModel))
         {
+            var modelKind = AiProviderTransport.ClassifyModelKind(defaultModel);
             models.Add(new AdminAiModelOptionDto(
                 Provider: ProviderName,
                 Model: defaultModel,
@@ -105,8 +123,9 @@ public sealed class OpenAiProviderStrategy(HttpClient httpClient) : IAiProviderS
                 IsInstalledLocally: false,
                 IsConfiguredDefault: isActive,
                 IsRecommended: false,
-                CanActivate: false,
-                CanDelete: false));
+                CanActivate: !isActive && modelKind == AiModelKinds.Chat,
+                CanDelete: false,
+                ModelKind: modelKind));
         }
 
         return new AiProviderDiscoveryResult(status, models);
@@ -163,10 +182,12 @@ public sealed class OpenAiProviderStrategy(HttpClient httpClient) : IAiProviderS
             {
                 var id = item.TryGetProperty("id", out var idProp) ? idProp.GetString()?.Trim() : null;
                 if (string.IsNullOrWhiteSpace(id)) continue;
-                if (ChatModelPrefixes.Any(prefix => id.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)))
+                if (ExcludedNonTextTokens.Any(token => id.Contains(token, StringComparison.OrdinalIgnoreCase)))
                 {
-                    models.Add(id);
+                    continue;
                 }
+
+                models.Add(id);
             }
 
             return (

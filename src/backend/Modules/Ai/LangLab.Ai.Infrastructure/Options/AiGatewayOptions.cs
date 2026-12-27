@@ -34,11 +34,17 @@ public sealed class AiGatewayOptions : IAiGatewayOptions
     public Dictionary<string, AgentOverrideConfig> Agents { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
     private readonly ConcurrentDictionary<string, string> _runtimeModelOverrides = new(StringComparer.OrdinalIgnoreCase);
+    private volatile string? _runtimeProviderOverride;
 
-    internal AiProviderOptions? Chat => Resolve(Provider);
+    public string EffectiveProvider =>
+        !string.IsNullOrWhiteSpace(_runtimeProviderOverride)
+            ? _runtimeProviderOverride!
+            : Provider?.Trim() ?? string.Empty;
+
+    internal AiProviderOptions? Chat => Resolve(EffectiveProvider);
     internal AiProviderOptions? Embeddings => Resolve(EmbeddingProvider);
 
-    public string DefaultModel => Chat is null ? MockProvider : GetEffectiveProviderModel(Provider);
+    public string DefaultModel => Chat is null ? MockProvider : GetEffectiveProviderModel(EffectiveProvider);
     string IAiGatewayOptions.Region => Chat is null || Chat == Ollama ? Chat?.Region ?? Region : Chat.Region ?? string.Empty;
 
     public string GetEffectiveProviderModel(string providerName)
@@ -62,6 +68,15 @@ public sealed class AiGatewayOptions : IAiGatewayOptions
         ArgumentException.ThrowIfNullOrWhiteSpace(providerName);
         ArgumentException.ThrowIfNullOrWhiteSpace(model);
         _runtimeModelOverrides[providerName.Trim()] = model.Trim();
+    }
+
+    public void SetRuntimeProviderAndModel(string providerName, string model)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(providerName);
+        ArgumentException.ThrowIfNullOrWhiteSpace(model);
+        var normalized = providerName.Trim();
+        _runtimeProviderOverride = normalized;
+        _runtimeModelOverrides[normalized] = model.Trim();
     }
 
     private AiProviderOptions? Resolve(string name)

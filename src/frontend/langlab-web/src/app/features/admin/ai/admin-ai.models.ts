@@ -85,6 +85,11 @@ export const AI_MANAGEMENT_MODES = {
   azureDeployment: 'azure_deployment',
 } as const;
 
+export const AI_MODEL_KINDS = {
+  chat: 'chat',
+  embedding: 'embedding',
+} as const;
+
 export const AZURE_DEPLOYMENT_SKUS = [
   'GlobalStandard',
   'DataZoneStandard',
@@ -125,6 +130,8 @@ export interface AdminAiModelOptionDto {
   readonly details: string | null;
   readonly canActivate: boolean;
   readonly canDelete: boolean;
+  readonly modelKind: 'chat' | 'embedding' | string;
+  readonly isConfiguredEmbedding: boolean;
 }
 
 export interface PullOllamaModelRequest {

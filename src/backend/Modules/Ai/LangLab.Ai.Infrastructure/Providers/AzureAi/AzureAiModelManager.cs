@@ -175,9 +175,9 @@ public sealed partial class AzureAiModelManager : IAzureAiModelManager
         }
 
         var activated = false;
-        if (request.SetAsDefault && string.Equals(options.Provider, AiProviderNames.AzureAI, StringComparison.OrdinalIgnoreCase))
+        if (request.SetAsDefault && !string.IsNullOrWhiteSpace(options.AzureAI.Endpoint))
         {
-            options.SetRuntimeModel(AiProviderNames.AzureAI, deploymentName);
+            options.SetRuntimeProviderAndModel(AiProviderNames.AzureAI, deploymentName);
             activated = true;
         }
 

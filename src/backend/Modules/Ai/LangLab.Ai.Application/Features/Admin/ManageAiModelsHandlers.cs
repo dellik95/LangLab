@@ -36,14 +36,7 @@ public sealed class SetDefaultAiModelCommandHandler(IAiModelManager modelManager
         var outcome = await modelManager.SetDefaultModelAsync(request, cancellationToken);
         if (outcome.Value is AdminAiRuntimeDto runtime)
         {
-            var ordered = runtime.Models
-                .OrderByDescending(m => string.Equals(m.Provider, runtime.ActiveProvider, StringComparison.OrdinalIgnoreCase))
-                .ThenByDescending(m => m.IsConfiguredDefault)
-                .ThenByDescending(m => m.IsInstalledLocally)
-                .ThenBy(m => m.Provider, StringComparer.OrdinalIgnoreCase)
-                .ThenBy(m => m.Model, StringComparer.OrdinalIgnoreCase)
-                .ToArray();
-            return runtime with { Models = ordered };
+            return GetRuntimeConfigQueryHandler.OrderModels(runtime);
         }
 
         return outcome;

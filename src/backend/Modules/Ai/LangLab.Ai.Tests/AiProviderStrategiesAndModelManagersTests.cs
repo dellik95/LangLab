@@ -234,11 +234,11 @@ public sealed class AiProviderStrategiesAndModelManagersTests
             new SetDefaultAiModelRequest(AiProviderNames.AzureAI, "nonexistent-dep"));
         Assert.IsType<NotFoundFailure>(Assert.IsType<DomainFailure>(notFoundOutcome.Value).Value);
 
-        var wrongProviderOutcome = await coordinator.SetDefaultModelAsync(
+        var unconfiguredProviderOutcome = await coordinator.SetDefaultModelAsync(
             new SetDefaultAiModelRequest(AiProviderNames.Ollama, "qwen2.5:3b"));
         Assert.Equal(
-            AiErrorCodes.ProviderNotActive,
-            Assert.IsType<ValidationFailure>(Assert.IsType<DomainFailure>(wrongProviderOutcome.Value).Value).Code);
+            AiErrorCodes.ProviderNotConfigured,
+            Assert.IsType<ValidationFailure>(Assert.IsType<DomainFailure>(unconfiguredProviderOutcome.Value).Value).Code);
 
         var activateOutcome = await coordinator.SetDefaultModelAsync(
             new SetDefaultAiModelRequest(AiProviderNames.AzureAI, "gpt-41-prod"));
@@ -248,9 +248,110 @@ public sealed class AiProviderStrategiesAndModelManagersTests
             m.Provider == AiProviderNames.AzureAI
             && m.Model == "gpt-41-prod"
             && m.IsConfiguredDefault
+            && m.ModelKind == AiModelKinds.Chat
             && m.SizeLabel == "30K TPM"
             && m.Details == "v2025-04-14 · GlobalStandard · Succeeded");
         Assert.Equal(1, availability.Invalidations);
+    }
+
+    [Fact]
+    public async Task AzureDataPlaneDiscovery_AndCrossProviderActivation_WorkWithoutArmConfig()
+    {
+        var options = new AiGatewayOptions
+        {
+            Provider = AiProviderNames.Ollama,
+            EmbeddingProvider = AiProviderNames.Ollama,
+            Ollama = new AiProviderOptions
+            {
+                Endpoint = "http://localhost:11434/v1",
+                Model = "qwen2.5:3b",
+                EmbeddingModel = "nomic-embed-text"
+            },
+            AzureAI = new AiProviderOptions
+            {
+                Endpoint = "https://langlab.openai.azure.com",
+                ApiKey = "azure-data-plane-key",
+                Model = "gpt-4o-mini"
+            }
+        };
+
+        var ollamaHandler = new RecordingHttpHandler(_ => new HttpResponseMessage(HttpStatusCode.OK)
+        {
+            Content = new StringContent("""
+                {
+                  "models": [
+                    { "name": "qwen2.5:3b", "size": 1900000000, "details": { "family": "qwen2", "parameter_size": "3.1B" } },
+                    { "name": "nomic-embed-text:latest", "size": 274000000, "details": { "family": "nomic-bert" } }
+                  ]
+                }
+                """, Encoding.UTF8, "application/json")
+        });
+        var azureHandler = new RecordingHttpHandler(_ => new HttpResponseMessage(HttpStatusCode.OK)
+        {
+            Content = new StringContent("""
+                {
+                  "data": [
+                    { "id": "gpt-41-eu", "model": "gpt-4.1-mini", "status": "succeeded" },
+                    { "id": "embed-3-small", "model": "text-embedding-3-small", "status": "succeeded" }
+                  ]
+                }
+                """, Encoding.UTF8, "application/json")
+        });
+
+        using var ollamaHttp = new HttpClient(ollamaHandler);
+        using var azureHttp = new HttpClient(azureHandler);
+        using var openAiHttp = new HttpClient(new RecordingHttpHandler(_ => new HttpResponseMessage(HttpStatusCode.Unauthorized)));
+
+        var resolver = new AiProviderStrategyResolver([
+            new OllamaAiProviderStrategy(ollamaHttp),
+            new AzureAiProviderStrategy(azureHttp),
+            new OpenAiProviderStrategy(openAiHttp)
+        ]);
+        var optsAccessor = Microsoft.Extensions.Options.Options.Create(options);
+        var catalog = new AiRuntimeCatalog(optsAccessor, resolver);
+        var availability = new SpyAvailabilityChecker();
+        var ollamaManager = new OllamaModelManager(optsAccessor, availability, ollamaHttp);
+        var coordinator = new AiModelManager(
+            optsAccessor,
+            resolver,
+            ollamaManager,
+            new AzureAiModelManager(optsAccessor, availability, azureHttp),
+            catalog,
+            availability);
+
+        var runtime = await catalog.GetRuntimeAsync();
+        Assert.Contains(runtime.Models, m =>
+            m.Provider == AiProviderNames.Ollama
+            && m.Model == "nomic-embed-text:latest"
+            && m.ModelKind == AiModelKinds.Embedding
+            && m.IsConfiguredEmbedding
+            && !m.CanActivate
+            && !m.CanDelete);
+        Assert.Contains(runtime.Models, m =>
+            m.Provider == AiProviderNames.AzureAI
+            && m.Model == "gpt-41-eu"
+            && m.ModelKind == AiModelKinds.Chat
+            && m.CanActivate);
+
+        // Cannot delete active embedding model
+        var deleteEmbed = await ollamaManager.DeleteModelAsync("nomic-embed-text:latest");
+        Assert.Equal(
+            AiErrorCodes.ModelInUse,
+            Assert.IsType<ConflictFailure>(Assert.IsType<DomainFailure>(deleteEmbed.Value).Value).Code);
+
+        // Cannot activate embedding model as chat
+        var activateEmbed = await coordinator.SetDefaultModelAsync(
+            new SetDefaultAiModelRequest(AiProviderNames.AzureAI, "embed-3-small"));
+        Assert.Equal(
+            AiErrorCodes.ModelValidationFailed,
+            Assert.IsType<ValidationFailure>(Assert.IsType<DomainFailure>(activateEmbed.Value).Value).Code);
+
+        // Live cross-provider switch from Ollama -> AzureAI deployment
+        var switchedOutcome = await coordinator.SetDefaultModelAsync(
+            new SetDefaultAiModelRequest(AiProviderNames.AzureAI, "gpt-41-eu"));
+        var switched = Assert.IsType<AdminAiRuntimeDto>(switchedOutcome.Value);
+        Assert.Equal(AiProviderNames.AzureAI, switched.ActiveProvider);
+        Assert.Equal("gpt-41-eu", switched.DefaultModel);
     }
 
     private sealed class SpyAvailabilityChecker : IAiAvailabilityChecker

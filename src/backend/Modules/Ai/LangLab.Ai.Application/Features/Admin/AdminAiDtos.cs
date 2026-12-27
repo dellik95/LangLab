@@ -254,7 +254,9 @@ public sealed record AdminAiModelOptionDto(
     string? SizeLabel = null,
     string? Details = null,
     bool CanActivate = false,
-    bool CanDelete = false);
+    bool CanDelete = false,
+    string ModelKind = AiModelKinds.Chat,
+    bool IsConfiguredEmbedding = false);
 
 public sealed record PullOllamaModelRequest(
     string Model,

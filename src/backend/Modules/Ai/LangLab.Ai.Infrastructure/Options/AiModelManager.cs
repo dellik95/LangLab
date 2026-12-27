@@ -55,17 +55,23 @@ public sealed class AiModelManager(
                 AiErrorCodes.ModelValidationFailed));
         }
 
-        if (!string.Equals(options.Provider, strategy.ProviderName, StringComparison.OrdinalIgnoreCase))
+        var providerOptions = strategy.GetOptions(options);
+        if (string.IsNullOrWhiteSpace(providerOptions.Endpoint))
         {
             return new DomainFailure(ValidationFailure.ForField(
                 "provider",
-                $"Active AI provider is '{options.Provider}'. Switch the active provider in server configuration first.",
-                AiErrorCodes.ProviderNotActive));
+                $"AI provider '{strategy.ProviderName}' endpoint is not configured on the server.",
+                AiErrorCodes.ProviderNotConfigured));
         }
 
-        var discovery = await strategy.DiscoverAsync(options, isActive: true, cancellationToken);
+        var isCurrentlyActive = string.Equals(
+            options.EffectiveProvider,
+            strategy.ProviderName,
+            StringComparison.OrdinalIgnoreCase);
+
+        var discovery = await strategy.DiscoverAsync(options, isActive: isCurrentlyActive, cancellationToken);
         var discovered = discovery.Models.FirstOrDefault(m =>
-            string.Equals(m.Model, model, StringComparison.OrdinalIgnoreCase));
+            AiProviderTransport.IsModelTagMatch(m.Model, model));
 
         if (discovered is null)
         {
@@ -74,7 +80,15 @@ public sealed class AiModelManager(
                 $"Model '{model}' was not found in the live catalog for provider '{strategy.ProviderName}'."));
         }
 
-        options.SetRuntimeModel(strategy.ProviderName, discovered.Model);
+        if (!string.Equals(discovered.ModelKind, AiModelKinds.Chat, StringComparison.OrdinalIgnoreCase))
+        {
+            return new DomainFailure(ValidationFailure.ForField(
+                "model",
+                $"Model '{discovered.Model}' is an embedding model and cannot be activated as the default chat model.",
+                AiErrorCodes.ModelValidationFailed));
+        }
+
+        options.SetRuntimeProviderAndModel(strategy.ProviderName, discovered.Model);
         availabilityChecker.InvalidateCache();
 
         return await runtimeCatalog.GetRuntimeAsync(cancellationToken);

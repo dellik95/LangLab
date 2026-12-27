@@ -14,6 +14,7 @@ import { firstValueFrom, type Observable } from 'rxjs';
 import { LanguageRegistryStore } from '../../../core/languages/language-registry.store';
 import type { UiSelectOption } from '../../../shared/ui';
 import {
+  AI_MODEL_KINDS,
   AdminAgentEvalRunDto,
   AdminAgentVersionDto,
   AdminAiApiService,
@@ -126,7 +127,9 @@ export class AgentEditor {
       seen.set(trimmed, { value: trimmed, label, badge });
     };
 
-    const catalogModels = this.runtime()?.models ?? [];
+    const catalogModels = (this.runtime()?.models ?? []).filter(
+      (m) => m.modelKind !== AI_MODEL_KINDS.embedding,
+    );
     const matchingProviderModels = selectedProvider
       ? catalogModels.filter((m) => normalizeProvider(m.provider) === selectedProvider)
       : catalogModels;

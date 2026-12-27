@@ -15,9 +15,10 @@ internal static class AiClientRegistration
         IAiProviderStrategyResolver strategyResolver)
     {
         var options = settings.Value;
-        var strategy = strategyResolver.ResolveRequired(options.Provider);
-        var rootClient = strategy.CreateOpenAiClient(options, strategy.GetOptions(options), chat: true);
-        return new DynamicModelChatClient(rootClient, options);
+        // Validate initial provider eagerly at startup so misconfiguration fails fast.
+        var initialStrategy = strategyResolver.ResolveRequired(options.EffectiveProvider);
+        var initialClient = initialStrategy.CreateOpenAiClient(options, initialStrategy.GetOptions(options), chat: true);
+        return new DynamicProviderChatClient(strategyResolver, options, initialStrategy.ProviderName, initialClient);
     }
 
     internal static IEmbeddingGenerator<string, Embedding<float>> CreateEmbeddingGenerator(
@@ -35,18 +36,41 @@ internal static class AiClientRegistration
     internal static void ConfigureTransport(ClientPipelineOptions client, AiGatewayOptions options, bool chat) =>
         AiProviderTransport.ConfigureClientPipeline(client, options, chat);
 
-    private sealed class DynamicModelChatClient(
-        OpenAIClient rootClient,
-        AiGatewayOptions options) : IChatClient
+    private sealed class DynamicProviderChatClient : IChatClient
     {
-        private readonly ConcurrentDictionary<string, IChatClient> _clients = new(StringComparer.OrdinalIgnoreCase);
+        private readonly IAiProviderStrategyResolver _strategyResolver;
+        private readonly AiGatewayOptions _options;
+        private readonly ConcurrentDictionary<string, OpenAIClient> _rootClients = new(StringComparer.OrdinalIgnoreCase);
+        private readonly ConcurrentDictionary<string, IChatClient> _chatClients = new(StringComparer.OrdinalIgnoreCase);
+
+        public DynamicProviderChatClient(
+            IAiProviderStrategyResolver strategyResolver,
+            AiGatewayOptions options,
+            string initialProviderName,
+            OpenAIClient initialRootClient)
+        {
+            _strategyResolver = strategyResolver;
+            _options = options;
+            _rootClients[initialProviderName] = initialRootClient;
+        }
 
         private IChatClient ResolveClient(ChatOptions? chatOptions)
         {
+            var providerName = _options.EffectiveProvider;
             var model = !string.IsNullOrWhiteSpace(chatOptions?.ModelId)
                 ? chatOptions.ModelId.Trim()
-                : options.DefaultModel;
-            return _clients.GetOrAdd(model, m => rootClient.GetChatClient(m).AsIChatClient());
+                : _options.DefaultModel;
+
+            var cacheKey = $"{providerName}::{model}";
+            return _chatClients.GetOrAdd(cacheKey, _ =>
+            {
+                var rootClient = _rootClients.GetOrAdd(providerName, name =>
+                {
+                    var strategy = _strategyResolver.ResolveRequired(name);
+                    return strategy.CreateOpenAiClient(_options, strategy.GetOptions(_options), chat: true);
+                });
+                return rootClient.GetChatClient(model).AsIChatClient();
+            });
         }
 
         public Task<ChatResponse> GetResponseAsync(
@@ -66,12 +90,13 @@ internal static class AiClientRegistration
 
         public void Dispose()
         {
-            foreach (var client in _clients.Values)
+            foreach (var client in _chatClients.Values)
             {
                 client.Dispose();
             }
 
-            _clients.Clear();
+            _chatClients.Clear();
+            _rootClients.Clear();
         }
     }
 }

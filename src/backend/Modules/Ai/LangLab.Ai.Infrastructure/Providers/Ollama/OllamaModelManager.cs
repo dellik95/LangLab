@@ -78,9 +78,9 @@ public sealed partial class OllamaModelManager(
         }
 
         var activated = false;
-        if (request.SetAsDefault && string.Equals(options.Provider, AiProviderNames.Ollama, StringComparison.OrdinalIgnoreCase))
+        if (request.SetAsDefault)
         {
-            options.SetRuntimeModel(AiProviderNames.Ollama, model);
+            options.SetRuntimeProviderAndModel(AiProviderNames.Ollama, model);
             activated = true;
         }
 
@@ -121,12 +121,20 @@ public sealed partial class OllamaModelManager(
         }
 
         var activeDefault = options.GetEffectiveProviderModel(AiProviderNames.Ollama);
-        if (string.Equals(options.Provider, AiProviderNames.Ollama, StringComparison.OrdinalIgnoreCase)
-            && string.Equals(activeDefault, normalizedModel, StringComparison.OrdinalIgnoreCase))
+        if (string.Equals(options.EffectiveProvider, AiProviderNames.Ollama, StringComparison.OrdinalIgnoreCase)
+            && AiProviderTransport.IsModelTagMatch(activeDefault, normalizedModel))
         {
             return new DomainFailure(new ConflictFailure(
                 AiErrorCodes.ModelInUse,
                 $"Cannot delete active default Ollama model '{normalizedModel}'. Activate another model first."));
+        }
+
+        if (string.Equals(options.EmbeddingProvider, AiProviderNames.Ollama, StringComparison.OrdinalIgnoreCase)
+            && AiProviderTransport.IsModelTagMatch(options.Ollama.EmbeddingModel, normalizedModel))
+        {
+            return new DomainFailure(new ConflictFailure(
+                AiErrorCodes.ModelInUse,
+                $"Cannot delete Ollama model '{normalizedModel}' because it is configured for embeddings."));
         }
 
         try

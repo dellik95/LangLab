@@ -51,7 +51,7 @@ public sealed class AgentFrameworkChatProvider : IAiChatProvider
         _strategyResolver = strategyResolver;
     }
 
-    public string ProviderName => string.IsNullOrWhiteSpace(_options.Provider) ? "ChatClient" : _options.Provider;
+    public string ProviderName => string.IsNullOrWhiteSpace(_options.EffectiveProvider) ? "ChatClient" : _options.EffectiveProvider;
 
     internal static StructuredOutputMode ResolveOutputMode(AiProviderRequest request)
     {
@@ -325,7 +325,7 @@ public sealed class AgentFrameworkChatProvider : IAiChatProvider
             }
         };
 
-        var strategy = _strategyResolver?.TryResolve(_options.Provider);
+        var strategy = _strategyResolver?.TryResolve(_options.EffectiveProvider);
         if (strategy is not null)
         {
             strategy.ConfigureChatOptions(chatOptions, request.MaxOutputTokens);

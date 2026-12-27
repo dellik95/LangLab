@@ -64,6 +64,10 @@ public sealed class OllamaAiProviderStrategy(HttpClient httpClient) : IAiProvide
         var provider = GetOptions(gatewayOptions);
         var defaultModel = gatewayOptions.GetEffectiveProviderModel(ProviderName);
         var endpointConfigured = !string.IsNullOrWhiteSpace(provider.Endpoint);
+        var isEmbeddingProvider = string.Equals(
+            gatewayOptions.EmbeddingProvider,
+            ProviderName,
+            StringComparison.OrdinalIgnoreCase);
 
         bool? reachable = null;
         IReadOnlyList<DiscoveredOllamaModel> discovered = [];
@@ -86,7 +90,13 @@ public sealed class OllamaAiProviderStrategy(HttpClient httpClient) : IAiProvide
 
         var models = discovered.Select(local =>
         {
-            var isDefault = isActive && string.Equals(local.Name, defaultModel, StringComparison.OrdinalIgnoreCase);
+            var isDefault = isActive && AiProviderTransport.IsModelTagMatch(defaultModel, local.Name);
+            var isConfiguredEmbedding = isEmbeddingProvider
+                && AiProviderTransport.IsModelTagMatch(provider.EmbeddingModel, local.Name);
+            var modelKind = isConfiguredEmbedding
+                ? AiModelKinds.Embedding
+                : AiProviderTransport.ClassifyModelKind(local.Name, local.Families);
+
             return new AdminAiModelOptionDto(
                 Provider: ProviderName,
                 Model: local.Name,
@@ -98,8 +108,10 @@ public sealed class OllamaAiProviderStrategy(HttpClient httpClient) : IAiProvide
                 IsRecommended: false,
                 SizeLabel: local.SizeBytes > 0 ? FormatBytes(local.SizeBytes) : null,
                 Details: local.Details,
-                CanActivate: isActive && !isDefault,
-                CanDelete: !isDefault);
+                CanActivate: endpointConfigured && modelKind == AiModelKinds.Chat && !isDefault,
+                CanDelete: !isDefault && !isConfiguredEmbedding,
+                ModelKind: modelKind,
+                IsConfiguredEmbedding: isConfiguredEmbedding);
         }).ToArray();
 
         return new AiProviderDiscoveryResult(status, models);
@@ -172,6 +184,7 @@ public sealed class OllamaAiProviderStrategy(HttpClient httpClient) : IAiProvide
                     : 0L;
 
                 string? details = null;
+                var families = new List<string>();
                 if (item.TryGetProperty("details", out var detailsProp) && detailsProp.ValueKind == JsonValueKind.Object)
                 {
                     var parts = new List<string>(2);
@@ -187,10 +200,25 @@ public sealed class OllamaAiProviderStrategy(HttpClient httpClient) : IAiProvide
                         if (!string.IsNullOrWhiteSpace(val)) parts.Add(val);
                     }
 
+                    if (detailsProp.TryGetProperty("family", out var familyProp) && familyProp.ValueKind == JsonValueKind.String)
+                    {
+                        var val = familyProp.GetString()?.Trim();
+                        if (!string.IsNullOrWhiteSpace(val)) families.Add(val);
+                    }
+
+                    if (detailsProp.TryGetProperty("families", out var familiesProp) && familiesProp.ValueKind == JsonValueKind.Array)
+                    {
+                        foreach (var fam in familiesProp.EnumerateArray())
+                        {
+                            var val = fam.ValueKind == JsonValueKind.String ? fam.GetString()?.Trim() : null;
+                            if (!string.IsNullOrWhiteSpace(val)) families.Add(val);
+                        }
+                    }
+
                     if (parts.Count > 0) details = string.Join(" · ", parts);
                 }
 
-                items.Add(new DiscoveredOllamaModel(name, size, details));
+                items.Add(new DiscoveredOllamaModel(name, size, details, families));
             }
 
             return (true, items);
@@ -217,5 +245,9 @@ public sealed class OllamaAiProviderStrategy(HttpClient httpClient) : IAiProvide
         return $"{(bytes / MiB).ToString("0", CultureInfo.InvariantCulture)} MB";
     }
 
-    private sealed record DiscoveredOllamaModel(string Name, long SizeBytes, string? Details);
+    private sealed record DiscoveredOllamaModel(
+        string Name,
+        long SizeBytes,
+        string? Details,
+        IReadOnlyList<string> Families);
 }

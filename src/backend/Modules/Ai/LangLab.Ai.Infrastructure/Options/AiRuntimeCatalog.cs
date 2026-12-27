@@ -12,9 +12,7 @@ public sealed class AiRuntimeCatalog(
     public async Task<AdminAiRuntimeDto> GetRuntimeAsync(CancellationToken cancellationToken = default)
     {
         var options = optionsAccessor.Value;
-        var activeProvider = string.IsNullOrWhiteSpace(options.Provider)
-            ? string.Empty
-            : options.Provider.Trim();
+        var activeProvider = options.EffectiveProvider;
         var embeddingProvider = string.IsNullOrWhiteSpace(options.EmbeddingProvider)
             ? AiGatewayOptions.Disabled
             : options.EmbeddingProvider.Trim();

@@ -16,6 +16,9 @@ namespace LangLab.Ai.Infrastructure.Providers.AzureAi;
 
 public sealed class AzureAiProviderStrategy : IAiProviderStrategy
 {
+    private const string DataPlaneDeploymentsApiVersion = "2023-03-15-preview";
+    private const string DataPlaneModelsApiVersion = "2024-10-21";
+
     private readonly HttpClient _httpClient;
     private readonly TokenCredential? _credentialOverride;
 
@@ -71,12 +74,31 @@ public sealed class AzureAiProviderStrategy : IAiProviderStrategy
         var provider = GetOptions(gatewayOptions);
         var defaultModel = gatewayOptions.GetEffectiveProviderModel(ProviderName);
         var endpointConfigured = !string.IsNullOrWhiteSpace(provider.Endpoint);
+        var isEmbeddingProvider = string.Equals(
+            gatewayOptions.EmbeddingProvider,
+            ProviderName,
+            StringComparison.OrdinalIgnoreCase);
 
         bool? reachable = null;
         IReadOnlyList<DiscoveredAzureDeployment> deployments = [];
+
         if (provider.HasAzureManagementConfig)
         {
-            (reachable, deployments) = await ProbeDeploymentsAsync(provider, cancellationToken);
+            (reachable, deployments) = await ProbeArmDeploymentsAsync(provider, cancellationToken);
+        }
+
+        if (deployments.Count == 0 && endpointConfigured)
+        {
+            var (dataPlaneReachable, dataPlaneDeployments) = await ProbeDataPlaneAsync(provider, cancellationToken);
+            if (dataPlaneReachable || reachable is null)
+            {
+                reachable = dataPlaneReachable;
+            }
+
+            if (dataPlaneDeployments.Count > 0)
+            {
+                deployments = dataPlaneDeployments;
+            }
         }
 
         var status = new AdminAiProviderStatusDto(
@@ -95,10 +117,16 @@ public sealed class AzureAiProviderStrategy : IAiProviderStrategy
         foreach (var dep in deployments)
         {
             var isDefault = isActive && string.Equals(dep.DeploymentName, defaultModel, StringComparison.OrdinalIgnoreCase);
+            var isConfiguredEmbedding = isEmbeddingProvider
+                && string.Equals(dep.DeploymentName, provider.EmbeddingModel?.Trim(), StringComparison.OrdinalIgnoreCase);
+            var modelKind = isConfiguredEmbedding
+                ? AiModelKinds.Embedding
+                : AiProviderTransport.ClassifyModelKind(dep.BaseModelName ?? dep.DeploymentName);
+
             models.Add(new AdminAiModelOptionDto(
                 Provider: ProviderName,
                 Model: dep.DeploymentName,
-                Label: string.IsNullOrWhiteSpace(dep.BaseModelName)
+                Label: string.IsNullOrWhiteSpace(dep.BaseModelName) || string.Equals(dep.BaseModelName, dep.DeploymentName, StringComparison.OrdinalIgnoreCase)
                     ? dep.DeploymentName
                     : $"{dep.DeploymentName} ({dep.BaseModelName})",
                 InputPricePer1kTokensUsd: 0m,
@@ -108,12 +136,15 @@ public sealed class AzureAiProviderStrategy : IAiProviderStrategy
                 IsRecommended: false,
                 SizeLabel: dep.SkuCapacity > 0 ? $"{dep.SkuCapacity}K TPM" : null,
                 Details: BuildDetails(dep),
-                CanActivate: isActive && !isDefault,
-                CanDelete: false));
+                CanActivate: endpointConfigured && modelKind == AiModelKinds.Chat && !isDefault,
+                CanDelete: false,
+                ModelKind: modelKind,
+                IsConfiguredEmbedding: isConfiguredEmbedding));
         }
 
         if (deployments.Count == 0 && endpointConfigured && !string.IsNullOrWhiteSpace(defaultModel))
         {
+            var modelKind = AiProviderTransport.ClassifyModelKind(defaultModel);
             models.Add(new AdminAiModelOptionDto(
                 Provider: ProviderName,
                 Model: defaultModel,
@@ -123,8 +154,9 @@ public sealed class AzureAiProviderStrategy : IAiProviderStrategy
                 IsInstalledLocally: false,
                 IsConfiguredDefault: isActive,
                 IsRecommended: false,
-                CanActivate: false,
-                CanDelete: false));
+                CanActivate: !isActive && modelKind == AiModelKinds.Chat,
+                CanDelete: false,
+                ModelKind: modelKind));
         }
 
         return new AiProviderDiscoveryResult(status, models);
@@ -143,7 +175,33 @@ public sealed class AzureAiProviderStrategy : IAiProviderStrategy
         return new Uri($"{fullPath}?api-version={Uri.EscapeDataString(azure.EffectiveManagementApiVersion)}");
     }
 
-    private async Task<(bool Reachable, IReadOnlyList<DiscoveredAzureDeployment> Deployments)> ProbeDeploymentsAsync(
+    internal static bool TryBuildDataPlaneUri(string? endpoint, string relativePath, string apiVersion, out Uri uri)
+    {
+        uri = default!;
+        if (string.IsNullOrWhiteSpace(endpoint) || !Uri.TryCreate(endpoint.Trim(), UriKind.Absolute, out var baseUri))
+        {
+            return false;
+        }
+
+        if (baseUri.Scheme != Uri.UriSchemeHttp && baseUri.Scheme != Uri.UriSchemeHttps)
+        {
+            return false;
+        }
+
+        var builder = new UriBuilder(baseUri);
+        var path = builder.Path.TrimEnd('/');
+        if (path.EndsWith("/openai", StringComparison.OrdinalIgnoreCase))
+        {
+            path = path[..^7];
+        }
+
+        builder.Path = $"{path}/{relativePath.TrimStart('/')}";
+        builder.Query = $"api-version={Uri.EscapeDataString(apiVersion)}";
+        uri = builder.Uri;
+        return true;
+    }
+
+    private async Task<(bool Reachable, IReadOnlyList<DiscoveredAzureDeployment> Deployments)> ProbeArmDeploymentsAsync(
         AiProviderOptions azure,
         CancellationToken cancellationToken)
     {
@@ -216,6 +274,104 @@ public sealed class AzureAiProviderStrategy : IAiProviderStrategy
         {
             return (false, []);
         }
+    }
+
+    private async Task<(bool Reachable, IReadOnlyList<DiscoveredAzureDeployment> Deployments)> ProbeDataPlaneAsync(
+        AiProviderOptions azure,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            timeoutCts.CancelAfter(TimeSpan.FromSeconds(AiProviderTransport.DiscoveryProbeTimeoutSeconds));
+
+            string? bearerToken = null;
+            if (string.IsNullOrWhiteSpace(azure.ApiKey))
+            {
+                var credential = _credentialOverride ?? new DefaultAzureCredential();
+                var token = await credential.GetTokenAsync(
+                    new TokenRequestContext([AiProviderTransport.AzureCognitiveServicesScope]),
+                    timeoutCts.Token);
+                bearerToken = token.Token;
+            }
+
+            if (TryBuildDataPlaneUri(azure.Endpoint, "/openai/deployments", DataPlaneDeploymentsApiVersion, out var deploymentsUri))
+            {
+                var (ok, items) = await FetchDataPlaneListAsync(deploymentsUri, azure.ApiKey, bearerToken, timeoutCts.Token);
+                if (ok && items.Count > 0)
+                {
+                    return (true, items);
+                }
+
+                if (ok)
+                {
+                    return (true, []);
+                }
+            }
+
+            if (TryBuildDataPlaneUri(azure.Endpoint, "/openai/models", DataPlaneModelsApiVersion, out var modelsUri))
+            {
+                return await FetchDataPlaneListAsync(modelsUri, azure.ApiKey, bearerToken, timeoutCts.Token);
+            }
+
+            return (false, []);
+        }
+        catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
+        {
+            return (false, []);
+        }
+        catch (Exception)
+        {
+            return (false, []);
+        }
+    }
+
+    private async Task<(bool Reachable, IReadOnlyList<DiscoveredAzureDeployment> Deployments)> FetchDataPlaneListAsync(
+        Uri uri,
+        string? apiKey,
+        string? bearerToken,
+        CancellationToken cancellationToken)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Get, uri);
+        if (!string.IsNullOrWhiteSpace(apiKey))
+        {
+            request.Headers.Add("api-key", apiKey.Trim());
+        }
+        else if (!string.IsNullOrWhiteSpace(bearerToken))
+        {
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", bearerToken);
+        }
+
+        using var response = await _httpClient.SendAsync(request, cancellationToken);
+        if (!response.IsSuccessStatusCode)
+        {
+            return (false, []);
+        }
+
+        await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
+        using var doc = await JsonDocument.ParseAsync(stream, cancellationToken: cancellationToken);
+        if (!doc.RootElement.TryGetProperty("data", out var dataProp) || dataProp.ValueKind != JsonValueKind.Array)
+        {
+            return (true, []);
+        }
+
+        var deployments = new List<DiscoveredAzureDeployment>();
+        foreach (var item in dataProp.EnumerateArray())
+        {
+            var id = item.TryGetProperty("id", out var idProp) ? idProp.GetString()?.Trim() : null;
+            if (string.IsNullOrWhiteSpace(id)) continue;
+
+            var modelName = item.TryGetProperty("model", out var modelProp) && modelProp.ValueKind == JsonValueKind.String
+                ? modelProp.GetString()?.Trim()
+                : null;
+            var status = item.TryGetProperty("status", out var statusProp) && statusProp.ValueKind == JsonValueKind.String
+                ? statusProp.GetString()?.Trim()
+                : null;
+
+            deployments.Add(new DiscoveredAzureDeployment(id, modelName, null, null, 0, status));
+        }
+
+        return (true, deployments);
     }
 
     private static string? BuildDetails(DiscoveredAzureDeployment dep)

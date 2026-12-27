@@ -119,6 +119,12 @@ public static class AiProviderManagementModes
     public const string AzureDeployment = "azure_deployment";
 }
 
+public static class AiModelKinds
+{
+    public const string Chat = "chat";
+    public const string Embedding = "embedding";
+}
+
 public static class AiModelManagementLimits
 {
     public const int MinAzureSkuCapacity = 1;
