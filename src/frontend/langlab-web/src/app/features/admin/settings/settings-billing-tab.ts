@@ -233,6 +233,10 @@ export class SettingsBillingTab {
     'analytics.advanced': 'pricing.cmpAnalytics',
     'mobile.offline': 'pricing.cmpOffline',
     'team.manage': 'pricing.cmpTeam',
+    'team.reports': 'admin.planFeatureTeamReports',
+    'ai.extended_quota': 'admin.planFeatureAiExtendedQuota',
+    'streak.1_freeze': 'admin.planFeatureStreak1Freeze',
+    'streak.2_freezes': 'admin.planFeatureStreak2Freezes',
   };
 
   protected featureLabel(featureKey: string): string {
