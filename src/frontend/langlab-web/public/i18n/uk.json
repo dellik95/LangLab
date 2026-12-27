@@ -747,6 +747,10 @@
     "planFeatureStreak1Freeze": "1 заморозка серії",
     "planFeatureStreak2Freezes": "2 заморозки серії",
     "planFeatureTeamReports": "Командна звітність",
+    "aiProviderNoModelsWarning": "Провайдер {{provider}} не налаштований або не повернув жодної чат-моделі. Вкажіть власний ID моделі або налаштуйте провайдера в «Налаштування системи → AI-провайдери».",
+    "aiProviderOfflineWarning": "Провайдер {{provider}} зараз офлайн — запуск Playground може бути недоступний, доки сервіс не запущено.",
+    "translationRouteEligible": "Доступний",
+    "selectCoursePlaceholder": "Оберіть курс…",
     "aiFreeLocalPricing": "Безкоштовно (локально)",
     "aiAgentsConfigTitle": "Конфігурація AI-агентів",
     "aiConfigureAndTest": "Налаштувати й тест",
@@ -2474,5 +2478,20 @@
     "unsavedChangesMessage": "У вас є незбережені зміни в уроці або модулі. Якщо ви перейдете зараз, вони будуть втрачені.",
     "leaveWithoutSaving": "Вийти без збереження",
     "stayOnPage": "Залишитися"
+  },
+  "activity": {
+    "working": "Виконується операція з сервером…",
+    "loadingData": "Завантаження даних із сервера…",
+    "pullingModel": "Завантаження моделі Ollama…",
+    "creatingDeployment": "Створення деплойменту Azure AI…",
+    "switchingModel": "Перемикання активної моделі…",
+    "runningPlayground": "Запуск AI Playground…",
+    "evaluatingAgent": "Оцінювання AI-агента…",
+    "reindexingKnowledge": "Переіндексація бази знань…",
+    "publishing": "Публікація змін…",
+    "exporting": "Експорт пакета курсу…",
+    "importing": "Імпорт пакета курсу…",
+    "processingRefund": "Оформлення повернення коштів…",
+    "generatingAudio": "Генерація озвучення…"
   }
 }

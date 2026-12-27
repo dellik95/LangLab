@@ -7,6 +7,7 @@ import {
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
 import { provideRouter, TitleStrategy, withComponentInputBinding } from '@angular/router';
+import { httpActivityInterceptor } from './core/api/http-activity.interceptor';
 import {
   idempotencyKeyInterceptor,
   localeAndAuthInterceptor,
@@ -25,6 +26,7 @@ export const appConfig: ApplicationConfig = {
     { provide: TitleStrategy, useClass: LangLabTitleStrategy },
     provideHttpClient(
       withInterceptors([
+        httpActivityInterceptor,
         problemDetailsErrorInterceptor,
         localeAndAuthInterceptor,
         idempotencyKeyInterceptor,

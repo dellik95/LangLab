@@ -1,4 +1,5 @@
 // UI primitives only. Keep learning widgets behind their own entry points.
+export { UiGlobalActivityBar } from './activity-bar/ui-global-activity-bar';
 export { UiAlert } from './alert/ui-alert';
 export type { AlertTone } from './alert/ui-alert';
 export { UiBadge } from './badge/ui-badge';

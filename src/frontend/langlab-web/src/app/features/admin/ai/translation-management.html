@@ -36,41 +36,50 @@
     </ll-card>
     <ll-card>
       <h2 class="font-bold mb-3">{{ 'translations.routePreviewTitle' | t }}</h2>
-      <div class="flex flex-wrap items-end gap-3">
-        <label class="text-sm space-y-1">
-          <span class="block font-semibold">{{ 'translations.source' | t }}</span>
-          <select class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
-            [value]="previewSource()" (change)="previewSource.set($any($event.target).value)">
-            <option value="es">es</option>
-            <option value="uk">uk</option>
-            <option value="en">en</option>
-          </select>
-        </label>
-        <label class="text-sm space-y-1">
-          <span class="block font-semibold">{{ 'translations.target' | t }}</span>
-          <select class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
-            [value]="previewTarget()" (change)="previewTarget.set($any($event.target).value)">
-            <option value="uk">uk</option>
-            <option value="en">en</option>
-            <option value="es">es</option>
-          </select>
-        </label>
-        <label class="text-sm space-y-1">
-          <span class="block font-semibold">{{ 'translations.operation' | t }}</span>
-          <select class="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-card)] px-3 py-2 text-sm"
-            [value]="previewOperation()" (change)="previewOperation.set($any($event.target).value)">
-            <option value="plain">plain</option>
-            <option value="contextual">contextual</option>
-            <option value="explain">explain</option>
-          </select>
-        </label>
-        <label class="inline-flex items-center gap-2 text-sm pb-2">
-          <input type="checkbox" [checked]="previewGuest()" (change)="previewGuest.set($any($event.target).checked)" />
-          <span>{{ 'translations.previewGuest' | t }}</span>
-        </label>
-        <ll-button variant="secondary" [loading]="previewLoading()" (clicked)="runRoutePreview()">
-          {{ 'translations.previewRouteBtn' | t }}
-        </ll-button>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 items-end">
+        <ll-field [label]="'translations.source' | t" fieldId="tr-preview-source">
+          <ll-select
+            inputId="tr-preview-source"
+            size="sm"
+            [options]="languageOptions()"
+            [value]="previewSource()"
+            (valueChange)="onPreviewSourceChange($event)"
+          />
+        </ll-field>
+        <ll-field [label]="'translations.target' | t" fieldId="tr-preview-target">
+          <ll-select
+            inputId="tr-preview-target"
+            size="sm"
+            [options]="languageOptions()"
+            [value]="previewTarget()"
+            (valueChange)="onPreviewTargetChange($event)"
+          />
+        </ll-field>
+        <ll-field [label]="'translations.operation' | t" fieldId="tr-preview-op">
+          <ll-select
+            inputId="tr-preview-op"
+            size="sm"
+            [options]="operationOptions()"
+            [value]="previewOperation()"
+            (valueChange)="onPreviewOperationChange($event)"
+          />
+        </ll-field>
+        <div class="flex flex-wrap items-center gap-3 pb-1">
+          <ll-checkbox
+            size="sm"
+            [(checked)]="previewGuest"
+            [label]="'translations.previewGuest' | t"
+          />
+          <ll-button
+            size="sm"
+            variant="secondary"
+            [loading]="previewLoading()"
+            [disabled]="previewSource() === previewTarget()"
+            (clicked)="runRoutePreview()"
+          >
+            {{ 'translations.previewRouteBtn' | t }}
+          </ll-button>
+        </div>
       </div>
       @if (previewError(); as err) {
         <div class="mt-3"><ll-alert tone="error" [message]="err" /></div>
@@ -92,7 +101,11 @@
                   <tr class="text-center">
                     <td>{{ row.provider }}</td>
                     <td>{{ row.priority }}</td>
-                    <td>{{ row.eligible ? 'eligible' : row.reason }}</td>
+                    <td>
+                      <ll-badge [tone]="row.eligible ? 'success' : 'neutral'">
+                        {{ row.eligible ? ('admin.translationRouteEligible' | t) : row.reason }}
+                      </ll-badge>
+                    </td>
                   </tr>
                 }
               </tbody>

@@ -215,3 +215,132 @@ it('allows selecting a catalog model or custom model ID and saving draft version
     }),
   );
 });
+
+it('filters models strictly by selected provider, excludes embeddings, and never leaks other provider models', async () => {
+  const { editor, api, open } = setup();
+  (api as Record<string, unknown>)['getRuntimeConfig'] = vi.fn(() =>
+    of({
+      activeProvider: 'Ollama',
+      defaultModel: 'qwen2.5:3b',
+      region: 'local',
+      enforceEuResidency: true,
+      allowRequestModelOverride: true,
+      isLocalInference: true,
+      timeoutSeconds: 180,
+      defaultMonthlySpendCapUsd: 25,
+      embeddingProvider: 'Ollama',
+      embeddingModel: 'nomic-embed-text',
+      providers: [
+        {
+          name: 'Ollama',
+          isActive: true,
+          isConfigured: true,
+          isLocal: true,
+          defaultModel: 'qwen2.5:3b',
+          region: 'local',
+          endpointConfigured: true,
+          reachable: true,
+          canManageModels: true,
+          managementMode: 'ollama_pull',
+        },
+        {
+          name: 'AzureAI',
+          isActive: false,
+          isConfigured: false,
+          isLocal: false,
+          defaultModel: '',
+          region: 'swedencentral',
+          endpointConfigured: false,
+          reachable: null,
+          canManageModels: false,
+          managementMode: 'azure_deployment',
+        },
+        {
+          name: 'OpenAI',
+          isActive: false,
+          isConfigured: false,
+          isLocal: false,
+          defaultModel: '',
+          region: null,
+          endpointConfigured: false,
+          reachable: null,
+          canManageModels: false,
+          managementMode: null,
+        },
+      ],
+      models: [
+        {
+          provider: 'Ollama',
+          model: 'qwen2.5:3b',
+          label: 'qwen2.5:3b',
+          inputPricePer1kTokensUsd: 0,
+          outputPricePer1kTokensUsd: 0,
+          isInstalledLocally: true,
+          isConfiguredDefault: true,
+          isRecommended: false,
+          sizeLabel: '1.8 GB',
+          details: '3.1B',
+          canActivate: false,
+          canDelete: false,
+          modelKind: 'chat',
+          isConfiguredEmbedding: false,
+        },
+        {
+          provider: 'Ollama',
+          model: 'gemma4:e4b',
+          label: 'gemma4:e4b',
+          inputPricePer1kTokensUsd: 0,
+          outputPricePer1kTokensUsd: 0,
+          isInstalledLocally: true,
+          isConfiguredDefault: false,
+          isRecommended: false,
+          sizeLabel: '6.1 GB',
+          details: '7.5B',
+          canActivate: true,
+          canDelete: true,
+          modelKind: 'chat',
+          isConfiguredEmbedding: false,
+        },
+        {
+          provider: 'Ollama',
+          model: 'nomic-embed-text:latest',
+          label: 'nomic-embed-text:latest',
+          inputPricePer1kTokensUsd: 0,
+          outputPricePer1kTokensUsd: 0,
+          isInstalledLocally: true,
+          isConfiguredDefault: false,
+          isRecommended: false,
+          sizeLabel: '262 MB',
+          details: '137M',
+          canActivate: false,
+          canDelete: false,
+          modelKind: 'embedding',
+          isConfiguredEmbedding: true,
+        },
+      ],
+    }),
+  );
+
+  await open('playground');
+
+  // Switch to Ollama: should see ONLY Ollama chat models (no embedding) + custom option
+  editor.onProviderChange('Ollama');
+  expect(editor.draft()!.draftModel()).toBe('qwen2.5:3b');
+  const ollamaOptions = editor.modelSelectOptions().map((o) => o.value);
+  expect(ollamaOptions).toContain('qwen2.5:3b');
+  expect(ollamaOptions).toContain('gemma4:e4b');
+  expect(ollamaOptions).not.toContain('nomic-embed-text:latest');
+
+  // Switch to OpenAI (0 live models, 0 saved versions): must NOT leak Ollama models!
+  editor.onProviderChange('OpenAI');
+  expect(editor.draft()!.draftModel()).toBe('__custom__');
+  expect(editor.draft()!.customModel()).toBe('');
+  const openAiOptions = editor.modelSelectOptions().map((o) => o.value);
+  expect(openAiOptions).not.toContain('qwen2.5:3b');
+  expect(openAiOptions).not.toContain('gemma4:e4b');
+  expect(openAiOptions).toEqual(['__custom__']);
+
+  // Switch back to Ollama: automatically restores Ollama default chat model
+  editor.onProviderChange('Ollama');
+  expect(editor.draft()!.draftModel()).toBe('qwen2.5:3b');
+});

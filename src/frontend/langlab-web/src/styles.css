@@ -110,6 +110,27 @@
   --surface-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
+@keyframes ll-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+
+.animate-ll-indeterminate {
+  animation: ll-indeterminate 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ll-indeterminate {
+    animation: none;
+    width: 100%;
+    opacity: 0.75;
+  }
+}
+
 @layer base {
   html,
   body {

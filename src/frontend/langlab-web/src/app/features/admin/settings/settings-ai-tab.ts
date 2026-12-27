@@ -158,7 +158,7 @@ import type { SettingsFeedbackEvent } from './settings-config-tab';
                 <ll-button
                   size="sm"
                   variant="secondary"
-                  [disabled]="aiRuntimeResource.isLoading()"
+                  [loading]="aiRuntimeResource.isLoading()"
                   (clicked)="aiRuntimeResource.reload()"
                 >
                   <ll-icon name="refresh" [size]="14" />
@@ -293,7 +293,7 @@ import type { SettingsFeedbackEvent } from './settings-config-tab';
                             <ll-button
                               size="sm"
                               variant="secondary"
-                              [disabled]="pending.has(modelKey(m))"
+                              [loading]="pending.has(modelKey(m))"
                               (clicked)="activateModel(m)"
                             >
                               <ll-icon name="check" [size]="13" />
@@ -416,7 +416,7 @@ import type { SettingsFeedbackEvent } from './settings-config-tab';
                         <ll-button
                           size="sm"
                           [variant]="agent.isEnabled ? 'secondary' : 'primary'"
-                          [disabled]="pending.has('agent:' + agent.agentKey)"
+                          [loading]="pending.has('agent:' + agent.agentKey)"
                           (clicked)="toggleAiAgent(agent)"
                         >
                           {{ (agent.isEnabled ? 'admin.aiDisable' : 'admin.aiEnable') | t }}

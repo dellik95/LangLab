@@ -97,6 +97,20 @@
             </ll-field>
           </div>
 
+          @if (editor.selectedProviderStatus(); as providerStatus) {
+            @if (!providerStatus.isConfigured && editor.selectedProviderModels().length === 0) {
+              <ll-alert
+                tone="warning"
+                [message]="'admin.aiProviderNoModelsWarning' | t : { provider: providerStatus.name }"
+              />
+            } @else if (providerStatus.reachable === false) {
+              <ll-alert
+                tone="warning"
+                [message]="'admin.aiProviderOfflineWarning' | t : { provider: providerStatus.name }"
+              />
+            }
+          }
+
           @if (editor.isCustomModel()) {
             <ll-field
               [label]="'admin.aiCustomModelLabel' | t"
@@ -327,7 +341,7 @@
             {{ 'admin.aiPlaygroundTitle' | t }}
           </h2>
 
-          <div class="grid gap-3 sm:grid-cols-3 items-end">
+          <div class="grid gap-3 sm:grid-cols-2 items-end">
             <ll-field [label]="'admin.courseTargetLanguage' | t" fieldId="pg-lang">
               <ll-select
                 inputId="pg-lang"
@@ -342,9 +356,11 @@
                 [(value)]="pgInstructionLocale"
               />
             </ll-field>
-            <ll-field [label]="'admin.courseLevel' | t" fieldId="pg-level">
-              <ll-select inputId="pg-level" [options]="levelOptions()" [(value)]="pgLevelCode" />
-            </ll-field>
+            <div class="sm:col-span-2">
+              <ll-field [label]="'admin.courseLevel' | t" fieldId="pg-level">
+                <ll-select inputId="pg-level" [options]="levelOptions()" [(value)]="pgLevelCode" />
+              </ll-field>
+            </div>
           </div>
 
           <!-- Quick sample presets -->

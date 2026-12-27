@@ -117,6 +117,23 @@ export class AgentEditor {
     return [...map.values()];
   });
 
+  readonly selectedProviderStatus = computed(() => {
+    const selectedProvider = normalizeProvider(this.draft()?.draftProvider() ?? '');
+    if (!selectedProvider) return null;
+    return (
+      this.runtime()?.providers.find((p) => normalizeProvider(p.name) === selectedProvider) ?? null
+    );
+  });
+
+  readonly selectedProviderModels = computed(() => {
+    const selectedProvider = normalizeProvider(this.draft()?.draftProvider() ?? '');
+    const chatModels = (this.runtime()?.models ?? []).filter(
+      (m) => m.modelKind !== AI_MODEL_KINDS.embedding,
+    );
+    if (!selectedProvider) return chatModels;
+    return chatModels.filter((m) => normalizeProvider(m.provider) === selectedProvider);
+  });
+
   readonly modelSelectOptions = computed<readonly UiSelectOption[]>(() => {
     const selectedProvider = normalizeProvider(this.draft()?.draftProvider() ?? '');
     const seen = new Map<string, UiSelectOption>();
@@ -127,17 +144,7 @@ export class AgentEditor {
       seen.set(trimmed, { value: trimmed, label, badge });
     };
 
-    const catalogModels = (this.runtime()?.models ?? []).filter(
-      (m) => m.modelKind !== AI_MODEL_KINDS.embedding,
-    );
-    const matchingProviderModels = selectedProvider
-      ? catalogModels.filter((m) => normalizeProvider(m.provider) === selectedProvider)
-      : catalogModels;
-
-    const orderedCatalog =
-      matchingProviderModels.length > 0 ? matchingProviderModels : catalogModels;
-
-    for (const m of orderedCatalog) {
+    for (const m of this.selectedProviderModels()) {
       const badge = m.isConfiguredDefault
         ? this.i18n.translate('admin.aiModelDefaultBadge')
         : m.isInstalledLocally
@@ -155,7 +162,15 @@ export class AgentEditor {
     }
 
     const current = this.draft()?.draftModel().trim();
-    if (current && current !== CUSTOM_MODEL_VALUE && !seen.has(current)) {
+    const belongsToOtherProvider =
+      !!selectedProvider &&
+      !!current &&
+      (this.runtime()?.models ?? []).some(
+        (m) =>
+          m.model.toLowerCase() === current.toLowerCase() &&
+          normalizeProvider(m.provider) !== selectedProvider,
+      );
+    if (current && current !== CUSTOM_MODEL_VALUE && !belongsToOtherProvider && !seen.has(current)) {
       addOption(current, current);
     }
 
@@ -288,30 +303,48 @@ export class AgentEditor {
   onProviderChange(provider: string): void {
     const draft = this.draft();
     if (!draft) return;
+    const previousProvider = normalizeProvider(draft.draftProvider());
+    const normalized = normalizeProvider(provider);
     draft.draftProvider.set(provider);
+    if (previousProvider === normalized) return;
 
-    if (draft.draftModel() === CUSTOM_MODEL_VALUE) {
+    const models = (this.runtime()?.models ?? []).filter(
+      (m) =>
+        m.modelKind !== AI_MODEL_KINDS.embedding &&
+        normalizeProvider(m.provider) === normalized,
+    );
+
+    if (models.length > 0) {
+      const currentLower = draft.draftModel().trim().toLowerCase();
+      const chosen =
+        models.find((m) => m.model.toLowerCase() === currentLower) ??
+        models.find((m) => m.isConfiguredDefault) ??
+        models.find((m) => m.isInstalledLocally) ??
+        models.find((m) => m.isRecommended) ??
+        models[0];
+
+      draft.draftModel.set(chosen.model);
+      draft.customModel.set('');
+      this.applyCatalogPricing(draft, chosen);
       return;
     }
 
-    const normalized = normalizeProvider(provider);
-    const models = (this.runtime()?.models ?? []).filter(
-      (m) => normalizeProvider(m.provider) === normalized,
+    const matchingVersion = this.agentDetail()?.versions.find(
+      (v) => normalizeProvider(v.provider) === normalized && !!v.model.trim(),
     );
-    if (models.length === 0) return;
+    if (matchingVersion) {
+      draft.draftModel.set(matchingVersion.model);
+      draft.customModel.set('');
+      draft.draftInputPrice.set(String(matchingVersion.inputPricePer1kTokensUsd));
+      draft.draftOutputPrice.set(String(matchingVersion.outputPricePer1kTokensUsd));
+      return;
+    }
 
-    const currentStillValid = models.some(
-      (m) => m.model.toLowerCase() === draft.draftModel().trim().toLowerCase(),
+    const providerStatus = this.runtime()?.providers.find(
+      (p) => normalizeProvider(p.name) === normalized,
     );
-    const chosen = currentStillValid
-      ? models.find((m) => m.model.toLowerCase() === draft.draftModel().trim().toLowerCase())!
-      : (models.find((m) => m.isConfiguredDefault) ??
-        models.find((m) => m.isInstalledLocally) ??
-        models.find((m) => m.isRecommended) ??
-        models[0]);
-
-    draft.draftModel.set(chosen.model);
-    this.applyCatalogPricing(draft, chosen);
+    draft.draftModel.set(CUSTOM_MODEL_VALUE);
+    draft.customModel.set(providerStatus?.defaultModel?.trim() ?? '');
   }
 
   onModelChange(model: string): void {
@@ -328,19 +361,22 @@ export class AgentEditor {
     }
 
     const normalizedProvider = normalizeProvider(draft.draftProvider());
-    const catalogMatch =
-      this.runtime()?.models.find(
-        (m) =>
-          m.model.toLowerCase() === model.toLowerCase() &&
-          (!normalizedProvider || normalizeProvider(m.provider) === normalizedProvider),
-      ) ?? this.runtime()?.models.find((m) => m.model.toLowerCase() === model.toLowerCase());
+    const catalogMatch = this.runtime()?.models.find(
+      (m) =>
+        m.model.toLowerCase() === model.toLowerCase() &&
+        (!normalizedProvider || normalizeProvider(m.provider) === normalizedProvider),
+    );
 
     if (catalogMatch) {
       this.applyCatalogPricing(draft, catalogMatch);
       return;
     }
 
-    const versionMatch = this.agentDetail()?.versions.find((v) => v.model === model);
+    const versionMatch = this.agentDetail()?.versions.find(
+      (v) =>
+        v.model === model &&
+        (!normalizedProvider || normalizeProvider(v.provider) === normalizedProvider),
+    );
     if (versionMatch) {
       draft.draftInputPrice.set(String(versionMatch.inputPricePer1kTokensUsd));
       draft.draftOutputPrice.set(String(versionMatch.outputPricePer1kTokensUsd));

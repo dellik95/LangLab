@@ -97,8 +97,13 @@ export class AdminExercisesPage {
 
   protected setType(value: string, filter: boolean): void {
     const type = this.exerciseTypes.find(t => t === value);
-    if (filter) this.filterType.set(type ?? null);
-    else if (type) this.newType.set(type);
+    if (filter) {
+      this.filterType.set(type ?? null);
+    } else if (type && this.newType() !== type) {
+      this.newType.set(type);
+      this.newCorrectIndex.set(0);
+      this.createError.set(null);
+    }
   }
 
   protected readonly exercisesResource = resource({
@@ -250,7 +255,7 @@ export class AdminExercisesPage {
       await firstValueFrom(
         this.practiceApi.createAdminExercise({
           targetLanguage,
-          instructionLocale: 'uk',
+          instructionLocale: this.i18n.locale(),
           levelCode: this.newLevel(),
           type,
           difficulty: this.newDifficulty(),

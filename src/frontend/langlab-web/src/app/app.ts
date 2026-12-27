@@ -4,13 +4,15 @@ import { SeoMetaService } from './core/seo/seo-meta.service';
 import { SessionLocale } from './core/session/session-locale';
 import { LocaleRetry } from './shared/ui/locale-switcher/locale-retry';
 import { RouterOutlet } from '@angular/router';
+import { UiGlobalActivityBar } from './shared/ui/activity-bar/ui-global-activity-bar';
 import { WordMenuSelection } from './shared/ui/word-context-menu/word-menu-selection';
 import { UiWordContextMenu } from './shared/ui/word-context-menu/ui-word-context-menu';
 
 @Component({
   selector: 'll-root',
-  imports: [RouterOutlet, UiWordContextMenu, LocaleRetry],
+  imports: [RouterOutlet, UiGlobalActivityBar, UiWordContextMenu, LocaleRetry],
   template: `
+    <ll-global-activity-bar />
     @if (i18n.dictionary()) {
       <router-outlet />
     }

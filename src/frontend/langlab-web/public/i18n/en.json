@@ -747,6 +747,10 @@
     "planFeatureStreak1Freeze": "1 Streak Freeze",
     "planFeatureStreak2Freezes": "2 Streak Freezes",
     "planFeatureTeamReports": "Team Reports",
+    "aiProviderNoModelsWarning": "Provider {{provider}} is not configured or returned no live chat models. Enter a custom model ID or configure the provider in System Settings → AI Providers.",
+    "aiProviderOfflineWarning": "Provider {{provider}} is currently offline — Playground execution may fail until the service is reachable.",
+    "translationRouteEligible": "Eligible",
+    "selectCoursePlaceholder": "Select a course…",
     "aiFreeLocalPricing": "Free (local)",
     "aiAgentsConfigTitle": "AI Agents Configuration",
     "aiConfigureAndTest": "Configure & Test",
@@ -2474,5 +2478,20 @@
     "unsavedChangesMessage": "You have unsaved changes in this lesson or module. Leaving now will discard them.",
     "leaveWithoutSaving": "Leave without saving",
     "stayOnPage": "Stay on page"
+  },
+  "activity": {
+    "working": "Working with server…",
+    "loadingData": "Loading data from server…",
+    "pullingModel": "Pulling Ollama model…",
+    "creatingDeployment": "Creating Azure AI deployment…",
+    "switchingModel": "Switching active model…",
+    "runningPlayground": "Running AI Playground…",
+    "evaluatingAgent": "Evaluating AI agent…",
+    "reindexingKnowledge": "Reindexing knowledge base…",
+    "publishing": "Publishing changes…",
+    "exporting": "Exporting course package…",
+    "importing": "Importing course package…",
+    "processingRefund": "Processing refund…",
+    "generatingAudio": "Generating audio…"
   }
 }

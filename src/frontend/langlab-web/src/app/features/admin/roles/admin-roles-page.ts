@@ -24,6 +24,7 @@ import {
   UiSelectOption,
   UiStateBox,
 } from '../../../shared/ui';
+import { AdminCoursesApiService } from '../courses/admin-courses-api.service';
 import {
   AdminRoleAssignmentOverviewDto,
   AdminUsersApiService,
@@ -216,8 +217,16 @@ import {
               <ll-field [label]="'admin.scopeIdLabel' | t" fieldId="role-scope-id">
                 @if (selectedScopeType() === 'Language') {
                   <ll-select inputId="role-scope-id" [options]="registry.languageOptions()" [(value)]="scopeLanguage" />
+                } @else if (selectedScopeType() === 'Course') {
+                  <ll-select
+                    inputId="role-scope-id"
+                    [options]="courseSelectOptions()"
+                    [(value)]="scopeIdInput"
+                    [disabled]="coursesResource.isLoading()"
+                    [placeholder]="'admin.selectCoursePlaceholder' | t"
+                  />
                 } @else {
-                  <ll-input inputId="role-scope-id" [disabled]="selectedScopeType() === 'Global'" [(value)]="scopeIdInput" />
+                  <ll-input inputId="role-scope-id" [disabled]="true" value="—" />
                 }
               </ll-field>
             </div>
@@ -253,6 +262,7 @@ export class AdminRolesPage {
   private readonly session = inject(SessionStore);
   protected readonly formatLocale = this.i18n.intlLocale;
   private readonly api = inject(AdminUsersApiService);
+  private readonly coursesApi = inject(AdminCoursesApiService);
 
   protected isValidDate(iso: string | null | undefined): boolean {
     if (!iso) return false;
@@ -293,6 +303,25 @@ export class AdminRolesPage {
     }
   });
   protected readonly grantModalOpen = signal(false);
+  protected readonly coursesResource = rxResource({
+    params: () => (this.grantModalOpen() && this.selectedScopeType() === 'Course' ? true : undefined),
+    stream: () =>
+      this.coursesApi.queryCourses({
+        search: null,
+        targetLanguage: null,
+        levelCode: null,
+        status: null,
+        page: 1,
+        pageSize: 100,
+      }),
+  });
+  protected readonly courseSelectOptions = computed<readonly UiSelectOption[]>(() =>
+    (this.coursesResource.hasValue() ? this.coursesResource.value().items : []).map((c) => ({
+      value: c.id,
+      label: c.title,
+      badge: `${c.targetLanguage.toUpperCase()} ${c.levelCode}`,
+    })),
+  );
   protected readonly assignmentToRevoke = signal<AdminRoleAssignmentOverviewDto | null>(null);
   protected readonly error = signal<string | null>(null);
   protected readonly traceId = signal<string | null>(null);
