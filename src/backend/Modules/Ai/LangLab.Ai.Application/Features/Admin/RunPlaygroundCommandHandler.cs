@@ -104,7 +104,10 @@ public sealed class RunPlaygroundCommandHandler(
         var isolatedSystem = PromptInjectionGuard.BuildIsolatedSystemPrompt(rendered.SystemPrompt);
         var userPrompt = BuildPlaygroundUserPrompt(agentKey, request.SampleInput, targetLanguage, instructionLocale, levelCode, injectionDetected);
 
-        var timeoutSeconds = Math.Clamp(version?.TimeoutSeconds ?? AiLimits.DefaultTimeoutSeconds, 5, 120);
+        var configuredTimeout = options.Timeout > 0
+            ? options.Timeout
+            : version?.TimeoutSeconds ?? AiLimits.DefaultTimeoutSeconds;
+        var timeoutSeconds = Math.Max(5, configuredTimeout);
         using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         timeoutCts.CancelAfter(TimeSpan.FromSeconds(timeoutSeconds));
 
