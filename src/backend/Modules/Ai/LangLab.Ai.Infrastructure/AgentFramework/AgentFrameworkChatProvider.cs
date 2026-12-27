@@ -30,6 +30,7 @@ public sealed class AgentFrameworkChatProvider : IAiChatProvider
     private readonly AiRetryPolicy _retryPolicy;
     private readonly ILogger<AgentFrameworkChatProvider> _logger;
     private readonly IAiProviderStrategyResolver? _strategyResolver;
+    private readonly IStructuredOutputStrategyResolver _outputStrategyResolver;
 
     public AgentFrameworkChatProvider(
         IChatClient chatClient,
@@ -39,7 +40,8 @@ public sealed class AgentFrameworkChatProvider : IAiChatProvider
         ITokenCounter tokenCounter,
         AiRetryPolicy retryPolicy,
         ILogger<AgentFrameworkChatProvider> logger,
-        IAiProviderStrategyResolver? strategyResolver = null)
+        IAiProviderStrategyResolver? strategyResolver = null,
+        IStructuredOutputStrategyResolver? outputStrategyResolver = null)
     {
         _chatClient = chatClient;
         _options = options.Value;
@@ -49,6 +51,7 @@ public sealed class AgentFrameworkChatProvider : IAiChatProvider
         _retryPolicy = retryPolicy;
         _logger = logger;
         _strategyResolver = strategyResolver;
+        _outputStrategyResolver = outputStrategyResolver ?? StructuredOutputStrategyResolver.Default;
     }
 
     public string ProviderName => string.IsNullOrWhiteSpace(_options.EffectiveProvider) ? "ChatClient" : _options.EffectiveProvider;
@@ -255,49 +258,21 @@ public sealed class AgentFrameworkChatProvider : IAiChatProvider
         CancellationToken cancellationToken)
         where TOutput : notnull
     {
-        var runOptions = BuildRunOptions<TOutput>(request, effectiveModel, mode);
-
-        if (mode == StructuredOutputMode.TypedResponse)
-        {
-            var typedResponse = await agent.RunAsync<TOutput>(
-                message: request.UserPrompt,
-                options: runOptions,
-                serializerOptions: AiStructuredOutputJsonContext.CombinedOptions,
-                cancellationToken: cancellationToken);
-
-            EnsureFinishReasonValid(typedResponse.FinishReason, request.CorrelationId, effectiveModel);
-            StructuredOutputParser.ValidateTypedResult(typedResponse.Result, typedResponse.Text);
-
-            var resultObj = typedResponse.Result!;
-            var rawText = !string.IsNullOrWhiteSpace(typedResponse.Text)
-                ? typedResponse.Text
-                : JsonSerializer.Serialize(resultObj, AiStructuredOutputJsonContext.CombinedOptions);
-
-            var (inputTokens, outputTokens) = ResolveUsageTokens(
-                typedResponse.Usage, effectiveModel, request.SystemPrompt, request.UserPrompt, rawText);
-
-            return new AiProviderResponse<TOutput>(
-                resultObj,
-                rawText,
-                inputTokens,
-                outputTokens,
-                ProviderName,
-                effectiveModel);
-        }
-
-        var response = await agent.RunAsync(request.UserPrompt, options: runOptions, cancellationToken: cancellationToken);
-        EnsureFinishReasonValid(response.FinishReason, request.CorrelationId, effectiveModel);
-
-        var (parsed, cleanedJson) = StructuredOutputParser.ParseAndValidate<TOutput>(
-            response.Text,
-            validateStrictSchema: mode == StructuredOutputMode.NativeJsonSchema);
+        var outputStrategy = _outputStrategyResolver.Resolve(mode);
+        var runOptions = BuildRunOptions<TOutput>(request, effectiveModel, outputStrategy);
+        var execution = await outputStrategy.ExecuteAsync<TOutput>(
+            agent,
+            request.UserPrompt,
+            runOptions,
+            finishReason => EnsureFinishReasonValid(finishReason, request.CorrelationId, effectiveModel),
+            cancellationToken);
 
         var (inTokens, outTokens) = ResolveUsageTokens(
-            response.Usage, effectiveModel, request.SystemPrompt, request.UserPrompt, cleanedJson);
+            execution.Usage, effectiveModel, request.SystemPrompt, request.UserPrompt, execution.RawContent);
 
         return new AiProviderResponse<TOutput>(
-            parsed,
-            cleanedJson,
+            execution.Parsed,
+            execution.RawContent,
             inTokens,
             outTokens,
             ProviderName,
@@ -307,7 +282,8 @@ public sealed class AgentFrameworkChatProvider : IAiChatProvider
     private ChatClientAgentRunOptions BuildRunOptions<TOutput>(
         AiProviderRequest request,
         string effectiveModel,
-        StructuredOutputMode mode)
+        IStructuredOutputStrategy outputStrategy)
+        where TOutput : notnull
     {
         // Request-specific options only (never duplicated on ChatClientAgentOptions, zero OpenAI SDK coupling).
         var chatOptions = new ChatOptions
@@ -315,20 +291,13 @@ public sealed class AgentFrameworkChatProvider : IAiChatProvider
             ModelId = string.IsNullOrWhiteSpace(effectiveModel) ? null : effectiveModel,
             MaxOutputTokens = request.MaxOutputTokens,
             Temperature = request.Temperature,
-            ResponseFormat = mode switch
-            {
-                StructuredOutputMode.NativeJsonSchema => ChatResponseFormat.ForJsonSchema(
-                    AzureStructuredOutputSchema<TOutput>.Element,
-                    schemaName: typeof(TOutput).Name),
-                StructuredOutputMode.JsonObject => ChatResponseFormat.Json,
-                _ => null
-            }
+            ResponseFormat = outputStrategy.BuildResponseFormat<TOutput>()
         };
 
-        var strategy = _strategyResolver?.TryResolve(_options.EffectiveProvider);
-        if (strategy is not null)
+        var providerStrategy = _strategyResolver?.TryResolve(_options.EffectiveProvider);
+        if (providerStrategy is not null)
         {
-            strategy.ConfigureChatOptions(chatOptions, request.MaxOutputTokens);
+            providerStrategy.ConfigureChatOptions(chatOptions, request.MaxOutputTokens);
         }
         else if (_options.IsLocalInference)
         {

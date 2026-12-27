@@ -40,6 +40,28 @@ public static class AiAgentKeys
     public const string StudyPlanner = "study-planner";
     public const string SpeakingCoach = "speaking-coach";
     public const string PlacementAssessor = "placement-assessor";
+    public const string CourseArchitect = "course_architect";
+    public const string LessonArchitect = "lesson_architect";
+}
+
+public static class AiStructuredOutputModes
+{
+    public const string NativeJsonSchema = "NativeJsonSchema";
+    public const string TypedResponse = "TypedResponse";
+    public const string JsonObject = "JsonObject";
+
+    public static IReadOnlyList<string> All { get; } = [NativeJsonSchema, TypedResponse, JsonObject];
+}
+
+public static class AiCourseArchitectLimits
+{
+    public const int MaxSourceChars = 40_000;
+    public const int MaxExistingHandbookChars = 4_000;
+    public const int OutlineMaxOutputTokens = 8_192;
+    public const int LessonMaxOutputTokens = 6_500;
+    public const float OutlineTemperature = 0.3f;
+    public const float LessonTemperature = 0.45f;
+    public const int OutlineMaxAttempts = 2;
 }
 
 public static class AiErrorCodes

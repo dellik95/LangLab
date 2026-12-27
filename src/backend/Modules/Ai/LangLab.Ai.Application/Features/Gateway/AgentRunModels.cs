@@ -24,7 +24,7 @@ public sealed record AgentRunRequest(
     string? ExtraPromptMetadata = null,
     int EstimatedTokens = 800,
     int MaxOutputTokens = 700,
-    bool RequireNativeSchema = false);
+    bool RequireNativeSchema = true);
 public sealed record AgentRunResult<TOutput>(
     TOutput Output,
     string Model,

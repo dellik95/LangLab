@@ -114,7 +114,7 @@ public static class StructuredOutputParser
             return;
         }
 
-        var expectedKinds = AzureStructuredOutputSchema<TOutput>.ExpectedPropertyKinds;
+        var expectedKinds = StructuredOutputSchema<TOutput>.ExpectedPropertyKinds;
         if (expectedKinds.Count == 0)
         {
             return;

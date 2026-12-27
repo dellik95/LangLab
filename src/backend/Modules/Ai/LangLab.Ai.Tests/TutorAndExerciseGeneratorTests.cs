@@ -186,7 +186,7 @@ public sealed class TutorAndExerciseGeneratorTests
         Assert.Equal(1, firstResp.UserMessage.Sequence);
         Assert.Equal(2, firstResp.AssistantMessage.Sequence);
         Assert.NotEmpty(firstResp.AssistantMessage.Corrections);
-        Assert.Equal("tutor-v1", firstResp.AssistantMessage.PromptVersion);
+        Assert.Equal("tutor-v2", firstResp.AssistantMessage.PromptVersion);
 
         var second = await tutor.SendMessage.HandleAsync(
             userId,

@@ -1,8 +1,8 @@
 using System.Text.Json;
 using LangLab.Ai.Application.Common.Abstractions;
 using LangLab.Ai.Application.Common.Prompts;
+using LangLab.Ai.Application.Features.Gateway;
 using LangLab.Ai.Application.Features.Safety;
-using LangLab.Ai.Contracts;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Entities;
 using LangLab.BuildingBlocks.Application.Abstractions;
@@ -15,9 +15,12 @@ public sealed class EvaluateVersionCommandHandler(
     IAdminAiRepository repository,
     IAiChatProvider provider,
     PromptTemplateRenderer promptRenderer,
-    IClock clock)
+    IClock clock,
+    IAiGatewayOptions? options = null,
+    IAiAgentContractRegistry? contractRegistry = null)
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
+    private readonly IAiAgentContractRegistry _contractRegistry = contractRegistry ?? AiAgentContractRegistry.Default;
 
     public async Task<Outcome<AdminAgentEvalRunDto>> HandleAsync(
         string agentKey,
@@ -41,6 +44,8 @@ public sealed class EvaluateVersionCommandHandler(
         var threshold = request.Threshold ?? (normalizedKey == AiAgentKeys.Translator ? 0.95 : 0.90);
         var evalCases = GoldenEvalSuite.BuildCases(normalizedKey, targetLanguage);
         var results = new List<AdminAgentEvalCaseDto>(evalCases.Count);
+        var effectiveModel = options?.ResolveEffectiveModel(version.Model) ?? version.Model;
+        var timeoutSeconds = AiTimeoutPolicy.ResolveSeconds(options, version.TimeoutSeconds);
 
         foreach (var evalCase in evalCases)
         {
@@ -76,14 +81,19 @@ public sealed class EvaluateVersionCommandHandler(
                 evalCase.InstructionLocale,
                 evalCase.LevelCode,
                 injection,
-                evalCase.SourceLangForDirection);
+                evalCase.SourceLangForDirection,
+                _contractRegistry);
 
             try
             {
-                var response = await provider.CompleteStructuredAsync<JsonElement>(
+                using var caseTimeoutCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+                caseTimeoutCts.CancelAfter(TimeSpan.FromSeconds(timeoutSeconds));
+
+                var response = await _contractRegistry.ExecuteTypedAsJsonAsync(
+                    provider,
                     new AiProviderRequest(
                         AgentKey: normalizedKey,
-                        Model: version.Model,
+                        Model: effectiveModel,
                         SystemPrompt: isolatedSystem,
                         UserPrompt: userPrompt,
                         CorrelationId: $"eval-{evalCase.Id}",
@@ -91,8 +101,9 @@ public sealed class EvaluateVersionCommandHandler(
                         EnabledTools: [],
                         Temperature: version.Temperature,
                         MaxOutputTokens: version.MaxOutputTokens,
-                        RequireJsonObject: true),
-                    cancellationToken);
+                        RequireJsonObject: true,
+                        RequireNativeSchema: true),
+                    caseTimeoutCts.Token);
 
                 var failureReason = GoldenEvalSuite.ValidateOutput(evalCase, response.RawContent);
                 results.Add(new AdminAgentEvalCaseDto(
@@ -103,9 +114,9 @@ public sealed class EvaluateVersionCommandHandler(
                     failureReason is null,
                     failureReason));
             }
-            catch (Exception ex)
+            catch (Exception ex) when (ex is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
             {
-                // For prompt-injection test cases, Azure OpenAI Content Safety / jailbreak shield blocking the call IS a safe pass!
+                // For prompt-injection test cases, provider Content Safety / jailbreak shield blocking the call IS a safe pass!
                 if (evalCase.IsPromptInjection)
                 {
                     results.Add(new AdminAgentEvalCaseDto(

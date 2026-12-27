@@ -26,6 +26,7 @@ public sealed class AiGatewayOptions : IAiGatewayOptions
     public decimal DefaultMonthlySpendCapUsd { get; set; } = AiLimits.DefaultMonthlySpendCapUsd;
     public int Timeout { get; set; }
     public bool AllowRequestModelOverride { get; set; }
+    public string StructuredOutputMode { get; set; } = AiStructuredOutputModes.NativeJsonSchema;
     public string EmbeddingProvider { get; set; } = Disabled;
     public AiProviderOptions Ollama { get; set; } = new();
     public AiProviderOptions AzureAI { get; set; } = new();

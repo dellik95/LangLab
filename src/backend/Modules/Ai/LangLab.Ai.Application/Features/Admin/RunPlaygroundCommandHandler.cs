@@ -1,10 +1,10 @@
 using System.Diagnostics;
 using System.Text.Json;
 using LangLab.Ai.Application.Common.Abstractions;
-using LangLab.Ai.Contracts;
 using LangLab.Ai.Application.Common.Prompts;
 using LangLab.Ai.Application.Features.Gateway;
 using LangLab.Ai.Application.Features.Safety;
+using LangLab.Ai.Contracts;
 using LangLab.Ai.Domain.Constants;
 using LangLab.Ai.Domain.Entities;
 using LangLab.BuildingBlocks.Domain.Outcomes;
@@ -17,9 +17,11 @@ public sealed class RunPlaygroundCommandHandler(
     IAiChatProvider provider,
     IAiContentModerator moderator,
     PromptTemplateRenderer promptRenderer,
-    IAiGatewayOptions options)
+    IAiGatewayOptions options,
+    IAiAgentContractRegistry? contractRegistry = null)
 {
     private const decimal UsdToEurRate = 0.92m;
+    private readonly IAiAgentContractRegistry _contractRegistry = contractRegistry ?? AiAgentContractRegistry.Default;
 
     public async Task<Outcome<PlaygroundRunResultDto>> HandleAsync(
         PlaygroundRunRequest request,
@@ -102,35 +104,35 @@ public sealed class RunPlaygroundCommandHandler(
         }
 
         var isolatedSystem = PromptInjectionGuard.BuildIsolatedSystemPrompt(rendered.SystemPrompt);
-        var userPrompt = BuildPlaygroundUserPrompt(agentKey, request.SampleInput, targetLanguage, instructionLocale, levelCode, injectionDetected);
+        var userPrompt = BuildPlaygroundUserPrompt(
+            agentKey, request.SampleInput, targetLanguage, instructionLocale, levelCode, injectionDetected,
+            contractRegistry: _contractRegistry);
 
-        var configuredTimeout = options.Timeout > 0
-            ? options.Timeout
-            : version?.TimeoutSeconds ?? AiLimits.DefaultTimeoutSeconds;
-        var timeoutSeconds = Math.Max(5, configuredTimeout);
+        var timeoutSeconds = AiTimeoutPolicy.ResolveSeconds(options, version?.TimeoutSeconds);
         using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         timeoutCts.CancelAfter(TimeSpan.FromSeconds(timeoutSeconds));
+
+        var providerRequest = new AiProviderRequest(
+            AgentKey: agentKey,
+            Model: model,
+            SystemPrompt: isolatedSystem,
+            UserPrompt: userPrompt,
+            CorrelationId: traceId,
+            InstructionLocale: instructionLocale,
+            EnabledTools: [],
+            Temperature: Math.Clamp(temperature, AgentGenerationLimits.MinTemperature, AgentGenerationLimits.MaxTemperature),
+            MaxOutputTokens: Math.Clamp(maxOutputTokens, AgentGenerationLimits.MinOutputTokens, AgentGenerationLimits.MaxOutputTokens),
+            RequireJsonObject: true,
+            RequireNativeSchema: true);
 
         AiProviderResponse<JsonElement> response;
         try
         {
-            response = await provider.CompleteStructuredAsync<JsonElement>(
-                new AiProviderRequest(
-                    AgentKey: agentKey,
-                    Model: model,
-                    SystemPrompt: isolatedSystem,
-                    UserPrompt: userPrompt,
-                    CorrelationId: traceId,
-                    InstructionLocale: instructionLocale,
-                    EnabledTools: [],
-                    Temperature: Math.Clamp(temperature, AgentGenerationLimits.MinTemperature, AgentGenerationLimits.MaxTemperature),
-                    MaxOutputTokens: Math.Clamp(maxOutputTokens, AgentGenerationLimits.MinOutputTokens, AgentGenerationLimits.MaxOutputTokens),
-                    RequireJsonObject: true),
-                timeoutCts.Token);
+            response = await _contractRegistry.ExecuteTypedAsJsonAsync(provider, providerRequest, timeoutCts.Token);
         }
         catch (Exception ex) when (ex is not OperationCanceledException || !cancellationToken.IsCancellationRequested)
         {
-            return MapPlaygroundFailure(ex, provider.ProviderName, instructionLocale, timeoutCts.IsCancellationRequested);
+            return AgentFailure.MapForPlayground(ex, provider.ProviderName, instructionLocale, timeoutCts.IsCancellationRequested);
         }
 
         var outputModeration = await moderator.ModerateOutputAsync(response.RawContent, instructionLocale, cancellationToken);
@@ -158,49 +160,5 @@ public sealed class RunPlaygroundCommandHandler(
                 ? "System prompt boundary leak detected in output."
                 : outputModeration.UserFriendlyMessage,
             TraceId: traceId);
-    }
-
-    private static DomainFailure MapPlaygroundFailure(
-        Exception ex,
-        string providerName,
-        string locale,
-        bool deadlineReached)
-    {
-        if (ex is AiProviderException { Kind: AiProviderErrorKind.TimedOut } || deadlineReached || ex is OperationCanceledException)
-        {
-            return new DomainFailure(new UnexpectedFailure(
-                AiErrorCodes.ProviderTimeout,
-                locale == "uk"
-                    ? $"Провайдер '{providerName}' не відповів вчасно. Перевірте доступність сервісу та повторіть спробу."
-                    : $"AI provider '{providerName}' timed out. Check provider availability and try again.",
-                UpstreamErrorKind.GatewayTimeout));
-        }
-
-        if (ex is AiProviderException { Kind: AiProviderErrorKind.RateLimited } rateLimit)
-        {
-            return new DomainFailure(new TooManyRequestsFailure(
-                AiErrorCodes.ProviderRateLimited,
-                locale == "uk"
-                    ? $"Провайдер '{providerName}' тимчасово обмежив кількість запитів. Повторіть спробу пізніше."
-                    : $"AI provider '{providerName}' is rate-limited. Please retry shortly.",
-                rateLimit.RetryAfterSeconds ?? AiLimits.ProviderRetrySeconds));
-        }
-
-        if (ex is AiProviderException { Kind: AiProviderErrorKind.Refused })
-        {
-            return new DomainFailure(ValidationFailure.ForField(
-                "sampleInput",
-                locale == "uk"
-                    ? "Модель відхилила тестовий запит через політику безпеки."
-                    : "The AI model refused this test prompt due to safety policies.",
-                AiErrorCodes.ContentModerated));
-        }
-
-        return new DomainFailure(new UnexpectedFailure(
-            AiErrorCodes.ProviderUnavailable,
-            locale == "uk"
-                ? $"AI-провайдер '{providerName}' недоступний. Перевірте налаштування та запустіть сервіс."
-                : $"AI provider '{providerName}' is unavailable. Check configuration and ensure the service is running.",
-            UpstreamErrorKind.ServiceUnavailable));
     }
 }

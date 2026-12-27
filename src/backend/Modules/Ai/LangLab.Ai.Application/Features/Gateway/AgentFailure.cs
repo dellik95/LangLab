@@ -63,4 +63,64 @@ internal sealed record AgentFailure(ReservationState State, AiExecutionStatus St
                     ? "AI-сервіс тимчасово недоступний. Спробуйте пізніше."
                     : "AI service is temporarily unavailable. Please try again later.")));
     }
+
+    /// <summary>
+    /// Shared upstream failure mapper for Admin Playground, preserving provider-specific diagnostic messages
+    /// and upstream HTTP status mappings (504 GatewayTimeout, 429 TooManyRequests, 400 Refused, 503 Unavailable).
+    /// </summary>
+    public static DomainFailure MapForPlayground(
+        Exception exception,
+        string providerName,
+        string locale,
+        bool deadlineReached)
+    {
+        if (exception is AiProviderException { Kind: AiProviderErrorKind.TimedOut } || deadlineReached || exception is OperationCanceledException)
+        {
+            return new DomainFailure(new UnexpectedFailure(
+                AiErrorCodes.ProviderTimeout,
+                locale == "uk"
+                    ? $"Провайдер '{providerName}' не відповів вчасно. Перевірте доступність сервісу та повторіть спробу."
+                    : $"AI provider '{providerName}' timed out. Check provider availability and try again.",
+                UpstreamErrorKind.GatewayTimeout));
+        }
+
+        if (exception is AiProviderException { Kind: AiProviderErrorKind.RateLimited } rateLimit)
+        {
+            return new DomainFailure(new TooManyRequestsFailure(
+                AiErrorCodes.ProviderRateLimited,
+                locale == "uk"
+                    ? $"Провайдер '{providerName}' тимчасово обмежив кількість запитів. Повторіть спробу пізніше."
+                    : $"AI provider '{providerName}' is rate-limited. Please retry shortly.",
+                rateLimit.RetryAfterSeconds ?? AiLimits.ProviderRetrySeconds));
+        }
+
+        if (exception is AiProviderException { Kind: AiProviderErrorKind.Refused })
+        {
+            return new DomainFailure(ValidationFailure.ForField(
+                "sampleInput",
+                locale == "uk"
+                    ? "Модель відхилила тестовий запит через політику безпеки."
+                    : "The AI model refused this test prompt due to safety policies.",
+                AiErrorCodes.ContentModerated));
+        }
+
+        if (exception is AiProviderException { Kind: AiProviderErrorKind.Truncated or AiProviderErrorKind.InvalidOutput } outputEx)
+        {
+            var code = outputEx.Kind == AiProviderErrorKind.Truncated
+                ? AiErrorCodes.OutputTruncated
+                : AiErrorCodes.SchemaValidationFailed;
+            return new DomainFailure(new UnexpectedFailure(
+                code,
+                locale == "uk"
+                    ? $"Провайдер '{providerName}' повернув неповну або некоректну структуровану відповідь."
+                    : $"AI provider '{providerName}' returned a truncated or invalid structured response."));
+        }
+
+        return new DomainFailure(new UnexpectedFailure(
+            AiErrorCodes.ProviderUnavailable,
+            locale == "uk"
+                ? $"AI-провайдер '{providerName}' недоступний. Перевірте налаштування та запустіть сервіс."
+                : $"AI provider '{providerName}' is unavailable. Check configuration and ensure the service is running.",
+            UpstreamErrorKind.ServiceUnavailable));
+    }
 }

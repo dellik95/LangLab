@@ -11,6 +11,7 @@ public interface IAiGatewayOptions
     decimal DefaultMonthlySpendCapUsd { get; }
     string DefaultModel { get; }
     bool IsLocalInference { get; }
+    string StructuredOutputMode { get; }
     string ResolveEffectiveModel(string? requestedModel);
     int Timeout { get; }
     AgentRuntimeOverride? GetAgentOverride(string agentKey);

@@ -27,6 +27,7 @@ public static class DependencyInjection
     public static IServiceCollection AddAiApplication(this IServiceCollection services)
     {
         services.AddScoped<IPlacementAssessor, OnboardingPlacementAssessor>();
+        services.AddSingleton<IAiAgentContractRegistry, AiAgentContractRegistry>();
         services.AddSingleton<PromptTemplateRenderer>();
         services.AddSingleton<IAiContentModerator, RuleBasedAiContentModerator>();
         services.AddScoped<IAgentRunner, AgentRunner>();

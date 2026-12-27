@@ -79,14 +79,17 @@ public sealed class AiAgentAdministrationTests
         var playgroundHandler = new EvaluateVersionCommandHandler(repo, new MockLlmProvider(), renderer, clock);
         var adminId = Guid.NewGuid();
 
-        // 1. Create draft v3 for translator
+        var initialTranslator = await db.AgentVersions.SingleAsync(a => a.AgentKey == AiAgentKeys.Translator && a.IsActive);
+        var initialVersion = initialTranslator.Version;
+
+        // 1. Create next draft version for translator
         var createOutcome = await createVersionCommand.HandleAsync(
             AiAgentKeys.Translator,
             new CreateAgentVersionRequest(
                 Provider: "AzureOpenAI",
                 Model: "gpt-4.1-mini",
-                PromptVersion: "translator-v3",
-                SchemaVersion: "1.0",
+                PromptVersion: $"translator-v{initialVersion + 1}",
+                SchemaVersion: "2.0",
                 SystemPromptTemplate: AiAgentSeeder.DefaultTranslatorSystemPromptTemplate,
                 EnabledToolsJson: """["lookup_language_grammar_rule"]""",
                 LanguageOverridesJson: """{"es":"Emphasize verb tense nuances."}""",
@@ -99,7 +102,7 @@ public sealed class AiAgentAdministrationTests
             adminId);
 
         var draft = Assert.IsType<AdminAgentVersionDto>(createOutcome.Value);
-        Assert.Equal(3, draft.Version);
+        Assert.Equal(initialVersion + 1, draft.Version);
         Assert.Equal("Draft", draft.Status);
         Assert.Equal("NotRun", draft.EvalStatus);
 
@@ -126,10 +129,10 @@ public sealed class AiAgentAdministrationTests
         Assert.True(published.IsActive);
         Assert.Equal("Published", published.Status);
 
-        // 5. Instant Rollback -> Restores v2
+        // 5. Instant Rollback -> Restores previous version
         var rollbackOutcome = await rollbackAgentCommand.HandleAsync(AiAgentKeys.Translator, null, adminId);
         var rolledBack = Assert.IsType<AdminAgentVersionDto>(rollbackOutcome.Value);
-        Assert.Equal(2, rolledBack.Version);
+        Assert.Equal(initialVersion, rolledBack.Version);
         Assert.True(rolledBack.IsActive);
         Assert.Equal("Published", rolledBack.Status);
     }

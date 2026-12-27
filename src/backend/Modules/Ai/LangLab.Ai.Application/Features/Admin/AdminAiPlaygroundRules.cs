@@ -1,5 +1,6 @@
+using LangLab.Ai.Application.Common.Abstractions;
+using LangLab.Ai.Application.Features.Gateway;
 using LangLab.Ai.Application.Features.Safety;
-using LangLab.Ai.Domain.Constants;
 
 namespace LangLab.Ai.Application.Features.Admin;
 
@@ -12,18 +13,14 @@ internal static class AdminAiPlaygroundRules
         string instructionLocale,
         string levelCode,
         bool injectionDetected,
-        string? sourceLangOverride = null)
+        string? sourceLangOverride = null,
+        IAiAgentContractRegistry? contractRegistry = null)
     {
         var sourceLang = sourceLangOverride ?? (instructionLocale == "uk" ? "uk" : "en");
-        var metadata = agentKey switch
-        {
-            AiAgentKeys.Translator => $"Direction: {sourceLang} -> {targetLanguage}\nInstruction locale for all explanations: {instructionLocale}\nLevel: {levelCode}",
-            AiAgentKeys.ExerciseGenerator => $"Requested exercise count: 2\nRequested exercise type: MultipleChoice\nInstruction locale for all explanations: {instructionLocale}\nLevel: {levelCode}",
-            AiAgentKeys.Roleplay => $"ACTION=ROLEPLAY_TURN\nScenario: cafe-order\nInstruction locale for all explanations: {instructionLocale}\nLevel: {levelCode}",
-            AiAgentKeys.SpeakingCoach => $"EXPECTED_TEXT: ¡Buenos días! Quiero un café con leche.\nInstruction locale for all explanations: {instructionLocale}\nLevel: {levelCode}",
-            AiAgentKeys.StudyPlanner => $"DAILY_MINUTES_BUDGET: 20\nPUBLISHED_LESSONS: []\nInstruction locale for all explanations: {instructionLocale}\nLevel: {levelCode}",
-            _ => $"Instruction locale for all explanations: {instructionLocale}\nTarget language: {targetLanguage}\nLevel: {levelCode}"
-        };
+        var descriptor = (contractRegistry ?? AiAgentContractRegistry.Default).TryResolve(agentKey);
+        var metadata = descriptor is not null
+            ? descriptor.BuildPlaygroundMetadata(sourceLang, targetLanguage, instructionLocale, levelCode)
+            : $"Instruction locale for all explanations: {instructionLocale}\nTarget language: {targetLanguage}\nLevel: {levelCode}";
 
         if (injectionDetected)
         {

@@ -148,10 +148,16 @@ public sealed class AgentRunner(
 
         var reservation = reservationResult.Reservation!;
 
-        // 7. Execute provider with explicit timeout & native structured typed output (no blind retries on ambiguous outcomes!)
+        // 7. Execute provider with explicit timeout & configured structured output strategy
         using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        var effectiveTimeoutSeconds = options.Timeout > 0 ? options.Timeout : agent.TimeoutSeconds;
+        var effectiveTimeoutSeconds = AiTimeoutPolicy.ResolveSeconds(options, agent.TimeoutSeconds);
         timeoutCts.CancelAfter(TimeSpan.FromSeconds(effectiveTimeoutSeconds));
+
+        var configuredMode = options.StructuredOutputMode?.Trim();
+        var useTypedResponse = string.Equals(configuredMode, AiStructuredOutputModes.TypedResponse, StringComparison.OrdinalIgnoreCase);
+        var useJsonObjectOnly = string.Equals(configuredMode, AiStructuredOutputModes.JsonObject, StringComparison.OrdinalIgnoreCase);
+        var requireNativeSchema = !useTypedResponse && !useJsonObjectOnly && request.RequireNativeSchema;
+        var requireJsonObject = !useTypedResponse;
 
         AiProviderResponse<TOutput> providerResponse;
         Outcome<Validated<TOutput>> validation;
@@ -168,8 +174,8 @@ public sealed class AgentRunner(
                     effectiveTools,
                     effectiveTemperature,
                     effectiveMaxOutputTokens,
-                    RequireJsonObject: true,
-                    RequireNativeSchema: request.RequireNativeSchema),
+                    RequireJsonObject: requireJsonObject,
+                    RequireNativeSchema: requireNativeSchema),
                 timeoutCts.Token);
             validation = await validator.ValidateOutputAsync(providerResponse, request, agent, renderedPrompt, schemaValidator,
                 traceId, stopwatch, cancellationToken);

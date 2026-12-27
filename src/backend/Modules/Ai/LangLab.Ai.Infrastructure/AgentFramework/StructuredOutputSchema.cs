@@ -1,10 +1,15 @@
+using System.ComponentModel;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Schema;
 
 namespace LangLab.Ai.Infrastructure.AgentFramework;
 
-internal static class AzureStructuredOutputSchema<T>
+/// <summary>
+/// Builds a provider-agnostic strict JSON Schema from any C# output DTO (preserving <see cref="System.ComponentModel.DescriptionAttribute"/>
+/// metadata) compatible with Azure OpenAI Strict Mode, OpenAI Structured Outputs, and Ollama GBNF <c>json_schema</c>.
+/// </summary>
+internal static class StructuredOutputSchema<T>
 {
     private static readonly string RawJson = Build();
 
@@ -20,29 +25,44 @@ internal static class AzureStructuredOutputSchema<T>
 
     private static string Build()
     {
-        // Azure structured outputs require all properties to be required and objects to be closed.
+        // Strict structured outputs (Azure OpenAI / OpenAI / Ollama) require closed objects and explicit required keys.
         var schema = JsonSchemaExporter.GetJsonSchemaAsNode(JsonSerializerOptions.Web, typeof(T),
             new JsonSchemaExporterOptions
             {
                 TreatNullObliviousAsNonNullable = true,
-                TransformSchemaNode = (_, node) =>
+                TransformSchemaNode = (context, node) =>
                 {
-                    if (node is JsonObject obj && obj["properties"] is JsonObject properties)
+                    if (node is JsonObject obj)
                     {
-                        obj["additionalProperties"] = false;
-                        obj["required"] = JsonSerializer.SerializeToNode(properties.Select(p => p.Key));
+                        var attributeProvider = context.PropertyInfo?.AttributeProvider
+                            ?? (System.Reflection.ICustomAttributeProvider)context.TypeInfo.Type;
+                        var description = attributeProvider
+                            .GetCustomAttributes(typeof(DescriptionAttribute), inherit: true)
+                            .OfType<DescriptionAttribute>()
+                            .FirstOrDefault()?.Description;
+                        if (!string.IsNullOrWhiteSpace(description) && !obj.ContainsKey("description"))
+                        {
+                            obj["description"] = description;
+                        }
+
+                        if (obj["properties"] is JsonObject properties)
+                        {
+                            obj["additionalProperties"] = false;
+                            obj["required"] = JsonSerializer.SerializeToNode(properties.Select(p => p.Key));
+                        }
                     }
                     return node;
                 }
             });
+
         // Dynamic JSON types (e.g. JsonElement, JsonNode, object) export as a boolean schema (`true`)
-        // rather than a JsonObject; normalize them to a generic object schema so Playground and dynamic JSON calls succeed.
+        // rather than a JsonObject; normalize them to a generic object schema so dynamic calls succeed.
         if (schema is not JsonObject schemaObj)
         {
             return """{"type":"object"}""";
         }
 
-        // The .NET exporter can reference an earlier property. Azure accepts references to named definitions.
+        // The .NET exporter can reference an earlier property path; normalize those into standard named $defs.
         schemaObj["type"] = "object";
         var definitions = new JsonObject();
         var refs = FindReferences(schemaObj).ToList();

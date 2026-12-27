@@ -89,6 +89,10 @@ public static class DependencyInjection
         services.AddScoped<IWorkflowRunRepository, WorkflowRunRepository>();
         services.AddSingleton<ITokenCounter, TiktokenTokenCounter>();
         services.AddSingleton<AiRetryPolicy>();
+        services.AddSingleton<IStructuredOutputStrategy, NativeJsonSchemaOutputStrategy>();
+        services.AddSingleton<IStructuredOutputStrategy, JsonObjectOutputStrategy>();
+        services.AddSingleton<IStructuredOutputStrategy, TypedResponseOutputStrategy>();
+        services.AddSingleton<IStructuredOutputStrategyResolver, StructuredOutputStrategyResolver>();
 
         var embeddings = ai[nameof(AiGatewayOptions.EmbeddingProvider)] ?? AiGatewayOptions.Disabled;
         var embeddingsEnabled = !embeddings.Equals(AiGatewayOptions.Disabled, StringComparison.OrdinalIgnoreCase);

@@ -19,6 +19,8 @@ internal sealed class ValidateAiGatewayOptions(IAiProviderStrategyResolver strat
 
         if (options.DefaultMonthlySpendCapUsd < 0)
             errors.AddError("AI:DefaultMonthlySpendCapUsd cannot be negative.");
+        if (!AiStructuredOutputModes.All.Any(mode => string.Equals(mode, options.StructuredOutputMode?.Trim(), StringComparison.OrdinalIgnoreCase)))
+            errors.AddError($"AI:StructuredOutputMode must be one of: {string.Join(", ", AiStructuredOutputModes.All)}.");
         ValidateRetry(options.Retry, errors);
         ValidateProviders(options, errors);
         return errors.Build();

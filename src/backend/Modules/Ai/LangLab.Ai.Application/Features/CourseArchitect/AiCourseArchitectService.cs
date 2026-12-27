@@ -1,12 +1,13 @@
 using System.Text;
 using LangLab.Ai.Application.Common.Abstractions;
 using LangLab.Ai.Contracts;
+using LangLab.Ai.Domain.Constants;
 using Microsoft.Extensions.Logging;
 
 namespace LangLab.Ai.Application.Features.CourseArchitect;
 
 /// <summary>
-/// Implements IAiCourseArchitect using Azure OpenAI (IAiChatProvider) with strongly-typed
+/// Implements IAiCourseArchitect using provider-agnostic <see cref="IAiChatProvider"/> with strongly-typed
 /// Structured Output DTOs for Microsoft Agent Framework, input moderation, and validation of lesson material before it reaches the CMS.
 /// </summary>
 public sealed class AiCourseArchitectService(
@@ -15,13 +16,11 @@ public sealed class AiCourseArchitectService(
     IAiContentModerator moderator,
     ILogger<AiCourseArchitectService> logger) : IAiCourseArchitect
 {
-    private const int MaxSourceChars = 40_000;
-
     public async Task<AiCourseBlueprintResult> GenerateCourseBlueprintAsync(
         AiCourseBlueprintRequest request,
         CancellationToken cancellationToken = default)
     {
-        var boundedSource = BoundText(request.SourceText, MaxSourceChars);
+        var boundedSource = BoundText(request.SourceText, AiCourseArchitectLimits.MaxSourceChars);
         var mod = await moderator.ModerateInputAsync(boundedSource, request.InstructionLocale, cancellationToken);
         if (!mod.IsAllowed)
         {
@@ -43,11 +42,20 @@ public sealed class AiCourseArchitectService(
                 Required modules: {request.DesiredModulesCount}. Required lessons per module: {request.LessonsPerModule}.
                 Zero means follow the source, or choose an appropriate size if the source has no outline.
                 """;
-            var outlineRequest = new AiProviderRequest("course_architect", gatewayOptions.DefaultModel, prompt,
+            var outlineRequest = new AiProviderRequest(
+                AiAgentKeys.CourseArchitect,
+                gatewayOptions.DefaultModel,
+                prompt,
                 $"Course / Material Title: {request.SourceTitle}\nAuthor preferences: {request.AdditionalInstructions}\nSource material:\n{boundedSource}\n"
                 + $"Return {Size(request.DesiredModulesCount)} modules with {Size(request.LessonsPerModule)} lessons per module. Use a separate object per lesson.",
-                request.TraceId, request.InstructionLocale, [], 0.3f, 8192, true, RequireNativeSchema: true);
-            for (var attempt = 0; attempt < 2; attempt++)
+                request.TraceId,
+                request.InstructionLocale,
+                [],
+                AiCourseArchitectLimits.OutlineTemperature,
+                AiCourseArchitectLimits.OutlineMaxOutputTokens,
+                RequireJsonObject: true,
+                RequireNativeSchema: true);
+            for (var attempt = 0; attempt < AiCourseArchitectLimits.OutlineMaxAttempts; attempt++)
             {
                 var result = await chatProvider.CompleteStructuredAsync<SyllabusOutline>(outlineRequest, cancellationToken);
                 outline = result.TypedOutput;
@@ -94,7 +102,9 @@ public sealed class AiCourseArchitectService(
         AiLessonHandbookRequest request,
         CancellationToken cancellationToken = default)
     {
-        var boundedSource = BoundText(SyllabusOutline.FocusSource(request.SourceText, request.ModuleTitle), MaxSourceChars);
+        var boundedSource = BoundText(
+            SyllabusOutline.FocusSource(request.SourceText, request.ModuleTitle),
+            AiCourseArchitectLimits.MaxSourceChars);
         var mod = await moderator.ModerateInputAsync(boundedSource, request.InstructionLocale, cancellationToken);
         if (!mod.IsAllowed)
         {
@@ -120,23 +130,25 @@ public sealed class AiCourseArchitectService(
 
         if (!string.IsNullOrWhiteSpace(request.ExistingHandbookJson))
         {
-            userPrompt.AppendLine().AppendLine("=== EXISTING HANDBOOK TO ENHANCE ===").AppendLine(BoundText(request.ExistingHandbookJson, 4000));
+            userPrompt.AppendLine().AppendLine("=== EXISTING HANDBOOK TO ENHANCE ===").AppendLine(
+                BoundText(request.ExistingHandbookJson, AiCourseArchitectLimits.MaxExistingHandbookChars));
         }
 
         try
         {
             var providerResp = await chatProvider.CompleteStructuredAsync<LessonMaterial>(
                 new AiProviderRequest(
-                    AgentKey: "lesson_architect",
+                    AgentKey: AiAgentKeys.LessonArchitect,
                     Model: gatewayOptions.DefaultModel,
                     SystemPrompt: systemPrompt,
                     UserPrompt: userPrompt.ToString(),
                     CorrelationId: request.TraceId,
                     InstructionLocale: request.InstructionLocale,
                     EnabledTools: [],
-                    Temperature: 0.45f,
-                    MaxOutputTokens: 6500,
-                    RequireJsonObject: true, RequireNativeSchema: true),
+                    Temperature: AiCourseArchitectLimits.LessonTemperature,
+                    MaxOutputTokens: AiCourseArchitectLimits.LessonMaxOutputTokens,
+                    RequireJsonObject: true,
+                    RequireNativeSchema: true),
                 cancellationToken);
 
             var lesson = providerResp.TypedOutput;
@@ -189,13 +201,8 @@ Create one rich, interactive, beautifully structured language lesson from the pr
 - Explain how and when to apply each rule in the rule field. Include worked bilingual examples in examples[] and a short contextual dialogue or reading.
 - Include answered gaps and translations, quiz questions with plausible distractors and explanations, and a speaking or writing mission with success criteria.
 - Every section and block must contain student-facing material. Never output authoring directions or empty headings.
-- Return a single JSON object using exactly these camelCase fields:
-  title, summary, estimatedMinutes (integer), objectives (strings),
-  topics (objects with heading, rule, examples [objects with target and translation], headers [strings], rows [arrays of strings]),
-  dialogue (objects with speaker, target, translation), gaps and translations (objects with prompt and solution),
-  quiz (objects with prompt, options [strings], answer [zero-based integer], why), mission (string).
 - Include at least two explained topics, >=2 bilingual examples per topic, >=3 answered exercises of each type and >=2 explained quiz items.
-- Use the table fields for complete alphabets, conjugations and other paradigms when relevant. Use empty arrays for unused tables.
+- Use the table fields (`headers`, `rows`) for complete alphabets, conjugations and other paradigms when relevant. Use empty arrays for unused tables.
 - Keep the lesson focused on the specified topic even when the source includes the entire course.
 """;
     }
